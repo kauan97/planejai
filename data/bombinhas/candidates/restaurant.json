@@ -1,0 +1,1477 @@
+[
+  {
+    "id": "ancoradouro",
+    "kind": "restaurant",
+    "name": "Ancoradouro",
+    "osm": "node/9068697920",
+    "geo": {
+      "lat": -27.149527,
+      "lng": -48.486978
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9068697920",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "armazem-do-pescador",
+    "kind": "restaurant",
+    "name": "Armazém do Pescador",
+    "osm": "node/7269553685",
+    "geo": {
+      "lat": -27.199347,
+      "lng": -48.495443
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7269553685",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "arnoldo-s-restaurante-grill-e-pizzaria",
+    "kind": "restaurant",
+    "name": "Arnoldo's Restaurante Grill e Pizzaria",
+    "osm": "node/12455974802",
+    "geo": {
+      "lat": -27.14947,
+      "lng": -48.488863
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1493",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12455974802",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "berro-d-agua",
+    "kind": "restaurant",
+    "name": "Berro d'Água",
+    "osm": "way/980379680",
+    "geo": {
+      "lat": -27.179916,
+      "lng": -48.528907
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/980379680",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "black-bull",
+    "kind": "restaurant",
+    "name": "Black Bull",
+    "osm": "node/6300176162",
+    "geo": {
+      "lat": -27.149362,
+      "lng": -48.487211
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "burger"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6300176162",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "bora-bora-restaurante-e-bistro",
+    "kind": "restaurant",
+    "name": "Bora Bora Restaurante & Bistrô",
+    "osm": "relation/7635169",
+    "geo": {
+      "lat": -27.203186,
+      "lng": -48.490422
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7635169",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "boreste",
+    "kind": "restaurant",
+    "name": "Boreste",
+    "osm": "node/9471398429",
+    "geo": {
+      "lat": -27.181567,
+      "lng": -48.520971
+    },
+    "neighborhood": "morrinhos",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "484",
+      "addr:street": "Avenida Girassol",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9471398429",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "buraco-na-proa",
+    "kind": "restaurant",
+    "name": "Buraco na Proa",
+    "osm": "node/9596134290",
+    "geo": {
+      "lat": -27.187328,
+      "lng": -48.509391
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9596134290",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cabana-restaurante",
+    "kind": "restaurant",
+    "name": "Cabana Restaurante",
+    "osm": "node/12455974803",
+    "geo": {
+      "lat": -27.14945,
+      "lng": -48.488391
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1493",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12455974803",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cabana-restaurante-choperia-petiscaria",
+    "kind": "restaurant",
+    "name": "Cabana Restaurante Choperia Petiscaria",
+    "osm": "node/12456288146",
+    "geo": {
+      "lat": -27.149355,
+      "lng": -48.486877
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12456288146",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "caffe-haus",
+    "kind": "restaurant",
+    "name": "Caffe Haus",
+    "osm": "node/4697870951",
+    "geo": {
+      "lat": -27.147938,
+      "lng": -48.493386
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4697870951",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "caracol",
+    "kind": "restaurant",
+    "name": "Caracol",
+    "osm": "node/4698248415",
+    "geo": {
+      "lat": -27.147422,
+      "lng": -48.493474
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4698248415",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "casa-da-dona-santa",
+    "kind": "restaurant",
+    "name": "Casa da Dona Santa",
+    "osm": "node/6300176159",
+    "geo": {
+      "lat": -27.149702,
+      "lng": -48.487083
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6300176159",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "casarao-da-massa",
+    "kind": "restaurant",
+    "name": "Casarão da Massa",
+    "osm": "node/9063070385",
+    "geo": {
+      "lat": -27.14745,
+      "lng": -48.495103
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9063070385",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cesar-restaurante",
+    "kind": "restaurant",
+    "name": "César Restaurante",
+    "osm": "way/585248883",
+    "geo": {
+      "lat": -27.136792,
+      "lng": -48.51148
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "1235",
+      "addr:street": "Avenida Leopoldo Zarling",
+      "addr:suburb": "Bombas",
+      "amenity": "restaurant",
+      "contact:phone": "+55 47 3369-1470",
+      "contact:website": "http://cesarrestaurante.com.br/",
+      "cuisine": "seafood",
+      "internet_access": "wlan",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585248883",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-bastantao",
+    "kind": "restaurant",
+    "name": "Churrascaria Bastantão",
+    "osm": "node/7273244143",
+    "geo": {
+      "lat": -27.199742,
+      "lng": -48.496007
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7273244143",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-e-pizzaria-arte-brasileira",
+    "kind": "restaurant",
+    "name": "Churrascaria e Pizzaria Arte Brasileira",
+    "osm": "node/3214208323",
+    "geo": {
+      "lat": -27.149627,
+      "lng": -48.489549
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "amenity": "restaurant",
+      "cuisine": "pizza;steak_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208323",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "concha-das-ostras",
+    "kind": "restaurant",
+    "name": "Concha das Ostras",
+    "osm": "node/6135003051",
+    "geo": {
+      "lat": -27.148175,
+      "lng": -48.492553
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "299",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "amenity": "restaurant",
+      "description": "Restaurante",
+      "opening_hours": "Tu-Su 11:00-22:00; Mo 09:00-23:00",
+      "phone": "+55 47 3366-7046",
+      "website": "https://concha-das-ostras.negocio.site"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6135003051",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "coringa-bar-restaurante",
+    "kind": "restaurant",
+    "name": "Coringa Bar Restaurante",
+    "osm": "node/4039373089",
+    "geo": {
+      "lat": -27.199044,
+      "lng": -48.49878
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4039373089",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "delicias-do-mar",
+    "kind": "restaurant",
+    "name": "Delícias do Mar",
+    "osm": "way/585248885",
+    "geo": {
+      "lat": -27.136836,
+      "lng": -48.51133
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "1259",
+      "addr:street": "Avenida Leopoldo Zarling",
+      "amenity": "restaurant",
+      "contact:phone": "+55 47 3393-6355",
+      "contact:website": "http://www.restaurantedeliciasdomar.com/",
+      "cuisine": "fish;grill;seafood",
+      "internet_access": "wlan",
+      "opening_hours": "Nov-Mar: Mo-Su,PH 09:00-00:00; Apr-Oct: We-Mo,PH 09:00-00:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585248885",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "don-tecchio",
+    "kind": "restaurant",
+    "name": "Don Tecchio",
+    "osm": "node/6233176129",
+    "geo": {
+      "lat": -27.139113,
+      "lng": -48.510265
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:street": "Avenida Leopoldo Zarling",
+      "amenity": "restaurant",
+      "phone": "+55 47 3369 2673"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6233176129",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "el-fogon-de-los-amigos",
+    "kind": "restaurant",
+    "name": "El Fogón De Los Amigos",
+    "osm": "node/13475217658",
+    "geo": {
+      "lat": -27.149907,
+      "lng": -48.485328
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue",
+      "wheelchair": "limited"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13475217658",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "engenho-da-pizza",
+    "kind": "restaurant",
+    "name": "Engenho da Pizza",
+    "osm": "way/1042494240",
+    "geo": {
+      "lat": -27.173012,
+      "lng": -48.522222
+    },
+    "neighborhood": "sertaozinho",
+    "region": "zimbros",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1042494240",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "frango-da-praia",
+    "kind": "restaurant",
+    "name": "Frango da Praia",
+    "osm": "node/12498226487",
+    "geo": {
+      "lat": -27.149843,
+      "lng": -48.486569
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12498226487",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "garden-bombinhas",
+    "kind": "restaurant",
+    "name": "Garden Bombinhas",
+    "osm": "node/4689666228",
+    "geo": {
+      "lat": -27.148192,
+      "lng": -48.493528
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "208",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4689666228",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "hamburgueria-e-petiscaria-da-vila",
+    "kind": "restaurant",
+    "name": "Hamburgueria e Petiscaria da Vila",
+    "osm": "node/7269519481",
+    "geo": {
+      "lat": -27.19987,
+      "lng": -48.497028
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7269519481",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "hamburgueria-e-restaurante-porto-do-sol",
+    "kind": "restaurant",
+    "name": "Hamburgueria e Restaurante Porto do Sol",
+    "osm": "node/12463554882",
+    "geo": {
+      "lat": -27.147701,
+      "lng": -48.495851
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12463554882",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "holland-cafe",
+    "kind": "restaurant",
+    "name": "Holland Cafe",
+    "osm": "node/10307785069",
+    "geo": {
+      "lat": -27.144556,
+      "lng": -48.504588
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307785069",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "koncha-marinha-petiscaria",
+    "kind": "restaurant",
+    "name": "Koncha Marinha Petiscaria",
+    "osm": "node/10307897960",
+    "geo": {
+      "lat": -27.142434,
+      "lng": -48.506044
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "restaurant",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307897960",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "la-grispela",
+    "kind": "restaurant",
+    "name": "La Grispela",
+    "osm": "node/10307731686",
+    "geo": {
+      "lat": -27.143637,
+      "lng": -48.505282
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307731686",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "lacador-restaurante-e-petiscaria",
+    "kind": "restaurant",
+    "name": "Laçador Restaurante e Petiscaria",
+    "osm": "node/10307772258",
+    "geo": {
+      "lat": -27.144116,
+      "lng": -48.503979
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood;steak_house;regional",
+      "internet_access": "wlan",
+      "outdoor_seating": "yes",
+      "reservation": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307772258",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "magia-do-tempero",
+    "kind": "restaurant",
+    "name": "Magia do Tempero",
+    "osm": "way/980368487",
+    "geo": {
+      "lat": -27.14939,
+      "lng": -48.484605
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/980368487",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mama-mia",
+    "kind": "restaurant",
+    "name": "Mama Mia",
+    "osm": "node/10307805624",
+    "geo": {
+      "lat": -27.142477,
+      "lng": -48.507195
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza;empanada",
+      "internet_access": "wlan",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307805624",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "maomar",
+    "kind": "restaurant",
+    "name": "Maomar",
+    "osm": "node/9466798848",
+    "geo": {
+      "lat": -27.172501,
+      "lng": -48.500205
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9466798848",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "marolas-restaurante-e-petiscaria",
+    "kind": "restaurant",
+    "name": "Marolas Restaurante e Petiscaria",
+    "osm": "node/10313167847",
+    "geo": {
+      "lat": -27.13567,
+      "lng": -48.51216
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood;regional"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10313167847",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-arvoredo",
+    "kind": "restaurant",
+    "name": "Mirante do Arvoredo",
+    "osm": "node/7261860759",
+    "geo": {
+      "lat": -27.153579,
+      "lng": -48.483013
+    },
+    "neighborhood": "quatro-ilhas",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7261860759",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mr-duque",
+    "kind": "restaurant",
+    "name": "Mr Duque",
+    "osm": "node/4697870952",
+    "geo": {
+      "lat": -27.147905,
+      "lng": -48.49356
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "description": "Pizzaria Creperia"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4697870952",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "nico-s-restaurante-e-pizzaria",
+    "kind": "restaurant",
+    "name": "Nico's Restaurante e Pizzaria",
+    "osm": "way/400045963",
+    "geo": {
+      "lat": -27.17001,
+      "lng": -48.499427
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant",
+      "internet_access": "wlan",
+      "phone": "+55 47 3369-2493"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/400045963",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "o-barao",
+    "kind": "restaurant",
+    "name": "O Barão",
+    "osm": "node/9061241074",
+    "geo": {
+      "lat": -27.149374,
+      "lng": -48.487489
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "burger"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9061241074",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "o-barao-bombas",
+    "kind": "restaurant",
+    "name": "O Barão",
+    "osm": "node/10307838716",
+    "geo": {
+      "lat": -27.144382,
+      "lng": -48.504825
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house;burger",
+      "internet_access": "wlan",
+      "wheelchair": "limited"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307838716",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "palatto-pizzaria-e-grill",
+    "kind": "restaurant",
+    "name": "Palatto Pizzaria e Grill",
+    "osm": "node/12498226491",
+    "geo": {
+      "lat": -27.149589,
+      "lng": -48.487856
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12498226491",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "panificadora-e-confeitaria-vitoria",
+    "kind": "restaurant",
+    "name": "Panificadora e Confeitaria Vitória",
+    "osm": "node/4688583326",
+    "geo": {
+      "lat": -27.152421,
+      "lng": -48.508131
+    },
+    "neighborhood": "jose-amandio",
+    "region": "bombas",
+    "tags": {
+      "amenity": "cafe",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4688583326",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pao-da-vovo",
+    "kind": "restaurant",
+    "name": "Pão da Vovó",
+    "osm": "node/6233228165",
+    "geo": {
+      "lat": -27.141391,
+      "lng": -48.507892
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:street": "Avenida Leopoldo Zarling",
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6233228165",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pao-da-vovo-centro",
+    "kind": "restaurant",
+    "name": "Pão da Vovó",
+    "osm": "node/9061241073",
+    "geo": {
+      "lat": -27.150219,
+      "lng": -48.487409
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9061241073",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "paraiso-dos-sabores",
+    "kind": "restaurant",
+    "name": "Paraíso dos Sabores",
+    "osm": "node/4026766989",
+    "geo": {
+      "lat": -27.171097,
+      "lng": -48.499511
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4026766989",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "patagonia-chef",
+    "kind": "restaurant",
+    "name": "Patagônia Chef",
+    "osm": "way/1042494242",
+    "geo": {
+      "lat": -27.172365,
+      "lng": -48.522271
+    },
+    "neighborhood": "sertaozinho",
+    "region": "zimbros",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1042494242",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pinha-pinhao",
+    "kind": "restaurant",
+    "name": "Pinha Pinhão",
+    "osm": "node/6300176161",
+    "geo": {
+      "lat": -27.149359,
+      "lng": -48.487353
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6300176161",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "porto-da-tainha",
+    "kind": "restaurant",
+    "name": "Porto da Tainha",
+    "osm": "way/475959064",
+    "geo": {
+      "lat": -27.215379,
+      "lng": -48.509244
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/475959064",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "porto-das-ilhas-container",
+    "kind": "restaurant",
+    "name": "Porto das Ilhas Container",
+    "osm": "node/9060627202",
+    "geo": {
+      "lat": -27.153508,
+      "lng": -48.482747
+    },
+    "neighborhood": "quatro-ilhas",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9060627202",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "recanto-do-marujo",
+    "kind": "restaurant",
+    "name": "Recanto do Marujo",
+    "osm": "node/4688846496",
+    "geo": {
+      "lat": -27.146388,
+      "lng": -48.480904
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "opening_hours": "Mo-Su 09:00-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4688846496",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-do-lino",
+    "kind": "restaurant",
+    "name": "Restaurante do Lino",
+    "osm": "node/7273244141",
+    "geo": {
+      "lat": -27.199425,
+      "lng": -48.495142
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7273244141",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-mirante-por-do-sol",
+    "kind": "restaurant",
+    "name": "Restaurante e Mirante Pôr-do-Sol",
+    "osm": "way/745967367",
+    "geo": {
+      "lat": -27.215188,
+      "lng": -48.506846
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/745967367",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-petiscaria-casa-da-lagosta",
+    "kind": "restaurant",
+    "name": "Restaurante e Petiscaria Casa da Lagosta",
+    "osm": "node/12456266714",
+    "geo": {
+      "lat": -27.147826,
+      "lng": -48.492904
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12456266714",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-petiscaria-paraiso",
+    "kind": "restaurant",
+    "name": "Restaurante e Petiscaria Paraíso",
+    "osm": "node/9060627199",
+    "geo": {
+      "lat": -27.152799,
+      "lng": -48.48136
+    },
+    "neighborhood": "quatro-ilhas",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9060627199",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-petiscaria-sabor-nordestino",
+    "kind": "restaurant",
+    "name": "Restaurante e Petiscaria Sabor Nordestino",
+    "osm": "node/9596134296",
+    "geo": {
+      "lat": -27.184813,
+      "lng": -48.512365
+    },
+    "neighborhood": "morrinhos",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9596134296",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-pizzaria-paladar",
+    "kind": "restaurant",
+    "name": "Restaurante e Pizzaria Paladar",
+    "osm": "node/12455974809",
+    "geo": {
+      "lat": -27.149757,
+      "lng": -48.489925
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12455974809",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-petiscara",
+    "kind": "restaurant",
+    "name": "Restaurante Petiscara",
+    "osm": "node/13634082859",
+    "geo": {
+      "lat": -27.199003,
+      "lng": -48.495292
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13634082859",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "sabores-do-mar",
+    "kind": "restaurant",
+    "name": "Sabores do Mar",
+    "osm": "node/7273244128",
+    "geo": {
+      "lat": -27.197197,
+      "lng": -48.496403
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7273244128",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "suculenta-burger-resto-bar",
+    "kind": "restaurant",
+    "name": "Suculenta Burger Resto Bar",
+    "osm": "node/12488332209",
+    "geo": {
+      "lat": -27.148904,
+      "lng": -48.483814
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12488332209",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "to-dentro",
+    "kind": "restaurant",
+    "name": "Tô Dentro",
+    "osm": "node/9596134289",
+    "geo": {
+      "lat": -27.187764,
+      "lng": -48.508793
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9596134289",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "vo-lauro",
+    "kind": "restaurant",
+    "name": "Vô Lauro",
+    "osm": "node/7262073516",
+    "geo": {
+      "lat": -27.19941,
+      "lng": -48.495064
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "restaurant",
+      "contact:phone": "+55 47 3393-3192",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7262073516",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

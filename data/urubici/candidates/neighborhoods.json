@@ -1,0 +1,154 @@
+[
+  {
+    "id": "brasilia",
+    "name": "Brasília",
+    "osm": "relation/20173528",
+    "region": "centro",
+    "geo": {
+      "lat": -28.01289,
+      "lng": -49.59733
+    },
+    "area_km2": 0.77,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20173528",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "centro",
+    "name": "Centro",
+    "osm": "relation/20180072",
+    "region": "centro",
+    "geo": {
+      "lat": -28.01318,
+      "lng": -49.59361
+    },
+    "area_km2": 1.35,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20180072",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "fetti",
+    "name": "Fetti",
+    "osm": "relation/20173525",
+    "region": "centro",
+    "geo": {
+      "lat": -27.9888,
+      "lng": -49.59184
+    },
+    "area_km2": 0.77,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20173525",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "jardim-verde-vale",
+    "name": "Jardim Verde Vale",
+    "osm": "relation/20173526",
+    "region": "centro",
+    "geo": {
+      "lat": -27.99531,
+      "lng": -49.58981
+    },
+    "area_km2": 0.06,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20173526",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "nossa-senhora-aparecida",
+    "name": "Nossa Senhora Aparecida",
+    "osm": "relation/20180071",
+    "region": "centro",
+    "geo": {
+      "lat": -28.01985,
+      "lng": -49.58541
+    },
+    "area_km2": 0.62,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20180071",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "nossa-senhora-de-fatima",
+    "name": "Nossa Senhora de Fátima",
+    "osm": "relation/20180070",
+    "region": "centro",
+    "geo": {
+      "lat": -28.02304,
+      "lng": -49.59184
+    },
+    "area_km2": 0.57,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20180070",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "santa-catarina",
+    "name": "Santa Catarina",
+    "osm": "relation/20173524",
+    "region": "centro",
+    "geo": {
+      "lat": -27.9822,
+      "lng": -49.58583
+    },
+    "area_km2": 3.48,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20173524",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "tracado",
+    "name": "Traçado",
+    "osm": "relation/20173527",
+    "region": "centro",
+    "geo": {
+      "lat": -27.99968,
+      "lng": -49.5908
+    },
+    "area_km2": 0.98,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20173527",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

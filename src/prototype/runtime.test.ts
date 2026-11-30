@@ -1,0 +1,49 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { DESTINATION_IDS, DESTINATIONS } from "../data/destinations";
+import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, manifestSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
+
+const fresh = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeRuntime(buildRuntime(DESTINATIONS[id]))]));
+const freshExtras = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeExtras(buildExtras(DESTINATIONS[id]))]));
+const extrasAssets = Object.fromEntries(DESTINATION_IDS.map((id) => [id, assetName(`${id}-busca`, freshExtras[id]!)]));
+const freshOrigins = serializeOrigins(buildOriginsRuntime());
+const fullOrigins = RuntimeOrigins.parse(JSON.parse(freshOrigins));
+const indexText = serializeOrigins(originIndex(fullOrigins));
+const shardTexts = Object.entries(shardOrigins(fullOrigins)).map(([key, shard]) => [key, serializeOrigins(shard)] as const);
+const originAssets = { index: assetName("origens", indexText), shards: Object.fromEntries(shardTexts.map(([key, text]) => [key, assetName(key, text)])) };
+
+describe("runtime files (run npm run data:runtime when these fail)", () => {
+  it.each(DESTINATION_IDS)("%s is up to date with data/", (id) => {
+    expect(readFileSync(runtimePath(id), "utf8")).toBe(fresh[id]);
+  });
+
+  it.each(DESTINATION_IDS)("%s matches the runtime schema", (id) => {
+    expect(RuntimeData.safeParse(JSON.parse(fresh[id]!)).success).toBe(true);
+  });
+
+  it("publishes the same bytes as a hashed static asset, listed in the manifest", () => {
+    const assets = Object.fromEntries(DESTINATION_IDS.map((id) => [id, assetName(id, fresh[id]!)]));
+    const counts = Object.fromEntries(DESTINATION_IDS.map((id) => [id, placeCount(JSON.parse(fresh[id]!) as RuntimeData)]));
+    expect(readFileSync("src/prototype/runtime/manifest.ts", "utf8")).toBe(manifestSource(assets, counts, originAssets, extrasAssets));
+    for (const [id, name] of Object.entries(assets)) {
+      const path = join(PUBLIC_DATA_DIR, name);
+      expect(existsSync(path)).toBe(true);
+      expect(readFileSync(path, "utf8")).toBe(fresh[id]);
+    }
+  });
+
+  it.each(DESTINATION_IDS)("%s search-only places (Overture) are up to date and published", (id) => {
+    expect(readFileSync(extrasPath(id), "utf8")).toBe(freshExtras[id]);
+    expect(readFileSync(join(PUBLIC_DATA_DIR, extrasAssets[id]!), "utf8")).toBe(freshExtras[id]);
+  });
+
+  it("origins are up to date with data/br and published as an index plus one hashed shard per state", () => {
+    expect(readFileSync(ORIGINS_RUNTIME_PATH, "utf8")).toBe(freshOrigins);
+    expect(fullOrigins.origins.length).toBeGreaterThan(5500);
+    expect(readFileSync(join(PUBLIC_DATA_DIR, originAssets.index), "utf8")).toBe(indexText);
+    for (const [key, text] of shardTexts) expect(readFileSync(join(PUBLIC_DATA_DIR, ORIGIN_SHARDS_DIR, originAssets.shards[key]!), "utf8")).toBe(text);
+    // 27 states + abroad, and every shard keeps only the airports its origins use.
+    expect(shardTexts.map(([key]) => key)).toHaveLength(28);
+  });
+});

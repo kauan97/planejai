@@ -1,0 +1,4574 @@
+[
+  {
+    "region": "norte",
+    "month": 1,
+    "temp_max_c": 26.9,
+    "temp_min_c": 22.9,
+    "precipitation_mm": 166,
+    "rainy_days": 20.3,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.69,
+      0.69,
+      0.69,
+      0.74,
+      0.71,
+      0.69,
+      0.66,
+      0.69,
+      0.64,
+      0.61,
+      0.56,
+      0.54,
+      0.59,
+      0.6,
+      0.57,
+      0.63,
+      0.63,
+      0.66,
+      0.66,
+      0.63,
+      0.61,
+      0.6,
+      0.59,
+      0.61,
+      0.6,
+      0.64,
+      0.67,
+      0.7,
+      0.7,
+      0.71,
+      0.73
+    ],
+    "sea_temp_c": 26.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 2,
+    "temp_max_c": 27,
+    "temp_min_c": 22.8,
+    "precipitation_mm": 131,
+    "rainy_days": 16.4,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.74,
+      0.69,
+      0.66,
+      0.6,
+      0.56,
+      0.51,
+      0.5,
+      0.46,
+      0.49,
+      0.53,
+      0.57,
+      0.63,
+      0.61,
+      0.6,
+      0.6,
+      0.54,
+      0.5,
+      0.5,
+      0.46,
+      0.49,
+      0.49,
+      0.54,
+      0.6,
+      0.61,
+      0.64,
+      0.68,
+      0.71,
+      0.76,
+      0.73
+    ],
+    "sea_temp_c": 26.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 3,
+    "temp_max_c": 26.3,
+    "temp_min_c": 22.3,
+    "precipitation_mm": 130,
+    "rainy_days": 19.4,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.76,
+      0.76,
+      0.7,
+      0.73,
+      0.71,
+      0.69,
+      0.69,
+      0.63,
+      0.63,
+      0.6,
+      0.56,
+      0.53,
+      0.54,
+      0.54,
+      0.53,
+      0.53,
+      0.59,
+      0.6,
+      0.63,
+      0.64,
+      0.67,
+      0.69,
+      0.66,
+      0.64,
+      0.63,
+      0.63,
+      0.6,
+      0.56,
+      0.57,
+      0.57,
+      0.54
+    ],
+    "sea_temp_c": 25.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 4,
+    "temp_max_c": 24.4,
+    "temp_min_c": 20.5,
+    "precipitation_mm": 91,
+    "rainy_days": 13.6,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.5,
+      0.49,
+      0.47,
+      0.5,
+      0.51,
+      0.53,
+      0.57,
+      0.6,
+      0.57,
+      0.56,
+      0.54,
+      0.49,
+      0.5,
+      0.49,
+      0.49,
+      0.47,
+      0.44,
+      0.4,
+      0.43,
+      0.41,
+      0.37,
+      0.39,
+      0.39,
+      0.44,
+      0.47,
+      0.41,
+      0.36,
+      0.37,
+      0.33,
+      0.34
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 5,
+    "temp_max_c": 21.8,
+    "temp_min_c": 17.8,
+    "precipitation_mm": 122,
+    "rainy_days": 11.8,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.31,
+      0.27,
+      0.31,
+      0.36,
+      0.33,
+      0.36,
+      0.4,
+      0.39,
+      0.41,
+      0.41,
+      0.41,
+      0.43,
+      0.39,
+      0.36,
+      0.37,
+      0.37,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.4,
+      0.37,
+      0.34,
+      0.34,
+      0.36,
+      0.34,
+      0.39,
+      0.37,
+      0.41,
+      0.47,
+      0.46
+    ],
+    "sea_temp_c": 22.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 6,
+    "temp_max_c": 19.9,
+    "temp_min_c": 15.6,
+    "precipitation_mm": 107,
+    "rainy_days": 10,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.41,
+      0.44,
+      0.44,
+      0.46,
+      0.43,
+      0.4,
+      0.4,
+      0.39,
+      0.34,
+      0.3,
+      0.29,
+      0.27,
+      0.24,
+      0.27,
+      0.27,
+      0.27,
+      0.27,
+      0.26,
+      0.29,
+      0.29,
+      0.27,
+      0.3,
+      0.31,
+      0.33,
+      0.33,
+      0.33,
+      0.34,
+      0.3,
+      0.27,
+      0.24
+    ],
+    "sea_temp_c": 20.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 7,
+    "temp_max_c": 18.9,
+    "temp_min_c": 14.5,
+    "precipitation_mm": 66,
+    "rainy_days": 7.1,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.21,
+      0.2,
+      0.17,
+      0.17,
+      0.21,
+      0.2,
+      0.2,
+      0.23,
+      0.27,
+      0.3,
+      0.31,
+      0.33,
+      0.37,
+      0.41,
+      0.41,
+      0.37,
+      0.33,
+      0.29,
+      0.23,
+      0.17,
+      0.13,
+      0.11,
+      0.1,
+      0.13,
+      0.19,
+      0.21,
+      0.21,
+      0.2,
+      0.17,
+      0.2,
+      0.21
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 8,
+    "temp_max_c": 19.2,
+    "temp_min_c": 14.9,
+    "precipitation_mm": 87,
+    "rainy_days": 9.7,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.16,
+      0.14,
+      0.17,
+      0.21,
+      0.29,
+      0.31,
+      0.29,
+      0.31,
+      0.31,
+      0.33,
+      0.3,
+      0.26,
+      0.26,
+      0.27,
+      0.29,
+      0.34,
+      0.37,
+      0.39,
+      0.39,
+      0.4,
+      0.44,
+      0.44,
+      0.4,
+      0.36,
+      0.34,
+      0.34,
+      0.31,
+      0.3,
+      0.3,
+      0.33,
+      0.39
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 9,
+    "temp_max_c": 20.7,
+    "temp_min_c": 16.8,
+    "precipitation_mm": 104,
+    "rainy_days": 12.6,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.43,
+      0.49,
+      0.5,
+      0.5,
+      0.5,
+      0.46,
+      0.4,
+      0.34,
+      0.29,
+      0.3,
+      0.27,
+      0.27,
+      0.33,
+      0.37,
+      0.43,
+      0.5,
+      0.49,
+      0.51,
+      0.49,
+      0.4,
+      0.36,
+      0.37,
+      0.34,
+      0.33,
+      0.34,
+      0.39,
+      0.49,
+      0.53,
+      0.51,
+      0.54
+    ],
+    "sea_temp_c": 19.2,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 10,
+    "temp_max_c": 21.9,
+    "temp_min_c": 18.4,
+    "precipitation_mm": 169,
+    "rainy_days": 17.7,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 25,
+    "rain_chance_by_day": [
+      0.59,
+      0.54,
+      0.57,
+      0.59,
+      0.6,
+      0.6,
+      0.54,
+      0.56,
+      0.59,
+      0.57,
+      0.54,
+      0.54,
+      0.54,
+      0.57,
+      0.57,
+      0.57,
+      0.53,
+      0.56,
+      0.51,
+      0.51,
+      0.53,
+      0.53,
+      0.56,
+      0.61,
+      0.54,
+      0.56,
+      0.6,
+      0.64,
+      0.64,
+      0.64,
+      0.64
+    ],
+    "sea_temp_c": 20.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 11,
+    "temp_max_c": 23.3,
+    "temp_min_c": 19.5,
+    "precipitation_mm": 128,
+    "rainy_days": 15.7,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.67,
+      0.67,
+      0.59,
+      0.54,
+      0.49,
+      0.46,
+      0.41,
+      0.41,
+      0.46,
+      0.5,
+      0.46,
+      0.47,
+      0.46,
+      0.49,
+      0.51,
+      0.47,
+      0.46,
+      0.47,
+      0.5,
+      0.54,
+      0.53,
+      0.5,
+      0.54,
+      0.59,
+      0.61,
+      0.61,
+      0.59,
+      0.6,
+      0.59,
+      0.59
+    ],
+    "sea_temp_c": 22.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 12,
+    "temp_max_c": 25.4,
+    "temp_min_c": 21.4,
+    "precipitation_mm": 165,
+    "rainy_days": 17.7,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.59,
+      0.57,
+      0.59,
+      0.6,
+      0.57,
+      0.6,
+      0.56,
+      0.54,
+      0.54,
+      0.51,
+      0.51,
+      0.5,
+      0.49,
+      0.51,
+      0.56,
+      0.56,
+      0.59,
+      0.61,
+      0.63,
+      0.66,
+      0.66,
+      0.6,
+      0.59,
+      0.57,
+      0.54,
+      0.59,
+      0.57,
+      0.56,
+      0.61,
+      0.64,
+      0.67
+    ],
+    "sea_temp_c": 24.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.45811&longitude=-48.4444&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 1,
+    "temp_max_c": 28,
+    "temp_min_c": 22.7,
+    "precipitation_mm": 177,
+    "rainy_days": 20.3,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.64,
+      0.66,
+      0.66,
+      0.7,
+      0.73,
+      0.7,
+      0.7,
+      0.73,
+      0.69,
+      0.66,
+      0.61,
+      0.57,
+      0.6,
+      0.6,
+      0.57,
+      0.61,
+      0.63,
+      0.63,
+      0.64,
+      0.64,
+      0.64,
+      0.63,
+      0.6,
+      0.61,
+      0.61,
+      0.66,
+      0.67,
+      0.69,
+      0.71,
+      0.73,
+      0.73
+    ],
+    "sea_temp_c": 26.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 2,
+    "temp_max_c": 28,
+    "temp_min_c": 22.7,
+    "precipitation_mm": 144,
+    "rainy_days": 16.2,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 18,
+    "rain_chance_by_day": [
+      0.73,
+      0.67,
+      0.67,
+      0.63,
+      0.57,
+      0.56,
+      0.57,
+      0.53,
+      0.56,
+      0.54,
+      0.56,
+      0.59,
+      0.57,
+      0.54,
+      0.56,
+      0.53,
+      0.53,
+      0.51,
+      0.49,
+      0.51,
+      0.5,
+      0.53,
+      0.56,
+      0.56,
+      0.59,
+      0.62,
+      0.63,
+      0.7,
+      0.68
+    ],
+    "sea_temp_c": 26.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 3,
+    "temp_max_c": 27.2,
+    "temp_min_c": 22,
+    "precipitation_mm": 135,
+    "rainy_days": 18.9,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.71,
+      0.73,
+      0.73,
+      0.74,
+      0.73,
+      0.7,
+      0.71,
+      0.67,
+      0.66,
+      0.61,
+      0.59,
+      0.56,
+      0.56,
+      0.54,
+      0.51,
+      0.51,
+      0.56,
+      0.53,
+      0.56,
+      0.59,
+      0.63,
+      0.63,
+      0.61,
+      0.59,
+      0.59,
+      0.6,
+      0.57,
+      0.51,
+      0.53,
+      0.53,
+      0.51
+    ],
+    "sea_temp_c": 25.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 4,
+    "temp_max_c": 25.2,
+    "temp_min_c": 20.2,
+    "precipitation_mm": 104,
+    "rainy_days": 13.1,
+    "wind_from": "N",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.5,
+      0.47,
+      0.5,
+      0.53,
+      0.56,
+      0.56,
+      0.59,
+      0.61,
+      0.59,
+      0.53,
+      0.51,
+      0.44,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.43,
+      0.4,
+      0.43,
+      0.41,
+      0.37,
+      0.37,
+      0.34,
+      0.37,
+      0.4,
+      0.36,
+      0.3,
+      0.31,
+      0.3,
+      0.33
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 5,
+    "temp_max_c": 22.5,
+    "temp_min_c": 17.4,
+    "precipitation_mm": 123,
+    "rainy_days": 11.5,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 18,
+    "rain_chance_by_day": [
+      0.33,
+      0.29,
+      0.34,
+      0.37,
+      0.36,
+      0.37,
+      0.39,
+      0.37,
+      0.41,
+      0.4,
+      0.41,
+      0.41,
+      0.36,
+      0.36,
+      0.36,
+      0.34,
+      0.34,
+      0.34,
+      0.37,
+      0.37,
+      0.36,
+      0.34,
+      0.31,
+      0.31,
+      0.33,
+      0.33,
+      0.39,
+      0.37,
+      0.41,
+      0.47,
+      0.44
+    ],
+    "sea_temp_c": 22.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 6,
+    "temp_max_c": 20.6,
+    "temp_min_c": 15.2,
+    "precipitation_mm": 107,
+    "rainy_days": 9.5,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.41,
+      0.43,
+      0.44,
+      0.44,
+      0.41,
+      0.39,
+      0.4,
+      0.4,
+      0.36,
+      0.3,
+      0.29,
+      0.27,
+      0.24,
+      0.27,
+      0.24,
+      0.24,
+      0.24,
+      0.24,
+      0.27,
+      0.27,
+      0.26,
+      0.27,
+      0.29,
+      0.3,
+      0.31,
+      0.3,
+      0.3,
+      0.26,
+      0.26,
+      0.23
+    ],
+    "sea_temp_c": 20.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 7,
+    "temp_max_c": 19.8,
+    "temp_min_c": 14.2,
+    "precipitation_mm": 65,
+    "rainy_days": 6.6,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.2,
+      0.19,
+      0.17,
+      0.19,
+      0.2,
+      0.19,
+      0.19,
+      0.21,
+      0.23,
+      0.26,
+      0.27,
+      0.31,
+      0.36,
+      0.4,
+      0.4,
+      0.37,
+      0.33,
+      0.29,
+      0.21,
+      0.16,
+      0.11,
+      0.1,
+      0.09,
+      0.11,
+      0.16,
+      0.2,
+      0.2,
+      0.17,
+      0.14,
+      0.16,
+      0.16
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 8,
+    "temp_max_c": 20.2,
+    "temp_min_c": 14.7,
+    "precipitation_mm": 86,
+    "rainy_days": 9.2,
+    "wind_from": "N",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.11,
+      0.1,
+      0.13,
+      0.19,
+      0.26,
+      0.29,
+      0.29,
+      0.3,
+      0.3,
+      0.31,
+      0.29,
+      0.24,
+      0.24,
+      0.24,
+      0.27,
+      0.33,
+      0.37,
+      0.39,
+      0.39,
+      0.4,
+      0.41,
+      0.4,
+      0.36,
+      0.29,
+      0.27,
+      0.27,
+      0.27,
+      0.31,
+      0.33,
+      0.36,
+      0.41
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 9,
+    "temp_max_c": 21.8,
+    "temp_min_c": 16.6,
+    "precipitation_mm": 103,
+    "rainy_days": 12.1,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 22,
+    "rain_chance_by_day": [
+      0.47,
+      0.53,
+      0.53,
+      0.5,
+      0.5,
+      0.46,
+      0.41,
+      0.34,
+      0.29,
+      0.29,
+      0.26,
+      0.26,
+      0.31,
+      0.34,
+      0.4,
+      0.46,
+      0.46,
+      0.49,
+      0.46,
+      0.37,
+      0.34,
+      0.34,
+      0.33,
+      0.31,
+      0.33,
+      0.37,
+      0.46,
+      0.47,
+      0.47,
+      0.5
+    ],
+    "sea_temp_c": 19.2,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 10,
+    "temp_max_c": 22.9,
+    "temp_min_c": 18.2,
+    "precipitation_mm": 165,
+    "rainy_days": 17.6,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.54,
+      0.5,
+      0.53,
+      0.56,
+      0.6,
+      0.61,
+      0.57,
+      0.59,
+      0.61,
+      0.6,
+      0.57,
+      0.57,
+      0.56,
+      0.57,
+      0.57,
+      0.59,
+      0.54,
+      0.56,
+      0.51,
+      0.51,
+      0.53,
+      0.53,
+      0.54,
+      0.6,
+      0.54,
+      0.57,
+      0.6,
+      0.63,
+      0.64,
+      0.66,
+      0.66
+    ],
+    "sea_temp_c": 20.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 11,
+    "temp_max_c": 24.3,
+    "temp_min_c": 19.3,
+    "precipitation_mm": 133,
+    "rainy_days": 15.7,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 22,
+    "rain_chance_by_day": [
+      0.7,
+      0.69,
+      0.61,
+      0.6,
+      0.53,
+      0.47,
+      0.43,
+      0.43,
+      0.47,
+      0.53,
+      0.49,
+      0.5,
+      0.51,
+      0.53,
+      0.53,
+      0.47,
+      0.44,
+      0.44,
+      0.46,
+      0.49,
+      0.47,
+      0.43,
+      0.49,
+      0.51,
+      0.56,
+      0.57,
+      0.54,
+      0.59,
+      0.59,
+      0.54
+    ],
+    "sea_temp_c": 22.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "leste",
+    "month": 12,
+    "temp_max_c": 26.5,
+    "temp_min_c": 21.2,
+    "precipitation_mm": 163,
+    "rainy_days": 16.4,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.56,
+      0.54,
+      0.54,
+      0.56,
+      0.5,
+      0.54,
+      0.56,
+      0.54,
+      0.54,
+      0.5,
+      0.47,
+      0.47,
+      0.46,
+      0.46,
+      0.46,
+      0.44,
+      0.49,
+      0.54,
+      0.56,
+      0.59,
+      0.6,
+      0.59,
+      0.57,
+      0.56,
+      0.5,
+      0.54,
+      0.53,
+      0.53,
+      0.54,
+      0.57,
+      0.6
+    ],
+    "sea_temp_c": 24.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.54935&longitude=-48.43084&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 1,
+    "temp_max_c": 27.3,
+    "temp_min_c": 22.1,
+    "precipitation_mm": 177,
+    "rainy_days": 20.3,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.64,
+      0.66,
+      0.66,
+      0.7,
+      0.73,
+      0.7,
+      0.7,
+      0.73,
+      0.69,
+      0.66,
+      0.61,
+      0.57,
+      0.6,
+      0.6,
+      0.57,
+      0.61,
+      0.63,
+      0.63,
+      0.64,
+      0.64,
+      0.64,
+      0.63,
+      0.6,
+      0.61,
+      0.61,
+      0.66,
+      0.67,
+      0.69,
+      0.71,
+      0.73,
+      0.73
+    ],
+    "sea_temp_c": 26.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 2,
+    "temp_max_c": 27.4,
+    "temp_min_c": 22,
+    "precipitation_mm": 144,
+    "rainy_days": 16.2,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 18,
+    "rain_chance_by_day": [
+      0.73,
+      0.67,
+      0.67,
+      0.63,
+      0.57,
+      0.56,
+      0.57,
+      0.53,
+      0.56,
+      0.54,
+      0.56,
+      0.59,
+      0.57,
+      0.54,
+      0.56,
+      0.53,
+      0.53,
+      0.51,
+      0.49,
+      0.51,
+      0.5,
+      0.53,
+      0.56,
+      0.56,
+      0.59,
+      0.62,
+      0.63,
+      0.7,
+      0.68
+    ],
+    "sea_temp_c": 26.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 3,
+    "temp_max_c": 26.5,
+    "temp_min_c": 21.4,
+    "precipitation_mm": 135,
+    "rainy_days": 18.9,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.71,
+      0.73,
+      0.73,
+      0.74,
+      0.73,
+      0.7,
+      0.71,
+      0.67,
+      0.66,
+      0.61,
+      0.59,
+      0.56,
+      0.56,
+      0.54,
+      0.51,
+      0.51,
+      0.56,
+      0.53,
+      0.56,
+      0.59,
+      0.63,
+      0.63,
+      0.61,
+      0.59,
+      0.59,
+      0.6,
+      0.57,
+      0.51,
+      0.53,
+      0.53,
+      0.51
+    ],
+    "sea_temp_c": 25.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 4,
+    "temp_max_c": 24.6,
+    "temp_min_c": 19.6,
+    "precipitation_mm": 104,
+    "rainy_days": 13.1,
+    "wind_from": "N",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.5,
+      0.47,
+      0.5,
+      0.53,
+      0.56,
+      0.56,
+      0.59,
+      0.61,
+      0.59,
+      0.53,
+      0.51,
+      0.44,
+      0.46,
+      0.46,
+      0.46,
+      0.46,
+      0.43,
+      0.4,
+      0.43,
+      0.41,
+      0.37,
+      0.37,
+      0.34,
+      0.37,
+      0.4,
+      0.36,
+      0.3,
+      0.31,
+      0.3,
+      0.33
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 5,
+    "temp_max_c": 21.9,
+    "temp_min_c": 16.8,
+    "precipitation_mm": 123,
+    "rainy_days": 11.5,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 18,
+    "rain_chance_by_day": [
+      0.33,
+      0.29,
+      0.34,
+      0.37,
+      0.36,
+      0.37,
+      0.39,
+      0.37,
+      0.41,
+      0.4,
+      0.41,
+      0.41,
+      0.36,
+      0.36,
+      0.36,
+      0.34,
+      0.34,
+      0.34,
+      0.37,
+      0.37,
+      0.36,
+      0.34,
+      0.31,
+      0.31,
+      0.33,
+      0.33,
+      0.39,
+      0.37,
+      0.41,
+      0.47,
+      0.44
+    ],
+    "sea_temp_c": 22.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 6,
+    "temp_max_c": 20,
+    "temp_min_c": 14.6,
+    "precipitation_mm": 107,
+    "rainy_days": 9.5,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.41,
+      0.43,
+      0.44,
+      0.44,
+      0.41,
+      0.39,
+      0.4,
+      0.4,
+      0.36,
+      0.3,
+      0.29,
+      0.27,
+      0.24,
+      0.27,
+      0.24,
+      0.24,
+      0.24,
+      0.24,
+      0.27,
+      0.27,
+      0.26,
+      0.27,
+      0.29,
+      0.3,
+      0.31,
+      0.3,
+      0.3,
+      0.26,
+      0.26,
+      0.23
+    ],
+    "sea_temp_c": 20.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 7,
+    "temp_max_c": 19.1,
+    "temp_min_c": 13.6,
+    "precipitation_mm": 65,
+    "rainy_days": 6.6,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.2,
+      0.19,
+      0.17,
+      0.19,
+      0.2,
+      0.19,
+      0.19,
+      0.21,
+      0.23,
+      0.26,
+      0.27,
+      0.31,
+      0.36,
+      0.4,
+      0.4,
+      0.37,
+      0.33,
+      0.29,
+      0.21,
+      0.16,
+      0.11,
+      0.1,
+      0.09,
+      0.11,
+      0.16,
+      0.2,
+      0.2,
+      0.17,
+      0.14,
+      0.16,
+      0.16
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 8,
+    "temp_max_c": 19.5,
+    "temp_min_c": 14.1,
+    "precipitation_mm": 86,
+    "rainy_days": 9.2,
+    "wind_from": "N",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.11,
+      0.1,
+      0.13,
+      0.19,
+      0.26,
+      0.29,
+      0.29,
+      0.3,
+      0.3,
+      0.31,
+      0.29,
+      0.24,
+      0.24,
+      0.24,
+      0.27,
+      0.33,
+      0.37,
+      0.39,
+      0.39,
+      0.4,
+      0.41,
+      0.4,
+      0.36,
+      0.29,
+      0.27,
+      0.27,
+      0.27,
+      0.31,
+      0.33,
+      0.36,
+      0.41
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 9,
+    "temp_max_c": 21.1,
+    "temp_min_c": 16,
+    "precipitation_mm": 103,
+    "rainy_days": 12.1,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 22,
+    "rain_chance_by_day": [
+      0.47,
+      0.53,
+      0.53,
+      0.5,
+      0.5,
+      0.46,
+      0.41,
+      0.34,
+      0.29,
+      0.29,
+      0.26,
+      0.26,
+      0.31,
+      0.34,
+      0.4,
+      0.46,
+      0.46,
+      0.49,
+      0.46,
+      0.37,
+      0.34,
+      0.34,
+      0.33,
+      0.31,
+      0.33,
+      0.37,
+      0.46,
+      0.47,
+      0.47,
+      0.5
+    ],
+    "sea_temp_c": 19.2,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 10,
+    "temp_max_c": 22.2,
+    "temp_min_c": 17.5,
+    "precipitation_mm": 165,
+    "rainy_days": 17.6,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.54,
+      0.5,
+      0.53,
+      0.56,
+      0.6,
+      0.61,
+      0.57,
+      0.59,
+      0.61,
+      0.6,
+      0.57,
+      0.57,
+      0.56,
+      0.57,
+      0.57,
+      0.59,
+      0.54,
+      0.56,
+      0.51,
+      0.51,
+      0.53,
+      0.53,
+      0.54,
+      0.6,
+      0.54,
+      0.57,
+      0.6,
+      0.63,
+      0.64,
+      0.66,
+      0.66
+    ],
+    "sea_temp_c": 20.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 11,
+    "temp_max_c": 23.6,
+    "temp_min_c": 18.7,
+    "precipitation_mm": 133,
+    "rainy_days": 15.7,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 22,
+    "rain_chance_by_day": [
+      0.7,
+      0.69,
+      0.61,
+      0.6,
+      0.53,
+      0.47,
+      0.43,
+      0.43,
+      0.47,
+      0.53,
+      0.49,
+      0.5,
+      0.51,
+      0.53,
+      0.53,
+      0.47,
+      0.44,
+      0.44,
+      0.46,
+      0.49,
+      0.47,
+      0.43,
+      0.49,
+      0.51,
+      0.56,
+      0.57,
+      0.54,
+      0.59,
+      0.59,
+      0.54
+    ],
+    "sea_temp_c": 22.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "lagoa",
+    "month": 12,
+    "temp_max_c": 25.8,
+    "temp_min_c": 20.6,
+    "precipitation_mm": 163,
+    "rainy_days": 16.4,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.56,
+      0.54,
+      0.54,
+      0.56,
+      0.5,
+      0.54,
+      0.56,
+      0.54,
+      0.54,
+      0.5,
+      0.47,
+      0.47,
+      0.46,
+      0.46,
+      0.46,
+      0.44,
+      0.49,
+      0.54,
+      0.56,
+      0.59,
+      0.6,
+      0.59,
+      0.57,
+      0.56,
+      0.5,
+      0.54,
+      0.53,
+      0.53,
+      0.54,
+      0.57,
+      0.6
+    ],
+    "sea_temp_c": 24.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.57711&longitude=-48.45995&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 1,
+    "temp_max_c": 25.8,
+    "temp_min_c": 20.5,
+    "precipitation_mm": 185,
+    "rainy_days": 20.7,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.67,
+      0.69,
+      0.7,
+      0.74,
+      0.73,
+      0.69,
+      0.66,
+      0.69,
+      0.64,
+      0.64,
+      0.61,
+      0.63,
+      0.64,
+      0.63,
+      0.61,
+      0.66,
+      0.63,
+      0.67,
+      0.67,
+      0.67,
+      0.64,
+      0.61,
+      0.6,
+      0.61,
+      0.59,
+      0.63,
+      0.64,
+      0.7,
+      0.73,
+      0.76,
+      0.76
+    ],
+    "sea_temp_c": 26.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 2,
+    "temp_max_c": 25.7,
+    "temp_min_c": 20.3,
+    "precipitation_mm": 166,
+    "rainy_days": 17.3,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 18,
+    "rain_chance_by_day": [
+      0.76,
+      0.7,
+      0.7,
+      0.66,
+      0.6,
+      0.59,
+      0.59,
+      0.56,
+      0.57,
+      0.57,
+      0.59,
+      0.63,
+      0.6,
+      0.59,
+      0.59,
+      0.57,
+      0.57,
+      0.56,
+      0.53,
+      0.56,
+      0.56,
+      0.6,
+      0.64,
+      0.64,
+      0.66,
+      0.67,
+      0.65,
+      0.67,
+      0.6
+    ],
+    "sea_temp_c": 26.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 3,
+    "temp_max_c": 25,
+    "temp_min_c": 19.8,
+    "precipitation_mm": 134,
+    "rainy_days": 18.5,
+    "wind_from": "N",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.6,
+      0.62,
+      0.63,
+      0.66,
+      0.67,
+      0.67,
+      0.7,
+      0.66,
+      0.63,
+      0.59,
+      0.57,
+      0.56,
+      0.56,
+      0.53,
+      0.53,
+      0.54,
+      0.59,
+      0.57,
+      0.57,
+      0.6,
+      0.66,
+      0.66,
+      0.66,
+      0.63,
+      0.63,
+      0.63,
+      0.59,
+      0.53,
+      0.57,
+      0.57,
+      0.56
+    ],
+    "sea_temp_c": 25.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 4,
+    "temp_max_c": 23.1,
+    "temp_min_c": 17.8,
+    "precipitation_mm": 121,
+    "rainy_days": 13.8,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.53,
+      0.53,
+      0.56,
+      0.61,
+      0.61,
+      0.6,
+      0.6,
+      0.63,
+      0.6,
+      0.57,
+      0.54,
+      0.47,
+      0.49,
+      0.49,
+      0.47,
+      0.47,
+      0.43,
+      0.39,
+      0.4,
+      0.39,
+      0.34,
+      0.34,
+      0.34,
+      0.37,
+      0.39,
+      0.34,
+      0.3,
+      0.33,
+      0.33,
+      0.31
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 5,
+    "temp_max_c": 20.4,
+    "temp_min_c": 15,
+    "precipitation_mm": 134,
+    "rainy_days": 11.2,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.31,
+      0.31,
+      0.37,
+      0.37,
+      0.36,
+      0.36,
+      0.39,
+      0.39,
+      0.37,
+      0.36,
+      0.4,
+      0.37,
+      0.36,
+      0.33,
+      0.31,
+      0.33,
+      0.33,
+      0.31,
+      0.37,
+      0.36,
+      0.37,
+      0.36,
+      0.33,
+      0.33,
+      0.34,
+      0.34,
+      0.39,
+      0.36,
+      0.39,
+      0.44,
+      0.4
+    ],
+    "sea_temp_c": 22.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 6,
+    "temp_max_c": 18.7,
+    "temp_min_c": 12.9,
+    "precipitation_mm": 109,
+    "rainy_days": 9.8,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.37,
+      0.39,
+      0.39,
+      0.4,
+      0.39,
+      0.36,
+      0.4,
+      0.4,
+      0.34,
+      0.3,
+      0.29,
+      0.27,
+      0.24,
+      0.24,
+      0.21,
+      0.23,
+      0.23,
+      0.24,
+      0.29,
+      0.31,
+      0.29,
+      0.33,
+      0.34,
+      0.36,
+      0.34,
+      0.34,
+      0.34,
+      0.33,
+      0.3,
+      0.27
+    ],
+    "sea_temp_c": 20.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 7,
+    "temp_max_c": 17.9,
+    "temp_min_c": 11.9,
+    "precipitation_mm": 72,
+    "rainy_days": 7,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.24,
+      0.26,
+      0.23,
+      0.21,
+      0.24,
+      0.23,
+      0.23,
+      0.26,
+      0.26,
+      0.27,
+      0.29,
+      0.31,
+      0.34,
+      0.4,
+      0.4,
+      0.37,
+      0.33,
+      0.29,
+      0.21,
+      0.17,
+      0.13,
+      0.11,
+      0.1,
+      0.14,
+      0.17,
+      0.21,
+      0.21,
+      0.17,
+      0.14,
+      0.17,
+      0.16
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 8,
+    "temp_max_c": 18.3,
+    "temp_min_c": 12.4,
+    "precipitation_mm": 95,
+    "rainy_days": 9.5,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 22,
+    "rain_chance_by_day": [
+      0.14,
+      0.13,
+      0.16,
+      0.24,
+      0.31,
+      0.34,
+      0.36,
+      0.37,
+      0.4,
+      0.41,
+      0.36,
+      0.3,
+      0.29,
+      0.26,
+      0.29,
+      0.29,
+      0.31,
+      0.31,
+      0.34,
+      0.36,
+      0.39,
+      0.34,
+      0.33,
+      0.27,
+      0.27,
+      0.26,
+      0.24,
+      0.29,
+      0.31,
+      0.34,
+      0.4
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 9,
+    "temp_max_c": 19.8,
+    "temp_min_c": 14.5,
+    "precipitation_mm": 110,
+    "rainy_days": 12.7,
+    "wind_from": "N",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.46,
+      0.51,
+      0.54,
+      0.5,
+      0.5,
+      0.47,
+      0.44,
+      0.37,
+      0.34,
+      0.33,
+      0.31,
+      0.31,
+      0.36,
+      0.4,
+      0.47,
+      0.5,
+      0.5,
+      0.54,
+      0.51,
+      0.44,
+      0.37,
+      0.36,
+      0.33,
+      0.33,
+      0.31,
+      0.36,
+      0.41,
+      0.49,
+      0.49,
+      0.53
+    ],
+    "sea_temp_c": 19.2,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 10,
+    "temp_max_c": 20.7,
+    "temp_min_c": 15.9,
+    "precipitation_mm": 181,
+    "rainy_days": 17.9,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.56,
+      0.54,
+      0.57,
+      0.61,
+      0.63,
+      0.64,
+      0.63,
+      0.66,
+      0.66,
+      0.6,
+      0.57,
+      0.54,
+      0.54,
+      0.54,
+      0.54,
+      0.54,
+      0.54,
+      0.56,
+      0.53,
+      0.53,
+      0.5,
+      0.47,
+      0.5,
+      0.57,
+      0.51,
+      0.57,
+      0.59,
+      0.63,
+      0.64,
+      0.67,
+      0.63
+    ],
+    "sea_temp_c": 20.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 11,
+    "temp_max_c": 22,
+    "temp_min_c": 16.9,
+    "precipitation_mm": 154,
+    "rainy_days": 15.5,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 22,
+    "rain_chance_by_day": [
+      0.67,
+      0.66,
+      0.6,
+      0.61,
+      0.57,
+      0.51,
+      0.51,
+      0.53,
+      0.51,
+      0.53,
+      0.47,
+      0.49,
+      0.5,
+      0.5,
+      0.47,
+      0.46,
+      0.44,
+      0.44,
+      0.46,
+      0.47,
+      0.46,
+      0.41,
+      0.44,
+      0.5,
+      0.53,
+      0.53,
+      0.51,
+      0.54,
+      0.56,
+      0.54
+    ],
+    "sea_temp_c": 22.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "sul",
+    "month": 12,
+    "temp_max_c": 24.4,
+    "temp_min_c": 18.9,
+    "precipitation_mm": 179,
+    "rainy_days": 16.9,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.51,
+      0.51,
+      0.51,
+      0.51,
+      0.5,
+      0.51,
+      0.51,
+      0.53,
+      0.53,
+      0.5,
+      0.5,
+      0.49,
+      0.53,
+      0.53,
+      0.54,
+      0.53,
+      0.57,
+      0.6,
+      0.59,
+      0.59,
+      0.61,
+      0.6,
+      0.61,
+      0.6,
+      0.56,
+      0.6,
+      0.59,
+      0.56,
+      0.56,
+      0.57,
+      0.63
+    ],
+    "sea_temp_c": 24.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.74092&longitude=-48.54385&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 1,
+    "temp_max_c": 27.3,
+    "temp_min_c": 21.2,
+    "precipitation_mm": 160,
+    "rainy_days": 21,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 18,
+    "rain_chance_by_day": [
+      0.64,
+      0.66,
+      0.69,
+      0.7,
+      0.69,
+      0.7,
+      0.7,
+      0.73,
+      0.67,
+      0.63,
+      0.61,
+      0.63,
+      0.66,
+      0.64,
+      0.63,
+      0.69,
+      0.67,
+      0.67,
+      0.67,
+      0.66,
+      0.64,
+      0.63,
+      0.61,
+      0.67,
+      0.67,
+      0.7,
+      0.71,
+      0.76,
+      0.79,
+      0.79,
+      0.77
+    ],
+    "sea_temp_c": 26.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 2,
+    "temp_max_c": 27.3,
+    "temp_min_c": 21,
+    "precipitation_mm": 157,
+    "rainy_days": 17.7,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 17,
+    "rain_chance_by_day": [
+      0.77,
+      0.73,
+      0.7,
+      0.66,
+      0.59,
+      0.59,
+      0.57,
+      0.54,
+      0.59,
+      0.6,
+      0.63,
+      0.66,
+      0.63,
+      0.63,
+      0.63,
+      0.59,
+      0.57,
+      0.53,
+      0.51,
+      0.54,
+      0.56,
+      0.61,
+      0.64,
+      0.66,
+      0.69,
+      0.71,
+      0.7,
+      0.71,
+      0.65
+    ],
+    "sea_temp_c": 26.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 3,
+    "temp_max_c": 26.6,
+    "temp_min_c": 20.4,
+    "precipitation_mm": 134,
+    "rainy_days": 18.7,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 17,
+    "rain_chance_by_day": [
+      0.68,
+      0.7,
+      0.7,
+      0.71,
+      0.73,
+      0.7,
+      0.71,
+      0.67,
+      0.66,
+      0.61,
+      0.57,
+      0.56,
+      0.57,
+      0.57,
+      0.54,
+      0.54,
+      0.59,
+      0.59,
+      0.6,
+      0.61,
+      0.64,
+      0.66,
+      0.63,
+      0.6,
+      0.59,
+      0.56,
+      0.53,
+      0.47,
+      0.49,
+      0.5,
+      0.5
+    ],
+    "sea_temp_c": 25.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 4,
+    "temp_max_c": 24.5,
+    "temp_min_c": 18.2,
+    "precipitation_mm": 101,
+    "rainy_days": 12.6,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 17,
+    "rain_chance_by_day": [
+      0.49,
+      0.49,
+      0.51,
+      0.53,
+      0.56,
+      0.56,
+      0.56,
+      0.57,
+      0.56,
+      0.5,
+      0.51,
+      0.44,
+      0.46,
+      0.46,
+      0.44,
+      0.43,
+      0.4,
+      0.36,
+      0.37,
+      0.34,
+      0.33,
+      0.34,
+      0.33,
+      0.36,
+      0.37,
+      0.33,
+      0.29,
+      0.29,
+      0.29,
+      0.31
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 5,
+    "temp_max_c": 21.7,
+    "temp_min_c": 15.3,
+    "precipitation_mm": 117,
+    "rainy_days": 11.6,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 16,
+    "rain_chance_by_day": [
+      0.31,
+      0.3,
+      0.36,
+      0.37,
+      0.37,
+      0.39,
+      0.4,
+      0.4,
+      0.41,
+      0.4,
+      0.43,
+      0.41,
+      0.39,
+      0.37,
+      0.36,
+      0.36,
+      0.36,
+      0.36,
+      0.39,
+      0.36,
+      0.36,
+      0.36,
+      0.33,
+      0.33,
+      0.34,
+      0.34,
+      0.39,
+      0.36,
+      0.39,
+      0.44,
+      0.41
+    ],
+    "sea_temp_c": 22.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 6,
+    "temp_max_c": 19.8,
+    "temp_min_c": 13.1,
+    "precipitation_mm": 103,
+    "rainy_days": 9.5,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 17,
+    "rain_chance_by_day": [
+      0.4,
+      0.41,
+      0.43,
+      0.44,
+      0.41,
+      0.39,
+      0.4,
+      0.39,
+      0.33,
+      0.27,
+      0.26,
+      0.24,
+      0.23,
+      0.24,
+      0.21,
+      0.23,
+      0.24,
+      0.24,
+      0.27,
+      0.27,
+      0.26,
+      0.29,
+      0.3,
+      0.31,
+      0.31,
+      0.31,
+      0.31,
+      0.29,
+      0.26,
+      0.23
+    ],
+    "sea_temp_c": 20.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 7,
+    "temp_max_c": 19.1,
+    "temp_min_c": 12.1,
+    "precipitation_mm": 66,
+    "rainy_days": 6.4,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 17,
+    "rain_chance_by_day": [
+      0.2,
+      0.19,
+      0.17,
+      0.17,
+      0.19,
+      0.19,
+      0.19,
+      0.21,
+      0.24,
+      0.26,
+      0.27,
+      0.31,
+      0.36,
+      0.39,
+      0.39,
+      0.37,
+      0.33,
+      0.27,
+      0.2,
+      0.14,
+      0.11,
+      0.11,
+      0.09,
+      0.11,
+      0.14,
+      0.19,
+      0.19,
+      0.17,
+      0.13,
+      0.14,
+      0.14
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 8,
+    "temp_max_c": 19.6,
+    "temp_min_c": 12.8,
+    "precipitation_mm": 87,
+    "rainy_days": 8.7,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 19,
+    "rain_chance_by_day": [
+      0.14,
+      0.13,
+      0.16,
+      0.21,
+      0.27,
+      0.31,
+      0.31,
+      0.31,
+      0.31,
+      0.33,
+      0.29,
+      0.24,
+      0.23,
+      0.21,
+      0.26,
+      0.3,
+      0.33,
+      0.33,
+      0.34,
+      0.37,
+      0.4,
+      0.36,
+      0.33,
+      0.27,
+      0.26,
+      0.26,
+      0.23,
+      0.26,
+      0.29,
+      0.31,
+      0.39
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 9,
+    "temp_max_c": 21.2,
+    "temp_min_c": 15,
+    "precipitation_mm": 102,
+    "rainy_days": 12.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.46,
+      0.51,
+      0.53,
+      0.51,
+      0.51,
+      0.47,
+      0.4,
+      0.33,
+      0.3,
+      0.31,
+      0.29,
+      0.29,
+      0.34,
+      0.4,
+      0.47,
+      0.5,
+      0.49,
+      0.51,
+      0.49,
+      0.4,
+      0.36,
+      0.34,
+      0.31,
+      0.3,
+      0.31,
+      0.34,
+      0.4,
+      0.44,
+      0.44,
+      0.49
+    ],
+    "sea_temp_c": 19.2,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 10,
+    "temp_max_c": 22.2,
+    "temp_min_c": 16.6,
+    "precipitation_mm": 165,
+    "rainy_days": 17.3,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 21,
+    "rain_chance_by_day": [
+      0.53,
+      0.49,
+      0.53,
+      0.6,
+      0.61,
+      0.61,
+      0.57,
+      0.59,
+      0.61,
+      0.57,
+      0.53,
+      0.53,
+      0.54,
+      0.57,
+      0.59,
+      0.59,
+      0.57,
+      0.59,
+      0.54,
+      0.54,
+      0.53,
+      0.5,
+      0.5,
+      0.56,
+      0.49,
+      0.53,
+      0.54,
+      0.56,
+      0.57,
+      0.61,
+      0.61
+    ],
+    "sea_temp_c": 20.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 11,
+    "temp_max_c": 23.6,
+    "temp_min_c": 17.6,
+    "precipitation_mm": 135,
+    "rainy_days": 15.1,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.66,
+      0.63,
+      0.59,
+      0.6,
+      0.54,
+      0.5,
+      0.46,
+      0.47,
+      0.51,
+      0.53,
+      0.49,
+      0.5,
+      0.51,
+      0.51,
+      0.5,
+      0.44,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.39,
+      0.36,
+      0.41,
+      0.47,
+      0.51,
+      0.54,
+      0.53,
+      0.57,
+      0.56,
+      0.5
+    ],
+    "sea_temp_c": 22.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 12,
+    "temp_max_c": 26,
+    "temp_min_c": 19.7,
+    "precipitation_mm": 159,
+    "rainy_days": 16,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 20,
+    "rain_chance_by_day": [
+      0.49,
+      0.46,
+      0.46,
+      0.47,
+      0.44,
+      0.47,
+      0.49,
+      0.5,
+      0.51,
+      0.49,
+      0.46,
+      0.46,
+      0.49,
+      0.5,
+      0.5,
+      0.46,
+      0.49,
+      0.53,
+      0.53,
+      0.54,
+      0.56,
+      0.56,
+      0.57,
+      0.59,
+      0.54,
+      0.59,
+      0.57,
+      0.59,
+      0.59,
+      0.59,
+      0.6
+    ],
+    "sea_temp_c": 24.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.5879&longitude=-48.53606&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 1,
+    "temp_max_c": 29,
+    "temp_min_c": 21.7,
+    "precipitation_mm": 166,
+    "rainy_days": 21.2,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 16,
+    "rain_chance_by_day": [
+      0.64,
+      0.66,
+      0.67,
+      0.67,
+      0.67,
+      0.66,
+      0.67,
+      0.73,
+      0.67,
+      0.64,
+      0.64,
+      0.66,
+      0.69,
+      0.67,
+      0.63,
+      0.67,
+      0.67,
+      0.71,
+      0.69,
+      0.67,
+      0.67,
+      0.67,
+      0.66,
+      0.69,
+      0.66,
+      0.69,
+      0.7,
+      0.73,
+      0.76,
+      0.79,
+      0.79
+    ],
+    "sea_temp_c": 26.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 2,
+    "temp_max_c": 28.9,
+    "temp_min_c": 21.3,
+    "precipitation_mm": 170,
+    "rainy_days": 17.5,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 15,
+    "rain_chance_by_day": [
+      0.79,
+      0.74,
+      0.71,
+      0.67,
+      0.59,
+      0.57,
+      0.56,
+      0.5,
+      0.53,
+      0.53,
+      0.56,
+      0.61,
+      0.6,
+      0.6,
+      0.63,
+      0.6,
+      0.6,
+      0.59,
+      0.54,
+      0.54,
+      0.53,
+      0.57,
+      0.63,
+      0.66,
+      0.66,
+      0.7,
+      0.71,
+      0.76,
+      0.75
+    ],
+    "sea_temp_c": 26.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 3,
+    "temp_max_c": 28.2,
+    "temp_min_c": 20.9,
+    "precipitation_mm": 136,
+    "rainy_days": 19.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 15,
+    "rain_chance_by_day": [
+      0.75,
+      0.75,
+      0.76,
+      0.77,
+      0.77,
+      0.76,
+      0.73,
+      0.69,
+      0.66,
+      0.61,
+      0.57,
+      0.56,
+      0.54,
+      0.56,
+      0.56,
+      0.57,
+      0.59,
+      0.59,
+      0.6,
+      0.63,
+      0.64,
+      0.61,
+      0.61,
+      0.59,
+      0.59,
+      0.57,
+      0.54,
+      0.5,
+      0.56,
+      0.54,
+      0.57
+    ],
+    "sea_temp_c": 25.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 4,
+    "temp_max_c": 26,
+    "temp_min_c": 18.5,
+    "precipitation_mm": 109,
+    "rainy_days": 12.8,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 15,
+    "rain_chance_by_day": [
+      0.53,
+      0.53,
+      0.54,
+      0.56,
+      0.56,
+      0.57,
+      0.54,
+      0.57,
+      0.54,
+      0.51,
+      0.51,
+      0.43,
+      0.43,
+      0.44,
+      0.43,
+      0.41,
+      0.37,
+      0.34,
+      0.37,
+      0.34,
+      0.33,
+      0.36,
+      0.34,
+      0.37,
+      0.39,
+      0.34,
+      0.3,
+      0.3,
+      0.29,
+      0.31
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 5,
+    "temp_max_c": 23.2,
+    "temp_min_c": 15.4,
+    "precipitation_mm": 116,
+    "rainy_days": 11.5,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 14,
+    "rain_chance_by_day": [
+      0.31,
+      0.3,
+      0.36,
+      0.37,
+      0.34,
+      0.36,
+      0.37,
+      0.37,
+      0.39,
+      0.37,
+      0.4,
+      0.41,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.4,
+      0.43,
+      0.39,
+      0.37,
+      0.36,
+      0.31,
+      0.31,
+      0.33,
+      0.33,
+      0.36,
+      0.33,
+      0.36,
+      0.43,
+      0.4
+    ],
+    "sea_temp_c": 22.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 6,
+    "temp_max_c": 21.4,
+    "temp_min_c": 13.3,
+    "precipitation_mm": 108,
+    "rainy_days": 9.5,
+    "wind_from": "W",
+    "wind_speed_max_kmh": 13,
+    "rain_chance_by_day": [
+      0.39,
+      0.4,
+      0.43,
+      0.44,
+      0.41,
+      0.39,
+      0.4,
+      0.39,
+      0.33,
+      0.27,
+      0.26,
+      0.24,
+      0.23,
+      0.24,
+      0.21,
+      0.23,
+      0.26,
+      0.26,
+      0.29,
+      0.29,
+      0.26,
+      0.27,
+      0.29,
+      0.29,
+      0.3,
+      0.29,
+      0.3,
+      0.29,
+      0.27,
+      0.24
+    ],
+    "sea_temp_c": 20.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 7,
+    "temp_max_c": 20.8,
+    "temp_min_c": 12.2,
+    "precipitation_mm": 65,
+    "rainy_days": 6.3,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 14,
+    "rain_chance_by_day": [
+      0.21,
+      0.19,
+      0.17,
+      0.16,
+      0.19,
+      0.19,
+      0.19,
+      0.21,
+      0.24,
+      0.27,
+      0.29,
+      0.31,
+      0.36,
+      0.39,
+      0.39,
+      0.37,
+      0.33,
+      0.27,
+      0.21,
+      0.16,
+      0.13,
+      0.13,
+      0.1,
+      0.13,
+      0.16,
+      0.17,
+      0.17,
+      0.14,
+      0.1,
+      0.13,
+      0.13
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 8,
+    "temp_max_c": 21.4,
+    "temp_min_c": 13,
+    "precipitation_mm": 88,
+    "rainy_days": 9.4,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 16,
+    "rain_chance_by_day": [
+      0.13,
+      0.13,
+      0.16,
+      0.23,
+      0.3,
+      0.31,
+      0.31,
+      0.33,
+      0.34,
+      0.36,
+      0.31,
+      0.27,
+      0.27,
+      0.27,
+      0.3,
+      0.33,
+      0.36,
+      0.36,
+      0.36,
+      0.39,
+      0.41,
+      0.39,
+      0.36,
+      0.3,
+      0.29,
+      0.29,
+      0.26,
+      0.27,
+      0.29,
+      0.31,
+      0.37
+    ],
+    "sea_temp_c": 17.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 9,
+    "temp_max_c": 23,
+    "temp_min_c": 15.5,
+    "precipitation_mm": 104,
+    "rainy_days": 12.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 16,
+    "rain_chance_by_day": [
+      0.44,
+      0.5,
+      0.51,
+      0.49,
+      0.49,
+      0.44,
+      0.39,
+      0.31,
+      0.29,
+      0.3,
+      0.29,
+      0.29,
+      0.33,
+      0.39,
+      0.46,
+      0.49,
+      0.47,
+      0.51,
+      0.49,
+      0.43,
+      0.39,
+      0.36,
+      0.33,
+      0.31,
+      0.31,
+      0.36,
+      0.41,
+      0.47,
+      0.49,
+      0.53
+    ],
+    "sea_temp_c": 19.2,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 10,
+    "temp_max_c": 23.9,
+    "temp_min_c": 17.1,
+    "precipitation_mm": 164,
+    "rainy_days": 17,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 17,
+    "rain_chance_by_day": [
+      0.57,
+      0.54,
+      0.57,
+      0.63,
+      0.63,
+      0.63,
+      0.59,
+      0.6,
+      0.63,
+      0.57,
+      0.53,
+      0.51,
+      0.53,
+      0.56,
+      0.57,
+      0.56,
+      0.54,
+      0.54,
+      0.53,
+      0.51,
+      0.5,
+      0.47,
+      0.47,
+      0.54,
+      0.49,
+      0.5,
+      0.51,
+      0.53,
+      0.51,
+      0.56,
+      0.56
+    ],
+    "sea_temp_c": 20.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 11,
+    "temp_max_c": 25.2,
+    "temp_min_c": 18.1,
+    "precipitation_mm": 143,
+    "rainy_days": 15.7,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 18,
+    "rain_chance_by_day": [
+      0.6,
+      0.6,
+      0.57,
+      0.57,
+      0.56,
+      0.53,
+      0.5,
+      0.51,
+      0.56,
+      0.56,
+      0.53,
+      0.53,
+      0.53,
+      0.51,
+      0.51,
+      0.44,
+      0.43,
+      0.43,
+      0.46,
+      0.46,
+      0.46,
+      0.4,
+      0.44,
+      0.51,
+      0.56,
+      0.56,
+      0.54,
+      0.59,
+      0.6,
+      0.59
+    ],
+    "sea_temp_c": 22.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "region": "continente",
+    "month": 12,
+    "temp_max_c": 27.7,
+    "temp_min_c": 20.3,
+    "precipitation_mm": 171,
+    "rainy_days": 17.8,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 17,
+    "rain_chance_by_day": [
+      0.54,
+      0.53,
+      0.54,
+      0.56,
+      0.53,
+      0.56,
+      0.56,
+      0.56,
+      0.56,
+      0.53,
+      0.5,
+      0.5,
+      0.53,
+      0.53,
+      0.56,
+      0.54,
+      0.59,
+      0.64,
+      0.64,
+      0.63,
+      0.67,
+      0.66,
+      0.64,
+      0.63,
+      0.57,
+      0.6,
+      0.6,
+      0.57,
+      0.59,
+      0.61,
+      0.61
+    ],
+    "sea_temp_c": 24.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "2023-01-01",
+      "to": "2025-12-31"
+    },
+    "sources": [
+      {
+        "type": "open_meteo",
+        "ref": "https://archive-api.open-meteo.com/v1/archive?latitude=-27.60385&longitude=-48.58627&start_date=2016-01-01&end_date=2025-12-31&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum%2Cwind_direction_10m_dominant%2Cwind_speed_10m_max&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "open_meteo",
+        "ref": "https://marine-api.open-meteo.com/v1/marine?latitude=-27.6&longitude=-48.4&start_date=2023-01-01&end_date=2025-12-31&daily=sea_surface_temperature_mean&timezone=America%2FSao_Paulo",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

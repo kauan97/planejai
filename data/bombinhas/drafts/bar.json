@@ -1,0 +1,197 @@
+[
+  {
+    "id": "casa-jaguar",
+    "kind": "bar",
+    "display_name": "Casa Jaguar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Jardim cervejeiro (biergarten) em Mariscal."
+    ],
+    "description": "Jardim cervejeiro.",
+    "facts": {
+      "amenity": "biergarten",
+      "description": "Jardim cervejeiro"
+    },
+    "review_notes": [
+      "Biergarten é ao ar livre; confirmar se tem área coberta para dia de chuva.",
+      "Vizinho do Mentawai Bar; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4691514338",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mariscal é voltada ao mar aberto, sem pôr do sol; bar de jardim só para jantar e noite.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mentawai-bar",
+    "kind": "bar",
+    "display_name": "Mentawai Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar em Mariscal, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Nome remete a surfe (ilhas Mentawai); não há tag de música ao vivo.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4691505887",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mariscal não vê pôr do sol; bar só para jantar e noite.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "patio-bombinhas",
+    "kind": "bar",
+    "display_name": "Pátio Bombinhas",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub em Bombas, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Nome sugere um pátio com vários bares; confirmar formato e horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/979695441",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar com slots e afinidade coerentes com o tipo.",
+      "at": "2026-11-09"
+    }
+  }
+]

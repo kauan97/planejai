@@ -1,0 +1,115 @@
+/**
+ * The "3 versions" of each destination: a base (neighborhood, or a rural region when there is no
+ * neighborhood in OSM), a pitch and a score for how well it fits the traveler.
+ * Floripa's come from the first real tests; Urubici's and Bombinhas' are local knowledge to be
+ * reviewed by people who live there (see `review` in destinations.ts).
+ */
+import type { DestinationId } from "../data/destinations";
+import type { TripParams } from "./params";
+import { hasKids, hasSmallKids } from "./trip";
+
+export type Archetype = {
+  id: string;
+  title: string;
+  /** Neighborhood slug, or `region:<id>` for a rural base. */
+  base: string;
+  pitch: string;
+  score: (t: TripParams) => number;
+  /** Example nightly price relative to the category average (Jurerê costs more than Campeche). */
+  lodgingFactor?: number;
+  /** Keep every stop within this distance of the base (family versions). */
+  maxKmFromBase?: number;
+};
+
+const has = <T>(list: readonly T[], value: T) => list.includes(value);
+const pts = (condition: boolean, value: number) => (condition ? value : 0);
+
+export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
+  florianopolis: [
+    {
+      id: "sossego",
+      title: "Sossego no Sul",
+      base: "campeche",
+      lodgingFactor: 0.95,
+      pitch: "Praias mais calmas, trilhas e a vila de pescadores do Pântano do Sul",
+      score: (t) =>
+        pts(has(t.lugares, "beach_quiet"), 3) + pts(has(t.lugares, "nature"), 2) + pts(t.badalado === "hidden", 2) + pts(t.ritmo === "relaxed", 1) + pts(t.evitar.includes("crowds"), 1),
+    },
+    {
+      id: "agito",
+      title: "Agito na Lagoa",
+      base: "lagoa-da-conceicao",
+      pitch: "Base no meio da ilha, perto de Joaquina e Mole, com bares e vida noturna",
+      score: (t) =>
+        pts(has(t.lugares, "beach_lively"), 3) + pts(t.noite === "party" || t.noite === "live_music", 3) + pts(t.ocasiao === "friends", 2) + pts(t.horario === "late", 1) - pts(hasSmallKids(t), 2),
+    },
+    {
+      id: "familia",
+      title: "Família no Norte",
+      base: "jurere",
+      lodgingFactor: 1.25,
+      pitch: "Mar mais calmo, estrutura de praia e tudo perto",
+      score: (t) =>
+        pts(hasKids(t), 4) + pts(t.ocasiao === "first_trip_with_baby", 3) + pts(t.evitar.includes("rough_sea"), 2) + pts(t.idosos > 0 || t.mobilidade, 2) + pts(t.badalado === "popular", 1),
+    },
+    {
+      id: "gastronomia",
+      title: "Sabores de Santo Antônio",
+      base: "santo-antonio-de-lisboa",
+      lodgingFactor: 1.05,
+      pitch: "Ostras, casario açoriano e o pôr do sol na baía",
+      score: (t) =>
+        pts(has(t.lugares, "gastronomy"), 3) + pts(has(t.lugares, "culture"), 2) + pts(t.comida.includes("local"), 2) + pts(t.comida.includes("fine_dining"), 1) + pts(t.noite === "sunset_drinks", 2) + pts(t.ocasiao === "honeymoon" || t.ocasiao === "proposal", 2),
+    },
+  ],
+  urubici: [
+    {
+      id: "mirantes",
+      title: "Mirantes e cachoeiras",
+      base: "centro",
+      pitch: "Base no centro, perto das cachoeiras e da estrada para os mirantes da serra",
+      score: (t) => pts(has(t.lugares, "nature"), 3) + pts(t.conhece === "first_time", 2) + pts(t.ritmo === "intense", 1) + pts(t.badalado === "popular", 1),
+    },
+    {
+      id: "refugio",
+      title: "Refúgio no campo",
+      base: "region:sudoeste",
+      lodgingFactor: 1.2,
+      pitch: "Pousadas rurais, lareira, silêncio e céu estrelado longe do centro",
+      score: (t) => pts(t.ocasiao === "honeymoon" || t.ocasiao === "proposal", 3) + pts(t.ritmo === "relaxed", 2) + pts(t.badalado === "hidden", 2) + pts(t.evitar.includes("crowds"), 1),
+    },
+    {
+      id: "familia",
+      title: "Família na serra",
+      base: "centro",
+      maxKmFromBase: 12,
+      pitch: "Passeios curtos a até 12 km do centro, sem estrada de serra à noite",
+      score: (t) => pts(hasKids(t), 4) + pts(t.idosos > 0 || t.mobilidade, 2) + pts(t.ritmo === "relaxed", 1),
+    },
+  ],
+  bombinhas: [
+    {
+      id: "mar-azul",
+      title: "Mar azul no Centro",
+      base: "centro",
+      lodgingFactor: 1.1,
+      pitch: "Praia de Bombinhas e Quatro Ilhas, água clara para snorkel e tudo a pé",
+      score: (t) => pts(has(t.lugares, "beach_lively"), 3) + pts(has(t.lugares, "nature"), 2) + pts(t.conhece === "first_time", 2) + pts(t.badalado === "popular", 1),
+    },
+    {
+      id: "familia",
+      title: "Família em Bombas",
+      base: "bombas",
+      pitch: "Mar calmo, faixa de areia larga e estrutura para crianças",
+      score: (t) => pts(hasKids(t), 4) + pts(t.evitar.includes("rough_sea"), 2) + pts(t.idosos > 0 || t.mobilidade, 2) + pts(t.ocasiao === "first_trip_with_baby", 3),
+    },
+    {
+      id: "sossego",
+      title: "Sossego em Zimbros",
+      base: "zimbros",
+      pitch: "Vila de pescadores, frutos do mar e praias mais tranquilas (fora do verão, quase vazias)",
+      lodgingFactor: 0.9,
+      score: (t) => pts(has(t.lugares, "beach_quiet"), 3) + pts(t.badalado === "hidden", 2) + pts(has(t.lugares, "gastronomy"), 2) + pts(t.comida.includes("local"), 1) + pts(t.evitar.includes("crowds"), 1),
+    },
+  ],
+};

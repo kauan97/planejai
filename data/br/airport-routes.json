@@ -1,0 +1,628 @@
+{
+  "routes": [
+    {
+      "iata": "AEP",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        }
+      ],
+      "via": "GRU",
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Aerolíneas, Gol e Flybondi para FLN."
+    },
+    {
+      "iata": "ASU",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "GRU",
+      "confidence": "medium",
+      "source": "https://passageirodeprimeira.com/azul-florianopolis-novos-voos-alta-temporada",
+      "checked_at": "2026-11-09",
+      "note": "Azul, Gol e Paranair (sazonal) para FLN."
+    },
+    {
+      "iata": "BEL",
+      "service": true,
+      "direct": [],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem direto nas fontes; conexão a confirmar."
+    },
+    {
+      "iata": "BSB",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        }
+      ],
+      "via": "GRU",
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Gol e LATAM para FLN; NVT por conexão."
+    },
+    {
+      "iata": "CAC",
+      "service": true,
+      "direct": [],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Fora das listas de FLN e NVT; serviço e conexão a confirmar."
+    },
+    {
+      "iata": "CGB",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://pontospravoar.com/azul-ligara-10-destinos-ineditos-florianopolis-verao/",
+      "checked_at": "2026-11-09",
+      "note": "Cuiabá-FLN sazonal da Azul em 2021/22; atual a confirmar."
+    },
+    {
+      "iata": "CGH",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        },
+        {
+          "to": "NVT",
+          "seasonal": false
+        }
+      ],
+      "via": null,
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-NVT-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Gol e LATAM para FLN e NVT."
+    },
+    {
+      "iata": "CGR",
+      "service": true,
+      "direct": [],
+      "via": "GRU",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem direto nas listas; conexão a confirmar."
+    },
+    {
+      "iata": "CNF",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        },
+        {
+          "to": "NVT",
+          "seasonal": false
+        }
+      ],
+      "via": null,
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-NVT-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Azul para FLN e NVT."
+    },
+    {
+      "iata": "COR",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "EZE",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Listado para FLN; sazonalidade não confirmada."
+    },
+    {
+      "iata": "CWB",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        }
+      ],
+      "via": "GRU",
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Azul para FLN; NVT sem direto confirmado."
+    },
+    {
+      "iata": "CXJ",
+      "service": true,
+      "direct": [],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Fora das listas de FLN e NVT; serviço e conexão a confirmar."
+    },
+    {
+      "iata": "EZE",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        }
+      ],
+      "via": "GRU",
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Aerolíneas, Gol, LATAM, JetSMART e Flybondi para FLN."
+    },
+    {
+      "iata": "FBE",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "FOR",
+      "service": true,
+      "direct": [],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem direto nas fontes; conexão a confirmar."
+    },
+    {
+      "iata": "GEL",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "GGJ",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "GIG",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        },
+        {
+          "to": "NVT",
+          "seasonal": false
+        }
+      ],
+      "via": null,
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-NVT-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Gol/LATAM para FLN; Gol para NVT."
+    },
+    {
+      "iata": "GRU",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        },
+        {
+          "to": "NVT",
+          "seasonal": false
+        }
+      ],
+      "via": null,
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-NVT-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Gol e LATAM para FLN e NVT."
+    },
+    {
+      "iata": "GYN",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        },
+        {
+          "to": "NVT",
+          "seasonal": false
+        }
+      ],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://passagens.voeazul.com.br/pt/voos-de-navegantes-para-goi%C3%A2nia",
+      "checked_at": "2026-11-09",
+      "note": "Azul vende NVT-GYN em 2026; FLN sazonal em 2021/22."
+    },
+    {
+      "iata": "IGU",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        }
+      ],
+      "via": "GRU",
+      "confidence": "low",
+      "source": "https://pontospravoar.com/azul-ligara-10-destinos-ineditos-florianopolis-verao/",
+      "checked_at": "2026-11-09",
+      "note": "IGU-FLN na lista da Azul em 2021; atual não confirmado."
+    },
+    {
+      "iata": "JJG",
+      "service": true,
+      "direct": [],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem dados de voos; a confirmar."
+    },
+    {
+      "iata": "JOI",
+      "service": true,
+      "direct": [],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Serviço a confirmar; perto de NVT por terra."
+    },
+    {
+      "iata": "LAJ",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "LDB",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://pontospravoar.com/azul-ligara-10-destinos-ineditos-florianopolis-verao/",
+      "checked_at": "2026-11-09",
+      "note": "Sazonal da Azul em 2021/22; atual não confirmado."
+    },
+    {
+      "iata": "MAO",
+      "service": true,
+      "direct": [],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem direto nas fontes; conexão a confirmar."
+    },
+    {
+      "iata": "MGF",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://pontospravoar.com/azul-ligara-10-destinos-ineditos-florianopolis-verao/",
+      "checked_at": "2026-11-09",
+      "note": "Sazonal da Azul em 2021/22; atual não confirmado."
+    },
+    {
+      "iata": "MVD",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "EZE",
+      "confidence": "medium",
+      "source": "https://passageirodeprimeira.com/azul-florianopolis-novos-voos-alta-temporada",
+      "checked_at": "2026-11-09",
+      "note": "Azul MVD-FLN na alta temporada 2024/25; 2026/27 não confirmado."
+    },
+    {
+      "iata": "NAT",
+      "service": true,
+      "direct": [],
+      "via": "VCP",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem direto nas fontes; conexão a confirmar."
+    },
+    {
+      "iata": "PET",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "POA",
+      "confidence": "low",
+      "source": "https://pontospravoar.com/azul-ligara-10-destinos-ineditos-florianopolis-verao/",
+      "checked_at": "2026-11-09",
+      "note": "Sazonal da Azul em 2021/22; atual não confirmado."
+    },
+    {
+      "iata": "PFB",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "POA",
+      "confidence": "low",
+      "source": "https://pontospravoar.com/azul-ligara-10-destinos-ineditos-florianopolis-verao/",
+      "checked_at": "2026-11-09",
+      "note": "Sazonal da Azul em 2021/22; atual não confirmado."
+    },
+    {
+      "iata": "PGZ",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "POA",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        }
+      ],
+      "via": "CGH",
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Azul, Gol e LATAM para FLN; NVT sem direto confirmado."
+    },
+    {
+      "iata": "PTO",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "REC",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "VCP",
+      "confidence": "medium",
+      "source": "https://passageirodeprimeira.com/azul-florianopolis-novos-voos-alta-temporada",
+      "checked_at": "2026-11-09",
+      "note": "Azul REC-FLN na alta temporada 2024/25; 2026/27 não confirmado."
+    },
+    {
+      "iata": "RIA",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "POA",
+      "confidence": "low",
+      "source": "https://pontospravoar.com/azul-ligara-10-destinos-ineditos-florianopolis-verao/",
+      "checked_at": "2026-11-09",
+      "note": "Sazonal da Azul em 2021/22; atual não confirmado."
+    },
+    {
+      "iata": "ROS",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "EZE",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Listado para FLN; sazonalidade não confirmada."
+    },
+    {
+      "iata": "SCL",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        }
+      ],
+      "via": "GRU",
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "LATAM, JetSMART e Sky para FLN."
+    },
+    {
+      "iata": "SDU",
+      "service": true,
+      "direct": [],
+      "via": "GIG",
+      "confidence": "low",
+      "source": "https://passageirodeprimeira.com/azul-florianopolis-novos-voos-alta-temporada",
+      "checked_at": "2026-11-09",
+      "note": "Azul tinha SDU-FLN em 2021; hoje não confirmado."
+    },
+    {
+      "iata": "SRA",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "SSA",
+      "service": true,
+      "direct": [],
+      "via": "GRU",
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem direto nas fontes; conexão a confirmar."
+    },
+    {
+      "iata": "TOW",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "UMU",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado (ausência de evidência)."
+    },
+    {
+      "iata": "URG",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": true
+        }
+      ],
+      "via": "POA",
+      "confidence": "low",
+      "source": "https://pontospravoar.com/azul-ligara-10-destinos-ineditos-florianopolis-verao/",
+      "checked_at": "2026-11-09",
+      "note": "Sazonal da Azul em 2021/22; atual não confirmado."
+    },
+    {
+      "iata": "UVI",
+      "service": false,
+      "direct": [],
+      "via": null,
+      "confidence": "low",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Sem voo regular encontrado."
+    },
+    {
+      "iata": "VCP",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        },
+        {
+          "to": "NVT",
+          "seasonal": false
+        }
+      ],
+      "via": null,
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-NVT-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Azul para FLN e NVT."
+    },
+    {
+      "iata": "XAP",
+      "service": true,
+      "direct": [
+        {
+          "to": "FLN",
+          "seasonal": false
+        }
+      ],
+      "via": "VCP",
+      "confidence": "medium",
+      "source": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "checked_at": "2026-11-09",
+      "note": "Azul e Gol para FLN; NVT sem direto confirmado."
+    }
+  ]
+}

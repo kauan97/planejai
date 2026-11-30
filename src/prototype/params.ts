@@ -1,0 +1,78 @@
+/**
+ * Trip parameters as they live in the URL. The whole journey is stateless: the URL is the state,
+ * the share link and (later) the itinerary cache key. Shared by server pages and client components,
+ * so it must not import any data file.
+ */
+import { z } from "zod";
+import { DESTINATION_IDS, type DestinationId } from "../data/destinations";
+import { normalizeOriginId } from "./origins";
+
+const csv = <T extends z.ZodTypeAny>(item: T, max = 20) =>
+  z.preprocess((value) => (typeof value === "string" && value ? value.split(",").filter(Boolean) : []), z.array(item).max(max));
+
+const int = (min: number, max: number, fallback: number) =>
+  z.coerce.number().int().min(min).max(max).catch(fallback);
+
+const ANY = "any";
+const UNKNOWN = "unknown";
+const withChoice = <T extends readonly [string, ...string[]]>(values: T) =>
+  z.enum([...values, ANY, UNKNOWN] as [string, ...string[]]).catch(ANY) as unknown as z.ZodType<T[number] | typeof ANY | typeof UNKNOWN>;
+
+import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, DEALBREAKERS, DIETARY, FOOD_STYLES, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHTS, OCCASIONS, PACES } from "./trip";
+
+// Constants and helpers live in trip.ts (no zod, safe for the browser); re-exported for server code.
+export * from "./trip";
+
+export const TripParams = z.object({
+  /** Destination id (see src/data/destinations.ts), or "auto" = "Me recomende" (recommend.ts). */
+  destino: z.enum(["auto", ...DESTINATION_IDS] as [DestinationId | "auto", ...(DestinationId | "auto")[]]).catch("florianopolis"),
+  /** Origin city id (see cities.ts); geolocation picks the nearest one. */
+  /** IBGE code or ext-<slug>; old slugs map to codes (links already shared). Existence is checked by the engine. */
+  de: z.string().optional().catch(undefined).transform(normalizeOriginId),
+  adultos: int(1, 12, 2),
+  /** Children ages, e.g. "6,9". */
+  criancas: csv(z.coerce.number().int().min(0).max(17), 10).catch([]),
+  idosos: int(0, 12, 0),
+  pet: z.enum(["1", "0"]).catch("0").transform((v) => v === "1"),
+  mobilidade: z.enum(["1", "0"]).catch("0").transform((v) => v === "1"),
+  dias: int(1, 15, 4),
+  /** Travel month (1-12). Fixed dates set it too. */
+  mes: int(1, 12, 1),
+  /** Optional fixed start date (YYYY-MM-DD). */
+  inicio: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().catch(undefined),
+  /** "Já tenho reserva": the traveler's own lodging (an OSM lodging id of the destination). It becomes the base. */
+  hosp: z.string().regex(/^[a-z0-9-]+$/).optional().catch(undefined),
+  /** Arrival time on day 1 and departure time on the last day ("14:30"), from the traveler's tickets. */
+  chega: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional().catch(undefined),
+  parte: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional().catch(undefined),
+  /** Total budget in BRL; absent = "não sei". */
+  orcamento: z.coerce.number().int().min(100).max(1_000_000).optional().catch(undefined),
+  categoria: withChoice(CATEGORIES),
+  chegada: withChoice(ARRIVAL),
+  // Quiz
+  lugares: csv(z.enum(INTERESTS), 3).catch([]),
+  ritmo: withChoice(PACES),
+  horario: withChoice(CHRONOTYPES),
+  comida: csv(z.enum(FOOD_STYLES), 4).catch([]),
+  restricoes: csv(z.enum(DIETARY), 4).catch([]),
+  noite: withChoice(NIGHTS),
+  locomocao: withChoice(LOCAL_TRANSPORT),
+  badalado: withChoice(CROWD),
+  conhece: withChoice(KNOWS),
+  ocasiao: withChoice(OCCASIONS),
+  evitar: csv(z.enum(DEALBREAKERS), 6).catch([]),
+});
+export type TripParams = z.infer<typeof TripParams>;
+
+export type RawSearchParams = Record<string, string | string[] | undefined>;
+
+export function parseTrip(search: RawSearchParams | URLSearchParams): TripParams {
+  const flat: Record<string, string> = {};
+  const entries = search instanceof URLSearchParams ? search.entries() : Object.entries(search);
+  for (const [key, value] of entries) {
+    const v = Array.isArray(value) ? value[0] : value;
+    if (v !== undefined) flat[key] = v;
+  }
+  return TripParams.parse(flat);
+}
+

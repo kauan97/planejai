@@ -1,0 +1,302 @@
+{
+  "mirante-de-mariscal": {
+    "file": "MARISCAL - panoramio (2).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/MARISCAL_-_panoramio_%282%29.jpg/1280px-MARISCAL_-_panoramio_%282%29.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:MARISCAL_-_panoramio_(2).jpg",
+    "author": "W.Feistler",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quality": null,
+    "score": 75,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:MARISCAL_-_panoramio_(2).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "mirante-do-morro-do-macaco": {
+    "file": "Renato Soares Morro do Macaco com Canto Grande mar de Fora Bombinhas SC (40252069964).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_%2840252069964%29.jpg/1280px-Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_%2840252069964%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_(40252069964).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_(40252069964).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "mirante-jose-estevao-filho": {
+    "file": "Mar de Bombinhas.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mar_de_Bombinhas.jpg/1280px-Mar_de_Bombinhas.jpg",
+    "width": 1280,
+    "height": 848,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mar_de_Bombinhas.jpg",
+    "author": "Arterra",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quality": null,
+    "score": 50,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Mar_de_Bombinhas.jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-da-lagoinha": {
+    "file": "Final de tarde na lagoinha - panoramio.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Final_de_tarde_na_lagoinha_-_panoramio.jpg/1280px-Final_de_tarde_na_lagoinha_-_panoramio.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Final_de_tarde_na_lagoinha_-_panoramio.jpg",
+    "author": "Jimmy Christyan",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "quality": null,
+    "score": 50,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Final_de_tarde_na_lagoinha_-_panoramio.jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-da-sepultura": {
+    "file": "Renato Soares Praia da Sepultura Bombinhas SC (41539996032).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Renato_Soares_Praia_da_Sepultura_Bombinhas_SC_%2841539996032%29.jpg/1280px-Renato_Soares_Praia_da_Sepultura_Bombinhas_SC_%2841539996032%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_da_Sepultura_Bombinhas_SC_(41539996032).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_da_Sepultura_Bombinhas_SC_(41539996032).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-da-tainha": {
+    "file": "Renato Soares Praia da Tainha Bombinhas SC (40919247342).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Renato_Soares_Praia_da_Tainha_Bombinhas_SC_%2840919247342%29.jpg/1280px-Renato_Soares_Praia_da_Tainha_Bombinhas_SC_%2840919247342%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_da_Tainha_Bombinhas_SC_(40919247342).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_da_Tainha_Bombinhas_SC_(40919247342).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-de-bombas": {
+    "file": "Renato Soares Praia de Bombas Bombinhas SC (40252057674).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Renato_Soares_Praia_de_Bombas_Bombinhas_SC_%2840252057674%29.jpg/1280px-Renato_Soares_Praia_de_Bombas_Bombinhas_SC_%2840252057674%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_de_Bombas_Bombinhas_SC_(40252057674).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_de_Bombas_Bombinhas_SC_(40252057674).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-de-bombinhas": {
+    "file": "Renato Soares Praia de Bombinhas Bombinhas SC (39151782420).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Renato_Soares_Praia_de_Bombinhas_Bombinhas_SC_%2839151782420%29.jpg/1280px-Renato_Soares_Praia_de_Bombinhas_Bombinhas_SC_%2839151782420%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_de_Bombinhas_Bombinhas_SC_(39151782420).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_de_Bombinhas_Bombinhas_SC_(39151782420).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-de-canto-grande-mar-de-fora": {
+    "file": "Renato Soares Morro do Macaco com Canto Grande mar de Fora Bombinhas SC (40252069964).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_%2840252069964%29.jpg/1280px-Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_%2840252069964%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_(40252069964).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_(40252069964).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-de-zimbros": {
+    "file": "Zimbros, Bombinhas - SC, Brazil - panoramio.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Zimbros%2C_Bombinhas_-_SC%2C_Brazil_-_panoramio.jpg/1280px-Zimbros%2C_Bombinhas_-_SC%2C_Brazil_-_panoramio.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Zimbros,_Bombinhas_-_SC,_Brazil_-_panoramio.jpg",
+    "author": "Ghassan Mroue",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Zimbros,_Bombinhas_-_SC,_Brazil_-_panoramio.jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-do-ribeiro": {
+    "file": "Renato Soares Praia do Ribeiro Bombinhas SC (26088988567).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Renato_Soares_Praia_do_Ribeiro_Bombinhas_SC_%2826088988567%29.jpg/1280px-Renato_Soares_Praia_do_Ribeiro_Bombinhas_SC_%2826088988567%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_do_Ribeiro_Bombinhas_SC_(26088988567).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_do_Ribeiro_Bombinhas_SC_(26088988567).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "praia-retiro-dos-padres": {
+    "file": "Renato Soares Praia Retiro dos Padres Bombinhas SC (27090294528).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_%2827090294528%29.jpg/1280px-Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_%2827090294528%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_(27090294528).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_(27090294528).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "trilha-da-sepultura": {
+    "file": "Praia da Sepultura - Bombinhas, Santa Catarina, Brasil.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Praia_da_Sepultura_-_Bombinhas%2C_Santa_Catarina%2C_Brasil.jpg",
+    "width": 1280,
+    "height": 720,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Praia_da_Sepultura_-_Bombinhas,_Santa_Catarina,_Brasil.jpg",
+    "author": "Vinícios Gaston da Silva",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quality": null,
+    "score": 50,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Praia_da_Sepultura_-_Bombinhas,_Santa_Catarina,_Brasil.jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "trilha-de-quatro-ilhas": {
+    "file": "Boana bischoffi - Rafael Bernhard - 58451360.jpeg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Boana_bischoffi_-_Rafael_Bernhard_-_58451360.jpeg/1280px-Boana_bischoffi_-_Rafael_Bernhard_-_58451360.jpeg",
+    "width": 1280,
+    "height": 768,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Boana_bischoffi_-_Rafael_Bernhard_-_58451360.jpeg",
+    "author": "Rafael Bernhard",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "quality": null,
+    "score": 50,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Boana_bischoffi_-_Rafael_Bernhard_-_58451360.jpeg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  "trilha-do-retiro-dos-padres": {
+    "file": "Renato Soares Praia Retiro dos Padres Bombinhas SC (27090294528).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_%2827090294528%29.jpg/1280px-Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_%2827090294528%29.jpg",
+    "width": 1280,
+    "height": 959,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_(27090294528).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_(27090294528).jpg",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+}

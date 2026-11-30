@@ -1,0 +1,790 @@
+[
+  {
+    "id": "caminho-da-gurita",
+    "kind": "trail",
+    "name": "Caminho da Gurita",
+    "osm": "relation/13885681",
+    "geo": {
+      "lat": -27.745723,
+      "lng": -48.527645
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "description": "Caminho da Gurita: antigo caminho localizado nas dependências do Parque Municipal da Lagoa do Peri. O caminho margeia a lagoa e é utilizado como trilha de acesso a uma cachoeira do parque. Acredita-se que tenha sido construído por escravos. Em alguns  tre",
+      "route": "hiking"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13885681",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "caminho-do-sertao-do-ribeirao",
+    "kind": "trail",
+    "name": "Caminho do Sertão do Ribeirão",
+    "osm": "relation/13885682",
+    "geo": {
+      "lat": -27.750022,
+      "lng": -48.541656
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "route": "hiking"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13885682",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "caminho-dos-pescadores",
+    "kind": "trail",
+    "name": "Caminho dos Pescadores",
+    "osm": "relation/13651880",
+    "geo": {
+      "lat": -27.610758,
+      "lng": -48.435654
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "route": "hiking"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13651880",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-barra-da-lagoa-praia-da-galheta",
+    "kind": "trail",
+    "name": "Trilha Barra da Lagoa - Praia da Galheta",
+    "osm": "way/219225639",
+    "geo": {
+      "lat": -27.585881,
+      "lng": -48.423907
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/219225639",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1019612896",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-berne",
+    "kind": "trail",
+    "name": "Trilha Berne",
+    "osm": "way/343118264",
+    "geo": {
+      "lat": -27.6205,
+      "lng": -48.510605
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/343118264",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-cachoeira-da-solidao",
+    "kind": "trail",
+    "name": "Trilha Cachoeira da Solidão",
+    "osm": "way/524155698",
+    "geo": {
+      "lat": -27.794612,
+      "lng": -48.536712
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/524155698",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-canhoes",
+    "kind": "trail",
+    "name": "Trilha Canhões",
+    "osm": "way/255028199",
+    "geo": {
+      "lat": -27.834144,
+      "lng": -48.568693
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/255028199",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-centenaria",
+    "kind": "trail",
+    "name": "Trilha Centenária",
+    "osm": "way/555654811",
+    "geo": {
+      "lat": -27.431817,
+      "lng": -48.518058
+    },
+    "neighborhood": "praia-do-forte",
+    "region": "norte",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/555654811",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-antena",
+    "kind": "trail",
+    "name": "Trilha da Antena",
+    "osm": "way/810256578",
+    "geo": {
+      "lat": -27.621627,
+      "lng": -48.515613
+    },
+    "neighborhood": "costeira-do-pirajubae",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/810256578",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-barra-do-sambaqui",
+    "kind": "trail",
+    "name": "Trilha da Barra do Sambaqui",
+    "osm": "way/410010280",
+    "geo": {
+      "lat": -27.472237,
+      "lng": -48.528194
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/410010280",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-boa-vista-barra-da-lagoa",
+    "kind": "trail",
+    "name": "Trilha da Boa Vista - Barra da Lagoa",
+    "osm": "relation/13651879",
+    "geo": {
+      "lat": -27.582033,
+      "lng": -48.422654
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "route": "hiking"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13651879",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-fortaleza-a-galheta",
+    "kind": "trail",
+    "name": "Trilha da Fortaleza à Galheta",
+    "osm": "relation/13651878",
+    "geo": {
+      "lat": -27.589073,
+      "lng": -48.426024
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "route": "hiking"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13651878",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-lagoa-pequena",
+    "kind": "trail",
+    "name": "Trilha da Lagoa Pequena",
+    "osm": "way/974835427",
+    "geo": {
+      "lat": -27.660199,
+      "lng": -48.476347
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/974835427",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-lagoinha-do-leste",
+    "kind": "trail",
+    "name": "Trilha da Lagoinha do Leste",
+    "osm": "way/206701753",
+    "geo": {
+      "lat": -27.778612,
+      "lng": -48.497465
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/206701753",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-das-feiticeiras",
+    "kind": "trail",
+    "name": "Trilha das Feiticeiras",
+    "osm": "way/824691021",
+    "geo": {
+      "lat": -27.411629,
+      "lng": -48.409486
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "sac_scale": "hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/824691021",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-das-piscinas",
+    "kind": "trail",
+    "name": "Trilha das Piscinas",
+    "osm": "way/289829631",
+    "geo": {
+      "lat": -27.573029,
+      "lng": -48.417957
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "sac_scale": "hiking",
+      "surface": "unpaved",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/289829631",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-de-naufragados",
+    "kind": "trail",
+    "name": "Trilha de Naufragados",
+    "osm": "way/203425559",
+    "geo": {
+      "lat": -27.825315,
+      "lng": -48.56179
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "route": "hiking",
+      "lit": "no",
+      "surface": "ground",
+      "trail_visibility": "excellent"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/203425559",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "relation/13929339",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-dolmen-da-oracao",
+    "kind": "trail",
+    "name": "Trilha do Dólmen da Oração",
+    "osm": "way/661811608",
+    "geo": {
+      "lat": -27.589329,
+      "lng": -48.43019
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661811608",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/839080018",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-farol",
+    "kind": "trail",
+    "name": "Trilha do Farol",
+    "osm": "way/203425560",
+    "geo": {
+      "lat": -27.833161,
+      "lng": -48.568443
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/203425560",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/839080036",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/839080038",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/839080039",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-farol-barra-da-lagoa",
+    "kind": "trail",
+    "name": "Trilha do Farol",
+    "osm": "way/289829632",
+    "geo": {
+      "lat": -27.575177,
+      "lng": -48.418363
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "sac_scale": "mountain_hiking",
+      "trail_visibility": "intermediate"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/289829632",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-macico",
+    "kind": "trail",
+    "name": "Trilha do Maciço",
+    "osm": "way/343118267",
+    "geo": {
+      "lat": -27.619871,
+      "lng": -48.502548
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/343118267",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-morro-do-rapa",
+    "kind": "trail",
+    "name": "Trilha do Morro do Rapa",
+    "osm": "way/410003518",
+    "geo": {
+      "lat": -27.387591,
+      "lng": -48.415447
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/410003518",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/661602422",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-pico-da-coroa",
+    "kind": "trail",
+    "name": "Trilha do Pico da Coroa",
+    "osm": "way/839080033",
+    "geo": {
+      "lat": -27.778677,
+      "lng": -48.488003
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/839080033",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-pocao",
+    "kind": "trail",
+    "name": "Trilha do Poção",
+    "osm": "way/232190484",
+    "geo": {
+      "lat": -27.612881,
+      "lng": -48.505604
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/232190484",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-dunas-da-joaquina",
+    "kind": "trail",
+    "name": "Trilha Dunas da Joaquina",
+    "osm": "way/820258674",
+    "geo": {
+      "lat": -27.62211,
+      "lng": -48.449873
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/820258674",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-face-da-rocha",
+    "kind": "trail",
+    "name": "Trilha Face da Rocha",
+    "osm": "way/410003375",
+    "geo": {
+      "lat": -27.441819,
+      "lng": -48.367722
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/410003375",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-lagoa-do-peri-sul",
+    "kind": "trail",
+    "name": "Trilha Lagoa do Peri - Sul",
+    "osm": "way/207082915",
+    "geo": {
+      "lat": -27.732907,
+      "lng": -48.511971
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/207082915",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-morro-do-matadeiro",
+    "kind": "trail",
+    "name": "Trilha Morro do Matadeiro",
+    "osm": "way/685101231",
+    "geo": {
+      "lat": -27.769563,
+      "lng": -48.498601
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/685101231",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1473199784",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-morro-dos-ratones",
+    "kind": "trail",
+    "name": "Trilha Morro dos Ratones",
+    "osm": "way/661622661",
+    "geo": {
+      "lat": -27.513735,
+      "lng": -48.450012
+    },
+    "neighborhood": "ratones",
+    "region": "norte",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661622661",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-para-cachoeira-do-sertao",
+    "kind": "trail",
+    "name": "Trilha para Cachoeira do Sertão",
+    "osm": "way/784204161",
+    "geo": {
+      "lat": -27.753109,
+      "lng": -48.543013
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/784204161",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1083576554",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-parque-estadual-do-rio-vermelho",
+    "kind": "trail",
+    "name": "Trilha Parque Estadual do Rio Vermelho",
+    "osm": "way/661872317",
+    "geo": {
+      "lat": -27.536039,
+      "lng": -48.439917
+    },
+    "neighborhood": "mocambique",
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661872317",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/661872318",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/661872319",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/661872324",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-pelas-pedras",
+    "kind": "trail",
+    "name": "Trilha pelas Pedras",
+    "osm": "way/675205410",
+    "geo": {
+      "lat": -27.431156,
+      "lng": -48.517787
+    },
+    "neighborhood": "praia-do-forte",
+    "region": "norte",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/675205410",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trilha-ponta-das-canas",
+    "kind": "trail",
+    "name": "Trilha Ponta das Canas",
+    "osm": "way/646323150",
+    "geo": {
+      "lat": -27.391147,
+      "lng": -48.43251
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "surface": "unpaved",
+      "trail_visibility": "intermediate"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/646323150",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

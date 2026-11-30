@@ -1,0 +1,5836 @@
+[
+  {
+    "id": "39jurerebythesea",
+    "kind": "lodging",
+    "name": "39JurereByTheSea",
+    "osm": "node/12619111925",
+    "geo": {
+      "lat": -27.439294,
+      "lng": -48.48622
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "6040",
+      "addr:street": "Rodovia Jornalista Maurício Sirotski Sobrinho",
+      "addr:suburb": "Jurere",
+      "contact:instagram": "https://www.instagram.com/39jurerebythesea",
+      "internet_access": "yes",
+      "tourism": "apartment",
+      "website": "https://www.39jurerebythesea.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12619111925",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "agua-doce",
+    "kind": "lodging",
+    "name": "Água Doce",
+    "osm": "way/765140901",
+    "geo": {
+      "lat": -27.423432,
+      "lng": -48.436185
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "2528",
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "addr:suburb": "Cachoeira do Bom Jesus",
+      "internet_access": "wlan",
+      "tourism": "apartment",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/765140901",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "aluguel-de-temporada",
+    "kind": "lodging",
+    "name": "Aluguel de Temporada",
+    "osm": "node/10653786853",
+    "geo": {
+      "lat": -27.429923,
+      "lng": -48.398303
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Caminho do Marisco",
+      "addr:suburb": "Ingleses",
+      "phone": "+55 48 99127-4009",
+      "tourism": "apartment",
+      "website": "https://www.airbnb.com.br/rooms/46811248"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10653786853",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "aluguel-de-temporada-ingleses",
+    "kind": "lodging",
+    "name": "Aluguel de Temporada",
+    "osm": "node/10653820362",
+    "geo": {
+      "lat": -27.4353,
+      "lng": -48.393201
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua das Gaivotas",
+      "addr:suburb": "Ingleses",
+      "phone": "+55 48 99127-4009",
+      "tourism": "apartment",
+      "website": "https://www.airbnb.com.br/rooms/40426283"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10653820362",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "antares-club-hotel-lagoinha",
+    "kind": "lodging",
+    "name": "Antares Club Hotel Lagoinha",
+    "osm": "node/13961073521",
+    "geo": {
+      "lat": -27.38953,
+      "lng": -48.427918
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1850",
+      "addr:street": "Estrada Jornalista Jaime de Arruda Ramos",
+      "addr:suburb": "Ponta das Canas",
+      "phone": "+55 48 3284-1226",
+      "tourism": "hotel",
+      "website": "https://antareslagoinha.com/pt-br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13961073521",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "apart-hotel-lacabana",
+    "kind": "lodging",
+    "name": "Apart Hotel Lacabana",
+    "osm": "node/5478989640",
+    "geo": {
+      "lat": -27.429745,
+      "lng": -48.4584
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5478989640",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "apart-hotel-tropicanas",
+    "kind": "lodging",
+    "name": "Apart Hotel Tropicanas",
+    "osm": "way/589936066",
+    "geo": {
+      "lat": -27.432313,
+      "lng": -48.462007
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "352",
+      "addr:street": "Rua Mário Lacombe",
+      "addr:suburb": "Canasvieiras",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/589936066",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "apartamentos-de-sandra",
+    "kind": "lodging",
+    "name": "Apartamentos de Sandra",
+    "osm": "node/6794293585",
+    "geo": {
+      "lat": -27.437336,
+      "lng": -48.390745
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "472",
+      "addr:street": "Estrada Dom João Becker",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6794293585",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "apartamentos-fabrizio-ingleses",
+    "kind": "lodging",
+    "name": "Apartamentos Fabrizio Ingleses",
+    "osm": "node/6079500185",
+    "geo": {
+      "lat": -27.434337,
+      "lng": -48.401756
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6079500185",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "aruna-eco-spa",
+    "kind": "lodging",
+    "name": "Aruna Eco Spa",
+    "osm": "node/7541361115",
+    "geo": {
+      "lat": -27.767143,
+      "lng": -48.526058
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "390",
+      "addr:street": "Estrada Francisco Thomás dos Santos (Chico do Alambique)",
+      "addr:suburb": "Pântano do Sul",
+      "internet_access": "wlan",
+      "reservation": "required",
+      "rooms": "3",
+      "tourism": "guest_house",
+      "website": "https://www.arunaecospa.com.br/",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7541361115",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "backpackers-share-house-floripa",
+    "kind": "lodging",
+    "name": "Backpackers Share House Floripa",
+    "osm": "node/3851790210",
+    "geo": {
+      "lat": -27.574867,
+      "lng": -48.4223
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3851790210",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "barra-beach-club-oceanfront-hostel",
+    "kind": "lodging",
+    "name": "Barra Beach Club Oceanfront Hostel",
+    "osm": "node/4207088004",
+    "geo": {
+      "lat": -27.574629,
+      "lng": -48.421367
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "122",
+      "addr:street": "Servidão da Prainha",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4207088004",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "beira-ingleses",
+    "kind": "lodging",
+    "name": "Beira Ingleses",
+    "osm": "way/1553740572",
+    "geo": {
+      "lat": -27.439447,
+      "lng": -48.387308
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1553740572",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bela-vista",
+    "kind": "lodging",
+    "name": "Bela Vista",
+    "osm": "node/6070124790",
+    "geo": {
+      "lat": -27.427392,
+      "lng": -48.454912
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Afonso Cardoso da Veiga",
+      "internet_access": "wlan",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6070124790",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "belluno-apart-hotel",
+    "kind": "lodging",
+    "name": "Belluno Apart Hotel",
+    "osm": "way/1225125749",
+    "geo": {
+      "lat": -27.421758,
+      "lng": -48.432754
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "78",
+      "addr:street": "Rua Leonel Pereira (Nelito)",
+      "addr:suburb": "Cachoeira do Bom Jesus",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1225125749",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "berghaus",
+    "kind": "lodging",
+    "name": "Berghaus",
+    "osm": "node/10942775205",
+    "geo": {
+      "lat": -27.608443,
+      "lng": -48.54762
+    },
+    "neighborhood": "jose-mendes",
+    "region": "centro",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10942775205",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "blue-tree-premium",
+    "kind": "lodging",
+    "name": "Blue Tree Premium",
+    "osm": "way/600284059",
+    "geo": {
+      "lat": -27.585122,
+      "lng": -48.546064
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2304",
+      "addr:street": "Rua Bocaiuva",
+      "phone": "+55 48 3251 5555",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/600284059",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cabana-do-lago",
+    "kind": "lodging",
+    "name": "Cabana do Lago",
+    "osm": "way/1020313221",
+    "geo": {
+      "lat": -27.54628,
+      "lng": -48.461647
+    },
+    "neighborhood": "costa-da-lagoa",
+    "region": "lagoa",
+    "tags": {
+      "contact:phone": "+55 48 99972-1412",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1020313221",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cambirela-hotel",
+    "kind": "lodging",
+    "name": "Cambirela Hotel",
+    "osm": "node/13128280429",
+    "geo": {
+      "lat": -27.581385,
+      "lng": -48.586782
+    },
+    "neighborhood": "canto",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "2199",
+      "addr:street": "Avenida Marinheiro Max Schramm",
+      "addr:suburb": "Canto",
+      "internet_access": "yes",
+      "phone": "+55 48 3281 3100",
+      "reservation": "yes",
+      "rooms": "100",
+      "tourism": "hotel",
+      "website": "https://cambirela.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13128280429",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "camping-e-hostel-recanto-do-santinho",
+    "kind": "lodging",
+    "name": "Camping e Hostel Recanto do Santinho",
+    "osm": "way/1430738765",
+    "geo": {
+      "lat": -27.462339,
+      "lng": -48.379719
+    },
+    "neighborhood": "santinho",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "21",
+      "addr:street": "Rua Raul Pereira Caldas",
+      "addr:suburb": "Praia do Santinho",
+      "contact:instagram": "https://www.instagram.com/recantodosantinho/?igshid=yj1nhlsga2zp",
+      "internet_access": "wlan",
+      "tourism": "hostel",
+      "website": "https://www.campingrecantodosantinho.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1430738765",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-branca",
+    "kind": "lodging",
+    "name": "Casa Branca",
+    "osm": "node/4114830543",
+    "geo": {
+      "lat": -27.756348,
+      "lng": -48.499061
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4114830543",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-da-marilu",
+    "kind": "lodging",
+    "name": "Casa da Marilu",
+    "osm": "node/9444848659",
+    "geo": {
+      "lat": -27.449833,
+      "lng": -48.376676
+    },
+    "neighborhood": "santinho",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "135",
+      "addr:street": "Servidão do Jornalista",
+      "addr:suburb": "Santinho",
+      "internet_access": "wlan",
+      "tourism": "apartment",
+      "website": "https://www.booking.com/hotel/br/casa-da-marilu.pt-br.html"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9444848659",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-da-marilu-prime",
+    "kind": "lodging",
+    "name": "Casa da Marilu Prime",
+    "osm": "node/9444877942",
+    "geo": {
+      "lat": -27.449443,
+      "lng": -48.376447
+    },
+    "neighborhood": "santinho",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "61",
+      "addr:street": "Servidão Andorinhas do Costão",
+      "addr:suburb": "Santinho",
+      "internet_access": "wlan",
+      "phone": "+55 48 99981-6206",
+      "reservation": "required",
+      "rooms": "2",
+      "tourism": "apartment",
+      "website": "https://www.booking.com/hotel/br/casa-da-marilu-prime.pt-br.html"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9444877942",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-de-pedra",
+    "kind": "lodging",
+    "name": "Casa de Pedra",
+    "osm": "node/4114830542",
+    "geo": {
+      "lat": -27.756366,
+      "lng": -48.498505
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4114830542",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-de-pedras-costa-da-lagoa",
+    "kind": "lodging",
+    "name": "Casa de Pedras Costa da Lagoa",
+    "osm": "way/998189046",
+    "geo": {
+      "lat": -27.550186,
+      "lng": -48.461289
+    },
+    "neighborhood": "costa-da-lagoa",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/998189046",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-do-paulo",
+    "kind": "lodging",
+    "name": "Casa do Paulo",
+    "osm": "node/7105688185",
+    "geo": {
+      "lat": -27.684242,
+      "lng": -48.503571
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7105688185",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-floripa",
+    "kind": "lodging",
+    "name": "Casa Floripa",
+    "osm": "node/6171638388",
+    "geo": {
+      "lat": -27.429449,
+      "lng": -48.466463
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "354",
+      "addr:street": "Rua Desembargador Rid Silva",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6171638388",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-mare-floripa-coliving-coworking-and-community",
+    "kind": "lodging",
+    "name": "Casa Maré Floripa - Coliving, Coworking and Community",
+    "osm": "way/387320468",
+    "geo": {
+      "lat": -27.603424,
+      "lng": -48.463669
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "139",
+      "addr:street": "Rua Rita Lourenço da Silveira",
+      "addr:suburb": "Lagoa da Conceição",
+      "contact:instagram": "https://www.instagram.com/casamare_floripa/",
+      "description": "Quality of life and work\nMore than just a place to stay, Casa Maré is an experience . A vibrant retreat that combines comfort, creativity, and connection , on the shores of Lagoa da Conceição — one of the most enchanting settings in Florianópolis.",
+      "internet_access": "wired",
+      "phone": "+55 48 99198-6553",
+      "rooms": "10",
+      "tourism": "hostel",
+      "website": "https://casamare.fun"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/387320468",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-para-temporada",
+    "kind": "lodging",
+    "name": "Casa para temporada",
+    "osm": "node/7132967985",
+    "geo": {
+      "lat": -27.449482,
+      "lng": -48.528208
+    },
+    "neighborhood": "daniela",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "410",
+      "addr:street": "Avenida das Acácias",
+      "addr:suburb": "Daniela",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "tourism": "guest_house",
+      "website": "https://www.airbnb.com/rooms/40839891"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7132967985",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-pe-na-areia-do-ribeirao-da-ilha",
+    "kind": "lodging",
+    "name": "Casa Pé Na Areia do Ribeirão da Ilha",
+    "osm": "node/12166844112",
+    "geo": {
+      "lat": -27.782632,
+      "lng": -48.570386
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "addr:street": "Rodovia Baldicero Filomeno",
+      "addr:suburb": "Ribeirão da Ilha",
+      "internet_access": "yes",
+      "phone": "+55 48 99961-0081",
+      "rooms": "2",
+      "tourism": "hostel",
+      "website": "https://www.airbnb.com/slink/dJf0VQMb"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12166844112",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-rustica-no-morro-da-trilha-lagoinha-do-leste",
+    "kind": "lodging",
+    "name": "Casa Rústica no Morro da Trilha Lagoinha do Leste",
+    "osm": "node/8475832917",
+    "geo": {
+      "lat": -27.779203,
+      "lng": -48.505419
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "193",
+      "addr:street": "Rua Manoel Pedro de Oliveira",
+      "internet_access": "wlan",
+      "tourism": "apartment",
+      "website": "https://www.airbnb.com.br/h/casa-morro-lagoinha-leste"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8475832917",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cecomtur",
+    "kind": "lodging",
+    "name": "Cecomtur",
+    "osm": "way/670006866",
+    "geo": {
+      "lat": -27.595844,
+      "lng": -48.549394
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "107",
+      "addr:street": "Rua Arcipreste Paiva",
+      "contact:website": "https://www.hotelcecomturflorianopolis.com.br/",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/670006866",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "condominio-acquamar",
+    "kind": "lodging",
+    "name": "Condomínio Acquamar",
+    "osm": "node/7542022645",
+    "geo": {
+      "lat": -27.427963,
+      "lng": -48.398625
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1114",
+      "addr:street": "Rua das Gaivotas",
+      "addr:suburb": "Ingleses",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7542022645",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "condominio-bella-fontana",
+    "kind": "lodging",
+    "name": "Condomínio Bella Fontana",
+    "osm": "node/4698366990",
+    "geo": {
+      "lat": -27.431695,
+      "lng": -48.396917
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4698366990",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "condominio-santa-maria",
+    "kind": "lodging",
+    "name": "Condomínio Santa Maria",
+    "osm": "node/10557407809",
+    "geo": {
+      "lat": -27.437845,
+      "lng": -48.3899
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "88058-600",
+      "addr:street": "Servidão Ireno Luiz Martins",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10557407809",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "conexao-48",
+    "kind": "lodging",
+    "name": "Conexão 48",
+    "osm": "node/4660392358",
+    "geo": {
+      "lat": -27.606559,
+      "lng": -48.527087
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "35",
+      "addr:street": "Travessa das Alamandas",
+      "contact:phone": "+55 48 3206-6008",
+      "contact:website": "http://www.conexao48hostel.com.br/",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4660392358",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "costa-norte",
+    "kind": "lodging",
+    "name": "Costa Norte",
+    "osm": "way/338545755",
+    "geo": {
+      "lat": -27.398366,
+      "lng": -48.430579
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/338545755",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cris-hotel",
+    "kind": "lodging",
+    "name": "Cris Hotel",
+    "osm": "node/2856871576",
+    "geo": {
+      "lat": -27.628158,
+      "lng": -48.447587
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2856871576",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "daifa",
+    "kind": "lodging",
+    "name": "Daifa",
+    "osm": "node/1816868300",
+    "geo": {
+      "lat": -27.609448,
+      "lng": -48.548134
+    },
+    "neighborhood": "jose-mendes",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel",
+      "website": "https://www.hoteldaifa.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1816868300",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "don-zepe-hotel",
+    "kind": "lodging",
+    "name": "Don Zepe Hotel",
+    "osm": "way/268529707",
+    "geo": {
+      "lat": -27.605761,
+      "lng": -48.46806
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/268529707",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "downtown-hostel",
+    "kind": "lodging",
+    "name": "Downtown Hostel",
+    "osm": "way/681205872",
+    "geo": {
+      "lat": -27.597029,
+      "lng": -48.546499
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "253",
+      "addr:street": "Rua Anita Garibaldi",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/681205872",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "easy-host-brasil",
+    "kind": "lodging",
+    "name": "Easy Host Brasil",
+    "osm": "way/1046999698",
+    "geo": {
+      "lat": -27.595098,
+      "lng": -48.555747
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "156",
+      "addr:street": "Rua Bento Gonçalves",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1046999698",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "eco-hotel-oceanomare",
+    "kind": "lodging",
+    "name": "Eco Hotel Oceanomare",
+    "osm": "way/1421646590",
+    "geo": {
+      "lat": -27.479266,
+      "lng": -48.420591
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "5158",
+      "addr:street": "Rodovia João Gualberto Soares",
+      "addr:suburb": "Rio Vermelho",
+      "contact:instagram": "https://www.instagram.com/ecohoteloceanomare/",
+      "internet_access": "wlan",
+      "phone": "+55 48 4052 9073",
+      "reservation": "yes",
+      "rooms": "26",
+      "tourism": "hotel",
+      "website": "https://ecohoteloceanomare.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1421646590",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ecobox-hostel",
+    "kind": "lodging",
+    "name": "Ecobox Hostel",
+    "osm": "way/985673482",
+    "geo": {
+      "lat": -27.594318,
+      "lng": -48.558175
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/985673482",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "edificio-don-diego",
+    "kind": "lodging",
+    "name": "Edifício Don Diego",
+    "osm": "node/5342546721",
+    "geo": {
+      "lat": -27.432533,
+      "lng": -48.395178
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5342546721",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "edificio-palm-beach",
+    "kind": "lodging",
+    "name": "Edificio Palm Beach",
+    "osm": "way/452075816",
+    "geo": {
+      "lat": -27.427838,
+      "lng": -48.45603
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "649",
+      "addr:street": "Rua Rodolfo Hickel",
+      "addr:suburb": "Canasvieiras",
+      "contact:phone": "+55 48 3266-8141",
+      "contact:website": "http://bit.do/palmbeach",
+      "internet_access": "wlan",
+      "tourism": "apartment",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/452075816",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "engenho-eco-park",
+    "kind": "lodging",
+    "name": "Engenho Eco Park",
+    "osm": "node/3187942025",
+    "geo": {
+      "lat": -27.506142,
+      "lng": -48.425061
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "tourism": "hotel",
+      "website": "https://www.engenhoecopark.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3187942025",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "estrelas-no-mar",
+    "kind": "lodging",
+    "name": "Estrelas no Mar",
+    "osm": "node/10106600218",
+    "geo": {
+      "lat": -27.781439,
+      "lng": -48.50847
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10106600218",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "farol-da-ilha",
+    "kind": "lodging",
+    "name": "Farol da Ilha",
+    "osm": "way/1046999692",
+    "geo": {
+      "lat": -27.594864,
+      "lng": -48.555922
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "163",
+      "addr:street": "Rua Bento Gonçalves",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1046999692",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "flat-amsterdam",
+    "kind": "lodging",
+    "name": "Flat Amsterdam",
+    "osm": "way/585779740",
+    "geo": {
+      "lat": -27.429674,
+      "lng": -48.455612
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "400",
+      "addr:street": "Rua Rodolfo Hickel",
+      "contact:instagram": "http://instagram.com/flatamsterdam",
+      "contact:phone": "+55 48 3266-1860",
+      "contact:website": "http://www.flatamsterdam.com.br/",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 09:00-22:00",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585779740",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "flat-gean-guilherme",
+    "kind": "lodging",
+    "name": "Flat Gean Guilherme",
+    "osm": "node/14112355802",
+    "geo": {
+      "lat": -27.430187,
+      "lng": -48.454721
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "364",
+      "addr:street": "Rua Afonso Cardoso da Veiga",
+      "addr:suburb": "Canasvieiras",
+      "description": "Apartamentos de 1 e 2 dormitórios e piscina",
+      "internet_access": "wlan",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14112355802",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "florianopolis-palace-hotel",
+    "kind": "lodging",
+    "name": "Florianópolis Palace Hotel",
+    "osm": "way/216544652",
+    "geo": {
+      "lat": -27.595584,
+      "lng": -48.547997
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "14",
+      "addr:street": "Rua Artista Bittencourt",
+      "contact:website": "https://floph.com.br/",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/216544652",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "floripa-surf-hostel",
+    "kind": "lodging",
+    "name": "Floripa Surf Hostel",
+    "osm": "node/4224407907",
+    "geo": {
+      "lat": -27.692759,
+      "lng": -48.48635
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "190",
+      "addr:street": "Servidão Ieda Maria Luz da Costa",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "phone": "+55 48 3236-0652",
+      "tourism": "hostel",
+      "website": "https://www.floripasurfhostel.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4224407907",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "fuso-hotel",
+    "kind": "lodging",
+    "name": "Fuso Hotel",
+    "osm": "way/946494544",
+    "geo": {
+      "lat": -27.432754,
+      "lng": -48.516896
+    },
+    "neighborhood": "praia-do-forte",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "633",
+      "addr:street": "Servidão José Cardoso de Oliveira",
+      "contact:instagram": "https://www.instagram.com/fusohotel/",
+      "contact:phone": "+55 48 3380-3200",
+      "contact:website": "https://fusohotel.com.br/",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/946494544",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "geckos-hostel",
+    "kind": "lodging",
+    "name": "Geckos Hostel",
+    "osm": "node/4185740789",
+    "geo": {
+      "lat": -27.601895,
+      "lng": -48.464034
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4185740789",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "glicinia",
+    "kind": "lodging",
+    "name": "Glicínia",
+    "osm": "node/7114063585",
+    "geo": {
+      "lat": -27.43151,
+      "lng": -48.451278
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7114063585",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "golfinhos-apart-hotel",
+    "kind": "lodging",
+    "name": "Golfinhos Apart Hotel",
+    "osm": "way/1476979140",
+    "geo": {
+      "lat": -27.443397,
+      "lng": -48.378452
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1933",
+      "addr:street": "Estrada Dom João Becker",
+      "addr:suburb": "Ingleses",
+      "contact:instagram": "https://www.instagram.com/golfinhosapart_hotel/",
+      "internet_access": "wlan",
+      "phone": "+55 48 3364 4820",
+      "rooms": "0",
+      "tourism": "hotel",
+      "website": "https://golfinhosaparthotel.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1476979140",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "greenhouse-hostel",
+    "kind": "lodging",
+    "name": "GreenHouse Hostel",
+    "osm": "node/4610709390",
+    "geo": {
+      "lat": -27.663132,
+      "lng": -48.491165
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "450",
+      "addr:street": "Rua Pau de Canela",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4610709390",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hi-hostel-florianopolis",
+    "kind": "lodging",
+    "name": "Hi Hostel Florianópolis",
+    "osm": "node/5974877620",
+    "geo": {
+      "lat": -27.590602,
+      "lng": -48.558354
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "227",
+      "addr:street": "Rua Duarte Schutel",
+      "contact:phone": "+55 48 3225-3781",
+      "contact:website": "http://www.floripahostel.com.br/",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5974877620",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hola",
+    "kind": "lodging",
+    "name": "Hola",
+    "osm": "way/604080605",
+    "geo": {
+      "lat": -27.603151,
+      "lng": -48.47
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/604080605",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hostel-canasvieiras",
+    "kind": "lodging",
+    "name": "Hostel Canasvieiras",
+    "osm": "way/749875908",
+    "geo": {
+      "lat": -27.431001,
+      "lng": -48.457933
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "internet_access": "yes",
+      "phone": "+55 48 3266-2036",
+      "tourism": "hostel",
+      "website": "https://www.hostelcanasvieiras.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/749875908",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hostel-daterra",
+    "kind": "lodging",
+    "name": "Hostel DaTerra",
+    "osm": "way/638301715",
+    "geo": {
+      "lat": -27.60664,
+      "lng": -48.483229
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "56",
+      "addr:street": "Servidão Juracy Pimentel",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/638301715",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hostel-garapuvu",
+    "kind": "lodging",
+    "name": "Hostel Garapuvu",
+    "osm": "way/1424622475",
+    "geo": {
+      "lat": -27.631006,
+      "lng": -48.472478
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "3010",
+      "addr:street": "Rua Vereador Osni Ortiga",
+      "addr:suburb": "Lagoa da Conceição",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1424622475",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hostel-jose",
+    "kind": "lodging",
+    "name": "Hostel José",
+    "osm": "node/5117044926",
+    "geo": {
+      "lat": -27.578755,
+      "lng": -48.425673
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "contact:phone": "+55 48 3232-5666",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5117044926",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hostel-maria-helena",
+    "kind": "lodging",
+    "name": "Hostel Maria Helena",
+    "osm": "node/5111804427",
+    "geo": {
+      "lat": -27.576405,
+      "lng": -48.421866
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5111804427",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hostel-portal-da-india",
+    "kind": "lodging",
+    "name": "Hostel Portal da Índia",
+    "osm": "node/12997708357",
+    "geo": {
+      "lat": -27.551895,
+      "lng": -48.462528
+    },
+    "neighborhood": "costa-da-lagoa",
+    "region": "lagoa",
+    "tags": {
+      "contact:instagram": "@portaldaindia",
+      "phone": "+55 48 99957 7899",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12997708357",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hostel-praia-da-armacao",
+    "kind": "lodging",
+    "name": "Hostel Praia da Armação",
+    "osm": "node/6274587685",
+    "geo": {
+      "lat": -27.748006,
+      "lng": -48.506576
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "64",
+      "addr:street": "Servidão Thomás Pires",
+      "addr:suburb": "Armação do Pântano do Sul",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6274587685",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-2s",
+    "kind": "lodging",
+    "name": "Hotel 2S",
+    "osm": "way/681192544",
+    "geo": {
+      "lat": -27.597615,
+      "lng": -48.547645
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "652",
+      "addr:street": "Avenida Hercílio Luz",
+      "contact:website": "https://2s.hotelflorianopolis.com/",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/681192544",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-boutique-quinta-das-videiras",
+    "kind": "lodging",
+    "name": "Hotel Boutique Quinta das Videiras",
+    "osm": "node/5632502892",
+    "geo": {
+      "lat": -27.604084,
+      "lng": -48.466095
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "113",
+      "addr:street": "Rua Afonso Luiz Borba",
+      "addr:suburb": "Lagoa da Conceição",
+      "phone": "+55 48 3232-3005",
+      "tourism": "hotel",
+      "website": "https://www.quintadasvideiras.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5632502892",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-castelmar",
+    "kind": "lodging",
+    "name": "Hotel Castelmar",
+    "osm": "way/262479784",
+    "geo": {
+      "lat": -27.590964,
+      "lng": -48.560419
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1260",
+      "addr:street": "Rua Felipe Schmidt",
+      "tourism": "hotel",
+      "website": "https://www.castelmarhotel.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/262479784",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-costa-norte-ingleses",
+    "kind": "lodging",
+    "name": "Hotel Costa Norte Ingleses",
+    "osm": "way/325376171",
+    "geo": {
+      "lat": -27.428805,
+      "lng": -48.397761
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "984",
+      "addr:street": "Rua das Gaivotas",
+      "addr:suburb": "Ingleses",
+      "phone": "+55 48 3261-3000",
+      "tourism": "hotel",
+      "website": "http://hoteiscostanorte.com.br/hotel-costa-norte-ingleses/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/325376171",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-de-transito-de-oficiais",
+    "kind": "lodging",
+    "name": "Hotel de Trânsito de Oficiais",
+    "osm": "way/975528277",
+    "geo": {
+      "lat": -27.597895,
+      "lng": -48.574182
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "access": "private",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/975528277",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-de-transito-de-oficiais-jardim-atlantico",
+    "kind": "lodging",
+    "name": "Hotel de Trânsito de Oficiais",
+    "osm": "way/983067936",
+    "geo": {
+      "lat": -27.578501,
+      "lng": -48.589388
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "access": "private",
+      "contact:phone": "+55 48 3298-5059",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/983067936",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-deville-express",
+    "kind": "lodging",
+    "name": "Hotel Deville Express",
+    "osm": "way/409014336",
+    "geo": {
+      "lat": -27.590745,
+      "lng": -48.561258
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Felipe Schmidt",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/409014336",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-faial",
+    "kind": "lodging",
+    "name": "Hotel Faial",
+    "osm": "way/239691335",
+    "geo": {
+      "lat": -27.594715,
+      "lng": -48.555463
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "603",
+      "addr:street": "Rua Felipe Schmidt",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 48 3203-2766",
+      "tourism": "hotel",
+      "website": "https://hotelfaial.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/239691335",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-geranius",
+    "kind": "lodging",
+    "name": "Hotel Geranius",
+    "osm": "way/1553735247",
+    "geo": {
+      "lat": -27.440433,
+      "lng": -48.388643
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1553735247",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-ibis",
+    "kind": "lodging",
+    "name": "Hotel Ibis",
+    "osm": "way/219968128",
+    "geo": {
+      "lat": -27.592366,
+      "lng": -48.557927
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/219968128",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-lacala-florianopolis",
+    "kind": "lodging",
+    "name": "Hotel Lacala Florianópolis",
+    "osm": "node/13962869846",
+    "geo": {
+      "lat": -27.429606,
+      "lng": -48.451118
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1359",
+      "addr:street": "Rua Apóstolo Paschoal",
+      "internet_access": "wlan",
+      "tourism": "hotel",
+      "website": "https://lacala.hotelflorianopolis.com/br/",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13962869846",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-lumar",
+    "kind": "lodging",
+    "name": "Hotel Lumar",
+    "osm": "way/239697950",
+    "geo": {
+      "lat": -27.594005,
+      "lng": -48.557947
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "848",
+      "addr:street": "Rua Conselheiro Mafra",
+      "contact:phone": "+55 48 3225 0693",
+      "contact:website": "http://lumarhotel.com.br/",
+      "internet_access": "wlan",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/239697950",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-oceano",
+    "kind": "lodging",
+    "name": "Hotel Oceano",
+    "osm": "way/605004294",
+    "geo": {
+      "lat": -27.598344,
+      "lng": -48.577535
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "1041",
+      "addr:street": "Avenida Governador Ivo Silveira",
+      "stars": "2",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/605004294",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-porto-da-ilha",
+    "kind": "lodging",
+    "name": "Hotel Porto da Ilha",
+    "osm": "way/227073641",
+    "geo": {
+      "lat": -27.592494,
+      "lng": -48.552002
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Dom Jaime Câmara",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/227073641",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-porto-sol-ingleses",
+    "kind": "lodging",
+    "name": "Hotel Porto Sol Ingleses",
+    "osm": "way/1307754374",
+    "geo": {
+      "lat": -27.430069,
+      "lng": -48.39884
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1307754374",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-quinta-da-bica-d-agua",
+    "kind": "lodging",
+    "name": "Hotel Quinta da Bica D’Água",
+    "osm": "way/320839962",
+    "geo": {
+      "lat": -27.604689,
+      "lng": -48.530947
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "641",
+      "addr:street": "Rua Capitão Romualdo de Barros",
+      "addr:suburb": "Carvoeira",
+      "internet_access": "wlan",
+      "phone": "+55 48 3331 0737",
+      "tourism": "hotel",
+      "website": "http://hotelquintadabicadagua.com.br/site/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/320839962",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-residencial-carolina",
+    "kind": "lodging",
+    "name": "Hotel Residencial Carolina",
+    "osm": "node/13639090903",
+    "geo": {
+      "lat": -27.422095,
+      "lng": -48.434728
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "phone": "+55 48 3284 5210",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13639090903",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-residencial-ilha-bela",
+    "kind": "lodging",
+    "name": "Hotel Residencial Ilha Bela",
+    "osm": "node/4067773489",
+    "geo": {
+      "lat": -27.575415,
+      "lng": -48.425764
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "1584",
+      "addr:street": "Rua Altamiro Barcelos Dutra",
+      "phone": "+55 48 3232 3236",
+      "tourism": "hotel",
+      "website": "https://www.hotelresidencialilhabela.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4067773489",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-sesc-cacupe",
+    "kind": "lodging",
+    "name": "Hotel Sesc Cacupé",
+    "osm": "way/220778885",
+    "geo": {
+      "lat": -27.540145,
+      "lng": -48.519774
+    },
+    "neighborhood": "cacupe",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1670",
+      "addr:street": "Rodovia Haroldo Soares Glavan",
+      "phone": "+55 48 3251 4848",
+      "tourism": "hotel",
+      "website": "https://www.sesc-sc.com.br/hotelsesccacupe/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/220778885",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-sete-ilhas",
+    "kind": "lodging",
+    "name": "Hotel Sete Ilhas",
+    "osm": "node/13423707342",
+    "geo": {
+      "lat": -27.438632,
+      "lng": -48.485489
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "internet_access": "wlan",
+      "phone": "+5548999470275",
+      "tourism": "hotel",
+      "website": "https://seteilhas.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13423707342",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-valerim-center",
+    "kind": "lodging",
+    "name": "Hotel Valerim Center",
+    "osm": "way/239698286",
+    "geo": {
+      "lat": -27.594709,
+      "lng": -48.554805
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "554",
+      "addr:street": "Rua Felipe Schmidt",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/239698286",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-valerim-plaza",
+    "kind": "lodging",
+    "name": "Hotel Valerim Plaza",
+    "osm": "way/239697695",
+    "geo": {
+      "lat": -27.59419,
+      "lng": -48.556256
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "705",
+      "addr:street": "Rua Felipe Schmidt",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 48 2106-0200",
+      "tourism": "hotel",
+      "website": "http://hotelvalerim.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/239697695",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hotel-veleiro",
+    "kind": "lodging",
+    "name": "Hotel Veleiro",
+    "osm": "way/721045042",
+    "geo": {
+      "lat": -27.610135,
+      "lng": -48.548823
+    },
+    "neighborhood": "jose-mendes",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/721045042",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "il-campanario-villaggio-resort",
+    "kind": "lodging",
+    "name": "IL Campanario Villaggio Resort",
+    "osm": "way/316566172",
+    "geo": {
+      "lat": -27.439229,
+      "lng": -48.500624
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1760",
+      "addr:street": "Avenida dos Búzios",
+      "addr:suburb": "Jurerê Internacional",
+      "internet_access": "wlan",
+      "phone": "+55 48 3261 6000",
+      "tourism": "hotel",
+      "website": "http://www.ilcampanario.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/316566172",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ilhas-do-norte",
+    "kind": "lodging",
+    "name": "Ilhas do Norte",
+    "osm": "way/1307637579",
+    "geo": {
+      "lat": -27.427472,
+      "lng": -48.399226
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1307637579",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ingleses-holidays",
+    "kind": "lodging",
+    "name": "Ingleses Holidays",
+    "osm": "node/2583921213",
+    "geo": {
+      "lat": -27.423069,
+      "lng": -48.402326
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2583921213",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ingleses-palace-hotel",
+    "kind": "lodging",
+    "name": "Ingleses Palace Hotel",
+    "osm": "way/1553740550",
+    "geo": {
+      "lat": -27.438739,
+      "lng": -48.388048
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1553740550",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ingleses-praia-hotel",
+    "kind": "lodging",
+    "name": "Ingleses Praia Hotel",
+    "osm": "way/1553740576",
+    "geo": {
+      "lat": -27.437178,
+      "lng": -48.39017
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1553740576",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "intercity",
+    "kind": "lodging",
+    "name": "Intercity",
+    "osm": "way/443963842",
+    "geo": {
+      "lat": -27.595517,
+      "lng": -48.558699
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1210",
+      "addr:street": "Avenida Paulo Fontes",
+      "addr:suburb": "Centro",
+      "phone": "+55 48 3027 2200",
+      "tourism": "hotel",
+      "website": "https://www.intercityhoteis.com.br/hoteis/florianopolis/hotel-intercity-florianopolis/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/443963842",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "joaquina-beach-hotel",
+    "kind": "lodging",
+    "name": "Joaquina Beach Hotel",
+    "osm": "node/9444585516",
+    "geo": {
+      "lat": -27.627597,
+      "lng": -48.447803
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9444585516",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jurere-b-e-b",
+    "kind": "lodging",
+    "name": "Jurerê B&B",
+    "osm": "node/13463342601",
+    "geo": {
+      "lat": -27.438225,
+      "lng": -48.499098
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13463342601",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jurere-beach-village",
+    "kind": "lodging",
+    "name": "Jurerê Beach Village",
+    "osm": "way/307397884",
+    "geo": {
+      "lat": -27.438965,
+      "lng": -48.489592
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "646",
+      "addr:street": "Rua César Nascimento",
+      "contact:phone": "+55 48 2108 5072",
+      "internet_access": "wlan",
+      "phone": "+55 48 3331 7200",
+      "tourism": "hotel",
+      "website": "http://www.jurerebeachvillage.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/307397884",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jurere-international-apartment",
+    "kind": "lodging",
+    "name": "Jurerê International Apartment",
+    "osm": "node/13449208456",
+    "geo": {
+      "lat": -27.443371,
+      "lng": -48.501645
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "601",
+      "addr:street": "Avenida das Raias",
+      "phone": "+55 48 99127 4009",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13449208456",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "koze-hostel",
+    "kind": "lodging",
+    "name": "Koze Hostel",
+    "osm": "node/2851175504",
+    "geo": {
+      "lat": -27.605366,
+      "lng": -48.4665
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "contact:instagram": "https://www.instagram.com/kozehostel/",
+      "contact:phone": "+55 48 3204-6807",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2851175504",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "la-alhambra-apart-hotel",
+    "kind": "lodging",
+    "name": "La Alhambra Apart Hotel",
+    "osm": "node/5448423953",
+    "geo": {
+      "lat": -27.417976,
+      "lng": -48.429125
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "3437",
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "addr:suburb": "Cachoeira do Bom Jesus",
+      "contact:instagram": "https://www.instagram.com/apartlaalhambra/",
+      "internet_access": "wlan",
+      "phone": "+55 48 3284 8921",
+      "reservation": "yes",
+      "tourism": "apartment",
+      "website": "https://pt.apartlaalhambra.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5448423953",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "la-ville-residence-cachoeira",
+    "kind": "lodging",
+    "name": "La Ville Residence Cachoeira",
+    "osm": "node/13962813899",
+    "geo": {
+      "lat": -27.424737,
+      "lng": -48.438136
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "contact:instagram": "https://www.instagram.com/laville_residence/",
+      "reservation": "yes",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13962813899",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "lagoa-house-trip",
+    "kind": "lodging",
+    "name": "Lagoa House Trip",
+    "osm": "node/5402644822",
+    "geo": {
+      "lat": -27.605936,
+      "lng": -48.46811
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "466",
+      "addr:street": "Rua Henrique Vera do Nascimento",
+      "addr:suburb": "Lagoa da Conceição",
+      "contact:phone": "+55 48 99661-5955",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5402644822",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "lagoinha-s-guest-house",
+    "kind": "lodging",
+    "name": "Lagoinha's Guest House",
+    "osm": "node/10597790734",
+    "geo": {
+      "lat": -27.654662,
+      "lng": -48.479292
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "3861",
+      "addr:street": "Avenida Campeche",
+      "addr:suburb": "Campeche",
+      "contact:phone": "+55 48 3209-7228",
+      "contact:website": "http://lagoinhasguesthouse.com.br/",
+      "internet_access": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10597790734",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "lemuria-aparts",
+    "kind": "lodging",
+    "name": "Lemúria Aparts",
+    "osm": "node/4356714093",
+    "geo": {
+      "lat": -27.423836,
+      "lng": -48.435154
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "139",
+      "addr:street": "Servidão Maria Serafina Oliveira",
+      "contact:phone": "+55 48 3879-5703",
+      "contact:website": "https://www.lemuriabrasil.com/",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4356714093",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "lexus-plaza-apartamentos",
+    "kind": "lodging",
+    "name": "Lexus Plaza Apartamentos",
+    "osm": "way/585779743",
+    "geo": {
+      "lat": -27.42785,
+      "lng": -48.459341
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "745",
+      "addr:street": "Rua Hypólito Gregório Pereira",
+      "contact:phone": "+55 48 3269-5383",
+      "contact:website": "http://hotellexusresidence.com.br/",
+      "reservation": "yes",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585779743",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "lindacap-flat-residence",
+    "kind": "lodging",
+    "name": "Lindacap Flat Residence",
+    "osm": "way/219968183",
+    "geo": {
+      "lat": -27.591748,
+      "lng": -48.559235
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/219968183",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "majestic-palace",
+    "kind": "lodging",
+    "name": "Majestic Palace",
+    "osm": "way/152343922",
+    "geo": {
+      "lat": -27.583357,
+      "lng": -48.544438
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2746",
+      "addr:street": "Avenida Jornalista Rubens de Arruda Ramos",
+      "stars": "5",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/152343922",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "manaca-home-hostel",
+    "kind": "lodging",
+    "name": "Manacá Home Hostel",
+    "osm": "node/3858132198",
+    "geo": {
+      "lat": -27.588284,
+      "lng": -48.432608
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "95",
+      "addr:street": "Servidão Manoel Jorge de Oliveira",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3858132198",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "marina-s-palace-hotel",
+    "kind": "lodging",
+    "name": "Marina's Palace Hotel",
+    "osm": "way/675524322",
+    "geo": {
+      "lat": -27.428187,
+      "lng": -48.456425
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "630",
+      "addr:street": "Rua Manoel Mancellos Moura",
+      "addr:suburb": "Canasvieiras",
+      "phone": "+55 48 3266 0001",
+      "rooms": "57",
+      "tourism": "hotel",
+      "website": "https://marinashoteis.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/675524322",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mercure-florianopolis",
+    "kind": "lodging",
+    "name": "Mercure Florianópolis",
+    "osm": "way/442680851",
+    "geo": {
+      "lat": -27.578503,
+      "lng": -48.509631
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "600",
+      "addr:street": "Rodovia Admar Gonzaga",
+      "addr:suburb": "Itacorubi",
+      "contact:phone": "+55 48 3231-1700",
+      "internet_access": "yes",
+      "tourism": "hotel",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/442680851",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "morada-manga-rosa",
+    "kind": "lodging",
+    "name": "Morada Manga Rosa",
+    "osm": "way/1184555357",
+    "geo": {
+      "lat": -27.60291,
+      "lng": -48.471148
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1184555357",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "morro-das-pedras-club-hotel",
+    "kind": "lodging",
+    "name": "Morro das Pedras Club Hotel",
+    "osm": "way/143468015",
+    "geo": {
+      "lat": -27.713391,
+      "lng": -48.502424
+    },
+    "neighborhood": "morro-das-pedras",
+    "region": "sul",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/143468015",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "n84-cama-e-cafe",
+    "kind": "lodging",
+    "name": "N84 Cama e Café",
+    "osm": "node/4706069708",
+    "geo": {
+      "lat": -27.610012,
+      "lng": -48.448663
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "84",
+      "addr:street": "Beco dos Poetas",
+      "addr:suburb": "Lagoa da Conceição",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4706069708",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "natur-campeche",
+    "kind": "lodging",
+    "name": "Natur Campeche",
+    "osm": "node/1453300939",
+    "geo": {
+      "lat": -27.683755,
+      "lng": -48.490587
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1453300939",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "nomades-vibe-da-ilha-adventure-hostels",
+    "kind": "lodging",
+    "name": "Nômades Vibe da Ilha | Adventure Hostels",
+    "osm": "node/12401879317",
+    "geo": {
+      "lat": -27.600241,
+      "lng": -48.471334
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12401879317",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "nossa-casa",
+    "kind": "lodging",
+    "name": "Nossa Casa",
+    "osm": "node/8060470485",
+    "geo": {
+      "lat": -27.396255,
+      "lng": -48.428509
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "400",
+      "addr:street": "Rua Alcides Bonatelli",
+      "contact:phone": "+55 48 3030-8822",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8060470485",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "novotel",
+    "kind": "lodging",
+    "name": "Novotel",
+    "osm": "way/427982194",
+    "geo": {
+      "lat": -27.586416,
+      "lng": -48.550539
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2034",
+      "addr:street": "Avenida Jornalista Rubens de Arruda Ramos",
+      "internet_access": "wlan",
+      "phone": "+55 48 3202 6100",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/427982194",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "oceania-park-hotel",
+    "kind": "lodging",
+    "name": "Oceania Park Hotel",
+    "osm": "way/558663280",
+    "geo": {
+      "lat": -27.432952,
+      "lng": -48.397926
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "550",
+      "addr:street": "Rua do Marisco",
+      "contact:phone": "+55 48 3261-3400",
+      "contact:website": "http://www.oceaniaparkhotel.com.br/",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/558663280",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "oeste-hostel",
+    "kind": "lodging",
+    "name": "Oeste Hostel",
+    "osm": "node/5117071021",
+    "geo": {
+      "lat": -27.575695,
+      "lng": -48.423234
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "contact:phone": "+55 48 3232-7111",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5117071021",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "on-the-road-hostel",
+    "kind": "lodging",
+    "name": "On the road hostel",
+    "osm": "node/6124838585",
+    "geo": {
+      "lat": -27.602077,
+      "lng": -48.463737
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6124838585",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "oscar-hotel",
+    "kind": "lodging",
+    "name": "Oscar Hotel",
+    "osm": "way/294742825",
+    "geo": {
+      "lat": -27.597071,
+      "lng": -48.546876
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel",
+      "website": "https://www.oscarhotel.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/294742825",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "palace-praia-hotel",
+    "kind": "lodging",
+    "name": "Palace Praia Hotel",
+    "osm": "way/585779745",
+    "geo": {
+      "lat": -27.427641,
+      "lng": -48.458923
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "40",
+      "addr:street": "Praça República do Líbano",
+      "contact:instagram": "https://www.instagram.com/palacepraiahotel",
+      "contact:phone": "+55 48 3266 4111",
+      "contact:website": "http://www.palacepraia.com.br/",
+      "internet_access": "wlan",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585779745",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "panoramica-pousada",
+    "kind": "lodging",
+    "name": "Panoramica Pousada",
+    "osm": "way/1424631294",
+    "geo": {
+      "lat": -27.607509,
+      "lng": -48.460303
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "408",
+      "addr:street": "Avenida das Rendeiras",
+      "addr:suburb": "Lagoa da Conceição",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1424631294",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parador-da-cachoeira",
+    "kind": "lodging",
+    "name": "Parador da Cachoeira",
+    "osm": "node/5448776179",
+    "geo": {
+      "lat": -27.414374,
+      "lng": -48.425575
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "4001",
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5448776179",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "penthouse-florianopolis",
+    "kind": "lodging",
+    "name": "Penthouse Florianópolis",
+    "osm": "node/4597228305",
+    "geo": {
+      "lat": -27.664697,
+      "lng": -48.478477
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "301",
+      "addr:street": "Rua Nicolau João de Abreu",
+      "addr:suburb": "Rio Tavares",
+      "contact:website": "http://penthousefloripa.blogspot.com.br/",
+      "internet_access": "wlan",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4597228305",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pinguins-lagoa-da-conceicao",
+    "kind": "lodging",
+    "name": "Pinguins",
+    "osm": "node/5396839724",
+    "geo": {
+      "lat": -27.609344,
+      "lng": -48.442724
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5396839724",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "plaza-florianopolis",
+    "kind": "lodging",
+    "name": "Plaza Florianópolis",
+    "osm": "way/444218396",
+    "geo": {
+      "lat": -27.607802,
+      "lng": -48.548098
+    },
+    "neighborhood": "jose-mendes",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "830",
+      "addr:street": "Rua Silva Jardim",
+      "phone": "+55 48 3212 0700",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/444218396",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "porto-sol-beach",
+    "kind": "lodging",
+    "name": "Porto Sol Beach",
+    "osm": "way/196418902",
+    "geo": {
+      "lat": -27.425783,
+      "lng": -48.445881
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "123",
+      "addr:street": "Rua das Buganvílias",
+      "contact:phone": "+55 48 3211-5900",
+      "contact:website": "https://www.hoteisportosol.com.br/",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/196418902",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-32",
+    "kind": "lodging",
+    "name": "Pousada 32",
+    "osm": "node/2239642666",
+    "geo": {
+      "lat": -27.573334,
+      "lng": -48.426129
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "300",
+      "addr:street": "Rua Angelina Joaquina dos Santos",
+      "phone": "+55 48 99643-7370",
+      "tourism": "guest_house",
+      "website": "https://pousada32.negocio.site"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2239642666",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-alto-astral",
+    "kind": "lodging",
+    "name": "Pousada Alto Astral",
+    "osm": "node/8447264217",
+    "geo": {
+      "lat": -27.584517,
+      "lng": -48.431707
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "51",
+      "addr:street": "Servidão Bertolina Felicidade de Souza",
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8447264217",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-ancoradouros",
+    "kind": "lodging",
+    "name": "Pousada Ancoradouros",
+    "osm": "node/2117705432",
+    "geo": {
+      "lat": -27.440982,
+      "lng": -48.384439
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2117705432",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-assefaz",
+    "kind": "lodging",
+    "name": "Pousada Assefaz",
+    "osm": "way/1424617801",
+    "geo": {
+      "lat": -27.626831,
+      "lng": -48.468961
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "2399",
+      "addr:street": "Rua Vereador Osni Ortiga",
+      "addr:suburb": "Lagoa da Conceição",
+      "phone": "0800 703 4545",
+      "tourism": "guest_house",
+      "website": "https://www.assefaz.org.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1424617801",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-barratour",
+    "kind": "lodging",
+    "name": "Pousada Barratour",
+    "osm": "way/1433567862",
+    "geo": {
+      "lat": -27.577493,
+      "lng": -48.433107
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "18",
+      "addr:street": "Rua Felipa Benta Ramos",
+      "addr:suburb": "Barra da Lagoa",
+      "phone": "+55 48 3232 3000",
+      "reservation": "yes",
+      "tourism": "hostel",
+      "website": "https://pousadabarratur.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1433567862",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-caminho-da-lagoa",
+    "kind": "lodging",
+    "name": "Pousada Caminho da Lagoa",
+    "osm": "way/198006755",
+    "geo": {
+      "lat": -27.601975,
+      "lng": -48.47496
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "225",
+      "addr:street": "Rua Laurindo Januário Silveira",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/198006755",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-chacara-rio-jordao",
+    "kind": "lodging",
+    "name": "Pousada Chácara Rio Jordão",
+    "osm": "way/458671264",
+    "geo": {
+      "lat": -27.457354,
+      "lng": -48.39527
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "2222",
+      "addr:street": "Estrada Dário Manoel Cardoso",
+      "addr:suburb": "Ingleses do Rio Vermelho",
+      "contact:instagram": "https://www.instagram.com/pousadachacarariojordao/",
+      "internet_access": "wlan",
+      "phone": "+55 48 3269 3141",
+      "reservation": "yes",
+      "tourism": "guest_house",
+      "website": "https://www.chacarariojordao.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/458671264",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-das-samambaias",
+    "kind": "lodging",
+    "name": "Pousada das Samambaias",
+    "osm": "node/3665193563",
+    "geo": {
+      "lat": -27.444228,
+      "lng": -48.487806
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3665193563",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-capitao",
+    "kind": "lodging",
+    "name": "Pousada do Capitão",
+    "osm": "way/236871411",
+    "geo": {
+      "lat": -27.665954,
+      "lng": -48.477819
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/236871411",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-lima",
+    "kind": "lodging",
+    "name": "Pousada do Lima",
+    "osm": "way/1424622473",
+    "geo": {
+      "lat": -27.63162,
+      "lng": -48.472388
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "3060",
+      "addr:street": "Rua Vereador Osni Ortiga",
+      "addr:suburb": "Lagoa da Conceição",
+      "phone": "+55 48 3226 8220",
+      "reservation": "yes",
+      "tourism": "guest_house",
+      "website": "http://pousadadolima.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1424622473",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-mar",
+    "kind": "lodging",
+    "name": "Pousada do Mar",
+    "osm": "way/766095930",
+    "geo": {
+      "lat": -27.418649,
+      "lng": -48.431297
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "3177",
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "addr:suburb": "Cachoeira do Bom Jesus",
+      "internet_access": "wlan",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/766095930",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-dos-chas",
+    "kind": "lodging",
+    "name": "Pousada dos Chás",
+    "osm": "node/14324259409",
+    "geo": {
+      "lat": -27.439345,
+      "lng": -48.484609
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "54",
+      "addr:street": "Rua Francisco Gouvêa",
+      "contact:instagram": "pousadadoschas",
+      "contact:phone": "+55 48 3282-9112",
+      "contact:website": "https://www.pousadadoschas.com.br/",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14324259409",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-drops-de-aniz",
+    "kind": "lodging",
+    "name": "Pousada Drops de Aniz",
+    "osm": "node/1106479110",
+    "geo": {
+      "lat": -27.74841,
+      "lng": -48.506244
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "phone": "+55 48 3232-2355",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1106479110",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-dunasol",
+    "kind": "lodging",
+    "name": "Pousada Dunasol",
+    "osm": "way/1424616834",
+    "geo": {
+      "lat": -27.627275,
+      "lng": -48.468709
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "2433",
+      "addr:street": "Rua Vereador Osni Ortiga",
+      "addr:suburb": "Lagoa da Conceição",
+      "contact:instagram": "https://www.instagram.com/pousadadunasolfloripa/",
+      "internet_access": "wlan",
+      "phone": "+55 48 3232 6666",
+      "reservation": "yes",
+      "tourism": "guest_house",
+      "website": "https://www.dunasol.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1424616834",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-ecomar",
+    "kind": "lodging",
+    "name": "Pousada Ecomar",
+    "osm": "way/660618079",
+    "geo": {
+      "lat": -27.735057,
+      "lng": -48.561609
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660618079",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-edelweiss",
+    "kind": "lodging",
+    "name": "Pousada Edelweiss",
+    "osm": "way/721045043",
+    "geo": {
+      "lat": -27.611662,
+      "lng": -48.541728
+    },
+    "neighborhood": "saco-dos-limoes",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "86",
+      "addr:street": "Rua Luiz Pedro Ferreira",
+      "tourism": "guest_house",
+      "website": "https://www.pousadaedelweiss.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/721045043",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-encantada-floripa",
+    "kind": "lodging",
+    "name": "Pousada Encantada Floripa",
+    "osm": "way/1433566450",
+    "geo": {
+      "lat": -27.575829,
+      "lng": -48.434025
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "350",
+      "addr:street": "Rua Elesbão Ramos",
+      "phone": "+55 48 3364 7973",
+      "reservation": "yes",
+      "tourism": "hostel",
+      "website": "https://www.encantadafloripa.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1433566450",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-estacao-sol-e-lua",
+    "kind": "lodging",
+    "name": "Pousada Estação Sol e Lua",
+    "osm": "way/624121777",
+    "geo": {
+      "lat": -27.572499,
+      "lng": -48.427101
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "181",
+      "addr:street": "Rua Professor Ademir Francisco",
+      "contact:phone": "+55 48 3234-1600",
+      "contact:website": "http://www.pousadaestacaosolelua.com/",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/624121777",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-favareto",
+    "kind": "lodging",
+    "name": "Pousada Favareto",
+    "osm": "node/5331992558",
+    "geo": {
+      "lat": -27.438376,
+      "lng": -48.392725
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5331992558",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-floripa-house",
+    "kind": "lodging",
+    "name": "Pousada Floripa House",
+    "osm": "node/3456749004",
+    "geo": {
+      "lat": -27.42621,
+      "lng": -48.403652
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "299",
+      "addr:street": "Rua Brisamar",
+      "addr:suburb": "Ingleses",
+      "description": "Aluguel de apartamentos de temporada",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3456749004",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-girassois-da-barra",
+    "kind": "lodging",
+    "name": "Pousada Girassóis da Barra",
+    "osm": "node/6345653270",
+    "geo": {
+      "lat": -27.572817,
+      "lng": -48.427468
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "163",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6345653270",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-horizonte",
+    "kind": "lodging",
+    "name": "Pousada Horizonte",
+    "osm": "node/8308842217",
+    "geo": {
+      "lat": -27.577314,
+      "lng": -48.423241
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:street": "Rua Travessa Caminho da Prainha",
+      "internet_access": "wlan",
+      "phone": "+55 48 99987 1209",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8308842217",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-ilha-da-magia",
+    "kind": "lodging",
+    "name": "Pousada Ilha da Magia",
+    "osm": "way/380430339",
+    "geo": {
+      "lat": -27.609216,
+      "lng": -48.441302
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "23",
+      "addr:street": "Avenida Prefeito Acácio Garibaldi San Thiago",
+      "addr:suburb": "Lagoa da Conceição",
+      "internet_access": "wlan",
+      "phone": "+55 48 3232 5038",
+      "tourism": "hostel",
+      "website": "https://pousadailhadamagia.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/380430339",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-ilha-faceira",
+    "kind": "lodging",
+    "name": "Pousada Ilha Faceira",
+    "osm": "way/467772379",
+    "geo": {
+      "lat": -27.690265,
+      "lng": -48.484816
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "153",
+      "addr:street": "Rua das Corticeiras",
+      "contact:phone": "+55 48 3364-0421;+55 48 998417-0414",
+      "contact:website": "http://www.ilhafaceira.com.br/",
+      "internet_access": "wlan",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467772379",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-magia-da-lagoa",
+    "kind": "lodging",
+    "name": "Pousada Magia da Lagoa",
+    "osm": "node/5630800922",
+    "geo": {
+      "lat": -27.604065,
+      "lng": -48.465833
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "72",
+      "addr:street": "Rua Afonso Luiz Borba",
+      "addr:suburb": "Lagoa da Conceição",
+      "internet_access": "yes",
+      "phone": "+55 48 3207-0840",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5630800922",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-makani-kai",
+    "kind": "lodging",
+    "name": "Pousada Makani Kai",
+    "osm": "way/1560531310",
+    "geo": {
+      "lat": -27.668765,
+      "lng": -48.481999
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "47",
+      "addr:street": "Servidão Vitor H. das Chagas",
+      "addr:suburb": "Campeche",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1560531310",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-mar-do-leste",
+    "kind": "lodging",
+    "name": "Pousada Mar do Leste",
+    "osm": "node/7155294536",
+    "geo": {
+      "lat": -27.573729,
+      "lng": -48.426048
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "access": "yes",
+      "addr:housenumber": "37",
+      "addr:street": "Rua Dorvalina Carolina Florindo",
+      "description": "B&B despretensioso que oferece quartos modestos com minicozinha, além de piscina externa e terraço.",
+      "phone": "+55 48 3232-3209",
+      "tourism": "guest_house",
+      "website": "https://www.pousadamardoleste.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7155294536",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-maraka",
+    "kind": "lodging",
+    "name": "Pousada Maraká",
+    "osm": "node/7504006385",
+    "geo": {
+      "lat": -27.575223,
+      "lng": -48.432441
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "214",
+      "addr:street": "Rua José Serafim dos Santos",
+      "contact:phone": "+55 48 3232-3070",
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7504006385",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-mare-mansa",
+    "kind": "lodging",
+    "name": "Pousada Maré Mansa",
+    "osm": "node/4592395694",
+    "geo": {
+      "lat": -27.431259,
+      "lng": -48.462568
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "101",
+      "addr:street": "Rua Doutor João de Oliveira",
+      "contact:phone": "+55 48 3369-6462;+55 48 99634-1436",
+      "contact:website": "http://www.maremansafloripa.com.br/",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4592395694",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-mariazinha",
+    "kind": "lodging",
+    "name": "Pousada Mariazinha",
+    "osm": "way/1433572139",
+    "geo": {
+      "lat": -27.579746,
+      "lng": -48.433303
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "568",
+      "addr:street": "Rua Altamiro Barcelos Dutra",
+      "addr:suburb": "Barra da Lagoa",
+      "tourism": "hostel",
+      "website": "https://pousada-mariazinha.hotelflorianopolis.com/br/#contact"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1433572139",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-marvel",
+    "kind": "lodging",
+    "name": "Pousada Marvel",
+    "osm": "node/3814912329",
+    "geo": {
+      "lat": -27.44492,
+      "lng": -48.383072
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3814912329",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-moquirido",
+    "kind": "lodging",
+    "name": "Pousada Moquirido",
+    "osm": "node/9956620321",
+    "geo": {
+      "lat": -27.66951,
+      "lng": -48.481964
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9956620321",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-natalia",
+    "kind": "lodging",
+    "name": "Pousada Natália",
+    "osm": "node/5353516923",
+    "geo": {
+      "lat": -27.575824,
+      "lng": -48.431643
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5353516923",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-nossa-senhora-de-fatima",
+    "kind": "lodging",
+    "name": "Pousada Nossa Senhora de Fátima",
+    "osm": "node/3156422881",
+    "geo": {
+      "lat": -27.463197,
+      "lng": -48.448983
+    },
+    "neighborhood": "vargem-grande",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1379",
+      "addr:street": "Estrada Cristóvão Machado de Campos",
+      "addr:suburb": "Vargem Grande",
+      "phone": "+55 48 3269 5122",
+      "tourism": "hotel",
+      "website": "https://www.pousadasenhoradefatima.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3156422881",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-pico-da-ilha",
+    "kind": "lodging",
+    "name": "Pousada Pico da Ilha",
+    "osm": "way/746695658",
+    "geo": {
+      "lat": -27.706158,
+      "lng": -48.497763
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:street": "Rua Aroeira do Campo",
+      "addr:suburb": "Campeche",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/746695658",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-quintal-do-sol",
+    "kind": "lodging",
+    "name": "Pousada Quintal do Sol",
+    "osm": "node/4232943600",
+    "geo": {
+      "lat": -27.494128,
+      "lng": -48.525779
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1562",
+      "addr:street": "Rodovia Gilson da Costa Xavier",
+      "internet_access": "wlan",
+      "phone": "+55 48 3235 2334",
+      "tourism": "guest_house",
+      "website": "http://pousadaquintaldasol.blogspot.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4232943600",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-ramos",
+    "kind": "lodging",
+    "name": "Pousada Ramos",
+    "osm": "way/1433577062",
+    "geo": {
+      "lat": -27.579963,
+      "lng": -48.43334
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "550",
+      "addr:street": "Rua Altamiro Barcelos Dutra",
+      "addr:suburb": "Barra da Lagoa",
+      "phone": "+55 48 3232 3067",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1433577062",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-recanto",
+    "kind": "lodging",
+    "name": "Pousada Recanto",
+    "osm": "node/5390511121",
+    "geo": {
+      "lat": -27.574537,
+      "lng": -48.42631
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5390511121",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-recanto-da-barra",
+    "kind": "lodging",
+    "name": "Pousada Recanto da Barra",
+    "osm": "node/2239642673",
+    "geo": {
+      "lat": -27.573797,
+      "lng": -48.426416
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2239642673",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-recanto-dos-bambus",
+    "kind": "lodging",
+    "name": "Pousada Recanto dos Bambus",
+    "osm": "node/13713790759",
+    "geo": {
+      "lat": -27.424068,
+      "lng": -48.435913
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "phone": "+55 48 3284-1250",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13713790759",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-recanto-forte",
+    "kind": "lodging",
+    "name": "Pousada Recanto Forte",
+    "osm": "way/1487739515",
+    "geo": {
+      "lat": -27.422063,
+      "lng": -48.434359
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1487739515",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-recanto-tropical",
+    "kind": "lodging",
+    "name": "Pousada Recanto Tropical",
+    "osm": "way/643951504",
+    "geo": {
+      "lat": -27.434352,
+      "lng": -48.461804
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "136",
+      "addr:street": "Rua Mário Lacombe",
+      "addr:suburb": "Canasvieiras",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/643951504",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-rech",
+    "kind": "lodging",
+    "name": "Pousada Rech",
+    "osm": "way/973619261",
+    "geo": {
+      "lat": -27.439566,
+      "lng": -48.390305
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "87",
+      "addr:street": "Rua Adāo dos Reis",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/973619261",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-santa-ana",
+    "kind": "lodging",
+    "name": "Pousada Santa Ana",
+    "osm": "way/171774451",
+    "geo": {
+      "lat": -27.750568,
+      "lng": -48.50688
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "352",
+      "addr:street": "Avenida Antônio Borges dos Santos",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/171774451",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-sul",
+    "kind": "lodging",
+    "name": "Pousada Sul",
+    "osm": "way/293936289",
+    "geo": {
+      "lat": -27.751138,
+      "lng": -48.509356
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "addr:street": "Avenida Antônio Borges dos Santos",
+      "contact:phone": "+55 48 3237-5051",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/293936289",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-thaiji",
+    "kind": "lodging",
+    "name": "Pousada Thaiji",
+    "osm": "way/1553740565",
+    "geo": {
+      "lat": -27.438367,
+      "lng": -48.388487
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1553740565",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vento-sul",
+    "kind": "lodging",
+    "name": "Pousada Vento Sul",
+    "osm": "node/1468492450",
+    "geo": {
+      "lat": -27.678425,
+      "lng": -48.487541
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1468492450",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pousada-zeperri",
+    "kind": "lodging",
+    "name": "Pousada Zeperri",
+    "osm": "way/173875359",
+    "geo": {
+      "lat": -27.678004,
+      "lng": -48.483389
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/173875359",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praias-brancas-resort",
+    "kind": "lodging",
+    "name": "Praias Brancas Resort",
+    "osm": "node/5448423968",
+    "geo": {
+      "lat": -27.417024,
+      "lng": -48.426219
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "3771",
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "addr:suburb": "Cachoeira do Bom Jesus",
+      "tourism": "apartment",
+      "website": "http://www.resortpraiasbrancas.com"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5448423968",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pulau-pousada-e-bistro",
+    "kind": "lodging",
+    "name": "Pulau Pousada e Bistro",
+    "osm": "way/1435930653",
+    "geo": {
+      "lat": -27.784999,
+      "lng": -48.531334
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "2576",
+      "addr:street": "Estrada João Bellarmino da Silva",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1435930653",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "recanto-champagnat",
+    "kind": "lodging",
+    "name": "Recanto Champagnat",
+    "osm": "way/661802006",
+    "geo": {
+      "lat": -27.594631,
+      "lng": -48.482636
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661802006",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "recanto-do-campeche",
+    "kind": "lodging",
+    "name": "Recanto do Campeche",
+    "osm": "node/1459292305",
+    "geo": {
+      "lat": -27.682806,
+      "lng": -48.49401
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "188",
+      "addr:street": "Rua do Gramal",
+      "tourism": "hostel",
+      "website": "http://www.recantodocampeche.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1459292305",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "recanto-do-encanto-eco-beach-stay",
+    "kind": "lodging",
+    "name": "Recanto do Encanto Eco Beach Stay",
+    "osm": "way/558645869",
+    "geo": {
+      "lat": -27.504252,
+      "lng": -48.417797
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "228",
+      "addr:street": "Servidão Papaterra",
+      "contact:instagram": "ecobeachstay",
+      "contact:phone": "+55 48 99175-4816",
+      "contact:website": "https://moradasrecantodoen.wixsite.com/ecobeachstayrec",
+      "internet_access": "wlan",
+      "rooms": "6",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/558645869",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "recanto-lagoinha",
+    "kind": "lodging",
+    "name": "Recanto Lagoinha",
+    "osm": "node/5414298022",
+    "geo": {
+      "lat": -27.393952,
+      "lng": -48.424917
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "161",
+      "addr:street": "Servidão Hercílio Lima da Silva",
+      "addr:suburb": "Ponta das Canas",
+      "internet_access": "wlan",
+      "phone": "+55 48 99908-8944",
+      "tourism": "apartment",
+      "website": "https://www.recantolagoinha.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5414298022",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-arvoredo",
+    "kind": "lodging",
+    "name": "Residencial Arvoredo",
+    "osm": "way/585779741",
+    "geo": {
+      "lat": -27.429802,
+      "lng": -48.458843
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "528",
+      "addr:street": "Rua Apóstolo Paschoal",
+      "contact:phone": "+55 48 99680-0546",
+      "contact:website": "http://www.canasvieiras.com.br/arvoredo/",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585779741",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-canna-verde",
+    "kind": "lodging",
+    "name": "Residencial Canna Verde",
+    "osm": "node/5448498552",
+    "geo": {
+      "lat": -27.421348,
+      "lng": -48.433666
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "40",
+      "addr:street": "Rua Leonel Pereira (Nelito)",
+      "addr:suburb": "Cachoeira do Bom Jesus",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5448498552",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-castelo-da-ilha",
+    "kind": "lodging",
+    "name": "Residencial Castelo da Ilha",
+    "osm": "node/3030201555",
+    "geo": {
+      "lat": -27.431624,
+      "lng": -48.403325
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "600",
+      "addr:street": "Rua dos Lordes",
+      "addr:suburb": "Praia dos Ingleses",
+      "description": "Apartamentos Duplex Para Até 05 Pessoas Com Cozinha Completa, Churrasqueira Individual e Estacionamento Privativo Com Vista para Área Verde e os Morros da Praia dos Ingleses, Duas Quadras (800 Metros) do Mar, Com Fácil Acesso Para Outras Praias e Univers",
+      "phone": "+55 48 3364 8443",
+      "tourism": "apartment",
+      "website": "https://www.castelodailha.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3030201555",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-corujao",
+    "kind": "lodging",
+    "name": "Residencial Corujão",
+    "osm": "way/1531778286",
+    "geo": {
+      "lat": -27.390425,
+      "lng": -48.423353
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1349",
+      "addr:street": "Estrada Jornalista Jaime de Arruda Ramos",
+      "addr:suburb": "Ponta das Canas",
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1531778286",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-dois-amores",
+    "kind": "lodging",
+    "name": "Residencial Dois Amores",
+    "osm": "node/6101225312",
+    "geo": {
+      "lat": -27.446768,
+      "lng": -48.379016
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6101225312",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-habitue",
+    "kind": "lodging",
+    "name": "Residencial Habitue",
+    "osm": "node/4618267177",
+    "geo": {
+      "lat": -27.443205,
+      "lng": -48.387384
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "388",
+      "addr:street": "Rua Ruth Pereira",
+      "addr:suburb": "Ingleses do Rio Vermelho",
+      "contact:phone": "+55 49 98406-0101",
+      "contact:website": "http://www.residencialhabituesc.com.br/",
+      "internet_access": "wlan",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4618267177",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-ilha-campeche",
+    "kind": "lodging",
+    "name": "Residencial Ilha Campeche",
+    "osm": "node/1459292264",
+    "geo": {
+      "lat": -27.688459,
+      "lng": -48.488093
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1459292264",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-kremer",
+    "kind": "lodging",
+    "name": "Residencial Kremer",
+    "osm": "way/461229365",
+    "geo": {
+      "lat": -27.431165,
+      "lng": -48.461757
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "165",
+      "addr:street": "Rua Doutor João de Oliveira",
+      "contact:phone": "+55 48 3369-5895;+55 48 3244-6249;+55 48 99952-3232",
+      "internet_access": "wlan",
+      "rooms": "10",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/461229365",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-las-rocas",
+    "kind": "lodging",
+    "name": "Residencial Las Rocas",
+    "osm": "node/4992616323",
+    "geo": {
+      "lat": -27.427099,
+      "lng": -48.450671
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "537",
+      "addr:street": "Rua dos Eucaliptos",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "phone": "+55 48 99831-0311",
+      "tourism": "apartment",
+      "website": "https://residenciallasrocas.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4992616323",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-lexus-beira-mar",
+    "kind": "lodging",
+    "name": "Residencial Lexus Beira Mar",
+    "osm": "way/585779750",
+    "geo": {
+      "lat": -27.427609,
+      "lng": -48.459565
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "814",
+      "addr:street": "Rua Doutor Antônio Prudente de Morais",
+      "contact:phone": "+55 48 3266-0883;+55 48 3266-4397",
+      "contact:website": "http://www.lexusbeiramar.com.br/",
+      "internet_access": "wlan",
+      "leisure": "swimming_pool",
+      "reservation": "yes",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585779750",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-luiz-simao",
+    "kind": "lodging",
+    "name": "Residencial Luiz Simão",
+    "osm": "node/6019413358",
+    "geo": {
+      "lat": -27.390423,
+      "lng": -48.422182
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "33",
+      "addr:street": "Servidão Luiz Simão Dos Santos",
+      "addr:suburb": "Ponta das Canas",
+      "phone": "+55 48 3284-2590",
+      "tourism": "apartment",
+      "website": "http://www.residencialluizsimao.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6019413358",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-orleans",
+    "kind": "lodging",
+    "name": "Residencial Orleans",
+    "osm": "node/3818163542",
+    "geo": {
+      "lat": -27.444914,
+      "lng": -48.382709
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3818163542",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-robert",
+    "kind": "lodging",
+    "name": "Residencial Robert",
+    "osm": "node/13340449496",
+    "geo": {
+      "lat": -27.430712,
+      "lng": -48.465398
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "236",
+      "addr:street": "Rua Waldemiro José Carlsson",
+      "addr:suburb": "Canasvieiras",
+      "internet_access": "wlan",
+      "rooms": "6",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13340449496",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-soleil",
+    "kind": "lodging",
+    "name": "Residencial Soleil",
+    "osm": "node/4412575989",
+    "geo": {
+      "lat": -27.431925,
+      "lng": -48.461902
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "400",
+      "addr:street": "Rua Doutor Mário Lacombe",
+      "contact:phone": "+55 48 3364-0447",
+      "contact:website": "http://soleilfloripa.com",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4412575989",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "residencial-vivendas",
+    "kind": "lodging",
+    "name": "Residencial Vivendas",
+    "osm": "node/10296689010",
+    "geo": {
+      "lat": -27.602138,
+      "lng": -48.583147
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "798",
+      "addr:street": "Rua Doutor Abel Capela",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10296689010",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "retro-house",
+    "kind": "lodging",
+    "name": "Retro House",
+    "osm": "node/5433299124",
+    "geo": {
+      "lat": -27.75095,
+      "lng": -48.509742
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "30",
+      "addr:street": "Avenida Antônio Borges dos Santos",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5433299124",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "samuka-hotel",
+    "kind": "lodging",
+    "name": "Samuka Hotel",
+    "osm": "way/760944807",
+    "geo": {
+      "lat": -27.610345,
+      "lng": -48.444738
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/760944807",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sao-sebastiao-da-praia",
+    "kind": "lodging",
+    "name": "São Sebastião da Praia",
+    "osm": "node/1553137305",
+    "geo": {
+      "lat": -27.676281,
+      "lng": -48.484824
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1553137305",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sea-wolf-hostel-lagoa-da-conceicao",
+    "kind": "lodging",
+    "name": "Sea Wolf Hostel - Lagoa da Conceição",
+    "osm": "node/11970531418",
+    "geo": {
+      "lat": -27.604885,
+      "lng": -48.468701
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "12",
+      "addr:street": "Avenida Afonso Delambert Neto",
+      "addr:suburb": "Lagoa da Conceição",
+      "internet_access": "yes",
+      "phone": "+5548988219440",
+      "rooms": "10",
+      "tourism": "hostel",
+      "website": "https://www.swshostel.com/",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11970531418",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sea-wolf-surf-hostel",
+    "kind": "lodging",
+    "name": "Sea Wolf Surf Hostel",
+    "osm": "node/9832854209",
+    "geo": {
+      "lat": -27.575268,
+      "lng": -48.42333
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "47",
+      "addr:street": "Rua Amaro Coelho",
+      "addr:suburb": "Barra da Lagoa",
+      "description": "Hostel e escola de surf localizado em frente à praia da Barra da Lagoa.",
+      "internet_access": "yes",
+      "phone": "+55 48 98821-9440",
+      "reservation": "yes",
+      "rooms": "10",
+      "tourism": "hostel",
+      "website": "https://www.swshostel.com",
+      "wikidata": "Q111118893"
+    },
+    "wikidata": {
+      "id": "Q111118893",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9832854209",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q111118893",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "slaviero-baia-norte",
+    "kind": "lodging",
+    "name": "Slaviero Baía Norte",
+    "osm": "way/409013856",
+    "geo": {
+      "lat": -27.59096,
+      "lng": -48.562534
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "phone": "+55 48 3229 3144",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/409013856",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "solar-marcela",
+    "kind": "lodging",
+    "name": "Solar Marcela",
+    "osm": "way/1553740558",
+    "geo": {
+      "lat": -27.438898,
+      "lng": -48.388912
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1553740558",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sumare-hotel",
+    "kind": "lodging",
+    "name": "Sumaré Hotel",
+    "osm": "way/1046999712",
+    "geo": {
+      "lat": -27.595516,
+      "lng": -48.553995
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "423",
+      "addr:street": "Rua Felipe Schmidt",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1046999712",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sunset-strip-eco-hostel",
+    "kind": "lodging",
+    "name": "Sunset Strip Eco Hostel",
+    "osm": "node/2813640745",
+    "geo": {
+      "lat": -27.574574,
+      "lng": -48.42061
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "300",
+      "addr:street": "Servidão da Prainha",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2813640745",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "talisma-pousada-residencial",
+    "kind": "lodging",
+    "name": "Talismã Pousada Residencial",
+    "osm": "way/1424618717",
+    "geo": {
+      "lat": -27.628187,
+      "lng": -48.472376
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "2720",
+      "addr:street": "Rua Vereador Osni Ortiga",
+      "contact:instagram": "https://www.instagram.com/pousadatalisma/",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1424618717",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "the-magic-monkey-hostel",
+    "kind": "lodging",
+    "name": "The Magic Monkey Hostel",
+    "osm": "node/2852108901",
+    "geo": {
+      "lat": -27.603255,
+      "lng": -48.469236
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "469",
+      "addr:street": "Rua José Henrique Veras",
+      "contact:phone": "+55 48 3065-0075",
+      "contact:website": "http://magicmonkeyhostel.com/",
+      "rooms": "13",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2852108901",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "the-search-house",
+    "kind": "lodging",
+    "name": "The Search House",
+    "osm": "node/6345652639",
+    "geo": {
+      "lat": -27.573075,
+      "lng": -48.427116
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "201",
+      "tourism": "hostel",
+      "wikidata": "Q111118891"
+    },
+    "wikidata": {
+      "id": "Q111118891",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6345652639",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q111118891",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "torres-da-cachoeira",
+    "kind": "lodging",
+    "name": "Torres da Cachoeira",
+    "osm": "node/3501199463",
+    "geo": {
+      "lat": -27.415109,
+      "lng": -48.426426
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "3991",
+      "addr:street": "Avenida Luiz Boiteux Piazza",
+      "addr:suburb": "Cachoeira do Bom Jesus",
+      "contact:instagram": "https://www.instagram.com/hoteltorresdacachoeira/",
+      "internet_access": "wlan",
+      "phone": "+55 48 3231 9800",
+      "tourism": "hotel",
+      "website": "https://www.hoteltorresdacachoeira.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3501199463",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "tri-hotel",
+    "kind": "lodging",
+    "name": "Tri Hotel",
+    "osm": "way/1421367141",
+    "geo": {
+      "lat": -27.600775,
+      "lng": -48.604987
+    },
+    "neighborhood": "jardim-capoeiras",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "3861",
+      "addr:street": "Avenida Governador Ivo Silveira",
+      "addr:suburb": "Capoeiras",
+      "internet_access": "wlan",
+      "phone": "+55 48 3954 2600",
+      "reservation": "yes",
+      "rooms": "68",
+      "tourism": "hotel",
+      "website": "https://www.trihoteis.com/floripa/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1421367141",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "tropicalia-hostel",
+    "kind": "lodging",
+    "name": "Tropicália Hostel",
+    "osm": "node/4858672721",
+    "geo": {
+      "lat": -27.607159,
+      "lng": -48.462033
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "58",
+      "addr:street": "Rua Vereador Osni Ortiga",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4858672721",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "tucano-house",
+    "kind": "lodging",
+    "name": "Tucano House",
+    "osm": "way/400940690",
+    "geo": {
+      "lat": -27.601039,
+      "lng": -48.465528
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "229",
+      "addr:street": "Rua das Araras",
+      "phone": "+55 48 3207-8287",
+      "tourism": "hostel",
+      "website": "https://tucanohouse.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/400940690",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "verde-mar",
+    "kind": "lodging",
+    "name": "Verde Mar",
+    "osm": "node/7114069785",
+    "geo": {
+      "lat": -27.431896,
+      "lng": -48.451255
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7114069785",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "vila-saladini",
+    "kind": "lodging",
+    "name": "Vila Saladini",
+    "osm": "node/4546446290",
+    "geo": {
+      "lat": -27.60813,
+      "lng": -48.462325
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "179",
+      "addr:street": "Rua Vereador Osni Ortiga",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4546446290",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "vila-verde-suites",
+    "kind": "lodging",
+    "name": "Vila Verde Suítes",
+    "osm": "way/987240032",
+    "geo": {
+      "lat": -27.786524,
+      "lng": -48.529595
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "229",
+      "addr:street": "Rua Lauro Mendes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/987240032",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "villa-giardino",
+    "kind": "lodging",
+    "name": "Villa Giardino",
+    "osm": "node/5337485921",
+    "geo": {
+      "lat": -27.417961,
+      "lng": -48.404247
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua das Gaivotas",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5337485921",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "village-praia",
+    "kind": "lodging",
+    "name": "Village Praia",
+    "osm": "way/452075792",
+    "geo": {
+      "lat": -27.427557,
+      "lng": -48.45569
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "704",
+      "addr:street": "Rua Rodolfo Hickel",
+      "addr:suburb": "Canasvieiras",
+      "contact:phone": "+55 48 3266-8141",
+      "contact:website": "http://www.villagepraia.com/",
+      "internet_access": "wlan",
+      "tourism": "apartment",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/452075792",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "waterman-brasil-surf-camp",
+    "kind": "lodging",
+    "name": "Waterman Brasil Surf Camp",
+    "osm": "way/664873969",
+    "geo": {
+      "lat": -27.507674,
+      "lng": -48.422544
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "addr:housenumber": "141",
+      "addr:street": "Servidão Luíza Maria dos Santos (Dona Zinha)",
+      "contact:instagram": "watermanbrasil",
+      "contact:phone": "+55 48 99654-1989",
+      "contact:website": "http://watermanbrasil.com/",
+      "internet_access": "wlan",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/664873969",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "wk-design-hotel",
+    "kind": "lodging",
+    "name": "WK Design Hotel",
+    "osm": "way/414287438",
+    "geo": {
+      "lat": -27.586858,
+      "lng": -48.551257
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1755",
+      "addr:street": "Rua Bocaiúva",
+      "contact:website": "https://wkdesignhotel.com.br/",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414287438",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "youkoso-hostel",
+    "kind": "lodging",
+    "name": "Youkoso Hostel",
+    "osm": "node/12246934101",
+    "geo": {
+      "lat": -27.59166,
+      "lng": -48.546906
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "180",
+      "addr:street": "Rua Feliciano Nunes Pires",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12246934101",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

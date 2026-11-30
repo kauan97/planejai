@@ -1,0 +1,1152 @@
+[
+  {
+    "id": "abraao",
+    "name": "Abraão",
+    "osm": "relation/4276572",
+    "region": "continente",
+    "geo": {
+      "lat": -27.60644,
+      "lng": -48.59601
+    },
+    "area_km2": 0.84,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276572",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "agronomica",
+    "name": "Agronômica",
+    "osm": "relation/4276735",
+    "region": "centro",
+    "geo": {
+      "lat": -27.57785,
+      "lng": -48.53987
+    },
+    "area_km2": 2,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276735",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "alto-ribeirao",
+    "name": "Alto Ribeirão",
+    "osm": "relation/20158537",
+    "region": "sul",
+    "geo": {
+      "lat": -27.70553,
+      "lng": -48.53211
+    },
+    "area_km2": 7.84,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20158537",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "armacao",
+    "name": "Armação",
+    "osm": "relation/12618274",
+    "region": "sul",
+    "geo": {
+      "lat": -27.74229,
+      "lng": -48.5091
+    },
+    "area_km2": 7.97,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12618274",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "balneario",
+    "name": "Balneário",
+    "osm": "relation/1648084",
+    "region": "continente",
+    "geo": {
+      "lat": -27.58061,
+      "lng": -48.58193
+    },
+    "area_km2": 0.7,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1648084",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "barra-da-lagoa",
+    "name": "Barra da Lagoa",
+    "osm": "relation/20155500",
+    "region": "leste",
+    "geo": {
+      "lat": -27.58925,
+      "lng": -48.43536
+    },
+    "area_km2": 8.12,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20155500",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bom-abrigo",
+    "name": "Bom Abrigo",
+    "osm": "relation/4276154",
+    "region": "continente",
+    "geo": {
+      "lat": -27.61146,
+      "lng": -48.59733
+    },
+    "area_km2": 0.18,
+    "wikidata": {
+      "id": "Q16143148",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Bom_Abrigo",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276154",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q16143148",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-bom-jesus",
+    "name": "Cachoeira do Bom Jesus",
+    "osm": "relation/12622514",
+    "region": "norte",
+    "geo": {
+      "lat": -27.42735,
+      "lng": -48.42457
+    },
+    "area_km2": 9.08,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12622514",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cacupe",
+    "name": "Cacupé",
+    "osm": "relation/12625960",
+    "region": "norte",
+    "geo": {
+      "lat": -27.53077,
+      "lng": -48.52432
+    },
+    "area_km2": 1.93,
+    "wikidata": {
+      "id": "Q2402448",
+      "description": null,
+      "wikipedia_url": null,
+      "image": {
+        "file": "Cacupé 11 (29804080652).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Cacup%C3%A9_11_%2829804080652%29.jpg/1280px-Cacup%C3%A9_11_%2829804080652%29.jpg",
+        "width": 1280,
+        "height": 854,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cacup%C3%A9_11_(29804080652).jpg",
+        "author": "Otávio Nogueira from Fortaleza, BR",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12625960",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2402448",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "campeche",
+    "name": "Campeche",
+    "osm": "relation/12621703",
+    "region": "sul",
+    "geo": {
+      "lat": -27.67674,
+      "lng": -48.50484
+    },
+    "area_km2": 15.32,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12621703",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "canasvieiras",
+    "name": "Canasvieiras",
+    "osm": "relation/12622671",
+    "region": "norte",
+    "geo": {
+      "lat": -27.45243,
+      "lng": -48.47349
+    },
+    "area_km2": 14.38,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12622671",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "canto",
+    "name": "Canto",
+    "osm": "relation/1647563",
+    "region": "continente",
+    "geo": {
+      "lat": -27.58617,
+      "lng": -48.5858
+    },
+    "area_km2": 0.68,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1647563",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "capoeiras",
+    "name": "Capoeiras",
+    "osm": "relation/1649890",
+    "region": "continente",
+    "geo": {
+      "lat": -27.59526,
+      "lng": -48.58904
+    },
+    "area_km2": 2.41,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1649890",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "carianos",
+    "name": "Carianos",
+    "osm": "relation/12618164",
+    "region": "sul",
+    "geo": {
+      "lat": -27.66414,
+      "lng": -48.53817
+    },
+    "area_km2": 21.34,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12618164",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "carvoeira",
+    "name": "Carvoeira",
+    "osm": "relation/3417051",
+    "region": "centro",
+    "geo": {
+      "lat": -27.60076,
+      "lng": -48.52821
+    },
+    "area_km2": 0.99,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/3417051",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "centro",
+    "name": "Centro",
+    "osm": "relation/4276756",
+    "region": "centro",
+    "geo": {
+      "lat": -27.59249,
+      "lng": -48.55213
+    },
+    "area_km2": 5.36,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276756",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "coloninha",
+    "name": "Coloninha",
+    "osm": "relation/1647564",
+    "region": "continente",
+    "geo": {
+      "lat": -27.5893,
+      "lng": -48.59182
+    },
+    "area_km2": 0.6,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1647564",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "coqueiros",
+    "name": "Coqueiros",
+    "osm": "relation/4276573",
+    "region": "continente",
+    "geo": {
+      "lat": -27.61012,
+      "lng": -48.57996
+    },
+    "area_km2": 1.76,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276573",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "corrego-grande",
+    "name": "Córrego Grande",
+    "osm": "relation/1975617",
+    "region": "centro",
+    "geo": {
+      "lat": -27.60187,
+      "lng": -48.50693
+    },
+    "area_km2": 6.63,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1975617",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "costa-da-lagoa",
+    "name": "Costa da Lagoa",
+    "osm": "relation/12621802",
+    "region": "lagoa",
+    "geo": {
+      "lat": -27.54254,
+      "lng": -48.46012
+    },
+    "area_km2": 10.91,
+    "wikidata": {
+      "id": "Q10261195",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Costa_da_Lagoa",
+      "image": {
+        "file": "CostaDaLagoaDaConceicao.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/CostaDaLagoaDaConceicao.jpg",
+        "width": 1280,
+        "height": 932,
+        "page_url": "https://commons.wikimedia.org/wiki/File:CostaDaLagoaDaConceicao.jpg",
+        "author": "The original uploader was Cesarious at Portuguese Wikipedia .",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12621802",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10261195",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "costeira-do-pirajubae",
+    "name": "Costeira do Pirajubaé",
+    "osm": "relation/4276542",
+    "region": "sul",
+    "geo": {
+      "lat": -27.63311,
+      "lng": -48.52624
+    },
+    "area_km2": 4.19,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276542",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "daniela",
+    "name": "Daniela",
+    "osm": "relation/1647473",
+    "region": "norte",
+    "geo": {
+      "lat": -27.4515,
+      "lng": -48.53392
+    },
+    "area_km2": 1.58,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1647473",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "estreito",
+    "name": "Estreito",
+    "osm": "relation/1649891",
+    "region": "continente",
+    "geo": {
+      "lat": -27.59032,
+      "lng": -48.57529
+    },
+    "area_km2": 1.53,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1649891",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ingleses",
+    "name": "Ingleses",
+    "osm": "relation/20165574",
+    "region": "norte",
+    "geo": {
+      "lat": -27.43779,
+      "lng": -48.38915
+    },
+    "area_km2": 16.6,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20165574",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "itacorubi",
+    "name": "Itacorubi",
+    "osm": "relation/2051001",
+    "region": "centro",
+    "geo": {
+      "lat": -27.57761,
+      "lng": -48.5087
+    },
+    "area_km2": 12.71,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/2051001",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "itaguacu",
+    "name": "Itaguaçu",
+    "osm": "relation/4276574",
+    "region": "continente",
+    "geo": {
+      "lat": -27.61542,
+      "lng": -48.59147
+    },
+    "area_km2": 0.46,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276574",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jardim-atlantico",
+    "name": "Jardim Atlântico",
+    "osm": "relation/1647565",
+    "region": "continente",
+    "geo": {
+      "lat": -27.58169,
+      "lng": -48.59705
+    },
+    "area_km2": 1.78,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1647565",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jardim-capoeiras",
+    "name": "Jardim Capoeiras",
+    "osm": "relation/20444120",
+    "region": "continente",
+    "geo": {
+      "lat": -27.59897,
+      "lng": -48.60366
+    },
+    "area_km2": 0.47,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20444120",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "joao-paulo",
+    "name": "João Paulo",
+    "osm": "relation/4276523",
+    "region": "centro",
+    "geo": {
+      "lat": -27.56183,
+      "lng": -48.51442
+    },
+    "area_km2": 2.84,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276523",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jose-mendes",
+    "name": "José Mendes",
+    "osm": "relation/4276757",
+    "region": "centro",
+    "geo": {
+      "lat": -27.61165,
+      "lng": -48.54641
+    },
+    "area_km2": 0.55,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276757",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jurere",
+    "name": "Jurerê",
+    "osm": "relation/12622672",
+    "region": "norte",
+    "geo": {
+      "lat": -27.44694,
+      "lng": -48.50112
+    },
+    "area_km2": 12.89,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12622672",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "lagoa-da-conceicao",
+    "name": "Lagoa da Conceição",
+    "osm": "relation/12621803",
+    "region": "lagoa",
+    "geo": {
+      "lat": -27.61049,
+      "lng": -48.46453
+    },
+    "area_km2": 19.71,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12621803",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mocambique",
+    "name": "Moçambique",
+    "osm": "relation/20158585",
+    "region": "leste",
+    "geo": {
+      "lat": -27.52327,
+      "lng": -48.42293
+    },
+    "area_km2": 13.41,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20158585",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monte-cristo",
+    "name": "Monte Cristo",
+    "osm": "relation/1647562",
+    "region": "continente",
+    "geo": {
+      "lat": -27.59055,
+      "lng": -48.60014
+    },
+    "area_km2": 0.59,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1647562",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monte-verde",
+    "name": "Monte Verde",
+    "osm": "relation/4276524",
+    "region": "centro",
+    "geo": {
+      "lat": -27.55898,
+      "lng": -48.49255
+    },
+    "area_km2": 4.95,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276524",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "morro-das-pedras",
+    "name": "Morro das Pedras",
+    "osm": "relation/12618275",
+    "region": "sul",
+    "geo": {
+      "lat": -27.71281,
+      "lng": -48.50442
+    },
+    "area_km2": 1.59,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12618275",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pantanal",
+    "name": "Pantanal",
+    "osm": "relation/1746211",
+    "region": "centro",
+    "geo": {
+      "lat": -27.60873,
+      "lng": -48.51923
+    },
+    "area_km2": 2.33,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1746211",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pantano-do-sul",
+    "name": "Pântano do Sul",
+    "osm": "relation/12618273",
+    "region": "sul",
+    "geo": {
+      "lat": -27.77432,
+      "lng": -48.52081
+    },
+    "area_km2": 34.38,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12618273",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ponta-das-canas",
+    "name": "Ponta das Canas",
+    "osm": "relation/12622513",
+    "region": "norte",
+    "geo": {
+      "lat": -27.39316,
+      "lng": -48.42954
+    },
+    "area_km2": 3.09,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12622513",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-brava",
+    "name": "Praia Brava",
+    "osm": "relation/12622512",
+    "region": "norte",
+    "geo": {
+      "lat": -27.39954,
+      "lng": -48.41343
+    },
+    "area_km2": 2.57,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12622512",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-forte",
+    "name": "Praia do Forte",
+    "osm": "relation/12622673",
+    "region": "norte",
+    "geo": {
+      "lat": -27.43498,
+      "lng": -48.51785
+    },
+    "area_km2": 0.44,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12622673",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ratones",
+    "name": "Ratones",
+    "osm": "relation/12626236",
+    "region": "norte",
+    "geo": {
+      "lat": -27.50834,
+      "lng": -48.47634
+    },
+    "area_km2": 26.7,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12626236",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ribeirao-da-ilha",
+    "name": "Ribeirão da Ilha",
+    "osm": "relation/12618165",
+    "region": "sul",
+    "geo": {
+      "lat": -27.77452,
+      "lng": -48.5641
+    },
+    "area_km2": 22.85,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12618165",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rio-tavares",
+    "name": "Rio Tavares",
+    "osm": "relation/12621704",
+    "region": "sul",
+    "geo": {
+      "lat": -27.65789,
+      "lng": -48.49824
+    },
+    "area_km2": 17.69,
+    "wikidata": {
+      "id": "Q65305970",
+      "description": "bairro em Florianópolis, Santa Catarina",
+      "wikipedia_url": null,
+      "image": {
+        "file": "Vista Aerea do Rio Tavares.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Vista_Aerea_do_Rio_Tavares.jpg/1280px-Vista_Aerea_do_Rio_Tavares.jpg",
+        "width": 1280,
+        "height": 853,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Vista_Aerea_do_Rio_Tavares.jpg",
+        "author": "Agandreta",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12621704",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q65305970",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rio-vermelho",
+    "name": "Rio Vermelho",
+    "osm": "relation/20158583",
+    "region": "leste",
+    "geo": {
+      "lat": -27.49697,
+      "lng": -48.42354
+    },
+    "area_km2": 17.99,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20158583",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "saco-dos-limoes",
+    "name": "Saco dos Limões",
+    "osm": "relation/1746212",
+    "region": "centro",
+    "geo": {
+      "lat": -27.61111,
+      "lng": -48.53477
+    },
+    "area_km2": 3.13,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1746212",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "saco-grande",
+    "name": "Saco Grande",
+    "osm": "relation/4276525",
+    "region": "centro",
+    "geo": {
+      "lat": -27.54336,
+      "lng": -48.49773
+    },
+    "area_km2": 10.98,
+    "wikidata": {
+      "id": "Q10366784",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Saco_Grande",
+      "image": {
+        "file": "Floripa Shopping - 2.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Floripa_Shopping_-_2.jpg/1280px-Floripa_Shopping_-_2.jpg",
+        "width": 1280,
+        "height": 2275,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Floripa_Shopping_-_2.jpg",
+        "author": "Ajmcbarreto",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4276525",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10366784",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sambaqui",
+    "name": "Sambaqui",
+    "osm": "relation/12626076",
+    "region": "norte",
+    "geo": {
+      "lat": -27.48162,
+      "lng": -48.52804
+    },
+    "area_km2": 5.31,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12626076",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "santa-monica",
+    "name": "Santa Mônica",
+    "osm": "relation/1975616",
+    "region": "centro",
+    "geo": {
+      "lat": -27.5906,
+      "lng": -48.50998
+    },
+    "area_km2": 0.59,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/1975616",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "santinho",
+    "name": "Santinho",
+    "osm": "relation/2188228",
+    "region": "norte",
+    "geo": {
+      "lat": -27.47057,
+      "lng": -48.37807
+    },
+    "area_km2": 2.95,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/2188228",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "santo-antonio-de-lisboa",
+    "name": "Santo Antônio de Lisboa",
+    "osm": "relation/12626234",
+    "region": "norte",
+    "geo": {
+      "lat": -27.48778,
+      "lng": -48.51225
+    },
+    "area_km2": 14.42,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12626234",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "tapera-da-base",
+    "name": "Tapera da Base",
+    "osm": "relation/12618163",
+    "region": "sul",
+    "geo": {
+      "lat": -27.69293,
+      "lng": -48.55771
+    },
+    "area_km2": 3.58,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12618163",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trindade",
+    "name": "Trindade",
+    "osm": "relation/3119597",
+    "region": "centro",
+    "geo": {
+      "lat": -27.59724,
+      "lng": -48.52363
+    },
+    "area_km2": 3.32,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/3119597",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "vargem-do-bom-jesus",
+    "name": "Vargem do Bom Jesus",
+    "osm": "relation/2806468",
+    "region": "norte",
+    "geo": {
+      "lat": -27.45256,
+      "lng": -48.42592
+    },
+    "area_km2": 5.12,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/2806468",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "vargem-grande",
+    "name": "Vargem Grande",
+    "osm": "relation/4150419",
+    "region": "norte",
+    "geo": {
+      "lat": -27.47569,
+      "lng": -48.43501
+    },
+    "area_km2": 10.22,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4150419",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "vargem-pequena",
+    "name": "Vargem Pequena",
+    "osm": "relation/12626235",
+    "region": "norte",
+    "geo": {
+      "lat": -27.48026,
+      "lng": -48.46598
+    },
+    "area_km2": 5.93,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12626235",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+{
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q2457088"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://pt.wikipedia.org/wiki/Praia_da_Joaquina"
+    },
+    "image": {
+     "type": "uri",
+     "value": "http://commons.wikimedia.org/wiki/Special:FilePath/Joaquina%20centro.JPG"
+    }
+   }
+  ]
+ }
+}

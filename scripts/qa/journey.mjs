@@ -1,0 +1,248 @@
+#!/usr/bin/env node
+/**
+ * Automatic walk through the prototype journey in headless Chrome (no test framework, no extra
+ * dependency: the Chrome DevTools Protocol over the WebSocket that Node 22 ships).
+ *
+ * It does what used to be done by hand after every big change: free text → quiz → itinerary,
+ * swap / free / move / add / ideas, save to "Minhas viagens", map on phone and desktop, a shared
+ * "view only" link. Each step is checked (pass/fail) and photographed; the screenshots are what the
+ * reviewers (ux-critic, product-critic) look at.
+ *
+ *   npm run qa:journey              # against http://localhost:3000 (npm run dev must be running)
+ *   QA_URL=https://... npm run qa:journey
+ *
+ * Output: .cache/qa/<timestamp>/ with report.md, report.json and the PNGs. Exit code 1 on any failure.
+ */
+import { spawn } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const BASE = (process.env.QA_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const CHROME = process.env.QA_CHROME ?? "google-chrome";
+const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+const OUT = join(".cache", "qa", stamp);
+mkdirSync(OUT, { recursive: true });
+
+const results = [];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function browser(width, height, port) {
+  const chrome = spawn(CHROME, ["--headless=new", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-first-run", `--remote-debugging-port=${port}`, `--window-size=${width},${height}`, "about:blank"], { stdio: "ignore" });
+  let targets = null;
+  for (let i = 0; i < 40 && !targets; i++) {
+    await wait(250);
+    targets = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).catch(() => null);
+  }
+  if (!targets) throw new Error(`Chrome não abriu (${CHROME}). Defina QA_CHROME.`);
+  const ws = new WebSocket(targets.find((t) => t.type === "page").webSocketDebuggerUrl);
+  let id = 0;
+  const waiting = new Map();
+  const errors = [];
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id && waiting.has(m.id)) {
+      waiting.get(m.id)(m.result ?? {});
+      waiting.delete(m.id);
+    }
+    if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception?.description?.split("\n")[0] ?? "exceção");
+  };
+  await new Promise((r) => (ws.onopen = r));
+  const send = (method, params = {}) => new Promise((res) => { waiting.set(++id, res); ws.send(JSON.stringify({ id, method, params })); });
+  await send("Runtime.enable");
+  const ev = async (expression) => (await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true })).result?.value;
+  const go = async (path, ms = 9000) => {
+    await send("Page.navigate", { url: `${BASE}${path}` });
+    await wait(ms);
+  };
+  const shot = async (name) => {
+    const { data } = await send("Page.captureScreenshot", { format: "png" });
+    if (data) writeFileSync(join(OUT, `${name}.png`), Buffer.from(data, "base64"));
+    return `${name}.png`;
+  };
+  /** Polls a condition (the dev server can still be rendering): true as soon as it holds. */
+  const until = async (expression, ms = 8000) => {
+    for (let t = 0; t < ms; t += 250) {
+      if (await ev(expression)) return true;
+      await wait(250);
+    }
+    return false;
+  };
+  const close = () => {
+    ws.close();
+    chrome.kill();
+  };
+  return { ev, go, shot, close, errors, send, until };
+}
+
+/** One check: runs, records pass/fail with a detail and a screenshot. */
+async function check(b, name, fn) {
+  let ok = false;
+  let detail = "";
+  try {
+    const r = await fn();
+    ok = r === true || (typeof r === "object" && r?.ok === true);
+    detail = typeof r === "object" ? (r.detail ?? "") : "";
+  } catch (e) {
+    detail = String(e?.message ?? e);
+  }
+  const file = await b.shot(name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 50)).catch(() => "");
+  if (b.errors.length) detail += ` | erros no console: ${b.errors.splice(0).join("; ")}`;
+  results.push({ name, ok, detail, file });
+  console.log(`${ok ? "✓" : "✗"} ${name}${detail ? ` — ${detail}` : ""}`);
+}
+
+const click = (selectorOrText) =>
+  `(() => { const el = [...document.querySelectorAll("button, a")].find((e) => e.textContent.trim().includes(${JSON.stringify(selectorOrText)})); if (!el) return false; el.click(); return true; })()`;
+const setField = (selector, text) =>
+  `(() => { const t = document.querySelector(${JSON.stringify(selector)}); if (!t) return false; const proto = t.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype; Object.getOwnPropertyDescriptor(proto, "value").set.call(t, ${JSON.stringify(text)}); t.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`;
+
+const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
+
+// ---------------------------------------------------------------- Phone (390 px)
+{
+  const b = await browser(390, 860, 9361);
+  await b.go("/prototipo");
+  await check(b, "Home: campo Conte sua viagem", async () => ({ ok: await b.ev(`!!document.querySelector("textarea")`), detail: (await b.ev(`!!document.querySelector("button[aria-label='Falar em vez de digitar']")`)) ? "com microfone" : "sem microfone neste navegador" }));
+  await b.ev(setField("textarea", "5 dias em Floripa em março, eu e minha namorada, saindo de Curitiba, até R$ 4 mil. Gostamos de praia tranquila e comida boa."));
+  await wait(300);
+  await b.ev(`document.querySelector("form button[type=submit]").click()`);
+  await wait(7000);
+  await check(b, "Texto livre: cartão Entendi e formulário pulado", async () => {
+    const card = await b.ev(`document.querySelector("[role=status] strong")?.parentElement?.innerText ?? ""`);
+    const onQuiz = await b.ev(`location.search.includes("passo=1")`);
+    return { ok: card.includes("Curitiba") && card.includes("5 dias") && onQuiz, detail: card.replace(/\n+/g, " | ").slice(0, 160) };
+  });
+  let questions = 0;
+  for (let i = 0; i < 6; i++) {
+    if (!(await b.ev(`location.pathname.includes("planejar")`))) break;
+    questions++;
+    await b.ev(`(() => { const b = [...document.querySelectorAll("button")].find((x) => /Continuar|Tanto faz/.test(x.textContent)); b?.click(); })()`);
+    await wait(2500);
+  }
+  await wait(6000);
+  await check(b, "Quiz só com o que faltou, até as sugestões", async () => ({ ok: questions <= 3 && (await b.ev(`/sugestoes|montando|roteiro/.test(location.pathname)`)), detail: `${questions} pergunta(s), parou em ${await b.ev("location.pathname")}` }));
+
+  await b.go(ITINERARY);
+  const day2 = `document.querySelectorAll("section[id^=dia-]")[1]`;
+  const names = () => b.ev(`[...${day2}.querySelectorAll("[class*=stopName]")].map((e) => e.textContent).join(" | ")`);
+  await check(b, "Roteiro carregou (dias e paradas)", async () => ({ ok: (await b.ev(`document.querySelectorAll("section[id^=dia-]").length`)) === 4, detail: await names() }));
+  const beforeSwap = await names();
+  await b.ev(`${day2}.querySelector("a[title^=Trocar]").click()`);
+  await wait(1200);
+  await check(b, "Trocar: muda só a parada e avisa", async () => {
+    const note = await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`);
+    return { ok: (await names()) !== beforeSwap && /trocad/.test(note), detail: note };
+  });
+  await b.ev(`(() => { const a = [...${day2}.querySelectorAll("a")].find((x) => x.textContent.trim() === "Deixar livre"); a?.click(); })()`);
+  await wait(1200);
+  await check(b, "Deixar livre: horário vira Tempo livre", async () => ({ ok: (await b.ev(`${day2}.querySelectorAll("[class*=freeSlot]").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`) }));
+  await b.ev(`${day2}.querySelector("[class*=moveMenu] a")?.click()`);
+  await wait(1200);
+  await check(b, "Mover para outro dia", async () => {
+    const note = await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`);
+    return { ok: /foi para o dia/.test(note), detail: note };
+  });
+  await b.ev(`(() => { const a = [...${day2}.querySelectorAll("a")].find((x) => x.textContent.includes("Guardar nas ideias")); a?.click(); })()`);
+  await wait(1200);
+  await check(b, "Guardar nas ideias", async () => ({ ok: (await b.ev(`document.querySelectorAll("#ideias li").length`)) > 0, detail: await b.ev(`document.querySelector("#ideias li strong")?.textContent ?? ""`) }));
+  await b.ev(`(() => { const b2 = [...${day2}.querySelectorAll("button")].find((x) => x.textContent.includes("Adicionar um lugar")); b2?.click(); })()`);
+  await wait(300);
+  await b.ev(setField(`section[id^=dia-]:nth-of-type(n) input[type=search]`, "joaquina"));
+  await wait(400);
+  await check(b, "Adicionar: busca no catálogo", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=addList] li").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=addList] li")?.textContent ?? ""`) }));
+  // A restaurant only Overture has (OSM does not): the search must find it, with its source.
+  const extra = JSON.parse(readFileSync("data/floripa/overture.json", "utf8")).places.find((p) => p.kind === "restaurant" && p.locality === "Florianópolis" && /^[A-Za-zÀ-ú ]{10,30}$/.test(p.name));
+  await b.ev(setField(`section[id^=dia-]:nth-of-type(n) input[type=search]`, extra.name));
+  await check(b, "Adicionar: acha lugar que só o Overture tem", async () => ({
+    ok: await b.until(`[...document.querySelectorAll("[class*=addList] li")].some((li) => li.textContent.includes(${JSON.stringify(extra.name)}) && li.textContent.includes("Overture"))`),
+    detail: extra.name,
+  }));
+  await b.ev(setField(`section[id^=dia-]:nth-of-type(n) input[type=search]`, "joaquina"));
+  await wait(400);
+  await b.ev(`document.querySelector("[class*=addSlots] a")?.click()`);
+  await wait(1200);
+  await b.ev(`document.querySelector("[class*=tripAside]")?.scrollIntoView()`);
+  await b.ev(click("Salvar em Minhas viagens"));
+  await check(b, "Salvar em Minhas viagens", async () => ({ ok: (await b.until(`!!document.querySelector("[class*=savedBadge]") && location.search.includes("salva=")`)) }));
+  await b.ev(`[...document.querySelectorAll("button")].find((x) => x.textContent.trim() === "Mapa")?.click()`);
+  await wait(500);
+  await b.ev(`document.querySelector("[class*=tripMapWrap]")?.scrollIntoView({ block: "end" })`);
+  await wait(7000);
+  await check(b, "Mapa no celular: pins e chips de dia", async () => ({
+    ok: (await b.ev(`document.querySelectorAll("[class*=tripPin]").length`)) > 3 && (await b.ev(`!!document.querySelector("[class*=tripMap] canvas")`)),
+    detail: `${await b.ev(`document.querySelectorAll("[class*=tripPin]").length`)} pins, ${await b.ev(`document.querySelectorAll("[class*=tripMapChips] button").length`)} chips`,
+  }));
+  await b.ev(`[...document.querySelectorAll("[class*=tripMapChips] button")].find((x) => x.textContent.includes("Dia 2"))?.click()`);
+  await wait(3000);
+  await check(b, "Mapa: chip Dia 2 destaca só o dia 2", async () => {
+    const pressed = await b.ev(`[...document.querySelectorAll("[class*=tripMapChips] button")].find((x) => x.getAttribute("aria-pressed") === "true")?.textContent ?? ""`);
+    const dim = await b.ev(`document.querySelectorAll("[class*=tripPinDim]").length`);
+    return { ok: pressed.includes("Dia 2") && dim > 0, detail: `chip ativo "${pressed.trim()}", ${dim} pins apagados` };
+  });
+  await b.go("/prototipo/viagens", 6000);
+  await check(b, "Minhas viagens lista a viagem salva", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=tripList] li").length`)) > 0 }));
+  await b.go(`${ITINERARY}&ver=1`);
+  await check(b, "Link só para ver: sem controles de edição", async () => ({
+    ok: (await b.ev(`!document.querySelector("a[title^=Trocar]") && !![...document.querySelectorAll("a")].find((x) => x.textContent.includes("Editar uma cópia"))`)) === true,
+  }));
+  // Reservar + Já tenho reserva, on a trip that flies (Campinas → Florianópolis).
+  await b.go("/prototipo/roteiro?de=3509502&dias=4&mes=3&destino=florianopolis&chegada=flight");
+  await b.ev(`document.querySelector("[class*=offerRow]")?.closest("[class*=card]")?.scrollIntoView({ block: "center" })`);
+  await wait(500);
+  await check(b, "Reservar: hospedagem e passagens com busca preenchida", async () => {
+    const labels = await b.ev(`[...document.querySelectorAll("[class*=offerBtn]")].map((a) => a.textContent.trim()).join(", ")`);
+    const booking = await b.ev(`[...document.querySelectorAll("[class*=offerBtn]")].find((a) => a.textContent.includes("Booking"))?.href ?? ""`);
+    return { ok: /Booking/.test(labels) && /Google Voos/.test(labels) && booking.includes("checkin="), detail: labels };
+  });
+  await b.ev(click("Informar"));
+  await wait(400);
+  await b.ev(`document.querySelector("form details")?.setAttribute("open", "")`);
+  await b.ev(setField("form details textarea", "Seu voo está confirmado!\nIda - 22/03/2027\nAD 4567 Campinas (VCP) → Florianópolis (FLN)\nPartida 10:15  Chegada 11:35\nVolta - 25/03/2027\nAD 4568 Florianópolis (FLN) → Campinas (VCP)\nPartida 18:40  Chegada 20:00"));
+  await wait(200);
+  await b.ev(click("Ler e-mail"));
+  await wait(400);
+  await b.ev(`document.querySelector("form details")?.scrollIntoView({ block: "start" })`);
+  await check(b, "Já tenho reserva: lê o e-mail colado", async () => {
+    const note = await b.ev(`document.querySelector("form [role=status]")?.textContent ?? ""`);
+    return { ok: /11:35/.test(note) && /18:40/.test(note), detail: note };
+  });
+  await b.ev(click("Usar no roteiro"));
+  await wait(800);
+  await b.ev(`document.querySelector("[class*=bookedList]")?.closest("[class*=card]")?.scrollIntoView({ block: "center" })`);
+  await check(b, "Já tenho reserva: o roteiro respeita os horários e o nº do voo não vai no link", async () => ({
+    ok: await b.until(`location.search.includes("chega=11%3A35") && location.search.includes("parte=18%3A40") && !location.search.includes("4567") && !!document.querySelector("[class*=bookedList]") && /Salvo em Minhas viagens/.test(document.body.innerText)`),
+    detail: await b.ev(`document.querySelector("[class*=bookedList]")?.innerText.replace(/\n+/g, " | ") ?? ""`),
+  }));
+  b.close();
+}
+
+// ---------------------------------------------------------------- Desktop (1440 px)
+{
+  const b = await browser(1440, 900, 9362);
+  await b.go(ITINERARY, 12000);
+  await check(b, "Desktop: mapa fixo ao lado da lista", async () => ({ ok: (await b.ev(`!!document.querySelector("[class*=tripMapSide] canvas")`)) && (await b.ev(`document.querySelectorAll("[class*=tripPin]").length`)) > 3 }));
+  await b.ev(`document.getElementById("dia-3").scrollIntoView()`);
+  await wait(4000);
+  await check(b, "Desktop: o dia em tela fica em destaque no mapa", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=tripPinDim]").length`)) > 0 }));
+  await check(b, "Desktop: aviso de edição não cobre a lateral", async () => {
+    await b.ev(`document.querySelector("a[title^=Trocar]")?.click()`);
+    await wait(1500);
+    const r = await b.ev(`(() => { const a = document.querySelector("[class*=tripAside]").getBoundingClientRect(); const n = document.querySelector("[class*=swapNote]").getBoundingClientRect(); return [Math.round(a.bottom), Math.round(n.top)]; })()`);
+    return { ok: r[0] <= r[1], detail: `lateral até ${r[0]}px, aviso a partir de ${r[1]}px` };
+  });
+  b.close();
+}
+
+const failed = results.filter((r) => !r.ok);
+const md = [
+  `# QA da jornada — ${stamp}`,
+  "",
+  `Base: ${BASE} · ${results.length - failed.length}/${results.length} passaram`,
+  "",
+  ...results.map((r) => `- ${r.ok ? "✅" : "❌"} **${r.name}**${r.detail ? ` — ${r.detail}` : ""} (${r.file})`),
+  "",
+].join("\n");
+writeFileSync(join(OUT, "report.md"), md);
+writeFileSync(join(OUT, "report.json"), JSON.stringify({ base: BASE, stamp, results }, null, 2));
+console.log(`\n${results.length - failed.length}/${results.length} passaram · relatório e prints em ${OUT}`);
+process.exit(failed.length ? 1 : 0);

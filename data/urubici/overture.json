@@ -1,0 +1,3964 @@
+{
+  "release": "2026-11-18.0",
+  "sources": [
+    {
+      "type": "overture",
+      "ref": "s3://overturemaps-us-west-2/release/2026-11-18.0/theme=places (CDLA-Permissive-2.0, © Overture Maps Foundation)",
+      "fetched_at": "2026-11-18"
+    }
+  ],
+  "places": [
+    {
+      "id": "canadas-bar",
+      "overture_id": "8e701c97-376a-4c21-906f-7a0896676582",
+      "kind": "bar",
+      "name": "Canadas Bar",
+      "geo": {
+        "lat": -27.99359,
+        "lng": -49.58294
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bar",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5549984081002"
+    },
+    {
+      "id": "la-man-bistro",
+      "overture_id": "7887b7fa-137d-4b92-bb95-b2077ab9a789",
+      "kind": "bar",
+      "name": "La Man Bistrô",
+      "geo": {
+        "lat": -27.91578,
+        "lng": -49.57229
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "bar",
+      "confidence": 0.85,
+      "website": "",
+      "phone": "+5547996068294"
+    },
+    {
+      "id": "tracado-cervejaria",
+      "overture_id": "85027777-4821-42cb-9c15-929f9be5a2c7",
+      "kind": "bar",
+      "name": "Traçado Cervejaria",
+      "geo": {
+        "lat": -28.00077,
+        "lng": -49.58707
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "brewery",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+5549999969174"
+    },
+    {
+      "id": "vinicola-serra-do-sol",
+      "overture_id": "f89c4c1b-3747-4c04-9a99-538dcb46487b",
+      "kind": "bar",
+      "name": "Vinícola Serra do Sol",
+      "geo": {
+        "lat": -27.99585,
+        "lng": -49.58521
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "winery",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5541998480545"
+    },
+    {
+      "id": "vinicola-urupema",
+      "overture_id": "96c9ce52-f1d2-4c04-86c7-b1993c15581c",
+      "kind": "bar",
+      "name": "Vinícola Urupema",
+      "geo": {
+        "lat": -27.99203,
+        "lng": -49.58234
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "winery",
+      "confidence": 0.82,
+      "website": "https://www.instagram.com/vinicolaurupemaloja/",
+      "phone": "+5549988801181"
+    },
+    {
+      "id": "aconchego-do-sereno-exclusive-chales",
+      "overture_id": "4bb9fe11-81b5-49b0-ae27-6c99ab96bcfd",
+      "kind": "lodging",
+      "name": "Aconchego do Sereno Exclusive Chalés",
+      "geo": {
+        "lat": -28.02314,
+        "lng": -49.59032
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.88,
+      "website": "http://Instagram.com/aconchegodosereno",
+      "phone": "+5548999914156"
+    },
+    {
+      "id": "alma-cabanas-urubici",
+      "overture_id": "97cdbcd3-2705-4250-a0e2-7ba9b03ae1a1",
+      "kind": "lodging",
+      "name": "Alma Cabanas Urubici",
+      "geo": {
+        "lat": -28.00931,
+        "lng": -49.5905
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.85,
+      "website": "https://api.whatsapp.com/message/5VKI3OZPEOZOD1?autoload=1&app_absent=0",
+      "phone": "+554799104075"
+    },
+    {
+      "id": "alma-cabanas-urubici-urubici",
+      "overture_id": "666018cd-e25e-4a03-a9ae-94770224f73f",
+      "kind": "lodging",
+      "name": "Alma Cabanas Urubici",
+      "geo": {
+        "lat": -27.99204,
+        "lng": -49.58189
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.84,
+      "website": "https://api.whatsapp.com/message/5VKI3OZPEOZOD1?autoload=1&app_absent=0",
+      "phone": "+554799104075"
+    },
+    {
+      "id": "altitude-1140-urubici-chales",
+      "overture_id": "292fdd52-af92-47dd-8ee9-3fedd9f8d55e",
+      "kind": "lodging",
+      "name": "Altitude 1140 Urubici - Chalés",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.72,
+      "website": "https://linktr.ee/altitude1140?utm_source=linktree_profile_share&ltsid=0e30cf29-c5f4-4f0f-ba43-8a641220baf0",
+      "phone": "+554991206217"
+    },
+    {
+      "id": "arapy-cabana",
+      "overture_id": "33b6af41-ebd0-4e5e-9b5a-c2e568c6029b",
+      "kind": "lodging",
+      "name": "Arapy Cabana",
+      "geo": {
+        "lat": -27.95371,
+        "lng": -49.57862
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "resort",
+      "confidence": 0.88,
+      "website": null,
+      "phone": "+5549999091184"
+    },
+    {
+      "id": "ayllu-refugio-ecologico",
+      "overture_id": "6a355434-d5d6-4581-bf02-62a72abf2846",
+      "kind": "lodging",
+      "name": "Ayllu Refugio Ecologico",
+      "geo": {
+        "lat": -28.06202,
+        "lng": -49.48589
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.83,
+      "website": "http://www.ayllurefugio.com/",
+      "phone": "+5549991574675"
+    },
+    {
+      "id": "benta-rosa",
+      "overture_id": "c26382c0-d3bf-4d05-9bac-5b5479abe514",
+      "kind": "lodging",
+      "name": "Benta Rosa",
+      "geo": {
+        "lat": -28.05082,
+        "lng": -49.51976
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.77,
+      "website": "https://www.bentarosaurubici.com.br/conheca-urubici",
+      "phone": null
+    },
+    {
+      "id": "benta-rosa-chales-de-luxo",
+      "overture_id": "f8b19418-b7e9-4070-8951-b774aef870ab",
+      "kind": "lodging",
+      "name": "Benta Rosa - Chalés de luxo",
+      "geo": {
+        "lat": -28.00931,
+        "lng": -49.5905
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.76,
+      "website": "https://www.bentarosaurubici.com.br/?fbclid=IwZXh0bgNhZW0CMTAAAR2tHppwfWsrX1jzVh4QMbFP7zlg5aa3e_i2G4TRi36GGYmqlIrpOr8SiKQ_aem_liTDn895FAz64ZFiOuO1Iw",
+      "phone": "+5549999844794"
+    },
+    {
+      "id": "cabana-cheiro-de-mato",
+      "overture_id": "475405e3-d612-4048-9e7c-dc235f968ee3",
+      "kind": "lodging",
+      "name": "Cabana Cheiro de Mato",
+      "geo": {
+        "lat": -28.12027,
+        "lng": -49.6179
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.92,
+      "website": null,
+      "phone": "+5549991628435"
+    },
+    {
+      "id": "cabana-de-montanha-wolken-haus-urubici",
+      "overture_id": "709501f5-cd8a-48d4-bdb0-71032fa4d964",
+      "kind": "lodging",
+      "name": "Cabana de Montanha Wolken Haus Urubici",
+      "geo": {
+        "lat": -28.05689,
+        "lng": -49.51725
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.85,
+      "website": "https://linktr.ee/wolkenhausurubici",
+      "phone": "+5548999624747"
+    },
+    {
+      "id": "cabana-duas-faces",
+      "overture_id": "b56c07d3-571a-4017-9808-e73ea0cf480a",
+      "kind": "lodging",
+      "name": "Cabana Duas Faces",
+      "geo": {
+        "lat": -28.06865,
+        "lng": -49.61106
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.75,
+      "website": null,
+      "phone": "+5547996930205"
+    },
+    {
+      "id": "cabana-fazenda-da-raia",
+      "overture_id": "1b5afe22-9caa-46aa-ba8b-316887c7731d",
+      "kind": "lodging",
+      "name": "Cabana Fazenda da Raia",
+      "geo": {
+        "lat": -28.11235,
+        "lng": -49.65081
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549998010739"
+    },
+    {
+      "id": "cabana-pe-da-serra-dos-bitus",
+      "overture_id": "af67a8b4-a0b2-42be-8bc8-0a302b145c2b",
+      "kind": "lodging",
+      "name": "Cabana Pé Da Serra dos Bitus",
+      "geo": {
+        "lat": -28.06028,
+        "lng": -49.56616
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+5549999742435"
+    },
+    {
+      "id": "cabana-sollua",
+      "overture_id": "9edd656f-b3ab-4609-b865-9ba90e617c84",
+      "kind": "lodging",
+      "name": "Cabana Sollua",
+      "geo": {
+        "lat": -27.92683,
+        "lng": -49.56742
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.82,
+      "website": "http://airbnb.com/h/cabanasollua",
+      "phone": null
+    },
+    {
+      "id": "cabanas-brisa-serrana-urubici",
+      "overture_id": "52ad0f6c-9b7b-4252-8ad9-80e8a56df474",
+      "kind": "lodging",
+      "name": "Cabanas Brisa Serrana Urubici",
+      "geo": {
+        "lat": -27.9585,
+        "lng": -49.67588
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.85,
+      "website": "https://www.multitemporada.com/pt/apartment/HL02H",
+      "phone": "+5548984842441"
+    },
+    {
+      "id": "cabanas-cold-mountain",
+      "overture_id": "f101238f-ad17-4dd8-a7bf-3da71b79e4e5",
+      "kind": "lodging",
+      "name": "Cabanas Cold Mountain",
+      "geo": {
+        "lat": -27.95376,
+        "lng": -49.57828
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.96,
+      "website": "https://www.cabanascoldmountain.com/",
+      "phone": "+5541999031598"
+    },
+    {
+      "id": "cabanas-observatorio",
+      "overture_id": "9ff90051-7f4a-4f4f-9809-36e85f035179",
+      "kind": "lodging",
+      "name": "Cabanas Observatório",
+      "geo": {
+        "lat": -28.01623,
+        "lng": -49.60394
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.92,
+      "website": "https://www.instagram.com/cabanasobservatorio/",
+      "phone": "+5549991280463"
+    },
+    {
+      "id": "cabanas-rota-da-neve",
+      "overture_id": "a16782ec-5769-4bb2-8b8d-595877ec89b2",
+      "kind": "lodging",
+      "name": "Cabanas Rota da Neve",
+      "geo": {
+        "lat": -27.95515,
+        "lng": -49.58004
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.83,
+      "website": "https://www.instagram.com/pousadarotadaneve/",
+      "phone": "+5549999283399"
+    },
+    {
+      "id": "cabanas-urubici",
+      "overture_id": "d8b668a5-e757-438b-9e57-e2479b6f742b",
+      "kind": "lodging",
+      "name": "Cabanas Urubici",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.75,
+      "website": "https://cabanasurubici.com/",
+      "phone": "+5549998047557"
+    },
+    {
+      "id": "cambuim",
+      "overture_id": "5328a99f-78b1-44ba-91ea-2563146d43dc",
+      "kind": "lodging",
+      "name": "Cambuim",
+      "geo": {
+        "lat": -28.08952,
+        "lng": -49.63988
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.92,
+      "website": "http://www.cambuim.com/",
+      "phone": "+5548991492283"
+    },
+    {
+      "id": "campestre-forest-park",
+      "overture_id": "d1b6f3bc-3c4c-4584-805e-636c9f909224",
+      "kind": "lodging",
+      "name": "Campestre Forest Park",
+      "geo": {
+        "lat": -27.97477,
+        "lng": -49.63004
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.97,
+      "website": "https://instagram.com/campestreforestpark?utm_medium=copy_link",
+      "phone": "+5541984531001"
+    },
+    {
+      "id": "camping-da-familia-catarina",
+      "overture_id": "ff683d33-10c8-4522-bbd6-4cd2c2a16e54",
+      "kind": "lodging",
+      "name": "Camping da Família Catarina",
+      "geo": {
+        "lat": -27.94381,
+        "lng": -49.61678
+      },
+      "region": "norte",
+      "locality": null,
+      "category": "campground",
+      "confidence": 0.78,
+      "website": "http://www.campingurubici.com.br/",
+      "phone": "+5549984047208"
+    },
+    {
+      "id": "camping-da-familia-catarina-255cd48d-c25",
+      "overture_id": "255cd48d-c25e-495d-93e8-ea903d10e193",
+      "kind": "lodging",
+      "name": "Camping da Família Catarina",
+      "geo": {
+        "lat": -27.95741,
+        "lng": -49.61924
+      },
+      "region": "norte",
+      "locality": null,
+      "category": "campground",
+      "confidence": 0.73,
+      "website": "http://www.campingurubici.com.br/",
+      "phone": "+5549984047208"
+    },
+    {
+      "id": "camping-do-motochileiro",
+      "overture_id": "cec3f0a4-e38a-4b7c-80a1-22adae5cdce1",
+      "kind": "lodging",
+      "name": "Camping do Motochileiro",
+      "geo": {
+        "lat": -28.06931,
+        "lng": -49.61151
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+554792739491"
+    },
+    {
+      "id": "camping-rio-urubici",
+      "overture_id": "e5a505cf-e322-46e2-a54a-b6b2880d5aad",
+      "kind": "lodging",
+      "name": "Camping Rio Urubici",
+      "geo": {
+        "lat": -28.01625,
+        "lng": -49.59526
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "campground",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+5549999021273"
+    },
+    {
+      "id": "camping-urubici",
+      "overture_id": "81ccf354-78ac-4258-b671-49071b98e7a7",
+      "kind": "lodging",
+      "name": "Camping Urubici",
+      "geo": {
+        "lat": -28.00063,
+        "lng": -49.54813
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "campground",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5547988074715"
+    },
+    {
+      "id": "casa-alternativa-adriana",
+      "overture_id": "a32ec428-9d05-4186-b3e3-ce8f2418eccc",
+      "kind": "lodging",
+      "name": "Casa Alternativa Adriana",
+      "geo": {
+        "lat": -28.01668,
+        "lng": -49.59144
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5549991383543"
+    },
+    {
+      "id": "casa-brognoli-hospedaria",
+      "overture_id": "4253cc04-bd77-4f6a-b731-46565fe8a742",
+      "kind": "lodging",
+      "name": "Casa Brognoli Hospedaria",
+      "geo": {
+        "lat": -28.10941,
+        "lng": -49.64712
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": "http://www.casabrognoli.blogspot.com/",
+      "phone": "+554991220395"
+    },
+    {
+      "id": "casa-brognoli-hospedaria-urubici",
+      "overture_id": "96aa7966-962e-4141-835c-03be8a3497db",
+      "kind": "lodging",
+      "name": "Casa Brognoli Hospedaria",
+      "geo": {
+        "lat": -28.12432,
+        "lng": -49.65533
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": "http://www.casabrognoli.blogspot.com/",
+      "phone": "+554991220395"
+    },
+    {
+      "id": "casa-de-campo-flor-de-lotus",
+      "overture_id": "29cecb67-80d9-43c9-a132-e0ea8b09a1b0",
+      "kind": "lodging",
+      "name": "Casa de campo flor De Lotus",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.79,
+      "website": null,
+      "phone": "+5549991628435"
+    },
+    {
+      "id": "casa-teka-urubici",
+      "overture_id": "a11e992c-6523-48bb-a180-7b8533836990",
+      "kind": "lodging",
+      "name": "Casa Teka Urubici",
+      "geo": {
+        "lat": -27.99467,
+        "lng": -49.58205
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.76,
+      "website": null,
+      "phone": "+5549991721501"
+    },
+    {
+      "id": "casa-temporada-familiaar",
+      "overture_id": "9eefe44e-486e-4e29-85fd-e3c19136aab4",
+      "kind": "lodging",
+      "name": "Casa temporada familiaar",
+      "geo": {
+        "lat": -28.00049,
+        "lng": -49.58825
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.92,
+      "website": null,
+      "phone": "+5549999195807"
+    },
+    {
+      "id": "cascata-dos-amores-hospedagem-e-trilha",
+      "overture_id": "8a79f9a0-19df-4f65-b62c-ed06b34e4063",
+      "kind": "lodging",
+      "name": "Cascata dos Amores - Hospedagem e Trilha",
+      "geo": {
+        "lat": -28.12113,
+        "lng": -49.65286
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.99,
+      "website": "http://www.cascatadosamores.com.br/",
+      "phone": "+5549999685888"
+    },
+    {
+      "id": "celeiro-das-aguas-brancas",
+      "overture_id": "55342b22-1efe-43fc-975e-c9ea9d5280e6",
+      "kind": "lodging",
+      "name": "Celeiro das Águas Brancas",
+      "geo": {
+        "lat": -27.94065,
+        "lng": -49.56109
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.96,
+      "website": "https://hotels.cloudbeds.com/reservas/rktzUo",
+      "phone": "+5547991630274"
+    },
+    {
+      "id": "chale-2-pinheiros",
+      "overture_id": "bfc57198-49c1-4a64-b9c5-eb13d8673d9f",
+      "kind": "lodging",
+      "name": "Chalé 2 Pinheiros",
+      "geo": {
+        "lat": -28.01639,
+        "lng": -49.52732
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.72,
+      "website": null,
+      "phone": "+5547992183564"
+    },
+    {
+      "id": "chale-aguas-brancas",
+      "overture_id": "6fc6ec7d-27ed-400d-a7df-0e0294b4fc76",
+      "kind": "lodging",
+      "name": "Chalé Águas Brancas",
+      "geo": {
+        "lat": -27.95109,
+        "lng": -49.56933
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.8,
+      "website": null,
+      "phone": "+5551985117617"
+    },
+    {
+      "id": "chale-canto-do-rio",
+      "overture_id": "1c8ddd7a-a9cf-4405-a209-7b506c227169",
+      "kind": "lodging",
+      "name": "Chalé Canto do Rio",
+      "geo": {
+        "lat": -28.02023,
+        "lng": -49.59487
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.94,
+      "website": "https://www.airbnb.com.br/users/show/143010000",
+      "phone": "+5549991676950"
+    },
+    {
+      "id": "chales-altos-da-serra",
+      "overture_id": "5f8af43e-9385-441f-a270-72195e08ce11",
+      "kind": "lodging",
+      "name": "Chalés Altos da Serra",
+      "geo": {
+        "lat": -28.06677,
+        "lng": -49.56084
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.75,
+      "website": "https://www.instagram.com/chalealtosdaserra/",
+      "phone": "+5548996357738"
+    },
+    {
+      "id": "chales-manaca-da-serra",
+      "overture_id": "cfe6ddc9-e063-4f5f-8545-f30ffa4144a7",
+      "kind": "lodging",
+      "name": "Chalés Manacá da Serra",
+      "geo": {
+        "lat": -27.98396,
+        "lng": -49.59332
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.82,
+      "website": null,
+      "phone": "+5549999003862"
+    },
+    {
+      "id": "chales-urubici",
+      "overture_id": "bd6dbf96-6b79-4b21-ae00-087807a4f57a",
+      "kind": "lodging",
+      "name": "Chalés Urubici",
+      "geo": {
+        "lat": -27.92663,
+        "lng": -49.56954
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.88,
+      "website": "http://www.chalesurubici.com.br/",
+      "phone": "+5549991980870"
+    },
+    {
+      "id": "chales-vista-bonita-urubici",
+      "overture_id": "3a009e10-61d9-4be9-9180-4e9ed86641d5",
+      "kind": "lodging",
+      "name": "Chales Vista Bonita urubici",
+      "geo": {
+        "lat": -27.97262,
+        "lng": -49.64041
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.78,
+      "website": null,
+      "phone": "+49991968041"
+    },
+    {
+      "id": "chales-vista-bonita-urubici-urubici",
+      "overture_id": "6ff4fade-24f7-4743-9f13-3e4001b245fd",
+      "kind": "lodging",
+      "name": "Chales Vista Bonita urubici",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.78,
+      "website": null,
+      "phone": "+49991968041"
+    },
+    {
+      "id": "chalet-sonho-de-sophia",
+      "overture_id": "dddcea5f-708f-4321-b908-140e65657f49",
+      "kind": "lodging",
+      "name": "Chalet Sonho de Sophia",
+      "geo": {
+        "lat": -28.01381,
+        "lng": -49.60122
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.91,
+      "website": "http://www.google.com/",
+      "phone": "+554991688120"
+    },
+    {
+      "id": "chateau-blanc-urubici",
+      "overture_id": "5d01bc3a-625f-4ca5-bab6-a86f25e8921e",
+      "kind": "lodging",
+      "name": "Chateau Blanc Urubici",
+      "geo": {
+        "lat": -27.95275,
+        "lng": -49.57538
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.97,
+      "website": "https://api.whatsapp.com/send?phone=5549999983221&text=Ola+quero+informacoes",
+      "phone": "+5548991904227"
+    },
+    {
+      "id": "cisne-negro-villarejo",
+      "overture_id": "4ac164c3-1365-4ac8-b8ae-42d57e1c2f7e",
+      "kind": "lodging",
+      "name": "CISNE NEGRO Villarejo",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.86,
+      "website": "http://www.cisnenegrovillarejo.com.br/",
+      "phone": "+5548996962248"
+    },
+    {
+      "id": "condominio-curucaca-vilas-de-campo",
+      "overture_id": "6ad7db2a-08dd-4f98-b63d-de8ea8465561",
+      "kind": "lodging",
+      "name": "Condomínio Curucaca Vilas De Campo",
+      "geo": {
+        "lat": -27.87552,
+        "lng": -49.55441
+      },
+      "region": "norte",
+      "locality": null,
+      "category": "lodging",
+      "confidence": 0.74,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "corvo-branco-estalagem",
+      "overture_id": "91210c19-293d-40d0-a11e-0e0fe746b6c0",
+      "kind": "lodging",
+      "name": "Corvo Branco Estalagem",
+      "geo": {
+        "lat": -28.00935,
+        "lng": -49.48803
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.97,
+      "website": "http://corvobranco.com.br/",
+      "phone": "+5549991508787"
+    },
+    {
+      "id": "eco-pousada-invernador",
+      "overture_id": "3ab8f4e7-9f8f-4296-b7c8-a613efa53194",
+      "kind": "lodging",
+      "name": "Eco Pousada Invernador",
+      "geo": {
+        "lat": -27.97253,
+        "lng": -49.58045
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5547992021560"
+    },
+    {
+      "id": "encanto-fermiano-hospedaria",
+      "overture_id": "4194e004-4e93-4c0f-b7a2-317f5633b954",
+      "kind": "lodging",
+      "name": "Encanto Fermiano Hospedaria",
+      "geo": {
+        "lat": -28.01465,
+        "lng": -49.59242
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.71,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "estalagem-santa-clara",
+      "overture_id": "cb034da1-9076-4d7b-92e0-9763e69e303c",
+      "kind": "lodging",
+      "name": "Estalagem Santa Clara",
+      "geo": {
+        "lat": -28.10358,
+        "lng": -49.64213
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5547996522525"
+    },
+    {
+      "id": "estalagem-santo-antonio",
+      "overture_id": "1c5927f7-e387-4407-93ea-80b9dab5e77a",
+      "kind": "lodging",
+      "name": "Estalagem Santo Antônio",
+      "geo": {
+        "lat": -28.00124,
+        "lng": -49.55401
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+554932784430"
+    },
+    {
+      "id": "estalagem-villa-serrana",
+      "overture_id": "ab6753f5-6bf5-4ed4-91cf-0691c4a410e2",
+      "kind": "lodging",
+      "name": "Estalagem Villa Serrana",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.95,
+      "website": "https://estalagemvillaserrana.com/",
+      "phone": "+5548984512696"
+    },
+    {
+      "id": "estancia-aguas-brancas",
+      "overture_id": "fa5d1173-b81d-4e09-9270-7c3a2d3ad32f",
+      "kind": "lodging",
+      "name": "Estância Águas Brancas",
+      "geo": {
+        "lat": -27.95297,
+        "lng": -49.57684
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.78,
+      "website": "http://estanciaaguasbrancas.wordpress.com/",
+      "phone": "+5551999434953"
+    },
+    {
+      "id": "fazenda-bom-sucesso-urubici",
+      "overture_id": "76f09bb1-31c1-4e28-a379-b41b822bd1e2",
+      "kind": "lodging",
+      "name": "Fazenda Bom Sucesso Urubici",
+      "geo": {
+        "lat": -28.09515,
+        "lng": -49.7831
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.92,
+      "website": "http://www.fazendabomsucessourubici.com/",
+      "phone": "+5547991479451"
+    },
+    {
+      "id": "fazenda-rancho-alegre-urubici",
+      "overture_id": "e190cbc5-ab69-4597-be27-b04ab84597e4",
+      "kind": "lodging",
+      "name": "Fazenda Rancho Alegre- Urubici",
+      "geo": {
+        "lat": -28.08777,
+        "lng": -49.67482
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.91,
+      "website": null,
+      "phone": "+554896760169"
+    },
+    {
+      "id": "green-barn-hotel",
+      "overture_id": "6c718c6a-ec1c-494d-8235-a681bb91e5fc",
+      "kind": "lodging",
+      "name": "Green Barn Hotel",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.87,
+      "website": "https://www.greenbarn.com.br/",
+      "phone": "+5549936186588"
+    },
+    {
+      "id": "grimpa-hospedagem-urubici",
+      "overture_id": "57ee3ccf-83f2-4606-9f72-23962ef90957",
+      "kind": "lodging",
+      "name": "Grimpa Hospedagem Urubici",
+      "geo": {
+        "lat": -27.99277,
+        "lng": -49.58398
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549999054464"
+    },
+    {
+      "id": "grota-urubici",
+      "overture_id": "e96e4a85-8422-4f94-bd97-f02385ad7c0e",
+      "kind": "lodging",
+      "name": "Grota Urubici",
+      "geo": {
+        "lat": -28.05371,
+        "lng": -49.51841
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.77,
+      "website": "http://Grotaurubici.com.br/",
+      "phone": "+5547999580313"
+    },
+    {
+      "id": "guardiao-da-montanha",
+      "overture_id": "cebe666b-44a4-4781-9b73-39d2e55cdc73",
+      "kind": "lodging",
+      "name": "Guardião da Montanha",
+      "geo": {
+        "lat": -28.09438,
+        "lng": -49.63581
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.89,
+      "website": "http://www.guardiaodamontanha.com.br/",
+      "phone": "+554832320654"
+    },
+    {
+      "id": "hope-valley-chales",
+      "overture_id": "031768f4-13ba-4a78-a06a-3242a6d0d730",
+      "kind": "lodging",
+      "name": "Hope Valley Chalés",
+      "geo": {
+        "lat": -28.0132,
+        "lng": -49.50062
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.94,
+      "website": "https://www.chaleemurubici.com.br/",
+      "phone": "+5547996968941"
+    },
+    {
+      "id": "hospedagem-familia-martins",
+      "overture_id": "27544e48-b1cc-4585-9566-656ac2507dc9",
+      "kind": "lodging",
+      "name": "Hospedagem Família Martins",
+      "geo": {
+        "lat": -28.00549,
+        "lng": -49.589
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.92,
+      "website": "https://www.booking.com/hotel/br/casa-da-familia-martins.pt-br.html?aid=376377",
+      "phone": "+5549999646462"
+    },
+    {
+      "id": "hospedaria-kayser-haus",
+      "overture_id": "af949dd7-88ed-4ca9-b245-25da3da9fdfe",
+      "kind": "lodging",
+      "name": "Hospedaria Kayser Haus",
+      "geo": {
+        "lat": -28.01858,
+        "lng": -49.52877
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.72,
+      "website": "https://www.instagram.com/kayserhaus/",
+      "phone": null
+    },
+    {
+      "id": "hospedaria-kayser-haus-chalet",
+      "overture_id": "793824fc-bf8e-43d9-826a-83657d3468c4",
+      "kind": "lodging",
+      "name": "Hospedaria Kayser Haus - Chalet",
+      "geo": {
+        "lat": -27.99728,
+        "lng": -49.55692
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.72,
+      "website": "https://www.instagram.com/kayserhaus/",
+      "phone": null
+    },
+    {
+      "id": "hospedaria-refugio-do-invernador",
+      "overture_id": "1e4641de-5e95-47af-8b46-d904a34879a8",
+      "kind": "lodging",
+      "name": "Hospedaria Refúgio Do Invernador",
+      "geo": {
+        "lat": -27.98219,
+        "lng": -49.55494
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.89,
+      "website": "http://www.refugiodoinvernador.com.br/",
+      "phone": "+5547992351327"
+    },
+    {
+      "id": "hospedaria-refugio-do-invernador-urubici",
+      "overture_id": "9f378ed1-4317-4bbc-8b4f-b5a649cbd10b",
+      "kind": "lodging",
+      "name": "Hospedaria Refúgio Do Invernador",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.87,
+      "website": "http://www.refugiodoinvernador.com.br/",
+      "phone": "+5547992351327"
+    },
+    {
+      "id": "hospedaria-rural-miltinho-costa",
+      "overture_id": "15ffbf5c-7c68-43fb-a523-a0f5c7150a89",
+      "kind": "lodging",
+      "name": "Hospedaria Rural Miltinho Costa",
+      "geo": {
+        "lat": -28.10815,
+        "lng": -49.72017
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.96,
+      "website": null,
+      "phone": "+5549991010809"
+    },
+    {
+      "id": "hospedaria-rural-nossa-senhora-das-gracas",
+      "overture_id": "03c430f2-b4a2-4be0-bfb6-d501aa1d204f",
+      "kind": "lodging",
+      "name": "Hospedaria Rural Nossa Senhora das Graças",
+      "geo": {
+        "lat": -27.98811,
+        "lng": -49.59018
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+554932784040"
+    },
+    {
+      "id": "hostel-armazem-do-heyokah",
+      "overture_id": "c42ab387-f203-40fe-b0d2-2f3c6d62ea3a",
+      "kind": "lodging",
+      "name": "Hostel Armazém do Heyokah",
+      "geo": {
+        "lat": -28.01804,
+        "lng": -49.59274
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+554932785354"
+    },
+    {
+      "id": "hotel-fazenda-serra-do-panelao-urubici-sc",
+      "overture_id": "f816fbe8-9510-4442-8fda-36dac36152ec",
+      "kind": "lodging",
+      "name": "Hotel Fazenda Serra do Panelão - Urubici SC",
+      "geo": {
+        "lat": -27.89914,
+        "lng": -49.58609
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "resort",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5549988010088"
+    },
+    {
+      "id": "il-rifugio-cabanas-de-montanha",
+      "overture_id": "df4c6cbd-7afa-4308-9a17-b8645179eb92",
+      "kind": "lodging",
+      "name": "Il Rifugio Cabanas de Montanha",
+      "geo": {
+        "lat": -28.07955,
+        "lng": -49.50988
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "jardim-das-araucarias-urubici",
+      "overture_id": "710ac83c-6283-4a26-9d0e-d081be781238",
+      "kind": "lodging",
+      "name": "Jardim das Araucarias Urubici",
+      "geo": {
+        "lat": -28.01991,
+        "lng": -49.58482
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.75,
+      "website": "http://airbnb.com/h/cabanapinha",
+      "phone": "+5549991224426"
+    },
+    {
+      "id": "kiriri-ete-pousada-na-serra",
+      "overture_id": "6a7b0f98-6cc8-4b8b-8d5c-1c4e2a42fb6e",
+      "kind": "lodging",
+      "name": "Kiriri-Etê Pousada Na Serra",
+      "geo": {
+        "lat": -27.99014,
+        "lng": -49.58296
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5548991240011"
+    },
+    {
+      "id": "kiriri-ete-urubici-sc",
+      "overture_id": "229c27a1-6e16-433b-9924-d91db7f690f7",
+      "kind": "lodging",
+      "name": "Kiriri-Etê,Urubici,SC",
+      "geo": {
+        "lat": -27.92449,
+        "lng": -49.5692
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.77,
+      "website": "http://www.kiririete.com",
+      "phone": "+554932785481"
+    },
+    {
+      "id": "la-cascata-chales-urubici",
+      "overture_id": "d505721a-0b4a-417c-90a2-32b56ec54611",
+      "kind": "lodging",
+      "name": "La Cascata Chalés - Urubici",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.71,
+      "website": "https://lacascatachales.com/",
+      "phone": "+554796891412"
+    },
+    {
+      "id": "lenha-no-fogo",
+      "overture_id": "ea0a4496-a957-4799-bd71-edc0f579bf39",
+      "kind": "lodging",
+      "name": "Lenha no Fogo",
+      "geo": {
+        "lat": -28.0195,
+        "lng": -49.51179
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+554932782046"
+    },
+    {
+      "id": "lodge-terra-alta-cabanas-boutique",
+      "overture_id": "e79ae485-320a-4c46-9767-8b47380c2909",
+      "kind": "lodging",
+      "name": "Lodge Terra Alta - Cabanas Boutique",
+      "geo": {
+        "lat": -28.05463,
+        "lng": -49.52048
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.86,
+      "website": "https://www.airbnb.com/h/lodgeterraalta",
+      "phone": "+5548992108628"
+    },
+    {
+      "id": "parque-mundo-novo",
+      "overture_id": "495a816e-0fe7-4562-bfb0-73586574afb1",
+      "kind": "lodging",
+      "name": "Parque Mundo Novo",
+      "geo": {
+        "lat": -27.99375,
+        "lng": -49.57007
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "campground",
+      "confidence": 0.88,
+      "website": "https://www.parquemundonovooficial.com.br/",
+      "phone": "+5549991299991"
+    },
+    {
+      "id": "parque-nacional-ecoresort-urubici",
+      "overture_id": "33f33cc7-5639-4b4a-98fb-f9256c00785f",
+      "kind": "lodging",
+      "name": "Parque Nacional Ecoresort - Urubici",
+      "geo": {
+        "lat": -28.01249,
+        "lng": -49.59175
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.94,
+      "website": "https://parnaecoresort.com.br/",
+      "phone": "+5549998090335"
+    },
+    {
+      "id": "plato-dos-ventos-pousada-boutique",
+      "overture_id": "7cd37998-d621-47eb-8b74-cf8711ea8c8e",
+      "kind": "lodging",
+      "name": "Plâto dos Ventos Pousada Boutique",
+      "geo": {
+        "lat": -28.06926,
+        "lng": -49.63151
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.91,
+      "website": null,
+      "phone": "+5549998191374"
+    },
+    {
+      "id": "pousada-abraco-serrano",
+      "overture_id": "b21be806-dda3-472f-9635-0d4eade10f25",
+      "kind": "lodging",
+      "name": "Pousada Abraço Serrano",
+      "geo": {
+        "lat": -27.99559,
+        "lng": -49.56504
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": "https://www.instagram.com/pousada_abraco_serrano/",
+      "phone": "+554932784903"
+    },
+    {
+      "id": "pousada-aconchego",
+      "overture_id": "96ecc9c1-4b2e-4abf-8fde-f76b9538d545",
+      "kind": "lodging",
+      "name": "Pousada Aconchego",
+      "geo": {
+        "lat": -27.9919,
+        "lng": -49.58203
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.93,
+      "website": null,
+      "phone": "+554932784127"
+    },
+    {
+      "id": "pousada-alternativa-angela",
+      "overture_id": "57a47a52-4ae1-4a82-bb80-355c443ebb2c",
+      "kind": "lodging",
+      "name": "Pousada Alternativa Angela",
+      "geo": {
+        "lat": -27.99994,
+        "lng": -49.5868
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.98,
+      "website": "http://ecoviagem.uol.com.br/brasil/santa-catarina/urubici/pousada/casa-alternativa-angela/",
+      "phone": "+5549999991635"
+    },
+    {
+      "id": "pousada-alternativa-viva-serra",
+      "overture_id": "43ecae29-f339-4eb9-b1a7-1124d6269907",
+      "kind": "lodging",
+      "name": "Pousada Alternativa Viva Serra",
+      "geo": {
+        "lat": -28.01817,
+        "lng": -49.59191
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5549991457293"
+    },
+    {
+      "id": "pousada-alternativa-vo-bibi",
+      "overture_id": "a0d29034-8109-4b22-bff8-cbc8296b5767",
+      "kind": "lodging",
+      "name": "Pousada Alternativa Vo Bibi",
+      "geo": {
+        "lat": -28.02356,
+        "lng": -49.59227
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549998185072"
+    },
+    {
+      "id": "pousada-amelia",
+      "overture_id": "f5b77e24-7028-4287-a7eb-a2fc45eb5a5c",
+      "kind": "lodging",
+      "name": "Pousada Amelia",
+      "geo": {
+        "lat": -27.99463,
+        "lng": -49.5843
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+554832785453"
+    },
+    {
+      "id": "pousada-anjos-da-serra",
+      "overture_id": "c7a53344-1371-45f6-b71d-039e8938985a",
+      "kind": "lodging",
+      "name": "Pousada Anjos da Serra",
+      "geo": {
+        "lat": -28.03378,
+        "lng": -49.61497
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5549999905845"
+    },
+    {
+      "id": "pousada-apoema-cabanas-na-serra-pousada-em-urubici",
+      "overture_id": "3fe437b9-bc62-472a-b7e4-460f2b3ebce1",
+      "kind": "lodging",
+      "name": "Pousada Apoema | Cabanas na Serra | Pousada em Urubici",
+      "geo": {
+        "lat": -28.00059,
+        "lng": -49.63805
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": "https://linktr.ee/PousadaApoemaUrubici",
+      "phone": "+5549991887016"
+    },
+    {
+      "id": "pousada-arcanjo-rafael",
+      "overture_id": "dbbe9d21-8642-4d82-986d-633a0a7e0a1b",
+      "kind": "lodging",
+      "name": "Pousada Arcanjo Rafael",
+      "geo": {
+        "lat": -28.01936,
+        "lng": -49.59387
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 1,
+      "website": "http://www.instagram.com/pousadaarcanjorafael",
+      "phone": "+5549991489361"
+    },
+    {
+      "id": "pousada-arcanjo-rafael-urubici",
+      "overture_id": "3c0f3b05-3d7d-4db0-b183-d2ce98ac0ccd",
+      "kind": "lodging",
+      "name": "Pousada Arcanjo Rafael",
+      "geo": {
+        "lat": -28.02273,
+        "lng": -49.59131
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.77,
+      "website": "https://pousadaarcanjorafael.com.br",
+      "phone": "+5549991489361"
+    },
+    {
+      "id": "pousada-aroio-da-barra",
+      "overture_id": "2ea32d28-a6c5-41aa-9452-458e36d25e81",
+      "kind": "lodging",
+      "name": "Pousada Aroio da Barra",
+      "geo": {
+        "lat": -28.05238,
+        "lng": -49.5755
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.88,
+      "website": null,
+      "phone": "+5549991508613"
+    },
+    {
+      "id": "pousada-beija-flor",
+      "overture_id": "3962a62a-3dbd-49e6-b3df-f399c55e7199",
+      "kind": "lodging",
+      "name": "Pousada Beija Flor",
+      "geo": {
+        "lat": -28.01601,
+        "lng": -49.59468
+      },
+      "region": "centro",
+      "locality": null,
+      "category": "bed_and_breakfast",
+      "confidence": 0.77,
+      "website": "http://www.pousadabeijaflorsalinas.com",
+      "phone": "+557536591602"
+    },
+    {
+      "id": "pousada-bela-vista",
+      "overture_id": "0df37cc7-0288-498e-8a3b-710e67a94cb6",
+      "kind": "lodging",
+      "name": "Pousada Bela Vista",
+      "geo": {
+        "lat": -28.01286,
+        "lng": -49.58945
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": "http://www.belavistaurubici.com/",
+      "phone": "+5549991452892"
+    },
+    {
+      "id": "pousada-boa-vista",
+      "overture_id": "effd3c0c-8ea9-4b8d-8634-3bbd81f840a3",
+      "kind": "lodging",
+      "name": "Pousada Boa Vista",
+      "geo": {
+        "lat": -27.99311,
+        "lng": -49.57245
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.89,
+      "website": "https://www.booking.com/hotel/br/pousada-boa-vista-urubici.pt-br.html?aid=376377",
+      "phone": "+5549999351512"
+    },
+    {
+      "id": "pousada-bosque-urubici",
+      "overture_id": "8ce9b5a7-60e7-408a-afdf-be00b4744eba",
+      "kind": "lodging",
+      "name": "Pousada Bosque Urubici",
+      "geo": {
+        "lat": -28.01664,
+        "lng": -49.59266
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.73,
+      "website": "https://bosqueurubici.com.br/",
+      "phone": "+5549991168435"
+    },
+    {
+      "id": "pousada-bosque-urubici-urubici",
+      "overture_id": "3ce633df-026a-4aa9-8b7f-2b7222e1712b",
+      "kind": "lodging",
+      "name": "Pousada Bosque Urubici",
+      "geo": {
+        "lat": -27.99047,
+        "lng": -49.58263
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.71,
+      "website": "https://bosqueurubici.com.br/",
+      "phone": "+5549991168435"
+    },
+    {
+      "id": "pousada-boutique-dom-pietro",
+      "overture_id": "61b567e9-8492-424a-bdb2-8d90832c9df3",
+      "kind": "lodging",
+      "name": "Pousada Boutique Dom Pietro",
+      "geo": {
+        "lat": -27.99865,
+        "lng": -49.58421
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.89,
+      "website": "https://boutiquedompietro.com.br/whatsapp-fb",
+      "phone": "+5549991285228"
+    },
+    {
+      "id": "pousada-cabanas-da-serra",
+      "overture_id": "88ef1c5d-f3a6-4a9d-bf94-6732874770b5",
+      "kind": "lodging",
+      "name": "Pousada Cabanas da Serra",
+      "geo": {
+        "lat": -27.95207,
+        "lng": -49.57865
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 1,
+      "website": "https://cabanasdaserrasc.com",
+      "phone": "+554937330029"
+    },
+    {
+      "id": "pousada-cabanas-xokleng",
+      "overture_id": "dd931631-1a0c-4afc-be39-715f23389f8a",
+      "kind": "lodging",
+      "name": "Pousada Cabanas Xokleng",
+      "geo": {
+        "lat": -28.00818,
+        "lng": -49.59291
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+5549991630407"
+    },
+    {
+      "id": "pousada-cachoeira-da-neve",
+      "overture_id": "3ca9271b-72c3-432f-8b0c-e6c859d522dc",
+      "kind": "lodging",
+      "name": "Pousada Cachoeira da Neve",
+      "geo": {
+        "lat": -28.02624,
+        "lng": -49.59375
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.99,
+      "website": "http://www.anfitrioesdaserra.com/",
+      "phone": "+5548999940328"
+    },
+    {
+      "id": "pousada-caminhos-da-natureza",
+      "overture_id": "fc3e7565-c763-4037-a3c7-d5f49d80a622",
+      "kind": "lodging",
+      "name": "Pousada Caminhos da Natureza",
+      "geo": {
+        "lat": -28.03079,
+        "lng": -49.61542
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.78,
+      "website": "https://www.instagram.com/caminhosdanatureza.urubici/",
+      "phone": "+5549999462849"
+    },
+    {
+      "id": "pousada-caminhos-do-mel",
+      "overture_id": "a8f07427-0845-486a-856a-ace72fa4fd7b",
+      "kind": "lodging",
+      "name": "Pousada Caminhos do Mel",
+      "geo": {
+        "lat": -28.01005,
+        "lng": -49.59184
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.91,
+      "website": null,
+      "phone": "+5549991549630"
+    },
+    {
+      "id": "pousada-caminhos-do-mel-urubici",
+      "overture_id": "34efbe3c-c08c-4de8-b5c6-276f7a70508c",
+      "kind": "lodging",
+      "name": "Pousada Caminhos Do Mel",
+      "geo": {
+        "lat": -28.00727,
+        "lng": -49.53869
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": null,
+      "phone": "+5549991549630"
+    },
+    {
+      "id": "pousada-cantinho-na-serra",
+      "overture_id": "3a46b788-9d4a-4983-bb53-558d56100fe0",
+      "kind": "lodging",
+      "name": "Pousada Cantinho na Serra",
+      "geo": {
+        "lat": -27.99965,
+        "lng": -49.58792
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.98,
+      "website": "https://www.booking.com/hotel/br/cantinho-na-serra-urubici.pt-br.html?label=cantinho-na-serra-urubici",
+      "phone": "+5549991940685"
+    },
+    {
+      "id": "pousada-cantos-e-encantos",
+      "overture_id": "31a6f750-4e63-4938-acd5-2507a882994b",
+      "kind": "lodging",
+      "name": "Pousada Cantos e Encantos",
+      "geo": {
+        "lat": -28.10941,
+        "lng": -49.64712
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": "http://www.pousadacantoseencantos.com/",
+      "phone": "+554991462180"
+    },
+    {
+      "id": "pousada-cantos-e-encantos-urubici",
+      "overture_id": "47ecd0c2-c167-4b99-9c8d-978b588188f2",
+      "kind": "lodging",
+      "name": "Pousada Cantos e Encantos",
+      "geo": {
+        "lat": -28.0921,
+        "lng": -49.64438
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.77,
+      "website": "https://www.pousadacantoseencantos.com",
+      "phone": "+4991462188"
+    },
+    {
+      "id": "pousada-casa-da-serra",
+      "overture_id": "eb7264ab-4e27-45a7-a158-0076621c23b5",
+      "kind": "lodging",
+      "name": "Pousada Casa Da Serra",
+      "geo": {
+        "lat": -28.0192,
+        "lng": -49.59248
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+554932784412"
+    },
+    {
+      "id": "pousada-casa-de-pedra",
+      "overture_id": "1bbcc8c2-8445-4293-8cb0-5ca5b07b4cc1",
+      "kind": "lodging",
+      "name": "Pousada Casa de Pedra",
+      "geo": {
+        "lat": -28.01774,
+        "lng": -49.59332
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.87,
+      "website": null,
+      "phone": "+554932784331"
+    },
+    {
+      "id": "pousada-casarao-da-montanha",
+      "overture_id": "9618d2af-0698-42a9-bbf3-8c4190b6ba2e",
+      "kind": "lodging",
+      "name": "Pousada Casarão Da Montanha",
+      "geo": {
+        "lat": -27.95078,
+        "lng": -49.57769
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.73,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "pousada-chales-no-lago",
+      "overture_id": "d866ef2b-5842-4d0b-adcd-1d9a7ecc2550",
+      "kind": "lodging",
+      "name": "Pousada Chalés no Lago",
+      "geo": {
+        "lat": -27.99855,
+        "lng": -49.58458
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.91,
+      "website": "http://www.pousadachalesnolago.com.br",
+      "phone": "+5549984066099"
+    },
+    {
+      "id": "pousada-chales-no-lago-urubici",
+      "overture_id": "a667fe26-f28b-4dfc-a6e6-56d90b4e3a9b",
+      "kind": "lodging",
+      "name": "Pousada Chalés no Lago",
+      "geo": {
+        "lat": -27.9938,
+        "lng": -49.58274
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.89,
+      "website": "http://www.pousadachalesnolago.com.br",
+      "phone": "+5549984066099"
+    },
+    {
+      "id": "pousada-chua-chua-urubici-sc-pousada-boutique",
+      "overture_id": "8f491c34-a1eb-4912-bafb-7d8045d90b0b",
+      "kind": "lodging",
+      "name": "Pousada Chuá Chuá - Urubici - SC Pousada Boutique",
+      "geo": {
+        "lat": -28.02082,
+        "lng": -49.56729
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.91,
+      "website": null,
+      "phone": "+554932785488"
+    },
+    {
+      "id": "pousada-contos-e-sonhos",
+      "overture_id": "9a434d94-ed1b-42c2-979e-5ec5f19e23ab",
+      "kind": "lodging",
+      "name": "Pousada Contos e Sonhos",
+      "geo": {
+        "lat": -28.01185,
+        "lng": -49.59106
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.91,
+      "website": "https://contosesonhos.com/",
+      "phone": "+5549991506000"
+    },
+    {
+      "id": "pousada-cristal-de-gelo-urubici-sc",
+      "overture_id": "e7971306-9674-4600-b7ec-1441f42a81c6",
+      "kind": "lodging",
+      "name": "Pousada Cristal De Gelo - Urubici - SC",
+      "geo": {
+        "lat": -28.01501,
+        "lng": -49.59441
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": "http://www.booking.com/Share-VBap3pR",
+      "phone": "+5549999305631"
+    },
+    {
+      "id": "pousada-da-celia",
+      "overture_id": "a06e57d0-fd93-47dd-9edc-b5f655303323",
+      "kind": "lodging",
+      "name": "Pousada da Célia",
+      "geo": {
+        "lat": -27.9911,
+        "lng": -49.581
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.96,
+      "website": null,
+      "phone": "+554932784323"
+    },
+    {
+      "id": "pousada-da-gruta",
+      "overture_id": "50b8ab31-1515-43d1-ae1e-2e37cd1ccb48",
+      "kind": "lodging",
+      "name": "Pousada da Gruta",
+      "geo": {
+        "lat": -28.02446,
+        "lng": -49.50057
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.9,
+      "website": "https://instagram.com/grutapousada/",
+      "phone": "+5548999221918"
+    },
+    {
+      "id": "pousada-da-z",
+      "overture_id": "d2cd90d2-2da8-4cb5-9f92-939f1db9e148",
+      "kind": "lodging",
+      "name": "Pousada da Z",
+      "geo": {
+        "lat": -28.02245,
+        "lng": -49.50076
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.83,
+      "website": "http://www.serracatarinense.com/urubici/hospedagens-galeria/6-pousada-da-ze",
+      "phone": "+5549991850092"
+    },
+    {
+      "id": "pousada-dos-pinheiros",
+      "overture_id": "0f9606cc-b740-4190-a127-b224942144f4",
+      "kind": "lodging",
+      "name": "Pousada dos Pinheiros",
+      "geo": {
+        "lat": -28.01839,
+        "lng": -49.52468
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": null,
+      "phone": "+554932785182"
+    },
+    {
+      "id": "pousada-e-bistro-encanto-do-avencal",
+      "overture_id": "23a19a83-6363-43a3-8e44-1ffa337acb37",
+      "kind": "lodging",
+      "name": "Pousada e Bistrô Encanto do Avencal",
+      "geo": {
+        "lat": -28.03092,
+        "lng": -49.60999
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.96,
+      "website": "http://www.pousadaencantodoavencal.com.br/",
+      "phone": "+5549998037888"
+    },
+    {
+      "id": "pousada-e-coloniais-beckhauser",
+      "overture_id": "b5571fea-457c-418c-8651-0c975d3da2d3",
+      "kind": "lodging",
+      "name": "Pousada e Coloniais Beckhauser",
+      "geo": {
+        "lat": -28.01964,
+        "lng": -49.50443
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+554932782019"
+    },
+    {
+      "id": "pousada-edelweiss",
+      "overture_id": "8ec14108-a596-4e50-ad55-86bd3db543d5",
+      "kind": "lodging",
+      "name": "Pousada Edelweiss",
+      "geo": {
+        "lat": -28.06676,
+        "lng": -49.63908
+      },
+      "region": "sudoeste",
+      "locality": null,
+      "category": "hotel",
+      "confidence": 0.74,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "pousada-encanto-do-avencal",
+      "overture_id": "1ec54fcd-31f4-4d9c-9557-76ead85b3852",
+      "kind": "lodging",
+      "name": "Pousada Encanto do Avencal",
+      "geo": {
+        "lat": -28.03213,
+        "lng": -49.6153
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+552071120019"
+    },
+    {
+      "id": "pousada-estrela-do-luar",
+      "overture_id": "585e652c-7111-463b-b27d-45a36d25bf4a",
+      "kind": "lodging",
+      "name": "Pousada estrela do luar",
+      "geo": {
+        "lat": -27.99051,
+        "lng": -49.58259
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.71,
+      "website": null,
+      "phone": "+5549984361303"
+    },
+    {
+      "id": "pousada-figueredo",
+      "overture_id": "7ce189e9-d249-48ff-abea-e263ea25f72e",
+      "kind": "lodging",
+      "name": "Pousada Figueredo",
+      "geo": {
+        "lat": -28.02157,
+        "lng": -49.59214
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.89,
+      "website": null,
+      "phone": "+5549991640175"
+    },
+    {
+      "id": "pousada-final-da-trilha",
+      "overture_id": "9c82368e-66e3-4386-99e9-26da628196a1",
+      "kind": "lodging",
+      "name": "Pousada Final da Trilha",
+      "geo": {
+        "lat": -28.01499,
+        "lng": -49.60585
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.92,
+      "website": null,
+      "phone": "+5549991384320"
+    },
+    {
+      "id": "pousada-flor-de-tuna",
+      "overture_id": "66757c48-a7ec-48e6-8e27-1fd34935cd14",
+      "kind": "lodging",
+      "name": "Pousada Flor de Tuna",
+      "geo": {
+        "lat": -27.99623,
+        "lng": -49.58506
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.99,
+      "website": "http://www.pousadaflordetuna.com.br/",
+      "phone": "+5549991235636"
+    },
+    {
+      "id": "pousada-fogo-eterno",
+      "overture_id": "22e5af99-cf32-4735-bdca-5e5d410e7efe",
+      "kind": "lodging",
+      "name": "Pousada Fogo Eterno",
+      "geo": {
+        "lat": -28.09443,
+        "lng": -49.63872
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.98,
+      "website": "http://www.fogoeterno.com.br/",
+      "phone": "+5549991169094"
+    },
+    {
+      "id": "pousada-jardim-do-buda",
+      "overture_id": "862c41ff-0f41-49c6-bdbf-382a9549616f",
+      "kind": "lodging",
+      "name": "Pousada Jardim do Buda",
+      "geo": {
+        "lat": -28.0282,
+        "lng": -49.61607
+      },
+      "region": "centro",
+      "locality": null,
+      "category": "hotel",
+      "confidence": 0.8,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "pousada-jardim-do-buda-com-cafe-e-piscina",
+      "overture_id": "434a8451-45b1-4876-80b7-46f0578ff285",
+      "kind": "lodging",
+      "name": "Pousada Jardim do Buda com Café e Piscina",
+      "geo": {
+        "lat": -28.03253,
+        "lng": -49.61456
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.92,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "pousada-kaluana",
+      "overture_id": "8fece2bd-5fc6-40af-a3d5-1fec215877c9",
+      "kind": "lodging",
+      "name": "Pousada Kaluanã",
+      "geo": {
+        "lat": -28.01901,
+        "lng": -49.59132
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549998122725"
+    },
+    {
+      "id": "pousada-keke",
+      "overture_id": "f126483f-40a6-4d91-b837-7f8dc09ef5ef",
+      "kind": "lodging",
+      "name": "Pousada Keke",
+      "geo": {
+        "lat": -27.99211,
+        "lng": -49.58499
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.73,
+      "website": null,
+      "phone": "+5549999136697"
+    },
+    {
+      "id": "pousada-lago-da-colina",
+      "overture_id": "5d05728d-ae2d-467d-92d7-8bdd8f2d3144",
+      "kind": "lodging",
+      "name": "Pousada Lago da Colina",
+      "geo": {
+        "lat": -28.09757,
+        "lng": -49.64583
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.98,
+      "website": "http://www.pousadalagodacolina.com.br/",
+      "phone": "+5548991615566"
+    },
+    {
+      "id": "pousada-lago-da-colina-chalet",
+      "overture_id": "b8a123c4-0bba-4c76-a716-d7739fab95e4",
+      "kind": "lodging",
+      "name": "Pousada Lago da Colina - Chalet",
+      "geo": {
+        "lat": -28.09655,
+        "lng": -49.64994
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.98,
+      "website": "http://www.pousadalagodacolina.com.br/",
+      "phone": "+5548991615566"
+    },
+    {
+      "id": "pousada-landhaus",
+      "overture_id": "3a086a90-081c-441d-82a2-74a6c5995571",
+      "kind": "lodging",
+      "name": "Pousada Landhaus",
+      "geo": {
+        "lat": -28.02946,
+        "lng": -49.49617
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.92,
+      "website": "https://www.booking.com/hotel/br/pousada-landhaus.pt-br.html?aid=1726433&label=pousada-landhaus-5WprvHzQYYHAs6KYPeyXnASM456128101578%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atiaud-2007787596709%3Akwd-295211001816%3Alp1031576%3Ali%3Adem%3Adm%3Appccp%3DUmFuZG9tSVYkc2RlIyh9YbC4OlOULAnvcrFmvh1xnqM&sid=f29a8dd1ffc1629d3563404653d046e9&dest_id=-677760;dest_type=city;dist=0;group_adults=2;group_children=0;hapos=1;hpos=1;no_rooms=1;req_adults=2;req_children=0;room1=A%2CA;sb_price_type=total;sr_order=popularity;srepoch=1709401446;srpvid=88937cb0500c02d7;type=total;ucfs=1&",
+      "phone": "+554931910367"
+    },
+    {
+      "id": "pousada-mato-verde",
+      "overture_id": "955e6808-eb32-43d3-a401-597510e0c1d2",
+      "kind": "lodging",
+      "name": "Pousada Mato Verde",
+      "geo": {
+        "lat": -27.99563,
+        "lng": -49.54431
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.83,
+      "website": null,
+      "phone": "+5549984240623"
+    },
+    {
+      "id": "pousada-mato-verde-urubici",
+      "overture_id": "15281292-2dc6-4ce7-88e6-cbda7d3daab8",
+      "kind": "lodging",
+      "name": "Pousada Mato Verde",
+      "geo": {
+        "lat": -28.0118,
+        "lng": -49.52851
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.82,
+      "website": null,
+      "phone": "+5549984240623"
+    },
+    {
+      "id": "pousada-morada-dos-sonhos",
+      "overture_id": "afbc0bbd-e9f8-49c2-9789-3e40e061b074",
+      "kind": "lodging",
+      "name": "Pousada Morada dos Sonhos",
+      "geo": {
+        "lat": -28.01695,
+        "lng": -49.59389
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.98,
+      "website": "https://www.instagram.com/invites/contact/?i=2ejck0rkm1ah&utm_content=l8yxcpu",
+      "phone": "+5549999782535"
+    },
+    {
+      "id": "pousada-paraiso-na-serra",
+      "overture_id": "c6a138c2-fa9d-4669-8ac8-36acd60cdb8b",
+      "kind": "lodging",
+      "name": "Pousada Paraíso na Serra",
+      "geo": {
+        "lat": -28.04717,
+        "lng": -49.48899
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991979607"
+    },
+    {
+      "id": "pousada-pedra-preta",
+      "overture_id": "55eb2e68-b618-43a2-8b6c-1ad3cee3dea4",
+      "kind": "lodging",
+      "name": "Pousada Pedra Preta",
+      "geo": {
+        "lat": -28.01512,
+        "lng": -49.5928
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.98,
+      "website": "https://www.pousadapedrapreta.com.br/",
+      "phone": "+554991999002"
+    },
+    {
+      "id": "pousada-pickler",
+      "overture_id": "36cc5c4e-d0fb-4c1e-ac9a-21ecf33b73a5",
+      "kind": "lodging",
+      "name": "Pousada Pickler",
+      "geo": {
+        "lat": -27.99051,
+        "lng": -49.58259
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.82,
+      "website": null,
+      "phone": "+5549991380810"
+    },
+    {
+      "id": "pousada-professor-verto",
+      "overture_id": "471c8279-f08b-4466-9d74-69c2be547b71",
+      "kind": "lodging",
+      "name": "Pousada Professor Verto",
+      "geo": {
+        "lat": -28.00762,
+        "lng": -49.58796
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+554932785295"
+    },
+    {
+      "id": "pousada-quintal-do-avencal",
+      "overture_id": "fe0be895-4b93-4163-9a85-6226a296833a",
+      "kind": "lodging",
+      "name": "Pousada Quintal do Avencal",
+      "geo": {
+        "lat": -28.02804,
+        "lng": -49.61599
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.71,
+      "website": "http://www.resortecodoavencal.com.br/",
+      "phone": "+5548999725383"
+    },
+    {
+      "id": "pousada-raio-de-luz",
+      "overture_id": "d5237ee4-e360-498f-9501-e2fd1890416f",
+      "kind": "lodging",
+      "name": "Pousada Raio de Luz",
+      "geo": {
+        "lat": -28.02664,
+        "lng": -49.6156
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.92,
+      "website": null,
+      "phone": "+5548984211020"
+    },
+    {
+      "id": "pousada-recanto-da-neve",
+      "overture_id": "d7b0417c-fc39-4133-90a5-e4eb1b91dd60",
+      "kind": "lodging",
+      "name": "Pousada Recanto Da Neve",
+      "geo": {
+        "lat": -27.94373,
+        "lng": -49.55882
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.99,
+      "website": "https://recantodaneve.bukly.com/",
+      "phone": "+5549991750627"
+    },
+    {
+      "id": "pousada-recanto-da-serra",
+      "overture_id": "8a7d0d46-b582-4c5e-a826-2f43a5b91d61",
+      "kind": "lodging",
+      "name": "Pousada Recanto da Serra",
+      "geo": {
+        "lat": -28.01272,
+        "lng": -49.59151
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 1,
+      "website": "http://recantodaserraurubici.com.br/",
+      "phone": "+5549991283465"
+    },
+    {
+      "id": "pousada-refugio-das-araucarias",
+      "overture_id": "b9bb1a8d-58ae-4844-bc2c-27e65033058a",
+      "kind": "lodging",
+      "name": "Pousada Refúgio das Araucárias",
+      "geo": {
+        "lat": -28.01918,
+        "lng": -49.59246
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.96,
+      "website": "http://chalerefugiodasaraucarias.com.br/",
+      "phone": "+5547991587003"
+    },
+    {
+      "id": "pousada-requinte-ponto-rural",
+      "overture_id": "eb06121f-056b-4793-a289-3a53fdf91ddf",
+      "kind": "lodging",
+      "name": "Pousada Requinte Ponto Rural",
+      "geo": {
+        "lat": -28.01403,
+        "lng": -49.60569
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.96,
+      "website": "https://www.instagram.com/requintepontorural/",
+      "phone": "+5549984025091"
+    },
+    {
+      "id": "pousada-requinte-serrano",
+      "overture_id": "f904fbd9-233a-423c-8817-6340eb7dea0d",
+      "kind": "lodging",
+      "name": "Pousada Requinte Serrano",
+      "geo": {
+        "lat": -28.01968,
+        "lng": -49.58499
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": "http://requinteserrano.checkinweb.com.br/",
+      "phone": "+5548991106453"
+    },
+    {
+      "id": "pousada-rural-vale-da-neblina",
+      "overture_id": "01952f30-cca0-453d-b0f6-e7483c0d4dd0",
+      "kind": "lodging",
+      "name": "Pousada Rural Vale Da Neblina",
+      "geo": {
+        "lat": -28.05522,
+        "lng": -49.61262
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": "http://www.pousadavaledaneblina.com.br/",
+      "phone": "+5549991970193"
+    },
+    {
+      "id": "pousada-sabor-da-roca",
+      "overture_id": "fb84c22b-ace1-47f1-b83d-0462aa398cda",
+      "kind": "lodging",
+      "name": "Pousada Sabor da Roça",
+      "geo": {
+        "lat": -28.0521,
+        "lng": -49.43981
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.99,
+      "website": "https://urubicipousadas.wixsite.com/sabordaroca",
+      "phone": "+5548999431943"
+    },
+    {
+      "id": "pousada-sentiero",
+      "overture_id": "2fb8bd10-aa82-4d6b-816f-263e2b5cc033",
+      "kind": "lodging",
+      "name": "Pousada Sentiero",
+      "geo": {
+        "lat": -28.02125,
+        "lng": -49.59262
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991980342"
+    },
+    {
+      "id": "pousada-serra-azul",
+      "overture_id": "4ede7fa0-d496-4617-8118-fe0f295b9811",
+      "kind": "lodging",
+      "name": "Pousada Serra Azul",
+      "geo": {
+        "lat": -28.01336,
+        "lng": -49.5921
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.85,
+      "website": "http://www.pousadaserraazul.com.br",
+      "phone": "+554932785207"
+    },
+    {
+      "id": "pousada-sitio-do-trevo",
+      "overture_id": "b5cb6106-2860-4841-ae0a-b1791f82d3dc",
+      "kind": "lodging",
+      "name": "Pousada Sítio do Trevo",
+      "geo": {
+        "lat": -28.0433,
+        "lng": -49.46738
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.92,
+      "website": "http://pousadasitiodotrevo.placeweb.site",
+      "phone": "+554932782015"
+    },
+    {
+      "id": "pousada-upserra",
+      "overture_id": "e219bb32-4a1d-4575-86d8-d8ba817525a0",
+      "kind": "lodging",
+      "name": "Pousada UpSerra",
+      "geo": {
+        "lat": -27.99422,
+        "lng": -49.5845
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": "https://hotels.cloudbeds.com/reservas/iEzZQa",
+      "phone": "+5549991361707"
+    },
+    {
+      "id": "pousada-valle-do-avencal",
+      "overture_id": "fd5cb168-8f90-4922-bb54-572826270276",
+      "kind": "lodging",
+      "name": "Pousada Valle do Avencal",
+      "geo": {
+        "lat": -28.03554,
+        "lng": -49.61452
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.98,
+      "website": "http://pousadavalledoavencal.com.br/",
+      "phone": "+5549991186699"
+    },
+    {
+      "id": "pousada-valle-do-avencal-urubici",
+      "overture_id": "d171bc0f-047e-4bcb-9643-bb85f3d31610",
+      "kind": "lodging",
+      "name": "Pousada Valle do Avencal",
+      "geo": {
+        "lat": -28.02274,
+        "lng": -49.61769
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.98,
+      "website": "http://pousadavalledoavencal.com.br/",
+      "phone": "+5549991186699"
+    },
+    {
+      "id": "pousada-vila-dos-butias",
+      "overture_id": "12a3c533-1c9e-42ae-9349-440eaaf288e2",
+      "kind": "lodging",
+      "name": "Pousada Vila dos Butias",
+      "geo": {
+        "lat": -28.01793,
+        "lng": -49.59444
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.97,
+      "website": "http://pousadaviladosbutias.com.br/",
+      "phone": "+5548996469307"
+    },
+    {
+      "id": "pousada-villa-toscana-urubici",
+      "overture_id": "cf808d03-ab5e-4a97-8412-4fad90d00612",
+      "kind": "lodging",
+      "name": "Pousada Villa Toscana - Urubici",
+      "geo": {
+        "lat": -28.08878,
+        "lng": -49.57388
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.92,
+      "website": "http://villatoscanaurubici.com.br/",
+      "phone": null
+    },
+    {
+      "id": "pousada-villagio-colorata",
+      "overture_id": "12e24ab6-672a-49fb-8b48-46b89cc52fbd",
+      "kind": "lodging",
+      "name": "Pousada Villagio Colorata",
+      "geo": {
+        "lat": -28.10971,
+        "lng": -49.6481
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.79,
+      "website": null,
+      "phone": "+5549998401047"
+    },
+    {
+      "id": "pousada-vo-julia",
+      "overture_id": "945e7532-7236-4d9e-8738-8b2532c1846f",
+      "kind": "lodging",
+      "name": "Pousada Vo Julia",
+      "geo": {
+        "lat": -27.98364,
+        "lng": -49.5816
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5549999959440"
+    },
+    {
+      "id": "pousadaflocosdeneve",
+      "overture_id": "caa1c987-0a2d-4936-abc6-9e91f5b0cacb",
+      "kind": "lodging",
+      "name": "Pousadaflocosdeneve",
+      "geo": {
+        "lat": -27.99182,
+        "lng": -49.49749
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": null,
+      "phone": "+5547988808918"
+    },
+    {
+      "id": "pousadatioladi",
+      "overture_id": "831f8038-93ea-4268-b321-63a83bda5868",
+      "kind": "lodging",
+      "name": "Pousadatioladi",
+      "geo": {
+        "lat": -27.99769,
+        "lng": -49.58593
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.95,
+      "website": "http://tioladiurub.wixsite.com/pousadatioladi",
+      "phone": "+49984163004"
+    },
+    {
+      "id": "quinta-do-invernador",
+      "overture_id": "ac50a115-48da-4221-b515-82864b1beff1",
+      "kind": "lodging",
+      "name": "Quinta do Invernador",
+      "geo": {
+        "lat": -27.97608,
+        "lng": -49.57091
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.87,
+      "website": null,
+      "phone": "+5549998179973"
+    },
+    {
+      "id": "quinta-do-rio-do-bispo-hospedagem",
+      "overture_id": "58021dac-2254-4b7c-b3af-2254a9eb0912",
+      "kind": "lodging",
+      "name": "Quinta do Rio do Bispo - Hospedagem",
+      "geo": {
+        "lat": -28.01185,
+        "lng": -49.59106
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.73,
+      "website": "http://www.quintadoriodobispo.com.br/",
+      "phone": "+5548996441544"
+    },
+    {
+      "id": "quinta-do-rio-do-bispo-hospedagem-urubici",
+      "overture_id": "853b6f15-042b-4a90-8dba-97c4121268e7",
+      "kind": "lodging",
+      "name": "Quinta do Rio do Bispo - Hospedagem",
+      "geo": {
+        "lat": -27.99067,
+        "lng": -49.58287
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.73,
+      "website": null,
+      "phone": "+5548996441544"
+    },
+    {
+      "id": "quinta-do-vale-urubici-cabana-com-banheira-e-casa-de-campo-familia",
+      "overture_id": "0615cf7a-691c-4e63-acad-06f01d502964",
+      "kind": "lodging",
+      "name": "Quinta do Vale Urubici - Cabana com Banheira e Casa de Campo Família",
+      "geo": {
+        "lat": -27.98085,
+        "lng": -49.53313
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.86,
+      "website": "https://www.instagram.com/quintadovaleurubici",
+      "phone": "+5547984032878"
+    },
+    {
+      "id": "raiz-da-serra-urubici",
+      "overture_id": "f3982ee0-76b5-4e64-aa1c-07e6d1c44959",
+      "kind": "lodging",
+      "name": "Raiz da Serra Urubici",
+      "geo": {
+        "lat": -28.01498,
+        "lng": -49.59339
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5549991175980"
+    },
+    {
+      "id": "recanto-das-araucarias",
+      "overture_id": "7675bf73-c840-4a85-9cc1-bbc50a399af7",
+      "kind": "lodging",
+      "name": "Recanto das Araucárias",
+      "geo": {
+        "lat": -27.95376,
+        "lng": -49.57399
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": null,
+      "phone": "+5547997648354"
+    },
+    {
+      "id": "recanto-do-maragato",
+      "overture_id": "1d4115a1-69b2-4855-a705-6f16d0622430",
+      "kind": "lodging",
+      "name": "Recanto do Maragato",
+      "geo": {
+        "lat": -27.94234,
+        "lng": -49.69735
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.87,
+      "website": null,
+      "phone": "+5547999937222"
+    },
+    {
+      "id": "recanto-luz-da-serra",
+      "overture_id": "13e055c0-f6ec-4d8d-9d0d-7b51ad8e58aa",
+      "kind": "lodging",
+      "name": "Recanto Luz da Serra",
+      "geo": {
+        "lat": -28.09056,
+        "lng": -49.63694
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.97,
+      "website": "https://www.instagram.com/recantoluzdaserra/",
+      "phone": "+5548999807432"
+    },
+    {
+      "id": "recanto-tambe-urubici-sc",
+      "overture_id": "99f03317-46da-45b4-bdd6-fc9b15ade777",
+      "kind": "lodging",
+      "name": "Recanto També - Urubici SC",
+      "geo": {
+        "lat": -28.16786,
+        "lng": -49.68399
+      },
+      "region": "sudoeste",
+      "locality": null,
+      "category": "hotel",
+      "confidence": 0.77,
+      "website": null,
+      "phone": "+49991496644"
+    },
+    {
+      "id": "refugio-altos-do-campestre",
+      "overture_id": "ee963cfe-aed0-479b-aefd-512236ee81f7",
+      "kind": "lodging",
+      "name": "Refúgio Altos do Campestre",
+      "geo": {
+        "lat": -27.99362,
+        "lng": -49.66198
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.88,
+      "website": "https://whats.link/refugioaltoscampestre?fbclid=PAAaY3JPxwGh9e12z9ewgucHMq5kh3GL-EJU5lHP_geGRtzGaUqRylXuwrvqk",
+      "phone": "+5547991943484"
+    },
+    {
+      "id": "refugio-da-montanha-hospedagem",
+      "overture_id": "9192b8a9-1614-41fd-9080-ef19147d74ca",
+      "kind": "lodging",
+      "name": "Refúgio da Montanha Hospedagem",
+      "geo": {
+        "lat": -27.99375,
+        "lng": -49.57007
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.88,
+      "website": null,
+      "phone": "+5541996456929"
+    },
+    {
+      "id": "refugio-do-sol-campestre",
+      "overture_id": "4814aa99-aecb-483f-a5cb-f4c4bdf3d434",
+      "kind": "lodging",
+      "name": "Refúgio do sol campestre",
+      "geo": {
+        "lat": -27.99051,
+        "lng": -49.58259
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.85,
+      "website": null,
+      "phone": "+5547996269828"
+    },
+    {
+      "id": "refugio-em-urubici",
+      "overture_id": "40a1f1eb-0272-42d0-ad58-36ce44c93237",
+      "kind": "lodging",
+      "name": "Refúgio em Urubici",
+      "geo": {
+        "lat": -28.01749,
+        "lng": -49.58913
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5549991737422"
+    },
+    {
+      "id": "refugio-terras-do-sul-urubici",
+      "overture_id": "a7b945cf-ce25-449b-9cd5-c4606a52e1d6",
+      "kind": "lodging",
+      "name": "Refúgio Terras do Sul",
+      "geo": {
+        "lat": -28.06259,
+        "lng": -49.42749
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "campground",
+      "confidence": 0.97,
+      "website": "http://www.terrasdosul.eco.br/",
+      "phone": "+5548999539953"
+    },
+    {
+      "id": "refugio-thaiji",
+      "overture_id": "3dc98305-2cbf-4fdf-bfec-26750a77a261",
+      "kind": "lodging",
+      "name": "Refúgio Thaiji",
+      "geo": {
+        "lat": -27.99698,
+        "lng": -49.63472
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.94,
+      "website": "https://refugiothaiji.taplink.ws/",
+      "phone": "+5548998645189"
+    },
+    {
+      "id": "refugio-xaxim",
+      "overture_id": "2bcb1506-b68c-4f04-b90e-872ff544fb6f",
+      "kind": "lodging",
+      "name": "Refugio Xaxim",
+      "geo": {
+        "lat": -28.09191,
+        "lng": -49.6356
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.88,
+      "website": "http://www.refugioxaxim.com.br",
+      "phone": "+5549991147989"
+    },
+    {
+      "id": "rio-canoas",
+      "overture_id": "e38472a7-693d-4386-bc9e-9ec170c83789",
+      "kind": "lodging",
+      "name": "Rio Canoas",
+      "geo": {
+        "lat": -28.01606,
+        "lng": -49.59313
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.74,
+      "website": "http://www.riocanoas.com.br/",
+      "phone": "+5549984218752"
+    },
+    {
+      "id": "rio-canoas-urubici",
+      "overture_id": "d9764fa3-3809-45b9-9fbb-6b642b1b1428",
+      "kind": "lodging",
+      "name": "Rio Canoas",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.72,
+      "website": "http://www.riocanoas.com.br/",
+      "phone": "+5549984218752"
+    },
+    {
+      "id": "rio-sete-quedas",
+      "overture_id": "dd742855-5a6e-45e9-b65e-32b0d1a91060",
+      "kind": "lodging",
+      "name": "Rio Sete Quedas",
+      "geo": {
+        "lat": -27.97092,
+        "lng": -49.63234
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+554932784115"
+    },
+    {
+      "id": "santa-barbara-urubici",
+      "overture_id": "cd75ce17-6ee4-43d0-963c-4e7d26250cf8",
+      "kind": "lodging",
+      "name": "Santa Barbara Urubici",
+      "geo": {
+        "lat": -28.01641,
+        "lng": -49.59504
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.72,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "santa-vista-urubici",
+      "overture_id": "637b1d02-47bf-456a-8b32-337397b6914c",
+      "kind": "lodging",
+      "name": "Santa Vista Urubici",
+      "geo": {
+        "lat": -27.99375,
+        "lng": -49.57007
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "bed_and_breakfast",
+      "confidence": 0.78,
+      "website": "https://lnk.bio/santavistaurubici",
+      "phone": "+5549988786565"
+    },
+    {
+      "id": "sentiero-collection",
+      "overture_id": "04f0e35b-af56-43bc-b5ba-2c70cf06a58f",
+      "kind": "lodging",
+      "name": "Sentiero Collection",
+      "geo": {
+        "lat": -28.02154,
+        "lng": -49.59216
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.8,
+      "website": null,
+      "phone": "+5549991596862"
+    },
+    {
+      "id": "serra-do-panelao",
+      "overture_id": "620998ce-cea3-4bca-9fce-2c30c8dbe050",
+      "kind": "lodging",
+      "name": "Serra do Panelão",
+      "geo": {
+        "lat": -27.99017,
+        "lng": -49.58298
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.96,
+      "website": "http://www.serradopanelao.com.br/",
+      "phone": "+554932784566"
+    },
+    {
+      "id": "sitio-anjo-gabriel-casa-de-temporada",
+      "overture_id": "ec3da71d-9e0b-4223-8feb-c19b79358f8c",
+      "kind": "lodging",
+      "name": "Sítio anjo Gabriel casa de temporada",
+      "geo": {
+        "lat": -28.01167,
+        "lng": -49.59084
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.85,
+      "website": null,
+      "phone": "+5549991679266"
+    },
+    {
+      "id": "sitio-anjo-gabriel-casa-de-temporada-urubici",
+      "overture_id": "17db4322-0874-40aa-aa35-1cf09137b852",
+      "kind": "lodging",
+      "name": "Sítio anjo Gabriel casa de temporada",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "private_lodging",
+      "confidence": 0.83,
+      "website": null,
+      "phone": "+5549991679266"
+    },
+    {
+      "id": "sitio-arroio-da-serra",
+      "overture_id": "f1d7dada-8288-4a5f-a229-37115e5e8548",
+      "kind": "lodging",
+      "name": "Sítio Arroio da Serra",
+      "geo": {
+        "lat": -27.95354,
+        "lng": -49.65126
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.91,
+      "website": "http://www.sitioarroiodaserra.com/",
+      "phone": "+554932784244"
+    },
+    {
+      "id": "sitio-encanto-da-natureza",
+      "overture_id": "c52677e3-8414-4089-a936-4c1c1ff69f9d",
+      "kind": "lodging",
+      "name": "Sítio Encanto da Natureza",
+      "geo": {
+        "lat": -28.07069,
+        "lng": -49.5653
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.91,
+      "website": "http://acolhida.com.br/propriedades/serra-catarinens/urubici/pousada-encanto-da-natureza/",
+      "phone": "+5549991120278"
+    },
+    {
+      "id": "sombra-das-araucarias",
+      "overture_id": "44c28783-45ad-40e4-b32d-1c524bd0c56d",
+      "kind": "lodging",
+      "name": "Sombra das Araucárias",
+      "geo": {
+        "lat": -28.11987,
+        "lng": -49.61797
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": null,
+      "phone": "+5549991158916"
+    },
+    {
+      "id": "the-hill-farm",
+      "overture_id": "695a44c8-5538-42d2-83b0-c85b4136059e",
+      "kind": "lodging",
+      "name": "The Hill Farm",
+      "geo": {
+        "lat": -27.99644,
+        "lng": -49.56751
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.82,
+      "website": "https://bit.ly/Agenda-TheHillFarm",
+      "phone": "+554991162033"
+    },
+    {
+      "id": "ux-container-guesthouse",
+      "overture_id": "4f3d0098-a0a0-4678-bb32-a934f0deae8d",
+      "kind": "lodging",
+      "name": "UX Container Guesthouse",
+      "geo": {
+        "lat": -28.0196,
+        "lng": -49.59241
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.94,
+      "website": "http://www.uxurubici.com.br/",
+      "phone": "+5549991004004"
+    },
+    {
+      "id": "vale-dourado-cabanas-urubici-sc",
+      "overture_id": "26484cfb-fe7e-4126-a0be-b0e5041420b0",
+      "kind": "lodging",
+      "name": "Vale Dourado Cabanas - Urubici/SC",
+      "geo": {
+        "lat": -27.95371,
+        "lng": -49.57862
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.7,
+      "website": "https://valedouradocabanasurubici.site.hotelariaweb.com/",
+      "phone": "+5549999253901"
+    },
+    {
+      "id": "vale-mandacaia",
+      "overture_id": "b9a091d7-28f5-489f-bdaa-172d8367254b",
+      "kind": "lodging",
+      "name": "Vale Mandaçaia",
+      "geo": {
+        "lat": -28.14064,
+        "lng": -49.63999
+      },
+      "region": "sudoeste",
+      "locality": "Urubici",
+      "category": "inn",
+      "confidence": 0.77,
+      "website": "https://www.valemandacaia.com.br",
+      "phone": null
+    },
+    {
+      "id": "villa-pasargada",
+      "overture_id": "47de32ca-5d04-4880-b5a9-5b25d39436e6",
+      "kind": "lodging",
+      "name": "Villa Pasargada",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "hotel",
+      "confidence": 0.74,
+      "website": null,
+      "phone": "+5548999430431"
+    },
+    {
+      "id": "villaggio-da-serra",
+      "overture_id": "0b2b51f7-9077-48de-9643-534d6542df7b",
+      "kind": "lodging",
+      "name": "Villaggio da Serra",
+      "geo": {
+        "lat": -27.99181,
+        "lng": -49.58061
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "lodging",
+      "confidence": 0.91,
+      "website": "https://www.instagram.com/villaggiodaserra/",
+      "phone": "+5548999323172"
+    },
+    {
+      "id": "a-taberna",
+      "overture_id": "39004542-2327-4d37-8ff9-fc826fe4ce9e",
+      "kind": "restaurant",
+      "name": "A Taberna",
+      "geo": {
+        "lat": -27.98501,
+        "lng": -49.58172
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.71,
+      "website": "http://atabernabistro.placeweb.site",
+      "phone": "+556533822795"
+    },
+    {
+      "id": "avencal-chocolates",
+      "overture_id": "efa722c2-777e-4506-9f5f-cf34b438d307",
+      "kind": "restaurant",
+      "name": "Avencal Chocolates",
+      "geo": {
+        "lat": -28.04987,
+        "lng": -49.38132
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.96,
+      "website": "https://www.instagram.com/avencalchocolates",
+      "phone": "+5548991121230"
+    },
+    {
+      "id": "baio-pasteis-e-afins",
+      "overture_id": "c2c5b792-ccaa-4fa2-9d18-8af9e08908a5",
+      "kind": "restaurant",
+      "name": "Baio Pastéis e Afins",
+      "geo": {
+        "lat": -28.01499,
+        "lng": -49.59351
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+5549999345352"
+    },
+    {
+      "id": "bodegao-da-serra",
+      "overture_id": "8cf086cf-aafa-4d47-b256-3d6f028c307e",
+      "kind": "restaurant",
+      "name": "Bodegão da Serra",
+      "geo": {
+        "lat": -27.99746,
+        "lng": -49.58546
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.97,
+      "website": "http://Instagram.com/bodegaodaserra",
+      "phone": "+554991979007"
+    },
+    {
+      "id": "cacau-serra-chocolates",
+      "overture_id": "d778ac66-c8bb-48c7-8ca5-0b52d1fe207c",
+      "kind": "restaurant",
+      "name": "Cacau Serra Chocolates",
+      "geo": {
+        "lat": -27.99226,
+        "lng": -49.58263
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.77,
+      "website": null,
+      "phone": "+5549991113322"
+    },
+    {
+      "id": "cafe-colonial-rio-dos-bugres",
+      "overture_id": "9c8a3a13-8c84-4b0f-bb59-79a24e38f097",
+      "kind": "restaurant",
+      "name": "Café Colonial Rio dos Bugres",
+      "geo": {
+        "lat": -27.9731,
+        "lng": -49.51077
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "coffee_shop",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5549999578279"
+    },
+    {
+      "id": "cafe-colonial-rio-dos-bugres-urubici",
+      "overture_id": "41410e3a-bd82-4333-bfe0-d133f24ab3ed",
+      "kind": "restaurant",
+      "name": "Café Colonial Rio dos Bugres",
+      "geo": {
+        "lat": -28.00382,
+        "lng": -49.58881
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "coffee_shop",
+      "confidence": 0.85,
+      "website": null,
+      "phone": "+5549999578279"
+    },
+    {
+      "id": "cafe-el-torrador",
+      "overture_id": "dd12faa7-9787-4f30-b316-78695f5dde22",
+      "kind": "restaurant",
+      "name": "Café El Torrador",
+      "geo": {
+        "lat": -27.99055,
+        "lng": -49.58294
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "coffee_shop",
+      "confidence": 0.96,
+      "website": null,
+      "phone": "+49991272540"
+    },
+    {
+      "id": "caffe-emporio",
+      "overture_id": "3ae41d2f-c306-4716-9029-e4bf0d2ca65a",
+      "kind": "restaurant",
+      "name": "Caffè Empório",
+      "geo": {
+        "lat": -28.04104,
+        "lng": -49.48495
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.75,
+      "website": null,
+      "phone": "+5549999700851"
+    },
+    {
+      "id": "churrascaria-e-restaurante-amorim",
+      "overture_id": "a4524602-ce8d-4237-b4d4-779f294fcf0c",
+      "kind": "restaurant",
+      "name": "Churrascaria e Restaurante Amorim",
+      "geo": {
+        "lat": -27.98766,
+        "lng": -49.58189
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": "http://churrascariaerestauranteamorim1.placeweb.site",
+      "phone": "+554932784491"
+    },
+    {
+      "id": "churrascaria-querencia",
+      "overture_id": "11aaaba2-6330-47f1-b63e-46685e502ecc",
+      "kind": "restaurant",
+      "name": "Churrascaria Querência",
+      "geo": {
+        "lat": -27.99389,
+        "lng": -49.58409
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.92,
+      "website": "https://instagram.com/querenciaurubici",
+      "phone": "+5549991006467"
+    },
+    {
+      "id": "churrascaria-tradicao",
+      "overture_id": "f113eea0-0a1a-44b7-a28a-d6c95febd41e",
+      "kind": "restaurant",
+      "name": "Churrascaria Tradição",
+      "geo": {
+        "lat": -27.99389,
+        "lng": -49.58407
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.96,
+      "website": null,
+      "phone": "+554932785179"
+    },
+    {
+      "id": "deido-lanches",
+      "overture_id": "fb475a13-e131-44ee-86fc-67bade09cceb",
+      "kind": "restaurant",
+      "name": "Deido Lanches",
+      "geo": {
+        "lat": -27.98994,
+        "lng": -49.58471
+      },
+      "region": "norte",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5549984298969"
+    },
+    {
+      "id": "don-ventura-restaurante",
+      "overture_id": "ef9ac227-e383-4eb8-a333-916093f59583",
+      "kind": "restaurant",
+      "name": "Don Ventura Restaurante",
+      "geo": {
+        "lat": -28.04819,
+        "lng": -49.61632
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5549998314228"
+    },
+    {
+      "id": "encontro-das-serras-choperia-e-petiscaria",
+      "overture_id": "4fbe0a09-ca67-452e-b068-74ea7b054fb1",
+      "kind": "restaurant",
+      "name": "Encontro das Serras Choperia e Petiscaria",
+      "geo": {
+        "lat": -28.01752,
+        "lng": -49.5913
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.83,
+      "website": null,
+      "phone": "+5549991861876"
+    },
+    {
+      "id": "instaladora-lalaio-materiais-eletricos-hidraulico-e-gas-urubici",
+      "overture_id": "0402214b-eb4a-46f0-b340-42b76d7bfdd4",
+      "kind": "restaurant",
+      "name": "Instaladora Lalaio Materiais Elétricos, Hidráulico e Gás - Urubici",
+      "geo": {
+        "lat": -28.00578,
+        "lng": -49.58898
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.91,
+      "website": "https://linktr.ee/instaladoralalaiosobrenos",
+      "phone": "+5549991614962"
+    },
+    {
+      "id": "la-morena",
+      "overture_id": "0267e8fb-c4cb-4d11-9920-0dadf6160f89",
+      "kind": "restaurant",
+      "name": "Lá Morena",
+      "geo": {
+        "lat": -28.00053,
+        "lng": -49.58703
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991444931"
+    },
+    {
+      "id": "mio-sorvete-artesanal",
+      "overture_id": "3004fcbb-28a7-4f0f-89d6-868f76384388",
+      "kind": "restaurant",
+      "name": "Mio Sorvete Artesanal",
+      "geo": {
+        "lat": -28.01272,
+        "lng": -49.5915
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.96,
+      "website": "https://www.instagram.com/invites/contact/?i=y1b2sa7n07f8&utm_content=p04wy5w",
+      "phone": null
+    },
+    {
+      "id": "mizur-gastrobar",
+      "overture_id": "40d5b036-11aa-4d59-8236-3e62d0f8e162",
+      "kind": "restaurant",
+      "name": "Mizur GastroBar",
+      "geo": {
+        "lat": -28.0048,
+        "lng": -49.5888
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.97,
+      "website": "https://www.instagram.com/mizurgastrobar/",
+      "phone": "+5584981195350"
+    },
+    {
+      "id": "moon-gastrobar-drinks-e-gastronomia-em-urubici",
+      "overture_id": "95f799d8-9163-4d88-acf4-2c3944e52f6f",
+      "kind": "restaurant",
+      "name": "Moon Gastrobar | Drinks & Gastronomia em Urubici",
+      "geo": {
+        "lat": -28.00999,
+        "lng": -49.59081
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.97,
+      "website": "https://instagram.com/moon.urubici",
+      "phone": "+5549998253117"
+    },
+    {
+      "id": "one-coffe-cafeteria",
+      "overture_id": "a3fdbe64-9e1d-4b4c-8a41-6d57090d9fff",
+      "kind": "restaurant",
+      "name": "One Coffe Cafeteria",
+      "geo": {
+        "lat": -28.01271,
+        "lng": -49.59152
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "cafe",
+      "confidence": 0.92,
+      "website": null,
+      "phone": "+5549988073723"
+    },
+    {
+      "id": "orange-coffe-stop-urubici",
+      "overture_id": "4361a53d-1f0f-466f-b088-7218ffc4dd21",
+      "kind": "restaurant",
+      "name": "Orange Coffe Stop - Urubici",
+      "geo": {
+        "lat": -28.01271,
+        "lng": -49.59152
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "coffee_shop",
+      "confidence": 0.84,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "padaria-e-confeitaria-sabor-do-sul",
+      "overture_id": "6a2bd6bc-a2c7-410f-ba52-00fcdfb9d96e",
+      "kind": "restaurant",
+      "name": "Padaria e Confeitaria Sabor do Sul",
+      "geo": {
+        "lat": -28.00895,
+        "lng": -49.59026
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.93,
+      "website": null,
+      "phone": "+49998169850"
+    },
+    {
+      "id": "paes-e-lanchonete-padilha",
+      "overture_id": "e3b46976-191b-4c41-a733-f5cd436eaed9",
+      "kind": "restaurant",
+      "name": "Pães e Lanchonete Padilha",
+      "geo": {
+        "lat": -27.9912,
+        "lng": -49.58331
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "cafe",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+554932785032"
+    },
+    {
+      "id": "panificadora-e-confeitaria-colonial",
+      "overture_id": "4ba54222-e7c6-4375-ae3a-5bbf1172f908",
+      "kind": "restaurant",
+      "name": "Panificadora e Confeitaria Colonial",
+      "geo": {
+        "lat": -28.01492,
+        "lng": -49.59376
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991759170"
+    },
+    {
+      "id": "paradouro-don-jones",
+      "overture_id": "052985ed-5d32-4f68-842c-71735beba5b2",
+      "kind": "restaurant",
+      "name": "Paradouro Don Jones",
+      "geo": {
+        "lat": -28.02377,
+        "lng": -49.49961
+      },
+      "region": "leste",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5547988952212"
+    },
+    {
+      "id": "paradouro-santo-antonio-urubici",
+      "overture_id": "4edf93bc-f498-4623-ab92-2a5edc68fa28",
+      "kind": "restaurant",
+      "name": "Paradouro Santo Antônio",
+      "geo": {
+        "lat": -27.99763,
+        "lng": -49.58136
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "coffee_shop",
+      "confidence": 0.77,
+      "website": "http://estalagemsantoantonio.com.br",
+      "phone": "+554932784005"
+    },
+    {
+      "id": "pizzaria-rota-da-neve",
+      "overture_id": "fe5c0ed9-60e1-4397-b1f4-c74abe0de86e",
+      "kind": "restaurant",
+      "name": "Pizzaria Rota da Neve",
+      "geo": {
+        "lat": -28.00225,
+        "lng": -49.58765
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.97,
+      "website": "http://www.pizzariarotadaneve.com",
+      "phone": "+554932785251"
+    },
+    {
+      "id": "quinta-das-bromelias-bistro",
+      "overture_id": "aa45e672-dbd4-42f1-bd7f-a3740efd2fb5",
+      "kind": "restaurant",
+      "name": "Quinta das Bromélias Bistrô",
+      "geo": {
+        "lat": -27.99737,
+        "lng": -49.58442
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+5549999247756"
+    },
+    {
+      "id": "rancho-urubici-urubici",
+      "overture_id": "0f238344-5533-4798-8f49-9e44f771388a",
+      "kind": "restaurant",
+      "name": "Rancho Urubici",
+      "geo": {
+        "lat": -28.01185,
+        "lng": -49.59106
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.7,
+      "website": null,
+      "phone": "+554932784430"
+    },
+    {
+      "id": "restaurante-bom-sabor",
+      "overture_id": "52ea6e44-102d-4c18-b349-3f3710f91a09",
+      "kind": "restaurant",
+      "name": "Restaurante Bom Sabor",
+      "geo": {
+        "lat": -28.01508,
+        "lng": -49.59497
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991326131"
+    },
+    {
+      "id": "restaurante-chateau-du-valle",
+      "overture_id": "38217d90-08dc-477e-af64-1b8d91157cde",
+      "kind": "restaurant",
+      "name": "Restaurante Château du Valle",
+      "geo": {
+        "lat": -28.05452,
+        "lng": -49.61119
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": "http://www.chateauduvalle.com.br/",
+      "phone": "+554930162015"
+    },
+    {
+      "id": "restaurante-chateau-du-valle-urubici",
+      "overture_id": "044c5428-826f-4fd7-8170-654732d68e25",
+      "kind": "restaurant",
+      "name": "Restaurante Château du Valle",
+      "geo": {
+        "lat": -28.01568,
+        "lng": -49.59628
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.97,
+      "website": "http://www.chateauduvalle.com.br/",
+      "phone": "+554930162015"
+    },
+    {
+      "id": "restaurante-divino-mestre",
+      "overture_id": "6693a0a0-b7fa-4c02-894b-179c1a06d824",
+      "kind": "restaurant",
+      "name": "Restaurante Divino Mestre",
+      "geo": {
+        "lat": -28.00784,
+        "lng": -49.58949
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.76,
+      "website": null,
+      "phone": "+49991364199"
+    },
+    {
+      "id": "restaurante-e-lanchonete-o-bifao",
+      "overture_id": "4038e934-727c-40cf-ab88-0f4bafcdca76",
+      "kind": "restaurant",
+      "name": "Restaurante e Lanchonete O Bifão",
+      "geo": {
+        "lat": -27.99063,
+        "lng": -49.58257
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.82,
+      "website": null,
+      "phone": "+554932784290"
+    },
+    {
+      "id": "restaurante-e-pizzaria-sabor-da-carne",
+      "overture_id": "3586fa07-e6d3-400a-8e96-effd65697b99",
+      "kind": "restaurant",
+      "name": "Restaurante e Pizzaria Sabor da Carne",
+      "geo": {
+        "lat": -27.99737,
+        "lng": -49.58583
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.92,
+      "website": null,
+      "phone": "+554932785284"
+    },
+    {
+      "id": "restaurante-la-fondue-muller",
+      "overture_id": "ab124556-52e8-480f-bb1b-2f65c56f16e2",
+      "kind": "restaurant",
+      "name": "Restaurante La Fondue Müller",
+      "geo": {
+        "lat": -27.99077,
+        "lng": -49.58206
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.99,
+      "website": "https://api.whatsapp.com/send?phone=5549998198942",
+      "phone": "+5549998198942"
+    },
+    {
+      "id": "restaurante-pimenta-rosa",
+      "overture_id": "1919f7c0-fb76-45af-a530-c724037bf9af",
+      "kind": "restaurant",
+      "name": "Restaurante Pimenta Rosa",
+      "geo": {
+        "lat": -27.99456,
+        "lng": -49.58437
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5555996902103"
+    },
+    {
+      "id": "restaurante-uperra",
+      "overture_id": "8b10a88e-86ad-4a73-9a0a-48c8d809862a",
+      "kind": "restaurant",
+      "name": "Restaurante Uperra",
+      "geo": {
+        "lat": -27.99414,
+        "lng": -49.58443
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 1,
+      "website": "https://pousadaupserra.com.br/restaurante/",
+      "phone": "+5549992006126"
+    },
+    {
+      "id": "royal-salud-restaurante-e-trattoria",
+      "overture_id": "0a409cac-2cb1-47ed-9542-7b8e2a6f9c0f",
+      "kind": "restaurant",
+      "name": "Royal Salud - Restaurante e Trattoria",
+      "geo": {
+        "lat": -28.00867,
+        "lng": -49.59022
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991753613"
+    },
+    {
+      "id": "royal-urubici",
+      "overture_id": "2650d020-2888-46dc-acff-88365419ec72",
+      "kind": "restaurant",
+      "name": "Royal Urubici",
+      "geo": {
+        "lat": -28.00867,
+        "lng": -49.59022
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+5549991753613"
+    },
+    {
+      "id": "sant-oni-sorveteria",
+      "overture_id": "a0bd8ab1-485b-4f29-b2d1-0811f8a8d53d",
+      "kind": "restaurant",
+      "name": "Sant'oni Sorveteria",
+      "geo": {
+        "lat": -28.00184,
+        "lng": -49.5866
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.73,
+      "website": null,
+      "phone": "+4947988287951"
+    },
+    {
+      "id": "sorveteria-do-levi",
+      "overture_id": "ba833c63-c03b-4b1e-bf66-830845246a80",
+      "kind": "restaurant",
+      "name": "Sorveteria do Levi",
+      "geo": {
+        "lat": -27.99125,
+        "lng": -49.57969
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "casual_eatery",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+5549999790339"
+    },
+    {
+      "id": "subway",
+      "overture_id": "14321e5e-ae8a-476a-a55b-29e876bc275d",
+      "kind": "restaurant",
+      "name": "Subway",
+      "geo": {
+        "lat": -28.01087,
+        "lng": -49.591
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "fast_food_restaurant",
+      "confidence": 0.95,
+      "website": "http://www.subway.com.br/",
+      "phone": "+5549991433500"
+    },
+    {
+      "id": "subway-urubici",
+      "overture_id": "57a3c24e-beb8-4676-bf56-78818e3a8072",
+      "kind": "restaurant",
+      "name": "Subway",
+      "geo": {
+        "lat": -28.01483,
+        "lng": -49.59266
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "fast_food_restaurant",
+      "confidence": 0.85,
+      "website": "http://www.subway.com.br/",
+      "phone": "+554735217277"
+    },
+    {
+      "id": "top-burguer-urubici-delivery",
+      "overture_id": "a7da9a0f-89d7-491d-89b8-2deb78c02afd",
+      "kind": "restaurant",
+      "name": "Top Burguer Urubici Delivery",
+      "geo": {
+        "lat": -28.01598,
+        "lng": -49.59267
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.96,
+      "website": "https://api.whatsapp.com/send?phone=554932784902",
+      "phone": "+554932784902"
+    },
+    {
+      "id": "villa-del-capo-pizzaria-e-restaurante",
+      "overture_id": "d372f8c4-ab18-42fa-83d3-b2eff89a0f79",
+      "kind": "restaurant",
+      "name": "Villa del Capo pizzaria e restaurante",
+      "geo": {
+        "lat": -28.00024,
+        "lng": -49.58697
+      },
+      "region": "centro",
+      "locality": "Urubici",
+      "category": "restaurant",
+      "confidence": 0.77,
+      "website": null,
+      "phone": "+5549991054528"
+    }
+  ]
+}

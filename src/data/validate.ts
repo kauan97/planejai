@@ -1,0 +1,321 @@
+/**
+ * Valida os JSON de cada destino (data/<destino>/) contra os schemas e checa as
+ * referências entre arquivos. Roda no CI: qualquer erro quebra o build.
+ *
+ * Uso: npx tsx src/data/validate.ts [diretorio...]   (padrão: data/floripa)
+ */
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import {
+  CANDIDATES_DIR,
+  Candidate,
+  DRAFTS_DIR,
+  PlaceDraft,
+  DATA_FILES,
+  NEIGHBORHOOD_CANDIDATES_FILE,
+  NeighborhoodCandidate,
+  PLACES_DIR,
+  Place,
+  type IdMap,
+  type SlugRenames,
+  type Neighborhood,
+  type Region,
+  AirportsFile,
+  AirportRoutesFile,
+  OriginsFile,
+  OriginOverrides,
+  OVERTURE_FILE,
+  OVERTURE_IDS_FILE,
+  OvertureFile,
+  OvertureIds,
+} from "./schemas";
+import { DESTINATIONS, destinationByDir, type Destination } from "./destinations";
+
+type Issue = { file: string; message: string };
+
+const OPTIONAL_FILES = new Set(["photos.json", "photo-overrides.json", "slug-renames.json"]);
+
+function readJson(path: string): unknown {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function check<T>(file: string, schema: z.ZodType<T>, data: unknown, issues: Issue[]): T | null {
+  const result = schema.safeParse(data);
+  if (result.success) return result.data;
+  for (const i of result.error.issues) {
+    issues.push({ file, message: `${i.path.join(".") || "(raiz)"}: ${i.message}` });
+  }
+  return null;
+}
+
+function duplicates(ids: string[]): string[] {
+  const seen = new Set<string>();
+  const dup = new Set<string>();
+  for (const id of ids) (seen.has(id) ? dup : seen).add(id);
+  return [...dup];
+}
+
+export function validate(dir: string): Issue[] {
+  if (existsSync(join(dir, "origins.json"))) return validateOrigins(dir);
+  const issues: Issue[] = [];
+  const loaded: Record<string, unknown> = {};
+
+  for (const [file, schema] of Object.entries(DATA_FILES)) {
+    const path = join(dir, file);
+    if (!existsSync(path)) {
+      // Photos are optional: a destination can exist before `npm run data:photos` runs.
+      if (!OPTIONAL_FILES.has(file)) issues.push({ file, message: "arquivo ausente" });
+      continue;
+    }
+    loaded[file] = check(file, schema as z.ZodType<unknown>, readJson(path), issues);
+  }
+
+  const places: Place[] = [];
+  const placesDir = join(dir, PLACES_DIR);
+  if (existsSync(placesDir)) {
+    for (const file of readdirSync(placesDir).filter((f) => f.endsWith(".json"))) {
+      const label = `${PLACES_DIR}/${file}`;
+      const parsed = check(label, z.array(Place), readJson(join(placesDir, file)), issues);
+      if (!parsed) continue;
+      const expectedKind = file.replace(/\.json$/, "");
+      for (const p of parsed) {
+        if (p.kind !== expectedKind) {
+          issues.push({ file: label, message: `${p.id}: kind '${p.kind}' no arquivo de '${expectedKind}'` });
+        }
+      }
+      places.push(...parsed);
+    }
+  } else {
+    issues.push({ file: PLACES_DIR, message: "diretório ausente" });
+  }
+
+  // Referências entre arquivos
+  const regions = (loaded["regions.json"] as Region[] | null) ?? [];
+  const neighborhoods = (loaded["neighborhoods.json"] as Neighborhood[] | null) ?? [];
+  const neighborhoodById = new Map(neighborhoods.map((n) => [n.id, n]));
+  const placeIds = new Set(places.map((p) => p.id));
+
+  for (const id of duplicates(places.map((p) => p.id))) {
+    issues.push({ file: PLACES_DIR, message: `id duplicado: ${id}` });
+  }
+  for (const id of duplicates(neighborhoods.map((n) => n.id))) {
+    issues.push({ file: "neighborhoods.json", message: `id duplicado: ${id}` });
+  }
+
+  const regionIds = new Set(regions.map((r) => r.id));
+  const destination = destinationByDir(dir);
+  if (destination) {
+    for (const id of Object.keys(destination.regions)) {
+      if (!regionIds.has(id)) issues.push({ file: "regions.json", message: `região '${id}' de destinations.ts ausente` });
+    }
+    for (const id of regionIds) {
+      if (!(id in destination.regions)) issues.push({ file: "regions.json", message: `região '${id}' não existe em destinations.ts` });
+    }
+  }
+  for (const n of neighborhoods) {
+    if (!regionIds.has(n.region)) {
+      issues.push({ file: "neighborhoods.json", message: `${n.id}: região '${n.region}' sem entrada em regions.json` });
+    }
+  }
+
+  for (const p of places) {
+    const n = neighborhoodById.get(p.neighborhood);
+    if (!n) {
+      issues.push({ file: PLACES_DIR, message: `${p.id}: bairro '${p.neighborhood}' não existe` });
+    } else if (n.region !== p.region) {
+      issues.push({ file: PLACES_DIR, message: `${p.id}: região '${p.region}' diverge da do bairro (${n.region})` });
+    }
+    if (p.duration_minutes.typical < p.duration_minutes.min) {
+      issues.push({ file: PLACES_DIR, message: `${p.id}: duração típica menor que a mínima` });
+    }
+    if (p.kind === "trail") {
+      if (!neighborhoodById.has(p.trail.start_neighborhood)) {
+        issues.push({ file: PLACES_DIR, message: `${p.id}: bairro de início '${p.trail.start_neighborhood}' não existe` });
+      }
+      if (p.trail.ends_at && !placeIds.has(p.trail.ends_at)) {
+        issues.push({ file: PLACES_DIR, message: `${p.id}: ends_at '${p.trail.ends_at}' não existe` });
+      }
+    }
+    if (p.kind === "boat_tour" && !placeIds.has(p.boat_tour.departs_from) && !neighborhoodById.has(p.boat_tour.departs_from)) {
+      issues.push({ file: PLACES_DIR, message: `${p.id}: departs_from '${p.boat_tour.departs_from}' não existe` });
+    }
+  }
+
+  const candidateIds = validateCandidates(dir, (loaded["ids.json"] as IdMap | null) ?? null, destination, issues);
+  const photos = (loaded["photos.json"] as Record<string, unknown> | null) ?? {};
+  for (const id of Object.keys(photos)) {
+    if (candidateIds && !candidateIds.has(id)) issues.push({ file: "photos.json", message: `${id}: lugar não existe em ${CANDIDATES_DIR}/` });
+  }
+  validateDrafts(dir, candidateIds, issues);
+  validateOverture(dir, candidateIds, destination, issues);
+  const renames = loaded["slug-renames.json"] as SlugRenames | null | undefined;
+  const ids = loaded["ids.json"] as IdMap | null | undefined;
+  if (renames && ids) {
+    const current = new Set(Object.values(ids.places));
+    for (const r of renames) {
+      // An old slug is reserved forever: it redirects, it never names another place.
+      if (current.has(r.from)) issues.push({ file: "slug-renames.json", message: `${r.from}: slug antigo voltou a ser usado em ids.json` });
+      if (!current.has(r.to) && !renames.some((later) => later.from === r.to)) issues.push({ file: "slug-renames.json", message: `${r.to}: slug novo não existe em ids.json` });
+    }
+  }
+  return issues;
+}
+
+/**
+ * drafts/ (AI enrichment) is optional, but every draft must parse, point to a real candidate and,
+ * among the places shown, carry a unique name per kind: two pages with the same title cannibalize
+ * each other in search (SEO review, 09/11/2026).
+ */
+/** Fewer municipalities than this means the IBGE answer came truncated (Brazil has 5,570). */
+const MIN_MUNICIPALITIES = 5500;
+/** A destination's airport hub must match an airport of the list within this distance. */
+const HUB_AIRPORT_MAX_KM = 5;
+
+/** data/br: origins (IBGE + abroad) and their airports. */
+export function validateOrigins(dir: string): Issue[] {
+  const issues: Issue[] = [];
+  const origins = check("origins.json", OriginsFile, readJson(join(dir, "origins.json")), issues);
+  const airports = existsSync(join(dir, "airports.json"))
+    ? check("airports.json", AirportsFile, readJson(join(dir, "airports.json")), issues)
+    : (issues.push({ file: "airports.json", message: "arquivo ausente" }), null);
+  if (existsSync(join(dir, "origin-overrides.json"))) check("origin-overrides.json", OriginOverrides, readJson(join(dir, "origin-overrides.json")), issues);
+  if (!origins || !airports) return issues;
+  for (const id of duplicates(origins.origins.map((o) => o.id))) issues.push({ file: "origins.json", message: `id duplicado: ${id}` });
+  for (const iata of duplicates(airports.airports.map((a) => a.iata))) issues.push({ file: "airports.json", message: `aeroporto duplicado: ${iata}` });
+  const iatas = new Set(airports.airports.map((a) => a.iata));
+  for (const o of origins.origins) {
+    for (const a of o.airports) if (!iatas.has(a.iata)) issues.push({ file: "origins.json", message: `${o.id}: aeroporto '${a.iata}' fora de airports.json` });
+    if (o.country === "BR" && !/^\d{7}$/.test(o.id)) issues.push({ file: "origins.json", message: `${o.id}: município sem código IBGE` });
+  }
+  const br = origins.origins.filter((o) => o.country === "BR").length;
+  if (br < MIN_MUNICIPALITIES) issues.push({ file: "origins.json", message: `só ${br} municípios (esperado ≥ ${MIN_MUNICIPALITIES})` });
+  const hubIatas = new Set<string>();
+  for (const d of Object.values(DESTINATIONS)) {
+    const hub = d.hubs.airport;
+    const match = airports.airports.find((a) => a.iata === hub.iata);
+    if (!hub.iata || !match) issues.push({ file: "airports.json", message: `${d.id}: hub ${hub.short} sem IATA de airports.json` });
+    else if (kmBetween(match.geo, hub.geo) > HUB_AIRPORT_MAX_KM) issues.push({ file: "airports.json", message: `${d.id}: ${hub.iata} fica a mais de ${HUB_AIRPORT_MAX_KM} km do hub` });
+    if (hub.iata) hubIatas.add(hub.iata);
+  }
+  const routesPath = join(dir, "airport-routes.json");
+  const routes = existsSync(routesPath) ? check("airport-routes.json", AirportRoutesFile, readJson(routesPath), issues) : null;
+  for (const iata of duplicates(routes?.routes.map((r) => r.iata) ?? [])) issues.push({ file: "airport-routes.json", message: `rota duplicada: ${iata}` });
+  for (const r of routes?.routes ?? []) {
+    for (const d of r.direct) if (!hubIatas.has(d.to)) issues.push({ file: "airport-routes.json", message: `${r.iata}: '${d.to}' não é aeroporto de destino` });
+    if (r.via !== null && !iatas.has(r.via)) issues.push({ file: "airport-routes.json", message: `${r.iata}: conexão '${r.via}' fora de airports.json` });
+  }
+  return issues;
+}
+
+function kmBetween(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const rad = Math.PI / 180;
+  const h = Math.sin(((b.lat - a.lat) * rad) / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(((b.lng - a.lng) * rad) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+
+/** overture.json: schema, unique slugs that never repeat an OSM place, known regions, and the slug map. */
+function validateOverture(dir: string, candidateIds: Set<string> | null, destination: Destination | undefined, issues: Issue[]): void {
+  const path = join(dir, OVERTURE_FILE);
+  if (!existsSync(path)) return;
+  const file = check(OVERTURE_FILE, OvertureFile, readJson(path), issues);
+  const ids = existsSync(join(dir, OVERTURE_IDS_FILE)) ? check(OVERTURE_IDS_FILE, OvertureIds, readJson(join(dir, OVERTURE_IDS_FILE)), issues) : (issues.push({ file: OVERTURE_IDS_FILE, message: "arquivo ausente" }), null);
+  if (!file) return;
+  for (const id of duplicates(file.places.map((p) => p.id))) issues.push({ file: OVERTURE_FILE, message: `slug duplicado: ${id}` });
+  const mapped = new Set(Object.values(ids ?? {}));
+  for (const p of file.places) {
+    if (candidateIds?.has(p.id)) issues.push({ file: OVERTURE_FILE, message: `${p.id}: slug já é de um lugar do OSM` });
+    if (destination && !(p.region in destination.regions)) issues.push({ file: OVERTURE_FILE, message: `${p.id}: região '${p.region}' não existe em ${destination.id}` });
+    if (ids && !mapped.has(p.id)) issues.push({ file: OVERTURE_IDS_FILE, message: `${p.id}: sem entrada no mapa de slugs` });
+  }
+}
+
+function validateDrafts(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
+  const draftsDir = join(dir, DRAFTS_DIR);
+  if (!existsSync(draftsDir)) return;
+  for (const file of readdirSync(draftsDir).filter((f) => f.endsWith(".json")).sort()) {
+    const label = `${DRAFTS_DIR}/${file}`;
+    const drafts = check(label, z.array(PlaceDraft), readJson(join(draftsDir, file)), issues);
+    if (!drafts) continue;
+    for (const id of duplicates(drafts.map((d) => d.id))) issues.push({ file: label, message: `id duplicado: ${id}` });
+    const byName = new Map<string, string>();
+    for (const d of drafts) {
+      if (candidateIds && !candidateIds.has(d.id)) issues.push({ file: label, message: `${d.id}: lugar não existe em ${CANDIDATES_DIR}/` });
+      if (d.skip) continue;
+      const name = d.display_name.toLocaleLowerCase("pt-BR");
+      const other = byName.get(name);
+      if (other) issues.push({ file: label, message: `${d.id}: mesmo nome de ${other} ("${d.display_name}")` });
+      else byName.set(name, d.id);
+    }
+  }
+}
+
+/** candidates/ is optional (exists after the first import), but when present it must be consistent. */
+function validateCandidates(dir: string, ids: IdMap | null, destination: Destination | undefined, issues: Issue[]): Set<string> | null {
+  const candidatesDir = join(dir, CANDIDATES_DIR);
+  if (!existsSync(candidatesDir)) return null;
+
+  const neighborhoodsLabel = `${CANDIDATES_DIR}/${NEIGHBORHOOD_CANDIDATES_FILE}`;
+  const neighborhoodsPath = join(candidatesDir, NEIGHBORHOOD_CANDIDATES_FILE);
+  const neighborhoods = existsSync(neighborhoodsPath)
+    ? (check(neighborhoodsLabel, z.array(NeighborhoodCandidate), readJson(neighborhoodsPath), issues) ?? [])
+    : (issues.push({ file: neighborhoodsLabel, message: "arquivo ausente" }), []);
+  const neighborhoodRegion = new Map(neighborhoods.map((n) => [n.id, n.region]));
+  for (const id of duplicates(neighborhoods.map((n) => n.id))) {
+    issues.push({ file: neighborhoodsLabel, message: `id duplicado: ${id}` });
+  }
+
+  const placeSlugs = new Set(Object.values(ids?.places ?? {}));
+  const neighborhoodSlugs = new Set(Object.values(ids?.neighborhoods ?? {}));
+  for (const n of neighborhoods) {
+    if (!neighborhoodSlugs.has(n.id)) issues.push({ file: neighborhoodsLabel, message: `${n.id}: slug fora de ids.json` });
+  }
+
+  const all: Candidate[] = [];
+  const files = readdirSync(candidatesDir).filter((f) => f.endsWith(".json") && f !== NEIGHBORHOOD_CANDIDATES_FILE);
+  for (const file of files) {
+    const label = `${CANDIDATES_DIR}/${file}`;
+    const parsed = check(label, z.array(Candidate), readJson(join(candidatesDir, file)), issues);
+    if (!parsed) continue;
+    const expectedKind = file.replace(/\.json$/, "");
+    for (const c of parsed) {
+      if (c.kind !== expectedKind) issues.push({ file: label, message: `${c.id}: kind '${c.kind}' no arquivo de '${expectedKind}'` });
+      if (!placeSlugs.has(c.id)) issues.push({ file: label, message: `${c.id}: slug fora de ids.json` });
+      if (destination) {
+        const b = destination.bounds;
+        if (c.geo.lat < b.minLat || c.geo.lat > b.maxLat || c.geo.lng < b.minLng || c.geo.lng > b.maxLng) {
+          issues.push({ file: label, message: `${c.id}: coordenada fora da caixa de ${destination.name}` });
+        }
+        if (c.region !== null && !(c.region in destination.regions)) issues.push({ file: label, message: `${c.id}: região '${c.region}' não existe` });
+      }
+      if (c.neighborhood !== null) {
+        if (!neighborhoodRegion.has(c.neighborhood)) {
+          issues.push({ file: label, message: `${c.id}: bairro '${c.neighborhood}' não existe em ${neighborhoodsLabel}` });
+        } else if (neighborhoodRegion.get(c.neighborhood) !== c.region) {
+          issues.push({ file: label, message: `${c.id}: região '${c.region}' diverge da do bairro` });
+        }
+      }
+    }
+    all.push(...parsed);
+  }
+  for (const id of duplicates(all.map((c) => c.id))) {
+    issues.push({ file: CANDIDATES_DIR, message: `id duplicado: ${id}` });
+  }
+  return new Set(all.map((c) => c.id));
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const dirs = process.argv.slice(2);
+  let failed = 0;
+  for (const dir of dirs.length ? dirs : ["data/floripa"]) {
+    const issues = validate(dir);
+    if (issues.length === 0) {
+      console.log(`OK: ${dir} válido.`);
+      continue;
+    }
+    for (const i of issues) console.error(`✗ ${dir}/${i.file} — ${i.message}`);
+    console.error(`\n${issues.length} problema(s) em ${dir}.`);
+    failed += 1;
+  }
+  if (failed) process.exit(1);
+}

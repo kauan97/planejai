@@ -1,0 +1,173 @@
+[
+  {
+    "id": "bombas",
+    "name": "Bombas",
+    "osm": "relation/11768891",
+    "region": "bombas",
+    "geo": {
+      "lat": -27.13528,
+      "lng": -48.51459
+    },
+    "area_km2": 5.7,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11768891",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "canto-grande",
+    "name": "Canto Grande",
+    "osm": "relation/11769082",
+    "region": "mariscal",
+    "geo": {
+      "lat": -27.20744,
+      "lng": -48.49775
+    },
+    "area_km2": 5.77,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11769082",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "centro",
+    "name": "Centro",
+    "osm": "relation/11768987",
+    "region": "centro",
+    "geo": {
+      "lat": -27.14853,
+      "lng": -48.49022
+    },
+    "area_km2": 2.8,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11768987",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "jose-amandio",
+    "name": "José Amândio",
+    "osm": "relation/11768957",
+    "region": "bombas",
+    "geo": {
+      "lat": -27.15161,
+      "lng": -48.50446
+    },
+    "area_km2": 2.1,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11768957",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mariscal",
+    "name": "Mariscal",
+    "osm": "relation/11769036",
+    "region": "mariscal",
+    "geo": {
+      "lat": -27.17391,
+      "lng": -48.50281
+    },
+    "area_km2": 2.32,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11769036",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morrinhos",
+    "name": "Morrinhos",
+    "osm": "relation/11769150",
+    "region": "mariscal",
+    "geo": {
+      "lat": -27.18155,
+      "lng": -48.51841
+    },
+    "area_km2": 0.93,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11769150",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "quatro-ilhas",
+    "name": "Quatro Ilhas",
+    "osm": "relation/11769020",
+    "region": "centro",
+    "geo": {
+      "lat": -27.15362,
+      "lng": -48.48012
+    },
+    "area_km2": 1.67,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11769020",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "sertaozinho",
+    "name": "Sertãozinho",
+    "osm": "relation/11769169",
+    "region": "zimbros",
+    "geo": {
+      "lat": -27.16837,
+      "lng": -48.52473
+    },
+    "area_km2": 2.68,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11769169",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "zimbros",
+    "name": "Zimbros",
+    "osm": "relation/11769168",
+    "region": "zimbros",
+    "geo": {
+      "lat": -27.18193,
+      "lng": -48.54942
+    },
+    "area_km2": 10.41,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11769168",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

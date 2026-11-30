@@ -1,0 +1,156 @@
+[
+  {
+    "id": "back-rent-car",
+    "kind": "car_rental",
+    "name": "Back Rent Car",
+    "osm": "node/5054223737",
+    "geo": {
+      "lat": -27.603117,
+      "lng": -48.576137
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5054223737",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "carmoov-aluguel-de-carros",
+    "kind": "car_rental",
+    "name": "Carmoov Aluguel de Carros",
+    "osm": "way/1431710404",
+    "geo": {
+      "lat": -27.662692,
+      "lng": -48.54356
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "50",
+      "addr:street": "Rua Antônio Domingos de Souza",
+      "amenity": "car_rental",
+      "opening_hours": "24/7",
+      "website": "https://carmoov.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1431710404",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "carrera-locadora-de-veiculos",
+    "kind": "car_rental",
+    "name": "Carrera Locadora de Veículos",
+    "osm": "way/133369644",
+    "geo": {
+      "lat": -27.597365,
+      "lng": -48.584478
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "1420",
+      "addr:street": "Rua Santos Saraiva",
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/133369644",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "europcar",
+    "kind": "car_rental",
+    "name": "Europcar",
+    "osm": "node/8424116417",
+    "geo": {
+      "lat": -27.685549,
+      "lng": -48.510033
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8424116417",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "foco-locadora-de-veiculos",
+    "kind": "car_rental",
+    "name": "Foco Locadora de Veiculos",
+    "osm": "way/1431706271",
+    "geo": {
+      "lat": -27.664339,
+      "lng": -48.542396
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "3125",
+      "addr:street": "Avenida Deputado Diomício Freitas",
+      "addr:suburb": "Carianos",
+      "amenity": "car_rental",
+      "opening_hours": "24/7",
+      "phone": "+55 48 4007 2109",
+      "website": "https://www.aluguefoco.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1431706271",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "movami-aluguel-de-autos",
+    "kind": "car_rental",
+    "name": "Movami Aluguel de Autos",
+    "osm": "way/431686965",
+    "geo": {
+      "lat": -27.663855,
+      "lng": -48.543836
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "3385",
+      "addr:street": "Avenida Deputado Diomício Freitas",
+      "amenity": "car_rental",
+      "phone": "+55 48 3334 4337",
+      "website": "https://movami.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/431686965",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

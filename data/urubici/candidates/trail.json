@@ -1,0 +1,405 @@
+[
+  {
+    "id": "trilha-da-cachoeira-arroio-da-boca-da-serra",
+    "kind": "trail",
+    "name": "Trilha da Cachoeira Arroio da Boca da Serra",
+    "osm": "way/892815440",
+    "geo": {
+      "lat": -28.110905,
+      "lng": -49.448749
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/892815440",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-goiabinha",
+    "kind": "trail",
+    "name": "Trilha da Goiabinha",
+    "osm": "way/1089330337",
+    "geo": {
+      "lat": -28.145837,
+      "lng": -49.633561
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1089330337",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1089330338",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-de-acesso-base-cachoeira-dos-namorados",
+    "kind": "trail",
+    "name": "Trilha de acesso base Cachoeira dos Namorados",
+    "osm": "way/891405134",
+    "geo": {
+      "lat": -28.07395,
+      "lng": -49.518754
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/891405134",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-morro-boa-vista-via-paraiso-da-serra",
+    "kind": "trail",
+    "name": "Trilha do Morro Boa Vista via Paraíso da Serra",
+    "osm": "way/421994242",
+    "geo": {
+      "lat": -27.902408,
+      "lng": -49.310508
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "lit": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/421994242",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-morro-boa-vista-via-rio-dos-bugres",
+    "kind": "trail",
+    "name": "Trilha do Morro Boa Vista via Rio dos Bugres",
+    "osm": "way/433286115",
+    "geo": {
+      "lat": -27.918308,
+      "lng": -49.337433
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/433286115",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-morro-boa-vista-via-rio-dos-bugres-921744416",
+    "kind": "trail",
+    "name": "Trilha do Morro Boa Vista via Rio dos Bugres",
+    "osm": "way/921744416",
+    "geo": {
+      "lat": -27.926143,
+      "lng": -49.361644
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/921744416",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/921744417",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/921744427",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-morro-boa-vista-via-rio-dos-bugres-921744428",
+    "kind": "trail",
+    "name": "Trilha do Morro Boa Vista via Rio dos Bugres",
+    "osm": "way/921744428",
+    "geo": {
+      "lat": -27.944846,
+      "lng": -49.391688
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/921744428",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-xaxim",
+    "kind": "trail",
+    "name": "Trilha do Xaxim",
+    "osm": "way/1546571145",
+    "geo": {
+      "lat": -28.054124,
+      "lng": -49.618447
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1546571145",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1546571148",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1546571149",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-dos-tropeiros-caminho-de-sao-pedro",
+    "kind": "trail",
+    "name": "Trilha dos Tropeiros Caminho de São Pedro",
+    "osm": "way/892815425",
+    "geo": {
+      "lat": -28.118202,
+      "lng": -49.414569
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "access": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/892815425",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-morro-comprido",
+    "kind": "trail",
+    "name": "Trilha Morro Comprido",
+    "osm": "way/590245531",
+    "geo": {
+      "lat": -28.080589,
+      "lng": -49.415422
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590245531",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1089330330",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1089330332",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-morro-da-igreja-rio-do-bispo",
+    "kind": "trail",
+    "name": "Trilha Morro da Igreja - Rio do Bispo",
+    "osm": "way/320030670",
+    "geo": {
+      "lat": -28.098691,
+      "lng": -49.437342
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/320030670",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-morro-da-igreja-rio-do-bispo-969911600",
+    "kind": "trail",
+    "name": "Trilha Morro da Igreja - Rio do Bispo",
+    "osm": "way/969911600",
+    "geo": {
+      "lat": -28.08427,
+      "lng": -49.422659
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/969911600",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-morro-das-cobras",
+    "kind": "trail",
+    "name": "Trilha Morro das Cobras",
+    "osm": "way/1089330335",
+    "geo": {
+      "lat": -28.087102,
+      "lng": -49.422633
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1089330335",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-penhasco",
+    "kind": "trail",
+    "name": "Trilha Penhasco",
+    "osm": "way/459901531",
+    "geo": {
+      "lat": -28.029651,
+      "lng": -49.612171
+    },
+    "neighborhood": "brasilia",
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/459901531",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-rio-do-bispo",
+    "kind": "trail",
+    "name": "Trilha Rio do Bispo",
+    "osm": "way/892815445",
+    "geo": {
+      "lat": -28.092391,
+      "lng": -49.426147
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/892815445",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/892815446",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-serra-do-engenheiro-parte-alta",
+    "kind": "trail",
+    "name": "Trilha Serra do Engenheiro - Parte Alta",
+    "osm": "way/892815443",
+    "geo": {
+      "lat": -28.106251,
+      "lng": -49.407548
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/892815443",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-tres-quedas",
+    "kind": "trail",
+    "name": "Trilha Três Quedas",
+    "osm": "way/921818843",
+    "geo": {
+      "lat": -28.143657,
+      "lng": -49.62048
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/921818843",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

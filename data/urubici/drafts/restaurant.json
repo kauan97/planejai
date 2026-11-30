@@ -1,0 +1,1054 @@
+[
+  {
+    "id": "armazem-vale-das-montanhas",
+    "kind": "restaurant",
+    "display_name": "Armazém Vale das Montanhas",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "cold_climate": 0.4,
+      "kids": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café com tortas e loja de presentes na Avenida Adolfo Konder, no centro.",
+      "Boa pausa de café da tarde depois de um passeio pela serra."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Avenida Adolfo Konder",
+      "addr:housenumber": "351",
+      "cuisine": "pie",
+      "description": "Café e Presentes",
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Horários não estão no OSM."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6204172558",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "baio-cozinha-afetiva-urubici",
+    "kind": "restaurant",
+    "display_name": "Baio Cozinha Afetiva",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.5,
+      "romance": 0.3
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Rua Cesário Amarante, no centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rua Cesário Amarante",
+      "addr:housenumber": "291",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Faixa de preço desconhecida; categorias são palpite."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1532025106",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cafe-e-restaurante-rota-da-pedra",
+    "kind": "restaurant",
+    "display_name": "Café e Restaurante Rota da Pedra",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "rural": 0.4,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café e restaurante na serra leste, fora do centro, útil como parada nos passeios da região."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Fica longe do centro; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9197495811",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "casarao",
+    "kind": "restaurant",
+    "display_name": "Casarão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.4,
+      "heritage": 0.4,
+      "cold_climate": 0.4,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante de cozinha regional em Urubici, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rodovia Manoel Corrêa Neto",
+      "cuisine": "regional",
+      "takeaway": "no",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Cozinha regional (cuisine=regional); confirmar pratos serranos antes de destacar.",
+      "Faixa de preço desconhecida; categorias são palpite."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/558868915",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Endereço é na rodovia, não no centro; texto do motivo não pode afirmar o centro.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "emporium-serra-do-sol",
+    "kind": "restaurant",
+    "display_name": "Emporium Serra do Sol",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Avenida Adolfo Konder, no bairro Santa Catarina."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Avenida Adolfo Konder",
+      "addr:housenumber": "2273",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "\"Emporium\" sugere empório com loja; confirmar se serve refeições.",
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7640989088",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "guardiao-do-avencal",
+    "kind": "restaurant",
+    "display_name": "Guardião do Avencal",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "nature": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café no bairro Brasília, ao lado das Inscrições Rupestres."
+    ],
+    "description": null,
+    "facts": {
+      "contact:phone": "+55 49 99985-1172",
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Horários não estão no OSM.",
+      "Combina com a visita às Inscrições Rupestres; confirmar se é o mesmo local."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6204172561",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "imperio",
+    "kind": "restaurant",
+    "display_name": "Império",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Avenida Adolfo Konder, no bairro Santa Catarina."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Avenida Adolfo Konder",
+      "addr:housenumber": "2575",
+      "contact:instagram": "imperiourubici",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Faixa de preço desconhecida; categorias são palpite."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13711411683",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "manali-bistro",
+    "kind": "restaurant",
+    "display_name": "Manali Bistrô",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.5,
+      "romance": 0.4,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bistrô na Avenida Adolfo Konder, no centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Avenida Adolfo Konder",
+      "addr:housenumber": "763",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Categorias conforto/luxo são palpite pela palavra \"bistrô\"."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1122619093",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "montes",
+    "kind": "restaurant",
+    "display_name": "Montês",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Faixa de preço desconhecida; categorias são palpite."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1127316966",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "paradouro-santo-antonio",
+    "kind": "restaurant",
+    "display_name": "Paradouro Santo Antônio",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante de carnes e frutos do mar perto da Rodovia Pedro Fridolin Kunhen."
+    ],
+    "description": null,
+    "facts": {
+      "cuisine": "steak_house;seafood",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "\"Paradouro\" sugere parada de estrada; avaliar interesse turístico.",
+      "Faixa de preço desconhecida; categorias são palpite."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5508089222",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "rancho-urubici",
+    "kind": "restaurant",
+    "display_name": "Rancho Urubici",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "rural": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante à beira da Rodovia Pedro Fridolin Kunhen, em Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "phone": "+55 49 3278-4430",
+      "addr:street": "Rodovia Pedro Fridolin Kunhen",
+      "website": "https://www.facebook.com/ranchourubici/",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Faixa de preço desconhecida; categorias são palpite."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7641015017",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-cascata-do-avencal",
+    "kind": "restaurant",
+    "display_name": "Restaurante Cascata do Avencal",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "nature": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante perto da Cascata do Avencal, bom para almoçar no mesmo passeio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Confirmar se o restaurante fica dentro da área paga da cascata."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/865275386",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-estancia",
+    "kind": "restaurant",
+    "display_name": "Restaurante Estância",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no bairro Traçado, em Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Faixa de preço desconhecida; categorias são palpite."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/415419660",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-morro-da-igreja",
+    "kind": "restaurant",
+    "display_name": "Restaurante Morro da Igreja",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "rural": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na serra leste, no caminho do Morro da Igreja, bom para almoçar no mesmo passeio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "OSM não tem horário, faixa de preço nem tipo de cozinha; confirmar antes de recomendar.",
+      "Confirmar se abre fora da temporada de inverno."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/930967286",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "semola",
+    "kind": "restaurant",
+    "display_name": "Sêmola",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.5,
+      "romance": 0.4,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante italiano na Avenida Adolfo Konder, no bairro Traçado."
+    ],
+    "description": null,
+    "facts": {
+      "contact:phone": "+55 49 99826-9028",
+      "addr:street": "Avenida Adolfo Konder",
+      "addr:housenumber": "1597",
+      "cuisine": "italian",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Horários não estão no OSM.",
+      "Faixa de preço desconhecida; categorias conforto/luxo são palpite pelo tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5894330288",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "zeca-s-bar",
+    "kind": "restaurant",
+    "display_name": "Zeca's Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5,
+      "nightlife": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no centro de Urubici, opção para jantar."
+    ],
+    "description": null,
+    "facts": {
+      "cuisine": "pizza",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Nome diz bar, mas a tag é restaurante de pizza; confirmar o perfil.",
+      "Horários não estão no OSM."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/414335095",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  }
+]

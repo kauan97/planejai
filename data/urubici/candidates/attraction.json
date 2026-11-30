@@ -1,0 +1,1661 @@
+[
+  {
+    "id": "cachoeira-arco-iris",
+    "kind": "attraction",
+    "name": "Cachoeira Arco-Íris",
+    "osm": "node/3940862501",
+    "geo": {
+      "lat": -27.986556,
+      "lng": -49.632258
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3940862501",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-arroio-da-boca-da-serra",
+    "kind": "attraction",
+    "name": "Cachoeira Arroio da Boca da Serra",
+    "osm": "node/3858825953",
+    "geo": {
+      "lat": -28.114251,
+      "lng": -49.447413
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3858825953",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-boca-da-serra",
+    "kind": "attraction",
+    "name": "Cachoeira Boca da Serra",
+    "osm": "node/8753809688",
+    "geo": {
+      "lat": -28.099801,
+      "lng": -49.427205
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8753809688",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-esfinge",
+    "kind": "attraction",
+    "name": "Cachoeira da Esfinge",
+    "osm": "node/3362653120",
+    "geo": {
+      "lat": -28.095408,
+      "lng": -49.426738
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3362653120",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-neve",
+    "kind": "attraction",
+    "name": "Cachoeira da Neve",
+    "osm": "node/4864931347",
+    "geo": {
+      "lat": -28.047103,
+      "lng": -49.601348
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4864931347",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-paixao",
+    "kind": "attraction",
+    "name": "Cachoeira da Paixão",
+    "osm": "node/4655002094",
+    "geo": {
+      "lat": -27.988053,
+      "lng": -49.632263
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4655002094",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-saudade",
+    "kind": "attraction",
+    "name": "Cachoeira da Saudade",
+    "osm": "node/8285502531",
+    "geo": {
+      "lat": -27.991332,
+      "lng": -49.634443
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8285502531",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-varginha",
+    "kind": "attraction",
+    "name": "Cachoeira da Varginha",
+    "osm": "node/3507809369",
+    "geo": {
+      "lat": -27.974171,
+      "lng": -49.346894
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3507809369",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-vitoria",
+    "kind": "attraction",
+    "name": "Cachoeira da Vitória",
+    "osm": "node/8285502427",
+    "geo": {
+      "lat": -27.996003,
+      "lng": -49.637684
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8285502427",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-de-sao-pedro",
+    "kind": "attraction",
+    "name": "Cachoeira de São Pedro",
+    "osm": "node/8753804843",
+    "geo": {
+      "lat": -28.064016,
+      "lng": -49.462947
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8753804843",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-fritz",
+    "kind": "attraction",
+    "name": "Cachoeira do Fritz",
+    "osm": "node/3507809238",
+    "geo": {
+      "lat": -27.94457,
+      "lng": -49.32814
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3507809238",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-papua",
+    "kind": "attraction",
+    "name": "Cachoeira do Papuã",
+    "osm": "node/2903616645",
+    "geo": {
+      "lat": -28.04698,
+      "lng": -49.63588
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2903616645",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-peixinho",
+    "kind": "attraction",
+    "name": "Cachoeira do Peixinho",
+    "osm": "node/4655002095",
+    "geo": {
+      "lat": -27.985166,
+      "lng": -49.632741
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4655002095",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-rio-canoas",
+    "kind": "attraction",
+    "name": "Cachoeira do Rio Canoas",
+    "osm": "node/601689005",
+    "geo": {
+      "lat": -27.949006,
+      "lng": -49.343962
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/601689005",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-rio-da-cobras",
+    "kind": "attraction",
+    "name": "Cachoeira do Rio da Cobras",
+    "osm": "node/5862374115",
+    "geo": {
+      "lat": -27.95428,
+      "lng": -49.43914
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5862374115",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-xaxim",
+    "kind": "attraction",
+    "name": "Cachoeira do Xaxim",
+    "osm": "node/8765748967",
+    "geo": {
+      "lat": -28.147596,
+      "lng": -49.633547
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8765748967",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-dos-namorados",
+    "kind": "attraction",
+    "name": "Cachoeira dos Namorados",
+    "osm": "node/5771055618",
+    "geo": {
+      "lat": -28.07412,
+      "lng": -49.51984
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5771055618",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-dos-vacarianos",
+    "kind": "attraction",
+    "name": "Cachoeira dos Vacarianos",
+    "osm": "node/3940862741",
+    "geo": {
+      "lat": -27.997752,
+      "lng": -49.680648
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "tourism": "attraction",
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3940862741",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-ildo-borba",
+    "kind": "attraction",
+    "name": "Cachoeira Ildo Borba",
+    "osm": "node/8753816600",
+    "geo": {
+      "lat": -28.065955,
+      "lng": -49.457843
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8753816600",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-pe-de-cortica",
+    "kind": "attraction",
+    "name": "Cachoeira Pé de Cortiça",
+    "osm": "node/3940862508",
+    "geo": {
+      "lat": -27.988967,
+      "lng": -49.632688
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3940862508",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-rio-dos-bugres",
+    "kind": "attraction",
+    "name": "Cachoeira Rio dos Bugres",
+    "osm": "node/4315743953",
+    "geo": {
+      "lat": -27.956822,
+      "lng": -49.443314
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4315743953",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-surpresa",
+    "kind": "attraction",
+    "name": "Cachoeira Surpresa",
+    "osm": "node/3940862511",
+    "geo": {
+      "lat": -27.989384,
+      "lng": -49.633503
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3940862511",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-tres-irmas",
+    "kind": "attraction",
+    "name": "Cachoeira Três Irmãs",
+    "osm": "node/2903616714",
+    "geo": {
+      "lat": -28.074309,
+      "lng": -49.51973
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2903616714",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cascata-da-bigorna",
+    "kind": "attraction",
+    "name": "Cascata da Bigorna",
+    "osm": "node/5862373956",
+    "geo": {
+      "lat": -27.948006,
+      "lng": -49.450534
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5862373956",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cascata-do-avencal",
+    "kind": "attraction",
+    "name": "Cascata do Avencal",
+    "osm": "node/2903612767",
+    "geo": {
+      "lat": -28.047102,
+      "lng": -49.617296
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "tourism": "attraction",
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2903612767",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cascata-mundo-novo",
+    "kind": "attraction",
+    "name": "Cascata Mundo Novo",
+    "osm": "node/8752978847",
+    "geo": {
+      "lat": -28.055071,
+      "lng": -49.616707
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8752978847",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cascata-veu-de-noiva",
+    "kind": "attraction",
+    "name": "Cascata Véu de Noiva",
+    "osm": "node/1010835106",
+    "geo": {
+      "lat": -28.077057,
+      "lng": -49.51871
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "attraction",
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1010835106",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cascatinha",
+    "kind": "attraction",
+    "name": "Cascatinha",
+    "osm": "node/8765745816",
+    "geo": {
+      "lat": -28.147084,
+      "lng": -49.618569
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8765745816",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cavernas-do-rio-dos-bugres",
+    "kind": "attraction",
+    "name": "Cavernas do Rio dos Bugres",
+    "osm": "node/2680720953",
+    "geo": {
+      "lat": -27.965678,
+      "lng": -49.509289
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "natural": "cave_entrance",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2680720953",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "gruta-nossa-senhora-de-lurdes",
+    "kind": "attraction",
+    "name": "Gruta Nossa Senhora de Lurdes",
+    "osm": "node/1010835140",
+    "geo": {
+      "lat": -28.027572,
+      "lng": -49.502862
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "historic": "wayside_shrine"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1010835140",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "inscricoes-rupestres",
+    "kind": "attraction",
+    "name": "Inscrições Rupestres",
+    "osm": "node/2680720949",
+    "geo": {
+      "lat": -28.028291,
+      "lng": -49.612138
+    },
+    "neighborhood": "brasilia",
+    "region": "centro",
+    "tags": {
+      "historic": "archaeological_site",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2680720949",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-1-cachoeira-rio-dos-bugres",
+    "kind": "attraction",
+    "name": "Mirante 1 - Cachoeira Rio dos Bugres",
+    "osm": "node/4041626870",
+    "geo": {
+      "lat": -27.952276,
+      "lng": -49.447545
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4041626870",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-2",
+    "kind": "attraction",
+    "name": "Mirante 2",
+    "osm": "node/9809425261",
+    "geo": {
+      "lat": -28.057543,
+      "lng": -49.36725
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "description": "Passarela de Vidro",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9809425261",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-2-cachoeira-rio-dos-bugres",
+    "kind": "attraction",
+    "name": "Mirante 2 - Cachoeira Rio dos Bugres",
+    "osm": "node/9670787117",
+    "geo": {
+      "lat": -27.952453,
+      "lng": -49.447795
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9670787117",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-3",
+    "kind": "attraction",
+    "name": "Mirante 3",
+    "osm": "node/8294248991",
+    "geo": {
+      "lat": -28.060421,
+      "lng": -49.367238
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8294248991",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-3-cachoeira-rio-dos-bugres",
+    "kind": "attraction",
+    "name": "Mirante 3 - Cachoeira Rio dos Bugres",
+    "osm": "node/9019217720",
+    "geo": {
+      "lat": -27.952482,
+      "lng": -49.448208
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9019217720",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-4",
+    "kind": "attraction",
+    "name": "Mirante 4",
+    "osm": "node/12120676174",
+    "geo": {
+      "lat": -28.066345,
+      "lng": -49.372474
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12120676174",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-5",
+    "kind": "attraction",
+    "name": "Mirante 5",
+    "osm": "node/10307230735",
+    "geo": {
+      "lat": -28.067177,
+      "lng": -49.375842
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307230735",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-cascata-da-bigorna",
+    "kind": "attraction",
+    "name": "Mirante Cascata da Bigorna",
+    "osm": "node/8557466121",
+    "geo": {
+      "lat": -27.950755,
+      "lng": -49.449783
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8557466121",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-cascata-papua",
+    "kind": "attraction",
+    "name": "Mirante Cascata Papuã",
+    "osm": "node/9040891809",
+    "geo": {
+      "lat": -28.046488,
+      "lng": -49.633776
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9040891809",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-passarela-de-vidro",
+    "kind": "attraction",
+    "name": "Mirante 1",
+    "osm": "node/9017328178",
+    "geo": {
+      "lat": -28.057275,
+      "lng": -49.368398
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "description": "Passarela de Vidro",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9017328178",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-de-urubici",
+    "kind": "attraction",
+    "name": "Mirante de Urubici",
+    "osm": "node/1122537932",
+    "geo": {
+      "lat": -28.024542,
+      "lng": -49.606094
+    },
+    "neighborhood": "brasilia",
+    "region": "centro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1122537932",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-parque-nacional-de-sao-joaquim",
+    "kind": "attraction",
+    "name": "Mirante do Parque Nacional de São Joaquim",
+    "osm": "node/8734278117",
+    "geo": {
+      "lat": -28.159455,
+      "lng": -49.634117
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8734278117",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-morro-das-cobras",
+    "kind": "attraction",
+    "name": "Mirante Morro das Cobras",
+    "osm": "node/13570420676",
+    "geo": {
+      "lat": -28.085254,
+      "lng": -49.419256
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420676",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-parque-nacional-de-sao-joaquim",
+    "kind": "attraction",
+    "name": "Mirante Parque Nacional de São Joaquim",
+    "osm": "node/5243546717",
+    "geo": {
+      "lat": -28.116937,
+      "lng": -49.413093
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1121",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5243546717",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-serra-do-engenheiro-sul",
+    "kind": "attraction",
+    "name": "Mirante Serra do Engenheiro - Sul",
+    "osm": "node/13545051850",
+    "geo": {
+      "lat": -28.112215,
+      "lng": -49.392883
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1345",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13545051850",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-alegre",
+    "kind": "attraction",
+    "name": "Morro Alegre",
+    "osm": "node/645716236",
+    "geo": {
+      "lat": -28.051312,
+      "lng": -49.751802
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "ele": "1755",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/645716236",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-comprido",
+    "kind": "attraction",
+    "name": "Morro Comprido",
+    "osm": "node/4814374997",
+    "geo": {
+      "lat": -28.087416,
+      "lng": -49.399031
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1446",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4814374997",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-convento-dos-padres",
+    "kind": "attraction",
+    "name": "Morro Convento dos Padres",
+    "osm": "node/2384613145",
+    "geo": {
+      "lat": -28.113987,
+      "lng": -49.566848
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "ele": "1790",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2384613145",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-boa-vista",
+    "kind": "attraction",
+    "name": "Morro da Boa Vista",
+    "osm": "node/4024680708",
+    "geo": {
+      "lat": -27.90959,
+      "lng": -49.321541
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1823.49",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4024680708",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-cruz",
+    "kind": "attraction",
+    "name": "Morro da Cruz",
+    "osm": "node/534990813",
+    "geo": {
+      "lat": -27.983742,
+      "lng": -49.318728
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1622",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/534990813",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-cruz-2680860876",
+    "kind": "attraction",
+    "name": "Morro da Cruz",
+    "osm": "node/2680860876",
+    "geo": {
+      "lat": -27.975718,
+      "lng": -49.648294
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "ele": "1380",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2680860876",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-igreja",
+    "kind": "attraction",
+    "name": "Morro da Igreja",
+    "osm": "node/600214650",
+    "geo": {
+      "lat": -28.125908,
+      "lng": -49.474557
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1822",
+      "natural": "peak",
+      "wikidata": "Q3099025",
+      "wikipedia": "pt:Morro da Igreja"
+    },
+    "wikidata": {
+      "id": "Q3099025",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Morro_da_Igreja",
+      "image": {
+        "file": "Urubici Pedra Furada.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Urubici_Pedra_Furada.jpg/1280px-Urubici_Pedra_Furada.jpg",
+        "width": 1280,
+        "height": 1230,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Urubici_Pedra_Furada.jpg",
+        "author": "Lionel Baur",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/600214650",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3099025",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-campestre",
+    "kind": "attraction",
+    "name": "Morro do Campestre",
+    "osm": "node/8179104818",
+    "geo": {
+      "lat": -27.973968,
+      "lng": -49.648977
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "addr:street": "Estrada Geral Campestre",
+      "addr:suburb": "Campestre",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8179104818",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-corvo-branco",
+    "kind": "attraction",
+    "name": "Morro do Corvo Branco",
+    "osm": "node/1399083097",
+    "geo": {
+      "lat": -27.966751,
+      "lng": -49.32218
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1668",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1399083097",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-parapente-urubici-sc",
+    "kind": "attraction",
+    "name": "Morro do Parapente - Urubici/SC",
+    "osm": "node/11963634269",
+    "geo": {
+      "lat": -28.010006,
+      "lng": -49.567425
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Morro do Parapente, S/N - Centro, Urubici - SC, 88650-000",
+      "contact:instagram": "morrodoparapente",
+      "opening_hours": "Mo-Su 06:00-18:00",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11963634269",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-preto",
+    "kind": "attraction",
+    "name": "Morro Preto",
+    "osm": "node/534978618",
+    "geo": {
+      "lat": -28.1255,
+      "lng": -49.494187
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1799",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/534978618",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "museu-brunken",
+    "kind": "attraction",
+    "name": "Museu Brunken",
+    "osm": "node/13332021383",
+    "geo": {
+      "lat": -27.999762,
+      "lng": -49.554311
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rodovia Pedro Fridolin Kunhen",
+      "phone": "+55 49 99952-7046",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13332021383",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "paredao-das-abelhas",
+    "kind": "attraction",
+    "name": "Paredão das Abelhas",
+    "osm": "node/13570420666",
+    "geo": {
+      "lat": -28.085371,
+      "lng": -49.417475
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420666",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "paredao-das-abelhas-1479335216",
+    "kind": "attraction",
+    "name": "Paredão das Abelhas",
+    "osm": "way/1479335216",
+    "geo": {
+      "lat": -28.085728,
+      "lng": -49.41764
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1479335216",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "parque-altos-corvo-branco",
+    "kind": "attraction",
+    "name": "Parque Altos Corvo Branco",
+    "osm": "node/9809425303",
+    "geo": {
+      "lat": -28.059948,
+      "lng": -49.369378
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "contact:phone": "+55 48 99186-5517;+55 49 99107-6435",
+      "fee": "yes",
+      "opening_hours": "Mo-Su 08:30-16:30",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9809425303",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pedra-furada",
+    "kind": "attraction",
+    "name": "Pedra Furada",
+    "osm": "node/8065071994",
+    "geo": {
+      "lat": -28.047939,
+      "lng": -49.61666
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8065071994",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pico-do-horacio",
+    "kind": "attraction",
+    "name": "Pico do Horácio",
+    "osm": "node/8600196392",
+    "geo": {
+      "lat": -27.904265,
+      "lng": -49.592635
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8600196392",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pico-santa-clara",
+    "kind": "attraction",
+    "name": "Pico Santa Clara",
+    "osm": "node/8600196393",
+    "geo": {
+      "lat": -27.907262,
+      "lng": -49.584897
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8600196393",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-caetano-vieira-de-souza",
+    "kind": "attraction",
+    "name": "Praça Caetano Vieira de Souza",
+    "osm": "way/355383545",
+    "geo": {
+      "lat": -28.013916,
+      "lng": -49.592025
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/355383545",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-dom-daniel-hostin",
+    "kind": "attraction",
+    "name": "Praça Dom Daniel Hostin",
+    "osm": "way/355383525",
+    "geo": {
+      "lat": -28.015574,
+      "lng": -49.592531
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/355383525",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-francisco-pereira-de-souza",
+    "kind": "attraction",
+    "name": "Praça Francisco Pereira de Souza",
+    "osm": "way/355383546",
+    "geo": {
+      "lat": -28.014196,
+      "lng": -49.595017
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/355383546",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-joaquina-de-lima-matos",
+    "kind": "attraction",
+    "name": "Praça Joaquina de Lima Matos",
+    "osm": "way/1474290699",
+    "geo": {
+      "lat": -28.017534,
+      "lng": -49.589644
+    },
+    "neighborhood": "nossa-senhora-aparecida",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1474290699",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-padre-jose-goncalves-espindola",
+    "kind": "attraction",
+    "name": "Praça Padre José Gonçalves Espíndola",
+    "osm": "way/779577941",
+    "geo": {
+      "lat": -27.992476,
+      "lng": -49.583019
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/779577941",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "tres-quedas",
+    "kind": "attraction",
+    "name": "Três Quedas",
+    "osm": "node/4861771758",
+    "geo": {
+      "lat": -28.145337,
+      "lng": -49.607444
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4861771758",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

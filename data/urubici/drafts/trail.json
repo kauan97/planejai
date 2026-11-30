@@ -1,0 +1,1071 @@
+[
+  {
+    "id": "trilha-da-cachoeira-arroio-da-boca-da-serra",
+    "kind": "trail",
+    "display_name": "Trilha da Cachoeira Arroio da Boca da Serra",
+    "skip": {
+      "reason": "Duplicata: é o caminho da cachoeira-arroio-da-boca-da-serra; manter só a cachoeira."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.5,
+      "hidden_gem": 0.6,
+      "photogenic": 0.6,
+      "rural": 0.3,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até a Cachoeira Arroio da Boca da Serra, na serra leste de Urubici.",
+      "Bom programa de natureza para quem topa caminhar em terreno de serra."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem extensão nem dificuldade no OSM; confirmar distância e grau da trilha.",
+      "Confirmar se o acesso é livre ou por propriedade particular."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/892815440",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata: é o caminho da cachoeira-arroio-da-boca-da-serra; manter só a cachoeira.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-goiabinha",
+    "kind": "trail",
+    "display_name": "Trilha da Goiabinha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.5,
+      "hidden_gem": 0.7,
+      "rural": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha na região de Vacas Gordas e Mundo Novo, para quem quer caminhar no interior de Urubici."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem extensão, dificuldade nem destino no OSM; confirmar o que a trilha oferece.",
+      "Confirmar se é aberta ao público."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1089330337",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1089330338",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-de-acesso-base-cachoeira-dos-namorados",
+    "kind": "trail",
+    "display_name": "Trilha da Cachoeira dos Namorados",
+    "skip": {
+      "reason": "Duplicata: é só o acesso da cachoeira-dos-namorados; manter só a cachoeira."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "romance": 0.3,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Caminho de acesso à base da Cachoeira dos Namorados, na serra leste."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "É o trecho de acesso à Cachoeira dos Namorados (lote 002); avaliar se vira um item só.",
+      "Sem extensão nem dificuldade no OSM."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/891405134",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata: é só o acesso da cachoeira-dos-namorados; manter só a cachoeira.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-morro-boa-vista-via-paraiso-da-serra",
+    "kind": "trail",
+    "display_name": "Trilha do Morro da Boa Vista (via Paraíso da Serra)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.9,
+      "effort": 0.8,
+      "photogenic": 0.8,
+      "cold_climate": 0.5,
+      "hidden_gem": 0.5,
+      "sunset": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de subida ao Morro da Boa Vista, cume de 1.823 m segundo o OSM.",
+      "Para quem tem fôlego e quer vista ampla da serra catarinense."
+    ],
+    "description": null,
+    "facts": {
+      "lit": "no"
+    },
+    "review_notes": [
+      "Subida a cume de cerca de 1.800 m: confirmar extensão, dificuldade e se exige guia.",
+      "Idade mínima de 12 anos é palpite pela natureza da trilha; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/421994242",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-morro-boa-vista-via-rio-dos-bugres",
+    "kind": "trail",
+    "display_name": "Trilha do Morro da Boa Vista (via Rio dos Bugres)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.9,
+      "effort": 0.8,
+      "photogenic": 0.8,
+      "cold_climate": 0.5,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de subida ao Morro da Boa Vista pelo vale do Rio dos Bugres.",
+      "Para quem tem fôlego e quer vista ampla da serra catarinense."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Há outros dois trechos com o mesmo nome no lote (marcados como duplicata); confirmar o traçado completo.",
+      "Confirmar extensão, dificuldade e se exige guia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/433286115",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-morro-boa-vista-via-rio-dos-bugres-921744416",
+    "kind": "trail",
+    "display_name": "Trilha do Morro da Boa Vista (via Rio dos Bugres)",
+    "skip": {
+      "reason": "Trecho da mesma trilha de trilha-do-morro-boa-vista-via-rio-dos-bugres; duplicata."
+    },
+    "affinity": {
+      "nature": 0.9,
+      "effort": 0.8
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trecho da trilha de subida ao Morro da Boa Vista pelo Rio dos Bugres."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/921744416",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/921744417",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/921744427",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trecho da mesma trilha de trilha-do-morro-boa-vista-via-rio-dos-bugres; duplicata.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-morro-boa-vista-via-rio-dos-bugres-921744428",
+    "kind": "trail",
+    "display_name": "Trilha do Morro da Boa Vista (via Rio dos Bugres)",
+    "skip": {
+      "reason": "Trecho da mesma trilha de trilha-do-morro-boa-vista-via-rio-dos-bugres; duplicata."
+    },
+    "affinity": {
+      "nature": 0.9,
+      "effort": 0.8
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trecho da trilha de subida ao Morro da Boa Vista pelo Rio dos Bugres."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/921744428",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trecho da mesma trilha de trilha-do-morro-boa-vista-via-rio-dos-bugres; duplicata.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-xaxim",
+    "kind": "trail",
+    "display_name": "Trilha do Xaxim",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "hidden_gem": 0.5,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha perto do centro de Urubici, boa para uma caminhada de meio período."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Nome sugere relação com a Cachoeira do Xaxim (lote 002), mas fica em outra região; confirmar destino.",
+      "Sem extensão nem dificuldade no OSM."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1546571145",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1546571148",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1546571149",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-morro-comprido",
+    "kind": "trail",
+    "display_name": "Trilha do Morro Comprido",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.7,
+      "photogenic": 0.7,
+      "hidden_gem": 0.6,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha ao Morro Comprido (1.446 m no OSM), na serra leste."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Confirmar extensão, dificuldade e se exige guia.",
+      "Confirmar se o acesso passa por propriedade particular."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590245531",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1089330330",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1089330332",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Subida de 4 h a cume de 1.446 m sem dificuldade conhecida: exigir idade mínima 12.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-morro-da-igreja-rio-do-bispo",
+    "kind": "trail",
+    "display_name": "Trilha Morro da Igreja – Rio do Bispo",
+    "skip": null,
+    "affinity": {
+      "nature": 0.9,
+      "effort": 0.8,
+      "photogenic": 0.7,
+      "hidden_gem": 0.6,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 360
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Travessia entre o Morro da Igreja e o vale do Rio do Bispo, para quem gosta de trilha longa na serra."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Pela posição, parece travessia de desnível grande; confirmar extensão, dificuldade e exigência de guia.",
+      "Morro da Igreja fica no Parque Nacional; confirmar regras de acesso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/320030670",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-morro-da-igreja-rio-do-bispo-969911600",
+    "kind": "trail",
+    "display_name": "Trilha Morro da Igreja – Rio do Bispo",
+    "skip": {
+      "reason": "Trecho da mesma trilha de trilha-morro-da-igreja-rio-do-bispo; duplicata."
+    },
+    "affinity": {
+      "nature": 0.9,
+      "effort": 0.8
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 360
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trecho da travessia entre o Morro da Igreja e o Rio do Bispo."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/969911600",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trecho da mesma trilha de trilha-morro-da-igreja-rio-do-bispo; duplicata.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-morro-das-cobras",
+    "kind": "trail",
+    "display_name": "Trilha do Morro das Cobras",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.6,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 10,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra ao Morro das Cobras, na serra leste, com mirante no caminho."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt"
+    },
+    "review_notes": [
+      "Superfície de terra (surface=dirt): fica escorregadia com chuva.",
+      "Sem extensão nem dificuldade no OSM."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1089330335",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha de terra de 3 h que escorrega com chuva; criança pequena não deve ir (idade mínima 10).",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-penhasco",
+    "kind": "trail",
+    "display_name": "Trilha do Penhasco",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 8,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha curta perto do centro de Urubici, no bairro Brasília."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Nome sugere borda de penhasco: avaliar segurança para crianças.",
+      "Sem extensão nem dificuldade no OSM."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/459901531",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Nome indica borda de penhasco; sem dados de proteção, idade mínima 8 por segurança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-rio-do-bispo",
+    "kind": "trail",
+    "display_name": "Trilha do Rio do Bispo",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.6,
+      "hidden_gem": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha pelo vale do Rio do Bispo, na serra leste."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Pode ser parte da travessia Morro da Igreja – Rio do Bispo; confirmar se é trilha separada.",
+      "Sem extensão nem dificuldade no OSM."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/892815445",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/892815446",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-serra-do-engenheiro-parte-alta",
+    "kind": "trail",
+    "display_name": "Trilha da Serra do Engenheiro (parte alta)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.7,
+      "photogenic": 0.7,
+      "hidden_gem": 0.7
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha na parte alta da Serra do Engenheiro, na serra leste de Urubici."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Confirmar extensão, dificuldade e se exige guia.",
+      "Confirmar acesso público."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/892815443",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha de 4 h em parte alta de serra, dificuldade desconhecida: idade mínima 12.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-tres-quedas",
+    "kind": "trail",
+    "display_name": "Trilha das Três Quedas",
+    "skip": {
+      "reason": "Duplicata: leva à atração tres-quedas, que fica como item único."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.5,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "rural": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até as Três Quedas, na região de Vacas Gordas e Mundo Novo."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Liga com a atração Três Quedas (lote 004); avaliar se vira um item só.",
+      "Confirmar se o acesso é por propriedade particular com cobrança."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/921818843",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata: leva à atração tres-quedas, que fica como item único.",
+      "at": "2026-11-09"
+    }
+  }
+]

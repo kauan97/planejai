@@ -1,0 +1,449 @@
+{
+ "personas": [
+  {
+   "id": "casal-jovem",
+   "nome": "Larissa e Thiago",
+   "perfil": "Larissa (24, designer júnior) e Thiago (26, analista de suporte) namoram há quatro anos e moram em Belo Horizonte, com renda conjunta de uns R$ 7 mil. Querem praia barata, trilha leve e um barzinho à noite, e o Thiago planeja em segredo pedir a Larissa em casamento. Ficam perdidos entre voo caro e ônibus de 20 horas e acabam desistindo diante de tanta aba aberta no navegador.",
+   "textos": [
+    {
+     "estilo": "curto",
+     "texto": "floripa com meu namorado em março, algo baratinho",
+     "esperado": {
+      "destino": "florianopolis",
+      "mes": 3,
+      "adultos": 2,
+      "categoria": "economico",
+      "nota": "Faltam origem, dias e orçamento. 'Baratinho' pode ser econômico ou mochileiro."
+     }
+    },
+    {
+     "estilo": "detalhado",
+     "texto": "Somos um casal, 24 e 26 anos, saindo de Belo Horizonte. Queremos 6 dias em Florianópolis no feriado de Tiradentes (abril). Orçamento total de R$ 4.000 para os dois, incluindo passagem. Pensamos em ir de avião e alugar um carro lá. Gostamos de trilha, praia mais tranquila e comer frutos do mar. À noite, um barzinho com música ao vivo. Não queremos acordar muito cedo nem pegar fila.",
+     "esperado": {
+      "destino": "florianopolis",
+      "origem": "Belo Horizonte",
+      "dias": 6,
+      "mes": 4,
+      "adultos": 2,
+      "orcamento": 4000,
+      "lugares": [
+       "nature",
+       "beach_quiet",
+       "gastronomy"
+      ],
+      "noite": "live_music",
+      "evitar": [
+       "early_wake_up",
+       "queues"
+      ],
+      "chegada": "flight",
+      "locomocao": "rental_car",
+      "nota": "Tiradentes é um dia só (21/04): os 6 dias vão além do feriado."
+     }
+    },
+    {
+     "estilo": "informal",
+     "texto": "oi! eu e meu namorado queremos ir pra bombinhas ou floripa, n sei qual é melhor kkk. temos uns 5 dias, saimos de bh de onibus pq aviao ta mt caro. grana uns 3k no total. a gnt curte praia c agito, festa tb, e uma trilha leve. nada mto puxado pq eu sou sedentaria haha",
+     "esperado": {
+      "destino": "auto",
+      "origem": "Belo Horizonte",
+      "dias": 5,
+      "adultos": 2,
+      "orcamento": 3000,
+      "lugares": [
+       "beach_lively",
+       "nature"
+      ],
+      "noite": "party",
+      "evitar": [
+       "hard_trails"
+      ],
+      "chegada": "bus",
+      "nota": "Está em dúvida entre Bombinhas e Floripa e pede ajuda, por isso 'auto' restrito a esses dois. Mês não informado."
+     }
+    },
+    {
+     "estilo": "audio",
+     "texto": "então, é o seguinte, deixa eu te explicar, eu tô querendo fazer uma surpresa pra minha namorada, a Larissa, a gente tá junto faz quatro anos já, né, e eu quero pedir ela em casamento, só que ela não pode saber de jeito nenhum, então assim, ela sempre falou que queria ver o pôr do sol num lugar bonito na praia, aí eu pensei em Floripa, mas assim, se tiver um lugar melhor me fala, ah e a gente sai de BH, Belo Horizonte, e eu tava pensando em ir de carro mesmo, eu tenho um Onix, é longe mas eu gosto de dirigir, só que a Larissa enjoa, enfim, dá umas dez, doze horas né? A data acho que segunda semana de julho que eu consigo folga, uns quatro dias, quatro noites pra ser mais exato, e de grana eu juntei uns 5 mil, quero algo mais caprichado, sabe, um hotel bonito, um jantar bom, ela é vegetariana então o restaurante tem que ter opção, isso é importante, e é isso, valeu",
+     "esperado": {
+      "destino": "florianopolis",
+      "origem": "Belo Horizonte",
+      "dias": 5,
+      "mes": 7,
+      "adultos": 2,
+      "orcamento": 5000,
+      "lugares": [
+       "gastronomy"
+      ],
+      "noite": "sunset_drinks",
+      "ocasiao": "proposal",
+      "categoria": "conforto",
+      "chegada": "own_car",
+      "restricoes": [
+       "vegetarian"
+      ],
+      "nota": "'Quatro dias, quatro noites' se contradiz; considerei 4 noites = 5 dias. Aceita outra sugestão de lugar ('se tiver um lugar melhor'). BH–Floripa de carro passa bem de 12 h. Os 2 adultos estão implícitos (ele e a namorada)."
+     }
+    }
+   ]
+  },
+  {
+   "id": "familia-filhos-pequenos",
+   "nome": "Juliana e Rodrigo, com Davi e Alice",
+   "perfil": "Juliana (36, enfermeira) e Rodrigo (38, gerente comercial) moram em Campinas, com renda familiar de uns R$ 18 mil. Davi tem 5 anos e é celíaco; Alice tem 1 ano e meio e nunca viajou. Ainda tem a Pipoca, uma cachorrinha pequena. Querem mar calmo, ritmo tranquilo e nada de fila, e se frustram porque nenhum site junta criança, pet e restrição alimentar no mesmo lugar.",
+   "textos": [
+    {
+     "estilo": "curto",
+     "texto": "viagem c os 2 pequenos nas ferias de julho, praia ou serra?",
+     "esperado": {
+      "destino": "auto",
+      "mes": 7,
+      "criancasSemIdade": 2,
+      "nota": "Pede recomendação entre praia e serra. Não informa adultos, origem, dias nem orçamento."
+     }
+    },
+    {
+     "estilo": "detalhado",
+     "texto": "Família: eu (36), meu marido (38), Davi (5 anos) e Alice (2 anos). Saímos de Campinas/SP. Pensando em Gramado ou Florianópolis, 7 dias, nas férias escolares de janeiro. Orçamento: até R$ 12.000 tudo incluso. Preferimos voo saindo de Viracopos e carro alugado com cadeirinha. Praias calmas, sem ondas, e passeios curtos. Ritmo tranquilo, as crianças dormem às 20h. O Davi é celíaco, precisamos de restaurantes com opção sem glúten. Categoria conforto.",
+     "esperado": {
+      "destino": "florianopolis",
+      "foraDeSC": [
+       "Gramado"
+      ],
+      "origem": "Campinas",
+      "dias": 7,
+      "mes": 1,
+      "adultos": 2,
+      "criancas": [
+       5,
+       2
+      ],
+      "orcamento": 12000,
+      "lugares": [
+       "beach_quiet"
+      ],
+      "ritmo": "relaxed",
+      "noite": "early_night",
+      "evitar": [
+       "rough_sea"
+      ],
+      "categoria": "conforto",
+      "chegada": "flight",
+      "locomocao": "rental_car",
+      "restricoes": [
+       "gluten_free"
+      ],
+      "nota": "Gramado (RS) é a outra opção. Aqui a Alice aparece com 2 anos; no texto 'audio' ela tem 1 e meio."
+     }
+    },
+    {
+     "estilo": "informal",
+     "texto": "oi, qro levar a familia pra floripa no feriado d corpus christi. eu, marido, 2 filhos (5 e 2) e a nossa cachorra, a Pipoca, ela é pequena. vamos d carro pq c cachorro n tem como ne. uns 4 dias. qto fica? n qro gastar mt, tipo uns 6 mil no max",
+     "esperado": {
+      "destino": "florianopolis",
+      "dias": 4,
+      "adultos": 2,
+      "criancas": [
+       5,
+       2
+      ],
+      "orcamento": 6000,
+      "pet": true,
+      "chegada": "own_car",
+      "nota": "Corpus Christi muda de data: 27/05 em 2027, junho em outros anos. Por isso o mês ficou de fora. Origem não informada. 'N qro gastar mt' sugere econômico, mas não diz a categoria."
+     }
+    },
+    {
+     "estilo": "audio",
+     "texto": "Oi, tudo bem? Então, vou mandar aqui do jeito que eu falo porque tô com a Alice no colo, desculpa a bagunça. A gente tá querendo viajar, eu e o Rodrigo, com as crianças, a gente nunca viajou com a Alice ainda, ela tem um aninho e meio, quase dois, e o Davi tem cinco. Aí minha sogra falou de Bombinhas que ela foi faz tempo e amou, falou que a água é verdinha, calminha, perfeito pra criança. A gente mora em Campinas, então tava pensando em ir de avião até Navegantes, mas o Rodrigo acha que de carro é melhor por causa das tralhas, sei lá, vê aí o que compensa mais. Ah, e o Davi não pode comer glúten, ele é celíaco, isso é sério tá, não é frescura. Época, a gente queria em março porque é mais vazio e mais barato, né, uns cinco dias. Dinheiro a gente tem uns dez mil, mas se der pra gastar menos melhor. E sem fila, pelo amor de Deus, criança em fila não dá. E nada de trilha.",
+     "esperado": {
+      "destino": "bombinhas",
+      "origem": "Campinas",
+      "dias": 5,
+      "mes": 3,
+      "adultos": 2,
+      "criancas": [
+       5,
+       1
+      ],
+      "orcamento": 10000,
+      "lugares": [
+       "beach_quiet"
+      ],
+      "evitar": [
+       "queues",
+       "hard_trails"
+      ],
+      "ocasiao": "first_trip_with_baby",
+      "restricoes": [
+       "gluten_free"
+      ],
+      "nota": "Alice tem 'um aninho e meio, quase dois' (registrei 1). Chegada indefinida: voo até Navegantes ou carro ('vê aí o que compensa'). 'Nada de trilha' é mais forte que evitar trilha difícil. 'Mais vazio' explica a escolha do mês e não chega a ser um pedido explícito para evitar lotação."
+     }
+    }
+   ]
+  },
+  {
+   "id": "idosos-com-filho",
+   "nome": "Marcelo, com Seu Antônio e Dona Lurdes",
+   "perfil": "Marcelo (44, engenheiro agrônomo, renda de uns R$ 15 mil) mora em Goiânia e quer levar os pais à serra catarinense: Seu Antônio (74), que anda de andador depois de um AVC e não tolera lactose, e Dona Lurdes (70), que sonha ver geada. Escreve de modo formal quando tem tempo e telegráfico quando não tem. O que mais o frustra é descobrir na chegada que a pousada tem escada ou que o mirante só tem acesso por estrada de terra.",
+   "textos": [
+    {
+     "estilo": "curto",
+     "texto": "urubici com meus pais idosos, 4 dias",
+     "esperado": {
+      "destino": "urubici",
+      "dias": 4,
+      "adultos": 1,
+      "idosos": 2,
+      "nota": "Considerei o próprio autor 1 adulto. Faltam origem, data e orçamento."
+     }
+    },
+    {
+     "estilo": "detalhado",
+     "texto": "Viagem para 3 pessoas: eu (44) e meus pais, de 74 e 70 anos. Saindo de Goiânia. Destino: Urubici ou Campos do Jordão, queremos frio. Datas: última semana de julho, 5 dias. Meu pai usa andador e não pode caminhar muito nem subir escada; precisamos de hospedagem térrea e passeios com acesso de carro até perto. Vamos de avião até Florianópolis e alugar carro. Orçamento de R$ 9 mil para os três. Categoria conforto. Ritmo bem tranquilo, jantar cedo. Meu pai não tolera lactose.",
+     "esperado": {
+      "destino": "urubici",
+      "foraDeSC": [
+       "Campos do Jordão"
+      ],
+      "origem": "Goiânia",
+      "dias": 5,
+      "mes": 7,
+      "adultos": 1,
+      "idosos": 2,
+      "orcamento": 9000,
+      "mobilidade": true,
+      "evitar": [
+       "hard_trails"
+      ],
+      "ritmo": "relaxed",
+      "noite": "early_night",
+      "categoria": "conforto",
+      "chegada": "flight",
+      "locomocao": "rental_car",
+      "restricoes": [
+       "lactose_free"
+      ],
+      "nota": "Campos do Jordão (SP) é a outra opção. O voo vai até Florianópolis, a cerca de 160 km de Urubici. O pedido de hospedagem térrea não tem campo próprio."
+     }
+    },
+    {
+     "estilo": "informal",
+     "texto": "boa noite. qria levar meus pais p ver geada em urubici, minha mae faz 70 anos em julho e é o sonho dela ver neve kkk. eu, ela e meu pai. ele tem dificuldade d andar. estrada d terra nem pensar pq ele sente mt dor nas costas. orcamento uns 3 mil por cabeça",
+     "esperado": {
+      "destino": "urubici",
+      "mes": 7,
+      "adultos": 1,
+      "idosos": 2,
+      "orcamento": 9000,
+      "mobilidade": true,
+      "ocasiao": "birthday",
+      "evitar": [
+       "dirt_roads"
+      ],
+      "nota": "3 mil por cabeça × 3 = 9 mil. Julho é o mês do aniversário e só por inferência o da viagem. A idade do pai não aparece; contei como idoso porque são os pais de uma pessoa de 70. Faltam origem e dias."
+     }
+    },
+    {
+     "estilo": "audio",
+     "texto": "Opa, boa tarde. Olha, vou ser sincero, não entendo muito dessas coisas de aplicativo, quem me indicou foi um colega do trabalho. É o seguinte: meu pai teve um AVC ano passado, graças a Deus se recuperou bem, mas anda de andador e cansa rápido, então tudo tem que ser perto, sem degrau, sem trilha. Minha mãe tá com setenta, cheia de energia, ela quer ver aquelas paisagens de serra, a Pedra Furada, o Morro da Igreja que ela viu na televisão. A gente é de Goiânia. Pensei em ir de avião, alugar um carro, chegar lá devagar. Uma semana tá bom. Ah, minha mãe também gosta muito de igreja, de coisa antiga, de história. E comida caseira, sem muito luxo, mas confortável. Não sei quanto custa isso, então me fala você. Eu tenho férias em agosto.",
+     "esperado": {
+      "destino": "urubici",
+      "origem": "Goiânia",
+      "dias": 7,
+      "mes": 8,
+      "adultos": 1,
+      "idosos": 2,
+      "mobilidade": true,
+      "lugares": [
+       "nature",
+       "culture"
+      ],
+      "evitar": [
+       "hard_trails"
+      ],
+      "categoria": "conforto",
+      "chegada": "flight",
+      "locomocao": "rental_car",
+      "nota": "Urubici não aparece pelo nome: sai da Pedra Furada e do Morro da Igreja. Agosto vem das férias dele. Não há orçamento ('me fala você'). Mãe de 70 cheia de energia e pai com mobilidade reduzida pedem ritmos diferentes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "quatro-amigos",
+   "nome": "Gabriel, Caio, Pedrinho e Rafa",
+   "perfil": "Quatro amigos de 22 a 25 anos, de Recife, entre estagiários e recém-formados, com renda individual de R$ 2 a 4 mil. Querem praia com galera, festa e surfe, gastando o mínimo em hostel ou casa dividida. O Rafa é vegano e o Pedrinho tem medo de mar grosso. Planejam tudo no grupo do WhatsApp e se irritam quando ninguém fecha nada e a passagem sobe.",
+   "textos": [
+    {
+     "estilo": "curto",
+     "texto": "4 amigos, floripa, carnaval, o mais barato possível",
+     "esperado": {
+      "destino": "florianopolis",
+      "adultos": 4,
+      "ocasiao": "friends",
+      "categoria": "mochileiro",
+      "nota": "O carnaval cai em fevereiro ou março conforme o ano (09/02 em 2027), por isso o mês ficou de fora. Faltam origem, dias e orçamento."
+     }
+    },
+    {
+     "estilo": "detalhado",
+     "texto": "Somos 4 amigos (22 a 25 anos) saindo de Recife. Queremos 8 dias em Florianópolis na primeira quinzena de janeiro. Orçamento: R$ 2.500 por pessoa com passagem aérea. Hostel ou casa dividida tá ótimo. Prioridades: praia com galera, surf (Joaquina?), festa toda noite, uma trilha boa tipo Lagoinha do Leste. Locomoção de Uber ou ônibus, ninguém quer dirigir.",
+     "esperado": {
+      "destino": "florianopolis",
+      "origem": "Recife",
+      "dias": 8,
+      "mes": 1,
+      "adultos": 4,
+      "orcamento": 10000,
+      "lugares": [
+       "beach_lively",
+       "nature"
+      ],
+      "ritmo": "intense",
+      "noite": "party",
+      "ocasiao": "friends",
+      "categoria": "mochileiro",
+      "chegada": "flight",
+      "locomocao": "ride_hailing",
+      "nota": "R$ 2.500 × 4 = R$ 10 mil, com passagem. Também aceitam ônibus urbano (public_transit). R$ 2.500 por pessoa com voo Recife–Floripa em janeiro é apertado. Lacuna aceita (ritmo): 'festa toda noite' e 'prioridades' sugerem ritmo intenso, mas o texto não diz; o quiz pergunta."
+     },
+     "gap": [
+      "ritmo"
+     ]
+    },
+    {
+     "estilo": "informal",
+     "texto": "mano eu e mais 3 parças querendo ir pra sc em dezembro, pensamos bombinhas ou balneario camboriu pq dizem q a noite é braba. 5 dias, grana curta, uns 1500 cada. saimos de recife. bora?",
+     "esperado": {
+      "destino": "bombinhas",
+      "origem": "Recife",
+      "dias": 5,
+      "mes": 12,
+      "adultos": 4,
+      "orcamento": 6000,
+      "noite": "party",
+      "ocasiao": "friends",
+      "nota": "Balneário Camboriú fica em SC mas não é destino atendido (não entra em foraDeSC). 1.500 × 4 = 6 mil, sem dizer se inclui passagem. 'Grana curta' sugere mochileiro ou econômico, sem dizer qual."
+     }
+    },
+    {
+     "estilo": "audio",
+     "texto": "fala aí, beleza? então, a ideia é a seguinte, o Caio vai fazer 25 em fevereiro e a gente quer fazer uma viagem de aniversário pra ele, surpresa não porque ele já sabe, ele que escolheu Floripa inclusive, ele é doido pra surfar. Aí somos quatro, eu, o Caio, o Pedrinho e o Rafa, o Rafa é vegano, chato pra caramba com comida kkk, mas tem que ter opção pra ele senão ele fica de mau humor o dia inteiro. A gente sai do Recife, voo, já tá meio visto. Seria tipo uma semana. Dinheiro cada um bota uns dois mil e pouco, fora a passagem. A gente quer agito, balada, mas também quer um dia de ressaca de boa numa praia calma, né. E acordar cedo nem a pau. Ah, e o Pedrinho tem medo de mar grosso, então nada de mar bravo pra ele, ele fica na areia.",
+     "esperado": {
+      "destino": "florianopolis",
+      "origem": "Recife",
+      "dias": 7,
+      "adultos": 4,
+      "orcamento": 8000,
+      "lugares": [
+       "beach_lively",
+       "beach_quiet"
+      ],
+      "noite": "party",
+      "ocasiao": "birthday",
+      "evitar": [
+       "early_wake_up",
+       "rough_sea"
+      ],
+      "restricoes": [
+       "vegan"
+      ],
+      "chegada": "flight",
+      "nota": "'Dois mil e pouco' × 4 ≈ 8 mil, sem a passagem. O aniversário é em fevereiro, mas a data da viagem não aparece. Também é viagem de amigos (friends). Querem surfar e um deles evita mar bravo, o que se contradiz."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dois-casais",
+   "nome": "Fernanda e Lucas, Camila e Bruno",
+   "perfil": "Dois casais de Porto Alegre, entre 33 e 36 anos, amigos desde a faculdade e com uma viagem anual de tradição: Fernanda (advogada) e Lucas (engenheiro), Camila (dentista, vegetariana) e Bruno (médico). Cada casal ganha mais de R$ 25 mil. Querem pousada boa, comida boa e pôr do sol sem multidão. Detestam montar planilha para dividir as contas e perder horas comparando pousadas.",
+   "textos": [
+    {
+     "estilo": "curto",
+     "texto": "2 casais, bombinhas, 4 noites, algo bom",
+     "esperado": {
+      "destino": "bombinhas",
+      "dias": 5,
+      "adultos": 4,
+      "nota": "4 noites = 5 dias. 'Algo bom' pode ser conforto ou luxo. Faltam origem, data e orçamento."
+     }
+    },
+    {
+     "estilo": "detalhado",
+     "texto": "Dois casais, todos na faixa dos 30-35, saindo de Porto Alegre de carro (cada casal no seu). Pensando entre Bombinhas e Búzios, mas de carro Bombinhas faz mais sentido. Período: feriado de 15 de novembro, 4 dias. Orçamento de R$ 8 mil por casal, sem contar combustível. Queremos pousada boa (luxo), passeio de barco, mergulho, restaurantes bons e um bar com vista pro pôr do sol. Sem pressa. Uma de nós é vegetariana. Evitar praias lotadas.",
+     "esperado": {
+      "destino": "bombinhas",
+      "foraDeSC": [
+       "Búzios"
+      ],
+      "origem": "Porto Alegre",
+      "dias": 4,
+      "mes": 11,
+      "adultos": 4,
+      "orcamento": 16000,
+      "lugares": [
+       "gastronomy",
+       "nature"
+      ],
+      "ritmo": "relaxed",
+      "noite": "sunset_drinks",
+      "evitar": [
+       "crowds"
+      ],
+      "categoria": "luxo",
+      "chegada": "own_car",
+      "restricoes": [
+       "vegetarian"
+      ],
+      "nota": "R$ 8 mil × 2 casais = R$ 16 mil, sem combustível. São dois carros. Búzios (RJ) é a outra opção. Classifiquei passeio de barco e mergulho como natureza."
+     }
+    },
+    {
+     "estilo": "informal",
+     "texto": "oiee, eu meu marido e um casal d amigos queremos subir pra serra, urubici, em junho/julho pra pegar frio. 3 dias, fds prolongado. a gnt ama vinho e comida boa, lareira, nada de trilha pesada pq a Cami machucou o joelho. sem estrada d chao se der pq meu carro é baixo kkk. sai d poa",
+     "esperado": {
+      "destino": "urubici",
+      "origem": "Porto Alegre",
+      "dias": 3,
+      "adultos": 4,
+      "lugares": [
+       "gastronomy"
+      ],
+      "evitar": [
+       "hard_trails",
+       "dirt_roads"
+      ],
+      "chegada": "own_car",
+      "nota": "'Junho/julho' não fecha o mês. Joelho machucado limita a trilha, mas não chega a ser mobilidade reduzida. Sem orçamento."
+     }
+    },
+    {
+     "estilo": "audio",
+     "texto": "Gente, ok, vou explicar. A gente faz essa viagem todo ano, eu e o Lucas com a Camila e o Bruno, desde a faculdade, é tipo uma tradição. Ano passado foi Gramado e foi ótimo, mas esse ano a gente quer praia. A Camila sugeriu Floripa, o Bruno quer Bombinhas, eu sinceramente tanto faz, me ajuda a decidir? Ah, e esse ano tem um detalhe: o Lucas vai pedir a Camila... não, mentira, kkk, o Bruno vai pedir a Camila em casamento, e ela não sabe, então preciso de um lugar bonito, um restaurante especial, e lembra que ela é vegetariana. A gente quer ir em março, depois do carnaval, uns seis dias. Vamos de avião de Porto Alegre pra Floripa e aluga um carro. Grana não é problema, pode ser coisa boa, mas não precisa ser ostentação. E levamos o Thor, nosso golden, ele vai com a gente no carro alugado, então pousada que aceite pet.",
+     "esperado": {
+      "destino": "auto",
+      "origem": "Porto Alegre",
+      "dias": 6,
+      "mes": 3,
+      "adultos": 4,
+      "lugares": [
+       "gastronomy"
+      ],
+      "ocasiao": "proposal",
+      "categoria": "conforto",
+      "chegada": "flight",
+      "locomocao": "rental_car",
+      "restricoes": [
+       "vegetarian"
+      ],
+      "pet": true,
+      "nota": "Gramado foi o destino do ano passado, não o de agora (não entra em foraDeSC). Pede ajuda entre Floripa e Bombinhas. Se autocorrige sobre quem faz o pedido. Voo com golden e o voo POA–Floripa curto são questionáveis. Sem orçamento ('grana não é problema')."
+     }
+    }
+   ]
+  }
+ ]
+}

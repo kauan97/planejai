@@ -1,0 +1,1037 @@
+[
+  {
+    "id": "casa-alternativa-vo-marilu",
+    "kind": "lodging",
+    "name": "Casa Alternativa Vó Marilu",
+    "osm": "node/9923037817",
+    "geo": {
+      "lat": -27.930082,
+      "lng": -49.672128
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9923037817",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "chale-cordilheira",
+    "kind": "lodging",
+    "name": "Chalé Cordilheira",
+    "osm": "way/929680470",
+    "geo": {
+      "lat": -28.049158,
+      "lng": -49.490053
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/929680470",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "chale-doce-luar",
+    "kind": "lodging",
+    "name": "Chalé Doce Luar",
+    "osm": "node/5777007882",
+    "geo": {
+      "lat": -28.001454,
+      "lng": -49.584729
+    },
+    "neighborhood": "tracado",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "724",
+      "addr:street": "Rua José Zeferino Ribeiro",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5777007882",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "chale-pe-da-montanha",
+    "kind": "lodging",
+    "name": "Chalé Pé da Montanha",
+    "osm": "way/929680472",
+    "geo": {
+      "lat": -28.049566,
+      "lng": -49.490539
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/929680472",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "chale-rubi",
+    "kind": "lodging",
+    "name": "Chalé Rubi",
+    "osm": "way/929680471",
+    "geo": {
+      "lat": -28.048569,
+      "lng": -49.490789
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/929680471",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "estalagem-corvo-branco",
+    "kind": "lodging",
+    "name": "Estalagem Corvo Branco",
+    "osm": "way/1127316967",
+    "geo": {
+      "lat": -28.009359,
+      "lng": -49.487953
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "internet_access": "wlan",
+      "phone": "+55 49 99150-8787",
+      "tourism": "hotel",
+      "website": "https://www.corvobranco.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1127316967",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "estancia-vo-ana",
+    "kind": "lodging",
+    "name": "Estância Vó Ana",
+    "osm": "way/660309250",
+    "geo": {
+      "lat": -28.150187,
+      "lng": -49.716761
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "internet_access": "wlan",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660309250",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "hospedagem-rural-nossa-senhora-da-graca",
+    "kind": "lodging",
+    "name": "Hospedagem Rural Nossa Senhora da Graça",
+    "osm": "node/3013177399",
+    "geo": {
+      "lat": -27.995758,
+      "lng": -49.566458
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3013177399",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "hotel-aconchego",
+    "kind": "lodging",
+    "name": "Hotel Aconchego",
+    "osm": "node/415419662",
+    "geo": {
+      "lat": -27.991906,
+      "lng": -49.581981
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1586",
+      "addr:street": "Avenida Pedro Bernardo Warmling",
+      "addr:suburb": "Santa Catarina",
+      "phone": "+55 49 3278-4127",
+      "tourism": "hotel",
+      "website": "https://www.hotelaconchegosc.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/415419662",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "la-cascata-chales",
+    "kind": "lodging",
+    "name": "La Cascata Chalés",
+    "osm": "node/11478682501",
+    "geo": {
+      "lat": -28.069235,
+      "lng": -49.52229
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11478682501",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "moto-garage",
+    "kind": "lodging",
+    "name": "Moto Garage",
+    "osm": "node/5113663326",
+    "geo": {
+      "lat": -27.994688,
+      "lng": -49.58212
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "phone": "+55 49 991098337",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5113663326",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-3-irmaos",
+    "kind": "lodging",
+    "name": "Pousada 3 Irmãos",
+    "osm": "node/5521331483",
+    "geo": {
+      "lat": -28.020903,
+      "lng": -49.592636
+    },
+    "neighborhood": "nossa-senhora-de-fatima",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "222",
+      "addr:street": "Rua Fredolino Westphal",
+      "contact:phone": "+55 49 99108-9634",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5521331483",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-alto-da-colina",
+    "kind": "lodging",
+    "name": "Pousada Alto da Colina",
+    "osm": "node/414335008",
+    "geo": {
+      "lat": -28.013952,
+      "lng": -49.587967
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Ari Vieira Rodrigues",
+      "phone": "+55 49 3278-4669",
+      "tourism": "guest_house",
+      "website": "https://www.pousadaaltodacolina.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/414335008",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-arco-iris",
+    "kind": "lodging",
+    "name": "Pousada Arco-Íris",
+    "osm": "node/2680627022",
+    "geo": {
+      "lat": -27.985976,
+      "lng": -49.581708
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2680627022",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-avenida",
+    "kind": "lodging",
+    "name": "Pousada Avenida",
+    "osm": "way/908179267",
+    "geo": {
+      "lat": -27.99671,
+      "lng": -49.585601
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1973",
+      "addr:street": "Avenida Adolfo Konder",
+      "contact:phone": "+55 49 3278-5278",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/908179267",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-cafe-no-bule",
+    "kind": "lodging",
+    "name": "Pousada Café no Bule",
+    "osm": "node/415419661",
+    "geo": {
+      "lat": -27.997876,
+      "lng": -49.584859
+    },
+    "neighborhood": "tracado",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "179",
+      "addr:street": "Avenida Felicíssimo Rodrigues Sobrinho",
+      "phone": "+55 49 99999 1580",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/415419661",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-cajuva",
+    "kind": "lodging",
+    "name": "Pousada Cajuvá",
+    "osm": "node/3739511112",
+    "geo": {
+      "lat": -28.006062,
+      "lng": -49.538132
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "phone": "+55 49 3278 4659",
+      "tourism": "hotel",
+      "website": "http://www.pousadacajuva.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3739511112",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-caverna-rio-dos-bugres",
+    "kind": "lodging",
+    "name": "Pousada Caverna Rio dos Bugres",
+    "osm": "node/5894341186",
+    "geo": {
+      "lat": -27.967593,
+      "lng": -49.507839
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "addr:street": "Localidade Rio dos Bugres",
+      "addr:suburb": "Rio dos Bugres",
+      "internet_access": "wlan",
+      "phone": "+55 49 99128-2937",
+      "tourism": "chalet",
+      "website": "http://www.pousadariodosbugre.wix.com/pousadariodosbugres"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5894341186",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-colina-do-sol",
+    "kind": "lodging",
+    "name": "Pousada Colina do Sol",
+    "osm": "node/9129390563",
+    "geo": {
+      "lat": -28.021164,
+      "lng": -49.53563
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "phone": "+55 47 99979-1335",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9129390563",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-da-flores",
+    "kind": "lodging",
+    "name": "Pousada da Flores",
+    "osm": "node/415419664",
+    "geo": {
+      "lat": -27.994148,
+      "lng": -49.584529
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2273",
+      "addr:street": "Avenida Adolfo Konder",
+      "contact:phone": "+55 49 3278-4107",
+      "contact:website": "https://www.pousadadasfloresurubici.com.br/",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/415419664",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-da-invernada",
+    "kind": "lodging",
+    "name": "Pousada da Invernada",
+    "osm": "node/11196520870",
+    "geo": {
+      "lat": -27.992841,
+      "lng": -49.594332
+    },
+    "neighborhood": "fetti",
+    "region": "centro",
+    "tags": {
+      "internet_access": "yes",
+      "tourism": "hostel",
+      "website": "http://www.pousadafazendadainvernada.com.br/home"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11196520870",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-de-montanha-edelweiss",
+    "kind": "lodging",
+    "name": "Pousada de Montanha Edelweiss",
+    "osm": "node/9805042117",
+    "geo": {
+      "lat": -28.06665,
+      "lng": -49.638719
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "tourism": "guest_house",
+      "website": "https://vida-edelweiss.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9805042117",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-coqueiro",
+    "kind": "lodging",
+    "name": "Pousada do Coqueiro",
+    "osm": "way/557697478",
+    "geo": {
+      "lat": -27.991225,
+      "lng": -49.581304
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "986",
+      "addr:street": "Avenida Rodolfo Andermann",
+      "addr:suburb": "Santa Catarina",
+      "internet_access": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/557697478",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-e-albergue-rio-canoas",
+    "kind": "lodging",
+    "name": "Pousada e Albergue Rio Canoas",
+    "osm": "node/3474288813",
+    "geo": {
+      "lat": -28.030211,
+      "lng": -49.37522
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "hostel",
+      "website": "https://www.riocanoas.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3474288813",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-fazenda-fogo-eterno",
+    "kind": "lodging",
+    "name": "Pousada Fazenda Fogo Eterno",
+    "osm": "node/3455626701",
+    "geo": {
+      "lat": -28.098117,
+      "lng": -49.639305
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3455626701",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-girassol",
+    "kind": "lodging",
+    "name": "Pousada Girassol",
+    "osm": "node/415419667",
+    "geo": {
+      "lat": -28.01065,
+      "lng": -49.589955
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/415419667",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-marcia-costa",
+    "kind": "lodging",
+    "name": "Pousada Márcia Costa",
+    "osm": "node/12076048269",
+    "geo": {
+      "lat": -27.998889,
+      "lng": -49.587642
+    },
+    "neighborhood": "tracado",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "233",
+      "addr:street": "Avenida Antônio Francisco Ghizoni",
+      "contact:instagram": "pousadamarciacosta",
+      "internet_access": "wlan",
+      "phone": "+55 49 99964-6385",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12076048269",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-morro-dos-pinhais",
+    "kind": "lodging",
+    "name": "Pousada Morro dos Pinhais",
+    "osm": "node/9661538542",
+    "geo": {
+      "lat": -28.056699,
+      "lng": -49.425369
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "addr:street": "Rodovia Pedro Fridolin Kunhen",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9661538542",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-pedra-preta-chales",
+    "kind": "lodging",
+    "name": "Pousada Pedra Preta Chalés",
+    "osm": "node/3455626702",
+    "geo": {
+      "lat": -28.099263,
+      "lng": -49.639519
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3455626702",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-pica-pau",
+    "kind": "lodging",
+    "name": "Pousada Pica-Pau",
+    "osm": "way/356781630",
+    "geo": {
+      "lat": -27.984896,
+      "lng": -49.59334
+    },
+    "neighborhood": "fetti",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356781630",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-rural-cascata-do-avencal",
+    "kind": "lodging",
+    "name": "Pousada Rural Cascata do Avencal",
+    "osm": "node/4864931322",
+    "geo": {
+      "lat": -28.045392,
+      "lng": -49.619835
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "phone": "+55 48 3269-2264",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4864931322",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-rural-pavao",
+    "kind": "lodging",
+    "name": "Pousada Rural Pavão",
+    "osm": "node/4646282578",
+    "geo": {
+      "lat": -28.030063,
+      "lng": -49.575572
+    },
+    "neighborhood": "nossa-senhora-aparecida",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4646282578",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-urubici",
+    "kind": "lodging",
+    "name": "Pousada Urubici",
+    "osm": "node/425024057",
+    "geo": {
+      "lat": -28.040395,
+      "lng": -49.57515
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/425024057",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vale-da-imbuia",
+    "kind": "lodging",
+    "name": "Pousada Vale da Imbuia",
+    "osm": "node/6739075886",
+    "geo": {
+      "lat": -27.949304,
+      "lng": -49.622807
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "phone": "+55 49 99173-2453",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6739075886",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vale-da-neblina",
+    "kind": "lodging",
+    "name": "Pousada Vale da Neblina",
+    "osm": "node/3455618989",
+    "geo": {
+      "lat": -28.055423,
+      "lng": -49.611842
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "Km 35",
+      "addr:street": "SC-110",
+      "addr:suburb": "São Cristóvão",
+      "phone": "+55 49 99959 3080",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3455618989",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-veu-de-noiva",
+    "kind": "lodging",
+    "name": "Pousada Véu de Noiva",
+    "osm": "node/11478682574",
+    "geo": {
+      "lat": -28.075234,
+      "lng": -49.518307
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11478682574",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "recanto-plenitude",
+    "kind": "lodging",
+    "name": "Recanto Plenitude",
+    "osm": "way/818143455",
+    "geo": {
+      "lat": -28.057526,
+      "lng": -49.488062
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/818143455",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "refugio-terras-do-sul",
+    "kind": "lodging",
+    "name": "Refúgio Terras do Sul",
+    "osm": "way/464717736",
+    "geo": {
+      "lat": -28.074132,
+      "lng": -49.419429
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "contact:instagram": "https://www.instagram.com/terrasdosuleco/",
+      "contact:website": "https://terrasdosul.eco.br",
+      "internet_access": "wlan",
+      "reservation": "yes",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/464717736",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "serra-bela-hospedaria-rural",
+    "kind": "lodging",
+    "name": "Serra Bela Hospedaria Rural",
+    "osm": "way/931023893",
+    "geo": {
+      "lat": -28.003477,
+      "lng": -49.547853
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "phone": "+55 49 3278 5113",
+      "tourism": "hotel",
+      "website": "https://www.serrabela.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/931023893",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "urubici-park-hotel",
+    "kind": "lodging",
+    "name": "Urubici Park Hotel",
+    "osm": "way/969952114",
+    "geo": {
+      "lat": -27.994616,
+      "lng": -49.58426
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/969952114",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "vale-da-geada-hospedagem-e-camping",
+    "kind": "lodging",
+    "name": "Vale da Geada Hospedagem e Camping",
+    "osm": "node/7279776199",
+    "geo": {
+      "lat": -28.027461,
+      "lng": -49.587693
+    },
+    "neighborhood": "nossa-senhora-de-fatima",
+    "region": "centro",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7279776199",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "zeca-s-hotel",
+    "kind": "lodging",
+    "name": "Zeca's Hotel",
+    "osm": "node/8975854985",
+    "geo": {
+      "lat": -28.010896,
+      "lng": -49.590743
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8975854985",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

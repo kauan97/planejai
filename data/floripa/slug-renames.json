@@ -1,0 +1,17 @@
+[
+  {
+    "from": "ponto-de-vista",
+    "to": "mirante-da-barra-da-lagoa-sul",
+    "at": "2026-11-09"
+  },
+  {
+    "from": "vista-da-barra-da-lagoa",
+    "to": "mirante-da-barra-da-lagoa-norte",
+    "at": "2026-11-09"
+  },
+  {
+    "from": "ecomuseu",
+    "to": "ecomuseu-do-ribeirao-da-ilha",
+    "at": "2026-11-09"
+  }
+]

@@ -1,0 +1,134 @@
+[
+  {
+    "id": "bar-serra-azul",
+    "kind": "bar",
+    "display_name": "Bar Serra Azul",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.1,
+      "gastronomy": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no centro de Urubici, opção para a noite."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "OSM não tem horário nem descrição; confirmar se é bar de interesse turístico ou boteco de bairro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4295456880",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar com slots e afinidade coerentes com o tipo.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "rota-370-urubici",
+    "kind": "bar",
+    "display_name": "Rota 370",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "live_music": 0.2,
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub à beira da Rodovia Pedro Fridolin Kunhen, aberto todos os dias das 9h à meia-noite segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "opening_hours": "Mo-Su 09:00-23:59",
+      "phone": "+55 49 99834-4420",
+      "addr:street": "Rodovia Pedro Fridolin Kunhen",
+      "contact:instagram": "rota370urubici",
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Música ao vivo não consta nas fontes; afinidade baixa por precaução.",
+      "Fica na rodovia, fora do centro: quem bebe precisa de transporte."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13332021381",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar com slots e afinidade coerentes com o tipo.",
+      "at": "2026-11-09"
+    }
+  }
+]

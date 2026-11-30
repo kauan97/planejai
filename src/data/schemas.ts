@@ -1,0 +1,738 @@
+/**
+ * Schemas de dados do Planejador de Viagens — Fase 0 (Florianópolis).
+ *
+ * Fonte única da verdade: estes schemas geram os tipos TypeScript, validam os
+ * JSON em `data/floripa/*.json` no CI e, na Fase 3, viram as tabelas do D1.
+ */
+import { z } from "zod";
+import { DESTINATIONS, type Bounds } from "./destinations";
+
+// ---------------------------------------------------------------------------
+// Primitivos
+// ---------------------------------------------------------------------------
+
+/** Slug estável: usado como ID, chave entre arquivos e URL de SEO. */
+export const Slug = z
+  .string()
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "slug deve ser kebab-case sem acentos");
+
+/** Data ISO (YYYY-MM-DD). */
+export const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "data deve ser YYYY-MM-DD");
+
+export const Month = z.number().int().min(1).max(12);
+export const Weekday = z.enum(["mon", "tue", "wed", "thu", "fri", "sat", "sun"]);
+export const HourRange = z
+  .string()
+  .regex(/^([01]?\d|2[0-3])-([01]?\d|2[0-4])$/, "faixa de horas no formato '7-11'");
+
+export const Score = z.number().min(0).max(1);
+
+/** Coordenada restrita à caixa de um destino (ver destinations.ts). */
+export const geoWithin = (b: Bounds) =>
+  z.object({
+    lat: z.number().min(b.minLat).max(b.maxLat),
+    lng: z.number().min(b.minLng).max(b.maxLng),
+  });
+
+/** Santa Catarina box. Each destination's tighter box is enforced at import and by the validator. */
+export const SC_BOUNDS: Bounds = { minLat: -29.4, maxLat: -25.9, minLng: -53.9, maxLng: -48.2 };
+export const Geo = geoWithin(SC_BOUNDS);
+
+export const MoneyRange = z
+  .object({
+    min: z.number().nonnegative(),
+    max: z.number().nonnegative(),
+    currency: z.literal("BRL").default("BRL"),
+  })
+  .refine((r) => r.max >= r.min, "max deve ser >= min");
+
+export const WindDirection = z.enum(["N", "NE", "E", "SE", "S", "SW", "W", "NW"]);
+
+// ---------------------------------------------------------------------------
+// Taxonomias do produto
+// ---------------------------------------------------------------------------
+
+/**
+ * Region slug. Each destination declares its own regions in `src/data/destinations.ts`;
+ * the validator checks that every reference exists in that destination.
+ */
+export const RegionId = Slug;
+export type RegionId = z.infer<typeof RegionId>;
+
+export const TripCategory = z.enum(["economico", "conforto", "luxo"]);
+export type TripCategory = z.infer<typeof TripCategory>;
+
+export const DaySlot = z.enum(["morning", "lunch", "afternoon", "sunset", "dinner", "night"]);
+export type DaySlot = z.infer<typeof DaySlot>;
+
+export const Period = z.enum(["normal", "peak_hours", "high_season"]);
+
+/**
+ * As 18 dimensões de afinidade. As mesmas chaves existem no perfil do viajante
+ * (o quanto ele quer) e em cada Place (o quanto o lugar oferece).
+ */
+import { AFFINITY_DIMENSIONS } from "./affinity-dimensions";
+
+export { AFFINITY_DIMENSIONS };
+
+export const AffinityDimension = z.enum(AFFINITY_DIMENSIONS);
+export type AffinityDimension = z.infer<typeof AffinityDimension>;
+
+/** Vetor esparso: dimensão ausente = 0 no Place, neutra (0.5) no perfil. */
+export const Affinity = z.partialRecord(AffinityDimension, Score);
+export type Affinity = z.infer<typeof Affinity>;
+
+// ---------------------------------------------------------------------------
+// Rastreabilidade (princípio: nunca inventar dados)
+// ---------------------------------------------------------------------------
+
+export const Source = z.object({
+  type: z.enum(["osm", "wikidata", "commons", "open_meteo", "ima", "gov", "ibge", "ourairports", "overture", "news", "affiliate", "owner", "manual"]),
+  ref: z.string().min(1), // ID externo ou URL
+  fetched_at: IsoDate,
+});
+
+export const Verification = z.enum(["unverified", "ai_extracted", "reviewed", "owner_claimed", "verified"]);
+
+// ---------------------------------------------------------------------------
+// Region e Neighborhood
+// ---------------------------------------------------------------------------
+
+export const Region = z.object({
+  id: RegionId,
+  name: z.string().min(1),
+  /**
+   * Anel externo simplificado, em [lng, lat] (ordem GeoJSON). União dos bairros da região.
+   * null quando a região não tem bairro no OSM (zona rural): vale o centro declarado no destino.
+   */
+  polygon: z.array(z.tuple([z.number(), z.number()])).min(3).nullable(),
+  /** Minutos de carro até cada outra região, por período. */
+  travel_minutes: z.partialRecord(RegionId, z.record(Period, z.number().int().positive())),
+});
+export type Region = z.infer<typeof Region>;
+
+export const Neighborhood = z.object({
+  id: Slug,
+  name: z.string().min(1),
+  region: RegionId,
+  geo: Geo,
+  affinity: Affinity,
+  /** Para sugerir a base de hospedagem certa para o perfil. */
+  lodging_base_score: Score,
+  lodging_nightly_price: z.partialRecord(TripCategory, MoneyRange),
+  sources: z.array(Source).min(1),
+});
+export type Neighborhood = z.infer<typeof Neighborhood>;
+
+// ---------------------------------------------------------------------------
+// Place: campos comuns + específicos por tipo (união discriminada por `kind`)
+// ---------------------------------------------------------------------------
+
+const Cost = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("free") }),
+  z.object({ type: z.literal("per_person"), range: MoneyRange }),
+  z.object({ type: z.literal("per_group"), range: MoneyRange }),
+  z.object({ type: z.literal("price_level"), level: z.number().int().min(1).max(4) }),
+]);
+
+const Constraints = z.object({
+  stroller: z.boolean(),
+  wheelchair: z.boolean(),
+  pet: z.boolean(),
+  min_kid_age: z.number().int().min(0).max(17).nullable(),
+  requires_daylight: z.boolean(),
+  requires_car: z.boolean(),
+  dirt_road: z.boolean(),
+  access: z.enum(["direct", "short_walk", "trail", "boat"]),
+});
+
+const WeatherNeeds = z.object({
+  rain_ok: z.boolean(),
+  bad_wind_from: z.array(WindDirection),
+  needs_calm_sea: z.boolean(),
+});
+
+const PlaceBase = z.object({
+  id: Slug,
+  name: z.string().min(1),
+  region: RegionId,
+  neighborhood: Slug,
+  geo: Geo,
+  affinity: Affinity,
+  /** Categorias de viagem em que o lugar faz sentido. */
+  categories: z.array(TripCategory).min(1),
+  cost: Cost,
+  duration_minutes: z.object({ min: z.number().int().positive(), typical: z.number().int().positive() }),
+  best_slots: z.array(DaySlot).min(1),
+  /** Formato opening_hours do OpenStreetMap; null = sempre aberto (praias, mirantes). */
+  opening_hours: z.string().nullable(),
+  seasonality: z.object({ peak_months: z.array(Month), closed_months: z.array(Month) }),
+  constraints: Constraints,
+  weather: WeatherNeeds,
+  /** Frases-base para o "porquê" do roteiro; a IA personaliza a partir delas. */
+  why_templates: z.array(z.string().min(10)).min(1),
+  sources: z.array(Source).min(1),
+  verification: Verification,
+  updated_at: IsoDate,
+});
+
+const Beach = PlaceBase.extend({
+  kind: z.literal("beach"),
+  beach: z.object({
+    lifeguard: z.boolean(),
+    structure: z.enum(["none", "basic", "full"]),
+    surf: z.boolean(),
+    balneability_points: z.array(z.string()), // IDs dos pontos de coleta do IMA
+  }),
+});
+
+const Trail = PlaceBase.extend({
+  kind: z.literal("trail"),
+  trail: z.object({
+    start_neighborhood: Slug,
+    difficulty: z.enum(["easy", "moderate", "hard"]),
+    distance_km: z.number().positive(),
+    elevation_gain_m: z.number().nonnegative(),
+    loop: z.boolean(),
+    ends_at: Slug.nullable(), // ex.: trilha que termina numa praia (Place)
+  }),
+});
+
+const Restaurant = PlaceBase.extend({
+  kind: z.literal("restaurant"),
+  restaurant: z.object({
+    cuisines: z.array(z.string().min(1)).min(1),
+    meals: z.array(z.enum(["breakfast", "lunch", "dinner"])).min(1),
+    dietary: z.array(z.enum(["vegetarian", "vegan", "gluten_free", "lactose_free"])),
+    reservation: z.enum(["not_needed", "recommended", "required"]),
+    ambience: z.enum(["casual", "cozy", "quiet", "lively", "upscale"]),
+    business_id: Slug.nullable(),
+  }),
+});
+
+const Bar = PlaceBase.extend({
+  kind: z.literal("bar"),
+  bar: z.object({
+    live_music_days: z.array(Weekday),
+    sunset_view: z.boolean(),
+    ambience: z.enum(["casual", "cozy", "lively", "party", "upscale"]),
+    business_id: Slug.nullable(),
+  }),
+});
+
+const Attraction = PlaceBase.extend({
+  kind: z.literal("attraction"),
+  attraction: z.object({
+    type: z.enum(["viewpoint", "historic", "museum", "fortress", "market", "park", "other"]),
+  }),
+});
+
+const BoatTour = PlaceBase.extend({
+  kind: z.literal("boat_tour"),
+  boat_tour: z.object({
+    departs_from: Slug,
+    departures: z.array(z.string()), // "HH:MM", dias úteis variam via opening_hours
+    cancels_on_bad_weather: z.literal(true),
+    affiliate_url: z.string().url().nullable(),
+  }),
+});
+
+const Lodging = PlaceBase.extend({
+  kind: z.literal("lodging"),
+  lodging: z.object({
+    type: z.enum(["hostel", "pousada", "hotel", "resort", "apartment"]),
+    breakfast_included: z.boolean(),
+    kitchen: z.boolean(),
+    affiliate_url: z.string().url().nullable(),
+    business_id: Slug.nullable(),
+  }),
+});
+
+const CarRental = PlaceBase.extend({
+  kind: z.literal("car_rental"),
+  car_rental: z.object({
+    at_airport: z.boolean(),
+    affiliate_url: z.string().url().nullable(),
+  }),
+});
+
+const TransitHub = PlaceBase.extend({
+  kind: z.literal("transit_hub"),
+  transit_hub: z.object({
+    type: z.enum(["airport", "bus_station", "bus_terminal"]),
+    code: z.string().min(2), // FLN, TICEN, TILAG...
+  }),
+});
+
+export const Place = z.discriminatedUnion("kind", [
+  Beach,
+  Trail,
+  Restaurant,
+  Bar,
+  Attraction,
+  BoatTour,
+  Lodging,
+  CarRental,
+  TransitHub,
+]);
+export type Place = z.infer<typeof Place>;
+export type PlaceKind = Place["kind"];
+
+// ---------------------------------------------------------------------------
+// Conhecimento local, preços, eventos, balneabilidade
+// ---------------------------------------------------------------------------
+
+/** Regra extraída de fontes públicas e aplicada pelo motor como bônus/penalidade. */
+export const LocalRule = z.object({
+  id: Slug,
+  type: z.enum(["traffic", "season", "weather", "hours", "event"]),
+  scope: z.object({
+    regions: z.array(RegionId).optional(),
+    roads: z.array(z.string()).optional(), // "SC-401", "Ponte Pedro Ivo"
+    places: z.array(Slug).optional(),
+  }),
+  when: z.object({
+    months: z.array(Month).optional(),
+    weekdays: z.array(Weekday).optional(),
+    hours: z.array(HourRange).optional(),
+    date_range: z.tuple([IsoDate, IsoDate]).optional(),
+  }),
+  /** -1 = evitar fortemente, +1 = favorecer fortemente. */
+  effect: z.number().min(-1).max(1),
+  explanation: z.string().min(10), // vira o "porquê" no roteiro
+  sources: z.array(Source).min(1),
+  valid_until: IsoDate,
+  verification: Verification,
+});
+export type LocalRule = z.infer<typeof LocalRule>;
+
+export const PriceReference = z.object({
+  id: Slug,
+  component: z.enum([
+    "ride_hailing_per_km",
+    "ride_hailing_per_min",
+    "ride_hailing_base",
+    "taxi_per_km",
+    "meal",
+    "lodging_night",
+    "car_rental_day",
+    "fuel_liter",
+    "bus_fare",
+    "parking_day",
+  ]),
+  category: TripCategory.optional(),
+  neighborhood: Slug.optional(),
+  season: z.enum(["low", "high"]).optional(),
+  range: MoneyRange,
+  sources: z.array(Source).min(1),
+  measured_at: IsoDate,
+});
+export type PriceReference = z.infer<typeof PriceReference>;
+
+export const Event = z.object({
+  id: Slug,
+  name: z.string().min(1),
+  place: Slug.nullable(),
+  region: RegionId,
+  start: z.string().datetime({ offset: true }),
+  end: z.string().datetime({ offset: true }),
+  category: z.enum(["music", "party", "food", "culture", "sports", "fair", "religious", "other"]),
+  affinity: Affinity,
+  cost: Cost,
+  sources: z.array(Source).min(1),
+});
+export type Event = z.infer<typeof Event>;
+
+export const BalneabilityReport = z.object({
+  point_id: z.string().min(1),
+  beach: Slug,
+  status: z.enum(["proper", "improper"]),
+  report_date: IsoDate,
+  sources: z.array(Source).min(1),
+});
+export type BalneabilityReport = z.infer<typeof BalneabilityReport>;
+
+/** Médias mensais de clima por região (Open-Meteo), para roteiros e a página "clima por mês". */
+export const ClimateMonth = z.object({
+  region: RegionId,
+  month: Month,
+  temp_max_c: z.number(),
+  temp_min_c: z.number(),
+  /** Média do total mensal. */
+  precipitation_mm: z.number().nonnegative(),
+  /** Média de dias com chuva >= 1 mm no mês. */
+  rainy_days: z.number().nonnegative(),
+  /** Direção de onde o vento sopra (média circular das direções dominantes diárias). */
+  wind_from: WindDirection,
+  /** Média das rajadas máximas diárias. */
+  wind_speed_max_kmh: z.number().nonnegative(),
+  /**
+   * Chance histórica de chuva (>= 1 mm) em cada dia do mês, de 0 a 1: fração dos anos em que choveu
+   * naquele dia, suavizada em ±3 dias. Índice 0 = dia 1. Histórico, nunca previsão.
+   */
+  rain_chance_by_day: z.array(z.number().min(0).max(1)).min(28).max(31),
+  /** null quando a fonte não tem dado do mar para o mês. */
+  sea_temp_c: z.number().nullable(),
+  period: z.object({ from: IsoDate, to: IsoDate }),
+  sea_period: z.object({ from: IsoDate, to: IsoDate }).nullable(),
+  sources: z.array(Source).min(1),
+});
+export type ClimateMonth = z.infer<typeof ClimateMonth>;
+
+// ---------------------------------------------------------------------------
+// Importação: candidatos (fatos com fonte) antes do preenchimento por IA
+// ---------------------------------------------------------------------------
+
+export const OsmRef = z.string().regex(/^(node|way|relation)\/\d+$/, "ref OSM no formato 'way/123'");
+
+/** Tipos de Place que o OSM consegue fornecer. `boat_tour` vem de afiliados e cadastro manual. */
+export const CandidateKind = z.enum([
+  "beach",
+  "trail",
+  "restaurant",
+  "bar",
+  "attraction",
+  "lodging",
+  "car_rental",
+  "transit_hub",
+]);
+export type CandidateKind = z.infer<typeof CandidateKind>;
+
+/** Imagem do Wikimedia Commons, com crédito e dimensões fixas (evita CLS). */
+export const WikimediaImage = z.object({
+  file: z.string().min(1),
+  url: z.string().url(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  page_url: z.string().url(),
+  author: z.string().min(1),
+  license: z.string().min(1),
+  license_url: z.string().url().nullable(),
+});
+export type WikimediaImage = z.infer<typeof WikimediaImage>;
+
+/**
+ * Best Commons photo per place (`npm run data:photos`). `score` comes from quality marks, name
+ * match, resolution and orientation; `reviewed` = picked or approved by a person in photo-overrides.json.
+ */
+export const Photo = WikimediaImage.extend({
+  quality: z.enum(["featured", "quality", "valued"]).nullable(),
+  score: z.number(),
+  reviewed: z.boolean(),
+  sources: z.array(Source).min(1),
+});
+export type Photo = z.infer<typeof Photo>;
+
+/** Manual photo picks: place id → Commons file name, or null to show no photo. */
+export const PhotoOverrides = z.record(Slug, z.string().min(1).nullable());
+
+export const WikidataFacts = z.object({
+  id: z.string().regex(/^Q\d+$/),
+  description: z.string().nullable(),
+  wikipedia_url: z.string().url().nullable(),
+  image: WikimediaImage.nullable(),
+});
+export type WikidataFacts = z.infer<typeof WikidataFacts>;
+
+export const Candidate = z.object({
+  id: Slug,
+  kind: CandidateKind,
+  name: z.string().min(1),
+  /** Objeto OSM principal; outros objetos fundidos (ex.: trechos da mesma praia) ficam em `sources`. */
+  osm: OsmRef,
+  geo: Geo,
+  neighborhood: Slug.nullable(),
+  region: RegionId.nullable(),
+  /** Tags OSM úteis para o preenchimento (lista fechada em overpass.ts). */
+  tags: z.record(z.string(), z.string()),
+  wikidata: WikidataFacts.nullable(),
+  sources: z.array(Source).min(1),
+});
+export type Candidate = z.infer<typeof Candidate>;
+
+export const NeighborhoodCandidate = z.object({
+  id: Slug,
+  name: z.string().min(1),
+  osm: OsmRef,
+  region: RegionId.nullable(),
+  geo: Geo,
+  area_km2: z.number().positive(),
+  wikidata: WikidataFacts.nullable(),
+  sources: z.array(Source).min(1),
+});
+export type NeighborhoodCandidate = z.infer<typeof NeighborhoodCandidate>;
+
+/** Liga cada objeto OSM ao slug já publicado, para a URL não mudar entre importações. */
+export const IdMap = z.object({
+  places: z.record(OsmRef, Slug),
+  neighborhoods: z.record(OsmRef, Slug),
+});
+export type IdMap = z.infer<typeof IdMap>;
+
+/**
+ * Place slugs renamed by hand (`npm run data:rename`), oldest first. The old slug is reserved
+ * forever (never given to another place) and becomes a 301 to the new one on the public pages.
+ */
+export const SlugRenames = z.array(z.object({ from: Slug, to: Slug, at: IsoDate }).strict());
+export type SlugRenames = z.infer<typeof SlugRenames>;
+
+/** Tabela manual bairro → região (as regiões são uma divisão do produto, não existem no OSM). */
+export const NeighborhoodRegions = z.record(Slug, RegionId);
+
+// ---------------------------------------------------------------------------
+// Pedido do usuário (formulário + quiz), com "tanto faz" e "não sei"
+// ---------------------------------------------------------------------------
+
+/** "any" = tanto faz (peso neutro); "unknown" = não sei (o sistema recomenda e explica). */
+export const choice = <T extends z.ZodTypeAny>(inner: T) =>
+  z.union([inner, z.literal("any"), z.literal("unknown")]);
+
+export const TripRequest = z.object({
+  origin: z.object({ label: z.string().min(1), geo: z.object({ lat: z.number(), lng: z.number() }) }),
+  travelers: z.object({
+    adults: z.number().int().min(1).max(20),
+    children_ages: z.array(z.number().int().min(0).max(17)),
+    seniors: z.number().int().min(0),
+    reduced_mobility: z.boolean(),
+    pet: z.boolean(),
+  }),
+  dates: z.union([
+    z.object({ type: z.literal("fixed"), start: IsoDate, end: IsoDate }),
+    z.object({ type: z.literal("flexible"), days: z.number().int().min(1).max(30), months: z.array(Month) }),
+    z.literal("unknown"),
+  ]),
+  budget: choice(MoneyRange.or(z.number().positive())),
+  category: choice(TripCategory),
+  arrival_transport: choice(z.enum(["flight", "bus", "own_car"])),
+  local_transport: choice(z.enum(["rental_car", "own_car", "ride_hailing", "public_transit", "walk_bike"])),
+  neighborhood: choice(Slug),
+  interests: z.array(z.enum(["beach_lively", "beach_quiet", "nature", "culture", "gastronomy"])).max(3),
+  pace: choice(z.enum(["intense", "balanced", "relaxed"])),
+  chronotype: choice(z.enum(["early", "late"])),
+  food: z.object({
+    style: z.array(z.enum(["raiz", "quiet", "fine_dining", "azorean"])),
+    dietary: z.array(z.enum(["vegetarian", "vegan", "gluten_free", "lactose_free"])),
+  }),
+  night: choice(z.enum(["live_music", "party", "sunset_drinks", "early_night"])),
+  crowd: choice(z.enum(["popular", "hidden", "mix"])),
+  knows_floripa: z.enum(["first_time", "been_once", "knows_well"]),
+  occasion: z.enum(["honeymoon", "birthday", "friends", "first_trip_with_baby", "none"]),
+  /** "Nada disso, por favor": vira filtro duro. */
+  dealbreakers: z.array(z.enum(["queues", "crowds", "hard_trails", "rough_sea", "dirt_roads", "early_wake_up"])),
+});
+export type TripRequest = z.infer<typeof TripRequest>;
+
+// ---------------------------------------------------------------------------
+// Arquivos de dados em data/floripa/
+// Places ficam em data/floripa/places/<kind>.json (um arquivo por tipo).
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Preenchimento por IA (etapa D): rascunho editorial de um candidato
+// ---------------------------------------------------------------------------
+
+/**
+ * What the offline AI enrichment writes for a candidate (data/<dest>/drafts/<kind>.json).
+ * Only editorial judgement: affinity, fit, duration, best slots, reasons. Facts (lifeguard,
+ * difficulty, distance) are null unless an OSM/Wikidata tag says so. Never prices, hours, phones,
+ * addresses or availability. The engine uses every draft not skipped (decision of 09/11/2026);
+ * `ai_review` records the travel-critic verdict (src/data/enrich/review.ts).
+ */
+const nullableBool = z.boolean().nullable();
+export const PlaceDraft = z.object({
+  id: Slug,
+  kind: CandidateKind,
+  /** Clean display name in Portuguese ("Praia do Campeche"); the OSM name stays in the candidate. */
+  display_name: z.string().min(1).max(80),
+  /** Not a place to recommend (private, closed for good, duplicate, not touristic): kept out with the reason. */
+  skip: z.object({ reason: z.string().min(5).max(160) }).nullable(),
+  affinity: Affinity,
+  categories: z.array(TripCategory).min(1),
+  duration_minutes: z.object({ min: z.number().int().min(10).max(600), typical: z.number().int().min(10).max(720) }),
+  best_slots: z.array(DaySlot).min(1),
+  constraints: z.object({
+    stroller: nullableBool,
+    wheelchair: nullableBool,
+    pet: nullableBool,
+    min_kid_age: z.number().int().min(0).max(17).nullable(),
+    requires_daylight: nullableBool,
+    requires_car: nullableBool,
+    dirt_road: nullableBool,
+    access: z.enum(["direct", "short_walk", "trail", "boat"]).nullable(),
+  }),
+  weather: z.object({ rain_ok: z.boolean(), needs_calm_sea: nullableBool, bad_wind_from: z.array(WindDirection) }),
+  /** 1–3 short reasons in pt-BR, grounded in the sources (no invented facts). */
+  why_templates: z.array(z.string().min(10).max(160)).min(1).max(3),
+  /** One sentence in pt-BR, only from the sources (Wikidata/OSM description); null when there is none. */
+  description: z.string().min(10).max(280).nullable(),
+  /** Facts copied from tags, with the tag they came from ({ "lifeguard": "yes" }). */
+  facts: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
+  /** What the reviewer should double-check (doubts, assumptions). */
+  review_notes: z.array(z.string().max(200)).max(3),
+  verification: z.literal("ai_extracted"),
+  sources: z.array(Source).min(1),
+  updated_at: IsoDate,
+  /** Second AI pass by the travel-critic agent. Not a human review: residents still sign off before launch. */
+  ai_review: z
+    .object({ by: z.literal("travel-critic"), verdict: z.enum(["approve", "fix", "reject"]), reason: z.string().min(5).max(240), at: IsoDate })
+    .nullable()
+    .optional(),
+});
+export type PlaceDraft = z.infer<typeof PlaceDraft>;
+
+/** Fields the travel-critic may change in a "fix" verdict. Facts, sources and ids stay as extracted. */
+export const DraftPatch = PlaceDraft.pick({
+  display_name: true,
+  skip: true,
+  affinity: true,
+  categories: true,
+  duration_minutes: true,
+  best_slots: true,
+  constraints: true,
+  weather: true,
+  why_templates: true,
+  description: true,
+})
+  .partial()
+  .strict();
+export type DraftPatch = z.infer<typeof DraftPatch>;
+
+/** One travel-critic verdict (.cache/review/<dest>/<kind>.json is an array of these). */
+export const DraftVerdict = z
+  .object({
+    id: Slug,
+    verdict: z.enum(["approve", "fix", "reject"]),
+    reason: z.string().min(5).max(240),
+    patch: DraftPatch.optional(),
+  })
+  .strict()
+  .refine((v) => (v.verdict === "fix") === (v.patch !== undefined && Object.keys(v.patch).length > 0), "patch é obrigatório em 'fix' e proibido nos outros");
+export type DraftVerdict = z.infer<typeof DraftVerdict>;
+export const DRAFTS_DIR = "drafts";
+
+/**
+ * Overture Maps Places (CDLA-Permissive-2.0, credit "© Overture Maps Foundation"): restaurants, bars and
+ * lodging OSM does not have. Searchable ("＋ Adicionar", "Já tenho reserva") but never recommended by
+ * the engine until enriched and reviewed. Facts only, each with the Overture release as source.
+ */
+export const OVERTURE_KINDS = ["restaurant", "bar", "lodging"] as const;
+export const OverturePlace = z
+  .object({
+    id: Slug,
+    overture_id: z.string().min(1),
+    kind: z.enum(OVERTURE_KINDS),
+    name: z.string().min(1),
+    geo: Geo,
+    /** Destination region by the nearest region center (neighbor towns included). */
+    region: z.string().min(1),
+    /** Town from the address ("Porto Belo", "São José"). */
+    locality: z.string().nullable(),
+    /** Overture basic_category ("casual_eatery", "private_lodging"…). */
+    category: z.string().min(1),
+    confidence: z.number().min(0).max(1),
+    website: z.string().nullable(),
+    phone: z.string().nullable(),
+  })
+  .strict();
+export type OverturePlace = z.infer<typeof OverturePlace>;
+export const OvertureFile = z.object({ release: z.string().regex(/^\d{4}-\d{2}-\d{2}\.\d+$/), sources: z.array(Source).min(1), places: z.array(OverturePlace) }).strict();
+export type OvertureFile = z.infer<typeof OvertureFile>;
+export const OVERTURE_FILE = "overture.json";
+/** Overture id → slug, kept forever like ids.json (a URL never changes, never comes back for another place). */
+export const OVERTURE_IDS_FILE = "overture-ids.json";
+export const OvertureIds = z.record(z.string().regex(/^overture\/[0-9a-f-]{12}$/), Slug);
+
+export const PLACES_DIR = "places";
+/** Saída da importação, entrada do preenchimento por IA: candidates/<kind>.json e candidates/neighborhoods.json. */
+export const CANDIDATES_DIR = "candidates";
+export const NEIGHBORHOOD_CANDIDATES_FILE = "neighborhoods.json";
+
+export const DATA_FILES = {
+  "regions.json": z.array(Region),
+  "neighborhoods.json": z.array(Neighborhood),
+  "rules.json": z.array(LocalRule),
+  "prices.json": z.array(PriceReference),
+  "events.json": z.array(Event),
+  "balneability.json": z.array(BalneabilityReport),
+  "climate.json": z.array(ClimateMonth),
+  "ids.json": IdMap,
+  "neighborhood-regions.json": NeighborhoodRegions,
+  "photos.json": z.record(Slug, Photo),
+  "photo-overrides.json": PhotoOverrides,
+  "slug-renames.json": SlugRenames,
+} as const;
+
+// ---------------------------------------------------------------------------
+// Origens (de onde o viajante sai): municípios do IBGE e cidades do exterior
+// ---------------------------------------------------------------------------
+
+/** Brazil and the neighbours we take tourists from (Argentina, Uruguay, Paraguay, Chile). */
+export const SOUTH_CONE_BOUNDS: Bounds = { minLat: -56, maxLat: 6, minLng: -76, maxLng: -28 };
+export const OriginGeo = geoWithin(SOUTH_CONE_BOUNDS);
+export const Iata = z.string().regex(/^[A-Z]{3}$/, "código IATA de 3 letras");
+
+/** IBGE code (7 digits) of a Brazilian municipality, or `ext-<slug>` for a curated foreign city. Stable: used in URLs. */
+export const OriginId = z.string().regex(/^(\d{7}|ext-[a-z0-9]+(?:-[a-z0-9]+)*)$/, "código IBGE de 7 dígitos ou ext-<slug>");
+
+export const Airport = z
+  .object({
+    iata: Iata,
+    name: z.string().min(1),
+    city: z.string().min(1),
+    country: z.string().regex(/^[A-Z]{2}$/),
+    geo: OriginGeo,
+    size: z.enum(["large", "medium", "small"]),
+  })
+  .strict();
+export type Airport = z.infer<typeof Airport>;
+
+export const Origin = z
+  .object({
+    id: OriginId,
+    name: z.string().min(1),
+    /** State (UF) for Brazil, country name abroad: what follows the comma in "Lages, SC". */
+    region: z.string().min(2),
+    country: z.string().regex(/^[A-Z]{2}$/),
+    geo: OriginGeo,
+    /** Only orders the search ("São José" shows the largest first). */
+    population: z.number().int().nonnegative().nullable(),
+    /**
+     * Airports with scheduled flights in the same country within ORIGIN_AIRPORT_MAX_KM (straight line),
+     * nearest first. The engine picks among them with the curated routes (airport-routes.json).
+     */
+    airports: z.array(z.object({ iata: Iata, km: z.number().nonnegative() }).strict()).max(4),
+  })
+  .strict();
+export type Origin = z.infer<typeof Origin>;
+
+/**
+ * Curated air routes to the destination airports, from airline networks and airport sites, with
+ * source and date. Airports without a row are not curated: the engine assumes a likely connection
+ * from large ones and offers no flight from the others. Routes change: recheck periodically.
+ */
+export const AirportRoute = z
+  .object({
+    iata: Iata,
+    /** Any scheduled commercial flight today. */
+    service: z.boolean(),
+    /** Nonstop flights to a destination airport; seasonal = summer high season only. */
+    direct: z.array(z.object({ to: Iata, seasonal: z.boolean() }).strict()),
+    /** Usual connection hub to reach the destination airports without a nonstop. */
+    via: Iata.nullable(),
+    confidence: z.enum(["high", "medium", "low"]),
+    source: z.string().url(),
+    checked_at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    note: z.string(),
+  })
+  .strict()
+  .refine((r) => r.service || (r.direct.length === 0 && r.via === null), { message: "sem serviço: direct vazio e via null" });
+export type AirportRoute = z.infer<typeof AirportRoute>;
+export const AirportRoutesFile = z.object({ routes: z.array(AirportRoute) }).strict();
+export type AirportRoutesFile = z.infer<typeof AirportRoutesFile>;
+
+export const OriginsFile = z.object({ sources: z.array(Source).min(1), origins: z.array(Origin).min(1) }).strict();
+export type OriginsFile = z.infer<typeof OriginsFile>;
+export const AirportsFile = z.object({ sources: z.array(Source).min(1), airports: z.array(Airport).min(1) }).strict();
+export type AirportsFile = z.infer<typeof AirportsFile>;
+/** Manual coordinates for municipalities Wikidata lacks (IBGE code → seat). */
+export const OriginOverrides = z.record(z.string().regex(/^\d{7}$/), OriginGeo);

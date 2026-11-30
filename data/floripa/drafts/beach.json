@@ -1,0 +1,3745 @@
+[
+  {
+    "id": "jurere",
+    "kind": "beach",
+    "display_name": "Praia de Jurerê",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.7,
+      "beach_quiet": 0.3,
+      "kids": 0.8,
+      "crowd": 0.8,
+      "refinement": 0.4,
+      "photogenic": 0.5,
+      "nightlife": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Norte da Ilha, voltada para a baía norte.",
+      "Boa opção para famílias que querem praia com estrutura de bairro por perto."
+    ],
+    "description": "Praia de areia do bairro Jurerê, no Norte da Ilha.",
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "O candidato é o bairro (Wikidata: 'bairro do Florianópolis'); confirmar se cobre Jurerê Tradicional e Jurerê Internacional ou só um deles.",
+      "Vento ruim (N/NW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/3418711",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2131086",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "ponta-da-ilhota",
+    "kind": "beach",
+    "display_name": "Ponta da Ilhota",
+    "skip": {
+      "reason": "Ponta urbana na orla de Coqueiros; as fontes não indicam praia de banho nem interesse turístico."
+    },
+    "affinity": {
+      "beach_quiet": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponta de areia na orla de Coqueiros, no Continente."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se é praia de banho; existe a 'Praça e Marina Ponta da Ilhota' em outro lote."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13105804",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-brava",
+    "kind": "beach",
+    "display_name": "Praia Brava",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.7,
+      "beach_quiet": 0.2,
+      "crowd": 0.8,
+      "kids": 0.4,
+      "photogenic": 0.6,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "NE",
+        "E"
+      ]
+    },
+    "why_templates": [
+      "Praia de mar aberto no Norte da Ilha, entre Ingleses e Ponta das Canas.",
+      "Muito procurada na temporada."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "access": "yes"
+    },
+    "review_notes": [
+      "Confirmar condição do mar para crianças pequenas (nome sugere mar forte, sem tag).",
+      "Vento ruim (NE/E) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6436272",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mar aberto com ondas e correnteza: restrição de idade mínima para criança pequena.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-comprida",
+    "kind": "beach",
+    "display_name": "Praia Comprida",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.4,
+      "heritage": 0.5,
+      "sunset": 0.5,
+      "hidden_gem": 0.4,
+      "kids": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia da baía norte em Santo Antônio de Lisboa.",
+      "Combina com um passeio pelo bairro no fim de tarde."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Candidato sem nenhuma tag (nem surface); confirmar se é mesmo praia.",
+      "Praia da baía: checar balneabilidade no IMA.",
+      "Vista do pôr do sol estimada pela posição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1575839458",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-armacao",
+    "kind": "beach",
+    "display_name": "Praia da Armação",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "beach_lively": 0.3,
+      "nature": 0.5,
+      "heritage": 0.3,
+      "kids": 0.4,
+      "crowd": 0.5,
+      "photogenic": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Sul da Ilha, marcada no OSM como ponto de surfe.",
+      "Fica perto do Matadeiro e da Lagoa do Peri, bom para combinar no mesmo dia."
+    ],
+    "description": "Praia de areia no bairro Armação, Sul da Ilha, com ponto de surfe registrado no OSM.",
+    "facts": {
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Vento ruim (S/SE) estimado pela orientação da praia.",
+      "Sem tag de salva-vidas; não afirmar segurança para crianças."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6442370",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2416446",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-barra-da-lagoa",
+    "kind": "beach",
+    "display_name": "Praia da Barra da Lagoa",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.6,
+      "beach_quiet": 0.2,
+      "kids": 0.6,
+      "crowd": 0.8,
+      "heritage": 0.3,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "NE",
+        "E"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Leste da Ilha, junto ao canal da Barra da Lagoa.",
+      "Praia de bairro com estrutura, prática para famílias."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Vento ruim (NE/E) estimado pela orientação da praia.",
+      "Lado do canal costuma ter mar mais calmo (conhecimento local); confirmar antes de usar no texto."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4199191",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-barra-do-sambaqui",
+    "kind": "beach",
+    "display_name": "Praia da Barra do Sambaqui",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "sunset": 0.5,
+      "hidden_gem": 0.5,
+      "heritage": 0.3,
+      "kids": 0.3,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena da baía norte, no Sambaqui.",
+      "Fim de tarde tranquilo, longe das praias de mar aberto."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia da baía: checar balneabilidade no IMA.",
+      "Vista do pôr do sol estimada pela posição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464179",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-cachoeira-do-bom-jesus",
+    "kind": "beach",
+    "display_name": "Praia da Cachoeira do Bom Jesus",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "beach_lively": 0.3,
+      "kids": 0.7,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Norte da Ilha, entre Canasvieiras e Ponta das Canas.",
+      "Alternativa menos movimentada que Canasvieiras na mesma região."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Vento ruim (N/NW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6448200",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2480021",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-caiacanga-acu-norte",
+    "kind": "beach",
+    "display_name": "Praia da Caiacanga-Açu Norte",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "heritage": 0.3,
+      "sunset": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena da baía sul, no Ribeirão da Ilha.",
+      "Para quem explora o sul da ilha pelo lado da baía, sem movimento."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Duas Caiacanga-Açu (Norte e Sul) a 600 m uma da outra; considerar agrupar.",
+      "Praia da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660569129",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-caiacanga-acu-sul",
+    "kind": "beach",
+    "display_name": "Praia da Caiacanga-Açu Sul",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "heritage": 0.3,
+      "sunset": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena da baía sul, no Ribeirão da Ilha.",
+      "Para quem explora o sul da ilha pelo lado da baía, sem movimento."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Duas Caiacanga-Açu (Norte e Sul) a 600 m uma da outra; considerar agrupar.",
+      "Grafia 'Açu' aqui e 'Açú' na Norte; padronizar.",
+      "Praia da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6701168",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-caieira-da-barra-do-sul",
+    "kind": "beach",
+    "display_name": "Praia da Caieira da Barra do Sul",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "heritage": 0.4,
+      "nature": 0.4,
+      "sunset": 0.4,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia da baía no extremo sul do Ribeirão da Ilha.",
+      "Fica no caminho da trilha de Naufragados."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia da baía: checar balneabilidade no IMA.",
+      "Confirmar que a trilha de Naufragados começa aqui (coordenadas próximas)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7563867",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-daniela",
+    "kind": "beach",
+    "display_name": "Praia da Daniela",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.7,
+      "kids": 0.8,
+      "crowd": 0.4,
+      "sunset": 0.5,
+      "nature": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no extremo noroeste da ilha, na baía norte.",
+      "Perfil residencial, para quem prefere praia mais calma no Norte."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Vento ruim (N/NW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464169",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q1915052",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-freguesia-do-ribeirao-da-ilha",
+    "kind": "beach",
+    "display_name": "Praia da Freguesia do Ribeirão da Ilha",
+    "skip": null,
+    "affinity": {
+      "heritage": 0.8,
+      "culture": 0.5,
+      "beach_quiet": 0.4,
+      "sunset": 0.6,
+      "photogenic": 0.6,
+      "romance": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Orla da Freguesia do Ribeirão da Ilha, núcleo de herança açoriana.",
+      "Combina caminhada pelo centrinho histórico com o fim de tarde na baía."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Mais passeio de orla que praia de banho; checar balneabilidade no IMA.",
+      "Vista do pôr do sol estimada pela posição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6690006",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-galheta",
+    "kind": "beach",
+    "display_name": "Praia da Galheta",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.7,
+      "nature": 0.7,
+      "hidden_gem": 0.5,
+      "effort": 0.3,
+      "photogenic": 0.6,
+      "crowd": 0.3,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 150,
+      "typical": 210
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Leste da Ilha, entre a Barra da Lagoa e a Praia Mole.",
+      "Fica fora da área urbana, para quem quer praia mais reservada."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Conhecida pelo naturismo (link do g1 nas tags diz que a prática não tem permissão legal); min_kid_age 17 bloqueia grupos com crianças, confirmar a política.",
+      "Acesso por trilha vem de local-facts.ts (manual), não das tags.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455058",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2150203",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-joaquina",
+    "kind": "beach",
+    "display_name": "Praia da Joaquina",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.6,
+      "beach_quiet": 0.2,
+      "nature": 0.5,
+      "crowd": 0.8,
+      "photogenic": 0.7,
+      "kids": 0.3,
+      "sunset": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de mar aberto perto da Lagoa da Conceição, marcada no OSM como ponto de surfe.",
+      "Clássico de primeira viagem, junto às dunas da Joaquina."
+    ],
+    "description": "Praia de areia na região da Lagoa da Conceição, com ponto de surfe registrado no OSM.",
+    "facts": {
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Mar de surfe: confirmar se o motor deve restringir para crianças pequenas.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455059",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2457088",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mar aberto com ondas e correnteza: restrição de idade mínima para criança pequena.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-lagoinha",
+    "kind": "beach",
+    "display_name": "Praia da Lagoinha",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.4,
+      "beach_quiet": 0.4,
+      "kids": 0.6,
+      "crowd": 0.7,
+      "photogenic": 0.6,
+      "nature": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia na ponta norte da ilha, em Ponta das Canas.",
+      "Enseada entre morros, perto do Mirante da Lagoinha."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Não confundir com a Lagoinha do Leste (Sul da Ilha) nos textos.",
+      "Vento ruim (N/NW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13184048",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3107195",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-lagoinha-do-leste",
+    "kind": "beach",
+    "display_name": "Praia da Lagoinha do Leste",
+    "skip": null,
+    "affinity": {
+      "nature": 0.9,
+      "beach_quiet": 0.8,
+      "effort": 0.7,
+      "hidden_gem": 0.4,
+      "photogenic": 0.8,
+      "kids": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 240,
+      "typical": 360
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 8,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia sem acesso de carro no Sul da Ilha, chegada a pé pela trilha.",
+      "Para quem topa caminhar em troca de uma praia afastada e cercada de mata."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Acesso por trilha (cerca de 1h30 desde o Pântano do Sul) vem de local-facts.ts, não das tags.",
+      "Sem dado de idade mínima; avaliar min_kid_age para a trilha.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6442368",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2120707",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha longa (cerca de 1h30 de ida): idade mínima para criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-saudade",
+    "kind": "beach",
+    "display_name": "Praia da Saudade",
+    "skip": {
+      "reason": "Orla urbana de Coqueiros sem interesse turístico; balneabilidade a confirmar no IMA."
+    },
+    "affinity": {
+      "beach_quiet": 0.3,
+      "sunset": 0.4,
+      "crowd": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia urbana da orla de Coqueiros, no Continente.",
+      "Opção perto para quem está hospedado no Continente."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia urbana da baía: checar balneabilidade no IMA.",
+      "Vista do pôr do sol estimada pela posição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7889565",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Orla urbana de Coqueiros, sem interesse turístico e balneabilidade a confirmar no IMA.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-tapera",
+    "kind": "beach",
+    "display_name": "Praia da Tapera",
+    "skip": {
+      "reason": "Praia urbana da baía sul, em bairro residencial; as fontes não indicam interesse turístico."
+    },
+    "affinity": {
+      "beach_quiet": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia urbana da baía sul, na Tapera."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se vale manter fora; não há fonte de balneabilidade nem estrutura."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/491772433",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-das-palmeiras",
+    "kind": "beach",
+    "display_name": "Praia das Palmeiras",
+    "skip": {
+      "reason": "Orla urbana no Continente sem interesse turístico; balneabilidade a confirmar no IMA."
+    },
+    "affinity": {
+      "beach_quiet": 0.3,
+      "sunset": 0.4,
+      "crowd": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia urbana no Itaguaçu, no Continente.",
+      "Opção perto para quem está hospedado no Continente."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia urbana da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8311414",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Orla urbana do Itaguaçu, sem interesse turístico e balneabilidade a confirmar no IMA.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-canajure",
+    "kind": "beach",
+    "display_name": "Praia de Canajurê",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "kids": 0.7,
+      "crowd": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Norte da Ilha, entre Jurerê e Canasvieiras.",
+      "Trecho menos cheio que as praias vizinhas."
+    ],
+    "description": "Praia de areia em Florianópolis, no Norte da Ilha, perto de Jurerê.",
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Vento ruim (N/NW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7966689",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q606880",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-canasvieiras",
+    "kind": "beach",
+    "display_name": "Praia de Canasvieiras",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.8,
+      "beach_quiet": 0.1,
+      "kids": 0.8,
+      "crowd": 0.9,
+      "nightlife": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Norte da Ilha, no bairro Canasvieiras.",
+      "Bairro de praia com muita estrutura, prático para famílias."
+    ],
+    "description": "Praia de areia do bairro Canasvieiras, no Norte da Ilha.",
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Vento ruim (N/NW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6436280",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2104652",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-ponta-das-canas",
+    "kind": "beach",
+    "display_name": "Praia de Ponta das Canas",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "kids": 0.7,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Norte da Ilha, com acesso público marcado no OSM.",
+      "Alternativa mais tranquila perto de Canasvieiras e da Lagoinha."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "access": "yes"
+    },
+    "review_notes": [
+      "Vento ruim (N/NW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4453499",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2874320",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-barcela",
+    "kind": "beach",
+    "display_name": "Praia do Barcela",
+    "skip": {
+      "reason": "Pequena praia urbana da baía norte no João Paulo; as fontes não indicam interesse turístico."
+    },
+    "affinity": {
+      "beach_quiet": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena da baía norte, no João Paulo."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar com morador se tem acesso público e uso de lazer."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13504665",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-bom-abrigo",
+    "kind": "beach",
+    "display_name": "Praia do Bom Abrigo",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.4,
+      "kids": 0.3,
+      "crowd": 0.3,
+      "hidden_gem": 0.5,
+      "sunset": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia no Continente, voltada para a baía.",
+      "Opção para quem está hospedado no Continente e quer ver o fim de tarde."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia urbana da baía: checar balneabilidade no IMA antes de recomendar banho.",
+      "Vista do pôr do sol estimada pela posição; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464173",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3401234",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Costa do Continente olha para a ilha: sem pôr do sol sobre a água.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-cacupe-grande",
+    "kind": "beach",
+    "display_name": "Praia do Cacupé Grande",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "sunset": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia da baía norte, no Cacupé.",
+      "Fim de tarde tranquilo voltado para o Continente."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia da baía: checar balneabilidade no IMA.",
+      "Vista do pôr do sol estimada pela posição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9244984",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-campeche",
+    "kind": "beach",
+    "display_name": "Praia do Campeche",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.6,
+      "beach_quiet": 0.3,
+      "nature": 0.5,
+      "crowd": 0.8,
+      "photogenic": 0.7,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia longa de mar aberto no Sul da Ilha, marcada no OSM como ponto de surfe.",
+      "De frente para a Ilha do Campeche."
+    ],
+    "description": "Praia de areia no bairro Campeche, Sul da Ilha, com ponto de surfe registrado no OSM.",
+    "facts": {
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Mar de surfe: avaliar restrição para crianças pequenas.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455060",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q1945126",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-forte",
+    "kind": "beach",
+    "display_name": "Praia do Forte",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "kids": 0.7,
+      "heritage": 0.4,
+      "culture": 0.3,
+      "crowd": 0.5,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Norte da Ilha, ao lado da Fortaleza de São José da Ponta Grossa.",
+      "Dá para juntar praia e visita à fortaleza no mesmo programa."
+    ],
+    "description": "Praia de Florianópolis, no Norte da Ilha.",
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Vento ruim (N/NW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7067388",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2539131",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-gravata",
+    "kind": "beach",
+    "display_name": "Praia do Gravatá",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "beach_quiet": 0.8,
+      "effort": 0.4,
+      "hidden_gem": 0.6,
+      "photogenic": 0.6,
+      "kids": 0.2,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 150,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia pequena no Leste da Ilha, entre a Praia Mole e a Barra da Lagoa.",
+      "Para quem quer combinar caminhada curta e praia vazia."
+    ],
+    "description": "Praia em Florianópolis, no Leste da Ilha.",
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Acesso só por trilha vem de local-facts.ts, não das tags.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455061",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2920064",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Acesso só por trilha: idade mínima para criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-hipolito",
+    "kind": "beach",
+    "display_name": "Praia do Hipólito",
+    "skip": {
+      "reason": "Prainha da baía sem acesso público confirmado nas fontes."
+    },
+    "affinity": {
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.6,
+      "sunset": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena da baía norte, no Cacupé."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena da baía: confirmar se o acesso é público.",
+      "Praia da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9244982",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Prainha de baía sem fonte de acesso público nem de balneabilidade.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-itaguacu",
+    "kind": "beach",
+    "display_name": "Praia do Itaguaçu",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.3,
+      "sunset": 0.6,
+      "photogenic": 0.5,
+      "crowd": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia urbana no Itaguaçu, no Continente, voltada para a baía sul.",
+      "Opção de fim de tarde para quem está no Continente."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia urbana da baía: checar balneabilidade no IMA.",
+      "Vista do pôr do sol estimada pela posição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7889564",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Costa do Continente olha para a ilha: sem pôr do sol sobre a água.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-matadeiro",
+    "kind": "beach",
+    "display_name": "Praia do Matadeiro",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "beach_quiet": 0.6,
+      "effort": 0.2,
+      "hidden_gem": 0.4,
+      "photogenic": 0.7,
+      "crowd": 0.5,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "short_walk"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de mar aberto no Sul da Ilha, ao lado da Armação, marcada no OSM como ponto de surfe.",
+      "Sem carro na areia: chega-se a pé, o que mantém o clima mais rústico."
+    ],
+    "description": "Praia de areia no Sul da Ilha, com ponto de surfe registrado no OSM.",
+    "facts": {
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Acesso a pé (short_walk) é suposição editorial; confirmar travessia e distância desde a Armação.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6442371",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q588991",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-meio",
+    "kind": "beach",
+    "display_name": "Praia do Meio",
+    "skip": {
+      "reason": "Orla urbana de Coqueiros sem interesse turístico; balneabilidade a confirmar no IMA."
+    },
+    "affinity": {
+      "beach_quiet": 0.3,
+      "sunset": 0.4,
+      "crowd": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia urbana da orla de Coqueiros, no Continente.",
+      "Opção perto para quem está hospedado no Continente."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia urbana da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9259456",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Orla urbana de Coqueiros, sem interesse turístico e balneabilidade a confirmar no IMA.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-mocambique",
+    "kind": "beach",
+    "display_name": "Praia do Moçambique",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "beach_quiet": 0.7,
+      "crowd": 0.3,
+      "kids": 0.3,
+      "hidden_gem": 0.4,
+      "photogenic": 0.5,
+      "effort": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia longa de mar aberto no Leste da Ilha, marcada no OSM como ponto de surfe.",
+      "Cercada pelo Parque Estadual do Rio Vermelho, com pouca ocupação."
+    ],
+    "description": "Praia de areia no Leste da Ilha, com ponto de surfe registrado no OSM.",
+    "facts": {
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Acesso ao canto da praia pode exigir caminhada ou estrada de terra; confirmar.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4278016",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2091560",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mar aberto e praia extensa e remota; restrição para criança pequena.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-morro-das-pedras",
+    "kind": "beach",
+    "display_name": "Praia do Morro das Pedras",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "nature": 0.4,
+      "kids": 0.2,
+      "crowd": 0.3,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de mar aberto no Sul da Ilha, entre o Campeche e a Armação.",
+      "Trecho menos movimentado que o Campeche."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar condição do mar para banho (sem tag de salva-vidas ou de risco).",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6872878",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2485733",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-pantano-do-sul",
+    "kind": "beach",
+    "display_name": "Praia do Pântano do Sul",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "heritage": 0.4,
+      "nature": 0.4,
+      "kids": 0.4,
+      "crowd": 0.4,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no extremo sul da ilha, no Pântano do Sul.",
+      "Ponto de partida da trilha para a Lagoinha do Leste."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Vento ruim (S/SW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464167",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-paulino",
+    "kind": "beach",
+    "display_name": "Praia do Paulino",
+    "skip": {
+      "reason": "Localidade no OSM, sem faixa de areia confirmada nas fontes."
+    },
+    "affinity": {
+      "beach_quiet": 0.4,
+      "hidden_gem": 0.5,
+      "sunset": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Localidade de praia na baía norte, no Sambaqui."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "No OSM é place=neighbourhood, não praia; confirmar se há faixa de areia de uso público.",
+      "Praia da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13113435732",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "No OSM é só localidade, sem praia confirmada; fica fora até checar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-pontal",
+    "kind": "beach",
+    "display_name": "Pontal da Daniela",
+    "skip": null,
+    "affinity": {
+      "sunset": 0.7,
+      "beach_quiet": 0.7,
+      "kids": 0.6,
+      "nature": 0.5,
+      "photogenic": 0.6,
+      "hidden_gem": 0.4,
+      "romance": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 180
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NW"
+      ]
+    },
+    "why_templates": [
+      "Ponta de areia no extremo noroeste da ilha, depois da Daniela.",
+      "Voltada para oeste, boa para ver o fim de tarde sobre a baía."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "display_name 'Pontal da Daniela' é o nome usado localmente; OSM diz 'Praia do Pontal'. Confirmar.",
+      "Vista do pôr do sol estimada pela posição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464174",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2498044",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-rio-das-pacas",
+    "kind": "beach",
+    "display_name": "Praia do Rio das Pacas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "beach_quiet": 0.9,
+      "hidden_gem": 0.8,
+      "effort": 0.5,
+      "kids": 0.1,
+      "crowd": 0.1,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 10,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Praia isolada no extremo sul da ilha, perto do Pântano do Sul.",
+      "Para quem procura praia quase sem estrutura e sem movimento."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Acesso só por trilha está marcado como duvidoso em local-facts.ts; confirmar.",
+      "Sem informação de trilha nas tags; não recomendar a iniciantes até confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464170",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2467681",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Acesso por trilha ainda a confirmar; idade mínima por cautela.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-rio-tavares",
+    "kind": "beach",
+    "display_name": "Praia do Rio Tavares",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "nature": 0.4,
+      "crowd": 0.4,
+      "photogenic": 0.4,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Trecho de mar aberto entre a Joaquina e o Campeche, marcado no OSM como ponto de surfe.",
+      "Menos cheio que os trechos vizinhos."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Pode se sobrepor à Praia do Campeche; confirmar se é trecho distinto.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13108776",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mar aberto com ondas e correnteza: restrição de idade mínima para criança pequena.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-rita",
+    "kind": "beach",
+    "display_name": "Praia do Rita",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.5,
+      "heritage": 0.3,
+      "sunset": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena da baía sul, no Ribeirão da Ilha, perto da Freguesia."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6942488",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-sambaqui",
+    "kind": "beach",
+    "display_name": "Praia do Sambaqui",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "sunset": 0.6,
+      "heritage": 0.4,
+      "romance": 0.3,
+      "crowd": 0.3,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia da baía norte, no Sambaqui, vizinha de Santo Antônio de Lisboa.",
+      "Fim de tarde voltado para a baía."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia da baía: checar balneabilidade no IMA.",
+      "Vista do pôr do sol estimada pela posição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/317401764",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-santinho",
+    "kind": "beach",
+    "display_name": "Praia do Santinho",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.5,
+      "beach_quiet": 0.3,
+      "nature": 0.4,
+      "crowd": 0.7,
+      "kids": 0.5,
+      "culture": 0.2,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de mar aberto no Norte da Ilha, vizinha de Ingleses.",
+      "Perto do Museu Arqueológico ao Ar Livre do Costão do Santinho."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Sem tag de surfe ou salva-vidas; confirmar condição do mar para crianças.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6448201",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2228618",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-saquinho",
+    "kind": "beach",
+    "display_name": "Praia do Saquinho (Costa da Lagoa)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.1,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "boat"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Prainha na margem da Lagoa da Conceição, na Costa da Lagoa.",
+      "Sem acesso de carro, para um programa calmo na lagoa."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Acesso de barco ou trilha vem de local-facts.ts e está marcado como duvidoso; confirmar.",
+      "Mesmo nome da 'Praia Saquinho' do Sul; display_name diferenciado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6872947",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-teodoro",
+    "kind": "beach",
+    "display_name": "Praia do Teodoro",
+    "skip": {
+      "reason": "Prainha da baía sem acesso público confirmado nas fontes."
+    },
+    "affinity": {
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.6,
+      "sunset": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena da baía norte, no Cacupé."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena da baía: confirmar se o acesso é público.",
+      "Praia da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9244983",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Prainha de baía sem fonte de acesso público nem de balneabilidade.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-ze-da-benta",
+    "kind": "beach",
+    "display_name": "Praia do Zé da Benta",
+    "skip": {
+      "reason": "Prainha da baía sem acesso público confirmado nas fontes."
+    },
+    "affinity": {
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.6,
+      "sunset": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena da baía norte, no Cacupé."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena da baía: confirmar se o acesso é público.",
+      "Praia da baía: checar balneabilidade no IMA."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9244981",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Prainha de baía sem fonte de acesso público nem de balneabilidade.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-dos-ingleses",
+    "kind": "beach",
+    "display_name": "Praia dos Ingleses",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.8,
+      "beach_quiet": 0.1,
+      "kids": 0.7,
+      "crowd": 0.9
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "NE",
+        "E"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia no Norte da Ilha, marcada no OSM como ponto de surfe.",
+      "Bairro de praia com muita estrutura e movimento na temporada."
+    ],
+    "description": "Praia de areia no bairro Ingleses, Norte da Ilha.",
+    "facts": {
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Vento ruim (NE/E) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6435396",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2184059",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-dos-naufragados",
+    "kind": "beach",
+    "display_name": "Praia dos Naufragados",
+    "skip": null,
+    "affinity": {
+      "nature": 0.9,
+      "beach_quiet": 0.8,
+      "effort": 0.6,
+      "photogenic": 0.8,
+      "heritage": 0.3,
+      "hidden_gem": 0.4,
+      "kids": 0.2,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 240,
+      "typical": 360
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Praia no extremo sul da ilha, sem acesso de carro.",
+      "Perto do farol e dos canhões de Naufragados, para um dia inteiro de natureza."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Acesso por trilha ou barco vem de local-facts.ts; o barco depende de mar calmo, não modelado aqui.",
+      "Vento ruim (S/SW) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6447784",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha longa até a praia: idade mínima para criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-mole",
+    "kind": "beach",
+    "display_name": "Praia Mole",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.8,
+      "beach_quiet": 0.1,
+      "crowd": 0.8,
+      "photogenic": 0.7,
+      "nightlife": 0.2,
+      "kids": 0.3,
+      "nature": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de mar aberto no Leste da Ilha, entre a Lagoa e a Barra da Lagoa.",
+      "Uma das mais procuradas da ilha na temporada."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "No OSM é place=neighbourhood, não o polígono da praia; confirmar coordenadas.",
+      "Mar aberto sem tag de surfe ou salva-vidas; avaliar restrição para crianças pequenas.",
+      "Vento ruim (S/SE) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1434799697",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mar aberto com ondas e correnteza: restrição de idade mínima para criança pequena.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-saquinho",
+    "kind": "beach",
+    "display_name": "Praia do Saquinho (Sul da Ilha)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "beach_quiet": 0.9,
+      "hidden_gem": 0.8,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "kids": 0.1,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 150,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Praia pequena no extremo sul da ilha, perto da Solidão.",
+      "Para quem topa uma caminhada curta até uma praia sem movimento."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Acesso por trilha desde a Solidão vem de local-facts.ts, não das tags.",
+      "Nome no OSM é 'Praia Saquinho'; morador diz 'Saquinho'. Confirmar display_name."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6873002",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Acesso só por trilha: idade mínima para criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-seca",
+    "kind": "beach",
+    "display_name": "Praia Seca",
+    "skip": {
+      "reason": "Localidade no OSM, sem praia de banho confirmada nas fontes."
+    },
+    "affinity": {
+      "beach_quiet": 0.6,
+      "nature": 0.5,
+      "hidden_gem": 0.7,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Localidade à beira da Lagoa da Conceição, na Costa da Lagoa.",
+      "Programa calmo de lagoa, longe do mar aberto."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "No OSM é place=neighbourhood, não praia; confirmar se há faixa de areia e uso para banho.",
+      "Acesso à Costa da Lagoa costuma ser por barco ou trilha; não está nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8607999247",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "No OSM é só localidade, sem praia de banho confirmada; fica fora até checar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "prainha-do-leste",
+    "kind": "beach",
+    "display_name": "Prainha do Leste",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "nature": 0.5,
+      "hidden_gem": 0.6,
+      "effort": 0.2,
+      "crowd": 0.3,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "NE",
+        "E"
+      ]
+    },
+    "why_templates": [
+      "Praia pequena no Leste da Ilha, ao lado da Barra da Lagoa.",
+      "Fica perto das trilhas da Barra, dá para combinar no mesmo passeio."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Acesso provavelmente a pé desde a Barra da Lagoa (perto da Trilha das Piscinas); confirmar e preencher access.",
+      "Vento ruim (NE/E) estimado pela orientação da praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6872948",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  }
+]

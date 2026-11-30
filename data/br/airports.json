@@ -1,0 +1,1584 @@
+{
+  "sources": [
+    {
+      "type": "ourairports",
+      "ref": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+      "fetched_at": "2026-11-09"
+    }
+  ],
+  "airports": [
+    {
+      "iata": "AAX",
+      "name": "Romeu Zema Airport",
+      "city": "Araxá",
+      "country": "BR",
+      "geo": {
+        "lat": -19.5632,
+        "lng": -46.9604
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "AEP",
+      "name": "Aeroparque Jorge Newbery",
+      "city": "Buenos Aires",
+      "country": "AR",
+      "geo": {
+        "lat": -34.55942,
+        "lng": -58.41554
+      },
+      "size": "large"
+    },
+    {
+      "iata": "AFL",
+      "name": "Piloto Osvaldo Marques Dias Airport",
+      "city": "Alta Floresta",
+      "country": "BR",
+      "geo": {
+        "lat": -9.86639,
+        "lng": -56.1063
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "AGT",
+      "name": "Guaraní International Airport",
+      "city": "Ciudad del Este",
+      "country": "PY",
+      "geo": {
+        "lat": -25.4555,
+        "lng": -54.8436
+      },
+      "size": "large"
+    },
+    {
+      "iata": "AJU",
+      "name": "Aracaju - Santa Maria Airport",
+      "city": "Aracaju",
+      "country": "BR",
+      "geo": {
+        "lat": -10.98394,
+        "lng": -37.07287
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "AQA",
+      "name": "Araraquara Airport",
+      "city": "Araraquara",
+      "country": "BR",
+      "geo": {
+        "lat": -21.812,
+        "lng": -48.133
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "ARU",
+      "name": "Araçatuba Airport",
+      "city": "Araçatuba",
+      "country": "BR",
+      "geo": {
+        "lat": -21.14148,
+        "lng": -50.42457
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "ASU",
+      "name": "Silvio Pettirossi International Airport",
+      "city": "Asunción",
+      "country": "PY",
+      "geo": {
+        "lat": -25.24016,
+        "lng": -57.51923
+      },
+      "size": "large"
+    },
+    {
+      "iata": "ATM",
+      "name": "Altamira Interstate Airport",
+      "city": "Altamira",
+      "country": "BR",
+      "geo": {
+        "lat": -3.25314,
+        "lng": -52.25394
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "AUX",
+      "name": "Araguaína Airport",
+      "city": "Araguaína",
+      "country": "BR",
+      "geo": {
+        "lat": -7.22787,
+        "lng": -48.2405
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "BAZ",
+      "name": "Barcelos Airport",
+      "city": "Barcelos",
+      "country": "BR",
+      "geo": {
+        "lat": -0.98119,
+        "lng": -62.9186
+      },
+      "size": "small"
+    },
+    {
+      "iata": "BEL",
+      "name": "Val de Cans/Júlio Cezar Ribeiro International Airport",
+      "city": "Belém",
+      "country": "BR",
+      "geo": {
+        "lat": -1.37928,
+        "lng": -48.47621
+      },
+      "size": "large"
+    },
+    {
+      "iata": "BPS",
+      "name": "Porto Seguro International Airport",
+      "city": "Porto Seguro",
+      "country": "BR",
+      "geo": {
+        "lat": -16.43843,
+        "lng": -39.08058
+      },
+      "size": "large"
+    },
+    {
+      "iata": "BRA",
+      "name": "Dom Ricardo Weberberger Airport",
+      "city": "Barreiras",
+      "country": "BR",
+      "geo": {
+        "lat": -12.0789,
+        "lng": -45.009
+      },
+      "size": "small"
+    },
+    {
+      "iata": "BSB",
+      "name": "Presidente Juscelino Kubitschek International Airport",
+      "city": "Brasília",
+      "country": "BR",
+      "geo": {
+        "lat": -15.86917,
+        "lng": -47.92083
+      },
+      "size": "large"
+    },
+    {
+      "iata": "BVB",
+      "name": "Atlas Brasil Cantanhede International Airport",
+      "city": "Boa Vista",
+      "country": "BR",
+      "geo": {
+        "lat": 2.84615,
+        "lng": -60.69065
+      },
+      "size": "large"
+    },
+    {
+      "iata": "BVH",
+      "name": "Brigadeiro Camarão Airport",
+      "city": "Vilhena",
+      "country": "BR",
+      "geo": {
+        "lat": -12.6944,
+        "lng": -60.0983
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "BVS",
+      "name": "Breves Airport",
+      "city": "Breves",
+      "country": "BR",
+      "geo": {
+        "lat": -1.63653,
+        "lng": -50.4436
+      },
+      "size": "small"
+    },
+    {
+      "iata": "BYO",
+      "name": "Bonito Airport",
+      "city": "Bonito",
+      "country": "BR",
+      "geo": {
+        "lat": -21.2473,
+        "lng": -56.4524
+      },
+      "size": "small"
+    },
+    {
+      "iata": "CAC",
+      "name": "Coronel Adalberto Mendes da Silva Airport",
+      "city": "Cascavel",
+      "country": "BR",
+      "geo": {
+        "lat": -25.00032,
+        "lng": -53.50121
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "CAF",
+      "name": "Carauari Airport",
+      "city": "Carauari",
+      "country": "BR",
+      "geo": {
+        "lat": -4.87147,
+        "lng": -66.89755
+      },
+      "size": "small"
+    },
+    {
+      "iata": "CAU",
+      "name": "Caruaru Airport",
+      "city": "Caruaru",
+      "country": "BR",
+      "geo": {
+        "lat": -8.28239,
+        "lng": -36.0135
+      },
+      "size": "small"
+    },
+    {
+      "iata": "CAW",
+      "name": "Bartolomeu Lisandro Airport",
+      "city": "Campos dos Goytacazes",
+      "country": "BR",
+      "geo": {
+        "lat": -21.6983,
+        "lng": -41.3017
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "CEL",
+      "name": "Canela Airport",
+      "city": "Canela",
+      "country": "BR",
+      "geo": {
+        "lat": -29.37009,
+        "lng": -50.83173
+      },
+      "size": "small"
+    },
+    {
+      "iata": "CFB",
+      "name": "Cabo Frio Airport",
+      "city": "Cabo Frio",
+      "country": "BR",
+      "geo": {
+        "lat": -22.92148,
+        "lng": -42.07187
+      },
+      "size": "small"
+    },
+    {
+      "iata": "CGB",
+      "name": "Várzea Grande–Marechal Rondon International Airport",
+      "city": "Cuiabá",
+      "country": "BR",
+      "geo": {
+        "lat": -15.6529,
+        "lng": -56.1167
+      },
+      "size": "large"
+    },
+    {
+      "iata": "CGH",
+      "name": "Congonhas–Deputado Freitas Nobre Airport",
+      "city": "São Paulo",
+      "country": "BR",
+      "geo": {
+        "lat": -23.62766,
+        "lng": -46.6546
+      },
+      "size": "large"
+    },
+    {
+      "iata": "CGR",
+      "name": "Campo Grande Airport",
+      "city": "Campo Grande",
+      "country": "BR",
+      "geo": {
+        "lat": -20.47,
+        "lng": -54.67399
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "CJZ",
+      "name": "Pedro Vieira Moreira Airport",
+      "city": "Cajazeiras",
+      "country": "BR",
+      "geo": {
+        "lat": -6.8827,
+        "lng": -38.61583
+      },
+      "size": "small"
+    },
+    {
+      "iata": "CKS",
+      "name": "Carajás Airport",
+      "city": "Parauapebas",
+      "country": "BR",
+      "geo": {
+        "lat": -6.11784,
+        "lng": -50.00337
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "CLV",
+      "name": "Nelson Ribeiro Guimarães Airport",
+      "city": "Caldas Novas",
+      "country": "BR",
+      "geo": {
+        "lat": -17.7251,
+        "lng": -48.60632
+      },
+      "size": "small"
+    },
+    {
+      "iata": "CMG",
+      "name": "Corumbá International Airport",
+      "city": "Corumbá",
+      "country": "BR",
+      "geo": {
+        "lat": -19.01193,
+        "lng": -57.67277
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "CNF",
+      "name": "Tancredo Neves International Airport",
+      "city": "Belo Horizonte",
+      "country": "BR",
+      "geo": {
+        "lat": -19.63571,
+        "lng": -43.96693
+      },
+      "size": "large"
+    },
+    {
+      "iata": "COR",
+      "name": "Ingeniero Aeronáutico Ambrosio L.V. Taravella International Airport",
+      "city": "Cordoba",
+      "country": "AR",
+      "geo": {
+        "lat": -31.31235,
+        "lng": -64.20833
+      },
+      "size": "large"
+    },
+    {
+      "iata": "CPV",
+      "name": "Presidente João Suassuna Airport",
+      "city": "Campina Grande",
+      "country": "BR",
+      "geo": {
+        "lat": -7.26966,
+        "lng": -35.89606
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "CWB",
+      "name": "Curitiba-Afonso Pena International Airport",
+      "city": "Curitiba",
+      "country": "BR",
+      "geo": {
+        "lat": -25.5285,
+        "lng": -49.1758
+      },
+      "size": "large"
+    },
+    {
+      "iata": "CXJ",
+      "name": "Hugo Cantergiani Regional Airport",
+      "city": "Caxias Do Sul",
+      "country": "BR",
+      "geo": {
+        "lat": -29.19718,
+        "lng": -51.18765
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "CZS",
+      "name": "Cruzeiro do Sul Airport",
+      "city": "Cruzeiro Do Sul",
+      "country": "BR",
+      "geo": {
+        "lat": -7.59991,
+        "lng": -72.7695
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "ENO",
+      "name": "Teniente Ramon A. Ayub Gonzalez International Airport",
+      "city": "Encarnación",
+      "country": "PY",
+      "geo": {
+        "lat": -27.22754,
+        "lng": -55.83758
+      },
+      "size": "large"
+    },
+    {
+      "iata": "EZE",
+      "name": "Ezeiza International Airport - Ministro Pistarini",
+      "city": "Buenos Aires (Ezeiza)",
+      "country": "AR",
+      "geo": {
+        "lat": -34.8222,
+        "lng": -58.5358
+      },
+      "size": "large"
+    },
+    {
+      "iata": "FBE",
+      "name": "Paulo Abdala Airport",
+      "city": "Francisco Beltrão",
+      "country": "BR",
+      "geo": {
+        "lat": -26.05938,
+        "lng": -53.06383
+      },
+      "size": "small"
+    },
+    {
+      "iata": "FEN",
+      "name": "Fernando de Noronha Airport",
+      "city": "Fernando de Noronha",
+      "country": "BR",
+      "geo": {
+        "lat": -3.85453,
+        "lng": -32.42302
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "FLN",
+      "name": "Hercílio Luz International Airport",
+      "city": "Florianópolis",
+      "country": "BR",
+      "geo": {
+        "lat": -27.67028,
+        "lng": -48.5525
+      },
+      "size": "large"
+    },
+    {
+      "iata": "FOR",
+      "name": "Pinto Martins International Airport",
+      "city": "Fortaleza",
+      "country": "BR",
+      "geo": {
+        "lat": -3.77583,
+        "lng": -38.53222
+      },
+      "size": "large"
+    },
+    {
+      "iata": "GEL",
+      "name": "Santo Ângelo Airport",
+      "city": "Santo Ângelo",
+      "country": "BR",
+      "geo": {
+        "lat": -28.2825,
+        "lng": -54.16962
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "GGF",
+      "name": "Almeirim Airport",
+      "city": "Almeirim",
+      "country": "BR",
+      "geo": {
+        "lat": -1.47952,
+        "lng": -52.57821
+      },
+      "size": "small"
+    },
+    {
+      "iata": "GGJ",
+      "name": "Guaíra Airport",
+      "city": "Guaíra",
+      "country": "BR",
+      "geo": {
+        "lat": -24.0811,
+        "lng": -54.1917
+      },
+      "size": "small"
+    },
+    {
+      "iata": "GIG",
+      "name": "Rio de Janeiro Galeão – Tom Jobim International Airport",
+      "city": "Rio De Janeiro",
+      "country": "BR",
+      "geo": {
+        "lat": -22.81,
+        "lng": -43.25056
+      },
+      "size": "large"
+    },
+    {
+      "iata": "GRU",
+      "name": "São Paulo/Guarulhos–Governor André Franco Montoro International Airport",
+      "city": "São Paulo",
+      "country": "BR",
+      "geo": {
+        "lat": -23.43127,
+        "lng": -46.46995
+      },
+      "size": "large"
+    },
+    {
+      "iata": "GUZ",
+      "name": "Guarapari Airport",
+      "city": "Guarapari",
+      "country": "BR",
+      "geo": {
+        "lat": -20.6465,
+        "lng": -40.4919
+      },
+      "size": "small"
+    },
+    {
+      "iata": "GVR",
+      "name": "Coronel Altino Machado Airport",
+      "city": "Governador Valadares",
+      "country": "BR",
+      "geo": {
+        "lat": -18.89588,
+        "lng": -41.98287
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "GYN",
+      "name": "Santa Genoveva International Airport",
+      "city": "Goiânia",
+      "country": "BR",
+      "geo": {
+        "lat": -16.632,
+        "lng": -49.2207
+      },
+      "size": "large"
+    },
+    {
+      "iata": "IGU",
+      "name": "Cataratas International Airport",
+      "city": "Foz do Iguaçu",
+      "country": "BR",
+      "geo": {
+        "lat": -25.59417,
+        "lng": -54.48944
+      },
+      "size": "large"
+    },
+    {
+      "iata": "IMP",
+      "name": "Prefeito Renato Moreira Airport",
+      "city": "Imperatriz",
+      "country": "BR",
+      "geo": {
+        "lat": -5.53129,
+        "lng": -47.46
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "IOS",
+      "name": "Bahia - Jorge Amado Airport",
+      "city": "Ilhéus",
+      "country": "BR",
+      "geo": {
+        "lat": -14.81593,
+        "lng": -39.03346
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "IPN",
+      "name": "Usiminas Airport",
+      "city": "Ipatinga",
+      "country": "BR",
+      "geo": {
+        "lat": -19.4707,
+        "lng": -42.4876
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "IRZ",
+      "name": "Tapuruquara Airport",
+      "city": "Santa Isabel do Rio Negro",
+      "country": "BR",
+      "geo": {
+        "lat": -0.3786,
+        "lng": -64.99256
+      },
+      "size": "small"
+    },
+    {
+      "iata": "ITB",
+      "name": "Itaituba Airport",
+      "city": "Itaituba",
+      "country": "BR",
+      "geo": {
+        "lat": -4.24213,
+        "lng": -56.00065
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "IZA",
+      "name": "Presidente Itamar Franco Airport",
+      "city": "Juiz de Fora",
+      "country": "BR",
+      "geo": {
+        "lat": -21.51309,
+        "lng": -43.17307
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "JDF",
+      "name": "Francisco de Assis Airport",
+      "city": "Juiz de Fora",
+      "country": "BR",
+      "geo": {
+        "lat": -21.79148,
+        "lng": -43.38607
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "JDO",
+      "name": "Orlando Bezerra de Menezes Airport",
+      "city": "Juazeiro do Norte",
+      "country": "BR",
+      "geo": {
+        "lat": -7.21932,
+        "lng": -39.2691
+      },
+      "size": "small"
+    },
+    {
+      "iata": "JJD",
+      "name": "Comandante Ariston Pessoa Airport",
+      "city": "Cruz",
+      "country": "BR",
+      "geo": {
+        "lat": -2.90642,
+        "lng": -40.35734
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "JJG",
+      "name": "Humberto Ghizzo Bortoluzzi Regional Airport",
+      "city": "Jaguaruna",
+      "country": "BR",
+      "geo": {
+        "lat": -28.6753,
+        "lng": -49.0596
+      },
+      "size": "small"
+    },
+    {
+      "iata": "JOI",
+      "name": "Lauro Carneiro de Loyola Airport",
+      "city": "Joinville",
+      "country": "BR",
+      "geo": {
+        "lat": -26.2245,
+        "lng": -48.7974
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "JPA",
+      "name": "Presidente Castro Pinto International Airport",
+      "city": "João Pessoa",
+      "country": "BR",
+      "geo": {
+        "lat": -7.14869,
+        "lng": -34.95055
+      },
+      "size": "large"
+    },
+    {
+      "iata": "JPE",
+      "name": "Nagib Demachki Airport",
+      "city": "Paragominas",
+      "country": "BR",
+      "geo": {
+        "lat": -3.0198,
+        "lng": -47.31647
+      },
+      "size": "small"
+    },
+    {
+      "iata": "JPR",
+      "name": "Ji-Paraná Airport",
+      "city": "Ji-Paraná",
+      "country": "BR",
+      "geo": {
+        "lat": -10.87074,
+        "lng": -61.84667
+      },
+      "size": "small"
+    },
+    {
+      "iata": "JTC",
+      "name": "Bauru/Arealva–Moussa Nakhal Tobias State Airport",
+      "city": "Bauru",
+      "country": "BR",
+      "geo": {
+        "lat": -22.16075,
+        "lng": -49.07032
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "LAJ",
+      "name": "Lages Airport",
+      "city": "Lages",
+      "country": "BR",
+      "geo": {
+        "lat": -27.7821,
+        "lng": -50.2815
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "LBR",
+      "name": "Lábrea Airport",
+      "city": "Lábrea",
+      "country": "BR",
+      "geo": {
+        "lat": -7.27897,
+        "lng": -64.7695
+      },
+      "size": "small"
+    },
+    {
+      "iata": "LDB",
+      "name": "Governor José Richa Airport",
+      "city": "Londrina",
+      "country": "BR",
+      "geo": {
+        "lat": -23.33437,
+        "lng": -51.12836
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "LEC",
+      "name": "Coronel Horácio de Mattos Airport",
+      "city": "Lençóis",
+      "country": "BR",
+      "geo": {
+        "lat": -12.4823,
+        "lng": -41.277
+      },
+      "size": "small"
+    },
+    {
+      "iata": "LUQ",
+      "name": "Brigadier Mayor D Cesar Raul Ojeda Airport",
+      "city": "San Luis",
+      "country": "AR",
+      "geo": {
+        "lat": -33.2732,
+        "lng": -66.3564
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "MAB",
+      "name": "João Correa da Rocha Airport",
+      "city": "Marabá",
+      "country": "BR",
+      "geo": {
+        "lat": -5.36859,
+        "lng": -49.138
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "MAO",
+      "name": "Eduardo Gomes International Airport",
+      "city": "Manaus",
+      "country": "BR",
+      "geo": {
+        "lat": -3.03861,
+        "lng": -60.0497
+      },
+      "size": "large"
+    },
+    {
+      "iata": "MCP",
+      "name": "Macapá - Alberto Alcolumbre International Airport",
+      "city": "Macapá",
+      "country": "BR",
+      "geo": {
+        "lat": 0.05066,
+        "lng": -51.0722
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "MCZ",
+      "name": "Zumbi dos Palmares International Airport",
+      "city": "Maceió",
+      "country": "BR",
+      "geo": {
+        "lat": -9.51256,
+        "lng": -35.79184
+      },
+      "size": "large"
+    },
+    {
+      "iata": "MGF",
+      "name": "Regional de Maringá - Sílvio Name Júnior Airport",
+      "city": "Maringá",
+      "country": "BR",
+      "geo": {
+        "lat": -23.47606,
+        "lng": -52.01619
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "MII",
+      "name": "Frank Miloye Milenkowichi–Marília State Airport",
+      "city": "Marília",
+      "country": "BR",
+      "geo": {
+        "lat": -22.1969,
+        "lng": -49.92648
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "MNX",
+      "name": "Manicoré Airport",
+      "city": "Manicoré",
+      "country": "BR",
+      "geo": {
+        "lat": -5.81138,
+        "lng": -61.2783
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "MOC",
+      "name": "Mário Ribeiro Airport",
+      "city": "Montes Claros",
+      "country": "BR",
+      "geo": {
+        "lat": -16.70692,
+        "lng": -43.8189
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "MVD",
+      "name": "Carrasco General Cesáreo L. Berisso International Airport",
+      "city": "Ciudad de la Costa",
+      "country": "UY",
+      "geo": {
+        "lat": -34.83565,
+        "lng": -56.0265
+      },
+      "size": "large"
+    },
+    {
+      "iata": "MVF",
+      "name": "Dix-Sept Rosado Airport",
+      "city": "Mossoró",
+      "country": "BR",
+      "geo": {
+        "lat": -5.20192,
+        "lng": -37.3643
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "NAT",
+      "name": "Rio Grande do Norte/São Gonçalo do Amarante–Governador Aluízio Alves International Airport",
+      "city": "Natal",
+      "country": "BR",
+      "geo": {
+        "lat": -5.76982,
+        "lng": -35.36661
+      },
+      "size": "large"
+    },
+    {
+      "iata": "NVT",
+      "name": "Ministro Victor Konder International Airport",
+      "city": "Navegantes",
+      "country": "BR",
+      "geo": {
+        "lat": -26.87943,
+        "lng": -48.65098
+      },
+      "size": "large"
+    },
+    {
+      "iata": "OAL",
+      "name": "Cacoal Airport",
+      "city": "Cacoal",
+      "country": "BR",
+      "geo": {
+        "lat": -11.496,
+        "lng": -61.4508
+      },
+      "size": "small"
+    },
+    {
+      "iata": "OPP",
+      "name": "Salinópolis Airport",
+      "city": "Salinópolis",
+      "country": "BR",
+      "geo": {
+        "lat": -0.69611,
+        "lng": -47.33611
+      },
+      "size": "small"
+    },
+    {
+      "iata": "OPS",
+      "name": "Presidente João Batista Figueiredo Airport",
+      "city": "Sinop",
+      "country": "BR",
+      "geo": {
+        "lat": -11.885,
+        "lng": -55.58611
+      },
+      "size": "small"
+    },
+    {
+      "iata": "PAV",
+      "name": "Paulo Afonso Airport",
+      "city": "Paulo Afonso",
+      "country": "BR",
+      "geo": {
+        "lat": -9.40088,
+        "lng": -38.2506
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PDP",
+      "name": "Capitan Corbeta CA Curbelo International Airport",
+      "city": "Punta del Este",
+      "country": "UY",
+      "geo": {
+        "lat": -34.8551,
+        "lng": -55.0943
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PET",
+      "name": "João Simões Lopes Neto International Airport",
+      "city": "Pelotas",
+      "country": "BR",
+      "geo": {
+        "lat": -31.71719,
+        "lng": -52.3278
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PFB",
+      "name": "Lauro Kurtz Airport",
+      "city": "Passo Fundo",
+      "country": "BR",
+      "geo": {
+        "lat": -28.24398,
+        "lng": -52.32777
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PGZ",
+      "name": "Ponta Grossa Airport - Comandante Antonio Amilton Beraldo",
+      "city": "Ponta Grossa",
+      "country": "BR",
+      "geo": {
+        "lat": -25.18448,
+        "lng": -50.14382
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PHB",
+      "name": "Parnaíba - Prefeito Doutor João Silva Filho International Airport",
+      "city": "Parnaíba",
+      "country": "BR",
+      "geo": {
+        "lat": -2.89375,
+        "lng": -41.732
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PMG",
+      "name": "Ponta Porã Airport",
+      "city": "Ponta Porã",
+      "country": "BR",
+      "geo": {
+        "lat": -22.5496,
+        "lng": -55.7026
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PMW",
+      "name": "Brigadeiro Lysias Rodrigues Airport",
+      "city": "Palmas",
+      "country": "BR",
+      "geo": {
+        "lat": -10.2915,
+        "lng": -48.357
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PNZ",
+      "name": "Senador Nilo Coelho Airport",
+      "city": "Petrolina",
+      "country": "BR",
+      "geo": {
+        "lat": -9.36242,
+        "lng": -40.5691
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "POA",
+      "name": "Porto Alegre-Salgado Filho International Airport",
+      "city": "Porto Alegre",
+      "country": "BR",
+      "geo": {
+        "lat": -29.99398,
+        "lng": -51.16748
+      },
+      "size": "large"
+    },
+    {
+      "iata": "PPB",
+      "name": "Presidente Prudente Airport",
+      "city": "Presidente Prudente",
+      "country": "BR",
+      "geo": {
+        "lat": -22.1751,
+        "lng": -51.4246
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PRA",
+      "name": "General Urquiza Airport",
+      "city": "Parana",
+      "country": "AR",
+      "geo": {
+        "lat": -31.7948,
+        "lng": -60.4804
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "PTO",
+      "name": "Juvenal Loureiro Cardoso Airport",
+      "city": "Pato Branco",
+      "country": "BR",
+      "geo": {
+        "lat": -26.21718,
+        "lng": -52.69446
+      },
+      "size": "small"
+    },
+    {
+      "iata": "PVH",
+      "name": "Governador Jorge Teixeira de Oliveira International Airport",
+      "city": "Porto Velho",
+      "country": "BR",
+      "geo": {
+        "lat": -8.70849,
+        "lng": -63.90234
+      },
+      "size": "large"
+    },
+    {
+      "iata": "PYT",
+      "name": "Pedro Rabelo de Souza Airport",
+      "city": "Paracatu",
+      "country": "BR",
+      "geo": {
+        "lat": -17.2426,
+        "lng": -46.8831
+      },
+      "size": "small"
+    },
+    {
+      "iata": "RAO",
+      "name": "Leite Lopes Airport",
+      "city": "Ribeirão Preto",
+      "country": "BR",
+      "geo": {
+        "lat": -21.13431,
+        "lng": -47.77405
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "RBB",
+      "name": "Borba Airport",
+      "city": "Borba",
+      "country": "BR",
+      "geo": {
+        "lat": -4.40634,
+        "lng": -59.6024
+      },
+      "size": "small"
+    },
+    {
+      "iata": "RBR",
+      "name": "Rio Branco-Plácido de Castro International Airport",
+      "city": "Rio Branco",
+      "country": "BR",
+      "geo": {
+        "lat": -9.86903,
+        "lng": -67.89398
+      },
+      "size": "large"
+    },
+    {
+      "iata": "REC",
+      "name": "Recife/Guararapes - Gilberto Freyre International Airport",
+      "city": "Recife",
+      "country": "BR",
+      "geo": {
+        "lat": -8.12747,
+        "lng": -34.92296
+      },
+      "size": "large"
+    },
+    {
+      "iata": "RIA",
+      "name": "Santa Maria Airport",
+      "city": "Santa Maria",
+      "country": "BR",
+      "geo": {
+        "lat": -29.7114,
+        "lng": -53.6882
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "ROO",
+      "name": "Maestro Marinho Franco Airport",
+      "city": "Rondonópolis",
+      "country": "BR",
+      "geo": {
+        "lat": -16.58429,
+        "lng": -54.7248
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "ROS",
+      "name": "Rosario Islas Malvinas International Airport",
+      "city": "Rosario",
+      "country": "AR",
+      "geo": {
+        "lat": -32.9036,
+        "lng": -60.785
+      },
+      "size": "large"
+    },
+    {
+      "iata": "SCL",
+      "name": "Comodoro Arturo Merino Benítez International Airport",
+      "city": "Santiago",
+      "country": "CL",
+      "geo": {
+        "lat": -33.393,
+        "lng": -70.7858
+      },
+      "size": "large"
+    },
+    {
+      "iata": "SDU",
+      "name": "Santos Dumont Airport",
+      "city": "Rio de Janeiro",
+      "country": "BR",
+      "geo": {
+        "lat": -22.9104,
+        "lng": -43.16282
+      },
+      "size": "large"
+    },
+    {
+      "iata": "SET",
+      "name": "Santa Magalhães Airport",
+      "city": "Serra Talhada",
+      "country": "BR",
+      "geo": {
+        "lat": -8.06143,
+        "lng": -38.32889
+      },
+      "size": "small"
+    },
+    {
+      "iata": "SFN",
+      "name": "Sauce Viejo Airport",
+      "city": "Santa Fe",
+      "country": "AR",
+      "geo": {
+        "lat": -31.7117,
+        "lng": -60.8117
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "SJK",
+      "name": "Professor Urbano Ernesto Stumpf Airport",
+      "city": "São José Dos Campos",
+      "country": "BR",
+      "geo": {
+        "lat": -23.2292,
+        "lng": -45.8615
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "SJL",
+      "name": "São Gabriel da Cachoeira Airport",
+      "city": "São Gabriel da Cachoeira",
+      "country": "BR",
+      "geo": {
+        "lat": -0.14835,
+        "lng": -66.9855
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "SJP",
+      "name": "Prof. Eribelto Manoel Reino State Airport",
+      "city": "São José do Rio Preto",
+      "country": "BR",
+      "geo": {
+        "lat": -20.81711,
+        "lng": -49.40696
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "SLZ",
+      "name": "Marechal Cunha Machado International Airport",
+      "city": "São Luís",
+      "country": "BR",
+      "geo": {
+        "lat": -2.58639,
+        "lng": -44.23501
+      },
+      "size": "large"
+    },
+    {
+      "iata": "SMT",
+      "name": "Adolino Bedin Regional Airport",
+      "city": "Sorriso",
+      "country": "BR",
+      "geo": {
+        "lat": -12.47918,
+        "lng": -55.67234
+      },
+      "size": "small"
+    },
+    {
+      "iata": "SOD",
+      "name": "Sorocaba Airport",
+      "city": "Sorocaba",
+      "country": "BR",
+      "geo": {
+        "lat": -23.478,
+        "lng": -47.49
+      },
+      "size": "small"
+    },
+    {
+      "iata": "SRA",
+      "name": "Luis Alberto Lehr Airport",
+      "city": "Santa Rosa",
+      "country": "BR",
+      "geo": {
+        "lat": -27.90658,
+        "lng": -54.52063
+      },
+      "size": "small"
+    },
+    {
+      "iata": "SSA",
+      "name": "Deputado Luiz Eduardo Magalhães International Airport",
+      "city": "Salvador",
+      "country": "BR",
+      "geo": {
+        "lat": -12.90861,
+        "lng": -38.3225
+      },
+      "size": "large"
+    },
+    {
+      "iata": "SST",
+      "name": "Santa Teresita Airport",
+      "city": "Santa Teresita",
+      "country": "AR",
+      "geo": {
+        "lat": -36.5423,
+        "lng": -56.7218
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "STM",
+      "name": "Santarém - Maestro Wilson Fonseca International Airport",
+      "city": "Santarém",
+      "country": "BR",
+      "geo": {
+        "lat": -2.42242,
+        "lng": -54.79306
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "TBT",
+      "name": "Tabatinga International Airport",
+      "city": "Tabatinga",
+      "country": "BR",
+      "geo": {
+        "lat": -4.25567,
+        "lng": -69.9358
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "TFF",
+      "name": "Tefé Airport",
+      "city": "Tefé",
+      "country": "BR",
+      "geo": {
+        "lat": -3.38294,
+        "lng": -64.7241
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "TGQ",
+      "name": "Tangará da Serra Airport",
+      "city": "Tangará da Serra",
+      "country": "BR",
+      "geo": {
+        "lat": -14.662,
+        "lng": -57.44374
+      },
+      "size": "small"
+    },
+    {
+      "iata": "THE",
+      "name": "Senador Petrônio Portela Airport",
+      "city": "Teresina",
+      "country": "BR",
+      "geo": {
+        "lat": -5.06025,
+        "lng": -42.82371
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "TJL",
+      "name": "Plínio Alarcom Airport",
+      "city": "Três Lagoas",
+      "country": "BR",
+      "geo": {
+        "lat": -20.75264,
+        "lng": -51.68203
+      },
+      "size": "small"
+    },
+    {
+      "iata": "TMT",
+      "name": "Trombetas Airport",
+      "city": "Oriximiná",
+      "country": "BR",
+      "geo": {
+        "lat": -1.4896,
+        "lng": -56.3968
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "TOW",
+      "name": "Toledo - Luiz Dalcanale Filho Municipal Airport",
+      "city": "Toledo",
+      "country": "BR",
+      "geo": {
+        "lat": -24.6863,
+        "lng": -53.6975
+      },
+      "size": "small"
+    },
+    {
+      "iata": "TUR",
+      "name": "Tucuruí Airport",
+      "city": "Tucuruí",
+      "country": "BR",
+      "geo": {
+        "lat": -3.78601,
+        "lng": -49.7203
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "UBA",
+      "name": "Mário de Almeida Franco Airport",
+      "city": "Uberaba",
+      "country": "BR",
+      "geo": {
+        "lat": -19.76504,
+        "lng": -47.9648
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "UDI",
+      "name": "Ten. Cel. Aviador César Bombonato Airport",
+      "city": "Uberlândia",
+      "country": "BR",
+      "geo": {
+        "lat": -18.88358,
+        "lng": -48.22594
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "UMU",
+      "name": "Orlando de Carvalho Airport",
+      "city": "Umuarama",
+      "country": "BR",
+      "geo": {
+        "lat": -23.7987,
+        "lng": -53.3138
+      },
+      "size": "small"
+    },
+    {
+      "iata": "UNA",
+      "name": "Una-Comandatuba Airport",
+      "city": "Una",
+      "country": "BR",
+      "geo": {
+        "lat": -15.35436,
+        "lng": -38.99873
+      },
+      "size": "small"
+    },
+    {
+      "iata": "URG",
+      "name": "Rubem Berta Airport",
+      "city": "Uruguaiana",
+      "country": "BR",
+      "geo": {
+        "lat": -29.7822,
+        "lng": -57.0382
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "UVI",
+      "name": "José Cleto Airport",
+      "city": "União da Vitória",
+      "country": "BR",
+      "geo": {
+        "lat": -26.23322,
+        "lng": -51.06675
+      },
+      "size": "small"
+    },
+    {
+      "iata": "VAL",
+      "name": "Valença Airport",
+      "city": "Valença",
+      "country": "BR",
+      "geo": {
+        "lat": -13.2965,
+        "lng": -38.9924
+      },
+      "size": "small"
+    },
+    {
+      "iata": "VCP",
+      "name": "Viracopos International Airport",
+      "city": "Campinas",
+      "country": "BR",
+      "geo": {
+        "lat": -23.0074,
+        "lng": -47.1345
+      },
+      "size": "large"
+    },
+    {
+      "iata": "VDC",
+      "name": "Glauber de Andrade Rocha Airport",
+      "city": "Vitória da Conquista",
+      "country": "BR",
+      "geo": {
+        "lat": -14.90788,
+        "lng": -40.9148
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "VIX",
+      "name": "Eurico de Aguiar Salles International Airport",
+      "city": "Vitória",
+      "country": "BR",
+      "geo": {
+        "lat": -20.258,
+        "lng": -40.285
+      },
+      "size": "large"
+    },
+    {
+      "iata": "XAP",
+      "name": "Serafin Enoss Bertaso Airport",
+      "city": "Chapecó",
+      "country": "BR",
+      "geo": {
+        "lat": -27.1342,
+        "lng": -52.6566
+      },
+      "size": "medium"
+    }
+  ]
+}

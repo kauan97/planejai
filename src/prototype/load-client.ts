@@ -1,0 +1,98 @@
+/**
+ * Browser loaders of the static /dados/ assets (served with no Worker CPU and cached forever by
+ * the browser). One request per file per session:
+ * - destination data: the "Montando sua viagem" screen calls `prefetchDestination` so the
+ *   itinerary opens with data ready;
+ * - origins: the planner loads the search index; the engine needs only the shard (state) of the
+ *   trip's origin, a few KB.
+ */
+import type { DestinationId } from "../data/destinations";
+import { extrasLoaded, loadedData, register, registerExtras, type DestinationData } from "./registry";
+import type { RuntimeData, RuntimeExtras } from "./runtime";
+import { RUNTIME_ASSETS, RUNTIME_EXTRAS, RUNTIME_ORIGINS } from "./runtime/manifest";
+import {
+  DEFAULT_ORIGIN,
+  isOriginIndexLoaded,
+  isShardLoaded,
+  nearestLoadedOrigin,
+  originById,
+  originShardKey,
+  registerOriginIndex,
+  registerOriginShard,
+  shardsAround,
+  type Origin,
+  type OriginIndex,
+  type OriginShard,
+} from "./origins";
+
+const pending = new Map<string, Promise<unknown>>();
+
+/** Fetches a JSON asset once; concurrent callers share the request. */
+function once<T>(key: string, url: string, fetcher: typeof fetch, done: (raw: never) => T): Promise<T> {
+  let promise = pending.get(key) as Promise<T> | undefined;
+  if (!promise) {
+    promise = fetcher(url)
+      .then((res) => {
+        if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+        return res.json() as Promise<never>;
+      })
+      .then(done)
+      .finally(() => pending.delete(key));
+    pending.set(key, promise);
+  }
+  return promise;
+}
+
+export function loadDestinationClient(id: DestinationId, fetcher: typeof fetch = fetch): Promise<DestinationData> {
+  const ready = loadedData(id);
+  if (ready) return Promise.resolve(ready);
+  return once(`dest:${id}`, RUNTIME_ASSETS[id], fetcher, (raw: RuntimeData) => register(id, raw));
+}
+
+/**
+ * Search-only places (Overture) of a loaded destination: fetched when the traveler searches, or when
+ * a link points to one of them (an added restaurant, a hotel from "Já tenho reserva").
+ */
+export async function loadExtrasClient(id: DestinationId, fetcher: typeof fetch = fetch): Promise<void> {
+  await loadDestinationClient(id, fetcher);
+  if (extrasLoaded(id)) return;
+  await once(`extras:${id}`, RUNTIME_EXTRAS[id], fetcher, (raw: RuntimeExtras) => registerExtras(id, raw));
+}
+
+/** Starts the download without waiting (errors surface later, when the itinerary loads). */
+export function prefetchDestination(id: DestinationId): void {
+  loadDestinationClient(id).catch(() => {});
+}
+
+function loadShard(key: string, fetcher: typeof fetch): Promise<void> {
+  const url = RUNTIME_ORIGINS.shards[key];
+  if (isShardLoaded(key) || !url) return Promise.resolve();
+  return once(`origins:${key}`, url, fetcher, (raw: OriginShard) => registerOriginShard(key, raw));
+}
+
+/**
+ * The trip's origin, ready for the engine. An id that does not exist (typed by hand in the URL)
+ * also loads the default origin's shard: the engine falls back to it.
+ */
+export async function loadOriginClient(id: string, fetcher: typeof fetch = fetch): Promise<void> {
+  await loadShard(originShardKey(id), fetcher);
+  if (!originById(id)) await loadShard(originShardKey(DEFAULT_ORIGIN), fetcher);
+}
+
+export function prefetchOrigin(id: string): void {
+  loadOriginClient(id).catch(() => {});
+}
+
+/** Search index of every origin (the planner's "Saindo de" field). */
+export function loadOriginIndexClient(fetcher: typeof fetch = fetch): Promise<void> {
+  if (isOriginIndexLoaded()) return Promise.resolve();
+  return once("origins:index", RUNTIME_ORIGINS.index, fetcher, (raw: OriginIndex) => registerOriginIndex(raw));
+}
+
+/** "Usar minha localização": the nearest municipality seat, loading only the states around the point. */
+export async function locateOriginClient(lat: number, lng: number, fetcher: typeof fetch = fetch): Promise<Origin | null> {
+  await loadOriginIndexClient(fetcher);
+  const keys = shardsAround(lat, lng);
+  await Promise.all(keys.map((key) => loadShard(key, fetcher)));
+  return keys.length ? nearestLoadedOrigin(lat, lng) : null;
+}

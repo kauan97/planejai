@@ -1,0 +1,724 @@
+[
+  {
+    "id": "praia-da-aguada",
+    "kind": "beach",
+    "name": "Praia da Aguada",
+    "osm": "relation/8062661",
+    "geo": {
+      "lat": -27.211509,
+      "lng": -48.507535
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062661",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-conceicao",
+    "kind": "beach",
+    "name": "Praia da Conceição",
+    "osm": "relation/6610011",
+    "geo": {
+      "lat": -27.201934,
+      "lng": -48.491063
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610011",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-galheta",
+    "kind": "beach",
+    "name": "Praia da Galheta",
+    "osm": "relation/6687879",
+    "geo": {
+      "lat": -27.118383,
+      "lng": -48.50773
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6687879",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-lagoa",
+    "kind": "beach",
+    "name": "Praia da Lagoa",
+    "osm": "relation/6610020",
+    "geo": {
+      "lat": -27.190001,
+      "lng": -48.551013
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052164"
+    },
+    "wikidata": {
+      "id": "Q22052164",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610020",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052164",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-lagoinha",
+    "kind": "beach",
+    "name": "Praia da Lagoinha",
+    "osm": "relation/6610355",
+    "geo": {
+      "lat": -27.14597,
+      "lng": -48.480807
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610355",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-miseria",
+    "kind": "beach",
+    "name": "Praia da Miséria",
+    "osm": "relation/13159742",
+    "geo": {
+      "lat": -27.143048,
+      "lng": -48.47839
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13159742",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-sepultura",
+    "kind": "beach",
+    "name": "Praia da Sepultura",
+    "osm": "relation/6687880",
+    "geo": {
+      "lat": -27.141414,
+      "lng": -48.477891
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6687880",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-tainha",
+    "kind": "beach",
+    "name": "Praia da Tainha",
+    "osm": "relation/4836691",
+    "geo": {
+      "lat": -27.216053,
+      "lng": -48.509528
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052171"
+    },
+    "wikidata": {
+      "id": "Q22052171",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4836691",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052171",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-bombas",
+    "kind": "beach",
+    "name": "Praia de Bombas",
+    "osm": "relation/6423912",
+    "geo": {
+      "lat": -27.139122,
+      "lng": -48.506983
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052196"
+    },
+    "wikidata": {
+      "id": "Q22052196",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423912",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052196",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-bombinhas",
+    "kind": "beach",
+    "name": "Praia de Bombinhas",
+    "osm": "relation/6610356",
+    "geo": {
+      "lat": -27.147306,
+      "lng": -48.489447
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610356",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-canto-grande-mar-de-dentro",
+    "kind": "beach",
+    "name": "Praia de Canto Grande Mar de Dentro",
+    "osm": "relation/6610012",
+    "geo": {
+      "lat": -27.193178,
+      "lng": -48.505452
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610012",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-canto-grande-mar-de-fora",
+    "kind": "beach",
+    "name": "Praia de Canto Grande Mar de Fora",
+    "osm": "relation/6610013",
+    "geo": {
+      "lat": -27.194046,
+      "lng": -48.496136
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610013",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-morrinhos",
+    "kind": "beach",
+    "name": "Praia de Morrinhos",
+    "osm": "relation/6610015",
+    "geo": {
+      "lat": -27.183629,
+      "lng": -48.5168
+    },
+    "neighborhood": "morrinhos",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052167"
+    },
+    "wikidata": {
+      "id": "Q22052167",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610015",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052167",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-quatro-ilhas",
+    "kind": "beach",
+    "name": "Praia de Quatro Ilhas",
+    "osm": "relation/4214085",
+    "geo": {
+      "lat": -27.156882,
+      "lng": -48.482984
+    },
+    "neighborhood": "quatro-ilhas",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4214085",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-zimbros",
+    "kind": "beach",
+    "name": "Praia de Zimbros",
+    "osm": "relation/6610016",
+    "geo": {
+      "lat": -27.181362,
+      "lng": -48.531929
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610016",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-atalaia",
+    "kind": "beach",
+    "name": "Praia do Atalaia",
+    "osm": "relation/6610017",
+    "geo": {
+      "lat": -27.166434,
+      "lng": -48.496825
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610017",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-bigua",
+    "kind": "beach",
+    "name": "Praia do Biguá",
+    "osm": "relation/6760393",
+    "geo": {
+      "lat": -27.14064,
+      "lng": -48.47848
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6760393",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-cacao",
+    "kind": "beach",
+    "name": "Praia do Cação",
+    "osm": "relation/4836697",
+    "geo": {
+      "lat": -27.218407,
+      "lng": -48.514804
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4836697",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-cardoso",
+    "kind": "beach",
+    "name": "Praia do Cardoso",
+    "osm": "relation/6610019",
+    "geo": {
+      "lat": -27.186125,
+      "lng": -48.546276
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052165"
+    },
+    "wikidata": {
+      "id": "Q22052165",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610019",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052165",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-embrulho",
+    "kind": "beach",
+    "name": "Praia do Embrulho",
+    "osm": "relation/6610359",
+    "geo": {
+      "lat": -27.146757,
+      "lng": -48.481522
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610359",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-mariscal",
+    "kind": "beach",
+    "name": "Praia do Mariscal",
+    "osm": "relation/6610014",
+    "geo": {
+      "lat": -27.177538,
+      "lng": -48.498685
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052179"
+    },
+    "wikidata": {
+      "id": "Q22052179",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610014",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052179",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-ribeiro",
+    "kind": "beach",
+    "name": "Praia do Ribeiro",
+    "osm": "relation/6610358",
+    "geo": {
+      "lat": -27.146235,
+      "lng": -48.498175
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610358",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-retiro-dos-padres",
+    "kind": "beach",
+    "name": "Praia Retiro dos Padres",
+    "osm": "relation/6687876",
+    "geo": {
+      "lat": -27.144796,
+      "lng": -48.476068
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052189"
+    },
+    "wikidata": {
+      "id": "Q22052189",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6687876",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052189",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-triste",
+    "kind": "beach",
+    "name": "Praia Triste",
+    "osm": "relation/6687877",
+    "geo": {
+      "lat": -27.196905,
+      "lng": -48.559618
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052159"
+    },
+    "wikidata": {
+      "id": "Q22052159",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6687877",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052159",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praia-vermelha",
+    "kind": "beach",
+    "name": "Praia Vermelha",
+    "osm": "relation/6328135",
+    "geo": {
+      "lat": -27.204316,
+      "lng": -48.572447
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052158"
+    },
+    "wikidata": {
+      "id": "Q22052158",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6328135",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052158",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "prainha",
+    "kind": "beach",
+    "name": "Prainha",
+    "osm": "relation/6610357",
+    "geo": {
+      "lat": -27.147474,
+      "lng": -48.482217
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610357",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+{
+ "elements": [
+  {
+   "type": "way",
+   "id": 203425559,
+   "center": {
+    "lat": -27.8253153,
+    "lon": -48.5617897
+   },
+   "tags": {
+    "highway": "path",
+    "lit": "no",
+    "name": "Trilha de Naufragados",
+    "surface": "ground",
+    "trail_visibility": "excellent"
+   }
+  },
+  {
+   "type": "way",
+   "id": 203425560,
+   "center": {
+    "lat": -27.8345567,
+    "lon": -48.5684495
+   },
+   "tags": {
+    "highway": "path",
+    "name": "Trilha do Farol"
+   }
+  },
+  {
+   "type": "way",
+   "id": 289829632,
+   "center": {
+    "lat": -27.5751775,
+    "lon": -48.4183628
+   },
+   "tags": {
+    "highway": "path",
+    "incline": "up",
+    "name": "Trilha do Farol",
+    "sac_scale": "mountain_hiking",
+    "source:name": "knowledge",
+    "trail_visibility": "intermediate"
+   }
+  },
+  {
+   "type": "way",
+   "id": 839080036,
+   "center": {
+    "lat": -27.8354971,
+    "lon": -48.5697867
+   },
+   "tags": {
+    "highway": "path",
+    "name": "Trilha do Farol"
+   }
+  },
+  {
+   "type": "way",
+   "id": 839080038,
+   "center": {
+    "lat": -27.8344629,
+    "lon": -48.5696004
+   },
+   "tags": {
+    "highway": "path",
+    "name": "Trilha do Farol"
+   }
+  },
+  {
+   "type": "way",
+   "id": 839080039,
+   "center": {
+    "lat": -27.8281275,
+    "lon": -48.5659341
+   },
+   "tags": {
+    "highway": "path",
+    "name": "Trilha do Farol"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 13929339,
+   "center": {
+    "lat": -27.8253153,
+    "lon": -48.5617897
+   },
+   "tags": {
+    "from": "Caieiras da Barra do Sul",
+    "name": "Trilha de Naufragados",
+    "network": "lwn",
+    "route": "hiking",
+    "to": "Praia dos Naufragados",
+    "type": "route"
+   }
+  }
+ ]
+}

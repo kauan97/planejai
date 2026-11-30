@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { destinationData } from "./data";
+
+const CLIMATE = destinationData("florianopolis").climate;
+import { easter, nationalHolidays, pickDates, weekdayOf } from "./dates";
+
+describe("holidays", () => {
+  it("computes Easter and the movable dates", () => {
+    expect(easter(2026)).toBe("2026-04-05");
+    expect(easter(2027)).toBe("2027-03-28");
+    const h = nationalHolidays(2027);
+    expect(h.find((x) => x.name === "Sexta-feira Santa")?.date).toBe("2027-03-26");
+    expect(h.filter((x) => x.name === "Carnaval").map((x) => x.date)).toEqual(["2027-02-08", "2027-02-09"]);
+    expect(h.find((x) => x.name === "Consciência Negra")?.date).toBe("2027-11-20");
+  });
+});
+
+describe("pickDates", () => {
+  it("uses as few workdays as possible and explains why", () => {
+    const choice = pickDates(12, 4, CLIMATE, "2026-11-06");
+    const dates = Array.from({ length: 4 }, (_, i) => new Date(Date.parse(`${choice.start}T12:00:00Z`) + i * 864e5).toISOString().slice(0, 10));
+    const workdays = dates.filter((d) => weekdayOf(d) % 6 !== 0 && !d.endsWith("12-25")).length;
+    expect(workdays).toBeLessThanOrEqual(2);
+    expect(choice.start.slice(0, 7)).toBe("2026-12");
+    expect(choice.reasons.join(" ")).toMatch(/dia(s)? út/);
+    expect(choice.reasons.join(" ")).toMatch(/chuva/);
+  });
+
+  it("stays away from Christmas–New Year when another option costs the same workdays", () => {
+    const { start } = pickDates(12, 4, CLIMATE, "2026-11-06");
+    expect(start < "2026-12-21").toBe(true);
+  });
+
+  it("rides a holiday when there is one", () => {
+    // Nov 20, 2026 is a Friday: Fri–Sun costs no workday.
+    const choice = pickDates(11, 3, CLIMATE, "2026-11-06");
+    expect(choice.reasons.join(" ")).toMatch(/Aproveita (Consciência Negra|Proclamação)/);
+    expect(choice.reasons.join(" ")).toContain("Não gasta nenhum dia útil");
+  });
+
+  it("never starts in the past and rolls over to next year", () => {
+    expect(pickDates(11, 3, CLIMATE, "2026-11-30").start.slice(0, 4)).toBe("2027");
+    expect(pickDates(3, 3, CLIMATE, "2026-11-06").start.slice(0, 4)).toBe("2027");
+  });
+});
+
+describe("peak weeks", () => {
+  it("flags Holy Week and the July school holidays as peaks, with the trade-off spelled out", () => {
+    const easterTrip = pickDates(3, 3, CLIMATE, "2027-03-01");
+    if (easterTrip.start >= "2027-03-25" && easterTrip.start <= "2027-03-28") {
+      expect(easterTrip.reasons.join(" ")).toMatch(/Semana Santa: espere preço e lotação mais altos/);
+    }
+    const july = pickDates(7, 4, CLIMATE, "2027-06-01");
+    // The whole Jul 10–31 window is a peak, so a 4-day trip lands before it and says why.
+    expect(july.start < "2027-07-10").toBe(true);
+    expect(july.reasons.join(" ")).toMatch(/Fica fora de férias escolares de julho/);
+  });
+});

@@ -1,0 +1,497 @@
+[
+  {
+    "id": "belvedere",
+    "kind": "attraction",
+    "name": "Belvedere",
+    "osm": "node/1076897125",
+    "geo": {
+      "lat": -27.11256,
+      "lng": -48.508204
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1076897125",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "casa-do-homem-do-mar",
+    "kind": "attraction",
+    "name": "Casa do Homem do Mar",
+    "osm": "way/476445520",
+    "geo": {
+      "lat": -27.159803,
+      "lng": -48.517247
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "2200",
+      "addr:street": "Avenida Falcão",
+      "contact:phone": "+55 47 3363-5786",
+      "contact:website": "http://www.chm.org.br/",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/476445520",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "feira-cultural-de-bombinhas",
+    "kind": "attraction",
+    "name": "Feira Cultural de Bombinhas",
+    "osm": "node/10307789340",
+    "geo": {
+      "lat": -27.144217,
+      "lng": -48.504189
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "marketplace",
+      "internet_access": "no",
+      "opening_hours": "19:00-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307789340",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "feira-de-verao",
+    "kind": "attraction",
+    "name": "Feira de Verão",
+    "osm": "node/9068697961",
+    "geo": {
+      "lat": -27.149259,
+      "lng": -48.487914
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "marketplace"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9068697961",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-conceicao",
+    "kind": "attraction",
+    "name": "Mirante da Conceição",
+    "osm": "node/10560325668",
+    "geo": {
+      "lat": -27.202803,
+      "lng": -48.495796
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "access": "yes",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10560325668",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-de-mariscal",
+    "kind": "attraction",
+    "name": "Mirante de Mariscal",
+    "osm": "node/4026870208",
+    "geo": {
+      "lat": -27.162982,
+      "lng": -48.4949
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "access": "yes",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4026870208",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-morro-do-macaco",
+    "kind": "attraction",
+    "name": "Mirante do Morro do Macaco",
+    "osm": "node/4026870209",
+    "geo": {
+      "lat": -27.203027,
+      "lng": -48.496674
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "access": "yes",
+      "tourism": "viewpoint",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4026870209",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-eco-360",
+    "kind": "attraction",
+    "name": "Mirante Eco 360",
+    "osm": "node/2598479395",
+    "geo": {
+      "lat": -27.210759,
+      "lng": -48.500933
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "access": "permissive",
+      "fee": "yes",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2598479395",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mirante-jose-estevao-filho",
+    "kind": "attraction",
+    "name": "Mirante José Estêvão Filho",
+    "osm": "way/400055126",
+    "geo": {
+      "lat": -27.13698,
+      "lng": -48.517727
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "access": "yes",
+      "addr:street": "Avenida Leopoldo Zarling",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/400055126",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "museu-comunitario-engenho-do-sertao",
+    "kind": "attraction",
+    "name": "Museu Comunitário Engenho do Sertão",
+    "osm": "way/450876539",
+    "geo": {
+      "lat": -27.164347,
+      "lng": -48.524052
+    },
+    "neighborhood": "sertaozinho",
+    "region": "zimbros",
+    "tags": {
+      "addr:housenumber": "452",
+      "addr:street": "Rua Abacate",
+      "contact:phone": "+55 47 3393 3099; +55 47 3393 3508; +55 47 99923 0835",
+      "contact:website": "http://www.engenhodosertao.com.br/",
+      "tourism": "museum",
+      "wikidata": "Q10333455"
+    },
+    "wikidata": {
+      "id": "Q10333455",
+      "description": "museu em Bombinhas, Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_Engenho_do_Sert%C3%A3o",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/450876539",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10333455",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "museu-eco-360",
+    "kind": "attraction",
+    "name": "Museu Eco 360",
+    "osm": "way/392292481",
+    "geo": {
+      "lat": -27.211375,
+      "lng": -48.500453
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "addr:street": "Rua Tatuíra",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/392292481",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "piscina-natural-da-sepultura",
+    "kind": "attraction",
+    "name": "Piscina Natural da Sepultura",
+    "osm": "way/977978398",
+    "geo": {
+      "lat": -27.137551,
+      "lng": -48.477717
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "water",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/977978398",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-antenor-julio-do-espirito-santo",
+    "kind": "attraction",
+    "name": "Praça Antenor Júlio do Espírito Santo",
+    "osm": "way/627267981",
+    "geo": {
+      "lat": -27.154913,
+      "lng": -48.48945
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/627267981",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-antonio-roza",
+    "kind": "attraction",
+    "name": "Praça Antônio Roza",
+    "osm": "way/860489091",
+    "geo": {
+      "lat": -27.178199,
+      "lng": -48.534843
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/860489091",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-dercilio-antonio-da-silva",
+    "kind": "attraction",
+    "name": "Praça Dercílio Antônio da Silva",
+    "osm": "way/859023479",
+    "geo": {
+      "lat": -27.197879,
+      "lng": -48.496221
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes",
+      "start_date": "2018-03"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/859023479",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-pescador",
+    "kind": "attraction",
+    "name": "Praça do Pescador",
+    "osm": "way/859468792",
+    "geo": {
+      "lat": -27.181339,
+      "lng": -48.521628
+    },
+    "neighborhood": "morrinhos",
+    "region": "mariscal",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/859468792",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-jose-amandio-da-silva-junior",
+    "kind": "attraction",
+    "name": "Praça José Amândio da Silva Júnior",
+    "osm": "way/860488366",
+    "geo": {
+      "lat": -27.156554,
+      "lng": -48.502723
+    },
+    "neighborhood": "jose-amandio",
+    "region": "bombas",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/860488366",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-nilo-joao-pinheiro",
+    "kind": "attraction",
+    "name": "Praça Nilo João Pinheiro",
+    "osm": "way/857899128",
+    "geo": {
+      "lat": -27.153661,
+      "lng": -48.48335
+    },
+    "neighborhood": "quatro-ilhas",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/857899128",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-poesias-do-amago",
+    "kind": "attraction",
+    "name": "Praça Poesias do Âmago",
+    "osm": "way/860485954",
+    "geo": {
+      "lat": -27.145282,
+      "lng": -48.512111
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/860485954",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "praca-quinze-de-marco",
+    "kind": "attraction",
+    "name": "Praça Quinze de Março",
+    "osm": "way/561893397",
+    "geo": {
+      "lat": -27.15043,
+      "lng": -48.506508
+    },
+    "neighborhood": "jose-amandio",
+    "region": "bombas",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/561893397",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

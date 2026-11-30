@@ -1,0 +1,25 @@
+/**
+ * Filters out OSM entries a traveler should never see as a recommendation: institutional places
+ * (university canteens), unnamed or generic names ("mirante leste", "Gastropub") and private ones.
+ * The data stays in the repo; it just never reaches an itinerary.
+ */
+import type { Candidate } from "../data/schemas";
+
+const INSTITUTIONAL = /universit[áa]ri|refeit[óo]rio|cantina (escolar|da escola)|\bhospital\b|quartel|clube (de )?(oficiais|militar)/i;
+/** Canteens run by universities or the armed forces. Only for food and drink: UFSC also runs museums worth visiting. */
+const INSTITUTIONAL_OPERATOR = /universidade|\bufsc\b|\budesc\b|ex[ée]rcito|marinha|aeron[áa]utica/i;
+/** Category words used as a name: they say what the place is, not which one. */
+const GENERIC = new Set([
+  "bar", "restaurante", "lanchonete", "pizzaria", "pizza na pedra", "gastropub", "cafeteria", "padaria", "churrascaria",
+  "pastelaria", "sorveteria", "quiosque", "mirante", "praia", "trilha", "café", "boteco", "lancheria",
+]);
+
+export function isPresentable(p: Candidate): boolean {
+  const name = p.name.trim();
+  if (!/^[\p{Lu}\d]/u.test(name)) return false; // "mirante sudoeste", "cozinha & arte": usually a description, not a name
+  if (GENERIC.has(name.toLocaleLowerCase("pt-BR"))) return false;
+  if (INSTITUTIONAL.test(name)) return false;
+  if ((p.kind === "restaurant" || p.kind === "bar") && INSTITUTIONAL_OPERATOR.test(p.tags.operator ?? "")) return false;
+  if (p.tags.access === "private" || p.tags.access === "no") return false;
+  return true;
+}

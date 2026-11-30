@@ -1,0 +1,388 @@
+# Planejaí: contexto do projeto
+
+O Claude Code carrega este arquivo sozinho em toda sessão aberta nesta pasta. Atualizado em 08/11/2026.
+
+**Fonte de verdade:** [especificacao-planejador-viagens.md](especificacao-planejador-viagens.md). Este arquivo resume a especificação e registra o que mudou depois dela. Se um pedido contradisser a especificação, aponte a contradição antes de seguir.
+
+## Como trabalhar comigo
+
+Vem do [prompt-mestre.md](prompt-mestre.md).
+
+- Sou tech lead, programo há 10 anos e moro em Florianópolis. Fale como par técnico: direto, sem explicar o básico, questionando decisões que não fizerem sentido.
+- Antes de escrever código de um módulo novo, proponha o desenho (modelo de dados, contratos, arquivos) e espere meu ok.
+- Entregue código completo e testável, com testes, tipagem estrita e sem TODOs escondidos.
+- Com mais de um caminho razoável, mostre as opções com trade-offs em poucas linhas e recomende uma.
+- Se faltar informação, pergunte, no máximo 3 perguntas por vez.
+- Código e nomes técnicos em inglês. Textos de interface e conversa em português.
+- **Documentação viva:** [docs/CONTEXTO.md](docs/CONTEXTO.md) guarda o histórico de decisões, o estado atual e as pendências, com detalhe suficiente para retomar em outra sessão ou em outro PC. Atualize-o a cada entrega relevante (histórico datado e seções afetadas).
+- **Revisão automática (30/11/2026):** depois de toda entrega maior (tela ou fluxo novo, mudança visual relevante, regra nova no motor, dados novos), rode a skill `/revisao` sem esperar pedido: testes, typecheck, dados, `eval:personas`, `qa:journey` (jornada no Chrome headless, com prints) e os revisores pertinentes. Corrija o que for claro e traga o resto filtrado. Em mudança pequena, só testes e typecheck.
+- **Revisores:** `product-critic` (produto), `ux-critic` (UX/UI), `travel-critic` (viagens em SC: logística, temporada, horários, perfil) e `seo-critic` (SEO técnico, conteúdo e busca de viagem no Brasil, criado em 09/11/2026), em `.claude/agents/`.
+  - Quando usar: ao desenhar uma jornada ou um componente novo e depois de uma entrega visual relevante.
+  - Quando não usar: em mudança pequena, porque cada revisão consome a cota do Claude Pro.
+  - Eles só revisam e questionam, nunca editam. O que eles levantam chega para você filtrado, com minha opinião.
+
+## O produto
+
+Planejador de viagens web. O usuário informa quem vai (adultos, crianças com idade), quantos dias tem e, se quiser, destino, orçamento, tipo de viagem e categoria (Econômico, Conforto ou Luxo). Recebe um **roteiro dia a dia pronto para baixar em PDF**, saindo da localização atual dele, com transporte, hospedagem, locomoção, comida, lazer e orçamento.
+
+- **Proposta:** "Diga quem vai, quantos dias e quanto quer gastar; a gente monta a viagem inteira saindo de onde você está."
+- **Público inicial:** famílias e casais brasileiros de classe média, em feriados prolongados e férias de 3 a 10 dias.
+- **Diferenciais:** começa pelo orçamento e pela origem; ônibus e carro valem tanto quanto voo; foco em famílias (custo por pessoa, crianças, pets); negócios locais pequenos; PDF bonito e offline sem cadastro; conhecimento local aplicado (vento × praia, trânsito da SC-401, temporada, balneabilidade do IMA, pôr do sol, plano B de chuva).
+- **Objetivos, em ordem:** (1) o "momento mágico" de ver e baixar o roteiro; (2) alcance via SEO orgânico; (3) receita para negócios locais pequenos; (4) cobrir os próprios custos, sem precisar de lucro.
+
+## Princípios inegociáveis
+
+- **A IA nunca inventa preço, horário, disponibilidade, telefone, endereço ou negócio.** Esses dados vêm de APIs ou do nosso banco; a IA só organiza e redige. Sem fonte, mostre uma faixa marcada como estimativa.
+- Todo preço mostra a fonte e a data da consulta.
+- Sem conta obrigatória. Login sem senha (link mágico ou Google), oferecido só quando o usuário clica numa função de conta.
+- Toda página pública é renderizada no servidor e indexável.
+- Negócio local nunca paga para aparecer. Destaque pago, se existir, é marcado como anúncio.
+- Mobile first, Core Web Vitals no verde, acessível.
+- **Sem IA em tempo de execução.**
+  - O roteiro sai do motor determinístico e do nosso banco.
+  - A IA trabalha só offline, aqui no Claude Code e dentro da assinatura Claude Pro: afinidade, descrições, motivos e regras locais.
+  - O que ela gera é revisado e validado pelo Zod antes de entrar no repo.
+  - Custo por roteiro: zero.
+- **Nenhuma ferramenta paga nova por enquanto.** Só planos gratuitos (Workers, D1, KV) e a assinatura que já existe. Sem API paga do Claude. Se algo exigir pagamento, avise antes.
+- Ordem de preferência para qualquer dado: API gratuita ou dado aberto → afiliado com deep link → IA, só como último recurso.
+
+## Stack
+
+- Next.js (App Router) + TypeScript estrito, em **Cloudflare Workers com `@opennextjs/cloudflare`**. Não usar Pages nem `next-on-pages`, que está descontinuado.
+- Fase 0: dados em JSON versionado no repo (`data/floripa/`), validados no CI. Até a Fase 3, esse JSON é a fonte da curadoria (revisão por diff).
+- Fase 1:
+  - **Cloudflare D1** (plano gratuito) como banco próprio de leitura do motor e das páginas, alimentado por seed a partir do JSON;
+  - cache do Next (ISR), e KV só se precisar (Upstash saiu);
+  - PDF gerado no navegador (`@react-pdf/renderer`).
+- Fase 3: o D1 vira a fonte da verdade, quando o painel de negócios precisar gravar dados. Fase 4: Cron Triggers + Queues.
+- **Zod é a fonte única da verdade:** os schemas geram os tipos, validam os JSON no CI e depois viram as tabelas do D1.
+- Analytics: Cloudflare Web Analytics + Search Console.
+- **Metas de performance:** LCP < 2,0 s em 4G, INP < 200 ms, CLS < 0,05, JS inicial < 100 KB nas páginas de SEO, Lighthouse SEO = 100. O CI e o Lighthouse CI ficam para depois, mas as metas já valem.
+- **SEO pesa em toda escolha técnica:** biblioteca, formato de dado, estrutura de rota e prática de código. Exemplos: slugs estáveis (renomear um lugar não muda a URL), HTML do servidor, pouco JS no cliente, imagens com dimensões fixas, dados únicos por página. Quando uma opção for pior para SEO, diga.
+
+## Escopo do MVP (Fase 1, prioridade máxima)
+
+Destino: **Santa Catarina, começando por Florianópolis, Urubici (serra) e Bombinhas (praia)**, para turistas de qualquer origem (decisão de 08/11/2026, que antecipou a expansão prevista para a Fase 2). Uma cidade por roteiro; pares fixos de cidades depois da etapa C.
+
+- **Fluxo:** formulário (3 campos obrigatórios: origem, viajantes, dias), depois quiz visual de um toque por tela, depois 3 sugestões, escolha e ajuste, roteiro na tela com "Baixar PDF". No máximo três telas e menos de dois minutos até o roteiro.
+- **"Tanto faz" ≠ "Não sei":** "tanto faz" deixa o peso neutro; "não sei" significa "me recomende", e o sistema decide e explica a decisão.
+- **Orçamento:** separa 10% para imprevistos, testa combinações (chegada × hospedagem × locomoção) e mostra "Como distribuímos seus R$ X" com uma alternativa. Quando o orçamento não fecha, diz quanto falta e as saídas.
+- **Componentes obrigatórios do roteiro:** chegada (voo, ônibus, carro), hospedagem, aluguel de carro, transporte público, Uber/99/táxi, alimentação, lazer, eventos e orçamento. Cada um com recomendação, motivo, custo e link ou contato.
+- **Motor:** filtro duro, afinidade (16 dimensões), contexto (`LocalRule` + clima), logística e variedade, gerando um ranking por slot do dia. O motor escolhe sozinho, os 3 primeiros de cada slot viram o "Trocar" e os motivos saem de templates. Não há IA nessa etapa.
+- **Critério de pronto:** roteiros de teste das combinações principais com todos os componentes preenchidos, nenhum dado inventado, aprovação de moradores e nota ≥ 4,5/5 de 20 pessoas reais.
+
+**Fora do MVP:** otimizador de férias/CLT, roteiro vivo (PWA), modo anfitrião e SEO v1 (Fase 2); negócios locais com reivindicação (Fase 3); preço em tempo real e alertas (Fase 4).
+
+## Decisões de 06/11/2026
+
+Tomadas depois da especificação. Já foram aplicadas nela.
+
+- **Projeto solo:** eu faço tudo, inclusive o contato com os negócios do piloto.
+- **URLs:** `/destinos/<cidade>/...` para as páginas de destino (ex.: `/destinos/florianopolis/3-dias`) e `/roteiro/...` para roteiros prontos e compartilhados.
+- **Fase 0 só com Florianópolis.** Destinos de SC entram na Fase 2, com os templates de origem.
+  - Entra um grupo de cerca de 8 cidades, nunca o estado inteiro: Balneário Camboriú, Bombinhas/Porto Belo, Garopaba/Rosa, Penha, Urubici, Blumenau/Pomerode e São Francisco do Sul.
+  - Uma cidade só entra com regras locais revisadas e aprovação de um morador.
+  - Em dinheiro, expandir é barato: a IA está na assinatura, e o D1 já é o banco. O caro é a curadoria. A estimativa está na especificação, em "Expansão para Santa Catarina" (08/11/2026).
+  - Quando o motor real começar, regiões e pontos de chegada vêm da configuração do destino, e não de enum ou de constantes.
+- **Quiz com 11 telas**, todas de um toque. *Revisto em 09/11/2026:* o quiz pergunta só 4 (lugares, ritmo, noite, ocasião, em `CORE_KEYS`); as outras 6 viram o painel "Ajustar o roteiro".
+- **`schemas.ts` vale mais que o exemplo de `Place` da especificação** (`best_slots`, `trail`, `requires_car`, `dirt_road`).
+- **LLM (revisto em 08/11/2026):** Claude, só offline, pelo Claude Code dentro da assinatura Pro. Não há API paga, nem Haiku ou Sonnet em produção. A cota da assinatura limita o tamanho dos lotes, então o preenchimento é feito em partes ao longo de várias sessões.
+
+## Multidestino (etapa B, 09/11/2026)
+
+- **Destino como configuração** em [src/data/destinations.ts](src/data/destinations.ts):
+  - regiões com vizinhas e um centro;
+  - aeroporto e chegada de ônibus;
+  - perfil de locomoção (`car`, `rideHailing`, `transit`, `walkable`);
+  - alta temporada;
+  - fator de estrada;
+  - regra de vento por lado (só Floripa);
+  - seletores extras do OSM (cachoeiras e picos na serra).
+- **Região é um slug do destino**, não mais uma lista fixa. Lugar fora de qualquer bairro (zona rural) cai na região de centro mais próximo. O validador confere tudo por destino (`npm run data:validate` valida os três).
+- **As 3 versões de cada destino** ficam em [src/prototype/archetypes.ts](src/prototype/archetypes.ts). A base pode ser um bairro ou `region:<id>` (pousada rural).
+- **Motor:** recebe o destino pelo parâmetro `destino` da URL. Internamente usa um contexto que cada função pública define a partir da viagem (o motor é síncrono); as páginas usam `regionLabelOf`, `destinationOf` e `photoOf`, nunca esse contexto.
+- **Afinidade:** 18 dimensões. `azorean` virou `heritage`, e entraram `cold_climate` e `rural`. A opção do quiz "Comida da região" agora é `local`.
+- **Importação:** `OVERPASS_URL` troca o servidor quando o público está sobrecarregado. O espelho `maps.mail.ru` funcionou em 09/11/2026.
+- **Fotos:** `npm run data:photos -- --dest=<id>`, em [src/data/import/photos.ts](src/data/import/photos.ts).
+  - Busca no Commons a imagem do Wikidata e as fotos geolocalizadas perto do lugar.
+  - Dá nota por selo de qualidade do Commons, nome do lugar no arquivo, resolução e formato paisagem.
+  - Abaixo da nota mínima, o lugar fica sem foto.
+  - `photo-overrides.json` guarda a escolha manual: nome do arquivo, ou `null` para não mostrar foto.
+- **Conhecimento local a revisar:** o campo `review` de Urubici e Bombinhas em `destinations.ts` (regiões, Uber, alta temporada) e as versões em `archetypes.ts`.
+
+## Orçamento que não fecha (09/11/2026)
+
+- `budgetPlan` em `engine.ts` calcula:
+  - o piso da viagem (ônibus ou carro, Mochileiro, a pé ou ônibus urbano);
+  - quanto falta e quantos dias cabem;
+  - as saídas que realmente reduzem o custo (menos dias, Mochileiro, ônibus, outro destino, subir o orçamento).
+- **Níveis:**
+  - `fits`: tela normal;
+  - `tight` (até 15% acima): aviso com a saída mais barata;
+  - `over`: tela de decisão antes dos cards, que viram "Ver mesmo assim".
+- O veredito firme ("não fecha") só aparece quando o piso passa de 1,5 vez o orçamento.
+- Nova faixa **Mochileiro** (hostel, cozinha própria) nos preços de exemplo e na categoria do formulário.
+
+## Preenchimento por IA (etapa D, 09/11/2026)
+
+- Rascunhos editoriais em `data/<destino>/drafts/<tipo>.json`, no formato `PlaceDraft` de `schemas.ts`:
+  - campos: afinidade, categorias, duração, horários, restrições, clima, motivos, nome limpo;
+  - fatos só com tag de fonte;
+  - nunca preço, horário, telefone ou endereço;
+  - todo item é marcado `ai_extracted`.
+- **Fluxo:**
+  - `npm run data:enrich:prepare -- --dest=<id>` divide os candidatos em lotes em `.cache/enrich/<id>/in/`;
+  - agentes do Claude Code escrevem `out/` seguindo [src/data/enrich/instructions.md](src/data/enrich/instructions.md);
+  - `npm run -s data:enrich:check -- <arquivo>` valida um lote;
+  - `npm run data:enrich:apply -- --dest=<id>` junta os lotes válidos.
+- **Revisão pelo `travel-critic` (09/11/2026), no lugar da revisão do tech lead:**
+  - um veredito por rascunho (`approve`, `fix` com `patch` ou `reject`) em `.cache/review/<destino>/<kind>.json`, seguindo [src/data/enrich/review-instructions.md](src/data/enrich/review-instructions.md);
+  - `npm run -s data:review:check -- <arquivo>` valida um arquivo e `npm run data:review:apply -- --dest=<id>` aplica, gravando `ai_review` no rascunho;
+  - é uma segunda passada de IA, não revisão humana: a aprovação de moradores continua no critério de pronto.
+- **O motor usa todos os rascunhos desde 09/11/2026** ([src/prototype/affinity.ts](src/prototype/affinity.ts)):
+  - `skip` (ou `reject`) tira o lugar; `display_name` vira o nome;
+  - `profileOf` transforma o quiz no perfil de 18 dimensões ("tanto faz" = 0,5); `crowd` e `effort` funcionam como teto;
+  - a afinidade e o slot entram como bônus (peso 2,5) sobre a nota das regras, que continuam valendo mais (vento, surfe com criança, pôr do sol, horário, distância);
+  - restrições viram filtro duro: idade mínima, carrinho, cadeira de rodas, acesso por trilha ou barco, carro, estrada de terra, categoria;
+  - `rain_ok` amplia o plano B, a duração ajusta o horário (dentro de uma faixa), o primeiro motivo do rascunho abre a lista de motivos e a `description` aparece no menu ⋯;
+  - lugares sem rascunho continuam elegíveis, com afinidade neutra;
+  - todo dia começa a partir da hospedagem, então a distância conta também no primeiro programa.
+
+## Origem: todos os municípios (etapa C, 09/11/2026)
+
+- **Dados:** `npm run data:origins` grava `data/br/origins.json` e `data/br/airports.json`, validados por `data:validate`.
+  - Fontes: IBGE (nome, UF, população 2026, que só ordena a busca), Wikidata P1585 → P625 (coordenada da sede) e OurAirports (domínio público; aeroportos com `scheduled_service=yes` e IATA).
+  - São 5.571 municípios, mais 6 cidades do exterior (Buenos Aires, Córdoba, Rosario, Montevidéu, Assunção, Santiago).
+  - Município sem coordenada no Wikidata faz a importação falhar; a correção vai em `data/br/origin-overrides.json`.
+- **Aeroporto da origem (revisto em 09/11/2026):**
+  - Cada origem guarda até 4 aeroportos do mesmo país a até 300 km em linha reta. O motor (`flightFrom`) escolhe o de menor porta a porta usando a tabela curada [data/br/airport-routes.json](data/br/airport-routes.json), com 47 aeroportos, fonte, data e confiança.
+  - **Voo direto:** só com fonte de confiança média ou alta. Um voo sazonal só conta como direto de dezembro a fevereiro.
+  - **Confiança baixa:** vira "conexão em X (a confirmar)".
+  - **Sem serviço:** o aeroporto não tem voo.
+  - **Aeroporto fora da tabela:** se for grande, aparece como "provavelmente com conexão, a confirmar" (+2,5 h); se for médio ou pequeno, não há voo.
+  - **Ida ao aeroporto:** no máximo 150 km de estrada, ou 400 km quando a viagem por terra passa de 1.200 km. A estrada é a linha reta × 1,3, ou × 1,5 acima de 80 km.
+  - **Distância mínima:** voo a partir de 300 km entre aeroportos; com conexão, a partir de 500 km.
+  - **Pendência:** a primeira tabela foi montada pelo `travel-critic` com poucas fontes. Os regionais estão quase todos em `low`, com fontes de 2021/22 a 2025, e os `service: false` querem dizer só "não achei evidência". Conferir antes de lançar e de tempos em tempos, porque as rotas mudam.
+- **No navegador:**
+  - `data:runtime` publica o índice de busca (`/dados/origens-<hash>.json`, ~55 KB comprimido), que só o formulário carrega;
+  - publica também um arquivo por estado em `/dados/origens/<prefixo IBGE>-<hash>.json` (3–17 KB), e o roteiro baixa só o da origem;
+  - a geolocalização carrega só os estados em volta do ponto.
+- **URL:** `de=<código IBGE>` ou `ext-<slug>`. Os slugs antigos (`curitiba` etc.) viram código por `LEGACY_ORIGINS` em [src/prototype/origins.ts](src/prototype/origins.ts), e um id inexistente cai em São Paulo.
+- **Motor:**
+  - `flightFrom` não oferece voo quando o aeroporto da origem fica a menos de 300 km do aeroporto do destino. Quem escolheu voo vê o motivo.
+  - Acima de 30 km até o aeroporto, entra a perna "carro ou ônibus até o aeroporto de X", na ida e na volta, com o custo somado.
+- **Campo "Saindo de"** ([OriginField.tsx](src/app/prototipo/planejar/OriginField.tsx)): combobox ARIA sem biblioteca.
+  - Busca sem acento por início de palavra, com "sao jose sc" filtrando pela UF.
+  - Ordem dos resultados: nome exato, depois começa com o texto, depois por palavra, sempre por população.
+
+## SEO: desenho das páginas públicas (revisão do `seo-critic`, 09/11/2026)
+
+Meta: volume muito grande de tráfego orgânico, mais tráfego pago no futuro. Vale para a Fase 2; nada disso existe ainda.
+
+- **Decidido em 09/11/2026:**
+  - páginas públicas estáticas ou ISR com cache de borda, para crescer sem plano pago;
+  - domínio `planejai.com.br`: considerar reservado (compra pendente) e usar em canonical, sitemap e `metadataBase`.
+
+- **Duas camadas.** Páginas de conteúdo indexáveis com URL limpa (`/destinos/<cidade>`, `/destinos/<cidade>/<N>-dias`, `/destinos/<cidade>/<perfil>`), estáticas ou ISR. A ferramenta (formulário, quiz, roteiro personalizado) é `noindex`, com estado na query string. Parâmetro inválido numa página pública vira 404 ou 301, nunca 200 com fallback.
+- **Escala sem conteúdo raso.** Uma combinação cidade × duração × perfil só vira página se tiver conteúdo próprio (roteiro diferente do vizinho, clima do mês, bloco exclusivo). O gate de qualidade fica no build, e a prioridade vem do volume de busca real.
+- **Página própria** só para destino, região, praia, trilha, atração forte e cachoeira. Restaurante, bar e hospedagem aparecem dentro das páginas até a Fase 3 (reivindicação).
+- **Links internos** em hub-and-spoke (home → destinos → cidade → duração/perfil → lugar), gerados de `destinations.ts`, com `BreadcrumbList`.
+- **Pago:** a landing é a própria página com `utm_*` fora do canonical e fora da chave de cache, ou `/lp/...` com `noindex`.
+- **Cache:** o motor não roda por requisição nas páginas públicas. Exige `incrementalCache` no OpenNext (hoje vazio em `open-next.config.ts`) e cache de borda. Na escala desejada, o limite de 100 mil requisições/dia do Workers gratuito pesa mais que a CPU; servir o máximo como asset estático.
+- **Imagens:** sair do hotlink do Commons (fotos como assets próprios em 640/960/1280 px, `srcset`, a primeira com `fetchpriority="high"`).
+- **JS < 100 KB:** Server Components, ilhas pequenas, sem `ViewTransition` nas páginas de SEO, PDF por `import()` só no clique.
+- **Dados estruturados** só onde é real: `TouristDestination`, `ItemList` de `TouristAttraction`, `BreadcrumbList`. Nunca `Offer` para preço estimado.
+- **Títulos** com as palavras da busca: "Roteiro de {N} dias em {Cidade}: o que fazer, onde ficar e quanto custa".
+- **Já aplicado:** `robots.ts` (bloqueia `/prototipo`), `sitemap.ts` (só `/`), metadados e h1 da home, Open Graph, link de avaliações com a cidade certa, `alt` com a cidade, `noreferrer` nos links externos, título do roteiro com cidade e duração, e o validador barra dois lugares visíveis com o mesmo nome no mesmo tipo.
+
+## Modelo de dados (Fase 0, aprovado em 06/11/2026)
+
+Schemas em [src/data/schemas.ts](src/data/schemas.ts) e validador em [src/data/validate.ts](src/data/validate.ts) (`npm run data:validate`).
+
+- Um único tipo `Place`, com união discriminada por `kind`: beach, trail, restaurant, bar, attraction, boat_tour, lodging, car_rental, transit_hub. Um arquivo por tipo em `data/floripa/places/<kind>.json`.
+- Regiões por destino (Floripa: norte, leste, lagoa, sul, centro, continente), declaradas em `destinations.ts`.
+- 18 dimensões de afinidade (eram 16 até 09/11/2026), de 0 a 1, iguais no perfil e no `Place`. A afinidade é preenchida pela IA em lote e marcada com `verification`.
+- IDs são slugs estáveis, usados também como URL. Horários no formato `opening_hours` do OSM. Distâncias: haversine dentro da região e matriz OSRM entre regiões.
+- Toda entidade de dado tem `sources` com `fetched_at`.
+- Meta do MVP: cerca de 300 itens.
+
+## Importação de dados (Fase 0, pronta)
+
+Código em [src/data/import/](src/data/import/); o desenho está na especificação, em "Modelo de dados". Resumo:
+
+- `npm run data:import` busca OSM (Overpass), Wikidata/Commons e Open-Meteo e grava `data/floripa/candidates/*.json`, `regions.json`, `climate.json` e `ids.json`. No fim, valida tudo.
+- Os candidatos têm só fatos com fonte. Afinidade, motivos, restrições e duração vêm no **preenchimento por IA** (próximo módulo, feito offline aqui no Claude Code, sem API paga), que gera `places/` e `neighborhoods.json`.
+- As respostas HTTP ficam em cache em `.cache/http/` (fora do git). Rodar de novo com o cache dá exatamente o mesmo resultado, byte a byte. `--refresh` busca tudo de novo; `--only=beach,trail` importa só alguns tipos.
+- **Nunca edite `ids.json` à mão.** Ele garante que a URL de um lugar não muda entre importações.
+- **Renomear o slug de um lugar:** `npm run data:rename -- --dest=<id> antigo=novo`.
+  - Troca o slug em `ids.json`, candidatos, rascunhos, fotos e nos lotes em `.cache/`.
+  - Registra a troca em `slug-renames.json`. O slug antigo fica reservado para sempre (a importação nunca o reusa) e vira redirect 301 nas páginas públicas.
+  - Feito em 09/11/2026 com 4 slugs opacos: `ponto-de-vista`, `vista-da-barra-da-lagoa`, `ecomuseu` (Floripa) e `mirante-1` (Urubici).
+- `neighborhood-regions.json` é a tabela manual bairro → região. Bairro novo no OSM gera um aviso na importação.
+- Toda página que usar esses dados precisa do crédito "© colaboradores do OpenStreetMap" (ODbL) e do crédito de cada foto do Commons.
+- Os testes usam respostas reais gravadas em [src/data/import/__fixtures__/](src/data/import/__fixtures__/) e não acessam a rede.
+
+## Protótipo da jornada (`/prototipo`)
+
+Serve para validar a experiência antes do motor real. Usa lugares e clima reais, **sem IA**, e preços de exemplo marcados como tal. Tem `noindex` e não deve ir para o domínio de produção.
+
+- **Telas:** home → formulário → quiz de 4 perguntas (`coreQuiz`), pulável a partir da 2ª → "Montando sua viagem" → 3 versões de Floripa → roteiro (dia a dia, clima, chegada, onde ficar, orçamento, plano B de chuva, PDF pela impressão do navegador, compartilhar).
+- **Estado na URL:** [src/prototype/params.ts](src/prototype/params.ts) tem o schema Zod (servidor) e [src/prototype/query.ts](src/prototype/query.ts) a codificação sem Zod (cliente). Um teste garante que os padrões dos dois batem.
+- **Motor:** regras em [src/prototype/engine.ts](src/prototype/engine.ts):
+  - vento do mês (Open-Meteo) → lado da ilha;
+  - perfil → versão e bairro-base;
+  - refeições perto do programa anterior;
+  - família, idosos e ritmo tranquilo ficam perto da base;
+  - sem praia de surfe nem de trilha para criança pequena;
+  - pôr do sol calculado (NOAA);
+  - datas escolhidas com motivo quando só há o mês ([src/prototype/dates.ts](src/prototype/dates.ts): feriados, dias úteis, chuva histórica, Natal–Réveillon e Carnaval);
+  - horários sugeridos e checagem de `opening_hours` ([src/prototype/hours.ts](src/prototype/hours.ts), leitor do subconjunto comum; o resto vira "confira");
+  - "Trocar" sem efeito cascata: o parâmetro `fixo` na URL trava os outros itens e o substituto fica perto dos vizinhos;
+  - "Trocar" em ciclo (09/11/2026): cada parada tem uma lista fixa das melhores opções (`SWAP_OPTIONS` = 4, a atual incluída) e o botão passa para a próxima, voltando à primeira depois da última. Só a parada trocada anima (`ViewTransition` com o tipo `swap`); a página não pisca;
+  - previsão do Open-Meteo quando a viagem está a até 16 dias ([src/prototype/forecast.ts](src/prototype/forecast.ts)); fora disso, só histórico rotulado.
+  - volta para casa no último dia: espelha a chegada, com 2 h de antecedência no voo; o horário de saída é uma suposição rotulada;
+  - picos de temporada: Natal–Réveillon, Carnaval, Semana Santa e férias escolares de julho (10 a 31/07, aproximado);
+  - lugares sem nome, com nome genérico ou institucionais (restaurante universitário) ficam fora ([src/prototype/quality.ts](src/prototype/quality.ts));
+  - praias lotadas nunca são chamadas de "menos conhecida" (`CROWDED_BEACHES` em `local-facts.ts`);
+  - trilha de manhã no verão começa às 7h30;
+  - mar abaixo de 20° vira dica de "praia para caminhar";
+  - cadeirinha no checklist quando há criança pequena e carro.
+  - datas só com o mês: evita Natal–Réveillon, Carnaval, Semana Santa e férias de julho por padrão, e o aviso de pico vem primeiro;
+  - dia 1 diz quando sair de casa; a volta parte do último programa, não da hospedagem;
+  - pôr do sol só em mirante ou pico (nunca em cachoeira);
+  - serra: jantar perto da hospedagem e primeiro dia perto da base;
+  - verão com criança pequena: praia às 8h e às 15h30, pausa no sol forte;
+  - versões com raio máximo (`maxKmFromBase`) e diária relativa (`lodgingFactor`) em `archetypes.ts`;
+  - refeição com faixa por tipo de cozinha;
+  - Bombinhas a pé só no Centro (`walkableRegions`);
+  - trecho fixo Navegantes → Bombinhas (`hubs.airport.transfer`, a confirmar);
+  - "Me recomende" no destino ([src/prototype/recommend.ts](src/prototype/recommend.ts)): `destino=auto` na URL, resolvido por `destinoOf`.
+- **Roteiro (tela):**
+  - dias primeiro, depois Resumo (clima, chegada, onde ficar) e Orçamento;
+  - navegação de dias com o trecho atual marcado (`DayNav.tsx`);
+  - cada item tem uma linha fixa [Rota] [Trocar] [⋯]; o menu ⋯ (`<details>`) guarda Avaliações, Site e Mapa;
+  - um único aviso de "faixas de exemplo" no topo; valores aparecem como faixa com "~", nunca como número exato;
+  - hospedagem recomenda o bairro, com motivo e link de busca, e não imóveis soltos do OSM.
+- **Preços de exemplo:** só em [src/prototype/prices.ts](src/prototype/prices.ts), inclusive as faixas por item (refeição, bar, atração, diária, passagem). Cada item mostra fato quando há fonte (praia pública, `fee=no` do OSM) e, se não houver, faixa marcada "estimativa de exemplo".
+- **Interface de app:**
+  - tema claro por padrão; escuro opcional pelo botão da barra superior, salvo no aparelho e aplicado antes da primeira pintura, sem piscar;
+  - transições entre telas com `<ViewTransition>` do React e a API nativa do navegador (sem biblioteca), com `transitionTypes` "forward"/"back";
+  - animações só em CSS e desligadas com `prefers-reduced-motion`;
+  - fonte Inter via `next/font`;
+  - fundo com desenhos de viagem (ícones Lucide num ladrilho SVG aplicado como `mask`, que segue o tema) e deriva lenta;
+  - layout largo no desktop (até 1160 px):
+    - home em duas colunas, com a cena ilustrada em [src/app/prototipo/_ui/HeroArt.tsx](src/app/prototipo/_ui/HeroArt.tsx): avião circulando a ilha e cards flutuando;
+    - sugestões em 3 colunas;
+    - roteiro com barra lateral fixa;
+    - formulário e quiz em coluna estreita;
+  - ícones em [src/app/prototipo/_ui/Icon.tsx](src/app/prototipo/_ui/Icon.tsx): SVG renderizado no servidor, traçados do Lucide (ISC), sem dependência. Componentes de cliente recebem os ícones prontos por props.
+- **Mascote (regra de 09/11/2026):** fala só nos momentos-chave (escolha do destino, sugestões, roteiro pronto, orçamento que não fecha) e anda pela barra do quiz puxando a mala ([src/app/prototipo/_ui/PackingTrack.tsx](src/app/prototipo/_ui/PackingTrack.tsx)); nas perguntas, a dica vira texto. Ícones sempre ligados ao contexto (nada de brilho genérico).
+- **Mascote:** a coruja-buraqueira das dunas da Joaquina e do Campeche ([src/app/prototipo/_ui/Mascot.tsx](src/app/prototipo/_ui/Mascot.tsx)). Diz uma frase útil por tela e tem 3 humores (feliz, pensando, comemorando). É só SVG + CSS. Nome e desenho final dependem da identidade visual.
+- **Conhecimento local manual:** em [src/prototype/local-facts.ts](src/prototype/local-facts.ts) (praias só com acesso por trilha ou barco, naturismo). **Precisa da sua revisão**; os itens com `review: true` são os duvidosos.
+- **Termos do Open-Meteo:** a API gratuita é só para uso não comercial. Antes de lançar, assinar o plano comercial ou trocar a fonte (previsão e histórico).
+- **Quiz por destino** (`quizFor` em [src/prototype/quiz.ts](src/prototype/quiz.ts)): as mesmas 10 telas, sem praia nem "mar agitado" na serra, sem Uber ou ônibus onde não existem, e com o nome do destino nos títulos.
+- **Dados em tempo de execução** ([src/prototype/runtime.ts](src/prototype/runtime.ts)): o motor lê `src/prototype/runtime/<destino>.json`, gerado por `npm run data:runtime`, com só os lugares visíveis, as tags usadas, os campos editoriais dos rascunhos e as fotos revisadas. Cada página carrega só o destino da viagem (`loadDestination`). **Rode `npm run data:runtime` depois de mudar qualquer dado** (importação, rascunhos, revisão, fotos, renomeação); um teste falha se o arquivo estiver desatualizado.
+- **Ícones em sprite** (`IconSprite` no layout): cada ícone é definido uma vez e cada uso é um `<use href>`.
+- **Motor no navegador (09/11/2026, etapa 1: roteiro e quiz):**
+  - `/prototipo/roteiro` e `/prototipo/planejar` são cascas estáticas; o roteiro é calculado no aparelho (`RoteiroClient` → `ItineraryView`) e o quiz roda inteiro no cliente (`PlanejarClient`).
+  - Dados: `npm run data:runtime` publica `public/dados/<destino>-<hash>.json` (cache imutável via `public/_headers`) e gera `src/prototype/runtime/manifest.ts`; o navegador carrega com `loadDestinationClient` e a tela "Montando" já baixa antes. O servidor e os testes usam `loadDestination` (data.ts); os dois registram em `registry.ts`, que é o que o motor lê.
+  - "Trocar", "Com horários/Por período" e "Desfazer trocas" mudam a URL com `history.replaceState` (sem entrada no histórico e sem ir ao servidor).
+  - Previsão do tempo buscada pelo navegador direto no Open-Meteo.
+  - Sem zod no navegador: `trip.ts` tem constantes, helpers e `decodeTrip` (teste de paridade com `parseTrip`); `client-bundle.test.ts` barra zod, `server-only` e `node:` no grafo do cliente. JS do roteiro: 203 KB gzip (era 175 KB com o servidor montando tudo).
+  - OpenNext com `staticAssetsIncrementalCache`: páginas prontas saem dos assets, sem renderizar de novo.
+  - **CPU medida depois:** páginas estáticas a 5–21 ms aquecidas (o roteiro era 45–110 ms); os dados (`/dados/...`) nem passam pelo Worker. Ainda há picos de 110–250 ms quando um Worker frio sobe o runtime do Next/OpenNext. Acompanhar no painel da Cloudflare com tráfego real.
+  - **Etapa 2 (feita em 09/11/2026):** sugestões (`SugestoesClient`) e "Montando" (`MontandoClient`) no mesmo padrão; as quatro telas da jornada saem estáticas. O "Montando" mostra a contagem de lugares de `RUNTIME_PLACE_COUNTS` (manifesto) sem esperar os dados. As saídas "Trocar por <destino>" do orçamento usam só a configuração do outro destino (no navegador só o destino da viagem está carregado; `browser-load.test.ts` cobre isso).
+  - **"Ajustar o roteiro"** (`TunePanel` em `ItineraryView.tsx`): as 6 perguntas fora do quiz (`tuneQuiz`), como chips; cada toque reescreve a URL e recalcula o roteiro no aparelho, descartando as trocas manuais.
+- **Tripper descartado (29/11/2026):** a ideia de um agente conversacional com IA (mundo inteiro, premium, "aprende com o uso") foi revista com o `product-critic`. Ela quebraria "sem IA em tempo de execução", inventaria preço e competiria com ChatGPT, Mindtrip e Wanderlog sem diferencial. No lugar, entrou a resposta ao feedback "engessado e genérico":
+  - **Roteiro editável** (como no Wanderlog, mas o motor continua decidindo):
+    - o menu ⋯ ganhou "Deixar livre" e "Mover para…" (troca dois slots, no mesmo dia ou em outro);
+    - cada dia tem "＋ Adicionar" (busca em `catalogOf`, só os slots que aceitam o lugar, por `roleFor`) e "Ver no mapa";
+    - tudo vive no `fixo` da URL: `_` = o motor escolhe, `-` = livre (`FREE_SLOT`), slug = fixado. Os links antigos continuam valendo;
+    - operações em `engine.ts`: `pinsOf`, `setSlotPins`, `movePins`, `addPins`, `moveTargets`;
+    - lugar escolhido pela pessoa que o motor não indicaria ganha aviso (`Stop.notes`): motivo do `draftBlocks`, fora das sugestões, ou mais de 45 min desde o programa anterior.
+  - **Mapa da viagem** ([TripMap.tsx](src/app/prototipo/roteiro/TripMap.tsx), 30/11/2026, no lugar do mapa por dia):
+    - MapLibre GL 5 (BSD) com tiles do OpenFreeMap (gratuito, sem chave);
+    - pins numerados, uma linha tracejada e uma cor por dia (`DAY_COLORS`), hospedagem como H;
+    - no desktop (≥ 1280 px), três colunas: resumo | dias | mapa fixo. O dia em tela fica em destaque e o mapa enquadra nele;
+    - no celular, "Lista | Mapa" com chips de dia;
+    - o pin abre o nome e "Ver no roteiro", que rola até a parada (`parada-<dia>-<slot>`);
+    - o MapLibre é um pedaço à parte (~267 KB comprimido): no desktop ele carrega com o roteiro, e no celular só ao abrir o mapa.
+  - **"Conte sua viagem"** na home ([TellTrip.tsx](src/app/prototipo/_ui/TellTrip.tsx)):
+    - texto livre lido por regras em [understand.ts](src/prototype/understand.ts): dias, mês, quem vai, idades, orçamento (inclusive por pessoa), origem pelo índice de municípios, destino, interesses, ritmo, noite, ocasião, o que evitar, categoria e transporte;
+    - sem IA e sem envio: o texto não sai do aparelho, só o resumo vai para o `sessionStorage` (cartão "Entendi");
+    - o formulário confirma e o quiz só pergunta o que falta (`ja` na URL, `pendingQuiz`);
+    - destino fora da cobertura (dicionário curto: Europa, Gramado, Noronha…) é dito com honestidade, e a viagem cai em "Me recomende";
+    - criança sem idade nunca ganha uma idade inventada: o cartão pede.
+  - **Voz** ([useDictation.ts](src/app/prototipo/_ui/useDictation.ts)):
+    - usa o reconhecimento de fala do navegador (Web Speech API, `pt-BR`) e é gratuito;
+    - o áudio vai para o serviço do navegador (Google ou Apple), e a tela diz isso;
+    - o botão só aparece onde há suporte, e o microfone exige HTTPS ou `localhost`.
+  - **Personas de validação** ([__fixtures__/personas.json](src/prototype/__fixtures__/personas.json)):
+    - 5 personas (casal jovem, família com bebê, idosos com filho, 4 amigos, dois casais), com 4 textos cada (curto, detalhado, informal, áudio);
+    - os textos foram escritos por um agente que não viu as regras;
+    - `npx tsx src/prototype/personas.eval.ts` mede campo a campo, e `personas.test.ts` exige zero erros. Lacunas aceitas ficam no fixture, com o motivo;
+    - acerto: de 57% para 99% (184 de 185 campos) em 30/11/2026.
+  - **Ocasião "Pedido de casamento"** (`proposal`): pôr do sol num mirante no dia do meio (`proposalDay`), com o motivo "Bom lugar para o pedido" e a dica de reservar o jantar.
+  - **Lacuna vista no teste:** na versão de Urubici com base rural, os jantares ficam vazios, porque não há restaurante mapeado a até 8 km. Isso vem da curadoria, não do motor.
+  - **Reservar e "Já tenho reserva"** (30/11/2026):
+    - links de busca preenchidos em [booking.ts](src/prototype/booking.ts);
+    - o hotel informado vira a base (`hosp`), e os horários do voo ou ônibus ajustam o primeiro e o último dia (`chega`, `parte`);
+    - colar o e-mail de confirmação é lido por regras em [booking-email.ts](src/prototype/booking-email.ts);
+    - dados pessoais ficam só na viagem salva, nunca na URL;
+    - detalhes e pendências em [docs/CONTEXTO.md](docs/CONTEXTO.md).
+  - **Overture Maps Places** (30/11/2026):
+    - segunda fonte de restaurantes, bares e hospedagens (CDLA-Permissive-2.0), com milhares de lugares que o OSM não tem, inclusive nas cidades vizinhas e em aluguéis tipo Airbnb;
+    - importação offline com `npm run data:overture -- --dest=<id>` e arquivo de busca baixado sob demanda;
+    - o motor nunca recomenda esses lugares sozinho, só os usa quando a pessoa escolhe;
+    - detalhes em [docs/CONTEXTO.md](docs/CONTEXTO.md).
+  - **Fica para depois:** registro anônimo de lacunas (rota no Worker + D1, com cuidado de LGPD), conta e histórico, assistente durante a viagem, escopo internacional e adicionar endereço fora do catálogo.
+- **Deploy de teste:** https://planejai.orlandokauan-barros.workers.dev (conta pessoal, `noindex`), mantido para testes. Domínio próprio fica para depois.
+- **JS no cliente:** cerca de 175 KB gzip por rota, quase tudo React + runtime do Next. Está acima da meta de 100 KB das páginas de SEO; isso tem que ser resolvido no desenho das páginas públicas.
+
+## Comandos
+
+- `npm run dev`: Next em modo dev, com os bindings da Cloudflare.
+- `npm run preview`: build com OpenNext e roda local no runtime do Workers.
+- `npm run deploy`: build e deploy no Workers. Exige `wrangler login` na conta pessoal da Cloudflare.
+- `npm test`, `npm run typecheck`, `npm run data:validate`: rode os três antes de considerar uma entrega pronta.
+- `npm run qa:journey`: percorre a jornada no Chrome headless (precisa do `npm run dev` rodando) e grava relatório e prints em `.cache/qa/<data>/`.
+- `npm run -s eval:personas`: mede o "Conte sua viagem" contra os textos das 5 personas.
+- `npm run data:overture -- --dest=<id>`: importa lugares do Overture Maps (depois, `npm run data:runtime`).
+
+**Por enquanto, tudo fica local:** não faça commit, push nem deploy até eu pedir.
+
+## Nome e marca
+
+- **Nome:** Planejaí. No domínio e no código fica `planejai`, sem acento. Logo e títulos mostram "Planeja**í**" ou "Planeja aí", para fixar a pronúncia.
+- Os documentos antigos chamam o projeto de "Planejador de Viagens". É o mesmo projeto.
+- O slogan precisa falar de viagem. Ideias: *Planejaí: sua viagem pronta, do seu jeito.* / *Diz quem vai e quanto quer gastar. O resto, Planejaí.* / *Férias planejadas, feriado emendado.*
+- **Descartados:** Zarpar, Roteiro Floripa (pode virar nome da campanha de lançamento: "Roteiro Floripa, by Planejaí"), NexTrip, CustomTrip.
+- **Domínio decidido:** `planejai.com.br` (09/11/2026); a compra no registro.br ainda está pendente, assim como .app/.com e o INPI, nas classes 39 e 42.
+
+## Contas
+
+Use só as contas pessoais abaixo. Nunca use as contas do trabalho nem mencione o empregador no repo, em commits ou em textos do projeto.
+- Claude: orlandokauan.barros@gmail.com
+- GitHub: `kauan97`, pelo host SSH `github-pessoal` (o remote já está configurado). Commits com `orlandokauan.barros@gmail.com`.
+- `gh` CLI: confira com `gh auth status` se a conta ativa é `kauan97` antes de usar.
+
+## Roadmap
+
+| Fase | Escopo | Critério para avançar |
+| --- | --- | --- |
+| 0. Fundação | Repo, CI com Lighthouse, deploy em Workers, dados em JSON | Site no ar com Lighthouse 95+ |
+| 1. MVP | Formulário, quiz, roteiro completo, tela e PDF, afiliados | Critério de pronto acima |
+| 2. SEO v1 | Templates de SEO, feriados e otimizador de férias, roteiro vivo, modo anfitrião | 200 páginas indexadas |
+| 3. Piloto de negócios | Páginas, reivindicação, painel; Lagoa, Santo Antônio e Ribeirão | 50 negócios ativos |
+| 4. Transporte e alertas | Voo e ônibus em tempo real, conta, alertas de preço | Alertas com abertura medida |
+| 5. Expansão | Brasil, exterior, novas regiões | Custos cobertos por comissões |
+
+## Pendências
+
+- Domínio e INPI.
+- Revisar a tabela bairro → região em `data/floripa/neighborhood-regions.json`, porque a divisão foi um palpite.
+- Lacunas no OSM: Açores e Solidão só existem como localidade sem "Praia" no nome, por isso ficaram de fora. Melhor corrigir no próprio OSM (`natural=beach` + `name`). A Fortaleza de Ratones (na ilha) e a Draga ficaram sem bairro.
+- Validar as regras de CLT com um advogado trabalhista antes de lançar o otimizador de férias.
+- Validar acesso, custo e termos de cada API e afiliado (Travelpayouts, ClickBus, Booking etc.).
+- LGPD: geolocalização, WhatsApp, dados de crianças (só idade, nunca nome).
+- Roteiros públicos de usuários (bom para SEO, exige moderação) e reserva direta na plataforma: ainda sem decisão.

@@ -1,0 +1,1326 @@
+[
+  {
+    "id": "belvedere",
+    "kind": "attraction",
+    "display_name": "Belvedere",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.7,
+      "nature": 0.5,
+      "romance": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante na ponta norte de Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Nome genérico; confirmar o nome local e como se chega.",
+      "Confirmar a direção da vista (se pega o pôr do sol)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1076897125",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "casa-do-homem-do-mar",
+    "kind": "attraction",
+    "display_name": "Casa do Homem do Mar",
+    "skip": null,
+    "affinity": {
+      "culture": 0.6,
+      "heritage": 0.6,
+      "kids": 0.4,
+      "hidden_gem": 0.4,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu em Bombas cujo nome remete à vida no mar.",
+      "Boa opção para dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "museum",
+      "addr:street": "Avenida Falcão",
+      "addr:housenumber": "2200",
+      "contact:phone": "+55 47 3363-5786",
+      "contact:website": "http://www.chm.org.br/"
+    },
+    "review_notes": [
+      "Tema do acervo inferido pelo nome; confirmar.",
+      "Sem horário nas fontes; confirmar abertura ao público."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/476445520",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "feira-cultural-de-bombinhas",
+    "kind": "attraction",
+    "display_name": "Feira Cultural de Bombinhas",
+    "skip": null,
+    "affinity": {
+      "culture": 0.4,
+      "crowd": 0.5,
+      "kids": 0.4,
+      "gastronomy": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Feira noturna em Bombas, das 19h à meia-noite segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "marketplace",
+      "opening_hours": "19:00-24:00",
+      "internet_access": "no"
+    },
+    "review_notes": [
+      "Confirmar se a feira funciona o ano todo ou só na temporada.",
+      "Não se sabe se é coberta; rain_ok assumido como falso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307789340",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "feira-de-verao",
+    "kind": "attraction",
+    "display_name": "Feira de Verão",
+    "skip": null,
+    "affinity": {
+      "culture": 0.3,
+      "crowd": 0.5,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "afternoon",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Feira no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "marketplace"
+    },
+    "review_notes": [
+      "Nome sugere funcionamento só no verão; confirmar período e horário.",
+      "Pode ser a mesma feira que a Feira Cultural de Bombinhas em outra época; conferir."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9068697961",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-da-conceicao",
+    "kind": "attraction",
+    "display_name": "Mirante da Conceição",
+    "skip": {
+      "reason": "Provável duplicata do mirante-do-morro-do-macaco (a ~90 m, mesmo morro); manter aquele."
+    },
+    "affinity": {
+      "photogenic": 0.7,
+      "nature": 0.6,
+      "effort": 0.5,
+      "sunset": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante no alto do Canto Grande, perto do Morro do Macaco."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint",
+      "access": "yes"
+    },
+    "review_notes": [
+      "Fica a cerca de 90 m do Mirante do Morro do Macaco; pode ser outro ponto do mesmo morro ou duplicata.",
+      "Acesso provável pela Trilha Ecológica do Morro do Macaco; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10560325668",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Provável duplicata do mirante-do-morro-do-macaco (a ~90 m, mesmo morro); manter aquele.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-de-mariscal",
+    "kind": "attraction",
+    "display_name": "Mirante de Mariscal",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.7,
+      "nature": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante com vista para o lado de Mariscal."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint",
+      "access": "yes"
+    },
+    "review_notes": [
+      "Confirmar se é mirante de beira de estrada (parada rápida de carro) ou exige caminhada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4026870208",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-do-morro-do-macaco",
+    "kind": "attraction",
+    "display_name": "Mirante do Morro do Macaco",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.8,
+      "nature": 0.7,
+      "effort": 0.6,
+      "romance": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 10,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante no topo do Morro do Macaco, ao fim da trilha ecológica do Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint",
+      "access": "yes",
+      "wheelchair": "no"
+    },
+    "review_notes": [
+      "Acesso por trilha inferido pela Trilha Ecológica do Morro do Macaco ao lado; confirmar.",
+      "Para o pôr do sol, a descida é no escuro; avaliar se vale sugerir esse horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4026870209",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Pôr do sol exigiria descer a trilha no escuro; tirar o slot sunset e exigir idade mínima 10.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-eco-360",
+    "kind": "attraction",
+    "display_name": "Mirante Eco 360",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.7,
+      "nature": 0.5,
+      "crowd": 0.4,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante pago no Canto Grande, ao lado do Museu Eco 360."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint",
+      "access": "permissive",
+      "fee": "yes"
+    },
+    "review_notes": [
+      "Cobra entrada (fee=yes), mas o valor não está nas fontes.",
+      "Parece fazer parte do mesmo espaço do Museu Eco 360; avaliar se vira um item só."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2598479395",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-jose-estevao-filho",
+    "kind": "attraction",
+    "display_name": "Mirante José Estêvão Filho",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.6,
+      "nature": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante na Avenida Leopoldo Zarling, em Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint",
+      "access": "yes",
+      "addr:street": "Avenida Leopoldo Zarling"
+    },
+    "review_notes": [
+      "Endereço na avenida sugere mirante de beira de estrada; confirmar acesso e vista."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/400055126",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "museu-comunitario-engenho-do-sertao",
+    "kind": "attraction",
+    "display_name": "Museu Comunitário Engenho do Sertão",
+    "skip": null,
+    "affinity": {
+      "culture": 0.7,
+      "heritage": 0.7,
+      "kids": 0.4,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu comunitário no Sertãozinho, com artigo na Wikipédia.",
+      "Boa opção para dia de chuva."
+    ],
+    "description": "Museu em Bombinhas, Santa Catarina.",
+    "facts": {
+      "tourism": "museum",
+      "addr:street": "Rua Abacate",
+      "addr:housenumber": "452",
+      "contact:phone": "+55 47 3393 3099; +55 47 3393 3508; +55 47 99923 0835",
+      "contact:website": "http://www.engenhodosertao.com.br/",
+      "wikipedia": "https://pt.wikipedia.org/wiki/Museu_Engenho_do_Sert%C3%A3o"
+    },
+    "review_notes": [
+      "Afinidade de herança (engenho) inferida pelo nome; confirmar o acervo.",
+      "Sem horário nas fontes; confirmar dias de abertura."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/450876539",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10333455",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "museu-eco-360",
+    "kind": "attraction",
+    "display_name": "Museu Eco 360",
+    "skip": null,
+    "affinity": {
+      "culture": 0.5,
+      "nature": 0.4,
+      "kids": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu no Canto Grande, junto ao Mirante Eco 360.",
+      "Alternativa para dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "museum",
+      "addr:street": "Rua Tatuíra"
+    },
+    "review_notes": [
+      "Tema do acervo não está nas fontes; confirmar.",
+      "Sem horário nem preço nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/392292481",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "piscina-natural-da-sepultura",
+    "kind": "attraction",
+    "display_name": "Piscina Natural da Sepultura",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "beach_quiet": 0.4,
+      "crowd": 0.5,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": true,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Piscina natural no costão da Sepultura, perto da trilha de mesmo nome."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "water",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "needs_calm_sea assumido por ser piscina natural de costão; confirmar.",
+      "Confirmar se o acesso é pela Trilha da Sepultura."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/977978398",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Piscina de costão só é boa com mar calmo; marcar needs_calm_sea.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-antenor-julio-do-espirito-santo",
+    "kind": "attraction",
+    "display_name": "Praça Antenor Júlio do Espírito Santo",
+    "skip": {
+      "reason": "Praça urbana sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {
+      "kids": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça iluminada no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "review_notes": [
+      "Se for a praça central com eventos, rever o skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/627267981",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça urbana sem interesse turístico indicado nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-antonio-roza",
+    "kind": "attraction",
+    "display_name": "Praça Antônio Roza",
+    "skip": {
+      "reason": "Praça de bairro sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {
+      "kids": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Zimbros."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/860489091",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem interesse turístico indicado nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-dercilio-antonio-da-silva",
+    "kind": "attraction",
+    "display_name": "Praça Dercílio Antônio da Silva",
+    "skip": {
+      "reason": "Praça de bairro sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {
+      "kids": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça iluminada no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "lit": "yes",
+      "start_date": "2018-03"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/859023479",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem interesse turístico indicado nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-do-pescador",
+    "kind": "attraction",
+    "display_name": "Praça do Pescador",
+    "skip": {
+      "reason": "Praça de bairro sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {
+      "kids": 0.2,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça iluminada em Morrinhos."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "review_notes": [
+      "Nome sugere ligação com a comunidade pesqueira; se tiver rancho ou feira de peixe, rever o skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/859468792",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem interesse turístico indicado nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-jose-amandio-da-silva-junior",
+    "kind": "attraction",
+    "display_name": "Praça José Amândio da Silva Júnior",
+    "skip": {
+      "reason": "Praça de bairro sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {
+      "kids": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em José Amândio."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/860488366",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem interesse turístico indicado nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-nilo-joao-pinheiro",
+    "kind": "attraction",
+    "display_name": "Praça Nilo João Pinheiro",
+    "skip": {
+      "reason": "Praça de bairro sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {
+      "kids": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Quatro Ilhas."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/857899128",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem interesse turístico indicado nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-poesias-do-amago",
+    "kind": "attraction",
+    "display_name": "Praça Poesias do Âmago",
+    "skip": {
+      "reason": "Praça de bairro sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {
+      "kids": 0.2,
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Nome sugere praça temática (poesia); se tiver obra ou intervenção de arte, rever o skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/860485954",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem interesse turístico indicado nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-quinze-de-marco",
+    "kind": "attraction",
+    "display_name": "Praça Quinze de Março",
+    "skip": {
+      "reason": "Praça de bairro sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {
+      "kids": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em José Amândio."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/561893397",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem interesse turístico indicado nas fontes.",
+      "at": "2026-11-09"
+    }
+  }
+]

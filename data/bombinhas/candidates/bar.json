@@ -1,0 +1,74 @@
+[
+  {
+    "id": "casa-jaguar",
+    "kind": "bar",
+    "name": "Casa Jaguar",
+    "osm": "node/4691514338",
+    "geo": {
+      "lat": -27.182097,
+      "lng": -48.50988
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "biergarten",
+      "description": "Jardim cervejeiro"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4691514338",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "mentawai-bar",
+    "kind": "bar",
+    "name": "Mentawai Bar",
+    "osm": "node/4691505887",
+    "geo": {
+      "lat": -27.182152,
+      "lng": -48.510234
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4691505887",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "patio-bombinhas",
+    "kind": "bar",
+    "name": "Pátio Bombinhas",
+    "osm": "way/979695441",
+    "geo": {
+      "lat": -27.143066,
+      "lng": -48.505814
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/979695441",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

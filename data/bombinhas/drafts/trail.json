@@ -1,0 +1,472 @@
+[
+  {
+    "id": "trilha-da-costeira-de-zimbros",
+    "kind": "trail",
+    "display_name": "Trilha da Costeira de Zimbros",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.4,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "beach_quiet": 0.4,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha pela costeira de Zimbros, à beira-mar, com trechos de areia."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "OSM não informa extensão nem dificuldade; confirmar duração.",
+      "Confirmar se a trilha leva a praias pequenas da costeira (como a Praia da Lagoa)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/92736143",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-galheta",
+    "kind": "trail",
+    "display_name": "Trilha da Galheta",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha curta na região de Bombas, para quem quer natureza entre uma praia e outra."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de dificuldade, piso ou extensão; tudo inferido pelo tipo.",
+      "Confirmar para onde a trilha leva (praia da Galheta?)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/93570670",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-ilhota",
+    "kind": "trail",
+    "display_name": "Trilha da Ilhota",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra no Canto Grande, junto à costa."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "ground"
+    },
+    "review_notes": [
+      "OSM tem dois trechos (duas ways); confirmar se é uma trilha só.",
+      "Sem dificuldade nem extensão nas tags; confirmar duração."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1086492665",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1086492666",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-sepultura",
+    "kind": "trail",
+    "display_name": "Trilha da Sepultura",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.3,
+      "photogenic": 0.6,
+      "crowd": 0.4,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha bem marcada no centro de Bombinhas, de nível caminhada (sac_scale hiking).",
+      "Fica junto à Piscina Natural da Sepultura."
+    ],
+    "description": null,
+    "facts": {
+      "sac_scale": "hiking",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "review_notes": [
+      "Confirmar extensão e se a trilha termina na Praia/Piscina Natural da Sepultura."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/111507762",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-de-quatro-ilhas",
+    "kind": "trail",
+    "display_name": "Trilha de Quatro Ilhas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha na região de Quatro Ilhas, na costa de Bombinhas."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de dificuldade, piso ou extensão; confirmar duração e destino da trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/453521733",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-retiro-dos-padres",
+    "kind": "trail",
+    "display_name": "Trilha do Retiro dos Padres",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha na região de Quatro Ilhas, pouco conhecida fora da cidade."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags; confirmar se leva à Praia do Retiro dos Padres e se o acesso é público."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/453523833",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha plausível para o destino; restrições e duração coerentes, detalhes a confirmar no local.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-ecologica-morro-do-macaco",
+    "kind": "trail",
+    "display_name": "Trilha Ecológica do Morro do Macaco",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.7,
+      "photogenic": 0.7,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 10,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Subida de terra até o Morro do Macaco, de nível montanha (sac_scale mountain_hiking).",
+      "Leva ao Mirante do Morro do Macaco, no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent"
+    },
+    "review_notes": [
+      "mountain_hiking sugere subida puxada; definir idade mínima para crianças.",
+      "Confirmar que a trilha termina no Mirante do Morro do Macaco e no Mirante da Conceição (lote 002)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/111508357",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha mountain_hiking: idade mínima 10 e sem afinidade de pôr do sol (descida no escuro).",
+      "at": "2026-11-09"
+    }
+  }
+]

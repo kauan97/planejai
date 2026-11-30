@@ -1,0 +1,1713 @@
+[
+  {
+    "id": "acropole-residence",
+    "kind": "lodging",
+    "name": "Acrópole Residence",
+    "osm": "way/980368506",
+    "geo": {
+      "lat": -27.152569,
+      "lng": -48.483958
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "322",
+      "addr:street": "Rua Ilha das Galés",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/980368506",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "apartamentos-rud-vivi",
+    "kind": "lodging",
+    "name": "Apartamentos Rud Vivi",
+    "osm": "node/1013326236",
+    "geo": {
+      "lat": -27.140884,
+      "lng": -48.511496
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "contact:phone": "+55 47 3369-1235",
+      "contact:website": "http://www.rudvivi.com.br/",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1013326236",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "aquarela-do-mar-pousada",
+    "kind": "lodging",
+    "name": "Aquarela do Mar Pousada",
+    "osm": "node/4249798193",
+    "geo": {
+      "lat": -27.148976,
+      "lng": -48.481124
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "86",
+      "addr:street": "Rua Tucunaré",
+      "addr:suburb": "Centro",
+      "internet_access": "wlan",
+      "phone": "+55 47 3369-0056",
+      "tourism": "guest_house",
+      "website": "www.aquareledomarpousada.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4249798193",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "bombinhas-guest-house",
+    "kind": "lodging",
+    "name": "Bombinhas Guest House",
+    "osm": "node/12522981531",
+    "geo": {
+      "lat": -27.148972,
+      "lng": -48.496309
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "35",
+      "addr:street": "Rua Corvina",
+      "tourism": "guest_house",
+      "website": "https://www.bombinhasguesthouse.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12522981531",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "bombinhas-summer-beach",
+    "kind": "lodging",
+    "name": "Bombinhas Summer Beach",
+    "osm": "way/389743577",
+    "geo": {
+      "lat": -27.135024,
+      "lng": -48.516722
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "270",
+      "addr:street": "Rua Albatroz",
+      "addr:suburb": "Bombas",
+      "phone": "+55 47 3393-9700",
+      "tourism": "hotel",
+      "website": "https://www.bombinhassummerbeach.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/389743577",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "bombinhas-tourist-apart-hotel",
+    "kind": "lodging",
+    "name": "Bombinhas Tourist Apart Hotel",
+    "osm": "node/3214208311",
+    "geo": {
+      "lat": -27.146206,
+      "lng": -48.496723
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "880",
+      "addr:street": "Rua Cherne",
+      "addr:suburb": "Centro",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208311",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "bora-bora-pousada",
+    "kind": "lodging",
+    "name": "Bora Bora Pousada",
+    "osm": "node/3214208312",
+    "geo": {
+      "lat": -27.14748,
+      "lng": -48.495663
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "765",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208312",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cabana-os-alemaes",
+    "kind": "lodging",
+    "name": "Cabana Os Alemães",
+    "osm": "node/5360191726",
+    "geo": {
+      "lat": -27.181848,
+      "lng": -48.500639
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5360191726",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "candeias-casa-amarela",
+    "kind": "lodging",
+    "name": "Candeias Casa Amarela",
+    "osm": "node/6233151724",
+    "geo": {
+      "lat": -27.146243,
+      "lng": -48.511716
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "698",
+      "addr:street": "Rua Martim Pescador",
+      "phone": "+55 47 3369 3151",
+      "tourism": "guest_house",
+      "website": "https://www.clubecandeias.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6233151724",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "candeias-costa-verde",
+    "kind": "lodging",
+    "name": "Candeias Costa Verde",
+    "osm": "way/741712392",
+    "geo": {
+      "lat": -27.140046,
+      "lng": -48.509696
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "1612",
+      "addr:street": "Avenida Leopoldo Zarling",
+      "addr:suburb": "Bombas",
+      "tourism": "hotel",
+      "website": "https://www.clubecandeias.com/unidades/candeias-costa-verde?id=730"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/741712392",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "castellamare-pousada",
+    "kind": "lodging",
+    "name": "Castellamare Pousada",
+    "osm": "node/3214208320",
+    "geo": {
+      "lat": -27.146563,
+      "lng": -48.495773
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "101",
+      "addr:street": "Rua Carpa",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208320",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "flor-de-acacia",
+    "kind": "lodging",
+    "name": "Flor de Acácia",
+    "osm": "node/5656971248",
+    "geo": {
+      "lat": -27.187792,
+      "lng": -48.503099
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5656971248",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "hospedaria-sol-da-manha",
+    "kind": "lodging",
+    "name": "Hospedaria Sol da Manhã",
+    "osm": "way/1042494212",
+    "geo": {
+      "lat": -27.18172,
+      "lng": -48.50054
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1042494212",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "hotel-fazenda-de-bombas",
+    "kind": "lodging",
+    "name": "Hotel Fazenda de Bombas",
+    "osm": "way/1042494200",
+    "geo": {
+      "lat": -27.157213,
+      "lng": -48.505559
+    },
+    "neighborhood": "jose-amandio",
+    "region": "bombas",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1042494200",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "hotel-vila-do-farol",
+    "kind": "lodging",
+    "name": "Hotel Vila do Farol",
+    "osm": "node/3214208313",
+    "geo": {
+      "lat": -27.149355,
+      "lng": -48.488328
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1493",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208313",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "marin-chateau",
+    "kind": "lodging",
+    "name": "Marin Chateau",
+    "osm": "way/768496415",
+    "geo": {
+      "lat": -27.192378,
+      "lng": -48.498567
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "3775",
+      "addr:street": "Avenida dos Coqueiros",
+      "phone": "+55 47 3393 4841",
+      "tourism": "hotel",
+      "website": "https://www.marinchateau.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/768496415",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morada-dos-ventos",
+    "kind": "lodging",
+    "name": "Morada dos Ventos",
+    "osm": "way/1042494211",
+    "geo": {
+      "lat": -27.174814,
+      "lng": -48.501976
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1042494211",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "ondas-do-mariscal",
+    "kind": "lodging",
+    "name": "Ondas do Mariscal",
+    "osm": "node/9459114658",
+    "geo": {
+      "lat": -27.17138,
+      "lng": -48.501248
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9459114658",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-agua-viva",
+    "kind": "lodging",
+    "name": "Pousada Água Viva",
+    "osm": "way/585246633",
+    "geo": {
+      "lat": -27.137649,
+      "lng": -48.512942
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "200",
+      "addr:street": "Rua Bem-Te-Vi",
+      "addr:suburb": "Bombas",
+      "phone": "+55 47 33691392",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585246633",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-aguas-de-bombinhas",
+    "kind": "lodging",
+    "name": "Pousada Águas de Bombinhas",
+    "osm": "node/12488332207",
+    "geo": {
+      "lat": -27.149384,
+      "lng": -48.483996
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12488332207",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-atalaia",
+    "kind": "lodging",
+    "name": "Pousada Atalaia",
+    "osm": "relation/6712330",
+    "geo": {
+      "lat": -27.164881,
+      "lng": -48.496669
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "contact:phone": "+55 47 3393 3011; +55 47 3393 3387; +55 47 99614 8105",
+      "contact:website": "http://atalaiadomariscal.com.br/",
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6712330",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-boulevard-bombinhas",
+    "kind": "lodging",
+    "name": "Pousada Boulevard Bombinhas",
+    "osm": "node/3214208314",
+    "geo": {
+      "lat": -27.148536,
+      "lng": -48.483169
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "5",
+      "addr:street": "Rua das Garoupas",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208314",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-caminho-do-mar",
+    "kind": "lodging",
+    "name": "Pousada Caminho do Mar",
+    "osm": "node/1270251904",
+    "geo": {
+      "lat": -27.144174,
+      "lng": -48.478386
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1270251904",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-canario-azul",
+    "kind": "lodging",
+    "name": "Pousada Canário Azul",
+    "osm": "node/6222700284",
+    "geo": {
+      "lat": -27.140902,
+      "lng": -48.513404
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "492",
+      "addr:street": "Rua Canário",
+      "addr:suburb": "Bombas",
+      "internet_access": "wlan",
+      "phone": "+55 47 3369 1406",
+      "rooms": "8",
+      "start_date": "2012",
+      "tourism": "guest_house",
+      "website": "https://www.pousadacanarioazul.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6222700284",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-caracol-ii",
+    "kind": "lodging",
+    "name": "Pousada Caracol II",
+    "osm": "way/677237674",
+    "geo": {
+      "lat": -27.137339,
+      "lng": -48.511998
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "141",
+      "addr:street": "Rua Bem-Te-Vi",
+      "addr:suburb": "Bombas",
+      "rooms": "14",
+      "tourism": "hotel",
+      "website": "http://www.pousadacaracol2.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/677237674",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-casa-do-mar",
+    "kind": "lodging",
+    "name": "Pousada Casa do Mar",
+    "osm": "node/1103774349",
+    "geo": {
+      "lat": -27.176658,
+      "lng": -48.501446
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "651",
+      "addr:street": "Rua Amoreira",
+      "contact:website": "http://www.pousadacasadomar.com.br/",
+      "tourism": "hotel",
+      "website": "https://www.pousadacasadomar.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1103774349",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-cristalmar",
+    "kind": "lodging",
+    "name": "Pousada Cristalmar",
+    "osm": "node/6232587299",
+    "geo": {
+      "lat": -27.141031,
+      "lng": -48.513099
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "457",
+      "addr:street": "Rua Canário",
+      "addr:suburb": "Bombas",
+      "tourism": "guest_house",
+      "website": "https://pousadacristalmar.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6232587299",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-da-tainha",
+    "kind": "lodging",
+    "name": "Pousada da Tainha",
+    "osm": "way/745967366",
+    "geo": {
+      "lat": -27.215037,
+      "lng": -48.506818
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "contact:phone": "+55 48 99635-5913",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/745967366",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-arvoredo",
+    "kind": "lodging",
+    "name": "Pousada do Arvoredo",
+    "osm": "node/3459214249",
+    "geo": {
+      "lat": -27.151266,
+      "lng": -48.482992
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "99",
+      "addr:street": "Rua Tilápia",
+      "tourism": "guest_house",
+      "website": "https://www.pousadadoarvoredo.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3459214249",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-dos-ingleses",
+    "kind": "lodging",
+    "name": "Pousada dos Ingleses",
+    "osm": "node/5987088734",
+    "geo": {
+      "lat": -27.181014,
+      "lng": -48.538639
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5987088734",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-engenho-do-sertao",
+    "kind": "lodging",
+    "name": "Pousada Engenho do Sertão",
+    "osm": "way/450876540",
+    "geo": {
+      "lat": -27.163888,
+      "lng": -48.524062
+    },
+    "neighborhood": "sertaozinho",
+    "region": "zimbros",
+    "tags": {
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/450876540",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-enseada-dos-golfinhos",
+    "kind": "lodging",
+    "name": "Pousada Enseada dos Golfinhos",
+    "osm": "node/6134979945",
+    "geo": {
+      "lat": -27.150115,
+      "lng": -48.486981
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "88",
+      "addr:street": "Rua Dilma Mafra",
+      "contact:phone": "+55 47 3369-2310",
+      "description": "Posada",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6134979945",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-garateia",
+    "kind": "lodging",
+    "name": "Pousada Garatéia",
+    "osm": "node/10307731687",
+    "geo": {
+      "lat": -27.143522,
+      "lng": -48.50533
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "internet_access": "yes",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307731687",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-gaucha",
+    "kind": "lodging",
+    "name": "Pousada Gaúcha",
+    "osm": "node/2720124005",
+    "geo": {
+      "lat": -27.147067,
+      "lng": -48.49505
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1127",
+      "addr:street": "Rua Castanheta",
+      "contact:phone": "+55 47 3369-2472",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2720124005",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-heiden",
+    "kind": "lodging",
+    "name": "Pousada Heiden",
+    "osm": "node/12498226495",
+    "geo": {
+      "lat": -27.150558,
+      "lng": -48.489628
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12498226495",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-mar-azul-village",
+    "kind": "lodging",
+    "name": "Pousada Mar Azul Village",
+    "osm": "node/4564317389",
+    "geo": {
+      "lat": -27.193161,
+      "lng": -48.499235
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "123",
+      "addr:street": "Rua Juvevê",
+      "addr:suburb": "Canto Grande",
+      "contact:phone": "+55 47 3393-3244",
+      "contact:website": "http://www.marazulvillage.com.br",
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4564317389",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-mariscal",
+    "kind": "lodging",
+    "name": "Pousada Mariscal",
+    "osm": "node/9459090220",
+    "geo": {
+      "lat": -27.171015,
+      "lng": -48.501513
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9459090220",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-morada-do-pescador",
+    "kind": "lodging",
+    "name": "Pousada Morada do Pescador",
+    "osm": "node/12456266723",
+    "geo": {
+      "lat": -27.148117,
+      "lng": -48.49292
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "273",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12456266723",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-nari-nari",
+    "kind": "lodging",
+    "name": "Pousada Nari Nari",
+    "osm": "node/1013326238",
+    "geo": {
+      "lat": -27.141253,
+      "lng": -48.511703
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "161",
+      "addr:street": "Rua Codorna",
+      "phone": "+55 47 3393-6375",
+      "tourism": "guest_house",
+      "website": "https://www.pousadanarinari.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1013326238",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-palmeiras",
+    "kind": "lodging",
+    "name": "Pousada Palmeiras",
+    "osm": "node/3214208316",
+    "geo": {
+      "lat": -27.147932,
+      "lng": -48.480592
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "17",
+      "addr:street": "Rua Xarelete",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208316",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-ramo-de-acacia",
+    "kind": "lodging",
+    "name": "Pousada Ramo de Acácia",
+    "osm": "node/3214208326",
+    "geo": {
+      "lat": -27.152565,
+      "lng": -48.491441
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "289",
+      "addr:street": "Rua Papa Terra",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208326",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-refugio-costeiro",
+    "kind": "lodging",
+    "name": "Pousada Refúgio Costeiro",
+    "osm": "node/4698248416",
+    "geo": {
+      "lat": -27.147821,
+      "lng": -48.493759
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4698248416",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-refugio-costeiro-ii",
+    "kind": "lodging",
+    "name": "Pousada Refúgio Costeiro II",
+    "osm": "node/12456266705",
+    "geo": {
+      "lat": -27.148832,
+      "lng": -48.492816
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "57",
+      "addr:street": "Rua Tintureira",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12456266705",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-riviera-bombinhas",
+    "kind": "lodging",
+    "name": "Pousada Riviera Bombinhas",
+    "osm": "node/12456266734",
+    "geo": {
+      "lat": -27.148241,
+      "lng": -48.493358
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "966",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12456266734",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-rota-do-sol",
+    "kind": "lodging",
+    "name": "Pousada Rota do Sol",
+    "osm": "node/3214208322",
+    "geo": {
+      "lat": -27.149691,
+      "lng": -48.489368
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "650",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208322",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vale-del-sol",
+    "kind": "lodging",
+    "name": "Pousada Vale del Sol",
+    "osm": "node/3459214250",
+    "geo": {
+      "lat": -27.154196,
+      "lng": -48.488625
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "650",
+      "addr:street": "Rua Pescadinha",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3459214250",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vila-boa-vida",
+    "kind": "lodging",
+    "name": "Pousada Vila Boa Vida",
+    "osm": "way/401206455",
+    "geo": {
+      "lat": -27.174811,
+      "lng": -48.500746
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "1798",
+      "addr:street": "Avenida Aroeira-da-Praia",
+      "phone": "+55 47 3393-3854",
+      "tourism": "hotel",
+      "website": "https://www.mariscal.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/401206455",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vila-do-coral",
+    "kind": "lodging",
+    "name": "Pousada Vila do Coral",
+    "osm": "node/4697870946",
+    "geo": {
+      "lat": -27.148013,
+      "lng": -48.493261
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4697870946",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vila-mariscalia",
+    "kind": "lodging",
+    "name": "Pousada Vila Mariscália",
+    "osm": "node/4666473122",
+    "geo": {
+      "lat": -27.177381,
+      "lng": -48.502718
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "479",
+      "addr:street": "Rua Grafite",
+      "contact:instagram": "http://instagram.com/vilamariscalia",
+      "contact:phone": "+55 47 3393-4277;+55 47 99650-6366",
+      "contact:website": "https://www.vilamariscalia.com.br/",
+      "internet_access": "wlan",
+      "rooms": "16",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4666473122",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vila-portuguesa",
+    "kind": "lodging",
+    "name": "Pousada Vila Portuguesa",
+    "osm": "node/12488332208",
+    "geo": {
+      "lat": -27.149525,
+      "lng": -48.484097
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12488332208",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pousada-villa-garoupeta",
+    "kind": "lodging",
+    "name": "Pousada Villa Garoupeta",
+    "osm": "node/5478989639",
+    "geo": {
+      "lat": -27.148851,
+      "lng": -48.494084
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5478989639",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "refugio-das-gales",
+    "kind": "lodging",
+    "name": "Refúgio das Galés",
+    "osm": "way/444326883",
+    "geo": {
+      "lat": -27.176758,
+      "lng": -48.500411
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "2001",
+      "addr:street": "Avenida Aroeira-da-Praia",
+      "contact:phone": "+55 47 3393-4758",
+      "contact:website": "http://www.refugiodasgales.com.br/",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/444326883",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residence-amarra-69-bombinhas-house-beach",
+    "kind": "lodging",
+    "name": "Residence Amarra 69 Bombinhas House Beach",
+    "osm": "node/9609527463",
+    "geo": {
+      "lat": -27.148646,
+      "lng": -48.493981
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "69",
+      "addr:street": "Rua Garoupeta",
+      "addr:suburb": "Centro",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9609527463",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-berg",
+    "kind": "lodging",
+    "name": "Residencial Berg",
+    "osm": "node/12456266744",
+    "geo": {
+      "lat": -27.148139,
+      "lng": -48.49367
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "932",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12456266744",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-brown",
+    "kind": "lodging",
+    "name": "Residencial Brown",
+    "osm": "way/450892282",
+    "geo": {
+      "lat": -27.171398,
+      "lng": -48.503713
+    },
+    "neighborhood": "mariscal",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "402",
+      "addr:street": "Rua Basalto",
+      "contact:phone": "+55 47 3393 4289; +55 47 99627 7247",
+      "contact:website": "https://www.residencialbrown.com.br/",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/450892282",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-caminho-das-ondas",
+    "kind": "lodging",
+    "name": "Residencial Caminho das Ondas",
+    "osm": "way/977980506",
+    "geo": {
+      "lat": -27.155339,
+      "lng": -48.490689
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/977980506",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-candeias-martim-pescador",
+    "kind": "lodging",
+    "name": "Residencial Candeias Martim Pescador",
+    "osm": "node/6233151723",
+    "geo": {
+      "lat": -27.146348,
+      "lng": -48.511442
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "728",
+      "addr:street": "Rua Martim Pescador",
+      "phone": "+55 47 3369 3151",
+      "tourism": "guest_house",
+      "website": "https://www.clubecandeias.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6233151723",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-ceferino",
+    "kind": "lodging",
+    "name": "Residencial Ceferino",
+    "osm": "way/476184592",
+    "geo": {
+      "lat": -27.148479,
+      "lng": -48.494166
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/476184592",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-eg",
+    "kind": "lodging",
+    "name": "Residencial EG",
+    "osm": "node/10311923209",
+    "geo": {
+      "lat": -27.153575,
+      "lng": -48.487155
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10311923209",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-el-shaday",
+    "kind": "lodging",
+    "name": "Residencial El Shaday",
+    "osm": "node/2692945753",
+    "geo": {
+      "lat": -27.140483,
+      "lng": -48.511022
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "150",
+      "addr:street": "Rua Corrupião",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2692945753",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-holandes",
+    "kind": "lodging",
+    "name": "Residencial Holandês",
+    "osm": "way/389743576",
+    "geo": {
+      "lat": -27.135222,
+      "lng": -48.51613
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "553",
+      "addr:street": "Rua Albatroz",
+      "internet_access": "wlan",
+      "outdoor_seating": "yes",
+      "phone": "+55 47 3369-1281",
+      "tourism": "guest_house",
+      "website": "http://www.residencialholandes.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/389743576",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-jardim-dos-beija-flores",
+    "kind": "lodging",
+    "name": "Residencial Jardim dos Beija-Flores",
+    "osm": "way/669725459",
+    "geo": {
+      "lat": -27.146586,
+      "lng": -48.496845
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "171",
+      "addr:street": "Rua Cherne",
+      "addr:suburb": "Centro",
+      "description": "O residencial Jardim dos Beija-Flores possui 9 apartamentos, todos com ar condicionado, cozinha equipada, banheiro com secador de cabelo, Wi-Fi, TV a cabo, sacada com churrasqueira e vista ao mar. Fica a 150 mts da praia de bombinhas.",
+      "internet_access": "wlan",
+      "phone": "+55 47 3393 7556",
+      "rooms": "9",
+      "start_date": "2012-11-15",
+      "tourism": "guest_house",
+      "website": "https://www.jardimdosbeijaflores.com.br/",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/669725459",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-maramar",
+    "kind": "lodging",
+    "name": "Residencial Maramar",
+    "osm": "node/10998714705",
+    "geo": {
+      "lat": -27.150233,
+      "lng": -48.505033
+    },
+    "neighborhood": "jose-amandio",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "85",
+      "addr:street": "Rua Coiote",
+      "contact:phone": "+55 47 99761-2095",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10998714705",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-osair",
+    "kind": "lodging",
+    "name": "Residencial Osair",
+    "osm": "node/4697870953",
+    "geo": {
+      "lat": -27.148305,
+      "lng": -48.494019
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "30",
+      "addr:street": "Rua Garoupeta",
+      "internet_access": "wlan",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4697870953",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-praia-bombas",
+    "kind": "lodging",
+    "name": "Residencial Praia Bombas",
+    "osm": "node/10692120605",
+    "geo": {
+      "lat": -27.149017,
+      "lng": -48.505266
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {
+      "addr:housenumber": "51",
+      "addr:street": "Rua Cão do Mato",
+      "contact:phone": "+55 47 99993-1866",
+      "contact:website": "https://www.praiadebombas.com.br/",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 07:00-22:00",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10692120605",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "residencial-vista-panoramica",
+    "kind": "lodging",
+    "name": "Residencial Vista Panorâmica",
+    "osm": "way/985866204",
+    "geo": {
+      "lat": -27.151046,
+      "lng": -48.492164
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/985866204",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "vivenda-do-mariscal",
+    "kind": "lodging",
+    "name": "Vivenda do Mariscal",
+    "osm": "node/7278447949",
+    "geo": {
+      "lat": -27.18731,
+      "lng": -48.499906
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "addr:housenumber": "3209",
+      "addr:street": "Avenida dos Coqueiros",
+      "contact:phone": "+55 47 3393-4408",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7278447949",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

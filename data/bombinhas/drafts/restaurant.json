@@ -1,0 +1,3937 @@
+[
+  {
+    "id": "ancoradouro",
+    "kind": "restaurant",
+    "display_name": "Ancoradouro",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9068697920",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "armazem-do-pescador",
+    "kind": "restaurant",
+    "display_name": "Armazém do Pescador",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "heritage": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tags além de amenity; nome sugere peixe, mas pode ser mercearia. Confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7269553685",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "arnoldo-s-restaurante-grill-e-pizzaria",
+    "kind": "restaurant",
+    "display_name": "Arnoldo's Restaurante, Grill e Pizzaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Grelhados e pizzas no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "addr:housenumber": "1493"
+    },
+    "review_notes": [
+      "Sem tag cuisine; grill e pizza vêm do nome.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12455974802",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "berro-d-agua",
+    "kind": "restaurant",
+    "display_name": "Berro d'Água",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Zimbros, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/980379680",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "black-bull",
+    "kind": "restaurant",
+    "display_name": "Black Bull",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Hamburgueria no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "burger"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6300176162",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bora-bora-restaurante-e-bistro",
+    "kind": "restaurant",
+    "display_name": "Bora Bora Restaurante & Bistrô",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e bistrô no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha e se fica de frente para o mar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7635169",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "boreste",
+    "kind": "restaurant",
+    "display_name": "Boreste",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Morrinhos, na Avenida Girassol."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "addr:street": "Avenida Girassol",
+      "addr:housenumber": "484"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; nome náutico não garante frutos do mar, confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9471398429",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "buraco-na-proa",
+    "kind": "restaurant",
+    "display_name": "Buraco na Proa",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar tipo de cozinha, horário e se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9596134290",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cabana-restaurante",
+    "kind": "restaurant",
+    "display_name": "Cabana Restaurante",
+    "skip": {
+      "reason": "Duplicata provável de cabana-restaurante-choperia-petiscaria (mesmo endereço); manter aquele."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "addr:housenumber": "1493"
+    },
+    "review_notes": [
+      "Mesmo endereço (nº 1493) do Arnoldo's (lote 003); conferir se é o mesmo imóvel ou erro no OSM.",
+      "Pode ser duplicata da Cabana Restaurante Choperia Petiscaria, a cerca de 150 m."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12455974803",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata provável de cabana-restaurante-choperia-petiscaria (mesmo endereço); manter aquele.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cabana-restaurante-choperia-petiscaria",
+    "kind": "restaurant",
+    "display_name": "Cabana Restaurante, Choperia e Petiscaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "nightlife": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante, choperia e petiscaria no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Pode ser a mesma casa que a Cabana Restaurante (nº 1493); confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12456288146",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "caffe-haus",
+    "kind": "restaurant",
+    "display_name": "Caffe Haus",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa no centro de Bombinhas cujo nome indica café."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Marcado como restaurant, mas o nome indica cafeteria; confirmar se serve refeições."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4697870951",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "caracol",
+    "kind": "restaurant",
+    "display_name": "Caracol",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar tipo de cozinha, horário e se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4698248415",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "casa-da-dona-santa",
+    "kind": "restaurant",
+    "display_name": "Casa da Dona Santa",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "heritage": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Nome sugere comida caseira, mas não há tag cuisine; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6300176159",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "casarao-da-massa",
+    "kind": "restaurant",
+    "display_name": "Casarão da Massa",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas cujo nome indica massas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Massas inferidas pelo nome, sem tag cuisine; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9063070385",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cesar-restaurante",
+    "kind": "restaurant",
+    "display_name": "César Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.4,
+      "heritage": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar em Bombas, com mesas ao ar livre.",
+      "Acessível para cadeira de rodas, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes",
+      "contact:phone": "+55 47 3369-1470",
+      "contact:website": "http://cesarrestaurante.com.br/",
+      "addr:street": "Avenida Leopoldo Zarling",
+      "addr:housenumber": "1235",
+      "addr:suburb": "Bombas",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585248883",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "churrascaria-bastantao",
+    "kind": "restaurant",
+    "display_name": "Churrascaria Bastantão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria no Canto Grande, opção de carne longe do centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7273244143",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "churrascaria-e-pizzaria-arte-brasileira",
+    "kind": "restaurant",
+    "display_name": "Churrascaria e Pizzaria Arte Brasileira",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria e pizzaria no centro de Bombinhas, opção para quem não quer frutos do mar."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza;steak_house",
+      "addr:street": "Avenida Vereador Manoel José dos Santos"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3214208323",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "concha-das-ostras",
+    "kind": "restaurant",
+    "display_name": "Concha das Ostras",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.4,
+      "heritage": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas cujo nome indica ostras no cardápio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "description": "Restaurante",
+      "opening_hours": "Tu-Su 11:00-22:00; Mo 09:00-23:00",
+      "phone": "+55 47 3366-7046",
+      "website": "https://concha-das-ostras.negocio.site",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "addr:housenumber": "299"
+    },
+    "review_notes": [
+      "Sem tag cuisine; frutos do mar inferidos pelo nome.",
+      "Horário de segunda (09–23h) diferente dos outros dias parece erro no OSM; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6135003051",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "coringa-bar-restaurante",
+    "kind": "restaurant",
+    "display_name": "Coringa Bar e Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e restaurante no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar tipo de cozinha e horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4039373089",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "delicias-do-mar",
+    "kind": "restaurant",
+    "display_name": "Delícias do Mar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.4,
+      "heritage": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Peixes, frutos do mar e grelhados em Bombas.",
+      "Abre todos os dias na temporada (nov. a mar.), segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "fish;grill;seafood",
+      "opening_hours": "Nov-Mar: Mo-Su,PH 09:00-00:00; Apr-Oct: We-Mo,PH 09:00-00:00",
+      "contact:phone": "+55 47 3393-6355",
+      "contact:website": "http://www.restaurantedeliciasdomar.com/",
+      "addr:street": "Avenida Leopoldo Zarling",
+      "addr:housenumber": "1259",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Vizinho do César Restaurante (mesma avenida); ambos de frutos do mar, avaliar variedade."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585248885",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "don-tecchio",
+    "kind": "restaurant",
+    "display_name": "Don Tecchio",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Avenida Leopoldo Zarling, em Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "phone": "+55 47 3369 2673",
+      "addr:street": "Avenida Leopoldo Zarling"
+    },
+    "review_notes": [
+      "Sem tag cuisine; nome sugere cozinha italiana, confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6233176129",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "el-fogon-de-los-amigos",
+    "kind": "restaurant",
+    "display_name": "El Fogón de los Amigos",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrasco no centro de Bombinhas, opção de carne perto da praia."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue",
+      "wheelchair": "limited"
+    },
+    "review_notes": [
+      "Nome em espanhol sugere parrilla argentina ou uruguaia; confirmar.",
+      "Acessibilidade limitada (wheelchair=limited)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13475217658",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "engenho-da-pizza",
+    "kind": "restaurant",
+    "display_name": "Engenho da Pizza",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no Sertãozinho, a caminho de Zimbros."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1042494240",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "frango-da-praia",
+    "kind": "restaurant",
+    "display_name": "Frango da Praia",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa simples no centro de Bombinhas cujo nome indica frango."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Nome sugere frango assado para viagem; confirmar se tem mesas ou é só delivery."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12498226487",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "garden-bombinhas",
+    "kind": "restaurant",
+    "display_name": "Garden Bombinhas",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes",
+      "addr:street": "Avenida Vereador Manoel José dos Santos",
+      "addr:housenumber": "208"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4689666228",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "hamburgueria-e-petiscaria-da-vila",
+    "kind": "restaurant",
+    "display_name": "Hamburgueria e Petiscaria da Vila",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Hambúrgueres e petiscos no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7269519481",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "hamburgueria-e-restaurante-porto-do-sol",
+    "kind": "restaurant",
+    "display_name": "Hamburgueria e Restaurante Porto do Sol",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Hamburgueria e restaurante no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12463554882",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "holland-cafe",
+    "kind": "restaurant",
+    "display_name": "Holland Café",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cafeteria em Bombas, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe",
+      "cuisine": "coffee_shop",
+      "outdoor_seating": "yes",
+      "wheelchair": "no"
+    },
+    "review_notes": [
+      "Café: sugerir para manhã ou lanche da tarde, não para refeição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307785069",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "koncha-marinha-petiscaria",
+    "kind": "restaurant",
+    "display_name": "Koncha Marinha Petiscaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Petiscaria em Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Nome sugere frutos do mar, sem tag cuisine; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307897960",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "la-grispela",
+    "kind": "restaurant",
+    "display_name": "La Grispela",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria em Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307731686",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "lacador-restaurante-e-petiscaria",
+    "kind": "restaurant",
+    "display_name": "Laçador Restaurante e Petiscaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar, carnes e cozinha regional em Bombas.",
+      "Aceita reserva e tem mesas ao ar livre, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood;steak_house;regional",
+      "outdoor_seating": "yes",
+      "reservation": "yes",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307772258",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "magia-do-tempero",
+    "kind": "restaurant",
+    "display_name": "Magia do Tempero",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/980368487",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mama-mia",
+    "kind": "restaurant",
+    "display_name": "Mama Mia",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzas e empanadas em Bombas.",
+      "Acessível para cadeira de rodas, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza;empanada",
+      "wheelchair": "yes",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307805624",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "maomar",
+    "kind": "restaurant",
+    "display_name": "Maomar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Mariscal."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar tipo de cozinha, horário e se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9466798848",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "marolas-restaurante-e-petiscaria",
+    "kind": "restaurant",
+    "display_name": "Marolas Restaurante e Petiscaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar e petiscos regionais em Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood;regional"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10313167847",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-do-arvoredo",
+    "kind": "restaurant",
+    "display_name": "Mirante do Arvoredo",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "photogenic": 0.3,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Quatro Ilhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Nome sugere vista para a Ilha do Arvoredo; confirmar a vista antes de usar como argumento.",
+      "Sem tag cuisine nem horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7261860759",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mr-duque",
+    "kind": "restaurant",
+    "display_name": "Mr Duque",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria e creperia no centro de Bombinhas."
+    ],
+    "description": "Pizzaria e creperia.",
+    "facts": {
+      "amenity": "restaurant",
+      "description": "Pizzaria Creperia"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4697870952",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "nico-s-restaurante-e-pizzaria",
+    "kind": "restaurant",
+    "display_name": "Nico's Restaurante e Pizzaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e pizzaria em Mariscal."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "phone": "+55 47 3369-2493",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Sem tag cuisine; pizza vem do nome.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/400045963",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "o-barao",
+    "kind": "restaurant",
+    "display_name": "O Barão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Hamburgueria no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "burger"
+    },
+    "review_notes": [
+      "Existe outro O Barão em Bombas (o-barao-bombas); confirmar se são unidades da mesma casa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9061241074",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "o-barao-bombas",
+    "kind": "restaurant",
+    "display_name": "O Barão (Bombas)",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Carnes e hambúrgueres em Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house;burger",
+      "wheelchair": "limited",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Mesmo nome do O Barão do centro; confirmar se é filial."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307838716",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "palatto-pizzaria-e-grill",
+    "kind": "restaurant",
+    "display_name": "Palatto Pizzaria e Grill",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria e grelhados no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Pizza e grill vêm do nome, sem tag cuisine.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12498226491",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "panificadora-e-confeitaria-vitoria",
+    "kind": "restaurant",
+    "display_name": "Panificadora e Confeitaria Vitória",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Padaria e confeitaria em José Amândio, para café da manhã ou lanche."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Padaria de bairro: útil para quem se hospeda perto, pouco interesse como programa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4688583326",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "pao-da-vovo",
+    "kind": "restaurant",
+    "display_name": "Pão da Vovó (Bombas)",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café na Avenida Leopoldo Zarling, em Bombas, para café da manhã ou lanche."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe",
+      "addr:street": "Avenida Leopoldo Zarling"
+    },
+    "review_notes": [
+      "Há outra unidade no centro (pao-da-vovo-centro); confirmar se é rede."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6233228165",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "pao-da-vovo-centro",
+    "kind": "restaurant",
+    "display_name": "Pão da Vovó (Centro)",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café no centro de Bombinhas, para café da manhã ou lanche."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Mesmo nome da unidade de Bombas; confirmar se é rede."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9061241073",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "paraiso-dos-sabores",
+    "kind": "restaurant",
+    "display_name": "Paraíso dos Sabores",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Mariscal."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4026766989",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "patagonia-chef",
+    "kind": "restaurant",
+    "display_name": "Patagônia Chef",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Sertãozinho, a caminho de Zimbros."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Nome sugere cozinha argentina ou de carnes, sem tag cuisine; confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1042494242",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "pinha-pinhao",
+    "kind": "restaurant",
+    "display_name": "Pinha Pinhão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar tipo de cozinha, horário e se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6300176161",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "porto-da-tainha",
+    "kind": "restaurant",
+    "display_name": "Porto da Tainha",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no extremo sul do Canto Grande, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Nome sugere peixe (tainha), sem tag cuisine; confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/475959064",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "porto-das-ilhas-container",
+    "kind": "restaurant",
+    "display_name": "Porto das Ilhas Container",
+    "skip": {
+      "reason": "Provável duplicata do mirante-do-arvoredo (~30 m, mesma casa); manter aquele."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em contêiner em Quatro Ilhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Fica a cerca de 30 m do Mirante do Arvoredo (lote 004); conferir se é o mesmo estabelecimento.",
+      "Sem tag cuisine nem horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9060627202",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Provável duplicata do mirante-do-arvoredo (~30 m, mesma casa); manter aquele.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "recanto-do-marujo",
+    "kind": "restaurant",
+    "display_name": "Recanto do Marujo",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bombinhas, aberto todos os dias segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "opening_hours": "Mo-Su 09:00-24:00"
+    },
+    "review_notes": [
+      "Sem tag cuisine; nome sugere frutos do mar, confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4688846496",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-do-lino",
+    "kind": "restaurant",
+    "display_name": "Restaurante do Lino",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar tipo de cozinha e horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7273244141",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-e-mirante-por-do-sol",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Mirante Pôr do Sol",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "sunset": 0.6,
+      "photogenic": 0.5,
+      "romance": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 105
+    },
+    "best_slots": [
+      "lunch",
+      "sunset",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante que também é mirante (tourism=viewpoint) no sul do Canto Grande.",
+      "O nome indica vista do pôr do sol."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Vista do pôr do sol vem só do nome; confirmar a orientação.",
+      "Sem tag cuisine nem horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/745967367",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-e-petiscaria-casa-da-lagosta",
+    "kind": "restaurant",
+    "display_name": "Casa da Lagosta",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e petiscaria no centro de Bombinhas cujo nome indica frutos do mar."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Frutos do mar inferidos pelo nome, sem tag cuisine; confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12456266714",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-e-petiscaria-paraiso",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Petiscaria Paraíso",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e petiscaria em Quatro Ilhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9060627199",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-e-petiscaria-sabor-nordestino",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Petiscaria Sabor Nordestino",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cozinha nordestina em Morrinhos, segundo o nome."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Cozinha nordestina vem só do nome; confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9596134296",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-e-pizzaria-paladar",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Pizzaria Paladar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e pizzaria no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12455974809",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "restaurante-petiscara",
+    "kind": "restaurant",
+    "display_name": "Restaurante Petiscara",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante de petiscos no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "wheelchair": "no"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13634082859",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "sabores-do-mar",
+    "kind": "restaurant",
+    "display_name": "Sabores do Mar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Canto Grande cujo nome indica frutos do mar."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Frutos do mar inferidos pelo nome, sem tag cuisine; confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7273244128",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "suculenta-burger-resto-bar",
+    "kind": "restaurant",
+    "display_name": "Suculenta Burger Resto Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.4,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Hamburgueria e bar no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12488332209",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "to-dentro",
+    "kind": "restaurant",
+    "display_name": "Tô Dentro",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar tipo de cozinha, horário e se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9596134289",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "vo-lauro",
+    "kind": "restaurant",
+    "display_name": "Vô Lauro",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "hidden_gem": 0.4,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "contact:phone": "+55 47 3393-3192",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "Sem tag cuisine nem horário; confirmar tipo de cozinha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7262073516",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
+      "at": "2026-11-09"
+    }
+  }
+]

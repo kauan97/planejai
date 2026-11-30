@@ -1,0 +1,288 @@
+/**
+ * What the engine and the screens read at request time, per destination: built from the reviewed
+ * data (candidates, drafts, photos) and written to src/prototype/runtime/<id>.json.
+ *   npm run data:runtime
+ *
+ * Why: every request on Workers used to load the three destinations whole, review notes,
+ * sources and unused OSM tags included (~1 MB for Floripa alone), and paid for it in CPU at every
+ * cold start. The runtime file keeps only shown places (presentable, not skipped by a draft or the
+ * travel-critic), the tags the code reads, the drafts' editorial fields and the reviewed photos.
+ * A test fails when a runtime file is older than the data it comes from.
+ */
+import { z } from "zod";
+import { createHash } from "node:crypto";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import type { Destination } from "../data/destinations";
+import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { isPresentable } from "./quality";
+import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
+
+/** OSM tags read by engine.ts and the screens. Add a key here when new code reads it. */
+export const RUNTIME_TAGS = [
+  "amenity",
+  "contact:instagram",
+  "contact:website",
+  "cuisine",
+  "diet:vegan",
+  "diet:vegetarian",
+  "fee",
+  "historic",
+  "internet_access",
+  "leisure",
+  "natural",
+  "opening_hours",
+  "rooms",
+  "sport",
+  "stars",
+  "tourism",
+  "waterway",
+  "website",
+  "wikipedia",
+] as const;
+
+export const RuntimePlace = Candidate.pick({ id: true, kind: true, name: true, geo: true, neighborhood: true, region: true }).extend({
+  tags: z.partialRecord(z.enum(RUNTIME_TAGS), z.string()),
+  /** Only whether there is a Wikidata item and an image: the engine uses them as "classic" signals. */
+  wikidata: z.object({ id: z.string(), has_image: z.boolean() }).nullable(),
+});
+export type RuntimePlace = z.infer<typeof RuntimePlace>;
+
+/** Unknown constraints (null, most of them) are left out; only the first reason is shown. */
+export const RuntimeDraft = PlaceDraft.pick({
+  id: true,
+  affinity: true,
+  categories: true,
+  duration_minutes: true,
+  best_slots: true,
+  weather: true,
+  why_templates: true,
+  description: true,
+}).extend({ constraints: PlaceDraft.shape.constraints.partial() });
+export type RuntimeDraft = z.infer<typeof RuntimeDraft>;
+
+export const RuntimePhoto = Photo.pick({ url: true, width: true, height: true, page_url: true, author: true, license: true, license_url: true });
+export type RuntimePhoto = z.infer<typeof RuntimePhoto>;
+
+export const RuntimeData = z.object({
+  places: z.record(Candidate.shape.kind, z.array(RuntimePlace)),
+  neighborhoods: z.array(NeighborhoodCandidate.pick({ id: true, name: true, region: true, geo: true })),
+  climate: z.array(ClimateMonth),
+  photos: z.record(z.string(), RuntimePhoto),
+  drafts: z.array(RuntimeDraft),
+});
+export type RuntimeData = z.infer<typeof RuntimeData>;
+
+/** "Morro do Parapente - Urubici/SC" → "Morro do Parapente": the city is already on screen. */
+export const cleanName = (name: string) => name.replace(/\s*[-–|]\s*[^-–|]*\/\s*SC\s*$/i, "").trim() || name;
+
+const readJson = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
+const byId = <T extends { id: string }>(list: T[]) => [...list].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+
+export function buildRuntime(destination: Pick<Destination, "dataDir">): RuntimeData {
+  const dir = destination.dataDir;
+  const draftsDir = join(dir, DRAFTS_DIR);
+  const drafts = new Map<string, PlaceDraft>();
+  if (existsSync(draftsDir)) {
+    for (const file of readdirSync(draftsDir).filter((f) => f.endsWith(".json")).sort()) {
+      for (const d of PlaceDraft.array().parse(readJson(join(draftsDir, file)))) drafts.set(d.id, d);
+    }
+  }
+
+  const places: Record<string, RuntimePlace[]> = {};
+  const shownIds = new Set<string>();
+  for (const kind of Candidate.shape.kind.options) {
+    const path = join(dir, CANDIDATES_DIR, `${kind}.json`);
+    const list = existsSync(path) ? Candidate.array().parse(readJson(path)) : [];
+    // Lodging, car rentals and hubs are shown as context, not picked by name quality.
+    const keepAll = kind === "car_rental" || kind === "transit_hub";
+    places[kind] = byId(
+      list
+        .filter((p) => keepAll || (isPresentable(p) && !drafts.get(p.id)?.skip))
+        .map((p): RuntimePlace => {
+          shownIds.add(p.id);
+          const draft = drafts.get(p.id);
+          const tags = Object.fromEntries(RUNTIME_TAGS.flatMap((k) => (p.tags[k] !== undefined ? [[k, p.tags[k]]] : [])));
+          return {
+            id: p.id,
+            kind: p.kind,
+            name: draft ? draft.display_name : keepAll ? p.name : cleanName(p.name),
+            geo: p.geo,
+            neighborhood: p.neighborhood,
+            region: p.region,
+            tags,
+            wikidata: p.wikidata ? { id: p.wikidata.id, has_image: p.wikidata.image !== null } : null,
+          };
+        }),
+    );
+  }
+
+  const neighborhoods = (readJson(join(dir, CANDIDATES_DIR, NEIGHBORHOOD_CANDIDATES_FILE)) as NeighborhoodCandidate[]).map(({ id, name, region, geo }) => ({ id, name, region, geo }));
+  const photosPath = join(dir, "photos.json");
+  const allPhotos = existsSync(photosPath) ? z.record(z.string(), Photo).parse(readJson(photosPath)) : {};
+  // Only photos a person reviewed, or with a Commons quality mark: automatic picks showed streets and strangers.
+  const photos = Object.fromEntries(
+    Object.entries(allPhotos)
+      .filter(([id, p]) => shownIds.has(id) && (p.reviewed || p.quality !== null))
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([id, { url, width, height, page_url, author, license, license_url }]) => [id, { url, width, height, page_url, author, license, license_url }]),
+  );
+
+  return {
+    places: places as RuntimeData["places"],
+    neighborhoods: byId(neighborhoods),
+    climate: ClimateMonth.array().parse(readJson(join(dir, "climate.json"))),
+    photos,
+    drafts: byId(
+      [...drafts.values()]
+        .filter((d) => shownIds.has(d.id))
+        .map(({ id, affinity, categories, duration_minutes, best_slots, constraints, weather, why_templates, description }) => ({
+          id,
+          affinity,
+          categories,
+          duration_minutes,
+          best_slots,
+          constraints: Object.fromEntries(Object.entries(constraints).filter(([, v]) => v !== null)),
+          weather,
+          why_templates: why_templates.slice(0, 1),
+          description,
+        })),
+    ),
+  };
+}
+
+export const runtimePath = (id: string) => join("src/prototype/runtime", `${id}.json`);
+/** Search-only places (Overture) of a destination: a separate file, fetched only when the traveler searches. */
+export const extrasPath = (id: string) => join("src/prototype/runtime", `${id}-busca.json`);
+
+/** [id, name, kind, lat, lng, region, locality] — tuples keep thousands of rows small (no websites: search does not need them). */
+export const RuntimeExtras = z
+  .object({
+    source: z.string(),
+    places: z.array(z.tuple([z.string(), z.string(), z.enum(["restaurant", "bar", "lodging"]), z.number(), z.number(), z.string(), z.string().nullable()])),
+  })
+  .strict();
+export type RuntimeExtras = z.infer<typeof RuntimeExtras>;
+
+/** From data/<dest>/overture.json; empty when the destination has no Overture import yet. */
+export function buildExtras(dest: Destination): RuntimeExtras {
+  const path = join(dest.dataDir, OVERTURE_FILE);
+  if (!existsSync(path)) return { source: "", places: [] };
+  const file = OvertureFile.parse(readJson(path));
+  return {
+    source: `Overture Maps Foundation, release ${file.release} (CDLA-Permissive-2.0)`,
+    places: file.places.map((p) => [p.id, p.name, p.kind, Math.round(p.geo.lat * 1e4) / 1e4, Math.round(p.geo.lng * 1e4) / 1e4, p.region, p.locality]),
+  };
+}
+export const serializeExtras = (data: RuntimeExtras) => `${JSON.stringify(data)}\n`;
+export const serializeRuntime = (data: RuntimeData) => `${JSON.stringify(data)}\n`;
+
+/** Static copies for the browser, served by Workers assets (no CPU) at /dados/<name>. */
+export const PUBLIC_DATA_DIR = "public/dados";
+
+/** "<id>-<first 10 hex of sha256>.json": immutable, so browsers keep it in cache. */
+export function assetName(id: string, text: string): string {
+  return `${id}-${createHash("sha256").update(text).digest("hex").slice(0, 10)}.json`;
+}
+
+/** Places the "Montando" screen announces (beaches, trails, restaurants, attractions), known before any download. */
+export const placeCount = (data: RuntimeData) => (["beach", "trail", "restaurant", "attraction"] as const).reduce((n, k) => n + (data.places[k]?.length ?? 0), 0);
+
+export type OriginAssets = { index: string; shards: Record<string, string> };
+
+export const manifestSource = (assets: Record<string, string>, counts: Record<string, number>, origins: OriginAssets, extras: Record<string, string>) =>
+  `// Generated by \`npm run data:runtime\`. Do not edit: a test checks it matches the data.\nexport const RUNTIME_ASSETS = ${JSON.stringify(
+    Object.fromEntries(Object.entries(assets).map(([id, name]) => [id, `/dados/${name}`])),
+    null,
+    2,
+  )} as const;\n\nexport const RUNTIME_PLACE_COUNTS: Record<keyof typeof RUNTIME_ASSETS, number> = ${JSON.stringify(counts, null, 2)};\n\nexport const RUNTIME_ORIGINS: { index: string; shards: Record<string, string> } = ${JSON.stringify(
+    { index: `/dados/${origins.index}`, shards: Object.fromEntries(Object.entries(origins.shards).map(([k, name]) => [k, `/dados/${ORIGIN_SHARDS_DIR}/${name}`])) },
+    null,
+    2,
+  )};\n\n/** Search-only places (Overture) per destination, fetched when the traveler searches. */\nexport const RUNTIME_EXTRAS: Record<keyof typeof RUNTIME_ASSETS, string> = ${JSON.stringify(
+    Object.fromEntries(Object.entries(extras).map(([id, name]) => [id, `/dados/${name}`])),
+    null,
+    2,
+  )};\n`;
+
+// ---------------------------------------------------------------------------
+// Origins (data/br): every municipality + abroad, compact for the browser
+// ---------------------------------------------------------------------------
+
+export const ORIGINS_DATA_DIR = "data/br";
+export const ORIGINS_RUNTIME_PATH = "src/prototype/runtime/origins.json";
+
+/**
+ * Tuples instead of objects (5.5k rows: field names would double the file).
+ * airport: [iata, city, lat, lng, size, curated route or null];
+ * origin: [id, name, region, lat, lng, [[airport index, km], ...] nearest first].
+ * Origins come sorted by population, largest first: the search ranks by position.
+ */
+const RuntimeRoute = z
+  .object({ service: z.boolean(), direct: z.array(z.tuple([z.string(), z.boolean()])), via: z.string().nullable(), sure: z.boolean() })
+  .strict();
+export const RuntimeOrigins = z
+  .object({
+    airports: z.array(z.tuple([z.string(), z.string(), z.number(), z.number(), z.enum(["large", "medium", "small"]), RuntimeRoute.nullable()])),
+    origins: z.array(z.tuple([z.string(), z.string(), z.string(), z.number(), z.number(), z.array(z.tuple([z.number().int(), z.number()]))])),
+  })
+  .strict();
+export type RuntimeOrigins = z.infer<typeof RuntimeOrigins>;
+
+const round3 = (n: number) => Math.round(n * 1000) / 1000;
+
+export function buildOriginsRuntime(dir = ORIGINS_DATA_DIR): RuntimeOrigins {
+  const { origins } = OriginsFile.parse(readJson(join(dir, "origins.json")));
+  const { airports } = AirportsFile.parse(readJson(join(dir, "airports.json")));
+  const routesPath = join(dir, "airport-routes.json");
+  const routes = new Map((existsSync(routesPath) ? AirportRoutesFile.parse(readJson(routesPath)).routes : []).map((r) => [r.iata, r]));
+  const index = new Map(airports.map((a, i) => [a.iata, i]));
+  const routeOf = (iata: string) => {
+    const r = routes.get(iata);
+    // "sure": the source is good enough to state a nonstop; low-confidence rows only hint a connection.
+    return r ? { service: r.service, direct: r.direct.map((d): [string, boolean] => [d.to, d.seasonal]), via: r.via, sure: r.confidence !== "low" } : null;
+  };
+  return {
+    airports: airports.map((a) => [a.iata, a.city, round3(a.geo.lat), round3(a.geo.lng), a.size, routeOf(a.iata)]),
+    origins: [...origins]
+      .sort((a, b) => (b.population ?? 0) - (a.population ?? 0) || a.name.localeCompare(b.name, "pt") || a.id.localeCompare(b.id))
+      .map((o) => [o.id, o.name, o.region, round3(o.geo.lat), round3(o.geo.lng), o.airports.map((a): [number, number] => [index.get(a.iata)!, a.km])]),
+  };
+}
+
+export const serializeOrigins = (data: RuntimeOrigins | OriginIndex) => `${JSON.stringify(data)}\n`;
+
+/** Subfolder of public/dados with one file per state shard. */
+export const ORIGIN_SHARDS_DIR = "origens";
+
+/** One shard per state (IBGE prefix) plus "ext", each with only the airports its origins use. */
+export function shardOrigins(full: RuntimeOrigins): Record<string, OriginShard> {
+  const out: Record<string, OriginShard> = {};
+  for (const row of full.origins) {
+    const key = originShardKey(row[0]);
+    if (key !== "ext" && UF_BY_PREFIX[key] !== row[2]) throw new Error(`${row[0]} ${row[1]}: UF '${row[2]}' não bate com o prefixo ${key}`);
+    const shard = (out[key] ??= { airports: [], origins: [] });
+    const near = row[5].map(([i, km]): [number, number] => {
+      const a = full.airports[i]!;
+      let local = shard.airports.findIndex((x) => x[0] === a[0]);
+      if (local < 0) local = shard.airports.push(a) - 1;
+      return [local, km];
+    });
+    shard.origins.push([row[0], row[1], row[2], row[3], row[4], near]);
+  }
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+/** Search index: names by population, and the box of each shard for geolocation. */
+export function originIndex(full: RuntimeOrigins): OriginIndex {
+  const bounds: OriginIndex["bounds"] = {};
+  for (const [id, , , lat, lng] of full.origins) {
+    const key = originShardKey(id);
+    const b = (bounds[key] ??= [lat, lat, lng, lng]);
+    bounds[key] = [Math.min(b[0], lat), Math.max(b[1], lat), Math.min(b[2], lng), Math.max(b[3], lng)];
+  }
+  return {
+    bounds: Object.fromEntries(Object.entries(bounds).sort(([a], [b]) => a.localeCompare(b))),
+    origins: full.origins.map(([id, name, region]) => (id.startsWith("ext-") ? [id, name, region] : [id, name])),
+  };
+}

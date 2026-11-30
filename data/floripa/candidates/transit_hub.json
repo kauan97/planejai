@@ -1,0 +1,287 @@
+[
+  {
+    "id": "aeroporto-internacional-de-florianopolis-hercilio-luz",
+    "kind": "transit_hub",
+    "name": "Aeroporto Internacional de Florianópolis Hercílio Luz",
+    "osm": "way/154253208",
+    "geo": {
+      "lat": -27.669991,
+      "lng": -48.547296
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "aeroway": "aerodrome",
+      "contact:website": "https://floripa-airport.com/",
+      "iata": "FLN",
+      "wikidata": "Q539298",
+      "wikipedia": "pt:Aeroporto Internacional de Florianópolis"
+    },
+    "wikidata": {
+      "id": "Q539298",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Aeroporto_Internacional_de_Florian%C3%B3polis",
+      "image": {
+        "file": "HercilioLuz Airport Florianopolis.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/HercilioLuz_Airport_Florianopolis.jpg/1280px-HercilioLuz_Airport_Florianopolis.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:HercilioLuz_Airport_Florianopolis.jpg",
+        "author": "kikesan",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/154253208",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q539298",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-de-integracao-da-lagoa-da-conceicao",
+    "kind": "transit_hub",
+    "name": "Terminal de Integração da Lagoa da Conceição",
+    "osm": "way/141901565",
+    "geo": {
+      "lat": -27.60273,
+      "lng": -48.470821
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "51",
+      "addr:street": "Avenida Afonso Delambert Neto",
+      "amenity": "bus_station",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/141901565",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-de-integracao-da-trindade",
+    "kind": "transit_hub",
+    "name": "Terminal de Integração da Trindade",
+    "osm": "way/72944878",
+    "geo": {
+      "lat": -27.583969,
+      "lng": -48.522848
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Professor Henrique da Silva Fontes",
+      "amenity": "bus_station",
+      "internet_access": "yes",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/72944878",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-de-integracao-de-canasvieiras",
+    "kind": "transit_hub",
+    "name": "Terminal de Integração de Canasvieiras",
+    "osm": "way/130036355",
+    "geo": {
+      "lat": -27.452113,
+      "lng": -48.455958
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "877",
+      "addr:street": "Rua Francisco Fausto Martins",
+      "amenity": "bus_station",
+      "contact:phone": "+55 48 3269-5123",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/130036355",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-de-integracao-de-santo-antonio-de-lisboa",
+    "kind": "transit_hub",
+    "name": "Terminal de Integração de Santo Antônio de Lisboa",
+    "osm": "way/172361474",
+    "geo": {
+      "lat": -27.501406,
+      "lng": -48.515186
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "184",
+      "addr:street": "Rua Padre Lourenço Rodrigues de Andrade",
+      "amenity": "bus_station",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/172361474",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-de-integracao-de-santo-antonio-de-lisboa-santo-antonio-de-lisboa",
+    "kind": "transit_hub",
+    "name": "Terminal de Integração de Santo Antônio de Lisboa",
+    "osm": "way/1423053115",
+    "geo": {
+      "lat": -27.501406,
+      "lng": -48.51518
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "184",
+      "addr:street": "Rua Padre Lourenço Rodrigues de Andrade",
+      "amenity": "bus_station",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1423053115",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-de-integracao-do-centro",
+    "kind": "transit_hub",
+    "name": "Terminal de Integração do Centro",
+    "osm": "way/43719878",
+    "geo": {
+      "lat": -27.598456,
+      "lng": -48.553818
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "701",
+      "addr:street": "Avenida Paulo Fontes",
+      "amenity": "bus_station",
+      "internet_access": "wlan",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/43719878",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-de-integracao-do-rio-tavares",
+    "kind": "transit_hub",
+    "name": "Terminal de Integração do Rio Tavares",
+    "osm": "way/129055549",
+    "geo": {
+      "lat": -27.665926,
+      "lng": -48.503606
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "630",
+      "addr:street": "Rodovia Francisco Magno Vieira",
+      "amenity": "bus_station",
+      "contact:phone": "+55 48 3237-2245",
+      "lit": "yes",
+      "surface": "paved",
+      "wheelchair": "limited"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/129055549",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-rodoviario-rita-maria",
+    "kind": "transit_hub",
+    "name": "Terminal Rodoviário Rita Maria",
+    "osm": "way/35165963",
+    "geo": {
+      "lat": -27.59716,
+      "lng": -48.558024
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1101",
+      "addr:street": "Avenida Paulo Fontes",
+      "addr:suburb": "Centro",
+      "amenity": "bus_station",
+      "internet_access": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/35165963",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "terminal-urbano-cidade-de-florianopolis",
+    "kind": "transit_hub",
+    "name": "Terminal Urbano Cidade de Florianópolis",
+    "osm": "way/43719844",
+    "geo": {
+      "lat": -27.599279,
+      "lng": -48.549867
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Paulo Fontes",
+      "amenity": "bus_station",
+      "internet_access": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/43719844",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

@@ -1,0 +1,99 @@
+/**
+ * Destination data the engine reads, shared by the server and the browser. Who loads it differs:
+ * data.ts on the server (tests, future public pages), load-client.ts in the browser (itinerary).
+ * The engine only reads from here, so it runs the same on both sides.
+ */
+import { DESTINATIONS, type Destination, type DestinationId } from "../data/destinations";
+import type { CandidateKind, ClimateMonth } from "../data/schemas";
+import type { RuntimeData, RuntimeDraft, RuntimeExtras, RuntimePhoto, RuntimePlace } from "./runtime";
+
+export type DestinationData = {
+  destination: Destination;
+  places: Record<CandidateKind, RuntimePlace[]>;
+  neighborhoods: RuntimeData["neighborhoods"];
+  climate: ClimateMonth[];
+  photos: Record<string, RuntimePhoto>;
+  /** Draft by place id; places without one score neutral. */
+  drafts: Map<string, RuntimeDraft>;
+  /**
+   * Search-only places (Overture): found by "＋ Adicionar" and "Já tenho reserva", usable when the
+   * traveler picks them, never recommended by the engine. Empty until loaded (registerExtras).
+   */
+  extras: Map<string, RuntimePlace & { locality: string | null }>;
+  extrasLoaded: boolean;
+};
+
+const loaded = new Map<DestinationId, DestinationData>();
+
+/** Registers the runtime file of a destination (already parsed JSON). */
+export function register(id: DestinationId, raw: RuntimeData): DestinationData {
+  const data: DestinationData = {
+    destination: DESTINATIONS[id],
+    places: raw.places as DestinationData["places"],
+    neighborhoods: raw.neighborhoods,
+    climate: raw.climate,
+    photos: raw.photos,
+    drafts: new Map(raw.drafts.map((d) => [d.id, d])),
+    extras: loaded.get(id)?.extras ?? new Map(),
+    extrasLoaded: loaded.get(id)?.extrasLoaded ?? false,
+  };
+  loaded.set(id, data);
+  return data;
+}
+
+export const isLoaded = (id: DestinationId) => loaded.has(id);
+
+/** Adds the search-only places of a loaded destination (the browser fetches them when needed). */
+export function registerExtras(id: DestinationId, raw: RuntimeExtras): void {
+  const data = loaded.get(id);
+  if (!data) throw new Error(`destino '${id}' não carregado antes da busca`);
+  data.extras = new Map(
+    raw.places.map(([pid, name, kind, lat, lng, region, locality]) => [pid, { id: pid, name, kind, geo: { lat, lng }, region, neighborhood: null, tags: {}, wikidata: null, locality }]),
+  );
+  data.extrasLoaded = true;
+}
+/** Whether a place id is known (curated or, once loaded, search-only). */
+export function knowsPlace(id: DestinationId, placeId: string): boolean {
+  const data = loaded.get(id);
+  if (!data) return false;
+  return data.extras.has(placeId) || Object.values(data.places).some((list) => list.some((p) => p.id === placeId));
+}
+export const extrasLoaded = (id: DestinationId) => loaded.get(id)?.extrasLoaded ?? false;
+export const loadedData = (id: DestinationId) => loaded.get(id);
+
+/** Data of a destination already loaded (pages and components load it before calling the engine). */
+export function destinationData(id: DestinationId): DestinationData {
+  const data = loaded.get(id);
+  if (!data) throw new Error(`destino '${id}' não carregado: carregue os dados antes do motor`);
+  return data;
+}
+
+/**
+ * Only the configuration of a destination that is not loaded: enough for the budget comparison
+ * across destinations (it needs hubs and transport, not places). Reading places from it is a bug.
+ */
+export function configOnly(id: DestinationId): DestinationData {
+  const fail = (): never => {
+    throw new Error(`destino '${id}' não carregado: carregue os dados antes do motor`);
+  };
+  return {
+    destination: DESTINATIONS[id],
+    get places() {
+      return fail();
+    },
+    get neighborhoods() {
+      return fail();
+    },
+    get climate() {
+      return fail();
+    },
+    get photos() {
+      return fail();
+    },
+    get drafts() {
+      return fail();
+    },
+    extras: new Map(),
+    extrasLoaded: false,
+  };
+}

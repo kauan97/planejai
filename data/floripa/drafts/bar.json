@@ -1,0 +1,4614 @@
+[
+  {
+    "id": "a-fabrica-working-bar",
+    "kind": "bar",
+    "display_name": "A Fábrica Working Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro, aberto de terça a sábado à noite segundo o OSM.",
+      "Tem mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Tu-Sa 18:00-24:00; Su,Mo,PH off",
+      "outdoor_seating": "yes",
+      "contact:phone": "+55 48 3112-1566",
+      "contact:website": "https://www.afabricaworkingbar.com/"
+    },
+    "review_notes": [
+      "\"Working bar\" sugere bar com espaço de trabalho; confirmar o conceito."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3765288475",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "a-magia-do-boteco",
+    "kind": "bar",
+    "display_name": "A Magia do Boteco",
+    "skip": {
+      "reason": "Boteco de bairro residencial do Continente, sem informação além do nome."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco em Capoeiras, no Continente."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "addr:street": "Rua Santos Saraiva",
+      "addr:housenumber": "1962"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1460258061",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "acores-bar-e-restaurante",
+    "kind": "bar",
+    "display_name": "Açores Bar e Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "heritage": 0.5,
+      "sunset": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "sunset",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e restaurante em Santo Antônio de Lisboa, freguesia açoriana à beira da baía norte."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Pôr do sol inferido pelo bairro (baía voltada para o oeste); confirmar se tem vista.",
+      "Sem tag cuisine nem horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4613241320",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "ambar",
+    "kind": "bar",
+    "display_name": "Ambar",
+    "skip": {
+      "reason": "Sem informação além do tipo; perfil e funcionamento não confirmados."
+    },
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar perfil, horário e se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6958034988",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só a tag amenity, sem perfil nem horário; não dá para recomendar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "amo-floripa-cafe-e-bar",
+    "kind": "bar",
+    "display_name": "Amo Floripa Café & Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon",
+      "sunset",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café e bar no Centro, aberto das 8h às 23h30 segundo o OSM, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "08:00-23:30",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Registro recente no OSM; confirmar se já funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1554892777",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "armada-cervejeira",
+    "kind": "bar",
+    "display_name": "Armada Cervejeira",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cervejaria em Santa Mônica."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "addr:street": "Rua Jonas Alves Messina",
+      "addr:suburb": "Santa Mônica"
+    },
+    "review_notes": [
+      "Registro recente no OSM; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1568813291",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Santa Mônica é interior, sem vista do pôr do sol.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "art-s-gastronomia",
+    "kind": "bar",
+    "display_name": "Art's Gastronomia",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa de gastronomia no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "website": "http://artsgastronomia.com.br"
+    },
+    "review_notes": [
+      "Marcado como bar, mas o nome indica restaurante; confirmar o formato e o horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/347736303",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "baita-boteco",
+    "kind": "bar",
+    "display_name": "Baita Boteco",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco em Coqueiros com hambúrguer e churrasco, aberto o dia todo segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "cuisine": "american;burger;churrasco",
+      "opening_hours": "10:00-00:00",
+      "addr:street": "Rua Desembargador Pedro Silva",
+      "addr:housenumber": "2019",
+      "addr:suburb": "Coqueiros"
+    },
+    "review_notes": [
+      "Coqueiros fica no Continente, de frente para a baía; vista não está nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/602244844",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "balcao-mane",
+    "kind": "bar",
+    "display_name": "Balcão Mané",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "heritage": 0.4,
+      "crowd": 0.5,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro aberto de dia segundo o OSM.",
+      "Perto do Mercado Público, bom para uma pausa no passeio pelo Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "review_notes": [
+      "Posição e horário iguais aos de outros bares do Mercado Público; confirmar que fica lá.",
+      "Sem tag cuisine."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889820",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Texto sobre o significado de \"mané\" não vem das fontes; reescrito.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-da-alfandega",
+    "kind": "bar",
+    "display_name": "Bar da Alfândega",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.2,
+      "heritage": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro histórico, perto do Mercado Público."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Nome e posição sugerem a Casa da Alfândega; confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9444532919",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-da-santinha",
+    "kind": "bar",
+    "display_name": "Bar da Santinha",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar em Santa Mônica, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9005335062",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-da-trilha",
+    "kind": "bar",
+    "display_name": "Bar da Trilha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.3,
+      "refinement": 0.1,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no extremo sul do Ribeirão da Ilha, para uma pausa no caminho."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Posição perto da Caieira da Barra do Sul sugere início da trilha de Naufragados; confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/188133266",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-deraiz",
+    "kind": "bar",
+    "display_name": "Bar DeRaiz",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "sunset",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Lagoa da Conceição."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "contact:phone": "+55 48 99609-4734",
+      "addr:street": "Avenida Prefeito Acácio Garibaldi San Thiago",
+      "addr:housenumber": "1777"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/655220344",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-alemao",
+    "kind": "bar",
+    "display_name": "Bar do Alemão",
+    "skip": {
+      "reason": "Boteco de bairro sem informação nem interesse turístico claro."
+    },
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Só a tag amenity; pode ser boteco de bairro sem interesse turístico. Avaliar skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6378972708",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Possível boteco de bairro sem interesse turístico.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-andre",
+    "kind": "bar",
+    "display_name": "Bar do André",
+    "skip": {
+      "reason": "Boteco de beira de estrada sem interesse turístico claro."
+    },
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Rio Tavares, na SC-405."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "wheelchair": "no",
+      "addr:street": "Rodovia SC-405",
+      "addr:housenumber": "715"
+    },
+    "review_notes": [
+      "Pode ser boteco de beira de estrada sem interesse turístico; avaliar skip.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/129582941",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Possível boteco de beira de estrada sem interesse turístico.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-boni",
+    "kind": "bar",
+    "display_name": "Bar do Boni",
+    "skip": {
+      "reason": "Sem informação além do tipo; perfil e funcionamento não confirmados."
+    },
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.1,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Lagoa da Conceição."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar perfil e horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5548815521",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só a tag amenity; sem perfil nem horário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-chapeco",
+    "kind": "bar",
+    "display_name": "Bar do Chapecó",
+    "skip": {
+      "reason": "Boteco de bairro no Carianos, sem informação além do nome."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco no Carianos, perto do aeroporto."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2582323240",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-eloi",
+    "kind": "bar",
+    "display_name": "Bar do Elói",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.1,
+      "heritage": 0.4,
+      "crowd": 0.5,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de frutos do mar no Centro, aberto de dia segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "cuisine": "seafood",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "review_notes": [
+      "Pela posição e horário pode ficar no Mercado Público; confirmar antes de usar como argumento."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889835",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-klebinho",
+    "kind": "bar",
+    "display_name": "Bar do Klebinho",
+    "skip": null,
+    "affinity": {
+      "nature": 0.3,
+      "refinement": 0.1,
+      "hidden_gem": 0.6,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "boat"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Costa da Lagoa, comunidade às margens da Lagoa da Conceição."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Acesso por barco (ou trilha) inferido pelo bairro Costa da Lagoa; confirmar.",
+      "Sem horário; os barcos não rodam a noite toda, por isso só de dia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1702064103",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-marinho",
+    "kind": "bar",
+    "display_name": "Bar do Marinho",
+    "skip": {
+      "reason": "Sem informação além do tipo; perfil não confirmado."
+    },
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.1,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Morro das Pedras, no sul da ilha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar se é bar de praia ou boteco de bairro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10106643619",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só a tag amenity; sem confirmar se é bar de praia.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-nico",
+    "kind": "bar",
+    "display_name": "Bar do Nico",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.1,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Barra da Lagoa, vila de pescadores no leste da ilha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "addr:street": "Rua Altamiro Barcelos Dutra",
+      "addr:suburb": "Barra da Lagoa"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10054769681",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Barra da Lagoa olha para o leste: sem pôr do sol no bar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-pacheco",
+    "kind": "bar",
+    "display_name": "Bar do Pacheco",
+    "skip": {
+      "reason": "Boteco de bairro no Itacorubi, sem informação além do nome."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco no Itacorubi."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/349592956",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-do-petit",
+    "kind": "bar",
+    "display_name": "Bar do Petit",
+    "skip": {
+      "reason": "Boteco de bairro sem informação além do nome e endereço."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco na Avenida Mauro Ramos, no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "addr:street": "Avenida Mauro Ramos",
+      "addr:housenumber": "4"
+    },
+    "review_notes": [
+      "Se for boteco tradicional conhecido, rever o skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1450589837",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bar-dos-amigos",
+    "kind": "bar",
+    "display_name": "Bar dos Amigos",
+    "skip": {
+      "reason": "Boteco de bairro residencial do Continente, sem informação além do nome."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco em Capoeiras, no Continente."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "addr:street": "Rua Waldemar Ouriques",
+      "addr:suburb": "Capoeiras"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/616400955",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "barra-beach-bar",
+    "kind": "bar",
+    "display_name": "Barra Beach Bar",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.4,
+      "nightlife": 0.4,
+      "sunset": 0.3,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de praia na Barra da Lagoa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "internet_access": "wlan"
+    },
+    "review_notes": [
+      "\"Beach bar\" vem do nome; confirmar se fica na areia e se tem área coberta.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5108007121",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Barra da Lagoa olha para o leste: sem pôr do sol.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bayer-bier-ponte",
+    "kind": "bar",
+    "display_name": "Bayer Bier Ponte",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "photogenic": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro, aberto todos os dias das 10h à meia-noite segundo o OSM, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Su 10:00-24:00",
+      "outdoor_seating": "yes",
+      "contact:phone": "+55 48 99982-1415",
+      "contact:instagram": "https://www.instagram.com/bayerbier/",
+      "addr:street": "Rua Jornalista Assis Chateaubriand",
+      "addr:housenumber": "109"
+    },
+    "review_notes": [
+      "Nome sugere vista para a Ponte Hercílio Luz; confirmar antes de usar no pôr do sol."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8262266113",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "beer-boss",
+    "kind": "bar",
+    "display_name": "Beer Boss",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de cervejas no Centro, aberto de dia segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "review_notes": [
+      "Posição e horário iguais aos de outros bares do Mercado Público; confirmar que fica lá."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889897",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "blues-velvet",
+    "kind": "bar",
+    "display_name": "Blues Velvet",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.7,
+      "refinement": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 150
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar noturno no Centro, aberto de terça e de sexta a domingo até a madrugada segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "Tu 21:00-24:00; Fr 00:00-03:00,22:00-24:00; Sa 00:00-04:00,22:00-24:00; Su 00:00-04:00",
+      "contact:instagram": "bluesvelvetbar",
+      "addr:street": "Rua Pedro Ivo",
+      "addr:housenumber": "147"
+    },
+    "review_notes": [
+      "Nome sugere blues, mas não há tag de música ao vivo; live_music omitido, confirmar.",
+      "Horário de madrugada: provável entrada só para maiores."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9553138328",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Bar noturno até a madrugada: sem criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "boteco-bacana",
+    "kind": "bar",
+    "display_name": "Boteco Bacana",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco em Santa Mônica, na Avenida Madre Benvenuta."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "addr:street": "Avenida Madre Benvenuta",
+      "addr:housenumber": "1678"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/225842329",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "boteco-cascaes",
+    "kind": "bar",
+    "display_name": "Boteco Cascaes",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "heritage": 0.4,
+      "crowd": 0.5,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco no Centro aberto de dia segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "review_notes": [
+      "Posição e horário iguais aos de outros bares do Mercado Público; confirmar que fica lá.",
+      "Nome homenageia Franklin Cascaes, mas isso não está nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889875",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "boteco-da-ilha",
+    "kind": "bar",
+    "display_name": "Boteco da Ilha",
+    "skip": {
+      "reason": "Sem informação além do tipo; possível boteco de bairro."
+    },
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco na região da Lagoa da Conceição."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Posição fica a oeste do centrinho, perto do Morro da Lagoa; confirmar se é boteco de bairro.",
+      "Só a tag amenity; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2853835575",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só a tag amenity; possível boteco de bairro.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "boteko-nova-ponte",
+    "kind": "bar",
+    "display_name": "Boteko Nova Ponte",
+    "skip": {
+      "reason": "Boteco de bairro residencial do Continente, sem informação além do nome."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco em Capoeiras, no Continente."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9082570414",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "botequim-floripa",
+    "kind": "bar",
+    "display_name": "Botequim Floripa",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Botequim na Avenida Rio Branco, no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "addr:street": "Avenida Rio Branco"
+    },
+    "review_notes": [
+      "Registro recente no OSM; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13958530175",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "box-32",
+    "kind": "bar",
+    "display_name": "Box 32",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.3,
+      "heritage": 0.5,
+      "crowd": 0.6,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro aberto de dia, fechado aos domingos segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-20:00; Sa 10:00-15:00; Su,PH off",
+      "contact:website": "http://www.box32.com.br/contato"
+    },
+    "review_notes": [
+      "Nome (box) sugere boxe do Mercado Público; confirmar.",
+      "Sem tag cuisine."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889817",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bugio-trindade-bar",
+    "kind": "bar",
+    "display_name": "Bugio Trindade Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Trindade, bairro universitário perto da UFSC."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Público provavelmente universitário; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11547362483",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "bunker-22",
+    "kind": "bar",
+    "display_name": "Bunker 22",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.6,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Carvoeira, aberto de quarta a sexta até as 3h segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "We-Fr 18:00-03:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes",
+      "internet_access": "wlan",
+      "addr:street": "Rua Capitão Romualdo de Barros",
+      "addr:suburb": "Carvoeira"
+    },
+    "review_notes": [
+      "Bairro universitário; público provavelmente jovem. Fecha no fim de semana."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12003298242",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Bar de madrugada: sem criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "casa-hurbana",
+    "kind": "bar",
+    "display_name": "Casa Hurbana",
+    "skip": {
+      "reason": "Provável duplicata de emporio-bocaiuva (cerca de 12 m); manter só aquele."
+    },
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Fica a cerca de 12 m do Empório Bocaiúva; conferir se é o mesmo lugar ou vizinhos.",
+      "Só a tag amenity; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/485841789",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Provável duplicata de emporio-bocaiuva (cerca de 12 m); manter só aquele.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "celula-showcase",
+    "kind": "bar",
+    "display_name": "Célula Showcase",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.6,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna no João Paulo, na Rodovia João Paulo."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "contact:instagram": "celulashowcase",
+      "addr:street": "Rodovia João Paulo"
+    },
+    "review_notes": [
+      "\"Showcase\" sugere shows, mas não há tag de música ao vivo; live_music omitido, confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/230280859",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Casa noturna: sem criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "centro-social-da-cerveja",
+    "kind": "bar",
+    "display_name": "Centro Social da Cerveja",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub na Carvoeira, aberto no almoço e à noite de segunda a sábado segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Sa 11:30-14:30+,17:10-00:30",
+      "outdoor_seating": "yes",
+      "contact:phone": "+55 48 3238-1867",
+      "addr:street": "Avenida César Seara",
+      "addr:housenumber": "19",
+      "addr:suburb": "Carvoeira"
+    },
+    "review_notes": [
+      "Sem tag cuisine; confirmar se serve almoço."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/131653694",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cervejaria-acoriana",
+    "kind": "bar",
+    "display_name": "Cervejaria Açoriana",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "heritage": 0.2,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cervejaria no Alto Ribeirão, no sul da ilha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Confirmar se produz cerveja própria e se recebe visitantes.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6388293850",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Alto Ribeirão é interior, sem vista do pôr do sol.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cheers-drinks",
+    "kind": "bar",
+    "display_name": "Cheers Drinks",
+    "skip": {
+      "reason": "Sem confirmação de consumo no local nem de horário."
+    },
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "sunset",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de drinks no Campeche."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Só a tag amenity; confirmar se é bar com mesas ou só venda de drinks.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10600117292",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Pode ser só venda de drinks, sem mesas; sem horário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "chopp-do-gus",
+    "kind": "bar",
+    "display_name": "Chopp do Gus",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.6,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Choperia no Córrego Grande, aberta de terça a domingo até as 2h segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "PH,Tu-Su 18:00-02:00",
+      "website": "https://www.choppdogus.com.br/",
+      "addr:street": "Rua João Pio Duarte Silva",
+      "addr:housenumber": "1650",
+      "addr:suburb": "Córrego Grande"
+    },
+    "review_notes": [
+      "Bairro residencial, longe das praias; mais útil para quem fica no centro-leste."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/124084985",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "chopp-do-mercado",
+    "kind": "bar",
+    "display_name": "Chopp do Mercado",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.1,
+      "heritage": 0.4,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Choperia no Mercado Público, aberta de dia segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "review_notes": [
+      "Localização no Mercado Público vem do nome e da posição; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889832",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "confraria-chopp-da-ilha",
+    "kind": "bar",
+    "display_name": "Confraria Chopp da Ilha",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "sunset",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Choperia no centrinho da Lagoa da Conceição."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "website": "http://www.confrariachoppdailha.com.br",
+      "addr:street": "Avenida Afonso Delambert Neto",
+      "addr:housenumber": "671"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/268529706",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "container-bar",
+    "kind": "bar",
+    "display_name": "Container Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar em contêiner no Pantanal, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "outdoor_seating": "yes",
+      "wheelchair": "limited"
+    },
+    "review_notes": [
+      "Bairro universitário, pouco turístico; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10268646948",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "desembargador-bar",
+    "kind": "bar",
+    "display_name": "Desembargador Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub na Carvoeira, aberto todas as noites segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo 18:00-24:00; Tu-Sa 18:00-01:00; Su 18:00-24:00"
+    },
+    "review_notes": [
+      "Registro recente no OSM; confirmar se já funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1552981447",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "didge-steakhouse-pub",
+    "kind": "bar",
+    "display_name": "Didge Steakhouse Pub",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub com carnes (steakhouse) no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "website": "http://florianopolis.didge.com.br"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes; site sugere unidade de uma rede."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/303553588",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "doctor-julio-pub",
+    "kind": "bar",
+    "display_name": "Doctor Júlio Pub",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub em Ratones, no interior do norte da ilha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "website": "http://doctorjuliopub.com.br"
+    },
+    "review_notes": [
+      "requires_car assumido por Ratones ser afastado e à noite; confirmar.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/435292314",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "emporio-bocaiuva",
+    "kind": "bar",
+    "display_name": "Empório Bocaiúva",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 105
+    },
+    "best_slots": [
+      "sunset",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Empório e bar no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Fica a cerca de 12 m da Casa Hurbana; conferir se é o mesmo lugar.",
+      "Registro recente no OSM; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14130033738",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "gran-cigar-lounge-majestic-hotel",
+    "kind": "bar",
+    "display_name": "Gran Cigar Lounge",
+    "skip": null,
+    "affinity": {
+      "refinement": 0.8,
+      "nightlife": 0.4,
+      "romance": 0.3,
+      "crowd": 0.2
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "sunset",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Charutaria e bar de drinks anexo ao Majestic Palace Hotel, na Beira-Mar Norte.",
+      "Acessível para cadeira de rodas, segundo o OSM."
+    ],
+    "description": "Espaço para apreciadores de charutos e drinks, anexo ao Majestic Palace Hotel.",
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "Mo-Sa 15:00-23:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes",
+      "internet_access": "wlan",
+      "start_date": "2024-12-18",
+      "addr:street": "Avenida Jornalista Rubens de Arruda Ramos",
+      "addr:housenumber": "2746",
+      "addr:suburb": "Centro"
+    },
+    "review_notes": [
+      "Ambiente de fumo de charuto: não indicar para famílias com crianças.",
+      "A descrição fala em \"música boa\", não em música ao vivo; live_music omitido."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12485774904",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Charutaria com fumo: não é programa para criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "hemera-vibes",
+    "kind": "bar",
+    "display_name": "Hemera Vibes",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Carvoeira, aberto de segunda a sábado segundo o OSM, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "Mo-Sa 11:30-00:30",
+      "outdoor_seating": "yes",
+      "website": "https://bio.site/hemeravibes",
+      "addr:street": "Rua Professor Milton Sullivan",
+      "addr:housenumber": "51",
+      "addr:suburb": "Carvoeira"
+    },
+    "review_notes": [
+      "Bairro universitário; confirmar perfil do público."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12009924612",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Carvoeira é interior, sem vista do pôr do sol.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "jazzinn",
+    "kind": "bar",
+    "display_name": "Jazzinn",
+    "skip": null,
+    "affinity": {
+      "live_music": 0.8,
+      "nightlife": 0.6,
+      "refinement": 0.6,
+      "romance": 0.5,
+      "culture": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de jazz no Centro inspirado em bares de hotel de Chicago.",
+      "Noites com jazz ao vivo, segundo a descrição no OSM."
+    ],
+    "description": "Bar inspirado em bares de hotéis de Chicago, com noites de jazz ao vivo.",
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Sa 12:00-16:00,18:00-24:30",
+      "contact:phone": "+55 48 99844-4406",
+      "description": "Charmoso e contemporâneo, o Jazzinn é inspirado em bares de hotéis de Chicago e as noites com jazz ao vivo são disputadas."
+    },
+    "review_notes": [
+      "Dias de música ao vivo não constam nas fontes.",
+      "Descrição diz que as noites são disputadas; sugerir reserva sem afirmar política."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6258927174",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "john-bull-layback",
+    "kind": "bar",
+    "display_name": "John Bull Layback",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.8,
+      "crowd": 0.7,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna na Avenida das Rendeiras, na Lagoa da Conceição.",
+      "Abre só sexta e sábado, das 22h às 4h, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "Fr 22:00-23:59,Sa 00:00-04:00,22:00-23:59,Su 00:00-04:00; PH -1 day 22:00-23:59; PH -1 day 00:00-04:00; PH off",
+      "addr:street": "Avenida das Rendeiras",
+      "addr:housenumber": "1046",
+      "addr:suburb": "Lagoa da Conceição",
+      "contact:instagram": "https://www.instagram.com/johnbullfloripa/",
+      "website": "https://johnbullfloripa.com.br/"
+    },
+    "review_notes": [
+      "Horário de balada sugere entrada para maiores de 18; confirmar.",
+      "Não há tag de música ao vivo; live_music omitido."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2235415597",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Balada de sexta e sábado até as 4h: sem criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "kond-drinks",
+    "kind": "bar",
+    "display_name": "Kond Drinks",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de drinks no João Paulo."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "24/7",
+      "addr:street": "Rodovia João Paulo",
+      "addr:housenumber": "53",
+      "addr:suburb": "João Paulo"
+    },
+    "review_notes": [
+      "Horário 24/7 é improvável para bar; confirmar.",
+      "Mesmo endereço do Kond Smoke Lounge, marcado como duplicata."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10703189339",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "kond-smoke-lounge",
+    "kind": "bar",
+    "display_name": "Kond Smoke Lounge",
+    "skip": {
+      "reason": "Mesmo endereço e marca do Kond Drinks; parece o mesmo estabelecimento."
+    },
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Lounge no João Paulo, aberto do pôr ao nascer do sol segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "sunset-sunrise",
+      "wheelchair": "yes",
+      "addr:street": "Rodovia João Paulo",
+      "addr:housenumber": "53",
+      "addr:suburb": "João Paulo"
+    },
+    "review_notes": [
+      "\"Smoke lounge\" sugere narguilé; não indicar para famílias."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10200129212",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "le-barbaron",
+    "kind": "bar",
+    "display_name": "Le BarBaron",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.4,
+      "crowd": 0.4
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub na Praia Brava, no norte da ilha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "website": "https://lebarbaron.com.br/"
+    },
+    "review_notes": [
+      "Categorias conforto/luxo inferidas pela Praia Brava; confirmar faixa de preço.",
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/454868099",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Praia Brava olha para o leste: sem pôr do sol.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "lobitos-bar",
+    "kind": "bar",
+    "display_name": "Lobitos Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no centrinho da Lagoa da Conceição, aberto de terça a sábado à noite segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Tu-Sa 18:00-00:00",
+      "addr:street": "Avenida Afonso Delambert Neto",
+      "addr:housenumber": "12",
+      "addr:suburb": "Lagoa da Conceição"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11970530351",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mr-hoppy",
+    "kind": "bar",
+    "display_name": "Mr. Hoppy",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cerveja e hambúrguer em Santa Mônica, aberto à noite de terça a domingo segundo o OSM."
+    ],
+    "description": "Cerveja e hambúrguer.",
+    "facts": {
+      "amenity": "pub",
+      "description": "Beer & Burger",
+      "opening_hours": "Tu,We,Su 17:30-24:00; Th-Sa 17:30-01:00",
+      "contact:instagram": "https://www.instagram.com/mrhoppysantamonica/"
+    },
+    "review_notes": [
+      "O registro mr-hoppy-santa-monica é o mesmo bar (mesmo horário e Instagram) e foi marcado como duplicata; aproveitar o endereço dele (Av. Madre Benvenuta, 1037)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9005335031",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mr-hoppy-santa-monica",
+    "kind": "bar",
+    "display_name": "Mr. Hoppy",
+    "skip": {
+      "reason": "Duplicata de mr-hoppy: mesmo nome, horário e Instagram, a poucos metros."
+    },
+    "affinity": {
+      "nightlife": 0.5,
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cerveja e hambúrguer em Santa Mônica."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Tu,We,Su 17:30-24:00; Th-Sa 17:30-01:00",
+      "addr:street": "Avenida Madre Benvennuta",
+      "addr:housenumber": "1037",
+      "website": "https://www.instagram.com/mrhoppysantamonica/"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/972968808",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem interesse turístico claro nas fontes.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "nefasta-cervejaria",
+    "kind": "bar",
+    "display_name": "Nefasta Cervejaria",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cervejaria em Santa Mônica, aberta de terça a sábado à noite segundo o OSM, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Tu-Sa 17:00-24:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "limited"
+    },
+    "review_notes": [
+      "Confirmar se produz cerveja própria."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10600268080",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Santa Mônica é interior, sem vista do pôr do sol.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "o-lupuloso-beer-shop",
+    "kind": "bar",
+    "display_name": "O Lupuloso Beer Shop",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.3,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Loja e bar de cervejas em Santa Mônica, aberto à noite segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "18:00-23:00"
+    },
+    "review_notes": [
+      "\"Beer shop\" pode ser mais loja que bar; confirmar se tem consumo no local."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14148646485",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "ori-bar-e-mercearia",
+    "kind": "bar",
+    "display_name": "ORI Bar e Mercearia",
+    "skip": {
+      "reason": "Bar e mercearia de bairro residencial, sem interesse turístico."
+    },
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e mercearia no Abraão, no Continente, aberto todos os dias segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Su 06:30-24:00",
+      "addr:street": "Rua João Meirelles",
+      "addr:housenumber": "1153",
+      "addr:suburb": "Abraão"
+    },
+    "review_notes": [
+      "Bairro residencial do Continente; útil só para quem se hospeda perto.",
+      "Parece da mesma marca do ORI Boteco Santa Mônica."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13057010594",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Bairro residencial do Continente, útil só a quem se hospeda perto.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "ori-boteco-santa-monica",
+    "kind": "bar",
+    "display_name": "ORI Boteco Santa Mônica",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco em Santa Mônica com pastel e almôndega no cardápio, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "cuisine": "pastel;almôndega",
+      "addr:street": "Avenida Madre Benvenuta",
+      "addr:housenumber": "1028",
+      "addr:suburb": "Santa Mônica"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/222967448",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "quintal-acoriano-bar",
+    "kind": "bar",
+    "display_name": "Quintal Açoriano Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "heritage": 0.5,
+      "crowd": 0.5,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro aberto de dia segundo o OSM, com nome que remete à herança açoriana."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "review_notes": [
+      "Posição e horário iguais aos de outros bares do Mercado Público; confirmar que fica lá.",
+      "Sem tag cuisine."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889893",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "quiosque-da-brahma",
+    "kind": "bar",
+    "display_name": "Quiosque da Brahma",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.1,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Quiosque de chope no Centro, aberto de dia segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "review_notes": [
+      "Posição e horário iguais aos de outros bares do Mercado Público; confirmar que fica lá."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889838",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "rabodigalo-santa-monica",
+    "kind": "bar",
+    "display_name": "Rabodigalo",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub em Santa Mônica, aberto à noite segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "opening_hours": "18:00-00:00"
+    },
+    "review_notes": [
+      "Id com sufixo sugere outra unidade em outro lote; conferir."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14148646484",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "taverna-jester",
+    "kind": "bar",
+    "display_name": "Taverna Jester",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub temático (taverna) no João Paulo."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "website": "http://tavernajester.com.br"
+    },
+    "review_notes": [
+      "Tema de taverna vem só do nome; horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/543916122",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trapiche-bar",
+    "kind": "bar",
+    "display_name": "Trapiche Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.2,
+      "heritage": 0.4,
+      "crowd": 0.5,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de frutos do mar no Centro, aberto de dia segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "cuisine": "seafood",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "review_notes": [
+      "Posição e horário iguais aos de outros bares do Mercado Público; confirmar que fica lá."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889834",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "vo-diloca-gastrobar",
+    "kind": "bar",
+    "display_name": "Vô Dilóca Gastrobar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "nightlife": 0.3,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Gastrobar no Carianos, perto do aeroporto, com almoço e jantar nos dias úteis segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "opening_hours": "Mo-Fr 11:00-14:00,18:00-00:00; Sa 18:00-00:00; PH off",
+      "phone": "+55 48 98462 2030",
+      "contact:instagram": "https://www.instagram.com/vodilocagastrobar/",
+      "addr:street": "Avenida Deputado Diomício Freitas",
+      "addr:housenumber": "3062",
+      "addr:suburb": "Carianos"
+    },
+    "review_notes": [
+      "Pode servir para quem chega ou sai pelo aeroporto; sem tag cuisine."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/412779563",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "vodu-bar",
+    "kind": "bar",
+    "display_name": "Vodu Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro com hambúrgueres de carne e veganos, aberto de terça a sábado à noite."
+    ],
+    "description": "Hambúrgueres de carne e veganos e batatas fritas.",
+    "facts": {
+      "amenity": "pub",
+      "description": "Meat Burgers, Vegan Burgers and Fryes",
+      "opening_hours": "Tu-Sa 18:00-24:00",
+      "contact:phone": "+55 48 3024-9413",
+      "internet_access": "wlan",
+      "addr:street": "Rua Victor Meirelles",
+      "addr:housenumber": "154"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/905100255",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  }
+]

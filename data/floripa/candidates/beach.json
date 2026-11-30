@@ -1,0 +1,1673 @@
+[
+  {
+    "id": "jurere",
+    "kind": "beach",
+    "name": "Jurerê",
+    "osm": "relation/3418711",
+    "geo": {
+      "lat": -27.434902,
+      "lng": -48.498177
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2131086",
+      "wikipedia": "pt:Jurerê"
+    },
+    "wikidata": {
+      "id": "Q2131086",
+      "description": "bairro do Florianópolis",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Jurer%C3%AA",
+      "image": {
+        "file": "Jurerê.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jurer%C3%AA.jpg/1280px-Jurer%C3%AA.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Jurer%C3%AA.jpg",
+        "author": "Rodrigo.Argenton",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/3418711",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2131086",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ponta-da-ilhota",
+    "kind": "beach",
+    "name": "Ponta da Ilhota",
+    "osm": "relation/13105804",
+    "geo": {
+      "lat": -27.605997,
+      "lng": -48.572511
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13105804",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-brava",
+    "kind": "beach",
+    "name": "Praia Brava",
+    "osm": "relation/6436272",
+    "geo": {
+      "lat": -27.399279,
+      "lng": -48.412915
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "access": "yes",
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6436272",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-comprida",
+    "kind": "beach",
+    "name": "Praia Comprida",
+    "osm": "way/1575839458",
+    "geo": {
+      "lat": -27.514774,
+      "lng": -48.515994
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "natural": "beach"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1575839458",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-armacao",
+    "kind": "beach",
+    "name": "Praia da Armação",
+    "osm": "relation/6442370",
+    "geo": {
+      "lat": -27.736022,
+      "lng": -48.506638
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand",
+      "tourism": "attraction",
+      "wikidata": "Q2416446",
+      "wikipedia": "pt:Praia da Armação do Pântano do Sul"
+    },
+    "wikidata": {
+      "id": "Q2416446",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_da_Arma%C3%A7%C3%A3o_do_P%C3%A2ntano_do_Sul",
+      "image": {
+        "file": "Praia da Armação do Pântano do Sul.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Praia_da_Arma%C3%A7%C3%A3o_do_P%C3%A2ntano_do_Sul.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_da_Arma%C3%A7%C3%A3o_do_P%C3%A2ntano_do_Sul.jpg",
+        "author": "Simone Villas Boas",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6442370",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2416446",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-barra-da-lagoa",
+    "kind": "beach",
+    "name": "Praia da Barra da Lagoa",
+    "osm": "relation/4199191",
+    "geo": {
+      "lat": -27.57132,
+      "lng": -48.425775
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4199191",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-barra-do-sambaqui",
+    "kind": "beach",
+    "name": "Praia da Barra do Sambaqui",
+    "osm": "relation/6464179",
+    "geo": {
+      "lat": -27.488346,
+      "lng": -48.538509
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464179",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-cachoeira-do-bom-jesus",
+    "kind": "beach",
+    "name": "Praia da Cachoeira do Bom Jesus",
+    "osm": "relation/6448200",
+    "geo": {
+      "lat": -27.418918,
+      "lng": -48.438625
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2480021"
+    },
+    "wikidata": {
+      "id": "Q2480021",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6448200",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2480021",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-caiacanga-acu-norte",
+    "kind": "beach",
+    "name": "Praia da Caiacanga-Açú Norte",
+    "osm": "way/660569129",
+    "geo": {
+      "lat": -27.760149,
+      "lng": -48.574384
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660569129",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-caiacanga-acu-sul",
+    "kind": "beach",
+    "name": "Praia da Caiacanga-Açu Sul",
+    "osm": "relation/6701168",
+    "geo": {
+      "lat": -27.7659,
+      "lng": -48.57662
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6701168",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-caieira-da-barra-do-sul",
+    "kind": "beach",
+    "name": "Praia da Caieira da Barra do Sul",
+    "osm": "relation/7563867",
+    "geo": {
+      "lat": -27.816981,
+      "lng": -48.563895
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7563867",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-daniela",
+    "kind": "beach",
+    "name": "Praia da Daniela",
+    "osm": "relation/6464169",
+    "geo": {
+      "lat": -27.448872,
+      "lng": -48.533084
+    },
+    "neighborhood": "daniela",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q1915052"
+    },
+    "wikidata": {
+      "id": "Q1915052",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464169",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q1915052",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-freguesia-do-ribeirao-da-ilha",
+    "kind": "beach",
+    "name": "Praia da Freguesia do Ribeirão da Ilha",
+    "osm": "relation/6690006",
+    "geo": {
+      "lat": -27.719994,
+      "lng": -48.564564
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6690006",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-galheta",
+    "kind": "beach",
+    "name": "Praia da Galheta",
+    "osm": "relation/6455058",
+    "geo": {
+      "lat": -27.593484,
+      "lng": -48.424506
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "website": "https://g1.globo.com/sc/santa-catarina/noticia/2023/12/26/conhecida-pelo-nudismo-em-florianopolis-praia-da-galheta-nao-tem-permissao-legal-para-pratica-entenda.ghtml",
+      "wikidata": "Q2150203",
+      "wikipedia": "pt:Praia da Galheta"
+    },
+    "wikidata": {
+      "id": "Q2150203",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_da_Galheta",
+      "image": {
+        "file": "Monumento Natural Municipal da Galheta jaideraf (09).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Monumento_Natural_Municipal_da_Galheta_jaideraf_%2809%29.jpg/1280px-Monumento_Natural_Municipal_da_Galheta_jaideraf_%2809%29.jpg",
+        "width": 1280,
+        "height": 720,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Monumento_Natural_Municipal_da_Galheta_jaideraf_(09).jpg",
+        "author": "Jaideraf",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455058",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2150203",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-joaquina",
+    "kind": "beach",
+    "name": "Praia da Joaquina",
+    "osm": "relation/6455059",
+    "geo": {
+      "lat": -27.634466,
+      "lng": -48.453201
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand",
+      "tourism": "attraction",
+      "wikidata": "Q2457088",
+      "wikipedia": "pt:Praia da Joaquina"
+    },
+    "wikidata": {
+      "id": "Q2457088",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_da_Joaquina",
+      "image": {
+        "file": "Joaquina centro.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Joaquina_centro.JPG/1280px-Joaquina_centro.JPG",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Joaquina_centro.JPG",
+        "author": "Herbert VAlterE",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455059",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2457088",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-lagoinha",
+    "kind": "beach",
+    "name": "Praia da Lagoinha",
+    "osm": "relation/13184048",
+    "geo": {
+      "lat": -27.388935,
+      "lng": -48.424903
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q3107195"
+    },
+    "wikidata": {
+      "id": "Q3107195",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Lagoinha_(Florian%C3%B3polis)",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13184048",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3107195",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-lagoinha-do-leste",
+    "kind": "beach",
+    "name": "Praia da Lagoinha do Leste",
+    "osm": "relation/6442368",
+    "geo": {
+      "lat": -27.773895,
+      "lng": -48.48549
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2120707",
+      "wikipedia": "pt:Praia da Lagoinha do Leste"
+    },
+    "wikidata": {
+      "id": "Q2120707",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_da_Lagoinha_do_Leste",
+      "image": {
+        "file": "Morro Da Coroa Praia Lagoinha Do Leste (242401955).jpeg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Morro_Da_Coroa_Praia_Lagoinha_Do_Leste_%28242401955%29.jpeg/1280px-Morro_Da_Coroa_Praia_Lagoinha_Do_Leste_%28242401955%29.jpeg",
+        "width": 1280,
+        "height": 853,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Morro_Da_Coroa_Praia_Lagoinha_Do_Leste_(242401955).jpeg",
+        "author": "Paulo Cameli",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6442368",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2120707",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-saudade",
+    "kind": "beach",
+    "name": "Praia da Saudade",
+    "osm": "relation/7889565",
+    "geo": {
+      "lat": -27.611642,
+      "lng": -48.579626
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7889565",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-tapera",
+    "kind": "beach",
+    "name": "Praia da Tapera",
+    "osm": "way/491772433",
+    "geo": {
+      "lat": -27.688606,
+      "lng": -48.568868
+    },
+    "neighborhood": "tapera-da-base",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/491772433",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-das-palmeiras",
+    "kind": "beach",
+    "name": "Praia das Palmeiras",
+    "osm": "relation/8311414",
+    "geo": {
+      "lat": -27.616045,
+      "lng": -48.595728
+    },
+    "neighborhood": "itaguacu",
+    "region": "continente",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8311414",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-canajure",
+    "kind": "beach",
+    "name": "Praia de Canajurê",
+    "osm": "relation/7966689",
+    "geo": {
+      "lat": -27.433358,
+      "lng": -48.480306
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q606880"
+    },
+    "wikidata": {
+      "id": "Q606880",
+      "description": "praia localizada em Florianópolis, Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_de_Canajur%C3%AA",
+      "image": {
+        "file": "Vista da praia de Canajurê.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vista_da_praia_de_Canajur%C3%AA.jpg/1280px-Vista_da_praia_de_Canajur%C3%AA.jpg",
+        "width": 1280,
+        "height": 851,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Vista_da_praia_de_Canajur%C3%AA.jpg",
+        "author": "Ricardosdag",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7966689",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q606880",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-canasvieiras",
+    "kind": "beach",
+    "name": "Praia de Canasvieiras",
+    "osm": "relation/6436280",
+    "geo": {
+      "lat": -27.426823,
+      "lng": -48.461136
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2104652",
+      "wikipedia": "pt:Canasvieiras"
+    },
+    "wikidata": {
+      "id": "Q2104652",
+      "description": "bairro do município de Florianópolis, Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Canasvieiras",
+      "image": {
+        "file": "Brasil - Florianópolis - Canasvieiras - vista playa 3.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Brasil_-_Florian%C3%B3polis_-_Canasvieiras_-_vista_playa_3.jpg/1280px-Brasil_-_Florian%C3%B3polis_-_Canasvieiras_-_vista_playa_3.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Brasil_-_Florian%C3%B3polis_-_Canasvieiras_-_vista_playa_3.jpg",
+        "author": "Leandro Kibisz",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6436280",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2104652",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-ponta-das-canas",
+    "kind": "beach",
+    "name": "Praia de Ponta das Canas",
+    "osm": "relation/4453499",
+    "geo": {
+      "lat": -27.402911,
+      "lng": -48.43186
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "access": "yes",
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2874320"
+    },
+    "wikidata": {
+      "id": "Q2874320",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Ponta_das_Canas",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4453499",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2874320",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-barcela",
+    "kind": "beach",
+    "name": "Praia do Barcela",
+    "osm": "relation/13504665",
+    "geo": {
+      "lat": -27.557107,
+      "lng": -48.515176
+    },
+    "neighborhood": "joao-paulo",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13504665",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-bom-abrigo",
+    "kind": "beach",
+    "name": "Praia do Bom Abrigo",
+    "osm": "relation/6464173",
+    "geo": {
+      "lat": -27.611829,
+      "lng": -48.59747
+    },
+    "neighborhood": "bom-abrigo",
+    "region": "continente",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q3401234"
+    },
+    "wikidata": {
+      "id": "Q3401234",
+      "description": null,
+      "wikipedia_url": null,
+      "image": {
+        "file": "Esculturas do mar.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Esculturas_do_mar.JPG/1280px-Esculturas_do_mar.JPG",
+        "width": 1280,
+        "height": 853,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Esculturas_do_mar.JPG",
+        "author": "Raku90",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464173",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3401234",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-cacupe-grande",
+    "kind": "beach",
+    "name": "Praia do Cacupé Grande",
+    "osm": "relation/9244984",
+    "geo": {
+      "lat": -27.542536,
+      "lng": -48.525557
+    },
+    "neighborhood": "cacupe",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9244984",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-campeche",
+    "kind": "beach",
+    "name": "Praia do Campeche",
+    "osm": "relation/6455060",
+    "geo": {
+      "lat": -27.685981,
+      "lng": -48.485816
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand",
+      "tourism": "attraction",
+      "wikidata": "Q1945126",
+      "wikipedia": "pt:Praia do Campeche"
+    },
+    "wikidata": {
+      "id": "Q1945126",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Campeche",
+      "image": {
+        "file": "Ilha do Campeche von NW.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ilha_do_Campeche_von_NW.JPG/1280px-Ilha_do_Campeche_von_NW.JPG",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Ilha_do_Campeche_von_NW.JPG",
+        "author": "Der Kolonist",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455060",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q1945126",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-forte",
+    "kind": "beach",
+    "name": "Praia do Forte",
+    "osm": "relation/7067388",
+    "geo": {
+      "lat": -27.435081,
+      "lng": -48.51991
+    },
+    "neighborhood": "praia-do-forte",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2539131",
+      "wikipedia": "pt:Praia do Forte (Florianópolis)"
+    },
+    "wikidata": {
+      "id": "Q2539131",
+      "description": "praia brasileira no município de Florianópolis, estado de Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Forte_(Florian%C3%B3polis)",
+      "image": {
+        "file": "Praia do Forte-Florianopolis-Brasil.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Praia_do_Forte-Florianopolis-Brasil.JPG/1280px-Praia_do_Forte-Florianopolis-Brasil.JPG",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_do_Forte-Florianopolis-Brasil.JPG",
+        "author": "Lionel Baur",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7067388",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2539131",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-gravata",
+    "kind": "beach",
+    "name": "Praia do Gravatá",
+    "osm": "relation/6455061",
+    "geo": {
+      "lat": -27.613421,
+      "lng": -48.433606
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2920064",
+      "wikipedia": "pt:Praia do Gravatá (Florianópolis)"
+    },
+    "wikidata": {
+      "id": "Q2920064",
+      "description": "praia em Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Gravat%C3%A1_(Florian%C3%B3polis)",
+      "image": {
+        "file": "Praia do Gravatá.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Praia_do_Gravat%C3%A1.jpg/1280px-Praia_do_Gravat%C3%A1.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_do_Gravat%C3%A1.jpg",
+        "author": "Hector Garcia",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455061",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2920064",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-hipolito",
+    "kind": "beach",
+    "name": "Praia do Hipólito",
+    "osm": "relation/9244982",
+    "geo": {
+      "lat": -27.53233,
+      "lng": -48.525547
+    },
+    "neighborhood": "cacupe",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9244982",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-itaguacu",
+    "kind": "beach",
+    "name": "Praia do Itaguaçu",
+    "osm": "relation/7889564",
+    "geo": {
+      "lat": -27.61687,
+      "lng": -48.590666
+    },
+    "neighborhood": "itaguacu",
+    "region": "continente",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7889564",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-matadeiro",
+    "kind": "beach",
+    "name": "Praia do Matadeiro",
+    "osm": "relation/6442371",
+    "geo": {
+      "lat": -27.754448,
+      "lng": -48.49807
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand",
+      "tourism": "attraction",
+      "wikidata": "Q588991",
+      "wikipedia": "pt:Praia do Matadeiro"
+    },
+    "wikidata": {
+      "id": "Q588991",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Matadeiro",
+      "image": {
+        "file": "Praia do Matadeiro Florianopolis-SC By Mauro Soares - panoramio.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Praia_do_Matadeiro_Florianopolis-SC_By_Mauro_Soares_-_panoramio.jpg/1280px-Praia_do_Matadeiro_Florianopolis-SC_By_Mauro_Soares_-_panoramio.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_do_Matadeiro_Florianopolis-SC_By_Mauro_Soares_-_panoramio.jpg",
+        "author": "Mauro Soares",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6442371",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q588991",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-meio",
+    "kind": "beach",
+    "name": "Praia do Meio",
+    "osm": "relation/9259456",
+    "geo": {
+      "lat": -27.613854,
+      "lng": -48.584878
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9259456",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-mocambique",
+    "kind": "beach",
+    "name": "Praia do Moçambique",
+    "osm": "relation/4278016",
+    "geo": {
+      "lat": -27.524148,
+      "lng": -48.40533
+    },
+    "neighborhood": "mocambique",
+    "region": "leste",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand",
+      "tourism": "attraction",
+      "wikidata": "Q2091560",
+      "wikipedia": "pt:Praia do Moçambique"
+    },
+    "wikidata": {
+      "id": "Q2091560",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Mo%C3%A7ambique",
+      "image": {
+        "file": "Praia de Moçambique.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Praia_de_Mo%C3%A7ambique.jpg/1280px-Praia_de_Mo%C3%A7ambique.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_de_Mo%C3%A7ambique.jpg",
+        "author": "Rodrigo Soldon",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4278016",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2091560",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-morro-das-pedras",
+    "kind": "beach",
+    "name": "Praia do Morro das Pedras",
+    "osm": "relation/6872878",
+    "geo": {
+      "lat": -27.710704,
+      "lng": -48.499496
+    },
+    "neighborhood": "morro-das-pedras",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2485733",
+      "wikipedia": "fr:Praia do Morro das Pedras"
+    },
+    "wikidata": {
+      "id": "Q2485733",
+      "description": null,
+      "wikipedia_url": null,
+      "image": {
+        "file": "Praia do Morro da Pedras, lado da Armação.JPG",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Praia_do_Morro_da_Pedras%2C_lado_da_Arma%C3%A7%C3%A3o.JPG",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_do_Morro_da_Pedras,_lado_da_Arma%C3%A7%C3%A3o.JPG",
+        "author": "Herbert VAlterE",
+        "license": "CC BY 2.5",
+        "license_url": "https://creativecommons.org/licenses/by/2.5"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6872878",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2485733",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-pantano-do-sul",
+    "kind": "beach",
+    "name": "Praia do Pântano do Sul",
+    "osm": "relation/6464167",
+    "geo": {
+      "lat": -27.785795,
+      "lng": -48.518795
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464167",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-paulino",
+    "kind": "beach",
+    "name": "Praia do Paulino",
+    "osm": "node/13113435732",
+    "geo": {
+      "lat": -27.48471,
+      "lng": -48.536297
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {
+      "place": "neighbourhood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13113435732",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-pontal",
+    "kind": "beach",
+    "name": "Praia do Pontal",
+    "osm": "relation/6464174",
+    "geo": {
+      "lat": -27.456487,
+      "lng": -48.544601
+    },
+    "neighborhood": "daniela",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2498044"
+    },
+    "wikidata": {
+      "id": "Q2498044",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464174",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2498044",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-rio-das-pacas",
+    "kind": "beach",
+    "name": "Praia do Rio das Pacas",
+    "osm": "relation/6464170",
+    "geo": {
+      "lat": -27.794312,
+      "lng": -48.533438
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2467681",
+      "wikipedia": "pt:Praia da Solidão"
+    },
+    "wikidata": {
+      "id": "Q2467681",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_da_Solid%C3%A3o",
+      "image": {
+        "file": "Praia da Solidão.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Praia_da_Solid%C3%A3o.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_da_Solid%C3%A3o.jpg",
+        "author": "stummjr",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6464170",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2467681",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-rio-tavares",
+    "kind": "beach",
+    "name": "Praia do Rio Tavares",
+    "osm": "relation/13108776",
+    "geo": {
+      "lat": -27.654372,
+      "lng": -48.467791
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13108776",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-rita",
+    "kind": "beach",
+    "name": "Praia do Rita",
+    "osm": "relation/6942488",
+    "geo": {
+      "lat": -27.722963,
+      "lng": -48.564139
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6942488",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-sambaqui",
+    "kind": "beach",
+    "name": "Praia do Sambaqui",
+    "osm": "way/317401764",
+    "geo": {
+      "lat": -27.491187,
+      "lng": -48.531321
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/317401764",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-santinho",
+    "kind": "beach",
+    "name": "Praia do Santinho",
+    "osm": "relation/6448201",
+    "geo": {
+      "lat": -27.458016,
+      "lng": -48.373986
+    },
+    "neighborhood": "santinho",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q2228618",
+      "wikipedia": "fr:Praia do Santinho"
+    },
+    "wikidata": {
+      "id": "Q2228618",
+      "description": null,
+      "wikipedia_url": null,
+      "image": {
+        "file": "Monumento na Praia do Santinho.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Monumento_na_Praia_do_Santinho.jpg/1280px-Monumento_na_Praia_do_Santinho.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Monumento_na_Praia_do_Santinho.jpg",
+        "author": "Piloto de monóculo",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6448201",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2228618",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-saquinho",
+    "kind": "beach",
+    "name": "Praia do Saquinho",
+    "osm": "relation/6872947",
+    "geo": {
+      "lat": -27.518636,
+      "lng": -48.442291
+    },
+    "neighborhood": "costa-da-lagoa",
+    "region": "lagoa",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6872947",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-teodoro",
+    "kind": "beach",
+    "name": "Praia do Teodoro",
+    "osm": "relation/9244983",
+    "geo": {
+      "lat": -27.537129,
+      "lng": -48.528661
+    },
+    "neighborhood": "cacupe",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9244983",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-ze-da-benta",
+    "kind": "beach",
+    "name": "Praia do Zé da Benta",
+    "osm": "relation/9244981",
+    "geo": {
+      "lat": -27.533942,
+      "lng": -48.526314
+    },
+    "neighborhood": "cacupe",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9244981",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-dos-ingleses",
+    "kind": "beach",
+    "name": "Praia dos Ingleses",
+    "osm": "relation/6435396",
+    "geo": {
+      "lat": -27.429482,
+      "lng": -48.386915
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand",
+      "tourism": "attraction",
+      "wikidata": "Q2184059",
+      "wikipedia": "pt:Praia dos Ingleses"
+    },
+    "wikidata": {
+      "id": "Q2184059",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_dos_Ingleses",
+      "image": {
+        "file": "Praia dos Ingleses, Florianópolis (janeiro 2006).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Praia_dos_Ingleses%2C_Florian%C3%B3polis_%28janeiro_2006%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_dos_Ingleses,_Florian%C3%B3polis_(janeiro_2006).jpg",
+        "author": "Eliane QAlterE",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6435396",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2184059",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-dos-naufragados",
+    "kind": "beach",
+    "name": "Praia dos Naufragados",
+    "osm": "relation/6447784",
+    "geo": {
+      "lat": -27.834023,
+      "lng": -48.563352
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6447784",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-mole",
+    "kind": "beach",
+    "name": "Praia Mole",
+    "osm": "node/1434799697",
+    "geo": {
+      "lat": -27.603433,
+      "lng": -48.437007
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "place": "neighbourhood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1434799697",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-saquinho",
+    "kind": "beach",
+    "name": "Praia Saquinho",
+    "osm": "relation/6873002",
+    "geo": {
+      "lat": -27.803919,
+      "lng": -48.536915
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6873002",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praia-seca",
+    "kind": "beach",
+    "name": "Praia Seca",
+    "osm": "node/8607999247",
+    "geo": {
+      "lat": -27.548713,
+      "lng": -48.461378
+    },
+    "neighborhood": "costa-da-lagoa",
+    "region": "lagoa",
+    "tags": {
+      "place": "neighbourhood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8607999247",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "prainha-do-leste",
+    "kind": "beach",
+    "name": "Prainha do Leste",
+    "osm": "relation/6872948",
+    "geo": {
+      "lat": -27.574159,
+      "lng": -48.421072
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6872948",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

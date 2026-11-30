@@ -1,0 +1,4702 @@
+[
+  {
+    "id": "cachoeira-arco-iris",
+    "kind": "attraction",
+    "display_name": "Cachoeira Arco-Íris",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cachoeira na região do centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3940862501",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-arroio-da-boca-da-serra",
+    "kind": "attraction",
+    "display_name": "Cachoeira Arroio da Boca da Serra",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "effort": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cachoeira na serra leste, ao fim da trilha de mesmo nome."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "Liga com a trilha-da-cachoeira-arroio-da-boca-da-serra deste lote; avaliar se vira um item só."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3858825953",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-boca-da-serra",
+    "kind": "attraction",
+    "display_name": "Cachoeira Boca da Serra",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cachoeira na serra leste de Urubici, perto do vale do Rio do Bispo."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "Nome parecido com Cachoeira Arroio da Boca da Serra, a ~2 km; confirmar se são quedas diferentes.",
+      "OSM não diz como é o acesso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8753809688",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-da-esfinge",
+    "kind": "attraction",
+    "display_name": "Cachoeira da Esfinge",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.7,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3362653120",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-da-neve",
+    "kind": "attraction",
+    "display_name": "Cachoeira da Neve",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4864931347",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-da-paixao",
+    "kind": "attraction",
+    "display_name": "Cachoeira da Paixão",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4655002094",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-da-saudade",
+    "kind": "attraction",
+    "display_name": "Cachoeira da Saudade",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8285502531",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-da-varginha",
+    "kind": "attraction",
+    "display_name": "Cachoeira da Varginha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.7,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3507809369",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-da-vitoria",
+    "kind": "attraction",
+    "display_name": "Cachoeira da Vitória",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8285502427",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-de-sao-pedro",
+    "kind": "attraction",
+    "display_name": "Cachoeira de São Pedro",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.7,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8753804843",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-do-fritz",
+    "kind": "attraction",
+    "display_name": "Cachoeira do Fritz",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.7,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3507809238",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-do-papua",
+    "kind": "attraction",
+    "display_name": "Cachoeira do Papuã",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança).",
+      "Há o Mirante Cascata Papuã (lote 003); avaliar se vira um item só."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2903616645",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-do-peixinho",
+    "kind": "attraction",
+    "display_name": "Cachoeira do Peixinho",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.5,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4655002095",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-do-rio-canoas",
+    "kind": "attraction",
+    "display_name": "Cachoeira do Rio Canoas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/601689005",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-do-rio-da-cobras",
+    "kind": "attraction",
+    "display_name": "Cachoeira do Rio das Cobras",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.7,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança).",
+      "Nome no OSM é \"Rio da Cobras\"; display_name corrigido para \"Rio das Cobras\", confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5862374115",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-do-xaxim",
+    "kind": "attraction",
+    "display_name": "Cachoeira do Xaxim",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região de Vacas Gordas e Mundo Novo, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8765748967",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-dos-namorados",
+    "kind": "attraction",
+    "display_name": "Cachoeira dos Namorados",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "Acesso pela Trilha da Cachoeira dos Namorados (lote 001); avaliar se vira um item só."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5771055618",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-dos-vacarianos",
+    "kind": "attraction",
+    "display_name": "Cachoeira dos Vacarianos",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "kids": 0.3,
+      "effort": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Marcada como atração turística no OSM, mas sem horário nem preço; confirmar se há cobrança."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3940862741",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-ildo-borba",
+    "kind": "attraction",
+    "display_name": "Cachoeira Ildo Borba",
+    "skip": {
+      "reason": "Nome de pessoa sugere propriedade particular; sem confirmação de visita pública."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.5,
+      "hidden_gem": 0.7,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança).",
+      "Nome de pessoa sugere propriedade particular; confirmar se recebe visitantes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8753816600",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Nome de pessoa sugere propriedade particular; sem confirmação de visita pública.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-pe-de-cortica",
+    "kind": "attraction",
+    "display_name": "Cachoeira Pé de Cortiça",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3940862508",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-rio-dos-bugres",
+    "kind": "attraction",
+    "display_name": "Cachoeira Rio dos Bugres",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "hidden_gem": 0.5,
+      "kids": 0.3,
+      "effort": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "Há três mirantes da cachoeira no lote 003; avaliar se viram um item só.",
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4315743953",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-surpresa",
+    "kind": "attraction",
+    "display_name": "Cachoeira Surpresa",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.5,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3940862511",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cachoeira-tres-irmas",
+    "kind": "attraction",
+    "display_name": "Cachoeira Três Irmãs",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2903616714",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cascata-da-bigorna",
+    "kind": "attraction",
+    "display_name": "Cascata da Bigorna",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "Há o Mirante Cascata da Bigorna (lote 003); avaliar se vira um item só.",
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5862373956",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cascata-do-avencal",
+    "kind": "attraction",
+    "display_name": "Cascata do Avencal",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.8,
+      "hidden_gem": 0.2,
+      "kids": 0.4,
+      "effort": 0.2,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água perto do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Marcada como atração turística no OSM; confirmar se há cobrança de entrada e horários.",
+      "Há o Restaurante Cascata do Avencal (lote 004) e o café Guardião do Avencal perto."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2903612767",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cascata-mundo-novo",
+    "kind": "attraction",
+    "display_name": "Cascata Mundo Novo",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região do centro de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança).",
+      "Nome cita Mundo Novo, mas a região calculada é o centro; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8752978847",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cascata-veu-de-noiva",
+    "kind": "attraction",
+    "display_name": "Cascata Véu de Noiva",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "hidden_gem": 0.4,
+      "kids": 0.3,
+      "effort": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na serra leste de Urubici, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Marcada como atração turística no OSM, mas sem horário nem preço; confirmar se há cobrança."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1010835106",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cascatinha",
+    "kind": "attraction",
+    "display_name": "Cascatinha",
+    "skip": {
+      "reason": "Nome genérico, sem acesso nem interesse confirmados; fica fora até confirmar."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.4,
+      "hidden_gem": 0.7,
+      "kids": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região de Vacas Gordas e Mundo Novo, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "Nome genérico; confirmar se tem interesse turístico.",
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8765745816",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Nome genérico, sem acesso nem interesse confirmados; fica fora até confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "cavernas-do-rio-dos-bugres",
+    "kind": "attraction",
+    "display_name": "Cavernas do Rio dos Bugres",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "hidden_gem": 0.6,
+      "photogenic": 0.5,
+      "kids": 0.3,
+      "effort": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Entrada de cavernas na região do Rio dos Bugres, marcada como atração turística no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "cave_entrance",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Confirmar se a visita é guiada, paga ou feita em propriedade particular.",
+      "Confirmar segurança para crianças dentro das cavernas."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2680720953",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "gruta-nossa-senhora-de-lurdes",
+    "kind": "attraction",
+    "display_name": "Gruta Nossa Senhora de Lourdes",
+    "skip": {
+      "reason": "Oratório de beira de estrada, 20 min; sem interesse como programa de roteiro."
+    },
+    "affinity": {
+      "culture": 0.3,
+      "heritage": 0.3,
+      "rural": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena gruta religiosa à beira do caminho, boa parada rápida no trajeto pela serra."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "wayside_shrine"
+    },
+    "review_notes": [
+      "É um oratório de beira de estrada (wayside_shrine); avaliar se vale como parada no roteiro.",
+      "Grafia no OSM é \"Lurdes\"; display_name usa \"Lourdes\", confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1010835140",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Oratório de beira de estrada, 20 min; sem interesse como programa de roteiro.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "inscricoes-rupestres",
+    "kind": "attraction",
+    "display_name": "Inscrições Rupestres",
+    "skip": null,
+    "affinity": {
+      "culture": 0.7,
+      "heritage": 0.6,
+      "hidden_gem": 0.4,
+      "nature": 0.4,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Sítio arqueológico com inscrições rupestres, no bairro Brasília, perto do centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "archaeological_site",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Confirmar se a visita é livre ou paga e se fica em propriedade particular.",
+      "Fica junto ao café Guardião do Avencal (lote 004)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2680720949",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-da-passarela-de-vidro",
+    "kind": "attraction",
+    "display_name": "Mirante da Passarela de Vidro",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.8,
+      "effort": 0.1,
+      "crowd": 0.5,
+      "kids": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante com passarela de vidro (descrição do OSM) na serra leste de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "description": "Passarela de Vidro",
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Fica junto ao Parque Altos Corvo Branco (fee=yes); confirmar se é parte do parque e se é pago.",
+      "Nome no OSM é só \"Mirante 1\"; display_name foi tirado da descrição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9017328178",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-1-cachoeira-rio-dos-bugres",
+    "kind": "attraction",
+    "display_name": "Mirante da Cachoeira Rio dos Bugres",
+    "skip": {
+      "reason": "Duplicata do mesmo ponto de vista; manter só cachoeira-rio-dos-bugres."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante da Cachoeira Rio dos Bugres, na serra leste de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Há três mirantes da mesma cachoeira a poucos metros; os outros dois foram marcados como duplicata.",
+      "Confirmar acesso e se há cobrança."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4041626870",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata do mesmo ponto de vista; manter só cachoeira-rio-dos-bugres.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-2",
+    "kind": "attraction",
+    "display_name": "Mirante 2 da Passarela de Vidro",
+    "skip": {
+      "reason": "Segundo ponto da mesma passarela de vidro de mirante-1, a cerca de 100 m; duplicata."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.8
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Segundo ponto da passarela de vidro na serra leste de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "description": "Passarela de Vidro",
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9809425261",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Segundo ponto da mesma passarela de vidro de mirante-1, a cerca de 100 m; duplicata.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-2-cachoeira-rio-dos-bugres",
+    "kind": "attraction",
+    "display_name": "Mirante 2 da Cachoeira Rio dos Bugres",
+    "skip": {
+      "reason": "Segundo ponto de mirante da mesma cachoeira, a poucos metros do Mirante 1; duplicata."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Segundo mirante da Cachoeira Rio dos Bugres."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9670787117",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Segundo ponto de mirante da mesma cachoeira, a poucos metros do Mirante 1; duplicata.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-3",
+    "kind": "attraction",
+    "display_name": "Mirante 3",
+    "skip": {
+      "reason": "Mirante sem nome a ~1 km do Parque Altos Corvo Branco; provável ponto do circuito do parque."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante na serra leste de Urubici, perto do Parque Altos Corvo Branco."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8294248991",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Mirante sem nome a ~1 km do Parque Altos Corvo Branco; provável ponto do circuito do parque.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-3-cachoeira-rio-dos-bugres",
+    "kind": "attraction",
+    "display_name": "Mirante 3 da Cachoeira Rio dos Bugres",
+    "skip": {
+      "reason": "Terceiro ponto de mirante da mesma cachoeira, a poucos metros do Mirante 1; duplicata."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Terceiro mirante da Cachoeira Rio dos Bugres."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9019217720",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Terceiro ponto de mirante da mesma cachoeira, a poucos metros do Mirante 1; duplicata.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-4",
+    "kind": "attraction",
+    "display_name": "Mirante 4",
+    "skip": {
+      "reason": "Mirante sem nome a ~1 km do Parque Altos Corvo Branco; provável ponto do circuito do parque."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante na serra leste de Urubici, perto do Parque Altos Corvo Branco."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12120676174",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Mirante sem nome a ~1 km do Parque Altos Corvo Branco; provável ponto do circuito do parque.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-5",
+    "kind": "attraction",
+    "display_name": "Mirante 5",
+    "skip": {
+      "reason": "Mirante sem nome a ~1,5 km do Parque Altos Corvo Branco; provável ponto do circuito do parque."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante na serra leste de Urubici, perto do Parque Altos Corvo Branco."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10307230735",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Mirante sem nome a ~1,5 km do Parque Altos Corvo Branco; provável ponto do circuito do parque.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-cascata-da-bigorna",
+    "kind": "attraction",
+    "display_name": "Mirante da Cascata da Bigorna",
+    "skip": {
+      "reason": "Duplicata: mirante da mesma queda; manter cascata-da-bigorna."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3,
+      "hidden_gem": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante da Cascata da Bigorna, na serra leste de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Avaliar se vira um item só com a Cascata da Bigorna (lote 002).",
+      "Confirmar acesso e se há cobrança."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8557466121",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata: mirante da mesma queda; manter cascata-da-bigorna.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-cascata-papua",
+    "kind": "attraction",
+    "display_name": "Mirante da Cascata Papuã",
+    "skip": {
+      "reason": "Duplicata: mirante da mesma queda; manter cachoeira-do-papua."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante da Cascata Papuã, perto do centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Avaliar se vira um item só com a Cachoeira do Papuã (lote 002).",
+      "Confirmar acesso e se há cobrança."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9040891809",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata: mirante da mesma queda; manter cachoeira-do-papua.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-de-urubici",
+    "kind": "attraction",
+    "display_name": "Mirante de Urubici",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.4,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante no bairro Brasília, perto do centro, para ver a cidade e o vale."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Confirmar para que lado é a vista; se for oeste, vale incluir pôr do sol.",
+      "Confirmar se a estrada de acesso é de terra."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1122537932",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-do-parque-nacional-de-sao-joaquim",
+    "kind": "attraction",
+    "display_name": "Mirante do Parque Nacional de São Joaquim (Vacas Gordas)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3,
+      "hidden_gem": 0.5,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante do Parque Nacional de São Joaquim na região de Vacas Gordas e Mundo Novo."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Há outro mirante com nome quase igual na serra leste (mirante-parque-nacional-de-sao-joaquim); são pontos diferentes, a ~22 km.",
+      "Confirmar acesso e regras do Parque Nacional."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8734278117",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-morro-das-cobras",
+    "kind": "attraction",
+    "display_name": "Mirante do Morro das Cobras",
+    "skip": {
+      "reason": "Faz parte da trilha-morro-das-cobras (a ~200 m do Paredão); manter só a trilha."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.5,
+      "kids": 0.3,
+      "hidden_gem": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante no Morro das Cobras, na serra leste, no caminho da trilha de mesmo nome."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Parece ser parte da Trilha do Morro das Cobras (lote 001); avaliar se vira um item só."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420676",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Faz parte da trilha-morro-das-cobras (a ~200 m do Paredão); manter só a trilha.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-parque-nacional-de-sao-joaquim",
+    "kind": "attraction",
+    "display_name": "Mirante do Parque Nacional de São Joaquim (serra leste)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.3,
+      "hidden_gem": 0.5,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante a 1.121 m (OSM) na serra leste, identificado com o nome do Parque Nacional de São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1121",
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Confirmar acesso e regras do Parque Nacional.",
+      "Nome quase igual ao do mirante em Vacas Gordas; o display_name diferencia pela região."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5243546717",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-serra-do-engenheiro-sul",
+    "kind": "attraction",
+    "display_name": "Mirante Sul da Serra do Engenheiro",
+    "skip": {
+      "reason": "Cume sem trilha confirmada; a trilha-serra-do-engenheiro-parte-alta cobre o programa."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.7,
+      "kids": 0.1,
+      "hidden_gem": 0.7,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.345 m segundo o OSM, na Serra do Engenheiro, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1345",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "OSM marca como cume (natural=peak); confirmar se é mirante acessível e por qual trilha.",
+      "Pode ser o destino da Trilha da Serra do Engenheiro (lote 001)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13545051850",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Cume sem trilha confirmada; a trilha-serra-do-engenheiro-parte-alta cobre o programa.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-alegre",
+    "kind": "attraction",
+    "display_name": "Morro Alegre",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.8,
+      "kids": 0.1,
+      "hidden_gem": 0.7,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.755 m segundo o OSM, na região de Vacas Gordas e Mundo Novo, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1755",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "OSM só marca o cume (natural=peak); confirmar se há trilha pública e com que dificuldade.",
+      "Confirmar se o acesso passa por propriedade particular ou exige guia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/645716236",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-comprido",
+    "kind": "attraction",
+    "display_name": "Morro Comprido",
+    "skip": {
+      "reason": "Duplicata: é o destino da trilha-morro-comprido; manter só a trilha."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.8,
+      "kids": 0.1,
+      "hidden_gem": 0.7,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.446 m segundo o OSM, na serra leste, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1446",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "Destino da Trilha do Morro Comprido (lote 001); avaliar se vira um item só.",
+      "Confirmar se o acesso passa por propriedade particular."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4814374997",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata: é o destino da trilha-morro-comprido; manter só a trilha.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-convento-dos-padres",
+    "kind": "attraction",
+    "display_name": "Morro Convento dos Padres",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.8,
+      "kids": 0.1,
+      "hidden_gem": 0.7,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.790 m segundo o OSM, na região de Vacas Gordas e Mundo Novo, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1790",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "OSM só marca o cume (natural=peak); confirmar se há trilha pública e com que dificuldade.",
+      "Confirmar se o acesso passa por propriedade particular ou exige guia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2384613145",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-da-boa-vista",
+    "kind": "attraction",
+    "display_name": "Morro da Boa Vista",
+    "skip": {
+      "reason": "Duplicata: é o cume das duas trilhas do Morro da Boa Vista; manter as trilhas."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.8,
+      "kids": 0.1,
+      "hidden_gem": 0.5,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.823 m segundo o OSM, na serra leste, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1823.49",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "Destino das trilhas do Morro da Boa Vista (lote 001); avaliar se vira um item só.",
+      "Confirmar se exige guia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4024680708",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata: é o cume das duas trilhas do Morro da Boa Vista; manter as trilhas.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-da-cruz",
+    "kind": "attraction",
+    "display_name": "Morro da Cruz",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.8,
+      "kids": 0.1,
+      "hidden_gem": 0.7,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.622 m segundo o OSM, na serra leste, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1622",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "OSM só marca o cume (natural=peak); confirmar se há trilha pública e com que dificuldade.",
+      "Confirmar se o acesso passa por propriedade particular ou exige guia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/534990813",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-da-cruz-2680860876",
+    "kind": "attraction",
+    "display_name": "Morro da Cruz (Campestre)",
+    "skip": {
+      "reason": "Provável duplicata do morro-do-campestre (~200 m); manter aquele."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.8,
+      "kids": 0.1,
+      "hidden_gem": 0.7,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.380 m segundo o OSM, na região de Águas Brancas e Rio dos Bugres, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1380",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "Fica a ~200 m do Morro do Campestre (atração neste lote); pode ser o mesmo morro, confirmar e marcar duplicata se for.",
+      "Confirmar acesso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2680860876",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Provável duplicata do morro-do-campestre (~200 m); manter aquele.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-da-igreja",
+    "kind": "attraction",
+    "display_name": "Morro da Igreja",
+    "skip": null,
+    "affinity": {
+      "nature": 0.9,
+      "photogenic": 0.9,
+      "cold_climate": 0.9,
+      "effort": 0.2,
+      "crowd": 0.5,
+      "hidden_gem": 0.1,
+      "romance": 0.4,
+      "sunset": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Morro de 1.822 m de altitude (OSM), na serra leste de Urubici.",
+      "Programa clássico para quem visita Urubici pela primeira vez, com vista da serra."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1822",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "Confirmar se a visita exige autorização prévia do Parque Nacional e horários de acesso.",
+      "Neblina frequente tira a vista: avaliar regra de clima.",
+      "Confirmar se a estrada final é de terra ou asfalto."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/600214650",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3099025",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-do-campestre",
+    "kind": "attraction",
+    "display_name": "Morro do Campestre",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.3,
+      "rural": 0.4,
+      "kids": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Morro marcado como atração turística no OSM, na Estrada Geral Campestre, ao norte de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Estrada Geral Campestre",
+      "addr:suburb": "Campestre",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "OSM não diz o que há no local (mirante, trilha, formação rochosa) nem se é pago.",
+      "Estrada Geral sugere estrada de terra; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8179104818",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-do-corvo-branco",
+    "kind": "attraction",
+    "display_name": "Morro do Corvo Branco",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.8,
+      "kids": 0.1,
+      "hidden_gem": 0.7,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.668 m segundo o OSM, na serra leste, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1668",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "OSM só marca o cume (natural=peak); confirmar se há trilha pública e com que dificuldade.",
+      "Confirmar se o acesso passa por propriedade particular ou exige guia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1399083097",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-do-parapente-urubici-sc",
+    "kind": "attraction",
+    "display_name": "Morro do Parapente",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.7,
+      "effort": 0.2,
+      "kids": 0.4,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Morro perto do centro de Urubici, aberto todos os dias das 6h às 18h segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "opening_hours": "Mo-Su 06:00-18:00",
+      "addr:street": "Morro do Parapente, S/N - Centro, Urubici - SC, 88650-000",
+      "contact:instagram": "morrodoparapente",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Nome sugere voo de parapente; o OSM não diz se há operação de voos nem preço.",
+      "Confirmar se o acesso de carro até o topo é de terra."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11963634269",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "morro-preto",
+    "kind": "attraction",
+    "display_name": "Morro Preto",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "effort": 0.8,
+      "kids": 0.1,
+      "hidden_gem": 0.7,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume de 1.799 m segundo o OSM, na serra leste, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1799",
+      "natural": "peak"
+    },
+    "review_notes": [
+      "OSM só marca o cume (natural=peak); confirmar se há trilha pública e com que dificuldade.",
+      "Confirmar se o acesso passa por propriedade particular ou exige guia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/534978618",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só o cume no OSM, sem trilha pública confirmada; não indicar subida de 5 h.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "museu-brunken",
+    "kind": "attraction",
+    "display_name": "Museu Brunken",
+    "skip": null,
+    "affinity": {
+      "culture": 0.4,
+      "heritage": 0.3,
+      "kids": 0.3,
+      "rural": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu às margens da rodovia Pedro Fridolin Kunhen, opção para um dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "phone": "+55 49 99952-7046",
+      "addr:street": "Rodovia Pedro Fridolin Kunhen",
+      "tourism": "museum"
+    },
+    "review_notes": [
+      "OSM não diz o tema do acervo nem horários; confirmar antes de recomendar.",
+      "Afinidade de herança cultural é palpite pelo sobrenome; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13332021383",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Herança cultural era palpite pelo sobrenome; baixar afinidade até confirmar o acervo.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "paredao-das-abelhas",
+    "kind": "attraction",
+    "display_name": "Paredão das Abelhas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.7,
+      "effort": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Paredão rochoso na serra leste, perto do Morro das Cobras, marcado como atração turística no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "OSM não descreve o local nem o acesso; confirmar se é visitável sem guia.",
+      "Fica a ~200 m do Mirante do Morro das Cobras; pode ser parte da mesma trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420666",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "paredao-das-abelhas-1479335216",
+    "kind": "attraction",
+    "display_name": "Paredão das Abelhas",
+    "skip": {
+      "reason": "Segundo ponto do mesmo Paredão das Abelhas, a ~40 m do primeiro; duplicata."
+    },
+    "affinity": {
+      "nature": 0.7
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Paredão rochoso na serra leste de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1479335216",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Segundo ponto do mesmo Paredão das Abelhas, a ~40 m do primeiro; duplicata.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "parque-altos-corvo-branco",
+    "kind": "attraction",
+    "display_name": "Parque Altos Corvo Branco",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.8,
+      "effort": 0.3,
+      "crowd": 0.5,
+      "kids": 0.4,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Parque na serra leste, perto do Corvo Branco, aberto das 8h30 às 16h30 segundo o OSM.",
+      "Visita paga (fee=yes no OSM), com mirantes na borda da serra."
+    ],
+    "description": null,
+    "facts": {
+      "fee": "yes",
+      "opening_hours": "Mo-Su 08:30-16:30",
+      "contact:phone": "+55 48 99186-5517;+55 49 99107-6435",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Valor da entrada não está no OSM; buscar fonte.",
+      "Confirmar se a passarela de vidro (Mirante 1) faz parte do parque."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9809425303",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "pedra-furada",
+    "kind": "attraction",
+    "display_name": "Pedra Furada",
+    "skip": {
+      "reason": "Ponto com tag de memorial; a Pedra Furada conhecida é vista do Morro da Igreja. Risco de enganar o viajante."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "culture": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto chamado Pedra Furada perto do centro de Urubici, marcado como memorial no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "memorial"
+    },
+    "review_notes": [
+      "A Pedra Furada mais conhecida de Urubici é vista do Morro da Igreja; este ponto fica perto do Avencal e tem tag historic=memorial. Confirmar o que é.",
+      "Pode ser um marco/réplica e não a formação rochosa; não recomendar como a Pedra Furada sem revisão."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8065071994",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Ponto com tag de memorial; a Pedra Furada conhecida é vista do Morro da Igreja. Risco de enganar o viajante.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "pico-do-horacio",
+    "kind": "attraction",
+    "display_name": "Pico do Horácio",
+    "skip": {
+      "reason": "Só o cume no OSM, sem altitude nem trilha pública confirmada."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.6,
+      "effort": 0.8,
+      "hidden_gem": 0.8,
+      "cold_climate": 0.3,
+      "kids": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pico na região de Águas Brancas, ao norte de Urubici, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "peak"
+    },
+    "review_notes": [
+      "OSM só marca o cume, sem altitude; confirmar se há trilha pública.",
+      "Fica a ~800 m do Pico Santa Clara; avaliar travessia conjunta."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8600196392",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só o cume no OSM, sem altitude nem trilha pública confirmada.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "pico-santa-clara",
+    "kind": "attraction",
+    "display_name": "Pico Santa Clara",
+    "skip": {
+      "reason": "Só o cume no OSM, sem altitude nem trilha pública confirmada."
+    },
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.6,
+      "effort": 0.8,
+      "hidden_gem": 0.8,
+      "cold_climate": 0.3,
+      "kids": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pico na região de Águas Brancas, ao norte de Urubici, para quem gosta de montanha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "peak"
+    },
+    "review_notes": [
+      "OSM só marca o cume, sem altitude; confirmar se há trilha pública.",
+      "Confirmar se o acesso passa por propriedade particular."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8600196393",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só o cume no OSM, sem altitude nem trilha pública confirmada.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-caetano-vieira-de-souza",
+    "kind": "attraction",
+    "display_name": "Praça Caetano Vieira de Souza",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça no bairro Centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/355383545",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-dom-daniel-hostin",
+    "kind": "attraction",
+    "display_name": "Praça Dom Daniel Hostin",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça no bairro Centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/355383525",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-francisco-pereira-de-souza",
+    "kind": "attraction",
+    "display_name": "Praça Francisco Pereira de Souza",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça no bairro Centro de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Se alguma das praças do centro tiver feira ou evento recorrente, reavaliar o skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/355383546",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-joaquina-de-lima-matos",
+    "kind": "attraction",
+    "display_name": "Praça Joaquina de Lima Matos",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça no bairro Nossa Senhora Aparecida de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1474290699",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-padre-jose-goncalves-espindola",
+    "kind": "attraction",
+    "display_name": "Praça Padre José Gonçalves Espíndola",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça no bairro Santa Catarina de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/779577941",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "tres-quedas",
+    "kind": "attraction",
+    "display_name": "Três Quedas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "effort": 0.4,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água na região de Vacas Gordas e Mundo Novo, ao fim da Trilha das Três Quedas."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "Avaliar se vira um item só com a trilha-tres-quedas (lote 001).",
+      "Confirmar se há cobrança de acesso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4861771758",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
+      "at": "2026-11-09"
+    }
+  }
+]

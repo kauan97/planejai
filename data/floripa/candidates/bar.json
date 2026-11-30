@@ -1,0 +1,2646 @@
+[
+  {
+    "id": "a-fabrica-working-bar",
+    "kind": "bar",
+    "name": "A Fábrica Working Bar",
+    "osm": "node/3765288475",
+    "geo": {
+      "lat": -27.591561,
+      "lng": -48.548804
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:phone": "+55 48 3112-1566",
+      "contact:website": "https://www.afabricaworkingbar.com/",
+      "opening_hours": "Tu-Sa 18:00-24:00; Su,Mo,PH off",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3765288475",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "a-magia-do-boteco",
+    "kind": "bar",
+    "name": "A Magia do Boteco",
+    "osm": "node/1460258061",
+    "geo": {
+      "lat": -27.597609,
+      "lng": -48.588421
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "1962",
+      "addr:street": "Rua Santos Saraiva",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1460258061",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "acores-bar-e-restaurante",
+    "kind": "bar",
+    "name": "Açores Bar e Restaurante",
+    "osm": "node/4613241320",
+    "geo": {
+      "lat": -27.507998,
+      "lng": -48.51862
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4613241320",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ambar",
+    "kind": "bar",
+    "name": "Ambar",
+    "osm": "node/6958034988",
+    "geo": {
+      "lat": -27.584454,
+      "lng": -48.543652
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6958034988",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "amo-floripa-cafe-e-bar",
+    "kind": "bar",
+    "name": "Amo Floripa - café & bar",
+    "osm": "way/1554892777",
+    "geo": {
+      "lat": -27.592749,
+      "lng": -48.561824
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "08:00-23:30",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1554892777",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "armada-cervejeira",
+    "kind": "bar",
+    "name": "ARMADA Cervejeira",
+    "osm": "way/1568813291",
+    "geo": {
+      "lat": -27.590395,
+      "lng": -48.513253
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Jonas Alves Messina",
+      "addr:suburb": "Santa Mônica",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1568813291",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "art-s-gastronomia",
+    "kind": "bar",
+    "name": "Art's Gastronomia",
+    "osm": "way/347736303",
+    "geo": {
+      "lat": -27.585537,
+      "lng": -48.546816
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar",
+      "website": "http://artsgastronomia.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/347736303",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "baita-boteco",
+    "kind": "bar",
+    "name": "Baita Boteco",
+    "osm": "way/602244844",
+    "geo": {
+      "lat": -27.612067,
+      "lng": -48.58191
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "2019",
+      "addr:street": "Rua Desembargador Pedro Silva",
+      "addr:suburb": "Coqueiros",
+      "amenity": "pub",
+      "cuisine": "american;burger;churrasco",
+      "opening_hours": "10:00-00:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/602244844",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "balcao-mane",
+    "kind": "bar",
+    "name": "Balcão Mané",
+    "osm": "node/9026889820",
+    "geo": {
+      "lat": -27.597326,
+      "lng": -48.553224
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889820",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-da-alfandega",
+    "kind": "bar",
+    "name": "Bar da Alfândega",
+    "osm": "node/9444532919",
+    "geo": {
+      "lat": -27.598223,
+      "lng": -48.551349
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9444532919",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-da-santinha",
+    "kind": "bar",
+    "name": "Bar da Santinha",
+    "osm": "node/9005335062",
+    "geo": {
+      "lat": -27.59086,
+      "lng": -48.511289
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9005335062",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-da-trilha",
+    "kind": "bar",
+    "name": "Bar da Trilha",
+    "osm": "way/188133266",
+    "geo": {
+      "lat": -27.816216,
+      "lng": -48.560878
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/188133266",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-deraiz",
+    "kind": "bar",
+    "name": "Bar DeRaiz",
+    "osm": "way/655220344",
+    "geo": {
+      "lat": -27.622728,
+      "lng": -48.448865
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "1777",
+      "addr:street": "Avenida Prefeito Acácio Garibaldi San Thiago",
+      "amenity": "bar",
+      "contact:phone": "+55 48 99609-4734"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/655220344",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-alemao",
+    "kind": "bar",
+    "name": "Bar do Alemão",
+    "osm": "node/6378972708",
+    "geo": {
+      "lat": -27.597196,
+      "lng": -48.547379
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6378972708",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-andre",
+    "kind": "bar",
+    "name": "Bar do André",
+    "osm": "way/129582941",
+    "geo": {
+      "lat": -27.667538,
+      "lng": -48.503626
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "715",
+      "addr:street": "Rodovia SC-405",
+      "amenity": "pub",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/129582941",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-boni",
+    "kind": "bar",
+    "name": "Bar do Boni",
+    "osm": "node/5548815521",
+    "geo": {
+      "lat": -27.608672,
+      "lng": -48.441917
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5548815521",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-chapeco",
+    "kind": "bar",
+    "name": "Bar do Chapecó",
+    "osm": "node/2582323240",
+    "geo": {
+      "lat": -27.668777,
+      "lng": -48.531292
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2582323240",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-eloi",
+    "kind": "bar",
+    "name": "Bar do Elói",
+    "osm": "node/9026889835",
+    "geo": {
+      "lat": -27.597531,
+      "lng": -48.552565
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "cuisine": "seafood",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889835",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-klebinho",
+    "kind": "bar",
+    "name": "Bar do Klebinho",
+    "osm": "node/1702064103",
+    "geo": {
+      "lat": -27.54434,
+      "lng": -48.46136
+    },
+    "neighborhood": "costa-da-lagoa",
+    "region": "lagoa",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1702064103",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-marinho",
+    "kind": "bar",
+    "name": "Bar do Marinho",
+    "osm": "node/10106643619",
+    "geo": {
+      "lat": -27.706609,
+      "lng": -48.498754
+    },
+    "neighborhood": "morro-das-pedras",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10106643619",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-nico",
+    "kind": "bar",
+    "name": "Bar do Nico",
+    "osm": "node/10054769681",
+    "geo": {
+      "lat": -27.579134,
+      "lng": -48.43319
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:street": "Rua Altamiro Barcelos Dutra",
+      "addr:suburb": "Barra da Lagoa",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10054769681",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-pacheco",
+    "kind": "bar",
+    "name": "Bar do Pacheco",
+    "osm": "way/349592956",
+    "geo": {
+      "lat": -27.586012,
+      "lng": -48.505904
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/349592956",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-petit",
+    "kind": "bar",
+    "name": "Bar do Petit",
+    "osm": "node/1450589837",
+    "geo": {
+      "lat": -27.600939,
+      "lng": -48.545819
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "4",
+      "addr:street": "Avenida Mauro Ramos",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1450589837",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bar-dos-amigos",
+    "kind": "bar",
+    "name": "Bar dos Amigos",
+    "osm": "way/616400955",
+    "geo": {
+      "lat": -27.595182,
+      "lng": -48.593366
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "addr:street": "Rua Waldemar Ouriques",
+      "addr:suburb": "Capoeiras",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/616400955",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "barra-beach-bar",
+    "kind": "bar",
+    "name": "Barra Beach Bar",
+    "osm": "node/5108007121",
+    "geo": {
+      "lat": -27.573974,
+      "lng": -48.42447
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "amenity": "bar",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5108007121",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bayer-bier-ponte",
+    "kind": "bar",
+    "name": "Bayer Bier Ponte",
+    "osm": "node/8262266113",
+    "geo": {
+      "lat": -27.592234,
+      "lng": -48.561599
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "109",
+      "addr:street": "Rua Jornalista Assis Chateaubriand",
+      "amenity": "pub",
+      "contact:instagram": "https://www.instagram.com/bayerbier/",
+      "contact:phone": "+55 48 99982-1415",
+      "opening_hours": "Mo-Su 10:00-24:00",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8262266113",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "beer-boss",
+    "kind": "bar",
+    "name": "Beer Boss",
+    "osm": "node/9026889897",
+    "geo": {
+      "lat": -27.597389,
+      "lng": -48.552407
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889897",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "blues-velvet",
+    "kind": "bar",
+    "name": "Blues Velvet",
+    "osm": "node/9553138328",
+    "geo": {
+      "lat": -27.595368,
+      "lng": -48.555069
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "147",
+      "addr:street": "Rua Pedro Ivo",
+      "amenity": "bar",
+      "contact:instagram": "bluesvelvetbar",
+      "opening_hours": "Tu 21:00-24:00; Fr 00:00-03:00,22:00-24:00; Sa 00:00-04:00,22:00-24:00; Su 00:00-04:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9553138328",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "boteco-bacana",
+    "kind": "bar",
+    "name": "Boteco Bacana",
+    "osm": "way/225842329",
+    "geo": {
+      "lat": -27.587992,
+      "lng": -48.505183
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1678",
+      "addr:street": "Avenida Madre Benvenuta",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/225842329",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "boteco-cascaes",
+    "kind": "bar",
+    "name": "Boteco Cascaes",
+    "osm": "node/9026889875",
+    "geo": {
+      "lat": -27.597098,
+      "lng": -48.552943
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889875",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "boteco-da-ilha",
+    "kind": "bar",
+    "name": "Boteco da Ilha",
+    "osm": "node/2853835575",
+    "geo": {
+      "lat": -27.605519,
+      "lng": -48.468182
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2853835575",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "boteko-nova-ponte",
+    "kind": "bar",
+    "name": "Boteko Nova Ponte",
+    "osm": "node/9082570414",
+    "geo": {
+      "lat": -27.597917,
+      "lng": -48.587385
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9082570414",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "botequim-floripa",
+    "kind": "bar",
+    "name": "Botequim Floripa",
+    "osm": "node/13958530175",
+    "geo": {
+      "lat": -27.591893,
+      "lng": -48.551997
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Rio Branco",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13958530175",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "box-32",
+    "kind": "bar",
+    "name": "Box 32",
+    "osm": "node/9026889817",
+    "geo": {
+      "lat": -27.597411,
+      "lng": -48.553069
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:website": "http://www.box32.com.br/contato",
+      "opening_hours": "Mo-Fr 10:00-20:00; Sa 10:00-15:00; Su,PH off"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889817",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bugio-trindade-bar",
+    "kind": "bar",
+    "name": "Bugio Trindade Bar",
+    "osm": "node/11547362483",
+    "geo": {
+      "lat": -27.596523,
+      "lng": -48.522602
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11547362483",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bunker-22",
+    "kind": "bar",
+    "name": "Bunker 22",
+    "osm": "node/12003298242",
+    "geo": {
+      "lat": -27.603601,
+      "lng": -48.528033
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Capitão Romualdo de Barros",
+      "addr:suburb": "Carvoeira",
+      "amenity": "bar",
+      "internet_access": "wlan",
+      "opening_hours": "We-Fr 18:00-03:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12003298242",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-hurbana",
+    "kind": "bar",
+    "name": "Casa Hurbana",
+    "osm": "way/485841789",
+    "geo": {
+      "lat": -27.586226,
+      "lng": -48.548654
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/485841789",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "celula-showcase",
+    "kind": "bar",
+    "name": "Célula Showcase",
+    "osm": "way/230280859",
+    "geo": {
+      "lat": -27.571657,
+      "lng": -48.513497
+    },
+    "neighborhood": "joao-paulo",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rodovia João Paulo",
+      "amenity": "bar",
+      "contact:instagram": "celulashowcase"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/230280859",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "centro-social-da-cerveja",
+    "kind": "bar",
+    "name": "Centro Social da Cerveja",
+    "osm": "way/131653694",
+    "geo": {
+      "lat": -27.602334,
+      "lng": -48.526038
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "19",
+      "addr:street": "Avenida César Seara",
+      "addr:suburb": "Carvoeira",
+      "amenity": "pub",
+      "contact:phone": "+55 48 3238-1867",
+      "opening_hours": "Mo-Sa 11:30-14:30+,17:10-00:30",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/131653694",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cervejaria-acoriana",
+    "kind": "bar",
+    "name": "Cervejaria Açoriana",
+    "osm": "node/6388293850",
+    "geo": {
+      "lat": -27.707571,
+      "lng": -48.510681
+    },
+    "neighborhood": "alto-ribeirao",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6388293850",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cheers-drinks",
+    "kind": "bar",
+    "name": "Cheers Drinks",
+    "osm": "node/10600117292",
+    "geo": {
+      "lat": -27.66943,
+      "lng": -48.478998
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10600117292",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "chopp-do-gus",
+    "kind": "bar",
+    "name": "Chopp do Gus",
+    "osm": "way/124084985",
+    "geo": {
+      "lat": -27.600876,
+      "lng": -48.501261
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1650",
+      "addr:street": "Rua João Pio Duarte Silva",
+      "addr:suburb": "Córrego Grande",
+      "amenity": "bar",
+      "opening_hours": "PH,Tu-Su 18:00-02:00",
+      "website": "https://www.choppdogus.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/124084985",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "chopp-do-mercado",
+    "kind": "bar",
+    "name": "Chopp do Mercado",
+    "osm": "node/9026889832",
+    "geo": {
+      "lat": -27.597338,
+      "lng": -48.552925
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889832",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "confraria-chopp-da-ilha",
+    "kind": "bar",
+    "name": "Confraria Chopp da Ilha",
+    "osm": "way/268529706",
+    "geo": {
+      "lat": -27.605489,
+      "lng": -48.467859
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "671",
+      "addr:street": "Avenida Afonso Delambert Neto",
+      "amenity": "bar",
+      "website": "http://www.confrariachoppdailha.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/268529706",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "container-bar",
+    "kind": "bar",
+    "name": "Container Bar",
+    "osm": "node/10268646948",
+    "geo": {
+      "lat": -27.601241,
+      "lng": -48.516808
+    },
+    "neighborhood": "pantanal",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar",
+      "outdoor_seating": "yes",
+      "wheelchair": "limited"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10268646948",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "desembargador-bar",
+    "kind": "bar",
+    "name": "Desembargador Bar",
+    "osm": "way/1552981447",
+    "geo": {
+      "lat": -27.597429,
+      "lng": -48.524236
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo 18:00-24:00; Tu-Sa 18:00-01:00; Su 18:00-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1552981447",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "dez-55-bar",
+    "kind": "bar",
+    "name": "dez 55 Bar",
+    "osm": "node/9005335035",
+    "geo": {
+      "lat": -27.590391,
+      "lng": -48.511227
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9005335035",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "didge-steakhouse-pub",
+    "kind": "bar",
+    "name": "Didge Steakhouse Pub",
+    "osm": "way/303553588",
+    "geo": {
+      "lat": -27.586492,
+      "lng": -48.550959
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "website": "http://florianopolis.didge.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/303553588",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "doctor-julio-pub",
+    "kind": "bar",
+    "name": "Doctor Júlio Pub",
+    "osm": "way/435292314",
+    "geo": {
+      "lat": -27.483653,
+      "lng": -48.495599
+    },
+    "neighborhood": "ratones",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub",
+      "website": "http://doctorjuliopub.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/435292314",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "emporio-bocaiuva",
+    "kind": "bar",
+    "name": "Empório Bocaiúva",
+    "osm": "node/14130033738",
+    "geo": {
+      "lat": -27.586333,
+      "lng": -48.548622
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14130033738",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "fields",
+    "kind": "bar",
+    "name": "Fields",
+    "osm": "node/13042299784",
+    "geo": {
+      "lat": -27.595124,
+      "lng": -48.559228
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13042299784",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "general-lee",
+    "kind": "bar",
+    "name": "General Lee",
+    "osm": "node/2892189220",
+    "geo": {
+      "lat": -27.594962,
+      "lng": -48.519999
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "101",
+      "addr:street": "Rua Cônego Bernardo",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2892189220",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "gran-cigar-lounge-majestic-hotel",
+    "kind": "bar",
+    "name": "Gran Cigar Lounge - Majestic Hotel",
+    "osm": "node/12485774904",
+    "geo": {
+      "lat": -27.58327,
+      "lng": -48.54459
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2746",
+      "addr:street": "Avenida Jornalista Rubens de Arruda Ramos",
+      "addr:suburb": "Centro",
+      "amenity": "bar",
+      "description": "Espaço para apreciadores da charutaria, drinks e música boa! Anexo ao Majestic Palace Hotel, com um ambiente confortável pensamos em cada detalhe para que sua experiência seja perfeita!",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Sa 15:00-23:00",
+      "outdoor_seating": "yes",
+      "start_date": "2024-12-18",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12485774904",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "haoma-baixo-centro-bar",
+    "kind": "bar",
+    "name": "Haôma Baixo Centro Bar",
+    "osm": "way/662107576",
+    "geo": {
+      "lat": -27.598786,
+      "lng": -48.547674
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "455",
+      "addr:street": "Avenida Hercílio Luz",
+      "amenity": "pub",
+      "contact:instagram": "https://www.instagram.com/haomabaixocentro/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/662107576",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hemera-vibes",
+    "kind": "bar",
+    "name": "Hemera Vibes",
+    "osm": "node/12009924612",
+    "geo": {
+      "lat": -27.603548,
+      "lng": -48.528647
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "51",
+      "addr:street": "Rua Professor Milton Sullivan",
+      "addr:suburb": "Carvoeira",
+      "amenity": "bar",
+      "opening_hours": "Mo-Sa 11:30-00:30",
+      "outdoor_seating": "yes",
+      "website": "https://bio.site/hemeravibes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12009924612",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "in-joy-floripa",
+    "kind": "bar",
+    "name": "IN JOY Floripa",
+    "osm": "node/8742405791",
+    "geo": {
+      "lat": -27.571965,
+      "lng": -48.513242
+    },
+    "neighborhood": "joao-paulo",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "27",
+      "addr:street": "Rodovia João Paulo",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8742405791",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jazzinn",
+    "kind": "bar",
+    "name": "Jazzinn",
+    "osm": "node/6258927174",
+    "geo": {
+      "lat": -27.584816,
+      "lng": -48.545586
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:phone": "+55 48 99844-4406",
+      "description": "Charmoso e contemporâneo, o Jazzinn é inspirado em bares de hotéis de Chicago e as noites com jazz ao vivo são disputadas.",
+      "opening_hours": "Mo-Sa 12:00-16:00,18:00-24:30"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6258927174",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "john-bull-layback",
+    "kind": "bar",
+    "name": "John Bull Layback",
+    "osm": "node/2235415597",
+    "geo": {
+      "lat": -27.608376,
+      "lng": -48.453926
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "1046",
+      "addr:street": "Avenida das Rendeiras",
+      "addr:suburb": "Lagoa da Conceição",
+      "amenity": "bar",
+      "contact:instagram": "https://www.instagram.com/johnbullfloripa/",
+      "opening_hours": "Fr 22:00-23:59,Sa 00:00-04:00,22:00-23:59,Su 00:00-04:00; PH -1 day 22:00-23:59; PH -1 day 00:00-04:00; PH off",
+      "website": "https://johnbullfloripa.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2235415597",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "kachacaria",
+    "kind": "bar",
+    "name": "Kachaçaria",
+    "osm": "way/575382659",
+    "geo": {
+      "lat": -27.652946,
+      "lng": -48.47927
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "2471",
+      "addr:street": "Rodovia Doutor Antônio Luiz Moura Gonzaga",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/575382659",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "karaoke-bar",
+    "kind": "bar",
+    "name": "Karaoke Bar",
+    "osm": "way/491668516",
+    "geo": {
+      "lat": -27.597662,
+      "lng": -48.524354
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "484",
+      "addr:street": "Rua Desembargador Vítor Lima",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/491668516",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "kond-drinks",
+    "kind": "bar",
+    "name": "Kond Drinks",
+    "osm": "node/10703189339",
+    "geo": {
+      "lat": -27.57179,
+      "lng": -48.513312
+    },
+    "neighborhood": "joao-paulo",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "53",
+      "addr:street": "Rodovia João Paulo",
+      "addr:suburb": "João Paulo",
+      "amenity": "bar",
+      "opening_hours": "24/7"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10703189339",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "kond-smoke-lounge",
+    "kind": "bar",
+    "name": "Kond Smoke Lounge",
+    "osm": "node/10200129212",
+    "geo": {
+      "lat": -27.571766,
+      "lng": -48.513237
+    },
+    "neighborhood": "joao-paulo",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "53",
+      "addr:street": "Rodovia João Paulo",
+      "addr:suburb": "João Paulo",
+      "amenity": "bar",
+      "opening_hours": "sunset-sunrise",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10200129212",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "la-kahlo",
+    "kind": "bar",
+    "name": "La Kahlo",
+    "osm": "node/6198481354",
+    "geo": {
+      "lat": -27.597429,
+      "lng": -48.547931
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "633",
+      "addr:street": "Avenida Hercílio Luz",
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6198481354",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "layback-beer",
+    "kind": "bar",
+    "name": "Layback Beer",
+    "osm": "node/10600162589",
+    "geo": {
+      "lat": -27.669269,
+      "lng": -48.479333
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10600162589",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "le-barbaron",
+    "kind": "bar",
+    "name": "Le BarBaron",
+    "osm": "way/454868099",
+    "geo": {
+      "lat": -27.393494,
+      "lng": -48.414835
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub",
+      "website": "https://lebarbaron.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/454868099",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "liffey-lagoa",
+    "kind": "bar",
+    "name": "Liffey Lagoa",
+    "osm": "node/11002422656",
+    "geo": {
+      "lat": -27.604663,
+      "lng": -48.467582
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "amenity": "biergarten"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11002422656",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "liverpool",
+    "kind": "bar",
+    "name": "Liverpool",
+    "osm": "node/1551827139",
+    "geo": {
+      "lat": -27.682319,
+      "lng": -48.4933
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1551827139",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "lobitos-bar",
+    "kind": "bar",
+    "name": "Lobitos Bar",
+    "osm": "node/11970530351",
+    "geo": {
+      "lat": -27.604862,
+      "lng": -48.468706
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "12",
+      "addr:street": "Avenida Afonso Delambert Neto",
+      "addr:suburb": "Lagoa da Conceição",
+      "amenity": "pub",
+      "opening_hours": "Tu-Sa 18:00-00:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11970530351",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "london-pub",
+    "kind": "bar",
+    "name": "London Pub",
+    "osm": "node/13961264494",
+    "geo": {
+      "lat": -27.401566,
+      "lng": -48.416167
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Ênnio Demaria Cavallazzi",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13961264494",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mateus",
+    "kind": "bar",
+    "name": "Mateus",
+    "osm": "node/3363037954",
+    "geo": {
+      "lat": -27.579445,
+      "lng": -48.600047
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3363037954",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "meu-escritorio",
+    "kind": "bar",
+    "name": "Meu Escritório",
+    "osm": "node/2636054931",
+    "geo": {
+      "lat": -27.601852,
+      "lng": -48.517047
+    },
+    "neighborhood": "pantanal",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2636054931",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mr-hoppy",
+    "kind": "bar",
+    "name": "Mr. Hoppy",
+    "osm": "node/9005335031",
+    "geo": {
+      "lat": -27.590458,
+      "lng": -48.511335
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:instagram": "https://www.instagram.com/mrhoppysantamonica/",
+      "description": "Beer & Burger",
+      "opening_hours": "Tu,We,Su 17:30-24:00; Th-Sa 17:30-01:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9005335031",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mr-hoppy-santa-monica",
+    "kind": "bar",
+    "name": "Mr. Hoppy",
+    "osm": "way/972968808",
+    "geo": {
+      "lat": -27.590415,
+      "lng": -48.511348
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1037",
+      "addr:street": "Avenida Madre Benvennuta",
+      "amenity": "pub",
+      "opening_hours": "Tu,We,Su 17:30-24:00; Th-Sa 17:30-01:00",
+      "website": "https://www.instagram.com/mrhoppysantamonica/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/972968808",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "naufra-gastro-pub",
+    "kind": "bar",
+    "name": "Naufra Gastro Pub",
+    "osm": "way/471203864",
+    "geo": {
+      "lat": -27.721047,
+      "lng": -48.563884
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "no",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/471203864",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "nefasta-cervejaria",
+    "kind": "bar",
+    "name": "Nefasta Cervejaria",
+    "osm": "node/10600268080",
+    "geo": {
+      "lat": -27.590203,
+      "lng": -48.510912
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Tu-Sa 17:00-24:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "limited"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10600268080",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "neide-in-brazil",
+    "kind": "bar",
+    "name": "Neide in Brazil",
+    "osm": "node/2632598164",
+    "geo": {
+      "lat": -27.664964,
+      "lng": -48.478658
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2632598164",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "o-lupuloso-beer-shop",
+    "kind": "bar",
+    "name": "O Lupuloso Beer Shop",
+    "osm": "node/14148646485",
+    "geo": {
+      "lat": -27.590653,
+      "lng": -48.51351
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "18:00-23:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14148646485",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "okinka",
+    "kind": "bar",
+    "name": "Okinka",
+    "osm": "node/13246741199",
+    "geo": {
+      "lat": -27.599277,
+      "lng": -48.549468
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "132",
+      "addr:street": "Rua Nunes Machado",
+      "addr:suburb": "Centro",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13246741199",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ori-bar-e-mercearia",
+    "kind": "bar",
+    "name": "ORI Bar e Mercearia",
+    "osm": "node/13057010594",
+    "geo": {
+      "lat": -27.606804,
+      "lng": -48.594327
+    },
+    "neighborhood": "abraao",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "1153",
+      "addr:street": "Rua João Meirelles",
+      "addr:suburb": "Abraão",
+      "amenity": "pub",
+      "opening_hours": "Mo-Su 06:30-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13057010594",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ori-boteco-santa-monica",
+    "kind": "bar",
+    "name": "ORI Boteco Santa Mônica",
+    "osm": "way/222967448",
+    "geo": {
+      "lat": -27.59083,
+      "lng": -48.511208
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1028",
+      "addr:street": "Avenida Madre Benvenuta",
+      "addr:suburb": "Santa Mônica",
+      "amenity": "pub",
+      "cuisine": "pastel;almôndega"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/222967448",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parana-bar",
+    "kind": "bar",
+    "name": "Paraná Bar",
+    "osm": "node/4860615623",
+    "geo": {
+      "lat": -27.666017,
+      "lng": -48.530584
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4860615623",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "peixe-frito",
+    "kind": "bar",
+    "name": "Peixe Frito",
+    "osm": "node/13175554310",
+    "geo": {
+      "lat": -27.609565,
+      "lng": -48.445349
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:street": "Avenida das Rendeiras",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13175554310",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pinguins",
+    "kind": "bar",
+    "name": "Pinguins",
+    "osm": "node/5396838867",
+    "geo": {
+      "lat": -27.609358,
+      "lng": -48.442776
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5396838867",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "point-do-piva",
+    "kind": "bar",
+    "name": "Point do Piva",
+    "osm": "node/12534262501",
+    "geo": {
+      "lat": -27.611907,
+      "lng": -48.581816
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12534262501",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "point-do-riozinho",
+    "kind": "bar",
+    "name": "Point do Riozinho",
+    "osm": "node/1453300933",
+    "geo": {
+      "lat": -27.686041,
+      "lng": -48.482302
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1453300933",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "quebra-gelo",
+    "kind": "bar",
+    "name": "Quebra Gelo",
+    "osm": "way/402500304",
+    "geo": {
+      "lat": -27.593133,
+      "lng": -48.521489
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Lauro Linhares",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/402500304",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "quintal-acoriano-bar",
+    "kind": "bar",
+    "name": "Quintal Açoriano Bar",
+    "osm": "node/9026889893",
+    "geo": {
+      "lat": -27.597286,
+      "lng": -48.552595
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889893",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "quiosque-da-brahma",
+    "kind": "bar",
+    "name": "Quiosque da Brahma",
+    "osm": "node/9026889838",
+    "geo": {
+      "lat": -27.597432,
+      "lng": -48.552747
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889838",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rabodigalo",
+    "kind": "bar",
+    "name": "Rabodigalo",
+    "osm": "node/10600187938",
+    "geo": {
+      "lat": -27.666703,
+      "lng": -48.481694
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10600187938",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rabodigalo-santa-monica",
+    "kind": "bar",
+    "name": "Rabodigalo",
+    "osm": "node/14148646484",
+    "geo": {
+      "lat": -27.590643,
+      "lng": -48.513427
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "18:00-00:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14148646484",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rango-s-do-farol",
+    "kind": "bar",
+    "name": "Rango's do Farol",
+    "osm": "way/234017012",
+    "geo": {
+      "lat": -27.592587,
+      "lng": -48.519403
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Madre Benvenuta",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/234017012",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "recanto-da-tia",
+    "kind": "bar",
+    "name": "Recanto da Tia",
+    "osm": "node/6198809107",
+    "geo": {
+      "lat": -27.490021,
+      "lng": -48.537764
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6198809107",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rio-s-bar",
+    "kind": "bar",
+    "name": "Rio's Bar",
+    "osm": "node/8505267680",
+    "geo": {
+      "lat": -27.597487,
+      "lng": -48.54798
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "625",
+      "addr:street": "Avenida Hercílio Luz",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8505267680",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "savas-bar",
+    "kind": "bar",
+    "name": "Savas Bar",
+    "osm": "node/11002422658",
+    "geo": {
+      "lat": -27.604631,
+      "lng": -48.467513
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11002422658",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "scuna-sul-bar",
+    "kind": "bar",
+    "name": "Scuna Sul Bar",
+    "osm": "way/605769318",
+    "geo": {
+      "lat": -27.593833,
+      "lng": -48.562753
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/605769318",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "selso-bar",
+    "kind": "bar",
+    "name": "Selso Bar",
+    "osm": "node/13226604092",
+    "geo": {
+      "lat": -27.455745,
+      "lng": -48.396959
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13226604092",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "snooker-bar-maria-bonita",
+    "kind": "bar",
+    "name": "Snooker Bar Maria Bonita",
+    "osm": "node/5396841825",
+    "geo": {
+      "lat": -27.60932,
+      "lng": -48.44224
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5396841825",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sul-da-ilha-surf-bar",
+    "kind": "bar",
+    "name": "Sul da Ilha Surf Bar",
+    "osm": "way/411447762",
+    "geo": {
+      "lat": -27.751843,
+      "lng": -48.502787
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/411447762",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "taliesyn-rock-bar",
+    "kind": "bar",
+    "name": "Taliesyn Rock bar",
+    "osm": "node/7082511041",
+    "geo": {
+      "lat": -27.598481,
+      "lng": -48.548774
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "112",
+      "addr:street": "Rua Victor Meirelles",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7082511041",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "tap-station",
+    "kind": "bar",
+    "name": "Tap Station",
+    "osm": "way/1136842499",
+    "geo": {
+      "lat": -27.666798,
+      "lng": -48.481464
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1136842499",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "taverna-jester",
+    "kind": "bar",
+    "name": "Taverna Jester",
+    "osm": "way/543916122",
+    "geo": {
+      "lat": -27.569805,
+      "lng": -48.512685
+    },
+    "neighborhood": "joao-paulo",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "website": "http://tavernajester.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/543916122",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "tcc-bar",
+    "kind": "bar",
+    "name": "TCC bar",
+    "osm": "node/14239092206",
+    "geo": {
+      "lat": -27.601841,
+      "lng": -48.51717
+    },
+    "neighborhood": "pantanal",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14239092206",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "templar-bier",
+    "kind": "bar",
+    "name": "Templar Bier",
+    "osm": "node/1751611968",
+    "geo": {
+      "lat": -27.438012,
+      "lng": -48.401308
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1751611968",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "toca-do-baron",
+    "kind": "bar",
+    "name": "Toca do Baron",
+    "osm": "node/13099669980",
+    "geo": {
+      "lat": -27.577194,
+      "lng": -48.52838
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "758",
+      "addr:street": "Rua Delminda Silveira",
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13099669980",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trapiche-bar",
+    "kind": "bar",
+    "name": "Trapiche Bar",
+    "osm": "node/9026889834",
+    "geo": {
+      "lat": -27.597385,
+      "lng": -48.552838
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "cuisine": "seafood",
+      "opening_hours": "Mo-Fr 10:00-22:00; Sa 10:00-17:00; Su,PH 11:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9026889834",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "vo-diloca-gastrobar",
+    "kind": "bar",
+    "name": "Vô Dilóca Gastrobar",
+    "osm": "way/412779563",
+    "geo": {
+      "lat": -27.663493,
+      "lng": -48.542087
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "3062",
+      "addr:street": "Avenida Deputado Diomício Freitas",
+      "addr:suburb": "Carianos",
+      "amenity": "bar",
+      "contact:instagram": "https://www.instagram.com/vodilocagastrobar/",
+      "opening_hours": "Mo-Fr 11:00-14:00,18:00-00:00; Sa 18:00-00:00; PH off",
+      "phone": "+55 48 98462 2030"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/412779563",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "vodu-bar",
+    "kind": "bar",
+    "name": "Vodu Bar",
+    "osm": "way/905100255",
+    "geo": {
+      "lat": -27.598856,
+      "lng": -48.548503
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "154",
+      "addr:street": "Rua Victor Meirelles",
+      "amenity": "pub",
+      "contact:phone": "+55 48 3024-9413",
+      "description": "Meat Burgers, Vegan Burgers and Fryes",
+      "internet_access": "wlan",
+      "opening_hours": "Tu-Sa 18:00-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/905100255",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

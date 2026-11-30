@@ -1,0 +1,2283 @@
+[
+  {
+    "id": "caminho-da-gurita",
+    "kind": "trail",
+    "display_name": "Caminho da Gurita",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "heritage": 0.5,
+      "culture": 0.3,
+      "effort": 0.4,
+      "hidden_gem": 0.5,
+      "photogenic": 0.5,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Antigo caminho no Parque Municipal da Lagoa do Peri, margeando a lagoa até uma cachoeira.",
+      "Junta mata, lagoa e história num só passeio."
+    ],
+    "description": "Antigo caminho no Parque Municipal da Lagoa do Peri que margeia a lagoa e leva a uma cachoeira do parque.",
+    "facts": {
+      "route": "hiking"
+    },
+    "review_notes": [
+      "A descrição do OSM diz que 'acredita-se' ter sido construído por escravos; não afirmar como fato.",
+      "Sem distância nem dificuldade nas tags; duração é estimativa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13885681",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "caminho-do-sertao-do-ribeirao",
+    "kind": "trail",
+    "display_name": "Caminho do Sertão do Ribeirão",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "rural": 0.4,
+      "heritage": 0.3,
+      "effort": 0.5,
+      "hidden_gem": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Caminho de trilha no interior do Sul da Ilha, na região do Sertão do Ribeirão.",
+      "Para quem quer mata e paisagem rural longe das praias."
+    ],
+    "description": null,
+    "facts": {
+      "route": "hiking"
+    },
+    "review_notes": [
+      "Sem distância nem dificuldade nas tags; duração é estimativa.",
+      "Pode ter trechos de estrada de terra; confirmar dirt_road."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13885682",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "caminho-dos-pescadores",
+    "kind": "trail",
+    "display_name": "Caminho dos Pescadores",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.3,
+      "photogenic": 0.5,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha costeira no Leste da Ilha, entre a Praia Mole e a Barra da Lagoa.",
+      "Caminhada curta com vista para o mar."
+    ],
+    "description": null,
+    "facts": {
+      "route": "hiking"
+    },
+    "review_notes": [
+      "Pode coincidir com o acesso à Praia do Gravatá; confirmar se é a mesma trilha.",
+      "Sem distância nem dificuldade nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13651880",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-barra-da-lagoa-praia-da-galheta",
+    "kind": "trail",
+    "display_name": "Trilha Barra da Lagoa–Galheta",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "photogenic": 0.6,
+      "beach_quiet": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha costeira que liga a Barra da Lagoa à Praia da Galheta.",
+      "Caminhada com mar ao lado e praia no fim."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Possível sobreposição com 'Trilha da Fortaleza à Galheta' e 'Trilha da Boa Vista'; verificar duplicata.",
+      "Termina na Galheta (naturismo): mesmo cuidado com grupos com crianças."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/219225639",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1019612896",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Termina na Galheta (naturismo): mesma restrição de idade da praia.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-berne",
+    "kind": "trail",
+    "display_name": "Trilha Berne",
+    "skip": {
+      "reason": "Sem tags nem confirmação de acesso público ou interesse turístico."
+    },
+    "affinity": {
+      "nature": 0.5,
+      "effort": 0.5,
+      "hidden_gem": 0.7
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de mata no Córrego Grande, perto do centro da ilha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Candidato sem nenhuma tag; confirmar se a trilha existe e é aberta ao público.",
+      "Avaliar skip se não tiver interesse turístico."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/343118264",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem nenhuma tag e sem confirmação de acesso público; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-cachoeira-da-solidao",
+    "kind": "trail",
+    "display_name": "Trilha da Cachoeira da Solidão",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.3,
+      "kids": 0.4,
+      "photogenic": 0.5,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até uma cachoeira no extremo sul da ilha, perto da Solidão.",
+      "Programa de mata que combina com praia no mesmo dia."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem distância nem dificuldade nas tags; duração é estimativa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/524155698",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-canhoes",
+    "kind": "trail",
+    "display_name": "Trilha dos Canhões (Naufragados)",
+    "skip": {
+      "reason": "Ramal da Trilha de Naufragados; manter trilha-de-naufragados."
+    },
+    "affinity": {
+      "heritage": 0.5,
+      "nature": 0.6,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "culture": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha no extremo sul da ilha que leva aos Canhões de Naufragados.",
+      "Natureza e um pedaço da história militar da ilha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Parece ramal da Trilha de Naufragados; considerar agrupar.",
+      "Sem distância nem dificuldade nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/255028199",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Ramal da Trilha de Naufragados; manter trilha-de-naufragados.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-centenaria",
+    "kind": "trail",
+    "display_name": "Trilha Centenária",
+    "skip": {
+      "reason": "Sem tags nem confirmação de traçado ou acesso público."
+    },
+    "affinity": {
+      "nature": 0.5,
+      "heritage": 0.3,
+      "effort": 0.3,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha curta na Praia do Forte, perto da Fortaleza de São José da Ponta Grossa."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Candidato sem tags; confirmar traçado e se é aberta ao público.",
+      "Possível sobreposição com 'Trilha pelas Pedras' (mesma região)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/555654811",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem tags e traçado não confirmado; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-antena",
+    "kind": "trail",
+    "display_name": "Trilha da Antena",
+    "skip": {
+      "reason": "Sem tags nem confirmação de acesso público ou segurança."
+    },
+    "affinity": {
+      "nature": 0.5,
+      "effort": 0.5,
+      "hidden_gem": 0.7,
+      "photogenic": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de morro na Costeira do Pirajubaé, no maciço central da ilha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Candidato sem tags; confirmar acesso público e segurança antes de recomendar.",
+      "Nome sugere topo com antena e vista; não confirmado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/810256578",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem tags e segurança/acesso não confirmados; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-barra-do-sambaqui",
+    "kind": "trail",
+    "display_name": "Trilha da Barra do Sambaqui",
+    "skip": {
+      "reason": "Sem tags nem confirmação de traçado ou acesso."
+    },
+    "affinity": {
+      "nature": 0.5,
+      "effort": 0.3,
+      "hidden_gem": 0.6,
+      "sunset": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha curta na Barra do Sambaqui, na baía norte."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Candidato sem tags; confirmar traçado e acesso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/410010280",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem tags e traçado não confirmado; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-boa-vista-barra-da-lagoa",
+    "kind": "trail",
+    "display_name": "Trilha da Boa Vista",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "effort": 0.4,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha na Barra da Lagoa que passa pelo Mirante da Boa Vista.",
+      "Vista do mar e da Barra sem caminhada longa."
+    ],
+    "description": null,
+    "facts": {
+      "route": "hiking"
+    },
+    "review_notes": [
+      "Ligação com o Mirante da Boa Vista inferida pela proximidade; confirmar.",
+      "Possível sobreposição com a trilha Barra–Galheta."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13651879",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-fortaleza-a-galheta",
+    "kind": "trail",
+    "display_name": "Trilha da Fortaleza à Galheta",
+    "skip": {
+      "reason": "Duplicata de trilha-barra-da-lagoa-praia-da-galheta; manter só aquela."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "photogenic": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha costeira que chega à Praia da Galheta pelo lado da Barra da Lagoa."
+    ],
+    "description": null,
+    "facts": {
+      "route": "hiking"
+    },
+    "review_notes": [
+      "'Fortaleza' aqui deve ser o morro da Barra, não uma fortaleza histórica; confirmar.",
+      "Possível duplicata da 'Trilha Barra da Lagoa - Praia da Galheta'."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13651878",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata de trilha-barra-da-lagoa-praia-da-galheta; manter só aquela.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-lagoa-pequena",
+    "kind": "trail",
+    "display_name": "Trilha da Lagoa Pequena",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.2,
+      "kids": 0.5,
+      "hidden_gem": 0.5,
+      "photogenic": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de areia em volta da Lagoa Pequena, no Rio Tavares.",
+      "Caminhada plana, boa para quem não quer subir morro."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "'Plana' é inferência pela superfície de areia; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/974835427",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-da-lagoinha-do-leste",
+    "kind": "trail",
+    "display_name": "Trilha da Lagoinha do Leste",
+    "skip": {
+      "reason": "Duplicata do programa praia-da-lagoinha-do-leste; manter só a praia."
+    },
+    "affinity": {
+      "nature": 0.9,
+      "effort": 0.7,
+      "photogenic": 0.8,
+      "beach_quiet": 0.5,
+      "kids": 0.2,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 360
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha que leva à Praia da Lagoinha do Leste, no Sul da Ilha.",
+      "Caminhada de mata com praia isolada no fim."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Mesmo programa da Praia da Lagoinha do Leste; o motor não deve sugerir os dois como itens separados.",
+      "Sem sac_scale nem distância nas tags; avaliar min_kid_age."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/206701753",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata do programa praia-da-lagoinha-do-leste; manter só a praia.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-das-feiticeiras",
+    "kind": "trail",
+    "display_name": "Trilha das Feiticeiras",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.6,
+      "hidden_gem": 0.4,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de chão batido no Norte da Ilha, na Praia Brava, com sinalização boa no OSM.",
+      "Nível 'hiking' na escala SAC, o mais leve."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "ground",
+      "sac_scale": "hiking",
+      "trail_visibility": "excellent"
+    },
+    "review_notes": [
+      "Não há praia das Feiticeiras nos candidatos; confirmar destino da trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/824691021",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-das-piscinas",
+    "kind": "trail",
+    "display_name": "Trilha das Piscinas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.3,
+      "photogenic": 0.6,
+      "kids": 0.4,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": true,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha leve na Barra da Lagoa, nível 'hiking' na escala SAC e bem sinalizada.",
+      "Nome remete às piscinas naturais do costão."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "unpaved",
+      "sac_scale": "hiking",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "review_notes": [
+      "Piscinas naturais dependem do mar; avaliar needs_calm_sea.",
+      "stroller=false inferido de wheelchair=no e piso sem pavimento."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/289829631",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Piscinas naturais dependem de mar calmo e maré.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-de-naufragados",
+    "kind": "trail",
+    "display_name": "Trilha de Naufragados",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.5,
+      "photogenic": 0.6,
+      "heritage": 0.3,
+      "beach_quiet": 0.4,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de chão batido até a Praia dos Naufragados, no extremo sul da ilha.",
+      "Bem sinalizada segundo o OSM e sem iluminação: só de dia."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "ground",
+      "trail_visibility": "excellent",
+      "lit": "no",
+      "route": "hiking"
+    },
+    "review_notes": [
+      "Sem distância nem sac_scale nas tags; duração é estimativa.",
+      "Mesmo programa da Praia dos Naufragados; evitar duplicar no roteiro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/203425559",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "relation/13929339",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha longa até Naufragados: idade mínima para criança.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-dolmen-da-oracao",
+    "kind": "trail",
+    "display_name": "Trilha do Dólmen da Oração",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "culture": 0.3,
+      "effort": 0.4,
+      "hidden_gem": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha na Barra da Lagoa que leva ao Dólmen da Oração, registrado no OSM como sítio arqueológico."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Classificação como sítio arqueológico vem da tag do Dólmen; não afirmar origem ou idade.",
+      "Sem distância nem dificuldade nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661811608",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/839080018",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-farol",
+    "kind": "trail",
+    "display_name": "Trilha do Farol (Naufragados)",
+    "skip": {
+      "reason": "Ramal da Trilha de Naufragados; manter trilha-de-naufragados."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "heritage": 0.4,
+      "photogenic": 0.6,
+      "effort": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha no extremo sul da ilha até o farol de Naufragados.",
+      "Junta mata, mar e o farol num passeio curto."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Provável ramal da Trilha de Naufragados; considerar agrupar.",
+      "Existência do farol inferida pelo nome; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/203425560",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/839080036",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/839080038",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/839080039",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Ramal da Trilha de Naufragados; manter trilha-de-naufragados.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-farol-barra-da-lagoa",
+    "kind": "trail",
+    "display_name": "Trilha do Farol (Barra da Lagoa)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.6,
+      "photogenic": 0.5,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 10,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de nível 'mountain_hiking' na escala SAC, na Barra da Lagoa.",
+      "Para quem já tem alguma prática de trilha."
+    ],
+    "description": null,
+    "facts": {
+      "sac_scale": "mountain_hiking",
+      "trail_visibility": "intermediate"
+    },
+    "review_notes": [
+      "Visibilidade 'intermediate' no OSM: avaliar min_kid_age.",
+      "Mesmo nome da trilha de Naufragados; display_name diferenciado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/289829632",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Nível mountain_hiking e visibilidade intermediária: idade mínima.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-macico",
+    "kind": "trail",
+    "display_name": "Trilha do Maciço",
+    "skip": {
+      "reason": "Sem tags nem confirmação de acesso público ou segurança."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.6,
+      "hidden_gem": 0.7
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de morro no Córrego Grande, no maciço central da ilha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Candidato sem tags; confirmar traçado, acesso público e segurança."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/343118267",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha de morro sem tags e segurança não confirmada; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-morro-do-rapa",
+    "kind": "trail",
+    "display_name": "Trilha do Morro do Rapa",
+    "skip": {
+      "reason": "Sem tags de dificuldade, distância nem confirmação de acesso."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.6,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de morro no extremo norte da ilha, entre a Praia Brava e a Lagoinha.",
+      "Subida em troca de vista do norte da ilha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Vista no topo inferida pelo tipo (morro); confirmar.",
+      "Sem dificuldade nem distância nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/410003518",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/661602422",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha de morro sem tags e sem dificuldade conhecida; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-pico-da-coroa",
+    "kind": "trail",
+    "display_name": "Trilha do Pico da Coroa",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.7,
+      "photogenic": 0.7,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 10,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até o Pico da Coroa, no Sul da Ilha, perto da Lagoinha do Leste.",
+      "Subida puxada para quem gosta de cume com vista."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Esforço alto inferido por ser pico; sem sac_scale nas tags.",
+      "Sem distância nas tags; duração é estimativa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/839080033",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Subida puxada até um pico: idade mínima.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-do-pocao",
+    "kind": "trail",
+    "display_name": "Trilha do Poção",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "hidden_gem": 0.5,
+      "photogenic": 0.4,
+      "kids": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de mata no Córrego Grande, perto do Centro.",
+      "Programa curto de natureza sem sair da área urbana."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de distância nem dificuldade; duração é estimativa.",
+      "Confirmar se o poção é próprio para banho e o ponto de início da trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/232190484",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Texto especulava sobre banho no poção, sem fonte; reescrito.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-dunas-da-joaquina",
+    "kind": "trail",
+    "display_name": "Trilha das Dunas da Joaquina",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "effort": 0.4,
+      "sunset": 0.4,
+      "kids": 0.4,
+      "crowd": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Caminho de areia pelas dunas entre a Lagoa da Conceição e a Joaquina.",
+      "Paisagem aberta de dunas, boa para fotos."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Dunas são área de preservação; confirmar se o traçado é oficial.",
+      "Areia fofa e sol forte: confirmar se cabe para crianças pequenas."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/820258674",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem sol baixo e com dunas, evitar sugerir ao entardecer; remove pôr do sol.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-face-da-rocha",
+    "kind": "trail",
+    "display_name": "Trilha Face da Rocha",
+    "skip": {
+      "reason": "Sem tags; pode ser via de escalada, não trilha turística."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.5,
+      "hidden_gem": 0.6,
+      "photogenic": 0.4,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha nos Ingleses, Norte da Ilha, para quem quer sair da praia e caminhar no mato.",
+      "Pouco conhecida, boa para fugir do movimento da orla."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags além do nome; confirmar destino, dificuldade e se é trilha de escalada.",
+      "Duração é estimativa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/410003375",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Pode ser via de escalada; sem tags de trilha; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-lagoa-do-peri-sul",
+    "kind": "trail",
+    "display_name": "Trilha Lagoa do Peri (Sul)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.4,
+      "hidden_gem": 0.4,
+      "photogenic": 0.5,
+      "kids": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha no lado sul da Lagoa do Peri, na Armação, em área de mata preservada.",
+      "Combina com um banho de lagoa ou uma praia do Sul da Ilha no mesmo dia."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Pode se sobrepor ao Caminho da Gurita (batch-003); confirmar se é o mesmo traçado.",
+      "Sem distância nem dificuldade nas tags; duração é estimativa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/207082915",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-morro-do-matadeiro",
+    "kind": "trail",
+    "display_name": "Trilha do Morro do Matadeiro",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.6,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "crowd": 0.2,
+      "sunset": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 8,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Subida de morro no Sul da Ilha, entre o Matadeiro e o Pântano do Sul.",
+      "Para quem quer trocar a areia por esforço e vista do alto."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de dificuldade; 'morro' sugere subida, confirmar o grau.",
+      "Confirmar se há mirante no topo antes de sugerir pôr do sol."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/685101231",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1473199784",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Subida de morro: idade mínima por cautela.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-morro-dos-ratones",
+    "kind": "trail",
+    "display_name": "Trilha do Morro dos Ratones",
+    "skip": {
+      "reason": "Sem tags nem confirmação de acesso, dificuldade ou segurança."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.6,
+      "hidden_gem": 0.7,
+      "photogenic": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de morro em Ratones, interior do Norte da Ilha, longe das praias cheias.",
+      "Para quem gosta de mata fechada e pouca gente."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags além do nome; confirmar dificuldade, extensão e ponto de partida.",
+      "Ratones é área rural; confirmar acesso por estrada de terra."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661622661",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha de morro sem tags, em área rural; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-para-cachoeira-do-sertao",
+    "kind": "trail",
+    "display_name": "Trilha da Cachoeira do Sertão",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.5,
+      "hidden_gem": 0.6,
+      "photogenic": 0.6,
+      "kids": 0.2,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até uma cachoeira no Sul da Ilha, região do Pântano do Sul.",
+      "Programa de mata e água doce para variar dos dias de praia."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de dificuldade nem distância; duração é estimativa.",
+      "Confirmar se a trilha passa por propriedade particular."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/784204161",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1083576554",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-parque-estadual-do-rio-vermelho",
+    "kind": "trail",
+    "display_name": "Trilha do Parque Estadual do Rio Vermelho",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.3,
+      "hidden_gem": 0.5,
+      "kids": 0.4,
+      "photogenic": 0.4,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha dentro do Parque Estadual do Rio Vermelho, no Moçambique.",
+      "Mata e restinga protegidas entre a Lagoa da Conceição e a Praia do Moçambique."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "O candidato junta 4 vias do OSM; confirmar se é um percurso único.",
+      "Confirmar regras de visitação do parque (horário, guia, cães)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661872317",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/661872318",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/661872319",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "osm",
+        "ref": "way/661872324",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-pelas-pedras",
+    "kind": "trail",
+    "display_name": "Trilha pelas Pedras",
+    "skip": {
+      "reason": "Sem tags; costão rochoso de segurança não confirmada."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "hidden_gem": 0.6,
+      "photogenic": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Caminho pelas pedras na Praia do Forte, Norte da Ilha.",
+      "Bom para esticar o passeio perto da Fortaleza de São José da Ponta Grossa."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Pedras à beira-mar podem ser escorregadias e depender da maré; confirmar.",
+      "Sem extensão nas tags; duração é estimativa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/675205410",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Costão com pedras possivelmente escorregadias, sem tags; fica fora.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "trilha-ponta-das-canas",
+    "kind": "trail",
+    "display_name": "Trilha de Ponta das Canas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "hidden_gem": 0.5,
+      "photogenic": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de chão batido em Ponta das Canas, no extremo norte da Ilha.",
+      "Visibilidade intermediária segundo o OSM: melhor ir com quem conhece o caminho."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "unpaved",
+      "trail_visibility": "intermediate"
+    },
+    "review_notes": [
+      "Confirmar destino da trilha (costão, Praia Brava ou mirante).",
+      "Duração é estimativa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/646323150",
+        "fetched_at": "2026-11-06"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-11-09"
+    }
+  }
+]

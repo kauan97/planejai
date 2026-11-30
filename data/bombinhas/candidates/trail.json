@@ -1,0 +1,192 @@
+[
+  {
+    "id": "trilha-da-costeira-de-zimbros",
+    "kind": "trail",
+    "name": "Trilha da Costeira de Zimbros",
+    "osm": "way/92736143",
+    "geo": {
+      "lat": -27.196651,
+      "lng": -48.563654
+    },
+    "neighborhood": "zimbros",
+    "region": "zimbros",
+    "tags": {
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/92736143",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-galheta",
+    "kind": "trail",
+    "name": "Trilha da Galheta",
+    "osm": "way/93570670",
+    "geo": {
+      "lat": -27.124557,
+      "lng": -48.510915
+    },
+    "neighborhood": "bombas",
+    "region": "bombas",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/93570670",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-ilhota",
+    "kind": "trail",
+    "name": "Trilha da Ilhota",
+    "osm": "way/1086492665",
+    "geo": {
+      "lat": -27.200129,
+      "lng": -48.492644
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "surface": "ground"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1086492665",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1086492666",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-sepultura",
+    "kind": "trail",
+    "name": "Trilha da Sepultura",
+    "osm": "way/111507762",
+    "geo": {
+      "lat": -27.138005,
+      "lng": -48.478463
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "sac_scale": "hiking",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/111507762",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-de-quatro-ilhas",
+    "kind": "trail",
+    "name": "Trilha de Quatro Ilhas",
+    "osm": "way/453521733",
+    "geo": {
+      "lat": -27.158157,
+      "lng": -48.484504
+    },
+    "neighborhood": "quatro-ilhas",
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/453521733",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-retiro-dos-padres",
+    "kind": "trail",
+    "name": "Trilha do Retiro dos Padres",
+    "osm": "way/453523833",
+    "geo": {
+      "lat": -27.14909,
+      "lng": -48.475754
+    },
+    "neighborhood": "quatro-ilhas",
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/453523833",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-ecologica-morro-do-macaco",
+    "kind": "trail",
+    "name": "Trilha Ecológica Morro do Macaco",
+    "osm": "way/111508357",
+    "geo": {
+      "lat": -27.202482,
+      "lng": -48.496918
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/111508357",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "trilha-ecologica-tainha",
+    "kind": "trail",
+    "name": "Trilha Ecológica Tainha",
+    "osm": "way/336938255",
+    "geo": {
+      "lat": -27.206808,
+      "lng": -48.503647
+    },
+    "neighborhood": "canto-grande",
+    "region": "mariscal",
+    "tags": {
+      "access": "no",
+      "sac_scale": "hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/336938255",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

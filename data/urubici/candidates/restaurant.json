@@ -1,0 +1,397 @@
+[
+  {
+    "id": "armazem-vale-das-montanhas",
+    "kind": "restaurant",
+    "name": "Armazém Vale das Montanhas",
+    "osm": "node/6204172558",
+    "geo": {
+      "lat": -28.011282,
+      "lng": -49.591191
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "351",
+      "addr:street": "Avenida Adolfo Konder",
+      "amenity": "cafe",
+      "cuisine": "pie",
+      "description": "Café e Presentes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6204172558",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "baio-cozinha-afetiva-urubici",
+    "kind": "restaurant",
+    "name": "Baio Cozinha Afetiva Urubici",
+    "osm": "way/1532025106",
+    "geo": {
+      "lat": -28.014909,
+      "lng": -49.593558
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "291",
+      "addr:street": "Rua Cesário Amarante",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1532025106",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "cafe-e-restaurante-rota-da-pedra",
+    "kind": "restaurant",
+    "name": "Café e Restaurante Rota da Pedra",
+    "osm": "node/9197495811",
+    "geo": {
+      "lat": -28.075417,
+      "lng": -49.518439
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9197495811",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "casarao",
+    "kind": "restaurant",
+    "name": "Casarão",
+    "osm": "way/558868915",
+    "geo": {
+      "lat": -28.015772,
+      "lng": -49.596312
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rodovia Manoel Corrêa Neto",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "takeaway": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/558868915",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "emporium-serra-do-sol",
+    "kind": "restaurant",
+    "name": "Emporium Serra do Sol",
+    "osm": "node/7640989088",
+    "geo": {
+      "lat": -27.99421,
+      "lng": -49.584486
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2273",
+      "addr:street": "Avenida Adolfo Konder",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7640989088",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "guardiao-do-avencal",
+    "kind": "restaurant",
+    "name": "Guardião do Avencal",
+    "osm": "node/6204172561",
+    "geo": {
+      "lat": -28.028065,
+      "lng": -49.612284
+    },
+    "neighborhood": "brasilia",
+    "region": "centro",
+    "tags": {
+      "amenity": "cafe",
+      "contact:phone": "+55 49 99985-1172"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6204172561",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "imperio",
+    "kind": "restaurant",
+    "name": "Imperio",
+    "osm": "node/13711411683",
+    "geo": {
+      "lat": -27.991765,
+      "lng": -49.583603
+    },
+    "neighborhood": "santa-catarina",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2575",
+      "addr:street": "Avenida Adolfo Konder",
+      "amenity": "restaurant",
+      "contact:instagram": "imperiourubici"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13711411683",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "manali-bistro",
+    "kind": "restaurant",
+    "name": "Manali Bistrô",
+    "osm": "node/1122619093",
+    "geo": {
+      "lat": -28.007765,
+      "lng": -49.589821
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "763",
+      "addr:street": "Avenida Adolfo Konder",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1122619093",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "montes",
+    "kind": "restaurant",
+    "name": "Montês",
+    "osm": "way/1127316966",
+    "geo": {
+      "lat": -28.014509,
+      "lng": -49.590956
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1127316966",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "paradouro-santo-antonio",
+    "kind": "restaurant",
+    "name": "Paradouro Santo Antônio",
+    "osm": "node/5508089222",
+    "geo": {
+      "lat": -27.999244,
+      "lng": -49.552978
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house;seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5508089222",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "rancho-urubici",
+    "kind": "restaurant",
+    "name": "Rancho Urubici",
+    "osm": "node/7641015017",
+    "geo": {
+      "lat": -27.998977,
+      "lng": -49.554034
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rodovia Pedro Fridolin Kunhen",
+      "amenity": "restaurant",
+      "phone": "+55 49 3278-4430",
+      "website": "https://www.facebook.com/ranchourubici/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7641015017",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-cascata-do-avencal",
+    "kind": "restaurant",
+    "name": "Restaurante Cascata do Avencal",
+    "osm": "way/865275386",
+    "geo": {
+      "lat": -28.048209,
+      "lng": -49.616332
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/865275386",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-estancia",
+    "kind": "restaurant",
+    "name": "Restaurante Estância",
+    "osm": "node/415419660",
+    "geo": {
+      "lat": -27.998024,
+      "lng": -49.585675
+    },
+    "neighborhood": "tracado",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/415419660",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-morro-da-igreja",
+    "kind": "restaurant",
+    "name": "Restaurante Morro da Igreja",
+    "osm": "way/930967286",
+    "geo": {
+      "lat": -28.047219,
+      "lng": -49.492639
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/930967286",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "semola",
+    "kind": "restaurant",
+    "name": "Semola",
+    "osm": "node/5894330288",
+    "geo": {
+      "lat": -28.000119,
+      "lng": -49.586876
+    },
+    "neighborhood": "tracado",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1597",
+      "addr:street": "Avenida Adolfo Konder",
+      "amenity": "restaurant",
+      "contact:phone": "+55 49 99826-9028",
+      "cuisine": "italian"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5894330288",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "zeca-s-bar",
+    "kind": "restaurant",
+    "name": "Zeca's Bar",
+    "osm": "node/414335095",
+    "geo": {
+      "lat": -28.010796,
+      "lng": -49.590723
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/414335095",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]

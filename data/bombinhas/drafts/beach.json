@@ -1,0 +1,1878 @@
+[
+  {
+    "id": "praia-da-aguada",
+    "kind": "beach",
+    "display_name": "Praia da Aguada",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia na ponta sul do Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062661",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-conceicao",
+    "kind": "beach",
+    "display_name": "Praia da Conceição",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.6,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia no sul do Canto Grande, perto do Mirante da Conceição."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Confirmar orientação e condições de banho.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610011",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-galheta",
+    "kind": "beach",
+    "display_name": "Praia da Galheta",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.2,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia ao norte de Bombas, com trilha de mesmo nome."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Existe a Trilha da Galheta (lote 002); confirmar se o acesso é só por trilha.",
+      "Galheta em Floripa é praia de naturismo; não há indicação disso aqui, mas vale conferir."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6687879",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Acesso só pela Trilha da Galheta; a confirmar se é praia de naturismo, então restrição preventiva de idade.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-lagoa",
+    "kind": "beach",
+    "display_name": "Praia da Lagoa",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Pequena praia de areia na costeira de Zimbros, no lado da baía."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Fica perto da Trilha da Costeira de Zimbros (lote 002); confirmar se o acesso é só por trilha ou barco.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610020",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052164",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Fica na costeira de Zimbros; acesso por trilha a confirmar, marcar como trilha.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-lagoinha",
+    "kind": "beach",
+    "display_name": "Praia da Lagoinha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia no centro de Bombinhas, entre a Praia de Bombinhas e a Sepultura."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610355",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-miseria",
+    "kind": "beach",
+    "display_name": "Praia da Miséria",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia no costão do centro de Bombinhas, perto da Sepultura."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach"
+    },
+    "review_notes": [
+      "OSM não marca a superfície; pode ser praia de pedra.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13159742",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-sepultura",
+    "kind": "beach",
+    "display_name": "Praia da Sepultura",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.7,
+      "beach_quiet": 0.5,
+      "crowd": 0.5,
+      "kids": 0.4,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": true,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia no costão do centro, perto da piscina natural da Sepultura.",
+      "Boa para quem gosta de mar transparente e mergulho de snorkel em dia calmo."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Snorkel é julgamento editorial pela piscina natural vizinha, não está nas fontes.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Pode lotar por ser pequena; confirmar lotação no verão."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6687880",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-da-tainha",
+    "kind": "beach",
+    "display_name": "Praia da Tainha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia na ponta sul do Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Ponta exposta ao mar aberto: confirmar condições de banho e lado do vento."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4836691",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052171",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-bombas",
+    "kind": "beach",
+    "display_name": "Praia de Bombas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_lively": 0.6,
+      "beach_quiet": 0.2,
+      "kids": 0.6,
+      "crowd": 0.6,
+      "hidden_gem": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": true,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NE"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia em Bombas, um dos bairros centrais de Bombinhas.",
+      "Boa para família, com bairro em volta para comer e se hospedar."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Estrutura (quiosques, salva-vidas) não está nas fontes.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423912",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052196",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-bombinhas",
+    "kind": "beach",
+    "display_name": "Praia de Bombinhas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_lively": 0.7,
+      "beach_quiet": 0.1,
+      "kids": 0.6,
+      "crowd": 0.7,
+      "hidden_gem": 0
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": true,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "N",
+        "NE"
+      ]
+    },
+    "why_templates": [
+      "Praia central de Bombinhas, com o centro da cidade logo atrás.",
+      "Fácil de combinar com almoço e passeio a pé."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Estrutura (quiosques, salva-vidas) não está nas fontes.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610356",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-canto-grande-mar-de-dentro",
+    "kind": "beach",
+    "display_name": "Canto Grande (Mar de Dentro)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.6,
+      "kids": 0.6,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW",
+        "W"
+      ]
+    },
+    "why_templates": [
+      "Lado de baía da Praia de Canto Grande, voltado para o continente.",
+      "O nome \"Mar de Dentro\" indica o lado abrigado da faixa de areia."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Mar mais calmo é inferido pelo nome; confirmar antes de recomendar para crianças.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610012",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-canto-grande-mar-de-fora",
+    "kind": "beach",
+    "display_name": "Canto Grande (Mar de Fora)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.4,
+      "beach_lively": 0.3,
+      "kids": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "E",
+        "NE",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Lado de mar aberto da Praia de Canto Grande, voltado para o oceano."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Mar aberto é inferido pelo nome; confirmar ondas e condições de banho.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610013",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-morrinhos",
+    "kind": "beach",
+    "display_name": "Praia de Morrinhos",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.6,
+      "kids": 0.6,
+      "crowd": 0.3,
+      "hidden_gem": 0.5,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia em Morrinhos, no lado da baía, perto da Praça do Pescador."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Mar de baía costuma ser mais calmo, mas as fontes não dizem; confirmar antes de recomendar para crianças.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610015",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052167",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-quatro-ilhas",
+    "kind": "beach",
+    "display_name": "Praia de Quatro Ilhas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.7,
+      "beach_lively": 0.4,
+      "beach_quiet": 0.4,
+      "kids": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "E",
+        "NE",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de mar aberto em Quatro Ilhas, de frente para as ilhas que dão nome ao bairro."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "\"De frente para as ilhas\" é inferido pelo nome; confirmar.",
+      "Mar aberto: confirmar ondas e se há trechos perigosos para crianças.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4214085",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-de-zimbros",
+    "kind": "beach",
+    "display_name": "Praia de Zimbros",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.6,
+      "kids": 0.6,
+      "crowd": 0.3,
+      "heritage": 0.5,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Praia de areia em Zimbros, no lado da baía, com o bairro logo atrás.",
+      "Opção mais tranquila que as praias do centro."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "\"Mais tranquila que o centro\" é julgamento editorial; confirmar lotação no verão.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610016",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-atalaia",
+    "kind": "beach",
+    "display_name": "Praia do Atalaia",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia no extremo norte de Mariscal."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Confirmar se é trecho da Praia do Mariscal ou praia separada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610017",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-bigua",
+    "kind": "beach",
+    "display_name": "Praia do Biguá",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia no costão do centro de Bombinhas, perto da Sepultura."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6760393",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-cacao",
+    "kind": "beach",
+    "display_name": "Praia do Cação",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia na ponta sul do Canto Grande."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4836697",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-cardoso",
+    "kind": "beach",
+    "display_name": "Praia do Cardoso",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.6,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Pequena praia de areia entre Zimbros e a costeira, no lado da baía."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610019",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052165",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-embrulho",
+    "kind": "beach",
+    "display_name": "Praia do Embrulho",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia no costão do centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610359",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-mariscal",
+    "kind": "beach",
+    "display_name": "Praia do Mariscal",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.6,
+      "beach_lively": 0.5,
+      "beach_quiet": 0.4,
+      "kids": 0.3,
+      "crowd": 0.5,
+      "effort": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "E",
+        "NE",
+        "SE"
+      ]
+    },
+    "why_templates": [
+      "Praia de mar aberto em Mariscal.",
+      "Alternativa às praias do centro para quem quer mar de fora."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Extensão da praia não está nas fontes; confirmar.",
+      "Mar aberto: confirmar ondas e se há trechos perigosos para crianças.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610014",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052179",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-do-ribeiro",
+    "kind": "beach",
+    "display_name": "Praia do Ribeiro",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.4,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia entre o centro de Bombinhas e Bombas."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Confirmar se é trecho contínuo da Praia de Bombinhas ou de Bombas.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610358",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-retiro-dos-padres",
+    "kind": "beach",
+    "display_name": "Praia do Retiro dos Padres",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.7,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia ao lado do centro de Bombinhas, perto de Quatro Ilhas."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Existe a Trilha do Retiro dos Padres (lote 002); confirmar se o acesso é só por trilha.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6687876",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052189",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Acesso pela Trilha do Retiro dos Padres; marcar acesso por trilha.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-triste",
+    "kind": "beach",
+    "display_name": "Praia Triste",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.8,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Pequena praia de areia na costeira de Zimbros, no lado da baía."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Fica perto da Trilha da Costeira de Zimbros (lote 002); confirmar acesso por trilha.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6687877",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052159",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Praia da costeira de Zimbros, sem acesso por rua; marcar acesso por trilha.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praia-vermelha",
+    "kind": "beach",
+    "display_name": "Praia Vermelha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.8,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": [
+        "S",
+        "SW"
+      ]
+    },
+    "why_templates": [
+      "Pequena praia de areia no extremo oeste da costeira de Zimbros."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand",
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Ponto mais afastado da costeira; confirmar se o acesso é por trilha ou barco.",
+      "Lado de exposição ao vento inferido pela geografia da península, não pelas fontes; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6328135",
+        "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052158",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Ponto mais afastado da costeira de Zimbros, acesso por trilha ou barco; marcar trilha.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "prainha",
+    "kind": "beach",
+    "display_name": "Prainha",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "nature": 0.5,
+      "photogenic": 0.5,
+      "crowd": 0.4,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia no centro de Bombinhas."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Nome genérico; confirmar qual é a Prainha e se é conhecida por esse nome.",
+      "OSM não diz como é o acesso nem a exposição ao vento."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6610357",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia coerente com a região e a exposição; acesso e condições a confirmar.",
+      "at": "2026-11-09"
+    }
+  }
+]

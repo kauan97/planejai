@@ -1,0 +1,7815 @@
+[
+  {
+    "id": "a-annita-garibaldi-anna-de-jesus-ribeiro",
+    "kind": "attraction",
+    "name": "A Annita Garibaldi - Anna de Jesus Ribeiro",
+    "osm": "node/5357501322",
+    "geo": {
+      "lat": -27.592591,
+      "lng": -48.546468
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Herma de Anita",
+      "historic": "monument",
+      "start_date": "10-1919",
+      "tourism": "artwork"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5357501322",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "alianca-francesa",
+    "kind": "attraction",
+    "name": "Aliança Francesa",
+    "osm": "way/670006869",
+    "geo": {
+      "lat": -27.594686,
+      "lng": -48.547618
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "282",
+      "addr:street": "Rua Visconde de Ouro Preto",
+      "amenity": "language_school",
+      "contact:website": "https://affloripa.com.br/",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/670006869",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "antiga-hospedaria-dos-imigrantes",
+    "kind": "attraction",
+    "name": "Antiga Hospedaria dos Imigrantes",
+    "osm": "way/518089101",
+    "geo": {
+      "lat": -27.598928,
+      "lng": -48.573673
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "20",
+      "addr:street": "Rua Capitão Euclides de Castro",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/518089101",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "arena-de-esporte-e-lazer-prainha-mocoto",
+    "kind": "attraction",
+    "name": "Arena de Esporte e Lazer Prainha-Mocotó",
+    "osm": "way/327762071",
+    "geo": {
+      "lat": -27.605594,
+      "lng": -48.547813
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/327762071",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "associacao-espirita-fe-e-caridade",
+    "kind": "attraction",
+    "name": "Associação Espírita Fé e Caridade",
+    "osm": "way/689800647",
+    "geo": {
+      "lat": -27.598042,
+      "lng": -48.546546
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "place_of_worship",
+      "historic": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/689800647",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "baia-norte",
+    "kind": "attraction",
+    "name": "Baía Norte",
+    "osm": "node/1625356662",
+    "geo": {
+      "lat": -27.52586,
+      "lng": -48.574598
+    },
+    "neighborhood": null,
+    "region": "continente",
+    "tags": {
+      "natural": "bay",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1625356662",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "baia-sul",
+    "kind": "attraction",
+    "name": "Baía Sul",
+    "osm": "node/1625378847",
+    "geo": {
+      "lat": -27.695978,
+      "lng": -48.598039
+    },
+    "neighborhood": null,
+    "region": "sul",
+    "tags": {
+      "natural": "bay",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1625378847",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "beira-mar-continental",
+    "kind": "attraction",
+    "name": "Beira Mar Continental",
+    "osm": "node/9755898485",
+    "geo": {
+      "lat": -27.590976,
+      "lng": -48.571635
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9755898485",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bk-concept-store",
+    "kind": "attraction",
+    "name": "BK Concept Store",
+    "osm": "way/374476316",
+    "geo": {
+      "lat": -27.588182,
+      "lng": -48.544228
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "262",
+      "addr:street": "Rua Vitor Konder",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/374476316",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bosque-da-cata-vento",
+    "kind": "attraction",
+    "name": "Bosque da Cata-Vento",
+    "osm": "way/682128067",
+    "geo": {
+      "lat": -27.682024,
+      "lng": -48.482753
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:street": "Servidão Cata-Vento",
+      "addr:suburb": "Campeche",
+      "leisure": "park",
+      "natural": "wood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/682128067",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bosque-do-cfh",
+    "kind": "attraction",
+    "name": "Bosque do CFH",
+    "osm": "way/1145138906",
+    "geo": {
+      "lat": -27.60315,
+      "lng": -48.5232
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1145138906",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bosque-pedro-medeiros",
+    "kind": "attraction",
+    "name": "Bosque Pedro Medeiros",
+    "osm": "way/340428636",
+    "geo": {
+      "lat": -27.590482,
+      "lng": -48.585579
+    },
+    "neighborhood": "canto",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/340428636",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "bulcao-viana",
+    "kind": "attraction",
+    "name": "Bulcão Viana",
+    "osm": "node/3179322868",
+    "geo": {
+      "lat": -27.593665,
+      "lng": -48.546905
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3179322868",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-carabina",
+    "kind": "attraction",
+    "name": "Cachoeira da Carabina",
+    "osm": "node/1568265563",
+    "geo": {
+      "lat": -27.752848,
+      "lng": -48.542701
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "tourism": "attraction",
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1568265563",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "canhoes-de-naufragados",
+    "kind": "attraction",
+    "name": "Canhões de Naufragados",
+    "osm": "node/2147343183",
+    "geo": {
+      "lat": -27.834105,
+      "lng": -48.568798
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "historic": "cannon"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2147343183",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "canto-das-gaivotas",
+    "kind": "attraction",
+    "name": "Canto das Gaivotas",
+    "osm": "node/13689022401",
+    "geo": {
+      "lat": -27.41838,
+      "lng": -48.402836
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13689022401",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "capela-do-divino-espirito-santo",
+    "kind": "attraction",
+    "name": "Capela do Divino Espírito Santo",
+    "osm": "way/673414588",
+    "geo": {
+      "lat": -27.59322,
+      "lng": -48.54604
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "212",
+      "addr:street": "Praça Getúlio Vargas",
+      "addr:suburb": "Centro",
+      "amenity": "place_of_worship",
+      "historic": "church"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/673414588",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "capela-sao-joao-batista-do-rio-vermelho",
+    "kind": "attraction",
+    "name": "Capela São João Batista do Rio Vermelho",
+    "osm": "way/265943894",
+    "geo": {
+      "lat": -27.493757,
+      "lng": -48.419673
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "amenity": "place_of_worship",
+      "historic": "church",
+      "start_date": "1857"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/265943894",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "capela-sao-luiz-gonzaga",
+    "kind": "attraction",
+    "name": "Capela São Luiz Gonzaga",
+    "osm": "way/172740259",
+    "geo": {
+      "lat": -27.645634,
+      "lng": -48.47707
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "1525",
+      "addr:street": "Rodovia Doutor Antônio Luiz Moura Gonzaga",
+      "amenity": "place_of_worship",
+      "historic": "yes",
+      "start_date": "1952"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/172740259",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "carl-franz-albert-hoepcke",
+    "kind": "attraction",
+    "name": "Carl Franz Albert Hoepcke",
+    "osm": "way/668485874",
+    "geo": {
+      "lat": -27.593309,
+      "lng": -48.546603
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Herma de Carl Hoepcke",
+      "historic": "memorial",
+      "start_date": "1926-05-02"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/668485874",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-da-alfandega",
+    "kind": "attraction",
+    "name": "Casa da Alfândega",
+    "osm": "way/156314044",
+    "geo": {
+      "lat": -27.597636,
+      "lng": -48.55184
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum",
+      "website": "https://cultura.sc.gov.br/espacos/galeria-do-artesanato"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/156314044",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-da-literatura-catarinense-poeta-cruz-e-sousa",
+    "kind": "attraction",
+    "name": "Casa da Literatura Catarinense Poeta Cruz e Sousa",
+    "osm": "node/11144715481",
+    "geo": {
+      "lat": -27.597712,
+      "lng": -48.549241
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum",
+      "website": "https://cultura.sc.gov.br/espacos/casa-da-literatura-catarinense"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11144715481",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casa-da-memoria-annita-hoepcke-da-silva",
+    "kind": "attraction",
+    "name": "Casa da Memória Annita Hoepcke da Silva",
+    "osm": "node/8636287622",
+    "geo": {
+      "lat": -27.596382,
+      "lng": -48.548834
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "access": "yes",
+      "contact:phone": "+55 48 3333-1322",
+      "opening_hours": "Mo-Fr 13:00-19:00; Sa,Su,PH off",
+      "start_date": "2004-03-30",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8636287622",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casarao-aeropostale-memorial-saint-exupery",
+    "kind": "attraction",
+    "name": "Casarão Aéropostale - Memorial Saint Exupéry",
+    "osm": "way/660805558",
+    "geo": {
+      "lat": -27.687315,
+      "lng": -48.484519
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "historic": "yes",
+      "start_date": "1927"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660805558",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casarao-da-praca-312",
+    "kind": "attraction",
+    "name": "Casarão da Praça 312",
+    "osm": "way/686958847",
+    "geo": {
+      "lat": -27.592401,
+      "lng": -48.545831
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "312",
+      "addr:street": "Praça Getúlio Vargas",
+      "heritage": "yes",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/686958847",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "casarao-e-engenho-dos-andrades",
+    "kind": "attraction",
+    "name": "Casarão e Engenho dos Andrades",
+    "osm": "way/663542199",
+    "geo": {
+      "lat": -27.519703,
+      "lng": -48.516291
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1180",
+      "addr:street": "Estrada Caminho dos Açores",
+      "addr:suburb": "Santo Antônio de Lisboa",
+      "historic": "yes",
+      "start_date": "1860",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/663542199",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "catedral-metropolitana",
+    "kind": "attraction",
+    "name": "Catedral Metropolitana",
+    "osm": "way/131337293",
+    "geo": {
+      "lat": -27.596431,
+      "lng": -48.549292
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "place_of_worship",
+      "historic": "church",
+      "tourism": "yes",
+      "wikidata": "Q2942664",
+      "wikipedia": "pt:Catedral Metropolitana de Florianópolis"
+    },
+    "wikidata": {
+      "id": "Q2942664",
+      "description": "igreja em Florianópolis, Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Catedral_Metropolitana_de_Florian%C3%B3polis",
+      "image": {
+        "file": "CatedralFloripa.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/CatedralFloripa.jpg/1280px-CatedralFloripa.jpg",
+        "width": 1280,
+        "height": 1705,
+        "page_url": "https://commons.wikimedia.org/wiki/File:CatedralFloripa.jpg",
+        "author": "Ernestina Engel",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/131337293",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2942664",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "corpo-de-bombeiros-militar",
+    "kind": "attraction",
+    "name": "Corpo de Bombeiros Militar",
+    "osm": "way/268051793",
+    "geo": {
+      "lat": -27.592897,
+      "lng": -48.547327
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "549",
+      "addr:street": "Rua Visconde de Ouro Preto",
+      "amenity": "fire_station",
+      "contact:website": "https://www.cbm.sc.gov.br/",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/268051793",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cruz-e-souza",
+    "kind": "attraction",
+    "name": "Cruz e Souza",
+    "osm": "node/6310957845",
+    "geo": {
+      "lat": -27.597342,
+      "lng": -48.549671
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6310957845",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "cruz-e-souza-centro",
+    "kind": "attraction",
+    "name": "Cruz e Souza",
+    "osm": "way/985673547",
+    "geo": {
+      "lat": -27.596979,
+      "lng": -48.550571
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "tomb"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/985673547",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "dolmen-da-oracao",
+    "kind": "attraction",
+    "name": "Dólmen da Oração",
+    "osm": "node/6195941568",
+    "geo": {
+      "lat": -27.590698,
+      "lng": -48.429141
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "historic": "archaeological_site"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6195941568",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "draga",
+    "kind": "attraction",
+    "name": "Draga",
+    "osm": "node/10905764475",
+    "geo": {
+      "lat": -27.397366,
+      "lng": -48.464567
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "historic": "wreck"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10905764475",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "drogaria-catarinense",
+    "kind": "attraction",
+    "name": "Drogaria Catarinense",
+    "osm": "way/414285150",
+    "geo": {
+      "lat": -27.585935,
+      "lng": -48.579527
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "1396",
+      "addr:street": "Rua Coronel Pedro Demoro",
+      "addr:suburb": "Estreito",
+      "amenity": "pharmacy",
+      "historic": "building",
+      "opening_hours": "24/7",
+      "phone": "+55 48 3244 0270",
+      "website": "https://www.drogariacatarinense.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414285150",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ecomuseu-do-ribeirao-da-ilha",
+    "kind": "attraction",
+    "name": "Ecomuseu",
+    "osm": "way/480850447",
+    "geo": {
+      "lat": -27.741179,
+      "lng": -48.558885
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/480850447",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "engenho-do-vitorino",
+    "kind": "attraction",
+    "name": "Engenho do Vitorino",
+    "osm": "node/4702465470",
+    "geo": {
+      "lat": -27.749716,
+      "lng": -48.537992
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "historic": "ruins"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4702465470",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "espaco-agora-paula-pivatto",
+    "kind": "attraction",
+    "name": "Espaço Agora Paula Pivatto",
+    "osm": "node/14295170801",
+    "geo": {
+      "lat": -27.60057,
+      "lng": -48.522325
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14295170801",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "espaco-de-feira-e-artesanato-de-florianopolis",
+    "kind": "attraction",
+    "name": "Espaço de Feira e Artesanato de Florianópolis",
+    "osm": "way/673890683",
+    "geo": {
+      "lat": -27.596842,
+      "lng": -48.549372
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "marketplace"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/673890683",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "esteves-junior",
+    "kind": "attraction",
+    "name": "Esteves Júnior",
+    "osm": "node/8262472640",
+    "geo": {
+      "lat": -27.587381,
+      "lng": -48.553641
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8262472640",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "feira",
+    "kind": "attraction",
+    "name": "Feira",
+    "osm": "node/1549909419",
+    "geo": {
+      "lat": -27.686947,
+      "lng": -48.485177
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "amenity": "marketplace",
+      "opening_hours": "We,Fr,Sa"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1549909419",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "feira-de-frutas-e-verduras",
+    "kind": "attraction",
+    "name": "Feira de Frutas e Verduras",
+    "osm": "node/5209387702",
+    "geo": {
+      "lat": -27.593714,
+      "lng": -48.519986
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "amenity": "marketplace",
+      "description": "Todo sábado com produtos resultantes da agricultura familiar.",
+      "opening_hours": "Sa"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5209387702",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "feirinha-da-ufsc",
+    "kind": "attraction",
+    "name": "Feirinha da UFSC",
+    "osm": "node/14167705501",
+    "geo": {
+      "lat": -27.600876,
+      "lng": -48.520572
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "amenity": "marketplace",
+      "opening_hours": "We 10:00-17:30"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14167705501",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "fernando-machado",
+    "kind": "attraction",
+    "name": "Fernando Machado",
+    "osm": "node/9113972634",
+    "geo": {
+      "lat": -27.598337,
+      "lng": -48.550556
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9113972634",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "fortaleza-de-nossa-senhora-da-conceicao-de-aracatuba",
+    "kind": "attraction",
+    "name": "Fortaleza de Nossa Senhora da Conceição de Araçatuba",
+    "osm": "way/143491977",
+    "geo": {
+      "lat": -27.841661,
+      "lng": -48.574517
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "access": "permissive",
+      "heritage": "2",
+      "historic": "ruins",
+      "lit": "no",
+      "start_date": "1742",
+      "wheelchair": "no",
+      "wikidata": "Q3078426",
+      "wikipedia": "pt:Fortaleza de Nossa Senhora da Conceição de Araçatuba"
+    },
+    "wikidata": {
+      "id": "Q3078426",
+      "description": "patrimônio localizado no Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Fortaleza_de_Nossa_Senhora_da_Concei%C3%A7%C3%A3o_de_Ara%C3%A7atuba",
+      "image": {
+        "file": "Fortaleza de Nossa Senhora da Conceição de Araçatuba, Florianópolis, SC, Brasil.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Fortaleza_de_Nossa_Senhora_da_Concei%C3%A7%C3%A3o_de_Ara%C3%A7atuba%2C_Florian%C3%B3polis%2C_SC%2C_Brasil.JPG/1280px-Fortaleza_de_Nossa_Senhora_da_Concei%C3%A7%C3%A3o_de_Ara%C3%A7atuba%2C_Florian%C3%B3polis%2C_SC%2C_Brasil.JPG",
+        "width": 1280,
+        "height": 853,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Fortaleza_de_Nossa_Senhora_da_Concei%C3%A7%C3%A3o_de_Ara%C3%A7atuba,_Florian%C3%B3polis,_SC,_Brasil.JPG",
+        "author": "Luiz Vianna",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/143491977",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3078426",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "fortaleza-de-santo-antonio-de-ratones",
+    "kind": "attraction",
+    "name": "Fortaleza de Santo Antônio de Ratones",
+    "osm": "node/1470907739",
+    "geo": {
+      "lat": -27.472036,
+      "lng": -48.561795
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "historic": "fort",
+      "wikipedia": "pt:Fortaleza de Santo Antônio de Ratones"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1470907739",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "fortaleza-de-sao-jose-da-ponta-grossa",
+    "kind": "attraction",
+    "name": "Fortaleza de São José da Ponta Grossa",
+    "osm": "way/211031631",
+    "geo": {
+      "lat": -27.431536,
+      "lng": -48.517904
+    },
+    "neighborhood": "praia-do-forte",
+    "region": "norte",
+    "tags": {
+      "historic": "fort",
+      "tourism": "museum",
+      "wikidata": "Q3078444",
+      "wikipedia": "pt:Fortaleza de São José da Ponta Grossa"
+    },
+    "wikidata": {
+      "id": "Q3078444",
+      "description": "forte em Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Fortaleza_de_S%C3%A3o_Jos%C3%A9_da_Ponta_Grossa",
+      "image": {
+        "file": "Fortaleza Sao Jose-Florianopolis-Brasil.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Fortaleza_Sao_Jose-Florianopolis-Brasil.JPG/1280px-Fortaleza_Sao_Jose-Florianopolis-Brasil.JPG",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Fortaleza_Sao_Jose-Florianopolis-Brasil.JPG",
+        "author": "Lionel Baur",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/211031631",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3078444",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "forte-santa-barbara",
+    "kind": "attraction",
+    "name": "Forte Santa Bárbara",
+    "osm": "way/605769323",
+    "geo": {
+      "lat": -27.600295,
+      "lng": -48.549159
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "fort"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/605769323",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "forte-santana",
+    "kind": "attraction",
+    "name": "Forte Santana",
+    "osm": "way/663542203",
+    "geo": {
+      "lat": -27.593167,
+      "lng": -48.56366
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "fort",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/663542203",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "fundacao-hassis",
+    "kind": "attraction",
+    "name": "Fundação Hassis",
+    "osm": "way/977419252",
+    "geo": {
+      "lat": -27.615752,
+      "lng": -48.590399
+    },
+    "neighborhood": "itaguacu",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "87",
+      "addr:street": "Rua Luiz da Costa Freysleben",
+      "addr:suburb": "Itaguaçu",
+      "contact:phone": "+55 48 98501-2707;+55 48 98468-5604",
+      "contact:website": "http://www.fundacaohassis.org.br/",
+      "opening_hours": "Mo-Fr 08:00-12:00,13:30-17:00; Sa,Su,PH off",
+      "reservation": "yes",
+      "start_date": "2001",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/977419252",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "galeria-de-arte-luciano-martins",
+    "kind": "attraction",
+    "name": "Galeria de Arte Luciano Martins",
+    "osm": "node/10222168617",
+    "geo": {
+      "lat": -27.590808,
+      "lng": -48.514412
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "tourism": "gallery"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10222168617",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "governador-vidal-ramos",
+    "kind": "attraction",
+    "name": "Governador Vidal Ramos",
+    "osm": "way/670006859",
+    "geo": {
+      "lat": -27.5953,
+      "lng": -48.548673
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial",
+      "start_date": "1966-10-24"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/670006859",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "governador-vilson-pedro-kleinubing",
+    "kind": "attraction",
+    "name": "Governador Vilson Pedro Kleinübing",
+    "osm": "node/5773752381",
+    "geo": {
+      "lat": -27.579728,
+      "lng": -48.524012
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "description": "Busto do Governador Vilson Pedro Kleinübing",
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5773752381",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "gruta",
+    "kind": "attraction",
+    "name": "Gruta",
+    "osm": "way/607937137",
+    "geo": {
+      "lat": -27.577718,
+      "lng": -48.534591
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "historic": "wayside_shrine"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/607937137",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "gruta-da-santa",
+    "kind": "attraction",
+    "name": "Gruta da Santa",
+    "osm": "node/5709640201",
+    "geo": {
+      "lat": -27.616253,
+      "lng": -48.585354
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "historic": "wayside_shrine"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5709640201",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "gruta-nossa-senhora-de-lourdes",
+    "kind": "attraction",
+    "name": "Gruta Nossa Senhora de Lourdes",
+    "osm": "way/437566984",
+    "geo": {
+      "lat": -27.590816,
+      "lng": -48.515982
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Madre Benvenuta",
+      "amenity": "place_of_worship",
+      "historic": "wayside_shrine"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/437566984",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "hercilio-luz",
+    "kind": "attraction",
+    "name": "Hercílio Luz",
+    "osm": "node/1763818745",
+    "geo": {
+      "lat": -27.593632,
+      "lng": -48.561646
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1763818745",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "homenagem-aos-bombeiros",
+    "kind": "attraction",
+    "name": "Homenagem aos Bombeiros",
+    "osm": "way/674074766",
+    "geo": {
+      "lat": -27.592968,
+      "lng": -48.546908
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Estátua Homenageando os Bombeiros de Florianópolis.",
+      "historic": "memorial",
+      "start_date": "2016-09-28",
+      "tourism": "artwork"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/674074766",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "homenagem-ponte-pedro-ivo",
+    "kind": "attraction",
+    "name": "Homenagem Ponte Pedro Ivo",
+    "osm": "node/5744737752",
+    "geo": {
+      "lat": -27.598735,
+      "lng": -48.558721
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "monument",
+      "tourism": "artwork"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5744737752",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "iate-casablanca",
+    "kind": "attraction",
+    "name": "Iate Casablanca",
+    "osm": "way/472679174",
+    "geo": {
+      "lat": -27.609866,
+      "lng": -48.55036
+    },
+    "neighborhood": "jose-mendes",
+    "region": "centro",
+    "tags": {
+      "historic": "ship"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/472679174",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "igreja-presbiteriana",
+    "kind": "attraction",
+    "name": "Igreja Presbiteriana",
+    "osm": "way/313433231",
+    "geo": {
+      "lat": -27.594366,
+      "lng": -48.547857
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "307",
+      "addr:street": "Rua Visconde de Ouro Preto",
+      "amenity": "place_of_worship",
+      "historic": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/313433231",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "instituto-historico-e-geografico",
+    "kind": "attraction",
+    "name": "Instituto Histórico e Geográfico",
+    "osm": "way/600833130",
+    "geo": {
+      "lat": -27.598397,
+      "lng": -48.547989
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "523",
+      "addr:street": "Avenida Hercílio Luz",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 48 3222-5111",
+      "contact:website": "http://www.ihgsc.org/",
+      "historic": "yes",
+      "opening_hours": "Mo-Fr 14:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/600833130",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "itau",
+    "kind": "attraction",
+    "name": "Itaú",
+    "osm": "way/602650167",
+    "geo": {
+      "lat": -27.587289,
+      "lng": -48.578952
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "amenity": "bank",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/602650167",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jardim-botanico-de-florianopolis",
+    "kind": "attraction",
+    "name": "Jardim Botânico de Florianópolis",
+    "osm": "way/543719254",
+    "geo": {
+      "lat": -27.579593,
+      "lng": -48.507656
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "fee": "no",
+      "opening_hours": "Tu-Su 07:00-18:00",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/543719254",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jardim-botanico-de-florianopolis-major-antonio-jose-de-freitas-noronha",
+    "kind": "attraction",
+    "name": "Jardim Botânico de Florianópolis Major Antônio José de Freitas Noronha",
+    "osm": "way/444553167",
+    "geo": {
+      "lat": -27.581912,
+      "lng": -48.507854
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rodovia Admar Gonzaga",
+      "leisure": "park",
+      "opening_hours": "Mo off; Tu-Su 07:00-18:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/444553167",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jardim-das-esculturas-maia",
+    "kind": "attraction",
+    "name": "Jardim das Esculturas - Maia",
+    "osm": "way/671851253",
+    "geo": {
+      "lat": -27.609255,
+      "lng": -48.442404
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "addr:housenumber": "2242",
+      "addr:street": "Avenida das Rendeiras",
+      "addr:suburb": "Lagoa da Conceição",
+      "tourism": "gallery",
+      "website": "www.escmaia.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/671851253",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jeronimo-coelho",
+    "kind": "attraction",
+    "name": "Jerônimo Coelho",
+    "osm": "node/6310957848",
+    "geo": {
+      "lat": -27.597378,
+      "lng": -48.549895
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6310957848",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "joao-gualberto-soares",
+    "kind": "attraction",
+    "name": "João Gualberto Soares",
+    "osm": "node/10762354109",
+    "geo": {
+      "lat": -27.493823,
+      "lng": -48.42018
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10762354109",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jorge-lacerda",
+    "kind": "attraction",
+    "name": "Jorge Lacerda",
+    "osm": "node/9092975963",
+    "geo": {
+      "lat": -27.599711,
+      "lng": -48.545566
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9092975963",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "jose-boiteux",
+    "kind": "attraction",
+    "name": "José Boiteux",
+    "osm": "node/6310957847",
+    "geo": {
+      "lat": -27.597262,
+      "lng": -48.549812
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6310957847",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "largo-benjamin-constant",
+    "kind": "attraction",
+    "name": "Largo Benjamin Constant",
+    "osm": "way/167375091",
+    "geo": {
+      "lat": -27.589443,
+      "lng": -48.545664
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/167375091",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "largo-fagundes",
+    "kind": "attraction",
+    "name": "Largo Fagundes",
+    "osm": "way/37738786",
+    "geo": {
+      "lat": -27.594884,
+      "lng": -48.553786
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "wikidata": "Q132156429"
+    },
+    "wikidata": {
+      "id": "Q132156429",
+      "description": "Praça em Florianópolis, Brasil",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/37738786",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q132156429",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "largo-frei-tito-olivetto",
+    "kind": "attraction",
+    "name": "Largo Frei Tito Olivetto",
+    "osm": "way/1064372227",
+    "geo": {
+      "lat": -27.57372,
+      "lng": -48.534954
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1064372227",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "lomba-do-sabao",
+    "kind": "attraction",
+    "name": "Lomba do Sabão",
+    "osm": "node/10616900299",
+    "geo": {
+      "lat": -27.697772,
+      "lng": -48.489843
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "sport": "surfing",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10616900299",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "marco-da-praia-do-meio",
+    "kind": "attraction",
+    "name": "Marco da Praia do Meio",
+    "osm": "node/5715259612",
+    "geo": {
+      "lat": -27.61397,
+      "lng": -48.585934
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "historic": "monument"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5715259612",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "marco-do-campeche",
+    "kind": "attraction",
+    "name": "Marco do Campeche",
+    "osm": "node/1453290662",
+    "geo": {
+      "lat": -27.682816,
+      "lng": -48.490906
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1453290662",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "memorial-da-procuradoria-da-republica-em-santa-catarina",
+    "kind": "attraction",
+    "name": "Memorial da Procuradoria da República em Santa Catarina",
+    "osm": "node/8637996634",
+    "geo": {
+      "lat": -27.57372,
+      "lng": -48.530306
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum",
+      "wikidata": "Q56693717"
+    },
+    "wikidata": {
+      "id": "Q56693717",
+      "description": "museu em Florianópolis, Santa Catarina",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8637996634",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56693717",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "memorial-jose-dutra",
+    "kind": "attraction",
+    "name": "Memorial José Dutra",
+    "osm": "node/5742674442",
+    "geo": {
+      "lat": -27.586638,
+      "lng": -48.524978
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "historic": "monument"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5742674442",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "menir-central",
+    "kind": "attraction",
+    "name": "Menir Central",
+    "osm": "node/7148782553",
+    "geo": {
+      "lat": -27.58806,
+      "lng": -48.427866
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "historic": "archaeological_site"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7148782553",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mercado-publico-aldirio-simoes",
+    "kind": "attraction",
+    "name": "Mercado Público Aldírio Simões",
+    "osm": "relation/2995576",
+    "geo": {
+      "lat": -27.597329,
+      "lng": -48.55277
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "60",
+      "addr:street": "Rua Jerônimo Coelho",
+      "addr:suburb": "Centro",
+      "amenity": "marketplace",
+      "contact:website": "https://www.mercadopublicofloripa.com.br/",
+      "historic": "yes",
+      "opening_hours": "Mo-Fr 07:00-19:00 open \"Peixarias\", 08:00-19:00 open \"Lojas\", 10:00-22:00 open \"Alimentação\"; Sa 07:00-14:00 open \"Peixarias\", 08:00-14:00 open \"Lojas\", 10:00-17:00 open \"Alimentação\"; Su,PH 07:00-12:00 open \"Peixarias\", 11:00-17:00 open \"Alimentação\"",
+      "tourism": "yes",
+      "wikipedia": "pt:Mercado Público de Florianópolis"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/2995576",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mercado-sao-jorge",
+    "kind": "attraction",
+    "name": "Mercado São Jorge",
+    "osm": "way/470658410",
+    "geo": {
+      "lat": -27.589436,
+      "lng": -48.49589
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "addr:suburb": "Itacorubi",
+      "amenity": "marketplace"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/470658410",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante",
+    "kind": "attraction",
+    "name": "Mirante",
+    "osm": "node/6196326467",
+    "geo": {
+      "lat": -27.590832,
+      "lng": -48.429081
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6196326467",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-canto",
+    "kind": "attraction",
+    "name": "Mirante",
+    "osm": "node/9017833380",
+    "geo": {
+      "lat": -27.588194,
+      "lng": -48.590353
+    },
+    "neighborhood": "canto",
+    "region": "continente",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9017833380",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-baleia",
+    "kind": "attraction",
+    "name": "Mirante da Baleia",
+    "osm": "node/7004551585",
+    "geo": {
+      "lat": -27.589538,
+      "lng": -48.428817
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004551585",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-barra-da-lagoa-norte",
+    "kind": "attraction",
+    "name": "Vista da Barra da Lagoa",
+    "osm": "node/7148739092",
+    "geo": {
+      "lat": -27.588659,
+      "lng": -48.433574
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7148739092",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-barra-da-lagoa-sul",
+    "kind": "attraction",
+    "name": "Ponto de Vista",
+    "osm": "node/1642935228",
+    "geo": {
+      "lat": -27.597491,
+      "lng": -48.436899
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1642935228",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-beira-mar",
+    "kind": "attraction",
+    "name": "Mirante da Beira Mar",
+    "osm": "node/2855562121",
+    "geo": {
+      "lat": -27.589835,
+      "lng": -48.562059
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "viewpoint",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2855562121",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-boa-vista",
+    "kind": "attraction",
+    "name": "Mirante da Boa Vista",
+    "osm": "node/5111804430",
+    "geo": {
+      "lat": -27.584703,
+      "lng": -48.424825
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5111804430",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-lagoa",
+    "kind": "attraction",
+    "name": "Mirante da Lagoa",
+    "osm": "node/6196851006",
+    "geo": {
+      "lat": -27.74753,
+      "lng": -48.527628
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "tourism": "viewpoint",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6196851006",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-lagoa-da-conceicao",
+    "kind": "attraction",
+    "name": "Mirante da Lagoa da Conceição",
+    "osm": "node/412404377",
+    "geo": {
+      "lat": -27.600911,
+      "lng": -48.48131
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/412404377",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-praia-brava",
+    "kind": "attraction",
+    "name": "Mirante da Praia Brava",
+    "osm": "node/6193652126",
+    "geo": {
+      "lat": -27.398609,
+      "lng": -48.418883
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6193652126",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-de-lagoinha",
+    "kind": "attraction",
+    "name": "Mirante de Lagoinha",
+    "osm": "node/6193722512",
+    "geo": {
+      "lat": -27.387619,
+      "lng": -48.419657
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6193722512",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-cachorro",
+    "kind": "attraction",
+    "name": "Mirante do Cachorro",
+    "osm": "node/13388579199",
+    "geo": {
+      "lat": -27.476084,
+      "lng": -48.379778
+    },
+    "neighborhood": "santinho",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13388579199",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-morro-da-cruz",
+    "kind": "attraction",
+    "name": "Mirante do Morro da Cruz",
+    "osm": "node/8189054949",
+    "geo": {
+      "lat": -27.588478,
+      "lng": -48.533818
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8189054949",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-morro-das-canas",
+    "kind": "attraction",
+    "name": "Mirante do Morro das Canas",
+    "osm": "node/13154125185",
+    "geo": {
+      "lat": -27.391848,
+      "lng": -48.433583
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13154125185",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-morro-das-pedras",
+    "kind": "attraction",
+    "name": "Mirante do Morro das Pedras",
+    "osm": "node/2147334935",
+    "geo": {
+      "lat": -27.723385,
+      "lng": -48.506172
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "opening_hours": "08:00-18:00",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2147334935",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-urubu",
+    "kind": "attraction",
+    "name": "Mirante do Urubu",
+    "osm": "node/6193722508",
+    "geo": {
+      "lat": -27.382656,
+      "lng": -48.416658
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6193722508",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-leste",
+    "kind": "attraction",
+    "name": "mirante leste",
+    "osm": "node/9930531731",
+    "geo": {
+      "lat": -27.671117,
+      "lng": -48.492397
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9930531731",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-santinho",
+    "kind": "attraction",
+    "name": "Mirante",
+    "osm": "node/13388579198",
+    "geo": {
+      "lat": -27.471866,
+      "lng": -48.380232
+    },
+    "neighborhood": "santinho",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13388579198",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "mirante-sudoeste",
+    "kind": "attraction",
+    "name": "mirante sudoeste",
+    "osm": "node/9930531730",
+    "geo": {
+      "lat": -27.67149,
+      "lng": -48.492849
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9930531730",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-a-paz-baha-i",
+    "kind": "attraction",
+    "name": "Monumento à Paz Bahá'í",
+    "osm": "node/4360547681",
+    "geo": {
+      "lat": -27.587524,
+      "lng": -48.556988
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4360547681",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-a-rendeira",
+    "kind": "attraction",
+    "name": "Monumento à Rendeira",
+    "osm": "node/1659726734",
+    "geo": {
+      "lat": -27.604094,
+      "lng": -48.464114
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "historic": "monument"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1659726734",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-a-sociedade",
+    "kind": "attraction",
+    "name": "Monumento a Sociedade",
+    "osm": "node/6024782698",
+    "geo": {
+      "lat": -27.599806,
+      "lng": -48.585292
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "historic": "monument",
+      "tourism": "artwork"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6024782698",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-ao-soldado",
+    "kind": "attraction",
+    "name": "Monumento ao Soldado",
+    "osm": "node/1685780692",
+    "geo": {
+      "lat": -27.585263,
+      "lng": -48.550072
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1685780692",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-aos-acorianos",
+    "kind": "attraction",
+    "name": "Monumento aos Açorianos",
+    "osm": "node/5056569399",
+    "geo": {
+      "lat": -27.598582,
+      "lng": -48.572704
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5056569399",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-aos-marinheiros",
+    "kind": "attraction",
+    "name": "Monumento aos Marinheiros",
+    "osm": "way/733887154",
+    "geo": {
+      "lat": -27.578802,
+      "lng": -48.590763
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/733887154",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-do-fundador-da-ufsc",
+    "kind": "attraction",
+    "name": "Monumento do fundador da UFSC",
+    "osm": "node/6429230952",
+    "geo": {
+      "lat": -27.601082,
+      "lng": -48.52023
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6429230952",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-em-honra-aos-herois-mortos-na-guerra-do-paraguai",
+    "kind": "attraction",
+    "name": "Monumento em Honra aos Heróis Mortos na Guerra do Paraguai",
+    "osm": "way/673893583",
+    "geo": {
+      "lat": -27.597359,
+      "lng": -48.54978
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/673893583",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "monumento-natural-municipal-da-lagoa-do-peri",
+    "kind": "attraction",
+    "name": "Monumento Natural Municipal  da Lagoa do Peri",
+    "osm": "way/682162037",
+    "geo": {
+      "lat": -27.726099,
+      "lng": -48.508124
+    },
+    "neighborhood": "armacao",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "3150",
+      "addr:street": "Rodovia Francisco Thomaz dos Santos",
+      "dog": "no",
+      "leisure": "park",
+      "opening_hours": "PH,Mo-Fr 08:00-19:00",
+      "phone": "+55 48 3237 5660"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/682162037",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-aberto-da-tartaruga-marinha",
+    "kind": "attraction",
+    "name": "Museu Aberto da Tartaruga Marinha",
+    "osm": "node/6196535126",
+    "geo": {
+      "lat": -27.571797,
+      "lng": -48.428009
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "tourism": "museum",
+      "wikidata": "Q56693800"
+    },
+    "wikidata": {
+      "id": "Q56693800",
+      "description": "museu em Florianópolis, Santa Catarina",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6196535126",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56693800",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-ao-ar-livre-de-oficinas-liticas",
+    "kind": "attraction",
+    "name": "Museu Ao Ar Livre de Oficinas Liticas",
+    "osm": "node/6323411407",
+    "geo": {
+      "lat": -27.442705,
+      "lng": -48.369744
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6323411407",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-arqueologico-ao-ar-livre-costao-do-santinho",
+    "kind": "attraction",
+    "name": "Museu Arqueológico ao Ar Livre Costão do Santinho",
+    "osm": "way/977452078",
+    "geo": {
+      "lat": -27.468571,
+      "lng": -48.376008
+    },
+    "neighborhood": "santinho",
+    "region": "norte",
+    "tags": {
+      "contact:phone": "+55 48 3261-1768",
+      "description": "Complexo composto por passarelas, bancadas, comunicadores, esculturas, praça do conhecimento e uma estrutura de sombreamento que protege o acervo (inscrições rupestres) das intempéries da natureza",
+      "lit": "yes",
+      "opening_hours": "24/7",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/977452078",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-contador-renato-goncalves",
+    "kind": "attraction",
+    "name": "Museu Contador Renato Gonçalves",
+    "osm": "node/8637995106",
+    "geo": {
+      "lat": -27.590497,
+      "lng": -48.56243
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum",
+      "wikidata": "Q56693896"
+    },
+    "wikidata": {
+      "id": "Q56693896",
+      "description": "museu em Florianópolis, Santa Catarina",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8637995106",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56693896",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-da-escola-catarinense",
+    "kind": "attraction",
+    "name": "Museu da Escola Catarinense",
+    "osm": "way/367730846",
+    "geo": {
+      "lat": -27.598023,
+      "lng": -48.5484
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Saldanha Marinho",
+      "historic": "yes",
+      "tourism": "museum",
+      "wikidata": "Q56693951"
+    },
+    "wikidata": {
+      "id": "Q56693951",
+      "description": "museu em Florianópolis, Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_da_Escola_Catarinense",
+      "image": {
+        "file": "Fachada MESC 2.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Fachada_MESC_2.jpg/1280px-Fachada_MESC_2.jpg",
+        "width": 1280,
+        "height": 853,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Fachada_MESC_2.jpg",
+        "author": "Museu da Escola Catarinense",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/367730846",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56693951",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-da-imagem-e-do-som-de-santa-catarina",
+    "kind": "attraction",
+    "name": "Museu da Imagem e do Som de Santa Catarina",
+    "osm": "node/8637999259",
+    "geo": {
+      "lat": -27.577043,
+      "lng": -48.525909
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum",
+      "wikidata": "Q56693987"
+    },
+    "wikidata": {
+      "id": "Q56693987",
+      "description": "museu em Florianópolis, Santa Catarina",
+      "wikipedia_url": null,
+      "image": {
+        "file": "MIS de Santa Catarina.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/MIS_de_Santa_Catarina.jpg/1280px-MIS_de_Santa_Catarina.jpg",
+        "width": 1280,
+        "height": 622,
+        "page_url": "https://commons.wikimedia.org/wiki/File:MIS_de_Santa_Catarina.jpg",
+        "author": "Ajmcbarreto",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8637999259",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56693987",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-de-armas-major-lara-ribas",
+    "kind": "attraction",
+    "name": "Museu de Armas Major Lara Ribas",
+    "osm": "way/663542202",
+    "geo": {
+      "lat": -27.593037,
+      "lng": -48.563256
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/663542202",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-de-arqueologia-e-etnologia",
+    "kind": "attraction",
+    "name": "Museu de Arqueologia e Etnologia",
+    "osm": "way/43231233",
+    "geo": {
+      "lat": -27.602345,
+      "lng": -48.523926
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/43231233",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-de-arte-de-santa-catarina",
+    "kind": "attraction",
+    "name": "Museu de Arte de Santa Catarina",
+    "osm": "node/8637998793",
+    "geo": {
+      "lat": -27.577802,
+      "lng": -48.525852
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum",
+      "wikidata": "Q7419279"
+    },
+    "wikidata": {
+      "id": "Q7419279",
+      "description": "Museu em Florianópolis, Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_de_Arte_de_Santa_Catarina",
+      "image": {
+        "file": "Museu de Arte de Santa Catarina.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Museu_de_Arte_de_Santa_Catarina.jpg/1280px-Museu_de_Arte_de_Santa_Catarina.jpg",
+        "width": 1280,
+        "height": 720,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_Santa_Catarina.jpg",
+        "author": "Rachmaninoff",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8637998793",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q7419279",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-do-homem-do-sambaqui",
+    "kind": "attraction",
+    "name": "Museu do Homem do Sambaqui",
+    "osm": "node/5359962878",
+    "geo": {
+      "lat": -27.588927,
+      "lng": -48.55386
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum",
+      "wikidata": "Q61000810"
+    },
+    "wikidata": {
+      "id": "Q61000810",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_do_Homem_do_Sambaqui",
+      "image": {
+        "file": "Museu Homem do Sambaqui 1.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Museu_Homem_do_Sambaqui_1.jpg/1280px-Museu_Homem_do_Sambaqui_1.jpg",
+        "width": 1280,
+        "height": 848,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museu_Homem_do_Sambaqui_1.jpg",
+        "author": "Isabel Rodrigues Pereira",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5359962878",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q61000810",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-do-judiciario",
+    "kind": "attraction",
+    "name": "Museu do Judiciário",
+    "osm": "way/605007055",
+    "geo": {
+      "lat": -27.602615,
+      "lng": -48.548078
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "160",
+      "addr:street": "Rua Doutor Álvaro Millen da Silveira",
+      "addr:suburb": "Centro",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/605007055",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-do-naufragio",
+    "kind": "attraction",
+    "name": "Museu do Naufrágio",
+    "osm": "node/6960509286",
+    "geo": {
+      "lat": -27.44392,
+      "lng": -48.37039
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "opening_hours": "Tu-Su 13:00-20:00",
+      "phone": "+55 48 3232 7232",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6960509286",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-do-presepio",
+    "kind": "attraction",
+    "name": "Museu do Presépio",
+    "osm": "node/8637996800",
+    "geo": {
+      "lat": -27.590454,
+      "lng": -48.585465
+    },
+    "neighborhood": "canto",
+    "region": "continente",
+    "tags": {
+      "tourism": "museum",
+      "wikidata": "Q56694348"
+    },
+    "wikidata": {
+      "id": "Q56694348",
+      "description": "museu em Florianópolis, Santa Catarina",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8637996800",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56694348",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-historico-de-santa-catarina",
+    "kind": "attraction",
+    "name": "Museu Histórico de Santa Catarina",
+    "osm": "way/985673546",
+    "geo": {
+      "lat": -27.596891,
+      "lng": -48.550274
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "227",
+      "addr:street": "Praça XV de Novembro",
+      "fee": "yes",
+      "opening_hours": "Mo-Fr 10:00-18:00; Sa-Su,PH 10:00-16:00",
+      "tourism": "museum",
+      "wikidata": "Q56694544"
+    },
+    "wikidata": {
+      "id": "Q56694544",
+      "description": "museu em Florianópolis, Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_Hist%C3%B3rico_de_Santa_Catarina",
+      "image": {
+        "file": "Museu Histórico de Santa Catarina 02.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Museu_Hist%C3%B3rico_de_Santa_Catarina_02.jpg/1280px-Museu_Hist%C3%B3rico_de_Santa_Catarina_02.jpg",
+        "width": 1280,
+        "height": 622,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B3rico_de_Santa_Catarina_02.jpg",
+        "author": "Ajmcbarreto",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/985673546",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56694544",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-naval",
+    "kind": "attraction",
+    "name": "Museu Naval",
+    "osm": "way/984542930",
+    "geo": {
+      "lat": -27.600296,
+      "lng": -48.549101
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/984542930",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "museu-victor-meirelles",
+    "kind": "attraction",
+    "name": "Museu Victor Meirelles",
+    "osm": "way/975845465",
+    "geo": {
+      "lat": -27.598001,
+      "lng": -48.548919
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/975845465",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "oscar-niemeyer",
+    "kind": "attraction",
+    "name": "Oscar Niemeyer",
+    "osm": "node/9901889659",
+    "geo": {
+      "lat": -27.444957,
+      "lng": -48.487
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9901889659",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "padre-jose-de-anchieta",
+    "kind": "attraction",
+    "name": "Padre José de Anchieta",
+    "osm": "node/9411505368",
+    "geo": {
+      "lat": -27.598065,
+      "lng": -48.503741
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9411505368",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "palacio-cruz-e-sousa",
+    "kind": "attraction",
+    "name": "Palácio Cruz e Sousa",
+    "osm": "way/150819853",
+    "geo": {
+      "lat": -27.596888,
+      "lng": -48.550147
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "castle"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/150819853",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-ambiental-adolfinha",
+    "kind": "attraction",
+    "name": "Parque Ambiental Adolfinha",
+    "osm": "node/13463339487",
+    "geo": {
+      "lat": -27.446662,
+      "lng": -48.418815
+    },
+    "neighborhood": "vargem-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13463339487",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-anibal-da-rocha-nunes-pires",
+    "kind": "attraction",
+    "name": "Parque Aníbal da Rocha Nunes Pires",
+    "osm": "relation/9204946",
+    "geo": {
+      "lat": -27.490811,
+      "lng": -48.538823
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9204946",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-aventuras-maria-ines-tournier-rodrigues",
+    "kind": "attraction",
+    "name": "Parque Aventuras Maria Inês Tournier Rodrigues",
+    "osm": "way/692903253",
+    "geo": {
+      "lat": -27.608664,
+      "lng": -48.589865
+    },
+    "neighborhood": "abraao",
+    "region": "continente",
+    "tags": {
+      "addr:housenumber": "190",
+      "addr:street": "Rua Mário Cândido da Silva",
+      "addr:suburb": "Abraão",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/692903253",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-da-costeira-do-pirajubae",
+    "kind": "attraction",
+    "name": "Parque da Costeira do Pirajubaé",
+    "osm": "way/555282291",
+    "geo": {
+      "lat": -27.629628,
+      "lng": -48.525465
+    },
+    "neighborhood": "costeira-do-pirajubae",
+    "region": "sul",
+    "tags": {
+      "addr:street": "Avenida Jorge Lacerda",
+      "addr:suburb": "Costeira do Pirajubaé",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/555282291",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-da-luz",
+    "kind": "attraction",
+    "name": "Parque da Luz",
+    "osm": "way/131353997",
+    "geo": {
+      "lat": -27.592462,
+      "lng": -48.560234
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "wikidata": "Q10345438"
+    },
+    "wikidata": {
+      "id": "Q10345438",
+      "description": "Parque no Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Parque_da_Luz_(Florian%C3%B3polis)",
+      "image": {
+        "file": "Ponte Colombo Salles e Ponte Hercílio Luz, Florianópolis, Brasil.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz%2C_Florian%C3%B3polis%2C_Brasil.JPG/1280px-Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz%2C_Florian%C3%B3polis%2C_Brasil.JPG",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz,_Florian%C3%B3polis,_Brasil.JPG",
+        "author": "Eugenio Hansen, OFS",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/131353997",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10345438",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-de-capoeiras",
+    "kind": "attraction",
+    "name": "Parque de Capoeiras",
+    "osm": "way/975686023",
+    "geo": {
+      "lat": -27.5985,
+      "lng": -48.589525
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/975686023",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-de-coqueiros-engenheiro-hamilton-schaefer",
+    "kind": "attraction",
+    "name": "Parque de Coqueiros Engenheiro Hamilton Schaefer",
+    "osm": "relation/13105801",
+    "geo": {
+      "lat": -27.601771,
+      "lng": -48.57429
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "dog": "yes",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13105801",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-do-abraao",
+    "kind": "attraction",
+    "name": "Parque do Abraão",
+    "osm": "way/770411220",
+    "geo": {
+      "lat": -27.603811,
+      "lng": -48.59667
+    },
+    "neighborhood": "abraao",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/770411220",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-do-jacare",
+    "kind": "attraction",
+    "name": "Parque do Jacaré",
+    "osm": "node/14342838389",
+    "geo": {
+      "lat": -27.592971,
+      "lng": -48.513365
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14342838389",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-do-jacare-corrego-grande",
+    "kind": "attraction",
+    "name": "Parque do Jacaré",
+    "osm": "way/1575028082",
+    "geo": {
+      "lat": -27.59315,
+      "lng": -48.509116
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Doutor João Carlos Baron Maurer",
+      "leisure": "park",
+      "opening_hours": "24h"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1575028082",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-dos-jacares",
+    "kind": "attraction",
+    "name": "Parque dos Jacarés",
+    "osm": "way/219710495",
+    "geo": {
+      "lat": -27.591974,
+      "lng": -48.506281
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Capitão Amaro Seixas Ribeiro esquina com Acd. Reinaldo Consoni, frente pela Doutor Baron Maurer",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/219710495",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-ecologico-do-corrego-grande",
+    "kind": "attraction",
+    "name": "Parque Ecológico do Córrego Grande",
+    "osm": "way/88463151",
+    "geo": {
+      "lat": -27.596378,
+      "lng": -48.510167
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "opening_hours": "Mo-Su 07:00-19:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/88463151",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-eduardo-dias",
+    "kind": "attraction",
+    "name": "Parque Eduardo Dias",
+    "osm": "way/718866372",
+    "geo": {
+      "lat": -27.574491,
+      "lng": -48.599915
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/718866372",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-lagoa-da-chica",
+    "kind": "attraction",
+    "name": "Parque Lagoa da Chica",
+    "osm": "way/656512812",
+    "geo": {
+      "lat": -27.695295,
+      "lng": -48.489901
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/656512812",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-linear-do-corrego-grande",
+    "kind": "attraction",
+    "name": "Parque Linear do Córrego Grande",
+    "osm": "way/770884756",
+    "geo": {
+      "lat": -27.602286,
+      "lng": -48.502591
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/770884756",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-linear-joao-manoel-gomes",
+    "kind": "attraction",
+    "name": "Parque Linear João Manoel Gomes",
+    "osm": "way/756275116",
+    "geo": {
+      "lat": -27.437546,
+      "lng": -48.395781
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/756275116",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-margarida-antunes-dona-guida",
+    "kind": "attraction",
+    "name": "Parque Margarida Antunes (Dona Guida)",
+    "osm": "way/964356162",
+    "geo": {
+      "lat": -27.67771,
+      "lng": -48.505781
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/964356162",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-nautico-valter-lange",
+    "kind": "attraction",
+    "name": "Parque Náutico Valter Lange",
+    "osm": "relation/13116481",
+    "geo": {
+      "lat": -27.597562,
+      "lng": -48.5607
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13116481",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "parque-pericles-de-freitas-druck",
+    "kind": "attraction",
+    "name": "Parque Péricles de Freitas Druck",
+    "osm": "way/1418197073",
+    "geo": {
+      "lat": -27.446218,
+      "lng": -48.505079
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1418197073",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pedra-de-observacao-de-equinocios",
+    "kind": "attraction",
+    "name": "Pedra de Observação de Equinócios",
+    "osm": "node/6196385456",
+    "geo": {
+      "lat": -27.589796,
+      "lng": -48.428919
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "natural": "stone",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6196385456",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pedra-do-morro-do-lampiao",
+    "kind": "attraction",
+    "name": "Pedra do Morro do Lampião",
+    "osm": "node/8408652717",
+    "geo": {
+      "lat": -27.671242,
+      "lng": -48.49245
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8408652717",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pedra-virada",
+    "kind": "attraction",
+    "name": "Pedra Virada",
+    "osm": "node/7148739061",
+    "geo": {
+      "lat": -27.589846,
+      "lng": -48.428921
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "natural": "stone",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7148739061",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pequeno-parque-ingleses",
+    "kind": "attraction",
+    "name": "Pequeno Parque Ingleses",
+    "osm": "way/510482406",
+    "geo": {
+      "lat": -27.441786,
+      "lng": -48.399726
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/510482406",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pico-da-coroa",
+    "kind": "attraction",
+    "name": "Pico da Coroa",
+    "osm": "node/2508522770",
+    "geo": {
+      "lat": -27.781219,
+      "lng": -48.488402
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "natural": "peak",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2508522770",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pier-de-observacao",
+    "kind": "attraction",
+    "name": "Píer de observação",
+    "osm": "way/600453939",
+    "geo": {
+      "lat": -27.616549,
+      "lng": -48.585048
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "description": "Deque de observação",
+      "surface": "wood",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/600453939",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "pocao-do-corrego-grande",
+    "kind": "attraction",
+    "name": "Poção do Córrego Grande",
+    "osm": "node/14269541330",
+    "geo": {
+      "lat": -27.612778,
+      "lng": -48.504248
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14269541330",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ponta-norte-da-lagoinha-sobre-a-trilha-das-pedras",
+    "kind": "attraction",
+    "name": "Ponta Norte da Lagoinha sobre a trilha das pedras",
+    "osm": "node/2147335319",
+    "geo": {
+      "lat": -27.770695,
+      "lng": -48.477098
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2147335319",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ponte-hercilio-luz",
+    "kind": "attraction",
+    "name": "Ponte Hercílio Luz",
+    "osm": "way/376367899",
+    "geo": {
+      "lat": -27.593846,
+      "lng": -48.565866
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "start_date": "1922-11-14",
+      "tourism": "attraction",
+      "wikidata": "Q1500721",
+      "wikipedia": "pt:Ponte Hercílio Luz"
+    },
+    "wikidata": {
+      "id": "Q1500721",
+      "description": "ponte mais antiga entre a ilha de Florianópolis e o continente brasileiro",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Ponte_Herc%C3%ADlio_Luz",
+      "image": {
+        "file": "Ponte Hercílio Luz - Florianópolis - 20220911165825.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg/1280px-Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg",
+        "width": 1280,
+        "height": 720,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg",
+        "author": "Agnaldo Servo",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/376367899",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q1500721",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-abdon-batista",
+    "kind": "attraction",
+    "name": "Praça Abdon Batista",
+    "osm": "way/556017076",
+    "geo": {
+      "lat": -27.608725,
+      "lng": -48.537687
+    },
+    "neighborhood": "saco-dos-limoes",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua João Motta Espezim",
+      "addr:suburb": "Saco dos Limões",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/556017076",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-adolfo-luiz-dias",
+    "kind": "attraction",
+    "name": "Praça Adolfo Luiz Dias",
+    "osm": "way/335884548",
+    "geo": {
+      "lat": -27.599268,
+      "lng": -48.551206
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/335884548",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-alfredo-alberto-munhoz",
+    "kind": "attraction",
+    "name": "Praça Alfredo Alberto Munhoz",
+    "osm": "way/332018677",
+    "geo": {
+      "lat": -27.426433,
+      "lng": -48.400757
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "description": "Praça com Academia ao Ar Livre",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/332018677",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-alfredo-wagner",
+    "kind": "attraction",
+    "name": "Praça Alfredo Wagner",
+    "osm": "way/737584103",
+    "geo": {
+      "lat": -27.58677,
+      "lng": -48.595946
+    },
+    "neighborhood": "coloninha",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/737584103",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-alvaro-jose-martins",
+    "kind": "attraction",
+    "name": "Praça Álvaro José Martins",
+    "osm": "way/837504122",
+    "geo": {
+      "lat": -27.576476,
+      "lng": -48.423643
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/837504122",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-alziro-zarur",
+    "kind": "attraction",
+    "name": "Praça Alziro Zarur",
+    "osm": "relation/7941975",
+    "geo": {
+      "lat": -27.59461,
+      "lng": -48.572571
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7941975",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-andreia-dolisete-dos-santos",
+    "kind": "attraction",
+    "name": "Praça Andréia Dolisete dos Santos",
+    "osm": "way/1463554302",
+    "geo": {
+      "lat": -27.589685,
+      "lng": -48.603168
+    },
+    "neighborhood": "monte-cristo",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1463554302",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-antonio-machado",
+    "kind": "attraction",
+    "name": "Praça Antônio Machado",
+    "osm": "way/241790150",
+    "geo": {
+      "lat": -27.556908,
+      "lng": -48.497164
+    },
+    "neighborhood": "monte-verde",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/241790150",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-arlindo-francisco-philippi",
+    "kind": "attraction",
+    "name": "Praça Arlindo Francisco Philippi",
+    "osm": "way/620359855",
+    "geo": {
+      "lat": -27.579698,
+      "lng": -48.591128
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/620359855",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-atilio-ferreira",
+    "kind": "attraction",
+    "name": "Praça Atílio Ferreira",
+    "osm": "way/389573888",
+    "geo": {
+      "lat": -27.587577,
+      "lng": -48.523061
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/389573888",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-baia-norte",
+    "kind": "attraction",
+    "name": "Praça Baía Norte",
+    "osm": "way/615307022",
+    "geo": {
+      "lat": -27.564649,
+      "lng": -48.519709
+    },
+    "neighborhood": "joao-paulo",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/615307022",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-bento-silverio",
+    "kind": "attraction",
+    "name": "Praça Bento Silvério",
+    "osm": "way/229234211",
+    "geo": {
+      "lat": -27.603953,
+      "lng": -48.464287
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/229234211",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-breno-pinheiro-valadares",
+    "kind": "attraction",
+    "name": "Praça Breno Pinheiro Valadares",
+    "osm": "way/141770201",
+    "geo": {
+      "lat": -27.593725,
+      "lng": -48.502761
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/141770201",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-calistrano-salles",
+    "kind": "attraction",
+    "name": "Praça Calistrano Salles",
+    "osm": "way/242281833",
+    "geo": {
+      "lat": -27.616058,
+      "lng": -48.590865
+    },
+    "neighborhood": "itaguacu",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/242281833",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-charles-bento-pereira",
+    "kind": "attraction",
+    "name": "Praça Charles Bento Pereira",
+    "osm": "way/1344680247",
+    "geo": {
+      "lat": -27.435854,
+      "lng": -48.391344
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1344680247",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-clara-eulina-abreu-soares-dona-loura",
+    "kind": "attraction",
+    "name": "Praça Clara Eulina Abreu Soares (Dona Loura)",
+    "osm": "way/265943893",
+    "geo": {
+      "lat": -27.493752,
+      "lng": -48.420009
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/265943893",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-coronel-bento-da-rosa-menezes",
+    "kind": "attraction",
+    "name": "Praça Coronel Bento da Rosa Menezes",
+    "osm": "way/225622103",
+    "geo": {
+      "lat": -27.579798,
+      "lng": -48.52601
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/225622103",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-alameda-das-palmeiras",
+    "kind": "attraction",
+    "name": "Praça da Alameda das Palmeiras",
+    "osm": "node/14070439801",
+    "geo": {
+      "lat": -27.609471,
+      "lng": -48.592065
+    },
+    "neighborhood": "abraao",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14070439801",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-comunidade",
+    "kind": "attraction",
+    "name": "Praça da Comunidade",
+    "osm": "way/164226382",
+    "geo": {
+      "lat": -27.603268,
+      "lng": -48.500459
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/164226382",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-fiesc",
+    "kind": "attraction",
+    "name": "Praça da Fiesc",
+    "osm": "way/470033834",
+    "geo": {
+      "lat": -27.591632,
+      "lng": -48.494192
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/470033834",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-franca",
+    "kind": "attraction",
+    "name": "Praça da França",
+    "osm": "way/254257677",
+    "geo": {
+      "lat": -27.595826,
+      "lng": -48.559045
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/254257677",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-luz",
+    "kind": "attraction",
+    "name": "Praça da Luz",
+    "osm": "way/466421922",
+    "geo": {
+      "lat": -27.688964,
+      "lng": -48.489412
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/466421922",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-paz",
+    "kind": "attraction",
+    "name": "Praça da Paz",
+    "osm": "way/753072418",
+    "geo": {
+      "lat": -27.448729,
+      "lng": -48.424076
+    },
+    "neighborhood": "vargem-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Gustavo Zimmer",
+      "addr:suburb": "Vargem do Bom Jesus",
+      "leisure": "park",
+      "opening_hours": "24/7"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/753072418",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-dalva-cardoso",
+    "kind": "attraction",
+    "name": "Praça Dalva Cardoso",
+    "osm": "way/548793362",
+    "geo": {
+      "lat": -27.604182,
+      "lng": -48.536718
+    },
+    "neighborhood": "saco-dos-limoes",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/548793362",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-das-areias-do-campeche",
+    "kind": "attraction",
+    "name": "Praça das Areias do Campeche",
+    "osm": "way/736291843",
+    "geo": {
+      "lat": -27.704205,
+      "lng": -48.498611
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:street": "Rua Jardim dos Eucaliptos",
+      "addr:suburb": "Campeche",
+      "leisure": "park",
+      "lit": "yes",
+      "opening_hours": "24/7"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/736291843",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-das-arvores",
+    "kind": "attraction",
+    "name": "Praça das Árvores",
+    "osm": "way/315604331",
+    "geo": {
+      "lat": -27.596281,
+      "lng": -48.512049
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/315604331",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-das-aves",
+    "kind": "attraction",
+    "name": "Praça das Aves",
+    "osm": "relation/11509074",
+    "geo": {
+      "lat": -27.471009,
+      "lng": -48.403582
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11509074",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-de-portugal",
+    "kind": "attraction",
+    "name": "Praça de Portugal",
+    "osm": "way/303558500",
+    "geo": {
+      "lat": -27.587552,
+      "lng": -48.556703
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/303558500",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-de-santa-luzia",
+    "kind": "attraction",
+    "name": "Praça de Santa Luzia",
+    "osm": "way/681275341",
+    "geo": {
+      "lat": -27.439551,
+      "lng": -48.483517
+    },
+    "neighborhood": "jurere",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Germino João dos Santos",
+      "leisure": "park",
+      "opening_hours": "24/7"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/681275341",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-desembargadora-thereza-grisolia-tang",
+    "kind": "attraction",
+    "name": "Praça Desembargadora Thereza Grisólia Tang",
+    "osm": "way/259850242",
+    "geo": {
+      "lat": -27.588592,
+      "lng": -48.496461
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/259850242",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-djair-kurt",
+    "kind": "attraction",
+    "name": "Praça Djair Kurt",
+    "osm": "way/241790151",
+    "geo": {
+      "lat": -27.556752,
+      "lng": -48.496677
+    },
+    "neighborhood": "monte-verde",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/241790151",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-campeche",
+    "kind": "attraction",
+    "name": "Praça do Campeche",
+    "osm": "way/831334181",
+    "geo": {
+      "lat": -27.702236,
+      "lng": -48.496572
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "addr:housenumber": "474",
+      "addr:street": "Rua Jardim dos Eucaliptos",
+      "addr:suburb": "Campeche",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/831334181",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-canto",
+    "kind": "attraction",
+    "name": "Praça do Canto",
+    "osm": "way/544803933",
+    "geo": {
+      "lat": -27.588536,
+      "lng": -48.589341
+    },
+    "neighborhood": "canto",
+    "region": "continente",
+    "tags": {
+      "addr:street": "Rua Tupinambá",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/544803933",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-desterro",
+    "kind": "attraction",
+    "name": "Praça do Desterro",
+    "osm": "way/314251669",
+    "geo": {
+      "lat": -27.594579,
+      "lng": -48.557552
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/314251669",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-ferro-velho",
+    "kind": "attraction",
+    "name": "Praça do Ferro Velho",
+    "osm": "way/660724413",
+    "geo": {
+      "lat": -27.661216,
+      "lng": -48.490606
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660724413",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-guerreiro",
+    "kind": "attraction",
+    "name": "Praça do Guerreiro",
+    "osm": "way/708849352",
+    "geo": {
+      "lat": -27.555431,
+      "lng": -48.494741
+    },
+    "neighborhood": "monte-verde",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/708849352",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-monte-serrat",
+    "kind": "attraction",
+    "name": "Praça do Monte Serrat",
+    "osm": "way/159119769",
+    "geo": {
+      "lat": -27.594192,
+      "lng": -48.538334
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/159119769",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-sol",
+    "kind": "attraction",
+    "name": "Praça do Sol",
+    "osm": "relation/11509104",
+    "geo": {
+      "lat": -27.47101,
+      "lng": -48.406307
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11509104",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-dom-pedro-i",
+    "kind": "attraction",
+    "name": "Praça Dom Pedro I",
+    "osm": "way/706974880",
+    "geo": {
+      "lat": -27.589201,
+      "lng": -48.551369
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/706974880",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-donato-da-silva",
+    "kind": "attraction",
+    "name": "Praça Donato da Silva",
+    "osm": "way/330939730",
+    "geo": {
+      "lat": -27.59244,
+      "lng": -48.512218
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/330939730",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-dos-granitos",
+    "kind": "attraction",
+    "name": "Praça dos Granitos",
+    "osm": "way/266885522",
+    "geo": {
+      "lat": -27.780961,
+      "lng": -48.528667
+    },
+    "neighborhood": "pantano-do-sul",
+    "region": "sul",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/266885522",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-dos-lordes",
+    "kind": "attraction",
+    "name": "Praça dos Lordes",
+    "osm": "way/548653267",
+    "geo": {
+      "lat": -27.431509,
+      "lng": -48.403622
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/548653267",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-dos-namorados-beto-stodieck",
+    "kind": "attraction",
+    "name": "Praça dos Namorados Beto Stodieck",
+    "osm": "way/131617193",
+    "geo": {
+      "lat": -27.587079,
+      "lng": -48.552328
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/131617193",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-dos-navegantes",
+    "kind": "attraction",
+    "name": "Praça dos Navegantes",
+    "osm": "way/975528300",
+    "geo": {
+      "lat": -27.583499,
+      "lng": -48.578775
+    },
+    "neighborhood": "balneario",
+    "region": "continente",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/975528300",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-doutor-fausto-lobo-da-silva-brasil",
+    "kind": "attraction",
+    "name": "Praça Doutor Fausto Lobo da Silva Brasil",
+    "osm": "way/720585963",
+    "geo": {
+      "lat": -27.561285,
+      "lng": -48.516753
+    },
+    "neighborhood": "joao-paulo",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/720585963",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-doutor-rodrigo-da-luz-silva",
+    "kind": "attraction",
+    "name": "Praça Doutor Rodrigo da Luz Silva",
+    "osm": "way/1198633828",
+    "geo": {
+      "lat": -27.699963,
+      "lng": -48.50883
+    },
+    "neighborhood": "campeche",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1198633828",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-e-marina-ponta-da-ilhota",
+    "kind": "attraction",
+    "name": "Praça e Marina Ponta da Ilhota",
+    "osm": "relation/13105811",
+    "geo": {
+      "lat": -27.6065,
+      "lng": -48.573382
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13105811",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-e-parque-ecologico-ilha-das-conchas",
+    "kind": "attraction",
+    "name": "Praça e parque ecolôgico Ilha das conchas",
+    "osm": "way/1496802874",
+    "geo": {
+      "lat": -27.606244,
+      "lng": -48.596055
+    },
+    "neighborhood": "abraao",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1496802874",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-edson-pereira-do-nascimento",
+    "kind": "attraction",
+    "name": "Praça Edson Pereira do Nascimento",
+    "osm": "way/471322077",
+    "geo": {
+      "lat": -27.605003,
+      "lng": -48.503129
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/471322077",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-emilia-grattoni-gomes",
+    "kind": "attraction",
+    "name": "Praça Emília Grattoni Gomes",
+    "osm": "way/1112321465",
+    "geo": {
+      "lat": -27.402061,
+      "lng": -48.413475
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1112321465",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-esteves-junior",
+    "kind": "attraction",
+    "name": "Praça Esteves Júnior",
+    "osm": "way/131617183",
+    "geo": {
+      "lat": -27.587376,
+      "lng": -48.553655
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/131617183",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-etelvina-luz",
+    "kind": "attraction",
+    "name": "Praça Etelvina Luz",
+    "osm": "way/150494853",
+    "geo": {
+      "lat": -27.587155,
+      "lng": -48.543251
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "surface": "sett"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/150494853",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-eugenio-melo",
+    "kind": "attraction",
+    "name": "Praça Eugênio Melo",
+    "osm": "way/975325125",
+    "geo": {
+      "lat": -27.594949,
+      "lng": -48.586753
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/975325125",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-ferminio-manoel-da-silva",
+    "kind": "attraction",
+    "name": "Praça Fermínio Manoel da Silva",
+    "osm": "relation/13260254",
+    "geo": {
+      "lat": -27.715405,
+      "lng": -48.562489
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13260254",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-fernando-machado",
+    "kind": "attraction",
+    "name": "Praça Fernando Machado",
+    "osm": "way/225335540",
+    "geo": {
+      "lat": -27.598442,
+      "lng": -48.550639
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "surface": "sett"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/225335540",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-flamboyant-mar-azul",
+    "kind": "attraction",
+    "name": "Praça Flamboyant Mar Azul",
+    "osm": "way/1393360473",
+    "geo": {
+      "lat": -27.54198,
+      "lng": -48.5239
+    },
+    "neighborhood": "cacupe",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1393360473",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-francisco-germano-da-costa-chico-camarao",
+    "kind": "attraction",
+    "name": "Praça Francisco Germano da Costa (Chico Camarão)",
+    "osm": "way/312151279",
+    "geo": {
+      "lat": -27.436415,
+      "lng": -48.465092
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/312151279",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-frei-jacir-bachi",
+    "kind": "attraction",
+    "name": "Praça Frei Jacir Bachi",
+    "osm": "way/129483476",
+    "geo": {
+      "lat": -27.603429,
+      "lng": -48.528277
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/129483476",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-frei-jacir-bachi-carvoeira",
+    "kind": "attraction",
+    "name": "Praça Frei Jacir Bachi",
+    "osm": "way/141067781",
+    "geo": {
+      "lat": -27.604067,
+      "lng": -48.524879
+    },
+    "neighborhood": "carvoeira",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/141067781",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-gemma-dellarrocca-pascale-recanto-dona-gemma",
+    "kind": "attraction",
+    "name": "Praça Gemma Dellarrocca Pascale (Recanto Dona Gemma)",
+    "osm": "way/830987207",
+    "geo": {
+      "lat": -27.533136,
+      "lng": -48.525669
+    },
+    "neighborhood": "cacupe",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/830987207",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-getulio-vargas",
+    "kind": "attraction",
+    "name": "Praça Getúlio Vargas",
+    "osm": "way/131353995",
+    "geo": {
+      "lat": -27.593095,
+      "lng": -48.546625
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "dog": "yes",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/131353995",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-gil-do-continente",
+    "kind": "attraction",
+    "name": "Praça Gil do Continente",
+    "osm": "way/1163971552",
+    "geo": {
+      "lat": -27.60669,
+      "lng": -48.59223
+    },
+    "neighborhood": "abraao",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1163971552",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-gilberto-guerreiro-da-fonseca",
+    "kind": "attraction",
+    "name": "Praça Gilberto Guerreiro da Fonseca",
+    "osm": "way/558627834",
+    "geo": {
+      "lat": -27.590697,
+      "lng": -48.556674
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/558627834",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-governador-celso-ramos",
+    "kind": "attraction",
+    "name": "Praça Governador Celso Ramos",
+    "osm": "way/152343923",
+    "geo": {
+      "lat": -27.581212,
+      "lng": -48.543809
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/152343923",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-gulherme-fortkamp",
+    "kind": "attraction",
+    "name": "Praça Gulherme Fortkamp",
+    "osm": "way/248327922",
+    "geo": {
+      "lat": -27.579156,
+      "lng": -48.585332
+    },
+    "neighborhood": "balneario",
+    "region": "continente",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes",
+      "surface": "grass"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/248327922",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-hercilio-luz",
+    "kind": "attraction",
+    "name": "Praça Hercílio Luz",
+    "osm": "relation/6938277",
+    "geo": {
+      "lat": -27.593522,
+      "lng": -48.561556
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6938277",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-herminio-da-silva",
+    "kind": "attraction",
+    "name": "Praça Hermínio da Silva",
+    "osm": "way/211923309",
+    "geo": {
+      "lat": -27.718136,
+      "lng": -48.56381
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/211923309",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-hipolito-domingos-dos-santos-doquinha",
+    "kind": "attraction",
+    "name": "Praça Hipólito Domingos dos Santos (Doquinha)",
+    "osm": "way/1344680505",
+    "geo": {
+      "lat": -27.490734,
+      "lng": -48.418787
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1344680505",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-iaponan-soares-de-araujo",
+    "kind": "attraction",
+    "name": "Praça Iaponan Soares de Araújo",
+    "osm": "way/1443367497",
+    "geo": {
+      "lat": -27.58734,
+      "lng": -48.599165
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1443367497",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-ipiranga",
+    "kind": "attraction",
+    "name": "Praça Ipiranga",
+    "osm": "way/317657940",
+    "geo": {
+      "lat": -27.589539,
+      "lng": -48.501024
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/317657940",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-itacorubi",
+    "kind": "attraction",
+    "name": "Praça Itacorubi",
+    "osm": "way/399306385",
+    "geo": {
+      "lat": -27.588963,
+      "lng": -48.495509
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/399306385",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jacques-schweidson",
+    "kind": "attraction",
+    "name": "Praça Jacques Schweidson",
+    "osm": "way/308221276",
+    "geo": {
+      "lat": -27.584278,
+      "lng": -48.602482
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "addr:street": "Rua Elesbão Pinto da Luz",
+      "description": "Local de lazer",
+      "dog": "yes",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/308221276",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jardim-getulio-vargas",
+    "kind": "attraction",
+    "name": "Praça Jardim Getúlio Vargas",
+    "osm": "way/263197524",
+    "geo": {
+      "lat": -27.508645,
+      "lng": -48.518707
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/263197524",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jardim-nova-cachoeira",
+    "kind": "attraction",
+    "name": "Praça Jardim Nova Cachoeira",
+    "osm": "way/652012276",
+    "geo": {
+      "lat": -27.420919,
+      "lng": -48.426977
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/652012276",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jardim-nova-cachoeira-cachoeira-do-bom-jesus",
+    "kind": "attraction",
+    "name": "Praça Jardim Nova Cachoeira",
+    "osm": "way/652012277",
+    "geo": {
+      "lat": -27.420939,
+      "lng": -48.423187
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/652012277",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-joao-angelo-nunes-florindo",
+    "kind": "attraction",
+    "name": "Praça João Ângelo Nunes (Florindo)",
+    "osm": "way/837504612",
+    "geo": {
+      "lat": -27.577487,
+      "lng": -48.424839
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/837504612",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-joao-batista-rodrigues-junior-zo",
+    "kind": "attraction",
+    "name": "Praça João Batista Rodrigues Júnior (Zó)",
+    "osm": "way/589492091",
+    "geo": {
+      "lat": -27.613932,
+      "lng": -48.590525
+    },
+    "neighborhood": "itaguacu",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/589492091",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-joao-de-maria-cavalazzi",
+    "kind": "attraction",
+    "name": "Praça João de Maria Cavalazzi",
+    "osm": "way/570612572",
+    "geo": {
+      "lat": -27.593669,
+      "lng": -48.58313
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/570612572",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-joao-di-bernardi",
+    "kind": "attraction",
+    "name": "Praça João di Bernardi",
+    "osm": "way/309815674",
+    "geo": {
+      "lat": -27.589338,
+      "lng": -48.505165
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/309815674",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-joao-jose-da-cruz",
+    "kind": "attraction",
+    "name": "Praça João José da Cruz",
+    "osm": "way/465542023",
+    "geo": {
+      "lat": -27.43986,
+      "lng": -48.388219
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/465542023",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jornalista-gustavo-lacerda",
+    "kind": "attraction",
+    "name": "Praça Jornalista Gustavo Lacerda",
+    "osm": "way/393813754",
+    "geo": {
+      "lat": -27.590155,
+      "lng": -48.516791
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/393813754",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jose-dutra",
+    "kind": "attraction",
+    "name": "Praça José Dutra",
+    "osm": "way/605469610",
+    "geo": {
+      "lat": -27.586764,
+      "lng": -48.525126
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/605469610",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jose-joao-leal",
+    "kind": "attraction",
+    "name": "Praça José João Leal",
+    "osm": "way/1004122950",
+    "geo": {
+      "lat": -27.659927,
+      "lng": -48.537212
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1004122950",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jose-luiz-alves-de-brito-seu-zilico",
+    "kind": "attraction",
+    "name": "Praça José Luiz Alves de Brito (Seu Zilico)",
+    "osm": "way/644510706",
+    "geo": {
+      "lat": -27.4335,
+      "lng": -48.458375
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Avenida das Nações",
+      "addr:suburb": "Canasvieiras",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/644510706",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-jose-mauro-da-costa-ortiga",
+    "kind": "attraction",
+    "name": "Praça José Mauro da Costa Ortiga",
+    "osm": "way/262478393",
+    "geo": {
+      "lat": -27.591204,
+      "lng": -48.561106
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/262478393",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-lauro-muller",
+    "kind": "attraction",
+    "name": "Praça Lauro Müller",
+    "osm": "way/313839728",
+    "geo": {
+      "lat": -27.58352,
+      "lng": -48.544603
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/313839728",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-macario-da-rocha",
+    "kind": "attraction",
+    "name": "Praça Macário da Rocha",
+    "osm": "relation/13395750",
+    "geo": {
+      "lat": -27.489318,
+      "lng": -48.537767
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13395750",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-manoel-david-chaves",
+    "kind": "attraction",
+    "name": "Praça Manoel David Chaves",
+    "osm": "relation/9259454",
+    "geo": {
+      "lat": -27.615328,
+      "lng": -48.585847
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9259454",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-manoel-joao-querino-seu-manequinha",
+    "kind": "attraction",
+    "name": "Praça Manoel João Querino (Seu Manequinha)",
+    "osm": "way/326264216",
+    "geo": {
+      "lat": -27.664061,
+      "lng": -48.538999
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/326264216",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-marcelino-vieira-filho",
+    "kind": "attraction",
+    "name": "Praça Marcelino Vieira Filho",
+    "osm": "way/975779252",
+    "geo": {
+      "lat": -27.583186,
+      "lng": -48.588251
+    },
+    "neighborhood": "canto",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/975779252",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-marcelo-henrique-camara",
+    "kind": "attraction",
+    "name": "Praça Marcelo Henrique Câmara",
+    "osm": "way/473643795",
+    "geo": {
+      "lat": -27.423696,
+      "lng": -48.404803
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/473643795",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-marcilio-dias",
+    "kind": "attraction",
+    "name": "Praça Marcílio Dias",
+    "osm": "way/146805015",
+    "geo": {
+      "lat": -27.578794,
+      "lng": -48.590761
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/146805015",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-maria-francisca-da-silva-dona-chiquinha",
+    "kind": "attraction",
+    "name": "Praça Maria Francisca da Silva (Dona Chiquinha)",
+    "osm": "relation/6690052",
+    "geo": {
+      "lat": -27.719546,
+      "lng": -48.564219
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6690052",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-maria-teresa-kock",
+    "kind": "attraction",
+    "name": "Praça Maria Teresa Kock",
+    "osm": "way/134056396",
+    "geo": {
+      "lat": -27.589342,
+      "lng": -48.509984
+    },
+    "neighborhood": "santa-monica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/134056396",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-marinho-cassiano-nunes",
+    "kind": "attraction",
+    "name": "Praça Marinho Cassiano Nunes",
+    "osm": "way/837501641",
+    "geo": {
+      "lat": -27.476335,
+      "lng": -48.418663
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/837501641",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-milton-otavio-da-silva-milton-tatu",
+    "kind": "attraction",
+    "name": "Praça Milton Otávio da Silva (Milton Tatu)",
+    "osm": "way/788283429",
+    "geo": {
+      "lat": -27.661189,
+      "lng": -48.500399
+    },
+    "neighborhood": "rio-tavares",
+    "region": "sul",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes",
+      "opening_hours": "sunrise-sunset"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/788283429",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-monte-cristo",
+    "kind": "attraction",
+    "name": "Praça Monte Cristo",
+    "osm": "relation/6958433",
+    "geo": {
+      "lat": -27.593111,
+      "lng": -48.601234
+    },
+    "neighborhood": "monte-cristo",
+    "region": "continente",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6958433",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-municipal-do-manguezal-do-itacorubi",
+    "kind": "attraction",
+    "name": "Praça Municipal do Manguezal do Itacorubi",
+    "osm": "way/785736619",
+    "geo": {
+      "lat": -27.577166,
+      "lng": -48.519114
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/785736619",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-natalicio-nascimento-da-silva",
+    "kind": "attraction",
+    "name": "Praça Natalício Nascimento da Silva",
+    "osm": "way/826041345",
+    "geo": {
+      "lat": -27.395839,
+      "lng": -48.432848
+    },
+    "neighborhood": "ponta-das-canas",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/826041345",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-naval",
+    "kind": "attraction",
+    "name": "Praça Naval",
+    "osm": "way/417207634",
+    "geo": {
+      "lat": -27.58179,
+      "lng": -48.591846
+    },
+    "neighborhood": "jardim-atlantico",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/417207634",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-nicanor-eduardo-da-natividade",
+    "kind": "attraction",
+    "name": "Praça Nicanor Eduardo da Natividade",
+    "osm": "way/555661479",
+    "geo": {
+      "lat": -27.457493,
+      "lng": -48.396771
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Estrada Dário Manoel Cardoso",
+      "leisure": "park",
+      "opening_hours": "24/7",
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/555661479",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-nossa-senhora-de-fatima",
+    "kind": "attraction",
+    "name": "Praça Nossa Senhora de Fátima",
+    "osm": "way/167456917",
+    "geo": {
+      "lat": -27.586923,
+      "lng": -48.579866
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/167456917",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-olivio-amorim",
+    "kind": "attraction",
+    "name": "Praça Olívio Amorim",
+    "osm": "way/165843745",
+    "geo": {
+      "lat": -27.594889,
+      "lng": -48.544739
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/165843745",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-osni-ferreira",
+    "kind": "attraction",
+    "name": "Praça Osni Ferreira",
+    "osm": "way/434301970",
+    "geo": {
+      "lat": -27.55793,
+      "lng": -48.495215
+    },
+    "neighborhood": "monte-verde",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/434301970",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-osvaldo-bulcao-viana",
+    "kind": "attraction",
+    "name": "Praça Osvaldo Bulcão Viana",
+    "osm": "way/206515055",
+    "geo": {
+      "lat": -27.588873,
+      "lng": -48.549492
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/206515055",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-osvaldo-de-oliveira",
+    "kind": "attraction",
+    "name": "Praça Osvaldo de Oliveira",
+    "osm": "way/654253124",
+    "geo": {
+      "lat": -27.599394,
+      "lng": -48.580235
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/654253124",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-padre-jose-anchieta",
+    "kind": "attraction",
+    "name": "Praça Padre José Anchieta",
+    "osm": "way/141770203",
+    "geo": {
+      "lat": -27.597647,
+      "lng": -48.503586
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/141770203",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-patricio-caldeira-de-andrade",
+    "kind": "attraction",
+    "name": "Praça Patrício Caldeira de Andrade",
+    "osm": "way/473180655",
+    "geo": {
+      "lat": -27.599617,
+      "lng": -48.593909
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/473180655",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-paulo-schlemper",
+    "kind": "attraction",
+    "name": "Praça Paulo Schlemper",
+    "osm": "way/604994197",
+    "geo": {
+      "lat": -27.595987,
+      "lng": -48.582805
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/604994197",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-pereira-oliveira",
+    "kind": "attraction",
+    "name": "Praça Pereira Oliveira",
+    "osm": "way/131337292",
+    "geo": {
+      "lat": -27.595453,
+      "lng": -48.548796
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "surface": "sett"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/131337292",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-pio-xii",
+    "kind": "attraction",
+    "name": "Praça Pio XII",
+    "osm": "way/281470742",
+    "geo": {
+      "lat": -27.604676,
+      "lng": -48.464093
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/281470742",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-procurador-abelardo-gomes",
+    "kind": "attraction",
+    "name": "Praça Procurador Abelardo Gomes",
+    "osm": "way/443779866",
+    "geo": {
+      "lat": -27.599728,
+      "lng": -48.551703
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/443779866",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-professor-amaro-seixas-neto",
+    "kind": "attraction",
+    "name": "Praça Professor Amaro Seixas Neto",
+    "osm": "way/164777180",
+    "geo": {
+      "lat": -27.576112,
+      "lng": -48.542473
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/164777180",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-quero-quero",
+    "kind": "attraction",
+    "name": "Praça Quero-Quero",
+    "osm": "way/556799965",
+    "geo": {
+      "lat": -27.447355,
+      "lng": -48.530421
+    },
+    "neighborhood": "daniela",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/556799965",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-recanto-da-natureza",
+    "kind": "attraction",
+    "name": "Praça Recanto da Natureza",
+    "osm": "relation/11509076",
+    "geo": {
+      "lat": -27.471002,
+      "lng": -48.399694
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/11509076",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-recanto-das-corujas",
+    "kind": "attraction",
+    "name": "Praça Recanto das Corujas",
+    "osm": "way/1463519509",
+    "geo": {
+      "lat": -27.478789,
+      "lng": -48.41215
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1463519509",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-red-park",
+    "kind": "attraction",
+    "name": "Praça Red Park",
+    "osm": "way/727080385",
+    "geo": {
+      "lat": -27.475673,
+      "lng": -48.407
+    },
+    "neighborhood": "rio-vermelho",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/727080385",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-renato-ramos-da-silva",
+    "kind": "attraction",
+    "name": "Praça Renato Ramos da Silva",
+    "osm": "way/255011764",
+    "geo": {
+      "lat": -27.579415,
+      "lng": -48.581059
+    },
+    "neighborhood": "balneario",
+    "region": "continente",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/255011764",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-republica-da-grecia",
+    "kind": "attraction",
+    "name": "Praça República da Grécia",
+    "osm": "way/605921487",
+    "geo": {
+      "lat": -27.573233,
+      "lng": -48.539511
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/605921487",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-republica-do-libano",
+    "kind": "attraction",
+    "name": "Praça República do Líbano",
+    "osm": "relation/6699105",
+    "geo": {
+      "lat": -27.427481,
+      "lng": -48.458602
+    },
+    "neighborhood": "canasvieiras",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6699105",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-roberto-de-oliveira",
+    "kind": "attraction",
+    "name": "Praça Roberto de Oliveira",
+    "osm": "way/419164021",
+    "geo": {
+      "lat": -27.592159,
+      "lng": -48.580908
+    },
+    "neighborhood": "estreito",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/419164021",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-rodrigo-nivaldo-da-silva-cabeca",
+    "kind": "attraction",
+    "name": "Praça Rodrigo Nivaldo da Silva (Cabeça)",
+    "osm": "relation/13711742",
+    "geo": {
+      "lat": -27.571933,
+      "lng": -48.428045
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13711742",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-roldao-da-rocha-pires",
+    "kind": "attraction",
+    "name": "Praça Roldão da Rocha Pires",
+    "osm": "way/311030504",
+    "geo": {
+      "lat": -27.5075,
+      "lng": -48.519544
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/311030504",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-rui-barbosa",
+    "kind": "attraction",
+    "name": "Praça Rui Barbosa",
+    "osm": "way/291943704",
+    "geo": {
+      "lat": -27.574429,
+      "lng": -48.535348
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/291943704",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-santos-dumont",
+    "kind": "attraction",
+    "name": "Praça Santos Dumont",
+    "osm": "way/96868224",
+    "geo": {
+      "lat": -27.59733,
+      "lng": -48.52104
+    },
+    "neighborhood": "trindade",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/96868224",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-sergio-eduardo-neves-schmidt",
+    "kind": "attraction",
+    "name": "Praça Sérgio Eduardo Neves Schmidt",
+    "osm": "way/973605184",
+    "geo": {
+      "lat": -27.690096,
+      "lng": -48.559325
+    },
+    "neighborhood": "tapera-da-base",
+    "region": "sul",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes",
+      "sport": "multi"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/973605184",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-servidao-santa-clara",
+    "kind": "attraction",
+    "name": "Praça Servidão Santa Clara",
+    "osm": "way/568603142",
+    "geo": {
+      "lat": -27.613576,
+      "lng": -48.544067
+    },
+    "neighborhood": "jose-mendes",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/568603142",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-sesquicentenario-da-policia-militar",
+    "kind": "attraction",
+    "name": "Praça Sesquicentenário da Polícia Militar",
+    "osm": "relation/6712396",
+    "geo": {
+      "lat": -27.585155,
+      "lng": -48.550074
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6712396",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-tancredo-neves",
+    "kind": "attraction",
+    "name": "Praça Tancredo Neves",
+    "osm": "way/135576060",
+    "geo": {
+      "lat": -27.601749,
+      "lng": -48.547603
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/135576060",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-turma-da-arvore",
+    "kind": "attraction",
+    "name": "Praça Turma da Árvore",
+    "osm": "way/1567235971",
+    "geo": {
+      "lat": -27.606319,
+      "lng": -48.546824
+    },
+    "neighborhood": "jose-mendes",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1567235971",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-vereador-miguel-angelo-sedrez",
+    "kind": "attraction",
+    "name": "Praça Vereador Miguel Ângelo Sedrez",
+    "osm": "way/471303079",
+    "geo": {
+      "lat": -27.594544,
+      "lng": -48.496702
+    },
+    "neighborhood": "itacorubi",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/471303079",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-vereador-nagib-jabor",
+    "kind": "attraction",
+    "name": "Praça Vereador Nagib Jabor",
+    "osm": "way/399813234",
+    "geo": {
+      "lat": -27.599166,
+      "lng": -48.596747
+    },
+    "neighborhood": "capoeiras",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/399813234",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-vida-forte",
+    "kind": "attraction",
+    "name": "Praça Vida Forte",
+    "osm": "way/607937136",
+    "geo": {
+      "lat": -27.57763,
+      "lng": -48.534568
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/607937136",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-wilfried-gessner",
+    "kind": "attraction",
+    "name": "Praça Wilfried Gessner",
+    "osm": "way/1213137941",
+    "geo": {
+      "lat": -27.660356,
+      "lng": -48.540228
+    },
+    "neighborhood": "carianos",
+    "region": "sul",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1213137941",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "praca-xv-de-novembro",
+    "kind": "attraction",
+    "name": "Praça XV de Novembro",
+    "osm": "way/130549883",
+    "geo": {
+      "lat": -27.597511,
+      "lng": -48.549769
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes",
+      "start_date": "1891",
+      "surface": "sett",
+      "wikidata": "Q3390051",
+      "wikipedia": "pt:Praça XV de Novembro (Florianópolis)"
+    },
+    "wikidata": {
+      "id": "Q3390051",
+      "description": "Praça em Florianópolis, Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Pra%C3%A7a_XV_de_Novembro_(Florian%C3%B3polis)",
+      "image": {
+        "file": "Praca XVdeNovembro Florianopolis.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Praca_XVdeNovembro_Florianopolis.jpg/1280px-Praca_XVdeNovembro_Florianopolis.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praca_XVdeNovembro_Florianopolis.jpg",
+        "author": "pepsiline",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/130549883",
+        "fetched_at": "2026-11-06"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q3390051",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "primeira-calcada-pavimentada-de-santa-catarina",
+    "kind": "attraction",
+    "name": "Primeira calçada pavimentada de Santa Catarina",
+    "osm": "way/348334936",
+    "geo": {
+      "lat": -27.507472,
+      "lng": -48.519564
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "surface": "cobblestone",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/348334936",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "projeto-tamar-florianopolis",
+    "kind": "attraction",
+    "name": "Projeto TAMAR Florianópolis",
+    "osm": "node/1681023404",
+    "geo": {
+      "lat": -27.572084,
+      "lng": -48.427776
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "addr:street": "Rua Professor Ademir Francisco",
+      "addr:suburb": "Barra da Lagoa",
+      "opening_hours": "Mo-Su 09:30-17:30",
+      "phone": "+55 48 3236-2015",
+      "tourism": "attraction",
+      "website": "http://www.tamar.org.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1681023404",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "quadrado",
+    "kind": "attraction",
+    "name": "Quadrado",
+    "osm": "way/417207641",
+    "geo": {
+      "lat": -27.61562,
+      "lng": -48.529773
+    },
+    "neighborhood": "saco-dos-limoes",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/417207641",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "quartel-do-comando-geral-da-policia-militar",
+    "kind": "attraction",
+    "name": "Quartel do Comando Geral da Polícia Militar",
+    "osm": "way/268051786",
+    "geo": {
+      "lat": -27.592571,
+      "lng": -48.547353
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "549",
+      "addr:street": "Rua Visconde de Ouro Preto",
+      "amenity": "police",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/268051786",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rampa-parapente",
+    "kind": "attraction",
+    "name": "Rampa Parapente",
+    "osm": "node/6193722498",
+    "geo": {
+      "lat": -27.389365,
+      "lng": -48.415489
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "sport": "free_flying",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6193722498",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rampa-parapente-praia-brava",
+    "kind": "attraction",
+    "name": "Rampa Parapente",
+    "osm": "node/13244932330",
+    "geo": {
+      "lat": -27.405545,
+      "lng": -48.419607
+    },
+    "neighborhood": "praia-brava",
+    "region": "norte",
+    "tags": {
+      "sport": "free_flying",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13244932330",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rampa-voo-livre",
+    "kind": "attraction",
+    "name": "Rampa Voo Livre",
+    "osm": "node/6195858776",
+    "geo": {
+      "lat": -27.591455,
+      "lng": -48.471611
+    },
+    "neighborhood": "lagoa-da-conceicao",
+    "region": "lagoa",
+    "tags": {
+      "sport": "free_flying",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6195858776",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "recanto-da-iemanja",
+    "kind": "attraction",
+    "name": "Recanto da Iemanjá",
+    "osm": "way/452117709",
+    "geo": {
+      "lat": -27.714439,
+      "lng": -48.561938
+    },
+    "neighborhood": "ribeirao-da-ilha",
+    "region": "sul",
+    "tags": {
+      "historic": "monument"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/452117709",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "regente-imoveis",
+    "kind": "attraction",
+    "name": "Regente Imóveis",
+    "osm": "way/520314207",
+    "geo": {
+      "lat": -27.606327,
+      "lng": -48.577849
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "addr:street": "Avenida Engenheiro Max de Souza",
+      "description": "Local comercial que utiliza antiga construção Açoreana.",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/520314207",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rotula-adotada-pelo-condominio-porto-venere",
+    "kind": "attraction",
+    "name": "Rótula adotada pelo Condomínio Porto Venere",
+    "osm": "way/332073428",
+    "geo": {
+      "lat": -27.424997,
+      "lng": -48.404308
+    },
+    "neighborhood": "ingleses",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/332073428",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rotula-costao-do-santinho",
+    "kind": "attraction",
+    "name": "Rótula Costão do Santinho",
+    "osm": "way/552221258",
+    "geo": {
+      "lat": -27.464784,
+      "lng": -48.38131
+    },
+    "neighborhood": "santinho",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/552221258",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "rui-barbosa",
+    "kind": "attraction",
+    "name": "Rui Barbosa",
+    "osm": "node/5760448822",
+    "geo": {
+      "lat": -27.574235,
+      "lng": -48.535432
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5760448822",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "ruinas-da-bateria-de-sao-caetano-da-ponta-grossa",
+    "kind": "attraction",
+    "name": "Ruínas da Bateria de São Caetano da Ponta Grossa",
+    "osm": "way/662217357",
+    "geo": {
+      "lat": -27.431954,
+      "lng": -48.515501
+    },
+    "neighborhood": "praia-do-forte",
+    "region": "norte",
+    "tags": {
+      "historic": "ruins",
+      "start_date": "1765",
+      "tourism": "attraction",
+      "wikipedia": "pt:Bateria de São Caetano da Ponta Grossa"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/662217357",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sala-lindolfo-bell-ii",
+    "kind": "attraction",
+    "name": "Sala Lindolfo Bell II",
+    "osm": "node/9839340476",
+    "geo": {
+      "lat": -27.57693,
+      "lng": -48.526201
+    },
+    "neighborhood": "agronomica",
+    "region": "centro",
+    "tags": {
+      "tourism": "gallery"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9839340476",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sambaqui",
+    "kind": "attraction",
+    "name": "Sambaqui",
+    "osm": "node/6196561053",
+    "geo": {
+      "lat": -27.572698,
+      "lng": -48.421914
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "historic": "archaeological_site"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6196561053",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "santa-cruz-do-sambaqui",
+    "kind": "attraction",
+    "name": "Santa Cruz do Sambaqui",
+    "osm": "node/6198795882",
+    "geo": {
+      "lat": -27.490297,
+      "lng": -48.538362
+    },
+    "neighborhood": "sambaqui",
+    "region": "norte",
+    "tags": {
+      "historic": "wayside_cross"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6198795882",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "santo-antonio-de-lisboa",
+    "kind": "attraction",
+    "name": "Santo Antônio de Lisboa",
+    "osm": "node/6325803765",
+    "geo": {
+      "lat": -27.507399,
+      "lng": -48.519389
+    },
+    "neighborhood": "santo-antonio-de-lisboa",
+    "region": "norte",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6325803765",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "secretaria-de-patrimonio-da-uniao",
+    "kind": "attraction",
+    "name": "Secretaria de Patrimônio da União",
+    "osm": "way/518432038",
+    "geo": {
+      "lat": -27.597365,
+      "lng": -48.548639
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "336",
+      "addr:street": "Praça XV de Novembro",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/518432038",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "senador-renato-ramos-da-silva",
+    "kind": "attraction",
+    "name": "Senador Renato Ramos da Silva",
+    "osm": "node/9797363331",
+    "geo": {
+      "lat": -27.579749,
+      "lng": -48.580871
+    },
+    "neighborhood": "balneario",
+    "region": "continente",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9797363331",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sertao-do-corrego-grande",
+    "kind": "attraction",
+    "name": "Sertão do Córrego Grande",
+    "osm": "node/14350431801",
+    "geo": {
+      "lat": -27.619793,
+      "lng": -48.500637
+    },
+    "neighborhood": "corrego-grande",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14350431801",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sertao-do-pantanal",
+    "kind": "attraction",
+    "name": "Sertão do Pantanal",
+    "osm": "node/14269541329",
+    "geo": {
+      "lat": -27.613362,
+      "lng": -48.510014
+    },
+    "neighborhood": "pantanal",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14269541329",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sitio-arqueologico",
+    "kind": "attraction",
+    "name": "Sítio Arqueológico",
+    "osm": "node/6196326372",
+    "geo": {
+      "lat": -27.590251,
+      "lng": -48.4216
+    },
+    "neighborhood": "barra-da-lagoa",
+    "region": "leste",
+    "tags": {
+      "historic": "archaeological_site"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6196326372",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "sou-bem-floripa",
+    "kind": "attraction",
+    "name": "Sou Bem Floripa",
+    "osm": "node/5711289471",
+    "geo": {
+      "lat": -27.60244,
+      "lng": -48.574565
+    },
+    "neighborhood": "coqueiros",
+    "region": "continente",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5711289471",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "toppo",
+    "kind": "attraction",
+    "name": "Toppo",
+    "osm": "node/10743739908",
+    "geo": {
+      "lat": -27.415216,
+      "lng": -48.416364
+    },
+    "neighborhood": "cachoeira-do-bom-jesus",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10743739908",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "trapiche-da-beira-mar",
+    "kind": "attraction",
+    "name": "Trapiche da Beira Mar",
+    "osm": "way/639372909",
+    "geo": {
+      "lat": -27.586674,
+      "lng": -48.557204
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "lit": "yes",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/639372909",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "velha-figueira",
+    "kind": "attraction",
+    "name": "Velha Figueira",
+    "osm": "node/5711754286",
+    "geo": {
+      "lat": -27.59757,
+      "lng": -48.549814
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "figueira_tree",
+      "historic": "yes",
+      "natural": "tree",
+      "start_date": "1871",
+      "wikipedia": "pt:Figueira da Praça XV"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5711754286",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "victor-meirelles",
+    "kind": "attraction",
+    "name": "Victor Meirelles",
+    "osm": "node/6310957846",
+    "geo": {
+      "lat": -27.597458,
+      "lng": -48.549755
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6310957846",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  },
+  {
+    "id": "vila-da-caixa-economica",
+    "kind": "attraction",
+    "name": "Vila da Caixa Econômica",
+    "osm": "way/269688196",
+    "geo": {
+      "lat": -27.578333,
+      "lng": -48.584844
+    },
+    "neighborhood": "balneario",
+    "region": "continente",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/269688196",
+        "fetched_at": "2026-11-06"
+      }
+    ]
+  }
+]

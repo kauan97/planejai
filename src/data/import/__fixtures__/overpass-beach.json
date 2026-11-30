@@ -1,0 +1,66 @@
+{
+ "elements": [
+  {
+   "type": "relation",
+   "id": 6435396,
+   "center": {
+    "lat": -27.4294818,
+    "lon": -48.3869146
+   },
+   "tags": {
+    "name": "Praia dos Ingleses",
+    "natural": "beach",
+    "sport": "surfing",
+    "surface": "sand",
+    "tourism": "attraction",
+    "type": "multipolygon",
+    "wikidata": "Q2184059",
+    "wikimedia_commons": "Category:Praia dos Ingleses (Florianópolis)",
+    "wikipedia": "pt:Praia dos Ingleses"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6455059,
+   "center": {
+    "lat": -27.6344661,
+    "lon": -48.4532013
+   },
+   "tags": {
+    "loc_name": "Joaca",
+    "name": "Praia da Joaquina",
+    "natural": "beach",
+    "sport": "surfing",
+    "surface": "sand",
+    "tourism": "attraction",
+    "type": "multipolygon",
+    "wikidata": "Q2457088",
+    "wikimedia_commons": "Category:Praia da Joaquina",
+    "wikipedia": "pt:Praia da Joaquina"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 6455060,
+   "center": {
+    "lat": -27.6859814,
+    "lon": -48.4858158
+   },
+   "tags": {
+    "alt_name": "Praia das Areias e do Campeche",
+    "name": "Praia do Campeche",
+    "name:en": "Campeche",
+    "natural": "beach",
+    "note": "latitudes exatas da Lei Municipal",
+    "old_name": "Praia do Mandú",
+    "sport": "surfing",
+    "surface": "sand",
+    "tourism": "attraction",
+    "type": "multipolygon",
+    "wikidata": "Q1945126",
+    "wikimedia_commons": "File:Ilha do Campeche (3443245807).jpg",
+    "wikipedia": "pt:Praia do Campeche"
+   }
+  }
+ ]
+}

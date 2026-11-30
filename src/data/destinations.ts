@@ -1,0 +1,225 @@
+/**
+ * Per-destination configuration. Adding a city = adding an entry here, a `neighborhood-regions.json`
+ * mapping and running `npm run data:import -- --dest=<id>`.
+ *
+ * Everything the engine used to hard-code for Florianópolis lives here: regions and their neighbors,
+ * arrival hubs, how people get around, high season and the wind rule. Coordinates come from OSM
+ * (the reference is next to each one). Region splits and transport profiles are local knowledge:
+ * the ones marked `review` still need a local's sign-off.
+ */
+
+export type Bounds = { minLat: number; maxLat: number; minLng: number; maxLng: number };
+export type LatLng = { lat: number; lng: number };
+
+export type RegionDef = {
+  label: string;
+  /** Used when a place falls outside every neighborhood polygon (rural areas): nearest center wins. */
+  center: LatLng;
+  neighbors: string[];
+};
+
+export type Hub = {
+  name: string;
+  short: string;
+  /** Airports only: the IATA code the curated routes point to (data/br/airport-routes.json). */
+  iata?: string;
+  geo: LatLng;
+  osm: string;
+  /**
+   * Fixed hub → destination transfer when the straight line badly underestimates the road
+   * (Navegantes → Bombinhas goes around via BR-101 and SC-412). Minutes in high season apart.
+   */
+  transfer?: { km: number; minutes: number; highSeasonMinutes: number; source: string };
+};
+
+export type TransportProfile = {
+  /** "required": almost nothing is reachable without a car. */
+  car: "required" | "recommended" | "optional";
+  rideHailing: "good" | "weak" | "none";
+  transit: "good" | "limited" | "none";
+  /** Regions where the main spots are close enough to go on foot (no car needed). */
+  walkableRegions: readonly string[];
+};
+
+export type Destination = {
+  id: string;
+  name: string;
+  /**
+   * Box for the Overture import [west, south, east, north]: the town plus the neighbors travelers
+   * use (São José and Palhoça by the bridge; Porto Belo next to Bombinhas).
+   */
+  searchBox: [number, number, number, number];
+  /** Towns kept from the box (by the address); places without a town in the address are kept. */
+  searchTowns: string[];
+  /** Hostelworld city (id from its city page), for the "Reservar" link of budget trips. Only where looked up. */
+  hostelworldCity?: { id: number; name: string };
+  /** How locals and the copy call it ("Floripa"). */
+  shortName: string;
+  kind: "beach" | "mountain" | "countryside";
+  /** Data directory, relative to the repo root. */
+  dataDir: string;
+  /** OSM relation of the municipality (boundary=administrative). */
+  osmRelation: number;
+  /** admin_level of the neighborhood (bairro) boundaries inside the municipality. */
+  neighborhoodAdminLevel: number;
+  /** Validation box for every coordinate of this destination. */
+  bounds: Bounds;
+  /** Offshore point used for sea surface temperature (Open-Meteo Marine); null inland. */
+  seaPoint: LatLng | null;
+  timezone: string;
+  /** Air climate: full years averaged. Sea data only exists from 2023 on Open-Meteo Marine. */
+  climate: { from: string; to: string; seaFrom: string };
+  regions: Record<string, RegionDef>;
+  /** Where long-distance travelers land (airport, and the intercity bus stop or terminal). */
+  hubs: { airport: Hub; bus: Hub };
+  transport: TransportProfile;
+  highSeason: number[];
+  /** Road distance ≈ straight line × factor (curvy mountain roads are longer). */
+  roadFactor: number;
+  /** Island rule (spec): with southerly wind one side is sheltered, with northerly the other. */
+  windSides: { southerly: string; northerly: string } | null;
+  /** Extra OSM selectors for this destination (waterfalls and peaks in the mountains). Keeps other queries, and their cache, unchanged. */
+  extraSelectors?: Partial<Record<"attraction" | "trail" | "beach", string[]>>;
+  /** Local knowledge in this entry that still needs review by someone who lives there. */
+  review?: string;
+};
+
+const FLN_AIRPORT: Hub = {
+  name: "Aeroporto Internacional de Florianópolis",
+  short: "aeroporto de Florianópolis (FLN)",
+  iata: "FLN",
+  geo: { lat: -27.669991, lng: -48.547296 },
+  osm: "way/aeroporto-internacional-de-florianopolis-hercilio-luz",
+};
+
+export const DESTINATIONS = {
+  florianopolis: {
+    id: "florianopolis",
+    name: "Florianópolis",
+    shortName: "Floripa",
+    searchBox: [-48.72, -27.86, -48.35, -27.37],
+    searchTowns: ["Florianópolis", "São José", "Palhoça"],
+    hostelworldCity: { id: 2796, name: "Florianópolis" },
+    kind: "beach",
+    dataDir: "data/floripa",
+    osmRelation: 296561,
+    neighborhoodAdminLevel: 10,
+    // Greater Florianópolis; Ilha do Arvoredo (-27.28) is deliberately outside the pilot.
+    bounds: { minLat: -28.0, maxLat: -27.3, minLng: -48.8, maxLng: -48.3 },
+    seaPoint: { lat: -27.6, lng: -48.4 },
+    timezone: "America/Sao_Paulo",
+    climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
+    regions: {
+      norte: { label: "Norte da Ilha", center: { lat: -27.466, lng: -48.464 }, neighbors: ["leste", "centro"] },
+      leste: { label: "Leste da Ilha", center: { lat: -27.548, lng: -48.429 }, neighbors: ["lagoa", "norte"] },
+      lagoa: { label: "Lagoa da Conceição", center: { lat: -27.583, lng: -48.461 }, neighbors: ["leste", "centro", "sul"] },
+      sul: { label: "Sul da Ilha", center: { lat: -27.728, lng: -48.534 }, neighbors: ["lagoa", "centro"] },
+      centro: { label: "Centro", center: { lat: -27.582, lng: -48.516 }, neighbors: ["lagoa", "continente", "norte", "sul"] },
+      continente: { label: "Continente", center: { lat: -27.601, lng: -48.59 }, neighbors: ["centro"] },
+    },
+    hubs: {
+      airport: FLN_AIRPORT,
+      bus: { name: "Terminal Rodoviário Rita Maria", short: "Rodoviária Rita Maria", geo: { lat: -27.59716, lng: -48.558024 }, osm: "terminal-rodoviario-rita-maria" },
+    },
+    transport: { car: "recommended", rideHailing: "good", transit: "limited", walkableRegions: [] },
+    highSeason: [12, 1, 2],
+    roadFactor: 1.25,
+    windSides: { southerly: "norte", northerly: "sul" },
+  },
+  urubici: {
+    id: "urubici",
+    name: "Urubici",
+    shortName: "Urubici",
+    searchBox: [-49.8, -28.2, -49.3, -27.85],
+    searchTowns: ["Urubici"],
+    kind: "mountain",
+    dataDir: "data/urubici",
+    osmRelation: 296623,
+    neighborhoodAdminLevel: 10,
+    bounds: { minLat: -28.3, maxLat: -27.8, minLng: -49.95, maxLng: -49.25 },
+    seaPoint: null,
+    timezone: "America/Sao_Paulo",
+    climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
+    // Bairros only exist in the urban area; the rest is split around OSM hamlets (place=hamlet).
+    regions: {
+      centro: { label: "Centro de Urubici", center: { lat: -28.0157, lng: -49.5925 }, neighbors: ["leste", "sudoeste", "norte"] },
+      leste: { label: "Serra leste (Morro da Igreja, Corvo Branco)", center: { lat: -28.04, lng: -49.461 }, neighbors: ["centro"] },
+      sudoeste: { label: "Sudoeste (Vacas Gordas, Mundo Novo)", center: { lat: -28.104, lng: -49.668 }, neighbors: ["centro"] },
+      norte: { label: "Norte (Águas Brancas, Rio dos Bugres)", center: { lat: -27.964, lng: -49.58 }, neighbors: ["centro"] },
+    },
+    hubs: {
+      airport: FLN_AIRPORT,
+      // No bus station in OSM: intercity buses stop downtown (place=town node).
+      bus: { name: "Centro de Urubici", short: "centro de Urubici", geo: { lat: -28.0157, lng: -49.5925 }, osm: "place=town Urubici" },
+    },
+    transport: { car: "required", rideHailing: "none", transit: "none", walkableRegions: [] },
+    highSeason: [6, 7, 8],
+    roadFactor: 1.5,
+    windSides: null,
+    extraSelectors: {
+      attraction: ['nwr["waterway"="waterfall"]["name"]', 'node["natural"~"^(peak|cave_entrance)$"]["name"]'],
+    },
+    review: "Divisão em regiões, perfil de transporte (Uber inexistente) e alta temporada no inverno: a confirmar com quem mora lá.",
+  },
+  bombinhas: {
+    id: "bombinhas",
+    name: "Bombinhas",
+    shortName: "Bombinhas",
+    searchBox: [-48.68, -27.23, -48.46, -27.1],
+    searchTowns: ["Bombinhas", "Porto Belo"],
+    kind: "beach",
+    dataDir: "data/bombinhas",
+    osmRelation: 296743,
+    neighborhoodAdminLevel: 10,
+    bounds: { minLat: -27.26, maxLat: -27.08, minLng: -48.62, maxLng: -48.42 },
+    seaPoint: { lat: -27.15, lng: -48.44 },
+    timezone: "America/Sao_Paulo",
+    climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
+    regions: {
+      bombas: { label: "Bombas e José Amândio", center: { lat: -27.14, lng: -48.512 }, neighbors: ["centro", "zimbros"] },
+      centro: { label: "Centro e Quatro Ilhas", center: { lat: -27.152, lng: -48.485 }, neighbors: ["bombas", "mariscal"] },
+      mariscal: { label: "Mariscal e Canto Grande", center: { lat: -27.18, lng: -48.5 }, neighbors: ["centro", "zimbros"] },
+      zimbros: { label: "Zimbros", center: { lat: -27.18, lng: -48.54 }, neighbors: ["bombas", "mariscal"] },
+    },
+    hubs: {
+      airport: {
+        name: "Aeroporto Internacional de Navegantes",
+        short: "aeroporto de Navegantes (NVT)",
+        iata: "NVT",
+        geo: { lat: -26.87826, lng: -48.65028 },
+        osm: "relation/6632617",
+        transfer: { km: 62, minutes: 75, highSeasonMinutes: 105, source: "rotas de Uber e guias consultados em 09/11/2026; a confirmar" },
+      },
+      // No bus station in OSM inside the town: intercity buses arrive downtown.
+      bus: { name: "Centro de Bombinhas", short: "centro de Bombinhas", geo: { lat: -27.15023, lng: -48.48838 }, osm: "relation/11768987" },
+    },
+    // Bairros are 5–10 km apart over hills, without sidewalks: on foot only around Centro/Quatro Ilhas.
+    transport: { car: "recommended", rideHailing: "weak", transit: "limited", walkableRegions: ["centro"] },
+    highSeason: [12, 1, 2],
+    roadFactor: 1.3,
+    windSides: null,
+    review: "Divisão em regiões e oferta de Uber e ônibus local: a confirmar com quem mora lá.",
+  },
+} as const satisfies Record<string, Destination>;
+
+export type DestinationId = keyof typeof DESTINATIONS;
+export const DESTINATION_IDS = Object.keys(DESTINATIONS) as DestinationId[];
+
+export const isDestinationId = (value: string): value is DestinationId => value in DESTINATIONS;
+
+/** Destination whose data lives in `dir` (the validator works by directory). */
+export const destinationByDir = (dir: string): Destination | undefined =>
+  Object.values(DESTINATIONS).find((d) => d.dataDir === dir.replace(/\/+$/, ""));
+
+/** Nearest region center: fallback for places outside every neighborhood polygon. */
+export function nearestRegion(destination: Destination, at: LatLng): string {
+  let best = "";
+  let bestKm = Infinity;
+  for (const [id, region] of Object.entries(destination.regions)) {
+    const dLat = region.center.lat - at.lat;
+    const dLng = (region.center.lng - at.lng) * Math.cos((at.lat * Math.PI) / 180);
+    const km = Math.hypot(dLat, dLng) * 111.2;
+    if (km < bestKm) [best, bestKm] = [id, km];
+  }
+  return best;
+}

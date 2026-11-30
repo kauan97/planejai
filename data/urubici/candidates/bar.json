@@ -1,0 +1,52 @@
+[
+  {
+    "id": "bar-serra-azul",
+    "kind": "bar",
+    "name": "Bar Serra Azul",
+    "osm": "node/4295456880",
+    "geo": {
+      "lat": -28.013462,
+      "lng": -49.592095
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4295456880",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "rota-370-urubici",
+    "kind": "bar",
+    "name": "Rota 370 Urubici",
+    "osm": "node/13332021381",
+    "geo": {
+      "lat": -27.998777,
+      "lng": -49.554466
+    },
+    "neighborhood": null,
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rodovia Pedro Fridolin Kunhen",
+      "amenity": "pub",
+      "contact:instagram": "rota370urubici",
+      "opening_hours": "Mo-Su 09:00-23:59",
+      "phone": "+55 49 99834-4420"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13332021381",
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  }
+]
