@@ -1,0 +1,112 @@
+{
+  "destino": "urubici",
+  "pagina": "o-que-fazer",
+  "tipo": "o-que-fazer",
+  "title": "O que fazer em Urubici: mirantes, cachoeiras e passeios por região",
+  "description": "O que fazer em Urubici, região por região: Morro da Igreja e serra leste, cachoeiras perto do centro, Vacas Gordas e o norte, com plano B para chuva.",
+  "h1": "O que fazer em Urubici: mirantes, cachoeiras e passeios por região",
+  "queryAlvo": "o que fazer em urubici",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (mirantes, cachoeiras, trilhas, altitudes e localização dos atrativos)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo: histórico de temperatura por região de Urubici, 2016 a 2025",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",
+      "url": "https://www.gov.br/icmbio/pt-br",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Reportagens da NSC Total sobre as obras de pavimentação da SC-370 na Serra do Corvo Branco (sem cronograma oficial datado)",
+      "url": "https://www.nsctotal.com.br/",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Em Urubici, os programas se dividem por região: os **mirantes altos** ficam na serra leste, com o Morro da Igreja e o Corvo Branco; as **cachoeiras mais fáceis** ficam a poucos quilômetros do centro; e o **sudoeste**, em Vacas Gordas e Mundo Novo, leva a outro mirante do Parque Nacional de São Joaquim. Separe cada região em um dia ou meio dia e você roda bem menos.\n\nTudo aqui depende de carro, e as estradas de serra rendem menos do que o mapa sugere. Por isso este guia segue a ordem do mapa, não uma lista de favoritos: primeiro o que fica perto do centro, depois a serra leste, o sudoeste e o norte. Para cada região, dizemos o que dá para fazer em meio período e o que pede o dia inteiro."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro de Urubici: mirante, cachoeiras e inscrições rupestres",
+      "intro": "Todos os pontos deste bloco ficam a menos de 6 km do centro em linha reta, segundo o mapa. O Mirante de Urubici, no bairro Brasília, mostra a cidade e o vale sem subir serra. Ali perto ficam as Inscrições Rupestres, um sítio arqueológico. A Cascata do Avencal, a Cachoeira da Neve e a Cachoeira do Papuã fecham uma manhã ou uma tarde; o Avencal fica no Parque Mundo Novo e o Papuã é um parque turístico, os dois particulares e com ingresso (confirme valor e dias no site oficial). O Museu Brunken é a opção coberta para o dia de chuva.",
+      "ids": [
+        "mirante-de-urubici",
+        "inscricoes-rupestres",
+        "cascata-do-avencal",
+        "cachoeira-da-neve",
+        "cachoeira-do-papua",
+        "museu-brunken"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Serra leste: Morro da Igreja, Corvo Branco e cachoeiras do alto",
+      "intro": "É a região mais procurada e a que mais pede planejamento. O **Morro da Igreja** chega a 1.822 m segundo o OpenStreetMap; de lá se vê a Pedra Furada, e o acesso costuma exigir autorização prévia: confirme com o ICMBio antes de ir. Perto do Corvo Branco ficam a passarela de vidro e o Parque Altos Corvo Branco, que cobra entrada segundo o mapa (valores no site oficial). A SC-370, na Serra do Corvo Branco, está em obra de pavimentação: confirme a situação da estrada antes de ir, com a Polícia Militar Rodoviária ou o órgão estadual de infraestrutura, e não monte o dia contando só com ela. A Cascata Véu de Noiva e a Cachoeira Três Irmãs ficam a cerca de 10 km do centro em linha reta e cabem no caminho.",
+      "ids": [
+        "morro-da-igreja",
+        "mirante-parque-nacional-de-sao-joaquim",
+        "mirante-da-passarela-de-vidro",
+        "cascata-veu-de-noiva",
+        "cachoeira-tres-irmas",
+        "paredao-das-abelhas"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Sudoeste: Vacas Gordas, Mundo Novo e o Parque Nacional pelo outro lado",
+      "intro": "O sudoeste é a parte mais fria de Urubici no nosso histórico de temperatura, com campos abertos e pousadas rurais. O mirante do Parque Nacional de São Joaquim em Vacas Gordas fica nessa região, junto com as Três Quedas, que terminam em trilha, e a Trilha da Goiabinha. Leve casaco mesmo em dia de sol no centro.",
+      "ids": [
+        "mirante-do-parque-nacional-de-sao-joaquim",
+        "tres-quedas",
+        "cachoeira-do-xaxim",
+        "trilha-da-goiabinha"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Norte: Rio dos Bugres e Campestre",
+      "intro": "A região menos movimentada do roteiro. As Cavernas do Rio dos Bugres estão marcadas como atração no mapa, e o Morro do Campestre fica na estrada geral do Campestre, a cerca de 7 km do centro em linha reta. Combina com meio dia livre, entre um passeio maior e outro.",
+      "ids": [
+        "cavernas-do-rio-dos-bugres",
+        "morro-do-campestre"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Como dividir os dias em Urubici",
+      "md": "Em três dias, uma divisão que funciona: **um dia inteiro na serra leste**, com o Morro da Igreja de manhã ou no começo da tarde e uma cachoeira na volta; **meio dia no centro**, com o mirante, as inscrições e a Cascata do Avencal; e **meio dia no sudoeste**, até Vacas Gordas. O tempo que sobra fica para repetir o mirante que estava fechado de neblina.\n\nTodos os atrativos deste guia pedem luz do dia, e nenhuma cachoeira entra no nosso plano B de chuva. Olhe a previsão na noite anterior e troque a ordem dos dias se precisar. As cachoeiras estão detalhadas no guia de [cachoeiras de Urubici](/destinos/urubici/cachoeiras); a escolha da base está em [onde ficar em Urubici](/destinos/urubici/onde-ficar). Viajando com crianças, veja [Urubici com crianças](/destinos/urubici/com-criancas); entre junho e agosto, leia antes [Urubici no inverno](/destinos/urubici/inverno)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair para os passeios",
+      "itens": [
+        "Peça a autorização do Morro da Igreja com antecedência no ICMBio; sem ela, monte o dia da serra leste em volta das cachoeiras e só inclua o Corvo Branco depois de confirmar como está a estrada.",
+        "Abasteça e saque dinheiro no centro antes de subir para a serra leste ou para Vacas Gordas: os atrativos ficam longe uns dos outros.",
+        "Baixe o mapa da região no celular antes de sair: fora da cidade, o sinal pode falhar.",
+        "Para atrativos em propriedade particular, confirme no site oficial se há cobrança e em que dias recebem visitantes.",
+        "Guarde o fim da tarde para voltar à base: estrada de serra com neblina e sem luz não combina com pressa."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro em Urubici",
+      "texto": "Diga quem vai e quantos dias tem: o roteiro já agrupa os passeios por região, com o Morro da Igreja e as cachoeiras no dia certo.",
+      "dias": 3
+    }
+  ]
+}

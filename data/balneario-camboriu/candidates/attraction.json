@@ -1,0 +1,2117 @@
+[
+  {
+    "id": "acqua-boat",
+    "kind": "attraction",
+    "name": "Acqua Boat",
+    "osm": "way/414788082",
+    "geo": {
+      "lat": -26.801718,
+      "lng": -48.613156
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "leisure": "swimming_pool",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414788082",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "argigas",
+    "kind": "attraction",
+    "name": "Argigas",
+    "osm": "node/5371457428",
+    "geo": {
+      "lat": -27.002688,
+      "lng": -48.62296
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5371457428",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "aventura-pirata",
+    "kind": "attraction",
+    "name": "Aventura Pirata",
+    "osm": "node/13381687850",
+    "geo": {
+      "lat": -27.004318,
+      "lng": -48.616164
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13381687850",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "beto-carrero-memory",
+    "kind": "attraction",
+    "name": "Beto Carrero Memory",
+    "osm": "way/414740685",
+    "geo": {
+      "lat": -26.801387,
+      "lng": -48.614977
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414740685",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "beto-carrero-world",
+    "kind": "attraction",
+    "name": "Beto Carrero World",
+    "osm": "way/25101921",
+    "geo": {
+      "lat": -26.804229,
+      "lng": -48.617468
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "1597",
+      "addr:street": "Rua Inácio Francisco de Souza",
+      "addr:suburb": "Praia da Armação do Itapocorói",
+      "phone": "+55 47 3261-2222",
+      "tourism": "theme_park",
+      "website": "https://www.betocarrero.com.br/",
+      "wikidata": "Q510648",
+      "wikipedia": "pt:Beto Carrero World"
+    },
+    "wikidata": {
+      "id": "Q510648",
+      "description": "parque temático em Penha, Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Beto_Carrero_World",
+      "image": {
+        "file": "Casa-Beto-Carrero.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Casa-Beto-Carrero.jpg/1280px-Casa-Beto-Carrero.jpg",
+        "width": 1280,
+        "height": 855,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Casa-Beto-Carrero.jpg",
+        "author": "Leandro Kibisz ( Loco085 )",
+        "license": "CC BY-SA 2.5",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.5"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/25101921",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q510648",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-da-praia-vermelha",
+    "kind": "attraction",
+    "name": "Cachoeira da Praia Vermelha",
+    "osm": "node/3739819963",
+    "geo": {
+      "lat": -26.812303,
+      "lng": -48.601533
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "attraction",
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3739819963",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "casa-linhares",
+    "kind": "attraction",
+    "name": "Casa Linhares",
+    "osm": "way/908841923",
+    "geo": {
+      "lat": -27.008205,
+      "lng": -48.604546
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "addr:street": "Rua Emanoel Rebelo dos Santos",
+      "historic": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/908841923",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "castelo-das-nacoes",
+    "kind": "attraction",
+    "name": "Castelo das Nações",
+    "osm": "way/156200923",
+    "geo": {
+      "lat": -26.800085,
+      "lng": -48.613553
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "historic": "castle"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/156200923",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "classic-car-show",
+    "kind": "attraction",
+    "name": "Classic Car Show",
+    "osm": "node/13175526794",
+    "geo": {
+      "lat": -27.006101,
+      "lng": -48.604857
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Normando Tedesco",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13175526794",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "complexo-turistico-cristo-luz",
+    "kind": "attraction",
+    "name": "Complexo Turístico Cristo Luz",
+    "osm": "way/201724286",
+    "geo": {
+      "lat": -26.985566,
+      "lng": -48.645451
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "880",
+      "addr:street": "Rua Indonésia",
+      "addr:suburb": "Nações",
+      "tourism": "attraction",
+      "website": "https://www.cristoluz.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/201724286",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "complexo-turistico-morro-do-careca",
+    "kind": "attraction",
+    "name": "Complexo Turístico Morro do Careca",
+    "osm": "way/658008889",
+    "geo": {
+      "lat": -26.961622,
+      "lng": -48.626652
+    },
+    "neighborhood": "praia-dos-amores",
+    "region": "pioneiros",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/658008889",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "cristo-luz",
+    "kind": "attraction",
+    "name": "Cristo Luz",
+    "osm": "node/2117423943",
+    "geo": {
+      "lat": -26.98529,
+      "lng": -48.645198
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "historic": "monument"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2117423943",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "fg-big-wheel",
+    "kind": "attraction",
+    "name": "FG Big Wheel",
+    "osm": "node/8435673393",
+    "geo": {
+      "lat": -26.971491,
+      "lng": -48.631376
+    },
+    "neighborhood": "pioneiros",
+    "region": "pioneiros",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8435673393",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "madagascar-crazy-river-adventure",
+    "kind": "attraction",
+    "name": "Madagascar Crazy River Adventure",
+    "osm": "way/414740690",
+    "geo": {
+      "lat": -26.801436,
+      "lng": -48.618246
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414740690",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "madagascar-crazy-river-adventure-641716647",
+    "kind": "attraction",
+    "name": "Madagascar Crazy River Adventure",
+    "osm": "way/641716647",
+    "geo": {
+      "lat": -26.801165,
+      "lng": -48.618321
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/641716647",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "madagascar-crazy-river-adventure-641716648",
+    "kind": "attraction",
+    "name": "Madagascar Crazy River Adventure",
+    "osm": "way/641716648",
+    "geo": {
+      "lat": -26.801218,
+      "lng": -48.618066
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/641716648",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "madagascar-crazy-river-adventure-praia-da-armacao-do-itapocoroi",
+    "kind": "attraction",
+    "name": "Madagascar Crazy River Adventure",
+    "osm": "way/436181297",
+    "geo": {
+      "lat": -26.801377,
+      "lng": -48.61868
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/436181297",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "manoel-fernando-dos-passos",
+    "kind": "attraction",
+    "name": "Manoel Fernando dos Passos",
+    "osm": "node/6839080293",
+    "geo": {
+      "lat": -27.096879,
+      "lng": -48.616412
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6839080293",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mercado-ferreira",
+    "kind": "attraction",
+    "name": "Mercado Ferreira",
+    "osm": "way/1212904507",
+    "geo": {
+      "lat": -26.774612,
+      "lng": -48.646276
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "addr:street": "Rua Nilo Anastácio Vieira",
+      "addr:suburb": "Centro",
+      "amenity": "marketplace",
+      "opening_hours": "Mo-Sa 09:00-21:00; Su 09:00-14:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1212904507",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mercado-publico-nelson-santos",
+    "kind": "attraction",
+    "name": "Mercado Público Nelson Santos",
+    "osm": "relation/15320688",
+    "geo": {
+      "lat": -27.091128,
+      "lng": -48.615701
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "addr:street": "Rua 112",
+      "addr:suburb": "Centro",
+      "amenity": "marketplace"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/15320688",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-barra",
+    "kind": "attraction",
+    "name": "Mirante da Barra",
+    "osm": "node/9054680998",
+    "geo": {
+      "lat": -26.99983,
+      "lng": -48.603022
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9054680998",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-praia-vermelha",
+    "kind": "attraction",
+    "name": "Mirante da Praia Vermelha",
+    "osm": "node/5438045304",
+    "geo": {
+      "lat": -26.801335,
+      "lng": -48.596703
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "sport": "free_flying",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5438045304",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mirante-de-taquarinhas",
+    "kind": "attraction",
+    "name": "Mirante de Taquarinhas",
+    "osm": "node/9054681093",
+    "geo": {
+      "lat": -27.002225,
+      "lng": -48.582652
+    },
+    "neighborhood": "taquaras",
+    "region": "interpraias",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9054681093",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-encanto",
+    "kind": "attraction",
+    "name": "Mirante do Encanto",
+    "osm": "node/4310268362",
+    "geo": {
+      "lat": -27.087597,
+      "lng": -48.603695
+    },
+    "neighborhood": "canto-da-praia",
+    "region": "itapema",
+    "tags": {
+      "addr:street": "Rua 109 O",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4310268362",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-leao",
+    "kind": "attraction",
+    "name": "Mirante do Leão",
+    "osm": "node/4512799200",
+    "geo": {
+      "lat": -26.802597,
+      "lng": -48.616963
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4512799200",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "oceanic-aquarium",
+    "kind": "attraction",
+    "name": "Oceanic Aquarium",
+    "osm": "way/547531165",
+    "geo": {
+      "lat": -27.005786,
+      "lng": -48.616439
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "133",
+      "addr:street": "Rua 4000",
+      "contact:instagram": "oceanicaquarium",
+      "contact:phone": "+55 47 3311-7000",
+      "contact:website": "https://oceanicaquarium.com.br",
+      "fee": "yes",
+      "opening_hours": "Su-Fr 09:00-18:00; Sa 09:00-19:00",
+      "tourism": "aquarium"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/547531165",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "orada-nossa-senhora-dos-navegantes",
+    "kind": "attraction",
+    "name": "Orada Nossa Senhora dos Navegantes",
+    "osm": "node/6868483677",
+    "geo": {
+      "lat": -27.1446,
+      "lng": -48.585985
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "historic": "wayside_shrine"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6868483677",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "parque-aventura-jurassica",
+    "kind": "attraction",
+    "name": "Parque Aventura Jurássica",
+    "osm": "way/911291311",
+    "geo": {
+      "lat": -26.988427,
+      "lng": -48.648272
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "370",
+      "addr:street": "Rua Aqueduto",
+      "addr:suburb": "Estados",
+      "contact:instagram": "aventurajurassicaoficial",
+      "contact:phone": "+55 47 3311-7000",
+      "contact:website": "https://aventurajurassica.com.br",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa,Su,PH 09:00-19:00",
+      "tourism": "theme_park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/911291311",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "parque-das-capivaras",
+    "kind": "attraction",
+    "name": "Parque das Capivaras",
+    "osm": "way/544658746",
+    "geo": {
+      "lat": -27.142761,
+      "lng": -48.59424
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:street": "Avenida Nereu Ramos",
+      "leisure": "park",
+      "opening_hours": "24/7"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/544658746",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "parque-das-criancas",
+    "kind": "attraction",
+    "name": "Parque das Crianças",
+    "osm": "way/583834227",
+    "geo": {
+      "lat": -26.975967,
+      "lng": -48.636808
+    },
+    "neighborhood": "pioneiros",
+    "region": "pioneiros",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/583834227",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "parque-linear-orla-do-centro-joao-amadeu-russi",
+    "kind": "attraction",
+    "name": "Parque Linear Orla do Centro João Amadeu Russi",
+    "osm": "relation/17065517",
+    "geo": {
+      "lat": -27.101548,
+      "lng": -48.612962
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/17065517",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "parque-mariscal",
+    "kind": "attraction",
+    "name": "Parque Mariscal",
+    "osm": "way/832061728",
+    "geo": {
+      "lat": -26.799046,
+      "lng": -48.633274
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "964",
+      "addr:street": "Rua Lourival de Souza",
+      "addr:suburb": "Praia da Armação do Itapocorói",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/832061728",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "parque-unipraias",
+    "kind": "attraction",
+    "name": "Parque Unipraias",
+    "osm": "way/201724292",
+    "geo": {
+      "lat": -27.005201,
+      "lng": -48.603382
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "6006",
+      "addr:street": "Avenida Atlântica",
+      "addr:suburb": "Centro",
+      "tourism": "theme_park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/201724292",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "ponta-da-vigia",
+    "kind": "attraction",
+    "name": "Ponta da Vigia",
+    "osm": "node/10709757243",
+    "geo": {
+      "lat": -26.773436,
+      "lng": -48.597027
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10709757243",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "portal",
+    "kind": "attraction",
+    "name": "Portal",
+    "osm": "node/11764101993",
+    "geo": {
+      "lat": -26.783638,
+      "lng": -48.601889
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11764101993",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "portico-turistico-euclides-vechi-kido",
+    "kind": "attraction",
+    "name": "Pórtico Turístico Euclides Vechi - Kido",
+    "osm": "way/1273561937",
+    "geo": {
+      "lat": -26.999687,
+      "lng": -48.646428
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "historic": "city_gate"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1273561937",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-agenor-euclides-rosa",
+    "kind": "attraction",
+    "name": "Praça Agenor Euclides Rosa",
+    "osm": "way/791983253",
+    "geo": {
+      "lat": -26.998752,
+      "lng": -48.589552
+    },
+    "neighborhood": "laranjeiras",
+    "region": "interpraias",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791983253",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-alfredo-luiz-virtuoso",
+    "kind": "attraction",
+    "name": "Praça Alfredo Luiz Virtuoso",
+    "osm": "way/733431718",
+    "geo": {
+      "lat": -27.115111,
+      "lng": -48.611939
+    },
+    "neighborhood": "morretes",
+    "region": "meia-praia",
+    "tags": {
+      "addr:street": "Rua 406",
+      "addr:suburb": "Morretes",
+      "leisure": "park",
+      "opening_hours": "24/7"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/733431718",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-almirante-tamandare",
+    "kind": "attraction",
+    "name": "Praça Almirante Tamandaré",
+    "osm": "way/239015985",
+    "geo": {
+      "lat": -26.987051,
+      "lng": -48.632245
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/239015985",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-ambrosio-eble",
+    "kind": "attraction",
+    "name": "Praça Ambrósio Eble",
+    "osm": "way/791979302",
+    "geo": {
+      "lat": -26.982161,
+      "lng": -48.642732
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791979302",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-bruno-nitz",
+    "kind": "attraction",
+    "name": "Praça Bruno Nitz",
+    "osm": "way/1081540620",
+    "geo": {
+      "lat": -26.987854,
+      "lng": -48.637833
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1081540620",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-capitulo-luiz-zaguini",
+    "kind": "attraction",
+    "name": "Praça Capítulo Luiz Zaguini",
+    "osm": "way/791980243",
+    "geo": {
+      "lat": -27.005608,
+      "lng": -48.645651
+    },
+    "neighborhood": "municipios",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791980243",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-cleusa-bento-da-silva",
+    "kind": "attraction",
+    "name": "Praça Cleusa Bento da Silva",
+    "osm": "way/681276733",
+    "geo": {
+      "lat": -26.820962,
+      "lng": -48.652106
+    },
+    "neighborhood": "santa-lidia",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/681276733",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-amizade",
+    "kind": "attraction",
+    "name": "Praça da Amizade",
+    "osm": "way/416710308",
+    "geo": {
+      "lat": -27.123218,
+      "lng": -48.609034
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:street": "Marginal Leste da BR-101",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/416710308",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-biblia",
+    "kind": "attraction",
+    "name": "Praça da Bíblia",
+    "osm": "way/546097098",
+    "geo": {
+      "lat": -26.98463,
+      "lng": -48.634414
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Praça onde acontece feiras de produtos artesanais (em tendas), apresentações de bandas locais (publicamente), dispõe de academia pública ao ar livre, e um comércio de produtos turísticos, como suvenires, camisetas, entre outros.",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/546097098",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-integracao-vereador-wilson-pires-achutti",
+    "kind": "attraction",
+    "name": "Praça da Integração Vereador Wilson Pires Achutti",
+    "osm": "way/791981422",
+    "geo": {
+      "lat": -27.000483,
+      "lng": -48.644662
+    },
+    "neighborhood": "municipios",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791981422",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-paz",
+    "kind": "attraction",
+    "name": "Praça da Paz",
+    "osm": "way/650376867",
+    "geo": {
+      "lat": -26.971249,
+      "lng": -48.632071
+    },
+    "neighborhood": "pioneiros",
+    "region": "pioneiros",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/650376867",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-vela",
+    "kind": "attraction",
+    "name": "Praça da Vela",
+    "osm": "way/549538134",
+    "geo": {
+      "lat": -26.998164,
+      "lng": -48.645179
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/549538134",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-das-bandeiras",
+    "kind": "attraction",
+    "name": "Praça das Bandeiras",
+    "osm": "way/370044417",
+    "geo": {
+      "lat": -26.996149,
+      "lng": -48.645185
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/370044417",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-mercosul",
+    "kind": "attraction",
+    "name": "Praça do Mercosul",
+    "osm": "way/556969773",
+    "geo": {
+      "lat": -27.104966,
+      "lng": -48.616659
+    },
+    "neighborhood": "tabuleiro-dos-oliveiras",
+    "region": "meia-praia",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/556969773",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-molhe-da-barra-sul",
+    "kind": "attraction",
+    "name": "Praça do Molhe da Barra Sul",
+    "osm": "relation/6048536",
+    "geo": {
+      "lat": -27.004685,
+      "lng": -48.60325
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6048536",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-pescador",
+    "kind": "attraction",
+    "name": "Praça do Pescador",
+    "osm": "way/551726753",
+    "geo": {
+      "lat": -27.008083,
+      "lng": -48.604597
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/551726753",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-posto-solitario",
+    "kind": "attraction",
+    "name": "Praça do Posto Solitário",
+    "osm": "way/765719573",
+    "geo": {
+      "lat": -27.141887,
+      "lng": -48.595144
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/765719573",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-trapiche",
+    "kind": "attraction",
+    "name": "Praça do Trapiche",
+    "osm": "way/625957243",
+    "geo": {
+      "lat": -26.788278,
+      "lng": -48.605072
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "dog": "yes",
+      "historic": "yes",
+      "leisure": "park",
+      "lit": "yes",
+      "opening_hours": "24/7"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/625957243",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-zina",
+    "kind": "attraction",
+    "name": "Praça do Zina",
+    "osm": "way/546247810",
+    "geo": {
+      "lat": -27.127969,
+      "lng": -48.610194
+    },
+    "neighborhood": "morretes",
+    "region": "meia-praia",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/546247810",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-domingos-sant-anna",
+    "kind": "attraction",
+    "name": "Praça Domingos Sant'anna",
+    "osm": "way/553803474",
+    "geo": {
+      "lat": -27.084201,
+      "lng": -48.622932
+    },
+    "neighborhood": "alto-sao-bento",
+    "region": "itapema",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/553803474",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-dona-adelaide-nascimento-rocha",
+    "kind": "attraction",
+    "name": "Praça Dona Adelaide Nascimento Rocha",
+    "osm": "way/1537578507",
+    "geo": {
+      "lat": -27.009142,
+      "lng": -48.582324
+    },
+    "neighborhood": "taquaras",
+    "region": "interpraias",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1537578507",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-dos-broqueiros",
+    "kind": "attraction",
+    "name": "Praça dos Broqueiros",
+    "osm": "way/1145476788",
+    "geo": {
+      "lat": -27.014917,
+      "lng": -48.602538
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1145476788",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-dos-pescadores",
+    "kind": "attraction",
+    "name": "Praça dos Pescadores",
+    "osm": "way/752673550",
+    "geo": {
+      "lat": -26.823634,
+      "lng": -48.620484
+    },
+    "neighborhood": "gravata",
+    "region": "penha",
+    "tags": {
+      "addr:street": "Rua São Miguel",
+      "addr:suburb": "gravata",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/752673550",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-edgar-von-buettner",
+    "kind": "attraction",
+    "name": "Praça Edgar Von Buettner",
+    "osm": "way/730048643",
+    "geo": {
+      "lat": -27.099926,
+      "lng": -48.614704
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "leisure": "park",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/730048643",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-elsira-dos-santos",
+    "kind": "attraction",
+    "name": "Praça Elsira dos Santos",
+    "osm": "way/1531100672",
+    "geo": {
+      "lat": -26.97137,
+      "lng": -48.642974
+    },
+    "neighborhood": "aririba",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1531100672",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-expedicionario-ignacio-ferreira-crispim",
+    "kind": "attraction",
+    "name": "Praça Expedicionário Ignácio Ferreira Crispim",
+    "osm": "way/863911832",
+    "geo": {
+      "lat": -26.771156,
+      "lng": -48.646776
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/863911832",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-general-jose-de-san-martin",
+    "kind": "attraction",
+    "name": "Praça General José de San Martin",
+    "osm": "way/372271422",
+    "geo": {
+      "lat": -26.988645,
+      "lng": -48.640949
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Praça em homenagem a uma pessoa importante para o município.",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/372271422",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-governador-celso-ramos",
+    "kind": "attraction",
+    "name": "Praça Governador Celso Ramos",
+    "osm": "way/791980513",
+    "geo": {
+      "lat": -27.001809,
+      "lng": -48.645279
+    },
+    "neighborhood": "municipios",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791980513",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-higino-joao-pio",
+    "kind": "attraction",
+    "name": "Praça Higino João Pio",
+    "osm": "way/546097961",
+    "geo": {
+      "lat": -26.986206,
+      "lng": -48.633756
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Praça criada em homenagem ao primeiro prefeito da cidade de Balneário Camboriú.",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/546097961",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-joao-oliani-filho",
+    "kind": "attraction",
+    "name": "Praça João Oliani Filho",
+    "osm": "way/1055477891",
+    "geo": {
+      "lat": -27.005343,
+      "lng": -48.622307
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1055477891",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-jose-inacio-de-souza-ze-campina",
+    "kind": "attraction",
+    "name": "Praça José Inácio de Souza (Zé Campina)",
+    "osm": "way/646638535",
+    "geo": {
+      "lat": -26.770004,
+      "lng": -48.641328
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/646638535",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-josef-kleine-buckstegge",
+    "kind": "attraction",
+    "name": "Praça Josef Kleine Buckstegge",
+    "osm": "way/791979875",
+    "geo": {
+      "lat": -26.977521,
+      "lng": -48.638799
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791979875",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-kalil-cesar-de-souza",
+    "kind": "attraction",
+    "name": "Praça Kalil César de Souza",
+    "osm": "way/684393026",
+    "geo": {
+      "lat": -26.783841,
+      "lng": -48.601136
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/684393026",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-lauro-zimmermann",
+    "kind": "attraction",
+    "name": "Praça Lauro Zimmermann",
+    "osm": "way/758144930",
+    "geo": {
+      "lat": -26.77368,
+      "lng": -48.65877
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/758144930",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-manoel-jose-de-souza-nezo",
+    "kind": "attraction",
+    "name": "Praça Manoel José de Souza (Nezo)",
+    "osm": "way/758159501",
+    "geo": {
+      "lat": -26.771003,
+      "lng": -48.645506
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/758159501",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-manoel-nascimento",
+    "kind": "attraction",
+    "name": "Praça Manoel Nascimento",
+    "osm": "way/1112117563",
+    "geo": {
+      "lat": -27.006581,
+      "lng": -48.59859
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1112117563",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-maria-soeli-de-souza",
+    "kind": "attraction",
+    "name": "Praça Maria Soeli de Souza",
+    "osm": "way/1174199200",
+    "geo": {
+      "lat": -26.79313,
+      "lng": -48.618125
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1174199200",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-mario-covas",
+    "kind": "attraction",
+    "name": "Praça Mário Covas",
+    "osm": "way/795080034",
+    "geo": {
+      "lat": -26.998023,
+      "lng": -48.601729
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/795080034",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-prefeito-ewaldo-schaefer",
+    "kind": "attraction",
+    "name": "Praça Prefeito Ewaldo Schaefer",
+    "osm": "way/592192509",
+    "geo": {
+      "lat": -27.006509,
+      "lng": -48.622879
+    },
+    "neighborhood": "vila-real",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/592192509",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-publica-marli-soares",
+    "kind": "attraction",
+    "name": "Praça Pública Marli Soares",
+    "osm": "way/1429596288",
+    "geo": {
+      "lat": -27.018691,
+      "lng": -48.606371
+    },
+    "neighborhood": "sao-judas-tadeu",
+    "region": "barra",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1429596288",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-republica-oriental-do-uruguai",
+    "kind": "attraction",
+    "name": "Praça República Oriental do Uruguai",
+    "osm": "way/547529634",
+    "geo": {
+      "lat": -27.002682,
+      "lng": -48.622961
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Parque do Busto Argigas",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/547529634",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-rubens-de-oliveira-bibi",
+    "kind": "attraction",
+    "name": "Praça Rubens de Oliveira - Bibi",
+    "osm": "way/1188717591",
+    "geo": {
+      "lat": -27.003892,
+      "lng": -48.627813
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1188717591",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-sao-miguel",
+    "kind": "attraction",
+    "name": "Praça São Miguel",
+    "osm": "way/752675742",
+    "geo": {
+      "lat": -26.824715,
+      "lng": -48.614566
+    },
+    "neighborhood": "gravata",
+    "region": "penha",
+    "tags": {
+      "addr:street": "Rua dos Viajantes",
+      "addr:suburb": "São Miguel",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/752675742",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-sebastiao-luiz-gonzaga",
+    "kind": "attraction",
+    "name": "Praça Sebastião Luiz Gonzaga",
+    "osm": "way/758143453",
+    "geo": {
+      "lat": -26.767684,
+      "lng": -48.640851
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/758143453",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-valmor-manoel-germano-correa",
+    "kind": "attraction",
+    "name": "Praça Valmor Manoel Germano Corrêa",
+    "osm": "way/314251537",
+    "geo": {
+      "lat": -26.972288,
+      "lng": -48.638822
+    },
+    "neighborhood": "pioneiros",
+    "region": "pioneiros",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/314251537",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-vereador-teodoro-sebastiao-da-costa",
+    "kind": "attraction",
+    "name": "Praça Vereador Teodoro Sebastião da Costa",
+    "osm": "way/625956172",
+    "geo": {
+      "lat": -26.791782,
+      "lng": -48.609527
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/625956172",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-waldemar-ari-alberto-weege",
+    "kind": "attraction",
+    "name": "Praça Waldemar Ari Alberto Weege",
+    "osm": "way/791975102",
+    "geo": {
+      "lat": -26.977585,
+      "lng": -48.64241
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791975102",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praca-zileu-da-silva",
+    "kind": "attraction",
+    "name": "Praça Zileu da Silva",
+    "osm": "way/1412755084",
+    "geo": {
+      "lat": -27.007612,
+      "lng": -48.595555
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1412755084",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "space-adventure",
+    "kind": "attraction",
+    "name": "Space Adventure",
+    "osm": "way/1312667226",
+    "geo": {
+      "lat": -26.993728,
+      "lng": -48.64977
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "455",
+      "addr:street": "Avenida das Flores",
+      "contact:instagram": "spaceadventurebc",
+      "contact:website": "https://camboriu.spaceadventure.com.br",
+      "opening_hours": "Mo-Th 09:00-18:00; Fr-Su,PH 09:00-19:00",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1312667226",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "vila-germanica",
+    "kind": "attraction",
+    "name": "Vila Germânica",
+    "osm": "way/414788078",
+    "geo": {
+      "lat": -26.802276,
+      "lng": -48.612843
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414788078",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "zoo-balneario-camboriu",
+    "kind": "attraction",
+    "name": "Zoo Balneário Camboriú",
+    "osm": "relation/12334073",
+    "geo": {
+      "lat": -27.014884,
+      "lng": -48.61497
+    },
+    "neighborhood": "jardim-parque-bandeirantes",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rodovia Governador Mário Covas",
+      "addr:suburb": "Jardim Parque Bandeirantes",
+      "tourism": "zoo",
+      "website": "https://zoobalneariocamboriu.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12334073",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "zoologico",
+    "kind": "attraction",
+    "name": "Zoológico",
+    "osm": "way/391094563",
+    "geo": {
+      "lat": -26.802676,
+      "lng": -48.617396
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "zoo"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/391094563",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

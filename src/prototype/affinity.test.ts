@@ -37,12 +37,12 @@ const ctx = { category: "conforto" as const, hasCar: true, needsEasyAccess: fals
 
 describe("profileOf", () => {
   it("keeps every dimension neutral when nothing was answered", () => {
-    const p = profileOf(trip({ conhece: "any", badalado: "any", ritmo: "any", noite: "any", ocasiao: "any" }));
+    const p = profileOf(trip({ conhece: "any", badalado: "any", ritmo: "any", noite: [], ocasiao: "any" }));
     expect(Object.values(p).every((v) => v === NEUTRAL)).toBe(true);
   });
 
   it("maps quiz answers to the same dimensions as the places", () => {
-    const p = profileOf(trip({ lugares: ["beach_quiet"], noite: "live_music", badalado: "hidden", criancas: [3] }));
+    const p = profileOf(trip({ lugares: ["beach_quiet"], noite: ["live_music"], badalado: "hidden", criancas: [3] }));
     expect(p.beach_quiet).toBe(1);
     expect(p.beach_lively).toBeLessThan(NEUTRAL);
     expect(p.live_music).toBe(1);
@@ -56,7 +56,7 @@ describe("affinityScore", () => {
   it("rewards what the traveler likes and is 0 for a neutral profile", () => {
     const quiet = profileOf(trip({ lugares: ["beach_quiet"] }));
     expect(affinityScore(quiet, { beach_quiet: 0.9 })).toBeGreaterThan(affinityScore(quiet, { beach_lively: 0.9 }));
-    expect(affinityScore(profileOf(trip({ conhece: "any", badalado: "any", ritmo: "any", noite: "any", ocasiao: "any" })), { beach_quiet: 1 })).toBe(0);
+    expect(affinityScore(profileOf(trip({ conhece: "any", badalado: "any", ritmo: "any", noite: [], ocasiao: "any" })), { beach_quiet: 1 })).toBe(0);
   });
 
   it("treats crowd and effort as ceilings: only places above them lose points", () => {
@@ -93,6 +93,7 @@ describe("drafts in the engine", () => {
   it("never shows a skipped or rejected draft", () => {
     for (const id of DESTINATION_IDS) {
       const dir = join(DESTINATIONS[id].dataDir, "drafts");
+      if (!readdirSync(dir).length) continue; // a city still being curated has no drafts yet
       const skipped = new Set(
         readdirSync(dir).flatMap((f) => (JSON.parse(readFileSync(join(dir, f), "utf8")) as PlaceDraft[]).filter((d) => d.skip).map((d) => d.id)),
       );

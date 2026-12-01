@@ -61,6 +61,28 @@ export type ImportResult = {
   report: Partial<Record<CandidateKind, KindReport>>;
 };
 
+const relationIds = (d: Destination): number | number[] => (typeof d.osmRelation === "number" ? d.osmRelation : d.osmRelation.map((r) => r.id));
+
+/**
+ * One query for a single-town destination (same query, same cache as always); town by town otherwise, so
+ * each neighborhood knows its town (the slug qualifier when a name repeats). A neighborhood returned by
+ * two towns (shared border) keeps the first.
+ */
+async function neighborhoodShapes(fetcher: Fetcher, d: Destination): Promise<{ shapes: (NeighborhoodShape & { town: string | null })[]; fetchedAt: string }> {
+  if (typeof d.osmRelation === "number") {
+    const res = await runOverpass<unknown>(fetcher, buildNeighborhoodsQuery(d.osmRelation, d.neighborhoodAdminLevel));
+    return { shapes: parseNeighborhoodShapes(res.data).map((s) => ({ ...s, town: null })), fetchedAt: res.fetchedAt };
+  }
+  const out: (NeighborhoodShape & { town: string | null })[] = [];
+  let fetchedAt = "";
+  for (const { id, town } of d.osmRelation) {
+    const res = await runOverpass<unknown>(fetcher, buildNeighborhoodsQuery(id, d.neighborhoodAdminLevel));
+    if (res.fetchedAt > fetchedAt) fetchedAt = res.fetchedAt;
+    for (const s of parseNeighborhoodShapes(res.data)) if (!out.some((o) => o.osm === s.osm)) out.push({ ...s, town });
+  }
+  return { shapes: out, fetchedAt };
+}
+
 type LocatedShape = NeighborhoodShape & { slug: string; region: RegionId | null };
 
 const osmSource = (ref: string, fetchedAt: string) => ({ type: "osm" as const, ref, fetched_at: fetchedAt });
@@ -82,10 +104,9 @@ export async function importDestination(options: ImportOptions): Promise<ImportR
 
   // 1. Neighborhoods
   log("Bairros (OSM)");
-  const shapesRes = await runOverpass<unknown>(fetcher, buildNeighborhoodsQuery(destination.osmRelation, destination.neighborhoodAdminLevel));
-  const shapes = parseNeighborhoodShapes(shapesRes.data);
+  const { shapes, fetchedAt: shapesFetchedAt } = await neighborhoodShapes(fetcher, destination);
   const neighborhoodSlugs = assignSlugs(
-    shapes.map((s) => ({ refs: [s.osm], name: s.name })),
+    shapes.map((s) => ({ refs: [s.osm], name: s.name, qualifier: s.town })),
     existingIds.neighborhoods,
   );
   const located: LocatedShape[] = shapes.map((shape, i) => {
@@ -127,7 +148,7 @@ export async function importDestination(options: ImportOptions): Promise<ImportR
   for (const kind of ordered) {
     log(`Lugares: ${kind} (OSM)`);
     const extra = (destination.extraSelectors as Partial<Record<CandidateKind, string[]>> | undefined)?.[kind] ?? [];
-    const res = await runOverpass(fetcher, buildPlacesQuery(destination.osmRelation, kind, extra));
+    const res = await runOverpass(fetcher, buildPlacesQuery(relationIds(destination), kind, extra));
     fetchedAtByKind.set(kind, res.fetchedAt);
     const parsed = parsePlaces(kind, res.data);
     const inside = parsed.filter((p) => inBounds.safeParse({ lat: p.lat, lng: p.lng }).success);
@@ -205,7 +226,7 @@ export async function importDestination(options: ImportOptions): Promise<ImportR
         area_km2: areaKm2(s.feature),
         wikidata,
         sources: [
-          osmSource(s.osm, shapesRes.fetchedAt),
+          osmSource(s.osm, shapesFetchedAt),
           ...(wikidata && wikidataFetchedAt ? [wikidataSource(wikidata.id, wikidataFetchedAt)] : []),
         ],
       };

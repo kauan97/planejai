@@ -108,6 +108,7 @@ export const pt = {
     pair: (a: string, b: string) => `${a} e ${b}`,
   },
   why: {
+    parkDay: "Dia inteiro no parque: chegada sugerida perto da abertura e almoço lá dentro",
     requested: (region: string) => `Você pediu: o resto do dia foi montado por perto (${region})`,
     trail: ["Você curte trilha e natureza", "Saia cedo: trilha pede luz do dia para voltar"],
     waterfall: "Cachoeira da região",
@@ -155,6 +156,8 @@ export const pt = {
     sunset: (time: string) => `Pôr do sol por volta das ${time}`,
     proposal: (time: string, dinner: string | null) =>
       `Dia do pedido: chegue ao mirante uns 30 min antes do pôr do sol (${time}) e ${dinner ? `reserve o jantar no ${dinner} com antecedência` : "reserve um jantar perto da hospedagem com antecedência"}`,
+    parkDay: "O parque nem sempre abre todos os dias: confirme no site oficial os dias, o horário e o ingresso antes de comprar. Na temporada e nos feriados ele lota, e a BR-101 até lá também",
+    kidsSea: "Com criança no mar: fiquem perto do guarda-vidas, respeitem a bandeira e confiram a balneabilidade do IMA no dia",
     kidsSun: "Sol forte das 10h às 15h: praia cedo e no fim da tarde, almoço e descanso na sombra no meio do dia",
     trailSummer: "Trilha no verão: comece cedo, leve água, protetor e chapéu",
     mountainCold: "Frio de serra: manhãs com geada e neblina; leve casaco, gorro e luvas, e confira a estrada antes de subir aos mirantes",
@@ -176,6 +179,7 @@ export const pt = {
     july: "Férias escolares de julho (as datas variam por estado): mais famílias viajando, reserve a hospedagem com antecedência.",
   },
   price: {
+    park: "Ingresso: confira no site oficial",
     stroll: "Passeio a pé em área pública, sem ingresso",
     freeOsm: "Gratuito (OpenStreetMap)",
     freeBeach: "Gratuito: praia é de acesso público",
@@ -190,6 +194,7 @@ export const pt = {
     upTo: (value: string) => `Até R$ ${value}`,
   },
   dates: {
+    newYear: "Ano-Novo",
     holidays: {
       "Confraternização Universal": "Confraternização Universal",
       Tiradentes: "Tiradentes",
@@ -231,16 +236,25 @@ export const pt = {
     calm: "Mar calmo, água clara e praias perto umas das outras, sem deslocamentos longos",
     variety: "A maior variedade: mais de 40 praias, trilhas, gastronomia e vida noturna",
   },
-  /** Beach access notes (local-facts.ts), by place id. */
+  /** Beach access notes (local-facts.ts), by destination and place id. */
   beachAccess: {
-    "praia-da-lagoinha-do-leste": "Acesso só por trilha (cerca de 1h30 desde o Pântano do Sul)",
-    "praia-da-galheta": "Acesso por trilha curta desde a Praia Mole",
-    "praia-do-gravata": "Acesso só por trilha",
-    "praia-dos-naufragados": "Acesso por trilha ou de barco",
-    "praia-saquinho": "Acesso por trilha desde a Solidão",
-    "praia-do-saquinho": "Na Costa da Lagoa: de barco ou por trilha",
-    "praia-do-rio-das-pacas": "Acesso só por trilha",
-  } as Record<string, string>,
+    florianopolis: {
+      "praia-da-lagoinha-do-leste": "Acesso só por trilha (cerca de 1h30 desde o Pântano do Sul)",
+      "praia-da-galheta": "Acesso por trilha curta desde a Praia Mole",
+      "praia-do-gravata": "Acesso só por trilha",
+      "praia-dos-naufragados": "Acesso por trilha ou de barco",
+      "praia-saquinho": "Acesso por trilha desde a Solidão",
+      "praia-do-saquinho": "Na Costa da Lagoa: de barco ou por trilha",
+      "praia-do-rio-das-pacas": "Acesso só por trilha",
+    },
+    "balneario-camboriu": {
+      "praia-grossa": "Acesso por trilha (cerca de 4 km desde a BR-101)",
+      "praia-do-monge": "Acesso por trilha (trilha ecológica de Penha)",
+      "praia-sao-roque": "Acesso por trilha (trilha ecológica de Penha)",
+      "praia-da-estrela": "Acesso por trilha (trilha ecológica de Penha)",
+      "praia-da-paciencia": "Acesso por trilha (trilha ecológica de Penha)",
+    },
+  } as Record<string, Record<string, string>>,
   /** Title and pitch of each version (archetypes.ts), by destination and id. */
   archetypes: {
     florianopolis: {
@@ -258,6 +272,11 @@ export const pt = {
       "mar-azul": { title: "Mar azul no Centro", pitch: "Praia de Bombinhas e Quatro Ilhas, água clara para snorkel e tudo a pé" },
       familia: { title: "Família em Bombas", pitch: "Mar calmo, faixa de areia larga e estrutura para crianças" },
       sossego: { title: "Sossego em Zimbros", pitch: "Vila de pescadores, frutos do mar e praias mais tranquilas (fora do verão, quase vazias)" },
+    },
+    "balneario-camboriu": {
+      agito: { title: "Agito na Avenida Atlântica", pitch: "Barra Sul, roda-gigante, bondinho do Unipraias e noite animada, quase tudo a pé" },
+      familia: { title: "Família em Pioneiros", pitch: "Ponta norte da orla, mais calma, perto da Praia dos Amores e com saída fácil para Penha" },
+      sossego: { title: "Sossego em Meia Praia", pitch: "Orla longa de Itapema e mar calmo, com as praias agrestes da Interpraias no caminho para BC" },
     },
   } as Record<DestinationId, Record<string, { title: string; pitch: string }>>,
 };

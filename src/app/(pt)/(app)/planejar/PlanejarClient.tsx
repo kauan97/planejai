@@ -1,0 +1,69 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+import type { TripParams } from "@/prototype/params";
+import { decodeTrip, withLang } from "@/prototype/trip";
+import { useI18n } from "@/i18n/context";
+import { DEFAULT_ORIGIN_OF } from "@/i18n/lang";
+import { tripQuery } from "@/prototype/query";
+import { parseAnswered, pendingQuiz } from "@/prototype/quiz";
+import { Icon } from "../_ui/Icon";
+import { Mascot } from "../_ui/Mascot";
+import { Planner } from "./Planner";
+import { Understood } from "./Understood";
+import s from "../prototipo.module.css";
+
+/**
+ * Form and quiz, entirely in the browser: the page is a static shell (no server work per step) and
+ * the step and answers come from the URL, which is still the state.
+ */
+export function PlanejarClient() {
+  const params = useSearchParams();
+  const { lang, t, path } = useI18n();
+  const raw = Object.fromEntries(params);
+  const decoded = withLang(decodeTrip(raw), lang);
+  // No origin yet: each language starts from its main market (Spanish: Buenos Aires).
+  const trip: TripParams = raw.de ? decoded : { ...decoded, de: DEFAULT_ORIGIN_OF[lang] };
+  const passo = Number(raw.passo);
+  const answered = parseAnswered(raw.ja);
+  const QUIZ = pendingQuiz(trip.destino, answered, lang);
+  const step = Number.isInteger(passo) && passo >= 0 && passo <= QUIZ.length ? passo : 0;
+  const G = t.guide;
+  const hint = step === 0 ? "" : (G.questions[QUIZ[step - 1]!.key] ?? G.fallback);
+  // The Spanish home links here with only the default origin: that is not "what I understood".
+  const filled = Object.keys(raw).some((k) => k !== "passo" && !(k === "de" && raw.de === DEFAULT_ORIGIN_OF[lang]));
+  const line = step === 0 ? (filled ? G.formFilled : G.form) : step === QUIZ.length ? G.last(hint) : hint;
+  return (
+    // key: each step is a fresh component, seeded from the URL (the URL is the state).
+    <div className={s.narrow}>
+    {(step === 0 || (step === 1 && raw.via === "texto")) && <Understood fixHref={step === 1 ? `${path("/planejar")}?${tripQuery(trip, { ja: raw.ja })}` : null} />}
+    <Planner
+      key={step}
+      initial={trip}
+      step={step}
+      answered={answered}
+      guide={
+        step === 0 ? (
+          <Mascot size={44} live>
+            {line}
+          </Mascot>
+        ) : (
+          <p className={s.quizHint} aria-live="polite">
+            <Icon name="lightbulb" size={16} />
+            {line}
+          </p>
+        )
+      }
+      traveler={{ owl: <Mascot size={36} />, goal: <Icon name="plane" size={16} /> }}
+      icons={{
+        minus: <Icon name="minus" size={18} />,
+        plus: <Icon name="plus" size={18} />,
+        locate: <Icon name="locate" size={16} />,
+        ticket: <Icon name="ticket" size={18} />,
+        next: <Icon name="chevronRight" size={18} />,
+        back: <Icon name="arrowLeft" size={18} />,
+      }}
+    />
+    </div>
+  );
+}

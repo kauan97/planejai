@@ -1,0 +1,110 @@
+{
+  "destino": "urubici",
+  "pagina": "cachoeiras",
+  "tipo": "o-que-fazer",
+  "title": "Cachoeiras de Urubici: quais visitar, onde ficam e como chegar",
+  "description": "Cachoeiras de Urubici por região: as que ficam a poucos km do centro, as da serra leste e as que terminam em trilha, com dicas de acesso e de chuva.",
+  "h1": "Cachoeiras de Urubici: perto do centro, na serra leste e com trilha",
+  "queryAlvo": "cachoeiras de urubici",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (quedas d'água, trilhas de acesso e localização)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Viagens e Caminhos: Cascata do Avencal, Parque Mundo Novo (Urubici)",
+      "url": "https://www.viagensecaminhos.com/cascata-do-avencal-urubici/",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Quanto Custa Viajar: Cachoeira Papuã, parque turístico em Urubici",
+      "url": "https://quantocustaviajar.com/blog/cachoeira-papua-em-urubici-sc",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "As cachoeiras de Urubici mais fáceis de visitar ficam a menos de 6 km do centro: a **Cascata do Avencal**, a **Cachoeira da Neve**, a **Cachoeira do Papuã** e a **Cascata Mundo Novo**. As da serra leste pedem meio dia com estrada, e algumas, como a **Cachoeira dos Namorados** e as **Três Quedas**, terminam em trilha.\n\nAntes de tudo: **a maior parte das cachoeiras de Urubici fica em propriedade particular e cobra ingresso**. Confirme valor e dias de visita no site oficial de cada uma antes de sair.\n\nO mapa do município tem mais de vinte quedas d'água com nome, e nem todas têm visitação organizada. Este guia lista só as que revisamos, separadas pela distância do centro e pelo tipo de acesso. As distâncias são em linha reta, a partir do centro de Urubici; pela estrada, conte bem mais."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Cachoeiras perto do centro de Urubici",
+      "intro": "Ficam entre 3,5 e 6 km do centro em linha reta e cabem em meio período, com tempo para almoçar na cidade. A Cascata do Avencal e a Cachoeira da Neve são as duas mais próximas. A **Cascata do Avencal** e a **Cascata Mundo Novo** ficam no mesmo parque particular, o Parque Mundo Novo, com ingresso; a **Cachoeira do Papuã** também é um parque turístico com ingresso. Confirme valor e dias no site oficial de cada parque. A Cachoeira dos Vacarianos, a cerca de 9 km, aparece como atração turística no mapa.",
+      "ids": [
+        "cascata-do-avencal",
+        "cachoeira-da-neve",
+        "cascata-mundo-novo",
+        "cachoeira-do-papua",
+        "cachoeira-dos-vacarianos"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Grupo de quedas a cerca de 5 km do centro",
+      "intro": "No mapa, estas quedas aparecem muito próximas umas das outras, a cerca de 5 km do centro em linha reta. Não confirmamos que sejam um parque único nem que todas recebam visitantes: pergunte na pousada ou confira no site oficial do atrativo antes de ir.",
+      "ids": [
+        "cachoeira-da-vitoria",
+        "cachoeira-da-saudade",
+        "cachoeira-da-paixao",
+        "cachoeira-pe-de-cortica",
+        "cachoeira-surpresa",
+        "cachoeira-arco-iris",
+        "cachoeira-do-peixinho"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Cachoeiras da serra leste, no caminho do Morro da Igreja",
+      "intro": "A Cascata Véu de Noiva e a Cachoeira Três Irmãs ficam a cerca de 10 km do centro em linha reta e combinam com o dia dos mirantes. A Cachoeira de São Pedro, a Cascata da Bigorna e a Cachoeira Rio dos Bugres ficam mais longe, entre 14 e 16 km. A Cachoeira do Rio Canoas passa dos 25 km: só vale encaixar se você já estiver por perto.",
+      "ids": [
+        "cascata-veu-de-noiva",
+        "cachoeira-tres-irmas",
+        "cachoeira-de-sao-pedro",
+        "cascata-da-bigorna",
+        "cachoeira-rio-dos-bugres",
+        "cachoeira-do-rio-canoas"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Cachoeiras com trilha: Namorados, Boca da Serra e Três Quedas",
+      "intro": "Nestas três, o último trecho é a pé. A **Cachoeira dos Namorados**, na serra leste, tem acesso por trilha e não serve para carrinho de bebê. A **Cachoeira Arroio da Boca da Serra** fica no fim da trilha de mesmo nome, também na serra leste. As **Três Quedas**, no sudoeste, perto de Vacas Gordas, ficam no fim da Trilha das Três Quedas. Calçado com boa sola e saída cedo fazem diferença.",
+      "ids": [
+        "cachoeira-dos-namorados",
+        "cachoeira-arroio-da-boca-da-serra",
+        "tres-quedas"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Acesso, estrada e chuva",
+      "md": "Todas as cachoeiras desta lista pedem carro e luz do dia. Não temos o tipo de piso das estradas de acesso: antes de sair, pergunte na pousada como está o caminho e como ele fica depois da chuva, principalmente com carro baixo.\n\nNenhuma cachoeira entra no nosso plano B para dia de chuva. Com chuva forte na serra, adie o passeio: pedra molhada escorrega e a água desce com mais força. Em dia firme, a melhor combinação é uma cachoeira perto do centro de manhã e um mirante à tarde. Os mirantes e o resto da cidade estão no guia [o que fazer em Urubici](/destinos/urubici/o-que-fazer); com crianças, veja quais quedas funcionam em [Urubici com crianças](/destinos/urubici/com-criancas). No inverno, a água fica gelada e a trilha úmida por mais tempo: veja [Urubici no inverno](/destinos/urubici/inverno)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para visitar as cachoeiras de Urubici",
+      "itens": [
+        "Agrupe por região: duas ou três quedas perto do centro numa manhã, as da serra leste no dia do Morro da Igreja.",
+        "Conte com ingresso na maioria das cachoeiras e confirme valor e dias de visita no site oficial de cada uma.",
+        "Leve calçado fechado e uma muda de meia: o chão perto das quedas costuma estar molhado.",
+        "Não suba nas pedras ao lado da queda nem entre no poço com correnteza.",
+        "Saia da cachoeira com tempo de voltar à base com luz do dia; veja as bases em [onde ficar em Urubici](/destinos/urubici/onde-ficar)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte um roteiro com as cachoeiras de Urubici",
+      "texto": "O roteiro encaixa as cachoeiras perto da hospedagem, no horário de luz, e troca o programa por um plano B coberto quando a previsão é de chuva.",
+      "dias": 3
+    }
+  ]
+}

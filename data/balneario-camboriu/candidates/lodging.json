@@ -1,0 +1,1717 @@
+[
+  {
+    "id": "apartamento-gordo",
+    "kind": "lodging",
+    "name": "Apartamento Gordo",
+    "osm": "node/6709105786",
+    "geo": {
+      "lat": -27.131012,
+      "lng": -48.608743
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:street": "Rua 242",
+      "opening_hours": "Fr-Su 19:00-06:00",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6709105786",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "bartholo-plaza-hotel",
+    "kind": "lodging",
+    "name": "Bartholo Plaza Hotel",
+    "osm": "node/2595328708",
+    "geo": {
+      "lat": -26.795414,
+      "lng": -48.605953
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2595328708",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "beto-pousada",
+    "kind": "lodging",
+    "name": "Beto Pousada",
+    "osm": "node/9393165873",
+    "geo": {
+      "lat": -26.783381,
+      "lng": -48.599403
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "4",
+      "addr:street": "Rua Pedro Domiciano Pereira",
+      "addr:suburb": "Praia da Armação do Itapocorói",
+      "internet_access": "yes",
+      "rooms": "5",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9393165873",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "bonabrigo-hostel",
+    "kind": "lodging",
+    "name": "Bonabrigo Hostel",
+    "osm": "node/5784469355",
+    "geo": {
+      "lat": -26.990918,
+      "lng": -48.640569
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "501",
+      "addr:street": "Rua 500",
+      "addr:suburb": "Centro",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "phone": "+55 47 3056 0446",
+      "tourism": "hostel",
+      "website": "https://www.bonabrigohostel.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5784469355",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "brasil-express",
+    "kind": "lodging",
+    "name": "Brasil Express",
+    "osm": "node/8997305729",
+    "geo": {
+      "lat": -26.988693,
+      "lng": -48.633213
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8997305729",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "cabanas-sao-miguel",
+    "kind": "lodging",
+    "name": "Cabanas São Miguel",
+    "osm": "way/1141329977",
+    "geo": {
+      "lat": -26.825717,
+      "lng": -48.610328
+    },
+    "neighborhood": "gravata",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "1234",
+      "addr:street": "Rua Arno Becker",
+      "addr:suburb": "Gravatá",
+      "contact:instagram": "cabanasaomiguel",
+      "contact:website": "https://cabanasaomiguel.com.br/",
+      "reservation": "yes",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1141329977",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "centro-mar",
+    "kind": "lodging",
+    "name": "Centro Mar",
+    "osm": "node/4636472589",
+    "geo": {
+      "lat": -26.987894,
+      "lng": -48.635394
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "117",
+      "addr:street": "Rua 101",
+      "contact:phone": "+55 47 3367-1816",
+      "contact:website": "www.centromarhotel.com.br",
+      "internet_access": "wlan",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4636472589",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "chales-itapocoroi",
+    "kind": "lodging",
+    "name": "Chalés Itapocorói",
+    "osm": "node/4781842136",
+    "geo": {
+      "lat": -26.790439,
+      "lng": -48.60464
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4781842136",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "circulo-argentino-de-santa-catarina",
+    "kind": "lodging",
+    "name": "Círculo Argentino de Santa Catarina",
+    "osm": "relation/2709739",
+    "geo": {
+      "lat": -26.985296,
+      "lng": -48.64119
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house",
+      "website": "www.argentinaencamboriu.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/2709739",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "edificio-jose-manuel",
+    "kind": "lodging",
+    "name": "Edifício José Manuel",
+    "osm": "node/7550194085",
+    "geo": {
+      "lat": -26.977868,
+      "lng": -48.635278
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "900",
+      "addr:street": "Avenida Atlântica",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7550194085",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hm-hotel",
+    "kind": "lodging",
+    "name": "HM Hotel",
+    "osm": "way/700560267",
+    "geo": {
+      "lat": -26.976632,
+      "lng": -48.638358
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/700560267",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-bella-camboriu",
+    "kind": "lodging",
+    "name": "Hotel Bella Camboriú",
+    "osm": "node/3711226080",
+    "geo": {
+      "lat": -26.986216,
+      "lng": -48.636071
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "30",
+      "addr:street": "Rua 501",
+      "addr:suburb": "Centro",
+      "phone": "+55 47 3367 1005",
+      "tourism": "hotel",
+      "website": "http://www.hotelbellacamboriu.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3711226080",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-blue-sea",
+    "kind": "lodging",
+    "name": "Hotel Blue Sea",
+    "osm": "node/12367711986",
+    "geo": {
+      "lat": -27.06648,
+      "lng": -48.595187
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "contact:phone": "+55 47 3430-0060",
+      "contact:website": "https://blueseahotel.com.br",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367711986",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-camboriu",
+    "kind": "lodging",
+    "name": "Hotel Camboriú",
+    "osm": "node/9475889417",
+    "geo": {
+      "lat": -26.997933,
+      "lng": -48.645027
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "phone": "+55 47 3367-6382",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9475889417",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-cottone",
+    "kind": "lodging",
+    "name": "Hotel Cottone",
+    "osm": "way/724636251",
+    "geo": {
+      "lat": -27.009919,
+      "lng": -48.614424
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "addr:street": "Rodovia Governador Mário Covas",
+      "addr:suburb": "Barra",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/724636251",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-engenho",
+    "kind": "lodging",
+    "name": "Hotel Engenho",
+    "osm": "node/2595349121",
+    "geo": {
+      "lat": -26.795031,
+      "lng": -48.605476
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2595349121",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-estrela-do-mar",
+    "kind": "lodging",
+    "name": "Hotel Estrela do Mar",
+    "osm": "node/2595328709",
+    "geo": {
+      "lat": -26.795027,
+      "lng": -48.605768
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2595328709",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-genova",
+    "kind": "lodging",
+    "name": "Hotel Gênova",
+    "osm": "node/5390901662",
+    "geo": {
+      "lat": -27.00276,
+      "lng": -48.620832
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "160",
+      "addr:street": "Rua 3700",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 47 3404-8892;+55 47 3361-8892",
+      "contact:website": "http://www.hotelgenova.com.br/",
+      "opening_hours": "24/7",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5390901662",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-geranium",
+    "kind": "lodging",
+    "name": "Hotel Geranium",
+    "osm": "node/6561182533",
+    "geo": {
+      "lat": -26.998585,
+      "lng": -48.625993
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6561182533",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-guinza",
+    "kind": "lodging",
+    "name": "Hotel Guinza",
+    "osm": "node/11481046669",
+    "geo": {
+      "lat": -26.989797,
+      "lng": -48.641147
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "370",
+      "addr:street": "Rua 200",
+      "addr:suburb": "Centro",
+      "internet_access": "wlan",
+      "phone": "+55 47 3367 0261",
+      "tourism": "hotel",
+      "website": "https://reservas.desbravador.com.br/hotel-app/guinza-hotel/reservation?checkin=2022-03-22&checkout=2022-03-23&guests=2&adults=2&child1=0&voucher=&origin=google&roomCode=&rateCode="
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11481046669",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-italia",
+    "kind": "lodging",
+    "name": "Hotel Itália",
+    "osm": "node/4874621881",
+    "geo": {
+      "lat": -26.989517,
+      "lng": -48.631016
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "110",
+      "addr:street": "Rua 1500",
+      "addr:suburb": "Centro",
+      "phone": "+55 47 3261 3100",
+      "tourism": "hotel",
+      "website": "http://hotelitalia.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4874621881",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-jaistur",
+    "kind": "lodging",
+    "name": "Hotel Jaistur",
+    "osm": "node/12150362964",
+    "geo": {
+      "lat": -26.99444,
+      "lng": -48.648586
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12150362964",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-lorimar",
+    "kind": "lodging",
+    "name": "Hotel Lorimar",
+    "osm": "node/2595328704",
+    "geo": {
+      "lat": -26.794766,
+      "lng": -48.605457
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2595328704",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-oasis-do-mar",
+    "kind": "lodging",
+    "name": "Hotel Oásis do Mar",
+    "osm": "node/13677510065",
+    "geo": {
+      "lat": -27.090365,
+      "lng": -48.603165
+    },
+    "neighborhood": "canto-da-praia",
+    "region": "itapema",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13677510065",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-pires",
+    "kind": "lodging",
+    "name": "Hotel Pires",
+    "osm": "way/908497758",
+    "geo": {
+      "lat": -26.989001,
+      "lng": -48.632677
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1725",
+      "addr:street": "Avenida Brasil",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/908497758",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-pousada-do-pescador",
+    "kind": "lodging",
+    "name": "Hotel Pousada do Pescador",
+    "osm": "node/2595328707",
+    "geo": {
+      "lat": -26.794854,
+      "lng": -48.60576
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2595328707",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-pousada-resende",
+    "kind": "lodging",
+    "name": "Hotel Pousada Resende",
+    "osm": "node/6913796286",
+    "geo": {
+      "lat": -27.001694,
+      "lng": -48.630051
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6913796286",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-praiamar",
+    "kind": "lodging",
+    "name": "Hotel Praiamar",
+    "osm": "way/915245430",
+    "geo": {
+      "lat": -26.992656,
+      "lng": -48.631603
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/915245430",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-recanto-natural",
+    "kind": "lodging",
+    "name": "Hotel Recanto Natural",
+    "osm": "node/13641173385",
+    "geo": {
+      "lat": -27.098507,
+      "lng": -48.614593
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "58",
+      "addr:street": "Rua 141",
+      "addr:suburb": "Centro",
+      "tourism": "hotel",
+      "website": "https://liguelista.com.br/anuncio/hotel-e-pousada-recanto-natural-em-itapema-sc/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13641173385",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-rosenbrock",
+    "kind": "lodging",
+    "name": "Hotel Rosenbrock",
+    "osm": "way/201724287",
+    "geo": {
+      "lat": -26.985498,
+      "lng": -48.641408
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/201724287",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hotel-suica-faber",
+    "kind": "lodging",
+    "name": "Hotel Suíça Faber",
+    "osm": "way/914854413",
+    "geo": {
+      "lat": -27.00074,
+      "lng": -48.628711
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/914854413",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "ibis-styles",
+    "kind": "lodging",
+    "name": "Ibis Styles",
+    "osm": "node/4481359892",
+    "geo": {
+      "lat": -26.990698,
+      "lng": -48.63275
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "310",
+      "addr:street": "Rua 1500",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 47 3406-1700",
+      "contact:website": "http://www.ibishotel.com",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4481359892",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "ilton-dias",
+    "kind": "lodging",
+    "name": "Ilton Dias",
+    "osm": "node/6219435485",
+    "geo": {
+      "lat": -27.137417,
+      "lng": -48.595075
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:housenumber": "203",
+      "addr:street": "Rua 283",
+      "contact:website": "http://www.residencialiltondias.com.br/",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6219435485",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "itapema-beach-hoteis",
+    "kind": "lodging",
+    "name": "Itapema Beach Hotéis",
+    "osm": "node/12461716301",
+    "geo": {
+      "lat": -27.074955,
+      "lng": -48.596024
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "contact:instagram": "itapemabeachhoteis",
+      "internet_access": "wlan",
+      "phone": "+55 47 3261 7000",
+      "tourism": "hotel",
+      "website": "https://www.itapemabeachhoteis.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12461716301",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "marambaia-hotel",
+    "kind": "lodging",
+    "name": "Marambaia Hotel",
+    "osm": "way/908497475",
+    "geo": {
+      "lat": -26.972525,
+      "lng": -48.634343
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "phone": "+55 47 2103-4099",
+      "tourism": "hotel",
+      "website": "https://www.marambaia.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/908497475",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "melo",
+    "kind": "lodging",
+    "name": "Melo",
+    "osm": "way/414866999",
+    "geo": {
+      "lat": -26.992645,
+      "lng": -48.629964
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2195",
+      "addr:street": "Avenida Brasil",
+      "addr:suburb": "Centro",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414866999",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mercure-hotel",
+    "kind": "lodging",
+    "name": "Mercure Hotel",
+    "osm": "node/4613109105",
+    "geo": {
+      "lat": -26.987456,
+      "lng": -48.632498
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4613109105",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-parque",
+    "kind": "lodging",
+    "name": "Mirante do Parque",
+    "osm": "node/9488379186",
+    "geo": {
+      "lat": -26.79826,
+      "lng": -48.613628
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9488379186",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "posadas-atenas",
+    "kind": "lodging",
+    "name": "Posadas Atenas",
+    "osm": "node/6913800086",
+    "geo": {
+      "lat": -26.986267,
+      "lng": -48.636651
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6913800086",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-canto-da-vigia",
+    "kind": "lodging",
+    "name": "Pousada Canto da Vigia",
+    "osm": "node/10709746579",
+    "geo": {
+      "lat": -26.776238,
+      "lng": -48.599243
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10709746579",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-canto-das-palmeiras",
+    "kind": "lodging",
+    "name": "Pousada Canto das Palmeiras",
+    "osm": "node/7774462230",
+    "geo": {
+      "lat": -26.794381,
+      "lng": -48.605371
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "22",
+      "addr:street": "Rua Euzébio Manoel Caldeira",
+      "addr:suburb": "Praia da Armação",
+      "opening_hours": "24/7",
+      "phone": "+55 47 99263-7574",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7774462230",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-casa-verde",
+    "kind": "lodging",
+    "name": "Pousada Casa Verde",
+    "osm": "way/958700325",
+    "geo": {
+      "lat": -26.812702,
+      "lng": -48.663397
+    },
+    "neighborhood": "santa-lidia",
+    "region": "penha",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/958700325",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-chale-dois-amores",
+    "kind": "lodging",
+    "name": "Pousada Chalé Dois Amores",
+    "osm": "node/5552547863",
+    "geo": {
+      "lat": -26.807931,
+      "lng": -48.646603
+    },
+    "neighborhood": "santa-lidia",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "4933",
+      "addr:street": "Estrada Geral Santa Lídia",
+      "contact:phone": "+55 47 3348-1344",
+      "contact:website": "http://www.pousadachaledoisamores.com.br/",
+      "internet_access": "wlan",
+      "rooms": "5",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5552547863",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-familia-santos",
+    "kind": "lodging",
+    "name": "Pousada Família Santos",
+    "osm": "node/9001966127",
+    "geo": {
+      "lat": -26.797551,
+      "lng": -48.612476
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "100",
+      "addr:street": "R. Maria Gonzaga Cunha",
+      "addr:suburb": "Praia da Armação do Itapocorói",
+      "internet_access": "yes",
+      "rooms": "6",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9001966127",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-machado",
+    "kind": "lodging",
+    "name": "Pousada Machado",
+    "osm": "way/201724295",
+    "geo": {
+      "lat": -26.98505,
+      "lng": -48.640596
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "66",
+      "addr:street": "Rua Holanda",
+      "addr:suburb": "Nações",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/201724295",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-maria-beatriz",
+    "kind": "lodging",
+    "name": "Pousada Maria Beatriz",
+    "osm": "node/5273631965",
+    "geo": {
+      "lat": -26.793918,
+      "lng": -48.627266
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "674",
+      "addr:street": "Rua São Bento do Sul",
+      "addr:suburb": "Praia de Armação do Itapocorói",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5273631965",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-marina",
+    "kind": "lodging",
+    "name": "Pousada Marina",
+    "osm": "way/380864860",
+    "geo": {
+      "lat": -27.145409,
+      "lng": -48.588839
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:housenumber": "319",
+      "addr:street": "Rua 321",
+      "addr:suburb": "Meia Praia",
+      "phone": "+55 47 3368-0096",
+      "tourism": "guest_house",
+      "website": "http://www.itapemahotel.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/380864860",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-paraiso-tropical",
+    "kind": "lodging",
+    "name": "Pousada Paraíso Tropical",
+    "osm": "way/972140301",
+    "geo": {
+      "lat": -26.797009,
+      "lng": -48.612057
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "105",
+      "addr:street": "Rua Miguel Inácio da Silva",
+      "addr:suburb": "Praia da Armação do Itapocorói",
+      "contact:phone": "+55 47 99127-3730",
+      "contact:website": "https://paraisotropicalsc.com.br/",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/972140301",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-ponta-do-lobo",
+    "kind": "lodging",
+    "name": "Pousada Ponta do Lobo",
+    "osm": "way/402970196",
+    "geo": {
+      "lat": -27.026284,
+      "lng": -48.582945
+    },
+    "neighborhood": "estaleiro",
+    "region": "interpraias",
+    "tags": {
+      "addr:housenumber": "265",
+      "addr:street": "Rua Hercelina Maria Vieira",
+      "addr:suburb": "Estaleiro",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/402970196",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-riosmar",
+    "kind": "lodging",
+    "name": "Pousada Riosmar",
+    "osm": "relation/2709741",
+    "geo": {
+      "lat": -26.985126,
+      "lng": -48.640336
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "stars": "1",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/2709741",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pousada-sete-mares",
+    "kind": "lodging",
+    "name": "Pousada Sete Mares",
+    "osm": "node/3960728820",
+    "geo": {
+      "lat": -27.088194,
+      "lng": -48.6021
+    },
+    "neighborhood": "canto-da-praia",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "777",
+      "addr:street": "Rua 109 O",
+      "addr:suburb": "Canto da Praia",
+      "contact:phone": "+55 47 3368-2247",
+      "contact:website": "http://www.pousada7mares.com.br/",
+      "internet_access": "wlan",
+      "rooms": "22",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3960728820",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-grande-praia-da-armacao-do-itapocoroi",
+    "kind": "lodging",
+    "name": "Praia Grande",
+    "osm": "way/1151244146",
+    "geo": {
+      "lat": -26.777331,
+      "lng": -48.599881
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1151244146",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "reserva-praia-hotel",
+    "kind": "lodging",
+    "name": "Reserva Praia Hotel",
+    "osm": "way/910952926",
+    "geo": {
+      "lat": -27.009445,
+      "lng": -48.580939
+    },
+    "neighborhood": "taquaras",
+    "region": "interpraias",
+    "tags": {
+      "addr:housenumber": "4480",
+      "addr:street": "Avenida Rodesindo Pavan",
+      "addr:suburb": "Praia Taquaras",
+      "internet_access": "yes",
+      "phone": "+554731691111",
+      "tourism": "hotel",
+      "website": "https://www.reservapraiahotel.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/910952926",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "river-camping-hospedagem",
+    "kind": "lodging",
+    "name": "River Camping Hospedagem",
+    "osm": "way/908841803",
+    "geo": {
+      "lat": -27.007747,
+      "lng": -48.60213
+    },
+    "neighborhood": "barra",
+    "region": "barra",
+    "tags": {
+      "addr:housenumber": "174",
+      "addr:street": "Rua José Francisco Vítor",
+      "addr:suburb": "Barra",
+      "description": "Casa com duas suites aluguel por diária.",
+      "internet_access": "wlan",
+      "phone": "+55 47 98820-9238",
+      "reservation": "yes",
+      "rooms": "2",
+      "tourism": "chalet",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/908841803",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "san-carlos",
+    "kind": "lodging",
+    "name": "San Carlos",
+    "osm": "node/5302654522",
+    "geo": {
+      "lat": -26.985946,
+      "lng": -48.639414
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida do Estado",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5302654522",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "san-marino-cassino-hotel",
+    "kind": "lodging",
+    "name": "San Marino Cassino Hotel",
+    "osm": "way/620116939",
+    "geo": {
+      "lat": -26.977076,
+      "lng": -48.638835
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "44",
+      "addr:street": "Rua 1919",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 47 3360-0000",
+      "contact:website": "https://www.sanmarinocassinohotel.com.br",
+      "internet_access": "wlan",
+      "stars": "4",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/620116939",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "san-remo-camboriu-hotel",
+    "kind": "lodging",
+    "name": "San Remo Camboriú Hotel",
+    "osm": "way/915294326",
+    "geo": {
+      "lat": -26.978902,
+      "lng": -48.637992
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "295",
+      "addr:street": "Rua 1301",
+      "addr:suburb": "Centro",
+      "internet_access": "wlan",
+      "rooms": "29",
+      "tourism": "hotel",
+      "website": "https://www.sanremohoteles.com/camboriu"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/915294326",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sandri-city-hotel",
+    "kind": "lodging",
+    "name": "Sandri City Hotel",
+    "osm": "way/818117962",
+    "geo": {
+      "lat": -26.989651,
+      "lng": -48.632001
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "160",
+      "addr:street": "Rua 1400",
+      "addr:suburb": "Centro",
+      "internet_access": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/818117962",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "solar-da-vovo-emma-house",
+    "kind": "lodging",
+    "name": "Solar da Vovó Emma House",
+    "osm": "node/3052284710",
+    "geo": {
+      "lat": -26.789893,
+      "lng": -48.606418
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "48",
+      "addr:street": "Avenida São João",
+      "addr:suburb": "Praia da Armação de Itapocorói",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3052284710",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "suites-e-penha-sc",
+    "kind": "lodging",
+    "name": "Suítes e Penha - SC",
+    "osm": "way/1473427897",
+    "geo": {
+      "lat": -26.794445,
+      "lng": -48.612731
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "532",
+      "addr:street": "Rua Ilhota",
+      "internet_access": "yes",
+      "rooms": "8",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1473427897",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "torresol",
+    "kind": "lodging",
+    "name": "Torresol",
+    "osm": "way/360034610",
+    "geo": {
+      "lat": -26.979011,
+      "lng": -48.63985
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2699",
+      "addr:street": "Avenida do Estado",
+      "addr:suburb": "Centro",
+      "internet_access": "wlan",
+      "phone": "+554733671747",
+      "tourism": "hotel",
+      "website": "https://www.hoteltorresol.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360034610",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "tri-hotel-balneario-camboriu",
+    "kind": "lodging",
+    "name": "Tri Hotel Balneário Camboriú",
+    "osm": "node/9032576090",
+    "geo": {
+      "lat": -26.99675,
+      "lng": -48.652225
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1000",
+      "addr:street": "Avenida Santa Catarina",
+      "addr:suburb": "Estados",
+      "internet_access": "wlan",
+      "phone": "+55 47 3263 9600",
+      "rooms": "108",
+      "tourism": "hotel",
+      "website": "http://www.trihoteis.com/balneariocamboriu/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9032576090",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "tropikalya-gold-hotel",
+    "kind": "lodging",
+    "name": "Tropikalya Gold Hotel",
+    "osm": "node/3711226079",
+    "geo": {
+      "lat": -26.986717,
+      "lng": -48.636049
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "94",
+      "addr:street": "Rua 401",
+      "addr:suburb": "Centro",
+      "phone": "+55 47 3367 2570",
+      "tourism": "hotel",
+      "website": "https://www.tropikalya.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3711226079",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "tropikalya-prime-hotel",
+    "kind": "lodging",
+    "name": "Tropikalya Prime Hotel",
+    "osm": "node/3711226078",
+    "geo": {
+      "lat": -26.986482,
+      "lng": -48.635679
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "15",
+      "addr:street": "Rua 401",
+      "addr:suburb": "Centro",
+      "internet_access": "wlan",
+      "phone": "+55 47 3363 4770",
+      "tourism": "hotel",
+      "website": "https://www.tropikalya.com.br/",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3711226078",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "velas-ao-mar",
+    "kind": "lodging",
+    "name": "Velas ao Mar",
+    "osm": "node/5298563221",
+    "geo": {
+      "lat": -27.124973,
+      "lng": -48.6037
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:housenumber": "101",
+      "addr:street": "Rua 229",
+      "opening_hours": "24/7",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5298563221",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "vieira-s",
+    "kind": "lodging",
+    "name": "Vieira's",
+    "osm": "way/360034613",
+    "geo": {
+      "lat": -26.979734,
+      "lng": -48.640791
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "25",
+      "addr:street": "Rua México",
+      "addr:suburb": "Nações",
+      "internet_access": "yes",
+      "tourism": "hotel",
+      "website": "https://www.hotelvieiras.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360034613",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

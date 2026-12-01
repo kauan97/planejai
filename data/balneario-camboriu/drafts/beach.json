@@ -1,0 +1,2203 @@
+[
+  {
+    "id": "canto-da-praia",
+    "kind": "beach",
+    "display_name": "Canto da Praia",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.4,
+      "beach_quiet": 0.4,
+      "kids": 0.5,
+      "photogenic": 0.4,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Canto de areia ao norte da orla de Itapema, perto do costão."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar condições de banho e se é o canto mais calmo da orla central de Itapema."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423905",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q20058883",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "costao",
+    "kind": "beach",
+    "display_name": "Praia do Costão",
+    "skip": null,
+    "affinity": {
+      "nature": 0.4,
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.4,
+      "photogenic": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia junto ao costão, no Canto da Praia, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Nome no OSM é só 'Costão' e o Wikipedia ligado fala em 'Praia Mato de Camboriú'; confirmar o nome usado no local.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423907",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q20059074",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "meia-praia",
+    "kind": "beach",
+    "display_name": "Meia Praia",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.5,
+      "photogenic": 0.6,
+      "crowd": 0.3,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Principal praia de Itapema, longa e urbana, com a cidade ao fundo."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Mar calmo é conhecimento local, não está no OSM; confirmar antes de citar.",
+      "Lota no verão; confirmar lotação."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6328134",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mar calmo não tem fonte e a Meia Praia é de mar aberto; tirei o texto e baixei kids para 0,5.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-alegre",
+    "kind": "beach",
+    "display_name": "Praia Alegre",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.5,
+      "kids": 0.6,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia urbana do centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar condições de banho e estrutura."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480699",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia urbana do centro de Penha, a opção mais plausível do centro; balneabilidade do IMA a consultar na hora.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-bacia-da-vovo",
+    "kind": "beach",
+    "display_name": "Praia Bacia da Vovó",
+    "skip": {
+      "reason": "Prainha do centro de Penha sem estrutura, acesso nem balneabilidade nas fontes; praia-alegre cobre o centro."
+    },
+    "affinity": {
+      "beach_quiet": 0.6,
+      "kids": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia no centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "O nome sugere água rasa e calma; confirmar antes de citar.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1033854908",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Prainha do centro de Penha sem estrutura, acesso nem balneabilidade nas fontes; praia-alegre cobre o centro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-central",
+    "kind": "beach",
+    "display_name": "Praia Central de Itapema",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.6,
+      "kids": 0.6,
+      "crowd": 0.6,
+      "photogenic": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia urbana do centro de Itapema, com a cidade à beira-mar."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Nome igual ao da Praia Central de Balneário Camboriú; display_name diferenciado pela cidade.",
+      "Confirmar condições de banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423909",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q28865008",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-central-centro",
+    "kind": "beach",
+    "display_name": "Praia Central",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.9,
+      "kids": 0.6,
+      "crowd": 0.9,
+      "photogenic": 0.6,
+      "nightlife": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "A praia símbolo de Balneário Camboriú, ao longo da Avenida Atlântica e dos prédios altos.",
+      "Boa para quem quer agito, calçadão e tudo a pé."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Avenida Atlântica lota no verão; confirmar condições de banho (sombra dos prédios à tarde é conhecimento local)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12335414",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente: praia lotada e urbana da Avenida Atlântica; crowd 0,9 correto.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-da-armacao",
+    "kind": "beach",
+    "display_name": "Praia da Armação",
+    "skip": {
+      "reason": "Duplicata de praia-da-armacao-do-itapocoroi (mesma enseada da Armação, Penha); manter só aquele."
+    },
+    "affinity": {
+      "beach_lively": 0.4,
+      "kids": 0.5,
+      "crowd": 0.4,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia na enseada da Armação do Itapocorói, em Penha, perto do Beto Carrero."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Pode ser um trecho da Praia da Armação do Itapocorói (outro item do lote, a ~1,8 km); confirmar se não é duplicata."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480705",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Duplicata de praia-da-armacao-do-itapocoroi (mesma enseada da Armação, Penha); manter só aquele.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-da-armacao-do-itapocoroi",
+    "kind": "beach",
+    "display_name": "Praia da Armação do Itapocorói",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.4,
+      "kids": 0.6,
+      "crowd": 0.5,
+      "heritage": 0.3,
+      "photogenic": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia da enseada da Armação, antiga vila baleeira de Penha, perto do Beto Carrero."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Passado de armação baleeira é conhecimento local, não está nas fontes; confirmar antes de citar.",
+      "Confirmar condições de banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480704",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-da-estrela",
+    "kind": "beach",
+    "display_name": "Praia da Estrela",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia no lado leste da península de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Sem tag de superfície no OSM; confirmar se é praia de areia.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1151250024",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Estrela aparece só como trilha do circuito ecológico de Penha: tratar como acesso por trilha, a confirmar.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-da-ilhota",
+    "kind": "beach",
+    "display_name": "Praia da Ilhota",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.5,
+      "photogenic": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia no bairro Ilhota, entre o centro de Itapema e a Praia Grossa."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar acesso e estrutura (bairro residencial)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423911",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q20058936",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-da-paciencia",
+    "kind": "beach",
+    "display_name": "Praia da Paciência",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "kids": 0.4,
+      "hidden_gem": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia na região da Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Confirmar condições de banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480706",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Descrita como isolada junto à Ponta da Vigia: marcar acesso por trilha, a confirmar, sem carrinho.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-da-saudade",
+    "kind": "beach",
+    "display_name": "Praia da Saudade",
+    "skip": {
+      "reason": "Prainha residencial do centro de Penha, sem dado de estrutura ou banho; praia-alegre cobre o centro."
+    },
+    "affinity": {
+      "beach_quiet": 0.5,
+      "kids": 0.4,
+      "hidden_gem": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia no centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480707",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Prainha residencial do centro de Penha, sem dado de estrutura ou banho; praia-alegre cobre o centro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-das-conchas",
+    "kind": "beach",
+    "display_name": "Praia das Conchas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.2,
+      "photogenic": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia entre Pioneiros e a Praia dos Amores, ao norte de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Sem tag de superfície no OSM; confirmar se é areia ou cascalho.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/953786639",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-de-laranjeiras",
+    "kind": "beach",
+    "display_name": "Praia de Laranjeiras",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.6,
+      "kids": 0.7,
+      "photogenic": 0.6,
+      "crowd": 0.7,
+      "nature": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Primeira praia da Interpraias, que também se alcança pelo bondinho Unipraias.",
+      "Programa clássico para combinar com o bondinho saindo da Barra Sul."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Mar calmo é conhecimento local, não está nas fontes; confirmar antes de citar.",
+      "Lota no verão; confirmar lotação típica."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480787",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352695",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Acesso por bondinho confirmado em fontes de turismo; lota no verão e entra como praia movimentada.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-de-sao-miguel",
+    "kind": "beach",
+    "display_name": "Praia de São Miguel",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "nature": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia no Gravatá, ao sul de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar acesso e condições de banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480713",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-de-taquaras",
+    "kind": "beach",
+    "display_name": "Praia de Taquaras",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "beach_quiet": 0.5,
+      "photogenic": 0.6,
+      "crowd": 0.4,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia na Interpraias, com acesso pela estrada que liga as praias agrestes."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar condições de banho (mar mais aberto que Laranjeiras?)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480788",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352908",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Interpraias não tem Uber garantido nem acesso a pé confortável; marcar requires_car.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-de-taquarinhas",
+    "kind": "beach",
+    "display_name": "Praia de Taquarinhas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "beach_quiet": 0.7,
+      "hidden_gem": 0.6,
+      "photogenic": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "short_walk"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia agreste da Interpraias, vizinha de Taquaras."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se o acesso é por escadaria/trilha a partir da estrada.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480789",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Fontes descrevem escada e trilha curta do mirante até a areia: requires_car, short_walk e sem carrinho ou cadeira de rodas.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-bananal",
+    "kind": "beach",
+    "display_name": "Praia do Bananal",
+    "skip": {
+      "reason": "Prainha residencial do centro de Penha, sem dado de estrutura ou banho; praia-alegre cobre o centro."
+    },
+    "affinity": {
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia no centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1033853529",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Prainha residencial do centro de Penha, sem dado de estrutura ou banho; praia-alegre cobre o centro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-buraco",
+    "kind": "beach",
+    "display_name": "Praia do Buraco",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia perto da Praia dos Amores, no norte de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Confirmar condições de banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480790",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-estaleirinho",
+    "kind": "beach",
+    "display_name": "Praia do Estaleirinho",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "beach_quiet": 0.6,
+      "photogenic": 0.6,
+      "crowd": 0.3,
+      "hidden_gem": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia agreste no fim da Interpraias, já perto de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se há estrutura (quiosques, estacionamento) e condições de banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6048276",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352996",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Praia com ondas que atraem surfistas, na Interpraias: requires_car e criança só a partir de 6 anos.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-estaleiro",
+    "kind": "beach",
+    "display_name": "Praia do Estaleiro",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "beach_quiet": 0.6,
+      "photogenic": 0.6,
+      "crowd": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia agreste da Interpraias, ao sul da Praia do Pinho."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar estrutura e condições de banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480791",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052222",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Fica na Interpraias, onde carro é praticamente obrigatório: marcar requires_car.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-manguinho",
+    "kind": "beach",
+    "display_name": "Praia do Manguinho",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia na região da Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/14543333",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-monge",
+    "kind": "beach",
+    "display_name": "Praia do Monge",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia no lado leste da península de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "Confirmar condições de banho (mar aberto?)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480720",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Guia local diz que o Monge só se alcança a pé pelo costão ou trilha: access trail, sem carrinho.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-pinho",
+    "kind": "beach",
+    "display_name": "Praia do Pinho",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.4,
+      "photogenic": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 14,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia naturista na Interpraias, segundo a notícia ligada ao lugar no OSM; leve isso em conta.",
+      "Praia de areia com surfe registrado no OSM."
+    ],
+    "description": "Praia naturista de Balneário Camboriú, na região da Interpraias.",
+    "facts": {
+      "natural": "beach",
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Praia naturista: confirmar se o motor a trata como naturismo (local-facts) e a tira de roteiros com criança.",
+      "Confirmar regras de acesso e de uso de roupa na praia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480793",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10353076",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Naturista e com surfe: barrar menor de 14 anos, além do filtro do motor; motivo naturista vai primeiro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-porto",
+    "kind": "beach",
+    "display_name": "Praia do Porto",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.5,
+      "crowd": 0.2,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de areia ao norte de Itapema, perto da Ilhota."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6048314",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-do-quilombo",
+    "kind": "beach",
+    "display_name": "Praia do Quilombo",
+    "skip": {
+      "reason": "Prainha residencial do centro de Penha, sem dado de estrutura ou banho; praia-alegre cobre o centro."
+    },
+    "affinity": {
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia no centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480716",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Prainha residencial do centro de Penha, sem dado de estrutura ou banho; praia-alegre cobre o centro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-grande",
+    "kind": "beach",
+    "display_name": "Praia Grande",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "beach_quiet": 0.5,
+      "crowd": 0.3,
+      "photogenic": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de areia no lado leste da península de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar condições de banho (mar aberto?) e estrutura."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480701",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-grossa",
+    "kind": "beach",
+    "display_name": "Praia Grossa",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "photogenic": 0.6,
+      "effort": 0.3,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 150,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia agreste de Itapema, cercada de mata, alcançada por trilha; o mar pede atenção."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Há trilhas no OSM até a praia; confirmar se também há acesso por carro (pode ser access: trail).",
+      "Fama de mar forte e surfe é conhecimento local, não está nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423910",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q20058933",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só se chega por trilha e o mar tem buraco e fama de forte: access trail, sem carrinho e criança só a partir de 6 anos.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-pequena",
+    "kind": "beach",
+    "display_name": "Praia Pequena",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia vizinha da Praia Grande, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1151250008",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-sao-roque",
+    "kind": "beach",
+    "display_name": "Praia São Roque",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia no lado leste da península de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach"
+    },
+    "review_notes": [
+      "Sem tag de superfície no OSM; confirmar se é areia.",
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/15569840",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Wikivoyage cita São Roque entre as praias das trilhas ecológicas de Penha: access trail, sem carrinho.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praia-vermelha",
+    "kind": "beach",
+    "display_name": "Praia Vermelha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "beach_quiet": 0.6,
+      "hidden_gem": 0.5,
+      "photogenic": 0.6,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia agreste de Penha, cercada de mata."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar acesso (estrada de terra ou trilha) e condições de banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480703",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  }
+]

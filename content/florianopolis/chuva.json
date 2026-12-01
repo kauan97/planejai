@@ -1,0 +1,97 @@
+{
+  "destino": "florianopolis",
+  "pagina": "chuva",
+  "tipo": "o-que-fazer",
+  "title": "O que fazer em Florianópolis com chuva: museus e passeios",
+  "description": "O que fazer em Florianópolis com chuva: Mercado Público e museus no Centro, opções cobertas no Norte, no Sul e no Continente, e como reorganizar o dia.",
+  "h1": "O que fazer em Florianópolis com chuva",
+  "queryAlvo": "o que fazer em florianópolis com chuva",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (museus, igrejas, mercado, distâncias no Centro e dias de abertura da Fundação Hassis e do Museu do Naufrágio)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Wikidata (descrições dos museus e prédios históricos)",
+      "url": "https://www.wikidata.org",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo: histórico de chuva 2016–2025 e previsão de até 16 dias",
+      "url": "https://open-meteo.com/en/docs",
+      "consultadoEm": "2026-11-06"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Com chuva em Florianópolis, o programa mais fácil é o **Centro**: Mercado Público, Casa da Alfândega, Museu Histórico de Santa Catarina, Catedral e outros museus ficam a poucos quarteirões um do outro, e dá para passar de um a outro sem pegar estrada. Quem está hospedado longe tem opções cobertas no **Norte da Ilha**, no **Sul da Ilha** e no **Continente**, sem precisar atravessar a ilha no trânsito de dia chuvoso.\n\nÉ o mesmo plano B que o nosso planejador monta: cada dia do roteiro traz um lugar coberto perto da região do dia ou no Centro, pronto para entrar no lugar da praia se o tempo virar."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro com chuva: mercado, museus e igrejas a poucos quarteirões",
+      "intro": "O Mercado Público tem peixarias, lojas e área de alimentação, e resolve o almoço. Ao lado fica a Casa da Alfândega, prédio histórico com a galeria de artesanato do estado. Na Praça XV estão o Museu Histórico de Santa Catarina e, no alto, a Catedral. O Museu do Homem do Sambaqui conta a história dos primeiros habitantes do litoral, e o Museu Victor Meirelles é dedicado ao pintor.",
+      "ids": [
+        "mercado-publico-aldirio-simoes",
+        "casa-da-alfandega",
+        "museu-historico-de-santa-catarina",
+        "catedral-metropolitana",
+        "museu-victor-meirelles",
+        "museu-do-homem-do-sambaqui",
+        "museu-naval",
+        "casa-da-literatura-catarinense-poeta-cruz-e-sousa"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Agronômica e Trindade: arte, imagem e arqueologia",
+      "intro": "A poucos minutos do Centro, na Agronômica, ficam o Museu de Arte de Santa Catarina, o principal museu de arte do estado, e o Museu da Imagem e do Som. Na Trindade, o Museu de Arqueologia e Etnologia da UFSC completa um dia de chuva para quem gosta de história.",
+      "ids": [
+        "museu-de-arte-de-santa-catarina",
+        "museu-da-imagem-e-do-som-de-santa-catarina",
+        "museu-de-arqueologia-e-etnologia"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Longe do Centro: opções cobertas no Norte, no Sul e no Continente",
+      "intro": "Hospedado no Norte, o Museu do Naufrágio, nos Ingleses, evita a viagem até o Centro. No Sul, o Ecomuseu do Ribeirão da Ilha fica no bairro de colonização açoriana à beira da baía sul. No Continente, a Fundação Hassis, em Itaguaçu, é dedicada à obra do artista Hassis.",
+      "ids": [
+        "museu-do-naufragio",
+        "ecomuseu-do-ribeirao-da-ilha",
+        "fundacao-hassis"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Como montar o dia de chuva",
+      "md": "Se a previsão mostra chuva só em parte do dia, deixe a praia ou a caminhada para a janela seca e encaixe o museu no resto. Com chuva firme, faça um dia de Centro: museus de manhã, almoço no Mercado Público e mais um museu ou a Catedral à tarde.\n\nTrilha de morro e mirante ficam para outro dia. Pedra e barro escorregam depois de chuva forte, e com nuvem baixa a vista do alto some; o guia de [trilhas em Florianópolis](/destinos/florianopolis/trilhas) indica as mais leves para quando o tempo abrir. Se a chuva chega com vento sul e frio, o mar aberto costuma ficar agitado: veja qual lado da ilha fica abrigado em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento).\n\nNo verão chove em mais dias do que no inverno, segundo o nosso histórico de dez anos; julho é o mês com menos dias de chuva. A tabela mês a mês está em [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair num dia de chuva",
+      "itens": [
+        "Nem todo museu abre todos os dias: a Fundação Hassis não abre no fim de semana, e o Museu do Naufrágio abre só à tarde e fecha na segunda. Museu Naval, Casa da Alfândega e Ecomuseu do Ribeirão da Ilha (este em parte ao ar livre) não têm horário nos nossos dados: confira no site oficial antes de ir.",
+        "Calçado fechado e com sola boa: o calçamento de pedra da Praça XV e das ruas antigas do Centro escorrega molhado.",
+        "Escolha o plano coberto mais perto da hospedagem, não o mais famoso: atravessar a ilha na chuva gasta o tempo que sobraria para o passeio.",
+        "Sem carro, o Centro é o plano B mais fácil, porque os museus ficam perto do terminal de ônibus; veja [Florianópolis sem carro](/destinos/florianopolis/sem-carro).",
+        "Com criança, alterne museu curto e pausa para lanche no Mercado Público; mais ideias em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+        "No nosso roteiro, cada dia mostra a chance histórica de chuva daquela data e, a até 16 dias da viagem, a previsão do tempo."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro com plano B de chuva em cada dia",
+      "texto": "O roteiro sai dia a dia saindo da sua cidade, com um lugar coberto perto da região de cada dia e o botão Trocar para escolher outro.",
+      "dias": 4
+    }
+  ]
+}

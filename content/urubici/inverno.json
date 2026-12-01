@@ -1,0 +1,80 @@
+{
+  "destino": "urubici",
+  "pagina": "inverno",
+  "tipo": "como-se-preparar",
+  "title": "Urubici no inverno: geada, neve, mirantes e o que levar",
+  "description": "Urubici no inverno: geada nas manhãs, chance de neve, mirantes no horário em que a neblina abre, estradas da serra e o que levar na mala.",
+  "h1": "Urubici no inverno: como se preparar",
+  "queryAlvo": "urubici no inverno",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (mirantes, cachoeiras, altitudes e trilhas)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",
+      "url": "https://www.gov.br/icmbio/pt-br",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Reportagens da NSC Total sobre as obras de pavimentação da SC-370 na Serra do Corvo Branco (sem cronograma oficial datado)",
+      "url": "https://www.nsctotal.com.br/",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Urubici fica na Serra Catarinense, perto do Parque Nacional de São Joaquim, e o inverno é a época mais procurada: frio de verdade, lareira, geada nos campos e, em alguns anos, neve nos pontos mais altos. A neve não é garantida e não dá para marcar a viagem em função dela; a geada, em compensação, é frequente nas manhãs de junho a agosto.\n\nO frio muda o ritmo do dia, e quem planeja com isso em mente aproveita muito mais. Este guia segue as mesmas regras que o nosso planejador aplica nos roteiros de inverno na serra."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O dia começa mais tarde nos mirantes",
+      "md": "Nas manhãs de inverno, **neblina e geada cobrem os pontos altos**. Por isso os roteiros sobem aos mirantes a partir das 10h, quando a vista costuma abrir. A manhã cedo fica para ver a geada nos campos perto da pousada, com calma e café quente.\n\nO acesso ao **Morro da Igreja**, de onde se vê a Pedra Furada, é controlado: costuma exigir autorização prévia, e as regras já mudaram mais de uma vez. Confirme com o ICMBio (Parque Nacional de São Joaquim) antes de ir, sem contar com improviso. Com neblina fechada, a vista pode simplesmente não aparecer."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "O que fazer em Urubici no inverno: mirantes, cachoeiras e plano B",
+      "intro": "Quase tudo em Urubici depende de carro: não confirmamos Uber ou 99 na cidade, e os atrativos ficam longe uns dos outros. A Cascata do Avencal e a Cachoeira da Neve ficam perto do centro e rendem um passeio de meio período; o Mirante de Urubici mostra a cidade e o vale sem estrada de serra. Os mirantes da serra leste pedem a manhã ou a tarde inteira, contando a estrada.",
+      "ids": [
+        "morro-da-igreja",
+        "mirante-de-urubici",
+        "cascata-do-avencal",
+        "cachoeira-da-neve",
+        "inscricoes-rupestres",
+        "museu-brunken"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Estradas da serra, neblina e jantar",
+      "md": "As estradas da região têm curvas fechadas e trechos de serra. A SC-370, na Serra do Corvo Branco, está em obra de pavimentação: confirme a situação da estrada antes de ir, com a Polícia Militar Rodoviária ou o órgão estadual de infraestrutura, e não monte o dia contando só com ela. Com neblina, a visibilidade cai rápido: programe a volta para a pousada ainda com luz do dia e confira as condições da estrada antes de sair.\n\nNos nossos roteiros de inverno, o **jantar fica por volta das 19h**: muitos lugares fecham cedo, então confirme antes. Quem se hospeda em pousada rural longe do centro deve reservar o jantar na própria pousada ou combinar antes onde vai comer.\n\nPara escolher a base, veja [onde ficar em Urubici](/destinos/urubici/onde-ficar). Os passeios por região estão em [o que fazer em Urubici](/destinos/urubici/o-que-fazer), as quedas d'água em [cachoeiras de Urubici](/destinos/urubici/cachoeiras) e os cuidados com os pequenos em [Urubici com crianças](/destinos/urubici/com-criancas)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Na mala para o inverno na serra",
+      "itens": [
+        "Roupas em camadas: segunda pele, fleece e um casaco corta-vento; a temperatura muda muito entre a manhã e a tarde.",
+        "Gorro, luvas e meias grossas, inclusive para dormir: pergunte à pousada como é o aquecimento do quarto.",
+        "Calçado fechado com boa sola: os mirantes e as trilhas ficam úmidos e escorregadios com a geada.",
+        "Carro revisado e tanque cheio antes de subir a serra: as estradas dos mirantes são longas e isoladas.",
+        "Um plano B para dia fechado: o Museu Brunken, as Inscrições Rupestres perto do centro e um chocolate quente na cidade."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu inverno em Urubici",
+      "texto": "O roteiro já sai com os mirantes no horário em que a neblina abre, jantar perto da hospedagem e o primeiro dia perto da base.",
+      "dias": 3,
+      "mes": 7
+    }
+  ]
+}

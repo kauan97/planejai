@@ -1,0 +1,83 @@
+{
+  "destino": "florianopolis",
+  "pagina": "quando-ir",
+  "tipo": "quando-ir",
+  "title": "Melhor época para ir a Florianópolis: clima e mar mês a mês",
+  "description": "Melhor época para ir a Florianópolis: temperatura, chuva e mar mês a mês, quando a ilha lota (Réveillon, Carnaval, julho) e o que fazer em cada estação.",
+  "h1": "Melhor época para ir a Florianópolis, mês a mês",
+  "queryAlvo": "melhor época para ir a florianópolis",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: temperatura, dias com chuva e direção do vento por mês",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "Open-Meteo Marine, 2023–2025: temperatura da superfície do mar",
+      "url": "https://open-meteo.com/en/docs/marine-weather-api",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "A melhor época para ir a Florianópolis depende do que você quer da viagem. Para praia com mar quente, **de dezembro a março**. Para mar ainda morno com menos gente, **março depois do Carnaval e abril**, fora da Semana Santa. Para trilha, mirante e comida com menos chuva, **o inverno**, de junho a agosto, quando o mar fica frio para banho.\n\nA tabela abaixo mostra, mês a mês, a temperatura mínima e máxima, quantos dias costumam ter chuva e a temperatura do mar. Depois dela, o que cada estação muda na viagem e as semanas em que a ilha lota."
+    },
+    {
+      "tipo": "clima",
+      "titulo": "Clima em Florianópolis mês a mês",
+      "intro": "Médias do Centro, de dez anos de histórico; a temperatura do mar é a média dos últimos três anos. É histórico, não previsão. O Sul da Ilha costuma ser um pouco mais fresco que o Centro e o Norte. Um dia conta como chuvoso a partir de uma chuva pequena, então uma pancada curta já entra na conta.",
+      "regiao": "centro"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Verão (dezembro a fevereiro): mar quente e ilha cheia",
+      "md": "É a época do mar mais quente e dos dias mais longos, e também a **alta temporada**: praia cheia, fila em restaurante e trânsito na SC-401 e nas pontes. É também quando chove em mais dias, como mostra a tabela, então vale ter um plano coberto à mão, como os do guia [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva).\n\nNa média de dez anos, o vento do verão vem mais de leste e nordeste. Com nordeste, as praias do Sul da Ilha ficam abrigadas; como escolher o lado da ilha em cada vento está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Outono (março a maio): mar morno e menos gente",
+      "md": "Depois do Carnaval, a ilha fica mais vazia e o mar continua quente em março e ainda agradável em abril. A partir de abril, a tabela mostra bem menos dias de chuva do que no verão. Maio já tem noites frescas e mar mais frio, mas dias bons para caminhar na orla da **Lagoa da Conceição** ou em Santo Antônio de Lisboa.\n\nA Semana Santa, que cai entre março e abril conforme o ano, enche a ilha por alguns dias: confira a data antes de fechar a viagem."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Inverno (junho a agosto): trilhas, mirantes e mar frio",
+      "md": "É o período mais seco: julho é o mês com menos dias de chuva da tabela. As máximas ficam amenas e as noites são frias, e o vento predominante vira para oeste e noroeste. O mar fica frio para banho de julho a setembro; nesses meses, o nosso planejador avisa que é praia para caminhar e ver a paisagem, não para nadar.\n\nCom menos calor, as trilhas longas, como a da Lagoinha do Leste, e as subidas aos mirantes ficam mais confortáveis; as opções por nível estão em [trilhas em Florianópolis](/destinos/florianopolis/trilhas). As **férias escolares de julho**, com datas que variam por estado, trazem mais famílias à ilha."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Primavera (setembro a novembro): dias longos, mar ainda fresco",
+      "md": "Os dias esquentam e ficam mais longos, mas o mar demora a acompanhar: em setembro e outubro ainda está fresco, e outubro volta a ter muitos dias de chuva. Novembro esquenta e ainda fica fora da alta temporada: boa escolha para quem quer praia no **Norte da Ilha** sem o trânsito de verão na SC-401."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para escolher a data",
+      "itens": [
+        "Natal a Réveillon e Carnaval são os picos do ano: hospedagem e trânsito no limite. Se for, reserve cedo e fique perto das praias que vai usar; veja [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar).",
+        "A Semana Santa e as férias de julho também enchem a ilha; as datas mudam de ano para ano e, no caso de julho, de estado para estado.",
+        "Se a data ainda está aberta, informe só o mês no planejador: ele escolhe os dias fugindo desses picos e das datas que mais chovem no histórico, gastando o mínimo de dias úteis, e diz o motivo.",
+        "Viagem com criança pequena e mar para banho: de dezembro a abril, nas praias de baía do Norte; mais em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+        "No verão, o boletim de balneabilidade do IMA sai toda semana: confira antes de entrar no mar.",
+        "Mesmo no verão, leve um casaco leve: a passagem de uma frente fria muda o tempo de um dia para o outro."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Escolha o mês e deixe o roteiro escolher os dias",
+      "texto": "Diga o mês, quem vai e quantos dias tem: o roteiro sai com as datas fora dos picos, o clima típico da época e o lado da ilha certo para o vento.",
+      "dias": 5
+    }
+  ]
+}

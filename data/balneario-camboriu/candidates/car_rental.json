@@ -1,0 +1,48 @@
+[
+  {
+    "id": "locadora-litoranea",
+    "kind": "car_rental",
+    "name": "Locadora Litorânea",
+    "osm": "node/5262729616",
+    "geo": {
+      "lat": -27.136758,
+      "lng": -48.597281
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5262729616",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "localiza",
+    "kind": "car_rental",
+    "name": "Localiza",
+    "osm": "way/1205083614",
+    "geo": {
+      "lat": -27.000096,
+      "lng": -48.630353
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1205083614",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

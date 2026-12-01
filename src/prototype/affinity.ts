@@ -33,10 +33,10 @@ export function profileOf(t: TripParams): Profile {
   }
   if (t.comida.includes("raiz") && t.comida.includes("fine_dining")) set("refinement", NEUTRAL);
 
-  if (t.noite === "live_music") [set("live_music", 1), set("nightlife", 0.75)];
-  if (t.noite === "party") set("nightlife", 1);
-  if (t.noite === "sunset_drinks") set("sunset", 1);
-  if (t.noite === "early_night") set("nightlife", 0.1);
+  if (t.noite.includes("live_music")) [set("live_music", 1), set("nightlife", 0.75)];
+  if (t.noite.includes("party")) set("nightlife", 1);
+  if (t.noite.includes("sunset_drinks")) set("sunset", 1);
+  if (t.noite.includes("early_night") && !t.noite.includes("party") && !t.noite.includes("live_music")) set("nightlife", 0.1);
 
   if (t.ocasiao === "honeymoon" || t.ocasiao === "proposal") [set("romance", 1), set("sunset", Math.max(p.sunset, 0.8))];
   if (t.ocasiao === "friends") set("nightlife", Math.max(p.nightlife, 0.7));

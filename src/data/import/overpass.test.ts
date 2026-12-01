@@ -114,3 +114,16 @@ describe("isCompleteOverpassBody", () => {
     expect(isCompleteOverpassBody('{"remark":"x"}')).toBe(false);
   });
 });
+
+describe("areaSet (one or several municipalities)", () => {
+  it("keeps the single-municipality query byte for byte (caches and fixtures stay valid)", async () => {
+    const { areaSet, areaId } = await import("./overpass");
+    expect(areaSet(296561)).toBe(`area(id:${areaId(296561)})->.a;`);
+    expect(areaSet([296561])).toBe(`area(id:${areaId(296561)})->.a;`);
+  });
+
+  it("unites several municipalities in one area", async () => {
+    const { areaSet, areaId } = await import("./overpass");
+    expect(areaSet([1, 2])).toBe(`(area(id:${areaId(1)});area(id:${areaId(2)});)->.a;`);
+  });
+});

@@ -1,4 +1,4 @@
-# Planejaí: contexto do projeto
+# Roteiro SC: contexto do projeto
 
 O Claude Code carrega este arquivo sozinho em toda sessão aberta nesta pasta. Atualizado em 08/11/2026.
 
@@ -17,6 +17,7 @@ Vem do [prompt-mestre.md](prompt-mestre.md).
 - **Documentação viva:** [docs/CONTEXTO.md](docs/CONTEXTO.md) guarda o histórico de decisões, o estado atual e as pendências, com detalhe suficiente para retomar em outra sessão ou em outro PC. Atualize-o a cada entrega relevante (histórico datado e seções afetadas).
 - **Revisão automática (30/11/2026):** depois de toda entrega maior (tela ou fluxo novo, mudança visual relevante, regra nova no motor, dados novos), rode a skill `/revisao` sem esperar pedido: testes, typecheck, dados, `eval:personas`, `qa:journey` (jornada no Chrome headless, com prints) e os revisores pertinentes. Corrija o que for claro e traga o resto filtrado. Em mudança pequena, só testes e typecheck.
 - **Revisores:** `product-critic` (produto), `ux-critic` (UX/UI), `travel-critic` (viagens em SC: logística, temporada, horários, perfil), `seo-critic` (SEO técnico, conteúdo e busca de viagem no Brasil, criado em 09/11/2026) e `marketing-strategist` (crescimento com orçamento perto de zero, canais e calendário, criado em 30/11/2026), em `.claude/agents/`.
+- **Copywriter (01/12/2026):** `copywriter` escreve e revisa os guias (SEO, tráfego orgânico, cidades de SC). É o único agente que edita, e só `content/**/*.json`; fato alterado por ele passa pelo `travel-critic`. Usar em guia novo e revisão de títulos e textos.
 - **Simplicidade (30/11/2026):** o app tem que ser intuitivo para uma família no celular. Função nova entra escondida no toque (⋯, "Por que aqui?", acordeão), não como mais um bloco fixo na tela; o 1º dia do roteiro aparece na primeira tela do celular.
   - Quando usar: ao desenhar uma jornada ou um componente novo e depois de uma entrega visual relevante.
   - Quando não usar: em mudança pequena, porque cada revisão consome a cota do Claude Pro.
@@ -58,7 +59,7 @@ Planejador de viagens web. O usuário informa quem vai (adultos, crianças com i
 - Fase 3: o D1 vira a fonte da verdade, quando o painel de negócios precisar gravar dados. Fase 4: Cron Triggers + Queues.
 - **Zod é a fonte única da verdade:** os schemas geram os tipos, validam os JSON no CI e depois viram as tabelas do D1.
 - Analytics: Cloudflare Web Analytics + Search Console.
-- **Metas de performance:** LCP < 2,0 s em 4G, INP < 200 ms, CLS < 0,05, JS inicial < 100 KB nas páginas de SEO, Lighthouse SEO = 100. O CI e o Lighthouse CI ficam para depois, mas as metas já valem.
+- **Metas de performance:** LCP < 2,0 s em 4G, INP < 200 ms, CLS < 0,05, JS inicial < 100 KB nas páginas de SEO como objetivo (desde 02/12/2026, o critério que bloqueia é Core Web Vitals em campo), Lighthouse SEO = 100. O CI e o Lighthouse CI ficam para depois, mas as metas já valem.
 - **SEO pesa em toda escolha técnica:** biblioteca, formato de dado, estrutura de rota e prática de código. Exemplos: slugs estáveis (renomear um lugar não muda a URL), HTML do servidor, pouco JS no cliente, imagens com dimensões fixas, dados únicos por página. Quando uma opção for pior para SEO, diga.
 
 ## Escopo do MVP (Fase 1, prioridade máxima)
@@ -99,7 +100,7 @@ Tomadas depois da especificação. Já foram aplicadas nela.
   - fator de estrada;
   - regra de vento por lado (só Floripa);
   - seletores extras do OSM (cachoeiras e picos na serra).
-- **Região é um slug do destino**, não mais uma lista fixa. Lugar fora de qualquer bairro (zona rural) cai na região de centro mais próximo. O validador confere tudo por destino (`npm run data:validate` valida os três).
+- **Região é um slug do destino**, não mais uma lista fixa. Lugar fora de qualquer bairro (zona rural) cai na região de centro mais próximo. O validador confere tudo por destino (`npm run data:validate` sem argumentos valida todos os destinos de `destinations.ts` e `data/br`).
 - **As 3 versões de cada destino** ficam em [src/prototype/archetypes.ts](src/prototype/archetypes.ts). A base pode ser um bairro ou `region:<id>` (pousada rural).
 - **Motor:** recebe o destino pelo parâmetro `destino` da URL. Internamente usa um contexto que cada função pública define a partir da viagem (o motor é síncrono); as páginas usam `regionLabelOf`, `destinationOf` e `photoOf`, nunca esse contexto.
 - **Afinidade:** 18 dimensões. `azorean` virou `heritage`, e entraram `cold_climate` e `rural`. A opção do quiz "Comida da região" agora é `local`.
@@ -182,7 +183,7 @@ Meta: volume muito grande de tráfego orgânico, mais tráfego pago no futuro. V
 
 - **Decidido em 09/11/2026:**
   - páginas públicas estáticas ou ISR com cache de borda, para crescer sem plano pago;
-  - domínio `planejai.com.br` (comprado em 30/11/2026, DNS a configurar): usar em canonical, sitemap e `metadataBase`.
+  - domínio `roteirosc.com.br` (decidido em 01/12/2026, no lugar de `planejai.com.br`): usar em canonical, sitemap e `metadataBase` (já aplicado no código).
 
 - **Duas camadas.** Páginas de conteúdo indexáveis com URL limpa (`/destinos/<cidade>`, `/destinos/<cidade>/<N>-dias`, `/destinos/<cidade>/<perfil>`), estáticas ou ISR. A ferramenta (formulário, quiz, roteiro personalizado) é `noindex`, com estado na query string. Parâmetro inválido numa página pública vira 404 ou 301, nunca 200 com fallback.
 - **Escala sem conteúdo raso.** Uma combinação cidade × duração × perfil só vira página se tiver conteúdo próprio (roteiro diferente do vizinho, clima do mês, bloco exclusivo). O gate de qualidade fica no build, e a prioridade vem do volume de busca real.
@@ -194,7 +195,15 @@ Meta: volume muito grande de tráfego orgânico, mais tráfego pago no futuro. V
 - **JS < 100 KB:** Server Components, ilhas pequenas, sem `ViewTransition` nas páginas de SEO, PDF por `import()` só no clique.
 - **Dados estruturados** só onde é real: `TouristDestination`, `ItemList` de `TouristAttraction`, `BreadcrumbList`. Nunca `Offer` para preço estimado.
 - **Títulos** com as palavras da busca: "Roteiro de {N} dias em {Cidade}: o que fazer, onde ficar e quanto custa".
-- **Já aplicado:** `robots.ts` (bloqueia `/prototipo`), `sitemap.ts` (só `/`), metadados e h1 da home, Open Graph, link de avaliações com a cidade certa, `alt` com a cidade, `noreferrer` nos links externos, título do roteiro com cidade e duração, e o validador barra dois lugares visíveis com o mesmo nome no mesmo tipo.
+- **Rotas e indexação (01/12/2026):** a ferramenta saiu de `/prototipo` e foi para `/`, `/planejar` (com `montando` e `sugestoes`), `/roteiro`, `/viagens` e `/creditos`, com 308 dos endereços antigos. `SITE.indexable` em `src/app/site.ts` fica `false` até o lançamento (tudo `noindex` e sitemap vazio); as telas da ferramenta têm sempre `noindex, follow`.
+- **Páginas de conteúdo (01/12/2026):**
+  - formato: `content/<cidade>/<pagina>.json`, com schema em `src/content/schema.ts`, filtro de qualidade em `src/content/content.test.ts` e rota SSG `/destinos/[cidade]/[pagina]`;
+  - assinatura de pessoa: "Conteúdo revisado por Kauan Barros, morador de Florianópolis" (02/12/2026; desde 01/12, sem citar IA nem dados abertos na página: `apoioIA` fica só como registro interno), com `author` do tipo `Person` no JSON-LD;
+  - layout (01/12/2026): texto em 44rem e, a partir de 1100 px, lateral fixa com "Nesta página" e o cartão do planejador; no celular, uma coluna com chips;
+  - página nova entra em `src/content/pages.ts`;
+  - publicadas: Floripa (o que fazer, onde ficar, com crianças, trilhas, dicas) e Urubici no inverno; o hub `/destinos/<cidade>` entra sozinho com 5 guias ou mais (`HUB_MIN_PAGES`).
+  - **Navegação dos guias (01/12/2026, ouvidos UX, produto e growth):** sem menu (nem hambúrguer, nem submenu). "Guias" no cabeçalho do app, no lugar do selo "Protótipo", que saiu; `/destinos` lista todas as cidades e guias (cidade sem hub aparece só ali); faixa "Guias para a viagem" na home, abaixo do planejador (só em pt); no roteiro, o guia da cidade no Resumo e o guia de trilhas no ⋯ das trilhas, em nova aba (`guideLinks` em `src/content/pages.ts`, passados por props). Nada nas sugestões nem no quiz. Breadcrumb: Início › Guias › cidade › guia.
+- **Já aplicado:** `robots.ts` (sem bloqueios; vale o `noindex`), `sitemap.ts` (gerado das páginas de conteúdo), metadados e h1 da home, Open Graph, link de avaliações com a cidade certa, `alt` com a cidade, `noreferrer` nos links externos, título do roteiro com cidade e duração, e o validador barra dois lugares visíveis com o mesmo nome no mesmo tipo.
 
 ## Expansão em SC por ondas (30/11/2026)
 
@@ -244,9 +253,9 @@ Código em [src/data/import/](src/data/import/); o desenho está na especificaç
 - Toda página que usar esses dados precisa do crédito "© colaboradores do OpenStreetMap" (ODbL) e do crédito de cada foto do Commons.
 - Os testes usam respostas reais gravadas em [src/data/import/__fixtures__/](src/data/import/__fixtures__/) e não acessam a rede.
 
-## Protótipo da jornada (`/prototipo`)
+## Jornada do app (antes `/prototipo`; desde 01/12/2026 em `/`, `/planejar`, `/roteiro`)
 
-Serve para validar a experiência antes do motor real. Usa lugares e clima reais, **sem IA**, e preços de exemplo marcados como tal. Tem `noindex` e não deve ir para o domínio de produção.
+Serve para validar a experiência antes do motor real. Usa lugares e clima reais, **sem IA**, e preços de exemplo marcados como tal. Tem `noindex` até o lançamento (`SITE.indexable`). Código em `src/app/(pt)/(app)/`. Nas notas abaixo, "/prototipo/x" se lê como a rota nova.
 
 - **Telas:** home → formulário → quiz de 4 perguntas (`coreQuiz`), pulável a partir da 2ª → "Montando sua viagem" → 3 versões de Floripa → roteiro (dia a dia, clima, chegada, onde ficar, orçamento, plano B de chuva, PDF pela impressão do navegador, compartilhar).
 - **Estado na URL:** [src/prototype/params.ts](src/prototype/params.ts) tem o schema Zod (servidor) e [src/prototype/query.ts](src/prototype/query.ts) a codificação sem Zod (cliente). Um teste garante que os padrões dos dois batem.
@@ -301,7 +310,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 - **Mascote (regra de 09/11/2026, revista em 30/11/2026):** fala só nos momentos-chave (escolha do destino, sugestões, orçamento que não fecha; no roteiro saiu do topo para dar lugar ao Dia 1) e anda pela barra do quiz puxando a mala ([src/app/(pt)/prototipo/_ui/PackingTrack.tsx](src/app/(pt)/prototipo/_ui/PackingTrack.tsx)); nas perguntas, a dica vira texto. Ícones sempre ligados ao contexto (nada de brilho genérico).
 - **Mascote:** a coruja-buraqueira das dunas da Joaquina e do Campeche ([src/app/(pt)/prototipo/_ui/Mascot.tsx](src/app/(pt)/prototipo/_ui/Mascot.tsx)). Diz uma frase útil por tela e tem 3 humores (feliz, pensando, comemorando). É só SVG + CSS. Nome e desenho final dependem da identidade visual.
 - **Conhecimento local manual:** em [src/prototype/local-facts.ts](src/prototype/local-facts.ts) (praias só com acesso por trilha ou barco, naturismo). **Precisa da sua revisão**; os itens com `review: true` são os duvidosos.
-- **Termos do Open-Meteo:** a API gratuita é só para uso não comercial. Antes de lançar, assinar o plano comercial ou trocar a fonte (previsão e histórico).
+- **Termos do Open-Meteo:** a API gratuita é só para uso não comercial. A previsão já saiu dele (01/12/2026: MET Norway + alertas do INMET por `/api/tempo`); falta o histórico climático antes de monetizar.
 - **Quiz por destino** (`quizFor` em [src/prototype/quiz.ts](src/prototype/quiz.ts)): as mesmas 10 telas, sem praia nem "mar agitado" na serra, sem Uber ou ônibus onde não existem, e com o nome do destino nos títulos.
 - **Dados em tempo de execução** ([src/prototype/runtime.ts](src/prototype/runtime.ts)): o motor lê `src/prototype/runtime/<destino>.json`, gerado por `npm run data:runtime`, com só os lugares visíveis, as tags usadas, os campos editoriais dos rascunhos e as fotos revisadas. Cada página carrega só o destino da viagem (`loadDestination`). **Rode `npm run data:runtime` depois de mudar qualquer dado** (importação, rascunhos, revisão, fotos, renomeação); um teste falha se o arquivo estiver desatualizado.
 - **Ícones em sprite** (`IconSprite` no layout): cada ícone é definido uma vez e cada uso é um `<use href>`.
@@ -375,11 +384,13 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 
 ## Nome e marca
 
-- **Nome:** Planejaí. No domínio e no código fica `planejai`, sem acento. Logo e títulos mostram "Planeja**í**" ou "Planeja aí", para fixar a pronúncia.
-- Os documentos antigos chamam o projeto de "Planejador de Viagens". É o mesmo projeto.
-- O slogan precisa falar de viagem. Ideias: *Planejaí: sua viagem pronta, do seu jeito.* / *Diz quem vai e quanto quer gastar. O resto, Planejaí.* / *Férias planejadas, feriado emendado.*
-- **Descartados:** Zarpar, Roteiro Floripa (pode virar nome da campanha de lançamento: "Roteiro Floripa, by Planejaí"), NexTrip, CustomTrip.
-- **Domínio:** `planejai.com.br`, decidido em 09/11/2026 e comprado em 30/11/2026 (DNS a configurar). Ficam pendentes .app/.com e o INPI, nas classes 39 e 42.
+- **Nome (01/12/2026): Roteiro SC**, no domínio `roteirosc.com.br`. Escolhido pelos domínios livres, pela proposta (roteiro pronto) e pela área de atuação (só SC por enquanto). Logo e títulos escrevem "Roteiro **SC**", nunca "roteirosc".
+- **Antes:** "Planejador de Viagens" (documentos antigos) e "Planejaí" (até 01/12/2026). É o mesmo projeto. `planejai.com.br` (comprado em 30/11/2026) deve redirecionar (301) para `roteirosc.com.br` e fica guardado para uma eventual marca nacional.
+- **Identificadores internos continuam `planejai`:** pasta e repo, `package.json`, o Worker (`planejai.orlandokauan-barros.workers.dev`), chaves do `localStorage` (`planejai:viagens:v1`, `planejai-theme`…, trocar apagaria as viagens salvas) e a tag interna `planejai=stroll`. Não aparecem para o usuário.
+- **Slogan da home:** "Diz quem vai e quanto quer gastar. A gente monta o roteiro."
+- **Cuidado de marca:** não imitar a identidade oficial do governo de SC nem da Santur (brasão, placas). Somos um produto independente.
+- **Descartados:** Planejaí, Tripper, Zarpar, NexTrip, CustomTrip. "Roteiro Floripa, by Roteiro SC" pode ser campanha de lançamento.
+- **Pendente:** DNS de `roteirosc.com.br`, 301 de `planejai.com.br` e o INPI, nas classes 39 e 42.
 
 ## Contas
 
@@ -401,10 +412,16 @@ Use só as contas pessoais abaixo. Nunca use as contas do trabalho nem mencione 
 
 ## Pendências
 
-- Configurar o DNS de `planejai.com.br` (o `/prototipo` continua `noindex`) e registrar no INPI.
+- **Anúncios (AdSense), decidido em 01/12/2026 ouvindo growth, produto, SEO e UX: não ligar agora.** Gatilho: `SITE.indexable` ativo, 20+ guias bons, 30 mil+ pageviews/mês orgânicos, CWV verde em campo e afiliados ligados sem cobrir os custos. Antes: consentimento de cookies (CMP certificada), `ads.txt`, páginas de privacidade, contato e sobre, CSP. Forma: slots manuais (Auto ads desligado), rótulo "Publicidade", altura reservada, script só ao rolar; 300×250 na lateral abaixo do cartão do planejador e, no celular, um slot entre seções depois do 2º bloco; nunca acima da dobra, perto do CTA ou no app; concorrentes bloqueados. Até lá a lateral fica com o planejador e, depois, afiliado marcado.
+
+- Configurar o DNS de `roteirosc.com.br` e o 301 de `planejai.com.br` (o site continua `noindex` até ligar `SITE.indexable`), e registrar "Roteiro SC" no INPI.
 - Revisar a tabela bairro → região em `data/floripa/neighborhood-regions.json`, porque a divisão foi um palpite.
 - Lacunas no OSM: Açores e Solidão só existem como localidade sem "Praia" no nome, por isso ficaram de fora. Melhor corrigir no próprio OSM (`natural=beach` + `name`). A Fortaleza de Ratones (na ilha) e a Draga ficaram sem bairro.
 - Validar as regras de CLT com um advogado trabalhista antes de lançar o otimizador de férias.
 - Validar acesso, custo e termos de cada API e afiliado (Travelpayouts, ClickBus, Booking etc.).
 - LGPD: geolocalização, WhatsApp, dados de crianças (só idade, nunca nome).
+- Páginas de conteúdo: plano em [docs/conteudo-plano.md](docs/conteudo-plano.md) e desenho em [docs/desenho-paginas-publicas.md](docs/desenho-paginas-publicas.md) (aprovado). O piloto de 3 páginas aguarda a validação do tech lead. **JS (02/12/2026):** os cerca de 173 KB gzip das páginas de conteúdo (≈150 KB de React + Next) ficam aceitos; a meta passa a ser LCP, INP e CLS no verde com tráfego real, e menos de 100 KB vira objetivo, não bloqueio. HTML puro fora do Next só se o campo mostrar problema.
+- **Créditos (01/12/2026):** rodapé de uma linha mais a página `/creditos`; o crédito de foto é um "i" na foto. Não voltar a créditos longos na tela (pedido do tech lead).
+- **Próximas fases:** medir o tempo do motor em celular fraco (Chrome headless com a CPU 4 a 6 vezes mais lenta; o alvo é menos de 300 ms); se passar disso, dividir o destino por região antes de pensar em backend. Backend (Worker + D1) só entra para gravar dados (conta, viagens entre aparelhos, painel de negócios) ou para usar chaves secretas (afiliados, preço em tempo real).
+- `data:enrich:apply` preserva rascunhos já revisados desde 02/12/2026; use `--force` só para substituir de propósito.
 - Roteiros públicos de usuários (bom para SEO, exige moderação) e reserva direta na plataforma: ainda sem decisão.

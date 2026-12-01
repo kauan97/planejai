@@ -8,7 +8,42 @@ import { DESTINATIONS } from "../data/destinations";
 import type { TripParams } from "./params";
 import type { Lang } from "../i18n/lang";
 
-export type QuizOption = { value: string; label: string; emoji: string; hint?: string };
+export type QuizOption = {
+  value: string;
+  label: string;
+  emoji: string;
+  hint?: string;
+  /** Multi-choice screens: picking it clears the others, and picking another clears it ("Jantar e cama" vs "Balada"). */
+  exclusive?: boolean;
+};
+
+/** Who goes: some answers only make sense for some groups ("Primeira viagem com bebê" needs a baby). */
+export type Party = { adultos: number; criancas: readonly number[] };
+
+/** Next selection after a tap on a multi-choice screen (quiz and "Personalizar" share it). */
+export function toggleOption(screen: QuizScreen, selected: readonly string[], value: string): string[] {
+  if (selected.includes(value)) return selected.filter((x) => x !== value);
+  const option = screen.options.find((o) => o.value === value);
+  if (option?.exclusive) return [value];
+  const kept = selected.filter((x) => !screen.options.find((o) => o.value === x)?.exclusive);
+  return [...kept, value].slice(-(screen.multi?.max ?? 1));
+}
+
+/** Babies: up to 3 years old. */
+const BABY_MAX_AGE = 3;
+/** Small kids keep a couple at home at night ("Balada" disappears when nobody else can stay with them). */
+const PARTY_MIN_AGE = 12;
+
+/** Options that do not fit the group, per screen. Without a party (old callers) nothing is dropped. */
+function unfitFor(party: Party | undefined, key: keyof TripParams): string[] {
+  if (!party) return [];
+  const couple = party.adultos >= 2;
+  const baby = party.criancas.some((a) => a <= BABY_MAX_AGE);
+  const smallKids = party.criancas.some((a) => a < PARTY_MIN_AGE);
+  if (key === "ocasiao") return [...(baby ? [] : ["first_trip_with_baby"]), ...(couple ? [] : ["honeymoon", "proposal", "friends"])];
+  if (key === "noite") return smallKids && party.adultos <= 2 ? ["party"] : [];
+  return [];
+}
 
 export type QuizScreen = {
   key: keyof TripParams;
@@ -72,11 +107,13 @@ export const QUIZ: QuizScreen[] = [
   {
     key: "noite",
     title: "E a noite?",
+    subtitle: "Pode escolher mais de um",
+    multi: { max: 3 },
     options: [
       { value: "live_music", label: "Barzinho com música ao vivo", emoji: "🎸" },
       { value: "party", label: "Balada", emoji: "🪩" },
       { value: "sunset_drinks", label: "Pôr do sol com drink", emoji: "🍹" },
-      { value: "early_night", label: "Jantar e cama", emoji: "😴" },
+      { value: "early_night", label: "Jantar e cama", emoji: "😴", exclusive: true },
     ],
   },
   {
@@ -178,7 +215,7 @@ const WORDS: Record<Lang, QuizWords> = {
         subtitle: "Podés elegir más de uno",
         options: { raiz: "Comida casera y mariscos", quiet: "Restaurante tranquilo", fine_dining: "Alta cocina", local: "Comida típica de la zona" },
       },
-      noite: { title: "¿Y la noche?", options: { live_music: "Bar con música en vivo", party: "Boliche", sunset_drinks: "Atardecer con un trago", early_night: "Cena y a dormir" } },
+      noite: { title: "¿Y la noche?", subtitle: "Podés elegir más de uno", options: { live_music: "Bar con música en vivo", party: "Boliche", sunset_drinks: "Atardecer con un trago", early_night: "Cena y a dormir" } },
       locomocao: { title: "", options: { own_car: "Auto propio", rental_car: "Auto alquilado", ride_hailing: "Uber o 99", public_transit: "Colectivo", walk_bike: "Bici y a pie" } },
       badalado: { title: "¿Lugar de moda o escondido?", options: { popular: "Donde va todo el mundo", hidden: "Lo que solo conocen los locales", mix: "Un poco de cada uno" } },
       conhece: {
@@ -230,9 +267,12 @@ function quizIn(lang: Lang): QuizScreen[] {
  * where there is none (destinations.ts), and the destination's own name. "Me recomende" (auto)
  * keeps every option, since the answers help choose the destination.
  */
-export function quizFor(destino: TripParams["destino"], lang: Lang = "pt"): QuizScreen[] {
+export function quizFor(destino: TripParams["destino"], lang: Lang = "pt", party?: Party): QuizScreen[] {
   const W = WORDS[lang];
-  const base = quizIn(lang);
+  const base = quizIn(lang).map((q) => {
+    const unfit = unfitFor(party, q.key);
+    return unfit.length ? { ...q, options: q.options.filter((o) => !unfit.includes(o.value)) } : q;
+  });
   if (destino === "auto") {
     return base.map((q) =>
       q.key === "locomocao" ? { ...q, title: W.moveThere } : q.key === "conhece" ? { ...q, title: W.knowsAuto, options: q.options.map(({ hint: _, ...o }) => o) } : q,
@@ -266,20 +306,20 @@ export function quizFor(destino: TripParams["destino"], lang: Lang = "pt"): Quiz
 }
 
 /** Quiz questions still open after "Conte sua viagem": the ones the text already answered are skipped. */
-export function pendingQuiz(destino: TripParams["destino"], answered: readonly string[], lang: Lang = "pt"): QuizScreen[] {
-  return coreQuiz(destino, lang).filter((q) => !answered.includes(q.key));
+export function pendingQuiz(destino: TripParams["destino"], answered: readonly string[], lang: Lang = "pt", party?: Party): QuizScreen[] {
+  return coreQuiz(destino, lang, party).filter((q) => !answered.includes(q.key));
 }
 
 /** `ja` in the URL: the quiz keys the free text answered ("lugares,ocasiao"). Unknown keys are ignored. */
 export const parseAnswered = (raw: string | undefined): string[] => (raw ?? "").split(",").filter((k) => (CORE_KEYS as readonly string[]).includes(k));
 
 /** The 4 quiz screens for a destination, in CORE_KEYS order. */
-export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt"): QuizScreen[] {
-  const all = quizFor(destino, lang);
+export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt", party?: Party): QuizScreen[] {
+  const all = quizFor(destino, lang, party);
   return CORE_KEYS.map((key) => all.find((q) => q.key === key)!);
 }
 
 /** The other 6 questions: the itinerary's "Ajustar o roteiro" panel. */
-export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt"): QuizScreen[] {
-  return quizFor(destino, lang).filter((q) => !(CORE_KEYS as readonly string[]).includes(q.key));
+export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", party?: Party): QuizScreen[] {
+  return quizFor(destino, lang, party).filter((q) => !(CORE_KEYS as readonly string[]).includes(q.key));
 }

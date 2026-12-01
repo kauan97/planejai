@@ -1,0 +1,975 @@
+[
+  {
+    "id": "trilha-costao-pinho",
+    "kind": "trail",
+    "display_name": "Trilha do Costão do Pinho",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 14,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha pelo costão junto à Praia do Pinho, praia naturista da Interpraias; leve isso em conta."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt"
+    },
+    "review_notes": [
+      "Fica junto à praia naturista; avisar isso no roteiro.",
+      "OSM não informa extensão nem dificuldade."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386819810",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Fica na praia naturista do Pinho: aviso no motivo e idade mínima 14; manter só esta das três trilhas do Pinho.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-da-antena",
+    "kind": "trail",
+    "display_name": "Trilha da Antena",
+    "skip": {
+      "reason": "Sem destino, extensão nem vista nas fontes; só o nome sugere antena. Não entra sem confirmação."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.5,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra no morro de Pioneiros, no norte de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt"
+    },
+    "review_notes": [
+      "Nome sugere subida até uma antena no topo; confirmar se há vista.",
+      "OSM não informa extensão nem dificuldade."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386838641",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Sem destino, extensão nem vista nas fontes; só o nome sugere antena. Não entra sem confirmação.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-da-antena-pinho",
+    "kind": "trail",
+    "display_name": "Trilha da Antena (Pinho)",
+    "skip": {
+      "reason": "Sem destino nem vista nas fontes e na praia naturista do Pinho; possível acesso técnico, não turístico."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra no morro acima da Praia do Pinho."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt"
+    },
+    "review_notes": [
+      "Nome sugere subida até uma antena; confirmar se há vista e se não é só acesso técnico.",
+      "OSM não informa extensão nem dificuldade."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386824967",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1414165821",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Sem destino nem vista nas fontes e na praia naturista do Pinho; possível acesso técnico, não turístico.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-da-pedreira",
+    "kind": "trail",
+    "display_name": "Trilha da Pedreira",
+    "skip": {
+      "reason": "Nome de pedreira, sem destino nem sinal de uso turístico; risco de área privada ou insegura."
+    },
+    "affinity": {
+      "nature": 0.5,
+      "effort": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra nos morros do norte de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt"
+    },
+    "review_notes": [
+      "Nome sugere área de pedreira; confirmar se é trilha turística e segura.",
+      "OSM não informa extensão nem destino."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386819012",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/456493532",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Nome de pedreira, sem destino nem sinal de uso turístico; risco de área privada ou insegura.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-do-dedega",
+    "kind": "trail",
+    "display_name": "Trilha do Dedega",
+    "skip": {
+      "reason": "Sem bairro, destino nem uso turístico nas fontes; trilha do interior de Itapema."
+    },
+    "affinity": {
+      "nature": 0.5,
+      "effort": 0.5,
+      "hidden_gem": 0.6,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra no interior de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt"
+    },
+    "review_notes": [
+      "Sem bairro nem destino no OSM; confirmar se é trilha turística.",
+      "OSM não informa extensão nem dificuldade."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386791376",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Sem bairro, destino nem uso turístico nas fontes; trilha do interior de Itapema.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-do-machado",
+    "kind": "trail",
+    "display_name": "Trilha do Machado",
+    "skip": {
+      "reason": "Trilha do interior de Itapema sem destino, sem iluminação e sem uso turístico indicado."
+    },
+    "affinity": {
+      "nature": 0.5,
+      "effort": 0.5,
+      "hidden_gem": 0.6,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra no Sertãozinho, interior de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt",
+      "lit": "no"
+    },
+    "review_notes": [
+      "Confirmar destino da trilha e se é turística.",
+      "Sem iluminação (lit=no); só de dia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/397253478",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Trilha do interior de Itapema sem destino, sem iluminação e sem uso turístico indicado.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-do-pinho",
+    "kind": "trail",
+    "display_name": "Trilha do Pinho",
+    "skip": {
+      "reason": "Sobrepõe trilha-costao-pinho (400 m) e fica na praia naturista; manter só aquela."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra na Praia do Pinho, na Interpraias."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt"
+    },
+    "review_notes": [
+      "Pode se sobrepor às trilhas do Costão e da Antena do Pinho; confirmar se não é duplicata.",
+      "Fica junto à praia naturista."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386819811",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Sobrepõe trilha-costao-pinho (400 m) e fica na praia naturista; manter só aquela.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-estaleirinho",
+    "kind": "trail",
+    "display_name": "Trilha do Estaleirinho",
+    "skip": {
+      "reason": "Sem destino nem extensão nas fontes; pode ser só estrada de cascalho do morro."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "photogenic": 0.4,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de cascalho no morro do Estaleirinho, na Interpraias."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "gravel"
+    },
+    "review_notes": [
+      "Confirmar destino e extensão da trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386990756",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Sem destino nem extensão nas fontes; pode ser só estrada de cascalho do morro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-pico-da-bandeira",
+    "kind": "trail",
+    "display_name": "Trilha do Pico da Bandeira",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.5,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 8,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até o Pico da Bandeira, morro do Gravatá, em Penha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de piso, dificuldade ou extensão; tudo inferido pelo nome.",
+      "Confirmar se há vista do topo e a direção (pôr do sol?)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1133139858",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha de morro de Penha sem dado de piso ou dificuldade: manhã, 8 anos ou mais e sunset fora (destino a confirmar).",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-praia-da-faceira",
+    "kind": "trail",
+    "display_name": "Trilha da Praia da Faceira",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.6,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até a Praia da Faceira, na região da Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de piso ou extensão.",
+      "A Praia da Faceira não está no lote; confirmar se tem acesso só por trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1263349846",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha ecológica de Penha com sinalização em implantação (guia local): só de manhã e criança a partir de 6 anos.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-praia-da-paca",
+    "kind": "trail",
+    "display_name": "Trilha da Praia da Paca",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.6,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até a Praia da Paca, em Penha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de piso ou extensão.",
+      "Confirmar se a Praia da Paca só tem acesso por trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1133142947",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha ecológica de Penha com sinalização em implantação (guia local): só de manhã e criança a partir de 6 anos.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-praia-galheta",
+    "kind": "trail",
+    "display_name": "Trilha da Praia da Galheta",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.6,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha até a Praia da Galheta, no Gravatá, em Penha."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Sem tags de piso ou extensão.",
+      "Confirmar se a Praia da Galheta só tem acesso por trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/97537242",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha ecológica de Penha com sinalização em implantação (guia local): só de manhã e criança a partir de 6 anos.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-praia-grossa",
+    "kind": "trail",
+    "display_name": "Trilha da Praia Grossa",
+    "skip": {
+      "reason": "Vários trechos soltos do OSM e sem ponto de partida; manter trilha-praia-grossa-br-101, a mais completa."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "beach_quiet": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilhas de areia que levam à Praia Grossa, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "São vários trechos no OSM; confirmar o ponto de partida mais usado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386822640",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822641",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822644",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822645",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822646",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822647",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Vários trechos soltos do OSM e sem ponto de partida; manter trilha-praia-grossa-br-101, a mais completa.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "trilha-praia-grossa-br-101",
+    "kind": "trail",
+    "display_name": "Trilha da Praia Grossa pela BR-101",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.5,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de terra bem marcada que desce da BR-101 até a Praia Grossa."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt",
+      "sac_scale": "hiking",
+      "trail_visibility": "excellent"
+    },
+    "review_notes": [
+      "Começa na BR-101; confirmar onde estacionar com segurança.",
+      "Pode ser redundante com a Trilha da Praia Grossa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386822648",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Rota mais completa e bem marcada (prefeitura: ~4 km); sair cedo, 6 anos ou mais, duração de ida e volta maior.",
+      "at": "2026-12-01"
+    }
+  }
+]

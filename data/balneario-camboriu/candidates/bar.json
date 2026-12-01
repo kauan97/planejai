@@ -1,0 +1,450 @@
+[
+  {
+    "id": "4avenida-lounge-bar",
+    "kind": "bar",
+    "name": "4Avenida Lounge Bar",
+    "osm": "node/11168360008",
+    "geo": {
+      "lat": -27.00163,
+      "lng": -48.632642
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11168360008",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "a-bodega",
+    "kind": "bar",
+    "name": "A Bodega",
+    "osm": "node/5874165332",
+    "geo": {
+      "lat": -26.773679,
+      "lng": -48.656761
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5874165332",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "argos-gastropub",
+    "kind": "bar",
+    "name": "Argos Gastropub",
+    "osm": "node/4992824721",
+    "geo": {
+      "lat": -27.003299,
+      "lng": -48.622752
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4992824721",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-cancha-de-bocha-do-valdemar",
+    "kind": "bar",
+    "name": "Bar e Cancha de Bocha do Valdemar",
+    "osm": "node/4314958765",
+    "geo": {
+      "lat": -27.094995,
+      "lng": -48.625784
+    },
+    "neighborhood": "varzea",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "745",
+      "addr:street": "Rua 700",
+      "addr:suburb": "Várzea",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4314958765",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "bierhaus",
+    "kind": "bar",
+    "name": "Bierhaus",
+    "osm": "node/3942526177",
+    "geo": {
+      "lat": -26.802413,
+      "lng": -48.613119
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3942526177",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "carrancas",
+    "kind": "bar",
+    "name": "Carrancas",
+    "osm": "node/10706702777",
+    "geo": {
+      "lat": -26.785037,
+      "lng": -48.5942
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10706702777",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "cervejaria-barra-sul",
+    "kind": "bar",
+    "name": "Cervejaria Barra Sul",
+    "osm": "node/11913773335",
+    "geo": {
+      "lat": -27.009719,
+      "lng": -48.616507
+    },
+    "neighborhood": "jardim-parque-bandeirantes",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "43",
+      "addr:street": "Rua Nicolau Barreto",
+      "addr:suburb": "nova esperança",
+      "amenity": "pub",
+      "opening_hours": "Mo-Su 10:00-22:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11913773335",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "chaplin-bar",
+    "kind": "bar",
+    "name": "Chaplin Bar",
+    "osm": "node/7004229901",
+    "geo": {
+      "lat": -26.988569,
+      "lng": -48.63084
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2200",
+      "addr:street": "Avenida Atlântica",
+      "addr:suburb": "Centro",
+      "amenity": "pub",
+      "opening_hours": "Su-Th 12:00-01:30; Fr-Sa 12:00-02:00",
+      "outdoor_seating": "yes",
+      "phone": "+55 47 3366 1227"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004229901",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "gertrudes-bier",
+    "kind": "bar",
+    "name": "Gertrudes Bier",
+    "osm": "node/2612254400",
+    "geo": {
+      "lat": -26.771364,
+      "lng": -48.648984
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "361",
+      "addr:street": "Avenida Nereu Ramos",
+      "addr:suburb": "Centro",
+      "amenity": "biergarten",
+      "phone": "+55 47 3347-0040"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2612254400",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "malagueta",
+    "kind": "bar",
+    "name": "Malagueta",
+    "osm": "node/7217205235",
+    "geo": {
+      "lat": -27.100298,
+      "lng": -48.614172
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7217205235",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mestre-cervejeiro-com",
+    "kind": "bar",
+    "name": "Mestre-Cervejeiro.com",
+    "osm": "node/8077911681",
+    "geo": {
+      "lat": -27.001976,
+      "lng": -48.626571
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2240",
+      "addr:street": "3ª Avenida",
+      "addr:suburb": "Centro",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8077911681",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "oceania",
+    "kind": "bar",
+    "name": "Oceanía",
+    "osm": "node/10706702778",
+    "geo": {
+      "lat": -26.780539,
+      "lng": -48.597912
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10706702778",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pastelao-chopp-bar",
+    "kind": "bar",
+    "name": "Pastelão Chopp Bar",
+    "osm": "node/11173106191",
+    "geo": {
+      "lat": -27.133386,
+      "lng": -48.598519
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173106191",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "penhasco-cervejaria",
+    "kind": "bar",
+    "name": "Penhasco Cervejaria",
+    "osm": "way/684387277",
+    "geo": {
+      "lat": -26.811783,
+      "lng": -48.665845
+    },
+    "neighborhood": "sao-cristovao",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "1683",
+      "addr:street": "Rodovia João Batista Sérgio Murad",
+      "addr:suburb": "São Cristóvão",
+      "amenity": "pub",
+      "contact:instagram": "https://www.instagram.com/penhascocervejaria/",
+      "opening_hours": "Th-Su 09:00-18:00",
+      "phone": "+55 47 99621-1403"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/684387277",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "rancho-da-canoa",
+    "kind": "bar",
+    "name": "Rancho da Canoa",
+    "osm": "node/10728259826",
+    "geo": {
+      "lat": -26.785401,
+      "lng": -48.627814
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728259826",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "rapa-nui-bar",
+    "kind": "bar",
+    "name": "Rapa Nui Bar",
+    "osm": "node/10728259825",
+    "geo": {
+      "lat": -26.784691,
+      "lng": -48.629183
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728259825",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "saloon-snooker-bar",
+    "kind": "bar",
+    "name": "Saloon Snooker Bar",
+    "osm": "node/11013391926",
+    "geo": {
+      "lat": -26.991506,
+      "lng": -48.629166
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2554",
+      "addr:street": "Avenida Atlântica",
+      "amenity": "pub",
+      "contact:phone": "+55 47 3363 5158"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11013391926",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "the-wine-pub-balneario-shopping",
+    "kind": "bar",
+    "name": "The Wine Pub - Balneário Shopping",
+    "osm": "node/12608786937",
+    "geo": {
+      "lat": -26.992777,
+      "lng": -48.647318
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Santa Catarina",
+      "addr:suburb": "Estados",
+      "amenity": "pub",
+      "opening_hours": "Mo-Su 11:00-23:00",
+      "phone": "+55 47 99940 7191"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12608786937",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

@@ -1,0 +1,176 @@
+.track {
+  position: relative;
+  height: 64px;
+  /* Room for the goal and the owl at the end, so they never touch the screen edge. */
+  margin: 0 22px 0 10px;
+}
+
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  background-image: repeating-linear-gradient(90deg, transparent 0 10px, color-mix(in srgb, var(--line) 90%, transparent) 10px 14px);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  width: var(--to);
+  border-radius: inherit;
+  background: var(--brand);
+  animation: fill 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.goal {
+  position: absolute;
+  right: -10px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--brand);
+}
+
+.goal[data-arrived] {
+  animation: takeoff 1.2s 0.9s ease-in-out both;
+}
+
+/* The owl and its suitcase walk from the previous answer to this one. */
+.traveler {
+  position: absolute;
+  bottom: 10px;
+  left: var(--to);
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  transform: translateX(-70%);
+  animation: walk 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+
+.owl {
+  display: block;
+  line-height: 0;
+  transform-origin: 50% 100%;
+  animation: waddle 0.22s ease-in-out 4 alternate;
+}
+
+.suitcase {
+  display: block;
+  margin-right: -4px;
+  transform-origin: 80% 100%;
+  animation: rattle 0.22s ease-in-out 4 alternate;
+}
+
+.case {
+  fill: var(--accent);
+  stroke: color-mix(in srgb, var(--accent) 60%, var(--ink));
+  stroke-width: 1.2;
+}
+
+.handle,
+.strap {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 55%, var(--ink));
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.strap {
+  opacity: 0.35;
+}
+
+.wheel {
+  fill: var(--ink);
+}
+
+/* "+ protetor solar": pops above the suitcase, then fades. */
+.pop {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: -4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 14px -8px rgb(16 24 32 / 0.35);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  animation: pop 2.4s 0.8s ease both;
+}
+
+@keyframes walk {
+  from {
+    left: var(--from);
+  }
+}
+@keyframes fill {
+  from {
+    width: var(--from);
+  }
+}
+@keyframes waddle {
+  from {
+    transform: rotate(-7deg) translateY(0);
+  }
+  to {
+    transform: rotate(7deg) translateY(-2px);
+  }
+}
+@keyframes rattle {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes takeoff {
+  50% {
+    transform: translate(4px, -10px) rotate(-12deg);
+  }
+  100% {
+    transform: translate(18px, -26px) rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track * {
+    animation: none !important;
+  }
+  .pop {
+    opacity: 1;
+  }
+}
+
+/* After .pop (same specificity): past the middle the label opens to the left of the suitcase. */
+.popLeft {
+  left: auto;
+  right: -4px;
+}

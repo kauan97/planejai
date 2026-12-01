@@ -1,0 +1,109 @@
+{
+  "destino": "florianopolis",
+  "pagina": "sem-carro",
+  "tipo": "como-se-preparar",
+  "title": "Florianópolis sem carro: onde ficar, ônibus e aplicativos",
+  "description": "Florianópolis sem carro: em que bairro ficar, como pagar o ônibus e usar os terminais, quando o aplicativo compensa e o que dá para fazer a pé ou de barco.",
+  "h1": "Florianópolis sem carro: onde ficar e como se locomover",
+  "queryAlvo": "florianópolis sem carro",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Consórcio Fênix: cartão Turista, pontos de venda, integração e aplicativo Floripa no Ponto",
+      "url": "https://www.consorciofenix.com.br/welcome",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Diário do Transporte (27/12/2025): ônibus de Florianópolis deixam de aceitar dinheiro a bordo em janeiro de 2026",
+      "url": "https://diariodotransporte.com.br/2025/12/27/florianopolis-sc-acaba-com-pagamento-em-dinheiro-nos-onibus-a-partir-de-janeiro-de-2026/",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Diário do Transporte (30/03/2026): pagamento por Pix no validador dos ônibus a partir de abril de 2026",
+      "url": "https://diariodotransporte.com.br/2026/03/30/florianopolis-sc-adota-pagamento-por-pix-diretamente-na-catraca-dos-onibus/",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Melhores Destinos: Costa da Lagoa, acesso por barco a partir do trapiche da Lagoa da Conceição",
+      "url": "https://guia.melhoresdestinos.com.br/costa-da-lagoa-65-437-l.html",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "OpenStreetMap (terminais de integração, rodoviária, distâncias e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Dá para viajar a Florianópolis sem carro se a hospedagem ficar no **Centro**, na **Lagoa da Conceição** ou num bairro de praia com comércio e terminal de ônibus, como **Canasvieiras**. O que não funciona sem carro é atravessar a ilha todo dia: as distâncias são grandes e o ônibus entre regiões costuma passar por um terminal de integração. A conta que funciona é simples: escolha uma base, faça a pé o que está perto e reserve ônibus ou aplicativo para um passeio maior por dia.\n\nAbaixo, onde ficar, como pagar o ônibus, quando o aplicativo compensa e o que dá para fazer a pé ou de barco."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Onde ficar em Florianópolis sem carro",
+      "md": "- **Centro:** a Rodoviária Rita Maria e o terminal de integração do Centro ficam a uma caminhada do Mercado Público, da Praça XV e dos museus. É a base mais prática para quem chega de ônibus, mas não tem praia de mar aberto.\n- **Lagoa da Conceição:** tem terminal no bairro, restaurantes à beira da lagoa, o barco para a Costa da Lagoa e a trilha das dunas até a Joaquina. Fica no meio da ilha, perto do Leste e a caminho do Sul.\n- **Norte da Ilha:** Canasvieiras tem terminal de integração e praia de baía; para a família que quer mar calmo todo dia sem depender de carro, é a opção mais simples.\n- **Sul da Ilha:** bonito, mas o mais difícil sem carro. O aplicativo pode demorar a chegar, e as praias ficam espalhadas.\n\nA comparação completa, com o que pesa contra cada região, está em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Ônibus em Florianópolis: terminais e como pagar",
+      "md": "O transporte coletivo da cidade é organizado em **terminais de integração**, em bairros como Centro, Trindade, Lagoa da Conceição, Canasvieiras, Rio Tavares e Santo Antônio de Lisboa. Muitas viagens entre regiões fazem a troca de linha num deles.\n\nDesde janeiro de 2026 os ônibus **não aceitam dinheiro a bordo**. Dá para pagar com cartão, pelo aplicativo **Floripa no Ponto** ou com Pix no validador, que começou a funcionar em abril de 2026. Para quem está de passagem existe o **cartão Turista**, vendido nas bilheterias dos terminais; outros pontos de venda, confira no site do Consórcio Fênix, que opera o sistema. O cartão permite trocar de linha sem pagar de novo dentro de três horas, segundo o consórcio; confira as regras atuais.\n\nO aplicativo mostra as linhas e os ônibus em tempo real, monta o trajeto e vende a passagem avulsa. A passagem avulsa pelo app não dá integração: para trocar de linha sem pagar de novo, use o cartão. Use o app para saber a linha e a troca até o seu bairro e para ver se há linha do aeroporto até a hospedagem. Tarifas e formas de pagamento mudaram em 2026: confira no site do Consórcio Fênix antes de viajar."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Aplicativo e táxi: quando compensam",
+      "md": "Para chegar do aeroporto com mala, voltar de um jantar ou ligar dois pontos que o ônibus só une com troca, o aplicativo resolve. Ele atende melhor no Centro, na Lagoa e no Norte. No Sul da Ilha e nas praias mais isoladas a espera pode ser longa: antes de descer na praia, veja se há carro por perto para a volta, ou volte de ônibus.\n\nNo verão, o trânsito da SC-401 e das pontes pesa igual para o carro alugado e para o aplicativo. Sair cedo e ficar numa região por dia rende mais do que qualquer meio de transporte. Para agrupar os passeios, veja [o que fazer em Florianópolis](/destinos/florianopolis/o-que-fazer) região por região."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "A pé no Centro: mercado, museus e a Beira-Mar Norte",
+      "intro": "Do terminal do Centro, o Mercado Público e a Casa da Alfândega ficam ao lado; o Museu Victor Meirelles e a Catedral, a poucos quarteirões. Quem quer caminhar mais segue pela Beira-Mar Norte até o trapiche, de frente para a baía.",
+      "ids": [
+        "mercado-publico-aldirio-simoes",
+        "casa-da-alfandega",
+        "museu-victor-meirelles",
+        "catedral-metropolitana",
+        "trapiche-da-beira-mar",
+        "mirante-da-beira-mar"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "A pé ou de barco na Lagoa e na Barra da Lagoa",
+      "intro": "No centrinho da Lagoa, o Monumento à Rendeira fica perto do terminal, e pela trilha das dunas se chega a pé à Joaquina. Os barcos para a Costa da Lagoa, vila sem acesso de carro, saem do trapiche no início da Lagoa e vão margeando a costa; a Praia do Saquinho fica nessa margem. Na Barra da Lagoa, a praia, o Projeto Tamar e a Trilha das Piscinas estão a uma caminhada um do outro.",
+      "ids": [
+        "monumento-a-rendeira",
+        "trilha-dunas-da-joaquina",
+        "praia-do-saquinho",
+        "praia-da-barra-da-lagoa",
+        "projeto-tamar-florianopolis",
+        "trilha-das-piscinas"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para a viagem sem carro dar certo",
+      "itens": [
+        "Antes de reservar, veja no mapa se a hospedagem fica a uma caminhada de um terminal de integração ou de um ponto com linha para o Centro.",
+        "Baixe o Floripa no Ponto antes de chegar: dentro do ônibus não se paga em dinheiro. Se for trocar de linha, compre o cartão, porque a passagem avulsa pelo app não faz integração.",
+        "Um passeio longe por dia; o resto, perto da base.",
+        "Praias só por trilha, como a Lagoinha do Leste e Naufragados, exigem chegar ao início da trilha e voltar com luz: planeje a ida e a volta antes de sair. As opções estão em [trilhas em Florianópolis](/destinos/florianopolis/trilhas).",
+        "Mudar de lado da ilha conforme o vento é mais difícil sem carro: escolha a base pensando nisso, com a ajuda do guia [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento).",
+        "Com criança pequena, uma base de frente para a baía norte poupa ônibus e espera; veja [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+        "Em dia de chuva, o Centro tem museus e o Mercado Público perto do terminal: veja [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro para quem vai sem carro",
+      "texto": "Diga quem vai, quantos dias tem e como prefere se locomover na ilha: o roteiro sai dia a dia, uma região por vez, saindo da sua cidade.",
+      "dias": 4
+    }
+  ]
+}

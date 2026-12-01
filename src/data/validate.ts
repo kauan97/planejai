@@ -307,7 +307,8 @@ function validateCandidates(dir: string, ids: IdMap | null, destination: Destina
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dirs = process.argv.slice(2);
   let failed = 0;
-  for (const dir of dirs.length ? dirs : ["data/floripa"]) {
+  // No arguments: every destination in destinations.ts plus the origins (data/br).
+  for (const dir of dirs.length ? dirs : [...Object.values(DESTINATIONS).map((d) => d.dataDir), "data/br"]) {
     const issues = validate(dir);
     if (issues.length === 0) {
       console.log(`OK: ${dir} válido.`);

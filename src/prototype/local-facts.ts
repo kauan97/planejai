@@ -3,9 +3,11 @@
  * by a resident). In the enrichment step this moves to data/floripa/overrides/ with source "manual".
  */
 
+import type { DestinationId } from "../data/destinations";
+
 export type BeachAccess = { access: "trail" | "boat_or_trail"; note: string; review?: true };
 
-export const BEACH_ACCESS: Record<string, BeachAccess> = {
+const FLORIPA_BEACH_ACCESS: Record<string, BeachAccess> = {
   "praia-da-lagoinha-do-leste": { access: "trail", note: "Acesso só por trilha (cerca de 1h30 desde o Pântano do Sul)" },
   "praia-da-galheta": { access: "trail", note: "Acesso por trilha curta desde a Praia Mole" },
   "praia-do-gravata": { access: "trail", note: "Acesso só por trilha" },
@@ -16,13 +18,47 @@ export const BEACH_ACCESS: Record<string, BeachAccess> = {
 };
 
 /** Official naturism beaches: never for groups with children; flagged for everyone else. */
-export const NATURISM_BEACHES = new Set(["praia-da-galheta"]);
+const FLORIPA_NATURISM = new Set(["praia-da-galheta"]);
 
 /**
  * Beaches that are packed in high season even without a Wikipedia page: never call them
  * "menos conhecida". Review: local knowledge, not a data source.
  */
-export const CROWDED_BEACHES = new Set([
+const FLORIPA_CROWDED = new Set([
   "praia-brava", "praia-mole", "praia-da-barra-da-lagoa", "jurere", "praia-de-canasvieiras", "praia-dos-ingleses",
   "praia-da-joaquina", "praia-do-campeche", "praia-do-santinho", "praia-da-lagoinha",
 ]);
+
+/**
+ * Balneário Camboriú + Itapema + Penha (travel-critic review of 01/12/2026, to be checked by the tech lead).
+ * Praia Grossa: Itapema's city hall publishes the ~4 km trail from the BR-101. Penha's small beaches along
+ * the "trilha ecológica" come from local guides and Wikivoyage (review).
+ */
+const BC_BEACH_ACCESS: Record<string, BeachAccess> = {
+  "praia-grossa": { access: "trail", note: "Acesso por trilha (cerca de 4 km desde a BR-101)", review: true },
+  "praia-do-monge": { access: "trail", note: "Acesso por trilha (trilha ecológica de Penha)", review: true },
+  "praia-sao-roque": { access: "trail", note: "Acesso por trilha (trilha ecológica de Penha)", review: true },
+  "praia-da-estrela": { access: "trail", note: "Acesso por trilha (trilha ecológica de Penha)", review: true },
+  "praia-da-paciencia": { access: "trail", note: "Acesso por trilha (trilha ecológica de Penha)", review: true },
+};
+/** Praia do Pinho: known naturism beach (OSM links the 2026 TJSC news; one source says it is not official). */
+const BC_NATURISM = new Set(["praia-do-pinho"]);
+/** Packed in summer: the city beaches of BC and Itapema, Laranjeiras (cable car) and Penha's Armação. */
+const BC_CROWDED = new Set(["praia-central-centro", "praia-central", "meia-praia", "praia-de-laranjeiras", "praia-da-armacao-do-itapocoroi"]);
+
+/**
+ * Local facts by destination: place ids repeat across destinations ("praia-da-galheta" is in
+ * Florianópolis and in Bombinhas, and only the island one is a naturism beach). A test checks that
+ * every id exists in its own destination.
+ */
+export type LocalFacts = { beachAccess: Record<string, BeachAccess>; naturism: Set<string>; crowded: Set<string> };
+const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set() };
+
+export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
+  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED },
+  urubici: NONE,
+  bombinhas: NONE,
+  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED },
+};
+
+export const localFactsOf = (id: DestinationId): LocalFacts => LOCAL_FACTS[id] ?? NONE;

@@ -1,0 +1,95 @@
+{
+  "destino": "florianopolis",
+  "pagina": "com-criancas",
+  "tipo": "como-se-preparar",
+  "title": "Florianópolis com crianças: praias calmas, passeios e dicas",
+  "description": "Praias de mar calmo, passeios para dias de chuva, horários de sol e o que levar para viajar a Florianópolis com bebê e criança.",
+  "h1": "Florianópolis com crianças: praias calmas, passeios e cuidados",
+  "queryAlvo": "florianópolis com crianças",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, parques e atrações)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Com crianças, Florianópolis funciona melhor nas **praias de baía do Norte**, como Jurerê, Canasvieiras e Daniela, com praia cedo e no fim da tarde e passeios perto da hospedagem. O que decide a viagem são três coisas: **o tipo de mar**, **o horário do sol** e **a distância entre os passeios**. A ilha tem praias de baía, de mar manso, e praias de mar aberto, com ondas e correnteza; e atravessá-la de ponta a ponta no trânsito de verão cansa qualquer família.\n\nAs regras abaixo são as mesmas que o nosso planejador aplica quando você informa a idade das crianças: praia de surfe e trilha longa saem do roteiro de quem é pequeno, e os passeios ficam perto da hospedagem."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias de mar calmo, na baía do Norte",
+      "intro": "Do lado da baía norte o mar quebra pouco e a faixa de areia é larga. Jurerê e Canasvieiras têm restaurantes e serviços perto da areia; a Daniela, na baía norte depois de Jurerê, é mais tranquila.",
+      "ids": [
+        "jurere",
+        "praia-de-canasvieiras",
+        "praia-de-canajure",
+        "praia-da-daniela"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Passeios para a manhã fresca ou para o dia de chuva",
+      "intro": "A Fortaleza de São José da Ponta Grossa funciona como museu ao lado da Praia do Forte. O Projeto Tamar, na Barra da Lagoa, mostra o trabalho com as tartarugas marinhas. No Centro, o Mercado Público e os museus em volta da Praça XV são o plano B coberto.",
+      "ids": [
+        "fortaleza-de-sao-jose-da-ponta-grossa",
+        "projeto-tamar-florianopolis",
+        "mercado-publico-aldirio-simoes",
+        "jardim-botanico-de-florianopolis",
+        "parque-de-coqueiros-engenheiro-hamilton-schaefer"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Na praia e no carro",
+      "itens": [
+        "No verão, praia cedo e no fim da tarde; entre as 10h e as 15h o sol é forte, e o melhor é almoço e descanso na sombra.",
+        "Evite com criança pequena as praias de mar aberto com ondas fortes, como Joaquina, Mole e Moçambique, e entre no mar sempre perto do guarda-vidas.",
+        "A Praia da Galheta é de naturismo; para uma praia no Leste com a família, a Praia Mole fica ao lado.",
+        "Até 10 anos ou 1,45 m de altura, a criança viaja no banco de trás, na cadeirinha ou no assento de elevação adequado à idade, ao peso e à altura (Código de Trânsito, art. 64): leve a sua ou reserve com o carro alugado.",
+        "Confira o boletim de balneabilidade do IMA antes de entrar no mar: a coleta é semanal no verão e menos frequente no resto do ano."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Onde ficar com a família",
+      "md": "O **Norte da Ilha** concentra as praias de baía e muita estrutura de hospedagem para família, mas a SC-401, que leva até lá, congestiona no verão. Ficar perto da praia que vocês mais vão usar evita horas de carro com criança. Quem prefere a Lagoa da Conceição como base ganha acesso fácil ao Leste e ao Sul, mas as praias mais próximas são de mar aberto. Veja a comparação completa em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Com bebê",
+      "itens": [
+        "Carrinho anda mal na areia fofa: um carregador de bebê resolve melhor a ida até a água.",
+        "Barraca ou guarda-sol próprio: nas praias de baía a sombra natural é pouca.",
+        "Planeje no máximo um passeio longe da hospedagem por dia; o resto, perto, para respeitar sono e mamadas.",
+        "Para dias frios ou de vento sul, tenha um plano coberto perto da base, como o Mercado Público ou um museu.",
+        "Criança maior que gosta de caminhar: as trilhas leves, como a das Piscinas na Barra da Lagoa, estão no guia de [trilhas em Florianópolis](/destinos/florianopolis/trilhas)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro com a idade de cada criança",
+      "texto": "Informe a idade das crianças e o roteiro sai com praias de mar calmo, horários fora do sol forte e passeios perto da hospedagem.",
+      "dias": 5
+    }
+  ]
+}

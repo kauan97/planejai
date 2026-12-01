@@ -1,0 +1,56 @@
+[
+  {
+    "id": "estacao-rodoviaria-de-itapema",
+    "kind": "transit_hub",
+    "name": "Estação Rodoviária de Itapema",
+    "osm": "way/389581170",
+    "geo": {
+      "lat": -27.105018,
+      "lng": -48.617299
+    },
+    "neighborhood": "tabuleiro-dos-oliveiras",
+    "region": "meia-praia",
+    "tags": {
+      "addr:housenumber": "323",
+      "addr:street": "Rua 600",
+      "addr:suburb": "Tabuleiro dos Oliveiras",
+      "amenity": "bus_station",
+      "internet_access": "no",
+      "phone": "+55 47 3368-4964"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/389581170",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "terminal-rodoviario-de-balneario-camboriu",
+    "kind": "transit_hub",
+    "name": "Terminal Rodoviário de Balneário Camboriú",
+    "osm": "way/913059572",
+    "geo": {
+      "lat": -26.994476,
+      "lng": -48.647461
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "81",
+      "addr:street": "Avenida Santa Catarina",
+      "addr:suburb": "Estados",
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/913059572",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

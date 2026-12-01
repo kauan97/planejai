@@ -1,9 +1,9 @@
 ---
 name: revisao
-description: Revisão completa do Planejaí depois de uma entrega maior (tela nova, fluxo novo, mudança visual relevante, mudança no motor ou nos dados). Roda as checagens automáticas, percorre a jornada no navegador com prints e manda os revisores (ux-critic, product-critic, travel-critic, seo-critic) olharem o que mudou. Use sem esperar pedido ao terminar uma entrega maior; o tech lead pediu para não testar à mão o que os agentes podem antecipar.
+description: Revisão completa do Roteiro SC depois de uma entrega maior (tela nova, fluxo novo, mudança visual relevante, mudança no motor ou nos dados). Roda as checagens automáticas, percorre a jornada no navegador com prints e manda os revisores (ux-critic, product-critic, travel-critic, seo-critic) olharem o que mudou. Use sem esperar pedido ao terminar uma entrega maior; o tech lead pediu para não testar à mão o que os agentes podem antecipar.
 ---
 
-# Revisão completa (Planejaí)
+# Revisão completa (Roteiro SC)
 
 Objetivo: o tech lead não deve precisar testar à mão algo que esta rotina pega. Rode tudo, corrija o que é claramente bug, e só depois apresente o resultado filtrado, com a sua opinião.
 

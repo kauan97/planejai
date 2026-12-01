@@ -1,6 +1,6 @@
 /**
  * Languages of the site (E1 of the Spanish version, 30/11/2026). Portuguese has no prefix; Spanish
- * lives under /es (same domain, so it shares the authority of planejai.com.br; hreflang links both).
+ * lives under /es (same domain, so it shares the authority of roteirosc.com.br; hreflang links both).
  * Spanish is rioplatense (vos), for Argentina and Uruguay. Never redirect by Accept-Language.
  */
 export const LANGS = ["pt", "es"] as const;
@@ -10,7 +10,7 @@ export type Lang = (typeof LANGS)[number];
 export const LOCALE: Record<Lang, string> = { pt: "pt-BR", es: "es-AR" };
 export const HTML_LANG: Record<Lang, string> = { pt: "pt-BR", es: "es" };
 
-/** "/prototipo/roteiro" → "/es/prototipo/roteiro" in Spanish. Paths always start with "/". */
+/** "/roteiro" → "/es/roteiro" in Spanish. Paths always start with "/". */
 export const localePath = (lang: Lang, path: string) => (lang === "pt" ? path : path === "/" ? "/es" : `/es${path}`);
 
 /** The path without the language prefix (for the app chrome, which compares routes). */

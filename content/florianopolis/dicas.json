@@ -1,0 +1,82 @@
+{
+  "destino": "florianopolis",
+  "pagina": "dicas",
+  "tipo": "como-se-preparar",
+  "title": "Dicas para viajar a Florianópolis: quando ir e o que levar",
+  "description": "Dicas para viajar a Florianópolis: quando ir, onde ficar conforme o vento, como fugir do trânsito da SC-401, como se locomover e o que levar.",
+  "h1": "Dicas para viajar a Florianópolis",
+  "queryAlvo": "dicas de viagem para florianópolis",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "OpenStreetMap (trilhas, acessos e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "As dicas que mais mudam uma viagem a Florianópolis: fuja de Natal, Réveillon e Carnaval se a data permitir, escolha a hospedagem pela região e pelo vento, agrupe os passeios por lado da ilha e, no verão, saia cedo. A ilha recebe gente o ano inteiro, mas a viagem muda muito conforme a época, o lado da ilha e quem vai junto. Abaixo, o detalhe de cada ponto."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Quando ir",
+      "md": "De dezembro a fevereiro é **alta temporada**: mar mais quente, dias longos e tudo aberto, mas também praias cheias, trânsito e hospedagem mais cara. Natal, Réveillon e Carnaval são os picos. Março e abril costumam manter o calor com menos gente. No inverno o vento sul esfria bastante e a água fica fria para banho; a ilha vale pelas [trilhas](/destinos/florianopolis/trilhas), pela comida e pelos mirantes.\n\nSe a data ainda está aberta, informe só o mês no planejador: ele escolhe os dias evitando os picos e diz o motivo."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Onde ficar, conforme o vento",
+      "md": "A ilha tem praias voltadas para todos os lados. Uma regra local resolve muita coisa: **com vento sul, o Norte fica protegido; com vento norte, o Sul**. Por isso a base no meio do caminho, na Lagoa da Conceição ou no Centro, deixa você escolher o lado do dia sem cruzar a ilha inteira.\n\nQuem viaja com criança pequena costuma preferir o Norte, onde a baía tem mar mais calmo. Quem quer sossego e trilha encontra isso no Sul. A comparação completa está em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Como se locomover",
+      "md": "O carro é a forma mais prática de explorar a ilha. Aplicativos de transporte costumam funcionar melhor no Centro, na Lagoa e no Norte; no Sul e em praias mais isoladas a espera pode ser longa, então combine a volta antes. O ônibus atende, mas com trocas e tempo maior entre as regiões: sem carro, hospede-se perto do que quer ver.\n\nNo verão, a **SC-401**, que leva ao Norte, e as pontes entre a ilha e o continente congestionam no fim da manhã e no fim da tarde. Sair cedo e agrupar os passeios por região rende mais do que qualquer atalho. O que ver em cada região está em [o que fazer em Florianópolis](/destinos/florianopolis/o-que-fazer)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Com crianças",
+      "itens": [
+        "No verão, praia cedo e no fim da tarde; entre as 10h e as 15h o sol é forte, e o melhor é almoço e descanso na sombra.",
+        "Prefira praias de baía (Jurerê, Canasvieiras, Daniela) às de mar aberto com ondas fortes.",
+        "Até 10 anos ou 1,45 m de altura, a criança viaja no banco de trás, na cadeirinha ou no assento de elevação adequado à idade, ao peso e à altura (Código de Trânsito, art. 64): leve a sua ou reserve com o carro alugado.",
+        "Trilhas longas, como a da Lagoinha do Leste, pedem criança maior e acostumada a caminhar; as fáceis estão no guia de [trilhas](/destinos/florianopolis/trilhas).",
+        "Praias, passeios e dicas por idade: veja o guia [Florianópolis com crianças](/destinos/florianopolis/com-criancas)."
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Na mala e no celular",
+      "itens": [
+        "Protetor solar, chapéu e água: a ilha tem pouca sombra na faixa de areia.",
+        "Calçado de caminhada, se pensa em trilha; as mais bonitas começam em terra batida ou pedra.",
+        "Um casaco leve mesmo no verão: o vento sul derruba a temperatura de um dia para o outro.",
+        "O boletim de balneabilidade do IMA nos favoritos: a coleta é semanal no verão e menos frequente no resto do ano, então confira a data da última coleta.",
+        "Para dia de chuva, um plano B coberto no Centro: Mercado Público e museus em volta da Praça XV."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte a viagem com essas regras aplicadas",
+      "texto": "O roteiro sai dia a dia saindo da sua cidade, com o lado da ilha certo para o vento do mês, praias para a idade das crianças e o que custa.",
+      "dias": 5
+    }
+  ]
+}

@@ -60,13 +60,13 @@ const es_ = (overrides: Partial<TripParams>): TripParams => ({ ...DEFAULTS, de: 
 
 describe("Spanish engine (E1)", () => {
   const trips: [string, TripParams][] = [
-    ["Floripa, couple, first time, summer", es_({ dias: 4, mes: 1, conhece: "first_time", lugares: ["beach_lively", "gastronomy"], noite: "live_music" })],
+    ["Floripa, couple, first time, summer", es_({ dias: 4, mes: 1, conhece: "first_time", lugares: ["beach_lively", "gastronomy"], noite: ["live_music"] })],
     ["Floripa, family with a baby, vegetarian", es_({ criancas: [1, 5], mes: 2, restricoes: ["vegetarian"], ritmo: "relaxed" })],
     ["Floripa, proposal, hidden places, from Córdoba", es_({ de: "ext-cordoba", ocasiao: "proposal", badalado: "hidden", lugares: ["nature"], mes: 3 })],
     ["Floripa, bus from São Paulo, tight budget", es_({ de: "3550308", chegada: "bus", orcamento: 900, dias: 5 })],
     ["Floripa, local trip", es_({ de: "4205407", mes: 7 })],
     ["Bombinhas, family, own car from Porto Alegre", es_({ destino: "bombinhas", de: "4314902", chegada: "own_car", criancas: [4], mes: 1 })],
-    ["Urubici, winter, honeymoon, rental car", es_({ destino: "urubici", mes: 7, ocasiao: "honeymoon", ritmo: "intense", noite: "party" })],
+    ["Urubici, winter, honeymoon, rental car", es_({ destino: "urubici", mes: 7, ocasiao: "honeymoon", ritmo: "intense", noite: ["party"] })],
     ["Recommend me, winter", es_({ destino: "auto", mes: 6, lugares: ["nature"] })],
   ];
 
@@ -155,9 +155,9 @@ function allStrings(value: unknown, out: string[] = []): string[] {
 
 describe("Spanish interface text", () => {
   it("has no Portuguese left", () => {
-    const allowed = ["São Paulo, SP", "Florianópolis · Bombinhas · Urubici", "Planeja", "Uber / 99"];
+    const allowed = ["São Paulo, SP", "Planeja", "Uber / 99"];
     const leaks = allStrings(es)
-      .map((s) => stripNames(s, ["Florianópolis", "Bombinhas", "Urubici", "Planejaí", "São Paulo"]))
+      .map((s) => stripNames(s, ["Florianópolis", "Bombinhas", "Urubici", "Roteiro SC", "roteirosc.com.br", "São Paulo"]))
       .filter((s) => !allowed.includes(s) && PORTUGUESE.test(s));
     expect(leaks).toEqual([]);
   });
@@ -166,7 +166,7 @@ describe("Spanish interface text", () => {
     const ptStrings = new Set(allStrings(pt).filter((s) => s.length > 12));
     const same = allStrings(es).filter((s) => ptStrings.has(s) && !/^[^a-záéíóú]*$/i.test(s));
     // Same words in both languages, checked by hand.
-    const sameInBoth = ["Usar tema claro", "São Paulo, SP", "Reserva para imprevistos (10%)", "Total estimado", "Destino recomendado"];
+    const sameInBoth = ["© OpenStreetMap", "Usar tema claro", "São Paulo, SP", "Reserva para imprevistos (10%)", "Total estimado", "Destino recomendado"];
     expect(same.filter((s) => !s.startsWith("Florianópolis ·") && !s.startsWith("Clima típico de") && !sameInBoth.includes(s))).toEqual([]);
   });
 
@@ -188,10 +188,10 @@ describe("language in the URL state", () => {
   });
 
   it("maps paths to the Spanish prefix and back", () => {
-    expect(localePath("es", "/prototipo/roteiro")).toBe("/es/prototipo/roteiro");
-    expect(localePath("pt", "/prototipo/roteiro")).toBe("/prototipo/roteiro");
-    expect(stripLocale("/es/prototipo/viagens")).toBe("/prototipo/viagens");
+    expect(localePath("es", "/roteiro")).toBe("/es/roteiro");
+    expect(localePath("pt", "/roteiro")).toBe("/roteiro");
+    expect(stripLocale("/es/viagens")).toBe("/viagens");
     expect(stripLocale("/es")).toBe("/");
-    expect(stripLocale("/prototipo")).toBe("/prototipo");
+    expect(stripLocale("/planejar")).toBe("/planejar");
   });
 });

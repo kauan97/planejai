@@ -91,7 +91,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     horario: choice(flat.horario, CHRONOTYPES),
     comida: list(flat.comida, FOOD_STYLES, 4),
     restricoes: list(flat.restricoes, DIETARY, 4),
-    noite: choice(flat.noite, NIGHTS),
+    noite: list(flat.noite, NIGHTS, 3),
     locomocao: choice(flat.locomocao, LOCAL_TRANSPORT),
     badalado: choice(flat.badalado, CROWD),
     conhece: choice(flat.conhece, KNOWS),

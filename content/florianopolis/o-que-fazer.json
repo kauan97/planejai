@@ -1,0 +1,103 @@
+{
+  "destino": "florianopolis",
+  "pagina": "o-que-fazer",
+  "tipo": "o-que-fazer",
+  "title": "O que fazer em Florianópolis: praias, trilhas e passeios",
+  "description": "O que fazer em Florianópolis região por região: praias, trilhas, fortes e museus, o lado da ilha certo para o vento e o plano B para chuva.",
+  "h1": "O que fazer em Florianópolis, região por região",
+  "queryAlvo": "o que fazer em florianópolis",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": { "nome": "Kauan Barros", "sobre": "morador de Florianópolis" },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (lugares, trilhas e acessos)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Wikidata (datas e descrições dos lugares históricos)",
+      "url": "https://www.wikidata.org",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Em Florianópolis, o que fazer depende da região: praia de baía e casario açoriano no **Norte**, dunas, surfe e mirantes no **Leste** e na **Lagoa da Conceição**, trilhas e vilas de pescadores no **Sul**, museus e o Mercado Público no **Centro**. A ilha é comprida, e quem tenta ver tudo em um dia passa a viagem no carro: escolha uma região por dia. Cada lugar abaixo traz o motivo de estar aqui.\n\nUma regra local ajuda a escolher o dia: **com vento sul, as praias do Norte ficam mais protegidas; com vento norte, as do Sul**. Antes de entrar no mar, confira o boletim de balneabilidade do [IMA](https://balneabilidade.ima.sc.gov.br/), com coleta semanal no verão e menos frequente no resto do ano: confira a data da última coleta."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Norte da Ilha e Baía Norte: mar calmo e história açoriana",
+      "intro": "Do lado da baía norte o mar é mais manso, bom para criança. Em Ingleses, Santinho e Brava a praia já é de mar aberto. Santo Antônio de Lisboa guarda o casario açoriano e é um dos pontos clássicos para ver o sol se pôr sobre a baía.",
+      "ids": [
+        "jurere",
+        "praia-brava",
+        "praia-do-santinho",
+        "fortaleza-de-sao-jose-da-ponta-grossa",
+        "museu-arqueologico-ao-ar-livre-costao-do-santinho",
+        "casarao-e-engenho-dos-andrades"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Leste e Lagoa da Conceição: dunas, surfe e mirantes",
+      "intro": "A Lagoa da Conceição fica no meio da ilha e funciona como base: em poucos minutos se chega à Joaquina, à Praia Mole e à Barra da Lagoa. As praias daqui são de mar aberto, com ondas; com criança pequena, prefira a beira da lagoa ou a Barra da Lagoa no canto mais protegido.",
+      "ids": [
+        "praia-mole",
+        "praia-da-joaquina",
+        "mirante-da-lagoa-da-conceicao",
+        "trilha-dunas-da-joaquina",
+        "projeto-tamar-florianopolis",
+        "mirante-da-boa-vista"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Sul da Ilha: praias longas, trilhas e vilas de pescadores",
+      "intro": "O Sul é a parte menos urbanizada da ilha. A Lagoinha do Leste só se alcança por trilha: pelo Pântano do Sul, o caminho mais curto, conte de uma hora a uma hora e meia; pelo Matadeiro, mais longo, conte duas horas ou mais. Vá cedo, com água e calçado de caminhada, e veja as outras opções no guia de [trilhas em Florianópolis](/destinos/florianopolis/trilhas). O Ribeirão da Ilha, na baía sul, é um dos bairros de colonização açoriana da ilha, com casario antigo à beira da baía.",
+      "ids": [
+        "praia-do-campeche",
+        "praia-da-armacao",
+        "praia-da-lagoinha-do-leste",
+        "monumento-natural-municipal-da-lagoa-do-peri",
+        "ecomuseu-do-ribeirao-da-ilha"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro: a ponte, o mercado e o plano B para chuva",
+      "intro": "O Centro concentra a história da cidade e a maior parte dos museus, por isso é o plano B natural para um dia de chuva. A Ponte Hercílio Luz, inaugurada em 1926, fica a poucos minutos da Praça XV e do Mercado Público.",
+      "ids": [
+        "ponte-hercilio-luz",
+        "mercado-publico-aldirio-simoes",
+        "praca-xv-de-novembro",
+        "museu-historico-de-santa-catarina",
+        "trapiche-da-beira-mar"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair para o passeio",
+      "itens": [
+        "No verão, a SC-401 (acesso ao Norte) e as pontes congestionam, e cruzar a ilha do Norte ao Sul pode passar de uma hora: saia cedo.",
+        "Agrupe o dia por região e durma perto dela: veja qual base combina com a sua viagem em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar).",
+        "A Praia da Galheta é de naturismo; quem viaja com crianças costuma preferir a Praia Mole, ao lado. Mais ideias para a família em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+        "Praias de mar aberto (Joaquina, Mole, Moçambique, Campeche) têm ondas e correnteza: entre no mar perto do posto de guarda-vidas.",
+        "Fortes, museus e igrejas têm horários próprios e alguns fecham em dias da semana: confira no site oficial de cada um antes de ir."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Quer isso montado dia a dia?",
+      "texto": "Diga quem vai, quantos dias e quanto quer gastar. O roteiro sai com as regiões na ordem certa, perto da sua hospedagem e com plano B para chuva.",
+      "dias": 4
+    }
+  ]
+}

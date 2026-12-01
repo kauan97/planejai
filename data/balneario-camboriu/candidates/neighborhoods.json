@@ -1,0 +1,705 @@
+[
+  {
+    "id": "alto-sao-bento",
+    "name": "Alto São Bento",
+    "osm": "relation/6849160",
+    "region": "itapema",
+    "geo": {
+      "lat": -27.08481,
+      "lng": -48.62188
+    },
+    "area_km2": 1.58,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849160",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "aririba",
+    "name": "Ariribá",
+    "osm": "relation/6658016",
+    "region": "centro",
+    "geo": {
+      "lat": -26.96212,
+      "lng": -48.65308
+    },
+    "area_km2": 3.68,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6658016",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "barra",
+    "name": "Barra",
+    "osm": "relation/6660368",
+    "region": "barra",
+    "geo": {
+      "lat": -27.00586,
+      "lng": -48.59944
+    },
+    "area_km2": 3.67,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6660368",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "canto-da-praia",
+    "name": "Canto da Praia",
+    "osm": "relation/6849176",
+    "region": "itapema",
+    "geo": {
+      "lat": -27.08922,
+      "lng": -48.6051
+    },
+    "area_km2": 0.67,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849176",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "casa-branca",
+    "name": "Casa Branca",
+    "osm": "relation/6849161",
+    "region": "itapema",
+    "geo": {
+      "lat": -27.08981,
+      "lng": -48.62499
+    },
+    "area_km2": 1.8,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849161",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "centro",
+    "name": "Centro",
+    "osm": "relation/6658557",
+    "region": "centro",
+    "geo": {
+      "lat": -26.99088,
+      "lng": -48.62829
+    },
+    "area_km2": 5.07,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6658557",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "centro-itapema",
+    "name": "Centro",
+    "osm": "relation/6849166",
+    "region": "itapema",
+    "geo": {
+      "lat": -27.09756,
+      "lng": -48.61334
+    },
+    "area_km2": 1.1,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849166",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "centro-penha",
+    "name": "Centro",
+    "osm": "relation/6576271",
+    "region": "penha",
+    "geo": {
+      "lat": -26.77802,
+      "lng": -48.64914
+    },
+    "area_km2": 5.39,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6576271",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "estados",
+    "name": "Estados",
+    "osm": "relation/6657216",
+    "region": "centro",
+    "geo": {
+      "lat": -26.99662,
+      "lng": -48.64908
+    },
+    "area_km2": 1.63,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6657216",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "estaleirinho",
+    "name": "Estaleirinho",
+    "osm": "relation/19345339",
+    "region": "interpraias",
+    "geo": {
+      "lat": -27.0537,
+      "lng": -48.59342
+    },
+    "area_km2": 2.47,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/19345339",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "estaleiro",
+    "name": "Estaleiro",
+    "osm": "relation/19345340",
+    "region": "interpraias",
+    "geo": {
+      "lat": -27.02933,
+      "lng": -48.58555
+    },
+    "area_km2": 4.14,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/19345340",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "gravata",
+    "name": "Gravatá",
+    "osm": "relation/6576298",
+    "region": "penha",
+    "geo": {
+      "lat": -26.81957,
+      "lng": -48.62239
+    },
+    "area_km2": 4.04,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6576298",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "ilhota",
+    "name": "Ilhota",
+    "osm": "relation/6849177",
+    "region": "itapema",
+    "geo": {
+      "lat": -27.07421,
+      "lng": -48.59956
+    },
+    "area_km2": 4.13,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849177",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "jardim-iate-clube",
+    "name": "Jardim Iate Clube",
+    "osm": "relation/6658525",
+    "region": "centro",
+    "geo": {
+      "lat": -27.01479,
+      "lng": -48.63238
+    },
+    "area_km2": 0.3,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6658525",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "jardim-parque-bandeirantes",
+    "name": "Jardim Parque Bandeirantes",
+    "osm": "relation/12343409",
+    "region": "centro",
+    "geo": {
+      "lat": -27.01384,
+      "lng": -48.62241
+    },
+    "area_km2": 1.3,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12343409",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "laranjeiras",
+    "name": "Laranjeiras",
+    "osm": "relation/19345342",
+    "region": "interpraias",
+    "geo": {
+      "lat": -26.99971,
+      "lng": -48.59148
+    },
+    "area_km2": 0.79,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/19345342",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "leopoldo-zarling",
+    "name": "Leopoldo Zarling",
+    "osm": "relation/6849165",
+    "region": "meia-praia",
+    "geo": {
+      "lat": -27.13558,
+      "lng": -48.61508
+    },
+    "area_km2": 0.65,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849165",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "meia-praia",
+    "name": "Meia Praia",
+    "osm": "relation/3948589",
+    "region": "meia-praia",
+    "geo": {
+      "lat": -27.13837,
+      "lng": -48.59877
+    },
+    "area_km2": 3.08,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/3948589",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "morretes",
+    "name": "Morretes",
+    "osm": "relation/6849164",
+    "region": "meia-praia",
+    "geo": {
+      "lat": -27.11886,
+      "lng": -48.61584
+    },
+    "area_km2": 3.14,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849164",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "municipios",
+    "name": "Municípios",
+    "osm": "relation/6658463",
+    "region": "centro",
+    "geo": {
+      "lat": -27.0088,
+      "lng": -48.64395
+    },
+    "area_km2": 1.44,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6658463",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "nacoes",
+    "name": "Nações",
+    "osm": "relation/6657993",
+    "region": "centro",
+    "geo": {
+      "lat": -26.9808,
+      "lng": -48.64143
+    },
+    "area_km2": 2.75,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6657993",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "nossa-senhora-de-fatima",
+    "name": "Nossa Senhora de Fátima",
+    "osm": "relation/6580440",
+    "region": "penha",
+    "geo": {
+      "lat": -26.78795,
+      "lng": -48.66012
+    },
+    "area_km2": 7.5,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6580440",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "nova-esperanca",
+    "name": "Nova Esperança",
+    "osm": "relation/6660292",
+    "region": "barra",
+    "geo": {
+      "lat": -27.03654,
+      "lng": -48.61311
+    },
+    "area_km2": 5.98,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6660292",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pioneiros",
+    "name": "Pioneiros",
+    "osm": "relation/6658102",
+    "region": "pioneiros",
+    "geo": {
+      "lat": -26.97192,
+      "lng": -48.63562
+    },
+    "area_km2": 0.96,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6658102",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-armacao-do-itapocoroi",
+    "name": "Praia da Armação do Itapocorói",
+    "osm": "relation/6576290",
+    "region": "penha",
+    "geo": {
+      "lat": -26.79291,
+      "lng": -48.60316
+    },
+    "area_km2": 12.79,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6576290",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-dos-amores",
+    "name": "Praia dos Amores",
+    "osm": "relation/6658403",
+    "region": "pioneiros",
+    "geo": {
+      "lat": -26.95813,
+      "lng": -48.63273
+    },
+    "area_km2": 1.31,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6658403",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "santa-lidia",
+    "name": "Santa Lídia",
+    "osm": "relation/6587758",
+    "region": "penha",
+    "geo": {
+      "lat": -26.81217,
+      "lng": -48.65019
+    },
+    "area_km2": 12.91,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6587758",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sao-cristovao",
+    "name": "São Cristóvão",
+    "osm": "relation/6587818",
+    "region": "penha",
+    "geo": {
+      "lat": -26.80888,
+      "lng": -48.68442
+    },
+    "area_km2": 8.93,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6587818",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sao-judas-tadeu",
+    "name": "São Judas Tadeu",
+    "osm": "relation/6660355",
+    "region": "barra",
+    "geo": {
+      "lat": -27.02957,
+      "lng": -48.60082
+    },
+    "area_km2": 2.47,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6660355",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sao-nicolau",
+    "name": "São Nicolau",
+    "osm": "relation/6587784",
+    "region": "penha",
+    "geo": {
+      "lat": -26.83059,
+      "lng": -48.69123
+    },
+    "area_km2": 6.94,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6587784",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sertao-do-trombudo",
+    "name": "Sertão do Trombudo",
+    "osm": "relation/6849178",
+    "region": "meia-praia",
+    "geo": {
+      "lat": -27.14232,
+      "lng": -48.64127
+    },
+    "area_km2": 8.88,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849178",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sertaozinho",
+    "name": "Sertãozinho",
+    "osm": "relation/6848977",
+    "region": "itapema",
+    "geo": {
+      "lat": -27.08068,
+      "lng": -48.61162
+    },
+    "area_km2": 1.25,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6848977",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "tabuleiro-dos-oliveiras",
+    "name": "Tabuleiro dos Oliveiras",
+    "osm": "relation/6849163",
+    "region": "meia-praia",
+    "geo": {
+      "lat": -27.1036,
+      "lng": -48.62348
+    },
+    "area_km2": 1.79,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849163",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "taquaras",
+    "name": "Taquaras",
+    "osm": "relation/19345341",
+    "region": "interpraias",
+    "geo": {
+      "lat": -27.00962,
+      "lng": -48.58182
+    },
+    "area_km2": 2.7,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/19345341",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "varzea",
+    "name": "Várzea",
+    "osm": "relation/6849162",
+    "region": "itapema",
+    "geo": {
+      "lat": -27.09742,
+      "lng": -48.62761
+    },
+    "area_km2": 0.7,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6849162",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "varzea-do-ranchinho",
+    "name": "Várzea do Ranchinho",
+    "osm": "relation/6658423",
+    "region": "centro",
+    "geo": {
+      "lat": -26.97582,
+      "lng": -48.67566
+    },
+    "area_km2": 4.23,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6658423",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "vila-real",
+    "name": "Vila Real",
+    "osm": "relation/6658509",
+    "region": "centro",
+    "geo": {
+      "lat": -27.01156,
+      "lng": -48.62905
+    },
+    "area_km2": 0.87,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6658509",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

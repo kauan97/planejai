@@ -1,5 +1,7 @@
 # Planejador de Viagens com IA — Prompt Mestre e Especificação
 
+> **Nome atual (01/12/2026): Roteiro SC** (`roteirosc.com.br`). "Planejador de Viagens" e "Planejaí" são nomes antigos do mesmo projeto.
+
 Nov 6, 2026 · @Kauan Pessoal
 
 ## Como usar este documento
@@ -35,6 +37,7 @@ Um sistema web que planeja viagens e férias para pessoas e famílias. O usuári
 - Sem conta obrigatória: o planejador funciona anônimo; a conta só libera extras.
 - Toda página pública é renderizada no servidor e indexável (SEO é requisito, não detalhe).
 - Negócios locais nunca pagam para aparecer. Destaque pago, se existir, é sempre marcado como anúncio.
+- Anúncio programático (AdSense) só nos guias, nunca no app, e só depois do gatilho de tráfego registrado no CLAUDE.md (decisão de 01/12/2026).
 - Mobile first, carregamento rápido (Core Web Vitals no verde), acessível.
 - Sem IA em tempo de execução: o roteiro sai do motor determinístico e do nosso banco. A IA só trabalha offline, gerando conteúdo dentro da assinatura Claude Pro, e tudo passa por revisão antes de entrar no repo.
 - Sem custo novo de ferramenta neste momento: só planos gratuitos (Cloudflare Workers, D1, KV) e a assinatura que já existe.
@@ -649,7 +652,7 @@ Implemente o fluxo de negócios locais: base inicial "não verificada", reivindi
 
 Decisões que ainda precisam de resposta; marque cada uma ao decidir e registre a escolha na seção correspondente.
 
-- [x] **Nome:** Planejaí (`planejai` no domínio e no código). Falta checar o domínio `planejai.com.br` e o INPI.
+- [x] **Nome:** Roteiro SC, domínio `roteirosc.com.br` (01/12/2026; antes Planejaí, `planejai.com.br` vira 301). Falta o INPI.
 - [x] **Stack:** Next.js + TypeScript em Cloudflare Workers (OpenNext) e D1, como em "Arquitetura técnica sugerida". Em 08/11/2026 o Upstash saiu: sem IA em tempo de execução, o cache do Next basta.
 - [x] **Banco (08/11/2026):** banco próprio em D1, plano gratuito. O JSON versionado continua como fonte da curadoria até a Fase 3, e o D1 é o banco de leitura, alimentado por seed.
 - [x] **Projeto solo:** eu faço tudo, inclusive o contato com os negócios do piloto.

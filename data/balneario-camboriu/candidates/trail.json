@@ -1,0 +1,354 @@
+[
+  {
+    "id": "trilha-costao-pinho",
+    "kind": "trail",
+    "name": "Trilha Costão Pinho",
+    "osm": "way/386819810",
+    "geo": {
+      "lat": -27.015658,
+      "lng": -48.573466
+    },
+    "neighborhood": "estaleiro",
+    "region": "interpraias",
+    "tags": {
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386819810",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-antena",
+    "kind": "trail",
+    "name": "Trilha da Antena",
+    "osm": "way/386838641",
+    "geo": {
+      "lat": -26.965601,
+      "lng": -48.634691
+    },
+    "neighborhood": "pioneiros",
+    "region": "pioneiros",
+    "tags": {
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386838641",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-antena-pinho",
+    "kind": "trail",
+    "name": "Trilha da Antena Pinho",
+    "osm": "way/386824967",
+    "geo": {
+      "lat": -27.018439,
+      "lng": -48.58304
+    },
+    "neighborhood": "estaleiro",
+    "region": "interpraias",
+    "tags": {
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386824967",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1414165821",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-pedreira",
+    "kind": "trail",
+    "name": "Trilha da Pedreira",
+    "osm": "way/386819012",
+    "geo": {
+      "lat": -27.0622,
+      "lng": -48.61879
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386819012",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/456493532",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-dedega",
+    "kind": "trail",
+    "name": "Trilha do Dedega",
+    "osm": "way/386791376",
+    "geo": {
+      "lat": -27.092203,
+      "lng": -48.656314
+    },
+    "neighborhood": null,
+    "region": "itapema",
+    "tags": {
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386791376",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-machado",
+    "kind": "trail",
+    "name": "Trilha do Machado",
+    "osm": "way/397253478",
+    "geo": {
+      "lat": -27.072512,
+      "lng": -48.615265
+    },
+    "neighborhood": "sertaozinho",
+    "region": "itapema",
+    "tags": {
+      "lit": "no",
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/397253478",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-pinho",
+    "kind": "trail",
+    "name": "Trilha do Pinho",
+    "osm": "way/386819811",
+    "geo": {
+      "lat": -27.017769,
+      "lng": -48.577713
+    },
+    "neighborhood": "estaleiro",
+    "region": "interpraias",
+    "tags": {
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386819811",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-estaleirinho",
+    "kind": "trail",
+    "name": "Trilha Estaleirinho",
+    "osm": "way/386990756",
+    "geo": {
+      "lat": -27.043959,
+      "lng": -48.597581
+    },
+    "neighborhood": "estaleirinho",
+    "region": "interpraias",
+    "tags": {
+      "surface": "gravel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386990756",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-pico-da-bandeira",
+    "kind": "trail",
+    "name": "Trilha Pico da Bandeira",
+    "osm": "way/1133139858",
+    "geo": {
+      "lat": -26.818105,
+      "lng": -48.606608
+    },
+    "neighborhood": "gravata",
+    "region": "penha",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1133139858",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-da-faceira",
+    "kind": "trail",
+    "name": "Trilha Praia da Faceira",
+    "osm": "way/1263349846",
+    "geo": {
+      "lat": -26.775361,
+      "lng": -48.598809
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1263349846",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-da-paca",
+    "kind": "trail",
+    "name": "Trilha Praia da Paca",
+    "osm": "way/1133142947",
+    "geo": {
+      "lat": -26.814866,
+      "lng": -48.600694
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1133142947",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-galheta",
+    "kind": "trail",
+    "name": "Trilha Praia Galheta",
+    "osm": "way/97537242",
+    "geo": {
+      "lat": -26.822892,
+      "lng": -48.604689
+    },
+    "neighborhood": "gravata",
+    "region": "penha",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/97537242",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-grossa",
+    "kind": "trail",
+    "name": "Trilha Praia Grossa",
+    "osm": "way/386822640",
+    "geo": {
+      "lat": -27.087057,
+      "lng": -48.596778
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386822640",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822641",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822644",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822645",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822646",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "osm",
+        "ref": "way/386822647",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-grossa-br-101",
+    "kind": "trail",
+    "name": "Trilha Praia Grossa - BR-101",
+    "osm": "way/386822648",
+    "geo": {
+      "lat": -27.085874,
+      "lng": -48.599545
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "sac_scale": "hiking",
+      "surface": "dirt",
+      "trail_visibility": "excellent"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386822648",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

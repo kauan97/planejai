@@ -104,14 +104,23 @@ export type RawPlace = {
 
 export const areaId = (relation: number) => 3_600_000_000 + relation;
 
+/**
+ * The search area `.a`: one municipality, or the union of several (Balneário Camboriú with Itapema).
+ * One relation keeps the exact query it always had, so existing caches and fixtures stay valid.
+ */
+export const areaSet = (relation: number | readonly number[]): string =>
+  typeof relation === "number" || relation.length === 1
+    ? `area(id:${areaId(typeof relation === "number" ? relation : relation[0]!)})->.a;`
+    : `(${relation.map((r) => `area(id:${areaId(r)});`).join("")})->.a;`;
+
 /** `extra`: destination-specific selectors, appended so the shared query (and its cache) stays the same. */
-export function buildPlacesQuery(relation: number, kind: CandidateKind, extra: readonly string[] = []): string {
+export function buildPlacesQuery(relation: number | readonly number[], kind: CandidateKind, extra: readonly string[] = []): string {
   const body = [...SELECTORS[kind], ...extra].map((selector) => `${selector}(area.a);`).join("");
-  return `[out:json][timeout:180];area(id:${areaId(relation)})->.a;(${body});out center tags;`;
+  return `[out:json][timeout:180];${areaSet(relation)}(${body});out center tags;`;
 }
 
-export function buildNeighborhoodsQuery(relation: number, adminLevel: number): string {
-  return `[out:json][timeout:180];area(id:${areaId(relation)})->.a;relation(area.a)["boundary"="administrative"]["admin_level"="${adminLevel}"];out geom;`;
+export function buildNeighborhoodsQuery(relation: number | readonly number[], adminLevel: number): string {
+  return `[out:json][timeout:180];${areaSet(relation)}relation(area.a)["boundary"="administrative"]["admin_level"="${adminLevel}"];out geom;`;
 }
 
 /** Overpass answers 200 with a `remark` and partial data when a query times out or runs out of memory. */

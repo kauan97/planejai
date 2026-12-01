@@ -1,0 +1,91 @@
+{
+  "destino": "florianopolis",
+  "pagina": "onde-ficar",
+  "tipo": "onde-ficar",
+  "title": "Onde ficar em Florianópolis: a melhor região para cada viagem",
+  "description": "Norte, Lagoa, Sul, Centro ou Santo Antônio de Lisboa: onde ficar em Florianópolis conforme quem vai, o vento e o tipo de praia que você quer.",
+  "h1": "Onde ficar em Florianópolis: qual região escolher",
+  "queryAlvo": "onde ficar em florianópolis",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (bairros, praias e acessos)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Onde ficar em Florianópolis, em resumo: **Norte** para família com criança pequena, **Lagoa da Conceição** para casal ou amigos na primeira viagem, **Sul** para trilha e sossego, **Centro** para quem vem sem carro. A ilha é comprida, as praias mudam muito de um lado para o outro e o trânsito de verão transforma trajetos curtos em uma hora de carro, por isso a região da hospedagem define o tipo de viagem.\n\nUma regra local ajuda: **com vento sul, as praias do Norte ficam protegidas; com vento norte, as do Sul**. Quem fica no meio do caminho, na Lagoa da Conceição ou no Centro, escolhe o lado do dia sem atravessar a ilha inteira. A seguir, cada região com o que ela tem de bom e o que pesa contra."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Norte da Ilha: família e mar calmo",
+      "intro": "**A favor:** praias de baía com mar manso, como Jurerê e Canasvieiras, e bastante estrutura de restaurantes e serviços. **Contra:** a SC-401, principal acesso, congestiona no verão, e o Leste e o Sul ficam longe. Boa escolha para família com criança pequena que quer praia todo dia sem rodar muito; veja as praias e os cuidados em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+      "ids": [
+        "jurere",
+        "praia-de-canasvieiras",
+        "praia-dos-ingleses",
+        "praia-do-santinho"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Lagoa da Conceição: no meio de tudo",
+      "intro": "**A favor:** fica no centro geográfico da ilha, perto da Joaquina, da Praia Mole e da Barra da Lagoa, com bares e restaurantes à beira da lagoa. **Contra:** as praias próximas são de mar aberto, com ondas, e o centrinho fica cheio e barulhento à noite na temporada. Boa escolha para casal, amigos e primeira viagem.",
+      "ids": [
+        "praia-mole",
+        "praia-da-joaquina",
+        "mirante-da-lagoa-da-conceicao",
+        "trilha-dunas-da-joaquina"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Sul da Ilha: sossego, trilhas e vilas de pescadores",
+      "intro": "**A favor:** a parte menos urbanizada da ilha, com praias longas como o Campeche e a Armação, trilhas e o Pântano do Sul. **Contra:** é a região mais longe do Norte e do Centro, e o transporte por aplicativo pode demorar. Boa escolha para quem quer natureza e ritmo calmo; as saídas para a Lagoinha do Leste e Naufragados estão no guia de [trilhas em Florianópolis](/destinos/florianopolis/trilhas).",
+      "ids": [
+        "praia-do-campeche",
+        "praia-da-armacao",
+        "praia-do-pantano-do-sul",
+        "monumento-natural-municipal-da-lagoa-do-peri"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro e Santo Antônio de Lisboa: história e baía",
+      "intro": "**A favor:** o Centro tem a Ponte Hercílio Luz, o Mercado Público, os museus e é o lugar mais prático para quem chega sem carro. Santo Antônio de Lisboa, na baía norte, tem casario açoriano e é um dos pontos clássicos para ver o sol se pôr. **Contra:** nenhum dos dois tem praia de mar aberto, e para as praias do Leste e do Sul é preciso carro ou ônibus com troca.",
+      "ids": [
+        "ponte-hercilio-luz",
+        "mercado-publico-aldirio-simoes",
+        "casarao-e-engenho-dos-andrades",
+        "trapiche-da-beira-mar"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para decidir em um minuto",
+      "itens": [
+        "Família com criança pequena: Norte, perto de uma praia de baía.",
+        "Casal ou amigos na primeira viagem: Lagoa da Conceição, para alcançar várias praias e ter vida à noite.",
+        "Trilha, surfe e sossego: Sul, de preferência perto do Campeche ou da Armação.",
+        "Sem carro: Centro ou Lagoa, onde o transporte por aplicativo e os ônibus atendem melhor.",
+        "Viagem curta, de dois ou três dias: escolha a região das duas praias que mais quer ver e não troque de base.",
+        "Depois de escolher a base, veja [o que fazer em Florianópolis](/destinos/florianopolis/o-que-fazer) região por região."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Deixe o planejador escolher a base",
+      "texto": "Ele cruza quem vai, o vento do mês e o que você quer fazer, e indica o bairro com o motivo e o link de busca de hospedagem.",
+      "dias": 4
+    }
+  ]
+}

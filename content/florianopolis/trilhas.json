@@ -1,0 +1,64 @@
+{
+  "destino": "florianopolis",
+  "pagina": "trilhas",
+  "tipo": "o-que-fazer",
+  "title": "Trilhas em Florianópolis: fáceis, moderadas e puxadas",
+  "description": "Trilhas em Florianópolis por nível de esforço: fáceis para ir com criança, moderadas até praias e cachoeiras, puxadas com vista. E o que levar.",
+  "h1": "Trilhas em Florianópolis por nível de esforço",
+  "queryAlvo": "trilhas em florianópolis",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": { "nome": "Kauan Barros", "sobre": "morador de Florianópolis" },
+  "apoioIA": true,
+  "fontes": [
+    { "nome": "OpenStreetMap (traçado, sinalização e escala SAC das trilhas)", "url": "https://www.openstreetmap.org/copyright", "consultadoEm": "2026-11-09" },
+    { "nome": "IMA: balneabilidade das praias de Santa Catarina", "url": "https://balneabilidade.ima.sc.gov.br/", "consultadoEm": "2026-12-02" },
+    { "nome": "Komoot: trilha da Lagoinha do Leste (distância e tempo pelos dois acessos)", "url": "https://www.komoot.com/pt-br/highlight/524262", "consultadoEm": "2026-12-01" }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Florianópolis tem trilha para todo nível: da Trilha das Piscinas, curta e sinalizada na Barra da Lagoa, à subida do Pico da Coroa, sobre a Lagoinha do Leste. Boa parte das praias mais bonitas da ilha só aparece para quem caminha. Abaixo elas estão separadas pelo **esforço estimado** em cada uma, a partir do traçado e da sinalização registrados no OpenStreetMap: é uma referência para escolher, não uma medida exata de distância ou tempo.\n\nDuas regras valem para qualquer nível. No verão, **comece cedo**: o sol fica forte do meio da manhã em diante e as trilhas costeiras têm pouca sombra. E **volte com luz do dia**, porque nenhuma delas é iluminada."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Trilhas fáceis: para começar e para ir com criança",
+      "intro": "Caminhos curtos ou planos, sem trecho técnico. A Trilha das Piscinas, na Barra da Lagoa, é sinalizada e termina nas piscinas naturais entre as pedras; a da Lagoa Pequena é de areia e contorna a lagoa no Rio Tavares. Para montar o resto do dia com os pequenos, veja [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+      "ids": ["trilha-das-piscinas", "trilha-da-lagoa-pequena", "caminho-dos-pescadores", "trilha-cachoeira-da-solidao", "trilha-parque-estadual-do-rio-vermelho"]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Trilhas moderadas: praias sem acesso de carro e cachoeiras",
+      "intro": "Subidas curtas, areia fofa ou chão batido por mais tempo. A Trilha de Naufragados leva à praia do extremo sul da ilha, sem acesso de carro; o Caminho da Gurita margeia a Lagoa do Peri até uma cachoeira. A trilha da Barra da Lagoa até a Galheta chega a uma praia de naturismo, por isso fica fora dos roteiros com crianças.",
+      "ids": ["trilha-dunas-da-joaquina", "trilha-das-feiticeiras", "trilha-da-boa-vista-barra-da-lagoa", "caminho-da-gurita", "trilha-de-naufragados", "trilha-barra-da-lagoa-praia-da-galheta"]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Trilhas difíceis: subidas de morro com vista",
+      "intro": "Morros com trecho íngreme e pedra solta, para quem já caminha com frequência. A subida do Pico da Coroa fica perto da Lagoinha do Leste e mostra o Sul da Ilha de cima; o Morro do Matadeiro sobe a partir da praia do Matadeiro, pelo costão, no caminho mais longo até a Lagoinha do Leste.",
+      "ids": ["trilha-do-pico-da-coroa", "trilha-morro-do-matadeiro", "trilha-do-farol-barra-da-lagoa"]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Trilha da Lagoinha do Leste: qual caminho escolher",
+      "md": "A **Lagoinha do Leste** é a praia mais procurada por quem faz trilha na ilha, e só se chega a ela a pé. Há dois caminhos. **Pelo Pântano do Sul** é o mais curto, com subida pela mata: conte de uma hora a uma hora e meia só de ida. **Pelo Matadeiro** é mais longo e vai pelo costão, com vista do mar o tempo todo: reserve umas duas horas ou mais para a ida. Leve água e lanche, porque lá não há estrutura, e combine onde deixar o carro se a ida e a volta forem por lados diferentes. Para ficar perto da largada, veja o Sul em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar). No nosso planejador ela entra como praia com acesso por trilha, nunca para criança pequena."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair para a trilha",
+      "itens": [
+        "Água, protetor solar, boné e um lanche: nas trilhas costeiras quase não há sombra nem onde comprar nada.",
+        "Tênis ou bota com sola boa; chinelo escorrega na pedra e afunda na areia fofa.",
+        "Avise alguém do roteiro e do horário de volta, e baixe o mapa offline antes: o sinal de celular falha nos costões.",
+        "Depois de chuva forte, pedra e barro ficam escorregadios; troque a subida de morro por uma trilha leve.",
+        "Quem termina a trilha numa praia e quer entrar no mar pode conferir antes o boletim de balneabilidade do IMA."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Trilha de manhã, praia à tarde",
+      "texto": "O planejador encaixa as trilhas cedo no verão, perto da sua hospedagem e no nível que combina com quem vai.",
+      "dias": 4
+    }
+  ]
+}

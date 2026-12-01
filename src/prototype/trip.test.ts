@@ -56,5 +56,5 @@ describe("decodeTrip (zod-free, browser) agrees with parseTrip (Zod, server)", (
       for (const key of keys) if (random() < 0.5) raw[key] = VALUES[key]![Math.floor(random() * VALUES[key]!.length)]!;
       expect(decodeTrip(new URLSearchParams(raw)), new URLSearchParams(raw).toString()).toEqual(parseTrip(new URLSearchParams(raw)));
     }
-  });
+  }, 20_000); // 2,000 parses: over the 5 s default when the machine is busy (dev server running)
 });

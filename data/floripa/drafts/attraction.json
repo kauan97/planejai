@@ -9384,10 +9384,10 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Ponte mais antiga entre a Ilha e o continente, inaugurada em 1922.",
+      "Ponte mais antiga entre a Ilha e o continente: obra iniciada em 1922 (OSM) e inaugurada em 1926.",
       "Cartão-postal da cidade, bom para fotos no fim da tarde."
     ],
-    "description": "Ponte mais antiga entre a ilha de Florianópolis e o continente, inaugurada em 1922.",
+    "description": "Ponte mais antiga entre a ilha de Florianópolis e o continente, com obra iniciada em 1922 e inaugurada em 1926.",
     "facts": {
       "tourism": "attraction",
       "start_date": "1922-11-14"

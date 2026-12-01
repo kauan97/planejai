@@ -48,6 +48,7 @@ export function score(): { checked: number; misses: Miss[] } {
       const u = understand(t.texto);
       const got: Record<string, unknown> = {
         ...u.trip,
+        noite: u.trip.noite?.[0], // the fixture names one evening style; the quiz now takes several
         origem: u.originName,
         foraDeSC: u.outside,
         criancasSemIdade: u.kidsWithoutAge || undefined,

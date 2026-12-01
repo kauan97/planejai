@@ -11,23 +11,15 @@ import { isShardLoaded, registerAllOrigins, type OriginShard } from "./origins";
 
 export { destinationData, isLoaded, configOnly, type DestinationData } from "./registry";
 
-// Each destination is its own chunk, evaluated only when a trip goes there.
-const LOADERS: Record<DestinationId, () => Promise<{ default: unknown }>> = {
-  florianopolis: () => import("./runtime/florianopolis.json"),
-  urubici: () => import("./runtime/urubici.json"),
-  bombinhas: () => import("./runtime/bombinhas.json"),
-};
-
-const EXTRAS: Record<DestinationId, () => Promise<{ default: unknown }>> = {
-  florianopolis: () => import("./runtime/florianopolis-busca.json"),
-  urubici: () => import("./runtime/urubici-busca.json"),
-  bombinhas: () => import("./runtime/bombinhas-busca.json"),
-};
+// Each destination is its own chunk, evaluated only when a trip goes there. The path comes from the
+// destination id (destinations.ts), so a new destination needs no line here.
+const LOADERS = (id: DestinationId): Promise<{ default: unknown }> => import(`./runtime/${id}.json`);
+const EXTRAS = (id: DestinationId): Promise<{ default: unknown }> => import(`./runtime/${id}-busca.json`);
 
 /** Server and tests: the destination plus its search-only places (the browser fetches those on demand). */
 export async function loadDestination(id: DestinationId): Promise<DestinationData> {
-  const data = loadedData(id) ?? register(id, (await LOADERS[id]()).default as RuntimeData);
-  if (!extrasLoaded(id)) registerExtras(id, (await EXTRAS[id]()).default as RuntimeExtras);
+  const data = loadedData(id) ?? register(id, (await LOADERS(id)).default as RuntimeData);
+  if (!extrasLoaded(id)) registerExtras(id, (await EXTRAS(id)).default as RuntimeExtras);
   return data;
 }
 

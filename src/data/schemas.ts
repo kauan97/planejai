@@ -1,5 +1,5 @@
 /**
- * Schemas de dados do Planejador de Viagens — Fase 0 (Florianópolis).
+ * Schemas de dados do Roteiro SC (antes Planejador de Viagens / Planejaí) — Fase 0 (Florianópolis).
  *
  * Fonte única da verdade: estes schemas geram os tipos TypeScript, validam os
  * JSON em `data/floripa/*.json` no CI e, na Fase 3, viram as tabelas do D1.

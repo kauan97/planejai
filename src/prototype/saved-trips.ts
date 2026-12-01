@@ -10,7 +10,7 @@ export type SavedTrip = {
   id: string;
   /** The traveler's own name for it ("Floripa com a Ana"); defaults to destination + month. */
   name: string;
-  /** Query string of /prototipo/roteiro (without "?"), the whole state of the trip. */
+  /** Query string of /roteiro (without "?"), the whole state of the trip. */
   query: string;
   destino: DestinationId | "auto";
   dias: number;

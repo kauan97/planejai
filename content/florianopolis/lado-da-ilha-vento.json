@@ -1,0 +1,102 @@
+{
+  "destino": "florianopolis",
+  "pagina": "lado-da-ilha-vento",
+  "tipo": "como-se-preparar",
+  "title": "Qual praia ir em Florianópolis com vento sul, norte ou leste",
+  "description": "Qual praia ir em Florianópolis com vento: com vento sul, as praias de baía do Norte; com vento norte, o Sul. Praia por praia e como ver o vento do dia.",
+  "h1": "Qual praia ir em Florianópolis com vento: o lado certo da ilha",
+  "queryAlvo": "qual praia ir em florianópolis com vento",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, orientação da costa e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: direção predominante do vento por mês",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "NSC Total (02/07/2026): ciclone, vento sul persistente, queda de temperatura e mar agitado em SC, segundo Epagri/Ciram e Defesa Civil",
+      "url": "https://www.nsctotal.com.br/noticias/ciclone-extratropical-revira-o-tempo-em-sc-com-ventos-de-70-km-h-ressaca-e-chegada-de-ar-polar",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Windfinder: previsão de vento para Florianópolis",
+      "url": "https://www.windfinder.com/forecast/florianopolis",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Com **vento sul**, vá para as praias de baía do **Norte da Ilha**: Jurerê, Canasvieiras, Daniela e Praia do Forte. Com **vento norte ou nordeste**, o lado abrigado é o **Sul da Ilha**: Campeche, Armação, Matadeiro e Pântano do Sul. A ilha tem praia virada para todos os lados, e a que recebe o vento de frente fica com mar mexido e vento na cara, enquanto do outro lado, no mesmo dia, a água pode estar parada.\n\nÉ a mesma regra que o nosso planejador aplica: ele olha o vento mais comum no mês da viagem e puxa os dias de praia para o lado protegido. Abaixo estão as praias de cada lado, as que sofrem com vento leste e como conferir o vento do dia antes de sair de casa."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Com vento sul: praias da baía norte",
+      "intro": "Estas praias ficam voltadas para a baía norte, de costas para o vento sul. Nos nossos dados, elas só pioram com vento norte e noroeste, que entra de frente pela baía. O vento sul costuma chegar com frente fria: a temperatura cai e o mar aberto fica agitado. Nesses dias, a baía é o lugar mais calmo para entrar na água, e é também onde a família com criança pequena se acomoda melhor.",
+      "ids": [
+        "jurere",
+        "praia-de-canasvieiras",
+        "praia-de-canajure",
+        "praia-da-daniela",
+        "praia-do-forte"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Com vento norte ou nordeste: praias do Sul da Ilha",
+      "intro": "As praias de mar aberto do Sul só ficam batidas com vento sul e sudeste; o Pântano do Sul, com sul e sudoeste. Com vento norte ou nordeste, elas ficam do lado abrigado da ilha. Mesmo abrigadas, são praias de mar aberto, com ondas e pontos de surfe: entre na água perto do posto de guarda-vidas, e com criança pequena prefira a beira da água no canto mais protegido.",
+      "ids": [
+        "praia-do-campeche",
+        "praia-do-morro-das-pedras",
+        "praia-da-armacao",
+        "praia-do-matadeiro",
+        "praia-do-pantano-do-sul"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Com vento leste: quais praias evitar",
+      "md": "O vento leste, o mais comum em janeiro e fevereiro na nossa média, não favorece nenhum dos dois lados da regra. O que ele faz, assim como o nordeste, é bater de frente em algumas praias: **Ingleses** e **Brava**, no Norte, e **Barra da Lagoa** e **Prainha do Leste**, no Leste. Com esse vento, a escolha mais tranquila são as praias de baía do Norte voltadas para o norte, como Jurerê e Canasvieiras.\n\nOutra saída, com qualquer vento de mar aberto, é a própria baía. As praias pequenas do **Ribeirão da Ilha**, na baía sul, e de **Santo Antônio de Lisboa** e **Sambaqui**, na baía norte, têm pouca onda. Nos nossos dados não marcamos vento ruim para elas, mas ficam de frente para o oeste: em dia de vento oeste ou noroeste, confira a previsão. São mais para caminhar na orla e ver o fim de tarde do que para passar o dia na areia."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Vento do mês ou vento do dia?",
+      "md": "O planejador usa a direção de vento mais comum em cada mês, numa média de dez anos. Nessa média, de setembro a março o vento vem mais de leste e nordeste; de abril a agosto, de oeste e noroeste. Quando o vento do mês é nordeste, os dias de praia vão para o Sul. Quando é leste, que não protege nenhum lado, as praias saem pelo perfil de quem viaja.\n\nO vento sul quase nunca é o mais comum do mês: ele chega em episódios, com as frentes frias, e muda a praia certa de um dia para o outro. Por isso a média serve para escolher a base e a ordem dos dias, e a previsão decide a praia na véspera. Ficar no meio da ilha, na **Lagoa da Conceição** ou no Centro, deixa você trocar de lado sem atravessar tudo; veja a comparação em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar). Como o vento muda ao longo do ano está no guia de [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Como conferir o vento antes de sair",
+      "itens": [
+        "Na véspera, abra a previsão de vento de Florianópolis (Windfinder, Windy ou o app de tempo que você usa) e olhe a direção, não só a força.",
+        "Vento sul, sudeste ou sudoeste: praias de baía do Norte. Vento norte ou nordeste: praias do Sul.",
+        "Vento leste ou nordeste forte: evite Ingleses, Brava e Barra da Lagoa, que recebem esse vento de frente.",
+        "Alerta de mar agitado ou ressaca da Defesa Civil: troque o mar aberto pela baía, ou por um programa coberto, como os do guia [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva).",
+        "Mar calmo não quer dizer água própria para banho: no verão, o boletim de balneabilidade do [IMA](https://balneabilidade.ima.sc.gov.br/) sai toda semana; confira antes de entrar no mar.",
+        "Com criança pequena, a baía norte resolve a maior parte dos dias; as outras regras estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+        "Sem carro, trocar de lado da ilha custa caro em tempo: veja como se organizar em [Florianópolis sem carro](/destinos/florianopolis/sem-carro)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro com o lado da ilha certo para o vento",
+      "texto": "Diga o mês, quem vai e quantos dias tem: o roteiro sai com as praias do lado protegido do vento mais comum na época e um plano coberto para cada dia.",
+      "dias": 5
+    }
+  ]
+}

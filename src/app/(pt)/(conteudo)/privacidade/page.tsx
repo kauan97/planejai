@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { publicRobots, SITE } from "@/app/site";
+import s from "../../(app)/prototipo.module.css";
+
+const TITLE = "Privacidade no Roteiro SC";
+const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
+const UPDATED = "1º de dezembro de 2026";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/privacidade" },
+  robots: publicRobots,
+};
+
+/**
+ * Privacy notice (LGPD art. 9: clear information on what is processed, why, by whom, and the rights).
+ * It describes what the code does today; update it whenever a screen starts sending or keeping data.
+ */
+export default function PrivacyPage() {
+  return (
+    <article className={`${s.guideNarrow} ${s.contentPage}`}>
+      <nav aria-label="Você está em" className={`${s.small} ${s.muted} ${s.crumbs}`}>
+        <Link href="/">Início</Link> › <span>Privacidade</span>
+      </nav>
+      <h1 className={s.contentH1}>Privacidade</h1>
+      <p className={`${s.small} ${s.muted}`}>Atualizado em {UPDATED}.</p>
+      <p>
+        Em resumo: o Roteiro SC não tem cadastro, não pede seu nome e monta o roteiro <strong>no seu próprio aparelho</strong>. O que você digita fica no navegador, e
+        nada é vendido ou compartilhado para publicidade.
+      </p>
+
+      <section className={s.contentText}>
+        <h2 className={s.contentH2}>O que fica no seu aparelho</h2>
+        <ul className={s.contentTips}>
+          <li>
+            <strong>A viagem que você monta</strong> (origem, datas, quantas pessoas, idades das crianças, preferências) vai no endereço da página, para você poder voltar
+            e compartilhar. Idade de criança é só o número, nunca nome.
+          </li>
+          <li>
+            <strong>Minhas viagens</strong> e reservas que você informar (nome do hotel, número do voo) ficam guardadas só neste navegador. Números de voo e o nome
+            digitado do hotel não vão no link compartilhado.
+          </li>
+          <li>
+            <strong>Texto livre e e-mail colado</strong> (“Conte sua viagem” e “Já tenho reserva”) são lidos por regras aqui mesmo, no aparelho, e descartados. Não enviamos
+            esse texto para nenhum servidor.
+          </li>
+          <li>
+            <strong>Sua localização</strong>, se você tocar em “usar minha localização”, serve só para achar a cidade de origem mais próxima, no aparelho. Não guardamos.
+          </li>
+          <li>Tema claro ou escuro e o aviso de idioma também ficam no navegador.</li>
+        </ul>
+        <p>Para apagar tudo, use “Remover” em Minhas viagens ou limpe os dados do site no seu navegador.</p>
+      </section>
+
+      <section className={s.contentText}>
+        <h2 className={s.contentH2}>Serviços de terceiros em algumas telas</h2>
+        <ul className={s.contentTips}>
+          <li>
+            <strong>Ditado por voz:</strong> o reconhecimento de fala é do seu navegador. O áudio vai para o serviço dele (Google ou Apple), e a tela avisa antes.
+          </li>
+          <li>
+            <strong>Mapa:</strong> os desenhos do mapa vêm do OpenFreeMap, e as fotos, do Wikimedia Commons. Como em qualquer site, esses serviços recebem o endereço IP
+            de quem carrega a imagem.
+          </li>
+          <li>
+            <strong>Previsão do tempo:</strong> nosso servidor consulta o MET Norway e o INMET com a coordenada do destino, não a sua.
+          </li>
+          <li>
+            <strong>Links de busca</strong> (passagens, hospedagem, mapas, avaliações) abrem o site de terceiros, que tem a própria política de privacidade.
+          </li>
+          <li>
+            <strong>Hospedagem do site:</strong> a Cloudflare processa as requisições para entregar as páginas. Se passarmos a medir visitas, será com uma ferramenta sem
+            cookies e sem identificar você.
+          </li>
+        </ul>
+      </section>
+
+      <section className={s.contentText}>
+        <h2 className={s.contentH2}>Seus direitos</h2>
+        <p>
+          Pela LGPD, você pode pedir informação sobre seus dados, correção ou exclusão. Como quase tudo fica no seu aparelho, normalmente não há nada nosso a apagar, mas
+          responderemos qualquer pedido pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>, que é o canal de contato sobre dados pessoais.
+        </p>
+        <p className={`${s.small} ${s.muted}`}>
+          Veja também os <Link href="/termos">Termos de uso</Link> e a página <Link href="/sobre">Sobre</Link>.
+        </p>
+      </section>
+    </article>
+  );
+}

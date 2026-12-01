@@ -1,0 +1,5325 @@
+[
+  {
+    "id": "acqua-boat",
+    "kind": "attraction",
+    "display_name": "Acqua Boat",
+    "skip": {
+      "reason": "Atração interna do Beto Carrero World; entra no roteiro como parte do parque, não como parada própria."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Atração dentro do Beto Carrero World, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "swimming_pool",
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414788082",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Atração interna do Beto Carrero World; entra no roteiro como parte do parque, não como parada própria.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "argigas",
+    "kind": "attraction",
+    "display_name": "Busto de Artigas",
+    "skip": {
+      "reason": "Busto na Praça República Oriental do Uruguai; monumento pequeno e duplicata da praça."
+    },
+    "affinity": {
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Busto de Artigas no Centro de Balneário."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "memorial"
+    },
+    "review_notes": [
+      "Nome no OSM parece erro de grafia de Artigas; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5371457428",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Busto na Praça República Oriental do Uruguai; monumento pequeno e duplicata da praça.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "aventura-pirata",
+    "kind": "attraction",
+    "display_name": "Aventura Pirata",
+    "skip": null,
+    "affinity": {
+      "kids": 0.8,
+      "crowd": 0.6,
+      "photogenic": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Atração temática de pirata na região da Barra Sul, com apelo para crianças."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Tag só tourism=attraction; confirmar se é o passeio de barco pirata e de onde sai.",
+      "Se for barco, avaliar needs_calm_sea e mover para boat_tour.",
+      "Horário e preço não estão nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13381687850",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Fontes mostram duas atrações piratas (barco e a atração em terra); sem confirmar, texto neutro, sem prometer passeio de barco.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "beto-carrero-memory",
+    "kind": "attraction",
+    "display_name": "Beto Carrero Memory",
+    "skip": {
+      "reason": "Museu dentro do Beto Carrero World; faz parte do dia no parque, não é parada própria."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu sobre Beto Carrero dentro do parque, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "museum"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414740685",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Museu dentro do Beto Carrero World; faz parte do dia no parque, não é parada própria.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "beto-carrero-world",
+    "kind": "attraction",
+    "display_name": "Beto Carrero World",
+    "skip": null,
+    "affinity": {
+      "kids": 1,
+      "crowd": 0.9,
+      "photogenic": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 360,
+      "typical": 540
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Parque temático em Penha, o principal programa para famílias com crianças na região.",
+      "Pede um dia inteiro."
+    ],
+    "description": "Parque temático em Penha, Santa Catarina.",
+    "facts": {
+      "tourism": "theme_park",
+      "addr:street": "Rua Inácio Francisco de Souza",
+      "addr:housenumber": "1597",
+      "phone": "+55 47 3261-2222",
+      "website": "https://www.betocarrero.com.br/"
+    },
+    "review_notes": [
+      "Preço e horário mudam por temporada; não estão nas fontes, conferir no site.",
+      "Parte das atrações é coberta; confirmar se vale como plano B de chuva."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/25101921",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q510648",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Parque de dia inteiro, kids 1,0, crowd 0,9; duração e texto sustentados. Preço e horário ficam no site.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "cachoeira-da-praia-vermelha",
+    "kind": "attraction",
+    "display_name": "Cachoeira da Praia Vermelha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "hidden_gem": 0.6,
+      "effort": 0.4,
+      "photogenic": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cachoeira perto da Praia Vermelha, em Penha.",
+      "Combina com um dia de praia no lado da Armação."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction",
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "Acesso (trilha ou estrada) não está nas tags; confirmar.",
+      "Volume de água varia com a chuva; não prometer banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3739819963",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "casa-linhares",
+    "kind": "attraction",
+    "display_name": "Casa Linhares",
+    "skip": {
+      "reason": "Casa histórica na Barra sem visitação, horário ou uso turístico indicados nas fontes."
+    },
+    "affinity": {
+      "heritage": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa histórica no bairro da Barra."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "yes"
+    },
+    "review_notes": [
+      "Se abriga espaço cultural aberto ao público, reavaliar o skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/908841923",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Casa histórica na Barra sem visitação, horário ou uso turístico indicados nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "castelo-das-nacoes",
+    "kind": "attraction",
+    "display_name": "Castelo das Nações",
+    "skip": {
+      "reason": "Cenário dentro do Beto Carrero World; faz parte do dia no parque, não é parada própria."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Castelo cenográfico dentro do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "castle"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/156200923",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Cenário dentro do Beto Carrero World; faz parte do dia no parque, não é parada própria.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "classic-car-show",
+    "kind": "attraction",
+    "display_name": "Classic Car Show",
+    "skip": null,
+    "affinity": {
+      "culture": 0.4,
+      "kids": 0.5,
+      "photogenic": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu de carros antigos na Avenida Normando Tedesco, perto da Barra Sul.",
+      "Boa opção para dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "museum"
+    },
+    "review_notes": [
+      "Horário e ingresso não estão nas tags; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13175526794",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "complexo-turistico-cristo-luz",
+    "kind": "attraction",
+    "display_name": "Cristo Luz",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.8,
+      "sunset": 0.6,
+      "romance": 0.5,
+      "culture": 0.3,
+      "crowd": 0.5,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "sunset",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Estátua no morro sobre o Centro, com vista da orla e dos prédios de Balneário.",
+      "À noite a estátua fica iluminada; bom programa depois do pôr do sol."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction",
+      "website": "https://www.cristoluz.com.br/"
+    },
+    "review_notes": [
+      "Acesso (carro ou van, subida a pé) não está nas tags; confirmar.",
+      "Ingresso e horário estão no site, não nas tags; não citar valores."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/201724286",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "complexo-turistico-morro-do-careca",
+    "kind": "attraction",
+    "display_name": "Morro do Careca",
+    "skip": null,
+    "affinity": {
+      "kids": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Morro na Praia dos Amores com vista para a orla de Balneário.",
+      "Parada para fotos no alto, perto da Praia dos Amores."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Subida a pé, estrutura e decolagem de parapente não estão nas tags; confirmar.",
+      "Orientação para o pôr do sol é julgamento; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/658008889",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mirante diurno voltado à orla leste; não serve para pôr do sol. Tirei sunset dos slots e da afinidade.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "cristo-luz",
+    "kind": "attraction",
+    "display_name": "Cristo Luz",
+    "skip": {
+      "reason": "Duplicata do Complexo Turístico Cristo Luz (estátua dentro do complexo)."
+    },
+    "affinity": {
+      "photogenic": 0.6
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Estátua do Cristo Luz no morro sobre o Centro."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "monument"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2117423943",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Duplicata do Complexo Turístico Cristo Luz (estátua dentro do complexo).",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "fg-big-wheel",
+    "kind": "attraction",
+    "display_name": "FG Big Wheel",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.8,
+      "sunset": 0.6,
+      "romance": 0.5,
+      "kids": 0.6,
+      "crowd": 0.7
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Roda-gigante à beira-mar em Pioneiros, com vista da orla do alto.",
+      "No fim da tarde dá para ver a cidade acender."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Horário e ingresso não estão nas tags; confirmar.",
+      "Funcionamento com vento forte ou chuva: confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8435673393",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "madagascar-crazy-river-adventure",
+    "kind": "attraction",
+    "display_name": "Madagascar Crazy River Adventure",
+    "skip": {
+      "reason": "Brinquedo dentro do Beto Carrero World; faz parte do dia no parque, não é parada própria."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Brinquedo aquático dentro do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414740690",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Brinquedo dentro do Beto Carrero World; faz parte do dia no parque, não é parada própria.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "madagascar-crazy-river-adventure-641716647",
+    "kind": "attraction",
+    "display_name": "Madagascar Crazy River Adventure",
+    "skip": {
+      "reason": "Duplicata de brinquedo dentro do Beto Carrero World."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Brinquedo aquático dentro do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/641716647",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Duplicata de brinquedo dentro do Beto Carrero World.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "madagascar-crazy-river-adventure-641716648",
+    "kind": "attraction",
+    "display_name": "Madagascar Crazy River Adventure",
+    "skip": {
+      "reason": "Duplicata de brinquedo dentro do Beto Carrero World."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Brinquedo aquático dentro do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/641716648",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Duplicata de brinquedo dentro do Beto Carrero World.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "madagascar-crazy-river-adventure-praia-da-armacao-do-itapocoroi",
+    "kind": "attraction",
+    "display_name": "Madagascar Crazy River Adventure",
+    "skip": {
+      "reason": "Duplicata de brinquedo dentro do Beto Carrero World."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Brinquedo aquático dentro do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/436181297",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Duplicata de brinquedo dentro do Beto Carrero World.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "manoel-fernando-dos-passos",
+    "kind": "attraction",
+    "display_name": "Memorial Manoel Fernando dos Passos",
+    "skip": {
+      "reason": "Memorial pequeno no Centro de Itapema, sem nome forte nem atrativo para parada própria."
+    },
+    "affinity": {
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Memorial no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "memorial"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6839080293",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Memorial pequeno no Centro de Itapema, sem nome forte nem atrativo para parada própria.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mercado-ferreira",
+    "kind": "attraction",
+    "display_name": "Mercado Ferreira",
+    "skip": {
+      "reason": "Nome e horário sugerem mercado de bairro (supermercado), não feira ou mercado público turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mercado no Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "marketplace",
+      "opening_hours": "Mo-Sa 09:00-21:00; Su 09:00-14:00"
+    },
+    "review_notes": [
+      "Tag amenity=marketplace pode ser engano; se for feira ou mercado público, reavaliar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1212904507",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Nome e horário sugerem mercado de bairro (supermercado), não feira ou mercado público turístico.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mercado-publico-nelson-santos",
+    "kind": "attraction",
+    "display_name": "Mercado Público Nelson Santos",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "culture": 0.3,
+      "heritage": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mercado público no Centro de Itapema.",
+      "Boa parada coberta para dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "marketplace"
+    },
+    "review_notes": [
+      "Horário, bancas e restaurantes não estão nas tags; confirmar o que há dentro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/15320688",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mirante-da-barra",
+    "kind": "attraction",
+    "display_name": "Mirante da Barra",
+    "skip": null,
+    "affinity": {
+      "kids": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 45
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante no bairro histórico da Barra, perto do Rio Camboriú.",
+      "Parada curta para fotos combinada com um passeio pela Barra."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Acesso (a pé, carro, trilha) não está nas tags; confirmar.",
+      "Vista para o oeste é julgamento; confirmar antes de manter sunset."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9054680998",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Vista para o oeste é só julgamento do autor; sem fonte, tirei sunset.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mirante-da-praia-vermelha",
+    "kind": "attraction",
+    "display_name": "Mirante da Praia Vermelha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.7,
+      "hidden_gem": 0.5,
+      "effort": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante sobre a Praia Vermelha, em Penha, marcado como ponto de voo livre no OSM.",
+      "Dá para assistir à decolagem de parapente quando há voo."
+    ],
+    "description": null,
+    "facts": {
+      "sport": "free_flying",
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "sport=free_flying indica rampa de voo livre; voos dependem do vento, não prometer.",
+      "Acesso (estrada, terra) não está nas tags; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5438045304",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mirante-de-taquarinhas",
+    "kind": "attraction",
+    "display_name": "Mirante de Taquarinhas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.7,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante sobre a Praia de Taquarinhas, nas praias agrestes de Balneário.",
+      "Parada rápida no caminho pela Interpraias."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Provável acesso de carro pela Avenida Interpraias, mas não está nas tags; confirmar requires_car."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9054681093",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mirante-do-encanto",
+    "kind": "attraction",
+    "display_name": "Mirante do Encanto",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.6,
+      "nature": 0.4,
+      "sunset": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante no Canto da Praia, em Itapema, com vista da enseada.",
+      "Parada curta para fotos no extremo da orla de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Acesso (a pé, trilha) não está nas tags; confirmar.",
+      "Vista da enseada é julgamento pela posição; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4310268362",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mirante-do-leao",
+    "kind": "attraction",
+    "display_name": "Mirante do Leão",
+    "skip": {
+      "reason": "Pela localização, fica dentro do Beto Carrero World; faz parte do dia no parque."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante dentro da área do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Coordenada cai na área do parque; se for público e fora dele, reavaliar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4512799200",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Pela localização, fica dentro do Beto Carrero World; faz parte do dia no parque.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "oceanic-aquarium",
+    "kind": "attraction",
+    "display_name": "Oceanic Aquarium",
+    "skip": null,
+    "affinity": {
+      "kids": 0.8,
+      "nature": 0.4,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Aquário no centro de Balneário Camboriú.",
+      "Boa opção para dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "aquarium",
+      "fee": "yes",
+      "opening_hours": "Su-Fr 09:00-18:00; Sa 09:00-19:00",
+      "addr:street": "Rua 4000",
+      "addr:housenumber": "133",
+      "contact:phone": "+55 47 3311-7000",
+      "contact:website": "https://oceanicaquarium.com.br"
+    },
+    "review_notes": [
+      "Ingresso pago (fee=yes); valor não está nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/547531165",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "orada-nossa-senhora-dos-navegantes",
+    "kind": "attraction",
+    "display_name": "Oratório Nossa Senhora dos Navegantes",
+    "skip": {
+      "reason": "Oratório de beira de caminho em Meia Praia, sem interesse para parada própria."
+    },
+    "affinity": {
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Oratório em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "wayside_shrine"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6868483677",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Oratório de beira de caminho em Meia Praia, sem interesse para parada própria.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "parque-aventura-jurassica",
+    "kind": "attraction",
+    "display_name": "Parque Aventura Jurássica",
+    "skip": null,
+    "affinity": {
+      "kids": 0.8,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Parque temático com tema de dinossauros, no bairro dos Estados."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "theme_park",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa,Su,PH 09:00-19:00",
+      "addr:street": "Rua Aqueduto",
+      "addr:housenumber": "370",
+      "contact:phone": "+55 47 3311-7000",
+      "contact:website": "https://aventurajurassica.com.br"
+    },
+    "review_notes": [
+      "Tema inferido pelo nome; confirmar.",
+      "Confirmar se é ao ar livre (plano B de chuva?) e se cobra ingresso.",
+      "Mesmo telefone do Oceanic Aquarium; provavelmente o mesmo grupo."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/911291311",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "parque-das-capivaras",
+    "kind": "attraction",
+    "display_name": "Parque das Capivaras",
+    "skip": null,
+    "affinity": {
+      "nature": 0.4,
+      "kids": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Parque na Avenida Nereu Ramos, em Meia Praia, aberto o dia todo (opening_hours 24/7).",
+      "Parada curta para caminhar com crianças."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "opening_hours": "24/7"
+    },
+    "review_notes": [
+      "Nome sugere capivaras no local; não prometer avistamento sem fonte.",
+      "Confirmar se há estrutura (trilha, playground) que justifique a parada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/544658746",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "parque-das-criancas",
+    "kind": "attraction",
+    "display_name": "Parque das Crianças",
+    "skip": {
+      "reason": "Só leisure=park; sem evidência de playground e nenhuma fonte achada. O nome não sustenta kids 0,6."
+    },
+    "affinity": {
+      "kids": 0.6,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Parque em Pioneiros, perto da orla, voltado para crianças pelo nome."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Só leisure=park nas tags; confirmar se há playground ou estrutura infantil.",
+      "Se for só praça de bairro, mudar para skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/583834227",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Só leisure=park; sem evidência de playground e nenhuma fonte achada. O nome não sustenta kids 0,6.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "parque-linear-orla-do-centro-joao-amadeu-russi",
+    "kind": "attraction",
+    "display_name": "Parque Linear da Orla do Centro",
+    "skip": null,
+    "affinity": {
+      "kids": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Parque linear na orla do Centro de Itapema, bom para caminhar à beira-mar.",
+      "Encaixa entre a praia e o jantar no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Ciclovia, iluminação e acessibilidade não estão nas tags; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/17065517",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Orla de Itapema olha para o leste: pôr do sol não se vê do mar. Tirei sunset.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "parque-mariscal",
+    "kind": "attraction",
+    "display_name": "Parque Mariscal",
+    "skip": {
+      "reason": "Parque sem atrativo descrito nas fontes, com endereço em área residencial de Penha."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Parque em Penha, perto da Armação."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Se tiver estrutura de lazer ou trilha, reavaliar o skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/832061728",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Parque sem atrativo descrito nas fontes, com endereço em área residencial de Penha.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "parque-unipraias",
+    "kind": "attraction",
+    "display_name": "Parque Unipraias",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.8,
+      "kids": 0.7,
+      "crowd": 0.6,
+      "effort": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bondinho que sai da Barra Sul, passa pelo morro da Mata Atlântica e desce em Laranjeiras.",
+      "Vista da orla de Balneário do alto, com estação no meio da mata."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "theme_park"
+    },
+    "review_notes": [
+      "Ingresso, horário e funcionamento com chuva ou vento não estão nas tags; confirmar.",
+      "Atividades de aventura dentro do parque: não citar sem fonte."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/201724292",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bondinho Barra Sul-Laranjeiras confirmado em fontes de turismo; ligação com a praia de Laranjeiras correta.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "ponta-da-vigia",
+    "kind": "attraction",
+    "display_name": "Ponta da Vigia",
+    "skip": null,
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante na ponta da enseada de Penha, perto da Armação."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Acesso (trilha, estrada) não está nas tags; confirmar.",
+      "Nome vem do vigia de baleias da antiga armação? Sem fonte; não afirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10709757243",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "portal",
+    "kind": "attraction",
+    "display_name": "Portal",
+    "skip": {
+      "reason": "Nome genérico sem descrição nas fontes; não dá para saber o que é."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto marcado como atração em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Pode ser o pórtico de entrada de Penha; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11764101993",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Nome genérico sem descrição nas fontes; não dá para saber o que é.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "portico-turistico-euclides-vechi-kido",
+    "kind": "attraction",
+    "display_name": "Pórtico Turístico de Balneário Camboriú",
+    "skip": {
+      "reason": "Pórtico de entrada da cidade; visto de passagem, não é parada própria."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pórtico de entrada de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "city_gate"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1273561937",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Pórtico de entrada da cidade; visto de passagem, não é parada própria.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-agenor-euclides-rosa",
+    "kind": "attraction",
+    "display_name": "Praça Agenor Euclides Rosa",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Praias agrestes (Interpraias)."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791983253",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-alfredo-luiz-virtuoso",
+    "kind": "attraction",
+    "display_name": "Praça Alfredo Luiz Virtuoso",
+    "skip": {
+      "reason": "Praça de bairro em Morretes (Itapema), sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Morretes, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "opening_hours": "24/7"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/733431718",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Morretes (Itapema), sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-almirante-tamandare",
+    "kind": "attraction",
+    "display_name": "Praça Almirante Tamandaré",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro e Barra Sul."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/239015985",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-ambrosio-eble",
+    "kind": "attraction",
+    "display_name": "Praça Ambrósio Eble",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro e Barra Sul."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791979302",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-bruno-nitz",
+    "kind": "attraction",
+    "display_name": "Praça Bruno Nitz",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro e Barra Sul."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1081540620",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-capitulo-luiz-zaguini",
+    "kind": "attraction",
+    "display_name": "Praça Capítulo Luiz Zaguini",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro e Barra Sul."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791980243",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-cleusa-bento-da-silva",
+    "kind": "attraction",
+    "display_name": "Praça Cleusa Bento da Silva",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Penha (Beto Carrero e Armação)."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/681276733",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-da-amizade",
+    "kind": "attraction",
+    "display_name": "Praça da Amizade",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Meia Praia (Itapema)."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/416710308",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-da-biblia",
+    "kind": "attraction",
+    "display_name": "Praça da Bíblia",
+    "skip": null,
+    "affinity": {
+      "kids": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça no Centro com feira de artesanato em tendas e apresentações de bandas locais, segundo o OSM.",
+      "Bom lugar para comprar suvenires numa caminhada pelo Centro."
+    ],
+    "description": "Praça no Centro com feira de artesanato em tendas, bandas locais, academia ao ar livre e suvenires.",
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Dias e horários da feira não estão nas fontes; não citar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/546097098",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Praça do Centro sem vista oeste; tirei sunset e atribuí a feira ao OSM, sem afirmar dias ou horários.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-da-integracao-vereador-wilson-pires-achutti",
+    "kind": "attraction",
+    "display_name": "Praça da Integração",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro e Barra Sul."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791981422",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-da-paz",
+    "kind": "attraction",
+    "display_name": "Praça da Paz",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Pioneiros e Praia dos Amores."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Fica ao lado da FG Big Wheel; pode ser o entorno da roda-gigante, já coberto por ela."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/650376867",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-da-vela",
+    "kind": "attraction",
+    "display_name": "Praça da Vela",
+    "skip": {
+      "reason": "Praça de bairro sem atrativo turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro e Barra Sul."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/549538134",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro sem atrativo turístico nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-das-bandeiras",
+    "kind": "attraction",
+    "display_name": "Praça das Bandeiras",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Balneário Camboriú, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/370044417",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Balneário Camboriú, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-do-mercosul",
+    "kind": "attraction",
+    "display_name": "Praça do Mercosul",
+    "skip": {
+      "reason": "Praça de bairro em Tabuleiro dos Oliveiras, em Itapema, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Tabuleiro dos Oliveiras, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/556969773",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Tabuleiro dos Oliveiras, em Itapema, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-do-molhe-da-barra-sul",
+    "kind": "attraction",
+    "display_name": "Praça do Molhe da Barra Sul",
+    "skip": null,
+    "affinity": {
+      "kids": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "afternoon",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça no fim da Avenida Atlântica, junto ao molhe da Barra Sul, na foz do rio Camboriú.",
+      "Parada curta para caminhar até a ponta do molhe e ver o movimento dos barcos."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Pôr do sol inferido pela posição na foz do rio, voltada para oeste; confirmar vista.",
+      "No verão a Barra Sul fica muito movimentada à noite; confirmar lotação."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6048536",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Pôr do sol inferido; o molhe olha para o mar a leste. Mantida como parada de fim de tarde e noite (Barra Sul movimentada).",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-do-pescador",
+    "kind": "attraction",
+    "display_name": "Praça do Pescador",
+    "skip": {
+      "reason": "Valor turístico inferido só pelo nome do bairro; provável praça residencial da Barra."
+    },
+    "affinity": {
+      "heritage": 0.4,
+      "hidden_gem": 0.4,
+      "culture": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 25
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça no bairro da Barra, o núcleo mais antigo de Balneário Camboriú, ligado à pesca."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Ligação com a pesca vem só do nome e do bairro; confirmar se há algo para ver no local.",
+      "Pode ser praça residencial sem atrativo; considerar skip."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/551726753",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Valor turístico inferido só pelo nome do bairro; provável praça residencial da Barra.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-do-posto-solitario",
+    "kind": "attraction",
+    "display_name": "Praça do Posto Solitário",
+    "skip": {
+      "reason": "Praça de bairro em Meia Praia, em Itapema, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Meia Praia, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/765719573",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Meia Praia, em Itapema, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-do-trapiche",
+    "kind": "attraction",
+    "display_name": "Praça do Trapiche",
+    "skip": null,
+    "affinity": {
+      "heritage": 0.3,
+      "photogenic": 0.4,
+      "sunset": 0.3,
+      "crowd": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": true,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça na Armação do Itapocorói, em Penha, marcada como histórica no OSM.",
+      "Aceita cachorro e é iluminada à noite, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "dog": "yes",
+      "historic": "yes",
+      "leisure": "park",
+      "lit": "yes",
+      "opening_hours": "24/7"
+    },
+    "review_notes": [
+      "Tag historic=yes sem detalhe; confirmar o que há de histórico (trapiche, armação baleeira).",
+      "Vista do pôr do sol é julgamento pela posição; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/625957243",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praça histórica e com cachorro segundo o OSM; sunset aceitável na enseada da Armação, a confirmar.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-do-zina",
+    "kind": "attraction",
+    "display_name": "Praça do Zina",
+    "skip": {
+      "reason": "Praça de bairro em Morretes, em Itapema, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Morretes, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/546247810",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Morretes, em Itapema, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-domingos-sant-anna",
+    "kind": "attraction",
+    "display_name": "Praça Domingos Sant'anna",
+    "skip": {
+      "reason": "Praça de bairro em Alto São Bento, em Itapema, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Alto São Bento, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/553803474",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Alto São Bento, em Itapema, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-dona-adelaide-nascimento-rocha",
+    "kind": "attraction",
+    "display_name": "Praça Dona Adelaide Nascimento Rocha",
+    "skip": {
+      "reason": "Praça de bairro em Taquaras, nas praias agrestes, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Taquaras, nas praias agrestes."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1537578507",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Taquaras, nas praias agrestes, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-dos-broqueiros",
+    "kind": "attraction",
+    "display_name": "Praça dos Broqueiros",
+    "skip": {
+      "reason": "Praça de bairro em bairro da Barra, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em bairro da Barra."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1145476788",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em bairro da Barra, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-dos-pescadores",
+    "kind": "attraction",
+    "display_name": "Praça dos Pescadores",
+    "skip": {
+      "reason": "Praça de bairro em Gravatá, em Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Gravatá, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/752673550",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Gravatá, em Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-edgar-von-buettner",
+    "kind": "attraction",
+    "display_name": "Praça Edgar Von Buettner",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Itapema, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "wheelchair": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/730048643",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Itapema, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-elsira-dos-santos",
+    "kind": "attraction",
+    "display_name": "Praça Elsira dos Santos",
+    "skip": {
+      "reason": "Praça de bairro em Ariribá, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Ariribá."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1531100672",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Ariribá, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-expedicionario-ignacio-ferreira-crispim",
+    "kind": "attraction",
+    "display_name": "Praça Expedicionário Ignácio Ferreira Crispim",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/863911832",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-general-jose-de-san-martin",
+    "kind": "attraction",
+    "display_name": "Praça General José de San Martín",
+    "skip": {
+      "reason": "Praça de homenagem no Centro, sem atrativo próprio para uma parada no roteiro."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de homenagem no Centro de Balneário."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/372271422",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de homenagem no Centro, sem atrativo próprio para uma parada no roteiro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-governador-celso-ramos",
+    "kind": "attraction",
+    "display_name": "Praça Governador Celso Ramos",
+    "skip": {
+      "reason": "Praça de bairro em bairro dos Municípios, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em bairro dos Municípios."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791980513",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em bairro dos Municípios, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-higino-joao-pio",
+    "kind": "attraction",
+    "display_name": "Praça Higino João Pio",
+    "skip": {
+      "reason": "Praça de homenagem ao primeiro prefeito, sem atrativo próprio para uma parada no roteiro."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de homenagem no Centro de Balneário."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/546097961",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de homenagem ao primeiro prefeito, sem atrativo próprio para uma parada no roteiro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-joao-oliani-filho",
+    "kind": "attraction",
+    "display_name": "Praça João Oliani Filho",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Balneário Camboriú, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1055477891",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Balneário Camboriú, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-jose-inacio-de-souza-ze-campina",
+    "kind": "attraction",
+    "display_name": "Praça José Inácio de Souza (Zé Campina)",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/646638535",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-josef-kleine-buckstegge",
+    "kind": "attraction",
+    "display_name": "Praça Josef Kleine Buckstegge",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Balneário Camboriú, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791979875",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Balneário Camboriú, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-kalil-cesar-de-souza",
+    "kind": "attraction",
+    "display_name": "Praça Kalil César de Souza",
+    "skip": {
+      "reason": "Só leisure=park, sem tag ou fonte de atrativo; parada de praça sem conteúdo. Praça do Trapiche cobre a Armação."
+    },
+    "affinity": {
+      "heritage": 0.4,
+      "hidden_gem": 0.4,
+      "beach_quiet": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 25
+    },
+    "best_slots": [
+      "afternoon",
+      "sunset"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça na Armação do Itapocorói, vila de pescadores de Penha.",
+      "Parada curta para combinar com o passeio pela orla da Armação."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Confirmar se é a praça central da Armação (perto da igreja) ou uma praça residencial.",
+      "Sem tags além de leisure=park; valor turístico é inferência pelo bairro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/684393026",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Só leisure=park, sem tag ou fonte de atrativo; parada de praça sem conteúdo. Praça do Trapiche cobre a Armação.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-lauro-zimmermann",
+    "kind": "attraction",
+    "display_name": "Praça Lauro Zimmermann",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/758144930",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-manoel-jose-de-souza-nezo",
+    "kind": "attraction",
+    "display_name": "Praça Manoel José de Souza (Nezo)",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/758159501",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-manoel-nascimento",
+    "kind": "attraction",
+    "display_name": "Praça Manoel Nascimento",
+    "skip": {
+      "reason": "Praça de bairro em bairro da Barra, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em bairro da Barra."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1112117563",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em bairro da Barra, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-maria-soeli-de-souza",
+    "kind": "attraction",
+    "display_name": "Praça Maria Soeli de Souza",
+    "skip": {
+      "reason": "Praça de bairro em Armação do Itapocorói, em Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1174199200",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Armação do Itapocorói, em Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-mario-covas",
+    "kind": "attraction",
+    "display_name": "Praça Mário Covas",
+    "skip": {
+      "reason": "Praça de bairro em bairro da Barra, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em bairro da Barra."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/795080034",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em bairro da Barra, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-prefeito-ewaldo-schaefer",
+    "kind": "attraction",
+    "display_name": "Praça Prefeito Ewaldo Schaefer",
+    "skip": {
+      "reason": "Praça de bairro em Vila Real, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Vila Real."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/592192509",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Vila Real, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-publica-marli-soares",
+    "kind": "attraction",
+    "display_name": "Praça Pública Marli Soares",
+    "skip": {
+      "reason": "Praça de bairro em São Judas Tadeu, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em São Judas Tadeu."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1429596288",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em São Judas Tadeu, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-republica-oriental-do-uruguai",
+    "kind": "attraction",
+    "display_name": "Praça República Oriental do Uruguai",
+    "skip": {
+      "reason": "Praça pequena com busto de Artigas no Centro, sem interesse para uma parada própria."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 10
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça com busto de Artigas no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/547529634",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça pequena com busto de Artigas no Centro, sem interesse para uma parada própria.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-rubens-de-oliveira-bibi",
+    "kind": "attraction",
+    "display_name": "Praça Rubens de Oliveira - Bibi",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Balneário Camboriú, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1188717591",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Balneário Camboriú, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-sao-miguel",
+    "kind": "attraction",
+    "display_name": "Praça São Miguel",
+    "skip": {
+      "reason": "Praça de bairro em Gravatá, em Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Gravatá, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/752675742",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Gravatá, em Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-sebastiao-luiz-gonzaga",
+    "kind": "attraction",
+    "display_name": "Praça Sebastião Luiz Gonzaga",
+    "skip": {
+      "reason": "Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/758143453",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Centro de Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-valmor-manoel-germano-correa",
+    "kind": "attraction",
+    "display_name": "Praça Valmor Manoel Germano Corrêa",
+    "skip": {
+      "reason": "Praça de bairro em Pioneiros, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Pioneiros."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/314251537",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Pioneiros, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-vereador-teodoro-sebastiao-da-costa",
+    "kind": "attraction",
+    "display_name": "Praça Vereador Teodoro Sebastião da Costa",
+    "skip": {
+      "reason": "Praça de bairro em Armação do Itapocorói, em Penha, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/625956172",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em Armação do Itapocorói, em Penha, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-waldemar-ari-alberto-weege",
+    "kind": "attraction",
+    "display_name": "Praça Waldemar Ari Alberto Weege",
+    "skip": {
+      "reason": "Praça de bairro em bairro das Nações, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em bairro das Nações."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/791975102",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em bairro das Nações, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "praca-zileu-da-silva",
+    "kind": "attraction",
+    "display_name": "Praça Zileu da Silva",
+    "skip": {
+      "reason": "Praça de bairro em bairro da Barra, sem interesse turístico indicado nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça de bairro em bairro da Barra."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1412755084",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça de bairro em bairro da Barra, sem interesse turístico indicado nas fontes.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "space-adventure",
+    "kind": "attraction",
+    "display_name": "Space Adventure",
+    "skip": null,
+    "affinity": {
+      "kids": 0.7,
+      "culture": 0.4,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Atração com tema espacial no bairro dos Estados."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction",
+      "opening_hours": "Mo-Th 09:00-18:00; Fr-Su,PH 09:00-19:00",
+      "addr:street": "Avenida das Flores",
+      "addr:housenumber": "455",
+      "contact:website": "https://camboriu.spaceadventure.com.br"
+    },
+    "review_notes": [
+      "Tema e se é coberta inferidos pelo nome; confirmar.",
+      "Ingresso não está nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1312667226",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Ser coberta é só inferência pelo nome; tirei rain_ok e o texto de plano B de chuva até confirmar.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "vila-germanica",
+    "kind": "attraction",
+    "display_name": "Vila Germânica",
+    "skip": {
+      "reason": "Área dentro do Beto Carrero World, já coberto pelo parque (beto-carrero-world); não é visita separada."
+    },
+    "affinity": {
+      "kids": 0.6
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Vila Germânica é uma área do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Coordenada cai dentro do parque; confirmar que não tem entrada própria."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414788078",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Área dentro do Beto Carrero World, já coberto pelo parque (beto-carrero-world); não é visita separada.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "zoo-balneario-camboriu",
+    "kind": "attraction",
+    "display_name": "Zoo Balneário Camboriú",
+    "skip": null,
+    "affinity": {
+      "kids": 0.8,
+      "nature": 0.5,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Zoológico na Rodovia Mário Covas, saída para as praias agrestes.",
+      "Programa para quem viaja com crianças."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "zoo",
+      "website": "https://zoobalneariocamboriu.com.br/"
+    },
+    "review_notes": [
+      "Horário, ingresso e acesso a pé ou de carro não estão nas tags; confirmar no site.",
+      "Estado atual dos recintos e bem-estar animal: confirmar antes de recomendar com destaque."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12334073",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "zoologico",
+    "kind": "attraction",
+    "display_name": "Zoológico do Beto Carrero",
+    "skip": {
+      "reason": "Área dentro do Beto Carrero World, já coberto pelo parque (beto-carrero-world); não é visita separada."
+    },
+    "affinity": {
+      "kids": 0.6
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Zoológico do Beto Carrero é uma área do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "zoo"
+    },
+    "review_notes": [
+      "Coordenada cai dentro do parque; confirmar que não tem entrada própria."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/391094563",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Área dentro do Beto Carrero World, já coberto pelo parque (beto-carrero-world); não é visita separada.",
+      "at": "2026-12-01"
+    }
+  }
+]

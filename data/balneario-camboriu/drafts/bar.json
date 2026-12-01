@@ -1,0 +1,1165 @@
+[
+  {
+    "id": "4avenida-lounge-bar",
+    "kind": "bar",
+    "display_name": "4Avenida Lounge Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.4,
+      "crowd": 0.5
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Lounge bar no Centro, perto da Barra Sul, onde se concentra a noite da cidade."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11168360008",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "a-bodega",
+    "kind": "bar",
+    "display_name": "A Bodega",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5874165332",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "argos-gastropub",
+    "kind": "bar",
+    "display_name": "Argos Gastropub",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "gastronomy": 0.4,
+      "refinement": 0.4,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Gastropub no Centro, perto da Barra Sul.",
+      "Junta comida e bebida, bom para jantar e esticar a noite."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4992824721",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "bar-e-cancha-de-bocha-do-valdemar",
+    "kind": "bar",
+    "display_name": "Bar e Cancha de Bocha do Valdemar",
+    "skip": {
+      "reason": "Bar de bairro residencial, sem informação além do nome."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.1,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar com cancha de bocha na Várzea, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "745",
+      "addr:street": "Rua 700",
+      "addr:suburb": "Várzea",
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4314958765",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar de bairro residencial, sem informação além do nome.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "bierhaus",
+    "kind": "bar",
+    "display_name": "Bierhaus",
+    "skip": {
+      "reason": "Fica dentro do Beto Carrero World e só atende quem tem ingresso."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar temático dentro do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Coordenadas dentro do parque; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3942526177",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: bar temático dentro do Beto Carrero World, só com ingresso.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "carrancas",
+    "kind": "bar",
+    "display_name": "Carrancas",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "beach_lively": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub na Praia da Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10706702777",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "cervejaria-barra-sul",
+    "kind": "bar",
+    "display_name": "Cervejaria Barra Sul",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cervejaria perto da Barra Sul, aberta todo dia até as 22h segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "43",
+      "addr:street": "Rua Nicolau Barreto",
+      "addr:suburb": "nova esperança",
+      "amenity": "pub",
+      "opening_hours": "Mo-Su 10:00-22:00"
+    },
+    "review_notes": [
+      "Bairro informado no OSM diverge do mapeado; confirmar localização."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11913773335",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "chaplin-bar",
+    "kind": "bar",
+    "display_name": "Chaplin Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub na Avenida Atlântica, de frente para a orla central.",
+      "Aberto todo dia até a madrugada segundo o OSM, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "2200",
+      "addr:street": "Avenida Atlântica",
+      "addr:suburb": "Centro",
+      "amenity": "pub",
+      "opening_hours": "Su-Th 12:00-01:30; Fr-Sa 12:00-02:00",
+      "outdoor_seating": "yes",
+      "phone": "+55 47 3366 1227"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004229901",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "gertrudes-bier",
+    "kind": "bar",
+    "display_name": "Gertrudes Bier",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cervejaria ao ar livre (biergarten) na Avenida Nereu Ramos, no Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "361",
+      "addr:street": "Avenida Nereu Ramos",
+      "addr:suburb": "Centro",
+      "amenity": "biergarten",
+      "phone": "+55 47 3347-0040"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2612254400",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Biergarten ao ar livre segundo as fontes; não serve de plano B de chuva.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "malagueta",
+    "kind": "bar",
+    "display_name": "Malagueta",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro de Itapema, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7217205235",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mestre-cervejeiro-com",
+    "kind": "bar",
+    "display_name": "Mestre-Cervejeiro.com",
+    "skip": {
+      "reason": "Unidade de franquia de cervejas, sem valor local."
+    },
+    "affinity": {
+      "nightlife": 0.2,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Loja e bar de cervejas no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "2240",
+      "addr:street": "3ª Avenida",
+      "addr:suburb": "Centro",
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8077911681",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Unidade de franquia de cervejas, sem valor local.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "oceania",
+    "kind": "bar",
+    "display_name": "Oceanía",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "beach_lively": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Praia da Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10706702778",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pastelao-chopp-bar",
+    "kind": "bar",
+    "display_name": "Pastelão Chopp Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.3,
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Chope e pastel em Meia Praia, Itapema; programa simples."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173106191",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "penhasco-cervejaria",
+    "kind": "bar",
+    "display_name": "Penhasco Cervejaria",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.2,
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cervejaria em Penha, aberta de quinta a domingo durante o dia segundo o OSM.",
+      "Boa parada na tarde, longe da agitação da orla."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "1683",
+      "addr:street": "Rodovia João Batista Sérgio Murad",
+      "addr:suburb": "São Cristóvão",
+      "amenity": "pub",
+      "contact:instagram": "https://www.instagram.com/penhascocervejaria/",
+      "opening_hours": "Th-Su 09:00-18:00",
+      "phone": "+55 47 99621-1403"
+    },
+    "review_notes": [
+      "Fica na rodovia; provavelmente só de carro.",
+      "Fecha às 18h segundo o OSM; não sugerir à noite."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/684387277",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "rancho-da-canoa",
+    "kind": "bar",
+    "display_name": "Rancho da Canoa",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.2,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Sem horário nas fontes.",
+      "Nome sugere rancho de pesca; confirmar o tipo de lugar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728259826",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "rapa-nui-bar",
+    "kind": "bar",
+    "display_name": "Rapa Nui Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar em Penha, perto da Armação."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728259825",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "saloon-snooker-bar",
+    "kind": "bar",
+    "display_name": "Saloon Snooker Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.1,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de sinuca na Avenida Atlântica, no Centro."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "2554",
+      "addr:street": "Avenida Atlântica",
+      "amenity": "pub",
+      "contact:phone": "+55 47 3363 5158"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11013391926",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "the-wine-pub-balneario-shopping",
+    "kind": "bar",
+    "display_name": "The Wine Pub",
+    "skip": {
+      "reason": "Unidade de rede dentro de shopping, sem valor local."
+    },
+    "affinity": {
+      "nightlife": 0.3,
+      "refinement": 0.4
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de vinhos no Balneário Shopping."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Avenida Santa Catarina",
+      "addr:suburb": "Estados",
+      "amenity": "pub",
+      "opening_hours": "Mo-Su 11:00-23:00",
+      "phone": "+55 47 99940 7191"
+    },
+    "review_notes": [
+      "É uma rede; confirmar se vale manter."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12608786937",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Unidade de rede dentro de shopping, sem valor local.",
+      "at": "2026-12-01"
+    }
+  }
+]

@@ -1,7 +1,7 @@
-# Planejaí — contexto vivo do projeto
+# Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **30/11/2026** (fim da sessão, primeiro commit).
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **01/12/2026**.
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -45,7 +45,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 2. O produto em uma página
 
-**Planejaí** (domínio `planejai.com.br`, comprado em 30/11/2026): planejador de viagens web, gratuito para o viajante. A pessoa diz quem vai, quantos dias, quanto quer gastar e de onde sai; recebe um **roteiro dia a dia** com chegada, hospedagem, locomoção, comida, lazer e orçamento, para ver na tela e baixar em PDF.
+**Roteiro SC** (domínio `roteirosc.com.br`, desde 01/12/2026; antes Planejaí, `planejai.com.br`): planejador de viagens web, gratuito para o viajante. A pessoa diz quem vai, quantos dias, quanto quer gastar e de onde sai; recebe um **roteiro dia a dia** com chegada, hospedagem, locomoção, comida, lazer e orçamento, para ver na tela e baixar em PDF.
 
 - **Proposta:** "Diga quem vai, quantos dias e quanto quer gastar; a gente monta a viagem inteira saindo de onde você está."
 - **Público inicial:** famílias e casais brasileiros de classe média, feriados e férias de 3 a 10 dias.
@@ -68,6 +68,207 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 01/12/2026 (10): Previsão MET Norway + alertas do INMET, chip de reserva, Sobre e itens legais
+
+- **Previsão:** saiu o Open-Meteo do navegador. Agora:
+  - `GET /api/tempo?destino&lat&lng` (`src/app/api/tempo/route.ts`) busca o MET Norway Locationforecast (CC BY 4.0, ECMWF, ~9 dias, com User-Agent próprio) e os avisos ativos do INMET, filtrados pelo IBGE do destino (`ibge` em `destinations.ts`). Cache de borda de 30 min por destino e ponto, e só aceita pontos dentro da caixa do destino.
+  - Parse em `src/prototype/forecast.ts` (`parseMet`, `parseInmet`, `alertsOn`), com fixtures reais em `__fixtures__/met-forecast.json` e `inmet-avisos.json`.
+  - O MET não dá probabilidade de chuva: a tela mostra os mm.
+  - Os alertas aparecem no dia ("Alerta do INMET: …") e no Resumo ("Alertas oficiais"), com a Defesa Civil (199).
+  - É a primeira rota do Worker por requisição: acompanhar CPU e requisições no painel. O histórico climático continua do Open-Meteo, que segue pendente para uso comercial.
+- **Chip "Já tenho passagem ou hospedagem"** no formulário (`planejar/BookedChip.tsx`):
+  - fechado por padrão;
+  - lê o e-mail colado e define `chegada`, `chega` e `parte` na URL;
+  - o nome do hotel e os números de voo ficam no `sessionStorage` (`_ui/booking-store.ts`), e o "Já tenho reserva" do roteiro aplica isso uma vez (salva a viagem no aparelho e casa o hotel com o mapa).
+- **Institucional:**
+  - `/sobre` (quem faz, como montamos, política editorial, contato `contato@roteirosc.com.br`, negócios locais só com correções; `AboutPage`, `Organization` e `Person` por `@id`);
+  - `/privacidade` (LGPD art. 9);
+  - `/termos` (estimativas, segurança no mar e na trilha, ODbL), a revisar com advogado antes de monetizar.
+  - A assinatura dos guias linka `/sobre#quem-faz`; o rodapé ganhou Sobre · Privacidade · Termos.
+  - Menção à IA discreta no Sobre ("ferramentas de apoio na pesquisa e na redação, e cada texto é revisado").
+- **Itens legais aplicados:**
+  - dica única por viagem com criança e praia: "fiquem perto do guarda-vidas, respeitem a bandeira e confiram a balneabilidade do IMA" (`kidsSea`);
+  - nenhum texto diz "seguro";
+  - ODbL declarada para os arquivos de `/dados/` (créditos e termos);
+  - o PDF já repete o aviso de estimativa.
+- **Pendentes do tech lead:**
+  - criar o e-mail `contato@roteirosc.com.br` (Cloudflare Email Routing, grátis) junto do DNS;
+  - busca de anterioridade no INPI;
+  - advogado antes de monetizar ou abrir CNPJ;
+  - Open-Meteo do histórico (plano comercial ou outra fonte) antes do primeiro afiliado;
+  - marcar "link de parceiro" quando houver afiliado.
+- **Checagens:** 377 testes, QA 43/43 (`.cache/qa/2026-12-01T22-20-14`).
+
+### 01/12/2026 (9): Lote 1 de guias, texto da home para SC e quatro consultas
+
+- **Home:** o sobretítulo "Florianópolis · Bombinhas · Urubici" virou "Santa Catarina, do litoral à serra" (es: "de la costa a la sierra"); o título da home nas duas línguas também saiu das três cidades.
+- **Plano de conteúdo:** growth, SEO e copywriter disseram que 6 guias não bastam; meta de 20–25 páginas antes de ligar a indexação. Lotes:
+  1. verão (feito);
+  2. Carnaval, até ~10/01: feriados 2027 em SC, 5 guias de Bombinhas (só Bombinhas, sem Porto Belo), Floripa 3 e 5 dias;
+  3. estado e Onda 1: quando ir a SC, 7 dias por SC, BC, Garopaba antes das baleias.
+  - "N dias" e páginas de estado pedem desenho antes (bloco de roteiro do motor no build; destino "santa-catarina").
+  - Assinatura igual em todas as cidades (decisão do tech lead).
+- **Lote 1 publicado (8 guias):**
+  - Floripa: lado-da-ilha-vento, sem-carro, chuva, quando-ir;
+  - Urubici: o-que-fazer, cachoeiras, onde-ficar, com-criancas; Urubici passou a ter hub (5 guias).
+  - Bloco novo `clima` (`src/content/schema.ts`): tabela de 12 meses de `climate.json`, com o texto sem números e um teste da região.
+  - A home mostra um cartão por cidade ("Guia de X — N guias…").
+  - Revisão de fatos pelo `travel-critic` aplicada:
+    - Urubici: ingresso nos parques de cachoeira, sem afirmar piso de estrada, SC-370 em obra, "não confirmamos Uber/99";
+    - Floripa: praias da baía oeste com vento W/NW, app "Floripa no Ponto", avulsa sem integração, museus que não abrem todos os dias.
+  - Morro da Igreja: frase mantida por decisão do tech lead.
+- **Para o tech lead confirmar:** Pântano do Sul ruim com S/SW e baía sul neutra; Pix e cartão Turista na prática; o grupo de 7 quedas de Urubici é um parque só? `LocalRule` para vento W/NW na baía oeste?
+- **Consultas (aguardam decisão):**
+  - `/sobre` com contato e 2 linhas de parcerias, página de autor `/autor/kauan-barros` (assinatura linkada), privacidade;
+  - previsão: MET Norway via Worker com cache + avisos do INMET (`/avisos/ativos`), ou Open-Meteo comercial (~US$ 29/mês, cobre também o histórico);
+  - riscos legais (pesquisa, não substitui advogado):
+    - Open-Meteo não comercial (alto ao monetizar);
+    - recomendação que causa dano (médio: nunca "praia segura", bandeira do guarda-vidas e balneabilidade nos programas de mar com criança, fonte e data de cada regra);
+    - privacidade simples e e-mail;
+    - declarar ODbL nos arquivos de `/dados/`;
+    - busca no INPI;
+    - "link de parceiro" e aviso de estimativa no PDF;
+  - reserva no início: UX propõe chip opcional no formulário ao lado de "Como chegar" (reaproveitando o MyBookings); produto preferia só destacar o "Já tenho reserva". Recomendação: o chip.
+- **Checagens:** 374 testes, QA 39/39 (`.cache/qa/2026-12-01T21-31-02`).
+
+### 01/12/2026 (8): Assinatura, guias mais largos, anúncios adiados e agente copywriter
+
+- **Assinatura:** "Conteúdo revisado por Kauan Barros, morador de Florianópolis, em …". A página não cita IA nem dados abertos (pedido do tech lead). As fontes continuam no fim da página e em `/creditos` (ODbL). Os textos de abertura do hub e de `/destinos` também saíram de "dados do OpenStreetMap". 7 descrições de lugares deixaram de dizer "registrado no OSM". **Ainda falta:** 67 descrições de bares e restaurantes com "segundo o OSM" (horário), que aparecem no ⋯ do roteiro, não nos guias.
+- **Layout:** texto em 44rem (~70 caracteres por linha). A partir de 1100 px, uma lateral fixa de 300 px com "Nesta página" e o cartão "Seu roteiro de {cidade}"; os chips e o convite ficam só no celular. O hub e `/destinos` ganharam 44rem.
+- **AdSense:** growth, produto, SEO e UX foram contra ligar agora. A decisão está nas pendências do CLAUDE.md, com gatilho, requisitos e forma.
+- **Agente `copywriter`** (`.claude/agents/copywriter.md`, opus, edita só `content/`). Revisou os 6 guias:
+  - títulos com a busca ("praias, trilhas e passeios", "fáceis, moderadas e puxadas", "neve" em Urubici);
+  - aberturas que respondem de cara, e links internos entre guias;
+  - fatos corrigidos: Lagoinha do Leste (Pântano do Sul 1–1,5 h; Matadeiro 2 h ou mais, Komoot), SC-401 virou "principal acesso", Morro da Igreja "costuma exigir autorização";
+  - o `travel-critic` conferiu e corrigi: cadeirinha "até 10 anos ou 1,45 m" (leitura mais segura do art. 64), Morro do Matadeiro "sobe do Matadeiro rumo à Lagoinha", Daniela "na baía norte depois de Jurerê".
+  - O agente novo só fica disponível como tipo na próxima sessão; nesta, rodou como agente geral seguindo o arquivo.
+- **Checagens:** QA 39/39 (`.cache/qa/2026-12-01T20-53-10`), com lateral fixa em 1440 px e assinatura sem "IA".
+
+### 01/12/2026 (7) — Guias saem do rodapé; selo "Protótipo" sai do cabeçalho
+
+- **Pedido do tech lead:** os guias estavam escondidos no rodapé. Ouvidos `ux-critic`, `product-critic` e `marketing-strategist`: todos contra menu (hambúrguer, mega-menu), todos a favor de links no corpo da home.
+- **Feito:**
+  - "Guias" (ícone de livro; texto a partir de 520 px) no cabeçalho do app, no lugar do selo "Protótipo", que saiu de vez (`chrome.guides` nos dois dicionários);
+  - `/destinos` (nova, indexável, no sitemap): todas as cidades com guia; a cidade com hub tem o nome linkado, e um guia solto (Urubici) aparece direto;
+  - home (pt): faixa "Guias para a viagem" com os 6 guias em cartões, abaixo dos roteiros prontos, e "Ver todos os guias";
+  - páginas de conteúdo: cabeçalho com "Guias" (ícone em SVG inline, sem sprite) e "Montar roteiro" (texto curto para caber em 390 px); breadcrumb e JSON-LD com o degrau "Guias";
+  - roteiro (pt): "Guia de Floripa" no fim do Resumo e "Guia de trilhas de Floripa" no ⋯ das trilhas, em nova aba. `guideLinks()` roda no servidor e chega por props (`GuidesContext`): o texto dos guias não entra no JS do roteiro;
+  - rodapé: um link "Guias" no lugar de "Guia de Floripa".
+- **Fora, de propósito:** sugestões e quiz (momento de decisão), banner fixo, guias no PDF (talvez depois).
+- **Checagens:** 328 testes (novo `src/content/guides.test.ts`), typecheck, QA 38/38 (`.cache/qa/2026-12-01T19-13-29`), com checagem de que o cabeçalho das páginas de conteúdo cabe no celular.
+
+### 02/12/2026 — BC completo, bug do enrich:apply, assinatura e o primeiro hub de conteúdo
+
+- **Decisões do tech lead:**
+  - páginas assinadas por "Kauan Barros, morador de Florianópolis", com `author` do tipo `Person`;
+  - Beto Carrero: basta o aviso de confirmar dias e horários;
+  - JS das páginas de conteúdo (cerca de 173 KB gzip) aceito; a meta vira Core Web Vitals em campo;
+  - a medição do motor em celular fraco fica para as próximas fases.
+- **BC, enriquecimento completo:** 266 rascunhos, todos revisados pelo `travel-critic` (221 aprovados, 29 corrigidos e 16 reprovados). Na última leva, o `rain_ok` foi tirado de lugares ao ar livre e a churrascaria da rodovia passou a exigir carro. Falta liberar BC (`listed`), depois de olhar roteiros reais.
+- **Bug corrigido no `data:enrich:apply`:**
+  - **o que acontecia:** cada execução regravava os rascunhos com o lote cru e apagava a revisão (`ai_review`, correções e reprovações);
+  - **impacto:** aconteceu em BC; Floripa, Bombinhas e Urubici estavam íntegros;
+  - **recuperação:** reaplicar os vereditos guardados em `.cache/review/`;
+  - **correção:** `src/data/enrich/merge.ts`, com teste; um rascunho que já existe é preservado, e só `--force` substitui.
+- **Conteúdo:**
+  - 3 páginas novas de Floripa: `onde-ficar`, `com-criancas` e `trilhas`, com as trilhas agrupadas pelo esforço estimado do rascunho, sem prometer distância nem tempo;
+  - `como-se-preparar` virou `dicas` (slug de busca) e passou a apontar para as páginas novas;
+  - o hub `/destinos/florianopolis` existe com 5 guias ou mais (`HUB_MIN_PAGES`), com JSON-LD `TouristDestination`; o breadcrumb das filhas aponta para ele; sitemap atualizado; o rodapé do app e o das páginas de conteúdo trazem "Guia de Floripa";
+  - o filtro de qualidade passou a contar também nomes de trilhas;
+  - QA: 6 checagens novas de conteúdo, num total de 35/35.
+
+### 01/12/2026 (6) — rotas novas, créditos discretos, dia de parque, BC curado e as primeiras páginas de conteúdo
+
+Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON, assinatura "Equipe Roteiro SC", mudança de rota e dia de parque como no [desenho](desenho-paginas-publicas.md)).
+
+- **Rotas:**
+  - telas da ferramenta em `src/app/(pt)/(app)/`, em `/`, `/planejar`, `/planejar/montando`, `/planejar/sugestoes`, `/roteiro`, `/viagens` e `/creditos`; o espanhol em `/es/...`, com o mesmo mapa;
+  - `/prototipo/*` redireciona com 308 em `next.config.ts`; `src/app/routes.test.ts` barra `"/prototipo"` no código;
+  - `src/app/site.ts` (`SITE.indexable = false` até o lançamento): tudo fica `noindex` e o sitemap vazio; as telas da ferramenta têm sempre `noindex, follow`; o `robots.txt` não bloqueia mais nada, porque página bloqueada nunca mostra o `noindex` ao Google.
+- **Créditos discretos** (pedido do tech lead):
+  - rodapé com uma linha só: "Dados © OpenStreetMap · Fontes e créditos";
+  - a página `/creditos` lista todas as fontes e o autor e a licença de cada foto, por destino;
+  - o crédito de foto virou um "i" no canto, que abre autor e licença; na impressão, sai por extenso;
+  - o PDF tem uma linha curta que aponta para `roteirosc.com.br/creditos`;
+  - base legal: a ODbL pede o crédito ao OSM (mantido, com link); as licenças CC BY e BY-SA aceitam crédito por link para uma página com as informações; o mapa mantém o crédito recolhível do MapLibre.
+- **Pente-fino no celular** (iPhone 12, 390 px; script em `scratchpad/mobile.mjs`):
+  - o modo Mapa do roteiro alargava a coluna para 470 px, porque a fileira de chips dos dias sem `min-width: 0` empurrava o grid; com isso também enquadrava o mundo inteiro;
+  - o balão da barra do quiz saía da tela na última pergunta;
+  - "Roteiro SC" quebrava em 2 linhas no cabeçalho;
+  - correções: `min-width: 0` no mapa e nos dias; o mapa nasce com `bounds` da viagem; `.popLeft` no balão; logo com `nowrap`; o selo "Protótipo" sai abaixo de 420 px;
+  - resultado: 16 telas sem nenhuma rolagem horizontal.
+- **Balneário Camboriú:**
+  - **descrições dos lugares:** 6 dos 11 lotes (150 lugares: praias, trilhas, atrações e parte dos restaurantes);
+  - **revisão do `travel-critic`:** 109 aprovados, 25 corrigidos e 16 reprovados; o pôr do sol foi tirado da orla leste, praias de trilha ganharam restrições e a Interpraias passou a exigir carro;
+  - **fotos:** 17 dos 134 lugares;
+  - **fatos locais:** praias de trilha (Praia Grossa e as da trilha ecológica de Penha), Pinho naturista, praias que lotam;
+  - **falta:** 5 lotes de restaurantes e bares, depois liberar (`listed`).
+- **Dia de parque** (`fullDay` em `destinations.ts`, `parkDay` em `engine.ts`, `park.test.ts`):
+  - **quando entra:** família com 3 dias ou mais (na versão Família, ou com "Praia agitada" ou ocasião "amigos"), ou quando a pessoa pede;
+  - **como fica:** nunca no dia de chegada ou de volta; prefere dia útil e mais seco; uma parada das 9h30 às 17h, almoço no parque e, depois, jantar e noite;
+  - **ingresso:** "confira no site oficial", sem faixa de exemplo.
+- **Páginas de conteúdo:**
+  - `content/<cidade>/<pagina>.json` com o schema em `src/content/schema.ts`, o índice em `src/content/pages.ts` (imports estáticos, sem fs no Worker) e o markdown mínimo em `src/content/markdown.tsx`;
+  - rota SSG `/destinos/[cidade]/[pagina]` com `dynamicParams = false` e layout leve sem nada de cliente; JSON-LD com Breadcrumb, Article e ItemList;
+  - filtro em `src/content/content.test.ts`: 350 palavras ou mais; sem frases genéricas, preço, telefone ou horário de funcionamento; só lugares nossos e revisados; pelo menos 3 nomes do destino no texto; `queryAlvo` única; trigramas entre cidades abaixo de 60%;
+  - piloto: `/destinos/florianopolis/o-que-fazer`, `/destinos/florianopolis/como-se-preparar` e `/destinos/urubici/inverno`; o hub `/destinos/<cidade>` só entra com 5 filhos;
+  - **JS medido no build de produção:** 173 KB gzip por página de conteúdo; cerca de 150 KB são React 19 com o runtime do Next 16, e a página soma menos de 15 KB. Abaixo de 100 KB, só gerando HTML puro fora do Next: decisão do tech lead.
+
+### 01/12/2026 (5) — o app vira Roteiro SC
+
+- **Decisão do tech lead:** o nome passa a ser **Roteiro SC**, no domínio `roteirosc.com.br`, escolhido pelos domínios livres, pela proposta e pela área de atuação (só SC). "Planejaí" sai; `planejai.com.br` deve redirecionar (301) e fica guardado para uma eventual marca nacional.
+- **Riscos discutidos e aceitos:** um teto geográfico (sair de SC exigiria outro domínio ou uma migração com 301); a leitura "roteiros c" (escrever sempre "Roteiro **SC**"); não imitar a identidade do governo de SC nem da Santur.
+- **Trocado:** textos de interface pt/es (início, PDF, voz), títulos e Open Graph, `metadataBase`, sitemap e robots (`roteirosc.com.br`), user-agent das importações (`roteirosc-data-import`, fora da chave do cache), CLAUDE.md, especificação, agentes e skill. O slogan da home virou "Diz quem vai e quanto quer gastar. A gente monta o roteiro." (es: "Nosotros armamos el itinerario").
+- **Logo novo** feito por um agente à parte (prancha com 3 conceitos).
+- **Continuam `planejai`**, por não aparecerem para o usuário: pasta e repo, `package.json`, Worker de teste, chaves do `localStorage` (trocar apagaria as viagens salvas) e a tag `planejai=stroll`.
+
+### 01/12/2026 (4) — card "Quando e por quanto tempo?"
+
+- **Motivo:** um usuário não viu o número de dias, que era uma linha discreta acima dos meses. O tech lead aceitou as 4 recomendações.
+- **O card (`WhenCard` em `planejar/Planner.tsx`), de cima para baixo:**
+  - resumo em destaque ("**4 dias** 24 a 27 de dez (qui–dom)", ou "em janeiro · a gente escolhe as datas");
+  - atalhos de duração (Fim de semana 3, Feriadão 4, 1 semana 7, Férias 10) e o −/+ para ajuste fino;
+  - abas "Só sei o mês" e "Já tenho as datas"; com datas, ida e volta, e os dias saem da diferença entre elas;
+  - os próximos 4 feriadões em um toque;
+  - aviso de pico (Natal–Réveillon, Carnaval, Semana Santa, julho) assim que as datas caem nele.
+- **Motor e dados:** `longWeekends`, `peaksOf` e `tripEnd` em `dates.ts`, com testes. Feriado na sexta ou na segunda dá 3 dias; na quinta ou na terça, 4 dias com 1 dia emendado; Carnaval vai de sábado a terça; Natal começa no dia 24; feriado no meio da semana ou no fim de semana fica de fora. Só feriados nacionais.
+- **Transições:** o número de dias dá um pulinho ao mudar, as abas deslizam e o aviso entra suave; tudo desligado com movimento reduzido.
+- **QA:** checagem nova "Quando: dias em destaque e feriadão em um toque". As esperas fixas que ainda falhavam (texto livre, deixar livre) viraram `until`. 29/29. Testes 292/292.
+
+### 01/12/2026 (3) — decisões de conteúdo, BC importado, logo e ajustes do quiz
+
+- **Decisões do tech lead (conteúdo):** cidades fora de Floripa publicadas com o tech lead como único revisor, dito na página; trocar a fonte de clima (o Open-Meteo gratuito proíbe uso comercial); a ferramenta sai de `/prototipo` para `/planejar`. Ainda falta desenhar a troca de fonte e de rota.
+- **Balneário Camboriú (Onda 1), importado:**
+  - BC, Itapema e Penha num destino só: `osmRelation` virou uma lista de `{ id, town }`;
+  - com várias relações, os bairros vêm município por município, e o nome do município desempata o slug (`centro`, `centro-itapema`, `centro-penha`);
+  - 7 regiões; Barra Sul fica junto do Centro, porque o OSM não tem esse bairro; Penha não tem vizinhas (dia de parque);
+  - hubs: NVT e a rodoviária de BC; `theme_park`, `zoo` e `aquarium` entram como seletores extras (Beto Carrero, Unipraias);
+  - importados: 37 bairros, 32 praias, 21 trilhas, 114 restaurantes, 18 bares, 88 atrações, 66 hospedagens;
+  - 3 versões em `archetypes.ts` (Agito na Avenida, Família em Pioneiros, Sossego em Meia Praia), com textos em pt e es.
+- **`listed: false`** em `destinations.ts`: a cidade em curadoria funciona pela URL (QA), mas fica fora do "Conte sua viagem", das saídas de orçamento e do mapa do "Me recomende" (`LISTED_IDS`). BC continua assim até passar por fotos, enriquecimento, `travel-critic`, regras locais e a regra do dia de parque.
+- **Logo:** o pingo do "í" vira um pin laranja (`_ui/Logo.tsx`), mais `src/app/icon.svg` e `apple-icon.png`. Os conceitos B (rota em P) e C (coruja) estão na prancha do scratchpad da sessão.
+- **Quiz:**
+  - "E a noite?" aceita até 3 escolhas; `noite` virou lista na URL, e o link antigo `noite=party` continua valendo;
+  - "Jantar e cama" é exclusiva (`exclusive` em `QuizOption`); a função `toggleOption` é usada pelo quiz e pelo "Personalizar";
+  - opções que dependem de quem vai (`Party`): "Primeira viagem com bebê" só com criança de até 3 anos; lua de mel, pedido e viagem de amigos só com 2 adultos ou mais; "Balada" some com criança abaixo de 12 anos e até 2 adultos.
+- **Formulário:**
+  - o anel de foco do campo de preço não é mais cortado nas laterais (`overflow-clip-margin` no acordeão);
+  - a prévia do destino no desktop tem a largura do mapa do roteiro (até 480 px), começa no topo do card "Para onde?" e fica parada ao rolar (posição fixa medida em `pinToCardTop`); o formulário não mudou de lugar.
+- **QA:** as esperas fixas viraram `until` (quiz, trocar, mover, ideias). 28/28. Testes 289/289, personas 184/184.
+
+### 01/12/2026 (2) — commit, deploy e preparo para várias cidades
+- **Commit e deploy (pedido do tech lead):** `8af1340` no branch `feat/espanhol-imprescindiveis-previa` (criado a partir da `main`; o merge fica com o tech lead). Deploy no Workers: versão `67f5a957`. Rotas pt e es respondem 200 e o protótipo segue `noindex`.
+- **Preparo para várias cidades (desenho aprovado em 01/12/2026), feito:**
+  - `data.ts` carrega o runtime pelo id (`import(\`./runtime/${id}.json\`)`), sem lista escrita à mão; `npm run data:validate` sem argumentos valida todos os destinos de `destinations.ts` mais `data/br`;
+  - fatos locais por destino (`LOCAL_FACTS` em `local-facts.ts`, notas de acesso por destino em `text/{pt,es}`), com teste de que cada id existe no próprio destino. **Bug corrigido:** a Galheta de Bombinhas herdava a regra de naturismo da Galheta de Floripa (mesmo id);
+  - vários municípios por destino: `osmRelation` aceita uma lista (`areaSet` em `overpass.ts`). Com uma relação, a consulta continua idêntica, e cache e fixtures seguem valendo;
+  - a troca de destino no orçamento considera todos os destinos configurados e mostra os 2 mais baratos que economizam de fato;
+  - apelidos de destino na configuração (`aliases`); o "Conte sua viagem" monta os padrões a partir deles (personas 184/184).
+- **Ficou de fora, de propósito:** os textos das 3 versões continuam em `archetypes.ts` e `text/{pt,es}` (3 lugares por destino, aceitável por ora). O tipo "parque" (dia inteiro no Beto Carrero) entra junto com Balneário Camboriú.
+- **Decisão do tech lead:** Penha entra como dia de parque dentro do roteiro de "Balneário Camboriú + Penha", não como destino separado.
+- **Páginas de conteúdo:** na fila, com plano em `docs/conteudo-plano.md` (pareceres de SEO, growth e viagem). O desenho vai ao tech lead antes do código.
+- **Checagens:** testes 285/285, `data:validate` ok, personas 184/184.
 
 ### 01/12/2026 — imprescindíveis: interface, revisão e alocação melhor
 - **Interface:**

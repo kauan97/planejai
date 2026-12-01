@@ -1,0 +1,107 @@
+{
+  "destino": "urubici",
+  "pagina": "onde-ficar",
+  "tipo": "onde-ficar",
+  "title": "Onde ficar em Urubici: centro ou pousada rural na serra",
+  "description": "Onde ficar em Urubici: centro para passeios curtos e jantar perto, pousada rural para silêncio e lareira. Distâncias, estrada de terra e onde jantar.",
+  "h1": "Onde ficar em Urubici: centro ou pousada rural",
+  "queryAlvo": "onde ficar em urubici",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (bairros, restaurantes, hospedagens e atrativos)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo: histórico de temperatura por região de Urubici, 2016 a 2025",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",
+      "url": "https://www.gov.br/icmbio/pt-br",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Reportagens da NSC Total sobre as obras de pavimentação da SC-370 na Serra do Corvo Branco (sem cronograma oficial datado)",
+      "url": "https://www.nsctotal.com.br/",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Onde ficar em Urubici, em resumo: **no centro**, se é a primeira viagem, se vão crianças ou se você quer jantar sem pegar estrada; **em pousada rural**, no sudoeste (Vacas Gordas, Mundo Novo) ou na serra leste, se a ideia é silêncio, lareira e céu escuro, com o jantar resolvido na própria hospedagem.\n\nA escolha pesa mais aqui do que numa cidade de praia. Não confirmamos Uber ou 99 na cidade: conte com carro para chegar aos atrativos. E a noite na serra é fria e escura: quem fica longe do centro volta para a pousada antes de escurecer e janta por lá. São as mesmas três bases que o nosso planejador oferece: centro para mirantes e cachoeiras, centro com passeios curtos para família, e refúgio no campo."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Centro de Urubici: perto das cachoeiras e dos restaurantes",
+      "md": "**A favor:** o Mirante de Urubici fica a menos de 2 km do centro em linha reta, as Inscrições Rupestres a cerca de 2,5 km e a Cascata do Avencal e a Cachoeira da Neve a cerca de 4 km, segundo o mapa. Quase todos os restaurantes que mapeamos estão no centro ou nos bairros colados nele, como Santa Catarina e Traçado. Também é por ali que chegam os ônibus intermunicipais.\n\n**Contra:** os mirantes da serra leste continuam longe, o Morro da Igreja a uns 17 km em linha reta, e a paisagem da janela é de cidade pequena, não de campo. **Boa escolha para:** primeira viagem, família com criança, viagem curta e quem chega de ônibus. Com crianças, o nosso roteiro mantém os passeios a até 12 km do centro; os detalhes estão em [Urubici com crianças](/destinos/urubici/com-criancas)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Onde jantar perto da base no centro de Urubici",
+      "intro": "Restaurantes do nosso mapa no centro e nos bairros vizinhos. Dias e horários podem mudar com a temporada: confirme no site oficial ou por mensagem antes de sair.",
+      "ids": [
+        "manali-bistro",
+        "semola",
+        "montes",
+        "baio-cozinha-afetiva-urubici",
+        "emporium-serra-do-sol",
+        "zeca-s-bar"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Pousada rural na serra leste: perto do Morro da Igreja",
+      "intro": "**A favor:** acorda mais perto do Morro da Igreja e das cachoeiras do alto, o que ajuda a chegar ao mirante na hora em que o céu abre. **Contra:** fica a mais de 10 km do centro em linha reta, com estrada de serra no caminho. No mapa, só dois restaurantes ficam nessa região, e os dois são parada de almoço no caminho dos mirantes; para a noite, combine o jantar com a pousada. O acesso ao Morro da Igreja costuma exigir autorização prévia do ICMBio. A SC-370, na Serra do Corvo Branco, está em obra de pavimentação: confirme a situação da estrada antes de contar com ela.",
+      "ids": [
+        "morro-da-igreja",
+        "cascata-veu-de-noiva",
+        "restaurante-morro-da-igreja",
+        "cafe-e-restaurante-rota-da-pedra"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Pousada rural no sudoeste: Vacas Gordas e Mundo Novo",
+      "intro": "**A favor:** silêncio, céu estrelado longe das luzes da cidade e o mirante do Parque Nacional de São Joaquim em Vacas Gordas a poucos quilômetros. **Contra:** é a região mais fria de Urubici no nosso histórico de temperatura, e não mapeamos nenhum restaurante nela; jantar fora significa voltar ao centro, a mais de 10 km. **Boa escolha para:** casal, lua de mel e quem quer ficar na pousada à noite. Confirme na reserva se a pousada serve jantar.",
+      "ids": [
+        "mirante-do-parque-nacional-de-sao-joaquim",
+        "tres-quedas",
+        "cachoeira-do-xaxim",
+        "trilha-da-goiabinha"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Estrada de terra, chegada e noite",
+      "md": "Antes de reservar uma pousada rural, pergunte três coisas: **se o acesso tem estrada de terra** e como ela fica com chuva, **se serve jantar** e **se o quarto tem aquecimento**. Com carro baixo, a pergunta sobre a estrada de terra vem antes de fechar a reserva, porque a resposta muda a escolha.\n\nChegue com luz do dia no primeiro dia. Achar a entrada de uma pousada no campo, com neblina e sem iluminação na estrada, cansa qualquer um depois de horas de viagem. No inverno, a noite traz neblina e geada, e pode haver gelo na pista: evite dirigir na serra depois de escurecer. Abasteça e saque dinheiro no centro antes de subir para a pousada. A lista do que fazer em cada região está em [o que fazer em Urubici](/destinos/urubici/o-que-fazer), e as quedas d'água perto de cada base estão em [cachoeiras de Urubici](/destinos/urubici/cachoeiras). No inverno, veja também o guia de [Urubici no inverno](/destinos/urubici/inverno)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para decidir onde ficar em Urubici",
+      "itens": [
+        "Primeira viagem ou viagem de dois dias: centro, para não perder tempo de estrada.",
+        "Família com criança pequena: centro, com passeios curtos e jantar sem estrada à noite.",
+        "Casal que quer sossego: pousada rural no sudoeste ou na serra leste, com jantar na pousada.",
+        "Foco no Morro da Igreja: serra leste, para chegar cedo aos mirantes.",
+        "Chegada de ônibus: centro, porque é onde os ônibus param e não confirmamos Uber ou 99 para circular depois.",
+        "Pousada no campo: confirme estrada, jantar e aquecimento antes de pagar a reserva."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Veja o roteiro a partir de cada base",
+      "texto": "O planejador mostra três versões de Urubici, com base no centro ou no campo, e já calcula a distância de cada passeio até a hospedagem.",
+      "dias": 3
+    }
+  ]
+}

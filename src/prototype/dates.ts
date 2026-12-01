@@ -139,3 +139,60 @@ export function pickDates(month: number, days: number, climate: ClimateMonth[], 
   if (monthPeaks.size && !best.peaks.length) reasons.push(W.outside(and([...monthPeaks])));
   return { start: best.start, reasons };
 }
+
+/** Peak weeks a trip touches (Christmas–New Year, Carnival…), in the language's words; empty when none. */
+export function peaksOf(start: string, days: number, lang: Lang = "pt"): string[] {
+  const year = Number(start.slice(0, 4));
+  const holidays = new Map([...nationalHolidays(year - 1), ...nationalHolidays(year), ...nationalHolidays(year + 1)].map((h) => [h.date, h]));
+  const names = textOf(lang).dates.peaks;
+  const found = Array.from({ length: days }, (_, i) => peakName(addDays(start, i), holidays, names)).filter((p): p is string => p !== null);
+  return [...new Set(found)];
+}
+
+export type LongWeekend = {
+  /** Holiday as the language names it ("Natal", "Carnaval"). */
+  name: string;
+  start: string;
+  days: number;
+  /** Workdays the traveler takes off to make it ("emendar"): 0 or 1. */
+  bridge: number;
+  /** Peak week names the dates fall in (price and crowd warning). */
+  peaks: string[];
+};
+
+/**
+ * The next long weekends ("feriadões") from tomorrow on, for one-tap dates in the form. A holiday on
+ * Friday or Monday makes 3 days; on Thursday or Tuesday, 4 days by taking the Friday or Monday off.
+ * Carnival is Saturday to Tuesday; Christmas starts on the 24th. Mid-week and weekend holidays are left
+ * out (no long weekend without 2 days off). Only national holidays: state ones are not in the law list.
+ */
+export function longWeekends(today: string, count = 4, lang: Lang = "pt"): LongWeekend[] {
+  const year = Number(today.slice(0, 4));
+  const T = textOf(lang).dates;
+  const out: LongWeekend[] = [];
+  for (const h of [...nationalHolidays(year), ...nationalHolidays(year + 1)]) {
+    const w = weekdayOf(h.date);
+    let start: string | null = null;
+    let days = 0;
+    let bridge = 0;
+    if (h.name === "Carnaval") {
+      if (w !== 1) continue; // the Tuesday is the same long weekend as the Monday
+      [start, days] = [addDays(h.date, -2), 4];
+    } else if (h.date.endsWith("-12-25")) {
+      [start, days] = [`${h.date.slice(0, 4)}-12-24`, 4];
+      bridge = [1, 2, 3, 4, 5].includes(weekdayOf(`${h.date.slice(0, 4)}-12-24`)) ? 1 : 0;
+    } else if (w === 5) [start, days] = [h.date, 3];
+    else if (w === 1) [start, days] = [addDays(h.date, -2), 3];
+    else if (w === 4) [start, days, bridge] = [h.date, 4, 1];
+    else if (w === 2) [start, days, bridge] = [addDays(h.date, -3), 4, 1];
+    if (!start || start <= today) continue;
+    // New Year's official name (Confraternização Universal) does not fit a chip: people say "Ano-Novo".
+    const name = h.date.endsWith("-01-01") ? T.newYear : (T.holidays[h.name] ?? h.name);
+    out.push({ name, start, days, bridge, peaks: peaksOf(start, days, lang) });
+    if (out.length === count) break;
+  }
+  return out;
+}
+
+/** Last day of a trip (start + days − 1). */
+export const tripEnd = (start: string, days: number) => addDays(start, days - 1);

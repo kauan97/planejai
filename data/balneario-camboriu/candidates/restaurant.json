@@ -1,0 +1,2844 @@
+[
+  {
+    "id": "agua-de-coco",
+    "kind": "restaurant",
+    "name": "Água de Coco",
+    "osm": "node/11173106196",
+    "geo": {
+      "lat": -27.133104,
+      "lng": -48.598698
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173106196",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "armazem-tamandare",
+    "kind": "restaurant",
+    "name": "Armazém Tamandaré",
+    "osm": "node/4202119203",
+    "geo": {
+      "lat": -26.987466,
+      "lng": -48.633567
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "120",
+      "addr:street": "Rua 51",
+      "addr:suburb": "Centro",
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4202119203",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "assadao-penha",
+    "kind": "restaurant",
+    "name": "Assadão Penha",
+    "osm": "node/10728055626",
+    "geo": {
+      "lat": -26.790041,
+      "lng": -48.627614
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728055626",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "ataliba-grill",
+    "kind": "restaurant",
+    "name": "Ataliba Grill",
+    "osm": "way/549434334",
+    "geo": {
+      "lat": -26.801745,
+      "lng": -48.614673
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/549434334",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "atelier-dos-paes",
+    "kind": "restaurant",
+    "name": "Atelier dos Pães",
+    "osm": "node/5874153596",
+    "geo": {
+      "lat": -26.773744,
+      "lng": -48.656958
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5874153596",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "be-happy",
+    "kind": "restaurant",
+    "name": "Be Happy",
+    "osm": "node/11764101991",
+    "geo": {
+      "lat": -26.785283,
+      "lng": -48.602489
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11764101991",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "blue-pizzaria",
+    "kind": "restaurant",
+    "name": "Blue Pizzaria",
+    "osm": "way/463643951",
+    "geo": {
+      "lat": -27.129564,
+      "lng": -48.6049
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/463643951",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "bokas",
+    "kind": "restaurant",
+    "name": "Bokas",
+    "osm": "node/10316952500",
+    "geo": {
+      "lat": -27.135983,
+      "lng": -48.596464
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10316952500",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "boteco-do-seco",
+    "kind": "restaurant",
+    "name": "Boteco do Seco",
+    "osm": "way/1493399204",
+    "geo": {
+      "lat": -26.974681,
+      "lng": -48.635264
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "550",
+      "addr:street": "Av. Atlântica",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "phone": "+55 47 99233 8519",
+      "website": "https://instagram.com/botecodosecooficial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1493399204",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "brava-grill",
+    "kind": "restaurant",
+    "name": "Brava Grill",
+    "osm": "node/11168360001",
+    "geo": {
+      "lat": -27.001792,
+      "lng": -48.631821
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "opening_hours": "Tu-Sa 11:30-14:00, 19:00-22:00;Su 11:30-15:30, 19:00-22:00;Mo off"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11168360001",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "brazil-pizza-e-steakhouse",
+    "kind": "restaurant",
+    "name": "Brazil Pizza & Steakhouse",
+    "osm": "node/6578782559",
+    "geo": {
+      "lat": -26.976013,
+      "lng": -48.637369
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6578782559",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "broadway",
+    "kind": "restaurant",
+    "name": "Broadway",
+    "osm": "node/12463450601",
+    "geo": {
+      "lat": -27.074953,
+      "lng": -48.596387
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "brazilian"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12463450601",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "brothers",
+    "kind": "restaurant",
+    "name": "Brothers",
+    "osm": "node/5305177023",
+    "geo": {
+      "lat": -27.124713,
+      "lng": -48.603408
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:street": "Orla Meia Praia",
+      "amenity": "restaurant",
+      "cuisine": "burger;japanese",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5305177023",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "cabral-restaurante",
+    "kind": "restaurant",
+    "name": "Cabral Restaurante",
+    "osm": "node/6294286005",
+    "geo": {
+      "lat": -27.091785,
+      "lng": -48.609451
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "500",
+      "addr:street": "Rua 113",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "contact:instagram": "cabralrestaurantes",
+      "contact:phone": "+55 47 3368 2387",
+      "contact:website": "https://cabralrestaurantes.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6294286005",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "cafe-colonial-tirolez",
+    "kind": "restaurant",
+    "name": "Café Colonial Tirolez",
+    "osm": "node/12367711983",
+    "geo": {
+      "lat": -27.066721,
+      "lng": -48.596287
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367711983",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "cafe-du-centre",
+    "kind": "restaurant",
+    "name": "Café du Centre",
+    "osm": "node/6839128246",
+    "geo": {
+      "lat": -27.096191,
+      "lng": -48.616433
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "179",
+      "addr:street": "Avenida Nereu Ramos",
+      "addr:suburb": "Centro",
+      "amenity": "cafe",
+      "description": "Cafeteria e Doceria"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6839128246",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "california-bar-e-restaurante",
+    "kind": "restaurant",
+    "name": "Califórnia Bar & Restaurante",
+    "osm": "way/1493402606",
+    "geo": {
+      "lat": -26.972392,
+      "lng": -48.634059
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "250",
+      "addr:street": "Av. Atlântica",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "website": "https://www.facebook.com/pages/California-Republic-Bar-e-Restaurante/507832272596217"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1493402606",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "camarao-express",
+    "kind": "restaurant",
+    "name": "Camarão Express",
+    "osm": "node/12150377618",
+    "geo": {
+      "lat": -26.992681,
+      "lng": -48.647134
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12150377618",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "casa-acae",
+    "kind": "restaurant",
+    "name": "Casa Acaé",
+    "osm": "node/9053472305",
+    "geo": {
+      "lat": -27.038187,
+      "lng": -48.583567
+    },
+    "neighborhood": "estaleiro",
+    "region": "interpraias",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9053472305",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "casa-do-tempero",
+    "kind": "restaurant",
+    "name": "Casa do Tempero",
+    "osm": "node/11764101988",
+    "geo": {
+      "lat": -26.788378,
+      "lng": -48.60484
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11764101988",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "casa-verde",
+    "kind": "restaurant",
+    "name": "Casa Verde",
+    "osm": "way/681273134",
+    "geo": {
+      "lat": -26.812454,
+      "lng": -48.663455
+    },
+    "neighborhood": "santa-lidia",
+    "region": "penha",
+    "tags": {
+      "addr:street": "Rodovia João Batista Sérgio Murad",
+      "addr:suburb": "São Cristóvão",
+      "amenity": "cafe",
+      "cuisine": "regional",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 08:00-18:00",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/681273134",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "cedrus-restaurante-arabe",
+    "kind": "restaurant",
+    "name": "Cedrus Restaurante Árabe",
+    "osm": "node/4995710821",
+    "geo": {
+      "lat": -26.990628,
+      "lng": -48.631249
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4995710821",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "chaplin-restaurante",
+    "kind": "restaurant",
+    "name": "Chaplin Restaurante",
+    "osm": "node/7004229902",
+    "geo": {
+      "lat": -26.988667,
+      "lng": -48.630736
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2220",
+      "addr:street": "Avenida Atlântica",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "seafood",
+      "opening_hours": "Su-Th 12:00-01:30; Fr-Sa 12:00-02:00",
+      "phone": "+55 47 3367 0250"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004229902",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "chef-sandro",
+    "kind": "restaurant",
+    "name": "Chef Sandro",
+    "osm": "node/12367691335",
+    "geo": {
+      "lat": -27.089721,
+      "lng": -48.615476
+    },
+    "neighborhood": "casa-branca",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant",
+      "contact:phone": "+55 47 98728 1897",
+      "opening_hours": "Tu-Fr 09:00-14:00, 18:00-23:00; Sa 09:00-15:00, 18:00-23:00; Su 09:00-15:00; Mo off",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367691335",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-boi-nobre",
+    "kind": "restaurant",
+    "name": "Churrascaria Boi Nobre",
+    "osm": "way/414846100",
+    "geo": {
+      "lat": -27.023676,
+      "lng": -48.608512
+    },
+    "neighborhood": "nova-esperanca",
+    "region": "barra",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414846100",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-e-lanchonete-rossini",
+    "kind": "restaurant",
+    "name": "Churrascaria e Lanchonete Rossini",
+    "osm": "way/911291376",
+    "geo": {
+      "lat": -26.981598,
+      "lng": -48.673833
+    },
+    "neighborhood": "varzea-do-ranchinho",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rodovia Governador Mário Covas",
+      "addr:suburb": "Várzea do Ranchinho",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/911291376",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-ferrari",
+    "kind": "restaurant",
+    "name": "Churrascaria Ferrari",
+    "osm": "node/4604903912",
+    "geo": {
+      "lat": -26.985798,
+      "lng": -48.639639
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "description": "Tenedor libre"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4604903912",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-imperio-de-restaurante",
+    "kind": "restaurant",
+    "name": "Churrascaria Império de Restaurante",
+    "osm": "node/9475889426",
+    "geo": {
+      "lat": -26.990138,
+      "lng": -48.634717
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9475889426",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-pampa",
+    "kind": "restaurant",
+    "name": "Churrascaria Pampa",
+    "osm": "way/414846101",
+    "geo": {
+      "lat": -27.025748,
+      "lng": -48.607351
+    },
+    "neighborhood": "nova-esperanca",
+    "region": "barra",
+    "tags": {
+      "addr:housenumber": "2000",
+      "addr:street": "Rodovia Governador Mário Covas",
+      "addr:suburb": "Nova Esperança",
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414846101",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "coisas-do-chico",
+    "kind": "restaurant",
+    "name": "Coisas do Chico",
+    "osm": "node/11173117113",
+    "geo": {
+      "lat": -27.128486,
+      "lng": -48.60071
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173117113",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "colonial-cafeteria",
+    "kind": "restaurant",
+    "name": "Colonial Cafeteria",
+    "osm": "node/4583952606",
+    "geo": {
+      "lat": -26.992071,
+      "lng": -48.63794
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4583952606",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "comida-caseira-casa-branca",
+    "kind": "restaurant",
+    "name": "Comida Caseira Casa Branca",
+    "osm": "node/4175134878",
+    "geo": {
+      "lat": -27.08913,
+      "lng": -48.615077
+    },
+    "neighborhood": "casa-branca",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4175134878",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "croasonho",
+    "kind": "restaurant",
+    "name": "Croasonho",
+    "osm": "node/6162233185",
+    "geo": {
+      "lat": -26.988856,
+      "lng": -48.630509
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Avenida Atlântica",
+      "amenity": "restaurant",
+      "cuisine": "burger",
+      "website": "https://www.croasonho.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6162233185",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "delicias-do-canto",
+    "kind": "restaurant",
+    "name": "Delícias do Canto",
+    "osm": "node/12367638289",
+    "geo": {
+      "lat": -27.09101,
+      "lng": -48.613133
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367638289",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "dom-alberto",
+    "kind": "restaurant",
+    "name": "Dom Alberto",
+    "osm": "way/915244893",
+    "geo": {
+      "lat": -26.989271,
+      "lng": -48.636255
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/915244893",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "dom-amado",
+    "kind": "restaurant",
+    "name": "Dom Amado",
+    "osm": "node/12560130942",
+    "geo": {
+      "lat": -26.979037,
+      "lng": -48.635682
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua 1301",
+      "amenity": "restaurant",
+      "phone": "+554720111110",
+      "website": "https://domamado.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12560130942",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "don-leo-s",
+    "kind": "restaurant",
+    "name": "Don Leo's",
+    "osm": "node/2600727436",
+    "geo": {
+      "lat": -26.78423,
+      "lng": -48.633462
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "2115",
+      "addr:street": "Avenida Eugênio Krause",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2600727436",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "emporio-casa-rustica",
+    "kind": "restaurant",
+    "name": "Empório Casa Rústica",
+    "osm": "node/10135979169",
+    "geo": {
+      "lat": -27.137483,
+      "lng": -48.598046
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:street": "Rua 292",
+      "addr:suburb": "Meia Praia",
+      "amenity": "cafe",
+      "contact:instagram": "@emporiocasarustica",
+      "contact:phone": "+55 47 99103-1411",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 10:00-20:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10135979169",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "emporio-costa-do-sol",
+    "kind": "restaurant",
+    "name": "Empório Costa do Sol",
+    "osm": "way/684387276",
+    "geo": {
+      "lat": -26.811753,
+      "lng": -48.66283
+    },
+    "neighborhood": "santa-lidia",
+    "region": "penha",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/684387276",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "fares-comida-arabe",
+    "kind": "restaurant",
+    "name": "Fares Comida Árabe",
+    "osm": "node/3712213973",
+    "geo": {
+      "lat": -26.98746,
+      "lng": -48.633218
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "51",
+      "addr:street": "Rua 51",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "phone": "+55 47 3264 2493",
+      "website": "http://www.farescomidaarabe.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3712213973",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "forneria-oliva-pier",
+    "kind": "restaurant",
+    "name": "Forneria Oliva Pier",
+    "osm": "way/1456237769",
+    "geo": {
+      "lat": -27.143415,
+      "lng": -48.584955
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:housenumber": "7111",
+      "addr:street": "Orla Meia Praia",
+      "addr:suburb": "Meia Praia",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1456237769",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "frigideiras",
+    "kind": "restaurant",
+    "name": "Frigideiras",
+    "osm": "node/10591235405",
+    "geo": {
+      "lat": -27.095252,
+      "lng": -48.612648
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "210",
+      "addr:street": "Orla Centro",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10591235405",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "galeto-di-paolo",
+    "kind": "restaurant",
+    "name": "Galeto Di Paolo",
+    "osm": "node/12367711985",
+    "geo": {
+      "lat": -27.066167,
+      "lng": -48.5964
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant",
+      "contact:instagram": "dipaoloitapema",
+      "contact:phone": "+55 47 3363-1116",
+      "contact:website": "https://dipaolo.com.br",
+      "opening_hours": "Tu-Fr 11:30-15:00, 19:00-23:00; Sa 11:30-15:30, 19:00-23:00; Su 11:30-15:30"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367711985",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "garcia-s",
+    "kind": "restaurant",
+    "name": "Garcia's",
+    "osm": "node/11173117114",
+    "geo": {
+      "lat": -27.128255,
+      "lng": -48.600884
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173117114",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "giardino",
+    "kind": "restaurant",
+    "name": "Giardino",
+    "osm": "node/12466982601",
+    "geo": {
+      "lat": -27.074914,
+      "lng": -48.596289
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12466982601",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "giraffas",
+    "kind": "restaurant",
+    "name": "Giraffas",
+    "osm": "node/12150377619",
+    "geo": {
+      "lat": -26.992739,
+      "lng": -48.647241
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12150377619",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "grand-cru",
+    "kind": "restaurant",
+    "name": "Grand Cru",
+    "osm": "node/6970466885",
+    "geo": {
+      "lat": -26.986211,
+      "lng": -48.63464
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6970466885",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "hard-rock-cafe",
+    "kind": "restaurant",
+    "name": "Hard Rock Cafe",
+    "osm": "node/14074608250",
+    "geo": {
+      "lat": -27.142834,
+      "lng": -48.584046
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "american"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14074608250",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "harmonia-da-terra",
+    "kind": "restaurant",
+    "name": "Harmonia da Terra",
+    "osm": "node/4632661156",
+    "geo": {
+      "lat": -26.992335,
+      "lng": -48.634284
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "135",
+      "addr:street": "Rua 1528",
+      "amenity": "restaurant",
+      "diet:vegan": "only",
+      "diet:vegetarian": "only"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4632661156",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "itograzz-restaurante",
+    "kind": "restaurant",
+    "name": "Itograzz Restaurante",
+    "osm": "way/420264077",
+    "geo": {
+      "lat": -26.992697,
+      "lng": -48.635963
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "688",
+      "addr:street": "Rua 1500",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "opening_hours": "Mo-Sa 11:00-15:00",
+      "phone": "+55 47 3360 8992"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/420264077",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "jhonys",
+    "kind": "restaurant",
+    "name": "Jhonys",
+    "osm": "node/11173117090",
+    "geo": {
+      "lat": -27.129092,
+      "lng": -48.601112
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173117090",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "kabaak",
+    "kind": "restaurant",
+    "name": "Kabaak",
+    "osm": "node/11173106202",
+    "geo": {
+      "lat": -27.132331,
+      "lng": -48.598952
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "sushi"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173106202",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "la-barca",
+    "kind": "restaurant",
+    "name": "La Barca",
+    "osm": "node/10728259840",
+    "geo": {
+      "lat": -26.784848,
+      "lng": -48.630186
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728259840",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "la-cazza",
+    "kind": "restaurant",
+    "name": "La Cazza",
+    "osm": "node/2600698851",
+    "geo": {
+      "lat": -26.790993,
+      "lng": -48.606415
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2600698851",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "lucca-bistro",
+    "kind": "restaurant",
+    "name": "Lucca Bistrô",
+    "osm": "node/10005294117",
+    "geo": {
+      "lat": -26.997227,
+      "lng": -48.627887
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10005294117",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "madero-steak-house",
+    "kind": "restaurant",
+    "name": "Madero Steak House",
+    "osm": "node/4994539825",
+    "geo": {
+      "lat": -26.996103,
+      "lng": -48.626125
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4994539825",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "maki-chef",
+    "kind": "restaurant",
+    "name": "Maki Chef",
+    "osm": "node/10716187377",
+    "geo": {
+      "lat": -26.79067,
+      "lng": -48.605518
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "sushi"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10716187377",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mana-pizzaria",
+    "kind": "restaurant",
+    "name": "Maná Pizzaria",
+    "osm": "way/463644149",
+    "geo": {
+      "lat": -27.091973,
+      "lng": -48.616249
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "addr:street": "Avenida Governador Celso Ramos",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "italian;pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/463644149",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "marias-1500-restaurante",
+    "kind": "restaurant",
+    "name": "Marias 1500 Restaurante",
+    "osm": "node/4874626682",
+    "geo": {
+      "lat": -26.989215,
+      "lng": -48.630612
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "44",
+      "addr:street": "Rua 1500",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "phone": "+55 47 3367 1759"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4874626682",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "marita",
+    "kind": "restaurant",
+    "name": "Marita",
+    "osm": "node/10728009297",
+    "geo": {
+      "lat": -26.792463,
+      "lng": -48.62396
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728009297",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mediterraneo",
+    "kind": "restaurant",
+    "name": "Mediterrâneo",
+    "osm": "node/2600698901",
+    "geo": {
+      "lat": -26.788748,
+      "lng": -48.604969
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "fish"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2600698901",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "mundo-selvagem-resto-bar",
+    "kind": "restaurant",
+    "name": "Mundo Selvagem Restô Bar",
+    "osm": "node/7004229900",
+    "geo": {
+      "lat": -26.988506,
+      "lng": -48.630904
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2186",
+      "addr:street": "Avenida Atlântica",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "italian;french",
+      "opening_hours": "Tu-Su 11:30-00:00",
+      "outdoor_seating": "yes",
+      "phone": "+55 47 3366 1641",
+      "website": "http://www.mundoselvagemcafe.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004229900",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "narval",
+    "kind": "restaurant",
+    "name": "Narval",
+    "osm": "node/10706702779",
+    "geo": {
+      "lat": -26.779555,
+      "lng": -48.598673
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10706702779",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "o-pelourinho",
+    "kind": "restaurant",
+    "name": "O Pelourinho",
+    "osm": "node/4202088620",
+    "geo": {
+      "lat": -26.991716,
+      "lng": -48.634467
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "40",
+      "addr:street": "Rua 1440",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4202088620",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "o-pescador",
+    "kind": "restaurant",
+    "name": "O Pescador",
+    "osm": "node/3252445605",
+    "geo": {
+      "lat": -27.093634,
+      "lng": -48.603926
+    },
+    "neighborhood": "canto-da-praia",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3252445605",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pacifico-beach",
+    "kind": "restaurant",
+    "name": "Pacífico Beach",
+    "osm": "node/10709415822",
+    "geo": {
+      "lat": -26.779235,
+      "lng": -48.599454
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10709415822",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "padaria-zuqui",
+    "kind": "restaurant",
+    "name": "Padaria Zúqui",
+    "osm": "node/4366629971",
+    "geo": {
+      "lat": -27.09041,
+      "lng": -48.60644
+    },
+    "neighborhood": "canto-da-praia",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "200",
+      "addr:street": "Rua 109",
+      "addr:suburb": "Canto da Praia",
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4366629971",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "penha-grill",
+    "kind": "restaurant",
+    "name": "Penha Grill",
+    "osm": "node/10728259839",
+    "geo": {
+      "lat": -26.784512,
+      "lng": -48.630478
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728259839",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pesque-e-pague-luau-da-barra",
+    "kind": "restaurant",
+    "name": "Pesque e Pague Luau da Barra",
+    "osm": "way/1242240778",
+    "geo": {
+      "lat": -27.105767,
+      "lng": -48.666778
+    },
+    "neighborhood": null,
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1242240778",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "petisqueira-alirio",
+    "kind": "restaurant",
+    "name": "Petisqueira Alírio",
+    "osm": "node/4562139389",
+    "geo": {
+      "lat": -26.78741,
+      "lng": -48.605143
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "brazilian",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4562139389",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "petisqueira-do-elio",
+    "kind": "restaurant",
+    "name": "Petisqueira do Élio",
+    "osm": "node/10709744135",
+    "geo": {
+      "lat": -26.779219,
+      "lng": -48.600378
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10709744135",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pietros",
+    "kind": "restaurant",
+    "name": "Pietros",
+    "osm": "node/6839150489",
+    "geo": {
+      "lat": -27.103371,
+      "lng": -48.614903
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "987",
+      "addr:street": "Avenida Nereu Ramos",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6839150489",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pizza-big",
+    "kind": "restaurant",
+    "name": "Pizza Big",
+    "osm": "node/13542207601",
+    "geo": {
+      "lat": -26.773587,
+      "lng": -48.659741
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "1425",
+      "addr:street": "Avenida Nereu Ramos",
+      "amenity": "restaurant",
+      "contact:instagram": "pizzabigsc",
+      "phone": "+55 47 3345 0464",
+      "website": "http://pizzabig.com"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13542207601",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pizza-da-familia",
+    "kind": "restaurant",
+    "name": "Pizza da Família",
+    "osm": "node/11170747133",
+    "geo": {
+      "lat": -27.001273,
+      "lng": -48.633637
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "contact:phone": "+55 47 2033-1234",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11170747133",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pizza-hut",
+    "kind": "restaurant",
+    "name": "Pizza Hut",
+    "osm": "node/12150377615",
+    "geo": {
+      "lat": -26.992478,
+      "lng": -48.647026
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12150377615",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pizzaria-coisas-do-chico",
+    "kind": "restaurant",
+    "name": "Pizzaria Coisas do Chico",
+    "osm": "node/11173117115",
+    "geo": {
+      "lat": -27.1283,
+      "lng": -48.600962
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173117115",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "pratico-cafe",
+    "kind": "restaurant",
+    "name": "Prático Café",
+    "osm": "node/5120697345",
+    "geo": {
+      "lat": -26.996793,
+      "lng": -48.627231
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua 2870",
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5120697345",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "qualquer-lugar-restaurante",
+    "kind": "restaurant",
+    "name": "Qualquer Lugar Restaurante",
+    "osm": "node/4202094908",
+    "geo": {
+      "lat": -26.990453,
+      "lng": -48.632888
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "271",
+      "addr:street": "Rua 1400",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "phone": "+55 47 3268 2153"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4202094908",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "recanto-do-guarapuvu",
+    "kind": "restaurant",
+    "name": "Recanto do Guarapuvu",
+    "osm": "node/4311864622",
+    "geo": {
+      "lat": -27.129999,
+      "lng": -48.643554
+    },
+    "neighborhood": "sertao-do-trombudo",
+    "region": "meia-praia",
+    "tags": {
+      "addr:housenumber": "4000",
+      "addr:street": "Rua Isidoro Luís Crispin",
+      "addr:suburb": "Sertão do Trombudo",
+      "amenity": "restaurant",
+      "contact:phone": "+55 47 99983 9987; +55 47 99220 9987",
+      "contact:website": "http://guarapuvu.com.br/",
+      "opening_hours": "Mo-Su 11:00-14:30 open \"Almoço\"; Sa,Su 10:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4311864622",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "recanto-fabio",
+    "kind": "restaurant",
+    "name": "Recanto Fábio",
+    "osm": "way/465315346",
+    "geo": {
+      "lat": -27.065235,
+      "lng": -48.595176
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "300",
+      "addr:street": "Rua 1106",
+      "addr:suburb": "Ilhota",
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/465315346",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "rei-das-marmitas",
+    "kind": "restaurant",
+    "name": "Rei das Marmitas",
+    "osm": "node/4957731121",
+    "geo": {
+      "lat": -26.813091,
+      "lng": -48.648795
+    },
+    "neighborhood": "santa-lidia",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "5560",
+      "addr:street": "Rua Vicente Bento",
+      "addr:suburb": "Santa Lídia",
+      "amenity": "restaurant",
+      "contact:phone": "+55 47 3319-5304",
+      "cuisine": "brazilian",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Sa 08:00-13:30"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4957731121",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-avenida-buffet-livre",
+    "kind": "restaurant",
+    "name": "Restaurante Avenida. Buffet livre",
+    "osm": "node/6267838488",
+    "geo": {
+      "lat": -26.980013,
+      "lng": -48.640283
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua 1131",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6267838488",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-bella-casa",
+    "kind": "restaurant",
+    "name": "Restaurante Bella Casa",
+    "osm": "node/9466564299",
+    "geo": {
+      "lat": -26.773186,
+      "lng": -48.640755
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "566",
+      "addr:street": "Avenida Antônio Joaquim Tavares",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "phone": "+55 47 3264-9472"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9466564299",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-casa-do-camarao",
+    "kind": "restaurant",
+    "name": "Restaurante Casa do Camarão",
+    "osm": "node/3203335352",
+    "geo": {
+      "lat": -27.005059,
+      "lng": -48.603431
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "6006",
+      "addr:street": "Avenida Atlântica",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3203335352",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-chines",
+    "kind": "restaurant",
+    "name": "Restaurante Chinês",
+    "osm": "node/6578782568",
+    "geo": {
+      "lat": -26.976555,
+      "lng": -48.639025
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "chinese"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6578782568",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-comida-caseira-e-sopas",
+    "kind": "restaurant",
+    "name": "Restaurante Comida Caseira e Sopas",
+    "osm": "node/5451423721",
+    "geo": {
+      "lat": -26.986789,
+      "lng": -48.634596
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5451423721",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-cristo-luz",
+    "kind": "restaurant",
+    "name": "Restaurante Cristo Luz",
+    "osm": "way/201724296",
+    "geo": {
+      "lat": -26.985615,
+      "lng": -48.645372
+    },
+    "neighborhood": "nacoes",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/201724296",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-do-goiano",
+    "kind": "restaurant",
+    "name": "Restaurante do Goiano",
+    "osm": "node/13625293602",
+    "geo": {
+      "lat": -26.773983,
+      "lng": -48.644326
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "addr:housenumber": "581",
+      "addr:street": "Avenida Eugênio Krause",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "phone": "+55 47 99293-6996"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13625293602",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-dom-alberto",
+    "kind": "restaurant",
+    "name": "Restaurante Dom Alberto",
+    "osm": "node/3712181465",
+    "geo": {
+      "lat": -26.986788,
+      "lng": -48.636242
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "120",
+      "addr:street": "Rua 401",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "phone": "+55 47 3366 4848",
+      "website": "https://www.restaurantedomalberto.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3712181465",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-bistro-sao-luis",
+    "kind": "restaurant",
+    "name": "Restaurante e Bistrô São Luís",
+    "osm": "node/9466564301",
+    "geo": {
+      "lat": -26.77296,
+      "lng": -48.6409
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9466564301",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-indaia",
+    "kind": "restaurant",
+    "name": "Restaurante Indaiá",
+    "osm": "way/531147467",
+    "geo": {
+      "lat": -27.0749,
+      "lng": -48.613047
+    },
+    "neighborhood": "sertaozinho",
+    "region": "itapema",
+    "tags": {
+      "addr:housenumber": "1300",
+      "addr:street": "Rua 900",
+      "addr:suburb": "Sertãozinho",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/531147467",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-lagosta-mista",
+    "kind": "restaurant",
+    "name": "Restaurante Lagosta Mista",
+    "osm": "node/4874634983",
+    "geo": {
+      "lat": -26.987406,
+      "lng": -48.632023
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2100",
+      "addr:street": "Avenida Atlântica",
+      "amenity": "restaurant",
+      "phone": "+55 47 3056 0860",
+      "website": "http://www.lagostamista.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4874634983",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-o-caseirinho",
+    "kind": "restaurant",
+    "name": "Restaurante O Caseirinho",
+    "osm": "node/7004229903",
+    "geo": {
+      "lat": -26.986155,
+      "lng": -48.635872
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "49",
+      "addr:street": "Rua 501",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "opening_hours": "Mo-Su 11:00-15:00",
+      "phone": "+55 47 3366 7771"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004229903",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-quarta-estacao",
+    "kind": "restaurant",
+    "name": "Restaurante Quarta Estação",
+    "osm": "node/7618056490",
+    "geo": {
+      "lat": -26.997509,
+      "lng": -48.590163
+    },
+    "neighborhood": "laranjeiras",
+    "region": "interpraias",
+    "tags": {
+      "addr:housenumber": "10",
+      "addr:street": "Calçadão Laranjeiras",
+      "addr:suburb": "Laranjeiras",
+      "amenity": "restaurant",
+      "cuisine": "regional;seafood;steak_house;international",
+      "ele": "1",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "outdoor_seating": "yes",
+      "phone": "+55 47 3264-0056",
+      "stars": "4",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7618056490",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-rech",
+    "kind": "restaurant",
+    "name": "Restaurante Rech",
+    "osm": "way/553814967",
+    "geo": {
+      "lat": -27.103578,
+      "lng": -48.616384
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "addr:street": "Marginal Leste da BR-101",
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "outdoor_seating": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/553814967",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-terminal",
+    "kind": "restaurant",
+    "name": "Restaurante Terminal",
+    "osm": "node/4625602589",
+    "geo": {
+      "lat": -26.993824,
+      "lng": -48.647286
+    },
+    "neighborhood": "estados",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4625602589",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sabores-do-ceu",
+    "kind": "restaurant",
+    "name": "Sabores do Céu",
+    "osm": "node/10316952501",
+    "geo": {
+      "lat": -27.136078,
+      "lng": -48.596386
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10316952501",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "san-carlos-churrascaria",
+    "kind": "restaurant",
+    "name": "San Carlos Churrascaria",
+    "osm": "node/6913800985",
+    "geo": {
+      "lat": -26.986089,
+      "lng": -48.639614
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6913800985",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sea-beach",
+    "kind": "restaurant",
+    "name": "Sea Beach",
+    "osm": "node/12463450701",
+    "geo": {
+      "lat": -27.080436,
+      "lng": -48.592563
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12463450701",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "seven-number",
+    "kind": "restaurant",
+    "name": "Seven Number",
+    "osm": "node/5366951821",
+    "geo": {
+      "lat": -26.972923,
+      "lng": -48.634425
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5366951821",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "shawarmaria-siriana-balneario-camboriu",
+    "kind": "restaurant",
+    "name": "Shawarmaria Siriana Balneário Camboriú",
+    "osm": "node/13429215901",
+    "geo": {
+      "lat": -26.981719,
+      "lng": -48.636065
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "820",
+      "addr:street": "Rua 1101",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13429215901",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sombreiro",
+    "kind": "restaurant",
+    "name": "Sombreiro",
+    "osm": "way/1266538037",
+    "geo": {
+      "lat": -26.790128,
+      "lng": -48.607053
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1266538037",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "stylu-s-grill",
+    "kind": "restaurant",
+    "name": "Stylu's Grill",
+    "osm": "node/10728065006",
+    "geo": {
+      "lat": -26.792958,
+      "lng": -48.623514
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza;barbeque"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728065006",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "sushi-rodizio-de-sushi",
+    "kind": "restaurant",
+    "name": "Sushi Rodízio de Sushi",
+    "osm": "node/7220646925",
+    "geo": {
+      "lat": -27.101048,
+      "lng": -48.614078
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "sushi"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7220646925",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "tamboo-gastronomia",
+    "kind": "restaurant",
+    "name": "Tamboo Gastronomia",
+    "osm": "node/10706702776",
+    "geo": {
+      "lat": -26.78595,
+      "lng": -48.592735
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10706702776",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "tapera",
+    "kind": "restaurant",
+    "name": "Tapera",
+    "osm": "node/10591232406",
+    "geo": {
+      "lat": -27.09541,
+      "lng": -48.612743
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10591232406",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "tio-patinhas",
+    "kind": "restaurant",
+    "name": "Tio Patinhas",
+    "osm": "node/2600707889",
+    "geo": {
+      "lat": -26.792585,
+      "lng": -48.613843
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2600707889",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "toca-do-camarao",
+    "kind": "restaurant",
+    "name": "Toca do Camarão",
+    "osm": "node/7220620103",
+    "geo": {
+      "lat": -27.100979,
+      "lng": -48.614086
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7220620103",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "velozes-e-furiosos",
+    "kind": "restaurant",
+    "name": "Velozes e Furiosos",
+    "osm": "node/4158643757",
+    "geo": {
+      "lat": -26.801253,
+      "lng": -48.619723
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4158643757",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "villa-cafe",
+    "kind": "restaurant",
+    "name": "Villa Café",
+    "osm": "node/4175043503",
+    "geo": {
+      "lat": -27.118541,
+      "lng": -48.60986
+    },
+    "neighborhood": "morretes",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4175043503",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "villa-cafe-morretes",
+    "kind": "restaurant",
+    "name": "Villa Café",
+    "osm": "node/11195104139",
+    "geo": {
+      "lat": -27.118533,
+      "lng": -48.609817
+    },
+    "neighborhood": "morretes",
+    "region": "meia-praia",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11195104139",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "vizinhos-espetinhos",
+    "kind": "restaurant",
+    "name": "Vizinhos Espetinhos",
+    "osm": "node/10591235406",
+    "geo": {
+      "lat": -27.090065,
+      "lng": -48.608428
+    },
+    "neighborhood": "canto-da-praia",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10591235406",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "vo-maria-cofee",
+    "kind": "restaurant",
+    "name": "Vó Maria Cofee",
+    "osm": "node/13250554501",
+    "geo": {
+      "lat": -27.124003,
+      "lng": -48.607833
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "addr:housenumber": "379",
+      "addr:street": "Rua 220",
+      "amenity": "cafe",
+      "phone": "+55 47 99274-7155"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13250554501",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "xizito",
+    "kind": "restaurant",
+    "name": "Xizito",
+    "osm": "node/12367638290",
+    "geo": {
+      "lat": -27.091139,
+      "lng": -48.612889
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367638290",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

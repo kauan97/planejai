@@ -151,7 +151,7 @@ describe("versions", () => {
     const family = buildVersions(trip({ criancas: [3], evitar: ["rough_sea"] }));
     expect(family).toHaveLength(3);
     expect(family[0]!.baseId).toBe("jurere");
-    const party = buildVersions(trip({ lugares: ["beach_lively"], noite: "party", ocasiao: "friends" }));
+    const party = buildVersions(trip({ lugares: ["beach_lively"], noite: ["party"], ocasiao: "friends" }));
     expect(party[0]!.baseId).toBe("lagoa-da-conceicao");
   });
 

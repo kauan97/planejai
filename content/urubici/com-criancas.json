@@ -1,0 +1,106 @@
+{
+  "destino": "urubici",
+  "pagina": "com-criancas",
+  "tipo": "como-se-preparar",
+  "title": "Urubici com crianças: passeios fáceis, frio e o que evitar",
+  "description": "Urubici com crianças: passeios curtos perto do centro, como lidar com frio e estrada de serra, e quais trilhas e mirantes deixar para outra viagem.",
+  "h1": "Urubici com crianças: passeios fáceis e cuidados na serra",
+  "queryAlvo": "urubici com crianças",
+  "publicadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-01",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (atrativos, trilhas, altitudes e localização)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Epagri/Ciram: previsão do tempo e alertas para Santa Catarina",
+      "url": "https://ciram.epagri.sc.gov.br/",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",
+      "url": "https://www.gov.br/icmbio/pt-br",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64: transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Viagens e Caminhos: Cascata do Avencal, Parque Mundo Novo (Urubici)",
+      "url": "https://www.viagensecaminhos.com/cascata-do-avencal-urubici/",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Quanto Custa Viajar: Cachoeira Papuã, parque turístico em Urubici",
+      "url": "https://quantocustaviajar.com/blog/cachoeira-papua-em-urubici-sc",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Com crianças, Urubici funciona melhor com **base no centro e passeios a até 12 km dali**: o Mirante de Urubici, as Inscrições Rupestres, a Cascata do Avencal e a Cachoeira da Neve cabem em saídas curtas, com volta para almoçar e descansar. As trilhas longas da serra leste e os mirantes mais altos, onde o frio e o vento apertam, ficam para quando as crianças forem maiores.\n\nÉ a regra que o nosso planejador aplica na versão \"Família na serra\": tudo perto do centro e nada de estrada de serra à noite. Abaixo, o que encaixa no dia de quem viaja com criança, o que deixar de fora e como se preparar para o frio e para as curvas."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Passeios fáceis com crianças perto do centro de Urubici",
+      "intro": "Todos ficam a menos de 6 km do centro em linha reta, segundo o mapa. O **Mirante de Urubici** mostra a cidade e o vale sem subir serra. As **Inscrições Rupestres** rendem uma conversa sobre quem viveu ali antes. A **Cascata do Avencal**, no Parque Mundo Novo (particular, com ingresso: confirme valor e dias no site oficial), e a **Cachoeira da Neve** ficam a cerca de 4 km do centro; pergunte na pousada como é o trecho final antes de levar carrinho. O **Museu Brunken** é o plano B coberto para a tarde de chuva.",
+      "ids": [
+        "mirante-de-urubici",
+        "inscricoes-rupestres",
+        "cascata-do-avencal",
+        "cachoeira-da-neve",
+        "museu-brunken",
+        "cachoeira-do-papua"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Frio com criança: roupa, horário e previsão",
+      "md": "Com criança, vista em camadas que saem e voltam rápido, porque a diferença entre a manhã e o começo da tarde é grande, e leve uma troca de roupa no carro para depois da cachoeira.\n\nNo inverno, deixe as primeiras horas da manhã para o café na pousada e saia quando o sol esquentar. O sudoeste, em Vacas Gordas, é a região mais fria de Urubici no nosso histórico, e o alto dos morros é mais exposto que o vale. Na véspera de cada passeio, confira a previsão e os alertas da **Epagri/Ciram**, que cobre a serra catarinense. A lista completa de roupas para junho a agosto está em [Urubici no inverno](/destinos/urubici/inverno)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Estrada de serra com criança",
+      "md": "Quase todo deslocamento em Urubici é de carro, por estrada com curvas. Para quem enjoa, prefira passeios curtos, saia com a criança alimentada sem exagero e programe uma parada no meio do caminho. Evite emendar dois trechos longos no mesmo dia.\n\nVolte para a base com luz do dia: neblina e estrada de serra no escuro, com criança cansada no banco de trás, é a combinação que mais estraga um dia bom. No inverno, a noite também traz geada, e pode haver gelo na pista. Abasteça e saque dinheiro no centro antes de subir a serra, e, se a pousada for no campo e o carro for baixo, pergunte sobre a estrada de terra antes de reservar. Pelo Código de Trânsito, criança com menos de 10 anos que ainda não chegou a 1,45 m viaja no banco traseiro, em cadeirinha ou assento adequado à idade, ao peso e à altura; se for alugar carro, reserve o equipamento junto. Para escolher entre centro e pousada no campo, veja [onde ficar em Urubici](/destinos/urubici/onde-ficar)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "O que evitar com criança pequena: trilhas longas da serra leste",
+      "intro": "Estas trilhas pedem fôlego e várias horas de caminhada. No nosso roteiro, a Trilha do Morro das Cobras só entra a partir dos 10 anos, e as outras três a partir dos 12. O **Morro da Igreja**, a 1.822 m segundo o OpenStreetMap, é o ponto mais alto da lista, e lá em cima costuma fazer mais frio e ventar mais que no centro; o acesso costuma exigir autorização prévia do ICMBio. Com criança pequena, vá só em dia aberto, bem agasalhado, e fique pouco tempo lá em cima.",
+      "ids": [
+        "trilha-morro-das-cobras",
+        "trilha-morro-da-igreja-rio-do-bispo",
+        "trilha-do-morro-boa-vista-via-rio-dos-bugres",
+        "trilha-serra-do-engenheiro-parte-alta"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Checklist para Urubici com crianças",
+      "itens": [
+        "Um passeio por manhã e um por tarde, no máximo, com pausa na pousada entre eles.",
+        "Cachoeira com criança: só as de acesso curto perto do centro; a dos Namorados não serve para carrinho de bebê, e as Três Quedas terminam em trilha.",
+        "Luvas, gorro e meia extra na mochila, mesmo em dia de sol no centro.",
+        "Lanche e água no carro: os atrativos da serra ficam longe da cidade e das lojas.",
+        "Jantar cedo e perto da base; no campo, confirme antes se a pousada serve jantar.",
+        "Mais passeios por região estão em [o que fazer em Urubici](/destinos/urubici/o-que-fazer) e as quedas d'água em [cachoeiras de Urubici](/destinos/urubici/cachoeiras)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte o roteiro da família em Urubici",
+      "texto": "Informe a idade das crianças: o roteiro mantém os passeios perto do centro, tira as trilhas longas e deixa a volta para antes de escurecer.",
+      "dias": 3
+    }
+  ]
+}

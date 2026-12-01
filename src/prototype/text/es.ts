@@ -32,11 +32,21 @@ export const es: DomainText = {
       norte: "Norte (Águas Brancas, Rio dos Bugres)",
     },
     bombinhas: { bombas: "Bombas y José Amândio", centro: "Centro y Quatro Ilhas", mariscal: "Mariscal y Canto Grande", zimbros: "Zimbros" },
+    "balneario-camboriu": {
+      centro: "Centro y Barra Sul",
+      pioneiros: "Pioneiros y Praia dos Amores",
+      barra: "Barra (barrio histórico)",
+      interpraias: "Playas agrestes (Interpraias)",
+      itapema: "Centro y Canto da Praia (Itapema)",
+      "meia-praia": "Meia Praia (Itapema)",
+      penha: "Penha (Beto Carrero y Armação)",
+    },
   },
   hubs: {
     florianopolis: { airport: "aeropuerto de Florianópolis (FLN)", bus: "terminal de micros Rita Maria (rodoviária)" },
     urubici: { bus: "centro de Urubici" },
     bombinhas: { airport: "aeropuerto de Navegantes (NVT)", bus: "centro de Bombinhas" },
+    "balneario-camboriu": { airport: "aeropuerto de Navegantes (NVT)", bus: "terminal de micros de Balneário Camboriú" },
   },
   and: " y ",
   join: (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(", ")} y ${items.at(-1)}` : (items[0] ?? "")),
@@ -119,6 +129,7 @@ export const es: DomainText = {
     pair: (a: string, b: string) => `${a} y ${b}`,
   },
   why: {
+    parkDay: "Día entero en el parque: llegada sugerida cerca de la apertura y almuerzo adentro",
     requested: (region: string) => `Lo pediste: el resto del día se armó cerca (${region})`,
     trail: ["Te gustan los senderos y la naturaleza", "Salí temprano: el sendero pide luz de día para volver"],
     waterfall: "Cascada de la zona",
@@ -165,6 +176,8 @@ export const es: DomainText = {
     sunset: (time: string) => `Atardecer alrededor de las ${time}`,
     proposal: (time: string, dinner: string | null) =>
       `Día de la propuesta: llegá al mirador unos 30 min antes de el atardecer (${time}) y ${dinner ? `reservá la cena en ${dinner} con anticipación` : "reservá una cena cerca del alojamiento con anticipación"}`,
+    parkDay: "El parque no siempre abre todos los días: confirmá en el sitio oficial los días, el horario y la entrada antes de comprar. En temporada y feriados se llena, y la BR-101 hasta allá también",
+    kidsSea: "Con chicos en el mar: quédense cerca del guardavidas, respeten la bandera y revisen la balneabilidad del IMA ese día",
     kidsSun: "Sol fuerte de 10 a 15 h: playa temprano y a la tarde, almuerzo y descanso a la sombra al mediodía",
     trailSummer: "Sendero en verano: empezá temprano, llevá agua, protector y gorro",
     mountainCold: "Frío de sierra: mañanas con helada y niebla; llevá campera, gorro y guantes, y revisá la ruta antes de subir a los miradores",
@@ -186,6 +199,7 @@ export const es: DomainText = {
     july: "Vacaciones de invierno de Brasil en julio (las fechas cambian por estado): más familias viajando, reservá el alojamiento con anticipación.",
   },
   price: {
+    park: "Entrada: revisá el sitio oficial",
     stroll: "Paseo a pie por la calle, sin entrada",
     freeOsm: "Gratis (OpenStreetMap)",
     freeBeach: "Gratis: las playas son de acceso público",
@@ -200,6 +214,7 @@ export const es: DomainText = {
     upTo: (value: string) => `Hasta R$ ${value}`,
   },
   dates: {
+    newYear: "Año Nuevo",
     holidays: {
       "Confraternização Universal": "Año Nuevo",
       Tiradentes: "Tiradentes",
@@ -243,13 +258,22 @@ export const es: DomainText = {
     variety: "La mayor variedad: más de 40 playas, senderos, gastronomía y vida nocturna",
   },
   beachAccess: {
-    "praia-da-lagoinha-do-leste": "Acceso solo por sendero (unas 1 h 30 desde Pântano do Sul)",
-    "praia-da-galheta": "Acceso por un sendero corto desde Praia Mole",
-    "praia-do-gravata": "Acceso solo por sendero",
-    "praia-dos-naufragados": "Acceso por sendero o en barco",
-    "praia-saquinho": "Acceso por sendero desde Solidão",
-    "praia-do-saquinho": "En la Costa da Lagoa: en barco o por sendero",
-    "praia-do-rio-das-pacas": "Acceso solo por sendero",
+    florianopolis: {
+      "praia-da-lagoinha-do-leste": "Acceso solo por sendero (unas 1 h 30 desde Pântano do Sul)",
+      "praia-da-galheta": "Acceso por un sendero corto desde Praia Mole",
+      "praia-do-gravata": "Acceso solo por sendero",
+      "praia-dos-naufragados": "Acceso por sendero o en barco",
+      "praia-saquinho": "Acceso por sendero desde Solidão",
+      "praia-do-saquinho": "En la Costa da Lagoa: en barco o por sendero",
+      "praia-do-rio-das-pacas": "Acceso solo por sendero",
+    },
+    "balneario-camboriu": {
+      "praia-grossa": "Acceso por sendero (unos 4 km desde la BR-101)",
+      "praia-do-monge": "Acceso por sendero (sendero ecológico de Penha)",
+      "praia-sao-roque": "Acceso por sendero (sendero ecológico de Penha)",
+      "praia-da-estrela": "Acceso por sendero (sendero ecológico de Penha)",
+      "praia-da-paciencia": "Acceso por sendero (sendero ecológico de Penha)",
+    },
   },
   archetypes: {
     florianopolis: {
@@ -267,6 +291,11 @@ export const es: DomainText = {
       "mar-azul": { title: "Mar azul en el Centro", pitch: "Playa de Bombinhas y Quatro Ilhas, agua clara para snorkel y todo a pie" },
       familia: { title: "En familia en Bombas", pitch: "Mar calmo, playa ancha y servicios para chicos" },
       sossego: { title: "Tranquilidad en Zimbros", pitch: "Pueblo de pescadores, mariscos y playas más tranquilas (fuera del verano, casi vacías)" },
+    },
+    "balneario-camboriu": {
+      agito: { title: "Movida en la Avenida Atlântica", pitch: "Barra Sul, la rueda gigante, el teleférico de Unipraias y noche animada, casi todo a pie" },
+      familia: { title: "En familia en Pioneiros", pitch: "Punta norte de la costanera, más tranquila, cerca de Praia dos Amores y con salida fácil a Penha" },
+      sossego: { title: "Tranquilidad en Meia Praia", pitch: "La larga costanera de Itapema y mar calmo, con las playas agrestes de la Interpraias camino a BC" },
     },
   },
 };

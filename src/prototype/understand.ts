@@ -7,7 +7,7 @@
  * Measured against texts written by personas who never saw these rules
  * (__fixtures__/personas.json, `npx tsx src/prototype/personas.eval.ts`).
  */
-import type { DestinationId } from "../data/destinations";
+import { DESTINATIONS, LISTED_IDS, type DestinationId } from "../data/destinations";
 import type { TripParams } from "./params";
 
 export type Understood = {
@@ -49,11 +49,14 @@ const CITY_ALIASES: Record<string, string> = {
 const AIRPORTS = new Set(["viracopos", "guarulhos", "congonhas", "confins", "galeao", "santos dumont", "salgado filho", "afonso pena", "hercilio luz"]);
 
 /** Covered destinations, by the words people use for them (and their best-known places). */
-const COVERED: { id: DestinationId; pattern: RegExp; label: string }[] = [
-  { id: "florianopolis", pattern: /\b(florianopolis|floripa|ilha da magia)\b/, label: "Florianópolis" },
-  { id: "urubici", pattern: /\b(urubici|serra catarinense|morro da igreja|pedra furada|cascata do avencal)\b/, label: "Urubici" },
-  { id: "bombinhas", pattern: /\bbombinhas\b/, label: "Bombinhas" },
-];
+const plain = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const COVERED: { id: DestinationId; pattern: RegExp; label: string }[] = (LISTED_IDS.map((id) => DESTINATIONS[id]) as { id: DestinationId; name: string; aliases: readonly string[] }[]).map((d) => ({
+  id: d.id,
+  pattern: new RegExp(`\\b(${[plain(d.name), ...d.aliases].join("|")})\\b`),
+  label: d.name,
+}));
+/** Every destination's name and aliases, for "de Curitiba para <destino>". */
+const DESTINATION_WORDS = (LISTED_IDS.map((id) => DESTINATIONS[id]) as { name: string; aliases: readonly string[] }[]).flatMap((d) => [plain(d.name), ...d.aliases]).join("|");
 /** "Vamos de avião até Florianópolis": the airport, not the destination (Urubici, Bombinhas). */
 const FLIGHT_TO = /\b(aviao|voo|voar|voando|aeroporto)\b[^.,;]{0,25}\b(florianopolis|floripa|navegantes)\b/;
 /** "Me ajude a escolher": the engine recommends (destino=auto). */
@@ -120,7 +123,7 @@ export function understand(input: string): Understood {
     new RegExp(`\\b(?:saindo|partindo|sai|saio|saimos|saem|partimos|parto|vamos sair|vou sair|indo) (?:de|do|da|desde) ([a-z][a-z' -]*?)${STOP}`, "g"),
     new RegExp(`\\b(?:moro|moramos|mora|morando|vivo|vivemos) (?:em|no|na) ([a-z][a-z' -]*?)${STOP}`, "g"),
     new RegExp(`\\b(?:a gente|nos|eu) (?:e|somos|sou) (?:de|do|da) ([a-z][a-z' -]*?)${STOP}`, "g"),
-    new RegExp(`\\bde (?!aviao|carro|onibus)([a-z][a-z' -]*?) (?:pra|para|ate) (?:floripa|florianopolis|bombinhas|urubici|navegantes|sc|santa catarina)\\b`, "g"),
+    new RegExp(`\\bde (?!aviao|carro|onibus)([a-z][a-z' -]*?) (?:pra|para|ate) (?:${DESTINATION_WORDS}|navegantes|sc|santa catarina)\\b`, "g"),
   ];
   const originHits = originPatterns
     .flatMap((re) => [...text.matchAll(re)])
@@ -298,10 +301,10 @@ export function understand(input: string): Understood {
   else if (has(paceText, /\b(intens\w*|aproveitar (ao )?maximo|ver tudo|conhecer tudo|correria|tudo que der)\b/)) [(trip.ritmo = "intense"), answered.add("ritmo"), chips.push("Ritmo intenso")];
 
   // ---- Evenings.
-  if (has(text, /\b(balada|festas?|sair a noite|vida noturna|noite (e |eh )?braba|night)\b/)) [(trip.noite = "party"), answered.add("noite"), chips.push("Balada")];
-  else if (has(text, /\b(musica ao vivo|barzinhos?|bares|bar)\b/) && !has(text, /\bbar com vista\b/)) [(trip.noite = "live_music"), answered.add("noite"), chips.push("Barzinho e música")];
-  else if (has(text, /\b(por do sol|entardecer)\b/)) [(trip.noite = "sunset_drinks"), answered.add("noite"), chips.push("Pôr do sol")];
-  else if (has(text, /\b(dormir cedo|dormem cedo|dormem (as )?\d+h?|jantar cedo|noite cedo)\b/)) [(trip.noite = "early_night"), answered.add("noite"), chips.push("Noites cedo")];
+  if (has(text, /\b(balada|festas?|sair a noite|vida noturna|noite (e |eh )?braba|night)\b/)) [(trip.noite = ["party"]), answered.add("noite"), chips.push("Balada")];
+  else if (has(text, /\b(musica ao vivo|barzinhos?|bares|bar)\b/) && !has(text, /\bbar com vista\b/)) [(trip.noite = ["live_music"]), answered.add("noite"), chips.push("Barzinho e música")];
+  else if (has(text, /\b(por do sol|entardecer)\b/)) [(trip.noite = ["sunset_drinks"]), answered.add("noite"), chips.push("Pôr do sol")];
+  else if (has(text, /\b(dormir cedo|dormem cedo|dormem (as )?\d+h?|jantar cedo|noite cedo)\b/)) [(trip.noite = ["early_night"]), answered.add("noite"), chips.push("Noites cedo")];
 
   // ---- Occasion.
   const youngest = Math.min(...(trip.criancas ?? []), 99);

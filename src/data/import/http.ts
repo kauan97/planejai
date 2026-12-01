@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const USER_AGENT = "planejai-data-import/0.1";
+export const USER_AGENT = "roteirosc-data-import/0.1";
 
 export type FetchResult = {
   body: string;

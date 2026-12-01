@@ -51,6 +51,8 @@ export type Destination = {
   searchBox: [number, number, number, number];
   /** Towns kept from the box (by the address); places without a town in the address are kept. */
   searchTowns: string[];
+  /** Words people use for the destination besides its name, lowercase without accents ("Conte sua viagem"). */
+  aliases: readonly string[];
   /** Hostelworld city (id from its city page), for the "Reservar" link of budget trips. Only where looked up. */
   hostelworldCity?: { id: number; name: string };
   /** How locals and the copy call it ("Floripa"). */
@@ -58,8 +60,12 @@ export type Destination = {
   kind: "beach" | "mountain" | "countryside";
   /** Data directory, relative to the repo root. */
   dataDir: string;
-  /** OSM relation of the municipality (boundary=administrative). */
-  osmRelation: number;
+  /**
+   * OSM relation of the municipality (boundary=administrative), or several when the destination spans
+   * towns (Balneário Camboriú + Itapema + Penha). With several, neighborhoods are fetched town by town
+   * and a repeated name gets the town as qualifier ("centro", "centro-itapema").
+   */
+  osmRelation: number | readonly { id: number; town: string }[];
   /** admin_level of the neighborhood (bairro) boundaries inside the municipality. */
   neighborhoodAdminLevel: number;
   /** Validation box for every coordinate of this destination. */
@@ -67,6 +73,8 @@ export type Destination = {
   /** Offshore point used for sea surface temperature (Open-Meteo Marine); null inland. */
   seaPoint: LatLng | null;
   timezone: string;
+  /** IBGE codes of the municipalities (official weather warnings, INMET, are listed by these codes). */
+  ibge: readonly string[];
   /** Air climate: full years averaged. Sea data only exists from 2023 on Open-Meteo Marine. */
   climate: { from: string; to: string; seaFrom: string };
   regions: Record<string, RegionDef>;
@@ -80,8 +88,18 @@ export type Destination = {
   windSides: { southerly: string; northerly: string } | null;
   /** Extra OSM selectors for this destination (waterfalls and peaks in the mountains). Keeps other queries, and their cache, unchanged. */
   extraSelectors?: Partial<Record<"attraction" | "trail" | "beach", string[]>>;
+  /**
+   * Places that take a whole day (theme parks): one stop from morning to late afternoon, lunch inside,
+   * no other sight that day. Local knowledge; the park's calendar and prices come from its own site.
+   */
+  fullDay?: readonly { place: string }[];
   /** Local knowledge in this entry that still needs review by someone who lives there. */
   review?: string;
+  /**
+   * false while the city is being curated: it works by URL (QA, tests) but is never offered — not in
+   * "Conte sua viagem", the budget's "trocar de destino" or the "Me recomende" map.
+   */
+  listed?: boolean;
 };
 
 const FLN_AIRPORT: Hub = {
@@ -97,6 +115,7 @@ export const DESTINATIONS = {
     id: "florianopolis",
     name: "Florianópolis",
     shortName: "Floripa",
+    aliases: ["floripa", "ilha da magia"],
     searchBox: [-48.72, -27.86, -48.35, -27.37],
     searchTowns: ["Florianópolis", "São José", "Palhoça"],
     hostelworldCity: { id: 2796, name: "Florianópolis" },
@@ -108,6 +127,7 @@ export const DESTINATIONS = {
     bounds: { minLat: -28.0, maxLat: -27.3, minLng: -48.8, maxLng: -48.3 },
     seaPoint: { lat: -27.6, lng: -48.4 },
     timezone: "America/Sao_Paulo",
+    ibge: ["4205407"],
     climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
     regions: {
       norte: { label: "Norte da Ilha", center: { lat: -27.466, lng: -48.464 }, neighbors: ["leste", "centro"] },
@@ -130,6 +150,7 @@ export const DESTINATIONS = {
     id: "urubici",
     name: "Urubici",
     shortName: "Urubici",
+    aliases: ["serra catarinense", "morro da igreja", "pedra furada", "cascata do avencal"],
     searchBox: [-49.8, -28.2, -49.3, -27.85],
     searchTowns: ["Urubici"],
     kind: "mountain",
@@ -139,6 +160,7 @@ export const DESTINATIONS = {
     bounds: { minLat: -28.3, maxLat: -27.8, minLng: -49.95, maxLng: -49.25 },
     seaPoint: null,
     timezone: "America/Sao_Paulo",
+    ibge: ["4218905"],
     climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
     // Bairros only exist in the urban area; the rest is split around OSM hamlets (place=hamlet).
     regions: {
@@ -165,6 +187,7 @@ export const DESTINATIONS = {
     id: "bombinhas",
     name: "Bombinhas",
     shortName: "Bombinhas",
+    aliases: [],
     searchBox: [-48.68, -27.23, -48.46, -27.1],
     searchTowns: ["Bombinhas", "Porto Belo"],
     kind: "beach",
@@ -174,6 +197,7 @@ export const DESTINATIONS = {
     bounds: { minLat: -27.26, maxLat: -27.08, minLng: -48.62, maxLng: -48.42 },
     seaPoint: { lat: -27.15, lng: -48.44 },
     timezone: "America/Sao_Paulo",
+    ibge: ["4202453"],
     climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
     regions: {
       bombas: { label: "Bombas e José Amândio", center: { lat: -27.14, lng: -48.512 }, neighbors: ["centro", "zimbros"] },
@@ -200,10 +224,67 @@ export const DESTINATIONS = {
     windSides: null,
     review: "Divisão em regiões e oferta de Uber e ônibus local: a confirmar com quem mora lá.",
   },
+  "balneario-camboriu": {
+    id: "balneario-camboriu",
+    name: "Balneário Camboriú",
+    shortName: "BC",
+    aliases: ["bc", "balneario", "beto carrero", "beto carrero world", "itapema", "penha", "unipraias", "cristo luz"],
+    searchBox: [-48.72, -27.18, -48.53, -26.74],
+    searchTowns: ["Balneário Camboriú", "Itapema", "Penha"],
+    kind: "beach",
+    dataDir: "data/balneario-camboriu",
+    // Penha (Beto Carrero World) is ~35 km north, past Navegantes: a park day inside the BC trip.
+    osmRelation: [
+      { id: 296508, town: "Balneário Camboriú" },
+      { id: 296608, town: "Itapema" },
+      { id: 296549, town: "Penha" },
+    ],
+    neighborhoodAdminLevel: 10,
+    bounds: { minLat: -27.2, maxLat: -26.72, minLng: -48.75, maxLng: -48.52 },
+    seaPoint: { lat: -27.0, lng: -48.58 },
+    timezone: "America/Sao_Paulo",
+    ibge: ["4202008", "4208302", "4212502"],
+    climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
+    // OSM has no Barra Sul bairro: the whole Avenida Atlântica is "Centro", so Barra Sul goes with it.
+    regions: {
+      centro: { label: "Centro e Barra Sul", center: { lat: -26.995, lng: -48.632 }, neighbors: ["pioneiros", "barra", "interpraias"] },
+      pioneiros: { label: "Pioneiros e Praia dos Amores", center: { lat: -26.967, lng: -48.633 }, neighbors: ["centro"] },
+      barra: { label: "Barra (bairro histórico)", center: { lat: -27.012, lng: -48.605 }, neighbors: ["centro", "interpraias"] },
+      interpraias: { label: "Praias agrestes (Interpraias)", center: { lat: -27.03, lng: -48.587 }, neighbors: ["barra", "centro", "itapema"] },
+      itapema: { label: "Centro e Canto da Praia (Itapema)", center: { lat: -27.092, lng: -48.608 }, neighbors: ["meia-praia", "interpraias"] },
+      "meia-praia": { label: "Meia Praia (Itapema)", center: { lat: -27.13, lng: -48.598 }, neighbors: ["itapema"] },
+      penha: { label: "Penha (Beto Carrero e Armação)", center: { lat: -26.795, lng: -48.635 }, neighbors: [] },
+    },
+    hubs: {
+      airport: {
+        name: "Aeroporto Internacional de Navegantes",
+        short: "aeroporto de Navegantes (NVT)",
+        iata: "NVT",
+        geo: { lat: -26.87826, lng: -48.65028 },
+        osm: "relation/6632617",
+      },
+      bus: { name: "Terminal Rodoviário de Balneário Camboriú", short: "rodoviária de Balneário Camboriú", geo: { lat: -26.99448, lng: -48.64746 }, osm: "way/913059572" },
+    },
+    // Avenida Atlântica and the Centro are walkable; Interpraias, Itapema and Penha need a car or app ride.
+    transport: { car: "recommended", rideHailing: "good", transit: "limited", walkableRegions: ["centro"] },
+    highSeason: [12, 1, 2],
+    roadFactor: 1.3,
+    windSides: null,
+    extraSelectors: {
+      attraction: ['nwr["tourism"~"^(theme_park|zoo|aquarium)$"]["name"]'],
+    },
+    fullDay: [{ place: "beto-carrero-world" }],
+    listed: false,
+    review: "Regiões (Barra Sul junto do Centro), Uber bom e ônibus limitado, Penha como dia de parque: conferir pelo tech lead.",
+  },
 } as const satisfies Record<string, Destination>;
 
 export type DestinationId = keyof typeof DESTINATIONS;
 export const DESTINATION_IDS = Object.keys(DESTINATIONS) as DestinationId[];
+/** Destinations offered to travelers (the others are still being curated; see `listed`). */
+/** Every full-day place (theme parks) of every destination: their price is "see the official site". */
+export const FULL_DAY_IDS: ReadonlySet<string> = new Set(DESTINATION_IDS.flatMap((id) => ((DESTINATIONS[id] as Destination).fullDay ?? []).map((f) => f.place)));
+export const LISTED_IDS = DESTINATION_IDS.filter((id) => (DESTINATIONS[id] as Destination).listed !== false);
 
 export const isDestinationId = (value: string): value is DestinationId => value in DESTINATIONS;
 

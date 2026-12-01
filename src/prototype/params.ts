@@ -56,7 +56,7 @@ export const TripParams = z.object({
   horario: withChoice(CHRONOTYPES),
   comida: csv(z.enum(FOOD_STYLES), 4).catch([]),
   restricoes: csv(z.enum(DIETARY), 4).catch([]),
-  noite: withChoice(NIGHTS),
+  noite: csv(z.enum(NIGHTS), 3).catch([]),
   locomocao: withChoice(LOCAL_TRANSPORT),
   badalado: withChoice(CROWD),
   conhece: withChoice(KNOWS),

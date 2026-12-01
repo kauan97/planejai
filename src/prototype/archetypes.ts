@@ -41,7 +41,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "lagoa-da-conceicao",
       pitch: "Base no meio da ilha, perto de Joaquina e Mole, com bares e vida noturna",
       score: (t) =>
-        pts(has(t.lugares, "beach_lively"), 3) + pts(t.noite === "party" || t.noite === "live_music", 3) + pts(t.ocasiao === "friends", 2) + pts(t.horario === "late", 1) - pts(hasSmallKids(t), 2),
+        pts(has(t.lugares, "beach_lively"), 3) + pts(t.noite.includes("party") || t.noite.includes("live_music"), 3) + pts(t.ocasiao === "friends", 2) + pts(t.horario === "late", 1) - pts(hasSmallKids(t), 2),
     },
     {
       id: "familia",
@@ -59,7 +59,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       lodgingFactor: 1.05,
       pitch: "Ostras, casario açoriano e o pôr do sol na baía",
       score: (t) =>
-        pts(has(t.lugares, "gastronomy"), 3) + pts(has(t.lugares, "culture"), 2) + pts(t.comida.includes("local"), 2) + pts(t.comida.includes("fine_dining"), 1) + pts(t.noite === "sunset_drinks", 2) + pts(t.ocasiao === "honeymoon" || t.ocasiao === "proposal", 2),
+        pts(has(t.lugares, "gastronomy"), 3) + pts(has(t.lugares, "culture"), 2) + pts(t.comida.includes("local"), 2) + pts(t.comida.includes("fine_dining"), 1) + pts(t.noite.includes("sunset_drinks"), 2) + pts(t.ocasiao === "honeymoon" || t.ocasiao === "proposal", 2),
     },
   ],
   urubici: [
@@ -110,6 +110,31 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       pitch: "Vila de pescadores, frutos do mar e praias mais tranquilas (fora do verão, quase vazias)",
       lodgingFactor: 0.9,
       score: (t) => pts(has(t.lugares, "beach_quiet"), 3) + pts(t.badalado === "hidden", 2) + pts(has(t.lugares, "gastronomy"), 2) + pts(t.comida.includes("local"), 1) + pts(t.evitar.includes("crowds"), 1),
+    },
+  ],
+  // Local knowledge of the tech lead, to be checked (review in destinations.ts). The park day (Beto Carrero) is a separate engine rule.
+  "balneario-camboriu": [
+    {
+      id: "agito",
+      title: "Agito na Avenida Atlântica",
+      base: "centro",
+      lodgingFactor: 1.15,
+      pitch: "Barra Sul, roda-gigante, bondinho do Unipraias e noite animada, quase tudo a pé",
+      score: (t) => pts(has(t.lugares, "beach_lively"), 3) + pts(t.noite.includes("party") || t.noite.includes("live_music"), 3) + pts(t.ocasiao === "friends", 2) + pts(t.conhece === "first_time", 1) - pts(hasSmallKids(t), 2),
+    },
+    {
+      id: "familia",
+      title: "Família em Pioneiros",
+      base: "pioneiros",
+      pitch: "Ponta norte da orla, mais calma, perto da Praia dos Amores e com saída fácil para Penha",
+      score: (t) => pts(hasKids(t), 4) + pts(t.ocasiao === "first_trip_with_baby", 2) + pts(t.idosos > 0 || t.mobilidade, 1) + pts(t.evitar.includes("crowds"), 1),
+    },
+    {
+      id: "sossego",
+      title: "Sossego em Meia Praia",
+      base: "meia-praia",
+      pitch: "Orla longa de Itapema e mar calmo, com as praias agrestes da Interpraias no caminho para BC",
+      score: (t) => pts(has(t.lugares, "beach_quiet"), 3) + pts(t.badalado === "hidden", 2) + pts(t.evitar.includes("crowds"), 1) + pts(t.ritmo === "relaxed", 1) + pts(has(t.lugares, "gastronomy"), 1),
     },
   ],
 };

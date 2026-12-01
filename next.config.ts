@@ -6,6 +6,21 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Dev only: lets a phone on the home network open `next dev` (http://<LAN IP>:3000) for testing.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
+  // The tool left /prototipo on 01/12/2026: old shared links keep working (301, query string kept).
+  async redirects() {
+    const moved: [string, string][] = [
+      ["/prototipo/montando", "/planejar/montando"],
+      ["/prototipo/sugestoes", "/planejar/sugestoes"],
+      ["/prototipo/planejar", "/planejar"],
+      ["/prototipo/roteiro", "/roteiro"],
+      ["/prototipo/viagens", "/viagens"],
+      ["/prototipo", "/"],
+    ];
+    return moved.flatMap(([from, to]) => [
+      { source: from, destination: to, permanent: true },
+      { source: `/es${from}`, destination: to === "/" ? "/es" : `/es${to}`, permanent: true },
+    ]);
+  },
 };
 
 export default nextConfig;

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { destinationData } from "./data";
 
 const CLIMATE = destinationData("florianopolis").climate;
-import { easter, nationalHolidays, pickDates, weekdayOf } from "./dates";
+import { easter, longWeekends, nationalHolidays, peaksOf, pickDates, tripEnd, weekdayOf } from "./dates";
 
 describe("holidays", () => {
   it("computes Easter and the movable dates", () => {
@@ -54,5 +54,33 @@ describe("peak weeks", () => {
     // The whole Jul 10–31 window is a peak, so a 4-day trip lands before it and says why.
     expect(july.start < "2027-07-10").toBe(true);
     expect(july.reasons.join(" ")).toMatch(/Fica fora de férias escolares de julho/);
+  });
+});
+
+describe("long weekends (one-tap dates in the form)", () => {
+  it("lists the next ones from tomorrow, with the bridge day and the peak warning", () => {
+    const list = longWeekends("2026-12-01", 4);
+    expect(list.map((l) => [l.name, l.start, l.days, l.bridge])).toEqual([
+      ["Natal", "2026-12-24", 4, 1],
+      ["Ano-Novo", "2027-01-01", 3, 0], // Friday
+      ["Carnaval", "2027-02-06", 4, 0], // Saturday to Tuesday
+      ["Sexta-feira Santa", "2027-03-26", 3, 0],
+    ]);
+    expect(list[0]!.peaks).toEqual(["Natal e Réveillon"]);
+    expect(list[2]!.peaks).toEqual(["Carnaval"]);
+  });
+
+  it("bridges a Thursday or Tuesday holiday and skips mid-week and weekend ones", () => {
+    // 2027: Tiradentes is a Wednesday (skipped), Corpus Christi a Thursday (Thu–Sun, Friday off).
+    const corpus = longWeekends("2027-04-01", 8).find((l) => l.name === "Corpus Christi")!;
+    expect([corpus.start, corpus.days, corpus.bridge]).toEqual(["2027-05-27", 4, 1]);
+    expect(longWeekends("2027-04-01", 8).some((l) => l.name === "Tiradentes")).toBe(false);
+  });
+
+  it("names peaks for any range and none outside them", () => {
+    expect(peaksOf("2026-12-30", 4)).toEqual(["Natal e Réveillon"]);
+    expect(peaksOf("2027-03-10", 4)).toEqual([]);
+    expect(peaksOf("2027-07-15", 3, "es")).toHaveLength(1);
+    expect(tripEnd("2026-12-30", 4)).toBe("2027-01-02");
   });
 });

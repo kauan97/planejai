@@ -32,7 +32,7 @@ describe("Conte sua viagem (free text → trip parameters, by rules)", () => {
     const u = understand("Saindo do Rio de Janeiro, quero praia tranquila em Bombinhas e muita balada");
     expect(u.outside).toEqual([]);
     expect(u.originName).toBe("rio de janeiro");
-    expect(u.trip).toMatchObject({ destino: "bombinhas", lugares: ["beach_quiet"], noite: "party" });
+    expect(u.trip).toMatchObject({ destino: "bombinhas", lugares: ["beach_quiet"], noite: ["party"] });
     expect(u.trip.ritmo).toBeUndefined();
     expect(u.answered).toContain("lugares");
   });

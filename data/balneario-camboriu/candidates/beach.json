@@ -1,0 +1,895 @@
+[
+  {
+    "id": "canto-da-praia",
+    "kind": "beach",
+    "name": "Canto da Praia",
+    "osm": "relation/6423905",
+    "geo": {
+      "lat": -27.093056,
+      "lng": -48.608397
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q20058883",
+      "wikipedia": "pt:Praia do Canto (Itapema)"
+    },
+    "wikidata": {
+      "id": "Q20058883",
+      "description": "Praia",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Canto_(Itapema)",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423905",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q20058883",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "costao",
+    "kind": "beach",
+    "name": "Costão",
+    "osm": "relation/6423907",
+    "geo": {
+      "lat": -27.094522,
+      "lng": -48.603746
+    },
+    "neighborhood": "canto-da-praia",
+    "region": "itapema",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q20059074",
+      "wikipedia": "pt:Praia Mato de Camboriú"
+    },
+    "wikidata": {
+      "id": "Q20059074",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_Mato_de_Cambori%C3%BA",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423907",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q20059074",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "meia-praia",
+    "kind": "beach",
+    "name": "Meia Praia",
+    "osm": "relation/6328134",
+    "geo": {
+      "lat": -27.126371,
+      "lng": -48.598657
+    },
+    "neighborhood": "meia-praia",
+    "region": "meia-praia",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6328134",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-alegre",
+    "kind": "beach",
+    "name": "Praia Alegre",
+    "osm": "relation/6480699",
+    "geo": {
+      "lat": -26.771871,
+      "lng": -48.656644
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480699",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-bacia-da-vovo",
+    "kind": "beach",
+    "name": "Praia Bacia da Vovó",
+    "osm": "way/1033854908",
+    "geo": {
+      "lat": -26.762895,
+      "lng": -48.646333
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1033854908",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-central",
+    "kind": "beach",
+    "name": "Praia Central",
+    "osm": "relation/6423909",
+    "geo": {
+      "lat": -27.101542,
+      "lng": -48.612605
+    },
+    "neighborhood": "centro-itapema",
+    "region": "itapema",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q28865008",
+      "wikipedia": "pt:Praia do Centro"
+    },
+    "wikidata": {
+      "id": "Q28865008",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Centro",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423909",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q28865008",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-central-centro",
+    "kind": "beach",
+    "name": "Praia Central",
+    "osm": "relation/12335414",
+    "geo": {
+      "lat": -26.988898,
+      "lng": -48.619278
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/12335414",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-armacao",
+    "kind": "beach",
+    "name": "Praia da Armação",
+    "osm": "relation/6480705",
+    "geo": {
+      "lat": -26.782636,
+      "lng": -48.621869
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480705",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-armacao-do-itapocoroi",
+    "kind": "beach",
+    "name": "Praia da Armação do Itapocorói",
+    "osm": "relation/6480704",
+    "geo": {
+      "lat": -26.78484,
+      "lng": -48.603585
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480704",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-estrela",
+    "kind": "beach",
+    "name": "Praia da Estrela",
+    "osm": "way/1151250024",
+    "geo": {
+      "lat": -26.795072,
+      "lng": -48.585346
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1151250024",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-ilhota",
+    "kind": "beach",
+    "name": "Praia da Ilhota",
+    "osm": "relation/6423911",
+    "geo": {
+      "lat": -27.075822,
+      "lng": -48.593178
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q20058936",
+      "wikipedia": "pt:Praia da Ilhota"
+    },
+    "wikidata": {
+      "id": "Q20058936",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_da_Ilhota",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423911",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q20058936",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-paciencia",
+    "kind": "beach",
+    "name": "Praia da Paciência",
+    "osm": "relation/6480706",
+    "geo": {
+      "lat": -26.774806,
+      "lng": -48.600564
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480706",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-saudade",
+    "kind": "beach",
+    "name": "Praia da Saudade",
+    "osm": "relation/6480707",
+    "geo": {
+      "lat": -26.765243,
+      "lng": -48.643509
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480707",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-das-conchas",
+    "kind": "beach",
+    "name": "Praia das Conchas",
+    "osm": "way/953786639",
+    "geo": {
+      "lat": -26.962343,
+      "lng": -48.624944
+    },
+    "neighborhood": "praia-dos-amores",
+    "region": "pioneiros",
+    "tags": {
+      "natural": "beach"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/953786639",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-laranjeiras",
+    "kind": "beach",
+    "name": "Praia de Laranjeiras",
+    "osm": "relation/6480787",
+    "geo": {
+      "lat": -26.996925,
+      "lng": -48.591322
+    },
+    "neighborhood": "laranjeiras",
+    "region": "interpraias",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q10352695"
+    },
+    "wikidata": {
+      "id": "Q10352695",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_das_Laranjeiras",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480787",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352695",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-sao-miguel",
+    "kind": "beach",
+    "name": "Praia de São Miguel",
+    "osm": "relation/6480713",
+    "geo": {
+      "lat": -26.825982,
+      "lng": -48.613269
+    },
+    "neighborhood": "gravata",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480713",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-taquaras",
+    "kind": "beach",
+    "name": "Praia de Taquaras",
+    "osm": "relation/6480788",
+    "geo": {
+      "lat": -27.006897,
+      "lng": -48.580437
+    },
+    "neighborhood": "taquaras",
+    "region": "interpraias",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q10352908"
+    },
+    "wikidata": {
+      "id": "Q10352908",
+      "description": "Naturalmente diferente",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_de_Taquaras",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480788",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352908",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-taquarinhas",
+    "kind": "beach",
+    "name": "Praia de Taquarinhas",
+    "osm": "relation/6480789",
+    "geo": {
+      "lat": -26.998116,
+      "lng": -48.582711
+    },
+    "neighborhood": "taquaras",
+    "region": "interpraias",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480789",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-bananal",
+    "kind": "beach",
+    "name": "Praia do Bananal",
+    "osm": "way/1033853529",
+    "geo": {
+      "lat": -26.764168,
+      "lng": -48.649211
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1033853529",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-buraco",
+    "kind": "beach",
+    "name": "Praia do Buraco",
+    "osm": "relation/6480790",
+    "geo": {
+      "lat": -26.967449,
+      "lng": -48.627391
+    },
+    "neighborhood": "praia-dos-amores",
+    "region": "pioneiros",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480790",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-estaleirinho",
+    "kind": "beach",
+    "name": "Praia do Estaleirinho",
+    "osm": "relation/6048276",
+    "geo": {
+      "lat": -27.049042,
+      "lng": -48.58736
+    },
+    "neighborhood": "estaleirinho",
+    "region": "interpraias",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q10352996",
+      "wikipedia": "pt:Praia do Estaleirinho"
+    },
+    "wikidata": {
+      "id": "Q10352996",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Estaleirinho",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6048276",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352996",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-estaleiro",
+    "kind": "beach",
+    "name": "Praia do Estaleiro",
+    "osm": "relation/6480791",
+    "geo": {
+      "lat": -27.031021,
+      "lng": -48.580113
+    },
+    "neighborhood": "estaleiro",
+    "region": "interpraias",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22052222"
+    },
+    "wikidata": {
+      "id": "Q22052222",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480791",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22052222",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-manguinho",
+    "kind": "beach",
+    "name": "Praia do Manguinho",
+    "osm": "relation/14543333",
+    "geo": {
+      "lat": -26.789295,
+      "lng": -48.606052
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/14543333",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-monge",
+    "kind": "beach",
+    "name": "Praia Do Monge",
+    "osm": "relation/6480720",
+    "geo": {
+      "lat": -26.797314,
+      "lng": -48.590696
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480720",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-pinho",
+    "kind": "beach",
+    "name": "Praia do Pinho",
+    "osm": "relation/6480793",
+    "geo": {
+      "lat": -27.021188,
+      "lng": -48.575922
+    },
+    "neighborhood": "estaleiro",
+    "region": "interpraias",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand",
+      "website": "https://g1.globo.com/sc/santa-catarina/noticia/2026/01/19/tjsc-salvo-conduto-coletivo-impede-prisoes-nudez-praia-naturista.ghtml",
+      "wikidata": "Q10353076",
+      "wikipedia": "pt:Praia do Pinho"
+    },
+    "wikidata": {
+      "id": "Q10353076",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Pinho",
+      "image": {
+        "file": "Praia do Pinho.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Praia_do_Pinho.JPG/1280px-Praia_do_Pinho.JPG",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Praia_do_Pinho.JPG",
+        "author": "Andre Herdy at Portuguese Wikipedia",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480793",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10353076",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-porto",
+    "kind": "beach",
+    "name": "Praia do Porto",
+    "osm": "relation/6048314",
+    "geo": {
+      "lat": -27.063856,
+      "lng": -48.59353
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6048314",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-quilombo",
+    "kind": "beach",
+    "name": "Praia do Quilombo",
+    "osm": "relation/6480716",
+    "geo": {
+      "lat": -26.770979,
+      "lng": -48.638813
+    },
+    "neighborhood": "centro-penha",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480716",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-grande",
+    "kind": "beach",
+    "name": "Praia Grande",
+    "osm": "relation/6480701",
+    "geo": {
+      "lat": -26.781112,
+      "lng": -48.593628
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480701",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-grossa",
+    "kind": "beach",
+    "name": "Praia Grossa",
+    "osm": "relation/6423910",
+    "geo": {
+      "lat": -27.086504,
+      "lng": -48.596044
+    },
+    "neighborhood": "ilhota",
+    "region": "itapema",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q20058933",
+      "wikipedia": "pt:Praia Grossa"
+    },
+    "wikidata": {
+      "id": "Q20058933",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_Grossa",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6423910",
+        "fetched_at": "2026-12-01"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q20058933",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-pequena",
+    "kind": "beach",
+    "name": "Praia Pequena",
+    "osm": "way/1151250008",
+    "geo": {
+      "lat": -26.783544,
+      "lng": -48.587057
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1151250008",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-sao-roque",
+    "kind": "beach",
+    "name": "Praia São Roque",
+    "osm": "relation/15569840",
+    "geo": {
+      "lat": -26.7894,
+      "lng": -48.587463
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/15569840",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "praia-vermelha",
+    "kind": "beach",
+    "name": "Praia Vermelha",
+    "osm": "relation/6480703",
+    "geo": {
+      "lat": -26.804067,
+      "lng": -48.596929
+    },
+    "neighborhood": "praia-da-armacao-do-itapocoroi",
+    "region": "penha",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6480703",
+        "fetched_at": "2026-12-01"
+      }
+    ]
+  }
+]

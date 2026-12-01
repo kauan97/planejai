@@ -1,0 +1,7142 @@
+[
+  {
+    "id": "agua-de-coco",
+    "kind": "restaurant",
+    "display_name": "Água de Coco",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha, horário ou endereço nas fontes; confirmar se existe."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173106196",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "armazem-tamandare",
+    "kind": "restaurant",
+    "display_name": "Armazém Tamandaré",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4202119203",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "assadao-penha",
+    "kind": "restaurant",
+    "display_name": "Assadão Penha",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nas fontes; o nome sugere assados ou churrasco."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728055626",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "ataliba-grill",
+    "kind": "restaurant",
+    "display_name": "Ataliba Grill",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/549434334",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "atelier-dos-paes",
+    "kind": "restaurant",
+    "display_name": "Atelier dos Pães",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café e padaria no Centro de Penha, bom para o café da manhã."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Padaria inferida pelo nome; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5874153596",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "be-happy",
+    "kind": "restaurant",
+    "display_name": "Be Happy",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha, horário ou endereço nas fontes; confirmar o que é."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11764101991",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "blue-pizzaria",
+    "kind": "restaurant",
+    "display_name": "Blue Pizzaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria em Meia Praia, Itapema, opção simples para o jantar em família."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/463643951",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "bokas",
+    "kind": "restaurant",
+    "display_name": "Bokas",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10316952500",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "boteco-do-seco",
+    "kind": "restaurant",
+    "display_name": "Boteco do Seco",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "nightlife": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco na Avenida Atlântica, perto da orla central."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes.",
+      "Pelo nome pode funcionar mais como bar; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1493399204",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "brava-grill",
+    "kind": "restaurant",
+    "display_name": "Brava Grill",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria no Centro, aberta no almoço e no jantar segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "opening_hours": "Tu-Sa 11:30-14:00, 19:00-22:00;Su 11:30-15:30, 19:00-22:00;Mo off"
+    },
+    "review_notes": [
+      "Nível de preço e formato (rodízio ou à la carte) não estão nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11168360001",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "brazil-pizza-e-steakhouse",
+    "kind": "restaurant",
+    "display_name": "Brazil Pizza & Steakhouse",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizza e carnes no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Cozinha inferida só pelo nome."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6578782559",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "broadway",
+    "kind": "restaurant",
+    "display_name": "Broadway",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida brasileira no bairro Ilhota, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "brazilian"
+    },
+    "review_notes": [
+      "Nome genérico; confirmar se ainda funciona e o formato."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12463450601",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "brothers",
+    "kind": "restaurant",
+    "display_name": "Brothers",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.4,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Hambúrguer e comida japonesa na orla de Meia Praia, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "burger;japanese",
+      "internet_access": "wlan"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5305177023",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "cabral-restaurante",
+    "kind": "restaurant",
+    "display_name": "Cabral Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nas fontes.",
+      "Pode ser rede local com mais de uma unidade (site no plural); confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6294286005",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "cafe-colonial-tirolez",
+    "kind": "restaurant",
+    "display_name": "Café Colonial Tirolez",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café colonial no bairro Ilhota, em Itapema, bom para a tarde."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Formato de café colonial (mesa farta) inferido pelo nome; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367711983",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "cafe-du-centre",
+    "kind": "restaurant",
+    "display_name": "Café du Centre",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "romance": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cafeteria e doceria no Centro de Itapema, segundo a descrição do OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe",
+      "description": "Cafeteria e Doceria"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6839128246",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "california-bar-e-restaurante",
+    "kind": "restaurant",
+    "display_name": "Califórnia Bar & Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "nightlife": 0.3,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e restaurante na Avenida Atlântica, perto da Barra Sul."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Única fonte de site é uma página do Facebook; confirmar se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1493402606",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "camarao-express",
+    "kind": "restaurant",
+    "display_name": "Camarão Express",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pratos de camarão no bairro dos Estados, em Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Cozinha inferida pelo nome; pode ser rede ou delivery."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12150377618",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "casa-acae",
+    "kind": "restaurant",
+    "display_name": "Casa Acaé",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "nature": 0.3,
+      "beach_quiet": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida regional com mesas ao ar livre no Estaleiro, nas praias agrestes da Interpraias.",
+      "Combina com um dia de praia mais tranquila."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9053472305",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mesas ao ar livre nas fontes; não serve de plano B de chuva.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "casa-do-tempero",
+    "kind": "restaurant",
+    "display_name": "Casa do Tempero",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11764101988",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "casa-verde",
+    "kind": "restaurant",
+    "display_name": "Casa Verde",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.3,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café com comida regional e mesas ao ar livre, na rodovia de acesso a Penha.",
+      "Aberto de dia segundo o OSM; serve para uma parada a caminho do Beto Carrero."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe",
+      "cuisine": "regional",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 08:00-18:00",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "É um café (amenity=cafe); confirmar se serve almoço.",
+      "Fica na rodovia, provavelmente só de carro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/681273134",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "cedrus-restaurante-arabe",
+    "kind": "restaurant",
+    "display_name": "Cedrus Restaurante Árabe",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida árabe no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4995710821",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "chaplin-restaurante",
+    "kind": "restaurant",
+    "display_name": "Chaplin Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar na Avenida Atlântica, aberto até tarde da noite segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood",
+      "opening_hours": "Su-Th 12:00-01:30; Fr-Sa 12:00-02:00"
+    },
+    "review_notes": [
+      "Nível de preço não está nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004229902",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "chef-sandro",
+    "kind": "restaurant",
+    "display_name": "Chef Sandro",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Casa Branca, em Itapema, aberto no almoço e no jantar segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "opening_hours": "Tu-Fr 09:00-14:00, 18:00-23:00; Sa 09:00-15:00, 18:00-23:00; Su 09:00-15:00; Mo off",
+      "wheelchair": "yes"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367691335",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "churrascaria-boi-nobre",
+    "kind": "restaurant",
+    "display_name": "Churrascaria Boi Nobre",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria em Nova Esperança, perto do bairro da Barra."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414846100",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "churrascaria-e-lanchonete-rossini",
+    "kind": "restaurant",
+    "display_name": "Churrascaria e Lanchonete Rossini",
+    "skip": {
+      "reason": "Churrascaria e lanchonete de beira de rodovia em Várzea do Ranchinho, sem interesse turístico."
+    },
+    "affinity": {
+      "gastronomy": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria e lanchonete na Rodovia Mário Covas."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/911291376",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Churrascaria e lanchonete de beira de rodovia em Várzea do Ranchinho, sem interesse turístico.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "churrascaria-ferrari",
+    "kind": "restaurant",
+    "display_name": "Churrascaria Ferrari",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.4,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria no Centro, no sistema de rodízio segundo a descrição do OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "description": "Tenedor libre"
+    },
+    "review_notes": [
+      "Descrição 'tenedor libre' indica rodízio; horário e preço não estão nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4604903912",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "churrascaria-imperio-de-restaurante",
+    "kind": "restaurant",
+    "display_name": "Churrascaria Império",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house"
+    },
+    "review_notes": [
+      "Nome no OSM parece truncado (\"Império de Restaurante\"); confirmar o nome real."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9475889426",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "churrascaria-pampa",
+    "kind": "restaurant",
+    "display_name": "Churrascaria Pampa",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria na Rodovia Mário Covas, em Nova Esperança."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "review_notes": [
+      "Fica na rodovia; provavelmente só de carro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/414846101",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Na Rodovia Mário Covas, longe da orla; marcar requires_car para o motor não sugerir a quem está sem carro.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "coisas-do-chico",
+    "kind": "restaurant",
+    "display_name": "Coisas do Chico",
+    "skip": {
+      "reason": "Duplicata de pizzaria-coisas-do-chico, a cerca de 30 m no OSM."
+    },
+    "affinity": {
+      "gastronomy": 0.3,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173117113",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: duplicata de pizzaria-coisas-do-chico, que fica.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "colonial-cafeteria",
+    "kind": "restaurant",
+    "display_name": "Colonial Cafeteria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cafeteria no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4583952606",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "comida-caseira-casa-branca",
+    "kind": "restaurant",
+    "display_name": "Comida Caseira Casa Branca",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida caseira regional na Casa Branca, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "review_notes": [
+      "Pelo nome, deve funcionar só no almoço; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4175134878",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "croasonho",
+    "kind": "restaurant",
+    "display_name": "Croasonho",
+    "skip": {
+      "reason": "Unidade de rede de franquias de croissant recheado, sem valor turístico próprio."
+    },
+    "affinity": {
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 20
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Lanchonete de rede na Avenida Atlântica."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "burger"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6162233185",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Unidade de rede de franquias de croissant recheado, sem valor turístico próprio.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "delicias-do-canto",
+    "kind": "restaurant",
+    "display_name": "Delícias do Canto",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367638289",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "dom-alberto",
+    "kind": "restaurant",
+    "display_name": "Dom Alberto",
+    "skip": {
+      "reason": "Provável duplicata de restaurante-dom-alberto, a cerca de 280 m no OSM e com menos dados."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/915244893",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: duplicata de restaurante-dom-alberto, que fica.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "dom-amado",
+    "kind": "restaurant",
+    "display_name": "Dom Amado",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes; confirmar o que serve.",
+      "Pode ser padaria ou confeitaria; considerar skip se não for restaurante."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12560130942",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Sem cozinha nem horário; mantido por falta de evidência contrária, motor deve tratar como genérico.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "don-leo-s",
+    "kind": "restaurant",
+    "display_name": "Don Leo's",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no Centro de Penha, opção de jantar perto do Beto Carrero."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2600727436",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "emporio-casa-rustica",
+    "kind": "restaurant",
+    "display_name": "Empório Casa Rústica",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café e empório em Meia Praia, Itapema, aberto todos os dias segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 10:00-20:00"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10135979169",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "emporio-costa-do-sol",
+    "kind": "restaurant",
+    "display_name": "Empório Costa do Sol",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café e empório em Santa Lídia, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/684387276",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "fares-comida-arabe",
+    "kind": "restaurant",
+    "display_name": "Fares Comida Árabe",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida árabe no Centro, a poucas quadras da Avenida Atlântica."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Cozinha árabe inferida pelo nome; sem tag cuisine nem horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3712213973",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "forneria-oliva-pier",
+    "kind": "restaurant",
+    "display_name": "Forneria Oliva Pier",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.4,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Forneria na orla de Meia Praia, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Pizza ou massas inferidas por \"forneria\"; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1456237769",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "frigideiras",
+    "kind": "restaurant",
+    "display_name": "Frigideiras",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na orla do Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nas fontes; o nome sugere pratos na frigideira (frutos do mar?)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10591235405",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "galeto-di-paolo",
+    "kind": "restaurant",
+    "display_name": "Galeto Di Paolo",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "beach_quiet": 0.3,
+      "kids": 0.3,
+      "photogenic": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 105
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Itapema, aberto no almoço e no jantar segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "opening_hours": "Tu-Fr 11:30-15:00, 19:00-23:00; Sa 11:30-15:30, 19:00-23:00; Su 11:30-15:30"
+    },
+    "review_notes": [
+      "Di Paolo é uma rede com várias unidades no Sul; confirmar se vale manter.",
+      "Galeto inferido pelo nome; sem tag cuisine."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367711985",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Estilo da serra gaúcha e \"bom para famílias\" não têm fonte; texto cortado ao que o OSM sustenta e heritage zerado.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "garcia-s",
+    "kind": "restaurant",
+    "display_name": "Garcia's",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173117114",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "giardino",
+    "kind": "restaurant",
+    "display_name": "Giardino",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café no bairro Ilhota, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12466982601",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "giraffas",
+    "kind": "restaurant",
+    "display_name": "Giraffas",
+    "skip": {
+      "reason": "Unidade de rede nacional de fast food, sem valor local."
+    },
+    "affinity": {
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Lanchonete de rede no bairro dos Estados."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12150377619",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Unidade de rede nacional de fast food, sem valor local.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "grand-cru",
+    "kind": "restaurant",
+    "display_name": "Grand Cru",
+    "skip": {
+      "reason": "Pelo nome, deve ser a loja de vinhos da rede Grand Cru, não restaurante; sem valor local."
+    },
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.5
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa de vinhos no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6970466885",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip aceito: pelo nome e tipo parece loja de vinhos de rede; sem fonte para trazer de volta.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "hard-rock-cafe",
+    "kind": "restaurant",
+    "display_name": "Hard Rock Cafe",
+    "skip": {
+      "reason": "Unidade de rede internacional de restaurantes temáticos, sem valor local próprio."
+    },
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante de rede com cozinha americana em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "american"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14074608250",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Unidade de rede internacional de restaurantes temáticos, sem valor local próprio.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "harmonia-da-terra",
+    "kind": "restaurant",
+    "display_name": "Harmonia da Terra",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "nature": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante só vegano e vegetariano no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "diet:vegan": "only",
+      "diet:vegetarian": "only"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; pode abrir só no almoço."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4632661156",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "itograzz-restaurante",
+    "kind": "restaurant",
+    "display_name": "Itograzz",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida regional no Centro, aberto só no almoço segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "opening_hours": "Mo-Sa 11:00-15:00"
+    },
+    "review_notes": [
+      "Horário só de almoço sugere bufê ou prato feito; confirmar formato."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/420264077",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "jhonys",
+    "kind": "restaurant",
+    "display_name": "Jhonys",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173117090",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "kabaak",
+    "kind": "restaurant",
+    "display_name": "Kabaak",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Sushi em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "sushi"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173106202",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "la-barca",
+    "kind": "restaurant",
+    "display_name": "La Barca",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no Centro de Penha, opção de jantar perto do Beto Carrero."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728259840",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "la-cazza",
+    "kind": "restaurant",
+    "display_name": "La Cazza",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2600698851",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "lucca-bistro",
+    "kind": "restaurant",
+    "display_name": "Lucca Bistrô",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.5,
+      "romance": 0.4
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bistrô no Centro de Balneário Camboriú, para um jantar a dois."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10005294117",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "madero-steak-house",
+    "kind": "restaurant",
+    "display_name": "Madero Steak House",
+    "skip": {
+      "reason": "Unidade de rede nacional de hambúrguer e grelhados, sem valor local."
+    },
+    "affinity": {
+      "gastronomy": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante de rede no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4994539825",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Unidade de rede nacional de hambúrguer e grelhados, sem valor local.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "maki-chef",
+    "kind": "restaurant",
+    "display_name": "Maki Chef",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Sushi na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "sushi"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10716187377",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mana-pizzaria",
+    "kind": "restaurant",
+    "display_name": "Maná Pizzaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria com cozinha italiana no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "italian;pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/463644149",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "marias-1500-restaurante",
+    "kind": "restaurant",
+    "display_name": "Marias 1500",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida regional no Centro, perto da Avenida Atlântica."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "review_notes": [
+      "Horário não consta nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4874626682",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "marita",
+    "kind": "restaurant",
+    "display_name": "Marita",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728009297",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mediterraneo",
+    "kind": "restaurant",
+    "display_name": "Mediterrâneo",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Peixes na Armação do Itapocorói, bairro de pescadores de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "fish"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2600698901",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "mundo-selvagem-resto-bar",
+    "kind": "restaurant",
+    "display_name": "Mundo Selvagem Restô Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.5,
+      "romance": 0.3,
+      "crowd": 0.6,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 105
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cozinha italiana e francesa na Avenida Atlântica, com mesas ao ar livre segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "italian;french",
+      "opening_hours": "Tu-Su 11:30-00:00",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Nível de preço não está nas fontes; categorias conforto/luxo são palpite.",
+      "Confirmar se as mesas externas ficam de frente para o mar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004229900",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "narval",
+    "kind": "restaurant",
+    "display_name": "Narval",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10706702779",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "o-pelourinho",
+    "kind": "restaurant",
+    "display_name": "O Pelourinho",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida regional no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4202088620",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "o-pescador",
+    "kind": "restaurant",
+    "display_name": "O Pescador",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Canto da Praia, em Itapema; pelo nome, com peixes e frutos do mar."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Cozinha inferida só pelo nome."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3252445605",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pacifico-beach",
+    "kind": "restaurant",
+    "display_name": "Pacífico Beach",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "kids": 0.3,
+      "beach_lively": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Praia da Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes.",
+      "Nome sugere restaurante pé na areia; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10709415822",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "padaria-zuqui",
+    "kind": "restaurant",
+    "display_name": "Padaria Zúqui",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Padaria e café no Canto da Praia, em Itapema.",
+      "Serve para o café da manhã ou um lanche da tarde."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "200",
+      "addr:street": "Rua 109",
+      "addr:suburb": "Canto da Praia",
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4366629971",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "penha-grill",
+    "kind": "restaurant",
+    "display_name": "Penha Grill",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria no Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728259839",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pesque-e-pague-luau-da-barra",
+    "kind": "restaurant",
+    "display_name": "Pesque e Pague Luau da Barra",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.5,
+      "rural": 0.4,
+      "nature": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pesque e pague com restaurante, afastado da orla de Itapema.",
+      "Programa de dia para quem viaja com crianças."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre todos os dias.",
+      "Fica longe do centro; provavelmente só de carro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1242240778",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Pesque e pague é ao ar livre; tirar do plano B de chuva (já exige carro).",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "petisqueira-alirio",
+    "kind": "restaurant",
+    "display_name": "Petisqueira Alírio",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.1,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Petisqueira de comida brasileira na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "brazilian",
+      "internet_access": "wlan"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4562139389",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "petisqueira-do-elio",
+    "kind": "restaurant",
+    "display_name": "Petisqueira do Élio",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "nightlife": 0.2,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Petisqueira na Praia da Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10709744135",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pietros",
+    "kind": "restaurant",
+    "display_name": "Pietros",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Avenida Nereu Ramos, no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "987",
+      "addr:street": "Avenida Nereu Ramos",
+      "addr:suburb": "Centro",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6839150489",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pizza-big",
+    "kind": "restaurant",
+    "display_name": "Pizza Big",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no Centro de Penha, opção simples de jantar perto do Beto Carrero."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Pizza inferida pelo nome; sem tag cuisine.",
+      "Pode ser rede regional; confirmar se vale manter."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13542207601",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Pizzaria do centro de Penha, rede ou não; é das poucas opções de jantar perto do Beto Carrero.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pizza-da-familia",
+    "kind": "restaurant",
+    "display_name": "Pizza da Família",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [
+      "Pode ser só delivery; confirmar se tem salão."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11170747133",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pizza-hut",
+    "kind": "restaurant",
+    "display_name": "Pizza Hut",
+    "skip": {
+      "reason": "Unidade de rede internacional de pizzaria, sem valor local."
+    },
+    "affinity": {
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria de rede no bairro dos Estados."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12150377615",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Unidade de rede internacional de pizzaria, sem valor local.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pizzaria-coisas-do-chico",
+    "kind": "restaurant",
+    "display_name": "Coisas do Chico",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11173117115",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "pratico-cafe",
+    "kind": "restaurant",
+    "display_name": "Prático Café",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rua 2870",
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se serve almoço."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5120697345",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "qualquer-lugar-restaurante",
+    "kind": "restaurant",
+    "display_name": "Qualquer Lugar Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4202094908",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "recanto-do-guarapuvu",
+    "kind": "restaurant",
+    "display_name": "Recanto do Guarapuvu",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "rural": 0.6,
+      "nature": 0.4,
+      "kids": 0.4,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 150
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Sertão do Trombudo, interior rural de Itapema, aberto no almoço segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "opening_hours": "Mo-Su 11:00-14:30 open \"Almoço\"; Sa,Su 10:00-17:00"
+    },
+    "review_notes": [
+      "Área rural; confirmar acesso (estrada de terra?) e se é só de carro.",
+      "Sem tipo de cozinha nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4311864622",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "recanto-fabio",
+    "kind": "restaurant",
+    "display_name": "Recanto Fábio",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar no bairro Ilhota, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/465315346",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "rei-das-marmitas",
+    "kind": "restaurant",
+    "display_name": "Rei das Marmitas",
+    "skip": {
+      "reason": "Marmitaria de bairro em Santa Lídia, aberta só de manhã e no almoço; sem interesse turístico."
+    },
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Marmitaria de comida brasileira em Santa Lídia, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "brazilian",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Sa 08:00-13:30"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4957731121",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Marmitaria de bairro em Santa Lídia, aberta só de manhã e no almoço; sem interesse turístico.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-avenida-buffet-livre",
+    "kind": "restaurant",
+    "display_name": "Restaurante Avenida",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bufê livre no Centro, opção prática para o almoço."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rua 1131",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; bufê costuma abrir só no almoço, confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6267838488",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-bella-casa",
+    "kind": "restaurant",
+    "display_name": "Restaurante Bella Casa",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9466564299",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-casa-do-camarao",
+    "kind": "restaurant",
+    "display_name": "Casa do Camarão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar na Avenida Atlântica, de frente para a orla central."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3203335352",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-chines",
+    "kind": "restaurant",
+    "display_name": "Restaurante Chinês",
+    "skip": {
+      "reason": "Sem nome próprio no OSM (\"Restaurante Chinês\"); não dá para identificar o lugar."
+    },
+    "affinity": {
+      "gastronomy": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida chinesa no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "chinese"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6578782568",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Sem nome próprio no OSM (\"Restaurante Chinês\"); não dá para identificar o lugar.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-comida-caseira-e-sopas",
+    "kind": "restaurant",
+    "display_name": "Restaurante Comida Caseira e Sopas",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida caseira no Centro, opção simples e econômica."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem horário nas fontes.",
+      "Nome genérico; confirmar se é o nome de fachada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5451423721",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-cristo-luz",
+    "kind": "restaurant",
+    "display_name": "Restaurante Cristo Luz",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "photogenic": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no complexo do Cristo Luz, no bairro das Nações."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [
+      "Confirmar se fica dentro do complexo do Cristo Luz e se exige ingresso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/201724296",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-do-goiano",
+    "kind": "restaurant",
+    "display_name": "Restaurante do Goiano",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante simples no Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13625293602",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-dom-alberto",
+    "kind": "restaurant",
+    "display_name": "Dom Alberto",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.4,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Balneário Camboriú, a uma quadra da Avenida Atlântica."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nas fontes.",
+      "Há outro objeto \"Dom Alberto\" no OSM a ~280 m (dom-alberto); tratado como duplicata."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3712181465",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-e-bistro-sao-luis",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Bistrô São Luís",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e bistrô no Centro de Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9466564301",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-indaia",
+    "kind": "restaurant",
+    "display_name": "Restaurante Indaiá",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Sertãozinho, em Itapema, fora da orla."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "1300",
+      "addr:street": "Rua 900",
+      "addr:suburb": "Sertãozinho",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/531147467",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-lagosta-mista",
+    "kind": "restaurant",
+    "display_name": "Lagosta Mista",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Avenida Atlântica, de frente para a orla central.",
+      "Pelo nome, foco em frutos do mar."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Cozinha inferida só pelo nome (lagosta); confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4874634983",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-o-caseirinho",
+    "kind": "restaurant",
+    "display_name": "O Caseirinho",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida regional caseira no Centro, aberto no almoço segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional",
+      "opening_hours": "Mo-Su 11:00-15:00"
+    },
+    "review_notes": [
+      "Nome e horário sugerem comida caseira ou bufê; confirmar formato."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7004229903",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-quarta-estacao",
+    "kind": "restaurant",
+    "display_name": "Restaurante Quarta Estação",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "beach_quiet": 0.3,
+      "kids": 0.3,
+      "photogenic": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 105
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no calçadão da Praia de Laranjeiras, com frutos do mar, carnes e mesas ao ar livre.",
+      "Bom almoço para um dia de praia em Laranjeiras."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional;seafood;steak_house;international",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "outdoor_seating": "yes",
+      "stars": "4",
+      "wheelchair": "yes"
+    },
+    "review_notes": [
+      "Acesso a Laranjeiras pode ser pelo bondinho, barco ou estrada; confirmar o mais comum.",
+      "Tag stars=4 é incomum para restaurante; confirmar origem."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7618056490",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-rech",
+    "kind": "restaurant",
+    "display_name": "Restaurante Rech",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria na marginal da BR-101, no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "outdoor_seating": "no"
+    },
+    "review_notes": [
+      "Fica na marginal da rodovia; provavelmente só de carro."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/553814967",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "restaurante-terminal",
+    "kind": "restaurant",
+    "display_name": "Restaurante Terminal",
+    "skip": {
+      "reason": "Restaurante de terminal rodoviário, sem interesse turístico."
+    },
+    "affinity": {
+      "gastronomy": 0.1,
+      "refinement": 0.1
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante perto da rodoviária de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Pelo nome e pela posição, parece servir à rodoviária; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4625602589",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Restaurante de terminal rodoviário, sem interesse turístico.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "sabores-do-ceu",
+    "kind": "restaurant",
+    "display_name": "Sabores do Céu",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10316952501",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "san-carlos-churrascaria",
+    "kind": "restaurant",
+    "display_name": "San Carlos Churrascaria",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6913800985",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "sea-beach",
+    "kind": "restaurant",
+    "display_name": "Sea Beach",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "beach_lively": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Ilhota, em Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes.",
+      "Nome sugere restaurante de praia; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12463450701",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "seven-number",
+    "kind": "restaurant",
+    "display_name": "Seven Number",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Balneário Camboriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes; confirmar se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5366951821",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "shawarmaria-siriana-balneario-camboriu",
+    "kind": "restaurant",
+    "display_name": "Shawarmaria Siriana",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Shawarmaria de cozinha síria no Centro.",
+      "Opção rápida e diferente para variar do frutos do mar."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "820",
+      "addr:street": "Rua 1101",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13429215901",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "sombreiro",
+    "kind": "restaurant",
+    "display_name": "Sombreiro",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "beach_lively": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1266538037",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "stylu-s-grill",
+    "kind": "restaurant",
+    "display_name": "Stylu's Grill",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizza e churrasco na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza;barbeque"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10728065006",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "sushi-rodizio-de-sushi",
+    "kind": "restaurant",
+    "display_name": "Sushi Rodízio de Sushi",
+    "skip": {
+      "reason": "Nome genérico no OSM (\"Sushi Rodízio de Sushi\"); não dá para identificar o lugar."
+    },
+    "affinity": {
+      "gastronomy": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Rodízio de sushi no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "sushi"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7220646925",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Nome genérico no OSM (\"Sushi Rodízio de Sushi\"); não dá para identificar o lugar.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "tamboo-gastronomia",
+    "kind": "restaurant",
+    "display_name": "Tamboo Gastronomia",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Praia da Armação, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10706702776",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "tapera",
+    "kind": "restaurant",
+    "display_name": "Tapera",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem tipo de cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10591232406",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "tio-patinhas",
+    "kind": "restaurant",
+    "display_name": "Tio Patinhas",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Comida regional na Armação do Itapocorói, em Penha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2600707889",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "toca-do-camarao",
+    "kind": "restaurant",
+    "display_name": "Toca do Camarão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar no Centro de Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7220620103",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "velozes-e-furiosos",
+    "kind": "restaurant",
+    "display_name": "Velozes e Furiosos",
+    "skip": {
+      "reason": "Fica dentro do Beto Carrero World e só atende quem tem ingresso."
+    },
+    "affinity": {
+      "gastronomy": 0.1,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Lanchonete temática dentro do Beto Carrero World."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Coordenadas dentro do parque; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4158643757",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: lanchonete dentro do Beto Carrero World, só com ingresso.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "villa-cafe",
+    "kind": "restaurant",
+    "display_name": "Villa Café",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café em Morretes, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4175043503",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "villa-cafe-morretes",
+    "kind": "restaurant",
+    "display_name": "Villa Café",
+    "skip": {
+      "reason": "Duplicata do Villa Café (villa-cafe), no mesmo ponto do mapa."
+    },
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café em Morretes, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11195104139",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: duplicata de villa-cafe, que fica.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "vizinhos-espetinhos",
+    "kind": "restaurant",
+    "display_name": "Vizinhos Espetinhos",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "nightlife": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Espetinhos no Canto da Praia, em Itapema; jantar simples."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10591235406",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "vo-maria-cofee",
+    "kind": "restaurant",
+    "display_name": "Vó Maria Coffee",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café em Meia Praia, Itapema."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Grafia no OSM é \"Cofee\"; confirmar o nome certo."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13250554501",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  },
+  {
+    "id": "xizito",
+    "kind": "restaurant",
+    "display_name": "Xizito",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.2,
+      "refinement": 0.1,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Lanchonete de xis no Centro de Itapema; jantar rápido e econômico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Pelo nome, parece lanchonete de xis; confirmar.",
+      "Sem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12367638290",
+        "fetched_at": "2026-12-01"
+      }
+    ],
+    "updated_at": "2026-12-01",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-01"
+    }
+  }
+]

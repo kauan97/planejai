@@ -116,5 +116,6 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "license": "CC BY-SA 3.0",
       "page_url": "https://commons.wikimedia.org/wiki/File:Mar_de_Bombinhas.jpg"
     }
-  ]
+  ],
+  "balneario-camboriu": []
 };

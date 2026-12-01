@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Automatic walk through the prototype journey in headless Chrome (no test framework, no extra
+ * Automatic walk through the app journey in headless Chrome (no test framework, no extra
  * dependency: the Chrome DevTools Protocol over the WebSocket that Node 22 ships).
  *
  * It does what used to be done by hand after every big change: free text → quiz → itinerary,
@@ -96,17 +96,18 @@ const click = (selectorOrText) =>
 const setField = (selector, text) =>
   `(() => { const t = document.querySelector(${JSON.stringify(selector)}); if (!t) return false; const proto = t.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype; Object.getOwnPropertyDescriptor(proto, "value").set.call(t, ${JSON.stringify(text)}); t.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`;
 
-const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
+const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
 
 // ---------------------------------------------------------------- Phone (390 px)
 {
   const b = await browser(390, 860, 9361);
-  await b.go("/prototipo");
+  await b.go("/");
   await check(b, "Home: campo Conte sua viagem", async () => ({ ok: await b.ev(`!!document.querySelector("textarea")`), detail: (await b.ev(`!!document.querySelector("button[aria-label='Falar em vez de digitar']")`)) ? "com microfone" : "sem microfone neste navegador" }));
   await b.ev(setField("textarea", "5 dias em Floripa em março, eu e minha namorada, saindo de Curitiba, até R$ 4 mil. Gostamos de praia tranquila e comida boa."));
   await wait(300);
   await b.ev(`document.querySelector("form button[type=submit]").click()`);
-  await wait(7000);
+  // The understood card and the quiz load the origin index and the destination: wait for them, not a fixed time.
+  await b.until(`location.search.includes("passo=1") && /Curitiba/.test(document.querySelector("[role=status] strong")?.parentElement?.innerText ?? "")`, 20000);
   await check(b, "Texto livre: cartão Entendi e formulário pulado", async () => {
     const card = await b.ev(`document.querySelector("[role=status] strong")?.parentElement?.innerText ?? ""`);
     const onQuiz = await b.ev(`location.search.includes("passo=1")`);
@@ -114,16 +115,32 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
   });
   let questions = 0;
   for (let i = 0; i < 6; i++) {
-    if (!(await b.ev(`location.pathname.includes("planejar")`))) break;
+    if (!(await b.ev(`location.pathname.endsWith("/planejar")`))) break;
     questions++;
+    const at = await b.ev("location.pathname + location.search");
     await b.ev(`(() => { const b = [...document.querySelectorAll("button")].find((x) => /Continuar|Tanto faz/.test(x.textContent)); b?.click(); })()`);
-    await wait(2500);
+    // The next screen (or "Montando") can take a while to compile in dev: wait for the URL to change.
+    await b.until(`location.pathname + location.search !== ${JSON.stringify(at)}`, 15000);
+    await wait(400);
   }
   await wait(6000);
   await check(b, "Quiz só com o que faltou, até as sugestões", async () => ({ ok: questions <= 3 && (await b.ev(`/sugestoes|montando|roteiro/.test(location.pathname)`)), detail: `${questions} pergunta(s), parou em ${await b.ev("location.pathname")}` }));
 
+  // 01/12: "Já tenho passagem ou hospedagem" in the form: closed chip, opens the panel; times go in the URL.
+  await b.go("/planejar?de=4106902&dias=4&destino=florianopolis");
+  await b.until(`[...document.querySelectorAll("button")].some((x) => /Já tenho passagem/.test(x.textContent))`, 20000);
+  await check(b, "Formulário: chip Já tenho reserva abre e leva voo e horários", async () => {
+    await b.ev(click("Já tenho passagem"));
+    await b.until(`[...document.querySelectorAll("button")].some((x) => /Avião/.test(x.textContent) && x.closest("section"))`);
+    await b.ev(`[...document.querySelectorAll("section button")].find((x) => /Avião/.test(x.textContent)).click()`);
+    await wait(200);
+    const times = await b.ev(`document.querySelectorAll("section input[type=time]").length`);
+    await b.ev(`document.querySelector("section input[placeholder*=hotel]").scrollIntoView({ block: "center" })`);
+    return { ok: times === 2, detail: `${times} campos de horário` };
+  });
+
   // Form on the phone: no side column; the strip appears only after a tap, closed, and opens the slide.
-  await b.go("/prototipo/planejar");
+  await b.go("/planejar");
   await b.ev(`[...document.querySelectorAll("[class*=destOption]")][1]?.click()`);
   await check(b, "Formulário (celular): faixa do destino recolhida, abre o slide no toque", async () => {
     const strip = await b.until(`!!document.querySelector("button[class*=destStrip][aria-expanded=false]")`);
@@ -134,8 +151,19 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: strip && !aside && opened, detail: `faixa ${strip}, lateral ${aside}, slide ${opened}` };
   });
 
+  // "Quando e por quanto tempo?": the days count is the first thing in the card; a long weekend fills the dates.
+  await check(b, "Quando: dias em destaque e feriadão em um toque", async () => {
+    const card = `document.querySelector("[aria-labelledby=quando]")`;
+    const days = await b.until(`/\\d+ dias/.test(${card}?.querySelector("[class*=whenDays]")?.textContent ?? "")`);
+    await b.ev(`${card}.querySelector("[class*=weekendChip]")?.click()`);
+    const filled = await b.until(`!!${card}.querySelector("input[type=date]")?.value && /\\(/.test(${card}.querySelector("[class*=whenSummary]")?.textContent ?? "")`);
+    await b.ev(`${card}.scrollIntoView({ block: "start" })`);
+    await b.shot("formulario-quando-feriadao");
+    return { ok: days && filled, detail: await b.ev(`${card}.querySelector("[class*=whenSummary]")?.innerText.replace(/\\n/g, " ") ?? ""`) };
+  });
+
   // "Não quero perder": search in the form, pick a place and a neighborhood; they become chips and go in the URL.
-  await b.go("/prototipo/planejar?destino=florianopolis");
+  await b.go("/planejar?destino=florianopolis");
   const must = "[aria-labelledby=nao-perder] input[role=combobox]";
   // Closed by default (one line under "Para onde?"): the tap opens the search.
   await b.until(`!!document.querySelector("button[aria-controls=nao-perder-corpo]")`);
@@ -172,23 +200,24 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
   const names = () => b.ev(`[...${day2}.querySelectorAll("[class*=stopName]")].map((e) => e.textContent).join(" | ")`);
   await check(b, "Roteiro carregou (dias e paradas)", async () => ({ ok: (await b.ev(`document.querySelectorAll("section[id^=dia-]").length`)) === 4, detail: await names() }));
   const beforeSwap = await names();
+  await b.until(`!!${day2}?.querySelector("a[title^=Trocar]")`, 15000);
   await b.ev(`${day2}.querySelector("a[title^=Trocar]").click()`);
-  await wait(1200);
+  await b.until(`/trocad/.test(document.querySelector("[class*=swapNote]")?.textContent ?? "")`);
   await check(b, "Trocar: muda só a parada e avisa", async () => {
     const note = await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`);
     return { ok: (await names()) !== beforeSwap && /trocad/.test(note), detail: note };
   });
   await b.ev(`(() => { const a = [...${day2}.querySelectorAll("a")].find((x) => x.textContent.trim() === "Deixar livre"); a?.click(); })()`);
-  await wait(1200);
+  await b.until(`${day2}.querySelectorAll("[class*=freeSlot]").length > 0`);
   await check(b, "Deixar livre: horário vira Tempo livre", async () => ({ ok: (await b.ev(`${day2}.querySelectorAll("[class*=freeSlot]").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`) }));
   await b.ev(`${day2}.querySelector("[class*=moveMenu] a")?.click()`);
-  await wait(1200);
+  await b.until(`/foi para o dia/.test(document.querySelector("[class*=swapNote]")?.textContent ?? "")`);
   await check(b, "Mover para outro dia", async () => {
     const note = await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`);
     return { ok: /foi para o dia/.test(note), detail: note };
   });
   await b.ev(`(() => { const a = [...${day2}.querySelectorAll("a")].find((x) => x.textContent.includes("Guardar nas ideias")); a?.click(); })()`);
-  await wait(1200);
+  await b.until(`document.querySelectorAll("#ideias li").length > 0`);
   await check(b, "Guardar nas ideias", async () => ({ ok: (await b.ev(`document.querySelectorAll("#ideias li").length`)) > 0, detail: await b.ev(`document.querySelector("#ideias li strong")?.textContent ?? ""`) }));
   await b.ev(`(() => { const b2 = [...${day2}.querySelectorAll("button")].find((x) => x.textContent.includes("Adicionar um lugar")); b2?.click(); })()`);
   await wait(300);
@@ -235,14 +264,14 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
     const dim = await b.ev(`document.querySelectorAll("[class*=tripPinDim]").length`);
     return { ok: pressed.includes("Dia 2") && dim > 0, detail: `chip ativo "${pressed.trim()}", ${dim} pins apagados` };
   });
-  await b.go("/prototipo/viagens", 6000);
+  await b.go("/viagens", 6000);
   await check(b, "Minhas viagens lista a viagem salva", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=tripList] li").length`)) > 0 }));
   await b.go(`${ITINERARY}&ver=1`);
   await check(b, "Link só para ver: sem controles de edição", async () => ({
     ok: (await b.ev(`!document.querySelector("a[title^=Trocar]") && !![...document.querySelectorAll("a")].find((x) => x.textContent.includes("Editar uma cópia"))`)) === true,
   }));
   // Reservar + Já tenho reserva, on a trip that flies (Campinas → Florianópolis).
-  await b.go("/prototipo/roteiro?de=3509502&dias=4&mes=3&destino=florianopolis&chegada=flight");
+  await b.go("/roteiro?de=3509502&dias=4&mes=3&destino=florianopolis&chegada=flight");
   await b.ev(`document.querySelector("[class*=offerRow]")?.closest("[class*=card]")?.scrollIntoView({ block: "center" })`);
   await wait(500);
   await check(b, "Reservar: hospedagem e passagens com busca preenchida", async () => {
@@ -275,7 +304,7 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
 // ---------------------------------------------------------------- Desktop (1440 px)
 {
   const b = await browser(1440, 900, 9362);
-  await b.go("/prototipo/planejar");
+  await b.go("/planejar");
   await check(b, "Formulário (desktop): prévia do destino na lateral", async () => {
     const ok = await b.until(`!!document.querySelector("[class*=formAside] [class*=destSlide]")`);
     const side = await b.ev(`(() => { const a = document.querySelector("[class*=formAside]")?.getBoundingClientRect(); const f = document.querySelector("form")?.getBoundingClientRect(); return a && f ? a.left >= f.right : false; })()`);
@@ -299,6 +328,80 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
     await wait(300);
     const r = await b.ev(`(() => { const a = document.querySelector("[class*=tripAside]").getBoundingClientRect(); const n = document.querySelector("[class*=swapNote]").getBoundingClientRect(); return [Math.round(a.bottom), Math.round(n.top)]; })()`);
     return { ok: r[0] <= r[1], detail: `lateral até ${r[0]}px, aviso a partir de ${r[1]}px` };
+  });
+  b.close();
+}
+
+// ---------------------------------------------------------------- Content pages (390 px, server-rendered)
+{
+  const b = await browser(390, 860, 9363);
+  const overflow = `document.documentElement.scrollWidth - document.documentElement.clientWidth`;
+  // 01/12: guides left the footer: a section on the home, "Guias" in the app bar and the /destinos index.
+  await b.go("/");
+  await check(b, "Home: guias por cidade abaixo do planejador e Guias no cabeçalho, sem rolagem lateral", async () => {
+    const cards = await b.ev(`document.querySelectorAll("#guias ~ div a[href^='/destinos/']").length`);
+    const nav = await b.ev(`!!document.querySelector("header a[href='/destinos']")`);
+    const pill = await b.ev(`/Protótipo/.test(document.querySelector("header").innerText)`);
+    await b.ev(`document.getElementById("guias")?.scrollIntoView()`);
+    await wait(300);
+    return { ok: cards >= 2 && nav && !pill && (await b.ev(overflow)) <= 0, detail: `${cards} cartões de guia na home · Guias no cabeçalho ${nav} · pill ${pill}` };
+  });
+  // 01/12: Sobre, Privacidade e Termos (pedido do tech lead e itens da pesquisa legal).
+  for (const [path, needle] of [["/sobre", "Quem faz"], ["/privacidade", "no seu aparelho"], ["/termos", "guarda-vidas"]]) {
+    await b.go(path);
+    await check(b, `Institucional: ${path} no ar, com contato e sem rolagem lateral`, async () => {
+      const text = await b.ev(`document.querySelector("main").innerText`);
+      const mail = await b.ev(`!!document.querySelector("a[href^='mailto:']") || ${JSON.stringify(path)} !== "/sobre"`);
+      return { ok: text.includes(needle) && mail && (await b.ev(overflow)) <= 0, detail: `${needle} ${text.includes(needle)}` };
+    });
+  }
+  await b.go("/destinos");
+  await check(b, "Conteúdo: /destinos lista as cidades e todos os guias", async () => {
+    const guides = await b.ev(`document.querySelectorAll("h3 a[href^='/destinos/']").length`);
+    const urubici = await b.ev(`!!document.querySelector("a[href='/destinos/urubici/inverno']")`);
+    // The header (logo, Guias, Montar roteiro) fits the phone: every link visible and inside the screen.
+    const header = await b.ev(`[...document.querySelectorAll("header a")].every((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth; })`);
+    return { ok: guides >= 6 && urubici && header && (await b.ev(overflow)) <= 0, detail: `${guides} guias · Urubici ${urubici} · cabeçalho cabe ${header}` };
+  });
+  await b.go(ITINERARY, 12000);
+  await b.until(`!!document.getElementById("resumo")`, 20000);
+  await check(b, "Roteiro: guia da cidade no Resumo, em nova aba", async () => {
+    const a = await b.ev(`(() => { const a = document.querySelector("#resumo a[href='/destinos/florianopolis']"); a?.scrollIntoView({ block: "center" }); return a ? a.target : null })()`);
+    await wait(300);
+    return { ok: a === "_blank", detail: `target ${a}` };
+  });
+  await b.go("/destinos/florianopolis");
+  await check(b, "Conteúdo: hub de Floripa lista os guias, sem rolagem lateral", async () => {
+    const guides = await b.ev(`document.querySelectorAll("h3 a[href^='/destinos/florianopolis/']").length`);
+    return { ok: guides >= 5 && (await b.ev(overflow)) <= 0, detail: `${guides} guias` };
+  });
+  for (const page of ["onde-ficar", "com-criancas", "trilhas", "o-que-fazer", "dicas"]) {
+    await b.go(`/destinos/florianopolis/${page}`);
+    await check(b, `Conteúdo: /${page} com dados estruturados, convite e sem rolagem lateral`, async () => {
+      const ld = await b.ev(`(() => { try { return JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent).map((x) => x["@type"]).join(",") } catch { return "" } })()`);
+      const invite = await b.ev(`!!document.querySelector("a[href^='/planejar?']")`);
+      const extra = await b.ev(overflow);
+      // 01/12: the byline says "Conteúdo revisado por…" and never mentions AI or open data.
+      const byline = await b.ev(`[...document.querySelectorAll("p")].find((p) => /revisado por/.test(p.textContent))?.textContent ?? ""`);
+      const bylineOk = /^Conteúdo revisado por/.test(byline) && !/\bIA\b|dados abertos/.test(byline);
+      return { ok: /BreadcrumbList/.test(ld) && /Article/.test(ld) && invite && extra <= 0 && bylineOk, detail: `${ld} · convite ${invite} · sobra ${extra}px · assinatura ${bylineOk}` };
+    });
+  }
+  b.close();
+}
+
+// ---------------------------------------------------------------- Content pages on the desktop (1440 px)
+{
+  const b = await browser(1440, 900, 9364);
+  await b.go("/destinos/florianopolis/onde-ficar");
+  await check(b, "Conteúdo (desktop): texto largo com lateral fixa de sumário e planejador", async () => {
+    const [main, aside] = await b.ev(`["[class*=guideMain]", "[class*=guideAside]"].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().width))`);
+    const links = await b.ev(`document.querySelectorAll("[class*=guideAside] a[href^='#secao-']").length`);
+    const chipsHidden = await b.ev(`getComputedStyle(document.querySelector("nav[class*=guideInline]")).display === "none"`);
+    await b.ev(`window.scrollTo(0, 2500)`);
+    await wait(400);
+    const top = await b.ev(`Math.round(document.querySelector("[class*=guideAside]").getBoundingClientRect().top)`);
+    return { ok: main >= 680 && aside >= 280 && links >= 3 && chipsHidden && top >= 60 && top <= 120, detail: `texto ${main}px · lateral ${aside}px · ${links} seções · chips escondidos ${chipsHidden} · lateral a ${top}px do topo após rolar` };
   });
   b.close();
 }

@@ -13,7 +13,7 @@ export type I18n = {
   T: DomainText;
   /** Locale for Intl. */
   locale: string;
-  /** "/prototipo/roteiro" in the current language ("/es/prototipo/roteiro"). */
+  /** "/roteiro" in the current language ("/es/roteiro"). */
   path: (p: string) => string;
 };
 
