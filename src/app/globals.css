@@ -21,12 +21,14 @@ body {
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* "Trocar": only the swapped stop cross-fades, quickly; the rest of the page stays still. */
+/* "Trocar": only the swapped stop turns, like a split-flap departures board; the rest stays still. */
 ::view-transition-old(.vt-swap) {
-  animation: 140ms ease-in both vt-fade-out;
+  animation: 170ms cubic-bezier(0.5, 0, 0.9, 0.5) both vt-flap-out;
+  transform-origin: 50% 50%;
 }
 ::view-transition-new(.vt-swap) {
-  animation: 180ms ease-out both vt-fade-in;
+  animation: 340ms cubic-bezier(0.2, 0.9, 0.3, 1.25) 150ms both vt-flap-in;
+  transform-origin: 50% 50%;
 }
 ::view-transition-old(.vt-forward) {
   animation: 180ms ease-in both vt-fade-out, 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-to-left;
@@ -47,6 +49,12 @@ body {
   animation: 220ms ease-out both vt-fade-in;
 }
 
+@keyframes vt-flap-out {
+  to { transform: perspective(700px) rotateX(-88deg); opacity: 0.2; }
+}
+@keyframes vt-flap-in {
+  from { transform: perspective(700px) rotateX(88deg); opacity: 0.2; }
+}
 @keyframes vt-fade-in {
   from { opacity: 0; }
 }

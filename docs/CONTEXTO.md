@@ -45,7 +45,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 2. O produto em uma página
 
-**Planejaí** (domínio decidido `planejai.com.br`, compra pendente): planejador de viagens web, gratuito para o viajante. A pessoa diz quem vai, quantos dias, quanto quer gastar e de onde sai; recebe um **roteiro dia a dia** com chegada, hospedagem, locomoção, comida, lazer e orçamento, para ver na tela e baixar em PDF.
+**Planejaí** (domínio `planejai.com.br`, comprado em 30/11/2026): planejador de viagens web, gratuito para o viajante. A pessoa diz quem vai, quantos dias, quanto quer gastar e de onde sai; recebe um **roteiro dia a dia** com chegada, hospedagem, locomoção, comida, lazer e orçamento, para ver na tela e baixar em PDF.
 
 - **Proposta:** "Diga quem vai, quantos dias e quanto quer gastar; a gente monta a viagem inteira saindo de onde você está."
 - **Público inicial:** famílias e casais brasileiros de classe média, feriados e férias de 3 a 10 dias.
@@ -68,6 +68,170 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 01/12/2026 — imprescindíveis: interface, revisão e alocação melhor
+- **Interface:**
+  - card "Algum lugar imperdível para você?" (`planejar/MustSee.tsx`): fechado por padrão, numa linha tracejada abaixo de "Para onde?", que abre a busca. Chips removíveis com toque de 44 px, os lugares do destino carregam em segundo plano e há aviso para leitor de tela ao pôr e tirar;
+  - selo "♥ Você pediu" na parada;
+  - confirmação na própria tela antes de trocar um pedido: o mesmo botão ⇄ com `aria-expanded`, foco em "Manter", Esc fecha. Trocar, deixar livre ou guardar um pedido também o tira de `quero`;
+  - aviso "Não coube…" com link para Ideias, onde o pedido aparece marcado;
+  - "Conte sua viagem" lê nomes de lugares e de bairros ("dar uma volta em X") em `src/prototype/understand-places.ts`.
+- **Motor (pontos do `travel-critic`):**
+  - a alocação (`anchors.ts`) agora tem uma busca local depois da passada gulosa (mover ou trocar pedidos enquanto o total melhora), com penalidade por pedidos distantes no mesmo dia. Exemplo: Armação e Ribeirão da Ilha juntos no dia do Sul;
+  - abre uma tarde num dia comum quando o pedido não cabe; os dias de chegada e de volta pesam mais;
+  - um pedido que o perfil bloquearia ganha aviso claro ("Atenção (idade mínima 12, a confirmar): mantivemos porque você pediu…") e perde o "fora das nossas sugestões";
+  - serra no inverno (junho a agosto): mirante e pico de manhã a partir das 10h (neblina) e jantar por volta das 19h;
+  - bairro chamado "Centro" vira "Passeio pelo Centro de <cidade>".
+- **Ficou para depois:**
+  - fator de trânsito de alta temporada em Bombinhas (×1,5, a confirmar);
+  - aviso de trânsito na saída do Centro às 18h;
+  - passeio por bairro de praia no fim da tarde junto com o pôr do sol (hoje o passeio só cabe de manhã ou à tarde);
+  - linha "Incluímos N pedidos" no topo do roteiro (sugestão do `ux-critic`).
+- **Checagens:** testes 278/278, personas 184/184, QA 28/28.
+
+### 30/11/2026 (noite, 4) — estratégia de expansão, prévia na lateral, imprescindíveis (motor)
+- **Expansão:** o tech lead propôs ir para as 20 cidades mais turísticas do Brasil. Ouvimos `product-critic`, `marketing-strategist`, `seo-critic` e um agente arquiteto.
+  - **Consenso:** profundidade em SC primeiro.
+  - **Números do arquiteto para 20 cidades:**
+    - ~240 h na camada rasa e ~850 h na profunda;
+    - 70–90 h de refatoração;
+    - ~400 rodadas de IA (5–10 semanas de cota);
+    - depois de refatorar, a 21ª cidade custa 6–8 h (rasa) ou 20–30 h (profunda) e R$ 0.
+  - **O que bloqueia hoje fora de SC:** `SC_BOUNDS` em `schemas.ts`, ids de fatos locais sem destino, `LOADERS` escritos à mão e um único aeroporto e um único município por destino.
+  - **Growth (estimativas, a validar):**
+    - afiliados rendem R$ 0,10–0,60 por roteiro;
+    - cobrir uns R$ 50–100/mês pede 300 a 1.000 roteiros/mês;
+    - anúncio pago custaria R$ 2–8 por roteiro gerado.
+  - **Decisão do tech lead:** ondas em SC (ver CLAUDE.md, "Expansão em SC por ondas"). A aprovação de moradores sai do critério até o lançamento: a curadoria fica por conta da IA e dele.
+- **Prévia do destino:**
+  - **Desktop (≥ 1024 px):** coluna à direita do formulário, que acompanha a rolagem. O cartão é vertical (6:10), com altura entre 420 e 820 px conforme a tela. A prévia do destino marcado aparece logo; "Me recomende" mostra só o mapa com os 3 pins, sem foto.
+  - **Pausa:** a pedido do tech lead, só com o mouse em cima ou com foco do teclado (sem botão).
+  - **Celular:** faixa de 88 px recolhida que abre o slide ao toque; sem prévia no quiz.
+  - **QA:** 2 checagens novas.
+  - **Fica para depois:** a prévia na tela "Montando".
+- **Imprescindíveis ("Não quero perder"), motor pronto:**
+  - parâmetro `quero` (até 8 ids);
+  - `src/prototype/anchors.ts` (alocação gulosa: o mais restrito primeiro; região do dia ou vizinha; espalhar; horário de funcionamento; praia no dia mais seco; dias de chegada e volta mais leves);
+  - `buildItinerary` com `anchorAt`, troca da região do dia, `Stop.requested`, motivo "Você pediu…", `Itinerary.requested` e `unplaced`;
+  - passeio por bairro como pseudo-lugar `bairro-<id>` (`registry.strolls`, "Passeio por X", grátis);
+  - base da versão perto dos pedidos (0,15 ponto por km);
+  - linha "Seus pedidos" no custo, só para atração paga;
+  - busca extraída para `_ui/PlaceSearch.tsx`;
+  - 13 testes em `anchors.test.ts`.
+  - **Falta a interface:** card no formulário, selo no roteiro, "Conte sua viagem" e QA.
+
+### 30/11/2026 (noite, 3) — transições: cartão virando, troca em placa de aeroporto, prévia do destino
+- **Diretriz do tech lead:** toda jornada precisa ser boa de usar, intuitiva e "quase divertida". Transição e microinteração fazem parte do desenho, não são acabamento, e sempre com `prefers-reduced-motion`.
+- **"Personalizar" virou um cartão que vira** (`roteiro/FlipCard.tsx`): a frente é a linha do tempo dos dias e o verso são as preferências (`TuneFace`).
+  - Só a face em uso fica na página (a outra tem `hidden`), então nada abaixo pula.
+  - Durante a virada, o cartão é recortado na parte visível da tela e as transformações só existem durante a animação, para não quebrar o `sticky`.
+  - O foco vai para o título do verso e volta para o botão.
+  - O botão alterna entre "Personalizar" e "Ver roteiro". Cada preferência fica num bloco próprio (2 colunas a partir de 720 px), com a linha "Roteiro refeito com suas escolhas".
+- **"Trocar":** só a parada trocada vira como uma placa de aeroporto (`vt-flap-*` em `globals.css`) e brilha por um instante (`.justSwapped`).
+  - **Bug achado:** a chave do item era o lugar, então a troca virava saída e entrada e a transição nunca rodava. Agora a chave é o slot.
+  - As paradas que só mudaram de lugar não animam.
+- **Prévia do destino no formulário** (`planejar/DestinationPreview.tsx`): aparece ao tocar num destino.
+  - Fotos revisadas do Commons em slide (troca suave com zoom lento, a cada 3,8 s; pausa no toque, no foco e com a aba oculta; pontos para navegar; crédito do autor e da licença em cada foto).
+  - Num canto de vidro, o mapa de SC: o contorno se desenha e o pin cai com um pulso. "Me recomende" mostra os 3 pins e uma foto de cada cidade.
+  - **Dados:** `data:runtime` gera `src/prototype/runtime/previews.ts` (até 5 fotos de paisagem por destino, alternando mirante e praia ou trilha, miniatura de 960 px, porque o Commons recusa 640). O teste confere se está atualizado.
+  - **Mapa:** contorno de SC em `src/prototype/sc-map.ts`, da malha do IBGE (API v3, qualidade intermediária, dado aberto).
+  - **Pendência:** Urubici só tem 2 fotos revisadas; vale revisar mais em `photo-overrides.json`.
+- **Home:** "Montar minha viagem" funciona com o campo vazio (vai para o formulário). O link "Prefiro responder passo a passo" saiu.
+
+### 30/11/2026 (noite, 2) — revisão da E1 e nova busca de lugares
+- **Revisão (`/revisao`):** testes 258/258, typecheck, `data:validate`, QA da jornada 23/23 (`.cache/qa/2026-11-30T21-39-36`). Revisores: `ux-critic` e `travel-critic` sobre as telas em espanhol.
+- **Aplicado no espanhol:**
+  - "programa" (calco do português) virou "actividad"/"plan";
+  - "puesta del sol" virou "atardecer";
+  - "Ruta" (rodovia, em AR) virou "Cómo llegar" e "Recorrido del día";
+  - "parrilla"/"asado" viraram "churrasquería"/"churrasco": é rodízio, não parrilla argentina;
+  - "Uber / 99" virou "Uber o 99 (apps de viaje)";
+  - "sillita o alzador" para crianças;
+  - "terminal de micros Rita Maria (rodoviária)";
+  - o aviso de valores diz "reales brasileños (R$)";
+  - férias de julho no Brasil e em boa parte da Argentina;
+  - frases do quiz ("Comida casera y mariscos") e da coruja.
+- **Seletor PT/ES:** globo + código, alvo de 44 px, nome acessível que começa pelo texto visível ("PT: ver en portugués"). O `href` já leva a query, então "abrir em nova aba" mantém a viagem.
+- **"Adicionar um lugar" refeito (pedido do tech lead: a lista de chips parecia não selecionável):**
+  - em dois passos: (1) campo de busca com lupa e combobox ARIA (setas + Enter), cada resultado é uma linha inteira tocável com "+";
+  - (2) depois de escolher, um cartão com o lugar e "Quando ir a X?", com um botão grande por horário ("no lugar de Y") e "Guardar para depois" tracejado;
+  - o campo "Hotel" do "Já tenho reserva" usa o mesmo visual de resultados;
+  - a fonte na lista ficou "· Overture" (o crédito completo continua no rodapé);
+  - QA: checagem nova "escolher o lugar pergunta quando" e prints `roteiro-adicionar-busca` e `roteiro-adicionar-quando`.
+- **Fica para depois (anotado):**
+  - aviso para quem vem de carro da Argentina ou do Uruguai (documentos, carta verde, pedágios): entra na E3, com fronteira e origens;
+  - nota de câmbio e meios de pagamento: E3, junto com US$/PTAX, porque exige fonte;
+  - "micro"/"colectivo" (AR) contra "ómnibus" (UY): mantido o argentino (decidido pelo tech lead).
+- **Decisões do tech lead:** o aviso para quem vem de carro da Argentina ou do Uruguai fica para a E3. A sugestão do espanhol entra já:
+  - `LanguageHint` em `AppChrome.tsx`: no site em português, se o primeiro idioma do navegador é es, uma linha "¿Preferís verlo en español?" com link para a mesma tela e a mesma viagem;
+  - nunca redireciona; depois de fechado ou usado, não volta (`localStorage`);
+  - o texto fica no componente, em espanhol, e não no dicionário pt.
+
+### 30/11/2026 (noite) — versão em espanhol, etapa E1
+- **Decisões do tech lead:** espanhol rioplatense (*vos*); preços em R$ (o US$ aproximado pela PTAX entra na E3); vídeo sem rosto; domínio `planejai.com.br` comprado.
+- **Rotas:** `/es/...` no mesmo domínio. Há dois layouts raiz por *route group*: `src/app/(pt)/` e `src/app/(es)/`. Cada um tem seu `<html lang>` e compartilham o documento em `src/app/_root/RootDocument.tsx`. As telas do protótipo continuam em `src/app/(pt)/prototipo/`, e `src/app/(es)/es/prototipo/` tem só cascas que as reaproveitam. `robots.ts` bloqueia também `/es/prototipo`.
+- **Idioma da viagem:** `TripParams.lang`, que vem da rota e nunca entra no `tripQuery`. As telas usam `withLang(decodeTrip(raw), lang)`. O motor lê o idioma junto com o destino (`use(t)`), sem estado global entre páginas.
+- **Textos do domínio** (motor, datas, horários, quiz, versões, acesso às praias, regiões e terminais) ficam em `src/prototype/text/{pt,es}.ts`. O `es` é tipado pelo `pt`. As pernas da chegada ganharam `kind`, e ícones e a "perna principal" deixaram de ser lidos do texto.
+- **Textos das telas** ficam em `src/i18n/ui/{pt,es}.ts`. Cada idioma tem seu provider (`provider-pt`, `provider-es`), então a página só carrega o próprio dicionário. Nos componentes, `useI18n()` devolve `t`, `T`, `locale` e `path`.
+- **Seletor PT/ES** na barra: leva para a mesma tela com a mesma viagem.
+- **Rascunhos da IA (motivos e descrições) só em português:** em espanhol, o motor usa só os motivos das regras e não mostra a descrição. Os rascunhos `.es` são a E2.
+- **Home em espanhol:** sem "Contá tu viaje" (o leitor de texto livre é a E4); botão direto para o formulário, que parte de Buenos Aires. Os exemplos saem de Buenos Aires, Córdoba e Montevidéu.
+- **Testes** (`src/prototype/i18n.test.ts`):
+  - o motor em espanhol, em 8 viagens, não deixa escapar português, com um controle que prova que o detector pega o português;
+  - fatos iguais nos dois idiomas;
+  - horários, datas e quiz em espanhol;
+  - o dicionário `es` sem português;
+  - o idioma nunca vai para a URL.
+  - Resultado: 258 testes; QA da jornada 22/22.
+- **Correção de layout no mesmo dia:**
+  - com 3 colunas (≥ 1280 px), a barra PDF/Compartilhar tinha 360 px numa lateral de 320 px e invadia os dias. Uma checagem nova no QA cobre isso;
+  - o nome da parada passava por baixo de ⇄/Editar: os botões ganharam coluna própria e, no celular, o nome ocupa a largura toda.
+- **Fica para as próximas etapas:**
+  - E2: rascunhos `.es` de Floripa e Bombinhas;
+  - E3:
+    - origens AR/UY/PY, também com os nomes em espanhol (hoje aparece "Montevidéu");
+    - rotas internacionais e fronteira;
+    - feriados argentinos na escolha de datas (hoje são os do Brasil, ditos como "feriado em Brasil");
+    - US$ pela PTAX;
+  - E4: "Contá tu viaje" e a leitura de e-mails de reserva em espanhol.
+
+### 30/11/2026 (noite, PC novo) — app enxuto, PDF próprio e agente de marketing
+- **Problema relatado pelo tech lead:** app poluído de texto na home e no roteiro; "quero algo muito intuitivo, que escale, e não complexo de usar". `ux-critic` e `product-critic` confirmaram no roteiro do celular (antes do Dia 1 passavam ~2 telas; cada parada com 7–9 elementos, ~480 px com foto; barra fixa com 3 ações cobrindo 15–18% da tela). Home: densa, não poluída.
+- **Decisão: hierarquia por divulgação progressiva, sem cortar princípio.**
+  - Roteiro: aviso em 1 linha ("Valores de exemplo, não cotações"; "em revisão" foi para o rodapé); sem fala da coruja no topo; meta em 1 linha; "Salvar" compacto; "Ajustar" virou botão na barra de "Dia a dia", ao lado de Com horários/Por período.
+  - Parada: 1 motivo visível + avisos (fechado no horário, trilha, escolha fora do perfil) + preço. Motivos extras, horário comum e foto com crédito em "Por que aqui?"/"Ver foto". "Rota" foi para o ⋯ ("Rota até aqui"). Dicas do dia na linha de metadados.
+  - Barra fixa: só "Baixar PDF" e "Compartilhar" (share nativo; sem ele, menu com Copiar link e WhatsApp). Aviso de edição some em 6 s; depois fica "Você mudou este roteiro · Desfazer alterações".
+  - Clima e divisão do orçamento em acordeões; o total e o "cabe/não cabe" continuam visíveis.
+  - Home: exemplo mais curto, sem texto de ajuda, aviso da voz só ao ouvir (no momento em que o áudio sai), sem os "3 passos", rodapé de créditos em 1 linha (atribuição do OSM visível) com "Fontes e créditos" expansível.
+  - "Antes de ir" não pede mais reservar hotel/passagem quando a pessoa já informou a reserva.
+- **Regra da coruja ajustada:** no roteiro ela fala só quando o orçamento não fecha. A frase "Pronto! toque no ⇄" era instrução, não momento-chave.
+- **PDF próprio (`PrintView` em `ItineraryView.tsx`):** layout A4 só para impressão, com os mesmos dados da tela: capa com 4 fatos (datas, quem vai, base, custo), chegada/onde ficar/clima, dias em tabela (horário · lugar · até 2 motivos · avisos · preço) com a cor do dia, plano B, volta, orçamento, checklist marcável, link "só ver" para a versão online e créditos. Sem fotos (carregam sob demanda e não ajudam offline). Exemplo de 4 dias: **10 → 3 páginas**, sem parada partida. Continua pela impressão do navegador; `@react-pdf/renderer` (arquivo direto, ~500 KB) segue opcional.
+- **Agente novo `marketing-strategist`** (`.claude/agents/`): crescimento com orçamento perto de zero, canais, conteúdo, parcerias e calendário. Primeiro uso: modelo de escala para Floripa, Bombinhas e Urubici.
+- **Revisão do `ux-critic` depois da entrega** (intuitivo para família no celular: 5,5 → 7,5). Corrigido na hora:
+  - "Rota" voltou visível na linha do preço, sem ocupar linha nova;
+  - "Ajustar" virou **"Personalizar"**;
+  - "Por que aqui?" e "Desfazer alterações" ganharam alvo de 44 px;
+  - "Salvar" voltou a ser botão;
+  - metadados do dia no PDF com fonte maior.
+  - Ficaram para depois: dica única na 1ª visita para ⇄ e Personalizar, e teste de ordem de foco com leitor de tela.
+- **Plano de marketing (`marketing-strategist`, 30/11), aguardando decisão do tech lead:**
+  - **Tese:** páginas de destino que funcionam como ferramenta (roteiro pronto com custo, "saindo de", família, mês) mais o loop do PDF/WhatsApp com link de volta, distribuído também por pousadas.
+  - **Dados de público (Fecomércio SC):** litoral com 53% de famílias, 32% de casais e 72% chegando de carro; serra com 86% de carro e 60% de SC.
+  - **Calendário:** o verão 2026/27 já é tarde para SEO; o tráfego desse verão vem de distribuição. Páginas de Urubici no inverno até março; emendas de 2027 (7/09, 12/10, 2/11 e 15/11) até julho; verão 2027/28 até setembro.
+  - **Primeiros passos:** domínio, Search Console e afiliados; `via=pdf`/`via=wa` no link do PDF e do WhatsApp; piloto com 10 pousadas (Bombinhas/Urubici); contador anônimo de eventos (Worker + D1).
+  - **Não fazer:** páginas "saindo de" para 5.571 cidades; disputar "o que fazer em Florianópolis" de frente; mídia paga antes de medir.
+  - **Respostas do tech lead (30/11):**
+    - versão em espanhol: **sim**. O desenho foi proposto e aguarda ok;
+    - domínio comprado, com o DNS a configurar;
+    - vídeo **sem rosto** por enquanto; formato a definir (tela do app + fotos reais + coruja + voz sintética);
+    - horas por semana ainda sem resposta.
+- QA: seletores intactos, **21/21**; 239 testes.
+
+### 30/11/2026 (PC novo, Ubuntu 24.04) — ambiente montado a partir do clone
+- Node 22 via **nvm** (no usuário, sem sudo); `npm ci`. A chave SSH padrão deste PC já autentica como `kauan97`, então o remote `git@github.com:kauan97/planejai.git` funciona sem o host `github-pessoal`.
+- **Clone limpo quebrava o `data:validate`:** `data/urubici/places/` e `data/bombinhas/places/` eram diretórios vazios, que o git não versiona. Correção: `places/beach.json` com `[]`, como já era em Floripa.
+- **QA:** o passo "aviso de edição não cobre a lateral" esperava 1,5 s fixos depois do "Trocar" e falhava com o dev server frio; agora espera o aviso aparecer. Resultado: 239 testes, typecheck limpo, dados ok, personas 184/184, QA **21/21**.
+- Wrangler ainda sem login neste PC (deploy exige `npx wrangler login` com a conta pessoal).
 
 ### 30/11/2026 (noite) — base de lugares ampliada com o Overture Maps
 - **Problema relatado pelo tech lead:** ao adicionar um lugar, hotel ou restaurante, o app reconhecia poucos. **Diagnóstico:** não eram os nossos filtros (Floripa: 498 de 533 restaurantes do OSM aparecem), e sim a cobertura do OpenStreetMap.
@@ -161,7 +325,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 | `src/prototype/booking-email.ts` | Leitor de e-mail de confirmação, por regras |
 | `src/prototype/quiz.ts` | Perguntas; `coreQuiz`, `tuneQuiz`, `pendingQuiz`, `parseAnswered` |
 | `src/prototype/origins.ts`, `load-client.ts` | Origens e carregamento no navegador |
-| `src/app/prototipo/` | Telas: home (`page.tsx`, `_ui/TellTrip.tsx`), `planejar/`, `montando/`, `sugestoes/`, `roteiro/` (`ItineraryView`, `TripMap`, `AddPlace`, `SaveTrip`, `Actions`, `DayNav`), `viagens/` |
+| `src/app/(pt)/prototipo/` | Telas: home (`page.tsx`, `_ui/TellTrip.tsx`), `planejar/`, `montando/`, `sugestoes/`, `roteiro/` (`ItineraryView`, `TripMap`, `AddPlace`, `SaveTrip`, `Actions`, `DayNav`), `viagens/` |
 | `scripts/qa/journey.mjs` | QA automático da jornada (Chrome headless) |
 | `.claude/agents/` | Revisores: product-critic, ux-critic, travel-critic, seo-critic |
 | `.claude/skills/revisao/` | Rotina de revisão completa |
@@ -199,11 +363,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 2. **Entendi / formulário:** cartão com o que foi entendido (avisos: destino fora da cobertura, cidade não encontrada, criança sem idade). Se o texto trouxe origem + quem vai + dias, pula direto para as perguntas que faltam, com "Corrigir algo".
 3. **Quiz:** só as perguntas que o texto não respondeu (lugares, ritmo, noite, ocasião).
 4. **Montando → 3 sugestões → roteiro.**
-5. **Roteiro:** dias com horários ou por período; cada parada com Trocar e "⋯ Editar" (Avaliações, Site, Google Maps, Waze, Deixar livre, Guardar nas ideias, Mover para…); por dia: Ver no mapa, Rota do dia no Google Maps, Adicionar um lugar (ou "Guardar para depois"); seção **Ideias**; Resumo, Orçamento, plano B de chuva; "Ajustar o roteiro" (6 preferências); aviso de cada edição com "Desfazer alterações".
+5. **Roteiro (enxuto desde 30/11):** resumo compacto no topo; barra "Dia a dia" com Com horários/Por período e **Personalizar** (6 preferências); cada parada mostra horário, nome, 1 motivo, avisos, preço e Rota, com [⇄ Trocar] e "⋯ Editar" (Avaliações, Site, Google Maps, Waze, Deixar livre, Guardar nas ideias, Mover para…) e "Por que aqui?" (motivos extras, horário, foto com crédito); por dia: Ver no mapa, Rota do dia no Google Maps, Adicionar um lugar (ou "Guardar para depois"); seção **Ideias**; Resumo (clima em acordeão), Orçamento (divisão em acordeão), plano B de chuva; aviso de edição que some sozinho + "Desfazer alterações".
 6. **Mapa:** desktop ≥ 1280 px em três colunas (resumo | dias | mapa fixo); celular "Lista | Mapa".
 7. **Salvar / Minhas viagens** (`/prototipo/viagens`): lista no aparelho (próximas primeiro; mês em destaque), abrir, renomear, duplicar, apagar; atalho no cabeçalho; a viagem salva acompanha cada edição.
 8. **Compartilhar:** link "só ver" (`ver=1`, sem o id salvo) por compartilhamento nativo ou WhatsApp; quem abre vê sem controles de edição e tem "Editar uma cópia".
-9. **PDF:** pela impressão do navegador (dica para "Salvar como PDF" no celular). O PDF de verdade (`@react-pdf/renderer`) é pendência.
+9. **PDF:** layout A4 próprio (`PrintView`), pela impressão do navegador (dica para "Salvar como PDF" no celular). Gerar o arquivo direto com `@react-pdf/renderer` continua opcional.
 
 ---
 
@@ -223,7 +387,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Checagens:** `npm test` (237 testes em 30/11), `npm run typecheck`, `npm run data:validate`.
 - **Personas:** `npm run -s eval:personas` (relatório campo a campo) e `personas.test.ts` (exige zero erros fora das lacunas aceitas).
 - **QA da jornada:** `npm run qa:journey` (precisa do `npm run dev` rodando; `QA_URL` para outro endereço). 21 checagens com prints em `.cache/qa/<data>/report.md`. Último resultado: **21/21**.
-- **Revisores** (`.claude/agents/`): `product-critic`, `ux-critic` (sem web), `travel-critic`, `seo-critic` (com web). Só revisam; o resultado chega ao tech lead filtrado, com opinião.
+- **Revisores** (`.claude/agents/`): `product-critic`, `ux-critic` (sem web), `travel-critic`, `seo-critic` (com web), `marketing-strategist` (com web; crescimento e aquisição, criado em 30/11). Só revisam; o resultado chega ao tech lead filtrado, com opinião.
 - **Rotina `/revisao`:** roda tudo isso sem pedido após toda entrega maior (não em mudanças pequenas, por causa da cota).
 
 ---
@@ -254,7 +418,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 **Do MVP (critério de pronto):**
 - Afiliados reais (Travelpayouts, Booking, ClickBus, GetYourGuide/Civitatis) — inscrição exige domínio e site no ar.
-- PDF de verdade (`@react-pdf/renderer`, por `import()` no clique).
+- PDF: layout próprio feito em 30/11. Falta QR code nos links de reserva (pede biblioteca pequena ou gerador próprio) e, se quisermos arquivo direto sem a janela de impressão, `@react-pdf/renderer` por `import()` no clique.
 - Revisão de moradores (local-facts, tabela bairro → região, Urubici e Bombinhas).
 - Open-Meteo comercial ou troca de fonte; domínio e INPI.
 - Teste com 20 pessoas reais (nota ≥ 4,5). Antes: 5–8 pessoas no celular.

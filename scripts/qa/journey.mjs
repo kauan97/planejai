@@ -122,6 +122,51 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
   await wait(6000);
   await check(b, "Quiz só com o que faltou, até as sugestões", async () => ({ ok: questions <= 3 && (await b.ev(`/sugestoes|montando|roteiro/.test(location.pathname)`)), detail: `${questions} pergunta(s), parou em ${await b.ev("location.pathname")}` }));
 
+  // Form on the phone: no side column; the strip appears only after a tap, closed, and opens the slide.
+  await b.go("/prototipo/planejar");
+  await b.ev(`[...document.querySelectorAll("[class*=destOption]")][1]?.click()`);
+  await check(b, "Formulário (celular): faixa do destino recolhida, abre o slide no toque", async () => {
+    const strip = await b.until(`!!document.querySelector("button[class*=destStrip][aria-expanded=false]")`);
+    const aside = await b.ev(`!!document.querySelector("[class*=formAside]")`);
+    await b.ev(`document.querySelector("button[class*=destStrip]")?.click()`);
+    const opened = await b.until(`!!document.querySelector("[class*=destStripBody]:not([hidden]) [class*=destSlide]")`);
+    await b.shot("formulario-celular-faixa");
+    return { ok: strip && !aside && opened, detail: `faixa ${strip}, lateral ${aside}, slide ${opened}` };
+  });
+
+  // "Não quero perder": search in the form, pick a place and a neighborhood; they become chips and go in the URL.
+  await b.go("/prototipo/planejar?destino=florianopolis");
+  const must = "[aria-labelledby=nao-perder] input[role=combobox]";
+  // Closed by default (one line under "Para onde?"): the tap opens the search.
+  await b.until(`!!document.querySelector("button[aria-controls=nao-perder-corpo]")`);
+  await b.ev(`document.querySelector("button[aria-controls=nao-perder-corpo]")?.click()`);
+  await b.until(`document.querySelector(${JSON.stringify(must)}) !== null`);
+  await wait(2500);
+  for (const q of ["ponte hercilio", "jurere"]) {
+    await b.ev(setField(must, q));
+    await b.until(`document.querySelectorAll("[aria-labelledby=nao-perder] [role=option]").length > 0`);
+    await b.ev(`[...document.querySelectorAll("[aria-labelledby=nao-perder] [role=option]")].find((o) => ${q === "jurere" ? `/Passeio/.test(o.textContent)` : "true"})?.click()`);
+    await wait(400);
+  }
+  await check(b, "Não quero perder: busca no formulário vira chips", async () => {
+    const chips = await b.ev(`[...document.querySelectorAll("[class*=mustChips] li span")].map((x) => x.textContent).join(" | ")`);
+    await b.shot("formulario-nao-quero-perder");
+    return { ok: /Hercílio/.test(chips) && /Jurerê/.test(chips), detail: chips };
+  });
+  await b.go(`${ITINERARY}&quero=bairro-jurere,ponte-hercilio-luz`);
+  await check(b, "Não quero perder: o roteiro traz os pedidos com o selo", async () => {
+    await b.until(`document.querySelectorAll("[class*=requestedBadge]").length >= 2`);
+    const names = await b.ev(`[...document.querySelectorAll("[class*=requestedBadge]")].map((x) => x.closest("[class*=stopBody]")?.querySelector("[class*=stopName]")?.textContent).join(" | ")`);
+    return { ok: /Hercílio/.test(names) && /Passeio por Jurerê/.test(names), detail: names };
+  });
+  await check(b, "Não quero perder: trocar um pedido pede confirmação", async () => {
+    await b.ev(`document.querySelector("[class*=requestedBadge]")?.closest("[class*=stopBody]")?.querySelector("button[class*=iconAction]")?.click()`);
+    const asked = (await b.until(`!!document.querySelector("[class*=confirmSwap]")`)) && (await b.until(`document.activeElement?.textContent === "Manter"`));
+    await b.ev(`document.querySelector("[class*=confirmSwap]")?.scrollIntoView({ block: "center" })`);
+    await b.shot("roteiro-pedido-confirmar-troca");
+    return { ok: asked, detail: await b.ev(`document.querySelector("[class*=confirmSwap]")?.textContent ?? ""`) };
+  });
+
   await b.go(ITINERARY);
   const day2 = `document.querySelectorAll("section[id^=dia-]")[1]`;
   const names = () => b.ev(`[...${day2}.querySelectorAll("[class*=stopName]")].map((e) => e.textContent).join(" | ")`);
@@ -147,19 +192,30 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
   await check(b, "Guardar nas ideias", async () => ({ ok: (await b.ev(`document.querySelectorAll("#ideias li").length`)) > 0, detail: await b.ev(`document.querySelector("#ideias li strong")?.textContent ?? ""`) }));
   await b.ev(`(() => { const b2 = [...${day2}.querySelectorAll("button")].find((x) => x.textContent.includes("Adicionar um lugar")); b2?.click(); })()`);
   await wait(300);
-  await b.ev(setField(`section[id^=dia-]:nth-of-type(n) input[type=search]`, "joaquina"));
+  await b.ev(setField(`[class*=addSearch] input[role=combobox]`, "joaquina"));
   await wait(400);
-  await check(b, "Adicionar: busca no catálogo", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=addList] li").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=addList] li")?.textContent ?? ""`) }));
+  await check(b, "Adicionar: busca no catálogo", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=addResults] [role=option]").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=addResults] [role=option]")?.textContent ?? ""`) }));
   // A restaurant only Overture has (OSM does not): the search must find it, with its source.
   const extra = JSON.parse(readFileSync("data/floripa/overture.json", "utf8")).places.find((p) => p.kind === "restaurant" && p.locality === "Florianópolis" && /^[A-Za-zÀ-ú ]{10,30}$/.test(p.name));
-  await b.ev(setField(`section[id^=dia-]:nth-of-type(n) input[type=search]`, extra.name));
+  await b.ev(setField(`[class*=addSearch] input[role=combobox]`, extra.name));
   await check(b, "Adicionar: acha lugar que só o Overture tem", async () => ({
-    ok: await b.until(`[...document.querySelectorAll("[class*=addList] li")].some((li) => li.textContent.includes(${JSON.stringify(extra.name)}) && li.textContent.includes("Overture"))`),
+    ok: await b.until(`[...document.querySelectorAll("[class*=addResults] [role=option]")].some((li) => li.textContent.includes(${JSON.stringify(extra.name)}) && li.textContent.includes("Overture"))`),
     detail: extra.name,
   }));
-  await b.ev(setField(`section[id^=dia-]:nth-of-type(n) input[type=search]`, "joaquina"));
+  await b.ev(setField(`[class*=addSearch] input[role=combobox]`, "pai"));
   await wait(400);
-  await b.ev(`document.querySelector("[class*=addSlots] a")?.click()`);
+  await b.ev(`document.querySelector("[class*=addPlace]")?.scrollIntoView({ block: "start" })`);
+  await b.shot("roteiro-adicionar-busca");
+  await b.ev(setField(`[class*=addSearch] input[role=combobox]`, "joaquina"));
+  await wait(400);
+  await b.ev(`document.querySelector("[class*=addResults] [role=option]")?.click()`);
+  await check(b, "Adicionar: escolher o lugar pergunta quando", async () => ({
+    ok: await b.until(`document.querySelectorAll("[class*=addWhenBtn]").length >= 2`),
+    detail: await b.ev(`[...document.querySelectorAll("[class*=addWhenBtn] strong")].map((x) => x.textContent).join(" | ")`),
+  }));
+  await b.ev(`document.querySelector("[class*=addPlace]")?.scrollIntoView({ block: "center" })`);
+  await b.shot("roteiro-adicionar-quando");
+  await b.ev(`document.querySelector("[class*=addWhenBtn]")?.click()`);
   await wait(1200);
   await b.ev(`document.querySelector("[class*=tripAside]")?.scrollIntoView()`);
   await b.ev(click("Salvar em Minhas viagens"));
@@ -219,14 +275,28 @@ const ITINERARY = "/prototipo/roteiro?de=4205407&dias=4&destino=florianopolis";
 // ---------------------------------------------------------------- Desktop (1440 px)
 {
   const b = await browser(1440, 900, 9362);
+  await b.go("/prototipo/planejar");
+  await check(b, "Formulário (desktop): prévia do destino na lateral", async () => {
+    const ok = await b.until(`!!document.querySelector("[class*=formAside] [class*=destSlide]")`);
+    const side = await b.ev(`(() => { const a = document.querySelector("[class*=formAside]")?.getBoundingClientRect(); const f = document.querySelector("form")?.getBoundingClientRect(); return a && f ? a.left >= f.right : false; })()`);
+    await b.shot("formulario-desktop-lateral");
+    return { ok: ok && side, detail: `fotos ${ok}, à direita do formulário ${side}` };
+  });
   await b.go(ITINERARY, 12000);
   await check(b, "Desktop: mapa fixo ao lado da lista", async () => ({ ok: (await b.ev(`!!document.querySelector("[class*=tripMapSide] canvas")`)) && (await b.ev(`document.querySelectorAll("[class*=tripPin]").length`)) > 3 }));
   await b.ev(`document.getElementById("dia-3").scrollIntoView()`);
   await wait(4000);
   await check(b, "Desktop: o dia em tela fica em destaque no mapa", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=tripPinDim]").length`)) > 0 }));
+  // 30/11: at 3 columns the sidebar is 320 px but the bar kept 360 px, and "Compartilhar" ran over the days.
+  await check(b, "Desktop: PDF e Compartilhar ficam dentro da lateral", async () => {
+    const [bar, aside] = await b.ev(`["[class*=bottomBar] [class*=actions]", "[class*=tripAside]"].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().right))`);
+    return { ok: bar <= aside, detail: `ações até ${bar}px, lateral até ${aside}px` };
+  });
   await check(b, "Desktop: aviso de edição não cobre a lateral", async () => {
     await b.ev(`document.querySelector("a[title^=Trocar]")?.click()`);
-    await wait(1500);
+    // Wait for the note itself (a fixed delay flaked on a cold dev server), then for the sidebar to shrink.
+    await b.until(`!!document.querySelector("[class*=swapNote]")?.textContent`);
+    await wait(300);
     const r = await b.ev(`(() => { const a = document.querySelector("[class*=tripAside]").getBoundingClientRect(); const n = document.querySelector("[class*=swapNote]").getBoundingClientRect(); return [Math.round(a.bottom), Math.round(n.top)]; })()`);
     return { ok: r[0] <= r[1], detail: `lateral até ${r[0]}px, aviso a partir de ${r[1]}px` };
   });

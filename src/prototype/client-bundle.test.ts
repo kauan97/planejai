@@ -8,10 +8,10 @@ import { describe, expect, it } from "vitest";
  * ignored here.
  */
 const ENTRIES = [
-  "src/app/prototipo/roteiro/RoteiroClient.tsx",
-  "src/app/prototipo/planejar/PlanejarClient.tsx",
-  "src/app/prototipo/sugestoes/SugestoesClient.tsx",
-  "src/app/prototipo/montando/MontandoClient.tsx",
+  "src/app/(pt)/prototipo/roteiro/RoteiroClient.tsx",
+  "src/app/(pt)/prototipo/planejar/PlanejarClient.tsx",
+  "src/app/(pt)/prototipo/sugestoes/SugestoesClient.tsx",
+  "src/app/(pt)/prototipo/montando/MontandoClient.tsx",
 ];
 const FORBIDDEN = /^(zod|server-only|node:.*)$/;
 

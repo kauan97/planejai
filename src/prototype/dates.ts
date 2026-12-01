@@ -5,6 +5,8 @@
  * yet: they need the booking partners.
  */
 import type { ClimateMonth } from "../data/schemas";
+import type { Lang } from "../i18n/lang";
+import { textOf, type DomainText } from "./text";
 
 export type Holiday = { date: string; name: string; optional: boolean };
 
@@ -64,22 +66,21 @@ export function nationalHolidays(year: number): Holiday[] {
  * Weeks when prices and crowds peak: Christmas to New Year, Carnival, Holy Week (Thursday to Easter
  * Sunday) and the July school holidays. July dates vary by state; we use the common core (Jul 10–31).
  */
-function peakName(date: string, holidays: Map<string, Holiday>): string | null {
+function peakName(date: string, holidays: Map<string, Holiday>, names: DomainText["dates"]["peaks"]): string | null {
   const md = date.slice(5);
-  if (md >= "12-24" || md <= "01-01") return "Natal e Réveillon";
-  for (let d = -3; d <= 1; d++) if (holidays.get(addDays(date, d))?.name === "Carnaval") return "Carnaval";
-  for (let d = -2; d <= 1; d++) if (holidays.get(addDays(date, d))?.name === "Sexta-feira Santa") return "Semana Santa";
-  if (md >= "07-10" && md <= "07-31") return "férias escolares de julho";
+  if (md >= "12-24" || md <= "01-01") return names.christmas;
+  for (let d = -3; d <= 1; d++) if (holidays.get(addDays(date, d))?.name === "Carnaval") return names.carnival;
+  for (let d = -2; d <= 1; d++) if (holidays.get(addDays(date, d))?.name === "Sexta-feira Santa") return names.easter;
+  if (md >= "07-10" && md <= "07-31") return names.july;
   return null;
 }
 
 export type DateChoice = { start: string; reasons: string[] };
 
-const WEEKDAY_PT = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
-/** "num sábado", "numa quinta". */
-const onDay = (date: string) => {
+/** "num sábado", "numa quinta" (es: "un sábado"). */
+const onDay = (T: DomainText, date: string) => {
   const w = weekdayOf(date);
-  return `${w === 0 || w === 6 ? "num" : "numa"} ${WEEKDAY_PT[w]}`;
+  return T.dates.onDay(w, T.weekdays[w]!);
 };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 
@@ -88,7 +89,9 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
  * month has passed). Lower cost wins: workdays used (1 each), peak days (2.5 each: by default we stay out of
  * Christmas–New Year, Carnival, Holy Week and the July holidays), mean rain chance (×6).
  */
-export function pickDates(month: number, days: number, climate: ClimateMonth[], today: string): DateChoice {
+export function pickDates(month: number, days: number, climate: ClimateMonth[], today: string, lang: Lang = "pt"): DateChoice {
+  const T = textOf(lang);
+  const W = T.dates;
   const [ty, tm] = today.split("-").map(Number) as [number, number];
   const daysInMonth = (y: number) => new Date(Date.UTC(y, month, 0)).getUTCDate();
   const yearFor = (y: number) => {
@@ -110,7 +113,7 @@ export function pickDates(month: number, days: number, climate: ClimateMonth[], 
   const evaluate = (start: string) => {
     const dates = Array.from({ length: days }, (_, i) => addDays(start, i));
     const workdays = dates.filter((d) => weekdayOf(d) % 6 !== 0 && !holidays.has(d)).length;
-    const peaks = dates.map((d) => peakName(d, holidays)).filter((p): p is string => p !== null);
+    const peaks = dates.map((d) => peakName(d, holidays, W.peaks)).filter((p): p is string => p !== null);
     const rains = dates.map(rainOf).filter((r): r is number => r !== null);
     const rain = rains.length ? rains.reduce((a, b) => a + b, 0) / rains.length : 0;
     return { start, dates, workdays, peaks, rain, cost: workdays + peaks.length * 2.5 + rain * 6 };
@@ -122,22 +125,17 @@ export function pickDates(month: number, days: number, climate: ClimateMonth[], 
 
   const reasons: string[] = [];
   // The price and crowd warning comes first: it is what changes the decision.
-  if (best.peaks.length) reasons.push(`Cai em ${[...new Set(best.peaks)].join(" e ")}: espere preço e lotação mais altos`);
-  reasons.push(`Começa ${onDay(best.start)} e termina ${onDay(last)}`);
+  const and = (items: string[]) => items.join(T.and);
+  if (best.peaks.length) reasons.push(W.peak(and([...new Set(best.peaks)])));
+  reasons.push(W.span(onDay(T, best.start), onDay(T, last)));
   const inTrip = best.dates.flatMap((d) => (holidays.has(d) ? [holidays.get(d)!] : []));
-  const names = [...new Set(inTrip.map((h) => h.name))];
-  if (names.length && !best.peaks.length) reasons.push(`Aproveita ${names.join(" e ")}${inTrip.some((h) => h.optional) ? " (ponto facultativo: confira se você folga)" : ""}`);
-  if (names.length && best.peaks.length) reasons.push(`Inclui ${names.join(" e ")}: poupa dias de folga, mas é feriado concorrido`);
-  reasons.push(best.workdays === 0 ? "Não gasta nenhum dia útil de folga" : `Gasta ${best.workdays} ${best.workdays > 1 ? "dias úteis" : "dia útil"} de folga, o mínimo possível no mês`);
+  const names = [...new Set(inTrip.map((h) => W.holidays[h.name] ?? h.name))];
+  if (names.length && !best.peaks.length) reasons.push(W.holiday(and(names), inTrip.some((h) => h.optional)));
+  if (names.length && best.peaks.length) reasons.push(W.holidayPeak(and(names)));
+  reasons.push(W.workdays(best.workdays));
   const monthRain = options.reduce((sum, o) => sum + o.rain, 0) / options.length;
-  if (best.rain > 0) {
-    reasons.push(
-      best.rain < monthRain - 0.02
-        ? `Chance histórica de chuva de ${pct(best.rain)} por dia nessas datas, abaixo da média do mês (${pct(monthRain)})`
-        : `Chance histórica de chuva de ${pct(best.rain)} por dia; no mês ela quase não varia`,
-    );
-  }
+  if (best.rain > 0) reasons.push(best.rain < monthRain - 0.02 ? W.rainLow(pct(best.rain), pct(monthRain)) : W.rainFlat(pct(best.rain)));
   const monthPeaks = new Set(options.flatMap((o) => o.peaks));
-  if (monthPeaks.size && !best.peaks.length) reasons.push(`Fica fora de ${[...monthPeaks].join(" e ")}, quando preço e lotação sobem`);
+  if (monthPeaks.size && !best.peaks.length) reasons.push(W.outside(and([...monthPeaks])));
   return { start: best.start, reasons };
 }

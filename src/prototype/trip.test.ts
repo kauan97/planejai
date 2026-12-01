@@ -37,6 +37,7 @@ const VALUES: Record<string, string[]> = {
   conhece: ["first_time", "x"],
   ocasiao: ["honeymoon", "x"],
   evitar: ["crowds,rough_sea", "queues,crowds,hard_trails,rough_sea,dirt_roads,early_wake_up,queues", "x"],
+  quero: ["ponte-hercilio-luz,bairro-jurere", "a,b,c,d,e,f,g,h,i", "../x", "Praia"],
 };
 
 describe("decodeTrip (zod-free, browser) agrees with parseTrip (Zod, server)", () => {

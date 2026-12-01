@@ -6,6 +6,7 @@
  */
 import { DESTINATIONS } from "../data/destinations";
 import type { TripParams } from "./params";
+import type { Lang } from "../i18n/lang";
 
 export type QuizOption = { value: string; label: string; emoji: string; hint?: string };
 
@@ -136,16 +137,105 @@ export const QUIZ: QuizScreen[] = [
   },
 ];
 
+/** Words of the quiz that change by language; the structure (keys, values, emoji) is QUIZ's. */
+type QuizWords = {
+  screens: Partial<Record<keyof TripParams, { title: string; subtitle?: string; options: Record<string, string | { label: string; hint?: string }> }>>;
+  moveOnIsland: string;
+  moveIn: (place: string) => string;
+  moveThere: string;
+  knows: (place: string) => string;
+  knowsAuto: string;
+  mountainNature: string;
+  mountainRaiz: string;
+};
+
+/** Portuguese is QUIZ itself; Spanish (rioplatense) overrides every visible word. */
+const WORDS: Record<Lang, QuizWords> = {
+  pt: {
+    screens: {},
+    moveOnIsland: "Como vai se locomover na ilha?",
+    moveIn: (place) => `Como vai se locomover em ${place}?`,
+    moveThere: "Como vai se locomover lá?",
+    knows: (place) => `Já conhece ${place}?`,
+    knowsAuto: "Já conhece o destino?",
+    mountainNature: "Cachoeiras, trilhas e mirantes",
+    mountainRaiz: "Comida caseira e boteco",
+  },
+  es: {
+    screens: {
+      lugares: {
+        title: "¿Qué tipo de lugar te atrae?",
+        subtitle: "Elegí hasta 3",
+        options: { beach_lively: "Playa con movimiento", beach_quiet: "Playa desierta", nature: "Senderos y naturaleza", culture: "Historia y cultura", gastronomy: "Gastronomía" },
+      },
+      ritmo: {
+        title: "¿Qué ritmo?",
+        options: { intense: { label: "Ver todo", hint: "3 actividades por día" }, balanced: { label: "Equilibrado", hint: "2 por día" }, relaxed: { label: "Sin apuro", hint: "1 por día" } },
+      },
+      horario: { title: "¿Tu horario?", options: { early: "Me levanto temprano", late: "Me acuesto tarde", depends: "Depende del día" } },
+      comida: {
+        title: "¿Cómo te gusta comer?",
+        subtitle: "Podés elegir más de uno",
+        options: { raiz: "Comida casera y mariscos", quiet: "Restaurante tranquilo", fine_dining: "Alta cocina", local: "Comida típica de la zona" },
+      },
+      noite: { title: "¿Y la noche?", options: { live_music: "Bar con música en vivo", party: "Boliche", sunset_drinks: "Atardecer con un trago", early_night: "Cena y a dormir" } },
+      locomocao: { title: "", options: { own_car: "Auto propio", rental_car: "Auto alquilado", ride_hailing: "Uber o 99", public_transit: "Colectivo", walk_bike: "Bici y a pie" } },
+      badalado: { title: "¿Lugar de moda o escondido?", options: { popular: "Donde va todo el mundo", hidden: "Lo que solo conocen los locales", mix: "Un poco de cada uno" } },
+      conhece: {
+        title: "",
+        options: { first_time: { label: "Primera vez", hint: "Los clásicos del destino" }, been_once: "Ya vine una vez", knows_well: { label: "Lo conozco bien", hint: "Lagoinha do Leste, Naufragados" } },
+      },
+      ocasiao: {
+        title: "¿Es una ocasión especial?",
+        options: { honeymoon: "Luna de miel", proposal: "Propuesta de casamiento", birthday: "Cumpleaños", friends: "Viaje con amigos", first_trip_with_baby: "Primer viaje con el bebé", none: "Ninguna" },
+      },
+      evitar: {
+        title: "Nada de esto, por favor",
+        subtitle: "Marcá lo que querés evitar sí o sí",
+        options: { queues: "Filas", crowds: "Lugares llenos", hard_trails: "Senderos exigentes", rough_sea: "Mar picado", dirt_roads: "Caminos de tierra", early_wake_up: "Madrugar" },
+      },
+    },
+    moveOnIsland: "¿Cómo te vas a mover en la isla?",
+    moveIn: (place) => `¿Cómo te vas a mover en ${place}?`,
+    moveThere: "¿Cómo te vas a mover allá?",
+    knows: (place) => `¿Ya conocés ${place}?`,
+    knowsAuto: "¿Ya conocés el destino?",
+    mountainNature: "Cascadas, senderos y miradores",
+    mountainRaiz: "Comida casera de la sierra",
+  },
+};
+
+/** QUIZ with the language's words (titles, subtitles, labels, hints). */
+function quizIn(lang: Lang): QuizScreen[] {
+  const words = WORDS[lang].screens;
+  return QUIZ.map((q) => {
+    const w = words[q.key];
+    if (!w) return q;
+    return {
+      ...q,
+      title: w.title || q.title,
+      ...(q.subtitle ? { subtitle: w.subtitle ?? q.subtitle } : {}),
+      options: q.options.map((o) => {
+        const x = w.options[o.value];
+        if (x === undefined) return o;
+        return typeof x === "string" ? { ...o, label: x } : { ...o, label: x.label, ...(o.hint ? { hint: x.hint ?? o.hint } : {}) };
+      }),
+    };
+  });
+}
+
 /**
  * The quiz for a destination: same 10 screens (the progress bar and the URL steps stay stable),
  * with options and copy that make sense there. No beach answers in the mountains, no Uber or bus
  * where there is none (destinations.ts), and the destination's own name. "Me recomende" (auto)
  * keeps every option, since the answers help choose the destination.
  */
-export function quizFor(destino: TripParams["destino"]): QuizScreen[] {
+export function quizFor(destino: TripParams["destino"], lang: Lang = "pt"): QuizScreen[] {
+  const W = WORDS[lang];
+  const base = quizIn(lang);
   if (destino === "auto") {
-    return QUIZ.map((q) =>
-      q.key === "locomocao" ? { ...q, title: "Como vai se locomover lá?" } : q.key === "conhece" ? { ...q, title: "Já conhece o destino?", options: q.options.map(({ hint: _, ...o }) => o) } : q,
+    return base.map((q) =>
+      q.key === "locomocao" ? { ...q, title: W.moveThere } : q.key === "conhece" ? { ...q, title: W.knowsAuto, options: q.options.map(({ hint: _, ...o }) => o) } : q,
     );
   }
   const d = DESTINATIONS[destino];
@@ -154,19 +244,19 @@ export function quizFor(destino: TripParams["destino"]): QuizScreen[] {
   const drop = (q: QuizScreen, values: string[]) => ({ ...q, options: q.options.filter((o) => !values.includes(o.value)) });
   const label = (q: QuizScreen, value: string, patch: Partial<QuizOption>) => ({ ...q, options: q.options.map((o) => (o.value === value ? { ...o, ...patch } : o)) });
 
-  return QUIZ.map((q) => {
+  return base.map((q) => {
     switch (q.key) {
       case "lugares":
-        return beach ? q : label(drop(q, ["beach_lively", "beach_quiet"]), "nature", { label: "Cachoeiras, trilhas e mirantes", emoji: "🏞️" });
+        return beach ? q : label(drop(q, ["beach_lively", "beach_quiet"]), "nature", { label: W.mountainNature, emoji: "🏞️" });
       case "comida":
-        return beach ? q : label(label(q, "raiz", { label: "Comida caseira e boteco", emoji: "🍲" }), "local", { emoji: "🧀" });
+        return beach ? q : label(label(q, "raiz", { label: W.mountainRaiz, emoji: "🍲" }), "local", { emoji: "🧀" });
       case "locomocao": {
         const missing = [...(d.transport.rideHailing === "none" ? ["ride_hailing"] : []), ...(d.transport.transit === "none" ? ["public_transit"] : []), ...(d.transport.walkableRegions.length ? [] : ["walk_bike"])];
-        return { ...drop(q, missing), title: island ? "Como vai se locomover na ilha?" : `Como vai se locomover em ${d.shortName}?` };
+        return { ...drop(q, missing), title: island ? W.moveOnIsland : W.moveIn(d.shortName) };
       }
       case "conhece":
         // The "knows well" hint names places only for Floripa, where it was written by hand.
-        return { ...q, title: `Já conhece ${d.name}?`, options: destino === "florianopolis" ? q.options : q.options.map(({ hint, ...o }) => (o.value === "knows_well" ? o : { ...o, hint })) };
+        return { ...q, title: W.knows(d.name), options: destino === "florianopolis" ? q.options : q.options.map(({ hint, ...o }) => (o.value === "knows_well" ? o : { ...o, hint })) };
       case "evitar":
         return beach ? q : drop(q, ["rough_sea"]);
       default:
@@ -176,20 +266,20 @@ export function quizFor(destino: TripParams["destino"]): QuizScreen[] {
 }
 
 /** Quiz questions still open after "Conte sua viagem": the ones the text already answered are skipped. */
-export function pendingQuiz(destino: TripParams["destino"], answered: readonly string[]): QuizScreen[] {
-  return coreQuiz(destino).filter((q) => !answered.includes(q.key));
+export function pendingQuiz(destino: TripParams["destino"], answered: readonly string[], lang: Lang = "pt"): QuizScreen[] {
+  return coreQuiz(destino, lang).filter((q) => !answered.includes(q.key));
 }
 
 /** `ja` in the URL: the quiz keys the free text answered ("lugares,ocasiao"). Unknown keys are ignored. */
 export const parseAnswered = (raw: string | undefined): string[] => (raw ?? "").split(",").filter((k) => (CORE_KEYS as readonly string[]).includes(k));
 
 /** The 4 quiz screens for a destination, in CORE_KEYS order. */
-export function coreQuiz(destino: TripParams["destino"]): QuizScreen[] {
-  const all = quizFor(destino);
+export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt"): QuizScreen[] {
+  const all = quizFor(destino, lang);
   return CORE_KEYS.map((key) => all.find((q) => q.key === key)!);
 }
 
 /** The other 6 questions: the itinerary's "Ajustar o roteiro" panel. */
-export function tuneQuiz(destino: TripParams["destino"]): QuizScreen[] {
-  return quizFor(destino).filter((q) => !(CORE_KEYS as readonly string[]).includes(q.key));
+export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt"): QuizScreen[] {
+  return quizFor(destino, lang).filter((q) => !(CORE_KEYS as readonly string[]).includes(q.key));
 }

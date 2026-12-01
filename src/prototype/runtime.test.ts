@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DESTINATION_IDS, DESTINATIONS } from "../data/destinations";
-import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, manifestSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
+import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, destinationPreview, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
 
 const fresh = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeRuntime(buildRuntime(DESTINATIONS[id]))]));
 const freshExtras = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeExtras(buildExtras(DESTINATIONS[id]))]));
@@ -30,6 +30,19 @@ describe("runtime files (run npm run data:runtime when these fail)", () => {
       const path = join(PUBLIC_DATA_DIR, name);
       expect(existsSync(path)).toBe(true);
       expect(readFileSync(path, "utf8")).toBe(fresh[id]);
+    }
+  });
+
+  it("destination preview photos are up to date (landscape, 960 px thumbnails, with credit)", () => {
+    const previews = Object.fromEntries(DESTINATION_IDS.map((id) => [id, destinationPreview(JSON.parse(fresh[id]!) as RuntimeData)]));
+    expect(readFileSync(PREVIEW_PATH, "utf8")).toBe(previewSource(previews));
+    for (const list of Object.values(previews)) {
+      expect(list.length).toBeGreaterThan(0);
+      for (const p of list) {
+        expect(p.url).toMatch(/\/960px-/);
+        expect(p.author.length).toBeGreaterThan(0);
+        expect(p.width).toBeGreaterThan(p.height);
+      }
     }
   });
 

@@ -21,7 +21,24 @@ export type DestinationData = {
    */
   extras: Map<string, RuntimePlace & { locality: string | null }>;
   extrasLoaded: boolean;
+  /**
+   * "Passeio por <bairro>": one pseudo-place per neighborhood (`bairro-<id>`, an attraction tagged
+   * `planejai=stroll`), usable only when the traveler asks for it ("Não quero perder"), never picked by the engine.
+   */
+  strolls: Map<string, RuntimePlace>;
 };
+
+export const STROLL_PREFIX = "bairro-";
+export const isStroll = (p: { tags: Record<string, string | undefined> }) => p.tags.planejai === "stroll";
+const strollsOf = (raw: RuntimeData): Map<string, RuntimePlace> =>
+  new Map(
+    raw.neighborhoods
+      .filter((n) => n.region !== null)
+      .map((n): [string, RuntimePlace] => [
+        `${STROLL_PREFIX}${n.id}`,
+        { id: `${STROLL_PREFIX}${n.id}`, kind: "attraction", name: n.name, geo: n.geo, neighborhood: n.id, region: n.region, tags: { planejai: "stroll" }, wikidata: null } as RuntimePlace,
+      ]),
+  );
 
 const loaded = new Map<DestinationId, DestinationData>();
 
@@ -36,6 +53,7 @@ export function register(id: DestinationId, raw: RuntimeData): DestinationData {
     drafts: new Map(raw.drafts.map((d) => [d.id, d])),
     extras: loaded.get(id)?.extras ?? new Map(),
     extrasLoaded: loaded.get(id)?.extrasLoaded ?? false,
+    strolls: strollsOf(raw),
   };
   loaded.set(id, data);
   return data;
@@ -56,7 +74,7 @@ export function registerExtras(id: DestinationId, raw: RuntimeExtras): void {
 export function knowsPlace(id: DestinationId, placeId: string): boolean {
   const data = loaded.get(id);
   if (!data) return false;
-  return data.extras.has(placeId) || Object.values(data.places).some((list) => list.some((p) => p.id === placeId));
+  return data.extras.has(placeId) || data.strolls.has(placeId) || Object.values(data.places).some((list) => list.some((p) => p.id === placeId));
 }
 export const extrasLoaded = (id: DestinationId) => loaded.get(id)?.extrasLoaded ?? false;
 export const loadedData = (id: DestinationId) => loaded.get(id);
@@ -95,5 +113,6 @@ export function configOnly(id: DestinationId): DestinationData {
     },
     extras: new Map(),
     extrasLoaded: false,
+    strolls: new Map(),
   };
 }

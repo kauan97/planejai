@@ -5,6 +5,7 @@
  */
 import { DESTINATION_IDS } from "../data/destinations";
 import { normalizeOriginId } from "./origins";
+import { LANGS, type Lang } from "../i18n/lang";
 import type { TripParams } from "./params";
 
 export const INTERESTS = ["beach_lively", "beach_quiet", "nature", "culture", "gastronomy"] as const;
@@ -45,6 +46,18 @@ const list = <T extends string>(value: string | undefined, values: readonly T[],
   return items.length <= max && items.every((i) => values.includes(i as T)) ? (items as T[]) : [];
 };
 
+/** "Não quero perder": at most this many requested places (URL `quero`). */
+export const MAX_REQUESTS = 8;
+
+/** Like `list`, for free slugs (place ids): any invalid id, or too many, empties the list. */
+const slugs = (value: string | undefined, max: number): string[] => {
+  const items = value ? value.split(",").filter(Boolean) : [];
+  return items.length <= max && items.every((i) => /^[a-z0-9-]+$/.test(i)) ? items : [];
+};
+
+/** The trip in the screen's language: the route (/es/...) decides it, never the query string. */
+export const withLang = (trip: TripParams, lang: Lang): TripParams => (trip.lang === lang ? trip : { ...trip, lang });
+
 /** Same result as `parseTrip` (params.ts), without zod. */
 export function decodeTrip(search: Raw | URLSearchParams): TripParams {
   const flat: Record<string, string> = {};
@@ -84,5 +97,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     conhece: choice(flat.conhece, KNOWS),
     ocasiao: choice(flat.ocasiao, OCCASIONS),
     evitar: list(flat.evitar, DEALBREAKERS, 6),
+    quero: slugs(flat.quero, MAX_REQUESTS),
+    lang: oneOf(flat.lang, LANGS, "pt"),
   };
 }

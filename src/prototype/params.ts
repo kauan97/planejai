@@ -6,6 +6,7 @@
 import { z } from "zod";
 import { DESTINATION_IDS, type DestinationId } from "../data/destinations";
 import { normalizeOriginId } from "./origins";
+import { LANGS } from "../i18n/lang";
 
 const csv = <T extends z.ZodTypeAny>(item: T, max = 20) =>
   z.preprocess((value) => (typeof value === "string" && value ? value.split(",").filter(Boolean) : []), z.array(item).max(max));
@@ -61,6 +62,13 @@ export const TripParams = z.object({
   conhece: withChoice(KNOWS),
   ocasiao: withChoice(OCCASIONS),
   evitar: csv(z.enum(DEALBREAKERS), 6).catch([]),
+  /** "Não quero perder": places (or `bairro-<id>` strolls) the itinerary is built around. */
+  quero: csv(z.string().regex(/^[a-z0-9-]+$/), 8).catch([]),
+  /**
+   * Language of the texts the engine writes (reasons, tips, labels). The route decides it (/es/...):
+   * screens set it after decoding, and tripQuery never writes it to the URL.
+   */
+  lang: z.enum(LANGS).catch("pt"),
 });
 export type TripParams = z.infer<typeof TripParams>;
 

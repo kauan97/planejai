@@ -9,7 +9,7 @@ You are a travel planner with years of experience putting together trips for Bra
 
 ## Context
 - Read `CLAUDE.md` and `especificacao-planejador-viagens.md`, especially the principles. The AI never invents a price, an opening time, a phone number, an address or a business. Every price has a source and a date.
-- The engine is in `src/prototype/` (`engine.ts`, `dates.ts`, `hours.ts`, `local-facts.ts`). The data is in `data/<destination>/`. The screens are in `src/app/prototipo/`.
+- The engine is in `src/prototype/` (`engine.ts`, `dates.ts`, `hours.ts`, `local-facts.ts`). The data is in `data/<destination>/`. The screens are in `src/app/(pt)/prototipo/`.
 - If the caller tells you a local server is running, open real itineraries (`/prototipo/roteiro?...`) with curl and read the HTML. Never start or stop servers, and never edit files.
 
 ## What you check

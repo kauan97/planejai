@@ -4,11 +4,15 @@
  * Called from the browser (decision of 09/11/2026): no Worker CPU per itinerary. Open-Meteo allows
  * cross-origin requests; the traveler's browser talks to it like to any map or font provider.
  */
+import type { Lang } from "../i18n/lang";
+import { textOf } from "./text";
+
 export const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 export const FORECAST_DAYS = 16;
 const TIMEOUT_MS = 2500;
 
-export type DayForecast = { date: string; temp_max_c: number; temp_min_c: number; rain_chance: number | null; precipitation_mm: number; summary: string };
+/** `summary` is in Portuguese; screens in other languages use `weatherSummary(code, lang)`. */
+export type DayForecast = { date: string; temp_max_c: number; temp_min_c: number; rain_chance: number | null; precipitation_mm: number; summary: string; code: number | null };
 export type Forecast = { days: Map<string, DayForecast>; fetchedAt: string; url: string };
 
 type ForecastResponse = {
@@ -33,16 +37,17 @@ export function forecastUrl(at: { lat: number; lng: number }, timezone: string):
 }
 
 /** WMO weather codes, grouped. */
-export function weatherSummary(code: number | null): string {
-  if (code === null) return "—";
-  if (code === 0) return "☀️ Céu limpo";
-  if (code <= 2) return "🌤️ Poucas nuvens";
-  if (code === 3) return "☁️ Nublado";
-  if (code <= 48) return "🌫️ Neblina";
-  if (code <= 57) return "🌦️ Garoa";
-  if (code <= 67 || (code >= 80 && code <= 82)) return "🌧️ Chuva";
-  if (code <= 86) return "🌨️ Neve";
-  return "⛈️ Tempestade";
+export function weatherSummary(code: number | null, lang: Lang = "pt"): string {
+  const W = textOf(lang).weather;
+  if (code === null) return W.none;
+  if (code === 0) return W.clear;
+  if (code <= 2) return W.fewClouds;
+  if (code === 3) return W.cloudy;
+  if (code <= 48) return W.fog;
+  if (code <= 57) return W.drizzle;
+  if (code <= 67 || (code >= 80 && code <= 82)) return W.rain;
+  if (code <= 86) return W.snow;
+  return W.storm;
 }
 
 export function parseForecast(response: ForecastResponse): Map<string, DayForecast> {
@@ -61,6 +66,7 @@ export function parseForecast(response: ForecastResponse): Map<string, DayForeca
       rain_chance: chance === null || chance === undefined ? null : chance / 100,
       precipitation_mm: Math.round((d.precipitation_sum[i] ?? 0) * 10) / 10,
       summary: weatherSummary(d.weather_code[i] ?? null),
+      code: d.weather_code[i] ?? null,
     });
   });
   return days;

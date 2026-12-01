@@ -9,6 +9,7 @@ import type { Affinity, AffinityDimension, DaySlot } from "../data/schemas";
 import type { RuntimeDraft } from "./runtime";
 import type { TripParams } from "./params";
 import { hasKids, hasSmallKids, type Category } from "./trip";
+import { textOf } from "./text";
 
 export type Profile = Record<AffinityDimension, number>;
 
@@ -82,16 +83,17 @@ export type FitContext = { category: Category; hasCar: boolean; needsEasyAccess:
 /** Why a draft rules a place out for this group; null = allowed. */
 export function draftBlocks(t: TripParams, draft: RuntimeDraft, ctx: FitContext): string | null {
   const c = draft.constraints;
+  const B = textOf(t.lang).blocks;
   const minAge = c.min_kid_age;
-  if (minAge != null && t.criancas.some((age) => age < minAge)) return `idade mínima ${minAge}`;
-  if (c.stroller === false && t.criancas.some((age) => age <= 2)) return "sem acesso para carrinho";
-  if (c.wheelchair === false && t.mobilidade) return "sem acessibilidade";
-  if ((c.access === "trail" || c.access === "boat") && ctx.needsEasyAccess) return `acesso por ${c.access === "trail" ? "trilha" : "barco"}`;
-  if (c.requires_car === true && !ctx.hasCar) return "precisa de carro";
-  if (c.dirt_road === true && t.evitar.includes("dirt_roads")) return "estrada de terra";
+  if (minAge != null && t.criancas.some((age) => age < minAge)) return B.minAge(minAge);
+  if (c.stroller === false && t.criancas.some((age) => age <= 2)) return B.stroller;
+  if (c.wheelchair === false && t.mobilidade) return B.wheelchair;
+  if ((c.access === "trail" || c.access === "boat") && ctx.needsEasyAccess) return B.access(c.access);
+  if (c.requires_car === true && !ctx.hasCar) return B.car;
+  if (c.dirt_road === true && t.evitar.includes("dirt_roads")) return B.dirt;
   // Backpackers fit wherever the economy trips do.
   const category = ctx.category === "mochileiro" ? "economico" : ctx.category;
-  if (!draft.categories.includes(category)) return "fora da categoria da viagem";
+  if (!draft.categories.includes(category)) return B.category;
   return null;
 }
 

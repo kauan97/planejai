@@ -32,6 +32,8 @@ export const DEFAULTS: TripParams = {
   conhece: "any",
   ocasiao: "any",
   evitar: [],
+  quero: [],
+  lang: "pt",
 };
 
 const encode = (value: unknown): string =>
@@ -42,6 +44,8 @@ const encode = (value: unknown): string =>
 export function tripQuery(trip: TripParams, extra: Record<string, string | undefined> = {}): string {
   const params = new URLSearchParams();
   for (const key of Object.keys(DEFAULTS) as (keyof TripParams)[]) {
+    // The language comes from the route (/es/...), so the same query works in both languages.
+    if (key === "lang") continue;
     const encoded = encode(trip[key]);
     if (encoded === "" || encoded === encode(DEFAULTS[key])) continue;
     params.set(key, encoded);

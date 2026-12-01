@@ -6,6 +6,9 @@
  * The full grammar lives in the `opening_hours` package (~5 MB, LGPL), too heavy for the Worker.
  */
 
+import type { Lang } from "../i18n/lang";
+import { textOf, type DomainText } from "./text";
+
 const DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] as const;
 type Interval = [start: number, end: number]; // minutes from 00:00; end may exceed 1440 (past midnight)
 /** Index 0 = Monday. */
@@ -80,28 +83,25 @@ export function isOpenAt(hours: WeekHours | null, weekday: number, minutes: numb
   );
 }
 
-const DAY_PT = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"];
-
-const hourPt = (minutes: number) => {
+const hourIn = (H: DomainText["hours"], minutes: number) => {
   const m = minutes % (24 * 60);
-  if (m === 0) return "meia-noite";
-  const h = Math.floor(m / 60);
-  const min = m % 60;
-  return `${h}h${min ? String(min).padStart(2, "0") : ""}`;
+  if (m === 0) return H.midnight;
+  return H.hour(Math.floor(m / 60), m % 60);
 };
-/** "das 12h às 21h", "das 18h à meia-noite", "24 horas". */
-const intervalPt = ([a, b]: [number, number]) => {
-  if (a === 0 && b >= 24 * 60) return "24 horas";
-  const end = hourPt(b);
-  return `das ${hourPt(a)} ${end === "meia-noite" ? "à" : "às"} ${end}`;
+/** "das 12h às 21h", "das 18h à meia-noite", "24 horas" (es: "de 12 h a 21 h"). */
+const intervalIn = (H: DomainText["hours"], [a, b]: [number, number]) => {
+  if (a === 0 && b >= 24 * 60) return H.allDay;
+  const end = hourIn(H, b);
+  return H.interval(hourIn(H, a), end, end === H.midnight);
 };
-const join = (parts: string[]) => (parts.length > 1 ? `${parts.slice(0, -1).join(", ")} e ${parts.at(-1)}` : (parts[0] ?? ""));
 
 /**
  * Plain Portuguese for an OSM `opening_hours` value, e.g. "Tu-Su 12:00-21:00" →
  * "de terça a domingo, das 12h às 21h". null when the value is outside the subset we read.
  */
-export function describeOpeningHours(raw: string): string | null {
+export function describeOpeningHours(raw: string, lang: Lang = "pt"): string | null {
+  const T = textOf(lang);
+  const H = T.hours;
   const week = parseOpeningHours(raw);
   if (!week) return null;
   const key = (d: number) => week[d]!.map(([a, b]) => `${a}-${b}`).join(",");
@@ -113,7 +113,8 @@ export function describeOpeningHours(raw: string): string | null {
     else groups.push({ from: d, to: d });
   }
   if (!groups.length) return null;
+  const name = (d: number) => H.days[d]!;
   const days = (g: { from: number; to: number }) =>
-    g.from === 0 && g.to === 6 ? "todos os dias" : g.from === g.to ? DAY_PT[g.from]! : g.to === g.from + 1 ? `${DAY_PT[g.from]} e ${DAY_PT[g.to]}` : `de ${DAY_PT[g.from]} a ${DAY_PT[g.to]}`;
-  return groups.map((g) => `${days(g)}, ${join(week[g.from]!.map(intervalPt))}`).join("; ");
+    g.from === 0 && g.to === 6 ? H.everyDay : g.from === g.to ? name(g.from) : g.to === g.from + 1 ? H.pair(name(g.from), name(g.to)) : H.range(name(g.from), name(g.to));
+  return groups.map((g) => `${days(g)}, ${T.join(week[g.from]!.map((i) => intervalIn(H, i)))}`).join("; ");
 }

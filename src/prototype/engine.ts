@@ -8,7 +8,8 @@ import { DESTINATIONS } from "../data/destinations";
 import type { RuntimePlace as Candidate } from "./runtime";
 import { haversineKm } from "./cities";
 import { DEFAULT_ORIGIN, normalizeOriginId, originById, type Airport, type Origin } from "./origins";
-import { configOnly, destinationData, isLoaded, type DestinationData } from "./registry";
+import { configOnly, destinationData, isLoaded, isStroll, type DestinationData } from "./registry";
+import { planAnchors, preferredSlots, slotKey, type AnchorDay, type AnchorPlace } from "./anchors";
 import { ARCHETYPES, type Archetype } from "./archetypes";
 import { destinoOf } from "./recommend";
 import type { DestinationId, Hub } from "../data/destinations";
@@ -20,27 +21,35 @@ import { pickDates, type DateChoice } from "./dates";
 import { describeOpeningHours, isOpenAt, parseOpeningHours, type WeekHours } from "./hours";
 import { sunsetLocal } from "./sun";
 import { draftBlocks, draftBonus, draftDuration, profileOf } from "./affinity";
+import { hubName, regionName, strollName, TEXT, textOf, type DomainText } from "./text";
+import type { Lang } from "../i18n/lang";
 
 // ---------------------------------------------------------------------------
 // Static knowledge (from the spec; sources linked in the UI)
 // ---------------------------------------------------------------------------
 
-export const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+/** Portuguese month names (tests, server code); screens use `textOf(lang).months`. */
+export const MONTHS = TEXT.pt.months;
 /**
  * Destination in use. The engine is synchronous: every public entry point sets it from the trip
  * (`use(t)`) and it never changes mid-computation. Pages must not read it after an `await`; they
  * get labels through `regionLabelOf(destino, id)`.
  */
 let D: DestinationData = configOnly("florianopolis");
+/** Language of the trip in use, set together with D (same rule: never read after an `await`). */
+let L: Lang = "pt";
+let X: DomainText = TEXT.pt;
 /** Loaded data of the trip's destination; config only when it was not loaded (budget comparison). */
 const use = (t: TripParams) => {
   const id = destinoOf(t);
+  L = t.lang ?? "pt";
+  X = textOf(L);
   return (D = isLoaded(id) ? destinationData(id) : configOnly(id));
 };
-const regionLabel = (id: string) => D.destination.regions[id]?.label ?? id;
+const regionLabel = (id: string) => regionName(L, D.destination.id, id);
 const neighborsOf = (id: string): string[] => [...(D.destination.regions[id]?.neighbors ?? [])];
 const isHighSeason = (month: number) => (D.destination.highSeason as readonly number[]).includes(month);
-export const regionLabelOf = (destino: DestinationId, id: string) => (DESTINATIONS[destino].regions as Record<string, { label: string }>)[id]?.label ?? id;
+export const regionLabelOf = (destino: DestinationId, id: string, lang: Lang = "pt") => regionName(lang, destino, id);
 export const destinationOf = (destino: DestinationId) => DESTINATIONS[destino];
 /**
  * Photo of a place, only when a person picked it (photo-overrides.json) or Commons marked it as a
@@ -50,13 +59,6 @@ export const destinationOf = (destino: DestinationId) => DESTINATIONS[destino];
 export const photoOf = (destino: DestinationId, placeId: string) => destinationData(destino).photos[placeId] ?? null;
 const SOUTHERLY = /^(S|SE|SW)$/;
 const NORTHERLY = /^(N|NE)$/;
-const CUISINE_PT: Record<string, string> = {
-  seafood: "frutos do mar", fish: "peixes", regional: "regional", brazilian: "brasileira", pizza: "pizza", sushi: "sushi",
-  japanese: "japonesa", italian: "italiana", steak_house: "churrascaria", barbecue: "churrasco", burger: "hambúrguer",
-  mexican: "mexicana", portuguese: "portuguesa", coffee_shop: "café", vegetarian: "vegetariana", vegan: "vegana",
-  arab: "árabe", chinese: "chinesa", french: "francesa", international: "internacional", oysters: "ostras", ice_cream: "sorvete",
-};
-const WIND_LABEL: Record<string, string> = { N: "norte", NE: "nordeste", E: "leste", SE: "sudeste", S: "sul", SW: "sudoeste", W: "oeste", NW: "noroeste" };
 
 // ---------------------------------------------------------------------------
 // Versions ("3 versões" of the destination)
@@ -189,9 +191,9 @@ export function flightFrom(origin: Origin, month: number, tripKm: number): { pla
 }
 
 /** "com conexão em VCP" / "provavelmente com conexão" / "" for a nonstop. */
-export function connectionText(f: FlightPlan): string {
+export function connectionText(f: FlightPlan, lang: Lang = L): string {
   if (!f.connection) return "";
-  return f.connection.via ? `com conexão em ${f.connection.via}` : "provavelmente com conexão";
+  return textOf(lang).arrival.connection(f.connection.via);
 }
 
 export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
@@ -199,7 +201,8 @@ export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
   const origin = originOf(t);
   const { destination } = D;
   const center = destination.hubs.bus.geo;
-  if (haversineKm(origin, center) < 25) return { mode: "local", km: 0, hours: 0, label: `Você já está em ${destination.shortName}`, reason: "Sem deslocamento até o destino", flight: null };
+  const A = X.arrival;
+  if (haversineKm(origin, center) < 25) return { mode: "local", km: 0, hours: 0, label: A.localLabel(destination.shortName), reason: A.localReason, flight: null };
   const km = Math.round(haversineKm(origin, center) * destination.roadFactor); // straight line → road
   const carHours = km / 75;
   const busHours = km / 60;
@@ -217,25 +220,25 @@ export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
   const viaAirport = mode === "flight" && flight && flight.accessKm > AIRPORT_ACCESS_LEG_KM ? flight : null;
   const label =
     mode === "flight"
-      ? `Voo até o ${destination.hubs.airport.short}${viaAirport ? `, saindo de ${viaAirport.from.city}` : ""}${flight?.connection ? `, ${connectionText(flight)}` : ""}`
+      ? A.flight(hubName(L, destination.id, "airport"), viaAirport ? viaAirport.from.city : null, flight ? connectionText(flight) : "")
       : mode === "bus"
-        ? `Ônibus até ${destination.hubs.bus.short.startsWith("centro") ? "o " : "a "}${destination.hubs.bus.short}`
-        : "Carro próprio";
+        ? A.bus(hubName(L, destination.id, "bus"))
+        : A.ownCar;
   const reason = noFlight
     ? why === "too_close" || carHours <= 5
-      ? `Daqui ${destination.shortName} fica a ~${Math.round(carHours)} h de estrada; voar não compensa`
+      ? A.tooClose(destination.shortName, Math.round(carHours))
       : why === "no_route"
-        ? `Não encontramos voo regular para ${destination.shortName} saindo dos aeroportos perto de você`
-        : "Não há aeroporto com voo regular perto de você"
+        ? A.noRoute(destination.shortName)
+        : A.noAirport
     : chosen
-      ? "Você escolheu esse transporte"
+      ? A.chosen
       : mode === "flight"
-        ? `De ônibus seriam ~${Math.round(busHours)} h de estrada; voando sobra mais tempo no destino${viaAirport ? `. O aeroporto com voo mais conveniente é o de ${viaAirport.from.city} (~${viaAirport.accessKm} km)` : ""}${flight?.unconfirmed ? ". Rota a confirmar: confira os voos antes de comprar" : ""}`
+        ? A.flightWhy(Math.round(busHours), viaAirport ? { city: viaAirport.from.city, km: viaAirport.accessKm } : null, Boolean(flight?.unconfirmed))
         : mode === "bus"
           ? cheap
-            ? "A opção mais barata para chegar"
-            : `~${Math.round(busHours)} h de estrada, sem gastar com passagem aérea`
-          : `Você vai circular de carro por ${destination.shortName}`;
+            ? A.busCheap
+            : A.busWhy(Math.round(busHours))
+          : A.carWhy(destination.shortName);
   return { mode, km, hours: Math.round(hours * 10) / 10, label, reason, flight: mode === "flight" ? flight : null };
 }
 
@@ -248,6 +251,13 @@ function localTransportFor(t: TripParams, arrival: Arrival, cheap: boolean, base
   if (cheap) return transport.transit !== "none" ? "public_transit" : "rental_car";
   if (transport.rideHailing !== "good") return transport.walkableRegions.includes(baseRegion) && travelerCount(t) <= 2 ? "walk_bike" : "rental_car";
   return travelerCount(t) >= 3 ? "rental_car" : "ride_hailing";
+}
+
+/** The requested places ("Não quero perder") of a loaded destination; none when it is not loaded (budget comparisons). */
+function requestedPlaces(t: TripParams): Candidate[] {
+  const destino = destinoOf(t);
+  if (!t.quero.length || !isLoaded(destino)) return [];
+  return t.quero.map((id) => placeById(destino, id)).filter((p): p is Candidate => p !== null);
 }
 
 export function costsFor(t: TripParams, category: Category, arrival: Arrival, local: Version["local"], lodgingFactor = 1): Costs {
@@ -269,12 +279,17 @@ export function costsFor(t: TripParams, category: Category, arrival: Arrival, lo
           ? P.carPerKm * arrival.km * 2
           : 0;
   const localDay = local === "public_transit" ? P.local.public_transit * people : P.local[local];
+  const T = textOf(t.lang);
+  const C = T.costs;
   const lines: CostLine[] = [
-    { key: "arrival", label: "Chegada", value: arrivalCost, detail: arrival.label },
-    { key: "lodging", label: "Hospedagem", value: lodgingNight * lodgingFactor * nights, detail: `${nights} noite${nights > 1 ? "s" : ""}` },
-    { key: "meals", label: "Alimentação", value: P.mealsPerPersonDay[category] * mealPeople * t.dias, detail: `${t.dias} dias` },
-    { key: "activities", label: "Passeios", value: P.activitiesPerPersonDay[category] * people * t.dias, detail: "entradas e passeios pagos" },
-    { key: "local", label: "Locomoção no destino", value: localDay * t.dias, detail: LOCAL_LABEL[local] },
+    { key: "arrival", label: C.arrival, value: arrivalCost, detail: arrival.label },
+    { key: "lodging", label: C.lodging, value: lodgingNight * lodgingFactor * nights, detail: C.nights(nights) },
+    { key: "meals", label: C.meals, value: P.mealsPerPersonDay[category] * mealPeople * t.dias, detail: C.days(t.dias) },
+    { key: "activities", label: C.activities, value: P.activitiesPerPersonDay[category] * people * t.dias, detail: C.activitiesDetail },
+    { key: "local", label: C.local, value: localDay * t.dias, detail: T.local[local] },
+    // Tickets of the requested attractions (example ranges, midpoint): on top of the daily estimate,
+    // which covers what the engine picks. Free requests (beach, viewpoint, stroll) add nothing.
+    ...requestedTickets(t, category, people),
   ].map((l) => ({ ...l, value: Math.round(l.value / 10) * 10 }));
   const subtotal = lines.reduce((s, l) => s + l.value, 0);
   const reserve = Math.round((subtotal * 0.1) / 10) * 10;
@@ -282,24 +297,28 @@ export function costsFor(t: TripParams, category: Category, arrival: Arrival, lo
   return { lines, reserve, total, perPerson: Math.round(total / people), gap: t.orcamento ? total - t.orcamento : null };
 }
 
-export const LOCAL_LABEL: Record<Version["local"], string> = {
-  rental_car: "Carro alugado",
-  own_car: "Carro próprio",
-  ride_hailing: "Uber / 99",
-  public_transit: "Ônibus urbano",
-  walk_bike: "Bike e a pé",
-};
+function requestedTickets(t: TripParams, category: Category, people: number): { key: string; label: string; value: number; detail: string }[] {
+  const perPerson = requestedPlaces(t)
+    .filter((p) => p.kind === "attraction")
+    .map((p) => placePrice(p, category, t.lang))
+    .reduce((sum, tag) => sum + (tag.kind === "range" ? (tag.min + tag.max) / 2 : 0), 0);
+  const C = textOf(t.lang).costs;
+  return perPerson > 0 ? [{ key: "requested", label: C.requested, value: perPerson * people, detail: C.requestedDetail }] : [];
+}
 
-const CATEGORY_LABEL: Record<Category, string> = { mochileiro: "Mochileiro", economico: "Econômico", conforto: "Conforto", luxo: "Luxo" };
-export const categoryLabel = (c: Category) => CATEGORY_LABEL[c];
+/** Portuguese labels (tests); screens use `textOf(lang).local`. */
+export const LOCAL_LABEL: Record<Version["local"], string> = TEXT.pt.local;
+
+export const categoryLabel = (c: Category, lang: Lang = "pt") => textOf(lang).category[c];
 
 function categoryFor(t: TripParams, arrival: Arrival, local: Version["local"], lodgingFactor = 1): { category: Category; reason: string } {
-  if (t.categoria === "economico" || t.categoria === "conforto" || t.categoria === "luxo") return { category: t.categoria, reason: "A categoria que você escolheu" };
-  if (!t.orcamento) return { category: "conforto", reason: "Sem orçamento informado, montamos em Conforto" };
+  const V = textOf(t.lang).version;
+  if (t.categoria === "economico" || t.categoria === "conforto" || t.categoria === "luxo") return { category: t.categoria, reason: V.categoryChosen };
+  if (!t.orcamento) return { category: "conforto", reason: V.noBudget };
   for (const c of ["luxo", "conforto", "economico", "mochileiro"] as const) {
-    if (costsFor(t, c, arrival, local, lodgingFactor).total <= t.orcamento) return { category: c, reason: `A melhor categoria que cabe nos seus R$ ${fmt(t.orcamento)}` };
+    if (costsFor(t, c, arrival, local, lodgingFactor).total <= t.orcamento) return { category: c, reason: V.bestFit(fmt(t.orcamento)) };
   }
-  return { category: "economico", reason: "Nenhuma categoria cabe no orçamento informado" };
+  return { category: "economico", reason: V.noneFits };
 }
 
 /** Base of an archetype: a neighborhood, or a rural region (`region:<id>`) when there is no neighborhood. */
@@ -311,30 +330,37 @@ function baseOf(a: Archetype): { id: string; name: string; region: string; geo: 
   if (a.base.startsWith("region:")) {
     const id = a.base.slice("region:".length);
     const region = D.destination.regions[id]!;
-    return { id: a.base, name: region.label, region: id, geo: region.center };
+    return { id: a.base, name: regionLabel(id), region: id, geo: region.center };
   }
   const n = D.neighborhoods.find((x) => x.id === a.base)!;
-  return { id: n.id, name: n.name === "Centro" ? `Centro de ${D.destination.shortName}` : n.name, region: n.region!, geo: n.geo };
+  return { id: n.id, name: n.name === "Centro" ? X.version.centerOf(D.destination.shortName) : n.name, region: n.region!, geo: n.geo };
 }
 
 export function buildVersions(t: TripParams): Version[] {
   use(t);
   const archetypes = ARCHETYPES[destinoOf(t)];
-  const ranked = [...archetypes].sort((a, b) => b.score(t) - a.score(t) || archetypes.indexOf(a) - archetypes.indexOf(b));
+  // "Não quero perder": a base far from the requests loses points (0.15 per km of average distance),
+  // so the lodging neighborhood ends up near what the traveler wants to see.
+  const wanted = requestedPlaces(t);
+  const nearWanted = (a: Archetype) => (wanted.length ? (wanted.reduce((sum, p) => sum + haversineKm(baseOf(a).geo, p.geo), 0) / wanted.length) * 0.15 : 0);
+  const scoreOf = (a: Archetype) => a.score(t) - nearWanted(a);
+  const ranked = [...archetypes].sort((a, b) => scoreOf(b) - scoreOf(a) || archetypes.indexOf(a) - archetypes.indexOf(b));
   const [first, second] = ranked as [Archetype, Archetype];
 
+  const V = X.version;
   const make = (a: Archetype, cheap: boolean): Version => {
     const base = baseOf(a);
+    const words = X.archetypes[destinoOf(t)]?.[a.id] ?? { title: a.title, pitch: a.pitch };
     const arrival = arrivalFor(t, cheap);
     const local = localTransportFor(t, arrival, cheap, base.region);
     const { category, reason } = cheap
-      ? { category: t.categoria === "mochileiro" ? ("mochileiro" as const) : ("economico" as const), reason: "A versão mais em conta" }
+      ? { category: t.categoria === "mochileiro" ? ("mochileiro" as const) : ("economico" as const), reason: V.cheapest }
       : categoryFor(t, arrival, local, a.lodgingFactor ?? 1);
     return {
       id: cheap ? `${a.id}-economica` : a.id,
-      title: cheap ? `${a.title}, gastando menos` : a.title,
+      title: cheap ? V.cheaperTitle(words.title) : words.title,
       maxKmFromBase: a.maxKmFromBase ?? null,
-      pitch: a.pitch,
+      pitch: words.pitch,
       baseId: base.id,
       baseName: base.name,
       region: base.region,
@@ -342,7 +368,7 @@ export function buildVersions(t: TripParams): Version[] {
       arrival,
       local,
       costs: costsFor(t, category, arrival, local, a.lodgingFactor ?? 1),
-      reasons: [reason, arrival.reason, base.name === regionLabel(base.region) ? `Base em ${base.name}` : `Base em ${base.name} (${regionLabel(base.region)})`],
+      reasons: [reason, arrival.reason, V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
     };
   };
 
@@ -412,9 +438,10 @@ export function budgetPlan(t: TripParams, versions: Version[]): BudgetPlan | nul
     use(t);
     if (total < cheapest - 50) exits.push({ id, label, total, patch });
   };
-  if (maxDays >= 1 && maxDays < t.dias) add("dias", `Ficar ${maxDays} dia${maxDays > 1 ? "s" : ""}, no modo mais econômico`, { dias: maxDays, categoria: "mochileiro" });
-  if (t.categoria !== "mochileiro") add("mochileiro", "Hospedagem mochileiro (hostel, cozinha própria)", { categoria: "mochileiro" });
-  if (versions.some((v) => v.arrival.mode === "flight")) add("onibus", "Ir de ônibus", { chegada: "bus" });
+  const E = textOf(t.lang).exits;
+  if (maxDays >= 1 && maxDays < t.dias) add("dias", E.days(maxDays), { dias: maxDays, categoria: "mochileiro" });
+  if (t.categoria !== "mochileiro") add("mochileiro", E.mochileiro, { categoria: "mochileiro" });
+  if (versions.some((v) => v.arrival.mode === "flight")) add("onibus", E.bus, { chegada: "bus" });
   // Other destinations: their cheapest combination comes from the configuration alone (hubs,
   // transport, prices), so it works in the browser where only the trip's destination is loaded.
   for (const other of ["florianopolis", "bombinhas", "urubici"] as const) {
@@ -422,12 +449,12 @@ export function budgetPlan(t: TripParams, versions: Version[]): BudgetPlan | nul
     const otherFloor = floorOf({ ...t, destino: other }).total;
     use(t);
     if (otherFloor < floor.total - 100 && otherFloor < cheapest - 50) {
-      exits.push({ id: `destino-${other}`, label: `Trocar por ${DESTINATIONS[other].name}`, total: otherFloor, patch: { destino: other } });
+      exits.push({ id: `destino-${other}`, label: E.destination(DESTINATIONS[other].name), total: otherFloor, patch: { destino: other } });
     }
   }
   exits.sort((a, b) => a.total - b.total);
   const roundUp = (v: number) => Math.ceil(v / 100) * 100;
-  if (level !== "fits") exits.push({ id: "orcamento", label: `Subir o orçamento para R$ ${fmt(roundUp(floor.total))}`, total: roundUp(floor.total), patch: { orcamento: roundUp(floor.total) } });
+  if (level !== "fits") exits.push({ id: "orcamento", label: E.raise(fmt(roundUp(floor.total))), total: roundUp(floor.total), patch: { orcamento: roundUp(floor.total) } });
   use(t);
   return { budget, level, floor, missing: Math.max(0, floor.total - budget), maxDays, firm: floor.total > budget * 1.5, exits };
 }
@@ -442,7 +469,8 @@ export const SWAP_OPTIONS = 4;
 const LONG_HOP_MINUTES = 45;
 
 export type Slot = "morning" | "lunch" | "afternoon" | "sunset" | "dinner" | "night";
-export const SLOT_LABEL: Record<Slot, string> = { morning: "Manhã", lunch: "Almoço", afternoon: "Tarde", sunset: "Pôr do sol", dinner: "Jantar", night: "Noite" };
+/** Portuguese labels (tests); screens use `textOf(lang).slot`. */
+export const SLOT_LABEL: Record<Slot, string> = TEXT.pt.slot;
 const SLOT_ICON: Record<Slot, string> = { morning: "☀️", lunch: "🍽️", afternoon: "🌤️", sunset: "🌅", dinner: "🍷", night: "🌙" };
 export const slotIcon = (s: Slot) => SLOT_ICON[s];
 
@@ -472,6 +500,8 @@ export type Stop = {
   swapTo: string | null;
   /** Warnings for a place the traveler put there that we would not have picked (access, profile, long drive). */
   notes: string[];
+  /** Asked for in "Não quero perder" (`quero`): the day was built around it. */
+  requested?: boolean;
 };
 
 export type Day = {
@@ -513,12 +543,14 @@ export type Itinerary = {
   windNote: string | null;
   seasonNote: string | null;
   warnings: string[];
+  /** "Não quero perder": requests placed (ids) and those that did not fit (shown in Ideias). */
+  requested: string[];
+  unplaced: { id: string; name: string }[];
 };
 
-const WEEKDAYS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 
 function tripDates(t: TripParams, today: string): { dates: string[]; choice: DateChoice | null } {
-  const choice = t.inicio ? null : pickDates(t.mes, t.dias, D.climate, today);
+  const choice = t.inicio ? null : pickDates(t.mes, t.dias, D.climate, today, t.lang);
   const start = t.inicio ?? choice!.start;
   const [y, m, d] = start.split("-").map(Number) as [number, number, number];
   return { dates: Array.from({ length: t.dias }, (_, i) => new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10)), choice };
@@ -632,6 +664,8 @@ export type CatalogEntry = {
   /** "overture": search-only place (shown with its source and town); undefined: curated. */
   source?: "overture";
   locality?: string | null;
+  /** "Passeio por <bairro>" (`bairro-<id>`): only for "Não quero perder" and "＋ Adicionar". */
+  stroll?: true;
 };
 const CATALOG_KINDS = ["beach", "trail", "attraction", "restaurant", "bar"] as const;
 /** Places the traveler can add ("＋ Adicionar"): everything the engine could schedule in the destination. */
@@ -641,7 +675,14 @@ export function catalogOf(destino: DestinationId): CatalogEntry[] {
   const extras = [...data.extras.values()]
     .filter((p) => p.kind !== "lodging")
     .map((p): CatalogEntry => ({ id: p.id, name: p.name, kind: p.kind, region: p.region, geo: p.geo, tags: p.tags, source: "overture", locality: p.locality }));
-  return [...curated, ...extras];
+  const strolls = [...data.strolls.values()].map((p): CatalogEntry => ({ id: p.id, name: p.name, kind: p.kind, region: p.region, geo: p.geo, tags: p.tags, stroll: true }));
+  return [...curated, ...strolls, ...extras];
+}
+
+/** Any place the traveler can name: curated, stroll or (once loaded) search-only. */
+export function placeById(destino: DestinationId, id: string): Candidate | null {
+  const data = destinationData(destino);
+  return data.strolls.get(id) ?? data.extras.get(id) ?? Object.values(data.places).flat().find((p) => p.id === id) ?? null;
 }
 
 const isClassic = (p: Candidate) => p.wikidata !== null || p.tags.wikipedia !== undefined;
@@ -716,16 +757,15 @@ type Pick = { place: Candidate; score: number };
  * Best candidate across the given regions (the first one is the day's region and gets a bonus),
  * trading score for distance. `kmWeight` is high for meals (eat where you are) and low for sights.
  */
-export type ArrivalLeg = { label: string; minutes: number; km: number | null };
+/** `kind`: what the leg is (icon, and which leg is the long one); never read from the label, which changes by language. */
+export type ArrivalLeg = { label: string; minutes: number; km: number | null; kind: "flight" | "bus" | "car" | "wait" | "landing" | "transfer" };
 
 
 /**
  * Door-to-lodging breakdown of the arrival, so the total time is explainable. All estimates:
  * flight = straight line at ~750 km/h + 40 min of taxi/climb; road = 1.25 × straight line.
  */
-const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-const transferByOf = (local: Version["local"]) =>
-  local === "public_transit" ? "de ônibus" : local === "rental_car" ? "de carro alugado" : local === "walk_bike" ? "de ônibus ou Uber" : local === "own_car" ? "de carro" : "de Uber ou táxi";
+const transferByOf = (local: Version["local"]) => X.legs.transferBy[local];
 
 export function arrivalLegs(t: TripParams, arrival: Arrival, to: { lat: number; lng: number }, baseName: string, month: number, local: Version["local"]): ArrivalLeg[] {
   use(t);
@@ -738,27 +778,30 @@ export function arrivalLegs(t: TripParams, arrival: Arrival, to: { lat: number; 
     const f = arrival.flight;
     const fixed = airport.transfer;
     const transfer = fixed ? { km: fixed.km, minutes: isHighSeason(month) ? fixed.highSeasonMinutes : fixed.minutes } : hop(airport.geo);
+    const G = X.legs;
     return [
       ...(f.accessKm > AIRPORT_ACCESS_LEG_KM
-        ? [{ label: `${origin.name} → aeroporto de ${f.from.city} (${f.from.iata}), de carro ou transfer`, minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm }]
+        ? [{ label: G.toAirportOfOrigin(origin.name, f.from.city, f.from.iata), minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm, kind: "transfer" as const }]
         : []),
-      { label: `Chegar ao aeroporto de ${f.from.city} com antecedência`, minutes: 90, km: null },
-      { label: `Voo ${f.from.city} (${f.from.iata}) → ${airport.short}${f.connection ? `, ${connectionText(f)}` : ""}${f.unconfirmed ? " (a confirmar)" : ""}`, minutes: flightMinutes(f), km: f.km },
-      { label: "Desembarque e bagagem", minutes: 30, km: null },
-      { label: `Aeroporto → ${baseName} (${transferBy})`, minutes: transfer.minutes, km: transfer.km },
+      { label: G.early(f.from.city), minutes: 90, km: null, kind: "wait" },
+      { label: G.flight(`${f.from.city} (${f.from.iata})`, hubName(L, D.destination.id, "airport"), connectionText(f), f.unconfirmed), minutes: flightMinutes(f), km: f.km, kind: "flight" },
+      { label: G.landing, minutes: 30, km: null, kind: "landing" },
+      { label: G.airportTo(baseName, transferBy), minutes: transfer.minutes, km: transfer.km, kind: "transfer" },
     ];
   }
   if (arrival.mode === "bus") {
     const bus: Hub = D.destination.hubs.bus;
+    const station = hubName(L, D.destination.id, "bus");
     const km = Math.round(haversineKm(origin, bus.geo) * D.destination.roadFactor);
     const transfer = hop(bus.geo);
-    return [
-      { label: `Ônibus ${origin.name} → ${bus.short}`, minutes: roundTo5((km / 60) * 60), km },
-      { label: `${capitalize(bus.short)} → ${baseName} (${transferBy})`, minutes: transfer.minutes, km: transfer.km },
-    ].filter((leg) => leg.km === null || leg.km >= 1); // the bus already stops at the base
+    const legs: ArrivalLeg[] = [
+      { label: X.legs.bus(origin.name, station), minutes: roundTo5((km / 60) * 60), km, kind: "bus" },
+      { label: X.legs.stationTo(station, baseName, transferBy), minutes: transfer.minutes, km: transfer.km, kind: "transfer" },
+    ];
+    return legs.filter((leg) => leg.km === null || leg.km >= 1); // the bus already stops at the base
   }
   const km = Math.round(haversineKm(origin, to) * D.destination.roadFactor);
-  return [{ label: `Carro ${origin.name} → ${baseName}`, minutes: roundTo5((km / 75) * 60), km }];
+  return [{ label: X.legs.car(origin.name, baseName), minutes: roundTo5((km / 75) * 60), km, kind: "car" }];
 }
 
 /** The way back, mirrored from the arrival: transfer to the hub, check-in buffer, then the long leg. */
@@ -773,26 +816,28 @@ export function departureLegs(t: TripParams, arrival: Arrival, from: LatLng, fro
     const f = arrival.flight;
     const fixed = hubs.airport.transfer;
     const transfer = fixed ? { km: fixed.km, minutes: isHighSeason(month) ? fixed.highSeasonMinutes : fixed.minutes } : hop(hubs.airport.geo);
+    const G = X.legs;
     return [
-      { label: `${fromName} → aeroporto (${by})`, minutes: transfer.minutes, km: transfer.km },
-      { label: "Check-in e embarque: chegue 2 h antes do voo", minutes: 120, km: null },
-      { label: `Voo ${hubs.airport.short} → ${f.from.city} (${f.from.iata})${f.connection ? `, ${connectionText(f)}` : ""}${f.unconfirmed ? " (a confirmar)" : ""}`, minutes: flightMinutes(f), km: f.km },
+      { label: G.toAirport(fromName, by), minutes: transfer.minutes, km: transfer.km, kind: "transfer" },
+      { label: G.checkIn, minutes: 120, km: null, kind: "wait" },
+      { label: G.flight(hubName(L, D.destination.id, "airport"), `${f.from.city} (${f.from.iata})`, connectionText(f), f.unconfirmed), minutes: flightMinutes(f), km: f.km, kind: "flight" },
       ...(f.accessKm > AIRPORT_ACCESS_LEG_KM
-        ? [{ label: `Aeroporto de ${f.from.city} → ${origin.name}, de carro ou transfer`, minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm }]
+        ? [{ label: G.airportHome(f.from.city, origin.name), minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm, kind: "transfer" as const }]
         : []),
     ];
   }
   if (arrival.mode === "bus") {
     const transfer = hop(hubs.bus.geo);
+    const station = hubName(L, D.destination.id, "bus");
     const km = Math.round(haversineKm(origin, hubs.bus.geo) * D.destination.roadFactor);
     return [
-      ...(transfer.km >= 1 ? [{ label: `${fromName} → ${hubs.bus.short} (${by})`, minutes: transfer.minutes, km: transfer.km }] : []),
-      { label: "Chegue 30 min antes do ônibus", minutes: 30, km: null },
-      { label: `Ônibus ${hubs.bus.short} → ${origin.name}`, minutes: roundTo5(km), km },
+      ...(transfer.km >= 1 ? [{ label: X.legs.toStation(fromName, station, by), minutes: transfer.minutes, km: transfer.km, kind: "transfer" as const }] : []),
+      { label: X.legs.busEarly, minutes: 30, km: null, kind: "wait" },
+      { label: X.legs.bus(station, origin.name), minutes: roundTo5(km), km, kind: "bus" },
     ];
   }
   const km = Math.round(haversineKm(origin, from) * D.destination.roadFactor);
-  return [{ label: `Carro ${fromName} → ${origin.name}`, minutes: roundTo5((km / 75) * 60), km }];
+  return [{ label: X.legs.car(fromName, origin.name), minutes: roundTo5((km / 75) * 60), km, kind: "car" }];
 }
 
 const flightMinutes = (f: FlightPlan) => roundTo5(40 + (f.km / 750) * 60 + (f.connection ? CONNECTION_HOURS * 60 : 0));
@@ -841,16 +886,17 @@ function travel(from: { lat: number; lng: number } | null, to: { lat: number; ln
 const OUTDOORS = (p: Candidate) => p.kind === "beach" || p.kind === "trail" || isViewpoint(p);
 
 function hoursNote(p: Candidate, open: boolean | null): string {
-  if (OUTDOORS(p)) return p.kind === "trail" ? "Volte antes de escurecer" : "";
+  const H = X.hours;
+  if (OUTDOORS(p)) return p.kind === "trail" ? H.trailBack : "";
   const raw = p.tags.opening_hours;
   // Unknown hours: no line per item (the "Antes de ir" checklist covers it once).
   if (!raw) return "";
-  const plain = describeOpeningHours(raw);
-  if (!plain) return "Confira o horário antes de ir";
+  const plain = describeOpeningHours(raw, L);
+  if (!plain) return H.check;
   const hours = plain.charAt(0).toUpperCase() + plain.slice(1);
-  if (open === true) return `Aberto nesse horário · ${hours} (fonte: OpenStreetMap)`;
-  if (open === false) return `Pode estar fechado nesse horário · ${hours} (fonte: OpenStreetMap). Confira antes de ir`;
-  return `${hours} (fonte: OpenStreetMap). Confira antes de ir`;
+  if (open === true) return H.open(hours);
+  if (open === false) return H.maybeClosed(hours);
+  return H.plain(hours);
 }
 
 const hoursCache = new Map<string, WeekHours | null>();
@@ -982,8 +1028,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const used = new Set(skip);
   const pinned = new Set(pins.flatMap((d) => [...d.stops, d.rain]).filter((id): id is string => id !== null));
   /** Pinned places are reserved for their own slot, so no other slot takes them first. */
-  const taken = (id: string) => used.has(id) || pinned.has(id);
-  const regions = dayRegions(t, version.region, windFrom);
+  const taken = (id: string) => used.has(id) || pinned.has(id) || anchored.has(id);
+  const regions = [...dayRegions(t, version.region, windFrom)];
   const warnings: string[] = [];
   // "Já tenho reserva": the traveler's hotel is the base; otherwise the version's neighborhood.
   const ownLodging = t.hosp ? (D.places.lodging.find((p) => p.id === t.hosp) ?? D.extras.get(t.hosp) ?? null) : null;
@@ -1014,7 +1060,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const mountain = D.destination.kind === "mountain";
   // Places the traveler can pin: the curated ones and, once loaded, the search-only ones (Overture).
   // The engine never picks a search-only place by itself: they are not in D.places (the pools).
-  const byId = new Map<string, Candidate>([...D.extras.values(), ...Object.values(D.places).flat()].map((p) => [p.id, p]));
+  const byId = new Map<string, Candidate>([...D.extras.values(), ...D.strolls.values(), ...Object.values(D.places).flat()].map((p) => [p.id, p]));
 
   type Spec = { pool: Candidate[]; regions: RegionId[]; score: (p: Candidate) => number | null; maxKm: number; kmWeight: number; near: LatLng | null };
 
@@ -1073,22 +1119,23 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     return null;
   };
 
+  const W = X.why;
   const whyFor = (role: Role, slot: Slot, place: Candidate, ctx: DayCtx, near: LatLng | null): string[] => {
     switch (role) {
       case "trail":
-        return ["Você curte trilha e natureza", "Saia cedo: trilha pede luz do dia para voltar"];
+        return [...W.trail];
       case "culture":
-        if (place.tags.waterway === "waterfall") return ["Cachoeira da região"];
-        if (place.tags.natural === "peak") return ["Ponto alto, com vista da região"];
-        if (isViewpoint(place)) return ["Mirante com vista"];
-        if (place.tags.tourism === "museum" || place.tags.historic) return [isClassic(place) ? "Um clássico da cidade (tem página na Wikipédia)" : "Para conhecer a história do lugar"];
-        return isClassic(place) ? ["Um clássico da cidade (tem página na Wikipédia)"] : [];
+        if (place.tags.waterway === "waterfall") return [W.waterfall];
+        if (place.tags.natural === "peak") return [W.peak];
+        if (isViewpoint(place)) return [W.viewpoint];
+        if (place.tags.tourism === "museum" || place.tags.historic) return [isClassic(place) ? W.classicCity : W.history];
+        return isClassic(place) ? [W.classicCity] : [];
       case "beach":
         return beachWhy(t, place, ctx.region, windFrom);
       case "sunset":
-        return ["Mirante para ver o sol se pôr"];
+        return [W.sunset];
       case "night":
-        return ["Perto de onde vocês jantaram", "Música ao vivo: ainda não temos essa informação, confira"];
+        return [...W.night];
       case "meal": {
         const from = near ?? base.geo;
         const nearBase = slot === "dinner" && haversineKm(from, base.geo) <= 8;
@@ -1097,9 +1144,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     }
   };
 
-  /** The draft's first reason leads (it knows the place); the rule reasons follow, without repeats. */
+  /**
+   * The draft's first reason leads (it knows the place); the rule reasons follow, without repeats.
+   * Drafts are written in Portuguese: other languages use the rule reasons until their drafts exist (stage E2).
+   */
   const withDraftWhy = (place: Candidate, why: string[]): string[] => {
-    const lead = D.drafts.get(place.id)?.why_templates[0];
+    const lead = L === "pt" ? D.drafts.get(place.id)?.why_templates[0] : undefined;
     return lead ? [lead, ...why.filter((w) => w !== lead)].slice(0, 4) : why;
   };
 
@@ -1107,8 +1157,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const pinnedNotes = (slot: Slot, role: Role, p: Candidate, ctx: DayCtx, near: LatLng | null): string[] => {
     const draft = D.drafts.get(p.id);
     const blocked = draft ? draftBlocks(t, draft, fitCtx) : null;
-    if (blocked) return [`Escolha sua, fora do que indicaríamos (${blocked}): confira antes de ir`];
-    if (!specFor(role, slot, ctx, near).some((sp) => sp.score(p) !== null)) return ["Escolha sua, fora das nossas sugestões para este dia: confira acesso e horário"];
+    if (blocked) return [X.notes.blocked(blocked)];
+    if (!specFor(role, slot, ctx, near).some((sp) => sp.score(p) !== null)) return [X.notes.outside];
     return [];
   };
 
@@ -1119,6 +1169,68 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   };
   const rainSpec = (ctx: DayCtx): Spec[] => [{ pool: D.places.attraction, regions: [...ctx.nearby, "centro"], score: (p) => (isRainSpot(p) ? completeness(p) : null), maxKm: 12, kmWeight: 0.4, near: null }];
 
+  /** An afternoon opened on a regular day for a request ("Não quero perder") that fit nowhere else. */
+  const opened = new Map<number, Slot[]>();
+  const withAfternoon = (slots: Slot[]): Slot[] => {
+    if (slots.includes("afternoon")) return slots;
+    const at = slots.findIndex((x) => x === "sunset" || x === "dinner" || x === "night");
+    return at < 0 ? [...slots, "afternoon"] : [...slots.slice(0, at), "afternoon", ...slots.slice(at)];
+  };
+  /** Slots of a day: arrival and return days lose what does not fit around the tickets. */
+  const daySlots = (index: number, sunsetMin: number): Slot[] => {
+    let slots = slotsFor(t, index, dates.length, version.arrival);
+    // Opened for a request now, or by an earlier build whose pins ("fixo") reproduce that day: same slots again.
+    const dayPins = pins[index];
+    if (opened.get(index)?.includes("afternoon") || (dayPins && dayPins.stops.length !== slots.length && dayPins.stops.length === withAfternoon(slots).length)) slots = withAfternoon(slots);
+    if (index === 0 && t.chega && version.arrival.mode !== "local") {
+      const readyAt = toMinutes(t.chega) + ARRIVAL_SETTLE_MINUTES;
+      slots = slots.filter((slot) => anchorOf(t, slot, sunsetMin) >= readyAt);
+    }
+    if (index === dates.length - 1 && dates.length > 1 && t.parte && version.arrival.mode !== "local") {
+      const leaveBy = toMinutes(t.parte) - (version.arrival.mode === "flight" ? 180 : 90);
+      slots = slots.filter((slot) => anchorOf(t, slot, sunsetMin) + SLOT_LENGTH[slot] <= leaveBy);
+    }
+    return slots;
+  };
+
+  // "Não quero perder": place the requests first (day and slot), then the engine fills around them.
+  // What the traveler fixed by hand ("fixo") wins: a request already pinned somewhere is not placed again.
+  const requestedIds = new Set(t.quero.filter((id) => byId.has(id)));
+  const anchorAt = new Map<string, string>();
+  const anchorUnplaced: string[] = [];
+  if (requestedIds.size) {
+    const sunsets = dates.map((date) => toMinutes(sunsetLocal(date, base.geo.lat, base.geo.lng)));
+    const weekdays = dates.map((date) => new Date(`${date}T12:00:00Z`).getUTCDay());
+    const anchorDays: AnchorDay[] = dates.map((date, index) => ({
+      slots: daySlots(index, sunsets[index]!),
+      region: regions[index]!,
+      rainChance: D.climate.find((c) => c.region === regions[index] && c.month === month)?.rain_chance_by_day[Number(date.slice(8, 10)) - 1] ?? null,
+      edge: (index === 0 && version.arrival.mode !== "local") || (index === dates.length - 1 && dates.length > 1),
+      extra: (index === 0 && version.arrival.mode !== "local") || (index === dates.length - 1 && dates.length > 1) ? [] : (["afternoon"] as Slot[]),
+    }));
+    const anchorPlaces: AnchorPlace[] = [...requestedIds]
+      .filter((id) => !pinned.has(id))
+      .map((id) => {
+        const p = byId.get(id)!;
+        return { id, kind: p.kind, region: p.region, geo: p.geo, slots: preferredSlots(p.kind, isViewpoint(p) || p.tags.natural === "peak", isStroll(p)).filter((slot) => roleFor(slot, p) !== null) };
+      });
+    const plan = planAnchors(anchorPlaces, anchorDays, {
+      neighbors: (r) => neighborsOf(r),
+      isOpen: (id, day, slot) => !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
+      fixed: (day, slot) => {
+        const dayPins = pins[day];
+        const i = anchorDays[day]!.slots.indexOf(slot);
+        return Boolean(dayPins && dayPins.stops.length === anchorDays[day]!.slots.length && i >= 0 && dayPins.stops[i] !== null);
+      },
+    });
+    for (const [key, id] of plan.at) anchorAt.set(key, id);
+    for (const [day, region] of plan.regions) regions[day] = region;
+    for (const [day, slots] of plan.opened) opened.set(day, slots);
+    anchorUnplaced.push(...plan.unplaced);
+  }
+  /** Requests are reserved for their own slot, so no other slot takes them first. */
+  const anchored = new Set(anchorAt.values());
+
   const ctxs: DayCtx[] = [];
   let roadTipShown = false;
   const days: Day[] = dates.map((date, index) => {
@@ -1127,16 +1239,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const sunset = sunsetLocal(date, base.geo.lat, base.geo.lng);
     const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0 };
     ctxs.push(ctx);
-    let slots = slotsFor(t, index, dates.length, version.arrival);
     // Tickets: day 1 starts after landing, the transfer and check-in; the last day ends in time to leave.
-    if (index === 0 && t.chega && version.arrival.mode !== "local") {
-      const readyAt = toMinutes(t.chega) + ARRIVAL_SETTLE_MINUTES;
-      slots = slots.filter((slot) => anchorOf(t, slot, toMinutes(sunset)) >= readyAt);
-    }
-    if (index === dates.length - 1 && dates.length > 1 && t.parte && version.arrival.mode !== "local") {
-      const leaveBy = toMinutes(t.parte) - (version.arrival.mode === "flight" ? 180 : 90);
-      slots = slots.filter((slot) => anchorOf(t, slot, toMinutes(sunset)) + SLOT_LENGTH[slot] <= leaveBy);
-    }
+    const slots = daySlots(index, toMinutes(sunset));
     const dayPins = pins[index]?.stops.length === slots.length ? pins[index] : undefined;
     const stops: Stop[] = [];
     // Every day starts at the lodging, so the first stop is weighed by the distance from it
@@ -1147,12 +1251,15 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const add = (slot: Slot, role: Role, place: Candidate | null, notes: string[] = [], pinned = false) => {
       if (!place) return;
       used.add(place.id);
+      // A stroll shows as "Passeio por <bairro>" in the trip's language.
+      if (isStroll(place)) place = { ...place, name: strollName(L, place.name, D.destination.shortName) };
       const from = last ?? base.geo;
       const moved = travel(from, place.geo, month, version.local);
-      if (pinned && moved && moved.minutes > LONG_HOP_MINUTES) notes = [...notes, `~${moved.minutes} min do programa anterior`];
+      if (pinned && moved && moved.minutes > LONG_HOP_MINUTES) notes = [...notes, X.notes.hop(moved.minutes)];
       stops.push({
-        slot, role, place, why: withDraftWhy(place, whyFor(role, slot, place, ctx, last)), description: D.drafts.get(place.id)?.description ?? null, travel: travel(from, place.geo, month, version.local), from,
+        slot, role, place, why: withDraftWhy(place, whyFor(role, slot, place, ctx, last)), description: L === "pt" ? (D.drafts.get(place.id)?.description ?? null) : null, travel: travel(from, place.geo, month, version.local), from,
         start: "", end: "", hoursNote: "", closedAtStart: false, alternatives: [], swapTo: null, notes,
+        ...(requestedIds.has(place.id) ? { requested: true, why: [W.requested(regionLabel(place.region ?? region)), ...withDraftWhy(place, whyFor(role, slot, place, ctx, last))].slice(0, 4) } : {}),
       });
       last = place.geo;
     };
@@ -1163,6 +1270,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const pinnedPlace = pinnedId ? byId.get(pinnedId) : undefined;
       const pinnedRole = pinnedPlace ? roleFor(slot, pinnedPlace) : null;
       if (pinnedPlace && pinnedRole && !used.has(pinnedPlace.id)) return add(slot, pinnedRole, pinnedPlace, pinnedNotes(slot, pinnedRole, pinnedPlace, ctx, last), true);
+      const anchorPlace = byId.get(anchorAt.get(slotKey(index, slot)) ?? "");
+      const anchorRole = anchorPlace ? roleFor(slot, anchorPlace) : null;
+      // A request keeps only what matters: a profile/access conflict said plainly (kept because they asked), never "outside our suggestions".
+      if (anchorPlace && anchorRole && !used.has(anchorPlace.id)) {
+        const draft = D.drafts.get(anchorPlace.id);
+        const blocked = draft ? draftBlocks(t, draft, fitCtx) : null;
+        return add(slot, anchorRole, anchorPlace, blocked ? [X.notes.requestedBlocked(blocked)] : [], true);
+      }
 
       if (slot === "morning" || slot === "afternoon") {
         const wantTrail = trailAllowed(t) && slot === "morning" && index % 2 === 1;
@@ -1188,8 +1303,15 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     for (const stop of stops) {
       // Summer trails start early: strong sun from mid-morning, and the trail is emptier.
       const summerKids = stop.role === "beach" && hasSmallKids(t) && isHighSeason(month) && D.destination.kind === "beach";
+      // Mountain winter: fog and frost on the heights in the morning (views from ~10h); restaurants close early, dinner ~19h.
+      const mountainWinter = D.destination.kind === "mountain" && [6, 7, 8].includes(month);
+      const heights = stop.slot === "morning" && (isViewpoint(stop.place) || stop.place.tags.natural === "peak");
       const anchor =
-        stop.role === "trail" && stop.slot === "morning" && isHighSeason(month) && D.destination.kind === "beach"
+        mountainWinter && heights
+          ? Math.max(anchorOf(t, stop.slot, ctx.sunsetMin), 10 * 60)
+          : mountainWinter && stop.slot === "dinner"
+            ? Math.max(19 * 60, ctx.sunsetMin + 60)
+            : stop.role === "trail" && stop.slot === "morning" && isHighSeason(month) && D.destination.kind === "beach"
           ? Math.min(anchorOf(t, stop.slot, ctx.sunsetMin), 7 * 60 + 30)
           : summerKids
             ? stop.slot === "morning" ? 8 * 60 : 15 * 60 + 30 // strong sun 10h–15h: beach early and late
@@ -1211,28 +1333,26 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     // SC-401 is the road to the north of the island (spec: ~60k vehicles/day, up to 90k in season).
     // Said once, on the first day it applies: repeated every day it pushed each day's stops down.
     if (!roadTipShown && D.destination.id === "florianopolis" && isHighSeason(month) && stops.some((st) => st.place.region === "norte")) {
-      tips.push("Temporada: a SC-401, que leva ao Norte da Ilha, trava nos horários de praia; saia até as 8h");
+      tips.push(X.tips.sc401);
       roadTipShown = true;
     }
-    if (stops.some((s) => s.slot === "sunset")) tips.push(`Pôr do sol por volta das ${sunset}`);
+    if (stops.some((s) => s.slot === "sunset")) tips.push(X.tips.sunset(sunset));
     const proposalSpot = t.ocasiao === "proposal" && index === proposalDay(dates.length) ? stops.find((s) => s.slot === "sunset") : undefined;
     if (proposalSpot) {
-      proposalSpot.why = ["Bom lugar para o pedido: vista aberta no fim da tarde", ...proposalSpot.why].slice(0, 4);
+      proposalSpot.why = [W.proposal, ...proposalSpot.why].slice(0, 4);
       const proposalDinner = stops.find((s) => s.slot === "dinner");
-      tips.push(
-        `Dia do pedido: chegue ao mirante uns 30 min antes do pôr do sol (${sunset}) e ${proposalDinner ? `reserve o jantar no ${proposalDinner.place.name} com antecedência` : "reserve um jantar perto da hospedagem com antecedência"}`,
-      );
+      tips.push(X.tips.proposal(sunset, proposalDinner ? proposalDinner.place.name : null));
     }
     if (isHighSeason(month) && D.destination.kind === "beach" && hasSmallKids(t) && stops.some((s) => s.role === "beach")) {
-      tips.push("Sol forte das 10h às 15h: praia cedo e no fim da tarde, almoço e descanso na sombra no meio do dia");
+      tips.push(X.tips.kidsSun);
     }
-    if (isHighSeason(month) && D.destination.kind === "beach" && stops.some((s) => s.role === "trail")) tips.push("Trilha no verão: comece cedo, leve água, protetor e chapéu");
-    if (D.destination.kind === "mountain" && [6, 7, 8].includes(month)) tips.push("Frio de serra: manhãs com geada e neblina; leve casaco, gorro e luvas, e confira a estrada antes de subir aos mirantes");
+    if (isHighSeason(month) && D.destination.kind === "beach" && stops.some((s) => s.role === "trail")) tips.push(X.tips.trailSummer);
+    if (D.destination.kind === "mountain" && [6, 7, 8].includes(month)) tips.push(X.tips.mountainCold);
     const wantsNight = t.noite === "live_music" || t.noite === "party";
     const dinner = stops.find((s) => s.slot === "dinner");
     if (wantsNight && t.ritmo !== "intense" && dinner) {
       const bar = pick(specFor("night", "night", ctx, dinner.place.geo), taken);
-      if (bar) tips.push(`Quer esticar a noite? ${bar.name} fica a ${haversineKm(dinner.place.geo, bar.geo).toFixed(1).replace(".", ",")} km do jantar (opcional)`);
+      if (bar) tips.push(X.tips.nightOut(bar.name, haversineKm(dinner.place.geo, bar.geo)));
     }
 
     const titleStop = stops.find((s) => s.place.kind === "beach" || s.place.kind === "trail") ?? stops[0];
@@ -1240,14 +1360,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const shownRegion = mainStop?.place.region ?? region;
     const dayClimate = D.climate.find((c) => c.region === shownRegion && c.month === Number(date.slice(5, 7)));
     if (dayClimate?.sea_temp_c != null && dayClimate.sea_temp_c < 20 && stops.some((s) => s.place.kind === "beach")) {
-      tips.push(`Mar frio nesta época (~${Math.round(dayClimate.sea_temp_c)}°): praia para caminhar e ver a paisagem${hasSmallKids(t) ? "; leve agasalho para as crianças" : ""}`);
+      tips.push(X.tips.coldSea(Math.round(dayClimate.sea_temp_c), hasSmallKids(t)));
     }
     return {
       number: index + 1,
       date,
-      weekday: WEEKDAYS[weekdayIndex]!,
+      weekday: X.weekdays[weekdayIndex]!,
       region: shownRegion,
-      title: index === 0 && version.arrival.mode !== "local" ? `Chegada · ${regionLabel(shownRegion)}` : titleStop ? `${titleStop.place.name}` : regionLabel(shownRegion),
+      title: index === 0 && version.arrival.mode !== "local" ? X.day.arrival(regionLabel(shownRegion)) : titleStop ? `${titleStop.place.name}` : regionLabel(shownRegion),
       slots,
       free,
       stops,
@@ -1287,7 +1407,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   });
 
   if ((t.restricoes.includes("vegetarian") || t.restricoes.includes("vegan")) && !days.some((d) => d.stops.some((s) => s.why.some((w) => w.includes("vegetarian"))))) {
-    warnings.push("Ainda temos poucos restaurantes com opção vegetariana confirmada no mapa. Confira o cardápio antes de ir.");
+    warnings.push(X.warnings.vegetarian);
   }
 
   const lodgingTypes: Record<Category, string[]> = { mochileiro: ["hostel"], economico: ["hostel", "guest_house"], conforto: ["guest_house", "hotel", "apartment"], luxo: ["hotel"] };
@@ -1295,19 +1415,23 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     .filter((p) => (version.baseId.startsWith("region:") ? p.region === version.region : p.neighborhood === version.baseId) && lodgingTypes[version.category].includes(p.tags.tourism ?? ""))
     .sort((a, b) => completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1))
     .slice(0, 3);
-  if (!lodging.length) warnings.push(`Ainda não temos hospedagens ${categoryLabel(version.category).toLowerCase()} mapeadas em ${version.baseName}.`);
+  if (!lodging.length) warnings.push(X.warnings.noLodging(categoryLabel(version.category, L), version.baseName));
 
   const sides = D.destination.windSides;
   const windNote =
     windFrom && sides
-      ? `Em ${MONTHS[month - 1]}, o vento costuma vir de ${WIND_LABEL[windFrom]} (média de 10 anos). ${SOUTHERLY.test(windFrom) ? `Com vento sul, as praias do ${regionLabel(sides.southerly)} ficam mais protegidas.` : NORTHERLY.test(windFrom) ? `Com vento norte, as praias do ${regionLabel(sides.northerly)} ficam mais protegidas.` : "Esse vento não favorece um lado da ilha; escolhemos praias pelo seu perfil."}`
+      ? X.notesTrip.wind(
+          X.months[month - 1]!,
+          X.wind[windFrom] ?? windFrom,
+          SOUTHERLY.test(windFrom) ? { kind: "south", region: regionLabel(sides.southerly) } : NORTHERLY.test(windFrom) ? { kind: "north", region: regionLabel(sides.northerly) } : null,
+        )
       : null;
   const seasonNote = isHighSeason(month)
     ? D.destination.kind === "mountain"
-      ? "Alta temporada de inverno: pousadas e restaurantes lotam nos fins de semana de frio; reserve com antecedência."
-      : "Alta temporada: filas, trânsito e reservas obrigatórias em muitos restaurantes."
+      ? X.notesTrip.mountainSeason
+      : X.notesTrip.beachSeason
     : month === 7
-      ? "Férias escolares de julho (as datas variam por estado): mais famílias viajando, reserve a hospedagem com antecedência."
+      ? X.notesTrip.july
       : null;
 
   const arrival = arrivalLegs(t, version.arrival, base.geo, baseName, month, version.local);
@@ -1316,44 +1440,53 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const departureLegsList = departureLegs(t, version.arrival, lastStop?.place.geo ?? base.geo, lastStop?.place.name ?? baseName, month, version.local);
   // With a ticket: leave so that the legs before the trip home (transfer, check-in) end at its time.
   // Without: an assumption shown as such, 45 min after the last stop (bags, check-out).
-  const main = departureLegsList.findIndex((l) => /^(Voo|Ônibus|Carro)\b/.test(l.label));
+  const main = departureLegsList.findIndex((l) => l.kind === "flight" || l.kind === "bus" || l.kind === "car");
   const beforeMain = departureLegsList.slice(0, Math.max(0, main)).reduce((sum, l) => sum + l.minutes, 0);
   const departure = departureLegsList.length
     ? t.parte && version.arrival.mode !== "local"
       ? { leaveAt: clock(toMinutes(t.parte) - beforeMain), legs: departureLegsList, assumed: false }
       : { leaveAt: clock((lastStop ? toMinutes(lastStop.end) : 12 * 60) + 45), legs: departureLegsList, assumed: true }
     : null;
-  return { version, days, lodging, arrivalLegs: arrival, departure, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, warnings };
+  const placedIds = new Set(days.flatMap((d) => d.stops.filter((st) => st.requested).map((st) => st.place.id)));
+  const unplaced = [...requestedIds]
+    .filter((id) => !placedIds.has(id))
+    .map((id) => byId.get(id)!)
+    .map((p) => ({ id: p.id, name: isStroll(p) ? strollName(L, p.name, D.destination.shortName) : p.name }));
+  void anchorUnplaced; // the final list also catches requests whose slot vanished (tickets) or were moved by hand
+  return { version, days, lodging, arrivalLegs: arrival, departure, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, warnings, requested: [...placedIds], unplaced };
 }
 
 function beachWhy(t: TripParams, p: Candidate, region: RegionId, windFrom: string | null): string[] {
+  const W = textOf(t.lang).why;
   const why: string[] = [];
   const sides = D.destination.windSides;
-  if (sides && windFrom && SOUTHERLY.test(windFrom) && region === sides.southerly) why.push("Protegida do vento sul, comum neste mês");
-  if (sides && windFrom && NORTHERLY.test(windFrom) && region === sides.northerly) why.push("Protegida do vento norte, comum neste mês");
-  if (isSurf(p)) why.push("Praia de surfe, com ondas");
-  if (isClassic(p) && (t.conhece === "first_time" || t.badalado === "popular")) why.push("Um clássico para quem vem pela primeira vez");
-  if (!isClassic(p) && !CROWDED_BEACHES.has(p.id) && (t.badalado === "hidden" || t.conhece === "knows_well")) why.push("Menos conhecida pelos turistas");
-  if (!why.length) why.push(`${regionLabel(p.region ?? region)}, perto do resto do dia`);
+  if (sides && windFrom && SOUTHERLY.test(windFrom) && region === sides.southerly) why.push(W.windSouth);
+  if (sides && windFrom && NORTHERLY.test(windFrom) && region === sides.northerly) why.push(W.windNorth);
+  if (isSurf(p)) why.push(W.surf);
+  if (isClassic(p) && (t.conhece === "first_time" || t.badalado === "popular")) why.push(W.classicFirst);
+  if (!isClassic(p) && !CROWDED_BEACHES.has(p.id) && (t.badalado === "hidden" || t.conhece === "knows_well")) why.push(W.lessKnown);
+  if (!why.length) why.push(W.nearRest(regionLabel(p.region ?? region)));
   const access = BEACH_ACCESS[p.id];
-  if (access) why.push(access.note);
-  if (NATURISM_BEACHES.has(p.id)) why.push("Praia oficial de naturismo");
+  if (access) why.push(textOf(t.lang).beachAccess[p.id] ?? access.note);
+  if (NATURISM_BEACHES.has(p.id)) why.push(W.naturism);
   return why;
 }
 
 function restaurantWhy(t: TripParams, p: Candidate, slot: Slot, near: { lat: number; lng: number }, nearLodging: boolean): string[] {
+  const T = textOf(t.lang);
+  const W = T.why;
   const why: string[] = [];
   const cuisine = p.tags.cuisine;
-  if (cuisine) why.push(`Cozinha: ${cuisine.split(";").map((c) => CUISINE_PT[c.trim()] ?? c.trim().replace(/_/g, " ")).join(", ")}`);
+  if (cuisine) why.push(W.cuisine(cuisine.split(";").map((c) => T.cuisine[c.trim()] ?? c.trim().replace(/_/g, " ")).join(", ")));
   for (const style of t.comida) if (CUISINE_FOR[style]?.test(cuisine ?? "") && style !== "quiet") {
-    why.push("Combina com o jeito que vocês gostam de comer");
+    why.push(W.food);
     break;
   }
   const km = Math.max(0.1, Math.round(haversineKm(near, p.geo) * 10) / 10);
   // Same reference as the travel leg drawn above the stop (the previous stop), so the numbers agree.
-  why.push(nearLodging ? "Perto da sua hospedagem, para jantar sem pegar estrada de novo" : `A ${km.toString().replace(".", ",")} km ${slot === "lunch" ? "do passeio da manhã" : "do programa anterior"}`);
-  if (p.tags["diet:vegetarian"] === "yes" || p.tags["diet:vegetarian"] === "only") why.push("Tem opção vegetariana (OpenStreetMap)");
-  return why.length ? why : ["Perto do roteiro do dia"];
+  why.push(nearLodging ? W.nearLodging : W.kmFrom(km, slot === "lunch"));
+  if (p.tags["diet:vegetarian"] === "yes" || p.tags["diet:vegetarian"] === "only") why.push(W.vegetarian);
+  return why.length ? why : [W.nearDay];
 }
 
 export const fmt = (value: number) => value.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
@@ -1405,30 +1538,32 @@ function cuisineFactor(cuisine: string, cafe: boolean): number {
   return 1;
 }
 
-export function placePrice(p: Candidate, category: Category): PriceTag {
-  if (p.tags.fee === "no") return { kind: "free", label: "Gratuito (OpenStreetMap)" };
-  if (p.kind === "beach") return { kind: "free", label: "Gratuito: praia é de acesso público" };
-  if (isViewpoint(p)) return { kind: "free", label: "Gratuito" };
-  if (p.kind === "trail") return { kind: "check", label: "Em geral sem ingresso: confira" };
+export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"): PriceTag {
+  const P = textOf(lang).price;
+  if (isStroll(p)) return { kind: "free", label: P.stroll };
+  if (p.tags.fee === "no") return { kind: "free", label: P.freeOsm };
+  if (p.kind === "beach") return { kind: "free", label: P.freeBeach };
+  if (isViewpoint(p)) return { kind: "free", label: P.free };
+  if (p.kind === "trail") return { kind: "check", label: P.trail };
   if (p.kind === "restaurant") {
     const [min, max] = EXAMPLE_ITEM_PRICES.meal[category];
     const f = cuisineFactor(p.tags.cuisine ?? "", p.tags.amenity === "cafe");
     const r10 = (v: number) => Math.round(v / 5) * 5;
-    return range(r10(min * f), r10(max * f), "por pessoa");
+    return range(r10(min * f), r10(max * f), P.perPerson);
   }
   if (p.kind === "bar") {
     const [min, max] = EXAMPLE_ITEM_PRICES.bar[category];
-    return range(min, max, "por pessoa");
+    return range(min, max, P.perPerson);
   }
-  if (p.kind === "attraction") return p.tags.historic === "church" ? { kind: "check", label: "Em geral gratuito: confira" } : range(...EXAMPLE_ITEM_PRICES.attraction, "por pessoa");
-  if (p.kind === "lodging") return lodgingPrice(category);
-  return { kind: "check", label: "Preço a confirmar" };
+  if (p.kind === "attraction") return p.tags.historic === "church" ? { kind: "check", label: P.church } : range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson);
+  if (p.kind === "lodging") return lodgingPrice(category, lang);
+  return { kind: "check", label: P.unknown };
 }
 
-export function lodgingPrice(category: Category): PriceTag {
+export function lodgingPrice(category: Category, lang: Lang = "pt"): PriceTag {
   const night = EXAMPLE_PRICES.lodgingNight[category];
   const [lo, hi] = EXAMPLE_ITEM_PRICES.lodgingSpread;
-  return range(night * lo, night * hi, "por noite");
+  return range(night * lo, night * hi, textOf(lang).price.perNight);
 }
 
 /** Arrival cost per person, from the same estimate used in the budget. */
@@ -1438,6 +1573,7 @@ export function arrivalPrice(t: TripParams, version: Version): PriceTag | null {
   const people = Math.max(1, travelerCount(t));
   const [lo, hi] = EXAMPLE_ITEM_PRICES.transportSpread;
   const perPerson = version.arrival.mode === "own_car" ? line.value : line.value / people;
-  return range(perPerson * lo, perPerson * hi, version.arrival.mode === "own_car" ? "ida e volta, o carro" : "ida e volta, por pessoa");
+  const P = textOf(t.lang).price;
+  return range(perPerson * lo, perPerson * hi, version.arrival.mode === "own_car" ? P.roundTripCar : P.roundTripPerson);
 }
 
