@@ -15,27 +15,47 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Avencal.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
-  "mirante-de-urubici": {
-    "file": "Mirante em urubici - panoramio.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Mirante_em_urubici_-_panoramio.jpg/1280px-Mirante_em_urubici_-_panoramio.jpg",
+  "cascata-veu-de-noiva": {
+    "file": "Cascade Bridal Veil (Cascata Véu de Noiva).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Cascade_Bridal_Veil_%28Cascata_V%C3%A9u_de_Noiva%29.jpg/1280px-Cascade_Bridal_Veil_%28Cascata_V%C3%A9u_de_Noiva%29.jpg",
     "width": 1280,
-    "height": 950,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Mirante_em_urubici_-_panoramio.jpg",
-    "author": "titoprotasio",
+    "height": 853,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Cascade_Bridal_Veil_(Cascata_V%C3%A9u_de_Noiva).jpg",
+    "author": "Raphael Ribeiro Silva",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "quality": null,
-    "score": 75,
+    "score": 80,
     "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Mirante_em_urubici_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Cascade_Bridal_Veil_(Cascata_V%C3%A9u_de_Noiva).jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "cavernas-do-rio-dos-bugres": {
+    "file": "Interior e suas casas.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Interior_e_suas_casas.jpg/1280px-Interior_e_suas_casas.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Interior_e_suas_casas.jpg",
+    "author": "Alexbnu",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Interior_e_suas_casas.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -55,7 +75,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Morro_da_Igreja_-_Pedra_Furada_-_Zoom_-_1.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   }

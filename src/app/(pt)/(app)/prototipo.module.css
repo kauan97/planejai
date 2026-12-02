@@ -4804,20 +4804,13 @@
   border-radius: var(--r-sm);
 }
 
-.contentThumbEmpty {
-  width: 88px;
-  aspect-ratio: 1;
-  border-radius: var(--r-sm);
-  background: var(--surface-2);
+.contentPlace.contentPlaceNoPhoto {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 720px) {
   .contentPlaceThumb {
     grid-template-columns: 120px minmax(0, 1fr);
-  }
-
-  .contentThumbEmpty {
-    width: 120px;
   }
 }
 

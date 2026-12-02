@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
@@ -61,7 +61,11 @@ export const RuntimeDraft = PlaceDraft.pick({
 }).extend({ constraints: PlaceDraft.shape.constraints.partial() });
 export type RuntimeDraft = z.infer<typeof RuntimeDraft>;
 
-export const RuntimePhoto = Photo.pick({ url: true, width: true, height: true, page_url: true, author: true, license: true, license_url: true });
+export const RuntimePhoto = Photo.pick({ url: true, width: true, height: true, page_url: true, author: true, license: true, license_url: true }).extend({
+  /** "unsplash" for a curated stock photo (hotlinked, sized with &w=); absent for Wikimedia Commons. */
+  source: z.literal("unsplash").optional(),
+  author_url: z.string().url().optional(),
+});
 export type RuntimePhoto = z.infer<typeof RuntimePhoto>;
 
 export const RuntimeData = z.object({
@@ -126,13 +130,21 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
       .filter(([id, p]) => shownIds.has(id) && (p.reviewed || p.quality !== null))
       .sort(([a], [b]) => (a < b ? -1 : 1))
       .map(([id, { url, width, height, page_url, author, license, license_url }]) => [id, { url, width, height, page_url, author, license, license_url }]),
-  );
+  ) as Record<string, RuntimePhoto>;
+  // Curated stock photos (Unsplash) win over Commons: chosen and checked by agents for the guides.
+  const stockPath = join(dir, "photos-stock.json");
+  const stock = existsSync(stockPath) ? StockPhotos.parse(readJson(stockPath)) : {};
+  for (const [id, p] of Object.entries(stock)) {
+    if (!shownIds.has(id)) continue;
+    photos[id] = { url: p.url, width: p.width, height: p.height, page_url: p.page_url, author: p.author, author_url: p.author_url, license: "Unsplash", license_url: "https://unsplash.com/license", source: "unsplash" };
+  }
+  const sortedPhotos = Object.fromEntries(Object.entries(photos).sort(([a], [b]) => (a < b ? -1 : 1)));
 
   return {
     places: places as RuntimeData["places"],
     neighborhoods: byId(neighborhoods),
     climate: ClimateMonth.array().parse(readJson(join(dir, "climate.json"))),
-    photos,
+    photos: sortedPhotos,
     drafts: byId(
       [...drafts.values()]
         .filter((d) => shownIds.has(d.id))
@@ -214,7 +226,7 @@ export const PREVIEW_PHOTOS = 5;
 export type PreviewPhoto = { name: string; url: string; width: number; height: number; author: string; license: string; page_url: string };
 
 /** Commons thumbnails at 960 px (a standard Commons size; 640 is refused): sharp on a ~480 px slide at 2x. */
-const thumb960 = (url: string) => url.replace(/\/1280px-/, "/960px-");
+const thumb960 = (p: RuntimePhoto) => (p.source === "unsplash" ? `${p.url}&w=960&q=75&auto=format&fit=max` : p.url.replace(/\/1280px-/, "/960px-"));
 
 /**
  * Up to PREVIEW_PHOTOS landscape photos, alternating viewpoints and beaches/trails (a viewpoint first:
@@ -233,7 +245,7 @@ export function destinationPreview(data: RuntimeData): PreviewPhoto[] {
     if (views[i]) picked.push(views[i]!);
     if (rest[i] && picked.length < PREVIEW_PHOTOS) picked.push(rest[i]!);
   }
-  return picked.map(([id, p]) => ({ name: names.get(id)!.name, url: thumb960(p.url), width: 960, height: Math.round((960 * p.height) / p.width), author: p.author, license: p.license, page_url: p.page_url }));
+  return picked.map(([id, p]) => ({ name: names.get(id)!.name, url: thumb960(p), width: 960, height: Math.round((960 * p.height) / p.width), author: p.author, license: p.license, page_url: p.page_url }));
 }
 
 export const previewSource = (previews: Record<string, PreviewPhoto[]>) =>

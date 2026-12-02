@@ -15,7 +15,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Fonte_na_trilha_%22Caminho_da_Gurita%22.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -35,7 +35,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Farol_de_Naufragados.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -55,7 +55,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Casa_da_Alf%C3%A2ndega.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -75,27 +75,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Casa_da_Literatura_Cruz_e_Sousa_-_03.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "catedral-metropolitana": {
-    "file": "Catedral metropolitana de Florianópolis. Florianópolis-SC-Brasil - panoramio.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Catedral_metropolitana_de_Florian%C3%B3polis._Florian%C3%B3polis-SC-Brasil_-_panoramio.jpg/1280px-Catedral_metropolitana_de_Florian%C3%B3polis._Florian%C3%B3polis-SC-Brasil_-_panoramio.jpg",
+    "file": "Catedral Metropolitana de Florianópolis - Florianópolis - 20220908145720.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Catedral_Metropolitana_de_Florian%C3%B3polis_-_Florian%C3%B3polis_-_20220908145720.jpg/1280px-Catedral_Metropolitana_de_Florian%C3%B3polis_-_Florian%C3%B3polis_-_20220908145720.jpg",
     "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Catedral_metropolitana_de_Florian%C3%B3polis._Florian%C3%B3polis-SC-Brasil_-_panoramio.jpg",
-    "author": "Antônio João",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "height": 1279,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Florian%C3%B3polis_-_Florian%C3%B3polis_-_20220908145720.jpg",
+    "author": "Agnaldo Servo",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 65,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Catedral_metropolitana_de_Florian%C3%B3polis._Florian%C3%B3polis-SC-Brasil_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Florian%C3%B3polis_-_Florian%C3%B3polis_-_20220908145720.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -115,7 +115,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Sala_no_pal%C3%A1cio_Cruz_e_Souza.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -135,7 +135,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Cruz_e_Souza,_local_onde_abriga_o_Museu_Hist%C3%B3rico_de_Santa_Catarina.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -155,7 +155,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Florian%C3%B3polis_SC_Brasil_-_Pra%C3%A7a_Fernando_Machado_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -175,7 +175,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Fortaleza_de_Nossa_Senhora_da_Concei%C3%A7%C3%A3o_de_Ara%C3%A7atuba,_Florian%C3%B3polis,_SC,_Brasil.JPG",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -195,27 +195,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Quartel_da_tropa_Ratones.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "fortaleza-de-sao-jose-da-ponta-grossa": {
-    "file": "Fortaleza Sao Jose-Florianopolis-Brasil.JPG",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Fortaleza_Sao_Jose-Florianopolis-Brasil.JPG/1280px-Fortaleza_Sao_Jose-Florianopolis-Brasil.JPG",
+    "file": "Forte S.Jose da Ponta Grossa.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Forte_S.Jose_da_Ponta_Grossa.jpg/1280px-Forte_S.Jose_da_Ponta_Grossa.jpg",
     "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Fortaleza_Sao_Jose-Florianopolis-Brasil.JPG",
-    "author": "Lionel Baur",
-    "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "height": 720,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Forte_S.Jose_da_Ponta_Grossa.jpg",
+    "author": "Rodrigo de Oliveira Santos",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "quality": null,
     "score": 80,
-    "reviewed": false,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Fortaleza_Sao_Jose-Florianopolis-Brasil.JPG",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Forte_S.Jose_da_Ponta_Grossa.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -235,7 +235,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Centro,_Florian%C3%B3polis_-_SC,_Brazil_-_panoramio_(2).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -255,7 +255,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Florian%C3%B3polis_SC_Brasil_-_Ponte_Herc%C3%ADlio_Luz_-_panoramio_(1).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -275,347 +275,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Jardim_Bot%C3%A2nico_de_Florian%C3%B3polis_-_caminho_entrada.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
-  "jurere": {
-    "file": "Praia de Jurerê Internacional.JPG",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Praia_de_Jurer%C3%AA_Internacional.JPG/1280px-Praia_de_Jurer%C3%AA_Internacional.JPG",
-    "width": 1280,
-    "height": 706,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Praia_de_Jurer%C3%AA_Internacional.JPG",
-    "author": "Rafael Bernardino Mattei",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": true,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Praia_de_Jurer%C3%AA_Internacional.JPG",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "mirante-da-beira-mar": {
-    "file": "Florianópolis Sc Brasil - Av. Beiramar - panoramio.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Florian%C3%B3polis_Sc_Brasil_-_Av._Beiramar_-_panoramio.jpg/1280px-Florian%C3%B3polis_Sc_Brasil_-_Av._Beiramar_-_panoramio.jpg",
+  "mercado-publico-aldirio-simoes": {
+    "file": "Mercado Público tem muita história para contar.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg/1280px-Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg",
     "width": 1280,
     "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Florian%C3%B3polis_Sc_Brasil_-_Av._Beiramar_-_panoramio.jpg",
-    "author": "Josue Marinho",
-    "license": "CC BY 3.0",
-    "license_url": "https://creativecommons.org/licenses/by/3.0",
-    "quality": null,
-    "score": 55,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Florian%C3%B3polis_Sc_Brasil_-_Av._Beiramar_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "mirante-da-boa-vista": {
-    "file": "Trilha Boa Vista.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Trilha_Boa_Vista.jpg/1280px-Trilha_Boa_Vista.jpg",
-    "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Trilha_Boa_Vista.jpg",
-    "author": "Canalphf",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg",
+    "author": "Luluhgomes",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "quality": null,
-    "score": 80,
+    "score": 50,
     "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Trilha_Boa_Vista.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "mirante-da-lagoa-da-conceicao": {
-    "file": "Praias e Dunas de Florianópilis 08.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg/1280px-Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg",
-    "width": 1280,
-    "height": 720,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg",
-    "author": "Maikon Almeida",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": true,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "mirante-da-praia-brava": {
-    "file": "Floripa aos olhos de uma Paulistana (8410212710).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Floripa_aos_olhos_de_uma_Paulistana_%288410212710%29.jpg/1280px-Floripa_aos_olhos_de_uma_Paulistana_%288410212710%29.jpg",
-    "width": 1280,
-    "height": 722,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8410212710).jpg",
-    "author": "Andreia Reis from São Paulo, Brasil",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": true,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8410212710).jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "mirante-de-lagoinha": {
-    "file": "Lagoinha - panoramio - Cleison Cipriani.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Lagoinha_-_panoramio_-_Cleison_Cipriani.jpg/1280px-Lagoinha_-_panoramio_-_Cleison_Cipriani.jpg",
-    "width": 1280,
-    "height": 851,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Lagoinha_-_panoramio_-_Cleison_Cipriani.jpg",
-    "author": "Cleison Cipriani",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "quality": null,
-    "score": 55,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Lagoinha_-_panoramio_-_Cleison_Cipriani.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "mirante-do-morro-da-cruz": {
-    "file": "DSC0678 (24111806144).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/DSC0678_%2824111806144%29.jpg/1280px-DSC0678_%2824111806144%29.jpg",
-    "width": 1280,
-    "height": 848,
-    "page_url": "https://commons.wikimedia.org/wiki/File:DSC0678_(24111806144).jpg",
-    "author": "Papa Pic from Eldorado, Argentina",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "quality": null,
-    "score": 55,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:DSC0678_(24111806144).jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "mirante-do-morro-das-pedras": {
-    "file": "Alto do Morro das Pedras - Vista Praia da Armação By Mauro Soares - panoramio.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Alto_do_Morro_das_Pedras_-_Vista_Praia_da_Arma%C3%A7%C3%A3o_By_Mauro_Soares_-_panoramio.jpg/1280px-Alto_do_Morro_das_Pedras_-_Vista_Praia_da_Arma%C3%A7%C3%A3o_By_Mauro_Soares_-_panoramio.jpg",
-    "width": 1280,
-    "height": 720,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Alto_do_Morro_das_Pedras_-_Vista_Praia_da_Arma%C3%A7%C3%A3o_By_Mauro_Soares_-_panoramio.jpg",
-    "author": "Mauro Soares",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "quality": null,
-    "score": 55,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Alto_do_Morro_das_Pedras_-_Vista_Praia_da_Arma%C3%A7%C3%A3o_By_Mauro_Soares_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "monumento-a-paz-baha-i": {
-    "file": "Monumento paz bahai 1.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Monumento_paz_bahai_1.jpg/1280px-Monumento_paz_bahai_1.jpg",
-    "width": 1280,
-    "height": 720,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Monumento_paz_bahai_1.jpg",
-    "author": "Rachmaninoff",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 55,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Monumento_paz_bahai_1.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "museu-da-escola-catarinense": {
-    "file": "Fachada MESC 2.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Fachada_MESC_2.jpg/1280px-Fachada_MESC_2.jpg",
-    "width": 1280,
-    "height": 853,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Fachada_MESC_2.jpg",
-    "author": "Museu da Escola Catarinense",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Fachada_MESC_2.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "museu-da-imagem-e-do-som-de-santa-catarina": {
-    "file": "MIS de Santa Catarina.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/MIS_de_Santa_Catarina.jpg/1280px-MIS_de_Santa_Catarina.jpg",
-    "width": 1280,
-    "height": 622,
-    "page_url": "https://commons.wikimedia.org/wiki/File:MIS_de_Santa_Catarina.jpg",
-    "author": "Ajmcbarreto",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:MIS_de_Santa_Catarina.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "museu-de-arte-de-santa-catarina": {
-    "file": "Museu de Arte de Santa Catarina.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Museu_de_Arte_de_Santa_Catarina.jpg/1280px-Museu_de_Arte_de_Santa_Catarina.jpg",
-    "width": 1280,
-    "height": 720,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_Santa_Catarina.jpg",
-    "author": "Rachmaninoff",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_Santa_Catarina.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "museu-do-homem-do-sambaqui": {
-    "file": "Museu Homem do Sambaqui 1.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Museu_Homem_do_Sambaqui_1.jpg/1280px-Museu_Homem_do_Sambaqui_1.jpg",
-    "width": 1280,
-    "height": 848,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Museu_Homem_do_Sambaqui_1.jpg",
-    "author": "Isabel Rodrigues Pereira",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Museu_Homem_do_Sambaqui_1.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "museu-historico-de-santa-catarina": {
-    "file": "Museu Histórico de Santa Catarina 02.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Museu_Hist%C3%B3rico_de_Santa_Catarina_02.jpg/1280px-Museu_Hist%C3%B3rico_de_Santa_Catarina_02.jpg",
-    "width": 1280,
-    "height": 622,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B3rico_de_Santa_Catarina_02.jpg",
-    "author": "Ajmcbarreto",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Museu_Hist%C3%B3rico_de_Santa_Catarina_02.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "palacio-cruz-e-sousa": {
-    "file": "Palácio Cruz e Sousa 02.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pal%C3%A1cio_Cruz_e_Sousa_02.jpg/1280px-Pal%C3%A1cio_Cruz_e_Sousa_02.jpg",
-    "width": 1280,
-    "height": 622,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Cruz_e_Sousa_02.jpg",
-    "author": "Ajmcbarreto",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 55,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Cruz_e_Sousa_02.jpg",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "parque-da-luz": {
-    "file": "Ponte Colombo Salles e Ponte Hercílio Luz, Florianópolis, Brasil.JPG",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz%2C_Florian%C3%B3polis%2C_Brasil.JPG/1280px-Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz%2C_Florian%C3%B3polis%2C_Brasil.JPG",
-    "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz,_Florian%C3%B3polis,_Brasil.JPG",
-    "author": "Eugenio Hansen, OFS",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz,_Florian%C3%B3polis,_Brasil.JPG",
-        "fetched_at": "2026-11-09"
-      }
-    ]
-  },
-  "ponte-hercilio-luz": {
-    "file": "Ponte Hercílio Luz - Florianópolis - 20220911165825.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg/1280px-Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg",
-    "width": 1280,
-    "height": 720,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg",
-    "author": "Agnaldo Servo",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "quality": null,
-    "score": 80,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -635,7 +315,367 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "mirante-da-beira-mar": {
+    "file": "Florianópolis Sc Brasil - Av. Beiramar - panoramio.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Florian%C3%B3polis_Sc_Brasil_-_Av._Beiramar_-_panoramio.jpg/1280px-Florian%C3%B3polis_Sc_Brasil_-_Av._Beiramar_-_panoramio.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Florian%C3%B3polis_Sc_Brasil_-_Av._Beiramar_-_panoramio.jpg",
+    "author": "Josue Marinho",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Florian%C3%B3polis_Sc_Brasil_-_Av._Beiramar_-_panoramio.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "mirante-da-boa-vista": {
+    "file": "Trilha Boa Vista.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Trilha_Boa_Vista.jpg/1280px-Trilha_Boa_Vista.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Trilha_Boa_Vista.jpg",
+    "author": "Canalphf",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Trilha_Boa_Vista.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "mirante-da-lagoa-da-conceicao": {
+    "file": "Praias e Dunas de Florianópilis 08.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg/1280px-Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg",
+    "width": 1280,
+    "height": 720,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg",
+    "author": "Maikon Almeida",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "mirante-da-praia-brava": {
+    "file": "Floripa aos olhos de uma Paulistana (8410212710).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Floripa_aos_olhos_de_uma_Paulistana_%288410212710%29.jpg/1280px-Floripa_aos_olhos_de_uma_Paulistana_%288410212710%29.jpg",
+    "width": 1280,
+    "height": 722,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8410212710).jpg",
+    "author": "Andreia Reis from São Paulo, Brasil",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8410212710).jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "mirante-de-lagoinha": {
+    "file": "Lagoinha - panoramio - Cleison Cipriani.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Lagoinha_-_panoramio_-_Cleison_Cipriani.jpg/1280px-Lagoinha_-_panoramio_-_Cleison_Cipriani.jpg",
+    "width": 1280,
+    "height": 851,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Lagoinha_-_panoramio_-_Cleison_Cipriani.jpg",
+    "author": "Cleison Cipriani",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Lagoinha_-_panoramio_-_Cleison_Cipriani.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "mirante-do-morro-da-cruz": {
+    "file": "DSC0678 (24111806144).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/DSC0678_%2824111806144%29.jpg/1280px-DSC0678_%2824111806144%29.jpg",
+    "width": 1280,
+    "height": 848,
+    "page_url": "https://commons.wikimedia.org/wiki/File:DSC0678_(24111806144).jpg",
+    "author": "Papa Pic from Eldorado, Argentina",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:DSC0678_(24111806144).jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "mirante-do-morro-das-pedras": {
+    "file": "Alto do Morro das Pedras - Vista Praia da Armação By Mauro Soares - panoramio.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Alto_do_Morro_das_Pedras_-_Vista_Praia_da_Arma%C3%A7%C3%A3o_By_Mauro_Soares_-_panoramio.jpg/1280px-Alto_do_Morro_das_Pedras_-_Vista_Praia_da_Arma%C3%A7%C3%A3o_By_Mauro_Soares_-_panoramio.jpg",
+    "width": 1280,
+    "height": 720,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Alto_do_Morro_das_Pedras_-_Vista_Praia_da_Arma%C3%A7%C3%A3o_By_Mauro_Soares_-_panoramio.jpg",
+    "author": "Mauro Soares",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Alto_do_Morro_das_Pedras_-_Vista_Praia_da_Arma%C3%A7%C3%A3o_By_Mauro_Soares_-_panoramio.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "monumento-a-paz-baha-i": {
+    "file": "Monumento paz bahai 1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Monumento_paz_bahai_1.jpg/1280px-Monumento_paz_bahai_1.jpg",
+    "width": 1280,
+    "height": 720,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Monumento_paz_bahai_1.jpg",
+    "author": "Rachmaninoff",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Monumento_paz_bahai_1.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "monumento-natural-municipal-da-lagoa-do-peri": {
+    "file": "Lagoadoperi joaopereira 07.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Lagoadoperi_joaopereira_07.jpg/1280px-Lagoadoperi_joaopereira_07.jpg",
+    "width": 1280,
+    "height": 1707,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Lagoadoperi_joaopereira_07.jpg",
+    "author": "Joaomanjericao",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 55,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Lagoadoperi_joaopereira_07.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "museu-da-escola-catarinense": {
+    "file": "Fachada MESC 2.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Fachada_MESC_2.jpg/1280px-Fachada_MESC_2.jpg",
+    "width": 1280,
+    "height": 853,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Fachada_MESC_2.jpg",
+    "author": "Museu da Escola Catarinense",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Fachada_MESC_2.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "museu-da-imagem-e-do-som-de-santa-catarina": {
+    "file": "MIS de Santa Catarina.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/MIS_de_Santa_Catarina.jpg/1280px-MIS_de_Santa_Catarina.jpg",
+    "width": 1280,
+    "height": 622,
+    "page_url": "https://commons.wikimedia.org/wiki/File:MIS_de_Santa_Catarina.jpg",
+    "author": "Ajmcbarreto",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:MIS_de_Santa_Catarina.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "museu-de-arte-de-santa-catarina": {
+    "file": "Museu de Arte de Santa Catarina.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Museu_de_Arte_de_Santa_Catarina.jpg/1280px-Museu_de_Arte_de_Santa_Catarina.jpg",
+    "width": 1280,
+    "height": 720,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_Santa_Catarina.jpg",
+    "author": "Rachmaninoff",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_Santa_Catarina.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "museu-do-homem-do-sambaqui": {
+    "file": "Museu Homem do Sambaqui 1.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Museu_Homem_do_Sambaqui_1.jpg/1280px-Museu_Homem_do_Sambaqui_1.jpg",
+    "width": 1280,
+    "height": 848,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Museu_Homem_do_Sambaqui_1.jpg",
+    "author": "Isabel Rodrigues Pereira",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Museu_Homem_do_Sambaqui_1.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "museu-historico-de-santa-catarina": {
+    "file": "Palácio Cruz e Souza, local onde abriga o Museu Histórico de Santa Catarina.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Pal%C3%A1cio_Cruz_e_Souza%2C_local_onde_abriga_o_Museu_Hist%C3%B3rico_de_Santa_Catarina.jpg/1280px-Pal%C3%A1cio_Cruz_e_Souza%2C_local_onde_abriga_o_Museu_Hist%C3%B3rico_de_Santa_Catarina.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Cruz_e_Souza,_local_onde_abriga_o_Museu_Hist%C3%B3rico_de_Santa_Catarina.jpg",
+    "author": "Luluhgomes",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Cruz_e_Souza,_local_onde_abriga_o_Museu_Hist%C3%B3rico_de_Santa_Catarina.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "palacio-cruz-e-sousa": {
+    "file": "Palácio Cruz e Sousa 02.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pal%C3%A1cio_Cruz_e_Sousa_02.jpg/1280px-Pal%C3%A1cio_Cruz_e_Sousa_02.jpg",
+    "width": 1280,
+    "height": 622,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Cruz_e_Sousa_02.jpg",
+    "author": "Ajmcbarreto",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 55,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Cruz_e_Sousa_02.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "parque-da-luz": {
+    "file": "Ponte Colombo Salles e Ponte Hercílio Luz, Florianópolis, Brasil.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz%2C_Florian%C3%B3polis%2C_Brasil.JPG/1280px-Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz%2C_Florian%C3%B3polis%2C_Brasil.JPG",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz,_Florian%C3%B3polis,_Brasil.JPG",
+    "author": "Eugenio Hansen, OFS",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Ponte_Colombo_Salles_e_Ponte_Herc%C3%ADlio_Luz,_Florian%C3%B3polis,_Brasil.JPG",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "parque-de-coqueiros-engenheiro-hamilton-schaefer": {
+    "file": "Coqueiros By Mauro Soares - panoramio.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Coqueiros_By_Mauro_Soares_-_panoramio.jpg/1280px-Coqueiros_By_Mauro_Soares_-_panoramio.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Coqueiros_By_Mauro_Soares_-_panoramio.jpg",
+    "author": "Mauro Soares",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "quality": null,
+    "score": 45,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Coqueiros_By_Mauro_Soares_-_panoramio.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "ponte-hercilio-luz": {
+    "file": "Ponte Hercílio Luz - Florianópolis - 20220911165825.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg/1280px-Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg",
+    "width": 1280,
+    "height": 720,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg",
+    "author": "Agnaldo Servo",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": false,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Ponte_Herc%C3%ADlio_Luz_-_Florian%C3%B3polis_-_20220911165825.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -650,12 +690,12 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
     "quality": null,
     "score": 75,
-    "reviewed": false,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praca_XVdeNovembro_Florianopolis.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -675,27 +715,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_Brava_Florian%C3%B3polis.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "praia-da-armacao": {
-    "file": "Praia Armação, Florianópolis, Brasil - panoramio.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Praia_Arma%C3%A7%C3%A3o%2C_Florian%C3%B3polis%2C_Brasil_-_panoramio.jpg/1280px-Praia_Arma%C3%A7%C3%A3o%2C_Florian%C3%B3polis%2C_Brasil_-_panoramio.jpg",
+    "file": "Floripa aos olhos de uma Paulistana (8409129403).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Floripa_aos_olhos_de_uma_Paulistana_%288409129403%29.jpg/1280px-Floripa_aos_olhos_de_uma_Paulistana_%288409129403%29.jpg",
     "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Praia_Arma%C3%A7%C3%A3o,_Florian%C3%B3polis,_Brasil_-_panoramio.jpg",
-    "author": "Jeferson Felix",
-    "license": "CC BY 3.0",
-    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "height": 722,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8409129403).jpg",
+    "author": "Andreia Reis from São Paulo, Brasil",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
     "quality": null,
     "score": 80,
     "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Praia_Arma%C3%A7%C3%A3o,_Florian%C3%B3polis,_Brasil_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8409129403).jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -715,7 +755,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Barra_da_Lagoa_-_panoramio_(1).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -735,7 +775,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Bom_Jesus_-_Florianopolis.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -755,27 +795,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Caieira_da_Barra_Sul_(5418256817).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "praia-da-daniela": {
-    "file": "Amenaza pirata (24403344919).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Amenaza_pirata_%2824403344919%29.jpg/1280px-Amenaza_pirata_%2824403344919%29.jpg",
+    "file": "Atardecer con Daniela - 17371792522.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Atardecer_con_Daniela_-_17371792522.jpg/1280px-Atardecer_con_Daniela_-_17371792522.jpg",
     "width": 1280,
     "height": 848,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Amenaza_pirata_(24403344919).jpg",
-    "author": "Papa Pic from Eldorado, Argentina",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Atardecer_con_Daniela_-_17371792522.jpg",
+    "author": "Papa Pic",
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Amenaza_pirata_(24403344919).jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Atardecer_con_Daniela_-_17371792522.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -795,7 +835,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Monumento_Natural_Municipal_da_Galheta_jaideraf_(09).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -815,7 +855,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Surf_(24082146754).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -835,7 +875,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Atardeceres_da_Lagoinha_(16905969676).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -855,7 +895,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Ca_si_ma_(24643023722).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -875,7 +915,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_das_Palmeiras_-_Parque_-_Florian%C3%B3polis_Continental_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -895,7 +935,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Vista_da_praia_de_Canajur%C3%AA.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -915,7 +955,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Escunas_em_Canasvieiras,_Florianopolis,_SC.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -935,7 +975,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8409049421).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -955,27 +995,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Esculturas_do_mar.JPG",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "praia-do-campeche": {
-    "file": "Caminhando pelo Campeche.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Caminhando_pelo_Campeche.jpg/1280px-Caminhando_pelo_Campeche.jpg",
+    "file": "Ilha do Campeche - panoramio.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ilha_do_Campeche_-_panoramio.jpg/1280px-Ilha_do_Campeche_-_panoramio.jpg",
     "width": 1280,
     "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Caminhando_pelo_Campeche.jpg",
-    "author": "Tabuba",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Ilha_do_Campeche_-_panoramio.jpg",
+    "author": "Jeferson Felix",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
     "quality": null,
     "score": 80,
     "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Caminhando_pelo_Campeche.jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Ilha_do_Campeche_-_panoramio.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -995,7 +1035,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_do_Forte-Florianopolis-Brasil.JPG",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1015,7 +1055,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_do_Gravat%C3%A1.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1035,7 +1075,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Pedras_Itagua%C3%A7u_S%C3%A3o_Jos%C3%A9-SC_By_Mauro_Soares_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1055,7 +1095,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_do_Matadeiro_Florianopolis-SC_By_Mauro_Soares_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1075,7 +1115,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_do_Meio,_Coqueiros,_Florian%C3%B3polis.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1095,47 +1135,47 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_de_Mo%C3%A7ambique_(3931721230).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "praia-do-morro-das-pedras": {
-    "file": "Casa, Morro das Pedras - panoramio.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Casa%2C_Morro_das_Pedras_-_panoramio.jpg/1280px-Casa%2C_Morro_das_Pedras_-_panoramio.jpg",
+    "file": "Morro das Pedras, Florianópolis - Brasil - panoramio.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Morro_das_Pedras%2C_Florian%C3%B3polis_-_Brasil_-_panoramio.jpg/1280px-Morro_das_Pedras%2C_Florian%C3%B3polis_-_Brasil_-_panoramio.jpg",
     "width": 1280,
     "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Casa,_Morro_das_Pedras_-_panoramio.jpg",
-    "author": "Erico Rechenmacher",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Morro_das_Pedras,_Florian%C3%B3polis_-_Brasil_-_panoramio.jpg",
+    "author": "Jeferson Felix",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
     "quality": null,
-    "score": 50,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Casa,_Morro_das_Pedras_-_panoramio.jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Morro_das_Pedras,_Florian%C3%B3polis_-_Brasil_-_panoramio.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "praia-do-pantano-do-sul": {
-    "file": "Pantano do Sul (5413890159).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Pantano_do_Sul_%285413890159%29.jpg/1280px-Pantano_do_Sul_%285413890159%29.jpg",
+    "file": "Esperanza (16329151764).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Esperanza_%2816329151764%29.jpg/1280px-Esperanza_%2816329151764%29.jpg",
     "width": 1280,
-    "height": 719,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Pantano_do_Sul_(5413890159).jpg",
-    "author": "Andreia Reis from São Paulo, Brasil",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "height": 848,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Esperanza_(16329151764).jpg",
+    "author": "Papa Pic from Eldorado, Argentina",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Pantano_do_Sul_(5413890159).jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Esperanza_(16329151764).jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1155,7 +1195,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Vista_Aerea_do_Rio_Tavares.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1175,7 +1215,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Sambaqui_(6800186302).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1195,7 +1235,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_do_Santinho.JPG",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1215,7 +1255,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:DanielVianna_PraiadosIngleses_Florianopolis_SC_(40858158104).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1235,7 +1275,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:A_caminho_da_Praia_dos_Naufragados_(5375585165).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1255,7 +1295,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Molequivocacion_(17063480667).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1275,7 +1315,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:A_la_espera..._(16771276418).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1295,7 +1335,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Captive_turtle_at_Projeto_Tamar,_Florian%C3%B3polis_1.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1315,7 +1355,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:DSC2472_(17668602648).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1329,13 +1369,13 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Monumento_Natural_Municipal_da_Galheta_-_Rosange_Sena_(_02)_jpg.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1355,7 +1395,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Farol_de_Naufragados.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1369,13 +1409,13 @@
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Trilha_Boa_Vista.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1395,7 +1435,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Ainda_falta..._(24668176581).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1415,47 +1455,47 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Amaneceres_Bravos_(17150714296).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "trilha-das-piscinas": {
-    "file": "Na Barra da Lagoa.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Na_Barra_da_Lagoa.jpg/1280px-Na_Barra_da_Lagoa.jpg",
+    "file": "Piscinas Naturais da Barra - panoramio.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Piscinas_Naturais_da_Barra_-_panoramio.jpg/1280px-Piscinas_Naturais_da_Barra_-_panoramio.jpg",
     "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Na_Barra_da_Lagoa.jpg",
-    "author": "Sampaio Maria Lucia",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "height": 1925,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Piscinas_Naturais_da_Barra_-_panoramio.jpg",
+    "author": "Cleison Cipriani",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "quality": null,
     "score": 50,
-    "reviewed": false,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Na_Barra_da_Lagoa.jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Piscinas_Naturais_da_Barra_-_panoramio.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "trilha-de-naufragados": {
-    "file": "A caminho da Praia dos Naufragados (5375585165).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/A_caminho_da_Praia_dos_Naufragados_%285375585165%29.jpg/1280px-A_caminho_da_Praia_dos_Naufragados_%285375585165%29.jpg",
+    "file": "Praia dos Naufragados (5375700373).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Praia_dos_Naufragados_%285375700373%29.jpg/1280px-Praia_dos_Naufragados_%285375700373%29.jpg",
     "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:A_caminho_da_Praia_dos_Naufragados_(5375585165).jpg",
+    "height": 719,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Praia_dos_Naufragados_(5375700373).jpg",
     "author": "Andreia Reis from São Paulo, Brasil",
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:A_caminho_da_Praia_dos_Naufragados_(5375585165).jpg",
-        "fetched_at": "2026-11-09"
+        "ref": "https://commons.wikimedia.org/wiki/File:Praia_dos_Naufragados_(5375700373).jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1475,7 +1515,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Farol_de_Naufragados.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1495,7 +1535,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:DSC9214_(33687051230).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1515,7 +1555,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Dunas_da_Joaquina,_na_cidade_de_Florian%C3%B3polis,_capital_do_Estado_de_Santa_Catarina.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1535,7 +1575,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Barra_do_leste_(24395097649).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1555,7 +1595,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Parque_Estadual_do_Rio_Vermelho.jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -1575,7 +1615,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Atardeceres_da_Lagoinha_(16905969676).jpg",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   }

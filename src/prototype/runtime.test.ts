@@ -40,7 +40,7 @@ describe("runtime files (run npm run data:runtime when these fail)", () => {
       // A city still being curated (listed: false) may not have its photos yet.
       if (LISTED_IDS.includes(id as DestinationId)) expect(list.length).toBeGreaterThan(0);
       for (const p of list) {
-        expect(p.url).toMatch(/\/960px-/);
+        expect(p.url).toMatch(/\/960px-|[?&]w=960\b/); // Commons thumbnail or Unsplash sized URL
         expect(p.author.length).toBeGreaterThan(0);
         expect(p.width).toBeGreaterThan(p.height);
       }

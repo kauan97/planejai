@@ -9,6 +9,7 @@ import type { ContentBlock } from "@/content/schema";
 import { loadDestination } from "@/prototype/data";
 import { destinationData } from "@/prototype/registry";
 import { photoOf, placeById, regionLabelOf } from "@/prototype/engine";
+import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { localFactsOf } from "@/prototype/local-facts";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import s from "../../../../(app)/prototipo.module.css";
@@ -50,7 +51,8 @@ export default async function ContentPageView({ params }: { params: Params }) {
   const places = page.blocos.flatMap((b) => (b.tipo === "lugares" ? b.ids : [])).map((id) => placeById(destino, id)).filter((p) => p !== null && p !== undefined);
 
   // Structured data only where it is real: breadcrumb, the article (dated) and the list of attractions. No Offer, no price.
-  const firstPhoto = places.map((p) => photoOf(destino, p.id)?.url).find(Boolean) ?? null;
+  const firstPhotoOf = places.map((p) => photoOf(destino, p.id)).find(Boolean) ?? null;
+  const firstPhoto = firstPhotoOf ? photoSrc(firstPhotoOf, 1200) : null;
   const related = CONTENT_PAGES.filter((p) => p !== page).sort((a, b) => Number(b.destino === destino) - Number(a.destino === destino));
   const jsonLd = [
     {
@@ -284,13 +286,15 @@ function Block({ id, block, destino, city, first }: { id: string; block: Content
           const reason = draft?.description ?? draft?.why_templates[0] ?? null;
           const access = facts.beachAccess[id];
           return (
-            <li key={id} className={`${s.contentPlace} ${i > 0 ? s.contentPlaceThumb : ""}`}>
-              {!photo && i > 0 && <span className={s.contentThumbEmpty} aria-hidden />}
+            // No good photo: the text takes the whole row (decided 01/12/2026: no photo beats a weak one, and no empty box).
+            <li key={id} className={`${s.contentPlace} ${!photo ? s.contentPlaceNoPhoto : i > 0 ? s.contentPlaceThumb : ""}`}>
               {photo && (
                 <figure className={s.photoFigure}>
                   <img
                     className={s.contentPhoto}
-                    src={photo.url}
+                    src={photoSrc(photo, i === 0 ? 1200 : 500)}
+                    srcSet={photoSrcSet(photo)}
+                    sizes={i === 0 ? "(min-width: 760px) 704px, 100vw" : "(min-width: 600px) 200px, 120px"}
                     width={photo.width}
                     height={photo.height}
                     alt={`${place.name}, ${city}`}
@@ -300,12 +304,25 @@ function Block({ id, block, destino, city, first }: { id: string; block: Content
                   />
                   <details className={s.photoInfo} name="credito-foto">
                     <summary aria-label={`Crédito da foto: ${place.name}`}>i</summary>
-                    <span>
-                      Foto: {photo.author} ·{" "}
-                      <a href={photo.page_url} target="_blank" rel="noopener noreferrer">
-                        {photo.license}
-                      </a>
-                    </span>
+                    {photo.source === "unsplash" ? (
+                      <span>
+                        Foto de{" "}
+                        <a href={photo.author_url} target="_blank" rel="noopener noreferrer">
+                          {photo.author}
+                        </a>{" "}
+                        no{" "}
+                        <a href={photo.page_url} target="_blank" rel="noopener noreferrer">
+                          Unsplash
+                        </a>
+                      </span>
+                    ) : (
+                      <span>
+                        Foto: {photo.author} ·{" "}
+                        <a href={photo.page_url} target="_blank" rel="noopener noreferrer">
+                          {photo.license}
+                        </a>
+                      </span>
+                    )}
                   </details>
                 </figure>
               )}

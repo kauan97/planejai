@@ -5,31 +5,13 @@ export type PreviewPhoto = { name: string; url: string; width: number; height: n
 export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
   "florianopolis": [
     {
-      "name": "Mirante da Barra da Lagoa (lado sul)",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg/960px-Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg",
+      "name": "Fortaleza de São José da Ponta Grossa",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Forte_S.Jose_da_Ponta_Grossa.jpg/960px-Forte_S.Jose_da_Ponta_Grossa.jpg",
       "width": 960,
       "height": 540,
-      "author": "Maikon Almeida",
+      "author": "Rodrigo de Oliveira Santos",
       "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg"
-    },
-    {
-      "name": "Praia de Jurerê",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Praia_de_Jurer%C3%AA_Internacional.JPG/960px-Praia_de_Jurer%C3%AA_Internacional.JPG",
-      "width": 960,
-      "height": 530,
-      "author": "Rafael Bernardino Mattei",
-      "license": "CC BY-SA 3.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Praia_de_Jurer%C3%AA_Internacional.JPG"
-    },
-    {
-      "name": "Mirante da Boa Vista",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Trilha_Boa_Vista.jpg/960px-Trilha_Boa_Vista.jpg",
-      "width": 960,
-      "height": 720,
-      "author": "Canalphf",
-      "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Trilha_Boa_Vista.jpg"
+      "page_url": "https://commons.wikimedia.org/wiki/File:Forte_S.Jose_da_Ponta_Grossa.jpg"
     },
     {
       "name": "Praia Brava",
@@ -41,24 +23,51 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://commons.wikimedia.org/wiki/File:Praia_Brava_Florian%C3%B3polis.jpg"
     },
     {
-      "name": "Mirante da Lagoa da Conceição",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg/960px-Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg",
+      "name": "Mercado Público de Florianópolis",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg/960px-Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg",
+      "width": 960,
+      "height": 720,
+      "author": "Luluhgomes",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg"
+    },
+    {
+      "name": "Praia da Armação",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Floripa_aos_olhos_de_uma_Paulistana_%288409129403%29.jpg/960px-Floripa_aos_olhos_de_uma_Paulistana_%288409129403%29.jpg",
+      "width": 960,
+      "height": 542,
+      "author": "Andreia Reis from São Paulo, Brasil",
+      "license": "CC BY 2.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8409129403).jpg"
+    },
+    {
+      "name": "Mirante da Barra da Lagoa (lado sul)",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg/960px-Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg",
       "width": 960,
       "height": 540,
       "author": "Maikon Almeida",
       "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_08.jpg"
+      "page_url": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg"
     }
   ],
   "urubici": [
     {
-      "name": "Mirante de Urubici",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Mirante_em_urubici_-_panoramio.jpg/960px-Mirante_em_urubici_-_panoramio.jpg",
+      "name": "Cascata do Avencal",
+      "url": "https://images.unsplash.com/photo-1574877495507-dd907df6d918?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8M3x8VXJ1YmljaXxlbnwxfDB8fHwxNzk2MTY2MTAyfDA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
       "width": 960,
-      "height": 713,
-      "author": "titoprotasio",
+      "height": 640,
+      "author": "Lucas Caixeta",
+      "license": "Unsplash",
+      "page_url": "https://unsplash.com/photos/waterfalls-scenery-JCKRaVMav88?utm_source=roteiro_sc&utm_medium=referral"
+    },
+    {
+      "name": "Cascata Véu de Noiva",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Cascade_Bridal_Veil_%28Cascata_V%C3%A9u_de_Noiva%29.jpg/960px-Cascade_Bridal_Veil_%28Cascata_V%C3%A9u_de_Noiva%29.jpg",
+      "width": 960,
+      "height": 640,
+      "author": "Raphael Ribeiro Silva",
       "license": "CC BY-SA 3.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Mirante_em_urubici_-_panoramio.jpg"
+      "page_url": "https://commons.wikimedia.org/wiki/File:Cascade_Bridal_Veil_(Cascata_V%C3%A9u_de_Noiva).jpg"
     },
     {
       "name": "Morro da Igreja",

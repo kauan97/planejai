@@ -1,0 +1,50 @@
+{
+  "mirante-da-lagoa-da-conceicao": {
+    "source": "unsplash",
+    "photo_id": "Gk8tlO8EvIo",
+    "url": "https://images.unsplash.com/photo-1559779324-a8eee9fe2317?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8TGFnb2ElMjBkYSUyMENvbmNlaWNhb3xlbnwxfDB8fHwxNzk2MTY2OTYyfDA&ixlib=rb-4.1.0",
+    "width": 4032,
+    "height": 3024,
+    "author": "Gustavo Provasi",
+    "author_url": "https://unsplash.com/@provasi?utm_source=roteiro_sc&utm_medium=referral",
+    "page_url": "https://unsplash.com/photos/white-row-boat-Gk8tlO8EvIo?utm_source=roteiro_sc&utm_medium=referral",
+    "alt": "white row boat",
+    "chosen_at": "2026-12-02"
+  },
+  "ponte-hercilio-luz": {
+    "source": "unsplash",
+    "photo_id": "WCdIlW22l74",
+    "url": "https://images.unsplash.com/photo-1743776961025-6c42bc916b8e?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8Mnx8UG9udGUlMjBIZXJjaWxpbyUyMEx1enxlbnwxfDB8fHwxNzk2MTY2MjA1fDA&ixlib=rb-4.1.0",
+    "width": 5755,
+    "height": 3837,
+    "author": "Tiago Muraro",
+    "author_url": "https://unsplash.com/@tiago?utm_source=roteiro_sc&utm_medium=referral",
+    "page_url": "https://unsplash.com/photos/a-beautiful-bridge-shimmers-with-purple-lights-at-night-WCdIlW22l74?utm_source=roteiro_sc&utm_medium=referral",
+    "alt": "A beautiful bridge shimmers with purple lights at night",
+    "chosen_at": "2026-12-01"
+  },
+  "praia-da-barra-da-lagoa": {
+    "source": "unsplash",
+    "photo_id": "wzwYfW_qDR4",
+    "url": "https://images.unsplash.com/photo-1589208024922-04cdad236380?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MTJ8fFByYWlhJTIwQnJhdmElMjBGbG9yaWFub3BvbGlzfGVufDF8MHx8fDE3OTYxNjYyNzF8MA&ixlib=rb-4.1.0",
+    "width": 3008,
+    "height": 2000,
+    "author": "Ferran Feixas",
+    "author_url": "https://unsplash.com/@ferranfeixas?utm_source=roteiro_sc&utm_medium=referral",
+    "page_url": "https://unsplash.com/photos/people-swimming-on-lake-during-daytime-wzwYfW_qDR4?utm_source=roteiro_sc&utm_medium=referral",
+    "alt": "people swimming on lake during daytime",
+    "chosen_at": "2026-12-01"
+  },
+  "praia-do-matadeiro": {
+    "source": "unsplash",
+    "photo_id": "9Oxo5TLb9nw",
+    "url": "https://images.unsplash.com/photo-1705418260041-4df6b0c9354a?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MTd8fEZsb3JpYW5vcG9saXN8ZW58MXwwfHx8MTc5NjE2NjE1NXww&ixlib=rb-4.1.0",
+    "width": 6000,
+    "height": 4000,
+    "author": "Bruno Soares",
+    "author_url": "https://unsplash.com/@muringa?utm_source=roteiro_sc&utm_medium=referral",
+    "page_url": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-mountains-9Oxo5TLb9nw?utm_source=roteiro_sc&utm_medium=referral",
+    "alt": "a large body of water surrounded by mountains",
+    "chosen_at": "2026-12-01"
+  }
+}

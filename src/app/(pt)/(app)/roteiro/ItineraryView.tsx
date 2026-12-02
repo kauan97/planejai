@@ -42,6 +42,7 @@ import {
   type Slot,
   type Stop,
 } from "@/prototype/engine";
+import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { alertsOn, fetchForecast, weatherSummary, type DayForecast, type Forecast } from "@/prototype/forecast";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, hasSmallKids, travelerCount, withLang, type Category } from "@/prototype/trip";
@@ -1550,14 +1551,24 @@ function StopView({
             )}
             {image && (
               <figure className={s.photoFigure}>
-                <img className={s.photo} src={image.url} width={image.width} height={image.height} alt={`${place.name}, ${city}`} loading="lazy" decoding="async" />
+                <img
+                  className={s.photo}
+                  src={photoSrc(image, 800)}
+                  srcSet={photoSrcSet(image)}
+                  sizes="(min-width: 1280px) 520px, (min-width: 760px) 640px, 100vw"
+                  width={image.width}
+                  height={image.height}
+                  alt={`${place.name}, ${city}`}
+                  loading="lazy"
+                  decoding="async"
+                />
                 {/* Credit one tap away (CC licenses accept it); printed in full, since paper has no tap. */}
                 <details className={s.photoInfo} name="credito-foto">
                   <summary aria-label={`${X.photoCredit}: ${place.name}`}>i</summary>
                   <span>
                     {X.photoBy(image.author)}{" "}
                     <a href={image.page_url} {...EXT}>
-                      {image.license}
+                      {image.source === "unsplash" ? "Unsplash" : image.license}
                       <NewTab />
                     </a>
                   </span>

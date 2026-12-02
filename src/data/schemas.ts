@@ -423,6 +423,27 @@ export const Photo = WikimediaImage.extend({
 });
 export type Photo = z.infer<typeof Photo>;
 
+/**
+ * A curated stock photo of a place (data/<dir>/photos-stock.json, `npm run data:photos:stock`), chosen by
+ * agents among Unsplash results; wins over the Commons photo. Hotlinked from images.unsplash.com, as the
+ * Unsplash API guidelines require; `page_url` and `author_url` carry the UTM the guidelines ask for.
+ */
+export const StockPhoto = z.object({
+  source: z.literal("unsplash"),
+  photo_id: z.string().min(1),
+  /** images.unsplash.com base URL (sized with &w= when rendered). */
+  url: z.string().url(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  author: z.string().min(1),
+  author_url: z.string().url(),
+  page_url: z.string().url(),
+  alt: z.string(),
+  chosen_at: IsoDate,
+});
+export type StockPhoto = z.infer<typeof StockPhoto>;
+export const StockPhotos = z.record(Slug, StockPhoto);
+
 /** Manual photo picks: place id → Commons file name, or null to show no photo. */
 export const PhotoOverrides = z.record(Slug, z.string().min(1).nullable());
 
@@ -658,6 +679,7 @@ export const DATA_FILES = {
   "ids.json": IdMap,
   "neighborhood-regions.json": NeighborhoodRegions,
   "photos.json": z.record(Slug, Photo),
+  "photos-stock.json": StockPhotos,
   "photo-overrides.json": PhotoOverrides,
   "slug-renames.json": SlugRenames,
 } as const;

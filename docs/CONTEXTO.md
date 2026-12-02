@@ -69,6 +69,26 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 01/12/2026 (11): Fotos dos guias (Unsplash + Commons, escolhidas por agentes)
+
+- **Regra do tech lead:** pontos turísticos dos guias com foto bonita; no roteiro, foto só se houver uma boa do próprio lugar. Sem foto é melhor que foto ruim ou genérica (nada de "foto da região"). Está na memória do Claude.
+- **Unsplash** (`npm run data:photos:stock -- search|apply --dest=<id>`, `src/data/import/stock-photos.ts`):
+  - chave em `.env.local` (`UNSPLASH_ACCESS_KEY`, modo demo, 50 buscas por hora);
+  - a foto é servida pelo próprio Unsplash, com o crédito "Foto de X no Unsplash" com UTM e o evento de download registrado, como pede a API;
+  - escolhas em `data/<dir>/photos-stock.json`, que vencem o Commons.
+  - Pexels pausou a emissão de chaves; o Openverse depende de liberar `api.openverse.org` nas permissões.
+- **Commons ampliado** (`npx tsx src/data/import/commons-review.ts --dest=<id> [--loose] [--apply]`): até 8 a 10 candidatas por lugar (perto + por nome), com miniaturas em `.cache/photo-review/`. A escolha vira `photo-overrides.json`; depois `data:photos` e `data:runtime`.
+- **Revisão:** o `travel-critic` olhou as miniaturas, escolheu a foto só com certeza do lugar e retirou as fotos ruins (Jurerê com marca d'água, Armação, Campeche, mirante de Urubici).
+- **Resultado nos guias:**
+  - Floripa: 30 de 60 pontos com foto (era 14 visíveis), sendo 4 do Unsplash: ponte à noite, Matadeiro, canal da Barra da Lagoa e pôr do sol na Lagoa;
+  - Urubici: 3 de 37 (Morro da Igreja, Avencal, Véu de Noiva).
+  - Faltam museus do Centro, trilhas e a maioria das cachoeiras de Urubici: não há foto livre boa.
+- **Tela:**
+  - `src/prototype/photo-src.ts` gera `srcset`. O Commons só aceita 500, 960 e 1280 px (640 dá 400); o Unsplash aceita `&w=` livre.
+  - Lugar sem foto ocupa a linha toda, sem caixa cinza.
+  - O JSON-LD usa a foto em 1200 px.
+- **Próximo:** fotos próprias do tech lead (ou de parceiros com autorização) para os lugares que faltam, e o Openverse (Flickr CC) se for liberado.
+
 ### 01/12/2026 (10): Previsão MET Norway + alertas do INMET, chip de reserva, Sobre e itens legais
 
 - **Previsão:** saiu o Open-Meteo do navegador. Agora:

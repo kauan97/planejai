@@ -34,7 +34,7 @@ import { DESTINATIONS, destinationByDir, type Destination } from "./destinations
 
 type Issue = { file: string; message: string };
 
-const OPTIONAL_FILES = new Set(["photos.json", "photo-overrides.json", "slug-renames.json"]);
+const OPTIONAL_FILES = new Set(["photos.json", "photos-stock.json", "photo-overrides.json", "slug-renames.json"]);
 
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -143,9 +143,11 @@ export function validate(dir: string): Issue[] {
   }
 
   const candidateIds = validateCandidates(dir, (loaded["ids.json"] as IdMap | null) ?? null, destination, issues);
-  const photos = (loaded["photos.json"] as Record<string, unknown> | null) ?? {};
-  for (const id of Object.keys(photos)) {
-    if (candidateIds && !candidateIds.has(id)) issues.push({ file: "photos.json", message: `${id}: lugar não existe em ${CANDIDATES_DIR}/` });
+  for (const file of ["photos.json", "photos-stock.json"]) {
+    const photos = (loaded[file] as Record<string, unknown> | null) ?? {};
+    for (const id of Object.keys(photos)) {
+      if (candidateIds && !candidateIds.has(id)) issues.push({ file, message: `${id}: lugar não existe em ${CANDIDATES_DIR}/` });
+    }
   }
   validateDrafts(dir, candidateIds, issues);
   validateOverture(dir, candidateIds, destination, issues);
