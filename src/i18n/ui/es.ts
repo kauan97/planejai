@@ -249,6 +249,26 @@ export const ui: UiText = {
     beaches: "Eligiendo las playas más reparadas",
     places: (n: number, mountain: boolean) => `Eligiendo entre ${n} ${mountain ? "cascadas, miradores, senderos y restaurantes" : "playas, senderos, restaurantes y atracciones"} del mapa`,
     sunset: "Calculando la hora del atardecer de cada día",
+    stepDone: "(listo)",
+    stepActive: "(en curso)",
+    fromMode: (origin: string, mode: "flight" | "bus" | "own_car", place: string, km: number) =>
+      `De ${origin} a ${place}: ~${km} km, ${mode === "flight" ? "en avión" : mode === "bus" ? "en micro" : "en auto"}`,
+    group: (days: number, who: string) => `${days} ${days === 1 ? "día" : "días"} para ${who}`,
+    who: (adults: number, kids: number[], seniors: number) =>
+      kids.length
+        ? `${adults === 2 ? "una pareja" : `${adults} adultos`} y ${kids.length === 1 ? `un chico de ${kids[0]}` : `chicos de ${kids.slice(0, -1).join(", ")} y ${kids.at(-1)}`}`
+        : seniors && seniors === adults
+          ? `${seniors} personas mayores`
+          : adults === 1
+            ? "vos"
+            : adults === 2
+              ? "una pareja"
+              : `${adults} personas`,
+    sunsetAt: (month: string, time: string) => `Atardecer en ${month}: ${time}. Ya elijo los miradores`,
+    interests: (n: number, what: string) => `Eligiendo, entre ${n} lugares del mapa, los de ${what}`,
+    interestNames: { beach_lively: "playa animada", beach_quiet: "playa tranquila", nature: "naturaleza", culture: "cultura e historia", gastronomy: "buena comida" } as Record<string, string>,
+    budget: (amount: string) => `Entrando en tus ${amount}, con 10% aparte para imprevistos`,
+    requests: (n: number) => `Sumando ${n === 1 ? "el lugar que no te querés perder" : `los ${n} lugares que pediste`}`,
   },
   loading: {
     itinerary: "Armando tu itinerario…",

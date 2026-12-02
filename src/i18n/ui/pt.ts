@@ -249,6 +249,27 @@ export const ui = {
     beaches: "Separando as praias mais abrigadas",
     places: (n: number, mountain: boolean) => `Separando entre ${n} ${mountain ? "cachoeiras, mirantes, trilhas e restaurantes" : "praias, trilhas, restaurantes e atrações"} do mapa`,
     sunset: "Calculando o horário do pôr do sol de cada dia",
+    stepDone: "(concluído)",
+    stepActive: "(em andamento)",
+    // Steps written from what the traveler filled in (02/12/2026): their origin, group, month, interests, budget.
+    fromMode: (origin: string, mode: "flight" | "bus" | "own_car", place: string, km: number) =>
+      `De ${origin} a ${place}: ~${km} km, ${mode === "flight" ? "de avião" : mode === "bus" ? "de ônibus" : "de carro"}`,
+    group: (days: number, who: string) => `${days} ${days === 1 ? "dia" : "dias"} para ${who}`,
+    who: (adults: number, kids: number[], seniors: number) =>
+      kids.length
+        ? `${adults === 2 ? "um casal" : `${adults} adultos`} e ${kids.length === 1 ? `uma criança de ${kids[0]}` : `crianças de ${kids.slice(0, -1).join(", ")} e ${kids.at(-1)}`}`
+        : seniors && seniors === adults
+          ? `${seniors} pessoas da melhor idade`
+          : adults === 1
+            ? "você"
+            : adults === 2
+              ? "um casal"
+              : `${adults} pessoas`,
+    sunsetAt: (month: string, time: string) => `Pôr do sol em ${month}: ${time.replace(":", "h")}. Já escolho os mirantes`,
+    interests: (n: number, what: string) => `Separando, entre ${n} lugares do mapa, os de ${what}`,
+    interestNames: { beach_lively: "praia animada", beach_quiet: "praia tranquila", nature: "natureza", culture: "cultura e história", gastronomy: "boa comida" } as Record<string, string>,
+    budget: (amount: string) => `Cabendo nos seus ${amount}, com 10% separado para imprevistos`,
+    requests: (n: number) => `Encaixando ${n === 1 ? "o lugar que você não quer perder" : `os ${n} lugares que você pediu`}`,
   },
   loading: {
     itinerary: "Montando o seu roteiro…",

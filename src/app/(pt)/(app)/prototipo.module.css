@@ -906,7 +906,7 @@
 .building {
   display: grid;
   gap: 22px;
-  padding-top: 12vh;
+  padding-top: clamp(12px, 4vh, 40px);
 }
 
 .buildBar {
@@ -5198,4 +5198,12 @@
 
 .dayTripActions > * {
   min-height: 44px;
+}
+
+/* "Montando": the owl's line under the scene (02/12/2026). */
+.buildOwl {
+  margin: 0;
+  text-align: center;
+  font-weight: 650;
+  color: var(--ink);
 }

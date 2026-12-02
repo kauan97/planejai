@@ -69,6 +69,28 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 02/12/2026 (7): tela "Montando sua viagem" com arte por destino
+
+**Arte (`planejar/montando/TripArt.tsx`)**
+- SVG e CSS, sem biblioteca. A coruja voa pela rota e pousa num marco de cada destino:
+  - Florianópolis: torre da Ponte Hercílio Luz, com o casario;
+  - Urubici: Pedra Furada, com araucárias e neblina;
+  - Bombinhas: mastro de um barco na enseada, com farol;
+  - BC: prédio mais alto, com a roda-gigante e o bondinho.
+- Destino sem desenho próprio recebe uma cena genérica de litoral.
+- "Me recomende" mostra a cena do destino já escolhido.
+- Com movimento reduzido, a cena fica parada e a coruja já pousada. No tema escuro, nuvens e sol ficam mais suaves.
+- Revisada pelo `ux-critic`.
+
+**Passos personalizados, com o que a pessoa preencheu:**
+- origem, distância e modo;
+- dias e grupo ("um casal e crianças de 5 e 9");
+- pôr do sol do mês (NOAA);
+- interesses do quiz;
+- orçamento com os 10% de reserva, ou os lugares pedidos.
+
+**Acessibilidade:** a frase da coruja é o único `role=status`; cada passo diz "(concluído)" ou "(em andamento)" para leitor de tela.
+
 ### 02/12/2026 (6): páginas de lugar, guarda de layout, reserva que replaneja, Corvo Branco e bate-volta
 
 **Páginas de lugar:**

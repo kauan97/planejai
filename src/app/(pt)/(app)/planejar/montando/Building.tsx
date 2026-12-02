@@ -9,7 +9,7 @@ import s from "../../prototipo.module.css";
 export type BuildStep = { icon: ReactNode; text: string };
 
 /** The waiting moment. Each step names something the engine actually does with real data. */
-export function Building({ steps, next, guide, done, spinner, destino }: { steps: BuildStep[]; next: string; guide: ReactNode; done: ReactNode; spinner: ReactNode; destino: DestinationId }) {
+export function Building({ steps, next, guide, done, spinner, destino, labels }: { steps: BuildStep[]; next: string; guide: ReactNode; done: ReactNode; spinner: ReactNode; destino: DestinationId; labels: { done: string; active: string } }) {
   const router = useRouter();
   const [active, setActive] = useState(0);
 
@@ -35,15 +35,17 @@ export function Building({ steps, next, guide, done, spinner, destino }: { steps
       <div className={s.buildBar} aria-hidden>
         <span style={{ width: `${(Math.min(active, steps.length) / steps.length) * 100}%` }} />
       </div>
-      <ol className={s.stack} style={{ listStyle: "none", margin: 0, padding: 0 }} aria-live="polite">
+      {/* Progress said per step (the icon is decorative); the owl's line is the one live status. */}
+      <ol className={s.stack} style={{ listStyle: "none", margin: 0, padding: 0 }}>
         {steps.map((step, i) => {
           const state = i < active ? "done" : i === active ? "active" : "todo";
           return (
-            <li key={step.text} className={s.buildStep} data-state={state}>
+            <li key={i} className={s.buildStep} data-state={state}>
               <span className={s.buildIcon} aria-hidden>
                 {state === "done" ? done : state === "active" ? spinner : step.icon}
               </span>
               <span>{step.text}</span>
+              {state !== "todo" && <span className={s.srOnly}>{state === "done" ? labels.done : labels.active}</span>}
             </li>
           );
         })}

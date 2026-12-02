@@ -1,0 +1,361 @@
+/* "Montando sua viagem": the owl flies to the destination. Brand tokens from .shell (light and dark). */
+.art {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 5;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--brand-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.skyTop {
+  stop-color: color-mix(in srgb, var(--brand) 22%, var(--surface));
+}
+.skyBottom {
+  stop-color: var(--surface);
+}
+.seaTop {
+  stop-color: color-mix(in srgb, var(--brand) 70%, #ffffff);
+}
+.seaBottom {
+  stop-color: var(--brand);
+}
+
+.sun {
+  fill: var(--accent);
+  opacity: 0.9;
+}
+
+.cloud {
+  fill: #ffffff;
+  opacity: 0.85;
+}
+
+.clouds {
+  animation: ta-drift 9s ease-in-out infinite alternate;
+}
+
+.hillFar {
+  fill: color-mix(in srgb, #2f7d4f 70%, var(--surface));
+}
+.hillNear {
+  fill: #2f7d4f;
+}
+.hillBack {
+  fill: #245f3c;
+}
+.sandFill {
+  fill: #f1d9a6;
+}
+.lighthouse {
+  fill: #ffffff;
+  stroke: #9a3412;
+  stroke-width: 0.8;
+}
+.lamp {
+  fill: var(--accent);
+}
+.promenade {
+  fill: #f1d9a6;
+}
+.towerDark {
+  fill: color-mix(in srgb, var(--ink) 62%, var(--surface));
+}
+.window {
+  stroke: #ffffff;
+  stroke-width: 0.6;
+  opacity: 0.35;
+}
+.wheelCabin {
+  fill: var(--accent);
+}
+.halo {
+  opacity: 0;
+  animation: ta-halo 0.8s ease-out 2.4s forwards;
+}
+.owlLegs {
+  stroke: #6b4a2b;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.owlBrow {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+.owlEyeWhite {
+  fill: #fff6d6;
+}
+.sand {
+  fill: none;
+  stroke: #f1d9a6;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.bridge rect {
+  fill: color-mix(in srgb, var(--ink) 80%, #8a8f98);
+}
+.cable {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 80%, #8a8f98);
+  stroke-width: 2.2;
+}
+.hanger {
+  stroke: color-mix(in srgb, var(--ink) 60%, #8a8f98);
+  stroke-width: 0.8;
+}
+.roof {
+  fill: #9a3412;
+}
+
+.mountFar {
+  fill: color-mix(in srgb, #4b6b5a 65%, var(--surface));
+}
+.mountMid {
+  fill: #3f6a4f;
+}
+.meadow {
+  fill: #6a9a5b;
+}
+.rock {
+  fill: #7c6f64;
+}
+.hole {
+  fill: color-mix(in srgb, var(--brand) 22%, var(--surface));
+}
+.araucaria {
+  fill: #2c5f3e;
+}
+.fog {
+  fill: #ffffff;
+  opacity: 0.6;
+  animation: ta-fog 6s ease-in-out infinite alternate;
+}
+
+.boat path:first-child {
+  fill: #ffffff;
+}
+.sail {
+  fill: var(--accent);
+  stroke: #ffffff;
+  stroke-width: 0.8;
+}
+.boat {
+  animation: ta-bob 2.6s ease-in-out infinite;
+}
+.fish {
+  fill: var(--accent);
+  animation: ta-swim 5s ease-in-out infinite alternate;
+}
+
+.tower {
+  fill: color-mix(in srgb, var(--ink) 55%, var(--surface));
+}
+.wheelRim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.spoke {
+  stroke: var(--ink);
+  stroke-width: 1;
+  fill: none;
+}
+.wheelSpin {
+  animation: ta-spin 12s linear infinite;
+}
+.cableCar {
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+.cabin {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  animation: ta-cable 5s ease-in-out infinite alternate;
+}
+
+.stateShape {
+  fill: color-mix(in srgb, #2f7d4f 55%, var(--surface));
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+.pin {
+  fill: var(--accent);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ta-pin 1.4s ease-in-out infinite;
+}
+
+.waves path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.4;
+  opacity: 0.55;
+}
+.waves {
+  animation: ta-waves 3s linear infinite;
+}
+
+.route {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 6;
+  opacity: 0.35;
+}
+
+/* The owl flies the route (left → right, a gentle arc) and perches on the scene. */
+.owl {
+  animation: ta-fly 2.8s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+}
+.owlBody {
+  animation: ta-hover 1.4s ease-in-out 2.8s infinite alternate;
+}
+.wing {
+  fill: #a0703f;
+  transform-box: fill-box;
+}
+.wingL {
+  transform-origin: right center;
+  animation: ta-flapL 0.28s ease-in-out 10 alternate;
+}
+.wingR {
+  transform-origin: left center;
+  animation: ta-flapR 0.28s ease-in-out 10 alternate;
+}
+.owlFeathers {
+  fill: #a0703f;
+  stroke: #fff6e5;
+  stroke-width: 0.8;
+}
+.owlBelly {
+  fill: #f3dfbf;
+}
+.owlEye {
+  fill: #1f2933;
+}
+.owlBeak {
+  fill: var(--accent);
+}
+
+@keyframes ta-fly {
+  0% {
+    transform: translate(-30px, 150px) scale(0.8);
+  }
+  45% {
+    transform: translate(calc(var(--lx) * 0.45), calc(var(--ly) * 0.6)) scale(0.9);
+  }
+  80% {
+    transform: translate(calc(var(--lx) * 0.85), calc(var(--ly) - 14px)) scale(1);
+  }
+  100% {
+    transform: translate(var(--lx), var(--ly)) scale(1.15);
+  }
+}
+@keyframes ta-halo {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ta-hover {
+  to {
+    transform: translateY(-3px);
+  }
+}
+@keyframes ta-flapL {
+  to {
+    transform: rotate(28deg) scaleY(0.6);
+  }
+}
+@keyframes ta-flapR {
+  to {
+    transform: rotate(-28deg) scaleY(0.6);
+  }
+}
+@keyframes ta-drift {
+  to {
+    transform: translateX(14px);
+  }
+}
+@keyframes ta-fog {
+  to {
+    transform: translateX(-20px);
+    opacity: 0.5;
+  }
+}
+@keyframes ta-bob {
+  50% {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+}
+@keyframes ta-swim {
+  to {
+    transform: translate(60px, -4px);
+  }
+}
+@keyframes ta-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ta-cable {
+  from {
+    transform: translate(214px, 118px);
+  }
+  to {
+    transform: translate(298px, 103px);
+  }
+}
+@keyframes ta-pin {
+  50% {
+    transform: scale(1.5);
+  }
+}
+@keyframes ta-waves {
+  to {
+    transform: translateX(-30px);
+  }
+}
+
+/* Reduced motion: the scene stands still and the owl is already perched. */
+@media (prefers-reduced-motion: reduce) {
+  .art * {
+    animation: none !important;
+  }
+  .owl {
+    transform: translate(var(--lx), var(--ly)) scale(1.15);
+  }
+  .halo {
+    opacity: 1;
+  }
+  .cabin {
+    transform: translate(256px, 107px);
+  }
+}
+
+/* Dark theme: softer clouds and sun, darker hills (the drawing keeps its light accents). */
+:global(html[data-theme="dark"]) .cloud {
+  opacity: 0.22;
+}
+:global(html[data-theme="dark"]) .sun {
+  opacity: 0.55;
+}
+:global(html[data-theme="dark"]) .hillNear,
+:global(html[data-theme="dark"]) .mountMid,
+:global(html[data-theme="dark"]) .meadow {
+  filter: brightness(0.75);
+}
