@@ -1,5 +1,6 @@
 "use client";
 
+import { rememberOriginal } from "../../roteiro/original-trip";
 import Link from "next/link";
 import { budgetPlan, buildVersions, destinationOf, exampleRange, fmt, originOf, rangeLabel } from "@/prototype/engine";
 import type { RawSearchParams } from "@/prototype/params";
@@ -216,6 +217,8 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
             <Link
               className={!over && i === 0 ? `${s.btn} ${s.btnBlock}` : `${s.btnGhost} ${s.btnBlock}`}
               href={`${path("/roteiro")}?${tripQuery(trip, { versao: v.id })}`}
+              // The recommended itinerary: what "Desfazer alterações" goes back to.
+              onClick={() => rememberOriginal(tripQuery(trip, { versao: v.id }))}
               transitionTypes={["forward"]}
             >
               {over ? S.seeAnyway : S.see}

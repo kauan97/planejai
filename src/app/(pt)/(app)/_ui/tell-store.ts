@@ -1,6 +1,7 @@
 /**
- * What "Conte sua viagem" understood, kept only in this tab (sessionStorage) for the "Entendi" card
- * of the form. The free text itself is never stored: just the summary chips.
+ * What "Conte sua viagem" understood, kept only in this tab (sessionStorage) for the "Entendi" card of the
+ * form, and the text being written (02/12/2026: going back home keeps it). Both stay in this browser tab:
+ * nothing is sent anywhere, and closing the tab forgets them.
  */
 export type TellSummary = { chips: string[]; outside: string[]; kidsWithoutAge: number; originAsked: string | null; originFound: string | null };
 
@@ -20,5 +21,33 @@ export function readTell(): TellSummary | null {
     return raw ? (JSON.parse(raw) as TellSummary) : null;
   } catch {
     return null;
+  }
+}
+
+export function clearTell(): void {
+  try {
+    sessionStorage.removeItem(KEY);
+  } catch {
+    // Nothing stored or storage blocked: nothing to clear.
+  }
+}
+
+const DRAFT_KEY = "planejai:conte-texto";
+
+/** The text of "Conte sua viagem" as last typed in this tab (restored when the traveler comes back home). */
+export function readTellDraft(): string {
+  try {
+    return sessionStorage.getItem(DRAFT_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveTellDraft(text: string): void {
+  try {
+    if (text) sessionStorage.setItem(DRAFT_KEY, text);
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // Storage blocked: the text just is not restored.
   }
 }

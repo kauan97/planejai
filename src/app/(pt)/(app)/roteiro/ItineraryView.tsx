@@ -64,6 +64,7 @@ import { Actions } from "./Actions";
 import { FlipCard } from "./FlipCard";
 import { isStroll } from "@/prototype/registry";
 import { ReplaceContext } from "./replace";
+import { normalizeSearch, originalFor } from "./original-trip";
 import { GuidesContext } from "./guides";
 import { DayNav, type DayNavItem } from "./DayNav";
 import { AddPlace } from "./AddPlace";
@@ -221,6 +222,12 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const swapHref = (day: number, target: Parameters<typeof swapPins>[2], replacement: string, drop?: string) =>
     `${ROTEIRO}?${tripQuery(tripWithout(drop), { ...base, pular: skipped.join(",") || undefined, fixo: encodePins(swapPins(itinerary, day, target, replacement)) })}`;
   const swapped = Boolean(pinsRaw) || skipped.length > 0;
+  // "Desfazer alterações": any difference from the itinerary as first recommended (preferences included).
+  const currentSearch = new URLSearchParams(Object.entries(raw).flatMap(([k, v]) => (Array.isArray(v) ? v.map((x) => [k, x]) : v === undefined ? [] : [[k, v]]))).toString();
+  const [original, setOriginal] = useState<string | null>(null);
+  useEffect(() => setOriginal(originalFor(currentSearch)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const changed = swapped || (original !== null && normalizeSearch(currentSearch) !== original);
+  const undoHref = original !== null ? `${ROTEIRO}?${original}${salva ? `&salva=${encodeURIComponent(salva)}` : ""}` : `${ROTEIRO}?${tripQuery(trip, base)}`;
   /** Any edit ("Deixar livre", "Mover para…", "＋ Adicionar") is a new `fixo`: same mechanism as "Trocar". */
   const editHref = (pins: Pins, ideas: string[] = ideias, drop?: string) =>
     `${ROTEIRO}?${tripQuery(tripWithout(drop), { ...base, ideias: ideiasParam(ideas), pular: skipped.join(",") || undefined, fixo: encodePins(pins) })}`;
@@ -354,8 +361,11 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       anchor: `parada-${d.number}-${x.slot}`,
     })),
   }));
+  /** The stop picked on the map or in the list: highlighted in the list, its popup open on the map. */
+  const [selectedStop, setSelectedStop] = useState<string | null>(null);
   const showInList = (anchor: string) => {
     setView("list");
+    setSelectedStop(anchor);
     requestAnimationFrame(() => {
       const el = document.getElementById(anchor);
       if (!el) return;
@@ -372,6 +382,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       onFocusDay={setMapDay}
       followScroll={wide}
       onShowInList={showInList}
+      selected={wide ? selectedStop : null}
     />
   );
   const navItems: DayNavItem[] = [
@@ -513,10 +524,10 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             )}
           </div>
           {/* After any edit, one quiet line to go back (the toast with the same link leaves after a few seconds). */}
-          {swapped && !viewOnly && !swapNote && !(!wide && view === "map") && (
+          {changed && !viewOnly && !swapNote && !(!wide && view === "map") && (
             <p className={`${s.small} ${s.muted} ${s.noPrint}`} style={{ margin: 0 }}>
               {I.changed} ·{" "}
-              <StateLink className={`${s.linkBtn} ${s.tapTarget}`} href={`${ROTEIRO}?${tripQuery(trip, base)}`}>
+              <StateLink className={`${s.linkBtn} ${s.tapTarget}`} href={undoHref}>
                 {I.undo}
               </StateLink>
             </p>
@@ -616,7 +627,17 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   {day.stops.map((stop, i) => {
                     const free = detailed && i > 0 ? freeMinutes(day.stops[i - 1]!, stop) : 0;
                     return (
-                      <div key={stop.slot} id={`parada-${day.number}-${stop.slot}`} className={`${s.timelineItem} ${flash === `${dayIndex}-${stop.slot}` ? s.justSwapped : ""}`} style={{ order: day.slots.indexOf(stop.slot) }}>
+                      <div
+                        key={stop.slot}
+                        id={`parada-${day.number}-${stop.slot}`}
+                        className={`${s.timelineItem} ${flash === `${dayIndex}-${stop.slot}` ? s.justSwapped : ""} ${selectedStop === `parada-${day.number}-${stop.slot}` ? s.stopSelected : ""} ${wide ? s.stopPickable : ""}`}
+                        style={{ order: day.slots.indexOf(stop.slot) }}
+                        // Next to the map: a click on the stop (not on its buttons or links) shows it there.
+                        onClick={(e) => {
+                          if (!wide || (e.target as HTMLElement).closest("a, button, summary, input, select, textarea, details[open] > :not(summary)")) return;
+                          setSelectedStop(`parada-${day.number}-${stop.slot}`);
+                        }}
+                      >
                         {(stop.travel || free >= 90) && (
                           <div className={s.connector} aria-hidden={!stop.travel}>
                             <span />
@@ -1120,8 +1141,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               <Icon name="arrowLeft" size={16} />
               {I.otherVersions}
             </Link>
-            {swapped && (
-              <StateLink className={s.linkBtn} href={`${ROTEIRO}?${tripQuery(trip, base)}`}>
+            {changed && !viewOnly && (
+              <StateLink className={s.linkBtn} href={undoHref}>
                 {I.undo}
               </StateLink>
             )}
@@ -1136,7 +1157,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           {swapNote && (
             <>
               <span>{swapNote}</span>
-              <StateLink className={s.linkBtn} href={`${ROTEIRO}?${tripQuery(trip, base)}`}>
+              <StateLink className={s.linkBtn} href={undoHref}>
                 {I.undo}
               </StateLink>
             </>

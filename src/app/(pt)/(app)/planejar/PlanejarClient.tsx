@@ -36,7 +36,7 @@ export function PlanejarClient() {
   return (
     // key: each step is a fresh component, seeded from the URL (the URL is the state).
     <div className={s.narrow}>
-    {(step === 0 || (step === 1 && raw.via === "texto")) && <Understood fixHref={step === 1 ? `${path("/planejar")}?${tripQuery(trip, { ja: raw.ja })}` : null} />}
+    {raw.via === "texto" && (step === 0 || step === 1) && <Understood fixHref={step === 1 ? `${path("/planejar")}?${tripQuery(trip, { ja: raw.ja, via: "texto" })}` : null} />}
     <Planner
       key={step}
       initial={trip}

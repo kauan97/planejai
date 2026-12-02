@@ -71,6 +71,7 @@ export function TripMap({
   onFocusDay,
   followScroll,
   onShowInList,
+  selected,
 }: {
   days: TripMapDay[];
   base: { lat: number; lng: number; name: string };
@@ -80,12 +81,14 @@ export function TripMap({
   /** Wide screens: the list drives the map (scroll spy); chips scroll the list. */
   followScroll: boolean;
   onShowInList: (anchor: string) => void;
+  /** The stop picked in the list (its anchor): the map glides there and opens its popup. */
+  selected?: string | null;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const { t } = useI18n();
   const M = t.map;
   const chipBar = useRef<HTMLDivElement>(null);
-  const map = useRef<{ map: MapInstance; lib: Lib; markers: { day: number; el: HTMLElement }[] } | null>(null);
+  const map = useRef<{ map: MapInstance; lib: Lib; markers: { day: number; el: HTMLElement; anchor?: string; marker: import("maplibre-gl").Marker; popup: import("maplibre-gl").Popup; at: [number, number] }[] } | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [inView, setInView] = useState<number | null>(null);
@@ -94,6 +97,8 @@ export function TripMap({
   const key = JSON.stringify([days.map((d) => d.stops.map((x) => x.anchor + x.lat + x.time)), base.lat, base.lng]);
   const showList = useRef(onShowInList);
   showList.current = onShowInList;
+  const follow = useRef(followScroll);
+  follow.current = followScroll;
 
   // The map follows the app theme (OpenFreeMap "dark" style), also when it is switched later.
   useEffect(() => {
@@ -125,9 +130,9 @@ export function TripMap({
           fitBoundsOptions: { padding: 56, maxZoom: 14 },
         });
         m.addControl(new lib.NavigationControl({ showCompass: false }), "bottom-right");
-        const markers: { day: number; el: HTMLElement }[] = [];
+        const markers: NonNullable<typeof map.current>["markers"] = [];
 
-        const addPin = (el: HTMLElement, at: [number, number], content: HTMLElement, day: number) => {
+        const addPin = (el: HTMLElement, at: [number, number], content: HTMLElement, day: number, anchor?: string) => {
           const popup = new lib.Popup({ offset: 18, closeButton: false, maxWidth: "280px" }).setDOMContent(content);
           // Keyboard: the popup's first action gets focus; Esc closes it and returns to the pin.
           popup.on("open", () => content.querySelector<HTMLElement>("button, a")?.focus());
@@ -136,8 +141,8 @@ export function TripMap({
             popup.remove();
             el.focus();
           });
-          new lib.Marker({ element: el }).setLngLat(at).setPopup(popup).addTo(m);
-          markers.push({ day, el });
+          const marker = new lib.Marker({ element: el }).setLngLat(at).setPopup(popup).addTo(m);
+          markers.push({ day, el, anchor, marker, popup, at });
         };
 
         const home = document.createElement("button");
@@ -175,7 +180,11 @@ export function TripMap({
             const route = Object.assign(document.createElement("a"), { href: stop.routeUrl, target: "_blank", rel: "noopener noreferrer", textContent: M.route });
             actions.append(go, route);
             card.append(actions);
-            addPin(el, [stop.lng, stop.lat], card, d.number);
+            // Next to the list (wide screens), a pin also brings its stop into view in the itinerary.
+            el.addEventListener("click", () => {
+              if (follow.current) showList.current(stop.anchor);
+            });
+            addPin(el, [stop.lng, stop.lat], card, d.number, stop.anchor);
           });
         }
         m.on("load", () => {
@@ -222,6 +231,17 @@ export function TripMap({
   }, [key, followScroll]);
 
   /** The day that stands out: phones, the chosen chip; wide screens, the day in view (unless "Todos"). */
+  // A stop picked in the list: glide there and open its popup (the others close).
+  useEffect(() => {
+    const current = map.current;
+    if (!selected || !current || !ready) return;
+    const target = current.markers.find((x) => x.anchor === selected);
+    if (!target) return;
+    for (const x of current.markers) if (x !== target && x.popup.isOpen()) x.popup.remove();
+    if (!target.popup.isOpen()) target.marker.togglePopup();
+    current.map.easeTo({ center: target.at, zoom: Math.max(current.map.getZoom(), 12.5), duration: reducedMotion() ? 0 : 700 });
+  }, [selected, ready]);
+
   const highlighted = followScroll ? (showAll ? null : inView) : focusDay;
   const current = days.find((d) => d.number === highlighted) ?? null;
 

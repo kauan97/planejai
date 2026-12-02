@@ -196,6 +196,20 @@ function inspect(isPhone) {
     }
   }
 
+  // 4a. With a mouse there is no swipe: a sideways scroller whose content runs past its edge hides it
+  // (the long weekends on the form were cut on desktop). Phones are fine: swiping is expected there.
+  // Not in Firefox: Playwright's headless Firefox hides every scrollbar (computed scrollbar-width is always
+  // "none"), so the check would flag rows whose bar is visible in a real browser.
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !/Firefox\//.test(navigator.userAgent)) {
+    for (const el of document.querySelectorAll("body *")) {
+      const s = getComputedStyle(el);
+      // A visible scrollbar is a fine affordance; only a hidden one hides content.
+      if ((s.overflowX === "auto" || s.overflowX === "scroll") && s.scrollbarWidth === "none" && el.scrollWidth > el.clientWidth + 2 && visible(el) && !el.closest("[data-scroll-ok]")) {
+        problems.push({ kind: "conteúdo escondido na rolagem lateral (desktop)", detail: `${label(el)} (${el.scrollWidth} > ${el.clientWidth}px)`, boxes: [box(el)] });
+      }
+    }
+  }
+
   // 4b. Round markers stay round (the stop number on the itinerary: once an oval with a 16 px number).
   for (const el of document.querySelectorAll("[class*=stopDot]")) {
     if (!visible(el)) continue;

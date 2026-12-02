@@ -1050,7 +1050,8 @@
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  scrollbar-width: none;
+  /* Thin, not hidden: with a mouse there is no swipe, and phones draw overlay scrollbars anyway. */
+  scrollbar-width: thin;
   /* Fade on the right edge: tells there are more days to scroll to. */
   mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
@@ -2136,12 +2137,14 @@
 
   /* --aside-top: the first card's top on the page (measured in DestinationPreview.tsx). */
   /* Fixed (not sticky): sticky is bound by the form's height and climbed over the header at the end. Left stays the aside's. */
+  /* Same height as before; only the position changed (02/12/2026): centered between the app bar and the
+     bottom of the screen, so the gap above and below is the same. */
   .formAsideStick {
+    --h: max(420px, calc(100dvh - var(--aside-top, calc(var(--appbar-h, 56px) + 24px)) - 24px));
     position: fixed;
     width: var(--w);
-    top: var(--aside-top, calc(var(--appbar-h, 56px) + 24px));
-    height: calc(100dvh - var(--aside-top, calc(var(--appbar-h, 56px) + 24px)) - 24px);
-    min-height: 420px;
+    height: var(--h);
+    top: calc(var(--appbar-h, 56px) + (100dvh - var(--appbar-h, 56px) - var(--h)) / 2);
   }
 }
 
@@ -4434,6 +4437,16 @@
   scrollbar-width: none;
 }
 
+/* Mouse and trackpad (no swipe): the long weekends wrap in a grid instead of hiding past the edge
+   ("Sexta-feira Santa" was cut on desktop, 02/12/2026). Phones keep the swipeable row. */
+@media (hover: hover) and (pointer: fine) {
+  .weekendRow {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+}
+
 .weekendChip {
   flex: 0 0 auto;
   display: grid;
@@ -4909,6 +4922,7 @@
 /* Climate table of the "quando ir" guides (clima block). */
 .contentTableWrap {
   overflow-x: auto;
+  scrollbar-width: thin; /* the table may scroll on a narrow window: say so with a visible bar */
 }
 
 .contentTable {
@@ -5215,4 +5229,53 @@
   text-align: center;
   font-weight: 650;
   color: var(--ink);
+}
+
+/*
+ * Mouse and trackpad (no swipe): rows that scroll sideways must not hide days past the edge
+ * (qa:layout, 02/12/2026). The map's day chips wrap; the days bar shows a thin scrollbar.
+ */
+@media (hover: hover) and (pointer: fine) {
+  .tripMapChips {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+}
+
+/* Map ↔ list (02/12/2026): the stop picked on the map or in the list stays outlined. */
+.stopPickable > :last-child {
+  cursor: pointer;
+}
+
+.stopSelected > :last-child {
+  position: relative;
+  isolation: isolate;
+}
+
+.stopSelected > :last-child::after {
+  content: "";
+  position: absolute;
+  inset: -6px -8px 14px;
+  z-index: -1;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--brand-soft) 75%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 55%, transparent);
+  pointer-events: none;
+  animation: stop-selected-in 0.25s var(--ease) both;
+}
+
+@keyframes stop-selected-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stopSelected > :last-child::after {
+    animation: none;
+  }
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { catalogOf } from "@/prototype/engine";
 import { loadDestinationClient, loadOriginIndexClient } from "@/prototype/load-client";
 import { matchPlaces } from "@/prototype/understand-places";
@@ -11,7 +11,7 @@ import { searchOrigins } from "@/prototype/origins";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { pendingQuiz } from "@/prototype/quiz";
 import { understand } from "@/prototype/understand";
-import { saveTell } from "./tell-store";
+import { clearTell, readTellDraft, saveTell, saveTellDraft } from "./tell-store";
 import { useDictation } from "./useDictation";
 import s from "../prototipo.module.css";
 
@@ -26,6 +26,15 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
   const id = useId();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  // Back on the home page, the text is still there (this tab only); emptied, it is forgotten.
+  const [restored, setRestored] = useState(false);
+  useEffect(() => {
+    setText(readTellDraft());
+    setRestored(true);
+  }, []);
+  useEffect(() => {
+    if (restored) saveTellDraft(text);
+  }, [text, restored]);
   const voice = useDictation((said) => setText((t) => (t.trim() ? `${t.trim()} ${said}` : said)));
   const DICTATION_ERROR = {
     denied: "Sem permissão para o microfone. Libere nas configurações do navegador ou digite.",
@@ -36,8 +45,9 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
 
   const submit = async () => {
     if (busy) return;
-    // Nothing written: the same button goes to the form, field by field.
+    // Nothing written: the same button goes to the form, field by field — with nothing from an earlier text.
     if (!text.trim()) {
+      clearTell();
       router.push("/planejar", { transitionTypes: ["forward"] });
       return;
     }
@@ -84,7 +94,8 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
     const who = u.trip.adultos !== undefined || (u.trip.criancas?.length ?? 0) > 0;
     const complete = Boolean(de) && u.trip.dias !== undefined && who && u.kidsWithoutAge === 0;
     const skipForm = complete && pendingQuiz(trip.destino, u.answered).length > 0;
-    router.push(`/planejar?${tripQuery(trip, skipForm ? { passo: "1", ja, via: "texto" } : { ja })}`, { transitionTypes: ["forward"] });
+    // via=texto: only a form opened from a text shows the "Entendi" card (an old summary never leaks into a new trip).
+    router.push(`/planejar?${tripQuery(trip, skipForm ? { passo: "1", ja, via: "texto" } : { ja, via: "texto" })}`, { transitionTypes: ["forward"] });
   };
 
   return (

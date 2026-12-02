@@ -126,6 +126,20 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await wait(6000);
   await check(b, "Quiz só com o que faltou, até as sugestões", async () => ({ ok: questions <= 3 && (await b.ev(`/sugestoes|montando|roteiro/.test(location.pathname)`)), detail: `${questions} pergunta(s), parou em ${await b.ev("location.pathname")}` }));
 
+  // 02/12: back home, the text is still in the field; sent empty, the form opens with nothing from the old text.
+  await b.go("/");
+  await b.until(`(document.querySelector("textarea")?.value ?? "").includes("Curitiba")`, 10000);
+  await check(b, "Home: o texto de Conte sua viagem continua ao voltar", async () => ({ ok: (await b.ev(`document.querySelector("textarea").value`)).includes("Curitiba"), detail: (await b.ev(`document.querySelector("textarea").value`)).slice(0, 40) }));
+  await b.ev(setField("textarea", ""));
+  await wait(300);
+  await b.ev(`document.querySelector("form button[type=submit]").click()`);
+  await b.until(`location.pathname.endsWith("/planejar")`, 15000);
+  await wait(1500);
+  await check(b, "Envio vazio: formulário sem o Entendi do texto anterior", async () => {
+    const card = await b.ev(`[...document.querySelectorAll("[role=status]")].some((x) => /Entendi assim/.test(x.textContent))`);
+    return { ok: !card && !(await b.ev(`location.search.includes("de=4106902")`)), detail: `cartão ${card} · ${await b.ev("location.search")}` };
+  });
+
   // 01/12: "Já tenho passagem ou hospedagem" in the form: closed chip, opens the panel; times go in the URL.
   await b.go("/planejar?de=4106902&dias=4&destino=florianopolis");
   await b.until(`[...document.querySelectorAll("button")].some((x) => /Já tenho passagem/.test(x.textContent))`, 20000);
@@ -316,6 +330,20 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await b.ev(`document.getElementById("dia-3").scrollIntoView()`);
   await wait(4000);
   await check(b, "Desktop: o dia em tela fica em destaque no mapa", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=tripPinDim]").length`)) > 0 }));
+  // 02/12: list ↔ map. A stop clicked in the list opens its popup on the map; a pin clicked selects its stop.
+  await b.ev(`(() => { const st = document.querySelector("#dia-2 [id^=parada-] [class*=stopName], #dia-2 [id^=parada-] h3"); st?.scrollIntoView({ block: "center" }); st?.click(); })()`);
+  await b.until(`!!document.querySelector(".maplibregl-popup")`, 6000);
+  await check(b, "Desktop: clicar na parada abre o popup dela no mapa", async () => {
+    const popup = await b.ev(`document.querySelector(".maplibregl-popup")?.textContent ?? ""`);
+    const selected = await b.ev(`document.querySelector("[class*=stopSelected]")?.id ?? ""`);
+    return { ok: popup.length > 0 && selected.startsWith("parada-2-"), detail: `${selected} · "${popup.slice(0, 40)}"` };
+  });
+  await b.ev(`document.querySelectorAll("[class*=tripPin]:not([class*=tripPinHome])")[0]?.click()`);
+  await wait(1200);
+  await check(b, "Desktop: clicar no pin destaca a parada na lista", async () => {
+    const selected = await b.ev(`document.querySelector("[class*=stopSelected]")?.id ?? ""`);
+    return { ok: selected.startsWith("parada-1-"), detail: selected };
+  });
   // 30/11: at 3 columns the sidebar is 320 px but the bar kept 360 px, and "Compartilhar" ran over the days.
   await check(b, "Desktop: PDF e Compartilhar ficam dentro da lateral", async () => {
     const [bar, aside] = await b.ev(`["[class*=bottomBar] [class*=actions]", "[class*=tripAside]"].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().right))`);
@@ -328,6 +356,19 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await wait(300);
     const r = await b.ev(`(() => { const a = document.querySelector("[class*=tripAside]").getBoundingClientRect(); const n = document.querySelector("[class*=swapNote]").getBoundingClientRect(); return [Math.round(a.bottom), Math.round(n.top)]; })()`);
     return { ok: r[0] <= r[1], detail: `lateral até ${r[0]}px, aviso a partir de ${r[1]}px` };
+  });
+  // 02/12: "Desfazer alterações" after a preference too (not only after swaps), back to the recommended trip.
+  await b.go(ITINERARY, 12000);
+  await b.until(`[...document.querySelectorAll("button")].some((x) => /Personalizar/.test(x.textContent))`, 15000);
+  const before = await b.ev("location.search");
+  await b.ev(`[...document.querySelectorAll("button")].find((x) => /Personalizar/.test(x.textContent))?.click()`);
+  await wait(900);
+  await b.ev(`(() => { const chips = [...document.querySelectorAll("[aria-pressed=false]")].filter((x) => x.closest("[class*=tune], [class*=Tune], [class*=flip]")); chips[0]?.click(); })()`);
+  await b.until(`location.search !== ${JSON.stringify(before)}`, 8000);
+  await wait(800);
+  await check(b, "Desfazer aparece depois de mudar uma preferência e volta ao roteiro recomendado", async () => {
+    const link = await b.ev(`[...document.querySelectorAll("a")].find((x) => x.textContent.trim() === "Desfazer alterações")?.getAttribute("href") ?? ""`);
+    return { ok: link.length > 0, detail: link.slice(0, 80) };
   });
   b.close();
 }
