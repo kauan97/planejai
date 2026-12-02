@@ -1,0 +1,124 @@
+{
+  "destino": "bombinhas",
+  "pagina": "praias",
+  "tipo": "o-que-fazer",
+  "title": "Praias de Bombinhas: mar calmo, mar aberto e snorkel por região",
+  "description": "Praias de Bombinhas por região: baía de mar calmo em Bombas e Zimbros, mar aberto em Mariscal, snorkel na Sepultura e praias só com acesso por trilha.",
+  "h1": "Praias de Bombinhas: qual escolher por região e tipo de mar",
+  "queryAlvo": "praias de bombinhas",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, trilhas, costões e localização)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo: histórico de clima e temperatura do mar em Bombinhas",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental)",
+      "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "As praias de Bombinhas se dividem em dois tipos de mar: as de **baía**, voltadas para o continente, com água mais parada (Bombas, Bombinhas, Zimbros, Morrinhos e o lado de dentro do Canto Grande), e as de **mar aberto**, voltadas para o oceano, com mais onda (Mariscal, Quatro Ilhas e o lado de fora do Canto Grande). Para criança e para nadar, fique na baía; para caminhar na areia e ver onda, vá ao mar aberto.\n\nA cidade é uma península pequena, e quase nenhuma praia fica a mais de 10 km da outra em linha reta. O que muda o dia é o **vento**: a mesma praia que está lisa com vento sul fica mexida com nordeste. Abaixo, as praias estão agrupadas pelas quatro regiões que o nosso planejador usa, com o lado do vento que atrapalha cada uma."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias do Centro e Quatro Ilhas: a pé, com snorkel no costão",
+      "intro": "É a única região de Bombinhas que dá para fazer a pé. A **Praia de Bombinhas** tem o centro logo atrás e fica a menos de 1 km de Quatro Ilhas em linha reta. No costão do lado leste ficam as prainhas pequenas (Lagoinha, Embrulho, Miséria, Biguá) e a **Praia da Sepultura**, com a piscina natural ao lado: com mar calmo, a água transparente é a mais procurada para snorkel. **Quatro Ilhas** é mar aberto, de frente para as ilhas que dão nome ao bairro, com ondas e correnteza: entre na água perto do guarda-vidas. A Praia do Retiro dos Padres fica perto, mas o acesso é por trilha.",
+      "ids": [
+        "praia-de-bombinhas",
+        "praia-da-sepultura",
+        "piscina-natural-da-sepultura",
+        "prainha",
+        "praia-da-lagoinha",
+        "praia-do-embrulho",
+        "praia-de-quatro-ilhas",
+        "praia-retiro-dos-padres"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias de Bombas e José Amândio: faixa larga de baía",
+      "intro": "A **Praia de Bombas** é a praia de família da cidade: baía, faixa de areia longa e o bairro em volta para comer e dormir. A **Praia do Ribeiro** fica entre Bombas e o centro. Vento norte ou nordeste deixa as duas mais mexidas; nesses dias, troque pelo lado de Zimbros. Ao norte, a Praia da Galheta só se alcança pela trilha de mesmo nome, que pode estar fechada pelo mato: pergunte antes de ir. Não confunda com a Galheta de Florianópolis, que é naturista.",
+      "ids": [
+        "praia-de-bombas",
+        "praia-do-ribeiro",
+        "praia-da-galheta"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Mariscal e Canto Grande: mar aberto de um lado, baía do outro",
+      "intro": "O **Canto Grande** é uma faixa de areia entre dois mares: o **Mar de Dentro**, abrigado e voltado para o continente, e o **Mar de Fora**, voltado para o oceano. **Mariscal** é mar aberto, a alternativa ao centro para quem quer onda; tem correnteza, então entre perto do guarda-vidas. Vento leste, nordeste ou sudeste mexe com o Mar de Fora e com Mariscal; vento sul ou sudoeste, com o Mar de Dentro e Morrinhos. Na ponta sul ficam praias pequenas e mais vazias, como Tainha, Cação e Aguada.",
+      "ids": [
+        "praia-do-mariscal",
+        "praia-de-canto-grande-mar-de-dentro",
+        "praia-de-canto-grande-mar-de-fora",
+        "praia-de-morrinhos",
+        "praia-do-atalaia",
+        "praia-da-tainha",
+        "praia-do-cacao",
+        "praia-da-aguada"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Zimbros e a costeira: baía tranquila e praias só por trilha",
+      "intro": "A **Praia de Zimbros** é baía, com a vila de pescadores atrás, e costuma ter menos gente que as do centro. O Cardoso fica ao lado. Daí para oeste começa a **costeira de Zimbros**: Lagoa, Triste e Vermelha não têm rua até a areia, e a Vermelha, a mais distante, fica a uns 4 km da vila em linha reta. Vento sul ou sudoeste é o que atrapalha esse lado.",
+      "ids": [
+        "praia-de-zimbros",
+        "praia-do-cardoso",
+        "praia-da-lagoa",
+        "praia-triste",
+        "praia-vermelha"
+      ]
+    },
+    {
+      "tipo": "clima",
+      "titulo": "Temperatura do mar e chuva em Bombinhas, mês a mês",
+      "intro": "A tabela mostra o histórico do centro de Bombinhas. Repare na temperatura da água: no inverno o mar esfria bastante, e a praia vira mais caminhada e paisagem do que banho."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Como escolher a praia do dia",
+      "itens": [
+        "Olhe a direção do vento na noite anterior: com sul ou sudoeste, prefira Bombas, o centro e Mariscal; com norte ou nordeste, vá para Zimbros, Morrinhos ou o Mar de Dentro.",
+        "Snorkel na Sepultura só rende com mar calmo e água clara; em dia de ressaca, deixe para outro dia.",
+        "Praias com acesso por trilha (Galheta, Retiro dos Padres e a costeira de Zimbros) pedem tênis, água e volta antes de escurecer: veja o guia de [trilhas em Bombinhas](/destinos/bombinhas/trilhas).",
+        "Na temporada, chegue cedo a Bombas e a Mariscal: lotam e o estacionamento perto da areia fica disputado. Quem quer espaço também pode trocar por Zimbros ou pela ponta sul do Canto Grande.",
+        "De 15 de novembro a 15 de abril, a prefeitura cobra a Taxa de Preservação Ambiental (TPA) por veículo que entra na cidade: confira valores e forma de pagamento no site oficial.",
+        "Depois de chuva forte, confira o boletim de balneabilidade do IMA antes de entrar no mar."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Outros guias de Bombinhas",
+      "md": "Para montar os dias além da praia, veja [o que fazer em Bombinhas](/destinos/bombinhas/o-que-fazer). Com crianças, as praias de baía e os cuidados estão em [Bombinhas com crianças](/destinos/bombinhas/com-criancas). A escolha do bairro, que define a praia que você vai usar todo dia, está em [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro em Bombinhas",
+      "texto": "Diga quem vai e quantos dias tem: o roteiro escolhe a praia de cada dia pelo vento do mês e pela idade das crianças.",
+      "dias": 4
+    }
+  ]
+}

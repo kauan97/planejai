@@ -64,7 +64,7 @@ Planejador de viagens web. O usuário informa quem vai (adultos, crianças com i
 
 ## Escopo do MVP (Fase 1, prioridade máxima)
 
-Destino: **Santa Catarina, começando por Florianópolis, Urubici (serra) e Bombinhas (praia)**, para turistas de qualquer origem (decisão de 08/11/2026, que antecipou a expansão prevista para a Fase 2). Uma cidade por roteiro; pares fixos de cidades depois da etapa C.
+Destino: **Santa Catarina, começando por Florianópolis, Urubici (serra), Bombinhas (praia) e Balneário Camboriú com Itapema e Penha (liberado em 02/12/2026)**, para turistas de qualquer origem (decisão de 08/11/2026, que antecipou a expansão prevista para a Fase 2). Uma cidade por roteiro; pares fixos de cidades depois da etapa C.
 
 - **Fluxo:** formulário (3 campos obrigatórios: origem, viajantes, dias), depois quiz visual de um toque por tela, depois 3 sugestões, escolha e ajuste, roteiro na tela com "Baixar PDF". No máximo três telas e menos de dois minutos até o roteiro.
 - **"Tanto faz" ≠ "Não sei":** "tanto faz" deixa o peso neutro; "não sei" significa "me recomende", e o sistema decide e explica a decisão.
@@ -201,8 +201,8 @@ Meta: volume muito grande de tráfego orgânico, mais tráfego pago no futuro. V
   - assinatura de pessoa: "Conteúdo revisado por Kauan Barros, morador de Florianópolis" (02/12/2026; desde 01/12, sem citar IA nem dados abertos na página: `apoioIA` fica só como registro interno), com `author` do tipo `Person` no JSON-LD;
   - layout (01/12/2026): texto em 44rem e, a partir de 1100 px, lateral fixa com "Nesta página" e o cartão do planejador; no celular, uma coluna com chips;
   - página nova entra em `src/content/pages.ts`;
-  - publicadas: Floripa (o que fazer, onde ficar, com crianças, trilhas, dicas) e Urubici no inverno; o hub `/destinos/<cidade>` entra sozinho com 5 guias ou mais (`HUB_MIN_PAGES`).
-  - **Navegação dos guias (01/12/2026, ouvidos UX, produto e growth):** sem menu (nem hambúrguer, nem submenu). "Guias" no cabeçalho do app, no lugar do selo "Protótipo", que saiu; `/destinos` lista todas as cidades e guias (cidade sem hub aparece só ali); faixa "Guias para a viagem" na home, abaixo do planejador (só em pt); no roteiro, o guia da cidade no Resumo e o guia de trilhas no ⋯ das trilhas, em nova aba (`guideLinks` em `src/content/pages.ts`, passados por props). Nada nas sugestões nem no quiz. Breadcrumb: Início › Guias › cidade › guia.
+  - publicadas (02/12/2026): 25 guias, com Floripa (11, inclusive 3 e 5 dias), Urubici (5), Bombinhas (5) e SC (feriados 2027); o hub `/destinos/<cidade>` entra sozinho com 5 guias ou mais (`HUB_MIN_PAGES`). Páginas "N dias" usam o bloco `roteiro` (motor no build) e páginas de estado ficam em `content/santa-catarina/` (desenho em `docs/desenho-paginas-publicas.md`).
+  - **Navegação dos guias (01/12/2026, revista em 02/12/2026 com UX, produto e SEO):** sem menu; rodapé com a linha "Guias:" só com os hubs das cidades (`footerAreas`), atalhos por cidade em `/destinos` e "Mais guias de {cidade}" (até 5 + 2 de outras cidades, `relatedPages`) no fim de cada guia; reabrir com 6+ cidades com hub ou 40–60 guias. Antes: (nem hambúrguer, nem submenu). "Guias" no cabeçalho do app, no lugar do selo "Protótipo", que saiu; `/destinos` lista todas as cidades e guias (cidade sem hub aparece só ali); faixa "Guias para a viagem" na home, abaixo do planejador (só em pt); no roteiro, o guia da cidade no Resumo e o guia de trilhas no ⋯ das trilhas, em nova aba (`guideLinks` em `src/content/pages.ts`, passados por props). Nada nas sugestões nem no quiz. Breadcrumb: Início › Guias › cidade › guia.
 - **Já aplicado:** `robots.ts` (sem bloqueios; vale o `noindex`), `sitemap.ts` (gerado das páginas de conteúdo), metadados e h1 da home, Open Graph, link de avaliações com a cidade certa, `alt` com a cidade, `noreferrer` nos links externos, título do roteiro com cidade e duração, e o validador barra dois lugares visíveis com o mesmo nome no mesmo tipo.
 
 ## Expansão em SC por ondas (30/11/2026)
@@ -367,7 +367,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
     - o motor nunca recomenda esses lugares sozinho, só os usa quando a pessoa escolhe;
     - detalhes em [docs/CONTEXTO.md](docs/CONTEXTO.md).
   - **Fica para depois:** registro anônimo de lacunas (rota no Worker + D1, com cuidado de LGPD), conta e histórico, assistente durante a viagem, escopo internacional e adicionar endereço fora do catálogo.
-- **Deploy de teste:** https://planejai.orlandokauan-barros.workers.dev (conta pessoal, `noindex`), mantido para testes. Domínio próprio fica para depois.
+- **Deploy:** https://roteirosc.com.br (custom domain do Worker `roteirosc`, renomeado de `planejai` em 02/12/2026; conta pessoal, `noindex` até `SITE.indexable`).
 - **JS no cliente:** cerca de 175 KB gzip por rota, quase tudo React + runtime do Next. Está acima da meta de 100 KB das páginas de SEO; isso tem que ser resolvido no desenho das páginas públicas.
 
 ## Comandos
@@ -384,9 +384,11 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 
 ## Nome e marca
 
+- **Cor (02/12/2026):** azul-mar `#0b6fa4` (antes teal `#0a7d87`), neutros cinza-azulados e acento laranja; tokens em `prototipo.module.css`.
+
 - **Nome (01/12/2026): Roteiro SC**, no domínio `roteirosc.com.br`. Escolhido pelos domínios livres, pela proposta (roteiro pronto) e pela área de atuação (só SC por enquanto). Logo e títulos escrevem "Roteiro **SC**", nunca "roteirosc".
 - **Antes:** "Planejador de Viagens" (documentos antigos) e "Planejaí" (até 01/12/2026). É o mesmo projeto. `planejai.com.br` (comprado em 30/11/2026) deve redirecionar (301) para `roteirosc.com.br` e fica guardado para uma eventual marca nacional.
-- **Identificadores internos continuam `planejai`:** pasta e repo, `package.json`, o Worker (`planejai.orlandokauan-barros.workers.dev`), chaves do `localStorage` (`planejai:viagens:v1`, `planejai-theme`…, trocar apagaria as viagens salvas) e a tag interna `planejai=stroll`. Não aparecem para o usuário.
+- **Identificadores internos continuam `planejai`:** pasta e repo, `package.json`, chaves do `localStorage` (`planejai:viagens:v1`, `planejai-theme`…, trocar apagaria as viagens salvas) e a tag interna `planejai=stroll`. Não aparecem para o usuário.
 - **Slogan da home:** "Diz quem vai e quanto quer gastar. A gente monta o roteiro."
 - **Cuidado de marca:** não imitar a identidade oficial do governo de SC nem da Santur (brasão, placas). Somos um produto independente.
 - **Descartados:** Planejaí, Tripper, Zarpar, NexTrip, CustomTrip. "Roteiro Floripa, by Roteiro SC" pode ser campanha de lançamento.

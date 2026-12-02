@@ -94,3 +94,38 @@ A troca é um módulo à parte, com desenho próprio. Até lá, as páginas não
   - casal sem pedido não tem;
   - com pedido, tem;
   - em Floripa nada muda.
+
+## Lote 2: páginas "N dias" e páginas de estado (proposta de 02/12/2026, aguardando ok)
+
+### Páginas "N dias" (`/destinos/<cidade>/<N>-dias`)
+
+- **Formato:** o mesmo JSON de conteúdo (`tipo: "dias"`), com um bloco novo `{ "tipo": "roteiro", "dias": 3, "mes": 3, "perfil": "casal" | "familia" | "amigos" }`.
+  - O roteiro sai do motor no build (`buildVersions` + `buildItinerary`, a versão 1), com parâmetros fixos: adultos e crianças pelo perfil, mês fora do pico e ritmo neutro.
+  - O texto do copywriter só explica a lógica; nunca repete paradas nem horários.
+- **O que aparece:** cada dia com região, título e as paradas por período (manhã, almoço, tarde, pôr do sol, jantar), cada uma com o primeiro motivo do rascunho e a foto boa, se houver. Também entram o plano B de chuva do dia e um link "Abrir este roteiro e ajustar ao seu grupo", que leva a `/roteiro?...` com os mesmos parâmetros.
+- **Fica de fora:** chegada, transporte, hospedagem com preço e orçamento, porque dependem da origem e do grupo. A página diz isso e manda para o planejador.
+- **Dados estruturados:** `TouristTrip`, com `itinerary` como `ItemList` de `TouristAttraction`, mais `BreadcrumbList` e `Article`. Sem `Offer`.
+- **Gate no build:**
+  - o roteiro tem os N dias, com pelo menos 2 paradas por dia;
+  - nenhum lugar sem rascunho revisado;
+  - o texto próprio passa nas regras de hoje.
+  - O "5 dias" não pode ser o "3 dias" com mais 2: pelo menos 40% das paradas diferentes, ou outro perfil.
+- **Determinismo:** o motor escolhe datas reais do mês, então o roteiro pode mudar de um build para outro conforme o ano. Aceitável: a página mostra "Roteiro de exemplo para março", sem dias da semana.
+
+### Páginas de estado (`/destinos/santa-catarina/<pagina>`)
+
+- **Formato:** `content/santa-catarina/*.json`, com `destino: "santa-catarina"`, um id especial fora de `DESTINATION_IDS`.
+  - O bloco `lugares` ganha um campo `destino` opcional, para listar lugares de várias cidades.
+  - O `cta` sem destino abre o planejador em "Me recomende" (`destino=auto`).
+- **Bloco de dados novo `feriados`:** `{ "tipo": "feriados", "ano": 2027 }` mostra a tabela de feriados nacionais e dos feriadões do ano, saída de `nationalHolidays` e `longWeekends` (`dates.ts`). O texto não digita datas.
+- **Hub:** o próprio `/destinos` abre com a seção "Santa Catarina" antes das cidades. Breadcrumb: Início › Guias › Santa Catarina › guia.
+- **Gate:** no teste de troca de nome, a página cita pelo menos 3 destinos cobertos, e o mesmo vale para as demais regras.
+- **Primeiras páginas:** "Feriados 2027 em Santa Catarina" (lote 2). Depois, "Melhor época para viajar a SC" e "Roteiro de 7 dias por SC" (lote 3).
+
+### Arquivos
+
+- `src/content/schema.ts`: blocos `roteiro` e `feriados`, `destino` com "santa-catarina" e `lugares.destino`.
+- `src/app/(pt)/(conteudo)/destinos/[cidade]/[pagina]/page.tsx`: render dos blocos novos.
+- `src/app/(pt)/(conteudo)/destinos/page.tsx`: seção de estado.
+- `src/content/pages.ts`: hub e links.
+- `src/content/content.test.ts`: gates.

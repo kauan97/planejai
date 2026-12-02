@@ -1,0 +1,82 @@
+{
+  "destino": "florianopolis",
+  "pagina": "3-dias",
+  "tipo": "dias",
+  "title": "Roteiro de 3 dias em Florianópolis: dia a dia para casal",
+  "description": "Roteiro de 3 dias em Florianópolis para casal: uma região da ilha por dia, praia do lado abrigado do vento, pôr do sol em mirante e plano B de chuva.",
+  "h1": "Roteiro de 3 dias em Florianópolis para casal",
+  "queryAlvo": "roteiro 3 dias florianópolis",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, mirantes, restaurantes, regiões e distâncias)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: direção predominante do vento, chuva e temperatura do mar por mês",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Um roteiro de 3 dias em Florianópolis para casal funciona com **uma hospedagem só** e **uma região da ilha por dia**: praia de manhã, almoço perto dela, pôr do sol num mirante e jantar perto de onde vocês dormem. Logo abaixo está o roteiro de exemplo que o nosso planejador monta para março, com o motivo de cada parada e um plano coberto para cada dia.\n\nTrês dias passam rápido numa ilha comprida. O que mais rouba tempo é o carro: no trânsito de temporada, ir de uma ponta à outra pode levar uma hora ou mais. Por isso o roteiro troca quantidade de praias por menos estrada. Depois do exemplo, explicamos a lógica de cada escolha e como adaptar os três dias ao seu mês e ao seu jeito de viajar."
+    },
+    {
+      "tipo": "roteiro",
+      "titulo": "Roteiro de 3 dias em Florianópolis, dia a dia",
+      "intro": "Cada dia mostra a região, as paradas por período e o motivo de cada uma. Os restaurantes são sugestões perto do programa do dia: confira no site oficial se abrem na data da sua viagem.",
+      "dias": 3,
+      "mes": 3,
+      "perfil": "casal"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por que uma base e uma região por dia",
+      "md": "Trocar de hospedagem em três dias custa meio dia de mala e check-in. O planejador escolhe um bairro-base pelo perfil de quem vai: para casal que quer sossego e natureza, o **Sul da Ilha**; para quem quer bares e vida à noite, a **Lagoa da Conceição**, no meio da ilha; para quem viaja pela comida e pelo pôr do sol na baía, **Santo Antônio de Lisboa**. A comparação completa está em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar).\n\nCom a base definida, cada dia fica numa região: a da base e as vizinhas primeiro, para ninguém cruzar a ilha sem motivo. O almoço sai perto do programa da manhã, e o jantar, perto da hospedagem, para não pegar estrada à noite depois de um dia de sol."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Vento, praia do dia e pôr do sol",
+      "md": "Em Florianópolis, o vento decide a praia. Com **vento sul**, as praias de baía do **Norte da Ilha** ficam protegidas; com **vento norte ou nordeste**, o lado abrigado é o **Sul da Ilha**. O planejador olha o vento mais comum no mês da viagem, numa média de dez anos, e puxa os dias de praia para o lado certo. Em março, essa média aponta vento de leste a norte, conforme o ponto da ilha. A regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento).\n\nA média escolhe a ordem dos dias; a previsão decide na véspera. Se entrar uma frente fria com vento sul, troque o dia de praia de mar aberto por um dia no Norte ou pelo plano coberto.\n\nO fim de tarde vai para um mirante, com o horário calculado para o pôr do sol daquela data. No último dia, o roteiro fica mais curto: o resto do tempo é da volta, que depende de onde vocês saem e do horário da passagem."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Plano B de chuva",
+      "md": "Cada dia traz um lugar coberto perto da região do dia ou no **Centro**, onde mercado e museus ficam a poucos quarteirões um do outro. Em março ainda chove em muitos dias, segundo o nosso histórico, mas boa parte é pancada curta: deixe a praia para a janela seca e encaixe o programa coberto no resto. As opções por região estão em [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Como adaptar o roteiro de 3 dias",
+      "itens": [
+        "Outro mês: de dezembro a fevereiro a ilha lota e a SC-401 congestiona; no inverno o mar esfria e a praia vira caminhada, trilha e mirante. Veja mês a mês em [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir).",
+        "Março e abril às vezes coincidem com a Semana Santa, que enche a ilha. Confira as datas em [feriados 2027](/destinos/santa-catarina/feriados-2027) antes de reservar.",
+        "Amigos atrás de noite e praia de onda: base na Lagoa da Conceição, perto do Leste da Ilha.",
+        "Casal que quer trilha longa: troque um dia de praia por uma das saídas do guia de [trilhas em Florianópolis](/destinos/florianopolis/trilhas), de manhã cedo.",
+        "Sem carro: fique no Centro ou na Lagoa e aceite menos regiões; veja [Florianópolis sem carro](/destinos/florianopolis/sem-carro).",
+        "Com filhos: o [roteiro de 5 dias com crianças](/destinos/florianopolis/5-dias) usa outra base e outro ritmo.",
+        "Mar calmo não quer dizer água própria para banho: confira o boletim de balneabilidade do IMA antes de entrar.",
+        "Não gostou de uma parada? No roteiro aberto no planejador, o botão Trocar mostra outras opções perto das outras paradas do dia."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seus 3 dias em Florianópolis",
+      "texto": "Diga de onde sai, quem vai e o mês: o roteiro sai com chegada, base, a praia certa para o vento da época e um plano coberto para cada dia.",
+      "dias": 3
+    }
+  ]
+}

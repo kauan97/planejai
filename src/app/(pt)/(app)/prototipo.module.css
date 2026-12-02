@@ -3,16 +3,16 @@
  * Tokens live on .shell so the visual identity can be swapped without touching components.
  */
 .shell {
-  --bg: #f5f7f8;
+  --bg: #f4f7f9;
   --surface: #ffffff;
-  --surface-2: #eef2f3;
-  --ink: #0f1d24;
-  --muted: #5b6b73;
-  --line: #e2e8ea;
-  --brand: #0a7d87;
-  --brand-strong: #07636b;
+  --surface-2: #edf2f5;
+  --ink: #0e1c26;
+  --muted: #566872;
+  --line: #dfe6ea;
+  --brand: #0b6fa4;
+  --brand-strong: #085681;
   --brand-ink: #ffffff;
-  --brand-soft: #e2f3f4;
+  --brand-soft: #e3f1f8;
   --accent: #f2a33a;
   --accent-soft: #fdf2e2;
   --danger: #b4452f;
@@ -41,16 +41,16 @@
 }
 
 :global(html[data-theme="dark"]) .shell {
-  --bg: #0c1418;
-  --surface: #131e23;
-  --surface-2: #1a272d;
-  --ink: #e6edf0;
-  --muted: #94a6ae;
-  --line: #22323a;
-  --brand: #3db5bf;
-  --brand-strong: #63c8d0;
-  --brand-ink: #052226;
-  --brand-soft: #12343a;
+  --bg: #0b1419;
+  --surface: #121e26;
+  --surface-2: #19272f;
+  --ink: #e6eef2;
+  --muted: #93a7b2;
+  --line: #223340;
+  --brand: #5bb6e0;
+  --brand-strong: #8fd0ee;
+  --brand-ink: #04202c;
+  --brand-soft: #12303f;
   --accent: #f5b55c;
   --accent-soft: #352915;
   --danger: #ef8a73;
@@ -261,6 +261,12 @@
 
 .footer p {
   margin: 6px 0 0;
+}
+
+/* Second footer line: one link per guide area (hubs only). */
+.footerAreas {
+  display: block;
+  margin-top: 4px;
 }
 
 .stack {
@@ -4885,4 +4891,43 @@
 .bookedToggle:hover {
   border-style: solid;
   background: var(--surface-2);
+}
+
+/* "N dias" pages: the engine's example itinerary, day by day. */
+.exampleDays {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exampleDay {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.exampleStops {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exampleStops li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.exampleSlot {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }

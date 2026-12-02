@@ -1,0 +1,87 @@
+{
+  "destino": "florianopolis",
+  "pagina": "5-dias",
+  "tipo": "dias",
+  "title": "Roteiro de 5 dias em Florianópolis com crianças: dia a dia",
+  "description": "Roteiro de 5 dias em Florianópolis para família com crianças: praias de mar calmo, passeios perto da hospedagem, pausa no sol forte e plano B de chuva.",
+  "h1": "Roteiro de 5 dias em Florianópolis com crianças",
+  "queryAlvo": "roteiro 5 dias florianópolis",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, atrações, restaurantes, regiões e distâncias)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: direção predominante do vento, chuva e temperatura do mar por mês",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Um roteiro de 5 dias em Florianópolis com crianças rende mais com **uma base no Norte da Ilha**, perto das praias de baía, e **passeios curtos em volta dela**: praia de mar calmo, almoço perto da praia, pouca estrada e jantar perto da hospedagem. Logo abaixo está o roteiro de exemplo que o nosso planejador monta para uma família com duas crianças fora do pico do verão, com o motivo de cada parada e um plano coberto para cada dia.\n\nCinco dias dão folga para o que três não dão: um dia de chuva sem perder a viagem, um dia mais parado para as crianças descansarem e tempo para repetir a praia de que elas mais gostaram. Depois do exemplo, explicamos por que o roteiro fica perto da base e como adaptar à idade dos seus filhos e ao mês da viagem."
+    },
+    {
+      "tipo": "roteiro",
+      "titulo": "Roteiro de 5 dias em Florianópolis com crianças, dia a dia",
+      "intro": "Cada dia mostra a região, as paradas por período e o motivo de cada uma. Restaurantes e atrações são sugestões perto do programa do dia: confira no site oficial se abrem na data da sua viagem.",
+      "dias": 5,
+      "mes": 3,
+      "perfil": "familia"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por que tudo fica perto da hospedagem",
+      "md": "Com criança abaixo de 8 anos, o planejador não atravessa a ilha: os dias ficam na região da base e nas vizinhas. Carro no trânsito de temporada cansa mais a criança do que a praia, e cada hora a menos de estrada vira hora de areia, almoço sem pressa ou cochilo. O jantar também sai perto da hospedagem.\n\nA base no **Norte da Ilha** vem do tipo de mar: do lado da baía norte a água quebra pouco e a faixa de areia é larga. A desvantagem é a SC-401, que congestiona no verão; por isso vale ficar perto da praia que vocês vão usar todo dia. As outras regiões, com prós e contras para família, estão em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O que sai do roteiro quando há criança pequena",
+      "md": "Quando você informa a idade das crianças, o planejador tira **praia de surfe** e **praia que só se alcança por trilha** do roteiro de quem é pequeno, e respeita a idade mínima e o acesso de cada lugar. No verão, a praia fica para a manhã cedo e o fim da tarde, com almoço e descanso na sombra no meio do dia. Os cuidados de praia, carro e bebê estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).\n\nO vento muda a praia boa de um dia para o outro. Com **vento sul**, a baía norte fica protegida; com vento norte ou noroeste, que entra de frente pela baía, ela fica mexida. Nesses dias o **Sul da Ilha** fica abrigado, mas é mar aberto, com ondas: com criança pequena, o programa coberto pode ser a troca mais tranquila. Veja a regra em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Plano B de chuva e dias de descanso",
+      "md": "Cada dia traz um lugar coberto perto da base ou no **Centro**, onde o mercado e os museus ficam a poucos quarteirões um do outro. Com criança, alterne passeio curto e pausa para lanche, e escolha o plano coberto mais perto da hospedagem, não o mais famoso. Mais opções em [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva).\n\nSe o grupo cansar, use um dos cinco dias sem programa longe: praia perto da hospedagem e jantar cedo também são viagem."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Como adaptar o roteiro de 5 dias à sua família",
+      "itens": [
+        "Com bebê: um passeio fora da praia por dia, no máximo, e o resto perto da hospedagem, para respeitar sono e mamadas.",
+        "Filhos a partir de 8 anos: o roteiro deixa de se prender à base e pode incluir outras regiões, como a Lagoa da Conceição e o Leste da Ilha.",
+        "Com avós ou alguém com mobilidade reduzida: informe no planejador; ele mantém os dias perto da base, como faz com criança pequena.",
+        "Outro mês: de dezembro a abril o mar está bom para banho na baía norte; no inverno ele esfria, e a praia vira caminhada. Veja em [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir).",
+        "Natal a Réveillon, Carnaval, Semana Santa e férias de julho enchem a ilha; confira os feriadões em [feriados 2027](/destinos/santa-catarina/feriados-2027).",
+        "Até 10 anos ou 1,45 m de altura, a criança viaja no banco de trás, na cadeirinha ou no assento de elevação adequado (Código de Trânsito, art. 64): leve a sua ou reserve com o carro alugado.",
+        "Confira o boletim de balneabilidade do IMA antes de entrar no mar.",
+        "Só tem três dias e viaja sem crianças? Veja o [roteiro de 3 dias em Florianópolis para casal](/destinos/florianopolis/3-dias)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte os 5 dias da sua família em Florianópolis",
+      "texto": "Informe de onde sai e a idade de cada criança: o roteiro sai com chegada, base, praias de mar calmo e um plano coberto para cada dia.",
+      "dias": 5
+    }
+  ]
+}

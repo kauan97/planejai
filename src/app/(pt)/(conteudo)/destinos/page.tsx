@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { publicRobots, SITE } from "@/app/site";
-import { DESTINATIONS } from "@/data/destinations";
-import { contentPath, guideCities, GUIDES_PATH, hubPath } from "@/content/pages";
+import { areaName, contentPath, guideCities, GUIDES_PATH, hubPath } from "@/content/pages";
 import s from "../../(app)/prototipo.module.css";
 
 /**
@@ -39,8 +38,15 @@ export default function GuidesIndex() {
       </nav>
       <h1 className={s.contentH1}>Guias de viagem de Santa Catarina</h1>
       <p>Guias escritos por quem conhece a cidade, com as mesmas regras locais que o planejador usa para montar roteiros: o vento, o trânsito, a temporada e quem vai na viagem.</p>
+      <nav aria-label="Cidades" className={s.contentToc}>
+        {cities.map((c) => (
+          <a key={c.destino} href={`#guias-${c.destino}`}>
+            {areaName(c.destino)} <span className={s.muted}>({c.pages.length})</span>
+          </a>
+        ))}
+      </nav>
       {cities.map((c) => {
-        const d = DESTINATIONS[c.destino];
+        const d = { name: areaName(c.destino) };
         return (
           <section key={c.destino} className={s.contentText} aria-labelledby={`guias-${c.destino}`}>
             <h2 id={`guias-${c.destino}`} className={s.contentH2}>

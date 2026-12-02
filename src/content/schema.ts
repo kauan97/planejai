@@ -8,6 +8,10 @@ import { z } from "zod";
 import { DESTINATION_IDS, type DestinationId } from "../data/destinations";
 
 const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const Destino = z.enum(DESTINATION_IDS as [DestinationId, ...DestinationId[]]);
+
+/** State-wide pages (/destinos/santa-catarina/...): not a destination of the engine (design of 02/12/2026). */
+export const STATE_ID = "santa-catarina" as const;
 const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 /** Minimal markdown: paragraphs, "- " lists, **bold** and [links](/path or https://…). Rendered by markdown.tsx. */
@@ -16,18 +20,25 @@ const Markdown = z.string().min(1);
 export const ContentBlock = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("texto"), titulo: z.string().optional(), md: Markdown }),
   /** Places from our data (runtime): photo, region, the reviewed reason, rain and access badges. */
-  z.object({ tipo: z.literal("lugares"), titulo: z.string(), intro: Markdown.optional(), ids: z.array(Slug).min(2).max(12) }),
+  z.object({ tipo: z.literal("lugares"), titulo: z.string(), intro: Markdown.optional(), ids: z.array(Slug).min(2).max(12), destino: Destino.optional() }),
   /** A checklist: short items, each a fact or an action. */
   z.object({ tipo: z.literal("dicas"), titulo: z.string(), itens: z.array(z.string().min(8)).min(3).max(12) }),
   /** The 12-month climate table from our data (data/<destino>/climate.json): the text interprets, never types the numbers. */
   z.object({ tipo: z.literal("clima"), titulo: z.string(), intro: Markdown.optional(), regiao: Slug.optional() }),
+  /**
+   * An example itinerary built by the engine at build time ("N dias" pages): fixed group and month, the
+   * destination itself as origin (no travel legs). The text around it never repeats stops or times.
+   */
+  z.object({ tipo: z.literal("roteiro"), titulo: z.string(), intro: Markdown.optional(), dias: z.number().int().min(2).max(10), mes: z.number().int().min(1).max(12), perfil: z.enum(["casal", "familia", "amigos"]) }),
+  /** National holidays and long weekends of a year, from dates.ts (the text never types the dates). */
+  z.object({ tipo: z.literal("feriados"), titulo: z.string(), intro: Markdown.optional(), ano: z.number().int().min(2026).max(2035) }),
   /** Opens the planner with the destination (and days) filled in. */
   z.object({ tipo: z.literal("cta"), titulo: z.string(), texto: z.string(), dias: z.number().int().min(1).max(15).optional(), mes: z.number().int().min(1).max(12).optional() }),
 ]);
 export type ContentBlock = z.infer<typeof ContentBlock>;
 
 export const ContentPage = z.object({
-  destino: z.enum(DESTINATION_IDS as [DestinationId, ...DestinationId[]]),
+  destino: z.union([Destino, z.literal(STATE_ID)]),
   pagina: Slug,
   tipo: z.enum(["o-que-fazer", "como-se-preparar", "quando-ir", "onde-ficar", "dias", "lugar"]),
   /** <title>: the words people search ("O que fazer em Florianópolis: …"). */

@@ -1,0 +1,106 @@
+{
+  "destino": "bombinhas",
+  "pagina": "com-criancas",
+  "tipo": "como-se-preparar",
+  "title": "Bombinhas com crianças: praias de baía, passeios e cuidados",
+  "description": "Bombinhas com crianças: praias de baía em Bombas, Zimbros e Canto Grande, onde ficar, trilhas que cabem para a idade e museus para o dia de chuva.",
+  "h1": "Bombinhas com crianças: praias de mar calmo, base e cuidados",
+  "queryAlvo": "bombinhas com crianças",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, trilhas, museus e nível de dificuldade das trilhas)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo: histórico de clima e temperatura do mar em Bombinhas",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental)",
+      "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Bombinhas com crianças funciona bem quando a família fica perto de uma **praia de baía** e roda pouco de carro. As de água mais parada são Bombas, Zimbros, Morrinhos e o Mar de Dentro do Canto Grande; as de mar aberto, como Mariscal, Quatro Ilhas e o Mar de Fora, têm mais onda e pedem atenção redobrada.\n\nA cidade é pequena, mas os bairros ficam separados por morros e quase não há calçada entre eles: fora do Centro, conte com carro para ir de uma praia a outra. Por isso a base decide a viagem. No nosso planejador, a versão para família fica em **Bombas**, com mar calmo, faixa de areia larga e bairro com estrutura; com criança pequena, o roteiro tira as trilhas de nível montanha e as praias que só se alcança por trilha."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias de baía para criança em Bombinhas",
+      "intro": "Na **Praia de Bombas** e na **Praia de Bombinhas** (chegue cedo na temporada, quando a areia e o estacionamento lotam), o acesso é direto da rua, dá para levar carrinho até perto da areia e há restaurantes no bairro. **Zimbros** e **Morrinhos** são mais tranquilas, de vila. O **Mar de Dentro**, no Canto Grande, é o lado abrigado da faixa de areia: bom para os dias de vento nordeste, quando Bombas fica mexida.",
+      "ids": [
+        "praia-de-bombas",
+        "praia-de-bombinhas",
+        "praia-de-zimbros",
+        "praia-de-morrinhos",
+        "praia-de-canto-grande-mar-de-dentro"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Na água e na areia",
+      "itens": [
+        "Para criança pequena, deixe Mariscal, Quatro Ilhas e o Mar de Fora para olhar da areia: são mar aberto, com ondas e correnteza; se forem, fiquem perto do guarda-vidas.",
+        "A piscina natural da Sepultura só serve com mar calmo; com ondulação, o costão não é lugar para criança. No snorkel, ponha colete na criança e ensine a não pisar nos corais.",
+        "Programe a praia para cedo e para o fim da tarde no verão e use o meio do dia para almoço e descanso na sombra.",
+        "Leve guarda-sol ou barraca: nas praias de baía a sombra natural é pouca.",
+        "Antes do banho, e sempre depois de chuva forte, confira o boletim de balneabilidade do IMA para a praia do dia."
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Passeios curtos e plano B de chuva com crianças",
+      "intro": "Três museus pequenos cobrem o dia de chuva: a **Casa do Homem do Mar**, em Bombas, museu cujo nome já diz o tema; o **Museu Comunitário Engenho do Sertão**, no Sertãozinho; e o **Museu Eco 360**, no Canto Grande, ao lado de um mirante que cobra entrada. Com tempo firme, a **Trilha da Sepultura** é curta, bem marcada e de nível caminhada, boa para criança que já anda bem. Perto da base de Bombas, o **Mirante José Estêvão Filho** rende uma parada curta. Dias e horários dos museus mudam com a temporada: confirme no site oficial.",
+      "ids": [
+        "casa-do-homem-do-mar",
+        "museu-comunitario-engenho-do-sertao",
+        "museu-eco-360",
+        "trilha-da-sepultura",
+        "mirante-jose-estevao-filho"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Trilhas que ficam para quando elas crescerem",
+      "md": "A **Trilha Ecológica do Morro do Macaco**, no Canto Grande, é de nível montanha no mapa: o nosso roteiro só a inclui a partir de 10 anos e nunca para o pôr do sol, porque a descida no escuro não combina com criança. A **Praia da Galheta**, em Bombas, só se alcança por trilha, e o roteiro só a sugere para crianças a partir de 12 anos. As praias da costeira de Zimbros (Lagoa, Triste, Vermelha) também ficam no fim de trilhas. Os detalhes estão no guia de [trilhas em Bombinhas](/destinos/bombinhas/trilhas)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Chegada e carro com a família",
+      "itens": [
+        "A cidade tem um acesso principal por terra: em sábado de verão e feriado, saia cedo para não chegar com criança cansada no meio do fluxo.",
+        "De 15 de novembro a 15 de abril há a Taxa de Preservação Ambiental (TPA) por veículo; pague antes pelo canal indicado no site oficial da prefeitura.",
+        "Até 10 anos ou 1,45 m, a criança vai no banco de trás, em cadeirinha ou assento de elevação adequado (Código de Trânsito, art. 64): se alugar carro, reserve o item junto.",
+        "Escolha a hospedagem a poucos minutos de caminhada da praia de baía que vocês vão usar; veja a comparação em [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar).",
+        "Para a lista completa de praias por tipo de mar, veja [praias de Bombinhas](/destinos/bombinhas/praias); para o resto da viagem, [o que fazer em Bombinhas](/destinos/bombinhas/o-que-fazer)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro em Bombinhas com a idade de cada criança",
+      "texto": "Informe a idade das crianças: o roteiro fica perto de Bombas, escolhe praias de baía e deixa trilha longa de fora.",
+      "dias": 5
+    }
+  ]
+}

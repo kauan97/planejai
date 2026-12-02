@@ -1,0 +1,108 @@
+{
+  "destino": "bombinhas",
+  "pagina": "onde-ficar",
+  "tipo": "onde-ficar",
+  "title": "Onde ficar em Bombinhas: Centro, Bombas, Zimbros ou Mariscal",
+  "description": "Onde ficar em Bombinhas: Centro para fazer tudo a pé, Bombas para família, Zimbros para sossego e Mariscal para mar aberto. Prós, contras e chegada.",
+  "h1": "Onde ficar em Bombinhas: os quatro bairros-base comparados",
+  "queryAlvo": "onde ficar em bombinhas",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (bairros, praias, restaurantes e hospedagens)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental, período de cobrança e acesso único à cidade)",
+      "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Portal Tela: TPA de Bombinhas retomada em 15/11/2026, temporada 2026/27 (reportagem; a confirmar no site oficial da prefeitura)",
+      "url": "https://www.portaltela.com/brasil/2026/11/15/bombinhas-sc-comeca-a-cobrar-taxa-ambiental-de-turistas-veja-valores/",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Onde ficar em Bombinhas, em resumo: no **Centro e Quatro Ilhas**, se você quer fazer quase tudo a pé e ter snorkel por perto; em **Bombas e José Amândio**, se vai com crianças e quer praia de baía na porta; em **Zimbros**, se busca sossego e vila de pescadores; e em **Mariscal e Canto Grande**, se prefere mar aberto e as praias pequenas do sul da península.\n\nA escolha pesa porque, fora do Centro, os bairros ficam separados por morros e quase sem calçada entre eles. Não confirmamos oferta regular de Uber ou 99 na cidade, e o ônibus local é limitado: quem não fica no Centro precisa de carro para trocar de praia. Três delas (Centro, Bombas e Zimbros) são as bases das versões que o nosso planejador oferece."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro e Quatro Ilhas: tudo a pé",
+      "intro": "**A favor:** é a única região de Bombinhas onde o nosso roteiro deixa você sem carro. A Praia de Bombinhas, Quatro Ilhas, a Sepultura e as prainhas do costão ficam a menos de 2 km do centro em linha reta, e é aqui que mapeamos mais restaurantes. Os ônibus intermunicipais chegam ao centro. **Contra:** é a parte mais movimentada no verão, e Zimbros e a ponta sul do Canto Grande ficam a 6 km ou mais. **Boa escolha para:** primeira viagem, casal e quem chega de ônibus.",
+      "ids": [
+        "praia-de-bombinhas",
+        "praia-de-quatro-ilhas",
+        "praia-da-sepultura",
+        "trilha-da-sepultura",
+        "feira-de-verao"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Bombas e José Amândio: base de família",
+      "intro": "**A favor:** a Praia de Bombas é baía, com faixa de areia longa e acesso direto da rua, e o bairro tem restaurantes, padarias e a feira cultural à noite. Fica a cerca de 2,5 km do centro em linha reta. **Contra:** vento norte ou nordeste deixa a praia mexida, na temporada a areia e o estacionamento lotam cedo, e para chegar a Mariscal ou Zimbros é carro. **Boa escolha para:** família com crianças, idosos e grupos que querem a praia na porta.",
+      "ids": [
+        "praia-de-bombas",
+        "praia-do-ribeiro",
+        "feira-cultural-de-bombinhas",
+        "mirante-jose-estevao-filho",
+        "casa-do-homem-do-mar"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Zimbros: sossego e vila de pescadores",
+      "intro": "**A favor:** praia de baía com menos gente, vila de pescadores e o começo da costeira de Zimbros, com praias que só se alcança por trilha. O Museu Comunitário Engenho do Sertão fica no Sertãozinho, no caminho. **Contra:** fica a quase 6 km do centro em linha reta, e mapeamos poucos restaurantes no bairro: confirme com a hospedagem onde jantar fora da temporada. **Boa escolha para:** casal, quem viaja fora do verão e quem quer silêncio à noite.",
+      "ids": [
+        "praia-de-zimbros",
+        "praia-do-cardoso",
+        "trilha-da-costeira-de-zimbros",
+        "museu-comunitario-engenho-do-sertao"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Mariscal e Canto Grande: mar aberto e baía lado a lado",
+      "intro": "**A favor:** Mariscal é mar aberto, e o Canto Grande tem o Mar de Dentro e o Mar de Fora na mesma faixa de areia, o que dá praia para qualquer vento. O Morro do Macaco e as praias pequenas da ponta sul ficam perto. **Contra:** o centro fica a uns 3 a 5 km em linha reta, e no fundo do Canto Grande tudo depende de carro. **Boa escolha para:** quem gosta de onda e quem quer o Morro do Macaco e as praias do sul a poucos minutos.",
+      "ids": [
+        "praia-do-mariscal",
+        "praia-de-canto-grande-mar-de-dentro",
+        "praia-de-canto-grande-mar-de-fora",
+        "trilha-ecologica-morro-do-macaco",
+        "museu-eco-360"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Chegada, trânsito e taxa",
+      "itens": [
+        "A lei municipal da taxa ambiental fala em \"único acesso\" à cidade: em sábado de verão e feriado, chegue cedo ou fora do pico, porque todo o fluxo passa por ele.",
+        "De 15 de novembro a 15 de abril, a prefeitura cobra a Taxa de Preservação Ambiental (TPA) por veículo que entra; na temporada 2026/27, a cobrança foi retomada em 15/11/2026, segundo a imprensa local; valores, isenções e forma de pagamento estão no site oficial da prefeitura.",
+        "Vindo de avião, o aeroporto mais perto é o de Navegantes: são cerca de 60 km de estrada, e na alta temporada o trajeto demora mais (estimativa nossa, a confirmar).",
+        "Para quem chega de ônibus e não quer alugar carro, o Centro é a base que funciona.",
+        "Ao reservar fora do Centro, pergunte se há vaga de garagem: fora do Centro, cada troca de praia é de carro."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Depois de escolher o bairro",
+      "md": "A praia de cada base está em [praias de Bombinhas](/destinos/bombinhas/praias). Com crianças, a comparação entre Bombas e as outras regiões continua em [Bombinhas com crianças](/destinos/bombinhas/com-criancas). Para encaixar trilhas e passeios a partir da base, veja [trilhas em Bombinhas](/destinos/bombinhas/trilhas) e [o que fazer em Bombinhas](/destinos/bombinhas/o-que-fazer)."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Descubra a melhor base em Bombinhas para o seu grupo",
+      "texto": "Diga quem vai, quantos dias e quanto quer gastar: o planejador compara Centro, Bombas e Zimbros e monta o roteiro a partir da base escolhida.",
+      "dias": 5
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "beto-carrero-world": {
+    "source": "unsplash",
+    "photo_id": "dHJedKvHdNw",
+    "url": "https://images.unsplash.com/photo-1574607485926-cee8f7d04f95?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmV0byUyMENhcnJlcm8lMjBXb3JsZHxlbnwxfDB8fHwxNzk2MTgwNTI1fDA&ixlib=rb-4.1.0",
+    "width": 3264,
+    "height": 2448,
+    "author": "Henrique Sá",
+    "author_url": "https://unsplash.com/@henriquesaf?utm_source=roteiro_sc&utm_medium=referral",
+    "page_url": "https://unsplash.com/photos/people-near-multicolored-castle-under-blue-and-white-sky-dHJedKvHdNw?utm_source=roteiro_sc&utm_medium=referral",
+    "alt": "people near multicolored castle under blue and white sky",
+    "chosen_at": "2026-12-02"
+  },
+  "fg-big-wheel": {
+    "source": "unsplash",
+    "photo_id": "gC-z41dNrso",
+    "url": "https://images.unsplash.com/photo-1705098966265-95fcbd3994db?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MjR8fEJhbG5lYXJpbyUyMENhbWJvcml1fGVufDF8MHx8fDE3OTYxODA1NDV8MA&ixlib=rb-4.1.0",
+    "width": 4032,
+    "height": 3024,
+    "author": "Alex Caceres",
+    "author_url": "https://unsplash.com/@alexcaceres?utm_source=roteiro_sc&utm_medium=referral",
+    "page_url": "https://unsplash.com/photos/an-aerial-view-of-a-ferris-wheel-in-a-city-gC-z41dNrso?utm_source=roteiro_sc&utm_medium=referral",
+    "alt": "an aerial view of a ferris wheel in a city",
+    "chosen_at": "2026-12-02"
+  },
+  "praia-central-centro": {
+    "source": "unsplash",
+    "photo_id": "f7h1TYbY9t4",
+    "url": "https://images.unsplash.com/photo-1672778511584-b72389fbe41f?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmFsbmVhcmlvJTIwQ2FtYm9yaXV8ZW58MXwwfHx8MTc5NjE4MDUwOHww&ixlib=rb-4.1.0",
+    "width": 5464,
+    "height": 3640,
+    "author": "Alex Caceres",
+    "author_url": "https://unsplash.com/@alexcaceres?utm_source=roteiro_sc&utm_medium=referral",
+    "page_url": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-tall-buildings-f7h1TYbY9t4?utm_source=roteiro_sc&utm_medium=referral",
+    "alt": "a large body of water surrounded by tall buildings",
+    "chosen_at": "2026-12-02"
+  }
+}

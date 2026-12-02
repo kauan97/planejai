@@ -49,6 +49,8 @@ const use = (t: TripParams) => {
 const regionLabel = (id: string) => regionName(L, D.destination.id, id);
 const neighborsOf = (id: string): string[] => [...(D.destination.regions[id]?.neighbors ?? [])];
 const isHighSeason = (month: number) => (D.destination.highSeason as readonly number[]).includes(month);
+/** Strong midday sun on the coast (southern summer): small kids at the beach early and late. */
+const strongSun = (month: number) => [11, 12, 1, 2, 3].includes(month);
 export const regionLabelOf = (destino: DestinationId, id: string, lang: Lang = "pt") => regionName(lang, destino, id);
 export const destinationOf = (destino: DestinationId) => DESTINATIONS[destino];
 /**
@@ -710,7 +712,7 @@ const isRealAttraction = (p: Candidate) =>
   p.region !== null &&
   (p.tags.tourism !== undefined || p.tags.historic !== undefined || p.tags.amenity === "marketplace" || p.tags.waterway === "waterfall" || p.tags.natural === "peak" || isBigPark(p)) &&
   !/^ba[ií]a /i.test(p.name);
-const isIndoor = (p: Candidate) => p.tags.tourism === "museum" || p.tags.tourism === "gallery" || p.tags.amenity === "marketplace" || p.tags.historic === "church";
+const isIndoor = (p: Candidate) => p.tags.tourism === "museum" || p.tags.tourism === "gallery" || p.tags.tourism === "aquarium" || p.tags.amenity === "marketplace" || p.tags.historic === "church";
 const isViewpoint = (p: Candidate) => p.tags.tourism === "viewpoint";
 const isCafe = (p: Candidate) => p.tags.amenity === "cafe" || p.tags.cuisine === "coffee_shop";
 
@@ -722,7 +724,8 @@ function beachScore(t: TripParams, p: Candidate, month: number): number | null {
   if ((t.evitar.includes("rough_sea") || smallKids) && isSurf(p)) return smallKids ? null : -5;
   const F = localFactsOf(D.destination.id as DestinationId);
   if (F.beachAccess[p.id] && needsEasyAccess(t)) return null;
-  if (F.naturism.has(p.id) && hasKids(t)) return null;
+  // Naturist beaches are never picked by the engine: only when the traveler asks for one (request or pin).
+  if (F.naturism.has(p.id)) return null;
   let s = crowdBias(t, p, month) + completeness(p);
   if (F.beachAccess[p.id] && !trailAllowed(t)) s -= 3;
   if (has(t.lugares, "beach_lively")) s += isSurf(p) || isClassic(p) ? 2 : 0;
@@ -930,6 +933,8 @@ function anchorOf(t: TripParams, slot: Slot, sunsetMin: number): number {
       return sunsetMin - 45;
     case "dinner":
       // Intense: straight from the sunset to dinner. Otherwise there is time to go back, shower and rest.
+      // Children under 10: dinner right after the sunset, by 20h at the latest (summer sunsets are past 19h).
+      if (t.criancas.some((age) => age < 10)) return Math.min(20 * 60, Math.max(19 * 60, sunsetMin + 30));
       return t.ritmo === "intense" ? Math.max(19 * 60 + 30, sunsetMin + 30) : Math.max(20 * 60, sunsetMin + 75);
     case "night":
       return 21 * 60 + 30;
@@ -1216,7 +1221,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   if (parkId && dates.length >= 3) {
     const draft = D.drafts.get(parkId);
     const fits = !(draft && draftBlocks(t, draft, fitCtx));
-    const wanted = requestedIds.has(parkId) || (fits && hasKids(t) && (version.id === "familia" || has(t.lugares, "beach_lively") || t.ocasiao === "friends"));
+    // A baby (under 3) never gets the park by default: a whole day of lines and sun, no nap (travel-critic, 02/12/2026).
+    const baby = t.criancas.some((age) => age < 3);
+    const wanted = requestedIds.has(parkId) || (fits && hasKids(t) && !baby && (version.id === "familia" || has(t.lugares, "beach_lively") || t.ocasiao === "friends"));
     if (wanted) {
       const park = byId.get(parkId)!;
       const candidates = dates.map((date, index) => ({ date, index })).filter(({ index }) => index > 0 && index < dates.length - 1);
@@ -1272,6 +1279,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   let roadTipShown = false;
   /** Sea safety for families: said once, on the first day with a beach (legal review of 01/12/2026). */
   let seaTipShown = false;
+  /** The previous day's rain plan, so a reused indoor spot never comes on two days in a row. */
+  let lastRain: string | null = null;
+  /** Bars already suggested in the "esticar a noite" tip: a different one each night. */
+  const barsTipped = new Set<string>();
+  /** Beach slots so far: with a cold sea (< 20 °C) one is enough, the rest go to sights (travel-critic, 02/12/2026). */
+  let beachStops = 0;
   const days: Day[] = dates.map((date, index) => {
     const region = regions[index]!;
     const weekdayIndex = new Date(`${date}T12:00:00Z`).getUTCDay();
@@ -1316,6 +1329,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         stop.fullDay = true;
         stop.why = [W.parkDay, ...stop.why.filter((w) => w !== W.parkDay)].slice(0, 4);
         if (t.quero.includes(anchoredPark)) stop.requested = true;
+        last = base.geo; // after a day in the park, dinner near the lodging (never on the park's side of the BR-101)
         return;
       }
       const anchorPlace = byId.get(anchorAt.get(slotKey(index, slot)) ?? "");
@@ -1334,8 +1348,16 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const wantCulture = slot === "afternoon" && (has(t.lugares, "culture") || region === "centro");
         const attraction = wantCulture ? pick(specFor("culture", slot, ctx, last), taken) : null;
         if (attraction) return add(slot, "culture", attraction);
+        const seaTemp = D.climate.find((c) => c.region === region && c.month === month)?.sea_temp_c;
+        if (seaTemp != null && seaTemp < 20 && beachStops >= 1) {
+          const sight = pick(specFor("culture", slot, ctx, last), taken);
+          if (sight) return add(slot, "culture", sight);
+        }
         const beach = pick(specFor("beach", slot, ctx, last), taken);
-        if (beach) return add(slot, "beach", beach);
+        if (beach) {
+          beachStops++;
+          return add(slot, "beach", beach);
+        }
         // No beach (mountains) or none left nearby: an attraction (waterfall, viewpoint, museum), then a trail.
         const sight = pick(specFor("culture", slot, ctx, last), taken);
         if (sight) return add(slot, "culture", sight);
@@ -1350,7 +1372,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     let leaveAt: string | null = null;
     for (const stop of stops) {
       // Summer trails start early: strong sun from mid-morning, and the trail is emptier.
-      const summerKids = stop.role === "beach" && hasSmallKids(t) && isHighSeason(month) && D.destination.kind === "beach";
+      const summerKids = stop.role === "beach" && hasSmallKids(t) && strongSun(month) && D.destination.kind === "beach";
       // Mountain winter: fog and frost on the heights in the morning (views from ~10h); restaurants close early, dinner ~19h.
       const mountainWinter = D.destination.kind === "mountain" && [6, 7, 8].includes(month);
       const heights = stop.slot === "morning" && (isViewpoint(stop.place) || stop.place.tags.natural === "peak");
@@ -1379,8 +1401,16 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     }
 
     const pinnedRain = pins[index]?.rain ? byId.get(pins[index]!.rain!) : undefined;
-    const rainPlan = pinnedRain && isRainSpot(pinnedRain) && !used.has(pinnedRain.id) ? pinnedRain : pick(rainSpec(ctx), taken);
+    // A day of meals only (arrival at night, departure after lunch) has nothing for rain to cancel.
+    const outdoorDay = stops.some((s) => s.role !== "meal" && s.role !== "night");
+    // Few indoor spots (Balneário has two): a spot can come back on a later day, never on the next one.
+    const rainPlan = !outdoorDay
+      ? null
+      : pinnedRain && isRainSpot(pinnedRain) && !used.has(pinnedRain.id)
+        ? pinnedRain
+        : (pick(rainSpec(ctx), taken) ?? pick(rainSpec(ctx), (id) => id === lastRain || pinned.has(id) || stops.some((s) => s.place.id === id)));
     if (rainPlan) used.add(rainPlan.id);
+    lastRain = rainPlan?.id ?? null;
     const tips: string[] = [];
     // SC-401 is the road to the north of the island (spec: ~60k vehicles/day, up to 90k in season).
     // Said once, on the first day it applies: repeated every day it pushed each day's stops down.
@@ -1395,8 +1425,11 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const proposalDinner = stops.find((s) => s.slot === "dinner");
       tips.push(X.tips.proposal(sunset, proposalDinner ? proposalDinner.place.name : null));
     }
-    if (stops.some((s) => s.fullDay)) tips.push(X.tips.parkDay);
-    if (isHighSeason(month) && D.destination.kind === "beach" && hasSmallKids(t) && stops.some((s) => s.role === "beach")) {
+    if (stops.some((s) => s.fullDay)) {
+      tips.push(X.tips.parkDay);
+      if (version.local !== "rental_car" && version.local !== "own_car") tips.push(X.tips.parkNoCar);
+    }
+    if (strongSun(month) && D.destination.kind === "beach" && hasSmallKids(t) && stops.some((s) => s.role === "beach")) {
       tips.push(X.tips.kidsSun);
     }
     if (!seaTipShown && t.criancas.length > 0 && stops.some((s) => s.place.kind === "beach")) {
@@ -1408,7 +1441,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const wantsNight = t.noite.includes("live_music") || t.noite.includes("party");
     const dinner = stops.find((s) => s.slot === "dinner");
     if (wantsNight && t.ritmo !== "intense" && dinner) {
-      const bar = pick(specFor("night", "night", ctx, dinner.place.geo), taken);
+      const bar = pick(specFor("night", "night", ctx, dinner.place.geo), (id) => taken(id) || barsTipped.has(id));
+      if (bar) barsTipped.add(bar.id);
       if (bar) tips.push(X.tips.nightOut(bar.name, haversineKm(dinner.place.geo, bar.geo)));
     }
 

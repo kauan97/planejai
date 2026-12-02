@@ -274,7 +274,6 @@ export const DESTINATIONS = {
       attraction: ['nwr["tourism"~"^(theme_park|zoo|aquarium)$"]["name"]'],
     },
     fullDay: [{ place: "beto-carrero-world" }],
-    listed: false,
     review: "Regiões (Barra Sul junto do Centro), Uber bom e ônibus limitado, Penha como dia de parque: conferir pelo tech lead.",
   },
 } as const satisfies Record<string, Destination>;

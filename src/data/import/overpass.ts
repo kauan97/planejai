@@ -14,7 +14,7 @@ export const SELECTORS: Record<CandidateKind, string[]> = {
   beach: ['nwr["natural"="beach"]["name"]', 'node["place"~"^(neighbourhood|locality|hamlet)$"]["name"~"^praia ",i]'],
   trail: ['relation["route"="hiking"]["name"]', 'way["highway"~"^(path|footway|track)$"]["name"~"^trilha",i]'],
   restaurant: ['nwr["amenity"~"^(restaurant|cafe)$"]["name"]'],
-  bar: ['nwr["amenity"~"^(bar|pub|biergarten)$"]["name"]'],
+  bar: ['nwr["amenity"~"^(bar|pub|biergarten|nightclub)$"]["name"]'],
   attraction: [
     'nwr["tourism"~"^(viewpoint|museum|attraction|gallery)$"]["name"]',
     'nwr["historic"]["name"]',

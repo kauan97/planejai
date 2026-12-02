@@ -20,6 +20,7 @@ const destinationChoices = (t: UiText["planner"]): { id: TripParams["destino"]; 
   { id: "florianopolis", name: "Florianópolis", emoji: "🏝️", hint: t.destinations.florianopolis },
   { id: "bombinhas", name: "Bombinhas", emoji: "🐠", hint: t.destinations.bombinhas },
   { id: "urubici", name: "Urubici", emoji: "🏔️", hint: t.destinations.urubici },
+  { id: "balneario-camboriu", name: "Balneário Camboriú", emoji: "🎡", hint: t.destinations["balneario-camboriu"] },
   { id: "auto", name: t.recommend, emoji: "🧭", hint: t.destinations.auto },
 ];
 

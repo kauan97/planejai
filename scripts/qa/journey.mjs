@@ -363,6 +363,19 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const header = await b.ev(`[...document.querySelectorAll("header a")].every((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.left >= 0 && r.right <= innerWidth; })`);
     return { ok: guides >= 6 && urubici && header && (await b.ev(overflow)) <= 0, detail: `${guides} guias · Urubici ${urubici} · cabeçalho cabe ${header}` };
   });
+  await check(b, "Conteúdo: /destinos com atalhos por cidade e rodapé com os hubs", async () => {
+    const chips = await b.ev(`document.querySelectorAll("nav[aria-label='Cidades'] a[href^='#guias-']").length`);
+    const footer = await b.ev(`[...document.querySelectorAll("footer a")].filter((a) => /^\\/destinos\\/[a-z-]+$/.test(a.getAttribute("href"))).length`);
+    return { ok: chips >= 4 && footer >= 3, detail: `${chips} atalhos · ${footer} hubs no rodapé` };
+  });
+  await b.go("/destinos/bombinhas/com-criancas");
+  await check(b, "Conteúdo: fim do guia com Mais guias da cidade e outras cidades (no máximo 7)", async () => {
+    const links = await b.ev(`document.querySelectorAll("nav[aria-labelledby='veja-tambem'] li a").length`);
+    const title = await b.ev(`document.getElementById("veja-tambem")?.textContent ?? ""`);
+    await b.ev(`document.getElementById("veja-tambem")?.scrollIntoView({ block: "start" })`);
+    await wait(300);
+    return { ok: links >= 3 && links <= 7 && /Mais guias de Bombinhas/.test(title), detail: `${links} links · "${title}"` };
+  });
   await b.go(ITINERARY, 12000);
   await b.until(`!!document.getElementById("resumo")`, 20000);
   await check(b, "Roteiro: guia da cidade no Resumo, em nova aba", async () => {
@@ -387,6 +400,26 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
       return { ok: /BreadcrumbList/.test(ld) && /Article/.test(ld) && invite && extra <= 0 && bylineOk, detail: `${ld} · convite ${invite} · sobra ${extra}px · assinatura ${bylineOk}` };
     });
   }
+  // 02/12: lote 2 — "N dias" from the engine, the state holidays page and the Bombinhas hub.
+  await b.go("/destinos/florianopolis/3-dias");
+  await check(b, "Conteúdo: 3 dias com roteiro do motor (dias, paradas, TouristTrip) e link para ajustar", async () => {
+    const days = await b.ev(`document.querySelectorAll("ol[class*=exampleDays] > li").length`);
+    const ld = await b.ev(`document.querySelector('script[type="application/ld+json"]').textContent.includes("TouristTrip")`);
+    const adjust = await b.ev(`!!document.querySelector("a[href^='/planejar?']")`);
+    const osm = await b.ev(`/\\bno OSM\\b|segundo o OSM/.test(document.querySelector("main").innerText)`);
+    return { ok: days === 3 && ld && adjust && !osm && (await b.ev(overflow)) <= 0, detail: `${days} dias · TouristTrip ${ld} · OSM no texto ${osm}` };
+  });
+  await b.go("/destinos/santa-catarina/feriados-2027");
+  await check(b, "Conteúdo: feriados 2027 (página de estado) com tabela e feriadões", async () => {
+    const rows = await b.ev(`document.querySelectorAll("table tbody tr").length`);
+    const crumb = await b.ev(`document.querySelector("nav[aria-label='Você está em']").innerText`);
+    return { ok: rows >= 12 && /Santa Catarina/.test(crumb) && (await b.ev(overflow)) <= 0, detail: `${rows} feriados · ${crumb.replace(/\n/g, " ")}` };
+  });
+  await b.go("/destinos/bombinhas");
+  await check(b, "Conteúdo: hub de Bombinhas com 5 guias", async () => {
+    const guides = await b.ev(`document.querySelectorAll("h3 a[href^='/destinos/bombinhas/']").length`);
+    return { ok: guides >= 5 && (await b.ev(overflow)) <= 0, detail: `${guides} guias` };
+  });
   b.close();
 }
 

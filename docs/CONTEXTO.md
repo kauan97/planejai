@@ -29,7 +29,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
    - `npm test && npm run typecheck && npm run data:validate`.
 4. **Rodar:** `npm run dev` → http://localhost:3000/prototipo (no celular, mesma rede: `http://<IP do PC>:3000/prototipo`).
 5. **Claude Code:** instalar e entrar com a conta **orlandokauan.barros@gmail.com** (conferir com `/status`). Abrir o Claude Code dentro da pasta do projeto.
-6. **Cloudflare (só para deploy):** `npx wrangler login` com a conta pessoal (orlandokauan.barros@gmail.com). Deploy de teste: `npm run deploy` → https://planejai.orlandokauan-barros.workers.dev/prototipo.
+6. **Cloudflare (só para deploy):** `npx wrangler login` com a conta pessoal (orlandokauan.barros@gmail.com). Deploy de teste: `npm run deploy` → https://roteirosc.com.br (e https://roteirosc.orlandokauan-barros.workers.dev).
 7. **Atenção ao `gh` CLI:** neste PC ele estava logado como `orlandokauan`, e não `kauan97`. Antes de usar `gh`, rode `gh auth status`. Se não for `kauan97`, use `gh auth login` ou só git por SSH.
 
 ### 1.2 O que NÃO vai pelo git (e como recuperar)
@@ -68,6 +68,85 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 02/12/2026 (3): pendências de BC, marca azul, navegação dos guias e Worker `roteirosc`
+
+**Balneário Camboriú (pendências do `travel-critic`)**
+- **Jantar com criança abaixo de 10 anos:** logo depois do pôr do sol, até as 20h (`anchorOf`, em `engine.ts`). Antes saía às 20h30 no verão.
+- **Plano B de chuva:**
+  - o aquário (`tourism=aquarium`) passa a contar como lugar coberto;
+  - dia só de refeições (chegada à noite) fica sem plano de chuva;
+  - com poucos lugares cobertos, um lugar pode voltar em outro dia, nunca no dia seguinte (`lastRain`). Em BC, os dias alternam entre o Oceanic Aquarium e o Classic Car Show.
+- **Dica "esticar a noite":** um bar diferente a cada noite (`barsTipped`).
+- **Baladas:** `amenity=nightclub` entrou no seletor de bares (`overpass.ts`), mas o OSM não tem balada com nome em BC hoje. A noite de festa de verdade (Barra Sul, casas noturnas) depende de dado com fonte: mapear no OSM ou importar do Overture e revisar.
+- **Fotos de Penha e Itapema:** o Unsplash só tem fotos sem local confirmado (duas marcadas "Itapema" com a coordenada genérica da cidade, já descartadas antes). Pela regra de fotos, ficam sem foto.
+- **Traslado até o Beto Carrero:** já coberto pela dica `parkNoCar`, que aparece quando a versão não tem carro.
+- **Testes:** `src/prototype/day-rules.test.ts`.
+
+**Marca azul (sugestão do `ux-critic`, a pedido do tech lead)**
+- O teal `#0a7d87` virou azul-mar `#0b6fa4`:
+  - `brand-strong` `#085681`, `brand-soft` `#e3f1f8`;
+  - no escuro, `#5bb6e0` / `#8fd0ee` / `#12303f`, com `brand-ink` `#04202c`;
+  - os neutros foram para cinza-azulado (`bg` `#f4f7f9`, `muted` `#566872`…).
+- Todos os contrastes foram medidos e passam no AA. O laranja de acento fica, mas nunca como cor de texto sobre branco.
+- **Arquivos alterados:** tokens em `prototipo.module.css`, `icon.svg`, `Logo.tsx`, `themeColor` e `DAY_COLORS` (o 1º dia usa a cor da marca, e os azuis parecidos saíram da lista).
+
+**Menu dos guias, revisto pelo UX, pelo produto e pelo SEO: os três continuam contra um menu agora.**
+- **No lugar do menu, entrou:**
+  - uma linha "Guias:" no rodapé (conteúdo e app em pt), só com os hubs das cidades (`footerAreas`);
+  - atalhos por cidade no topo de `/destinos`;
+  - "Veja também" virou "Mais guias de {cidade}", com até 5 guias, mais até 2 do mesmo tema em outras cidades e os links para o hub e para `/destinos` (`relatedPages`). Antes listava todos os 24 guias.
+- **Gatilho para reabrir:** 6 ou mais cidades com hub, ou 40 a 60 guias, ou dados de uso (cliques em "Guias", saída alta em `/destinos`). Se reabrir, será um único "Guias" em `<details>`, só com cidades, sem JS.
+
+**Worker renomeado para `roteirosc`** (`wrangler.jsonc`, com `roteirosc.com.br` como custom domain na configuração). O Worker antigo `planejai` deve ser apagado no painel depois de confirmar que o domínio foi para o novo.
+
+### 02/12/2026 (2): Balneário Camboriú liberado
+
+- **Revisão:** o `travel-critic` leu 4 roteiros reais (família em janeiro com Beto Carrero, casal em fevereiro, família com bebê em março, idosos em agosto). Veredito: "liberar com ajustes".
+- **Regras novas no motor** (`engine.ts`), que valem para todos os destinos:
+  - bebê (menos de 3 anos) não ganha dia de parque automático, só se pedir;
+  - depois do parque, o jantar fica perto da base;
+  - praia às 8h e às 15h30 com criança pequena de novembro a março (`strongSun`), não só na alta temporada;
+  - praia de naturismo nunca escolhida pelo motor, só por pedido ou fixada;
+  - dia de parque sem carro ganha o aviso `parkNoCar`;
+  - mar abaixo de 20°: depois da primeira praia, as manhãs e tardes vão para atrações (`beachStops`).
+- **Texto:**
+  - "fica a 0,0 km" virou "fica ao lado do jantar";
+  - a tela do roteiro tira a fonte do meio da frase (`stripSource`, `src/content/reason.ts`).
+- **Liberação:** BC saiu do `listed: false` e entrou no formulário ("Praia urbana, Beto Carrero e Interpraias"), com 3 fotos do Unsplash para a prévia (Praia Central aérea, roda-gigante, Beto Carrero). As do Commons foram rejeitadas: data impressa, céu cinza ou lugar duvidoso.
+- **Persona "quatro amigos, informal":** o texto cita "bombinhas ou balneario camboriu". Com as duas cidades cobertas, o esperado passou a ser "Me recomende".
+- **Pendente em BC:**
+  - curadoria de bares e baladas, para quem pede festa ter um programa de noite;
+  - jantar mais cedo com crianças;
+  - variar o plano B de chuva ("Classic Car Show" se repete; confirmar se serve);
+  - traslado da rodoviária ao Beto Carrero;
+  - Praias de Penha e Itapema ainda sem foto.
+- **Checagens:** 420 testes, personas 184/184, QA 46/46 (`.cache/qa/2026-12-02T03-08-26`).
+
+### 02/12/2026: Lote 2 de guias (Bombinhas, 3 e 5 dias, feriados 2027) e páginas "N dias" e de estado
+
+- **Desenho aprovado e implementado** (`docs/desenho-paginas-publicas.md`, "Lote 2"):
+  - bloco `roteiro`: o motor monta o roteiro no build, com a própria cidade como origem, sem chegada; o rótulo "para março" ou "entre março e abril" sai das datas reais, porque o motor foge da Semana Santa;
+  - bloco `feriados`: tabela de `nationalHolidays` e lista de `longWeekends`;
+  - destino `santa-catarina`, com páginas de estado, `lugares.destino` e CTA em "Me recomende";
+  - `TouristTrip` no JSON-LD;
+  - gate do "N dias": todos os dias com 2 ou mais paradas, e o roteiro maior com no máximo 60% de paradas repetidas do menor.
+- **Publicadas:**
+  - Bombinhas: praias, com-criancas, trilhas, onde-ficar e o-que-fazer, e a cidade ganhou hub;
+  - Floripa: 3-dias (casal) e 5-dias (família);
+  - Santa Catarina: feriados-2027.
+  - Total de 25 guias (Floripa 11, Urubici 5, Bombinhas 5, SC 1, mais os hubs).
+- **Revisão do `travel-critic` em Bombinhas, aplicada:**
+  - TPA de 15/11 a 15/04, retomada em 15/11/2026, "a confirmar";
+  - "único acesso", literal da LC 185/2013;
+  - Arvoredo só na ponta sul, no farol;
+  - Galheta de Bombinhas não é naturista;
+  - avisos de lotação, correnteza e corais.
+- **Texto dos lugares nos guias** (`src/content/reason.ts`): tira a citação de fonte no meio da frase ("segundo o OSM", "marcada no OSM como") e esconde motivos com dia ou horário de funcionamento, porque guia não imprime horário.
+- **Para o tech lead conferir:**
+  - o PL 0023/2026 (feriado estadual em 25/11) foi aprovado?
+  - Data Magna de SC transferida para o domingo (Lei 18.531/2022): o texto diz isso sem a data.
+- **Checagens:** 420 testes, QA 46/46 (`.cache/qa/2026-12-02T02-45-11`).
 
 ### 01/12/2026 (11): Fotos dos guias (Unsplash + Commons, escolhidas por agentes)
 

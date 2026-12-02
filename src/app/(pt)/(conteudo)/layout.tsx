@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LogoMark } from "../(app)/_ui/Logo";
-import { GUIDES_PATH } from "@/content/pages";
+import { footerAreas, GUIDES_PATH } from "@/content/pages";
 import s from "../(app)/prototipo.module.css";
 
 /**
@@ -43,6 +43,17 @@ export default function ContentLayout({ children }: { children: ReactNode }) {
         · <Link href="/creditos">Fontes e créditos</Link>
         {" "}
         · <Link href={GUIDES_PATH}>Guias</Link> · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link>
+        <span className={s.footerAreas}>
+          Guias:{" "}
+          {footerAreas().map((a, i) => (
+            <span key={a.href}>
+              {i > 0 && " · "}
+              <Link href={a.href} prefetch={false}>
+                {a.label}
+              </Link>
+            </span>
+          ))}
+        </span>
       </footer>
     </div>
   );

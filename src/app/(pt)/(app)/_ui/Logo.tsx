@@ -7,7 +7,7 @@
 export function LogoMark({ size = 26, className }: { size?: number; className?: string }) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} className={className} aria-hidden focusable="false">
-      <rect width="32" height="32" rx="8" fill="#0a7d87" />
+      <rect width="32" height="32" rx="8" fill="#0b6fa4" />
       <path
         d="M13.6 11.4c-.9-1.2-2.3-1.8-3.8-1.7-1.9.1-3.1 1.3-3 2.8.1 1.9 2.1 2.4 3.7 2.9 1.8.5 3.3 1.3 3.2 3.2-.1 1.7-1.7 2.9-3.7 2.9-1.6 0-3-.7-3.9-1.9"
         fill="none"

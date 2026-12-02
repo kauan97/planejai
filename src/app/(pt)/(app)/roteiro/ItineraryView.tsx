@@ -43,6 +43,7 @@ import {
   type Stop,
 } from "@/prototype/engine";
 import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
+import { stripSource } from "@/content/reason";
 import { alertsOn, fetchForecast, weatherSummary, type DayForecast, type Forecast } from "@/prototype/forecast";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, hasSmallKids, travelerCount, withLang, type Category } from "@/prototype/trip";
@@ -1477,7 +1478,8 @@ function StopView({
   const position = Math.max(1, stop.alternatives.indexOf(place.id) + 1);
   const optionLabel = X.option(position, Math.max(stop.alternatives.length, position));
   const image = photo;
-  const [mainWhy, ...moreWhy] = stop.why;
+  // Inline sources ("segundo o OSM") read badly on screen; they are listed in /creditos.
+  const [mainWhy, ...moreWhy] = stop.why.map(stripSource);
   const [confirmSwap, setConfirmSwap] = useState(false);
   const swapButton = useRef<HTMLButtonElement>(null);
   const keepButton = useRef<HTMLButtonElement>(null);
@@ -1644,7 +1646,7 @@ function StopView({
               {editable ? t.common.edit : X.more}
             </summary>
             <div className={s.moreMenu}>
-              {stop.description && <p className={s.moreDesc}>{stop.description}</p>}
+              {stop.description && <p className={s.moreDesc}>{stripSource(stop.description)}</p>}
               {(place.kind === "restaurant" || place.kind === "bar" || place.kind === "attraction") && (
                 <a href={reviewsUrl(place, city)} {...EXT}>
                   <Icon name="star" size={16} />

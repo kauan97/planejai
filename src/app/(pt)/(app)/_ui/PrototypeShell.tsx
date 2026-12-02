@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ViewTransition, type ReactNode } from "react";
 import { localePath, type Lang } from "@/i18n/lang";
-import { GUIDES_PATH } from "@/content/pages";
+import { footerAreas, GUIDES_PATH } from "@/content/pages";
 import { uiOf } from "@/i18n/server";
 import { BackButton, LanguageHint, LanguageLink, ThemeToggle, TripsLink } from "./AppChrome";
 import { Icon, IconSprite } from "./Icon";
@@ -53,6 +53,20 @@ export function PrototypeShell({ lang, children }: { lang: Lang; children: React
         {" "}
         · <Link href={GUIDES_PATH}>{t.footer.guides}</Link> · <Link href="/sobre">{t.footer.about}</Link> · <Link href="/privacidade">{t.footer.privacy}</Link> ·{" "}
         <Link href="/termos">{t.footer.terms}</Link>
+        {/* The guides are in Portuguese only. */}
+        {lang === "pt" && (
+          <span className={s.footerAreas}>
+            Guias:{" "}
+            {footerAreas().map((a, i) => (
+              <span key={a.href}>
+                {i > 0 && " · "}
+                <Link href={a.href} prefetch={false}>
+                  {a.label}
+                </Link>
+              </span>
+            ))}
+          </span>
+        )}
       </footer>
     </div>
   );

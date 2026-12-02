@@ -28,7 +28,7 @@ export type TripMapDay = { number: number; label: string; color: string; section
 const STYLE_URL = { light: "https://tiles.openfreemap.org/styles/liberty", dark: "https://tiles.openfreemap.org/styles/dark" };
 
 /** One color per day; all keep ≥ 4.5:1 contrast with the white number on the pin and the active chip. */
-export const DAY_COLORS = ["#0a7d87", "#c2410c", "#7c3aed", "#15803d", "#be185d", "#1d4ed8", "#a16207", "#0f766e", "#b91c1c", "#4338ca", "#4d7c0f", "#9d174d", "#0369a1", "#92400e", "#6d28d9"];
+export const DAY_COLORS = ["#0b6fa4", "#c2410c", "#7c3aed", "#15803d", "#be185d", "#475569", "#a16207", "#0f766e", "#b91c1c", "#ca8a04", "#4d7c0f", "#9d174d", "#57534e", "#92400e", "#6d28d9"];
 
 type Lib = typeof import("maplibre-gl");
 type MapInstance = import("maplibre-gl").Map;
@@ -166,7 +166,7 @@ export function TripMap({
               type: "geojson",
               data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[base.lng, base.lat], ...d.stops.map((x) => [x.lng, x.lat])] } },
             });
-            m.addLayer({ id: `dia-${d.number}-casing`, type: "line", source: `dia-${d.number}`, paint: { "line-color": dark ? "#0c1418" : "#ffffff", "line-width": 6, "line-opacity": 0.6 } });
+            m.addLayer({ id: `dia-${d.number}-casing`, type: "line", source: `dia-${d.number}`, paint: { "line-color": dark ? "#0b1419" : "#ffffff", "line-width": 6, "line-opacity": 0.6 } });
             m.addLayer({ id: `dia-${d.number}`, type: "line", source: `dia-${d.number}`, paint: { "line-color": d.color, "line-width": 3.5, "line-opacity": 0.85, "line-dasharray": [2, 1.5] } });
           }
           setReady(true);

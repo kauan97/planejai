@@ -5,13 +5,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
-import { DESTINATIONS, type DestinationId } from "../data/destinations";
-import { loadDestination } from "../prototype/data";
-import { placeById, regionLabelOf } from "../prototype/engine";
+import { DESTINATION_IDS, DESTINATIONS, type DestinationId } from "../data/destinations";
+import { loadDestination, loadOrigins } from "../prototype/data";
+import { buildItinerary, buildVersions, placeById, regionLabelOf } from "../prototype/engine";
+import { DEFAULTS } from "../prototype/query";
 import { destinationData } from "../prototype/registry";
 import { plainText } from "./markdown";
-import { CONTENT_PAGES } from "./pages";
-import { ContentPage } from "./schema";
+import { areaName, CONTENT_PAGES } from "./pages";
+import { ContentPage, STATE_ID } from "./schema";
 
 const MIN_WORDS = 350;
 /** Generic travel-copy words (they fit any city) and claims we cannot back. */
@@ -23,7 +24,7 @@ const OPENING = /\b(abre|fecha|funciona)\s+(às|das|de)\s+\d/i;
 
 const words = (p: ContentPage) =>
   p.blocos
-    .flatMap((b) => (b.tipo === "texto" ? [plainText(b.md)] : b.tipo === "dicas" ? b.itens : (b.tipo === "lugares" || b.tipo === "clima") && b.intro ? [plainText(b.intro)] : []))
+    .flatMap((b) => (b.tipo === "texto" ? [plainText(b.md)] : b.tipo === "dicas" ? b.itens : (b.tipo === "lugares" || b.tipo === "clima" || b.tipo === "roteiro" || b.tipo === "feriados") && b.intro ? [plainText(b.intro)] : []))
     .join(" ")
     .split(/\s+/)
     .filter(Boolean);
@@ -34,7 +35,14 @@ const trigrams = (s: string) => {
 };
 
 beforeAll(async () => {
-  for (const id of new Set(CONTENT_PAGES.map((p) => p.destino))) await loadDestination(id);
+  // City pages, plus every city a state page lists places from.
+  const cities = new Set<DestinationId>();
+  for (const p of CONTENT_PAGES) {
+    if (p.destino !== STATE_ID) cities.add(p.destino);
+    for (const b of p.blocos) if (b.tipo === "lugares" && b.destino) cities.add(b.destino);
+  }
+  for (const id of cities) await loadDestination(id);
+  if (CONTENT_PAGES.some((p) => p.blocos.some((b) => b.tipo === "roteiro"))) await loadOrigins();
 });
 
 describe("content pages: quality gate", () => {
@@ -60,9 +68,10 @@ describe("content pages: quality gate", () => {
       });
 
       it("only lists places we have, visible and reviewed, without hours or prices in their reason", () => {
-        const data = destinationData(page.destino);
-        for (const id of page.blocos.flatMap((b) => (b.tipo === "lugares" ? b.ids : []))) {
-          const place = placeById(page.destino, id);
+        for (const [dest, id] of page.blocos.flatMap((b) => (b.tipo === "lugares" ? b.ids.map((id) => [(b.destino ?? page.destino) as DestinationId, id] as const) : []))) {
+          expect(dest, `${id}: página de estado precisa do destino no bloco`).not.toBe(STATE_ID);
+          const data = destinationData(dest);
+          const place = placeById(dest, id);
           expect(place, id).toBeTruthy();
           const draft = data.drafts.get(id);
           expect(draft, `${id}: sem rascunho revisado`).toBeTruthy();
@@ -73,6 +82,7 @@ describe("content pages: quality gate", () => {
       });
 
       it("climate tables use a region of the destination with 12 months of data", () => {
+        if (page.destino === STATE_ID) return expect(page.blocos.some((b) => b.tipo === "clima" || b.tipo === "roteiro")).toBe(false);
         const data = destinationData(page.destino);
         for (const b of page.blocos) {
           if (b.tipo !== "clima") continue;
@@ -83,6 +93,8 @@ describe("content pages: quality gate", () => {
 
       it("is about this destination: names at least 3 of its regions or places (fails the name-swap test otherwise)", () => {
         const all = text(page).toLowerCase();
+        // A state page names at least 3 of the destinations we cover.
+        if (page.destino === STATE_ID) return expect(DESTINATION_IDS.filter((id) => all.includes(DESTINATIONS[id].name.toLowerCase())).length).toBeGreaterThanOrEqual(3);
         const d = page.destino as DestinationId;
         const names = [
           ...Object.keys(DESTINATIONS[d].regions).map((r) => regionLabelOf(d, r)),
@@ -96,6 +108,28 @@ describe("content pages: quality gate", () => {
     });
   }
 
+  it("'N dias' pages: the engine fills every day (2+ stops) and the longer trip is not the shorter one plus days", () => {
+    const byCity = new Map<string, { dias: number; ids: string[] }[]>();
+    for (const page of CONTENT_PAGES)
+      for (const b of page.blocos) {
+        if (b.tipo !== "roteiro") continue;
+        const destino = page.destino as DestinationId;
+        const group = b.perfil === "familia" ? { adultos: 2, criancas: [6, 9] } : b.perfil === "amigos" ? { adultos: 4, criancas: [] } : { adultos: 2, criancas: [] };
+        const trip = { ...DEFAULTS, destino, de: DESTINATIONS[destino].ibge[0]!, dias: b.dias, mes: b.mes, ...group };
+        const it = buildItinerary(trip, buildVersions(trip)[0]!);
+        expect(it.days, page.pagina).toHaveLength(b.dias);
+        for (const d of it.days) expect(d.stops.length, `${page.pagina} dia ${d.number}`).toBeGreaterThanOrEqual(2);
+        byCity.set(destino, [...(byCity.get(destino) ?? []), { dias: b.dias, ids: it.days.flatMap((d) => d.stops.map((s) => s.place.id)) }]);
+      }
+    for (const trips of byCity.values())
+      for (const a of trips)
+        for (const b of trips) {
+          if (a.dias >= b.dias) continue;
+          const shared = a.ids.filter((id) => b.ids.includes(id)).length;
+          expect(shared / a.ids.length, `${a.dias} × ${b.dias} dias`).toBeLessThanOrEqual(0.6);
+        }
+  });
+
   it("each page answers its own query (queryAlvo unique) and lives at a unique URL", () => {
     expect(new Set(CONTENT_PAGES.map((p) => p.queryAlvo)).size).toBe(CONTENT_PAGES.length);
     expect(new Set(CONTENT_PAGES.map((p) => `${p.destino}/${p.pagina}`)).size).toBe(CONTENT_PAGES.length);
@@ -105,7 +139,7 @@ describe("content pages: quality gate", () => {
     for (const a of CONTENT_PAGES)
       for (const b of CONTENT_PAGES) {
         if (a === b || a.tipo !== b.tipo || a.destino === b.destino) continue;
-        const strip = (p: ContentPage) => text(p).replaceAll(DESTINATIONS[p.destino].name, "CIDADE");
+        const strip = (p: ContentPage) => text(p).replaceAll(areaName(p.destino), "CIDADE");
         const ta = trigrams(strip(a));
         const tb = trigrams(strip(b));
         const shared = [...ta].filter((g) => tb.has(g)).length;

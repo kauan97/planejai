@@ -1,0 +1,129 @@
+{
+  "destino": "santa-catarina",
+  "pagina": "feriados-2027",
+  "tipo": "como-se-preparar",
+  "title": "Feriados 2027 em Santa Catarina: feriadões e onde ir",
+  "description": "Feriados de 2027 e os feriadões do ano, com onde ir em Santa Catarina em cada um: praia em Florianópolis e Bombinhas, frio na serra em Urubici.",
+  "h1": "Feriados 2027: os feriadões e onde viajar em Santa Catarina",
+  "queryAlvo": "feriados 2027 santa catarina",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Lei 9.093/1995: feriados civis (data magna do estado) e até quatro feriados religiosos municipais, com a Sexta-feira da Paixão",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9093.htm",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Lei 14.759/2023: Dia Nacional de Zumbi e da Consciência Negra como feriado nacional",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14759.htm",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Governo de Santa Catarina, Decreto 16/2023: o feriado da Data Magna do estado vai para o domingo seguinte, pela Lei estadual 18.531/2022",
+      "url": "https://www.legisweb.com.br/legislacao/?id=442121",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental)",
+      "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",
+      "url": "https://www.gov.br/icmbio/pt-br",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: temperatura, dias com chuva e temperatura do mar por mês em Florianópolis, Bombinhas e Urubici",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Os feriados nacionais de 2027 e os feriadões que eles formam estão na tabela abaixo, com o dia da semana e quantos dias de folga cada um rende. Para viajar por Santa Catarina, a regra cabe numa linha: **no verão e no Carnaval o litoral lota; no outono e na primavera a praia fica mais vazia; no inverno, quem quer frio sobe a serra**.\n\nDepois da tabela, mostramos como aproveitar cada época do ano em três destinos que cobrimos: **Florianópolis** e **Bombinhas**, no litoral, e **Urubici**, na Serra Catarinense. No fim, o que muda com os feriados estaduais e municipais."
+    },
+    {
+      "tipo": "feriados",
+      "titulo": "Feriados nacionais e feriadões de 2027",
+      "intro": "Carnaval e Corpus Christi aparecem como **ponto facultativo**: a folga depende do empregador e da cidade. Nos feriadões marcados com emenda, é preciso folgar um dia útil para juntar o feriado ao fim de semana.",
+      "ano": 2027
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Ano-Novo, Carnaval e Natal: o litoral no pico",
+      "md": "Réveillon e Carnaval são as semanas mais disputadas do litoral catarinense: hospedagem disputada, praia cheia e trânsito parado. Em **Florianópolis**, a SC-401 e as pontes congestionam; em **Bombinhas**, de novembro a abril, a prefeitura cobra a Taxa de Preservação Ambiental por veículo (valores e pagamento no site oficial).\n\nSe a data não muda, reserve cedo e escolha a hospedagem perto das praias que vai usar, para deixar o carro parado. Quem quer fugir da multidão nessas datas pode subir para **Urubici**: no verão, a serra tem dias amenos e, no nosso histórico, noites frescas, além de cachoeiras perto do centro. Leve casaco mesmo em janeiro."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Semana Santa: praia cheia por poucos dias",
+      "md": "A Semana Santa muda de data todo ano e, no litoral, a procura lembra a da temporada por alguns dias. O mar ainda está bom para banho nessa época, segundo o nosso histórico de temperatura da água, e logo depois a procura cai. Se puder escolher, viaje na semana seguinte: o mar é parecido e a disputa por hospedagem cai.\n\nEm Florianópolis, a escolha do lado da ilha conta mais que a data: com vento sul, as praias de baía do Norte ficam protegidas; com vento norte ou nordeste, as do Sul. A regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Bombinhas fora do verão: baía calma e snorkel",
+      "intro": "Nos feriadões de outono e de primavera, Bombinhas tem a água clara do costão com menos gente. A Praia de Bombas é baía, com faixa de areia longa; Zimbros, com a vila de pescadores atrás, costuma ser a mais tranquila. A piscina natural da Sepultura só rende para snorkel com mar calmo. As praias por tipo de mar estão em [praias de Bombinhas](/destinos/bombinhas/praias).",
+      "ids": ["praia-de-bombas", "praia-de-zimbros", "piscina-natural-da-sepultura"],
+      "destino": "bombinhas"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Corpus Christi e férias de julho: frio na serra",
+      "md": "Corpus Christi cai sempre entre o fim de maio e junho, quando a serra já está fria. É um bom feriadão para **Urubici** antes da procura de julho: geada nas manhãs é comum de junho a agosto, e neve, em alguns anos, só nos pontos mais altos, sem garantia. O acesso ao Morro da Igreja costuma exigir autorização prévia do ICMBio: peça antes, sem contar com improviso.\n\nAs **férias escolares de julho**, com datas que variam por estado e por rede de ensino, enchem a serra. No litoral, julho é o mês com menos dias de chuva no nosso histórico de Florianópolis e de Bombinhas, mas o mar fica frio para banho: é época de trilha, mirante e praia para caminhar. Antes de subir a serra no inverno, leia [Urubici no inverno](/destinos/urubici/inverno)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Urubici no feriadão de inverno: mirantes e cachoeiras",
+      "intro": "O Morro da Igreja pede manhã ou tarde inteira e autorização do ICMBio; o Mirante de Urubici mostra a cidade e o vale sem estrada de serra; a Cascata do Avencal fica perto do centro e rende meio período. A divisão por região está em [o que fazer em Urubici](/destinos/urubici/o-que-fazer).",
+      "ids": ["morro-da-igreja", "mirante-de-urubici", "cascata-do-avencal"],
+      "destino": "urubici"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Feriadões de setembro a novembro: primavera no litoral",
+      "md": "Os feriados de setembro, outubro e novembro caem na primavera. O mar ainda está fresco em setembro e outubro, e outubro tem muitos dias de chuva no nosso histórico, tanto no litoral quanto em Urubici. Por isso, nesses feriadões, monte a viagem com um plano coberto para cada dia; em Florianópolis, o Centro resolve, com mercado e museus a poucos quarteirões um do outro, como mostra o guia [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva).\n\nNovembro esquenta e ainda fica fora da alta temporada: os feriados do mês são uma boa janela para praia no **Norte da Ilha**, em Florianópolis, sem o trânsito de verão. A tabela mês a mês está em [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Florianópolis no feriadão fora da temporada",
+      "intro": "Com menos calor, as trilhas longas ficam mais confortáveis, como a de Naufragados, no extremo sul da ilha. O Mirante da Lagoa da Conceição mostra a lagoa e as dunas do alto; no Centro, o Mercado Público é o plano B de chuva. Mais saídas em [trilhas em Florianópolis](/destinos/florianopolis/trilhas).",
+      "ids": ["trilha-de-naufragados", "mirante-da-lagoa-da-conceicao", "mercado-publico-aldirio-simoes"],
+      "destino": "florianopolis"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Feriado estadual e feriados municipais em Santa Catarina",
+      "md": "Além dos nacionais, a lei federal permite a cada estado um feriado de data magna e a cada município até quatro feriados religiosos, contando a Sexta-feira Santa. Em Santa Catarina, a data magna do estado é comemorada no domingo seguinte, por lei estadual, então não rende folga no meio da semana.\n\nOs feriados municipais variam de cidade para cidade e não entram na tabela. Se a viagem cai perto de um deles, confira o calendário no site da prefeitura do destino: comércio e serviços públicos podem funcionar de outro jeito nesse dia."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para viajar no feriadão em Santa Catarina",
+      "itens": [
+        "Feriadão com emenda pede reserva cedo: é quando mais gente consegue viajar ao mesmo tempo.",
+        "Se puder, saia um dia antes ou volte um dia depois: a véspera e o último dia do feriadão costumam concentrar o trânsito.",
+        "Serra no inverno: carro revisado, tanque cheio e volta para a pousada com luz do dia, por causa da neblina nas estradas.",
+        "Litoral fora do verão: mar mais frio, praia para caminhar e mais tempo para trilha e mirante.",
+        "Bombinhas entre novembro e abril: a Taxa de Preservação Ambiental é cobrada por veículo; confira no site oficial da prefeitura.",
+        "Antes de entrar no mar, confira o boletim de balneabilidade do IMA, principalmente depois de vários dias de chuva.",
+        "Ainda sem data fechada? Informe só o mês no planejador: ele escolhe os dias evitando Natal e Réveillon, Carnaval, Semana Santa e férias de julho, e explica o motivo."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte o roteiro do seu feriadão em Santa Catarina",
+      "texto": "Diga de onde sai, quem vai e quantos dias o feriadão rende: o planejador recomenda o destino e monta o roteiro dia a dia."
+    }
+  ]
+}

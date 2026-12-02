@@ -3,7 +3,7 @@ export const RUNTIME_ASSETS = {
   "florianopolis": "/dados/florianopolis-09a08de578.json",
   "urubici": "/dados/urubici-b3706ccb81.json",
   "bombinhas": "/dados/bombinhas-542e2f2a3d.json",
-  "balneario-camboriu": "/dados/balneario-camboriu-4104c31fbd.json"
+  "balneario-camboriu": "/dados/balneario-camboriu-ad8fe44e2c.json"
 } as const;
 
 export const RUNTIME_PLACE_COUNTS: Record<keyof typeof RUNTIME_ASSETS, number> = {

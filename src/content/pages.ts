@@ -3,7 +3,7 @@ import "server-only";
  * Published content pages. Static imports (not fs): pages are prerendered at build and the Worker never
  * reads the file system. content.test.ts checks every file in content/ is listed here and passes the gate.
  */
-import { ContentPage } from "./schema";
+import { ContentPage, STATE_ID } from "./schema";
 import { DESTINATIONS } from "@/data/destinations";
 import floripaOQueFazer from "../../content/florianopolis/o-que-fazer.json";
 import floripaDicas from "../../content/florianopolis/dicas.json";
@@ -14,13 +14,25 @@ import floripaLadoVento from "../../content/florianopolis/lado-da-ilha-vento.jso
 import floripaSemCarro from "../../content/florianopolis/sem-carro.json";
 import floripaChuva from "../../content/florianopolis/chuva.json";
 import floripaQuandoIr from "../../content/florianopolis/quando-ir.json";
+import floripa3Dias from "../../content/florianopolis/3-dias.json";
+import floripa5Dias from "../../content/florianopolis/5-dias.json";
+import scFeriados2027 from "../../content/santa-catarina/feriados-2027.json";
 import urubiciInverno from "../../content/urubici/inverno.json";
+import bombinhasPraias from "../../content/bombinhas/praias.json";
+import bombinhasOQueFazer from "../../content/bombinhas/o-que-fazer.json";
+import bombinhasOndeFicar from "../../content/bombinhas/onde-ficar.json";
+import bombinhasComCriancas from "../../content/bombinhas/com-criancas.json";
+import bombinhasTrilhas from "../../content/bombinhas/trilhas.json";
 import urubiciOQueFazer from "../../content/urubici/o-que-fazer.json";
 import urubiciCachoeiras from "../../content/urubici/cachoeiras.json";
 import urubiciOndeFicar from "../../content/urubici/onde-ficar.json";
 import urubiciComCriancas from "../../content/urubici/com-criancas.json";
 
-export const CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno].map((p) => ContentPage.parse(p));
+export const CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, scFeriados2027].map((p) => ContentPage.parse(p));
+
+/** Name of a page's area: a destination, or the whole state for state-wide pages. */
+export const areaName = (destino: ContentPage["destino"], short = false) => (destino === STATE_ID ? (short ? "SC" : "Santa Catarina") : short ? DESTINATIONS[destino].shortName : DESTINATIONS[destino].name);
+export const isStatePage = (p: Pick<ContentPage, "destino">) => p.destino === STATE_ID;
 
 export const contentPath = (p: Pick<ContentPage, "destino" | "pagina">) => `/destinos/${p.destino}/${p.pagina}`;
 
@@ -32,7 +44,7 @@ export const HUB_MIN_PAGES = 5;
 /** Cities with a published hub, and the guides of each. */
 export function hubCities(): { destino: ContentPage["destino"]; pages: ContentPage[] }[] {
   const byCity = new Map<ContentPage["destino"], ContentPage[]>();
-  for (const p of CONTENT_PAGES) byCity.set(p.destino, [...(byCity.get(p.destino) ?? []), p]);
+  for (const p of CONTENT_PAGES) if (!isStatePage(p)) byCity.set(p.destino, [...(byCity.get(p.destino) ?? []), p]);
   return [...byCity.entries()].filter(([, pages]) => pages.length >= HUB_MIN_PAGES).map(([destino, pages]) => ({ destino, pages }));
 }
 
@@ -43,7 +55,9 @@ export const hasHub = (destino: string) => hubCities().some((h) => h.destino ===
 export function guideCities(): { destino: ContentPage["destino"]; pages: ContentPage[]; hub: boolean }[] {
   const byCity = new Map<ContentPage["destino"], ContentPage[]>();
   for (const p of CONTENT_PAGES) byCity.set(p.destino, [...(byCity.get(p.destino) ?? []), p]);
-  return [...byCity.entries()].map(([destino, pages]) => ({ destino, pages, hub: pages.length >= HUB_MIN_PAGES }));
+  return [...byCity.entries()]
+    .map(([destino, pages]) => ({ destino, pages, hub: destino !== STATE_ID && pages.length >= HUB_MIN_PAGES }))
+    .sort((a, b) => Number(b.destino === STATE_ID) - Number(a.destino === STATE_ID));
 }
 
 export const GUIDES_PATH = "/destinos";
@@ -60,14 +74,44 @@ const KIND_GUIDES: Record<string, { pagina: string; label: (city: string) => str
 export function guideLinks(): GuideLinks {
   const out: GuideLinks = {};
   for (const c of guideCities()) {
+    if (c.destino === STATE_ID) continue; // the itinerary links its own city's guides
     const first = c.pages[0]!;
-    const city = c.hub ? { href: hubPath(c.destino), label: `Guia de ${DESTINATIONS[c.destino].shortName}` } : { href: contentPath(first), label: first.h1 };
+    const city = c.hub ? { href: hubPath(c.destino), label: `Guia de ${areaName(c.destino, true)}` } : { href: contentPath(first), label: first.h1 };
     const byKind: GuideLinks[string]["byKind"] = {};
     for (const [kind, g] of Object.entries(KIND_GUIDES)) {
       const p = c.pages.find((x) => x.pagina === g.pagina);
-      if (p) byKind[kind] = { href: contentPath(p), label: g.label(DESTINATIONS[c.destino].shortName) };
+      if (p) byKind[kind] = { href: contentPath(p), label: g.label(areaName(c.destino, true)) };
     }
     out[c.destino] = { city, byKind };
   }
   return out;
+}
+
+/**
+ * Footer line of every page (pt): one link per area, to its hub, or to its section of /destinos when it
+ * has none. Hubs only, never single guides: few sitewide links, so each keeps its weight (SEO, 02/12/2026).
+ */
+export function footerAreas(): { href: string; label: string }[] {
+  return guideCities()
+    .filter((c) => c.destino !== STATE_ID)
+    .map((c) => ({ href: c.hub ? hubPath(c.destino) : `${GUIDES_PATH}#guias-${c.destino}`, label: areaName(c.destino, true) }));
+}
+
+/** "4-dias" → 4; any other slug → null. */
+const daysOf = (pagina: string) => (/^(\d+)-dias$/.exec(pagina) ? Number(pagina.split("-")[0]) : null);
+
+/**
+ * "Veja também" at the end of a guide: up to 5 guides of the same area (a "N dias" page lists the other
+ * durations first), then up to 2 on the same topic in other cities (e.g. Bombinhas → Urubici "com
+ * crianças"). Never the whole catalog: a long list dilutes each link and reads as a sitemap.
+ */
+export function relatedPages(page: ContentPage): { same: ContentPage[]; other: ContentPage[] } {
+  const isDays = daysOf(page.pagina) !== null;
+  const same = CONTENT_PAGES.filter((p) => p !== page && p.destino === page.destino)
+    .map((p, i) => ({ p, rank: (isDays && daysOf(p.pagina) !== null ? 0 : 1) * 100 + i }))
+    .sort((a, b) => a.rank - b.rank)
+    .slice(0, 5)
+    .map((x) => x.p);
+  const other = CONTENT_PAGES.filter((p) => p.destino !== page.destino && !isStatePage(p) && (p.pagina === page.pagina || (isDays && daysOf(p.pagina) !== null))).slice(0, 2);
+  return { same, other };
 }

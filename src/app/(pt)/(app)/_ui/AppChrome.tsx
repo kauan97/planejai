@@ -28,7 +28,7 @@ export function BackButton({ icon }: { icon: ReactNode }) {
 
 type Theme = "light" | "dark";
 const KEY = "planejai-theme";
-const THEME_COLOR: Record<Theme, string> = { light: "#f5f7f8", dark: "#0c1418" };
+const THEME_COLOR: Record<Theme, string> = { light: "#f4f7f9", dark: "#0b1419" };
 
 /** Light is the default; dark is an explicit choice, remembered on this device. */
 export function ThemeToggle({ sun, moon }: { sun: ReactNode; moon: ReactNode }) {

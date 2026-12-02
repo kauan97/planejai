@@ -3,7 +3,7 @@ import { DEFAULT_ORIGIN_OF, localePath, type Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
 import type { TripParams } from "@/prototype/params";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
-import { contentPath, guideCities, GUIDES_PATH, hubPath } from "@/content/pages";
+import { areaName, contentPath, guideCities, GUIDES_PATH, hubPath } from "@/content/pages";
 import { DESTINATIONS } from "@/data/destinations";
 import { HeroArt } from "./HeroArt";
 import { Icon, type IconName } from "./Icon";
@@ -39,7 +39,7 @@ export function HomeScreen({ lang }: { lang: Lang }) {
   const [h1, mark, h2, brand, h3] = t.headline;
   // One card per city (its hub, or its only guide): the home stays short as guides and cities grow.
   const guides = guideCities().map((c) => {
-    const d = DESTINATIONS[c.destino];
+    const d = { name: areaName(c.destino) };
     const n = c.pages.length;
     return c.hub || n > 1
       ? { href: c.hub ? hubPath(c.destino) : contentPath(c.pages[0]!), title: `Guia de ${d.name}`, detail: `${n} guias: ${c.pages.slice(0, 3).map((p) => GUIDE_TOPICS[p.pagina] ?? p.h1).join(", ")}…`, icon: CITY_ICONS[c.destino] ?? ("bookOpen" as IconName) }
@@ -135,5 +135,5 @@ export function HomeScreen({ lang }: { lang: Lang }) {
   );
 }
 
-const CITY_ICONS: Partial<Record<string, IconName>> = { florianopolis: "waves", bombinhas: "umbrella", urubici: "mountain", "balneario-camboriu": "landmark" };
-const GUIDE_TOPICS: Record<string, string> = { "o-que-fazer": "o que fazer", "onde-ficar": "onde ficar", "com-criancas": "com crianças", trilhas: "trilhas", dicas: "dicas", inverno: "inverno", cachoeiras: "cachoeiras", chuva: "dias de chuva", "sem-carro": "sem carro", "quando-ir": "quando ir", "lado-da-ilha-vento": "vento e praias" };
+const CITY_ICONS: Partial<Record<string, IconName>> = { "santa-catarina": "map", florianopolis: "waves", bombinhas: "umbrella", urubici: "mountain", "balneario-camboriu": "landmark" };
+const GUIDE_TOPICS: Record<string, string> = { "o-que-fazer": "o que fazer", "onde-ficar": "onde ficar", "com-criancas": "com crianças", trilhas: "trilhas", dicas: "dicas", inverno: "inverno", cachoeiras: "cachoeiras", praias: "praias", "3-dias": "3 dias", "5-dias": "5 dias", "feriados-2027": "feriados 2027", chuva: "dias de chuva", "sem-carro": "sem carro", "quando-ir": "quando ir", "lado-da-ilha-vento": "vento e praias" };

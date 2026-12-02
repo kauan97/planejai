@@ -1,0 +1,118 @@
+{
+  "destino": "bombinhas",
+  "pagina": "o-que-fazer",
+  "tipo": "o-que-fazer",
+  "title": "O que fazer em Bombinhas: praias, snorkel, mirantes e chuva",
+  "description": "O que fazer em Bombinhas: praias por tipo de mar, snorkel na Sepultura, mergulho no Arvoredo, passeio de barco, mirantes, trilhas e museus para a chuva.",
+  "h1": "O que fazer em Bombinhas: praias, mergulho, mirantes e plano B",
+  "queryAlvo": "o que fazer em bombinhas",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, mirantes, museus, feiras e trilhas)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Wikipedia: Reserva Biológica Marinha do Arvoredo (criação em 1990; mergulho permitido na ponta sul da Ilha do Arvoredo, na área do farol, fora dos limites da reserva)",
+      "url": "https://en.wikipedia.org/wiki/Arvoredo_Marine_Biological_Reserve",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "ICMBio: Reserva Biológica Marinha do Arvoredo e regras de visitação",
+      "url": "https://www.gov.br/icmbio/pt-br",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Correio Braziliense: Bombinhas, capital catarinense do mergulho ecológico pela Lei Estadual 17.128/2017",
+      "url": "https://www.correiobraziliense.com.br/cbradar/com-5-praias-de-bandeira-azul-e-uma-reserva-marinha-de-1990-essa-e-a-capital-catarinense-do-mergulho-por-lei/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Civitatis: passeio de barco saindo de Bombinhas (existência do passeio; datas e condições com a operadora)",
+      "url": "https://www.civitatis.com/pt/bombinhas/passeio-barco-pirata-bombinhas/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental)",
+      "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "O que fazer em Bombinhas gira em torno do mar: praia de baía para nadar, costão de água clara para snorkel, mergulho perto da Ilha do Arvoredo e passeio de barco pela costa. Fora da água, há trilhas curtas até praias sem rua, mirantes sobre a península e três museus pequenos para o dia de chuva.\n\nA cidade é reconhecida por lei estadual como capital catarinense do mergulho ecológico. Como os bairros ficam separados por morros, organize os dias por região: Centro e Quatro Ilhas num dia, Canto Grande e Mariscal em outro, Bombas e Zimbros no terceiro. Assim você troca de praia sem atravessar a cidade toda."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Snorkel em Bombinhas: Sepultura e o costão do Centro",
+      "intro": "A **piscina natural da Sepultura**, no costão ao lado da Praia da Sepultura, é o ponto de snorkel mais procurado da cidade, e só vale com mar calmo: com ondulação, deixe para outro dia. Leve máscara própria se puder, não pise nos corais e ponha colete nas crianças. Ali perto, as prainhas do costão (Biguá, Miséria) e a Praia do Retiro dos Padres, que fica no fim de uma trilha curta, completam a manhã.",
+      "ids": [
+        "piscina-natural-da-sepultura",
+        "praia-da-sepultura",
+        "praia-do-bigua",
+        "praia-da-miseria",
+        "praia-retiro-dos-padres"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Mergulho e passeio de barco: Ilha do Arvoredo e a costa",
+      "md": "Ao largo de Bombinhas fica a **Reserva Biológica Marinha do Arvoredo**, criada em 1990. Dentro da reserva a visitação não é aberta ao público; o mergulho acontece na **ponta sul da Ilha do Arvoredo**, na área do farol, fora dos limites da reserva, com operadoras de mergulho. Se nunca mergulhou, pergunte pelo mergulho de iniciação com instrutor e pela idade mínima aceita.\n\nNa temporada também há **passeios de barco** saindo de Bombinhas ao longo da costa. Datas, saídas e condições mudam com o mar e com a época: confira tudo no site oficial da operadora antes de reservar, e tenha um dia reserva caso o passeio seja cancelado pelo tempo."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Mirantes de Bombinhas",
+      "intro": "O **Mirante do Morro do Macaco**, no Canto Grande, é o mais alto e exige trilha de nível montanha; desça antes de escurecer. O **Mirante Eco 360**, ali perto, cobra entrada segundo o mapa (valores no site oficial). Mais perto da rua, o **Belvedere**, na ponta norte de Bombas, o **Mirante José Estêvão Filho**, também em Bombas, e o **Mirante de Mariscal**, entre o Centro e Mariscal, são paradas mais curtas; confirme o acesso no local.",
+      "ids": [
+        "mirante-do-morro-do-macaco",
+        "mirante-eco-360",
+        "belvedere",
+        "mirante-jose-estevao-filho",
+        "mirante-de-mariscal"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Plano B de chuva em Bombinhas: museus e feiras",
+      "intro": "Com chuva, os três museus da cidade são o programa coberto: a **Casa do Homem do Mar**, em Bombas; o **Museu Comunitário Engenho do Sertão**, no Sertãozinho, a caminho de Zimbros; e o **Museu Eco 360**, no Canto Grande. À noite, a **Feira Cultural de Bombinhas**, em Bombas, e a **Feira de Verão**, no centro, são passeio a pé com a família. Dias e horários mudam com a temporada: confira no site oficial antes de sair.",
+      "ids": [
+        "casa-do-homem-do-mar",
+        "museu-comunitario-engenho-do-sertao",
+        "museu-eco-360",
+        "feira-cultural-de-bombinhas",
+        "feira-de-verao"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Praias e trilhas, nos guias de Bombinhas",
+      "md": "As praias de Bombinhas, divididas entre baía e mar aberto e com o vento que atrapalha cada uma, estão em [praias de Bombinhas](/destinos/bombinhas/praias). As trilhas, da Sepultura ao Morro do Macaco e à costeira de Zimbros, estão em [trilhas em Bombinhas](/destinos/bombinhas/trilhas). Viajando com crianças, leia [Bombinhas com crianças](/destinos/bombinhas/com-criancas); para escolher o bairro, [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para aproveitar os dias em Bombinhas",
+      "itens": [
+        "Deixe o snorkel e o passeio de barco para o dia de mar mais calmo da previsão e troque a ordem dos dias se precisar.",
+        "Faça as trilhas de manhã e guarde a tarde para a praia da mesma região.",
+        "Num dia de vento sul, as praias de Bombas e do Centro costumam ficar mais protegidas; com nordeste, vá para Zimbros ou para o Mar de Dentro do Canto Grande.",
+        "De 15 de novembro a 15 de abril, a prefeitura cobra a Taxa de Preservação Ambiental (TPA) por veículo: confira valores e pagamento no site oficial.",
+        "Fora do Centro, conte com carro: os bairros ficam separados por morros e quase sem calçada.",
+        "Para mergulho, leve a carteira de mergulhador se já for credenciado; se não for, combine o mergulho de iniciação com a operadora."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro em Bombinhas",
+      "texto": "Diga quem vai e quantos dias tem: o roteiro agrupa praias, trilhas e mirantes por região e já deixa um plano B coberto para a chuva.",
+      "dias": 4
+    }
+  ]
+}

@@ -3,12 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ORGANIZATION, PERSON, publicRobots, SITE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
-import { CONTENT_PAGES, contentPath, findContent, hasHub, hubPath, GUIDES_PATH } from "@/content/pages";
+import { areaName, CONTENT_PAGES, contentPath, findContent, hasHub, hubPath, GUIDES_PATH, isStatePage, relatedPages } from "@/content/pages";
 import { Markdown, inline } from "@/content/markdown";
+import { guideReason } from "@/content/reason";
 import type { ContentBlock } from "@/content/schema";
-import { loadDestination } from "@/prototype/data";
+import { loadDestination, loadOrigins } from "@/prototype/data";
 import { destinationData } from "@/prototype/registry";
-import { photoOf, placeById, regionLabelOf } from "@/prototype/engine";
+import { buildItinerary, buildVersions, photoOf, placeById, regionLabelOf } from "@/prototype/engine";
+import { longWeekends, nationalHolidays } from "@/prototype/dates";
+import type { TripParams } from "@/prototype/params";
 import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { localFactsOf } from "@/prototype/local-facts";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
@@ -40,20 +43,26 @@ export default async function ContentPageView({ params }: { params: Params }) {
   const { cidade, pagina } = await params;
   const page = findContent(cidade, pagina);
   if (!page) notFound();
-  const destino = page.destino as DestinationId;
-  await loadDestination(destino);
-  const city = DESTINATIONS[destino].name;
+  // A city page, or a state-wide page (destino "santa-catarina") whose places come from several cities.
+  const destino: DestinationId | null = isStatePage(page) ? null : (page.destino as DestinationId);
+  const needed = new Set<DestinationId>([...(destino ? [destino] : []), ...page.blocos.flatMap((b) => (b.tipo === "lugares" && b.destino ? [b.destino] : []))]);
+  for (const d of needed) await loadDestination(d);
+  if (page.blocos.some((b) => b.tipo === "roteiro")) await loadOrigins();
+  const city = areaName(page.destino);
   const url = `${SITE.url}${contentPath(page)}`;
   const ctaBlock = page.blocos.find((b) => b.tipo === "cta");
-  const cta = ctaBlock && ctaBlock.tipo === "cta" ? plannerHref(destino, ctaBlock.dias, ctaBlock.mes) : null;
+  const cta = ctaBlock && ctaBlock.tipo === "cta" ? plannerHref(destino ?? "auto", ctaBlock.dias, ctaBlock.mes) : null;
   // Sections with a title: chips on the phone, the side summary on the desktop.
-  const sections = page.blocos.flatMap((b, i) => (b.tipo === "lugares" || (b.tipo === "texto" && b.titulo) || b.tipo === "dicas" || b.tipo === "clima" ? [{ id: `secao-${i + 1}`, title: (b.tipo === "texto" ? b.titulo! : b.titulo).split(":")[0]! }] : []));
-  const places = page.blocos.flatMap((b) => (b.tipo === "lugares" ? b.ids : [])).map((id) => placeById(destino, id)).filter((p) => p !== null && p !== undefined);
+  const sections = page.blocos.flatMap((b, i) => (b.tipo === "lugares" || (b.tipo === "texto" && b.titulo) || b.tipo === "dicas" || b.tipo === "clima" || b.tipo === "roteiro" || b.tipo === "feriados" ? [{ id: `secao-${i + 1}`, title: (b.tipo === "texto" ? b.titulo! : b.titulo).split(":")[0]! }] : []));
+  const placeRefs = page.blocos.flatMap((b) => (b.tipo === "lugares" ? b.ids.map((id) => ({ d: (b.destino ?? destino)!, id })) : []));
+  const places = placeRefs.map((r) => ({ d: r.d, p: placeById(r.d, r.id) })).filter((x): x is { d: DestinationId; p: NonNullable<typeof x.p> } => Boolean(x.p));
+  // "N dias": the example itinerary, built once here for the page and its structured data.
+  const trips = destino ? page.blocos.flatMap((b) => (b.tipo === "roteiro" ? [exampleTrip(destino, b)] : [])) : [];
 
   // Structured data only where it is real: breadcrumb, the article (dated) and the list of attractions. No Offer, no price.
-  const firstPhotoOf = places.map((p) => photoOf(destino, p.id)).find(Boolean) ?? null;
+  const firstPhotoOf = [...places.map((x) => photoOf(x.d, x.p.id)), ...(destino ? trips.flatMap((t) => t.itinerary.days.flatMap((d) => d.stops.map((st) => photoOf(destino, st.place.id)))) : [])].find(Boolean) ?? null;
   const firstPhoto = firstPhotoOf ? photoSrc(firstPhotoOf, 1200) : null;
-  const related = CONTENT_PAGES.filter((p) => p !== page).sort((a, b) => Number(b.destino === destino) - Number(a.destino === destino));
+  const related = relatedPages(page);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -62,8 +71,8 @@ export default async function ContentPageView({ params }: { params: Params }) {
         // The city hub (/destinos/<cidade>) only exists with 5 guides: without it, no middle item without a URL.
         { "@type": "ListItem", position: 1, name: "Roteiro SC", item: `${SITE.url}/` },
         { "@type": "ListItem", position: 2, name: "Guias", item: `${SITE.url}${GUIDES_PATH}` },
-        ...(hasHub(destino) ? [{ "@type": "ListItem", position: 3, name: city, item: `${SITE.url}${hubPath(destino)}` }] : []),
-        { "@type": "ListItem", position: hasHub(destino) ? 4 : 3, name: page.h1, item: url },
+        ...(destino && hasHub(destino) ? [{ "@type": "ListItem", position: 3, name: city, item: `${SITE.url}${hubPath(destino)}` }] : []),
+        { "@type": "ListItem", position: destino && hasHub(destino) ? 4 : 3, name: page.h1, item: url },
       ],
     },
     {
@@ -84,7 +93,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
           {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            itemListElement: places.map((p, i) => ({
+            itemListElement: places.map(({ p }, i) => ({
               "@type": "ListItem",
               position: i + 1,
               item: { "@type": "TouristAttraction", name: p.name, geo: { "@type": "GeoCoordinates", latitude: p.geo.lat, longitude: p.geo.lng } },
@@ -92,6 +101,19 @@ export default async function ContentPageView({ params }: { params: Params }) {
           },
         ]
       : []),
+    ...trips.map((t) => ({
+      "@context": "https://schema.org",
+      "@type": "TouristTrip",
+      name: page.h1,
+      description: page.description,
+      touristType: PROFILE_LABEL[t.perfil],
+      itinerary: {
+        "@type": "ItemList",
+        itemListElement: t.itinerary.days
+          .flatMap((d) => d.stops.filter((st) => st.place.kind !== "restaurant" && st.place.kind !== "bar"))
+          .map((st, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "TouristAttraction", name: st.place.name, geo: { "@type": "GeoCoordinates", latitude: st.place.geo.lat, longitude: st.place.geo.lng } } })),
+      },
+    })),
   ];
 
   return (
@@ -101,7 +123,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
     <article className={`${s.guideMain} ${s.contentPage}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav aria-label="Você está em" className={`${s.small} ${s.muted} ${s.crumbs}`}>
-        <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › {hasHub(destino) ? <Link href={hubPath(destino)}>{city}</Link> : <span>{city}</span>}
+        <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › {destino && hasHub(destino) ? <Link href={hubPath(destino)}>{city}</Link> : <span>{city}</span>}
       </nav>
       <h1 className={s.contentH1}>{page.h1}</h1>
       <p className={`${s.small} ${s.muted}`}>
@@ -125,20 +147,45 @@ export default async function ContentPageView({ params }: { params: Params }) {
         </p>
       )}
       {page.blocos.map((block, i) => (
-        <Block key={i} id={`secao-${i + 1}`} block={block} destino={destino} city={city} first={i === page.blocos.findIndex((b) => b.tipo === "lugares")} />
+        <Block
+          key={i}
+          id={`secao-${i + 1}`}
+          block={block}
+          destino={destino}
+          city={city}
+          trip={block.tipo === "roteiro" ? trips[page.blocos.slice(0, i).filter((b) => b.tipo === "roteiro").length] : undefined}
+          first={i === page.blocos.findIndex((b) => b.tipo === "lugares")}
+        />
       ))}
-      {related.length > 0 && (
+      {related.same.length + related.other.length > 0 && (
         <nav aria-labelledby="veja-tambem" className={s.contentText}>
           <h2 id="veja-tambem" className={s.contentH2}>
-            Veja também
+            {related.same.length > 0 ? `Mais guias de ${areaName(page.destino)}` : "Veja também"}
           </h2>
           <ul className={s.contentTips}>
-            {related.map((p) => (
+            {related.same.map((p) => (
               <li key={contentPath(p)}>
                 <Link href={contentPath(p)}>{p.h1}</Link>
               </li>
             ))}
           </ul>
+          {related.other.length > 0 && (
+            <>
+              <h3 className={s.contentH3}>Em outras cidades</h3>
+              <ul className={s.contentTips}>
+                {related.other.map((p) => (
+                  <li key={contentPath(p)}>
+                    <Link href={contentPath(p)}>{p.h1}</Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {!isStatePage(page) && hasHub(page.destino) && (
+            <p className={s.small}>
+              <Link href={hubPath(page.destino)}>Todos os guias de {areaName(page.destino)}</Link> · <Link href={GUIDES_PATH}>Guias de outras cidades</Link>
+            </p>
+          )}
         </nav>
       )}
       <section className={s.contentSources}>
@@ -185,11 +232,27 @@ export default async function ContentPageView({ params }: { params: Params }) {
 }
 
 /** The planner with the destination (and days, month) filled in. */
-const plannerHref = (destino: DestinationId, dias?: number, mes?: number) => `/planejar?${tripQuery({ ...DEFAULTS, destino, ...(dias ? { dias } : {}), ...(mes ? { mes } : {}) })}`;
+const plannerHref = (destino: DestinationId | "auto", dias?: number, mes?: number) => `/planejar?${tripQuery({ ...DEFAULTS, destino, ...(dias ? { dias } : {}), ...(mes ? { mes } : {}) })}`;
 
 const MONTHS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 
-function Block({ id, block, destino, city, first }: { id: string; block: ContentBlock; destino: DestinationId; city: string; first: boolean }) {
+type ExampleTrip = ReturnType<typeof exampleTrip>;
+
+const PROFILE_LABEL = { casal: "casal", familia: "família com duas crianças", amigos: "grupo de quatro amigos" } as const;
+const SLOT_LABEL: Record<string, string> = { morning: "Manhã", lunch: "Almoço", afternoon: "Tarde", sunset: "Pôr do sol", dinner: "Jantar", night: "Noite" };
+
+/**
+ * The engine's itinerary for a "N dias" page: fixed group and month, the destination itself as origin (no
+ * travel legs: those depend on where each reader leaves from), first version. Deterministic for a given year.
+ */
+function exampleTrip(destino: DestinationId, b: Extract<ContentBlock, { tipo: "roteiro" }>) {
+  const group = b.perfil === "familia" ? { adultos: 2, criancas: [6, 9] } : b.perfil === "amigos" ? { adultos: 4, criancas: [] } : { adultos: 2, criancas: [] };
+  const trip: TripParams = { ...DEFAULTS, destino, de: DESTINATIONS[destino].ibge[0]!, dias: b.dias, mes: b.mes, ...group };
+  const version = buildVersions(trip)[0]!;
+  return { perfil: b.perfil, trip, version, itinerary: buildItinerary(trip, version) };
+}
+
+function Block({ id, block, destino, city, first, trip }: { id: string; block: ContentBlock; destino: DestinationId | null; city: string; first: boolean; trip?: ExampleTrip }) {
   if (block.tipo === "texto")
     return (
       <section className={s.contentText}>
@@ -215,6 +278,7 @@ function Block({ id, block, destino, city, first }: { id: string; block: Content
       </section>
     );
   if (block.tipo === "clima") {
+    if (!destino) return null;
     const d = DESTINATIONS[destino];
     const region = block.regiao ?? ("centro" in d.regions ? "centro" : Object.keys(d.regions)[0]!);
     const rows = destinationData(destino).climate.filter((c) => c.region === region).sort((a, b) => a.month - b.month);
@@ -262,15 +326,19 @@ function Block({ id, block, destino, city, first }: { id: string; block: Content
       <aside className={s.contentCta}>
         <h2 className={s.contentH2}>{block.titulo}</h2>
         <p>{block.texto}</p>
-        <Link className={s.btn} href={plannerHref(destino, block.dias, block.mes)}>
-          Montar minha viagem para {city}
+        <Link className={s.btn} href={plannerHref(destino ?? "auto", block.dias, block.mes)}>
+          {destino ? `Montar minha viagem para ${city}` : "Montar minha viagem por SC"}
         </Link>
       </aside>
     );
   }
+  if (block.tipo === "roteiro") return trip && destino ? <ExampleItinerary id={id} block={block} destino={destino} trip={trip} /> : null;
+  if (block.tipo === "feriados") return <Holidays id={id} block={block} />;
   // Places from our data: photo (credit one tap away), region, the reviewed reason, rain and access badges.
-  const data = destinationData(destino);
-  const facts = localFactsOf(destino);
+  const placesOf = block.destino ?? destino;
+  if (!placesOf) return null;
+  const data = destinationData(placesOf);
+  const facts = localFactsOf(placesOf);
   return (
     <section className={s.contentText}>
       <h2 id={id} className={s.contentH2}>
@@ -279,11 +347,11 @@ function Block({ id, block, destino, city, first }: { id: string; block: Content
       {block.intro && <Markdown md={block.intro} />}
       <ul className={s.contentPlaces}>
         {block.ids.map((id, i) => {
-          const place = placeById(destino, id);
+          const place = placeById(placesOf, id);
           if (!place) return null;
           const draft = data.drafts.get(id);
-          const photo = photoOf(destino, id);
-          const reason = draft?.description ?? draft?.why_templates[0] ?? null;
+          const photo = photoOf(placesOf, id);
+          const reason = guideReason(draft?.description ?? draft?.why_templates[0]);
           const access = facts.beachAccess[id];
           return (
             // No good photo: the text takes the whole row (decided 01/12/2026: no photo beats a weak one, and no empty box).
@@ -329,7 +397,7 @@ function Block({ id, block, destino, city, first }: { id: string; block: Content
               <div className={s.contentPlaceBody}>
                 <h3 className={s.contentH3}>{place.name}</h3>
                 <p className={`${s.small} ${s.muted}`}>
-                  {place.region ? regionLabelOf(destino, place.region) : city}
+                  {place.region ? regionLabelOf(placesOf, place.region) : areaName(placesOf)}
                   {draft?.weather.rain_ok ? " · boa opção com chuva" : ""}
                   {access ? ` · ${access.note}` : ""}
                 </p>
@@ -338,6 +406,131 @@ function Block({ id, block, destino, city, first }: { id: string; block: Content
             </li>
           );
         })}
+      </ul>
+    </section>
+  );
+}
+
+/** The engine's example itinerary of a "N dias" page: day by day, a photo per day when one is good, the rain plan. */
+function ExampleItinerary({ id, block, destino, trip }: { id: string; block: Extract<ContentBlock, { tipo: "roteiro" }>; destino: DestinationId; trip: ExampleTrip }) {
+  const { itinerary, version } = trip;
+  const planner = `/planejar?${tripQuery({ ...trip.trip, de: DEFAULTS.de })}`;
+  return (
+    <section className={s.contentText}>
+      <h2 id={id} className={s.contentH2}>
+        {block.titulo}
+      </h2>
+      {block.intro && <Markdown md={block.intro} />}
+      <p className={`${s.small} ${s.muted}`}>
+        Roteiro de exemplo {monthsLabel(itinerary.days.map((d) => d.date))}, para {PROFILE_LABEL[block.perfil]}, com base em {version.baseName}. Chegada e volta dependem de onde você sai:
+        o planejador monta essa parte para você.
+      </p>
+      <ol className={s.exampleDays}>
+        {itinerary.days.map((day) => {
+          const withPhoto = day.stops.find((st) => st.place.kind !== "restaurant" && st.place.kind !== "bar" && photoOf(destino, st.place.id));
+          const photo = withPhoto ? photoOf(destino, withPhoto.place.id) : null;
+          return (
+            <li key={day.number} className={s.exampleDay}>
+              <h3 className={s.contentH3}>
+                Dia {day.number} · {regionLabelOf(destino, day.region)}
+              </h3>
+              {photo && withPhoto && (
+                <figure className={s.photoFigure}>
+                  <img
+                    className={s.contentPhoto}
+                    src={photoSrc(photo, 800)}
+                    srcSet={photoSrcSet(photo)}
+                    sizes="(min-width: 760px) 704px, 100vw"
+                    width={photo.width}
+                    height={photo.height}
+                    alt={`${withPhoto.place.name}, ${DESTINATIONS[destino].name}`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption className={`${s.tiny} ${s.muted}`}>
+                    {withPhoto.place.name} · Foto: {photo.author} ·{" "}
+                    <a href={photo.page_url} target="_blank" rel="noopener noreferrer">
+                      {photo.source === "unsplash" ? "Unsplash" : photo.license}
+                    </a>
+                  </figcaption>
+                </figure>
+              )}
+              <ul className={s.exampleStops}>
+                {day.stops.map((st) => (
+                  <li key={`${st.slot}-${st.place.id}`}>
+                    <span className={s.exampleSlot}>{SLOT_LABEL[st.slot] ?? st.slot}</span>
+                    <span>
+                      <strong>{st.place.name}</strong>
+                      {guideReason(st.why[0]) ? <span className={s.muted}> · {guideReason(st.why[0])}</span> : null}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              {day.rainPlan && <p className={`${s.small} ${s.muted}`}>Se chover: {day.rainPlan.name}.</p>}
+            </li>
+          );
+        })}
+      </ol>
+      <Link className={s.btnSoft} href={planner}>
+        Abrir este roteiro e ajustar ao seu grupo
+      </Link>
+    </section>
+  );
+}
+
+/** "para março", or "entre março e abril" when the engine moved the dates (it avoids Easter, Carnaval…). */
+const monthsLabel = (dates: string[]) => {
+  const months = [...new Set(dates.map((d) => Number(d.slice(5, 7))))].map((m) => MONTHS[m - 1]!.toLowerCase());
+  return months.length === 1 ? `para ${months[0]}` : `entre ${months[0]} e ${months[months.length - 1]}`;
+};
+
+const WEEKDAY = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const weekdayOf = (iso: string) => WEEKDAY[new Date(`${iso}T12:00:00Z`).getUTCDay()]!;
+const shortDate = (iso: string) => `${Number(iso.slice(8, 10))}/${iso.slice(5, 7)}`;
+
+/** National holidays of the year and the long weekends they make (dates.ts): the text never types a date. */
+function Holidays({ id, block }: { id: string; block: Extract<ContentBlock, { tipo: "feriados" }> }) {
+  const holidays = nationalHolidays(block.ano);
+  const weekends = longWeekends(`${block.ano - 1}-12-31`, 30).filter((w) => w.start.startsWith(String(block.ano)) || w.start.startsWith(`${block.ano - 1}-12`));
+  return (
+    <section className={s.contentText}>
+      <h2 id={id} className={s.contentH2}>
+        {block.titulo}
+      </h2>
+      {block.intro && <Markdown md={block.intro} />}
+      <div className={s.contentTableWrap}>
+        <table className={s.contentTable}>
+          <caption className={`${s.small} ${s.muted}`}>Feriados nacionais de {block.ano}. Pontos facultativos marcados; feriados municipais variam por cidade.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Data</th>
+              <th scope="col">Dia</th>
+              <th scope="col">Feriado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {holidays.map((h) => (
+              <tr key={h.date + h.name}>
+                <th scope="row">{shortDate(h.date)}</th>
+                <td>{weekdayOf(h.date)}</td>
+                <td>
+                  {h.name}
+                  {h.optional ? " (ponto facultativo)" : ""}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 className={s.contentH3}>Feriadões de {block.ano}</h3>
+      <ul className={s.contentTips}>
+        {weekends.map((w) => (
+          <li key={w.start}>
+            <strong>{w.name}</strong>: {w.days} dias a partir de {weekdayOf(w.start)}, {shortDate(w.start)}
+            {w.bridge ? ", emendando 1 dia útil" : ""}
+            {w.peaks.length ? ` · ${w.peaks.join(", ")}` : ""}
+          </li>
+        ))}
       </ul>
     </section>
   );

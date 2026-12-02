@@ -317,7 +317,7 @@
      "estilo": "informal",
      "texto": "mano eu e mais 3 parças querendo ir pra sc em dezembro, pensamos bombinhas ou balneario camboriu pq dizem q a noite é braba. 5 dias, grana curta, uns 1500 cada. saimos de recife. bora?",
      "esperado": {
-      "destino": "bombinhas",
+      "destino": "auto",
       "origem": "Recife",
       "dias": 5,
       "mes": 12,
@@ -325,7 +325,7 @@
       "orcamento": 6000,
       "noite": "party",
       "ocasiao": "friends",
-      "nota": "Balneário Camboriú fica em SC mas não é destino atendido (não entra em foraDeSC). 1.500 × 4 = 6 mil, sem dizer se inclui passagem. 'Grana curta' sugere mochileiro ou econômico, sem dizer qual."
+      "nota": "Destino: com Balneário Camboriú liberado (02/12/2026), as duas cidades citadas são cobertas, e 'Me recomende' escolhe entre elas e explica. Balneário Camboriú fica em SC mas não é destino atendido (não entra em foraDeSC). 1.500 × 4 = 6 mil, sem dizer se inclui passagem. 'Grana curta' sugere mochileiro ou econômico, sem dizer qual."
      }
     },
     {

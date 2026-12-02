@@ -1,0 +1,100 @@
+{
+  "destino": "bombinhas",
+  "pagina": "trilhas",
+  "tipo": "o-que-fazer",
+  "title": "Trilhas em Bombinhas: Sepultura, Morro do Macaco e costeira",
+  "description": "Trilhas em Bombinhas por nível: Sepultura e Quatro Ilhas curtas, Morro do Macaco com subida forte e a costeira de Zimbros até praias sem rua.",
+  "h1": "Trilhas em Bombinhas: das curtas no Centro à costeira de Zimbros",
+  "queryAlvo": "trilhas em bombinhas",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (traçado das trilhas, nível sac_scale, visibilidade e piso)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo: histórico de chuva em Bombinhas, 2016 a 2025",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-09"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "As trilhas em Bombinhas são curtas e quase todas terminam no mar: numa praia sem rua, num costão ou num mirante. As mais fáceis ficam no **Centro e Quatro Ilhas** (Sepultura, Quatro Ilhas, Retiro dos Padres); a mais puxada é a do **Morro do Macaco**, no Canto Grande; e a mais longa segue pela **costeira de Zimbros** até praias como a Triste e a Vermelha.\n\nTodas pedem luz do dia, tênis com sola firme e água. O nível que aparece abaixo vem da escala de dificuldade registrada no OpenStreetMap (caminhada ou montanha); onde o mapa não traz a escala, dizemos só o que sabemos do traçado."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Trilhas fáceis no Centro e em Quatro Ilhas",
+      "intro": "A **Trilha da Sepultura** é a mais simples da cidade: nível caminhada, visibilidade excelente no mapa e saída junto à piscina natural, a menos de 2 km do centro em linha reta. A **Trilha de Quatro Ilhas** e a **Trilha do Retiro dos Padres** ficam a cerca de 1 km do centro; a segunda leva à Praia do Retiro dos Padres, que não tem acesso por rua. As três cabem numa manhã, com tempo para o banho.",
+      "ids": [
+        "trilha-da-sepultura",
+        "piscina-natural-da-sepultura",
+        "trilha-de-quatro-ilhas",
+        "trilha-do-retiro-dos-padres",
+        "praia-retiro-dos-padres"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Trilha da Galheta, em Bombas",
+      "intro": "Ao norte de Bombas, a **Trilha da Galheta** é curta e leva à Praia da Galheta, pequena e sem rua. A trilha pode estar fechada pelo mato: pergunte antes de ir. E não confunda com a Galheta de Florianópolis, que é naturista. No caminho de volta, o mirante **Belvedere**, na ponta norte de Bombas, fica perto. O nosso roteiro só indica essa praia para crianças a partir de 12 anos.",
+      "ids": [
+        "trilha-da-galheta",
+        "praia-da-galheta",
+        "belvedere"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Morro do Macaco e Trilha da Ilhota, no Canto Grande",
+      "intro": "A **Trilha Ecológica do Morro do Macaco** é de terra e está marcada como nível montanha no mapa: subida forte até o mirante no topo do morro. Por isso o nosso roteiro só a sugere a partir de 10 anos e não a usa para o pôr do sol: descer no escuro por terra é pedir para escorregar. A **Trilha da Ilhota**, também no Canto Grande, segue junto à costa.",
+      "ids": [
+        "trilha-ecologica-morro-do-macaco",
+        "mirante-do-morro-do-macaco",
+        "trilha-da-ilhota"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Trilha da Costeira de Zimbros: até as praias sem rua",
+      "intro": "A trilha mais longa de Bombinhas fica a oeste da vila de **Zimbros** e segue à beira-mar, com trechos de areia, passando por praias que só se alcança a pé: **Lagoa**, **Triste** e, no fim, a **Praia Vermelha**, a cerca de 4 km da vila em linha reta. Reserve meio dia ou mais, leve lanche e conte o tempo da volta antes de seguir até a última praia.",
+      "ids": [
+        "trilha-da-costeira-de-zimbros",
+        "praia-da-lagoa",
+        "praia-triste",
+        "praia-vermelha"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair para a trilha",
+      "itens": [
+        "Comece cedo no verão e termine antes do meio do dia, quando o sol fica mais forte.",
+        "Depois de chuva, pule o Morro do Macaco e a costeira: terra e pedra molhadas escorregam; a Sepultura é a opção mais firme.",
+        "Calce tênis com sola que agarre; chinelo só para o trecho final na areia.",
+        "Leve água e lanche para a costeira de Zimbros: na Lagoa, na Triste e na Vermelha não contamos com comércio.",
+        "Saiba a hora do pôr do sol e comece a volta com folga: nenhuma dessas trilhas tem iluminação.",
+        "Baixe o mapa no celular antes de sair; nos costões o sinal pode falhar."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Como encaixar as trilhas nos dias",
+      "md": "Uma divisão simples: uma **manhã no Centro**, com a Trilha da Sepultura e snorkel na piscina natural se o mar estiver calmo; uma **manhã no Canto Grande**, com o Morro do Macaco e banho no Mar de Dentro na descida; e, se o grupo gosta de caminhar, **meio dia na costeira de Zimbros**. A praia de cada região está em [praias de Bombinhas](/destinos/bombinhas/praias); com crianças, veja antes [Bombinhas com crianças](/destinos/bombinhas/com-criancas). O resto da viagem, com museus e plano B de chuva, está em [o que fazer em Bombinhas](/destinos/bombinhas/o-que-fazer), e a base em [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro em Bombinhas com trilha no horário certo",
+      "texto": "Diga quem vai e o ritmo do grupo: o roteiro põe a trilha de manhã, longe do sol forte, e deixa de fora as que não combinam com a idade das crianças.",
+      "dias": 4
+    }
+  ]
+}

@@ -126,5 +126,33 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://commons.wikimedia.org/wiki/File:Mar_de_Bombinhas.jpg"
     }
   ],
-  "balneario-camboriu": []
+  "balneario-camboriu": [
+    {
+      "name": "Beto Carrero World",
+      "url": "https://images.unsplash.com/photo-1574607485926-cee8f7d04f95?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmV0byUyMENhcnJlcm8lMjBXb3JsZHxlbnwxfDB8fHwxNzk2MTgwNTI1fDA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
+      "width": 960,
+      "height": 720,
+      "author": "Henrique Sá",
+      "license": "Unsplash",
+      "page_url": "https://unsplash.com/photos/people-near-multicolored-castle-under-blue-and-white-sky-dHJedKvHdNw?utm_source=roteiro_sc&utm_medium=referral"
+    },
+    {
+      "name": "Praia Central",
+      "url": "https://images.unsplash.com/photo-1672778511584-b72389fbe41f?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmFsbmVhcmlvJTIwQ2FtYm9yaXV8ZW58MXwwfHx8MTc5NjE4MDUwOHww&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
+      "width": 960,
+      "height": 640,
+      "author": "Alex Caceres",
+      "license": "Unsplash",
+      "page_url": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-tall-buildings-f7h1TYbY9t4?utm_source=roteiro_sc&utm_medium=referral"
+    },
+    {
+      "name": "FG Big Wheel",
+      "url": "https://images.unsplash.com/photo-1705098966265-95fcbd3994db?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MjR8fEJhbG5lYXJpbyUyMENhbWJvcml1fGVufDF8MHx8fDE3OTYxODA1NDV8MA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
+      "width": 960,
+      "height": 720,
+      "author": "Alex Caceres",
+      "license": "Unsplash",
+      "page_url": "https://unsplash.com/photos/an-aerial-view-of-a-ferris-wheel-in-a-city-gC-z41dNrso?utm_source=roteiro_sc&utm_medium=referral"
+    }
+  ]
 };

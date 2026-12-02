@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "planejai",
+  "name": "roteirosc",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -11,9 +11,11 @@
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "planejai"
+      "service": "roteirosc"
     }
   ],
+  // roteirosc.com.br follows the Worker (renamed from "planejai" on 02/12/2026).
+  "routes": [{ "pattern": "roteirosc.com.br", "custom_domain": true }],
   "observability": {
     "enabled": true
   }

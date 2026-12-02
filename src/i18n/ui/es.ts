@@ -120,6 +120,7 @@ export const ui: UiText = {
       florianopolis: "Isla con más de 40 playas",
       bombinhas: "Mar calmo y agua clara",
       urubici: "Sierra, frío y cascadas",
+      "balneario-camboriu": "Playa urbana, Beto Carrero e Interpraias",
       auto: "Elijo según el mes y quién va",
     },
     recommend: "Recomendame",
