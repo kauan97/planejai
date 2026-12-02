@@ -148,7 +148,8 @@ export async function importDestination(options: ImportOptions): Promise<ImportR
   for (const kind of ordered) {
     log(`Lugares: ${kind} (OSM)`);
     const extra = (destination.extraSelectors as Partial<Record<CandidateKind, string[]>> | undefined)?.[kind] ?? [];
-    const res = await runOverpass(fetcher, buildPlacesQuery(relationIds(destination), kind, extra));
+    const elements = (destination.extraOsm as Partial<Record<CandidateKind, string[]>> | undefined)?.[kind] ?? [];
+    const res = await runOverpass(fetcher, buildPlacesQuery(relationIds(destination), kind, extra, elements));
     fetchedAtByKind.set(kind, res.fetchedAt);
     const parsed = parsePlaces(kind, res.data);
     const inside = parsed.filter((p) => inBounds.safeParse({ lat: p.lat, lng: p.lng }).success);

@@ -14,7 +14,7 @@
       {
         "type": "osm",
         "ref": "relation/20173528",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -33,7 +33,7 @@
       {
         "type": "osm",
         "ref": "relation/20180072",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -52,7 +52,7 @@
       {
         "type": "osm",
         "ref": "relation/20173525",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -71,7 +71,7 @@
       {
         "type": "osm",
         "ref": "relation/20173526",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -90,7 +90,7 @@
       {
         "type": "osm",
         "ref": "relation/20180071",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -109,7 +109,7 @@
       {
         "type": "osm",
         "ref": "relation/20180070",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -128,7 +128,7 @@
       {
         "type": "osm",
         "ref": "relation/20173524",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -147,7 +147,7 @@
       {
         "type": "osm",
         "ref": "relation/20173527",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-02"
       }
     ]
   }

@@ -2067,75 +2067,6 @@
     }
   },
   {
-    "id": "mirante-da-passarela-de-vidro",
-    "kind": "attraction",
-    "display_name": "Mirante da Passarela de Vidro",
-    "skip": null,
-    "affinity": {
-      "nature": 0.7,
-      "photogenic": 0.8,
-      "effort": 0.1,
-      "crowd": 0.5,
-      "kids": 0.4,
-      "romance": 0.3
-    },
-    "categories": [
-      "economico",
-      "conforto",
-      "luxo"
-    ],
-    "duration_minutes": {
-      "min": 30,
-      "typical": 45
-    },
-    "best_slots": [
-      "morning",
-      "afternoon"
-    ],
-    "constraints": {
-      "stroller": null,
-      "wheelchair": null,
-      "pet": null,
-      "min_kid_age": null,
-      "requires_daylight": true,
-      "requires_car": true,
-      "dirt_road": null,
-      "access": null
-    },
-    "weather": {
-      "rain_ok": false,
-      "needs_calm_sea": null,
-      "bad_wind_from": []
-    },
-    "why_templates": [
-      "Mirante com passarela de vidro (descrição do OSM) na serra leste de Urubici."
-    ],
-    "description": null,
-    "facts": {
-      "description": "Passarela de Vidro",
-      "tourism": "viewpoint"
-    },
-    "review_notes": [
-      "Fica junto ao Parque Altos Corvo Branco (fee=yes); confirmar se é parte do parque e se é pago.",
-      "Nome no OSM é só \"Mirante 1\"; display_name foi tirado da descrição."
-    ],
-    "verification": "ai_extracted",
-    "sources": [
-      {
-        "type": "osm",
-        "ref": "node/9017328178",
-        "fetched_at": "2026-11-09"
-      }
-    ],
-    "updated_at": "2026-11-09",
-    "ai_review": {
-      "by": "travel-critic",
-      "verdict": "approve",
-      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
-      "at": "2026-11-09"
-    }
-  },
-  {
     "id": "mirante-1-cachoeira-rio-dos-bugres",
     "kind": "attraction",
     "display_name": "Mirante da Cachoeira Rio dos Bugres",
@@ -2728,6 +2659,75 @@
       "by": "travel-critic",
       "verdict": "reject",
       "reason": "Duplicata: mirante da mesma queda; manter cachoeira-do-papua.",
+      "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-da-passarela-de-vidro",
+    "kind": "attraction",
+    "display_name": "Mirante da Passarela de Vidro",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.8,
+      "effort": 0.1,
+      "crowd": 0.5,
+      "kids": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante com passarela de vidro (descrição do OSM) na serra leste de Urubici."
+    ],
+    "description": null,
+    "facts": {
+      "description": "Passarela de Vidro",
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Fica junto ao Parque Altos Corvo Branco (fee=yes); confirmar se é parte do parque e se é pago.",
+      "Nome no OSM é só \"Mirante 1\"; display_name foi tirado da descrição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9017328178",
+        "fetched_at": "2026-11-09"
+      }
+    ],
+    "updated_at": "2026-11-09",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
       "at": "2026-11-09"
     }
   },
@@ -4633,6 +4633,73 @@
     }
   },
   {
+    "skip": null,
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "description": null,
+    "verification": "ai_extracted",
+    "updated_at": "2026-12-02",
+    "id": "serra-corvo-branco",
+    "kind": "attraction",
+    "display_name": "Serra do Corvo Branco",
+    "affinity": {
+      "nature": 0.9,
+      "photogenic": 0.9,
+      "effort": 0.1,
+      "crowd": 0.3,
+      "kids": 0.3,
+      "romance": 0.4
+    },
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "why_templates": [
+      "O corte da Serra do Corvo Branco na SC-370: paredões de rocha dos dois lados da estrada. Vá de manhã, antes da neblina."
+    ],
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Parada de carro na estrada, sem ingresso. SC-370 em pavimentação em 2026 (NSC Total): conferir a situação antes de ir.",
+      "Não serve para pôr do sol: a face é leste/sudeste e a tarde costuma ter sombra e neblina (travel-critic, 02/12/2026)."
+    ],
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5494608421",
+        "fetched_at": "2026-12-02"
+      }
+    ],
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Pedido na revisão de 02/12/2026: o corte é o que o viajante chama de Corvo Branco; slot manhã, carro obrigatório, aviso da obra.",
+      "at": "2026-12-02"
+    }
+  },
+  {
     "id": "tres-quedas",
     "kind": "attraction",
     "display_name": "Três Quedas",
@@ -4697,6 +4764,72 @@
       "verdict": "approve",
       "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "skip": null,
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "description": null,
+    "verification": "ai_extracted",
+    "updated_at": "2026-12-02",
+    "id": "vista-da-serra-do-rio-do-rastro",
+    "kind": "attraction",
+    "display_name": "Mirante da Serra do Rio do Rastro",
+    "affinity": {
+      "nature": 1.0,
+      "photogenic": 1.0,
+      "effort": 0.2,
+      "crowd": 0.6,
+      "kids": 0.3,
+      "romance": 0.5
+    },
+    "duration_minutes": {
+      "min": 240,
+      "typical": 420
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": false,
+      "access": null
+    },
+    "why_templates": [
+      "O mirante no alto da Serra do Rio do Rastro, com as curvas da SC-390 descendo a serra. Dia inteiro: saia cedo, antes da neblina, e volte com luz."
+    ],
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Bate-volta desde Urubici (~1h30 de carro, estimativa do travel-critic a confirmar). Neblina sobe à tarde; interdições por obra ou neve: conferir a PMRv no dia. Não alimentar os quatis."
+    ],
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/767990618",
+        "fetched_at": "2026-12-02"
+      }
+    ],
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Proposto como bate-volta de Urubici na revisão de 02/12/2026: manhã, carro, crianças a partir de 6 anos, aviso de neblina e de interdição.",
+      "at": "2026-12-02"
     }
   }
 ]

@@ -131,6 +131,7 @@ export const es: DomainText = {
   },
   why: {
     parkDay: "Día entero en el parque: llegada sugerida cerca de la apertura y almuerzo adentro",
+    dayTrip: (town: string, minutes: number) => `Excursión de un día a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de auto por trayecto (estimación), día entero`,
     requested: (region: string) => `Lo pediste: el resto del día se armó cerca (${region})`,
     trail: ["Te gustan los senderos y la naturaleza", "Salí temprano: el sendero pide luz de día para volver"],
     waterfall: "Cascada de la zona",

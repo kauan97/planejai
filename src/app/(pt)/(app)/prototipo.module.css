@@ -5173,3 +5173,29 @@
     gap: 2px;
   }
 }
+
+/* Day trip offer at the top of the Resumo: a light line, not a heavy card (02/12/2026). */
+.dayTripCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  border: 1px dashed color-mix(in srgb, var(--brand) 45%, var(--line));
+  background: var(--surface);
+}
+
+.dayTripCard p {
+  margin: 0;
+}
+
+.dayTripActions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.dayTripActions > * {
+  min-height: 44px;
+}

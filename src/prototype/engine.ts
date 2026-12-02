@@ -1036,6 +1036,9 @@ export type BuildOptions = {
   today?: string;
 };
 
+/** The curated day trip of the current destination with this place, if any (destinations.ts `dayTrips`). */
+const dayTripOf = (placeId: string) => (D.destination.dayTrips ?? []).find((d) => d.place === placeId);
+
 export function buildItinerary(t: TripParams, version: Version, options: BuildOptions = {}): Itinerary {
   use(t);
   const skip = options.skip ?? new Set<string>();
@@ -1225,18 +1228,36 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // "Não quero perder": place the requests first (day and slot), then the engine fills around them.
   // What the traveler fixed by hand ("fixo") wins: a request already pinned somewhere is not placed again.
   const requestedIds = new Set(t.quero.filter((id) => byId.has(id)));
+  // Curated classics (destinations.ts `highlights`): anchored like a request in a fresh itinerary, never marked as one.
+  const hasCarHere = version.local === "own_car" || version.local === "rental_car";
+  const highlightIds = new Set(
+    pins.length || options.skip?.size
+      ? []
+      : (D.destination.highlights ?? [])
+          .filter((h) => byId.has(h.place) && !requestedIds.has(h.place) && (!h.needsCar || hasCarHere) && dates.length >= h.minDays && !t.criancas.some((age) => age < h.minKidAge))
+          .filter((h) => {
+            const draft = D.drafts.get(h.place);
+            return !(draft && draftBlocks(t, draft, fitCtx));
+          })
+          .map((h) => h.place),
+  );
+  for (const id of highlightIds) requestedIds.add(id);
+  const isRequest = (id: string) => requestedIds.has(id) && !highlightIds.has(id);
 
   // Park day (destinations.ts `fullDay`, e.g. Beto Carrero in the BC trip): asked for ("Não quero perder"),
   // or offered to families (3+ days) in the family version or when they want lively places or travel with
   // friends. Never on the arrival or return day; the driest of the other days (the park's own calendar
   // is on its site, and the tip says to confirm it before buying).
-  const parkId = (D.destination.fullDay ?? []).map((f) => f.place).find((id) => byId.has(id) && !pinned.has(id));
+  // A day trip (destinations.ts `dayTrips`, e.g. the Rio do Rastro from Urubici) takes the same whole middle day,
+  // but only when the traveler accepted it ("Pôr no roteiro" puts it in "quero"): never offered by itself here.
+  const tripId = (D.destination.dayTrips ?? []).map((d) => d.place).find((id) => requestedIds.has(id) && byId.has(id) && !pinned.has(id));
+  const parkId = tripId ?? (D.destination.fullDay ?? []).map((f) => f.place).find((id) => byId.has(id) && !pinned.has(id));
   if (parkId && dates.length >= 3) {
     const draft = D.drafts.get(parkId);
     const fits = !(draft && draftBlocks(t, draft, fitCtx));
     // A baby (under 3) never gets the park by default: a whole day of lines and sun, no nap (travel-critic, 02/12/2026).
     const baby = t.criancas.some((age) => age < 3);
-    const wanted = requestedIds.has(parkId) || (fits && hasKids(t) && !baby && (version.id === "familia" || has(t.lugares, "beach_lively") || t.ocasiao === "friends"));
+    const wanted = requestedIds.has(parkId) || (!tripId && fits && hasKids(t) && !baby && (version.id === "familia" || has(t.lugares, "beach_lively") || t.ocasiao === "friends"));
     if (wanted) {
       const park = byId.get(parkId)!;
       const candidates = dates.map((date, index) => ({ date, index })).filter(({ index }) => index > 0 && index < dates.length - 1);
@@ -1268,7 +1289,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       .filter((id) => !pinned.has(id))
       .map((id) => {
         const p = byId.get(id)!;
-        return { id, kind: p.kind, region: p.region, geo: p.geo, slots: preferredSlots(p.kind, isViewpoint(p) || p.tags.natural === "peak", isStroll(p)).filter((slot) => roleFor(slot, p) !== null) };
+        const preferred = preferredSlots(p.kind, isViewpoint(p) || p.tags.natural === "peak", isStroll(p)).filter((slot) => roleFor(slot, p) !== null);
+        // A classic keeps its reviewed time of day (the Corvo Branco cut: morning, never the sunset slot).
+        const reviewed = highlightIds.has(id) ? (D.drafts.get(id)?.best_slots ?? []).filter((slot): slot is Slot => roleFor(slot as Slot, p) !== null) : [];
+        return { id, kind: p.kind, region: p.region, geo: p.geo, slots: reviewed.length ? reviewed : preferred };
       });
     const plan = planAnchors(anchorPlaces, anchorDays, {
       neighbors: (r) => neighborsOf(r),
@@ -1324,7 +1348,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       stops.push({
         slot, role, place, why: withDraftWhy(place, whyFor(role, slot, place, ctx, last)), description: L === "pt" ? (D.drafts.get(place.id)?.description ?? null) : null, travel: travel(from, place.geo, month, version.local), from,
         start: "", end: "", hoursNote: "", closedAtStart: false, alternatives: [], swapTo: null, notes,
-        ...(requestedIds.has(place.id) ? { requested: true, why: [W.requested(regionLabel(place.region ?? region)), ...withDraftWhy(place, whyFor(role, slot, place, ctx, last))].slice(0, 4) } : {}),
+        ...(isRequest(place.id) ? { requested: true, why: [W.requested(regionLabel(place.region ?? region)), ...withDraftWhy(place, whyFor(role, slot, place, ctx, last))].slice(0, 4) } : {}),
       });
       last = place.geo;
     };
@@ -1340,7 +1364,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         add(slot, "culture", park);
         const stop = stops[stops.length - 1]!;
         stop.fullDay = true;
-        stop.why = [W.parkDay, ...stop.why.filter((w) => w !== W.parkDay)].slice(0, 4);
+        const trip = dayTripOf(anchoredPark);
+        const lead = trip ? W.dayTrip(trip.town, trip.driveMinutes) : W.parkDay;
+        stop.why = [lead, ...stop.why.filter((w) => w !== lead)].slice(0, 4);
         if (t.quero.includes(anchoredPark)) stop.requested = true;
         last = base.geo; // after a day in the park, dinner near the lodging (never on the park's side of the BR-101)
         return;
@@ -1351,6 +1377,11 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (anchorPlace && anchorRole && !used.has(anchorPlace.id)) {
         const draft = D.drafts.get(anchorPlace.id);
         const blocked = draft ? draftBlocks(t, draft, fitCtx) : null;
+        if (highlightIds.has(anchorPlace.id)) {
+          // A classic: a normal stop, with its curated warning (road works, fog) when there is one.
+          const note = D.destination.highlights?.find((h) => h.place === anchorPlace.id)?.note;
+          return add(slot, anchorRole, anchorPlace, note ? [note[L]] : []);
+        }
         return add(slot, anchorRole, anchorPlace, blocked ? [X.notes.requestedBlocked(blocked)] : [], true);
       }
 
@@ -1389,9 +1420,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       // Mountain winter: fog and frost on the heights in the morning (views from ~10h); restaurants close early, dinner ~19h.
       const mountainWinter = D.destination.kind === "mountain" && [6, 7, 8].includes(month);
       const heights = stop.slot === "morning" && (isViewpoint(stop.place) || stop.place.tags.natural === "peak");
+      const trip = stop.fullDay ? dayTripOf(stop.place.id) : undefined;
       const anchor =
         stop.fullDay
-          ? 9 * 60 + 30
+          ? trip ? 8 * 60 + trip.driveMinutes : 9 * 60 + 30 // a day trip: leave at 8h, there after the drive
           : mountainWinter && heights
           ? Math.max(anchorOf(t, stop.slot, ctx.sunsetMin), 10 * 60)
           : mountainWinter && stop.slot === "dinner"
@@ -1406,7 +1438,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (clockMin === null) leaveAt = clock(startMin - (stop.travel?.minutes ?? 0));
       const endMin: number =
         stop.fullDay
-          ? 17 * 60
+          ? trip ? 15 * 60 + 30 : 17 * 60 // a day trip: head back mid-afternoon, on the road with daylight
           : stop.role === "sunset" ? Math.max(startMin + 30, ctx.sunsetMin + 20) : summerKids && stop.slot === "morning" ? startMin + 150 : startMin + (stop.role === "meal" || stop.role === "night" ? durationOf(stop.role, stop.slot) : draftDuration(D.drafts.get(stop.place.id), durationOf(stop.role, stop.slot)));
       const open = OUTDOORS(stop.place) ? null : isOpenAt(hoursOf(stop.place), weekdayIndex, startMin);
       Object.assign(stop, { start: clock(startMin), end: clock(endMin), hoursNote: hoursNote(stop.place, open), closedAtStart: open === false });
@@ -1438,7 +1470,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const proposalDinner = stops.find((s) => s.slot === "dinner");
       tips.push(X.tips.proposal(sunset, proposalDinner ? proposalDinner.place.name : null));
     }
-    if (stops.some((s) => s.fullDay)) {
+    const fullDayStop = stops.find((s) => s.fullDay);
+    const fullDayTrip = fullDayStop ? dayTripOf(fullDayStop.place.id) : undefined;
+    if (fullDayTrip) tips.push(fullDayTrip.tip[L]);
+    else if (fullDayStop) {
       tips.push(X.tips.parkDay);
       if (version.local !== "rental_car" && version.local !== "own_car") tips.push(X.tips.parkNoCar);
     }
@@ -1553,7 +1588,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     : null;
   const placedIds = new Set(days.flatMap((d) => d.stops.filter((st) => st.requested).map((st) => st.place.id)));
   const unplaced = [...requestedIds]
-    .filter((id) => !placedIds.has(id))
+    .filter((id) => !placedIds.has(id) && !highlightIds.has(id))
     .map((id) => byId.get(id)!)
     .map((p) => ({ id: p.id, name: isStroll(p) ? strollName(L, p.name, D.destination.shortName) : p.name }));
   void anchorUnplaced; // the final list also catches requests whose slot vanished (tickets) or were moved by hand
@@ -1684,3 +1719,31 @@ export function arrivalPrice(t: TripParams, version: Version): PriceTag | null {
   return range(perPerson * lo, perPerson * hi, version.arrival.mode === "own_car" ? P.roundTripCar : P.roundTripPerson);
 }
 
+
+// ---------------------------------------------------------------------------
+// Day trips (destinations.ts `dayTrips`): offered once, after the itinerary is ready (02/12/2026)
+// ---------------------------------------------------------------------------
+
+export type DayTripOffer = { place: string; name: string; town: string; driveMinutes: number; tip: string; why: string };
+
+/**
+ * The day trip to offer for this trip, or null. Product, travel and UX agreed: at most one per trip, only with
+ * a car, enough days, no child under the trip's minimum age, not a relaxed pace, and interests that match (or
+ * none chosen). Never when it is already in the itinerary or was asked for.
+ */
+export function dayTripOffer(t: TripParams, version: Version, itinerary: Itinerary): DayTripOffer | null {
+  use(t);
+  const hasCar = version.local === "rental_car" || version.local === "own_car";
+  if (!hasCar || t.ritmo === "relaxed") return null;
+  for (const trip of D.destination.dayTrips ?? []) {
+    const place = placeById(D.destination.id as DestinationId, trip.place);
+    if (!place || t.quero.includes(trip.place)) continue;
+    if (itinerary.days.length < trip.minDays) continue;
+    if (t.criancas.some((age) => age < trip.minKidAge)) continue;
+    if (t.lugares.length && !trip.interests.some((i) => (t.lugares as readonly string[]).includes(i))) continue;
+    if (itinerary.days.some((d) => d.stops.some((s) => s.place.id === trip.place))) continue;
+    const draft = D.drafts.get(trip.place);
+    return { place: trip.place, name: place.name, town: trip.town, driveMinutes: trip.driveMinutes, tip: trip.tip[L], why: draft?.why_templates[0] ?? "" };
+  }
+  return null;
+}

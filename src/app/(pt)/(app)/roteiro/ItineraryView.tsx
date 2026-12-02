@@ -9,6 +9,7 @@ import {
   originOf,
   buildItinerary,
   catalogOf,
+  dayTripOffer,
   FREE_SLOT,
   movePins,
   moveTargets,
@@ -843,6 +844,13 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             <h2 id="resumo-titulo" className={s.h3}>
               {I.summary}
             </h2>
+            {!viewOnly && (
+              <DayTripCard
+                offer={dayTripOffer(trip, version, itinerary)}
+                destino={destino}
+                addHref={(place) => `${ROTEIRO}?${tripQuery({ ...trip, quero: [...trip.quero, place] }, { ...base, pular: skipped.join(",") || undefined })}`}
+              />
+            )}
 
             <div className={`${s.card} ${s.stack}`}>
               {forecast && (
@@ -1851,5 +1859,53 @@ function Offers({ title, links, note = false }: { title: string; links: BookingL
         </span>
       )}
     </div>
+  );
+}
+
+/**
+ * One day trip offered at the top of the Resumo, only after the itinerary is ready (decided 02/12/2026 with
+ * product, travel and UX: one line, no fixed block above the days). "Pôr no roteiro" re-plans with the place
+ * as a request (a whole middle day); "Agora não" hides it on this device for this destination.
+ */
+function DayTripCard({ offer, destino, addHref }: { offer: ReturnType<typeof dayTripOffer>; destino: string; addHref: (place: string) => string }) {
+  const { t } = useI18n();
+  const D = t.itinerary.dayTrip;
+  const replace = useContext(ReplaceContext);
+  const key = offer ? `planejai:bv:${destino}:${offer.place}` : "";
+  const [hidden, setHidden] = useState(true);
+  useEffect(() => {
+    try {
+      setHidden(Boolean(key) && localStorage.getItem(key) === "no");
+    } catch {
+      setHidden(false);
+    }
+  }, [key]);
+  if (!offer || hidden) return null;
+  const h = Math.floor(offer.driveMinutes / 60);
+  const m = offer.driveMinutes % 60;
+  const drive = h ? `${h}h${m ? String(m).padStart(2, "0") : ""}` : `${m} min`;
+  return (
+    <section className={s.dayTripCard} aria-labelledby="bate-volta-titulo">
+      <strong id="bate-volta-titulo">{D.title(offer.name)}</strong>
+      <p className={`${s.small} ${s.muted}`}>{D.body(offer.town, drive)}</p>
+      <p className={`${s.small} ${s.muted}`}>{offer.tip}</p>
+      <div className={s.dayTripActions}>
+        <button type="button" className={s.btn} aria-label={D.addAria(offer.name)} onClick={() => replace(addHref(offer.place))}>
+          {D.add}
+        </button>
+        <button
+          type="button"
+          className={s.linkBtn}
+          onClick={() => {
+            try {
+              localStorage.setItem(key, "no");
+            } catch {}
+            setHidden(true);
+          }}
+        >
+          {D.later}
+        </button>
+      </div>
+    </section>
   );
 }

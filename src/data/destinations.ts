@@ -41,6 +41,23 @@ export type TransportProfile = {
   walkableRegions: readonly string[];
 };
 
+export type DayTrip = {
+  /** Place id in this destination's data (imported through `extraOsm`). */
+  place: string;
+  /** Town it belongs to, for the card ("Bom Jardim da Serra"). */
+  town: string;
+  /** Rough drive from the base, one way, in minutes (estimate, shown as "~"). */
+  driveMinutes: number;
+  minDays: number;
+  /** Fits only with these interests chosen in the quiz (or none chosen at all). */
+  interests: readonly string[];
+  /** Children younger than this rule it out (long curvy drive). */
+  minKidAge: number;
+  /** Best time and the risks, said on the card and as the day's tip. */
+  tip: { pt: string; es: string };
+  source: { name: string; url: string; fetched_at: string };
+};
+
 export type Destination = {
   id: string;
   name: string;
@@ -93,6 +110,24 @@ export type Destination = {
    * no other sight that day. Local knowledge; the park's calendar and prices come from its own site.
    */
   fullDay?: readonly { place: string }[];
+  /**
+   * Single OSM objects outside the municipality, by kind ("node(5494608421)"): a scenic spot on the town
+   * border or the place of a day trip. Imported like the rest, kept by `bounds`, placed in the nearest region.
+   */
+  extraOsm?: Partial<Record<"attraction" | "trail" | "beach", string[]>>;
+  /**
+   * Day trips to a neighboring town (decided 02/12/2026 with product, travel and UX): curated, at most one
+   * offered per trip, only after the itinerary is ready, only when it fits (car, days, group, interests).
+   * Accepted, it goes in "quero" and takes a whole middle day like a park (`fullDay`). `drive`: the travel
+   * critic's estimate from the town center, labeled as such on screen.
+   */
+  dayTrips?: readonly DayTrip[];
+  /**
+   * Classics the engine must place itself when they fit (02/12/2026: Urubici without the Corvo Branco cut read as
+   * a miss). Curated by the travel critic; placed like a request (its own day and slot) but not marked as one,
+   * only in a fresh itinerary (no manual edits), and only with a car / enough days / no child under the age.
+   */
+  highlights?: readonly { place: string; needsCar: boolean; minDays: number; minKidAge: number; note?: { pt: string; es: string } }[];
   /** Local knowledge in this entry that still needs review by someone who lives there. */
   review?: string;
   /**
@@ -157,7 +192,8 @@ export const DESTINATIONS = {
     dataDir: "data/urubici",
     osmRelation: 296623,
     neighborhoodAdminLevel: 10,
-    bounds: { minLat: -28.3, maxLat: -27.8, minLng: -49.95, maxLng: -49.25 },
+    // South to -28.45: the Rio do Rastro viewpoint (day trip), brought alone through `extraOsm`.
+    bounds: { minLat: -28.45, maxLat: -27.8, minLng: -49.95, maxLng: -49.25 },
     seaPoint: null,
     timezone: "America/Sao_Paulo",
     ibge: ["4218905"],
@@ -168,6 +204,8 @@ export const DESTINATIONS = {
       leste: { label: "Serra leste (Morro da Igreja, Corvo Branco)", center: { lat: -28.04, lng: -49.461 }, neighbors: ["centro"] },
       sudoeste: { label: "Sudoeste (Vacas Gordas, Mundo Novo)", center: { lat: -28.104, lng: -49.668 }, neighbors: ["centro"] },
       norte: { label: "Norte (Águas Brancas, Rio dos Bugres)", center: { lat: -27.964, lng: -49.58 }, neighbors: ["centro"] },
+      // Day trip only (Bom Jardim da Serra): no neighbor, so no ordinary day ever lands there.
+      "rio-do-rastro": { label: "Serra do Rio do Rastro (Bom Jardim da Serra)", center: { lat: -28.3932, lng: -49.5488 }, neighbors: [] },
     },
     hubs: {
       airport: FLN_AIRPORT,
@@ -181,6 +219,36 @@ export const DESTINATIONS = {
     extraSelectors: {
       attraction: ['nwr["waterway"="waterfall"]["name"]', 'node["natural"~"^(peak|cave_entrance)$"]["name"]'],
     },
+    // The Corvo Branco cut: morning, by car, once per trip (travel-critic, 02/12/2026).
+    highlights: [
+      {
+        place: "serra-corvo-branco",
+        needsCar: true,
+        minDays: 3,
+        minKidAge: 6,
+        note: {
+          pt: "A SC-370 está em obras de pavimentação: confira a situação da estrada antes de ir e evite dia de neblina.",
+          es: "La SC-370 está en obras de pavimentación: consultá el estado de la ruta antes de ir y evitá los días de niebla.",
+        },
+      },
+    ],
+    // The Corvo Branco cut (SC-370, on the town border) and the Rio do Rastro viewpoint (Bom Jardim da Serra).
+    extraOsm: { attraction: ["node(5494608421)", "node(767990618)"] },
+    dayTrips: [
+      {
+        place: "vista-da-serra-do-rio-do-rastro",
+        town: "Bom Jardim da Serra",
+        driveMinutes: 95,
+        minDays: 3,
+        interests: ["nature"],
+        minKidAge: 6,
+        tip: {
+          pt: "Saia cedo: a neblina costuma subir à tarde e, sem vista, o dia não compensa. Volte com luz e confira a situação da SC-390 no dia.",
+          es: "Salí temprano: la niebla suele subir a la tarde y, sin vista, el día no vale la pena. Volvé con luz y consultá el estado de la SC-390 ese día.",
+        },
+        source: { name: "travel-critic, pesquisa de 02/12/2026 (NSC Total, Diário do Comércio); tempo de carro a confirmar", url: "https://www.nsctotal.com.br/?p=7726977", fetched_at: "2026-12-02" },
+      },
+    ],
     review: "Divisão em regiões, perfil de transporte (Uber inexistente) e alta temporada no inverno: a confirmar com quem mora lá.",
   },
   bombinhas: {
@@ -282,7 +350,10 @@ export type DestinationId = keyof typeof DESTINATIONS;
 export const DESTINATION_IDS = Object.keys(DESTINATIONS) as DestinationId[];
 /** Destinations offered to travelers (the others are still being curated; see `listed`). */
 /** Every full-day place (theme parks) of every destination: their price is "see the official site". */
-export const FULL_DAY_IDS: ReadonlySet<string> = new Set(DESTINATION_IDS.flatMap((id) => ((DESTINATIONS[id] as Destination).fullDay ?? []).map((f) => f.place)));
+/** Whole-day places (parks and day trips): never in the ordinary pools, only on their own day. */
+export const FULL_DAY_IDS: ReadonlySet<string> = new Set(
+  DESTINATION_IDS.flatMap((id) => [...((DESTINATIONS[id] as Destination).fullDay ?? []).map((f) => f.place), ...((DESTINATIONS[id] as Destination).dayTrips ?? []).map((d) => d.place)]),
+);
 export const LISTED_IDS = DESTINATION_IDS.filter((id) => (DESTINATIONS[id] as Destination).listed !== false);
 
 export const isDestinationId = (value: string): value is DestinationId => value in DESTINATIONS;

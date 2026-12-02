@@ -317,6 +317,13 @@ export const ui: UiText = {
     fromPrevious: "de la parada anterior",
     ideas: (n: number) => `Ideas (${n})`,
     summary: "Resumen",
+    dayTrip: {
+      title: (name: string) => `Excursión de un día: ${name}`,
+      body: (town: string, drive: string) => `Queda en ${town}, a ~${drive} en auto (estimación). Va con lo que elegiste y ocupa un día del medio del viaje, el más seco.`,
+      add: "Sumar al itinerario",
+      later: "Ahora no",
+      addAria: (name: string) => `Sumar ${name} al itinerario como excursión de un día`,
+    },
     budget: "Presupuesto",
     longTrip: (time: string) => `Viaje largo (~${time}): salí el día anterior o salteá la primera actividad`,
     leaveHome: (leave: string, arrive: string, time: string) => `Salí de casa antes de las ${leave} para llegar alrededor de las ${arrive} (~${time} puerta a puerta)`,

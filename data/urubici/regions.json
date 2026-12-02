@@ -215,5 +215,11 @@
     "name": "Norte (Águas Brancas, Rio dos Bugres)",
     "polygon": null,
     "travel_minutes": {}
+  },
+  {
+    "id": "rio-do-rastro",
+    "name": "Serra do Rio do Rastro (Bom Jardim da Serra)",
+    "polygon": null,
+    "travel_minutes": {}
   }
 ]

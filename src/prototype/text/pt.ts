@@ -110,6 +110,7 @@ export const pt = {
   },
   why: {
     parkDay: "Dia inteiro no parque: chegada sugerida perto da abertura e almoço lá dentro",
+    dayTrip: (town: string, minutes: number) => `Bate-volta a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de carro de cada lado (estimativa), dia inteiro`,
     requested: (region: string) => `Você pediu: o resto do dia foi montado por perto (${region})`,
     trail: ["Você curte trilha e natureza", "Saia cedo: trilha pede luz do dia para voltar"],
     waterfall: "Cachoeira da região",

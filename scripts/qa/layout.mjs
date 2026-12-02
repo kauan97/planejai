@@ -30,7 +30,7 @@ const OUT = join(".cache", "qa", "layout", stamp);
 mkdirSync(OUT, { recursive: true });
 
 const TRIP = "destino=florianopolis&de=4106902&dias=4&mes=1&adultos=2&criancas=5,9&categoria=conforto";
-const URUBICI = "destino=urubici&de=3550308&dias=3&mes=7&adultos=2&categoria=conforto";
+const URUBICI = "destino=urubici&de=4106902&dias=4&mes=5&adultos=2&lugares=nature&categoria=conforto";
 
 /** Devices: Playwright's descriptors (viewport, DPR, touch, user agent), each on its real engine. */
 const MATRIX = [

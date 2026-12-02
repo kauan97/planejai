@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildItinerary, buildVersions, type Itinerary } from "./engine";
+import { buildItinerary, buildVersions, dayTripOffer, type Itinerary } from "./engine";
 import type { TripParams } from "./params";
 import { DEFAULTS } from "./query";
 
@@ -50,6 +50,42 @@ describe("day rules reviewed for Balneário Camboriú (02/12/2026)", () => {
     const ids = build({ ...BC, dias: 7 }).days.flatMap((d) => [...d.stops.map((s) => s.place.id), d.rainPlan?.id]);
     expect(ids).not.toContain("complexo-turistico-morro-do-careca");
     expect(ids).not.toContain("mirante-do-encanto");
+  });
+});
+
+describe("Urubici: Corvo Branco and the Rio do Rastro day trip (02/12/2026)", () => {
+  const URU = { ...DEFAULTS, destino: "urubici", dias: 4, mes: 5, adultos: 2, criancas: [], lugares: ["nature"] } as TripParams;
+  const stopsOf = (it: Itinerary) => it.days.flatMap((d) => d.stops);
+
+  it("a couple by car gets the Corvo Branco cut in the morning, with the road-works note, not marked as a request", () => {
+    const it = build(URU);
+    const corvo = stopsOf(it).find((s) => s.place.id === "serra-corvo-branco");
+    expect(corvo, "Corvo Branco no roteiro").toBeDefined();
+    expect(corvo!.slot).toBe("morning");
+    expect(corvo!.requested).toBeFalsy();
+    expect(corvo!.notes.join(" ")).toMatch(/SC-370/);
+    // A small child: no Corvo Branco by default.
+    expect(stopsOf(build({ ...URU, criancas: [3] })).some((s) => s.place.id === "serra-corvo-branco")).toBe(false);
+  });
+
+  it("offers the Rio do Rastro once (car, nature, no small child); accepted, it takes a whole middle day", () => {
+    const v = buildVersions(URU)[0]!;
+    const offer = dayTripOffer(URU, v, buildItinerary(URU, v, { today: "2026-11-09" }));
+    expect(offer?.place).toBe("vista-da-serra-do-rio-do-rastro");
+    expect(dayTripOffer({ ...URU, criancas: [4] }, v, build({ ...URU, criancas: [4] }))).toBeNull();
+    expect(dayTripOffer({ ...URU, ritmo: "relaxed" }, v, build({ ...URU, ritmo: "relaxed" }))).toBeNull();
+    expect(dayTripOffer({ ...URU, dias: 2 }, v, build({ ...URU, dias: 2 }))).toBeNull();
+    const accepted = build({ ...URU, quero: ["vista-da-serra-do-rio-do-rastro"] });
+    const i = accepted.days.findIndex((d) => d.stops.some((s) => s.place.id === "vista-da-serra-do-rio-do-rastro"));
+    expect(i).toBeGreaterThan(0);
+    expect(i).toBeLessThan(accepted.days.length - 1);
+    const day = accepted.days[i]!;
+    expect(day.stops.find((s) => s.fullDay)?.start).toBe("09:35");
+    expect(day.tips.join(" ")).toMatch(/neblina/);
+    // Never offered in a beach destination without a curated day trip.
+    const bc = { ...DEFAULTS, destino: "bombinhas", dias: 4, mes: 1 } as TripParams;
+    const bv = buildVersions(bc)[0]!;
+    expect(dayTripOffer(bc, bv, buildItinerary(bc, bv, { today: "2026-11-09" }))).toBeNull();
   });
 });
 

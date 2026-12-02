@@ -376,6 +376,22 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await wait(300);
     return { ok: links >= 3 && links <= 7 && /Mais guias de Bombinhas/.test(title), detail: `${links} links · "${title}"` };
   });
+  await b.go("/roteiro?destino=urubici&de=4106902&dias=4&mes=5&adultos=2&lugares=nature&categoria=conforto", 12000);
+  await b.until(`!!document.getElementById("bate-volta-titulo")`, 20000);
+  await b.ev(`document.getElementById("bate-volta-titulo")?.scrollIntoView({ block: "center" })`);
+  await wait(300);
+  await check(b, "Urubici: Corvo Branco no roteiro e bate-volta ao Rio do Rastro oferecido no Resumo", async () => {
+    const corvo = await b.ev(`[...document.querySelectorAll("[id^=parada-]")].some((x) => /Corvo Branco/.test(x.textContent))`);
+    const card = await b.ev(`document.getElementById("bate-volta-titulo")?.textContent ?? ""`);
+    return { ok: corvo && /Rio do Rastro/.test(card), detail: `Corvo Branco ${corvo} · "${card}"` };
+  });
+  await b.ev(`[...document.querySelectorAll("button")].find((x) => x.textContent.trim() === "Pôr no roteiro")?.click()`);
+  await b.until(`/quero=/.test(location.search) && [...document.querySelectorAll("[id^=parada-]")].some((x) => /Rio do Rastro/.test(x.textContent))`, 15000);
+  await check(b, "Bate-volta: Pôr no roteiro vira um dia inteiro e o cartão some", async () => {
+    const inTrip = await b.ev(`[...document.querySelectorAll("[id^=parada-]")].some((x) => /Rio do Rastro/.test(x.textContent))`);
+    const card = await b.ev(`!!document.getElementById("bate-volta-titulo")`);
+    return { ok: inTrip && !card, detail: `no roteiro ${inTrip} · cartão ${card}` };
+  });
   await b.go(ITINERARY, 12000);
   await b.until(`[...document.querySelectorAll("summary")].some((x) => /Por que essas datas/.test(x.textContent))`, 20000);
   await b.ev(`(() => { const d = [...document.querySelectorAll("details")].find((x) => /Por que essas datas/.test(x.textContent)); if (!d) return; d.open = true; [...d.querySelectorAll("a")].find((a) => /outras datas/.test(a.textContent))?.click(); })()`);

@@ -69,6 +69,50 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 02/12/2026 (6): páginas de lugar, guarda de layout, reserva que replaneja, Corvo Branco e bate-volta
+
+**Páginas de lugar:**
+- 18 páginas em `/destinos/<cidade>/<id>`, com desenho em `docs/desenho-paginas-lugar.md`;
+- texto em `content/lugares/`, escrito pelo `copywriter` e conferido pelo `travel-critic`;
+- a página traz "Bom saber" (regras locais), "Perto daqui" e os guias que citam o lugar;
+- o filtro de qualidade fica em `place-pages.test.ts`.
+- **Fatos com validade:** fontes com `validoAte` e lugares fechados com `skip.revisarEm`. O teste falha na data.
+- **Retiro dos Padres:** tem acesso por rua; o rascunho e 3 guias foram corrigidos.
+
+**Guarda de layout (`npm run qa:layout`, Playwright):**
+- as duas jornadas em 11 aparelhos e motores, de 320 a 1440 px;
+- verifica rolagem lateral, sobreposição (linha a linha), controle cortado pela borda e texto vazando;
+- é obrigatório na `/revisao`.
+- **O que ele achou e foi corrigido:**
+  - a barra do topo e os botões PDF/Compartilhar estouravam em 320 px;
+  - os grids `.stack` alargavam a página (agora `minmax(0, 1fr)`);
+  - o tipo da parada passou a quebrar linha no celular;
+  - fundo sólido onde não há `color-mix` (iOS anterior a 16.2);
+  - `-webkit-backdrop-filter` onde faltava;
+  - menus limitados à largura da tela.
+- **Pendente:** o WebKit no Linux precisa de `sudo npx playwright install-deps webkit`. Até lá, os tamanhos de iPhone rodam no Chromium.
+
+**Reserva replaneja:**
+- com `hosp`, o hotel vira a base efetiva: região de cada dia, clima e vento, bônus do bairro, e as 3 versões ("Tudo planejado a partir da sua hospedagem");
+- o hotel digitado no formulário espera os hotéis do Overture antes de casar o nome;
+- remover a reserva replaneja;
+- a passagem fixa `chegada`.
+
+**Urubici (`travel-critic`, produto e UX):**
+- **Importação de pontos de fora do município:** `extraOsm` em `destinations.ts` traz só esses pontos, sem a cidade vizinha inteira:
+  - o corte da Serra do Corvo Branco (node 5494608421, na divisa);
+  - o Mirante da Serra do Rio do Rastro (node 767990618, em Bom Jardim da Serra), numa região própria e sem vizinhas.
+- **Clássicos (`highlights`):**
+  - o motor põe o Corvo Branco sozinho, num roteiro novo, com carro, 3 ou mais dias e sem criança menor de 6 anos;
+  - de manhã (horário do rascunho), com o aviso de obra na SC-370;
+  - não é marcado como "Pedido".
+- **Bate-volta (`dayTrips`):**
+  - um único cartão "Bate-volta de um dia: …" no topo do Resumo, depois do roteiro pronto;
+  - aparece só com carro, ritmo diferente de tranquilo, dias mínimos, sem criança abaixo da idade e com interesse em natureza (ou nenhum interesse escolhido);
+  - "Pôr no roteiro" põe o lugar em `quero` e ele ocupa um dia inteiro do meio, o mais seco: saída às 8h, volta às 15h30, com a dica de neblina e SC-390;
+  - "Agora não" esconde o cartão no aparelho;
+  - Floripa, BC e Bombinhas ainda não têm bate-volta curado: produto e `travel-critic` sugerem começar só por Urubici (São Joaquim depois) e por Porto Belo, em Bombinhas.
+
 ### 02/12/2026 (5): Lighthouse, fotos próprias, número das paradas, hubs com texto próprio
 
 **Lighthouse, medido no site e no build local:**

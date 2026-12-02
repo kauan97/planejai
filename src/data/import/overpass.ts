@@ -113,9 +113,13 @@ export const areaSet = (relation: number | readonly number[]): string =>
     ? `area(id:${areaId(typeof relation === "number" ? relation : relation[0]!)})->.a;`
     : `(${relation.map((r) => `area(id:${areaId(r)});`).join("")})->.a;`;
 
-/** `extra`: destination-specific selectors, appended so the shared query (and its cache) stays the same. */
-export function buildPlacesQuery(relation: number | readonly number[], kind: CandidateKind, extra: readonly string[] = []): string {
-  const body = [...SELECTORS[kind], ...extra].map((selector) => `${selector}(area.a);`).join("");
+/**
+ * `extra`: destination-specific selectors, appended so the shared query (and its cache) stays the same.
+ * `elements`: single OSM objects outside the municipality ("node(5494608421)"), e.g. the Corvo Branco cut on
+ * the town border or the Rio do Rastro viewpoint for a day trip: brought one by one, never the whole town.
+ */
+export function buildPlacesQuery(relation: number | readonly number[], kind: CandidateKind, extra: readonly string[] = [], elements: readonly string[] = []): string {
+  const body = [...SELECTORS[kind], ...extra].map((selector) => `${selector}(area.a);`).join("") + elements.map((e) => `${e};`).join("");
   return `[out:json][timeout:180];${areaSet(relation)}(${body});out center tags;`;
 }
 
