@@ -1,0 +1,50 @@
+{
+  "destino": "balneario-camboriu",
+  "id": "complexo-turistico-cristo-luz",
+  "title": "Cristo Luz em Balneário Camboriú: vista, luzes e como chegar",
+  "description": "Cristo Luz, em Balneário Camboriú: o que ver no alto do Morro da Cruz, a cor de cada noite, o ônibus que sobe do Centro e regras para a visita.",
+  "h1": "Cristo Luz: o mirante iluminado sobre a orla de Balneário Camboriú",
+  "queryAlvo": "cristo luz balneário camboriú",
+  "intro": "O Cristo Luz é a estátua de 33 metros no alto do Morro da Cruz, colado ao Centro de Balneário Camboriú, e o mirante mais fácil para ver os prédios e a Praia Central de cima. É passeio de fim de tarde e noite, bom para casal e para família que quer uma saída curta depois da praia.\n\nO nome vem da luz: a estátua segura na mão esquerda um canhão de luz apontado para o horizonte. Desde 2000, ela ganha uma cor por noite da semana, como verde na terça e vermelho na sexta, e aparece de longe, de vários pontos da orla.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "O complexo tem um ônibus próprio que sobe com paradas na Avenida Brasil e em ruas próximas do Centro; os pontos e os horários estão no site oficial. De carro ou aplicativo, a subida é curta a partir do Centro.\n\nAntes de sair, duas regras do próprio complexo: não entram animais de estimação, e ninguém entra de roupa de banho ou sem camisa. Quem vem direto da areia precisa passar no hotel antes."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Na maior parte da semana, a visita só começa à tarde; o horário de cada dia está no site oficial. O melhor momento é a virada do dia para a noite: dá para ver a orla com luz natural e, logo depois, os prédios acendendo e a estátua mudando de cor.\n\nNo verão, de dezembro a fevereiro, há música ao vivo no complexo, e a programação pode mudar. Em noite de nuvem baixa, o alto do morro fica dentro da neblina e a vista não compensa; deixe para outra noite."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Criança pequena tem regra própria de ingresso, e é preciso levar documento dela: confira no site oficial. O passeio é curto, o que ajuda quem tem filho cansado depois da praia. Segure as mãos perto dos parapeitos dos mirantes."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "O Cristo Luz combina com um jantar no Centro e com a roda-gigante, na ponta norte da orla, para quem quer ver a cidade do alto duas vezes na mesma viagem. Os outros mirantes e a orla estão em [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "NSC Total: como nasceu o Cristo Luz (Morro da Cruz, 33 m, cerca de 22 m entre os braços, canhão de luz na mão esquerda, inaugurado em 1997; iluminação colorida desde 2000, uma cor por dia da semana)",
+      "url": "https://www.nsctotal.com.br/noticias/fotos-revelam-como-nasceu-o-cristo-luz-monumento-iconico-de-balneario-camboriu",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Complexo Turístico Cristo Luz, site oficial: ônibus do Cristo com paradas na Avenida Brasil, shows ao vivo na alta temporada, proibição de pets e de trajes de banho, regra de ingresso para crianças pequenas",
+      "url": "https://www.cristoluz.com.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

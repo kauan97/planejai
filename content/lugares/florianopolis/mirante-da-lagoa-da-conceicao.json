@@ -1,0 +1,50 @@
+{
+  "destino": "florianopolis",
+  "id": "mirante-da-lagoa-da-conceicao",
+  "title": "Mirante da Lagoa da Conceição: a vista e a melhor hora de ir",
+  "description": "Mirante da Lagoa da Conceição, em Florianópolis: onde fica, o que se vê lá de cima, a melhor hora para a foto e como parar com segurança.",
+  "h1": "Mirante da Lagoa da Conceição: vista, onde fica e melhor hora",
+  "queryAlvo": "mirante da lagoa da conceição",
+  "intro": "O Mirante da Lagoa da Conceição fica no alto do Morro da Lagoa e mostra de uma vez a lagoa, as dunas da Joaquina e o mar ao fundo. É parada curta, de poucos minutos, que cabe no trajeto de quem vai do Centro para o Leste da ilha. Serve para casal, família e para quem chega a Florianópolis pela primeira vez e quer entender o desenho da ilha.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "O mirante fica à beira da Rodovia Admar Gonzaga, a estrada que sobe do Itacorubi e desce para o centrinho da Lagoa. Quem vai do Centro para a Lagoa pelo Itacorubi passa por ele. É rodovia movimentada e cheia de curva: pare só onde houver espaço fora da pista e atravesse a pé com atenção.\n\nVale a pena combinar a parada com um dia no Leste. A Lagoa como base para esses passeios aparece em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "O mirante olha para o leste. No fim da tarde, o sol fica às costas de quem está ali e a luz baixa pinta a água e as dunas: é a hora da foto. O pôr do sol em si, com o sol descendo no horizonte, você não vê daqui.\n\nCom nuvem baixa ou chuva, a vista some; deixe para um dia limpo. Para saber como o tempo muda ao longo do ano, veja [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir)."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "É uma das paradas mais fáceis da viagem: sem caminhada e rápida. Pela proximidade da rodovia, segure a mão dos pequenos do carro até o mirante e na volta."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "Depois da foto, desça até o centrinho e veja de perto o que estava lá embaixo: a orla da lagoa, os barcos que saem do trapiche para a Costa da Lagoa e a trilha pelas dunas até a Joaquina. O resto do Leste, região por região, está em [o que fazer em Florianópolis](/destinos/florianopolis/o-que-fazer)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "OpenStreetMap: Mirante da Lagoa da Conceição (posição no Morro da Lagoa, à beira da Rodovia Admar Gonzaga)",
+      "url": "https://www.openstreetmap.org/node/412404377",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap/Nominatim: via ao lado do mirante (Rodovia Admar Gonzaga, way 246549704)",
+      "url": "https://www.openstreetmap.org/way/246549704",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Melhores Destinos: Costa da Lagoa, acesso por barco a partir do trapiche da Lagoa da Conceição",
+      "url": "https://guia.melhoresdestinos.com.br/costa-da-lagoa-65-437-l.html",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

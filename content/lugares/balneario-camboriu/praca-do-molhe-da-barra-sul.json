@@ -1,0 +1,50 @@
+{
+  "destino": "balneario-camboriu",
+  "id": "praca-do-molhe-da-barra-sul",
+  "title": "Molhe da Barra Sul: passeio a pé no fim da orla de Balneário",
+  "description": "Molhe da Barra Sul, em Balneário Camboriú: a caminhada até a ponta, o parquinho de navio, a melhor hora para ir e o que combinar ali perto.",
+  "h1": "Molhe da Barra Sul: a caminhada sobre o mar no fim da Avenida Atlântica",
+  "queryAlvo": "molhe da barra sul balneário camboriú",
+  "intro": "O Molhe da Barra Sul é o passeio de pedra e calçada que avança mar adentro no fim da Avenida Atlântica, junto à foz do Rio Camboriú. É programa a pé, sem ingresso nem hora marcada, para quem está no Centro ou na Barra Sul e quer ver a orla inteira de frente, com os prédios alinhados até a outra ponta.\n\nSão cerca de 452 metros de caminhada da praça até a ponta. No começo fica a praça, com o parquinho; no fim, só mar dos dois lados e o movimento dos barcos que entram e saem do rio.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "A praça fica na ponta sul da orla, em frente à estação do [Parque Unipraias](/destinos/balneario-camboriu/parque-unipraias). Quem está hospedado no Centro chega andando pelo calçadão da Praia Central, um trajeto plano e todo à beira-mar. Do outro lado do rio, a Passarela da Barra, ponte só para pedestres e ciclistas, liga a Barra Sul ao bairro da Barra."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "O parquinho da entrada tem a forma de um barco naufragado e é o motivo de muita família parar ali no fim da tarde. O caminho até a ponta é uma calçada sobre as pedras, sem subida. Na ponta, o mar bate nas pedras: mantenha os pequenos longe da borda, sobretudo com vento e onda."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Vá no fim da tarde ou à noite. O molhe é iluminado, e a Barra Sul concentra bares e restaurantes, então dá para emendar o passeio com o jantar. Só não espere o sol se pondo no mar: o molhe aponta para o oceano, a leste, e o sol se põe atrás da cidade.\n\nNas noites de janeiro e nos feriados, a Barra Sul fica cheia e barulhenta. Para caminhar com calma, prefira a manhã ou a semana fora da temporada."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "De manhã, o bondinho do Unipraias sai a poucos passos do molhe e leva até a [Praia de Laranjeiras](/destinos/balneario-camboriu/praia-de-laranjeiras). Para escolher onde ficar perto da orla, veja [onde ficar em Balneário Camboriú](/destinos/balneario-camboriu/onde-ficar)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Quero Viajar Mais: pontos turísticos de Balneário Camboriú (Molhe da Barra Sul com 452 m, na Avenida Atlântica em frente ao Unipraias, parquinho em forma de embarcação naufragada, iluminação à noite), atualizado em 02/10/2026",
+      "url": "https://www.queroviajarmais.com/pontos-turisticos-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Viagens e Caminhos: Passarela da Barra, ponte estaiada para pedestres e ciclistas aberta em 2016",
+      "url": "https://www.viagensecaminhos.com/passarela-da-barra-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

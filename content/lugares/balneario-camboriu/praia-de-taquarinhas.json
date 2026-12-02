@@ -1,0 +1,54 @@
+{
+  "destino": "balneario-camboriu",
+  "id": "praia-de-taquarinhas",
+  "title": "Praia de Taquarinhas: mirante, acesso e mar agitado em BC",
+  "description": "Praia de Taquarinhas, em Balneário Camboriú: a descida do mirante até a areia, o mar de água clara e agitada, e por que é praia de olhar com criança.",
+  "h1": "Praia de Taquarinhas: a praia agreste do mirante na Interpraias",
+  "queryAlvo": "praia de taquarinhas balneário camboriú",
+  "intro": "A Praia de Taquarinhas é uma das praias agrestes da Interpraias, entre Laranjeiras e Taquaras, e não tem estrutura nenhuma: nem bar, nem quiosque. Serve para quem quer ver mar e mata sem prédio à vista, fotografar do mirante e caminhar na areia. Para banho tranquilo, siga para outra praia.\n\nSão cerca de 600 metros de areia grossa entre dois costões. A água é limpa e transparente, mas o mar quebra forte, e quem frequenta mais o lugar são os pescadores de arremesso. Ao caminhar na areia, passe por trás deles e fique de olho nos anzóis e nas linhas esticadas até a água.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "Só de carro ou aplicativo, pela Interpraias, a estrada de curvas que sai da BR-101 e passa por cima dos morros. O **Mirante de Taquarinhas**, na beira da estrada, é a parada de quem vai ver a praia de cima. Do mirante até a areia, a descida é por escada e trilha curta: sem carrinho e sem cadeira de rodas, e com calçado firme na volta, que é toda subida."
+    },
+    {
+      "titulo": "O mar",
+      "md": "Mar aberto e agitado, de onda que estoura perto da areia. A água clara engana: parece convidativa, mas a praia não tem estrutura nenhuma por perto, e em dia de mar grosso não é lugar para arriscar o banho. Antes de entrar, confira também o boletim de balneabilidade do IMA."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Com criança, Taquarinhas é para olhar: fiquem na areia, longe da linha da água, e usem o banho para a parada seguinte. Para a família, a praia funciona como pausa de meia hora no caminho, com a foto do mirante e uma caminhada curta de mãos dadas."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Para a foto do mirante, escolha um dia de sol: a água transparente só aparece com luz, e com céu fechado a praia fica cinza. Em dia de ressaca, o programa vira ver as ondas de cima, sem descer a escada. Como não há sombra construída nem nada para comprar, leve água e chapéu."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "Na mesma estrada fica [Laranjeiras](/destinos/balneario-camboriu/praia-de-laranjeiras), de água calma. Uma manhã boa para famílias: mirante de Taquarinhas, depois banho em Laranjeiras. A comparação do mar de cada praia está em [praias de Balneário Camboriú](/destinos/balneario-camboriu/praias)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Viagens e Caminhos: Interpraias e as praias de Balneário Camboriú (Laranjeiras com 750 m, água calma, trapiche e calçadão; Taquarinhas com 600 m, areia grossa, mar agitado, pesca de arremesso e sem estrutura), atualizado em 18/03/2026",
+      "url": "https://www.viagensecaminhos.com/interpraias-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

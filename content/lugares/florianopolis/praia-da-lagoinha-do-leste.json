@@ -1,0 +1,54 @@
+{
+  "destino": "florianopolis",
+  "id": "praia-da-lagoinha-do-leste",
+  "title": "Lagoinha do Leste: trilha, qual caminho escolher e o que levar",
+  "description": "Praia da Lagoinha do Leste, em Florianópolis: os dois caminhos da trilha, a distância de cada um, o que levar e para quem ela serve.",
+  "h1": "Praia da Lagoinha do Leste: como chegar pela trilha",
+  "queryAlvo": "lagoinha do leste",
+  "intro": "A Lagoinha do Leste é uma praia sem estrada no Sul da Ilha, com uma lagoa em forma de S atrás da areia, e só se chega caminhando. Vale para quem anda bem e quer um dia inteiro longe de carro e de comércio. Não é passeio para criança pequena.",
+  "secoes": [
+    {
+      "titulo": "A trilha",
+      "md": "São dois caminhos. O que sai do **Pântano do Sul** tem aproximadamente 2,3 km e é mais íngreme, quase todo dentro da mata. O que sai do **Matadeiro**, ao lado da Armação, tem aproximadamente 4 km e segue pelo costão, com o mar à vista. Conte de uma hora a uma hora e meia por trecho no caminho mais curto.\n\nIr por um lado e voltar pelo outro mostra as duas paisagens, mas deixa o carro do lado errado: resolva a volta antes de começar. A comparação com as outras caminhadas da ilha está em [trilhas em Florianópolis](/destinos/florianopolis/trilhas)."
+    },
+    {
+      "titulo": "Na praia",
+      "md": "A área é protegida desde 1992, quando foi criado o Parque Municipal da Lagoinha do Leste. Leve a água e a comida do dia inteiro e traga o lixo de volta na mochila. O mar é aberto: entre com calma e longe das pedras dos cantos."
+    },
+    {
+      "titulo": "Perto daqui: o Pico da Coroa",
+      "md": "Do canto direito da praia sai a subida do Pico da Coroa, também chamado de Morro da Coroa, com pedras pontudas no topo e a Lagoinha vista de cima. É esforço extra sobre a trilha de chegada, com pedra solta e trechos expostos: não é para criança, e só vale com tempo para voltar ainda de dia."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "No verão, comece a caminhar logo depois do amanhecer, antes de o sol esquentar o costão. Outono e primavera dão dias mais frescos para a subida. Depois de chuva forte, o barro da mata escorrega; adie para outro dia."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Só com criança maior, que já faz caminhadas longas sem colo e aguenta a subida na volta. Carrinho não passa, e o canguru só serve para adulto acostumado a subir morro com peso. Para começar com os pequenos, uma trilha curta e plana resolve melhor."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Wikipédia: Praia da Lagoinha do Leste (lagoa em S, parque municipal de 1992, trilhas de cerca de 2,3 km e 4 km, Morro da Coroa)",
+      "url": "https://pt.wikipedia.org/wiki/Praia_da_Lagoinha_do_Leste",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Komoot: trilha da Lagoinha do Leste (os dois acessos)",
+      "url": "https://www.komoot.com/pt-br/highlight/524262",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "OpenStreetMap: Praia da Lagoinha do Leste",
+      "url": "https://www.openstreetmap.org/relation/6442368",
+      "consultadoEm": "2026-11-06"
+    }
+  ]
+}

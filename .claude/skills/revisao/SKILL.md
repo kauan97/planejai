@@ -25,6 +25,7 @@ Objetivo: o tech lead não deve precisar testar à mão algo que esta rotina peg
    - `npm run -s qa:journey` → relatório e prints em `.cache/qa/<data>/` (report.md, PNGs);
    - se a entrega trouxe tela ou ação nova, **acrescente o passo correspondente em `scripts/qa/journey.mjs` antes de rodar** (check com nome em português, condição verificável, print);
    - abra os prints principais com Read e confira você mesmo antes de chamar os revisores.
+   - **layout em aparelhos e navegadores (obrigatório em toda mudança visual, 02/12/2026):** `npm run -s qa:layout`. Ele roda as duas jornadas (roteiro e artigos) em WebKit (iPhone SE, 12, Pro Max, iPad), Chromium (Androids de 320 a 412 px, desktop 1280/1440) e Firefox, e procura rolagem lateral, sobreposição, controle cortado pela borda e texto vazando. Tem de terminar com zero problemas; o relatório e os prints anotados ficam em `.cache/qa/layout/<data>/`. Tela nova entra na lista `SCREENS` de `scripts/qa/layout.mjs`.
 3. **Revisores** (em paralelo, em segundo plano, cada um com o caminho dos prints e um resumo do que mudou):
    - `ux-critic`: sempre que houver mudança visual;
    - `product-critic`: jornada, escopo, monetização, prioridades;

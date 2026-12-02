@@ -3,6 +3,7 @@
  * Tokens live on .shell so the visual identity can be swapped without touching components.
  */
 .shell {
+  overflow-wrap: break-word;
   --bg: #f4f7f9;
   --surface: #ffffff;
   --surface-2: #edf2f5;
@@ -73,6 +74,7 @@
   top: 0;
   z-index: 20;
   padding-top: env(safe-area-inset-top);
+  background: var(--bg); /* fallback: browsers without color-mix (iOS < 16.2) */
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: saturate(1.6) blur(14px);
   -webkit-backdrop-filter: saturate(1.6) blur(14px);
@@ -271,16 +273,22 @@
 
 .stack {
   display: grid;
+  /* One column that never grows past its container: a long word or a nowrap child no longer widens the page (qa:layout, 02/12/2026). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
 .stackSm {
   display: grid;
+  /* One column that never grows past its container: a long word or a nowrap child no longer widens the page (qa:layout, 02/12/2026). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 
 .stackLg {
   display: grid;
+  /* One column that never grows past its container: a long word or a nowrap child no longer widens the page (qa:layout, 02/12/2026). */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -548,6 +556,7 @@
   z-index: 15;
   margin: 8px -16px -48px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg); /* fallback: browsers without color-mix (iOS < 16.2) */
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: saturate(1.6) blur(14px);
   -webkit-backdrop-filter: saturate(1.6) blur(14px);
@@ -1037,6 +1046,7 @@
   overflow-x: auto;
   margin: 0 -16px;
   padding: 8px 16px;
+  background: var(--bg); /* fallback: browsers without color-mix (iOS < 16.2) */
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -1801,6 +1811,7 @@
   top: calc(100% + 6px);
   right: 0;
   min-width: 210px;
+  max-width: calc(100vw - 32px); /* never past the screen edge on a 320 px phone */
   display: grid;
   padding: 6px;
   border-radius: var(--r-md);
@@ -2660,6 +2671,24 @@
 
   .stopBody > .stopActions {
     grid-row: 1;
+  }
+
+  /* The kind ("Fim de tarde · Restaurante ♥ Pedido") wraps instead of running under the buttons: Safari's
+     wider system font pushed it past its column on an iPhone 12 (02/12/2026). */
+  .stopBody > .stopKind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    min-width: 0;
+  }
+
+  .stopBody .kindText {
+    white-space: normal;
+  }
+
+  .stopBody .requestedBadge {
+    margin-left: 0;
   }
 }
 
@@ -3927,6 +3956,7 @@
   border: 1px solid var(--line);
   background: var(--surface);
   box-shadow: var(--shadow-lg, 0 12px 32px rgb(0 0 0 / 0.16));
+  max-width: calc(100vw - 32px);
 }
 
 .shareMenu > button,
@@ -4475,6 +4505,7 @@
   list-style: none;
   cursor: pointer;
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 /* 44 px touch target around the 24 px circle. */
@@ -5057,5 +5088,88 @@
 @media (prefers-reduced-motion: reduce) {
   .whenArrived {
     animation: none;
+  }
+}
+
+/* City hub: the place pages as photo tiles (02/12/2026). */
+.hubPlaces {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hubPlace {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.hubPlace img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.hubPlace:hover span {
+  text-decoration: underline;
+}
+
+@media (min-width: 700px) {
+  .hubPlaces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/*
+ * Narrow phones (≤ 380 px: iPhone SE, small Androids, large system font). Found by npm run qa:layout on
+ * 02/12/2026: the app bar (back, logo, Guias, ES, theme) was ~350 px wide and widened the whole page at
+ * 320 px, cutting the theme button and "Compartilhar"; the PDF/Share pair wrapped and clipped.
+ */
+@media (max-width: 380px) {
+  .appBarInner {
+    padding: 0 4px 0 6px;
+    gap: 0;
+  }
+
+  .logo {
+    gap: 6px;
+    padding: 4px 2px;
+    font-size: 17px;
+  }
+
+  .iconBtn {
+    width: 40px;
+  }
+
+  .navLink {
+    min-width: 40px;
+    padding: 0 6px;
+  }
+
+  .actions .btn,
+  .actions .btnSoft {
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 340px) {
+  .logo {
+    font-size: 15px;
+  }
+
+  .langLink {
+    padding-inline: 4px;
+    gap: 2px;
   }
 }

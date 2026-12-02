@@ -33,6 +33,11 @@
       "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental)",
       "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
       "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Viagens e Caminhos: praias de Bombinhas (Praia do Retiro dos Padres com acesso por rua curta, pelos estacionamentos da Sepultura até perto da areia), atualizado em 19/03/2026",
+      "url": "https://www.viagensecaminhos.com/bombinhas-sc/",
+      "consultadoEm": "2026-12-02"
     }
   ],
   "blocos": [
@@ -43,7 +48,7 @@
     {
       "tipo": "lugares",
       "titulo": "Praias do Centro e Quatro Ilhas: a pé, com snorkel no costão",
-      "intro": "É a única região de Bombinhas que dá para fazer a pé. A **Praia de Bombinhas** tem o centro logo atrás e fica a menos de 1 km de Quatro Ilhas em linha reta. No costão do lado leste ficam as prainhas pequenas (Lagoinha, Embrulho, Miséria, Biguá) e a **Praia da Sepultura**, com a piscina natural ao lado: com mar calmo, a água transparente é a mais procurada para snorkel. **Quatro Ilhas** é mar aberto, de frente para as ilhas que dão nome ao bairro, com ondas e correnteza: entre na água perto do guarda-vidas. A Praia do Retiro dos Padres fica perto, mas o acesso é por trilha.",
+      "intro": "É a única região de Bombinhas que dá para fazer a pé. A **Praia de Bombinhas** tem o centro logo atrás e fica a menos de 1 km de Quatro Ilhas em linha reta. No costão do lado leste ficam as prainhas pequenas (Lagoinha, Embrulho, Miséria, Biguá) e a **Praia da Sepultura**, com a piscina natural ao lado: com mar calmo, a água transparente é a mais procurada para snorkel. **Quatro Ilhas** é mar aberto, de frente para as ilhas que dão nome ao bairro, com ondas e correnteza: entre na água perto do guarda-vidas. A Praia do Retiro dos Padres fica perto, no fim de uma rua curta que passa pelos estacionamentos da Sepultura; na temporada, a vaga é escassa, e do centro dá para ir a pé.",
       "ids": [
         "praia-de-bombinhas",
         "praia-da-sepultura",
@@ -103,7 +108,7 @@
       "itens": [
         "Olhe a direção do vento na noite anterior: com sul ou sudoeste, prefira Bombas, o centro e Mariscal; com norte ou nordeste, vá para Zimbros, Morrinhos ou o Mar de Dentro.",
         "Snorkel na Sepultura só rende com mar calmo e água clara; em dia de ressaca, deixe para outro dia.",
-        "Praias com acesso por trilha (Galheta, Retiro dos Padres e a costeira de Zimbros) pedem tênis, água e volta antes de escurecer: veja o guia de [trilhas em Bombinhas](/destinos/bombinhas/trilhas).",
+        "Praias com acesso por trilha (Galheta e a costeira de Zimbros) pedem tênis, água e volta antes de escurecer: veja o guia de [trilhas em Bombinhas](/destinos/bombinhas/trilhas).",
         "Na temporada, chegue cedo a Bombas e a Mariscal: lotam e o estacionamento perto da areia fica disputado. Quem quer espaço também pode trocar por Zimbros ou pela ponta sul do Canto Grande.",
         "De 15 de novembro a 15 de abril, a prefeitura cobra a Taxa de Preservação Ambiental (TPA) por veículo que entra na cidade: confira valores e forma de pagamento no site oficial.",
         "Depois de chuva forte, confira o boletim de balneabilidade do IMA antes de entrar no mar."

@@ -1,0 +1,50 @@
+{
+  "destino": "bombinhas",
+  "id": "praia-retiro-dos-padres",
+  "title": "Praia do Retiro dos Padres, Bombinhas: acesso, mar e trilha",
+  "description": "Praia do Retiro dos Padres, em Bombinhas: como chegar à prainha de 250 m cercada de mata, o canto mais calmo para banho e a trilha que sai da areia.",
+  "h1": "Praia do Retiro dos Padres: a prainha escondida perto do centro de Bombinhas",
+  "queryAlvo": "praia do retiro dos padres bombinhas",
+  "intro": "A Praia do Retiro dos Padres é uma enseada de uns 250 metros, cercada de Mata Atlântica, a poucos minutos do centro de Bombinhas e de Quatro Ilhas. Agrada a casal e a quem quer um dia inteiro numa praia pequena, com sombra de árvore e pouca gente, sem precisar de barco.\n\nA água é limpa, com ondas pequenas, e os costões dos dois lados atraem quem pesca de linha. Segundo o Viagens e Caminhos, quem mais a frequenta são os hóspedes do camping e os moradores das poucas casas em volta.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "Uma rua curta sai do lado da Sepultura, passa pelos estacionamentos e chega perto da areia. Na temporada, a vaga é escassa: chegue cedo ou deixe o carro na pousada. Quem está hospedado no Centro vai a pé, passando pela Praia de Bombinhas, e não precisa disputar estacionamento."
+    },
+    {
+      "titulo": "O mar",
+      "md": "O canto esquerdo é o mais protegido e o melhor para ficar na água sem preocupação. As ondas costumam ser pequenas, mas mudam com o mar do dia: olhe antes de entrar com criança. Há relatos recentes de restaurantes simples junto à areia; fora da temporada, leve lanche e água."
+    },
+    {
+      "titulo": "A trilha",
+      "md": "Do canto direito da praia sai a **Trilha do Retiro dos Padres**, rumo à Ponta Grande pelo costão, com desvios para a pedra e a praia de Quatro Ilhas. O Viagens e Caminhos a classifica como de nível médio, com cerca de 2 km e uns 40 minutos ida e volta, e recomenda ir com guia. Use tênis de sola firme e volte com luz do dia. As outras trilhas da cidade estão em [trilhas em Bombinhas](/destinos/bombinhas/trilhas)."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "Retiro dos Padres fecha bem uma manhã no centro, depois da piscina natural da Sepultura com mar calmo ou de uma volta pela Praia de Bombinhas. A lista completa por região está em [praias de Bombinhas](/destinos/bombinhas/praias)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Viagens e Caminhos: praias de Bombinhas (Retiro dos Padres com 250 m, águas limpas e ondas pequenas, Mata Atlântica e pesca nos costões; Trilha do Retiro dos Padres no canto direito até a Ponta Grande, nível médio, cerca de 2 km e 40 min ida e volta, guia recomendado), atualizado em 19/03/2026",
+      "url": "https://www.viagensecaminhos.com/bombinhas-sc/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Mala de Aventuras: o que fazer em Bombinhas (Retiro dos Padres com canto esquerdo calmo e restaurantes simples sob as árvores), atualizado em 04/02/2026",
+      "url": "https://www.maladeaventuras.com/o-que-fazer-em-bombinhas/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

@@ -37,12 +37,14 @@
     {
       "nome": "Brasilturis: Bandeira Azul na temporada 2026/2027 (Estaleiro, Estaleirinho e Taquaras em Balneário Camboriú), publicado em 08/10/2026",
       "url": "https://brasilturis.com.br/2026/10/08/brasil-chega-a-75-destinos-com-bandeira-azul-na-temporada-2026-2027/",
-      "consultadoEm": "2026-12-02"
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-03-31"
     },
     {
       "nome": "JuriNews: TJSC concede salvo-conduto a naturistas na Praia do Pinho (decisão liminar de 16/01/2026, publicada em 20/01/2026)",
       "url": "https://jurinews.com.br/sc/desembargador-concede-salvo-conduto-e-libera-nudismo-em-praia-de-balneario-camboriu/",
-      "consultadoEm": "2026-12-02"
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-06-01"
     },
     {
       "nome": "Viagens e Caminhos: Itapema, praias e pontos turísticos (Meia Praia, Praia Central, Canto da Praia e trilha da Praia Grossa), atualizado em 26/10/2026",
@@ -62,7 +64,8 @@
     {
       "nome": "Melhores Destinos: obras do Skyglass no Morro do Careca (acesso fechado desde setembro de 2025; inauguração do Skyglass prevista para julho de 2027), publicado em 25/05/2026",
       "url": "https://www.melhoresdestinos.com.br/balneario-camboriu-tera-skyglass.html",
-      "consultadoEm": "2026-12-02"
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-07-01"
     },
     {
       "nome": "Melhores Destinos: Deck do Pontal Norte (cerca de 800 m, dos pés da roda-gigante até a Praia do Buraco)",

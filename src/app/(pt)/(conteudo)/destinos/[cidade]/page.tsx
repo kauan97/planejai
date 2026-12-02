@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
-import { contentPath, GUIDES_PATH, hubCities, hubContentOf, hubPath } from "@/content/pages";
+import { contentPath, GUIDES_PATH, hubCities, hubContentOf, hubPath, PLACE_PAGES, placePagePath } from "@/content/pages";
+import { photoOf, placeById } from "@/prototype/engine";
+import { photoSrc } from "@/prototype/photo-src";
 import { Markdown } from "@/content/markdown";
 import { regionLabelOf } from "@/prototype/engine";
 import { loadDestination } from "@/prototype/data";
@@ -40,6 +42,8 @@ export default async function CityHub({ params }: { params: Params }) {
   const url = `${SITE.url}${hubPath(destino)}`;
   const text = hubContentOf(destino);
   const start = (text?.comecar ?? []).flatMap((slug) => hub.pages.filter((p) => p.pagina === slug));
+  // Place pages of this city: a photo tile each (every place page has a reviewed photo).
+  const places = PLACE_PAGES.filter((p) => p.destino === destino).map((page) => ({ page, name: placeById(destino, page.id)?.name ?? page.h1, photo: photoOf(destino, page.id) }));
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -100,6 +104,23 @@ export default async function CityHub({ params }: { params: Params }) {
           ))}
         </ul>
       </section>
+      {places.length > 0 && (
+        <section className={s.contentText} aria-labelledby="lugares">
+          <h2 id="lugares" className={s.contentH2}>
+            Lugares de {d.name}
+          </h2>
+          <ul className={s.hubPlaces}>
+            {places.map(({ page, name, photo }) => (
+              <li key={page.id}>
+                <Link href={placePagePath(page)} className={s.hubPlace}>
+                  {photo && <img src={photoSrc(photo, 500)} width={photo.width} height={photo.height} alt="" loading="lazy" decoding="async" />}
+                  <span>{name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className={s.contentText}>
         <h2 className={s.contentH2}>Regiões de {d.shortName}</h2>
         <ul className={s.contentToc}>

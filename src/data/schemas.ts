@@ -566,7 +566,11 @@ export const PlaceDraft = z.object({
   /** Clean display name in Portuguese ("Praia do Campeche"); the OSM name stays in the candidate. */
   display_name: z.string().min(1).max(80),
   /** Not a place to recommend (private, closed for good, duplicate, not touristic): kept out with the reason. */
-  skip: z.object({ reason: z.string().min(5).max(160) }).nullable(),
+  skip: z.object({
+    reason: z.string().min(5).max(160),
+    /** A temporary closure (works, concession): on this date a test fails so someone checks if it reopened. */
+    revisarEm: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  }).nullable(),
   affinity: Affinity,
   categories: z.array(TripCategory).min(1),
   duration_minutes: z.object({ min: z.number().int().min(10).max(600), typical: z.number().int().min(10).max(720) }),

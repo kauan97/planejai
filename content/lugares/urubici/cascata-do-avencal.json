@@ -1,0 +1,45 @@
+{
+  "destino": "urubici",
+  "id": "cascata-do-avencal",
+  "title": "Cascata do Avencal em Urubici: mirantes, trilha e como chegar",
+  "description": "Cascata do Avencal, em Urubici: a queda de 100 m vista dos mirantes do Parque Mundo Novo, a trilha até a base, o acesso de carro e dicas com crianças.",
+  "h1": "Cascata do Avencal: a queda de 100 metros do Parque Mundo Novo",
+  "queryAlvo": "cascata do avencal urubici",
+  "intro": "A Cascata do Avencal é uma queda d'água de cerca de 100 metros de queda livre, perto do centro de Urubici, e uma das cachoeiras mais fáceis de visitar na cidade. Serve para viagem curta, para família e para quem quer ver uma cachoeira grande sem trilha longa: os mirantes de cima dispensam a descida até o rio.\n\nFica dentro do **Parque Mundo Novo**, particular e com ingresso. O mesmo bilhete vale para o parque inteiro, inclusive a parte de baixo da cascata; valor e dias de visita estão no site oficial.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "Há duas entradas, e elas mostram a cascata de jeitos diferentes:\n\n- **Por cima**: pela SC-416, asfaltada, cerca de 8 km a partir do centro, e um trecho final de terra. É onde ficam os quatro mirantes, um deles de vidro, que avança uns 5 metros sobre o penhasco.\n- **Por baixo**: por estrada de cascalho e, depois, uma trilha de uns 500 metros na beira do rio até o pé da queda.\n\nCom carro baixo e depois de chuva, pergunte na pousada como está a estrada de terra antes de sair."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Escolha um dia sem chuva e com luz: a visita é ao ar livre e nenhuma cachoeira entra no nosso plano B. Depois de alguns dias de chuva, a queda costuma ganhar volume, mas a trilha de baixo fica escorregadia; nesse caso, fique nos mirantes. A cascata cabe numa manhã ou numa tarde, com volta para almoçar no centro."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Os mirantes de cima são a melhor parte para os pequenos: pouca caminhada e a cascata inteira à vista. Quem tem medo de altura pode pular o de vidro e ficar nos outros três. O parque tem uma tirolesa só para crianças, além da grande, que passa por cima da queda; idade, altura e valores de cada uma estão no site oficial."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "A Cascata Mundo Novo fica no mesmo parque, e a Cachoeira da Neve está na mesma região perto do centro: dá para fechar o meio dia com as duas. A lista completa, com o acesso de cada queda, está em [cachoeiras de Urubici](/destinos/urubici/cachoeiras); com crianças, veja também [Urubici com crianças](/destinos/urubici/com-criancas)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Viagens e Caminhos: Cascata do Avencal (cerca de 100 m de queda livre; Parque Mundo Novo, com um ingresso para o parque todo; quatro mirantes no alto, um de vidro que avança uns 5 m sobre o penhasco; tirolesa sobre a cascata e uma tirolesa só para crianças; acesso de cima pela SC-416 asfaltada com trecho final de terra; acesso de baixo por estrada de cascalho e trilha de uns 500 m na beira do rio; cerca de 8 km do centro pela SC-416)",
+      "url": "https://www.viagensecaminhos.com/cascata-do-avencal-urubici/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

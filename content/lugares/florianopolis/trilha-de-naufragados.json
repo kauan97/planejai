@@ -1,0 +1,50 @@
+{
+  "destino": "florianopolis",
+  "id": "trilha-de-naufragados",
+  "title": "Trilha de Naufragados: como fazer, distância e dicas",
+  "description": "Trilha de Naufragados, no extremo sul de Florianópolis: de onde sai, distância de 2,5 a 3 km, 40 min a 1 h de ida, o farol de 1861 e dicas.",
+  "h1": "Trilha de Naufragados: como fazer, distância e o que ver",
+  "queryAlvo": "trilha de naufragados",
+  "intro": "A Trilha de Naufragados é o caminho a pé até a praia da ponta sul da ilha, que não tem estrada. São cerca de 2,5 a 3 km de ida (as fontes divergem), de 40 minutos a uma hora pela Mata Atlântica, saindo da Caieira da Barra do Sul, com subida no começo e chão de terra no resto. Serve para quem caminha com alguma frequência e para família com criança que já anda bem.",
+  "secoes": [
+    {
+      "titulo": "Como chegar ao início",
+      "md": "A largada fica na Caieira da Barra do Sul, vila de pescadores no fim da estrada que contorna a baía sul pelo Ribeirão da Ilha. A praia está a mais de 40 km do Centro: conte essa estrada no planejamento do dia. Quem dorme no Sul começa bem mais perto; compare as regiões em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    },
+    {
+      "titulo": "A trilha",
+      "md": "Em ritmo normal, os 2,5 a 3 km da ida levam de 40 minutos a uma hora. O traçado é bem marcado e passa quase todo dentro da mata. Na praia, um caminho curto sobe até o **farol de Naufragados**, de 1861. Na mesma ponta da ilha ficam três canhões do antigo forte que vigiava a entrada da baía sul.\n\nO nome viria de naufrágios naquele trecho de costa; há mais de uma versão da história e nenhuma confirmada.\n\nHá quem volte de barco até a Caieira em vez de refazer a trilha. A oferta depende do dia e do mar: pergunte na vila antes de contar com ela."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Saia de manhã, para ter tempo de praia, farol e volta. A trilha não tem iluminação, e escurece cedo dentro da mata. Depois de dias de chuva, a terra vira barro: tênis com sola boa faz diferença. Outras caminhadas do mesmo nível estão em [trilhas em Florianópolis](/destinos/florianopolis/trilhas)."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Funciona com criança que já caminha uma hora sem pedir colo; a subida do começo é o trecho mais duro. Carrinho não passa. Leve lanche e água para a família toda: na praia, conte só com o que estiver na mochila."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Komoot: Praia dos Naufragados (início na Caieira da Barra do Sul, 2,5 a 4 km e 40 min a 1 h de ida, nível intermediário, volta de barco)",
+      "url": "https://www.komoot.com/highlight/642783",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Wikipédia: Praia de Naufragados (trilha de 3 km, 43 km do Centro, farol de 1861 e três canhões)",
+      "url": "https://pt.wikipedia.org/wiki/Praia_de_Naufragados",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap: Trilha de Naufragados (chão de terra, boa sinalização, sem iluminação)",
+      "url": "https://www.openstreetmap.org/way/203425559",
+      "consultadoEm": "2026-11-06"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "destino": "urubici",
+  "id": "morro-da-igreja",
+  "title": "Morro da Igreja em Urubici: Pedra Furada, agendamento e dicas",
+  "description": "Morro da Igreja, em Urubici: como pedir a autorização do ICMBio, o que se vê do mirante da Pedra Furada, a neblina e o frio lá em cima.",
+  "h1": "Morro da Igreja: o mirante da Pedra Furada no Parque Nacional de São Joaquim",
+  "queryAlvo": "morro da igreja urubici",
+  "intro": "O Morro da Igreja é o segundo ponto mais alto de Santa Catarina e o mirante mais conhecido de Urubici: lá de cima se vê a **Pedra Furada**, uma rocha de basalto com uma fenda em forma de janela, no cânion das Três Barras. É programa para quem vai à serra pela paisagem, de qualquer idade, desde que o tempo ajude e a visita esteja agendada.\n\nO morro fica dentro do Parque Nacional de São Joaquim, e no topo funciona uma base da Aeronáutica, com o radar do CINDACTA II. Por isso a subida não é livre.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "Só de carro, e com autorização. O acesso é controlado pelo ICMBio, que administra o parque, e exige agendamento antecipado, porque as vagas de estacionamento no alto são poucas. O pedido é feito com antecedência, e o ingresso físico é retirado na sede do parque, em Urubici, antes de subir. Pode haver restrição de dias da semana: confira ao agendar, porque o canal do pedido e as regras já mudaram mais de uma vez. Segundo a NSC Total, ônibus, micro-ônibus e veículos com reboque não sobem.\n\nA trilha até a Pedra Furada é outra coisa: sai do mirante e só pode ser feita com condutor cadastrado no parque. Drone também é proibido na área."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Neblina é o que mais atrapalha: o cânion pode fechar em minutos e esconder a pedra. Olhe a previsão na noite anterior e tenha uma segunda data em mente. No inverno, os dias de céu limpo costumam ter a vista mais aberta, mas é também, com as férias escolares, a época de mais visitantes no parque, segundo o ICMBio: peça o agendamento com folga.\n\nFaz frio no topo mesmo em janeiro. Leve casaco corta-vento em qualquer mês, e um impermeável se houver chance de chuva."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "A visita ao mirante é curta e não exige caminhada longa, o que a torna possível com criança pequena. O cuidado é o vento: vista a criança em camadas, com gorro e luvas no inverno, e fique pouco tempo exposto. A trilha com condutor é outra conversa; para as idades que o roteiro aceita, veja [Urubici com crianças](/destinos/urubici/com-criancas)."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "Reserve o dia inteiro para a serra leste: o Morro da Igreja de manhã ou no começo da tarde e uma cachoeira na descida. As cachoeiras do caminho estão em [cachoeiras de Urubici](/destinos/urubici/cachoeiras), e a divisão da viagem por região em [o que fazer em Urubici](/destinos/urubici/o-que-fazer). Entre junho e agosto, leia antes [Urubici no inverno](/destinos/urubici/inverno)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Viagens e Caminhos: Morro da Igreja e Pedra Furada (agendamento antecipado no ICMBio por causa das poucas vagas de estacionamento; trilha da Pedra Furada só com condutor cadastrado; base da Aeronáutica com o radar do CINDACTA II; Pedra Furada, rocha basáltica no cânion das Três Barras, em Orleans; nevoeiro comum e frio mesmo no verão; drones proibidos), atualizado em 12/09/2026",
+      "url": "https://www.viagensecaminhos.com/morro-da-igreja-e-pedra-furada-urubici/",
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-03-01"
+    },
+    {
+      "nome": "Wikipédia: Morro da Igreja (segundo ponto mais alto de Santa Catarina, dentro do Parque Nacional de São Joaquim; CINDACTA II e estação meteorológica no topo; vista da Pedra Furada do mirante)",
+      "url": "https://pt.wikipedia.org/wiki/Morro_da_Igreja",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "NSC Total: agendamento do Morro da Igreja passa a ser por e-mail ao ICMBio; ônibus, micro-ônibus, caminhões e reboques não sobem (reportagem sem data visível; regra a confirmar)",
+      "url": "https://www.nsctotal.com.br/?p=6598617",
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-03-01"
+    },
+    {
+      "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",
+      "url": "https://www.gov.br/icmbio/pt-br",
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-03-01"
+    },
+    {
+      "nome": "ICMBio em Foco 526: Morro da Igreja, principal atrativo do parque, com vista para a Pedra Furada e mais visitas no inverno e nas férias escolares",
+      "url": "https://www.gov.br/icmbio/pt-br/centrais-de-conteudo/publicacoes/icmbio-em-foco/pdf/icmbioemfoco526.pdf/@@download/file",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Descubra Floripa: agendamento do Morro da Igreja (pedido antecipado, retirada do ingresso físico na sede do parque em Urubici, possível restrição de dias), publicado em 25/08/2026",
+      "url": "https://descubrafloripa.com/blog/agendamento-morro-da-igreja/",
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-03-01"
+    },
+    {
+      "nome": "Guia de Urubici 2026: Morro da Igreja e Pedra Furada, como agendar",
+      "url": "https://guiadeurubici.com.br/morro-da-igreja-e-pedra-furada-em-urubici-como-agendar-e-dicas-de-quem-mora-aqui-guia/",
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-03-01"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

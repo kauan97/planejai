@@ -439,6 +439,25 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const photos = await b.ev(`document.querySelectorAll("article img").length`);
     return { ok: photos >= 4 && (await b.ev(overflow)) <= 0, detail: `${photos} fotos` };
   });
+  await b.go("/destinos/balneario-camboriu/praia-de-taquarinhas");
+  await check(b, "Lugar: Taquarinhas com foto, Bom saber (mar agitado), perto daqui e guias", async () => {
+    const photo = await b.ev(`!!document.querySelector("article img")`);
+    const text = await b.ev(`document.querySelector("article")?.textContent ?? ""`);
+    const ld = await b.ev(`[...document.querySelectorAll("script[type='application/ld+json']")].map((x) => x.textContent).join(" ")`);
+    return { ok: photo && /Bom saber/.test(text) && /Mar agitado/.test(text) && /Perto daqui/.test(text) && /Nos nossos guias/.test(text) && /"Beach"/.test(ld) && (await b.ev(overflow)) <= 0, detail: `foto ${photo} · Beach ${/"Beach"/.test(ld)}` };
+  });
+  await b.go("/destinos/balneario-camboriu");
+  await check(b, "Hub de BC com os lugares em fotos", async () => {
+    const tiles = await b.ev(`document.querySelectorAll("a[href^='/destinos/balneario-camboriu/'] img").length`);
+    await b.ev(`document.getElementById("lugares")?.scrollIntoView({ block: "start" })`);
+    await wait(400);
+    return { ok: tiles >= 5, detail: `${tiles} lugares` };
+  });
+  await b.go("/destinos/balneario-camboriu/o-que-fazer");
+  await check(b, "Guia de BC liga os lugares às páginas deles", async () => {
+    const links = await b.ev(`document.querySelectorAll("h3 a[href='/destinos/balneario-camboriu/parque-unipraias']").length`);
+    return { ok: links >= 1, detail: `${links} link(s) para o Unipraias` };
+  });
   await b.go("/destinos/balneario-camboriu/3-dias");
   await check(b, "Conteúdo: BC 3 dias com o dia do Beto Carrero no meio", async () => {
     const days = await b.ev(`document.querySelectorAll("ol[class*=exampleDays] > li").length`);

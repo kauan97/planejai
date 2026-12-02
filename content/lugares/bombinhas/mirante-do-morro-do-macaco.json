@@ -1,0 +1,45 @@
+{
+  "destino": "bombinhas",
+  "id": "mirante-do-morro-do-macaco",
+  "title": "Morro do Macaco, Bombinhas: trilha até o mirante e o que se vê",
+  "description": "Trilha do Morro do Macaco, em Bombinhas: onde começa no Canto Grande, quanto dura a subida, o que se vê do mirante e com que idade levar criança.",
+  "h1": "Mirante do Morro do Macaco: a subida mais puxada de Bombinhas e a vista da península",
+  "queryAlvo": "trilha do morro do macaco bombinhas",
+  "intro": "O Mirante do Morro do Macaco é um mirante gratuito no topo do morro, a cerca de 191 metros, no fim de uma trilha curta e íngreme que sai da Praia do Canto Grande. Vale para quem caminha com disposição e quer entender a península de uma vez: lá de cima aparecem Conceição, o Canto Grande, Mariscal, Quatro Ilhas, Morrinhos, Zimbros e, do outro lado da água, Governador Celso Ramos.\n\nO morro fica dentro do Parque Natural Municipal do Morro do Macaco, criado em 2009. A entrada no mirante não é cobrada.",
+  "secoes": [
+    {
+      "titulo": "A trilha",
+      "md": "O começo fica no fim da Praia do Canto Grande, perto do trapiche: anda-se um pouco pela areia até as pedras grandes, onde uma placa marca a entrada. São cerca de 1,2 km, todos de subida, e o Viagens e Caminhos calcula de 30 a 40 minutos até o topo. Há trechos íngremes, com areia solta e chão que escorrega; a descida é mais rápida, mas pede atenção.\n\nUns 200 metros depois da entrada, a trilha se divide: à esquerda vai ao mirante; à direita, à Praia da Tainha. Siga as placas para não errar."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "O nosso roteiro só sugere a subida para crianças a partir de 10 anos. Abaixo disso, a dificuldade não é a distância, é o piso: com areia solta, a criança escorrega na volta e o adulto desce segurando. Leve água e faça pausas na subida."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Prefira a manhã e um dia de céu aberto: com neblina ou chuva, a vista da península se perde. Depois de chuva, adie a subida, porque a terra molhada vira sabão. No verão, comece cedo e leve protetor. Desça com folga antes de escurecer."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "No mesmo morro fica o Mirante Eco 360, um pouco mais alto, particular e com ingresso, com acesso pela estrada da Tainha. Na descida, o Mar de Dentro do Canto Grande é o banho calmo para fechar a manhã. As outras subidas da cidade estão em [trilhas em Bombinhas](/destinos/bombinhas/trilhas), e a escolha do bairro em [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Viagens e Caminhos: Trilha do Morro do Macaco (Parque Natural Municipal do Morro do Macaco, de 2009; início no fim da Praia do Canto Grande, junto ao trapiche; cerca de 1,2 km, 30 a 40 min de subida, nível médio; bifurcação para a Praia da Tainha; topo a 191 m e gratuito; Mirante Eco 360 a 218 m, pago; vista de Conceição, Canto Grande, Mariscal, Quatro Ilhas, Morrinhos, Zimbros e Governador Celso Ramos), atualizado em 16/03/2026",
+      "url": "https://www.viagensecaminhos.com/trilha-do-morro-do-macaco-bombinhas/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

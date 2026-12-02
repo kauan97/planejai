@@ -32,7 +32,8 @@
     {
       "nome": "Correio Braziliense: Bombinhas, capital catarinense do mergulho ecológico pela Lei Estadual 17.128/2017",
       "url": "https://www.correiobraziliense.com.br/cbradar/com-5-praias-de-bandeira-azul-e-uma-reserva-marinha-de-1990-essa-e-a-capital-catarinense-do-mergulho-por-lei/",
-      "consultadoEm": "2026-12-02"
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-03-31"
     },
     {
       "nome": "Civitatis: passeio de barco saindo de Bombinhas (existência do passeio; datas e condições com a operadora)",
@@ -42,6 +43,11 @@
     {
       "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental)",
       "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Viagens e Caminhos: praias de Bombinhas (Praia do Retiro dos Padres com acesso por rua curta, pelos estacionamentos da Sepultura até perto da areia), atualizado em 19/03/2026",
+      "url": "https://www.viagensecaminhos.com/bombinhas-sc/",
       "consultadoEm": "2026-12-02"
     }
   ],
@@ -53,7 +59,7 @@
     {
       "tipo": "lugares",
       "titulo": "Snorkel em Bombinhas: Sepultura e o costão do Centro",
-      "intro": "A **piscina natural da Sepultura**, no costão ao lado da Praia da Sepultura, é o ponto de snorkel mais procurado da cidade, e só vale com mar calmo: com ondulação, deixe para outro dia. Leve máscara própria se puder, não pise nos corais e ponha colete nas crianças. Ali perto, as prainhas do costão (Biguá, Miséria) e a Praia do Retiro dos Padres, que fica no fim de uma trilha curta, completam a manhã.",
+      "intro": "A **piscina natural da Sepultura**, no costão ao lado da Praia da Sepultura, é o ponto de snorkel mais procurado da cidade, e só vale com mar calmo: com ondulação, deixe para outro dia. Leve máscara própria se puder, não pise nos corais e ponha colete nas crianças. Ali perto, as prainhas do costão (Biguá, Miséria) e a Praia do Retiro dos Padres, no fim de uma rua curta depois dos estacionamentos da Sepultura, completam a manhã.",
       "ids": [
         "piscina-natural-da-sepultura",
         "praia-da-sepultura",

@@ -1,0 +1,54 @@
+{
+  "destino": "florianopolis",
+  "id": "fortaleza-de-sao-jose-da-ponta-grossa",
+  "title": "Fortaleza de Ponta Grossa: história, visita e como chegar",
+  "description": "Fortaleza de São José da Ponta Grossa, no Norte de Florianópolis: o que ver na visita, como chegar, com crianças e o que combinar no dia.",
+  "h1": "Fortaleza de São José da Ponta Grossa: o que ver e como visitar",
+  "queryAlvo": "fortaleza de são josé da ponta grossa",
+  "intro": "A Fortaleza de São José da Ponta Grossa é um forte português do século 18 no Norte da Ilha, entre a Praia do Forte e Jurerê. É uma manhã de história com vista da baía norte, boa para famílias e para os dias nublados em que a praia não chama.",
+  "secoes": [
+    {
+      "titulo": "A visita",
+      "md": "A obra começou em 1740. Em 1938, já em ruínas, o conjunto foi tombado pelo patrimônio nacional. Depois de restaurado em etapas até o começo dos anos 1990, passou a ser administrado pela UFSC.\n\nDentro das muralhas ficam a **Capela de São José**, o **Quartel da Tropa**, o **Paiol da Pólvora** e a **Casa do Comandante**, onde foi assinada a rendição aos espanhóis em 1777. A Casa do Comandante guarda uma exposição sobre a comida no dia a dia do forte, e o Paiol tem uma sala de vídeo sobre as fortalezas catarinenses. A visita tem taxa e dias de abertura definidos pela universidade: confira no site das Fortalezas da UFSC antes de ir."
+    },
+    {
+      "titulo": "Como chegar",
+      "md": "O caminho mais simples é de carro ou aplicativo, pelo Norte da Ilha. No verão, a SC-401 enche no fim da manhã: saindo cedo, você chega antes do calor e do trânsito."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Muralhas, paiol e capela viram cenário de brincadeira para criança em idade escolar. Boa parte do passeio é ao ar livre e com pouca sombra; leve boné e água. Perto das muralhas, fique de olho nos pequenos. Outros passeios para a família estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas)."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Vá de manhã, antes de o sol pesar nas muralhas. Dia nublado é bom para a visita; com chuva forte, não, porque quase tudo é ao ar livre. Nesse caso, troque pelo Centro, com as ideias de [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva)."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "Jurerê e a Praia do Forte, de mar de baía, fecham o dia com banho calmo depois da visita. Quem fica hospedado no Norte encontra essa combinação a poucos minutos; veja a região em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Wikipédia: Fortaleza de São José da Ponta Grossa (início da obra em 1740, tombamento em 1938, restauro, gestão da UFSC, edifícios e capitulação de 1777)",
+      "url": "https://pt.wikipedia.org/wiki/Fortaleza_de_S%C3%A3o_Jos%C3%A9_da_Ponta_Grossa",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "UFSC, Fortalezas da Ilha de Santa Catarina: visitação e taxa",
+      "url": "https://fortalezas.ufsc.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap: Fortaleza de São José da Ponta Grossa",
+      "url": "https://www.openstreetmap.org/way/211031631",
+      "consultadoEm": "2026-11-06"
+    }
+  ]
+}

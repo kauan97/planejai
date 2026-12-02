@@ -1,0 +1,51 @@
+{
+  "destino": "florianopolis",
+  "id": "praia-do-campeche",
+  "title": "Praia do Campeche: mar, Ilha do Campeche e dicas",
+  "description": "Praia do Campeche, no Sul da Ilha: como é o mar, de onde sai o barco para a Ilha do Campeche e o que saber antes de ir com crianças.",
+  "h1": "Praia do Campeche, em Florianópolis: o mar e a ilha em frente",
+  "queryAlvo": "praia do campeche",
+  "intro": "O Campeche é a praia mais extensa do Sul da Ilha: uns 3 km de areia em linha reta, de mar aberto, com a Ilha do Campeche bem em frente. Agrada a quem gosta de caminhar longe na beira da água, de surfar ou de atravessar de barco até a ilha. Para criança pequena, o mar pede cuidado.",
+  "secoes": [
+    {
+      "titulo": "O mar",
+      "md": "A água é fria na maior parte do ano e as ondas são fortes. No inverno, as direitas passam de um metro e trazem surfistas de fora; no resto do tempo, a praia também recebe bodyboard, kitesurfe e caiaque. Para banho, fique na frente de um posto de guarda-vidas, onde houver posto funcionando, o que em geral só acontece na temporada. No resto do ano, sem ninguém de vigia, a água não deve passar do joelho.\n\nComo toda a costa virada para o leste, o Campeche muda muito com a direção do vento. Antes de sair, compare com o outro lado da ilha no guia de [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "titulo": "Perto daqui: a Ilha do Campeche",
+      "md": "A ilha que dá nome à praia e ao bairro foi tombada pelo Iphan em 2000 e guarda a maior concentração de gravuras rupestres e oficinas líticas do litoral brasileiro. Os barcos saem da própria praia do Campeche, da Armação e do canal da Barra da Lagoa.\n\nPara desembarcar, cada pessoa precisa de uma autorização individual gratuita, feita por cadastro no site da prefeitura antes de comprar o barco. O número de visitantes por dia é limitado, e as regras podem mudar com o plano de manejo. No inverno pode não haver barcos: a travessia já foi suspensa durante a safra da tainha. Confira as condições da época antes de reservar, e vá cedo, porque a saída depende do mar do dia."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "A praia comprida dá espaço para correr e cavar longe da arrebentação. Na água, criança pequena fica na beirinha, de mão dada. Se a ideia é banho de mar tranquilo, as praias de baía são melhores; a lista está em [Florianópolis com crianças](/destinos/florianopolis/com-criancas)."
+    },
+    {
+      "titulo": "Um detalhe do bairro",
+      "md": "A avenida principal, a Pequeno Príncipe, homenageia a obra de Antoine de Saint-Exupéry, que passou pela região na primeira metade do século 20. Para dormir perto, o Sul aparece comparado às outras regiões em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Wikipédia: Praia do Campeche (extensão, mar, surfe, esportes e Avenida Pequeno Príncipe)",
+      "url": "https://pt.wikipedia.org/wiki/Praia_do_Campeche",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Gazeta do Povo (02/11/2025): Ilha do Campeche, tombamento pelo Iphan em 2000, gravuras rupestres, autorização individual gratuita pelo site da prefeitura, limite diário e pontos de saída dos barcos",
+      "url": "https://www.gazetadopovo.com.br/santa-catarina/segredos-ilha-brasileira-comparada-ao-caribe/",
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-04-30"
+    },
+    {
+      "nome": "OpenStreetMap: Praia do Campeche (ponto de surfe)",
+      "url": "https://www.openstreetmap.org/relation/6455060",
+      "consultadoEm": "2026-11-06"
+    }
+  ]
+}

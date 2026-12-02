@@ -1,0 +1,45 @@
+{
+  "destino": "florianopolis",
+  "id": "praia-da-joaquina",
+  "title": "Praia da Joaquina: dunas, surfe e como chegar",
+  "description": "Praia da Joaquina, em Florianópolis: mar de surfe, sandboard nas dunas, como chegar a partir da Lagoa e o que saber antes de ir com crianças.",
+  "h1": "Praia da Joaquina: dunas, surfe e como chegar",
+  "queryAlvo": "praia da joaquina",
+  "intro": "A Joaquina é a praia de mar aberto do Leste da ilha cercada pelas dunas da Lagoa da Conceição. Ela serve para quem quer surfar, assistir ao surfe ou descer a areia de sandboard; para banho calmo com criança pequena, há escolhas melhores. São cerca de 3 km de areia, da Ponta do Retiro até o começo do Campeche.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "De carro, é um trajeto curto a partir do centrinho da Lagoa da Conceição. Sem carro, dá para ir a pé pela trilha que cruza as dunas desde a Lagoa. É areia fofa o caminho inteiro, sem uma sombra: vá cedo, de boné e com água. Não faça essa travessia ao meio-dia, com criança pequena ou sem água."
+    },
+    {
+      "titulo": "O mar e as dunas",
+      "md": "É praia oceânica, com onda boa parte do ano. Os surfistas a descobriram nos anos 1970, e ela já recebeu etapas de campeonatos mundiais. Quem não surfa entra no mar na frente do posto de guarda-vidas, onde houver posto funcionando, em geral só na temporada, e evita os cantos de pedra. Fora do verão, sem guarda-vidas, não passe da altura do joelho.\n\nAs dunas em volta são o **Parque Natural Municipal das Dunas da Lagoa da Conceição** e o ponto clássico de sandboard da ilha. Desça pela areia nua e evite pisar na vegetação rasteira: é ela que segura a duna no lugar."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "A praia olha para o mar aberto. Quando o vento vem do mar, a água fica mexida e a areia das dunas voa na canela. Nesses dias, troque por uma praia abrigada, seguindo o guia de [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento). No verão, a manhã é a hora de subir a duna: à tarde a areia queima o pé."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Com criança pequena, a Joaquina rende mais na areia do que na água: a onda quebra forte e o banho pede um adulto ao lado o tempo todo. Leve guarda-sol: a areia e as dunas não têm sombra. Para criança maior, descer a duna sentada numa prancha costuma ser o ponto alto do dia. Praias de água mais calma estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Wikipédia: Praia da Joaquina (extensão, limites, surfe desde os anos 1970, campeonatos mundiais, Parque das Dunas e sandboard)",
+      "url": "https://pt.wikipedia.org/wiki/Praia_da_Joaquina",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap: Praia da Joaquina (ponto de surfe)",
+      "url": "https://www.openstreetmap.org/relation/6455059",
+      "consultadoEm": "2026-11-06"
+    }
+  ]
+}

@@ -644,7 +644,8 @@
     "kind": "attraction",
     "display_name": "Morro do Careca",
     "skip": {
-      "reason": "Acesso fechado desde set/2025 (obras do Skyglass, previsto para jul/2027; sem data de reabertura) — melhoresdestinos.com.br"
+      "reason": "Acesso fechado desde set/2025 (obras do Skyglass, previsto para jul/2027; sem data de reabertura) — melhoresdestinos.com.br",
+      "revisarEm": "2027-07-01"
     },
     "affinity": {
       "kids": 0.6
@@ -1450,7 +1451,8 @@
     "kind": "attraction",
     "display_name": "Mirante do Encanto",
     "skip": {
-      "reason": "Fechado para modernização desde 19/10/2026 (viagensecaminhos.com, Itapema, 26/10/2026)"
+      "reason": "Fechado para modernização desde 19/10/2026 (viagensecaminhos.com, Itapema, 26/10/2026)",
+      "revisarEm": "2027-03-01"
     },
     "affinity": {
       "photogenic": 0.6,

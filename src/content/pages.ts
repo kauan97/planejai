@@ -3,7 +3,26 @@ import "server-only";
  * Published content pages. Static imports (not fs): pages are prerendered at build and the Worker never
  * reads the file system. content.test.ts checks every file in content/ is listed here and passes the gate.
  */
-import { CityHubContent, ContentPage, STATE_ID } from "./schema";
+import { CityHubContent, ContentPage, PlacePage, STATE_ID } from "./schema";
+// Place pages (content/lugares), one import per file: the Worker never reads the file system.
+import place_balneario_camboriu__complexo_turistico_cristo_luz from "../../content/lugares/balneario-camboriu/complexo-turistico-cristo-luz.json";
+import place_balneario_camboriu__parque_unipraias from "../../content/lugares/balneario-camboriu/parque-unipraias.json";
+import place_balneario_camboriu__praca_do_molhe_da_barra_sul from "../../content/lugares/balneario-camboriu/praca-do-molhe-da-barra-sul.json";
+import place_balneario_camboriu__praia_de_laranjeiras from "../../content/lugares/balneario-camboriu/praia-de-laranjeiras.json";
+import place_balneario_camboriu__praia_de_taquarinhas from "../../content/lugares/balneario-camboriu/praia-de-taquarinhas.json";
+import place_bombinhas__mirante_do_morro_do_macaco from "../../content/lugares/bombinhas/mirante-do-morro-do-macaco.json";
+import place_bombinhas__praia_de_bombas from "../../content/lugares/bombinhas/praia-de-bombas.json";
+import place_bombinhas__praia_retiro_dos_padres from "../../content/lugares/bombinhas/praia-retiro-dos-padres.json";
+import place_florianopolis__fortaleza_de_sao_jose_da_ponta_grossa from "../../content/lugares/florianopolis/fortaleza-de-sao-jose-da-ponta-grossa.json";
+import place_florianopolis__mirante_da_lagoa_da_conceicao from "../../content/lugares/florianopolis/mirante-da-lagoa-da-conceicao.json";
+import place_florianopolis__ponte_hercilio_luz from "../../content/lugares/florianopolis/ponte-hercilio-luz.json";
+import place_florianopolis__praia_da_joaquina from "../../content/lugares/florianopolis/praia-da-joaquina.json";
+import place_florianopolis__praia_da_lagoinha_do_leste from "../../content/lugares/florianopolis/praia-da-lagoinha-do-leste.json";
+import place_florianopolis__praia_do_campeche from "../../content/lugares/florianopolis/praia-do-campeche.json";
+import place_florianopolis__praia_mole from "../../content/lugares/florianopolis/praia-mole.json";
+import place_florianopolis__trilha_de_naufragados from "../../content/lugares/florianopolis/trilha-de-naufragados.json";
+import place_urubici__cascata_do_avencal from "../../content/lugares/urubici/cascata-do-avencal.json";
+import place_urubici__morro_da_igreja from "../../content/lugares/urubici/morro-da-igreja.json";
 import hubFloripa from "../../content/hubs/florianopolis.json";
 import hubUrubici from "../../content/hubs/urubici.json";
 import hubBombinhas from "../../content/hubs/bombinhas.json";
@@ -129,3 +148,15 @@ export function relatedPages(page: ContentPage): { same: ContentPage[]; other: C
 /** Own text of each city hub (content/hubs/<cidade>.json): title, description, intro and where to start. */
 export const CITY_HUBS: CityHubContent[] = [hubFloripa, hubUrubici, hubBombinhas, hubBc].map((h) => CityHubContent.parse(h));
 export const hubContentOf = (destino: string) => CITY_HUBS.find((h) => h.destino === destino) ?? null;
+
+/**
+ * Place pages (/destinos/<cidade>/<id>), design approved on 02/12/2026: text in content/lugares/<cidade>/<id>.json.
+ * Same URL space as the guides: content.test.ts bars a place id equal to a guide slug of its city.
+ */
+export const PLACE_PAGES: PlacePage[] = [place_balneario_camboriu__complexo_turistico_cristo_luz, place_balneario_camboriu__parque_unipraias, place_balneario_camboriu__praca_do_molhe_da_barra_sul, place_balneario_camboriu__praia_de_laranjeiras, place_balneario_camboriu__praia_de_taquarinhas, place_bombinhas__mirante_do_morro_do_macaco, place_bombinhas__praia_de_bombas, place_bombinhas__praia_retiro_dos_padres, place_florianopolis__fortaleza_de_sao_jose_da_ponta_grossa, place_florianopolis__mirante_da_lagoa_da_conceicao, place_florianopolis__ponte_hercilio_luz, place_florianopolis__praia_da_joaquina, place_florianopolis__praia_da_lagoinha_do_leste, place_florianopolis__praia_do_campeche, place_florianopolis__praia_mole, place_florianopolis__trilha_de_naufragados, place_urubici__cascata_do_avencal, place_urubici__morro_da_igreja].map((p) => PlacePage.parse(p));
+export const findPlacePage = (destino: string, id: string) => PLACE_PAGES.find((p) => p.destino === destino && p.id === id);
+export const placePagePath = (p: Pick<PlacePage, "destino" | "id">) => `/destinos/${p.destino}/${p.id}`;
+export const hasPlacePage = (destino: string, id: string) => Boolean(findPlacePage(destino, id));
+/** Guides that show this place in a "lugares" block (the place page links back to them). */
+export const guidesCiting = (destino: string, id: string) =>
+  CONTENT_PAGES.filter((p) => p.blocos.some((b) => b.tipo === "lugares" && (b.destino ?? p.destino) === destino && b.ids.includes(id)));

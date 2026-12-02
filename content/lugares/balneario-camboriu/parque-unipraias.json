@@ -1,0 +1,45 @@
+{
+  "destino": "balneario-camboriu",
+  "id": "parque-unipraias",
+  "title": "Parque Unipraias: bondinho da Barra Sul a Laranjeiras e dicas",
+  "description": "Como funciona o bondinho do Unipraias em Balneário Camboriú: as três estações, as atrações no alto do morro, o melhor horário e o que fazer com tempo ruim.",
+  "h1": "Parque Unipraias: o bondinho entre a Barra Sul e a Praia de Laranjeiras",
+  "queryAlvo": "parque unipraias balneário camboriú",
+  "intro": "O Parque Unipraias é o bondinho aéreo que sai da orla de Balneário Camboriú, sobe o morro e desce do outro lado, na Praia de Laranjeiras. Agrada a quem viaja com criança, a quem quer ver a cidade do alto sem trilha e a quem precisa chegar a uma praia agreste sem carro.\n\nO percurso tem três estações: **Barra Sul**, na Avenida Atlântica; **Mata Atlântica**, no topo do morro; e **Laranjeiras**, já na Interpraias. As duas pontas sobem até a estação do meio. São 43 cabines para até seis pessoas, e o bilhete permite descer na praia e voltar no mesmo dia, dentro do horário do parque, segundo o site oficial.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "A estação Barra Sul fica no fim da orla, em frente à [Praça do Molhe](/destinos/balneario-camboriu/praca-do-molhe-da-barra-sul). Quem dorme no Centro ou na Barra Sul chega pelo calçadão, sem pensar em estacionamento.\n\nDá para fazer o caminho inverso: embarcar em Laranjeiras e passar a tarde na Praia Central. É uma saída prática para quem está hospedado nas praias agrestes e não quer encarar a orla de carro no verão."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "No alto do morro, a estação Mata Atlântica reúne os mirantes e as atrações do parque: Fantástica Floresta, Parque Escola, Youhooo!, a tirolesa ZipRider e a torre Super Gyro Tower. Cada uma tem regra própria de idade e altura, e isso muda de uma temporada para outra. Confira no site oficial antes de prometer a tirolesa a alguém.\n\nPara os pequenos, a viagem de cabine e os mirantes já preenchem a manhã. Leve boné e água para os mirantes. Se houver medo de altura, comece pelo trecho até a estação do meio e decida lá em cima se vale descer em Laranjeiras."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Comece de manhã. As vendas e o embarque terminam no meio da tarde, e o parque avisa que o bondinho e as atrações podem parar sem aviso quando o tempo fica ruim. Com chuva ou nuvem baixa encobrindo o morro, a vista some: troque o passeio de dia. Há também dias de manutenção no calendário do mês, publicados no site oficial.\n\nChegando cedo, sobra tempo para um banho em Laranjeiras antes da volta pela mesma linha."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "O dia rende quando o bondinho termina na [Praia de Laranjeiras](/destinos/balneario-camboriu/praia-de-laranjeiras), de água calma, e a volta acaba na Barra Sul no fim da tarde. O resto da orla está em [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer); com crianças, veja [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Parque Unipraias, site oficial: três estações, 43 cabines de até seis pessoas, atrações, bilhete de ida e volta no mesmo dia e interrupção por tempo ruim ou manutenção",
+      "url": "https://www.unipraias.com.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

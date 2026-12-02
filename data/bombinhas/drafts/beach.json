@@ -1613,7 +1613,7 @@
       "requires_daylight": true,
       "requires_car": null,
       "dirt_road": null,
-      "access": "trail"
+      "access": null
     },
     "weather": {
       "rain_ok": false,
@@ -1630,7 +1630,8 @@
     },
     "review_notes": [
       "Existe a Trilha do Retiro dos Padres (lote 002); confirmar se o acesso é só por trilha.",
-      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha)."
+      "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
+      "02/12/2026: tem acesso por rua (Viagens e Caminhos, bombinhas-sc; Quero Viajar Mais, 29/10/2024); access \"trail\" era palpite e saiu."
     ],
     "verification": "ai_extracted",
     "sources": [

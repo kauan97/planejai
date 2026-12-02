@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ORGANIZATION, PERSON, publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
-import { areaName, CONTENT_PAGES, contentPath, findContent, hasHub, hubPath, GUIDES_PATH, isStatePage, relatedPages } from "@/content/pages";
+import { areaName, CONTENT_PAGES, contentPath, findContent, findPlacePage, hasHub, hasPlacePage, hubPath, GUIDES_PATH, isStatePage, PLACE_PAGES, placePagePath, relatedPages } from "@/content/pages";
+import { PlaceView } from "./PlaceView";
 import { Markdown, inline } from "@/content/markdown";
 import { guideReason } from "@/content/reason";
 import type { ContentBlock } from "@/content/schema";
@@ -19,13 +20,27 @@ import s from "../../../../(app)/prototipo.module.css";
 
 /** Only the published pages exist: any other URL is a 404, never a thin fallback. */
 export const dynamicParams = false;
-export const generateStaticParams = () => CONTENT_PAGES.map((p) => ({ cidade: p.destino, pagina: p.pagina }));
+export const generateStaticParams = () => [
+  ...CONTENT_PAGES.map((p) => ({ cidade: p.destino, pagina: p.pagina })),
+  // Place pages share the URL space: /destinos/<cidade>/<place id> (content.test.ts bars a clash with a guide).
+  ...PLACE_PAGES.map((p) => ({ cidade: p.destino, pagina: p.id })),
+];
 
 type Params = Promise<{ cidade: string; pagina: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { cidade, pagina } = await params;
   const page = findContent(cidade, pagina);
+  const place = page ? null : findPlacePage(cidade, pagina);
+  if (place) {
+    return {
+      title: { absolute: place.title.length <= 47 ? `${place.title} | Roteiro SC` : place.title },
+      description: place.description,
+      alternates: { canonical: placePagePath(place) },
+      robots: publicRobots,
+      openGraph: { type: "article", title: place.title, description: place.description, url: placePagePath(place), siteName: "Roteiro SC", locale: "pt_BR", images: OG_IMAGE },
+    };
+  }
   if (!page) return {};
   return {
     // Search results cut around 60 characters: the brand only goes in when it fits.
@@ -42,7 +57,12 @@ const longDate = (iso: string) => new Intl.DateTimeFormat("pt-BR", { day: "numer
 export default async function ContentPageView({ params }: { params: Params }) {
   const { cidade, pagina } = await params;
   const page = findContent(cidade, pagina);
-  if (!page) notFound();
+  if (!page) {
+    const place = findPlacePage(cidade, pagina);
+    if (!place) notFound();
+    await loadDestination(place.destino);
+    return <PlaceView page={place} />;
+  }
   // A city page, or a state-wide page (destino "santa-catarina") whose places come from several cities.
   const destino: DestinationId | null = isStatePage(page) ? null : (page.destino as DestinationId);
   const needed = new Set<DestinationId>([...(destino ? [destino] : []), ...page.blocos.flatMap((b) => (b.tipo === "lugares" && b.destino ? [b.destino] : []))]);
@@ -395,7 +415,7 @@ function Block({ id, block, destino, city, first, trip }: { id: string; block: C
                 </figure>
               )}
               <div className={s.contentPlaceBody}>
-                <h3 className={s.contentH3}>{place.name}</h3>
+                <h3 className={s.contentH3}>{hasPlacePage(placesOf, id) ? <Link href={placePagePath({ destino: placesOf, id })}>{place.name}</Link> : place.name}</h3>
                 <p className={`${s.small} ${s.muted}`}>
                   {place.region ? regionLabelOf(placesOf, place.region) : areaName(placesOf)}
                   {draft?.weather.rain_ok ? " · boa opção com chuva" : ""}

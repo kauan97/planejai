@@ -1,0 +1,60 @@
+{
+  "destino": "florianopolis",
+  "id": "ponte-hercilio-luz",
+  "title": "Ponte Hercílio Luz: história, travessia a pé e como chegar",
+  "description": "Ponte Hercílio Luz, cartão-postal de Florianópolis: a história, como atravessar a pé ou de bicicleta e a melhor hora para fotografar.",
+  "h1": "Ponte Hercílio Luz: história, travessia a pé e fotos",
+  "queryAlvo": "ponte hercílio luz",
+  "intro": "A Ponte Hercílio Luz é a ponte pênsil que liga a ilha ao Continente desde 1926 e completou cem anos em maio de 2026. Para quem visita, o programa é atravessar a pé ou de bicicleta pelas passarelas, olhar a baía e ver de perto a estrutura de aço. Encaixa em qualquer dia de Centro, inclusive com criança.",
+  "secoes": [
+    {
+      "titulo": "A história",
+      "md": "Interditada em 1982, reaberta em parte e fechada de novo em 1991, só voltou a funcionar em 30 de dezembro de 2019, quase três décadas depois. Com 821 metros, é a maior ponte pênsil do Brasil e tem tombamento municipal, estadual e federal."
+    },
+    {
+      "titulo": "Como chegar e atravessar",
+      "md": "Do lado da ilha, a cabeceira fica a uma caminhada curta da Praça XV e do Mercado Público, o que torna fácil chegar de ônibus pelo terminal do Centro. Quem vai a pé ou de bicicleta atravessa pelas passarelas. Na reabertura, a ponte foi liberada primeiro para pedestres e ciclistas, e os carros vieram depois, com regras por dia e horário. Aos fins de semana e feriados, só pedestres e ciclistas passam, por decreto municipal; confira se ainda vale. Desde 2026, obras na pista fecham a passagem de carros às terças e quintas à noite, sem efeito para quem vai a pé. Para o resto do dia sem carro, veja [Florianópolis sem carro](/destinos/florianopolis/sem-carro)."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "O fim da tarde é a hora mais bonita: do lado da ilha, o sol desce para o lado do Continente, por trás da ponte. Em dia de chuva fina a travessia perde a graça, mas o Centro em volta tem museus a poucas quadras; veja [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva)."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Ida e volta pela ponte inteira passam de um quilômetro e meio a pé. Com criança pequena, caminhe até o meio do vão, aproveite a vista e volte. Na passarela, mantenha os pequenos perto de você."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "A ponte rende mais como começo ou fim de uma volta a pé pelo Centro: Praça XV, Catedral, Mercado Público e Casa da Alfândega ficam a poucas quadras uma da outra. Quem atravessa até o Continente chega ao Estreito e ganha a vista da ilha com a ponte em primeiro plano. Mais ideias em [o que fazer em Florianópolis](/destinos/florianopolis/o-que-fazer)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Wikipédia: Ponte Hercílio Luz (inauguração em 13/05/1926, interdições de 1982 e 1991, reabertura em 30/12/2019, 821 m, ponte pênsil, tombamentos e liberação por etapas)",
+      "url": "https://pt.wikipedia.org/wiki/Ponte_Herc%C3%ADlio_Luz",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "NSC Total (29/07/2026): obras fecham a pista de carros da Ponte Hercílio Luz às terças e quintas à noite; pedestres e ciclistas seguem circulando",
+      "url": "https://www.nsctotal.com.br/infraestrutura/obras-irao-fechar-ponte-hercilio-luz-em-florianopolis-duas-vezes-por-semana",
+      "consultadoEm": "2026-12-02",
+      "validoAte": "2027-03-01"
+    },
+    {
+      "nome": "OpenStreetMap: Ponte Hercílio Luz",
+      "url": "https://www.openstreetmap.org/way/376367899",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "Wikidata: Ponte Hercílio Luz",
+      "url": "https://www.wikidata.org/wiki/Q1500721",
+      "consultadoEm": "2026-11-06"
+    }
+  ]
+}

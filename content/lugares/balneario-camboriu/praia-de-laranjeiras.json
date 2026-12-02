@@ -1,0 +1,55 @@
+{
+  "destino": "balneario-camboriu",
+  "id": "praia-de-laranjeiras",
+  "title": "Praia de Laranjeiras, Balneário Camboriú: mar calmo e acesso",
+  "description": "Praia de Laranjeiras, em Balneário Camboriú: baía de água calma, como chegar de bondinho, barco ou carro, quando ir e cuidados com as crianças.",
+  "h1": "Praia de Laranjeiras: a baía de água calma da Interpraias",
+  "queryAlvo": "praia de laranjeiras balneário camboriú",
+  "intro": "A Praia de Laranjeiras é a praia de mar calmo mais fácil de alcançar saindo da orla de Balneário Camboriú: fica do outro lado do morro, na primeira curva da Interpraias. Serve para família com criança e para quem quer nadar sem onda. Quem procura areia vazia deve seguir adiante, porque é a mais cheia das praias agrestes.\n\nÉ uma baía pequena, de uns 750 metros, com mata nos dois cantos e água esverdeada. Os bares ocupam boa parte da areia com mesas e cadeiras, o que dá estrutura, mas encurta o espaço livre perto da água.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "São três caminhos, e cada um muda o dia:\n\n- **Bondinho do [Unipraias](/destinos/balneario-camboriu/parque-unipraias)**, a partir da Barra Sul. Entre a estação e a areia há um calçadão com bares e lojas de artesanato.\n- **Barco pirata**, o passeio que sai da orla e encosta no trapiche do canto direito.\n- **Carro ou aplicativo** pela Interpraias, estrada de curvas e subidas. Na temporada, vaga perto da areia é disputada.\n\nSem carro, o bondinho é a opção mais simples, mas lembre que o embarque de volta acaba no meio da tarde."
+    },
+    {
+      "titulo": "O mar",
+      "md": "A água costuma ficar parada, boa para banho e para esportes de água, segundo o Viagens e Caminhos. Isso não garante água limpa em todo dia de verão: depois de chuva forte, confira o boletim de balneabilidade do IMA antes de entrar."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "É a escolha natural para criança que ainda não nada: entra-se devagar e quase não há onda. O risco aqui é outro: com a areia cheia, é fácil perder alguém de vista entre as mesas. Combine um ponto de encontro fixo, como o trapiche, e prefira o canto da praia mais longe do movimento dos barcos."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "De dezembro a fevereiro, vá cedo: é a praia mais procurada da Interpraias e lota nos dias de sol. Fora da temporada, o mesmo mar calmo vem com muito mais espaço na areia. Para comparar com as outras praias da cidade, veja [praias de Balneário Camboriú](/destinos/balneario-camboriu/praias)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Viagens e Caminhos: Interpraias e as praias de Balneário Camboriú (Laranjeiras com 750 m, água calma, trapiche e calçadão; Taquarinhas com 600 m, areia grossa, mar agitado, pesca de arremesso e sem estrutura), atualizado em 18/03/2026",
+      "url": "https://www.viagensecaminhos.com/interpraias-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Parque Unipraias, site oficial: três estações, 43 cabines de até seis pessoas, atrações, bilhete de ida e volta no mesmo dia e interrupção por tempo ruim ou manutenção",
+      "url": "https://www.unipraias.com.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

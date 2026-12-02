@@ -1,0 +1,50 @@
+{
+  "destino": "bombinhas",
+  "id": "praia-de-bombas",
+  "title": "Praia de Bombas, Bombinhas: mar, calçadão e dicas para família",
+  "description": "Praia de Bombas, em Bombinhas: a faixa de cerca de 2 km de baía, o canto com onda, o calçadão e a passarela até o centro, e como aproveitar com crianças.",
+  "h1": "Praia de Bombas: a orla de baía e calçadão de Bombinhas",
+  "queryAlvo": "praia de bombas bombinhas",
+  "intro": "A Praia de Bombas é a praia mais urbana de Bombinhas: cerca de 2 km de areia numa baía virada para o continente, com calçadão e ciclovia de ponta a ponta e o bairro inteiro atrás. Funciona para família, idosos e quem quer praia, comida e hospedagem sem tirar o carro da garagem.\n\nA água costuma ser clara e calma na maior parte do tempo. O mar muda com o vento, e o canto esquerdo forma ondas que os surfistas da cidade aproveitam.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "Bombas é a entrada de Bombinhas para quem vem pela BR-101, e os ônibus intermunicipais param na Avenida Leão Marinho, perto da praia.\n\nA **Passarela do Ribeiro** tem cerca de 800 metros, do canto direito de Bombas à Praia do Ribeiro. Guias citam a continuação a pé até a Praia de Bombinhas, no centro; confirme o trecho no local."
+    },
+    {
+      "titulo": "O mar",
+      "md": "Para banho, fuja do canto esquerdo: é ali que o mar forma onda, e quem está na água são os surfistas. Em dia de vento contrário, a baía inteira mexe; nesse caso, o guia de [praias de Bombinhas](/destinos/bombinhas/praias) mostra para onde ir."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "A faixa de areia longa e o calçadão plano fazem de Bombas a base mais simples para quem viaja com criança pequena: dá para alternar areia, banho e volta ao quarto para a soneca. Um guia de 2024 cita restrição a tendas e gazebos na areia de Bombas; na dúvida, leve guarda-sol e pergunte no local. Para comparar com Zimbros e o Canto Grande, veja [Bombinhas com crianças](/destinos/bombinhas/com-criancas)."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "Na temporada, a areia e as vagas perto da praia somem cedo: chegue de manhã ou vá a pé da pousada. À noite, a Feira Cultural de Bombinhas, no próprio bairro, rende um passeio a pé; os dias mudam com a temporada. Para escolher entre Bombas e os outros bairros, veja [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Melhores Destinos: Praia de Bombas (quase 2 km, águas claras e calmas na maior parte do tempo, ondas no costão esquerdo, calçadão e ciclovia em toda a orla, Passarela do Ribeiro; continuação até a Praia de Bombinhas a confirmar)",
+      "url": "https://guia.melhoresdestinos.com.br/praia-de-bombas-bombinhas.html",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Esse Mundo É Nosso: Bombinhas (Passarela do Ribeiro com 800 m entre Bombas e a Praia do Ribeiro; ônibus intermunicipal para na Avenida Leão Marinho, perto da Praia de Bombas; guia cita proibição de tendas e gazebos em Bombas, Bombinhas, Lagoinha e Sepultura, a confirmar), atualizado em 23/09/2024",
+      "url": "https://www.essemundoenosso.com.br/bombinhas-sc",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (localização, tipo e acesso do lugar)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    }
+  ]
+}

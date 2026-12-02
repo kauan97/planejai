@@ -1,0 +1,54 @@
+{
+  "destino": "florianopolis",
+  "id": "praia-mole",
+  "title": "Praia Mole em Florianópolis: mar, surfe e como chegar",
+  "description": "Praia Mole, no Leste de Florianópolis: como é o mar, por que pede cuidado com criança, como chegar sem carro e o que fica ao lado.",
+  "h1": "Praia Mole, em Florianópolis: mar, surfe e como chegar",
+  "queryAlvo": "praia mole florianópolis",
+  "intro": "A Praia Mole é uma enseada curta de mar aberto no Leste da ilha, entre a Lagoa da Conceição e a Barra da Lagoa: menos de um quilômetro de areia entre dois costões. Atrai surfistas, quem pratica parapente e muita gente jovem na temporada. Para família com criança pequena, é praia para ficar na areia.",
+  "secoes": [
+    {
+      "titulo": "Como chegar",
+      "md": "A praia fica à beira da SC-406, a rodovia que sai da Lagoa da Conceição rumo à Barra da Lagoa, poucos minutos depois do centrinho. Sem carro, veja no aplicativo Floripa no Ponto a linha para a Barra e o ponto mais perto da praia; as outras dicas de ônibus estão em [Florianópolis sem carro](/destinos/florianopolis/sem-carro)."
+    },
+    {
+      "titulo": "O mar",
+      "md": "O que define a Mole é o fundo: a profundidade aumenta de repente, a poucos metros da beira, e a onda quebra pesada. Até quem nada bem entra na frente do guarda-vidas, onde houver posto funcionando (em geral só na temporada), e sai quando sente a correnteza puxar para o lado. Fora do verão, sem guarda-vidas na areia, não vá além da altura do joelho.\n\nOs costões separam a Mole da Joaquina, ao sul, e da Galheta, ao norte. A Galheta, alcançada a pé pelo costão, é praia de naturismo."
+    },
+    {
+      "titulo": "Melhor época e horário",
+      "md": "No verão, é uma das praias mais cheias da ilha: quem chega cedo escolhe o canto e evita o pior do trânsito na SC-406. Fora da temporada, a praia esvazia e o fim de tarde fica mais tranquilo."
+    },
+    {
+      "titulo": "Com crianças",
+      "md": "Por causa do fundo que cai rápido, criança pequena brinca na areia e molha o pé na beira com um adulto do lado. Para um dia de mar sem tensão, a família rende mais numa praia de baía; as opções estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas)."
+    },
+    {
+      "titulo": "Perto daqui",
+      "md": "A Barra da Lagoa fica a poucos minutos pela mesma rodovia, com o Projeto Tamar e a trilha curta até as piscinas naturais. Do outro lado, a Joaquina tem as dunas. Dá para montar um dia inteiro no Leste sem atravessar a ilha: praia de manhã, almoço na Lagoa e fim de tarde nas dunas."
+    }
+  ],
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "fontes": [
+    {
+      "nome": "Wikipédia: Praia Mole (extensão de 960 m, acesso pela SC-406, surfe e parapente, profundidade que aumenta em poucos metros, costões e Galheta)",
+      "url": "https://pt.wikipedia.org/wiki/Praia_Mole",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap: Praia Mole",
+      "url": "https://www.openstreetmap.org/node/1434799697",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "OpenStreetMap: Projeto Tamar e Trilha das Piscinas, na Barra da Lagoa",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    }
+  ]
+}

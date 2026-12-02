@@ -48,7 +48,7 @@ beforeAll(async () => {
 describe("content pages: quality gate", () => {
   it("every file in content/ is published through pages.ts and matches its path", () => {
     // content/hubs holds the hub texts (CityHubContent), checked below.
-    const files = readdirSync("content").filter((dir) => dir !== "hubs").flatMap((dir) => readdirSync(join("content", dir)).map((f) => join("content", dir, f)));
+    const files = readdirSync("content").filter((dir) => dir !== "hubs" && dir !== "lugares").flatMap((dir) => readdirSync(join("content", dir)).map((f) => join("content", dir, f)));
     expect(files.length).toBe(CONTENT_PAGES.length);
     for (const f of files) {
       const page = ContentPage.parse(JSON.parse(readFileSync(f, "utf8")));

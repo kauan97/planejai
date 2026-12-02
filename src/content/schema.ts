@@ -14,6 +14,12 @@ const Destino = z.enum(DESTINATION_IDS as [DestinationId, ...DestinationId[]]);
 export const STATE_ID = "santa-catarina" as const;
 const IsoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+/**
+ * A source behind the text. `validoAte`: the fact expires (Blue Flag season, a place closed for works, a court
+ * decision); after that date content.test.ts fails with "revisar", so nobody has to remember (02/12/2026).
+ */
+const Fonte = z.object({ nome: z.string(), url: z.string().url(), consultadoEm: IsoDate, validoAte: IsoDate.optional() });
+
 /** Minimal markdown: paragraphs, "- " lists, **bold** and [links](/path or https://…). Rendered by markdown.tsx. */
 const Markdown = z.string().min(1);
 
@@ -54,7 +60,7 @@ export const ContentPage = z.object({
   /** Written with AI support (offline, Claude Code) and reviewed: said on the page. */
   apoioIA: z.boolean(),
   /** Sources behind the facts in the text, with the date they were checked. */
-  fontes: z.array(z.object({ nome: z.string(), url: z.string().url(), consultadoEm: IsoDate })).min(1),
+  fontes: z.array(Fonte).min(1),
   blocos: z.array(ContentBlock).min(3),
 });
 export type ContentPage = z.infer<typeof ContentPage>;
@@ -73,6 +79,31 @@ export const CityHubContent = z.object({
   /** Three guides to start with ("pagina" slugs of this city), shown above the full list. */
   comecar: z.array(z.string()).length(3),
   revisadoEm: IsoDate,
-  fontes: z.array(z.object({ nome: z.string(), url: z.string().url(), consultadoEm: IsoDate })).default([]),
+  fontes: z.array(Fonte).default([]),
 });
 export type CityHubContent = z.infer<typeof CityHubContent>;
+
+/**
+ * A place page (/destinos/<cidade>/<id>), design approved on 02/12/2026 (docs/desenho-paginas-lugar.md):
+ * editorial text in content/lugares/<cidade>/<id>.json, by the copywriter; the facts the data already has
+ * (region, photo and credit, access, sea, wind, nearby places, guides that cite it) come from the data.
+ */
+export const PlacePage = z.object({
+  destino: Destino,
+  /** The place id in our data: also its URL slug (stable; a rename goes through data:rename and a 301). */
+  id: Slug,
+  title: z.string().min(20).max(70),
+  description: z.string().min(70).max(155),
+  h1: z.string().min(5).max(90),
+  /** The one query this page answers; unique across the site, guides included. */
+  queryAlvo: z.string().min(5),
+  /** Opening text: what the place is and who it suits, answered in the first lines. */
+  intro: Markdown,
+  /** 2 to 5 short sections: how to get there, the sea or the trail, best time, with children, what is near. */
+  secoes: z.array(z.object({ titulo: z.string().min(3), md: Markdown })).min(2).max(5),
+  publicadoEm: IsoDate,
+  revisadoEm: IsoDate,
+  revisor: z.object({ nome: z.string().min(3), sobre: z.string().min(3) }),
+  fontes: z.array(Fonte).min(1),
+});
+export type PlacePage = z.infer<typeof PlacePage>;

@@ -1,0 +1,293 @@
+#!/usr/bin/env node
+/**
+ * Layout guard (02/12/2026): every screen of both journeys (the planner and the guides), on the main phones,
+ * tablets and desktops, in the three engines that matter: WebKit (Safari, and Chrome/any browser on iOS),
+ * Chromium (Chrome/Edge/Samsung on Android and desktop) and Firefox. Asked by the tech lead after buttons
+ * and text overlapped on an iPhone 12: "esse tipo de erro não pode acontecer".
+ *
+ *   npm run qa:layout                     # against http://localhost:3000 (npm run dev, or QA_URL)
+ *   QA_URL=http://localhost:8787 npm run qa:layout      # the production build (npm run preview)
+ *   QA_ONLY=roteiro npm run qa:layout     # screens whose name contains "roteiro"
+ *
+ * Checks on each screen × device:
+ *   1. no sideways scroll;
+ *   2. no overlap between visible controls, headings and labels (layers on purpose excluded: fixed/sticky
+ *      bars, open menus and pop-overs);
+ *   3. no control cut by the screen edge (outside horizontal scrollers);
+ *   4. no text spilling out of a nowrap button, chip or badge;
+ *   5. (warning) touch targets under 32 px on phones.
+ * Output: .cache/qa/layout/<timestamp>/report.md and an annotated full-page screenshot per failure.
+ * Exit code 1 on any failure. WebKit needs two system libraries on Linux (see the warning it prints).
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromium, devices, firefox, webkit } from "playwright";
+
+const BASE = (process.env.QA_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const ONLY = process.env.QA_ONLY ?? "";
+const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+const OUT = join(".cache", "qa", "layout", stamp);
+mkdirSync(OUT, { recursive: true });
+
+const TRIP = "destino=florianopolis&de=4106902&dias=4&mes=1&adultos=2&criancas=5,9&categoria=conforto";
+const URUBICI = "destino=urubici&de=3550308&dias=3&mes=7&adultos=2&categoria=conforto";
+
+/** Devices: Playwright's descriptors (viewport, DPR, touch, user agent), each on its real engine. */
+const MATRIX = [
+  { name: "iPhone SE", engine: "webkit", device: devices["iPhone SE"] },
+  { name: "iPhone 12", engine: "webkit", device: devices["iPhone 12"] },
+  { name: "iPhone 14 Pro Max", engine: "webkit", device: devices["iPhone 14 Pro Max"] },
+  { name: "iPad", engine: "webkit", device: devices["iPad (gen 7)"] },
+  { name: "Galaxy 360", engine: "chromium", device: devices["Galaxy S8"] },
+  { name: "Pixel 7", engine: "chromium", device: devices["Pixel 7"] },
+  { name: "Android 320", engine: "chromium", device: { ...devices["Galaxy S9+"], viewport: { width: 320, height: 640 } } },
+  { name: "Desktop 1280", engine: "chromium", device: { viewport: { width: 1280, height: 800 } } },
+  { name: "Desktop 1440", engine: "chromium", device: { viewport: { width: 1440, height: 900 } } },
+  { name: "Firefox 1440", engine: "firefox", device: { viewport: { width: 1440, height: 900 } } },
+  { name: "Firefox celular", engine: "firefox", device: { viewport: { width: 390, height: 844 } } },
+];
+
+/** Screens of both journeys; `ready` waits for client-rendered content, `act` opens menus and panels. */
+const SCREENS = [
+  { name: "home", path: "/" },
+  { name: "formulario", path: `/planejar?${TRIP}`, ready: "[aria-labelledby=quando]" },
+  {
+    name: "formulario-reserva-aberta",
+    path: `/planejar?${TRIP}`,
+    ready: "[aria-labelledby=quando]",
+    act: async (p) => {
+      const b = p.getByRole("button", { name: /Já tenho/i }).first();
+      if (await b.count()) await b.click();
+    },
+  },
+  { name: "quiz", path: `/planejar?${TRIP}&passo=1`, ready: "main" },
+  { name: "quiz-ultima", path: `/planejar?${TRIP}&passo=4`, ready: "main" },
+  { name: "sugestoes", path: `/planejar/sugestoes?${TRIP}`, ready: "a[href*='/roteiro']", timeout: 25000 },
+  { name: "roteiro", path: `/roteiro?${TRIP}`, ready: "[id^=parada-]", timeout: 30000 },
+  {
+    name: "roteiro-menu-aberto",
+    path: `/roteiro?${TRIP}`,
+    ready: "[id^=parada-]",
+    timeout: 30000,
+    act: async (p) => {
+      await p.evaluate(() => {
+        const d = document.querySelector("[id^=parada-] details");
+        d?.scrollIntoView({ block: "center" });
+        if (d) d.open = true;
+      });
+    },
+  },
+  {
+    name: "roteiro-personalizar",
+    path: `/roteiro?${TRIP}`,
+    ready: "[id^=parada-]",
+    timeout: 30000,
+    act: async (p) => {
+      const b = p.getByRole("button", { name: /Personalizar/i }).first();
+      if (await b.count()) await b.click();
+    },
+  },
+  {
+    name: "roteiro-resumo",
+    path: `/roteiro?${TRIP}`,
+    ready: "#resumo",
+    timeout: 30000,
+    act: async (p) => p.evaluate(() => document.getElementById("resumo")?.scrollIntoView({ block: "start" })),
+  },
+  { name: "roteiro-urubici", path: `/roteiro?${URUBICI}`, ready: "[id^=parada-]", timeout: 30000 },
+  { name: "viagens", path: "/viagens", ready: "main" },
+  { name: "destinos", path: "/destinos" },
+  { name: "hub-floripa", path: "/destinos/florianopolis" },
+  { name: "hub-bc", path: "/destinos/balneario-camboriu" },
+  { name: "guia-o-que-fazer", path: "/destinos/florianopolis/o-que-fazer" },
+  { name: "guia-3-dias", path: "/destinos/balneario-camboriu/3-dias" },
+  { name: "guia-feriados", path: "/destinos/santa-catarina/feriados-2027" },
+  { name: "guia-onde-ficar", path: "/destinos/urubici/onde-ficar" },
+  { name: "lugar-praia", path: "/destinos/florianopolis/praia-da-joaquina" },
+  { name: "lugar-atracao", path: "/destinos/balneario-camboriu/parque-unipraias" },
+  { name: "sobre", path: "/sobre" },
+  { name: "termos", path: "/termos" },
+  { name: "es-home", path: "/es" },
+];
+
+/** Runs in the page: returns the problems found, with the boxes to draw. */
+function inspect(isPhone) {
+  const problems = [];
+  const W = document.documentElement.clientWidth;
+  const sx = scrollX;
+  const sy = scrollY;
+  const box = (el) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left + sx, y: r.top + sy, w: r.width, h: r.height };
+  };
+  const label = (el) => {
+    const t = (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40);
+    const c = (el.className && typeof el.className === "string" ? el.className : "").split(/\s+/).map((x) => x.replace(/^.*__/, "").replace(/_.*$/, "")).filter(Boolean).slice(0, 2).join(".");
+    return `<${el.tagName.toLowerCase()}${c ? "." + c : ""}> "${t}"`;
+  };
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return false;
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false;
+      if (e.tagName === "DETAILS" && !e.open && e !== el && !el.closest("summary")) return false;
+    }
+    return true;
+  };
+  /** A layer on purpose: sticky/fixed bars, absolutely placed pop-overs and badges over photos. */
+  const layered = (el) => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const p = getComputedStyle(e).position;
+      if (p === "fixed" || p === "sticky" || p === "absolute") return true;
+    }
+    return false;
+  };
+  const inScroller = (el) => {
+    for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) {
+      const o = getComputedStyle(e).overflowX;
+      if (o === "auto" || o === "scroll" || o === "hidden" || o === "clip") return true;
+    }
+    return false;
+  };
+
+  // 1. Sideways scroll.
+  const extra = document.documentElement.scrollWidth - W;
+  if (extra > 1) problems.push({ kind: "rolagem lateral", detail: `${extra}px além da tela` });
+
+  const controls = [...document.querySelectorAll("a, button, input, select, textarea, summary, [role=button], h1, h2, h3, label")].filter(visible);
+
+  // 2. Overlaps between flowing elements (pairs where neither contains the other).
+  // Each line box on its own: a link that wraps to two lines has one rectangle per line (its bounding box
+  // would span both lines and "touch" the neighbor that sits next to its first line).
+  const rects = (el) => [...el.getClientRects()].filter((r) => r.width > 1 && r.height > 1).map((r) => ({ x: r.left + sx, y: r.top + sy, w: r.width, h: r.height }));
+  const flow = controls.filter((el) => !layered(el)).map((el) => ({ el, rs: rects(el) }));
+  for (let i = 0; i < flow.length; i++) {
+    for (let j = i + 1; j < flow.length; j++) {
+      const a = flow[i];
+      const b = flow[j];
+      if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
+      let worst = null;
+      for (const ra of a.rs)
+        for (const rb of b.rs) {
+          const ix = Math.min(ra.x + ra.w, rb.x + rb.w) - Math.max(ra.x, rb.x);
+          const iy = Math.min(ra.y + ra.h, rb.y + rb.h) - Math.max(ra.y, rb.y);
+          if (ix > 2 && iy > 2 && (!worst || ix * iy > worst.ix * worst.iy)) worst = { ix, iy, ra, rb };
+        }
+      if (worst) problems.push({ kind: "sobreposição", detail: `${label(a.el)} × ${label(b.el)} (${Math.round(worst.ix)}×${Math.round(worst.iy)}px)`, boxes: [worst.ra, worst.rb] });
+    }
+  }
+
+  // 3. Cut by the screen edge (pop-overs included: an open menu must fit the screen too).
+  for (const el of controls) {
+    if (inScroller(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.right > W + 1 || r.left < -1) problems.push({ kind: "fora da tela", detail: `${label(el)} (${Math.round(r.left)}–${Math.round(r.right)} de ${W}px)`, boxes: [box(el)] });
+  }
+
+  // 4. Text spilling out of a nowrap box (an ellipsis on purpose is fine).
+  for (const el of document.querySelectorAll("a, button, summary, span, strong, li")) {
+    if (!visible(el)) continue;
+    const s = getComputedStyle(el);
+    if (s.whiteSpace !== "nowrap" || s.textOverflow === "ellipsis" || s.overflowX === "hidden" || s.overflowX === "clip") continue;
+    if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !inScroller(el)) {
+      problems.push({ kind: "texto vazando", detail: `${label(el)} (${el.scrollWidth} > ${el.clientWidth}px)`, boxes: [box(el)] });
+    }
+  }
+
+  // 5. Small touch targets (warning only).
+  const warnings = [];
+  if (isPhone) {
+    for (const el of document.querySelectorAll("button, summary, [role=button], input[type=checkbox], input[type=radio]")) {
+      if (!visible(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height < 32 || r.width < 32) warnings.push(`${label(el)} ${Math.round(r.width)}×${Math.round(r.height)}px`);
+    }
+  }
+  return { problems, warnings };
+}
+
+async function drawAndShoot(page, problems, file) {
+  await page.evaluate((list) => {
+    for (const p of list)
+      for (const b of p.boxes ?? []) {
+        const d = document.createElement("div");
+        Object.assign(d.style, { position: "absolute", left: `${b.x}px`, top: `${b.y}px`, width: `${b.w}px`, height: `${b.h}px`, outline: "3px solid #e11d48", background: "rgb(225 29 72 / 0.12)", zIndex: 99999, pointerEvents: "none" });
+        document.body.appendChild(d);
+      }
+  }, problems);
+  await page.screenshot({ path: file, fullPage: true });
+}
+
+const ENGINES = { webkit, chromium, firefox };
+const results = [];
+let skippedWebkit = false;
+
+async function runDevice(entry) {
+  let engine = entry.engine;
+  let browser;
+  try {
+    browser = await ENGINES[engine].launch();
+  } catch (e) {
+    if (engine !== "webkit") throw e;
+    // WebKit missing system libraries: still check the iPhone sizes on Chromium, and say so.
+    skippedWebkit = true;
+    engine = "chromium";
+    browser = await chromium.launch();
+  }
+  const { defaultBrowserType: _ignored, ...options } = entry.device;
+  if (engine === "firefox") delete options.isMobile;
+  const context = await browser.newContext({ ...options, reducedMotion: "reduce" });
+  const isPhone = (options.viewport?.width ?? 1280) < 600;
+  for (const screen of SCREENS) {
+    if (ONLY && !screen.name.includes(ONLY)) continue;
+    const page = await context.newPage();
+    const tag = `${screen.name} · ${entry.name} (${engine})`;
+    try {
+      await page.goto(`${BASE}${screen.path}`, { waitUntil: "domcontentloaded", timeout: 45000 });
+      if (screen.ready) await page.waitForSelector(screen.ready, { timeout: screen.timeout ?? 15000 });
+      await page.waitForTimeout(600);
+      if (screen.act) {
+        await screen.act(page);
+        await page.waitForTimeout(500);
+      }
+      const { problems, warnings } = await page.evaluate(inspect, isPhone);
+      let shot = null;
+      if (problems.length) {
+        shot = `${screen.name}--${entry.name.replace(/\s+/g, "-")}-${engine}.png`;
+        await drawAndShoot(page, problems, join(OUT, shot));
+      }
+      results.push({ tag, problems, warnings, shot });
+      process.stdout.write(problems.length ? "✗" : "·");
+    } catch (e) {
+      results.push({ tag, problems: [{ kind: "erro", detail: String(e.message).split("\n")[0] }], warnings: [], shot: null });
+      process.stdout.write("E");
+    } finally {
+      await page.close();
+    }
+  }
+  await browser.close();
+}
+
+// Three devices at a time: fast enough, and the dev server keeps up.
+const queue = [...MATRIX];
+await Promise.all(
+  Array.from({ length: 3 }, async () => {
+    while (queue.length) await runDevice(queue.shift());
+  }),
+);
+
+const failed = results.filter((r) => r.problems.length);
+const lines = [`# Layout: ${results.length} telas × aparelhos, ${failed.length} com problema`, "", `Base: ${BASE}`, ""];
+if (skippedWebkit) lines.push("> **WebKit não abriu** (faltam bibliotecas do sistema: `sudo npx playwright install-deps webkit`). Os tamanhos de iPhone e iPad rodaram no Chromium.", "");
+for (const r of failed) {
+  lines.push(`## ✗ ${r.tag}`, ...r.problems.slice(0, 15).map((p) => `- **${p.kind}**: ${p.detail}`), r.shot ? `- print: ${r.shot}` : "", "");
+}
+const warned = results.filter((r) => r.warnings.length);
+if (warned.length) {
+  lines.push("## Avisos (alvo de toque < 32 px)", "");
+  for (const r of warned) lines.push(`- ${r.tag}: ${r.warnings.slice(0, 5).join("; ")}`);
+}
+writeFileSync(join(OUT, "report.md"), `${lines.join("\n")}\n`);
+console.log(`\n${results.length - failed.length}/${results.length} sem problema · relatório em ${join(OUT, "report.md")}${skippedWebkit ? " · WebKit indisponível (rodou no Chromium)" : ""}`);
+process.exit(failed.length ? 1 : 0);
