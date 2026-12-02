@@ -1,0 +1,102 @@
+{
+  "destino": "balneario-camboriu",
+  "pagina": "3-dias",
+  "tipo": "dias",
+  "title": "Roteiro de 3 dias em Balneário Camboriú com crianças e Beto Carrero",
+  "description": "Roteiro de 3 dias em Balneário Camboriú com crianças: praia perto da base, um dia inteiro no Beto Carrero no meio da viagem e plano B coberto para a chuva.",
+  "h1": "Roteiro de 3 dias em Balneário Camboriú com crianças, com um dia no Beto Carrero",
+  "queryAlvo": "roteiro 3 dias balneário camboriú",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, mirantes, restaurantes, regiões e distâncias)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: chuva e temperatura do mar por mês em Balneário Camboriú",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Parque Unipraias, site oficial: bondinho entre a Barra Sul e Laranjeiras",
+      "url": "https://www.unipraias.com.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Melhores Destinos: quando ir ao Beto Carrero (março a junho fora de feriado, temporada mais vazia; segunda a quarta com menos fila)",
+      "url": "https://guia.melhoresdestinos.com.br/quando-ir-ao-beto-carrero-melhor-epoca.html",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Beto Carrero World, site oficial: localização em Penha, a 37 km de Balneário Camboriú",
+      "url": "https://betocarrero.com.br/instituto/localizacao",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Um roteiro de 3 dias em Balneário Camboriú com crianças funciona com **uma base só**, perto da areia, e com o **Beto Carrero World no dia do meio**: praia perto da hospedagem no primeiro dia, o parque inteiro no segundo e um dia leve na orla antes da volta. Abaixo está o exemplo que o nosso planejador monta para uma família com duas crianças em março, com o motivo de cada parada e um programa coberto para cada dia.\n\nTrês dias são pouco para cruzar a região inteira com criança. Por isso o roteiro deixa a Interpraias, Itapema e as praias de Penha para quem tem mais tempo, e gasta a energia da família onde ela rende: areia larga, bondinho, aquário e o parque. Depois do exemplo, explicamos a lógica e como adaptar os três dias à idade das crianças."
+    },
+    {
+      "tipo": "roteiro",
+      "titulo": "Roteiro de 3 dias em Balneário Camboriú com crianças, dia a dia",
+      "intro": "Cada dia traz a região, as paradas por período e o motivo de cada uma. Os restaurantes são sugestões perto do programa do dia ou da hospedagem: confira no site oficial se abrem na data da viagem.",
+      "dias": 3,
+      "mes": 3,
+      "perfil": "familia"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por que a base fica em Pioneiros",
+      "md": "Na versão para família, o planejador põe a base em **Pioneiros e Praia dos Amores**, na ponta norte da orla. É o lado de BC mais perto de Penha, a roda-gigante fica ali e o bairro costuma ser menos movimentado à noite que a Barra Sul. O banho com criança é na própria **Praia Central**: as praias logo ao norte, como Buraco e Amores, têm mar agitado e ficam só para olhar. Quem prefere tudo a pé pode trocar pelo **Centro e Barra Sul**; a comparação está em [onde ficar em Balneário Camboriú](/destinos/balneario-camboriu/onde-ficar).\n\nTodo dia começa a partir da hospedagem. O almoço sai perto do programa da manhã, e o jantar, perto da base e cedo, para ninguém pegar estrada à noite com criança cansada."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O dia do Beto Carrero: no meio, nunca na chegada ou na volta",
+      "md": "O parque fica em Penha, a 37 km de BC pela estrada, segundo o site oficial, e ocupa **um dia inteiro**: chegada perto da abertura, almoço lá dentro e jantar de volta perto da base. O planejador segue três regras:\n\n- nunca no dia da chegada nem no da volta, que já têm estrada;\n- entre os dias do meio, o de menor chance de chuva no histórico do mês;\n- sem pôr do sol nem programa extra nesse dia.\n\nMarço, fora de feriado, costuma ter menos fila que o verão e as férias de julho, segundo o guia do Melhores Destinos. O calendário do parque muda ao longo do ano: confira no site oficial se ele abre no dia escolhido antes de comprar o ingresso. Ida, lotação e o que levar estão em [Beto Carrero saindo de Balneário Camboriú](/destinos/balneario-camboriu/beto-carrero).\n\nO último dia é curto e perto da base: praia de manhã, almoço e a volta, que depende de onde vocês saem."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Plano B de chuva",
+      "md": "Cada dia traz um programa coberto perto da região do dia, quase sempre na Barra Sul, onde ficam o Oceanic Aquarium e o museu de carros antigos. Em março chove em muitos dias, segundo o nosso histórico: deixe a praia para a janela seca e guarde bondinho e roda-gigante para o céu limpo. Se a previsão mostrar tempestade no dia do parque, troque a ordem dos dias. Mais ideias estão em [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Como adaptar o roteiro de 3 dias com crianças",
+      "itens": [
+        "Bebê com menos de 3 anos: o planejador não põe o parque sozinho, porque é um dia longo de fila e sol; troque por bondinho, aquário e praia perto da base, ou peça o parque se quiserem mesmo assim.",
+        "Outro mês: de dezembro a fevereiro e em julho a cidade e o parque lotam; no inverno o mar esfria, e a praia vira calçadão, bondinho e aquário.",
+        "Março e abril às vezes coincidem com a Semana Santa, que enche o parque; confira as datas em [feriados 2027](/destinos/santa-catarina/feriados-2027).",
+        "Na Praia Central, fiquem perto do posto de guarda-vidas, respeitem as bandeiras e nunca entrem com bandeira vermelha.",
+        "Com mais um dia, encaixe Laranjeiras pelo bondinho do Unipraias, de manhã: a última subida é à tarde, e o bondinho para com tempo ruim.",
+        "No carro, criança até 10 anos ou 1,45 m vai no banco de trás, em cadeirinha ou assento de elevação (Código de Trânsito, art. 64).",
+        "Mais praias calmas e cuidados com o sol estão em [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas).",
+        "Não gostou de uma parada? No roteiro aberto no planejador, o botão Trocar mostra outras opções perto das outras paradas do dia."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seus 3 dias em Balneário Camboriú com as crianças",
+      "texto": "Diga de onde sai, a idade das crianças e o mês: o roteiro sai com chegada, base perto da areia, o dia do parque no meio da viagem e um programa coberto para a chuva.",
+      "dias": 3
+    }
+  ]
+}

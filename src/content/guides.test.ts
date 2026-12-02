@@ -17,6 +17,8 @@ describe("guide links", () => {
     // Bombinhas reached HUB_MIN_PAGES on 02/12/2026; the state pages never get an itinerary link.
     expect(links.bombinhas?.city.href).toBe("/destinos/bombinhas");
     expect(links["santa-catarina"]).toBeUndefined();
+    // Balneário Camboriú got its 6 guides on 02/12/2026.
+    expect(links["balneario-camboriu"]?.city.href).toBe("/destinos/balneario-camboriu");
   });
 
   it("footer: one link per city (hub or its /destinos section), never single guides nor the state", () => {

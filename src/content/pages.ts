@@ -27,8 +27,14 @@ import urubiciOQueFazer from "../../content/urubici/o-que-fazer.json";
 import urubiciCachoeiras from "../../content/urubici/cachoeiras.json";
 import urubiciOndeFicar from "../../content/urubici/onde-ficar.json";
 import urubiciComCriancas from "../../content/urubici/com-criancas.json";
+import bcOQueFazer from "../../content/balneario-camboriu/o-que-fazer.json";
+import bcPraias from "../../content/balneario-camboriu/praias.json";
+import bcOndeFicar from "../../content/balneario-camboriu/onde-ficar.json";
+import bcComCriancas from "../../content/balneario-camboriu/com-criancas.json";
+import bcBetoCarrero from "../../content/balneario-camboriu/beto-carrero.json";
+import bc3Dias from "../../content/balneario-camboriu/3-dias.json";
 
-export const CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, scFeriados2027].map((p) => ContentPage.parse(p));
+export const CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027].map((p) => ContentPage.parse(p));
 
 /** Name of a page's area: a destination, or the whole state for state-wide pages. */
 export const areaName = (destino: ContentPage["destino"], short = false) => (destino === STATE_ID ? (short ? "SC" : "Santa Catarina") : short ? DESTINATIONS[destino].shortName : DESTINATIONS[destino].name);

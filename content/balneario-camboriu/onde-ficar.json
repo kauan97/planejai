@@ -1,0 +1,150 @@
+{
+  "destino": "balneario-camboriu",
+  "pagina": "onde-ficar",
+  "tipo": "onde-ficar",
+  "title": "Onde ficar em Balneário Camboriú: Centro, Barra Sul ou Itapema",
+  "description": "Onde ficar em Balneário Camboriú: Centro e Barra Sul a pé, Pioneiros para família, Barra mais quieta, Interpraias para sossego e Meia Praia em Itapema.",
+  "h1": "Onde ficar em Balneário Camboriú: bairros-base comparados por perfil",
+  "queryAlvo": "onde ficar em balneário camboriú",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (bairros, praias, atrações, restaurantes e hospedagens)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Parque Unipraias, site oficial: estações Barra Sul, Mata Atlântica e Laranjeiras",
+      "url": "https://www.unipraias.com.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Viagens e Caminhos: Passarela da Barra, ponte para pedestres e ciclistas entre a Barra Sul e a Barra",
+      "url": "https://www.viagensecaminhos.com/passarela-da-barra-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Viagens e Caminhos: Interpraias e as praias de Balneário Camboriú, atualizado em 18/03/2026",
+      "url": "https://www.viagensecaminhos.com/interpraias-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Viagens e Caminhos: Itapema (Meia Praia com cerca de 5 km, a cerca de 15 km de Balneário Camboriú), atualizado em 26/10/2026",
+      "url": "https://www.viagensecaminhos.com/itapema-sc/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Beto Carrero World, site oficial: distâncias até Balneário Camboriú (37 km) e Itapema (48 km)",
+      "url": "https://betocarrero.com.br/instituto/localizacao",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Esse Mundo É Nosso: do aeroporto de Navegantes a Balneário Camboriú (cerca de 35 km), atualizado em 02/10/2024",
+      "url": "https://www.essemundoenosso.com.br/de-navegantes-a-balneario-camboriu",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Fundação Catarinense de Cultura: inventário da Capela de Santo Amaro, na Barra (tombada em 1998)",
+      "url": "https://www.ipatrimonio.org/wp-content/uploads/2018/01/CAPELA-DE-SANTO-AMARO-Balneário-Camboriú.pdf",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Melhores Destinos: obras do Skyglass no Morro do Careca (acesso fechado desde setembro de 2025; inauguração do Skyglass prevista para julho de 2027), publicado em 25/05/2026",
+      "url": "https://www.melhoresdestinos.com.br/balneario-camboriu-tera-skyglass.html",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Brasilturis: Bandeira Azul na temporada 2026/2027 (Estaleiro, Estaleirinho e Taquaras em Balneário Camboriú), publicado em 08/10/2026",
+      "url": "https://brasilturis.com.br/2026/10/08/brasil-chega-a-75-destinos-com-bandeira-azul-na-temporada-2026-2027/",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Onde ficar em Balneário Camboriú, em resumo: no **Centro e Barra Sul**, para fazer quase tudo a pé e ter a noite por perto; em **Pioneiros**, na ponta norte da orla, para família que quer a Praia Central com menos agito e saída fácil para Penha; na **Barra**, do outro lado do rio, para dormir em bairro quieto a uma ponte da Barra Sul; na **Interpraias**, para acordar com mata e praia agreste; e em **Meia Praia**, em Itapema, para quem prefere uma orla longa a cerca de 15 km do Centro de BC.\n\nO que decide é o carro. A orla é plana, com calçadão e ciclovia, e ali dá para passar a viagem a pé. Fora dela, a Interpraias é estrada de morro, o ônibus local até lá é a confirmar e o Beto Carrero World fica a 37 km de estrada: quem não fica na orla depende de carro ou aplicativo. As três versões que o nosso planejador oferece em Balneário Camboriú partem de três dessas bases: Centro, Pioneiros e Meia Praia."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro e Barra Sul: tudo a pé",
+      "intro": "**A favor:** a Praia Central, o bondinho do Unipraias, o Oceanic Aquarium e a Passarela da Barra ficam a uma caminhada; a rodoviária fica a cerca de 1,5 km do meio da orla em linha reta; e é onde mapeamos de longe mais hospedagens e restaurantes. **Contra:** é o trecho mais cheio no verão e nos feriados, e a Barra Sul é região de bares e movimento à noite, com o barulho que vem junto. **Boa escolha para:** primeira viagem, casal, amigos e quem chega de ônibus ou não quer alugar carro.",
+      "ids": [
+        "praia-central-centro",
+        "parque-unipraias",
+        "oceanic-aquarium",
+        "praca-do-molhe-da-barra-sul"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Pioneiros e Praia dos Amores: a ponta norte, para família",
+      "intro": "**A favor:** fica a uns 3 km do meio da orla em linha reta, perto da roda-gigante, costuma ser menos movimentado à noite que a Barra Sul e é o lado da orla mais perto de Penha. O Morro do Careca, ali ao lado, está com o acesso fechado para obras desde setembro de 2025, sem data de reabertura. É a base da versão para família do nosso planejador. **Contra:** as praias logo ao norte (Buraco e Amores) têm mar forte, então o banho com criança continua sendo na Praia Central; e no nosso mapa a maior parte dos hotéis e restaurantes fica no Centro. Ao reservar, confira a distância até a areia e até onde jantar. **Boa escolha para:** família com crianças, quem vai ao Beto Carrero e quem quer a orla sem a Barra Sul.",
+      "ids": [
+        "fg-big-wheel",
+        "praia-das-conchas"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Barra: o bairro antigo, do outro lado do rio",
+      "intro": "**A favor:** a Passarela da Barra leva a pé até a Barra Sul e ao bondinho; o bairro tem a Capela de Santo Amaro, tombada pelo município e pelo estado, e o Mirante da Barra; e a saída para a Interpraias passa ali perto, pela Rodovia Mário Covas, onde fica o zoológico. **Contra:** não tem praia própria, e mapeamos poucas hospedagens e restaurantes no bairro. **Boa escolha para:** casal que quer silêncio à noite sem se afastar da orla e quem já conhece a cidade.",
+      "ids": [
+        "mirante-da-barra",
+        "zoo-balneario-camboriu"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Interpraias: praia agreste na porta",
+      "intro": "**A favor:** você acorda perto de Laranjeiras, Taquaras, Estaleiro ou Estaleirinho, com mata em volta e as três praias com o selo Bandeira Azul na temporada 2026/2027. De Laranjeiras, o bondinho do Unipraias leva à Barra Sul sem carro. **Contra:** a estrada é de curvas e subidas, e quase tudo depende de carro, inclusive o jantar: mapeamos poucos restaurantes na região. **Boa escolha para:** casal, quem quer sossego e quem viaja fora do verão.",
+      "ids": [
+        "praia-de-laranjeiras",
+        "praia-de-taquaras",
+        "praia-do-estaleiro",
+        "praia-do-estaleirinho"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Meia Praia, em Itapema: a alternativa ao sul",
+      "intro": "**A favor:** a Meia Praia tem cerca de 5 km de orla com calçadão, restaurantes e comércio, e o Parque das Capivaras fica na avenida da praia. A Praia Central de Itapema, no mesmo município, costuma ter trechos de água calma. As praias da Interpraias ficam no caminho para Balneário Camboriú. **Contra:** o Centro de BC fica a cerca de 15 km, e o Beto Carrero World, a 48 km de Itapema, segundo o site do parque. A Meia Praia também lota no verão. **Boa escolha para:** quem prefere orla longa e sossego, estadias mais longas e quem vai pouco à Barra Sul.",
+      "ids": [
+        "meia-praia",
+        "praia-central",
+        "parque-das-capivaras"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "E dormir em Penha?",
+      "md": "Quem viaja principalmente pelo parque, ou vai passar mais de um dia nele, pode dormir em Penha: no nosso mapa há hospedagens e restaurantes em volta da Armação do Itapocorói, a poucos minutos do Beto Carrero World. O resto da viagem, porém, fica a 37 km, em Balneário Camboriú. Os detalhes do dia de parque estão em [Beto Carrero saindo de Balneário Camboriú](/destinos/balneario-camboriu/beto-carrero)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Chegada e deslocamento a partir da base",
+      "itens": [
+        "De avião, o aeroporto mais perto é o de Navegantes, a cerca de 35 km de estrada do centro de Balneário Camboriú; com trânsito, o trajeto demora mais.",
+        "Chegando de ônibus e sem carro, fique no Centro ou perto da Barra Sul: a rodoviária fica perto e a orla resolve o resto a pé.",
+        "Nos prédios do Centro, pergunte na reserva se há vaga de garagem: estacionar perto da orla na temporada é difícil.",
+        "Para Réveillon e Carnaval, reserve com antecedência; veja os feriadões do ano em [feriados 2027](/destinos/santa-catarina/feriados-2027).",
+        "Se a ideia é ir ao Beto Carrero, Pioneiros e o Centro encurtam a estrada; Meia Praia deixa o parque mais longe."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Depois de escolher a base",
+      "md": "As praias de cada região estão em [praias de Balneário Camboriú](/destinos/balneario-camboriu/praias). Para montar os dias a partir da base, veja [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer) e o [roteiro de 3 dias em Balneário Camboriú](/destinos/balneario-camboriu/3-dias). Com filhos, a comparação continua em [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas)."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Descubra a melhor base em Balneário Camboriú para o seu grupo",
+      "texto": "Diga quem vai, quantos dias e quanto quer gastar: o planejador compara Centro, Pioneiros e Meia Praia e monta o roteiro a partir da base escolhida."
+    }
+  ]
+}

@@ -75,7 +75,7 @@ export const ui: UiText = {
     overline: "Santa Catarina, de la costa a la sierra",
     headline: ["Decinos quién va y ", "cuánto querés gastar", ". Nosotros armamos el ", "itinerario", "."],
     lead: "Un itinerario día por día, con llegada, alojamiento, paseos y presupuesto, listo en menos de dos minutos.",
-    promises: ["Sin registrarte", "Saliendo desde donde estás", "PDF para llevar sin conexión"],
+    promises: ["Gratis, sin registrarte", "Saliendo desde donde estás", "PDF para llevar sin conexión"],
     start: "Armar mi viaje",
     examples: "O abrí un itinerario listo",
     family: { title: "En familia en Bombinhas", detail: "4 días · Confort · enero" },

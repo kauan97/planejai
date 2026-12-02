@@ -37,4 +37,19 @@ describe("day rules reviewed for Balneário Camboriú (02/12/2026)", () => {
     expect(bars.length).toBeGreaterThanOrEqual(2);
     expect(new Set(bars).size).toBe(bars.length);
   });
+
+  it("rough-sea beaches (local facts) never go to children or older travelers", () => {
+    const rough = ["praia-do-buraco", "praia-de-taquarinhas", "praia-do-estaleiro", "praia-grossa"];
+    for (const trip of [{ ...BC, criancas: [5, 9] }, { ...BC, idosos: 2, mes: 8 }, { ...BC, criancas: [1], mes: 3 }] as TripParams[]) {
+      const ids = build(trip).days.flatMap((d) => d.stops.map((s) => s.place.id));
+      expect(ids.filter((id) => rough.includes(id))).toEqual([]);
+    }
+  });
+
+  it("places closed for works (draft skip) are out: Morro do Careca, Mirante do Encanto", () => {
+    const ids = build({ ...BC, dias: 7 }).days.flatMap((d) => [...d.stops.map((s) => s.place.id), d.rainPlan?.id]);
+    expect(ids).not.toContain("complexo-turistico-morro-do-careca");
+    expect(ids).not.toContain("mirante-do-encanto");
+  });
 });
+

@@ -3,9 +3,9 @@ import { publicRobots } from "@/app/site";
 import { HomeScreen } from "./_ui/HomeScreen";
 
 export const metadata: Metadata = {
-  title: { absolute: "Roteiro SC: roteiro de viagem pronto por Santa Catarina, do litoral à serra" },
+  title: { absolute: "Roteiro de viagem grátis por Santa Catarina | Roteiro SC" },
   description:
-    "Diga quem vai, quantos dias e quanto quer gastar: o Roteiro SC monta o roteiro dia a dia saindo da sua cidade, com transporte, onde ficar, o que fazer e quanto custa.",
+    "Planejador de viagem gratuito para Santa Catarina: diga quem vai, quantos dias e quanto quer gastar e receba o roteiro dia a dia, sem cadastro.",
   alternates: { canonical: "/" },
   robots: publicRobots,
 };

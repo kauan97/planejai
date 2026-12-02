@@ -90,6 +90,16 @@ export default function AboutPage() {
         </ul>
       </section>
 
+      <section className={s.contentText} aria-labelledby="sustento">
+        <h2 id="sustento" className={s.contentH2}>
+          Como o Roteiro SC se sustenta
+        </h2>
+        <p>
+          Montar o roteiro é grátis e vai continuar sendo. No futuro, podemos ganhar uma comissão quando você reservar hospedagem ou passagem por um link nosso, sem
+          pagar nada a mais por isso. Esses links virão identificados, e quem aparece no roteiro nunca paga para ter posição.
+        </p>
+      </section>
+
       <section className={s.contentText} aria-labelledby="contato">
         <h2 id="contato" className={s.contentH2}>
           Contato e correções

@@ -643,7 +643,9 @@
     "id": "complexo-turistico-morro-do-careca",
     "kind": "attraction",
     "display_name": "Morro do Careca",
-    "skip": null,
+    "skip": {
+      "reason": "Acesso fechado desde set/2025 (obras do Skyglass, previsto para jul/2027; sem data de reabertura) — melhoresdestinos.com.br"
+    },
     "affinity": {
       "kids": 0.6
     },
@@ -1447,7 +1449,9 @@
     "id": "mirante-do-encanto",
     "kind": "attraction",
     "display_name": "Mirante do Encanto",
-    "skip": null,
+    "skip": {
+      "reason": "Fechado para modernização desde 19/10/2026 (viagensecaminhos.com, Itapema, 26/10/2026)"
+    },
     "affinity": {
       "photogenic": 0.6,
       "nature": 0.4,
@@ -2046,8 +2050,7 @@
       "typical": 240
     },
     "best_slots": [
-      "morning",
-      "afternoon"
+      "morning"
     ],
     "constraints": {
       "stroller": null,
@@ -2074,7 +2077,8 @@
     },
     "review_notes": [
       "Ingresso, horário e funcionamento com chuva ou vento não estão nas tags; confirmar.",
-      "Atividades de aventura dentro do parque: não citar sem fonte."
+      "Atividades de aventura dentro do parque: não citar sem fonte.",
+      "02/12/2026: só de manhã — última subida por volta das 16h30 e 2 a 4 h de passeio (unipraias.com.br, novembro/2026; confira o horário do mês)."
     ],
     "verification": "ai_extracted",
     "sources": [

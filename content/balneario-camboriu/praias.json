@@ -1,0 +1,155 @@
+{
+  "destino": "balneario-camboriu",
+  "pagina": "praias",
+  "tipo": "o-que-fazer",
+  "title": "Praias de Balneário Camboriú: mar calmo, agrestes e Itapema",
+  "description": "Praias de Balneário Camboriú por tipo de mar: Central, Laranjeiras e Taquaras mais calmas, agrestes da Interpraias, Amores e Buraco com onda, e Meia Praia.",
+  "h1": "Praias de Balneário Camboriú: qual escolher por tipo de mar e região",
+  "queryAlvo": "praias de balneário camboriú",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, trilhas, costões e localização)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Viagens e Caminhos: Interpraias e as praias de Balneário Camboriú (mar, acesso e estrutura de cada praia), atualizado em 18/03/2026",
+      "url": "https://www.viagensecaminhos.com/interpraias-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Esse Mundo É Nosso: praias de Balneário Camboriú (Praia dos Amores com ondas fortes e surfe; placas de balneabilidade na Praia Central), atualizado em 23/09/2024",
+      "url": "https://www.essemundoenosso.com.br/praias-de-balneario-camboriu-melhores",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Prefeitura de Balneário Camboriú: alargamento da faixa de areia da Praia Central, concluído em dezembro de 2021",
+      "url": "https://antigo.bc.sc.gov.br/arquivos/conteudo_downloads/JS2HK7WR.pdf",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Brasilturis: Bandeira Azul na temporada 2026/2027 (Estaleiro, Estaleirinho e Taquaras em Balneário Camboriú), publicado em 08/10/2026",
+      "url": "https://brasilturis.com.br/2026/10/08/brasil-chega-a-75-destinos-com-bandeira-azul-na-temporada-2026-2027/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "JuriNews: TJSC concede salvo-conduto a naturistas na Praia do Pinho (decisão liminar de 16/01/2026, publicada em 20/01/2026)",
+      "url": "https://jurinews.com.br/sc/desembargador-concede-salvo-conduto-e-libera-nudismo-em-praia-de-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Viagens e Caminhos: Itapema, praias e pontos turísticos (Meia Praia, Praia Central, Canto da Praia e trilha da Praia Grossa), atualizado em 26/10/2026",
+      "url": "https://www.viagensecaminhos.com/itapema-sc/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Open-Meteo: histórico de clima e temperatura do mar em Balneário Camboriú",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Melhores Destinos: obras do Skyglass no Morro do Careca (acesso fechado desde setembro de 2025; inauguração do Skyglass prevista para julho de 2027), publicado em 25/05/2026",
+      "url": "https://www.melhoresdestinos.com.br/balneario-camboriu-tera-skyglass.html",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Melhores Destinos: Deck do Pontal Norte (cerca de 800 m, dos pés da roda-gigante até a Praia do Buraco)",
+      "url": "https://guia.melhoresdestinos.com.br/deck-pontal-norte-balneario-camboriu.html",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "As praias de Balneário Camboriú se dividem em três grupos. A **Praia Central** é a praia urbana, de calçadão e prédios, na enseada da cidade. Do outro lado do morro, as **praias agrestes da Interpraias** (Laranjeiras, Taquarinhas, Taquaras, Pinho, Estaleiro e Estaleirinho) têm mata em volta, e o mar muda muito de uma para a outra. Ao norte, passando a roda-gigante, **Amores** e **Buraco** têm onda forte. Para nadar com criança, prefira Laranjeiras; para surfe ou para olhar o mar, o norte.\n\nItapema, ao sul, e Penha, ao norte, entram na mesma viagem e no mesmo planejador. A **Meia Praia**, em Itapema, é a outra orla longa da região; em Penha, as praias ficam em volta da Armação e da península. Abaixo, as praias estão agrupadas pelas regiões que o nosso planejador usa, com o mar e o acesso de cada uma."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praia Central e o norte: Conchas, Buraco e Amores",
+      "intro": "A **Praia Central** tem calçadão, ciclovia e quiosques de ponta a ponta. O alargamento de 2021 deu sol por mais tempo na areia, mas no fim da tarde, e no inverno, a sombra dos prédios ainda chega até ela. Placas na orla indicam se o trecho está próprio para banho; com criança, fique perto do posto de guarda-vidas, respeite as bandeiras e nunca entre com bandeira vermelha. Passando a roda-gigante, a orla acaba e começa a costa de morro. A **Praia das Conchas** é uma faixa pequena entre Pioneiros e os Amores. A **Praia do Buraco** é isolada, sem estrutura e de mar agitado: não entre na água sem guarda-vidas. Chega-se a pé pelo deck de madeira do Pontal Norte, de cerca de 800 metros, que sai dos pés da roda-gigante; a escadaria do outro lado sobe para o Morro do Careca, que está em obras. A **Praia dos Amores**, na divisa com Itajaí, tem ondas fortes e é procurada por surfistas.",
+      "ids": [
+        "praia-central-centro",
+        "praia-das-conchas",
+        "praia-do-buraco"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias agrestes da Interpraias, de Laranjeiras ao Estaleirinho",
+      "intro": "**Laranjeiras** é uma baía pequena, de água calma, e a mais movimentada da Interpraias: tem bares na areia, trapiche e calçadão, e se chega de carro, de barco pirata ou pelo bondinho do Unipraias. **Taquarinhas** não tem estrutura nenhuma, e o mar agitado atrai mais pescador do que banhista; vale a parada no mirante. **Taquaras** tem água calma e clara, mas funda perto da areia: serve para quem nada bem ou com um adulto dentro da água. Tem colônia de pescadores e restaurantes. No **Estaleiro**, o mar quebra forte; com criança, fiquem na areia. No **Estaleirinho**, o mar muda de um dia para o outro e muitas vezes tem onda forte: a mesma cautela vale. Estaleiro, Estaleirinho e Taquaras têm o selo Bandeira Azul na temporada 2026/2027.",
+      "ids": [
+        "praia-de-laranjeiras",
+        "praia-de-taquarinhas",
+        "praia-de-taquaras",
+        "praia-do-estaleiro",
+        "praia-do-estaleirinho"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Praia do Pinho: naturismo",
+      "md": "Entre Taquaras e o Estaleiro fica a **Praia do Pinho**, conhecida como a primeira praia de naturismo reconhecida no Brasil. Em 2025 a prefeitura proibiu o nudismo na cidade e mantém a proibição. Uma liminar do Tribunal de Justiça de Santa Catarina, de janeiro de 2026, protege os naturistas contra prisão na areia e no mar do Pinho, sem autorizar a prática. A situação já mudou e pode mudar de novo: informe-se antes de ir. O nosso planejador nunca sugere o Pinho para grupos com crianças."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias de Itapema: Meia Praia, Centro e Praia Grossa",
+      "intro": "A **Meia Praia** tem cerca de 5 km de orla, com calçadão, e é a maior e a mais conhecida de Itapema; lota no verão e segue movimentada fora dele. A **Praia Central de Itapema**, mais curta, costuma ter trechos de água calma e clara. No fim dela fica o **Canto da Praia**, com trapiches e uma pequena comunidade de pescadores. Dali sai a trilha de cerca de 900 metros até a **Praia Grossa**, de areia grossa, mata em volta e ondas fortes, procurada por surfistas; evite a trilha em dia de chuva.",
+      "ids": [
+        "meia-praia",
+        "praia-central",
+        "canto-da-praia",
+        "praia-grossa"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias de Penha: Armação, Praia Grande e Praia Vermelha",
+      "intro": "Em Penha, a **Praia da Armação do Itapocorói** fica na enseada da antiga armação baleeira, ao lado do Beto Carrero World, e a **Praia Alegre** é a praia urbana do centro. Na face leste da península ficam a **Praia Grande** e a **Praia Vermelha**, esta cercada de mata. Algumas prainhas vizinhas só se alcançam pela trilha ecológica de Penha. É o fim de tarde natural do dia de parque, ou um dia próprio para quem se hospeda em Penha.",
+      "ids": [
+        "praia-da-armacao-do-itapocoroi",
+        "praia-alegre",
+        "praia-grande",
+        "praia-vermelha"
+      ]
+    },
+    {
+      "tipo": "clima",
+      "titulo": "Temperatura do mar e chuva em Balneário Camboriú, mês a mês",
+      "intro": "A tabela mostra o histórico do Centro de Balneário Camboriú. Repare na temperatura da água: de dezembro a abril ela fica mais quente; de junho a setembro o mar esfria, e a praia vira caminhada no calçadão, bondinho e mirante."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Como escolher a praia do dia em Balneário Camboriú",
+      "itens": [
+        "Para criança pequena, as águas mais calmas são Laranjeiras e a Praia Central de Itapema; Taquaras é calma, mas funda perto da areia, boa para quem nada bem ou com um adulto dentro da água.",
+        "Deixe Buraco, Amores, Taquarinhas, Estaleiro, Estaleirinho e Praia Grossa para olhar ou para quem surfa: são praias de onda forte.",
+        "O selo Bandeira Azul é renovado a cada temporada: confira na lista do programa se a praia manteve o selo no ano da sua viagem.",
+        "Antes do banho, e sempre depois de chuva forte, consulte o boletim de balneabilidade do IMA para o ponto exato da praia.",
+        "Para a Interpraias, conte com carro ou aplicativo: ônibus local até as praias agrestes é a confirmar, e só Laranjeiras tem o bondinho como alternativa.",
+        "Para a trilha da Praia Grossa, vá de tênis, leve água e volte antes de escurecer."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Outros guias de Balneário Camboriú",
+      "md": "Para encaixar as praias no resto da viagem, veja [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer). A base que deixa a praia escolhida mais perto está em [onde ficar em Balneário Camboriú](/destinos/balneario-camboriu/onde-ficar). Com filhos, as praias calmas e os cuidados com o sol estão em [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas)."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro em Balneário Camboriú",
+      "texto": "Diga quem vai e quantos dias tem: o roteiro escolhe a praia de cada dia pela idade das crianças e agrupa Interpraias, Itapema e Penha por região."
+    }
+  ]
+}

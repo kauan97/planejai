@@ -1316,7 +1316,7 @@
     "skip": null,
     "affinity": {
       "nature": 0.5,
-      "beach_quiet": 0.6,
+      "beach_quiet": 0.1,
       "hidden_gem": 0.6,
       "crowd": 0.2
     },
@@ -1358,7 +1358,8 @@
     },
     "review_notes": [
       "Praia pequena; OSM não diz como é o acesso (rua, escadaria ou trilha).",
-      "Confirmar condições de banho."
+      "Confirmar condições de banho.",
+      "02/12/2026: mar agitado, \"perigosa para banho\" (viagensecaminhos.com, Interpraias): beach_quiet 0,6 → 0,1 e local-facts rough."
     ],
     "verification": "ai_extracted",
     "sources": [

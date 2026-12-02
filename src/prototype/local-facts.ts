@@ -45,20 +45,28 @@ const BC_BEACH_ACCESS: Record<string, BeachAccess> = {
 const BC_NATURISM = new Set(["praia-do-pinho"]);
 /** Packed in summer: the city beaches of BC and Itapema, Laranjeiras (cable car) and Penha's Armação. */
 const BC_CROWDED = new Set(["praia-central-centro", "praia-central", "meia-praia", "praia-de-laranjeiras", "praia-da-armacao-do-itapocoroi"]);
+/**
+ * Strong surf or risky for swimming, with a source (02/12/2026): Buraco isolated, no lifeguard post, rough sea
+ * (essemundoenosso.com.br, melhoresdestinos.com.br); Taquarinhas "mar agitado" and Estaleiro "ondas fortes"
+ * (viagensecaminhos.com, Interpraias, 18/03/2026);
+ * Praia Grossa, surf beach of Itapema (viagensecaminhos.com, Itapema, 26/10/2026). OSM rarely tags these.
+ */
+const BC_ROUGH = new Set(["praia-do-buraco", "praia-de-taquarinhas", "praia-do-estaleiro", "praia-grossa"]);
 
 /**
  * Local facts by destination: place ids repeat across destinations ("praia-da-galheta" is in
  * Florianópolis and in Bombinhas, and only the island one is a naturism beach). A test checks that
  * every id exists in its own destination.
  */
-export type LocalFacts = { beachAccess: Record<string, BeachAccess>; naturism: Set<string>; crowded: Set<string> };
-const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set() };
+/** `rough`: strong surf or dangerous for swimming (kept from children and from "mar agitado, não"). */
+export type LocalFacts = { beachAccess: Record<string, BeachAccess>; naturism: Set<string>; crowded: Set<string>; rough: Set<string> };
+const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set(), rough: new Set() };
 
 export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
-  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED },
+  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: new Set() },
   urubici: NONE,
   bombinhas: NONE,
-  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED },
+  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH },
 };
 
 export const localFactsOf = (id: DestinationId): LocalFacts => LOCAL_FACTS[id] ?? NONE;

@@ -29,7 +29,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
    - `npm test && npm run typecheck && npm run data:validate`.
 4. **Rodar:** `npm run dev` → http://localhost:3000/prototipo (no celular, mesma rede: `http://<IP do PC>:3000/prototipo`).
 5. **Claude Code:** instalar e entrar com a conta **orlandokauan.barros@gmail.com** (conferir com `/status`). Abrir o Claude Code dentro da pasta do projeto.
-6. **Cloudflare (só para deploy):** `npx wrangler login` com a conta pessoal (orlandokauan.barros@gmail.com). Deploy de teste: `npm run deploy` → https://roteirosc.com.br (e https://roteirosc.orlandokauan-barros.workers.dev).
+6. **Cloudflare (só para deploy):** `npx wrangler login` com a conta pessoal (orlandokauan.barros@gmail.com). Deploy de teste: `npm run deploy` → https://roteirosc.com.br (o `workers.dev` fica desligado desde que o Worker tem domínio próprio).
 7. **Atenção ao `gh` CLI:** neste PC ele estava logado como `orlandokauan`, e não `kauan97`. Antes de usar `gh`, rode `gh auth status`. Se não for `kauan97`, use `gh auth login` ou só git por SSH.
 
 ### 1.2 O que NÃO vai pelo git (e como recuperar)
@@ -69,6 +69,46 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 02/12/2026 (4): guias de Balneário Camboriú, fotos do MTur, "grátis" e legenda das fotos
+
+**6 guias de BC** (`content/balneario-camboriu/`), escritos pelo `copywriter` e conferidos pelo `travel-critic` (13 correções aplicadas):
+- os guias: o que fazer, praias, onde ficar, com crianças, Beto Carrero saindo de BC e 3 dias;
+- o 3 dias é para família, com o Beto Carrero no dia 2;
+- BC ganhou hub (6 guias).
+
+**Correções do `travel-critic` que ficam como regra de texto:**
+- **Bandeira Azul:** 2026/27 só para Estaleiro, Estaleirinho e Taquaras; Penha a confirmar.
+- **Morro do Careca:** acesso fechado desde set/2025, sem data de reabertura; o Skyglass tem inauguração prevista para jul/2027.
+- **Praia do Pinho:** a liminar protege os naturistas contra prisão, sem autorizar a prática.
+- **Criança:** só Laranjeiras e Praia Central de Itapema; Taquaras é funda; no Estaleiro, ficar na areia; guarda-vidas e bandeira vermelha na Praia Central.
+
+**Motor e dados:**
+- `rough` em `local-facts.ts` (Buraco, Taquarinhas, Estaleiro, Praia Grossa, com fonte): fora de roteiros com criança abaixo de 12 anos ou idosos;
+- no rascunho do Buraco, `beach_quiet` passou de 0,6 para 0,1;
+- `skip` com fonte para o Morro do Careca e o Mirante do Encanto (fechados);
+- Unipraias só de manhã (última subida à tarde).
+
+**Fotos de BC:**
+- busca nas categorias do Commons (`scratchpad cc/crawl.mjs`) e folhas de contato para o `travel-critic`;
+- 10 fotos escolhidas, quase todas do MTur (domínio público, 2018);
+- a prévia de BC passou de 3 para 13 fotos;
+- sem foto que preste para: Mirante da Barra, praias de Itapema (exceto Meia Praia), Estaleiro, Estaleirinho, Pinho e Taquaras.
+
+**"Grátis" (SEO + growth):**
+- **onde entrou:**
+  - selo "Grátis, sem cadastro" (es: "Gratis, sin registrarte");
+  - title da home "Roteiro de viagem grátis por Santa Catarina | Roteiro SC";
+  - description "Planejador de viagem gratuito…";
+  - cartão e convite dos guias;
+  - seção "Como o Roteiro SC se sustenta" no /sobre.
+- **onde não entra:** títulos dos guias, H1 e botão principal.
+- **medição:** CTR no Search Console depois de `SITE.indexable`.
+- **promessa:** sempre "montar o roteiro é grátis", nunca "o site é sem anúncios".
+
+**Legenda de crédito nas miniaturas:**
+- abre como cartão embaixo da foto (`.photoInfoThumb`), em vez de quebrar palavra por palavra dentro de 90 px;
+- links brancos e sublinhados.
+
 ### 02/12/2026 (3): pendências de BC, marca azul, navegação dos guias e Worker `roteirosc`
 
 **Balneário Camboriú (pendências do `travel-critic`)**
@@ -98,7 +138,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
   - "Veja também" virou "Mais guias de {cidade}", com até 5 guias, mais até 2 do mesmo tema em outras cidades e os links para o hub e para `/destinos` (`relatedPages`). Antes listava todos os 24 guias.
 - **Gatilho para reabrir:** 6 ou mais cidades com hub, ou 40 a 60 guias, ou dados de uso (cliques em "Guias", saída alta em `/destinos`). Se reabrir, será um único "Guias" em `<details>`, só com cidades, sem JS.
 
-**Worker renomeado para `roteirosc`** (`wrangler.jsonc`, com `roteirosc.com.br` como custom domain na configuração). O Worker antigo `planejai` deve ser apagado no painel depois de confirmar que o domínio foi para o novo.
+**Worker renomeado para `roteirosc`** (`wrangler.jsonc`, com `roteirosc.com.br` como custom domain na configuração). Publicado em 02/12/2026: o domínio passou para o Worker novo e o `workers.dev` saiu. O Worker antigo `planejai` pode ser apagado no painel.
 
 ### 02/12/2026 (2): Balneário Camboriú liberado
 

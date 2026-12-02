@@ -3,14 +3,14 @@ export const RUNTIME_ASSETS = {
   "florianopolis": "/dados/florianopolis-09a08de578.json",
   "urubici": "/dados/urubici-b3706ccb81.json",
   "bombinhas": "/dados/bombinhas-542e2f2a3d.json",
-  "balneario-camboriu": "/dados/balneario-camboriu-ad8fe44e2c.json"
+  "balneario-camboriu": "/dados/balneario-camboriu-e21abc2aa0.json"
 } as const;
 
 export const RUNTIME_PLACE_COUNTS: Record<keyof typeof RUNTIME_ASSETS, number> = {
   "florianopolis": 620,
   "urubici": 65,
   "bombinhas": 103,
-  "balneario-camboriu": 155
+  "balneario-camboriu": 153
 };
 
 export const RUNTIME_ORIGINS: { index: string; shards: Record<string, string> } = {

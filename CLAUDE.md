@@ -201,7 +201,7 @@ Meta: volume muito grande de tráfego orgânico, mais tráfego pago no futuro. V
   - assinatura de pessoa: "Conteúdo revisado por Kauan Barros, morador de Florianópolis" (02/12/2026; desde 01/12, sem citar IA nem dados abertos na página: `apoioIA` fica só como registro interno), com `author` do tipo `Person` no JSON-LD;
   - layout (01/12/2026): texto em 44rem e, a partir de 1100 px, lateral fixa com "Nesta página" e o cartão do planejador; no celular, uma coluna com chips;
   - página nova entra em `src/content/pages.ts`;
-  - publicadas (02/12/2026): 25 guias, com Floripa (11, inclusive 3 e 5 dias), Urubici (5), Bombinhas (5) e SC (feriados 2027); o hub `/destinos/<cidade>` entra sozinho com 5 guias ou mais (`HUB_MIN_PAGES`). Páginas "N dias" usam o bloco `roteiro` (motor no build) e páginas de estado ficam em `content/santa-catarina/` (desenho em `docs/desenho-paginas-publicas.md`).
+  - publicadas (02/12/2026): 31 guias, com Floripa (11, inclusive 3 e 5 dias), Urubici (5), Bombinhas (5), Balneário Camboriú (6, com Beto Carrero e 3 dias em família) e SC (feriados 2027); o hub `/destinos/<cidade>` entra sozinho com 5 guias ou mais (`HUB_MIN_PAGES`). Páginas "N dias" usam o bloco `roteiro` (motor no build) e páginas de estado ficam em `content/santa-catarina/` (desenho em `docs/desenho-paginas-publicas.md`).
   - **Navegação dos guias (01/12/2026, revista em 02/12/2026 com UX, produto e SEO):** sem menu; rodapé com a linha "Guias:" só com os hubs das cidades (`footerAreas`), atalhos por cidade em `/destinos` e "Mais guias de {cidade}" (até 5 + 2 de outras cidades, `relatedPages`) no fim de cada guia; reabrir com 6+ cidades com hub ou 40–60 guias. Antes: (nem hambúrguer, nem submenu). "Guias" no cabeçalho do app, no lugar do selo "Protótipo", que saiu; `/destinos` lista todas as cidades e guias (cidade sem hub aparece só ali); faixa "Guias para a viagem" na home, abaixo do planejador (só em pt); no roteiro, o guia da cidade no Resumo e o guia de trilhas no ⋯ das trilhas, em nova aba (`guideLinks` em `src/content/pages.ts`, passados por props). Nada nas sugestões nem no quiz. Breadcrumb: Início › Guias › cidade › guia.
 - **Já aplicado:** `robots.ts` (sem bloqueios; vale o `noindex`), `sitemap.ts` (gerado das páginas de conteúdo), metadados e h1 da home, Open Graph, link de avaliações com a cidade certa, `alt` com a cidade, `noreferrer` nos links externos, título do roteiro com cidade e duração, e o validador barra dois lugares visíveis com o mesmo nome no mesmo tipo.
 
@@ -384,6 +384,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 
 ## Nome e marca
 
+- **"Grátis" (02/12/2026):** "montar o roteiro é grátis" no selo da home, no title/description da home e no cartão dos guias; nunca nos títulos dos guias nem no H1; nunca prometer "sem anúncios".
 - **Cor (02/12/2026):** azul-mar `#0b6fa4` (antes teal `#0a7d87`), neutros cinza-azulados e acento laranja; tokens em `prototipo.module.css`.
 
 - **Nome (01/12/2026): Roteiro SC**, no domínio `roteirosc.com.br`. Escolhido pelos domínios livres, pela proposta (roteiro pronto) e pela área de atuação (só SC por enquanto). Logo e títulos escrevem "Roteiro **SC**", nunca "roteirosc".

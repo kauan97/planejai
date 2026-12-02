@@ -137,6 +137,24 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://unsplash.com/photos/people-near-multicolored-castle-under-blue-and-white-sky-dHJedKvHdNw?utm_source=roteiro_sc&utm_medium=referral"
     },
     {
+      "name": "Meia Praia",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_%2841146577171%29.jpg/960px-Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_%2841146577171%29.jpg",
+      "width": 960,
+      "height": 640,
+      "author": "MTur Destinos",
+      "license": "Public domain",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_(41146577171).jpg"
+    },
+    {
+      "name": "Cristo Luz",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_%2840332964954%29.jpg/960px-DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_%2840332964954%29.jpg",
+      "width": 960,
+      "height": 640,
+      "author": "MTur Destinos",
+      "license": "Public domain",
+      "page_url": "https://commons.wikimedia.org/wiki/File:DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_(40332964954).jpg"
+    },
+    {
       "name": "Praia Central",
       "url": "https://images.unsplash.com/photo-1672778511584-b72389fbe41f?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmFsbmVhcmlvJTIwQ2FtYm9yaXV8ZW58MXwwfHx8MTc5NjE4MDUwOHww&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
       "width": 960,

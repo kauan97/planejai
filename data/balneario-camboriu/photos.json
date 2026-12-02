@@ -15,7 +15,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Casa-Beto-Carrero.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -35,7 +35,47 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Canto_da_Praia,_Itapema_-_SC,_Brazil_-_panoramio.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "complexo-turistico-cristo-luz": {
+    "file": "DanielVianna VistadoMiranteCristoLuz BalnearioCamboriu SC (40332964954).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_%2840332964954%29.jpg/1280px-DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_%2840332964954%29.jpg",
+    "width": 1280,
+    "height": 853,
+    "page_url": "https://commons.wikimedia.org/wiki/File:DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_(40332964954).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 50,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_(40332964954).jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "complexo-turistico-morro-do-careca": {
+    "file": "DanielVianna MorrodoCareca BalnearioCamboriu SC (40333095184).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/DanielVianna_MorrodoCareca_BalnearioCamboriu_SC_%2840333095184%29.jpg/1280px-DanielVianna_MorrodoCareca_BalnearioCamboriu_SC_%2840333095184%29.jpg",
+    "width": 1280,
+    "height": 853,
+    "page_url": "https://commons.wikimedia.org/wiki/File:DanielVianna_MorrodoCareca_BalnearioCamboriu_SC_(40333095184).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 50,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:DanielVianna_MorrodoCareca_BalnearioCamboriu_SC_(40333095184).jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -55,27 +95,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Roda_FG_big_wheel_Balne%C3%A1rio_Cambori%C3%BA.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "meia-praia": {
-    "file": "Itapema beach 2018.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Itapema_beach_2018.jpg/1280px-Itapema_beach_2018.jpg",
+    "file": "Renato Soares Meia Praia vista da Ponte do Suspiro Itapema SC (41146577171).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_%2841146577171%29.jpg/1280px-Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_%2841146577171%29.jpg",
     "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Itapema_beach_2018.jpg",
-    "author": "ChristianH",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "height": 853,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_(41146577171).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Itapema_beach_2018.jpg",
-        "fetched_at": "2026-12-01"
+        "ref": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_(41146577171).jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -95,7 +135,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:BALNE%C3%81RIO_CAMBORI%C3%9A_(Barra_Sul),_Santa_Catarina,_Brasil_by_Maria_de_Lourdes_Dalcomuni_(Ude)_-_panoramio.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -115,7 +155,67 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_Deserta.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "parque-unipraias": {
+    "file": "Parque Unipraias.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Parque_Unipraias.jpg/1280px-Parque_Unipraias.jpg",
+    "width": 1280,
+    "height": 833,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Parque_Unipraias.jpg",
+    "author": "Guilherme Frederico Gratsch",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 75,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Parque_Unipraias.jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "praca-do-molhe-da-barra-sul": {
+    "file": "DanielVianna MolheBarraSul BalnearioCamboriu SC (39233032870).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/DanielVianna_MolheBarraSul_BalnearioCamboriu_SC_%2839233032870%29.jpg/1280px-DanielVianna_MolheBarraSul_BalnearioCamboriu_SC_%2839233032870%29.jpg",
+    "width": 1280,
+    "height": 853,
+    "page_url": "https://commons.wikimedia.org/wiki/File:DanielVianna_MolheBarraSul_BalnearioCamboriu_SC_(39233032870).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 50,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:DanielVianna_MolheBarraSul_BalnearioCamboriu_SC_(39233032870).jpg",
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "praia-da-armacao-do-itapocoroi": {
+    "file": "RenatoSoares ArmaçaodoItapocoroi Penha SC (39337965050).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/RenatoSoares_Arma%C3%A7aodoItapocoroi_Penha_SC_%2839337965050%29.jpg/1280px-RenatoSoares_Arma%C3%A7aodoItapocoroi_Penha_SC_%2839337965050%29.jpg",
+    "width": 1280,
+    "height": 854,
+    "page_url": "https://commons.wikimedia.org/wiki/File:RenatoSoares_Arma%C3%A7aodoItapocoroi_Penha_SC_(39337965050).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:RenatoSoares_Arma%C3%A7aodoItapocoroi_Penha_SC_(39337965050).jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -135,27 +235,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Ilhota,_Itapema_-_SC,_Brazil_-_panoramio.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "praia-de-laranjeiras": {
-    "file": "BALNEÁRIO CAMBORIÚ (Bondinho Aéreo, Estação Laranjeiras), Santa Catarina, Brasil by Ude Dalcomuni Cit - panoramio.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/BALNE%C3%81RIO_CAMBORI%C3%9A_%28Bondinho_A%C3%A9reo%2C_Esta%C3%A7%C3%A3o_Laranjeiras%29%2C_Santa_Catarina%2C_Brasil_by_Ude_Dalcomuni_Cit_-_panoramio.jpg/1280px-BALNE%C3%81RIO_CAMBORI%C3%9A_%28Bondinho_A%C3%A9reo%2C_Esta%C3%A7%C3%A3o_Laranjeiras%29%2C_Santa_Catarina%2C_Brasil_by_Ude_Dalcomuni_Cit_-_panoramio.jpg",
+    "file": "Floresta e mar.JPG",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Floresta_e_mar.JPG/1280px-Floresta_e_mar.JPG",
     "width": 1280,
-    "height": 673,
-    "page_url": "https://commons.wikimedia.org/wiki/File:BALNE%C3%81RIO_CAMBORI%C3%9A_(Bondinho_A%C3%A9reo,_Esta%C3%A7%C3%A3o_Laranjeiras),_Santa_Catarina,_Brasil_by_Ude_Dalcomuni_Cit_-_panoramio.jpg",
-    "author": "Nivaldo Cit filho",
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Floresta_e_mar.JPG",
+    "author": "Raku90",
     "license": "CC BY-SA 3.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:BALNE%C3%81RIO_CAMBORI%C3%9A_(Bondinho_A%C3%A9reo,_Esta%C3%A7%C3%A3o_Laranjeiras),_Santa_Catarina,_Brasil_by_Ude_Dalcomuni_Cit_-_panoramio.jpg",
-        "fetched_at": "2026-12-01"
+        "ref": "https://commons.wikimedia.org/wiki/File:Floresta_e_mar.JPG",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -175,47 +275,47 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_de_Taquaras_-_Balne%C3%A1rio_Cambori%C3%BA.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "praia-de-taquarinhas": {
-    "file": "Praia Deserta.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Praia_Deserta.jpg/1280px-Praia_Deserta.jpg",
+    "file": "Praia de Taquarinhas.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Praia_de_Taquarinhas.jpg/1280px-Praia_de_Taquarinhas.jpg",
     "width": 1280,
     "height": 853,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Praia_Deserta.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Praia_de_Taquarinhas.jpg",
     "author": "SandroSalomon",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Praia_Deserta.jpg",
-        "fetched_at": "2026-12-01"
+        "ref": "https://commons.wikimedia.org/wiki/File:Praia_de_Taquarinhas.jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
   "praia-do-buraco": {
-    "file": "BALNEÁRIO CAMBORIÚ (Praia do Buraco), Santa Catarina, Brasil by Maria de Lourdes Dalcomuni (Ude) - panoramio (1).jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/BALNE%C3%81RIO_CAMBORI%C3%9A_%28Praia_do_Buraco%29%2C_Santa_Catarina%2C_Brasil_by_Maria_de_Lourdes_Dalcomuni_%28Ude%29_-_panoramio_%281%29.jpg/1280px-BALNE%C3%81RIO_CAMBORI%C3%9A_%28Praia_do_Buraco%29%2C_Santa_Catarina%2C_Brasil_by_Maria_de_Lourdes_Dalcomuni_%28Ude%29_-_panoramio_%281%29.jpg",
+    "file": "DanielVianna PraiadoBuraco BalnearioCamboriu SC (27170486468).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/DanielVianna_PraiadoBuraco_BalnearioCamboriu_SC_%2827170486468%29.jpg/1280px-DanielVianna_PraiadoBuraco_BalnearioCamboriu_SC_%2827170486468%29.jpg",
     "width": 1280,
-    "height": 960,
-    "page_url": "https://commons.wikimedia.org/wiki/File:BALNE%C3%81RIO_CAMBORI%C3%9A_(Praia_do_Buraco),_Santa_Catarina,_Brasil_by_Maria_de_Lourdes_Dalcomuni_(Ude)_-_panoramio_(1).jpg",
-    "author": "Nivaldo Cit filho",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "height": 853,
+    "page_url": "https://commons.wikimedia.org/wiki/File:DanielVianna_PraiadoBuraco_BalnearioCamboriu_SC_(27170486468).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
     "quality": null,
-    "score": 55,
-    "reviewed": false,
+    "score": 80,
+    "reviewed": true,
     "sources": [
       {
         "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:BALNE%C3%81RIO_CAMBORI%C3%9A_(Praia_do_Buraco),_Santa_Catarina,_Brasil_by_Maria_de_Lourdes_Dalcomuni_(Ude)_-_panoramio_(1).jpg",
-        "fetched_at": "2026-12-01"
+        "ref": "https://commons.wikimedia.org/wiki/File:DanielVianna_PraiadoBuraco_BalnearioCamboriu_SC_(27170486468).jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -235,7 +335,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:ESTALEIRINHO_-_CAMBURIU_-_SC_-_panoramio.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -255,7 +355,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_do_Pinho.JPG",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -275,7 +375,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_grossa_-_panoramio.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -295,7 +395,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Sao_Roque_A_muralha_de_pedra.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
+      }
+    ]
+  },
+  "praia-vermelha": {
+    "file": "RenatoSoares PraiaVermelha Penha SC (40434982784).jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/RenatoSoares_PraiaVermelha_Penha_SC_%2840434982784%29.jpg/1280px-RenatoSoares_PraiaVermelha_Penha_SC_%2840434982784%29.jpg",
+    "width": 1280,
+    "height": 854,
+    "page_url": "https://commons.wikimedia.org/wiki/File:RenatoSoares_PraiaVermelha_Penha_SC_(40434982784).jpg",
+    "author": "MTur Destinos",
+    "license": "Public domain",
+    "license_url": null,
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:RenatoSoares_PraiaVermelha_Penha_SC_(40434982784).jpg",
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -315,7 +435,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:ESTALEIRINHO_-_CAMBURIU_-_SC_-_panoramio.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   },
@@ -335,7 +455,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_grossa_-_panoramio.jpg",
-        "fetched_at": "2026-12-01"
+        "fetched_at": "2026-12-02"
       }
     ]
   }

@@ -143,7 +143,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
       )}
       {cta && (
         <p className={`${s.contentInvite} ${s.guideInline}`}>
-          Sem tempo de ler tudo? <Link href={cta}>Monte o roteiro de {city} em 2 minutos</Link>, com essas regras aplicadas.
+          Sem tempo de ler tudo? <Link href={cta}>Monte o roteiro de {city} em 2 minutos</Link>, grátis e sem cadastro, com essas regras aplicadas.
         </p>
       )}
       {page.blocos.map((block, i) => (
@@ -219,8 +219,8 @@ export default async function ContentPageView({ params }: { params: Params }) {
       )}
       {cta && (
         <div className={s.guideAsideCta}>
-          <strong>Seu roteiro de {city}</strong>
-          <p>Diga quem vai, quantos dias e quanto quer gastar. A gente monta a viagem com essas regras aplicadas.</p>
+          <strong>Seu roteiro de {city}, grátis</strong>
+          <p>Diga quem vai, quantos dias e quanto quer gastar. Sem cadastro: a gente monta a viagem com essas regras aplicadas.</p>
           <Link className={s.btn} href={cta}>
             Montar meu roteiro
           </Link>
@@ -370,7 +370,7 @@ function Block({ id, block, destino, city, first, trip }: { id: string; block: C
                     fetchPriority={first && i === 0 ? "high" : undefined}
                     decoding="async"
                   />
-                  <details className={s.photoInfo} name="credito-foto">
+                  <details className={i === 0 ? s.photoInfo : `${s.photoInfo} ${s.photoInfoThumb}`} name="credito-foto">
                     <summary aria-label={`Crédito da foto: ${place.name}`}>i</summary>
                     {photo.source === "unsplash" ? (
                       <span>

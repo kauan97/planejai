@@ -420,6 +420,22 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const guides = await b.ev(`document.querySelectorAll("h3 a[href^='/destinos/bombinhas/']").length`);
     return { ok: guides >= 5 && (await b.ev(overflow)) <= 0, detail: `${guides} guias` };
   });
+  await b.go("/destinos/balneario-camboriu");
+  await check(b, "Conteúdo: hub de Balneário Camboriú com 6 guias", async () => {
+    const guides = await b.ev(`document.querySelectorAll("h3 a[href^='/destinos/balneario-camboriu/']").length`);
+    return { ok: guides >= 6 && (await b.ev(overflow)) <= 0, detail: `${guides} guias` };
+  });
+  await b.go("/destinos/balneario-camboriu/o-que-fazer");
+  await check(b, "Conteúdo: BC o que fazer com fotos revisadas e sem rolagem lateral", async () => {
+    const photos = await b.ev(`document.querySelectorAll("article img").length`);
+    return { ok: photos >= 4 && (await b.ev(overflow)) <= 0, detail: `${photos} fotos` };
+  });
+  await b.go("/destinos/balneario-camboriu/3-dias");
+  await check(b, "Conteúdo: BC 3 dias com o dia do Beto Carrero no meio", async () => {
+    const days = await b.ev(`document.querySelectorAll("ol[class*=exampleDays] > li").length`);
+    const park = await b.ev(`[...document.querySelectorAll("ol[class*=exampleDays] > li")].findIndex((li) => /Beto Carrero/.test(li.textContent))`);
+    return { ok: days === 3 && park === 1, detail: `${days} dias · parque no dia ${park + 1}` };
+  });
   b.close();
 }
 

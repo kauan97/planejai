@@ -1,0 +1,136 @@
+{
+  "destino": "balneario-camboriu",
+  "pagina": "com-criancas",
+  "tipo": "como-se-preparar",
+  "title": "Balneário Camboriú com crianças: praias calmas, passeios e cuidados",
+  "description": "Balneário Camboriú com crianças: Laranjeiras e Itapema de mar calmo, bondinho, aquário, roda-gigante, Beto Carrero como dia inteiro e cuidados com o sol.",
+  "h1": "Balneário Camboriú com crianças: praias de mar calmo, passeios e cuidados",
+  "queryAlvo": "balneário camboriú com crianças",
+  "publicadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-02",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, parques, aquário, zoológico e atrações)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Viagens e Caminhos: Interpraias e as praias de Balneário Camboriú (mar de cada praia), atualizado em 18/03/2026",
+      "url": "https://www.viagensecaminhos.com/interpraias-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Viagens e Caminhos: Itapema (Meia Praia e Praia Central de Itapema), atualizado em 26/10/2026",
+      "url": "https://www.viagensecaminhos.com/itapema-sc/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Parque Unipraias, site oficial: estações, bondinho e atrações (Fantástica Floresta, Parque Escola, Super Gyro Tower)",
+      "url": "https://www.unipraias.com.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Prefeitura de Balneário Camboriú: alargamento da faixa de areia da Praia Central, concluído em dezembro de 2021",
+      "url": "https://antigo.bc.sc.gov.br/arquivos/conteudo_downloads/JS2HK7WR.pdf",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Beto Carrero World, site oficial: localização em Penha, a 37 km de Balneário Camboriú",
+      "url": "https://betocarrero.com.br/instituto/localizacao",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Melhores Destinos: quando ir ao Beto Carrero (meses e dias mais cheios)",
+      "url": "https://guia.melhoresdestinos.com.br/quando-ir-ao-beto-carrero-melhor-epoca.html",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "JuriNews: situação do naturismo na Praia do Pinho (decisão liminar de janeiro de 2026)",
+      "url": "https://jurinews.com.br/sc/desembargador-concede-salvo-conduto-e-libera-nudismo-em-praia-de-balneario-camboriu/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-02"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Balneário Camboriú com crianças funciona porque quase tudo o que elas querem fica na orla: o bondinho do Unipraias, o aquário, a roda-gigante e a Praia Central, com areia larga desde o alargamento de 2021. Para nadar com criança pequena, as águas mais calmas são **Laranjeiras**, na Interpraias, e a **Praia Central de Itapema**; **Taquaras** é calma, mas funda perto da areia; o **Beto Carrero World**, em Penha, ocupa um dia inteiro e encaixa melhor no meio da viagem.\n\nNo nosso planejador, a versão para família fica em **Pioneiros**, na ponta norte da orla, perto da roda-gigante e do lado da orla mais perto de Penha. Com criança, o roteiro fica perto da base e evita cruzar a cidade várias vezes no mesmo dia. Com bebê de menos de 3 anos, o parque não entra sozinho: é um dia longo de fila e sol, sem lugar para a soneca. Se vocês quiserem ir mesmo assim, é só pedir."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias para criança em Balneário Camboriú e Itapema",
+      "intro": "**Laranjeiras** é uma baía pequena de água calma, com bares na areia e calçadão; chegar de bondinho já vira passeio. **Taquaras** também é calma e clara, mas funda perto da areia: serve para quem nada bem ou com um adulto dentro da água; para criança pequena, fique em Laranjeiras ou na Praia Central de Itapema. Na **Praia Central** de BC, a areia larga dá espaço para brincar longe da água; para o banho, fiquem perto do posto de guarda-vidas, respeitem as bandeiras e nunca entrem com bandeira vermelha. Placas indicam se o trecho está próprio para banho. Em Itapema, a **Praia Central de Itapema** costuma ter trechos de água calma, e a **Meia Praia** tem calçadão de ponta a ponta.",
+      "ids": [
+        "praia-de-laranjeiras",
+        "praia-de-taquaras",
+        "praia-central-centro",
+        "praia-central",
+        "meia-praia"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Na água e no sol",
+      "itens": [
+        "Para criança, deixe Buraco, Amores, Taquarinhas e Praia Grossa para olhar da areia: são praias de onda forte, e o Buraco é isolado, sem estrutura e de mar agitado.",
+        "No Estaleiro e no Estaleirinho, o mar costuma quebrar forte: com criança, fiquem na areia.",
+        "A Praia do Pinho, na Interpraias, é conhecida como praia de naturismo, com situação legal em disputa: o nosso planejador nunca a sugere para grupos com crianças.",
+        "No verão, praia cedo e no fim da tarde; o meio do dia fica para almoço, aquário ou descanso na sombra.",
+        "O alargamento deu sol por mais tempo na Praia Central, e a sombra dos prédios só chega no fim da tarde (no inverno, antes): leve guarda-sol ou barraca para o meio do dia.",
+        "Antes do banho, e sempre depois de chuva forte, consulte o boletim de balneabilidade do IMA para o ponto da praia onde vocês vão ficar."
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Passeios em BC com crianças: bondinho, aquário, roda-gigante e zoológico",
+      "intro": "O **Parque Unipraias** é o passeio que mais rende com criança: o bondinho sai da Barra Sul, para na estação Mata Atlântica, no alto do morro, e desce em Laranjeiras. Vá de manhã ou no começo da tarde: a última subida é à tarde, e o bondinho para com tempo ruim e em dias de manutenção. O parque lista ainda atrações como a Fantástica Floresta e o Parque Escola; veja no site para que idade serve cada uma. O **Oceanic Aquarium**, na Barra Sul, é coberto e salva o dia de chuva. A **FG Big Wheel**, em Pioneiros, é a roda-gigante da orla. O **Zoo Balneário Camboriú** fica na rodovia que leva às praias agrestes, e o **Parque Aventura Jurássica**, com tema de dinossauros, no bairro dos Estados. Idade mínima, altura por atração e ingressos mudam: confira no site oficial de cada um.",
+      "ids": [
+        "parque-unipraias",
+        "oceanic-aquarium",
+        "fg-big-wheel",
+        "zoo-balneario-camboriu",
+        "parque-aventura-jurassica"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Beto Carrero World: um dia inteiro em Penha",
+      "intro": "O **Beto Carrero World** fica em Penha, a 37 km de Balneário Camboriú pela estrada, segundo o site do parque. Conte o dia todo: chegue perto da abertura, almoce lá dentro e volte para jantar perto da hospedagem. Nunca no dia da chegada nem no da volta; o dia seguinte pede programa leve, perto da base. Janeiro, fevereiro, julho, dezembro e os feriados são as datas mais cheias. A **Praia da Armação do Itapocorói**, ao lado, serve para esticar as pernas na saída. Tudo sobre ida, calendário e lotação está em [Beto Carrero saindo de Balneário Camboriú](/destinos/balneario-camboriu/beto-carrero).",
+      "ids": [
+        "beto-carrero-world",
+        "praia-da-armacao-do-itapocoroi"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Carro, base e jantar com a família",
+      "itens": [
+        "Até 10 anos ou 1,45 m, a criança vai no banco de trás, em cadeirinha ou assento de elevação adequado (Código de Trânsito, art. 64): se alugar carro, reserve o item junto.",
+        "Escolha a hospedagem a poucos minutos a pé da areia que vocês vão usar; a comparação de bases está em [onde ficar em Balneário Camboriú](/destinos/balneario-camboriu/onde-ficar).",
+        "Jante cedo e perto da hospedagem: ninguém pega estrada à noite depois de um dia de sol, e a criança come antes de o cansaço bater.",
+        "Para a Interpraias, vá de carro e volte antes de escurecer: a estrada é de curvas e subidas.",
+        "A lista completa de praias por tipo de mar está em [praias de Balneário Camboriú](/destinos/balneario-camboriu/praias); o resto da viagem, em [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro em Balneário Camboriú com a idade de cada criança",
+      "texto": "Informe a idade das crianças: o roteiro escolhe praias de água calma, encaixa o dia de parque no meio da viagem e deixa a praia de onda forte de fora.",
+      "dias": 4
+    }
+  ]
+}

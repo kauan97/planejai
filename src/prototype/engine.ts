@@ -723,6 +723,11 @@ function beachScore(t: TripParams, p: Candidate, month: number): number | null {
   const smallKids = hasSmallKids(t);
   if ((t.evitar.includes("rough_sea") || smallKids) && isSurf(p)) return smallKids ? null : -5;
   const F = localFactsOf(D.destination.id as DestinationId);
+  // Known rough sea (local facts): never with children or older travelers, last resort for "mar agitado, não".
+  if (F.rough.has(p.id)) {
+    if (t.criancas.some((age) => age < 12) || t.idosos > 0) return null;
+    if (t.evitar.includes("rough_sea")) return -5;
+  }
   if (F.beachAccess[p.id] && needsEasyAccess(t)) return null;
   // Naturist beaches are never picked by the engine: only when the traveler asks for one (request or pin).
   if (F.naturism.has(p.id)) return null;

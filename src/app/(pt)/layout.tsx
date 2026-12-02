@@ -8,11 +8,11 @@ export { viewport } from "../_root/RootDocument";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Roteiro SC: sua viagem por Santa Catarina pronta, do seu jeito",
+    default: "Roteiro de viagem grátis por Santa Catarina | Roteiro SC",
     template: "%s | Roteiro SC",
   },
   description:
-    "Diga quem vai, quantos dias e quanto quer gastar. O Roteiro SC monta a viagem inteira por Santa Catarina saindo de onde você está.",
+    "Planejador de viagem gratuito para Santa Catarina: diga quem vai, quantos dias e quanto quer gastar e receba o roteiro dia a dia, sem cadastro.",
   // Shared on WhatsApp: title and description must make sense on their own. OG image comes with the brand.
   openGraph: { type: "website", locale: "pt_BR", siteName: "Roteiro SC" },
 };

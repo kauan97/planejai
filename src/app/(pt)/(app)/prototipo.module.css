@@ -4486,8 +4486,36 @@
   animation: when-pane-in-right 0.2s var(--ease) both;
 }
 
-.photoInfo a {
+.photoInfo a,
+.contentPage .photoInfo a {
   color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/*
+ * Thumbnails (content pages, ~90-200 px wide): the credit cannot fit inside the photo, so it opens as a
+ * small card under it, with its own width, instead of wrapping word by word (02/12/2026).
+ */
+.photoInfoThumb {
+  position: static;
+}
+
+.photoInfoThumb summary {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+
+.photoInfoThumb > span {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 3;
+  width: max-content;
+  max-width: min(260px, calc(100vw - 48px));
+  background: rgb(0 0 0 / 0.88);
+  box-shadow: var(--shadow-md);
 }
 
 .destPhotoInfo {

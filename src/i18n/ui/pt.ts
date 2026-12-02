@@ -75,7 +75,7 @@ export const ui = {
     overline: "Santa Catarina, do litoral à serra",
     headline: ["Diz quem vai e ", "quanto quer gastar", ". A gente monta o ", "roteiro", "."] as [string, string, string, string, string],
     lead: "Um roteiro dia a dia, com chegada, hospedagem, passeios e orçamento, pronto em menos de dois minutos.",
-    promises: ["Sem cadastro", "Sai de onde você está", "PDF para levar offline"],
+    promises: ["Grátis, sem cadastro", "Sai de onde você está", "PDF para levar offline"],
     start: "Montar minha viagem",
     examples: "Ou abra um roteiro pronto",
     family: { title: "Família em Bombinhas", detail: "4 dias · Conforto · janeiro" },
