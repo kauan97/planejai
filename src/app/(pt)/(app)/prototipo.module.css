@@ -3862,7 +3862,7 @@
 .justSwapped > :last-child::before {
   content: "";
   position: absolute;
-  inset: -6px -8px 14px;
+  inset: -4px 0 14px; /* inside the stop: never past the day card's edges */
   z-index: -1;
   border-radius: var(--r-md);
   pointer-events: none;
@@ -5258,7 +5258,7 @@
 .stopSelected > :last-child::after {
   content: "";
   position: absolute;
-  inset: -6px -8px 14px;
+  inset: -4px 0 14px; /* inside the stop: never past the day card's edges */
   z-index: -1;
   border-radius: var(--r-md);
   background: color-mix(in srgb, var(--brand-soft) 75%, transparent);

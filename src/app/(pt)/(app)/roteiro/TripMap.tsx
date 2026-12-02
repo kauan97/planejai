@@ -237,9 +237,14 @@ export function TripMap({
     if (!selected || !current || !ready) return;
     const target = current.markers.find((x) => x.anchor === selected);
     if (!target) return;
-    for (const x of current.markers) if (x !== target && x.popup.isOpen()) x.popup.remove();
-    if (!target.popup.isOpen()) target.marker.togglePopup();
-    current.map.easeTo({ center: target.at, zoom: Math.max(current.map.getZoom(), 12.5), duration: reducedMotion() ? 0 : 700 });
+    // Next frame: a click on the pin itself already toggles its popup (MapLibre's own handler runs after
+    // ours); opening it here first made that toggle close it again.
+    const frame = requestAnimationFrame(() => {
+      for (const x of current.markers) if (x !== target && x.popup.isOpen()) x.popup.remove();
+      if (!target.popup.isOpen()) target.marker.togglePopup();
+      current.map.easeTo({ center: target.at, zoom: Math.max(current.map.getZoom(), 12.5), duration: reducedMotion() ? 0 : 700 });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [selected, ready]);
 
   const highlighted = followScroll ? (showAll ? null : inView) : focusDay;
