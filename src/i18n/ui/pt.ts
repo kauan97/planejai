@@ -421,7 +421,7 @@ export const ui = {
     site: "Site",
     googleMaps: "Ver no Google Maps",
     waze: "Ir com o Waze",
-    leaveFree: "Deixar livre",
+    leaveFree: "Deixar horário livre",
     keepIdea: "Guardar nas ideias",
     moveTo: "Mover para…",
   },

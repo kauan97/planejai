@@ -207,9 +207,9 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const note = await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`);
     return { ok: (await names()) !== beforeSwap && /trocad/.test(note), detail: note };
   });
-  await b.ev(`(() => { const a = [...${day2}.querySelectorAll("a")].find((x) => x.textContent.trim() === "Deixar livre"); a?.click(); })()`);
+  await b.ev(`(() => { const a = [...${day2}.querySelectorAll("a")].find((x) => x.textContent.trim() === "Deixar horário livre"); a?.click(); })()`);
   await b.until(`${day2}.querySelectorAll("[class*=freeSlot]").length > 0`);
-  await check(b, "Deixar livre: horário vira Tempo livre", async () => ({ ok: (await b.ev(`${day2}.querySelectorAll("[class*=freeSlot]").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`) }));
+  await check(b, "Deixar horário livre: vira Tempo livre", async () => ({ ok: (await b.ev(`${day2}.querySelectorAll("[class*=freeSlot]").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`) }));
   await b.ev(`${day2}.querySelector("[class*=moveMenu] a")?.click()`);
   await b.until(`/foi para o dia/.test(document.querySelector("[class*=swapNote]")?.textContent ?? "")`);
   await check(b, "Mover para outro dia", async () => {

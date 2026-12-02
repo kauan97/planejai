@@ -421,7 +421,7 @@ export const ui: UiText = {
     site: "Sitio web",
     googleMaps: "Ver en Google Maps",
     waze: "Ir con Waze",
-    leaveFree: "Dejar libre",
+    leaveFree: "Dejar horario libre",
     keepIdea: "Guardar en las ideas",
     moveTo: "Mover a…",
   },
