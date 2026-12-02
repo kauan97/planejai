@@ -112,7 +112,9 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
   - fundo sólido onde não há `color-mix` (iOS anterior a 16.2);
   - `-webkit-backdrop-filter` onde faltava;
   - menus limitados à largura da tela.
-- **Pendente:** o WebKit no Linux precisa de `sudo npx playwright install-deps webkit`. Até lá, os tamanhos de iPhone rodam no Chromium.
+- **WebKit no Linux:** precisa de `sudo apt-get install -y libevent-2.1-7t64 libavif16` (instalado em 02/12/2026). O VS Code em snap vaza a `libpthread` antiga do snap no ambiente, e o processo de rede do WebKit quebra com "internal error". Por isso o `qa:layout` abre os navegadores sem as variáveis `SNAP*`, `GTK_*`, `GIO_*` e `LOCPATH`.
+- **Resultado com WebKit:** 275 de 275 sem problema.
+- **Bolinha numerada da parada:** era um oval de 20×24 com número de 16 px, porque o atalho `font: … inherit` é inválido e foi descartado. Agora é um círculo de 20 px com número de 11 px centralizado, e uma checagem do `qa:layout` impede que volte a ficar ovalada.
 
 **Reserva replaneja:**
 - com `hosp`, o hotel vira a base efetiva: região de cada dia, clima e vento, bônus do bairro, e as 3 versões ("Tudo planejado a partir da sua hospedagem");

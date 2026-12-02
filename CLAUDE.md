@@ -376,7 +376,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 - `npm run preview`: build com OpenNext e roda local no runtime do Workers.
 - `npm run deploy`: build e deploy no Workers. Exige `wrangler login` na conta pessoal da Cloudflare.
 - `npm test`, `npm run typecheck`, `npm run data:validate`: rode os três antes de considerar uma entrega pronta.
-- `npm run qa:layout`: as duas jornadas (roteiro e artigos) em WebKit, Chromium e Firefox, de 320 a 1440 px (iPhone SE/12/Pro Max, iPad, Androids, desktop), procurando rolagem lateral, sobreposição, controle cortado e texto vazando. Obrigatório em toda mudança visual, com zero problemas (02/12/2026). O WebKit no Linux precisa de `sudo npx playwright install-deps webkit` uma vez.
+- `npm run qa:layout`: as duas jornadas (roteiro e artigos) em WebKit, Chromium e Firefox, de 320 a 1440 px (iPhone SE/12/Pro Max, iPad, Androids, desktop), procurando rolagem lateral, sobreposição, controle cortado e texto vazando. Obrigatório em toda mudança visual, com zero problemas (02/12/2026). O WebKit no Linux precisa, uma vez, de `sudo apt-get install -y libevent-2.1-7t64 libavif16`; o script limpa as variáveis do VS Code em snap, que quebravam o WebKit.
 - `npm run qa:journey`: percorre a jornada no Chrome headless (precisa do `npm run dev` rodando) e grava relatório e prints em `.cache/qa/<data>/`.
 - `npm run -s eval:personas`: mede o "Conte sua viagem" contra os textos das 5 personas.
 - `npm run data:overture -- --dest=<id>`: importa lugares do Overture Maps (depois, `npm run data:runtime`).

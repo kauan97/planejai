@@ -196,6 +196,13 @@ function inspect(isPhone) {
     }
   }
 
+  // 4b. Round markers stay round (the stop number on the itinerary: once an oval with a 16 px number).
+  for (const el of document.querySelectorAll("[class*=stopDot]")) {
+    if (!visible(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (Math.abs(r.width - r.height) > 1) problems.push({ kind: "marcador ovalado", detail: `${label(el)} (${Math.round(r.width)}×${Math.round(r.height)}px)`, boxes: [box(el)] });
+  }
+
   // 5. Small touch targets (warning only).
   const warnings = [];
   if (isPhone) {
@@ -221,6 +228,13 @@ async function drawAndShoot(page, problems, file) {
 }
 
 const ENGINES = { webkit, chromium, firefox };
+/**
+ * A terminal opened from VS Code installed as a snap leaks the snap's libraries (GTK/GIO paths, an old
+ * libpthread): WebKit's network process then crashes ("WebKit encountered an internal error"). Launch the
+ * browsers with those variables removed.
+ */
+const cleanEnv = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(SNAP|GTK_|GDK_|GIO_|LOCPATH|GSETTINGS_SCHEMA_DIR|LD_LIBRARY_PATH|LD_PRELOAD)/.test(k)));
+if (process.env.XDG_DATA_DIRS_VSCODE_SNAP_ORIG) cleanEnv.XDG_DATA_DIRS = process.env.XDG_DATA_DIRS_VSCODE_SNAP_ORIG;
 const results = [];
 let skippedWebkit = false;
 
@@ -228,13 +242,13 @@ async function runDevice(entry) {
   let engine = entry.engine;
   let browser;
   try {
-    browser = await ENGINES[engine].launch();
+    browser = await ENGINES[engine].launch({ env: cleanEnv });
   } catch (e) {
     if (engine !== "webkit") throw e;
     // WebKit missing system libraries: still check the iPhone sizes on Chromium, and say so.
     skippedWebkit = true;
     engine = "chromium";
-    browser = await chromium.launch();
+    browser = await chromium.launch({ env: cleanEnv });
   }
   const { defaultBrowserType: _ignored, ...options } = entry.device;
   if (engine === "firefox") delete options.isMobile;
@@ -280,7 +294,7 @@ await Promise.all(
 
 const failed = results.filter((r) => r.problems.length);
 const lines = [`# Layout: ${results.length} telas × aparelhos, ${failed.length} com problema`, "", `Base: ${BASE}`, ""];
-if (skippedWebkit) lines.push("> **WebKit não abriu** (faltam bibliotecas do sistema: `sudo npx playwright install-deps webkit`). Os tamanhos de iPhone e iPad rodaram no Chromium.", "");
+if (skippedWebkit) lines.push("> **WebKit não abriu** (faltam bibliotecas do sistema: `sudo apt-get install -y libevent-2.1-7t64 libavif16`). Os tamanhos de iPhone e iPad rodaram no Chromium.", "");
 for (const r of failed) {
   lines.push(`## ✗ ${r.tag}`, ...r.problems.slice(0, 15).map((p) => `- **${p.kind}**: ${p.detail}`), r.shot ? `- print: ${r.shot}` : "", "");
 }
