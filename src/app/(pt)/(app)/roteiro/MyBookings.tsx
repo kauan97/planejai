@@ -72,10 +72,14 @@ export function MyBookings({
   }, [savedId]);
 
   // What the form's "Já tenho passagem ou hospedagem" left for us (hotel as typed, ticket numbers): applied once.
-  useEffect(() => {
-    const p = takePendingBooking();
-    if (!p) return;
+  // The typed hotel is matched against every lodging we know, the search-only ones (Overture) included: they
+  // load on demand, so an unmatched name waits for them (at most a few seconds) before giving up and keeping
+  // the name only. A matched hotel becomes the base and the whole itinerary is re-planned from it.
+  const pending = useRef<ReturnType<typeof takePendingBooking>>(null);
+  const settle = (p: NonNullable<ReturnType<typeof takePendingBooking>>, final: boolean) => {
     const match = p.lodging ? (lodgings.find((l) => normalizeName(l.name) === normalizeName(p.lodging!)) ?? lodgings.find((l) => normalizeName(p.lodging!).includes(normalizeName(l.name)))) : undefined;
+    if (p.lodging && !match && !final) return false;
+    pending.current = null;
     setHotel(match?.name ?? p.lodging ?? "");
     setHotelId(match?.id ?? null);
     applyBooking({
@@ -83,8 +87,22 @@ export function MyBookings({
       arrival: current.chega || p.arrivalNumber ? { time: current.chega, number: p.arrivalNumber } : null,
       departure: current.parte || p.departureNumber ? { time: current.parte, number: p.departureNumber } : null,
     });
+    return true;
+  };
+  useEffect(() => {
+    const p = takePendingBooking();
+    if (!p) return;
+    if (settle(p, false)) return;
+    pending.current = p;
+    onOpen(); // fetch the search-only lodging, then the effect below tries again
+    const timer = setTimeout(() => pending.current && settle(pending.current, true), 6000);
+    return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    if (pending.current) settle(pending.current, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lodgings]);
 
   const ticket = B.ticket[mode] ?? null;
   const suggestions =
@@ -131,6 +149,8 @@ export function MyBookings({
     set("hosp", next.lodging?.placeId ?? null);
     set("chega", next.arrival?.time ?? null);
     set("parte", next.departure?.time ?? null);
+    // A ticket fixes how the traveler arrives: keep that mode even if the budget or the versions change.
+    if ((next.arrival?.time || next.departure?.time) && (mode === "flight" || mode === "bus")) url.searchParams.set("chegada", mode);
     url.searchParams.delete("fixo"); // a new base or new times make a fresh itinerary
     setBooking(next);
     setEditing(false);
@@ -144,7 +164,7 @@ export function MyBookings({
   const clear = () => {
     if (savedId) updateTrip(savedId, { booking: EMPTY });
     const url = new URL(window.location.href);
-    ["hosp", "chega", "parte"].forEach((k) => url.searchParams.delete(k));
+    ["hosp", "chega", "parte", "fixo"].forEach((k) => url.searchParams.delete(k)); // back to the suggested base: re-plan
     setBooking(EMPTY);
     setHotel("");
     setHotelId(null);

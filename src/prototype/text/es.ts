@@ -88,6 +88,7 @@ export const es: DomainText = {
     cheapest: "La versión más económica",
     cheaperTitle: (title: string) => `${title}, gastando menos`,
     base: (name: string, region: string | null) => (region ? `Base en ${name} (${region})` : `Base en ${name}`),
+    ownBase: (name: string) => `Todo planeado desde tu alojamiento: ${name}`,
     centerOf: (place: string) => `Centro de ${place}`,
   },
   exits: {

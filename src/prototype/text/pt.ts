@@ -67,6 +67,7 @@ export const pt = {
     cheapest: "A versão mais em conta",
     cheaperTitle: (title: string) => `${title}, gastando menos`,
     base: (name: string, region: string | null) => (region ? `Base em ${name} (${region})` : `Base em ${name}`),
+    ownBase: (name: string) => `Tudo planejado a partir da sua hospedagem: ${name}`,
     centerOf: (place: string) => `Centro de ${place}`,
   },
   exits: {

@@ -107,6 +107,25 @@ describe("Já tenho reserva (hotel and ticket times)", () => {
     expect(it0.days.at(-1)!.stops.every((s) => s.end <= "10:00")).toBe(true);
   });
 
+  it("re-plans the whole trip from a hotel in another region (days, version name), and back when removed", async () => {
+    const { destinationData } = await import("./registry");
+    const data = destinationData("florianopolis");
+    const plain = buildVersions(t)[0]!;
+    const far = data.places.lodging.find((l) => l.region && l.region !== plain.region && l.region !== "continente" && l.region !== "centro")!;
+    expect(far, "um hotel numa região diferente da versão").toBeDefined();
+    const booked: TripParams = { ...t, hosp: far.id };
+    const v = buildVersions(booked)[0]!;
+    expect(v.baseName).toBe(far.name);
+    expect(v.region).toBe(far.region);
+    expect(v.reasons.some((r) => r.includes(far.name))).toBe(true);
+    const withHotel = buildItinerary(booked, v, { today: "2026-11-09" });
+    const without = buildItinerary(t, plain, { today: "2026-11-09" });
+    // The day regions follow the hotel: at least one day changes region, and day 1 starts from the hotel.
+    expect(withHotel.days.map((d) => d.region)).not.toEqual(without.days.map((d) => d.region));
+    expect(withHotel.days[0]!.region).toBe(far.region);
+    expect(withHotel.baseGeo).toEqual(far.geo);
+  });
+
   it("ignores an unknown hotel id and malformed times", async () => {
     const { decodeTrip } = await import("./trip");
     expect(decodeTrip({ hosp: "../x", chega: "25:00", parte: "9h" })).toMatchObject({ hosp: undefined, chega: undefined, parte: undefined });

@@ -350,8 +350,11 @@ export function buildVersions(t: TripParams): Version[] {
   const [first, second] = ranked as [Archetype, Archetype];
 
   const V = X.version;
+  // "Já tenho reserva": every version starts from the traveler's hotel (name, region, local transport).
+  const hotel = t.hosp ? (D.places.lodging.find((p) => p.id === t.hosp) ?? D.extras.get(t.hosp) ?? null) : null;
   const make = (a: Archetype, cheap: boolean): Version => {
-    const base = baseOf(a);
+    const suggested = baseOf(a);
+    const base = hotel ? { ...suggested, name: hotel.name, region: (hotel.region ?? suggested.region) as RegionId, geo: hotel.geo } : suggested;
     const words = X.archetypes[destinoOf(t)]?.[a.id] ?? { title: a.title, pitch: a.pitch };
     const arrival = arrivalFor(t, cheap);
     const local = localTransportFor(t, arrival, cheap, base.region);
@@ -370,7 +373,7 @@ export function buildVersions(t: TripParams): Version[] {
       arrival,
       local,
       costs: costsFor(t, category, arrival, local, a.lodgingFactor ?? 1),
-      reasons: [reason, arrival.reason, V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
+      reasons: [reason, arrival.reason, hotel ? V.ownBase(hotel.name) : V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
     };
   };
 
@@ -1039,19 +1042,24 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const pins = options.pins ?? [];
   const { dates, choice } = tripDates(t, options.today ?? new Date().toISOString().slice(0, 10));
   const month = Number(dates[0]!.slice(5, 7));
-  const climate = D.climate.find((c) => c.region === version.region && c.month === month) ?? null;
+  // "Já tenho reserva": the traveler's hotel is the base; otherwise the version's neighborhood. The whole trip
+  // is re-planned around it (02/12/2026): the region of each day, the climate and wind, the neighborhood bonus
+  // and the distances all start from the hotel, not from the version's suggested neighborhood.
+  const ownLodging = t.hosp ? (D.places.lodging.find((p) => p.id === t.hosp) ?? D.extras.get(t.hosp) ?? null) : null;
+  const versionBase = baseById(version.baseId);
+  const base = ownLodging ? { id: ownLodging.id, name: ownLodging.name, region: ownLodging.region ?? versionBase.region, geo: ownLodging.geo } : versionBase;
+  const baseName = ownLodging ? ownLodging.name : version.baseName;
+  const baseRegion = (base.region ?? version.region) as RegionId;
+  /** The neighborhood whose places carry the base's identity: the hotel's own one when there is a hotel. */
+  const baseNeighborhood = ownLodging ? (ownLodging.neighborhood ?? null) : version.baseId;
+  const climate = D.climate.find((c) => c.region === baseRegion && c.month === month) ?? D.climate.find((c) => c.region === version.region && c.month === month) ?? null;
   const windFrom = climate?.wind_from ?? null;
   const used = new Set(skip);
   const pinned = new Set(pins.flatMap((d) => [...d.stops, d.rain]).filter((id): id is string => id !== null));
   /** Pinned places are reserved for their own slot, so no other slot takes them first. */
   const taken = (id: string) => used.has(id) || pinned.has(id) || anchored.has(id);
-  const regions = [...dayRegions(t, version.region, windFrom)];
+  const regions = [...dayRegions(t, baseRegion, windFrom)];
   const warnings: string[] = [];
-  // "Já tenho reserva": the traveler's hotel is the base; otherwise the version's neighborhood.
-  const ownLodging = t.hosp ? (D.places.lodging.find((p) => p.id === t.hosp) ?? D.extras.get(t.hosp) ?? null) : null;
-  const versionBase = baseById(version.baseId);
-  const base = ownLodging ? { id: ownLodging.id, name: ownLodging.name, region: ownLodging.region ?? versionBase.region, geo: ownLodging.geo } : versionBase;
-  const baseName = ownLodging ? ownLodging.name : version.baseName;
   /** Places in the version's own neighborhood carry its identity (oysters and sunset in Santo Antônio). */
   const profile = profileOf(t);
   const fitCtx = { category: version.category, hasCar: version.local === "own_car" || version.local === "rental_car", needsEasyAccess: needsEasyAccess(t) };
@@ -1071,7 +1079,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const withBase = (slot: Slot, p: Candidate, score: number | null) => {
     if (score === null || (version.maxKmFromBase !== null && haversineKm(base.geo, p.geo) > version.maxKmFromBase)) return null;
     const bonus = draftFit(slot, p);
-    return bonus === null ? null : score + (p.neighborhood === version.baseId ? 3 : 0) + bonus;
+    return bonus === null ? null : score + (baseNeighborhood !== null && p.neighborhood === baseNeighborhood ? 3 : 0) + bonus;
   };
   const mountain = D.destination.kind === "mountain";
   // Places the traveler can pin: the curated ones and, once loaded, the search-only ones (Overture).
