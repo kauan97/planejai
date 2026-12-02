@@ -69,6 +69,47 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 02/12/2026 (5): Lighthouse, fotos próprias, número das paradas, hubs com texto próprio
+
+**Lighthouse, medido no site e no build local:**
+- **SEO:** a única falha em todas as páginas é o `noindex`, que é de propósito. Com `SITE.indexable`, as páginas públicas vão a 100. O /roteiro fica em 63 por desenho (`noindex, follow`, estado na URL).
+- **Boas práticas: de 78 para 100.** As fotos do Commons saíram do hotlink, que gravava cookies de terceiros:
+  - `npm run data:photos:local` baixa as miniaturas de 500, 960 e 1280 px e grava WebP em `public/fotos/<dir>/<id>-<hash>-<w>.webp`, com cache imutável;
+  - o `data:runtime` grava `local` na foto, e o `photoSrc` usa a cópia;
+  - o Unsplash continua em hotlink, como pedem as regras da API.
+- **Performance:**
+  - CSS embutido (`experimental.inlineCss`);
+  - sem animação de entrada no título da home (ele é o LCP);
+  - Inter com `display: optional` e `preload: false`: a troca de fonte depois da primeira pintura empurrava o LCP;
+  - o primeiro mapa do roteiro só é montado na primeira interação ou depois de alguns segundos ociosos. No desktop, o TBT caiu de 3,9 s para 80 ms.
+- **Notas no build local:**
+  - desktop: 97 a 100;
+  - celular: guia 97, hub 90, home de 83 a 93 (oscila; o peso é o JS do React e do Next);
+  - o roteiro no celular continua em 63 (motor e dados no aparelho). Melhorar exige dividir o destino por região ou usar um worker; fica pendente.
+- **Acessibilidade:** `--ok` mudou de `#1f8a4c` para `#187a42` (4,37 → 5,4).
+
+**SEO (`seo-critic`):**
+- `content/hubs/<cidade>.json` (`CityHubContent`) com title, description, introdução própria e "Para começar"; antes, o parágrafo era igual em todas as cidades;
+- home com "Como funciona", "Por que dá para confiar" e JSON-LD de `WebSite` e `Organization`;
+- imagem de compartilhamento 1200×630 (`opengraph-image.png` e `/og.png`) e `twitter: summary_large_image`;
+- `not-found` nos guias.
+- **Pendentes para o lançamento:**
+  - hreflang pt/es só na home;
+  - `/es` no sitemap;
+  - `lastModified` real;
+  - FAQ visível;
+  - blocos "Quando ir", "Como chegar" e "Onde comer" nos guias.
+
+**Roteiro:**
+- cada parada tem o número e a cor do pin do mapa (`pin` em `StopView`);
+- a moldura de "acabou de trocar" agora fica atrás da parada e não cobre o "~X h livres" da parada seguinte;
+- "Escolher outras datas" abre o formulário em `#datas` e desliza até o cartão "Quando", que brilha por um instante.
+
+**Outros:**
+- foto do Beto Carrero removida (override `null`);
+- decisão de receita registrada no CLAUDE.md: montar o roteiro é sempre grátis, e a receita vem das reservas (afiliados) e de parcerias;
+- desenho das páginas de lugar e dos fatos com validade em `docs/desenho-paginas-lugar.md`, aguardando ok.
+
 ### 02/12/2026 (4): guias de Balneário Camboriú, fotos do MTur, "grátis" e legenda das fotos
 
 **6 guias de BC** (`content/balneario-camboriu/`), escritos pelo `copywriter` e conferidos pelo `travel-critic` (13 correções aplicadas):

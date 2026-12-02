@@ -16,7 +16,7 @@
   --accent: #f2a33a;
   --accent-soft: #fdf2e2;
   --danger: #b4452f;
-  --ok: #1f8a4c;
+  --ok: #187a42; /* 5.4:1 on white, 4.8:1 on surface-2 (Lighthouse contrast, 02/12/2026) */
   --r-lg: 20px;
   --r-md: 14px;
   --r-sm: 10px;
@@ -1141,17 +1141,20 @@
   height: 10px;
 }
 
+/* The stop's number, in its day's color: the same pin as on the trip map (02/12/2026). */
 .stopDot {
   position: relative;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
   border-radius: 999px;
-  background: var(--surface);
-  border: 2px solid var(--brand);
-  color: var(--brand);
+  border: 2px solid var(--surface);
+  color: #fff;
+  font: 700 12px/1 inherit;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
 }
 
 .stopBody {
@@ -3805,9 +3808,24 @@
 }
 
 /* ---- "Trocar": the new stop glows for a moment after its flap turns ---- */
+/*
+ * The highlight is a layer behind the stop that stops short of its bottom padding: the next stop's
+ * connector ("~3 h livres", "para voltar, tomar banho…") is pulled up into that padding and was being
+ * covered by the frame (02/12/2026).
+ */
 .justSwapped > :last-child {
-  animation: just-swapped 1.4s ease-out;
+  position: relative;
+  isolation: isolate;
+}
+
+.justSwapped > :last-child::before {
+  content: "";
+  position: absolute;
+  inset: -6px -8px 14px;
+  z-index: -1;
   border-radius: var(--r-md);
+  pointer-events: none;
+  animation: just-swapped 1.4s ease-out both;
 }
 
 @keyframes just-swapped {
@@ -3825,7 +3843,7 @@
 @media (prefers-reduced-motion: reduce) {
   .flipToBack,
   .flipToFront,
-  .justSwapped > :last-child {
+  .justSwapped > :last-child::before {
     animation: none;
   }
 }
@@ -4958,4 +4976,86 @@
   font-weight: 650;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+}
+
+/* Home: "Como funciona" and "Por que dá para confiar" (indexable text below the planner, 02/12/2026). */
+.howSteps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howSteps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  line-height: 1.5;
+}
+
+.howNumber {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.trustList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.5;
+}
+
+.trustList li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.trustList svg {
+  margin-top: 4px;
+  color: var(--ok);
+}
+
+@media (min-width: 900px) {
+  .howSteps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Arriving from "Escolher outras datas": the card stops below the app bar and glows for a moment. */
+.whenCard {
+  scroll-margin-top: calc(var(--appbar-h) + 16px);
+  outline: none;
+}
+
+.whenArrived {
+  animation: when-arrived 1.6s ease-out 0.35s both;
+}
+
+@keyframes when-arrived {
+  0%,
+  25% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 45%, transparent), var(--shadow-md);
+  }
+  to {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whenArrived {
+    animation: none;
+  }
 }

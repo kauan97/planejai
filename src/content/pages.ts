@@ -3,7 +3,11 @@ import "server-only";
  * Published content pages. Static imports (not fs): pages are prerendered at build and the Worker never
  * reads the file system. content.test.ts checks every file in content/ is listed here and passes the gate.
  */
-import { ContentPage, STATE_ID } from "./schema";
+import { CityHubContent, ContentPage, STATE_ID } from "./schema";
+import hubFloripa from "../../content/hubs/florianopolis.json";
+import hubUrubici from "../../content/hubs/urubici.json";
+import hubBombinhas from "../../content/hubs/bombinhas.json";
+import hubBc from "../../content/hubs/balneario-camboriu.json";
 import { DESTINATIONS } from "@/data/destinations";
 import floripaOQueFazer from "../../content/florianopolis/o-que-fazer.json";
 import floripaDicas from "../../content/florianopolis/dicas.json";
@@ -121,3 +125,7 @@ export function relatedPages(page: ContentPage): { same: ContentPage[]; other: C
   const other = CONTENT_PAGES.filter((p) => p.destino !== page.destino && !isStatePage(p) && (p.pagina === page.pagina || (isDays && daysOf(p.pagina) !== null))).slice(0, 2);
   return { same, other };
 }
+
+/** Own text of each city hub (content/hubs/<cidade>.json): title, description, intro and where to start. */
+export const CITY_HUBS: CityHubContent[] = [hubFloripa, hubUrubici, hubBombinhas, hubBc].map((h) => CityHubContent.parse(h));
+export const hubContentOf = (destino: string) => CITY_HUBS.find((h) => h.destino === destino) ?? null;

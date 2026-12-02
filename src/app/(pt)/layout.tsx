@@ -13,8 +13,9 @@ export const metadata: Metadata = {
   },
   description:
     "Planejador de viagem gratuito para Santa Catarina: diga quem vai, quantos dias e quanto quer gastar e receba o roteiro dia a dia, sem cadastro.",
-  // Shared on WhatsApp: title and description must make sense on their own. OG image comes with the brand.
+  // Shared on WhatsApp: title and description must make sense on their own. The image is opengraph-image.png.
   openGraph: { type: "website", locale: "pt_BR", siteName: "Roteiro SC" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

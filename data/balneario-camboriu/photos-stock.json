@@ -1,16 +1,4 @@
 {
-  "beto-carrero-world": {
-    "source": "unsplash",
-    "photo_id": "dHJedKvHdNw",
-    "url": "https://images.unsplash.com/photo-1574607485926-cee8f7d04f95?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmV0byUyMENhcnJlcm8lMjBXb3JsZHxlbnwxfDB8fHwxNzk2MTgwNTI1fDA&ixlib=rb-4.1.0",
-    "width": 3264,
-    "height": 2448,
-    "author": "Henrique Sá",
-    "author_url": "https://unsplash.com/@henriquesaf?utm_source=roteiro_sc&utm_medium=referral",
-    "page_url": "https://unsplash.com/photos/people-near-multicolored-castle-under-blue-and-white-sky-dHJedKvHdNw?utm_source=roteiro_sc&utm_medium=referral",
-    "alt": "people near multicolored castle under blue and white sky",
-    "chosen_at": "2026-12-02"
-  },
   "fg-big-wheel": {
     "source": "unsplash",
     "photo_id": "gC-z41dNrso",

@@ -78,6 +78,23 @@ export const ui: UiText = {
     promises: ["Gratis, sin registrarte", "Saliendo desde donde estás", "PDF para llevar sin conexión"],
     start: "Armar mi viaje",
     examples: "O abrí un itinerario listo",
+    how: {
+      title: "Cómo funciona",
+      steps: [
+        { title: "Contá quién viaja", text: "Adultos, chicos con su edad, cuántos días y desde dónde salís. El presupuesto es opcional." },
+        { title: "Elegí una de las 3 versiones", text: "Cada una con el barrio base, cómo llegar y el costo estimado por persona." },
+        { title: "Ajustá y llevalo en el celular", text: "Cambiá un paseo, dejá un horario libre y descargá el PDF para usarlo sin internet." },
+      ],
+    },
+    trust: {
+      title: "Por qué podés confiar",
+      items: [
+        "Lugares de OpenStreetMap y de fuentes oficiales, con la fecha de consulta.",
+        "Reglas de quien conoce SC: viento y lado de la playa, tránsito, temporada, mar para chicos y atardecer.",
+        "Ningún precio es inventado: lo que no tiene fuente aparece como rango estimado.",
+        "Ningún lugar paga para aparecer. Armar el itinerario es gratis y sin registro.",
+      ],
+    },
     family: { title: "En familia en Bombinhas", detail: "4 días · Confort · enero" },
     couple: { title: "En pareja en Floripa, primera vez", detail: "3 días · Económico · marzo" },
     winter: { title: "Frío de a dos en Urubici", detail: "3 días · Confort · julio" },
@@ -535,6 +552,7 @@ export const ui: UiText = {
     total: (stops: number, days: number) => `${stops} paradas en ${days} días`,
     legend: "Casa = alojamiento · línea punteada = línea recta, no es la ruta",
     pin: (day: number, i: number, name: string) => `Día ${day}, ${i}: ${name}`,
+    pinShort: (n: number) => `Punto ${n} en el mapa`,
     sunset: (time: string) => `Atardecer alrededor de las ${time}`,
     showInList: "Ver en el itinerario",
     route: "Cómo llegar ↗",

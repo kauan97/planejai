@@ -30,6 +30,26 @@ const STYLE_URL = { light: "https://tiles.openfreemap.org/styles/liberty", dark:
 /** One color per day; all keep ≥ 4.5:1 contrast with the white number on the pin and the active chip. */
 export const DAY_COLORS = ["#0b6fa4", "#c2410c", "#7c3aed", "#15803d", "#be185d", "#475569", "#a16207", "#0f766e", "#b91c1c", "#ca8a04", "#4d7c0f", "#9d174d", "#57534e", "#92400e", "#6d28d9"];
 
+/**
+ * The first map waits for the list to settle: the first interaction (pointer, scroll, key, touch) or a
+ * few idle seconds. Building MapLibre (WebGL, tiles) right at load blocked the main thread for seconds
+ * on slow machines and pushed the itinerary's own paint (Lighthouse TBT 3.9 s on desktop, 02/12/2026).
+ * Later builds (swaps, theme) run at once.
+ */
+let ready: Promise<void> | null = null;
+function mapReady(): Promise<void> {
+  ready ??= new Promise<void>((resolve) => {
+    const events = ["pointermove", "pointerdown", "scroll", "keydown", "touchstart", "wheel"] as const;
+    const go = () => {
+      for (const e of events) removeEventListener(e, go);
+      resolve();
+    };
+    for (const e of events) addEventListener(e, go, { once: true, passive: true });
+    setTimeout(() => (typeof requestIdleCallback === "function" ? requestIdleCallback(go, { timeout: 2000 }) : go()), 4000);
+  });
+  return ready;
+}
+
 type Lib = typeof import("maplibre-gl");
 type MapInstance = import("maplibre-gl").Map;
 const HOUSE_SVG =
@@ -87,7 +107,8 @@ export function TripMap({
   useEffect(() => {
     if (!box.current) return;
     let alive = true;
-    Promise.all([import("maplibre-gl"), import("maplibre-gl/dist/maplibre-gl.css")])
+    mapReady()
+      .then(() => Promise.all([import("maplibre-gl"), import("maplibre-gl/dist/maplibre-gl.css")]))
       .then(([mod]) => {
         // The package is CommonJS: bundlers expose it as `default` or as the namespace itself.
         const lib = ((mod as unknown as { default?: Lib }).default ?? mod) as Lib;

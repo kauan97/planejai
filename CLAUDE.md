@@ -384,6 +384,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 
 ## Nome e marca
 
+- **Receita (02/12/2026):** montar o roteiro deve continuar sempre grátis; a receita vem das reservas (links de afiliado de hospedagem, passagem e passeios) e de parcerias com negócios locais, sempre identificadas. Anúncio só pelo gatilho das Pendências.
 - **"Grátis" (02/12/2026):** "montar o roteiro é grátis" no selo da home, no title/description da home e no cartão dos guias; nunca nos títulos dos guias nem no H1; nunca prometer "sem anúncios".
 - **Cor (02/12/2026):** azul-mar `#0b6fa4` (antes teal `#0a7d87`), neutros cinza-azulados e acento laranja; tokens em `prototipo.module.css`.
 

@@ -5,7 +5,9 @@ import { HTML_LANG, type Lang } from "@/i18n/lang";
 import "../globals.css";
 
 // Self-hosted at build time by next/font: no request to Google at runtime, no layout shift.
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-sans" });
+// "optional", not "swap": swapping to Inter after the first paint re-paints the text and moved the LCP from
+// ~1 s to ~3 s on a slow phone (Lighthouse, 02/12/2026). A slow first visit keeps the system font; Inter is cached for the next.
+const inter = Inter({ subsets: ["latin"], display: "optional", preload: false, variable: "--font-sans" });
 
 export const viewport: Viewport = {
   width: "device-width",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { longWeekends, peaksOf, tripEnd } from "@/prototype/dates";
 import type { TripParams } from "@/prototype/params";
 import { tripQuery } from "@/prototype/query";
@@ -176,6 +176,9 @@ const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T
  * The next long weekends fill everything in one tap, and a peak week (Christmas, Carnival…) is said
  * here, before the itinerary.
  */
+/** Hash that opens the form scrolled to the dates (link "Escolher outras datas" in the itinerary). */
+export const DATES_ANCHOR = "datas";
+
 function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: Partial<TripParams>) => void; icons: PlannerIcons }) {
   const { t, T, lang, locale } = useI18n();
   const L = t.planner;
@@ -197,8 +200,30 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
   };
   const monthName = fmt(`2026-${String(trip.mes).padStart(2, "0")}-15`, { month: "long" });
 
+  // "Escolher outras datas" in the itinerary links here with #datas: after the screen transition, glide to
+  // this card and light it for a moment (an id the router does not know, so it does not jump there first).
+  const card = useRef<HTMLDivElement>(null);
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    if (location.hash !== `#${DATES_ANCHOR}`) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = setTimeout(() => {
+      card.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+      card.current?.focus({ preventScroll: true });
+      setArrived(true);
+    }, reduced ? 0 : 350);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className={`${s.card} ${s.stack} ${s.enter}`} style={{ ["--i" as string]: 2 }} role="group" aria-labelledby="quando">
+    <div
+      ref={card}
+      tabIndex={-1}
+      className={`${s.card} ${s.stack} ${s.enter} ${s.whenCard} ${arrived ? s.whenArrived : ""}`}
+      style={{ ["--i" as string]: 2 }}
+      role="group"
+      aria-labelledby="quando"
+    >
       <span id="quando" className={s.label}>
         {L.when}
       </span>

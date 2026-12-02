@@ -4,6 +4,8 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // CSS in the HTML: one less render-blocking request before the first paint (Lighthouse LCP, 02/12/2026).
+  experimental: { inlineCss: true },
   // Dev only: lets a phone on the home network open `next dev` (http://<LAN IP>:3000) for testing.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
   // The tool left /prototipo on 01/12/2026: old shared links keep working (301, query string kept).

@@ -5,6 +5,7 @@ import type { TripParams } from "@/prototype/params";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { areaName, contentPath, guideCities, GUIDES_PATH, hubPath } from "@/content/pages";
 import { DESTINATIONS } from "@/data/destinations";
+import { ORGANIZATION, SITE } from "@/app/site";
 import { HeroArt } from "./HeroArt";
 import { Icon, type IconName } from "./Icon";
 import { TellTrip } from "./TellTrip";
@@ -45,10 +46,17 @@ export function HomeScreen({ lang }: { lang: Lang }) {
       ? { href: c.hub ? hubPath(c.destino) : contentPath(c.pages[0]!), title: `Guia de ${d.name}`, detail: `${n} guias: ${c.pages.slice(0, 3).map((p) => GUIDE_TOPICS[p.pagina] ?? p.h1).join(", ")}…`, icon: CITY_ICONS[c.destino] ?? ("bookOpen" as IconName) }
       : { href: contentPath(c.pages[0]!), title: c.pages[0]!.h1, detail: d.name, icon: CITY_ICONS[c.destino] ?? ("bookOpen" as IconName) };
   });
+  // The site and its publisher (structured data only where it is real: no SearchAction, no ratings).
+  const jsonLd = [
+    { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#site`, name: "Roteiro SC", url: `${SITE.url}/`, inLanguage: lang === "es" ? "es" : "pt-BR", publisher: { "@id": ORGANIZATION["@id"] } },
+    { "@context": "https://schema.org", ...ORGANIZATION },
+  ];
   return (
     <div className={s.home}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <section className={s.hero}>
-        <div className={`${s.stack} ${s.enter}`}>
+        {/* No entrance animation here: the headline is the LCP, and a fade from opacity 0 delays it (Lighthouse, 02/12/2026). */}
+        <div className={s.stack}>
           <span className={s.overline}>{t.overline}</span>
           <h1 className={s.display}>
             {h1}
@@ -103,6 +111,37 @@ export function HomeScreen({ lang }: { lang: Lang }) {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className={s.stack} aria-labelledby="como-funciona">
+        <h2 id="como-funciona" className={s.h2}>
+          {t.how.title}
+        </h2>
+        <ol className={s.howSteps}>
+          {t.how.steps.map((step, i) => (
+            <li key={step.title}>
+              <span className={s.howNumber} aria-hidden>
+                {i + 1}
+              </span>
+              <span>
+                <strong>{step.title}</strong> <span className={s.muted}>{step.text}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={s.stack} aria-labelledby="confianca">
+        <h2 id="confianca" className={s.h2}>
+          {t.trust.title}
+        </h2>
+        <ul className={s.trustList}>
+          {t.trust.items.map((item) => (
+            <li key={item}>
+              <Icon name="check" size={16} /> {item}
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Guides, below the planner (never above it): inspiration for who does not know what to ask yet, and the

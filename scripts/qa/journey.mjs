@@ -377,6 +377,15 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: links >= 3 && links <= 7 && /Mais guias de Bombinhas/.test(title), detail: `${links} links · "${title}"` };
   });
   await b.go(ITINERARY, 12000);
+  await b.until(`[...document.querySelectorAll("summary")].some((x) => /Por que essas datas/.test(x.textContent))`, 20000);
+  await b.ev(`(() => { const d = [...document.querySelectorAll("details")].find((x) => /Por que essas datas/.test(x.textContent)); if (!d) return; d.open = true; [...d.querySelectorAll("a")].find((a) => /outras datas/.test(a.textContent))?.click(); })()`);
+  await b.until(`location.pathname === "/planejar"`, 10000);
+  await b.until(`(() => { const r = document.querySelector("[aria-labelledby=quando]")?.getBoundingClientRect(); return !!r && r.top >= 0 && r.top < 160 })()`, 10000);
+  await check(b, "Roteiro: Escolher outras datas abre o formulário rolado até Quando", async () => {
+    const top = await b.ev(`Math.round(document.querySelector("[aria-labelledby=quando]")?.getBoundingClientRect().top ?? -1)`);
+    return { ok: top >= 0 && top < 160, detail: `cartão a ${top}px do topo` };
+  });
+  await b.go(ITINERARY, 12000);
   await b.until(`!!document.getElementById("resumo")`, 20000);
   await check(b, "Roteiro: guia da cidade no Resumo, em nova aba", async () => {
     const a = await b.ev(`(() => { const a = document.querySelector("#resumo a[href='/destinos/florianopolis']"); a?.scrollIntoView({ block: "center" }); return a ? a.target : null })()`);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { publicRobots, SITE } from "@/app/site";
+import { OG_IMAGE, publicRobots, SITE } from "@/app/site";
 import { areaName, contentPath, guideCities, GUIDES_PATH, hubPath } from "@/content/pages";
 import s from "../../(app)/prototipo.module.css";
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: GUIDES_PATH },
   robots: publicRobots,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: GUIDES_PATH, siteName: "Roteiro SC", locale: "pt_BR" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: GUIDES_PATH, siteName: "Roteiro SC", locale: "pt_BR", images: OG_IMAGE },
 };
 
 export default function GuidesIndex() {

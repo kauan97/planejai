@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ORGANIZATION, PERSON, publicRobots, SITE } from "@/app/site";
+import { OG_IMAGE, ORGANIZATION, PERSON, publicRobots, SITE } from "@/app/site";
 import { GUIDES_PATH } from "@/content/pages";
 import s from "../../(app)/prototipo.module.css";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/sobre" },
   robots: publicRobots,
-  openGraph: { title: TITLE, description: DESCRIPTION, url: "/sobre", siteName: "Roteiro SC", locale: "pt_BR" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/sobre", siteName: "Roteiro SC", locale: "pt_BR", images: OG_IMAGE },
 };
 
 /**

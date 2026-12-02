@@ -12,7 +12,7 @@
 import { z } from "zod";
 import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
 import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
@@ -65,6 +65,8 @@ export const RuntimePhoto = Photo.pick({ url: true, width: true, height: true, p
   /** "unsplash" for a curated stock photo (hotlinked, sized with &w=); absent for Wikimedia Commons. */
   source: z.literal("unsplash").optional(),
   author_url: z.string().url().optional(),
+  /** Commons photo served from our own domain: "/fotos/<dir>/<key>", files "<local>-<width>.webp" (photos-local.ts). */
+  local: z.string().optional(),
 });
 export type RuntimePhoto = z.infer<typeof RuntimePhoto>;
 
@@ -82,6 +84,18 @@ export const cleanName = (name: string) => name.replace(/\s*[-–|]\s*[^-–|]*\
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 const byId = <T extends { id: string }>(list: T[]) => [...list].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+
+/**
+ * Local copies of the Commons photos (02/12/2026): hotlinked thumbnails set third-party cookies
+ * (Lighthouse "Best practices") and cost an extra connection on the LCP. The key carries a hash of the
+ * Commons URL, so a new photo for a place gets a new file name (cached forever under /fotos).
+ */
+export const LOCAL_PHOTO_DIR = "fotos";
+export const LOCAL_PHOTO_WIDTHS = [500, 960, 1280] as const;
+export const localPhotoBase = (dataDir: string, id: string, url: string) =>
+  `/${LOCAL_PHOTO_DIR}/${basename(dataDir)}/${id}-${createHash("sha1").update(url).digest("hex").slice(0, 8)}`;
+/** Widths a photo is stored at: never above the original (Commons refuses to upscale), at least the smallest. */
+export const localWidths = (originalWidth: number) => LOCAL_PHOTO_WIDTHS.filter((w, i) => i === 0 || w <= originalWidth);
 
 export function buildRuntime(destination: Pick<Destination, "dataDir">): RuntimeData {
   const dir = destination.dataDir;
@@ -137,6 +151,12 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   for (const [id, p] of Object.entries(stock)) {
     if (!shownIds.has(id)) continue;
     photos[id] = { url: p.url, width: p.width, height: p.height, page_url: p.page_url, author: p.author, author_url: p.author_url, license: "Unsplash", license_url: "https://unsplash.com/license", source: "unsplash" };
+  }
+  // Commons photos already copied to public/fotos (npm run data:photos:local): served from our domain, as WebP.
+  for (const [id, p] of Object.entries(photos)) {
+    if (p.source === "unsplash") continue;
+    const local = localPhotoBase(destination.dataDir, id, p.url);
+    if (existsSync(join("public", `${local}-${LOCAL_PHOTO_WIDTHS[0]}.webp`))) photos[id] = { ...p, local };
   }
   const sortedPhotos = Object.fromEntries(Object.entries(photos).sort(([a], [b]) => (a < b ? -1 : 1)));
 
@@ -226,7 +246,8 @@ export const PREVIEW_PHOTOS = 5;
 export type PreviewPhoto = { name: string; url: string; width: number; height: number; author: string; license: string; page_url: string };
 
 /** Commons thumbnails at 960 px (a standard Commons size; 640 is refused): sharp on a ~480 px slide at 2x. */
-const thumb960 = (p: RuntimePhoto) => (p.source === "unsplash" ? `${p.url}&w=960&q=75&auto=format&fit=max` : p.url.replace(/\/1280px-/, "/960px-"));
+const thumb960 = (p: RuntimePhoto) =>
+  p.source === "unsplash" ? `${p.url}&w=960&q=75&auto=format&fit=max` : p.local ? `${p.local}-${p.width >= 960 ? 960 : 500}.webp` : p.url.replace(/\/1280px-/, "/960px-");
 
 /**
  * Up to PREVIEW_PHOTOS landscape photos, alternating viewpoints and beaches/trails (a viewpoint first:

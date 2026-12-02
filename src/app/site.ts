@@ -7,6 +7,12 @@ import type { Metadata } from "next";
  */
 export const SITE = { url: "https://roteirosc.com.br", indexable: false, email: "contato@roteirosc.com.br" } as const;
 
+/**
+ * Share image of the pages that set their own openGraph (a page's openGraph replaces the layout's, image
+ * included): the same 1200×630 card as src/app/(pt)/opengraph-image.png.
+ */
+export const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Roteiro SC: diz quem vai e quanto quer gastar, a gente monta o roteiro" }];
+
 /** The publisher of every page (JSON-LD), defined once and referenced by @id. */
 export const ORGANIZATION = {
   "@type": "Organization",

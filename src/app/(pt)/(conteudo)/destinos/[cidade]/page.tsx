@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { publicRobots, SITE } from "@/app/site";
+import { publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
-import { contentPath, GUIDES_PATH, hubCities, hubPath } from "@/content/pages";
+import { contentPath, GUIDES_PATH, hubCities, hubContentOf, hubPath } from "@/content/pages";
+import { Markdown } from "@/content/markdown";
 import { regionLabelOf } from "@/prototype/engine";
 import { loadDestination } from "@/prototype/data";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
@@ -24,9 +25,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const hub = await hubOf(params);
   if (!hub) return {};
   const city = DESTINATIONS[hub.destino as DestinationId].name;
-  const title = `Guia de ${city}: o que fazer, onde ficar e dicas`;
-  const description = `Guias de ${city} por quem conhece: o que fazer por região, onde ficar, trilhas, viagem com crianças e dicas práticas, com fontes.`;
-  return { title: { absolute: title }, description, alternates: { canonical: hubPath(hub.destino) }, robots: publicRobots, openGraph: { title, description, url: hubPath(hub.destino), siteName: "Roteiro SC", locale: "pt_BR" } };
+  const text = hubContentOf(hub.destino);
+  const title = text?.title ?? `Guia de ${city}: o que fazer, onde ficar e dicas`;
+  const description = text?.description ?? `Guias de ${city} por quem conhece: o que fazer por região, onde ficar, trilhas, viagem com crianças e dicas práticas, com fontes.`;
+  return { title: { absolute: title }, description, alternates: { canonical: hubPath(hub.destino) }, robots: publicRobots, openGraph: { title, description, url: hubPath(hub.destino), siteName: "Roteiro SC", locale: "pt_BR", images: OG_IMAGE } };
 }
 
 export default async function CityHub({ params }: { params: Params }) {
@@ -36,6 +38,8 @@ export default async function CityHub({ params }: { params: Params }) {
   await loadDestination(destino);
   const d = DESTINATIONS[destino];
   const url = `${SITE.url}${hubPath(destino)}`;
+  const text = hubContentOf(destino);
+  const start = (text?.comecar ?? []).flatMap((slug) => hub.pages.filter((p) => p.pagina === slug));
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -62,11 +66,29 @@ export default async function CityHub({ params }: { params: Params }) {
         <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › <span>{d.name}</span>
       </nav>
       <h1 className={s.contentH1}>Guia de {d.name}</h1>
-      <p>
-        Os guias abaixo foram escritos por quem conhece a cidade, com as mesmas regras locais que o planejador usa para montar roteiros: o vento, o trânsito, a temporada e quem vai na viagem.
-      </p>
+      {text ? (
+        <div className={s.contentText}>
+          <Markdown md={text.intro} />
+        </div>
+      ) : (
+        <p>Os guias abaixo usam as mesmas regras locais que o planejador usa para montar roteiros: o vento, o trânsito, a temporada e quem vai na viagem.</p>
+      )}
+      {start.length > 0 && (
+        <nav aria-labelledby="para-comecar" className={s.contentText}>
+          <h2 id="para-comecar" className={s.contentH2}>
+            Para começar
+          </h2>
+          <ul className={s.contentTips}>
+            {start.map((p) => (
+              <li key={p.pagina}>
+                <Link href={contentPath(p)}>{p.h1}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
       <section className={s.contentText}>
-        <h2 className={s.contentH2}>Guias</h2>
+        <h2 className={s.contentH2}>Todos os guias de {d.name}</h2>
         <ul className={s.contentPlaces}>
           {hub.pages.map((p) => (
             <li key={p.pagina} className={s.contentPlaceBody}>

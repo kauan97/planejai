@@ -6,7 +6,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
   "florianopolis": [
     {
       "name": "Fortaleza de São José da Ponta Grossa",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Forte_S.Jose_da_Ponta_Grossa.jpg/960px-Forte_S.Jose_da_Ponta_Grossa.jpg",
+      "url": "/fotos/floripa/fortaleza-de-sao-jose-da-ponta-grossa-2b8b8d8d-960.webp",
       "width": 960,
       "height": 540,
       "author": "Rodrigo de Oliveira Santos",
@@ -15,7 +15,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Praia Brava",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Praia_Brava_Florian%C3%B3polis.jpg/960px-Praia_Brava_Florian%C3%B3polis.jpg",
+      "url": "/fotos/floripa/praia-brava-a71f25c0-960.webp",
       "width": 960,
       "height": 640,
       "author": "Rodrigo Alexandre Geyer Kaspary",
@@ -24,7 +24,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Mercado Público de Florianópolis",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg/960px-Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg",
+      "url": "/fotos/floripa/mercado-publico-aldirio-simoes-2fef7feb-960.webp",
       "width": 960,
       "height": 720,
       "author": "Luluhgomes",
@@ -33,7 +33,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Praia da Armação",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Floripa_aos_olhos_de_uma_Paulistana_%288409129403%29.jpg/960px-Floripa_aos_olhos_de_uma_Paulistana_%288409129403%29.jpg",
+      "url": "/fotos/floripa/praia-da-armacao-6244552a-960.webp",
       "width": 960,
       "height": 542,
       "author": "Andreia Reis from São Paulo, Brasil",
@@ -42,7 +42,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Mirante da Barra da Lagoa (lado sul)",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg/960px-Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg",
+      "url": "/fotos/floripa/mirante-da-barra-da-lagoa-sul-18f89d6d-960.webp",
       "width": 960,
       "height": 540,
       "author": "Maikon Almeida",
@@ -62,7 +62,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Cascata Véu de Noiva",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Cascade_Bridal_Veil_%28Cascata_V%C3%A9u_de_Noiva%29.jpg/960px-Cascade_Bridal_Veil_%28Cascata_V%C3%A9u_de_Noiva%29.jpg",
+      "url": "/fotos/urubici/cascata-veu-de-noiva-bd3a59cd-960.webp",
       "width": 960,
       "height": 640,
       "author": "Raphael Ribeiro Silva",
@@ -71,7 +71,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Morro da Igreja",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Morro_da_Igreja_-_Pedra_Furada_-_Zoom_-_1.jpg/960px-Morro_da_Igreja_-_Pedra_Furada_-_Zoom_-_1.jpg",
+      "url": "/fotos/urubici/morro-da-igreja-71d72db4-960.webp",
       "width": 960,
       "height": 640,
       "author": "AlexandreMachado",
@@ -82,7 +82,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
   "bombinhas": [
     {
       "name": "Mirante de Mariscal",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/MARISCAL_-_panoramio_%282%29.jpg/960px-MARISCAL_-_panoramio_%282%29.jpg",
+      "url": "/fotos/bombinhas/mirante-de-mariscal-78318306-960.webp",
       "width": 960,
       "height": 720,
       "author": "W.Feistler",
@@ -91,7 +91,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Praia da Tainha",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Renato_Soares_Praia_da_Tainha_Bombinhas_SC_%2840919247342%29.jpg/960px-Renato_Soares_Praia_da_Tainha_Bombinhas_SC_%2840919247342%29.jpg",
+      "url": "/fotos/bombinhas/praia-da-tainha-8f613e53-960.webp",
       "width": 960,
       "height": 719,
       "author": "MTur Destinos",
@@ -100,7 +100,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Mirante do Morro do Macaco",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_%2840252069964%29.jpg/960px-Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_%2840252069964%29.jpg",
+      "url": "/fotos/bombinhas/mirante-do-morro-do-macaco-bed386d6-960.webp",
       "width": 960,
       "height": 719,
       "author": "MTur Destinos",
@@ -109,7 +109,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Praia de Bombas",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Renato_Soares_Praia_de_Bombas_Bombinhas_SC_%2840252057674%29.jpg/960px-Renato_Soares_Praia_de_Bombas_Bombinhas_SC_%2840252057674%29.jpg",
+      "url": "/fotos/bombinhas/praia-de-bombas-dc1db5e9-960.webp",
       "width": 960,
       "height": 719,
       "author": "MTur Destinos",
@@ -118,7 +118,7 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
     },
     {
       "name": "Mirante José Estêvão Filho",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Mar_de_Bombinhas.jpg/960px-Mar_de_Bombinhas.jpg",
+      "url": "/fotos/bombinhas/mirante-jose-estevao-filho-23e91e09-960.webp",
       "width": 960,
       "height": 636,
       "author": "Arterra",
@@ -128,17 +128,17 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
   ],
   "balneario-camboriu": [
     {
-      "name": "Beto Carrero World",
-      "url": "https://images.unsplash.com/photo-1574607485926-cee8f7d04f95?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmV0byUyMENhcnJlcm8lMjBXb3JsZHxlbnwxfDB8fHwxNzk2MTgwNTI1fDA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
+      "name": "Cristo Luz",
+      "url": "/fotos/balneario-camboriu/complexo-turistico-cristo-luz-ab8b2d16-960.webp",
       "width": 960,
-      "height": 720,
-      "author": "Henrique Sá",
-      "license": "Unsplash",
-      "page_url": "https://unsplash.com/photos/people-near-multicolored-castle-under-blue-and-white-sky-dHJedKvHdNw?utm_source=roteiro_sc&utm_medium=referral"
+      "height": 640,
+      "author": "MTur Destinos",
+      "license": "Public domain",
+      "page_url": "https://commons.wikimedia.org/wiki/File:DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_(40332964954).jpg"
     },
     {
       "name": "Meia Praia",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_%2841146577171%29.jpg/960px-Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_%2841146577171%29.jpg",
+      "url": "/fotos/balneario-camboriu/meia-praia-10a7bd83-960.webp",
       "width": 960,
       "height": 640,
       "author": "MTur Destinos",
@@ -146,13 +146,13 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_(41146577171).jpg"
     },
     {
-      "name": "Cristo Luz",
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_%2840332964954%29.jpg/960px-DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_%2840332964954%29.jpg",
+      "name": "FG Big Wheel",
+      "url": "https://images.unsplash.com/photo-1705098966265-95fcbd3994db?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MjR8fEJhbG5lYXJpbyUyMENhbWJvcml1fGVufDF8MHx8fDE3OTYxODA1NDV8MA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
       "width": 960,
-      "height": 640,
-      "author": "MTur Destinos",
-      "license": "Public domain",
-      "page_url": "https://commons.wikimedia.org/wiki/File:DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_(40332964954).jpg"
+      "height": 720,
+      "author": "Alex Caceres",
+      "license": "Unsplash",
+      "page_url": "https://unsplash.com/photos/an-aerial-view-of-a-ferris-wheel-in-a-city-gC-z41dNrso?utm_source=roteiro_sc&utm_medium=referral"
     },
     {
       "name": "Praia Central",
@@ -164,13 +164,13 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-tall-buildings-f7h1TYbY9t4?utm_source=roteiro_sc&utm_medium=referral"
     },
     {
-      "name": "FG Big Wheel",
-      "url": "https://images.unsplash.com/photo-1705098966265-95fcbd3994db?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MjR8fEJhbG5lYXJpbyUyMENhbWJvcml1fGVufDF8MHx8fDE3OTYxODA1NDV8MA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
+      "name": "Parque Unipraias",
+      "url": "/fotos/balneario-camboriu/parque-unipraias-54269953-960.webp",
       "width": 960,
-      "height": 720,
-      "author": "Alex Caceres",
-      "license": "Unsplash",
-      "page_url": "https://unsplash.com/photos/an-aerial-view-of-a-ferris-wheel-in-a-city-gC-z41dNrso?utm_source=roteiro_sc&utm_medium=referral"
+      "height": 625,
+      "author": "Guilherme Frederico Gratsch",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Parque_Unipraias.jpg"
     }
   ]
 };

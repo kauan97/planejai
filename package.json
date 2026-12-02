@@ -14,6 +14,7 @@
     "test": "vitest run",
     "data:import": "tsx src/data/import/run.ts",
     "data:photos": "tsx src/data/import/photos-run.ts",
+    "data:photos:local": "tsx src/data/import/photos-local.ts",
     "data:photos:stock": "tsx --env-file=.env.local src/data/import/stock-photos.ts",
     "data:enrich:prepare": "tsx src/data/enrich/prepare.ts",
     "data:enrich:check": "tsx src/data/enrich/check.ts",

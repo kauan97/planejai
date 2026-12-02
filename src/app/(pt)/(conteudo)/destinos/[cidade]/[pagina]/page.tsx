@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ORGANIZATION, PERSON, publicRobots, SITE } from "@/app/site";
+import { ORGANIZATION, PERSON, publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { areaName, CONTENT_PAGES, contentPath, findContent, hasHub, hubPath, GUIDES_PATH, isStatePage, relatedPages } from "@/content/pages";
 import { Markdown, inline } from "@/content/markdown";
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     description: page.description,
     alternates: { canonical: contentPath(page) },
     robots: publicRobots,
-    openGraph: { type: "article", title: page.title, description: page.description, url: contentPath(page), siteName: "Roteiro SC", locale: "pt_BR" },
+    openGraph: { type: "article", title: page.title, description: page.description, url: contentPath(page), siteName: "Roteiro SC", locale: "pt_BR", images: OG_IMAGE },
   };
 }
 

@@ -58,3 +58,21 @@ export const ContentPage = z.object({
   blocos: z.array(ContentBlock).min(3),
 });
 export type ContentPage = z.infer<typeof ContentPage>;
+
+/**
+ * Text of a city hub (/destinos/<cidade>), in content/hubs/<cidade>.json (02/12/2026): every hub had the
+ * same generic paragraph, a duplicate-content risk across cities (seo-critic). Written by the copywriter.
+ */
+export const CityHubContent = z.object({
+  destino: z.enum(DESTINATION_IDS as [DestinationId, ...DestinationId[]]),
+  /** <title>, with the search words ("o que fazer", "onde ficar"...). */
+  title: z.string().min(30).max(70),
+  description: z.string().min(80).max(160),
+  /** 80 to 150 words: where it is, who it suits, the best time (from the climate data), how to get there. No price. */
+  intro: z.string().min(450).max(1100),
+  /** Three guides to start with ("pagina" slugs of this city), shown above the full list. */
+  comecar: z.array(z.string()).length(3),
+  revisadoEm: IsoDate,
+  fontes: z.array(z.object({ nome: z.string(), url: z.string().url(), consultadoEm: IsoDate })).default([]),
+});
+export type CityHubContent = z.infer<typeof CityHubContent>;

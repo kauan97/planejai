@@ -47,7 +47,8 @@ beforeAll(async () => {
 
 describe("content pages: quality gate", () => {
   it("every file in content/ is published through pages.ts and matches its path", () => {
-    const files = readdirSync("content").flatMap((dir) => readdirSync(join("content", dir)).map((f) => join("content", dir, f)));
+    // content/hubs holds the hub texts (CityHubContent), checked below.
+    const files = readdirSync("content").filter((dir) => dir !== "hubs").flatMap((dir) => readdirSync(join("content", dir)).map((f) => join("content", dir, f)));
     expect(files.length).toBe(CONTENT_PAGES.length);
     for (const f of files) {
       const page = ContentPage.parse(JSON.parse(readFileSync(f, "utf8")));
@@ -145,5 +146,25 @@ describe("content pages: quality gate", () => {
         const shared = [...ta].filter((g) => tb.has(g)).length;
         expect(shared / Math.min(ta.size, tb.size), `${a.pagina} × ${b.pagina}`).toBeLessThan(0.6);
       }
+  });
+});
+
+describe("city hub texts (content/hubs)", () => {
+  it("one per hub city, valid, with its own intro and existing guides to start with", async () => {
+    const { CITY_HUBS, hubCities } = await import("./pages");
+    const hubs = hubCities().map((h) => h.destino);
+    expect(CITY_HUBS.map((h) => h.destino).sort()).toEqual([...hubs].sort());
+    for (const h of CITY_HUBS) {
+      const pages = hubCities().find((c) => c.destino === h.destino)!.pages.map((p) => p.pagina);
+      for (const slug of h.comecar) expect(pages).toContain(slug);
+    }
+    // No template with the names swapped: intros share little vocabulary.
+    const words = (t: string) => new Set(t.toLowerCase().match(/[a-zà-ú]{5,}/g));
+    for (const a of CITY_HUBS) for (const b of CITY_HUBS) {
+      if (a === b) continue;
+      const wa = words(a.intro), wb = words(b.intro);
+      const shared = [...wa].filter((w) => wb.has(w)).length / Math.min(wa.size, wb.size);
+      expect(shared).toBeLessThan(0.4);
+    }
   });
 });

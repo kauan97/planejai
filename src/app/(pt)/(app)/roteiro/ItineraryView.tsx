@@ -120,7 +120,6 @@ function StateLink({ href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & 
   );
 }
 
-const SLOT_ICON: Record<Slot, IconName> = { morning: "sun", lunch: "utensils", afternoon: "cloudSun", sunset: "sunset", dinner: "wine", night: "moon" };
 
 /** External links open in a new tab so the itinerary stays where the reader left it. */
 const EXT = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -453,7 +452,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                     {I.noPriceCompare}
                   </li>
                 </ul>
-                <Link className={s.link} href={`${path("/planejar")}?${tripQuery(trip)}`} transitionTypes={["back"]}>
+                <Link className={s.link} href={`${path("/planejar")}?${tripQuery(trip)}#datas`} scroll={false} transitionTypes={["back"]}>
                   {I.otherDates}
                 </Link>
               </details>
@@ -667,6 +666,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                             photo={photoOf(destino, stop.place.id)}
                             city={destination.name}
                             destino={destino}
+                            pin={{ number: i + 1, color: DAY_COLORS[dayIndex % DAY_COLORS.length]! }}
                           />
                         </ViewTransition>
                       </div>
@@ -1454,6 +1454,7 @@ function StopView({
   photo,
   city,
   destino,
+  pin,
 }: {
   editable: boolean;
   stop: Stop;
@@ -1469,6 +1470,8 @@ function StopView({
   photo: Photo | null;
   city: string;
   destino: string;
+  /** Same number and color as the stop's pin on the trip map, so the list and the map read together. */
+  pin: { number: number; color: string };
 }) {
   const { place } = stop;
   const { lang, t, T } = useI18n();
@@ -1499,8 +1502,8 @@ function StopView({
         )}
       </div>
       <div className={s.stopRail}>
-        <span className={s.stopDot}>
-          <Icon name={SLOT_ICON[stop.slot]} size={11} strokeWidth={2.4} />
+        <span className={s.stopDot} style={{ background: pin.color }} role="img" aria-label={t.map.pinShort(pin.number)}>
+          {pin.number}
         </span>
       </div>
       <div className={s.stopBody}>

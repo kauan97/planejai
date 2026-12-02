@@ -78,6 +78,23 @@ export const ui = {
     promises: ["Grátis, sem cadastro", "Sai de onde você está", "PDF para levar offline"],
     start: "Montar minha viagem",
     examples: "Ou abra um roteiro pronto",
+    how: {
+      title: "Como funciona",
+      steps: [
+        { title: "Conte quem vai", text: "Adultos, crianças com a idade, quantos dias e de onde você sai. O orçamento é opcional." },
+        { title: "Escolha uma das 3 versões", text: "Cada uma com o bairro-base, o jeito de chegar e o custo estimado por pessoa." },
+        { title: "Ajuste e leve no celular", text: "Troque um passeio, deixe um horário livre e baixe o PDF para usar sem internet." },
+      ],
+    },
+    trust: {
+      title: "Por que dá para confiar",
+      items: [
+        "Lugares do OpenStreetMap e de fontes oficiais, com a data da consulta.",
+        "Regras de quem conhece SC: vento e lado da praia, trânsito, temporada, mar para criança e pôr do sol.",
+        "Nenhum preço é inventado: o que não tem fonte aparece como faixa estimada.",
+        "Nenhum lugar paga para aparecer. Montar o roteiro é grátis e não pede cadastro.",
+      ],
+    },
     family: { title: "Família em Bombinhas", detail: "4 dias · Conforto · janeiro" },
     couple: { title: "Casal em Floripa, primeira vez", detail: "3 dias · Econômico · março" },
     winter: { title: "Frio a dois em Urubici", detail: "3 dias · Conforto · julho" },
@@ -535,6 +552,7 @@ export const ui = {
     total: (stops: number, days: number) => `${stops} paradas em ${days} dias`,
     legend: "Casa = hospedagem · tracejado = linha reta, não é a rota",
     pin: (day: number, i: number, name: string) => `Dia ${day}, ${i}: ${name}`,
+    pinShort: (n: number) => `Ponto ${n} no mapa`,
     sunset: (time: string) => `Pôr do sol por volta das ${time}`,
     showInList: "Ver no roteiro",
     route: "Rota ↗",

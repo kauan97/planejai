@@ -1,24 +1,4 @@
 {
-  "beto-carrero-world": {
-    "file": "Casa-Beto-Carrero.jpg",
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Casa-Beto-Carrero.jpg/1280px-Casa-Beto-Carrero.jpg",
-    "width": 1280,
-    "height": 855,
-    "page_url": "https://commons.wikimedia.org/wiki/File:Casa-Beto-Carrero.jpg",
-    "author": "Leandro Kibisz ( Loco085 )",
-    "license": "CC BY-SA 2.5",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
-    "quality": null,
-    "score": 65,
-    "reviewed": false,
-    "sources": [
-      {
-        "type": "commons",
-        "ref": "https://commons.wikimedia.org/wiki/File:Casa-Beto-Carrero.jpg",
-        "fetched_at": "2026-12-02"
-      }
-    ]
-  },
   "canto-da-praia": {
     "file": "Canto da Praia, Itapema - SC, Brazil - panoramio.jpg",
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Canto_da_Praia%2C_Itapema_-_SC%2C_Brazil_-_panoramio.jpg/1280px-Canto_da_Praia%2C_Itapema_-_SC%2C_Brazil_-_panoramio.jpg",
