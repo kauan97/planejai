@@ -20,6 +20,13 @@ export const viewport: Viewport = {
 const THEME_SCRIPT = `try{if(localStorage.getItem("planejai-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 /**
+ * Where this visit came from, kept for the tab (anonymous funnel, track.ts): `via` (pdf, wa, video,
+ * pousada...) or `utm_source`; else, on the first page only, the referrer's host ("google.com"), prefixed
+ * "guia-" when the visit landed on a guide (/destinos). Inline: no JS bundle.
+ */
+const VIA_SCRIPT = `try{var q=new URLSearchParams(location.search),v=q.get("via")||q.get("utm_source");if(!v&&!sessionStorage.getItem("planejai:via")){var h=document.referrer?new URL(document.referrer).hostname.replace(/^www\\./,""):"";if(h===location.hostname)h="";if(location.pathname.indexOf("/destinos")===0)v="guia-"+(h||"direto");else if(h)v=h}if(v)sessionStorage.setItem("planejai:via",v.toLowerCase().slice(0,40))}catch(e){}`;
+
+/**
  * The <html> of both root layouts ((pt) and (es)): two root layouts so each language gets its own
  * <html lang> from the server (screen readers and search engines read it). Moving between them is
  * a full page load, which only happens on the language switch.
@@ -29,7 +36,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
     // The theme script changes data-theme before hydration.
     <html lang={HTML_LANG[lang]} className={inter.variable} suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + VIA_SCRIPT }} />
         {children}
       </body>
     </html>

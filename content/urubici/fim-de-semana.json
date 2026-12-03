@@ -1,0 +1,101 @@
+{
+  "destino": "urubici",
+  "pagina": "fim-de-semana",
+  "tipo": "dias",
+  "title": "Urubici em um fim de semana: roteiro de 2 ou 3 dias na serra",
+  "description": "Urubici em um fim de semana: roteiro de sexta a domingo com um dia inteiro na serra leste, o que cortar em só dois dias e como chegar com luz do dia.",
+  "h1": "Urubici em um fim de semana: roteiro de 2 ou 3 dias",
+  "queryAlvo": "urubici fim de semana",
+  "publicadoEm": "2026-12-17",
+  "revisadoEm": "2026-12-03",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Valor Final: Florianópolis a Urubici, 170 km, tempo de carro e ausência de pedágio federal no trajeto (dados da ANTT de 18/08/2026)",
+      "url": "https://valorfinal.com.br/tempo-de-viagem/florianopolis-para-urubici",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "OpenStreetMap: BR-282 até Bom Retiro e SC-430 até Urubici",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "OpenStreetMap (mirantes, cachoeiras, altitudes, restaurantes e distâncias)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: temperatura e dias com chuva por mês e por região de Urubici",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",
+      "url": "https://www.gov.br/icmbio/pt-br",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Reportagens da NSC Total sobre as obras de pavimentação da SC-370 na Serra do Corvo Branco (sem cronograma oficial datado)",
+      "url": "https://www.nsctotal.com.br/",
+      "consultadoEm": "2026-12-01"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Para Urubici em um fim de semana, conte com **sexta a domingo**: um dia de chegada com passeios curtos perto do centro, **um dia inteiro na serra leste**, onde ficam os mirantes altos, e uma manhã leve antes de pegar a estrada de volta. É o roteiro de exemplo abaixo, que o nosso planejador monta para um casal em junho, com base no centro da cidade.\n\nCom só sábado e domingo, dá para ir, mas alguma coisa fica de fora; mais abaixo, o que cortar. Antes de tudo, a regra que mais pesa na serra: chegue e volte com luz do dia, porque estrada de curva com neblina à noite cansa e assusta."
+    },
+    {
+      "tipo": "roteiro",
+      "titulo": "Roteiro de fim de semana em Urubici, de sexta a domingo",
+      "intro": "O exemplo começa já em Urubici; de Florianópolis, saia cedo. Cada dia traz a região, o que fazer de manhã, no almoço e no fim da tarde, e o motivo da escolha. Dias e horários dos restaurantes mudam com a temporada: confirme no site oficial ou por mensagem antes de sair.",
+      "dias": 3,
+      "mes": 6,
+      "perfil": "casal"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Chegando de Florianópolis",
+      "md": "De Florianópolis a Urubici são cerca de **170 km**, quase três horas de carro com trânsito normal, pela BR-282 até Bom Retiro e dali pela SC-430. No caminho não há praça de pedágio em rodovia federal concedida, segundo a estimativa da ANTT.\n\nO roteiro de exemplo começa já em Urubici, com o primeiro passeio de manhã: para segui-lo, saia de Florianópolis cedo na sexta. Saindo depois do almoço, conte com um primeiro dia mais curto; no inverno, quando escurece mais cedo, não deixe para a tarde. Em dias de geada ou neve, confirme a situação da estrada antes de subir. Abasteça e saque dinheiro antes de subir para os mirantes: a serra leste e o sudoeste ficam longe do centro."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O sábado da serra leste: autorização e estrada",
+      "md": "O dia inteiro fica para a **Serra leste (Morro da Igreja, Corvo Branco)**, onde estão os mirantes que fazem a viagem. Duas coisas precisam ser resolvidas antes de sair de casa. O acesso ao **Morro da Igreja** é controlado: peça o agendamento ao Parque Nacional de São Joaquim, do ICMBio, e confira quando ele é liberado, os horários de visitação e onde retirar o ingresso; a regra já mudou antes. O passo a passo está em [Morro da Igreja](/destinos/urubici/morro-da-igreja).\n\nA SC-370, na Serra do Corvo Branco, está em obra de pavimentação: confirme a situação da estrada com a Polícia Militar Rodoviária ou com o órgão estadual de infraestrutura antes de incluir o Corvo Branco no dia. Com neblina fechada lá em cima, a vista pode não abrir: tenha o domingo como segunda chance."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Só sábado e domingo: o que cortar",
+      "md": "Em dois dias, a conta muda. Saia de Florianópolis bem cedo no sábado e vá direto para a serra leste, deixando os passeios perto do centro para a tarde, se sobrar luz. No domingo, faça uma manhã curta no **Centro de Urubici**, com a **Cascata do Avencal** ou a **Cachoeira da Neve**, a poucos quilômetros da cidade, e pegue a estrada depois do almoço.\n\nO que fica para a próxima: o **Sudoeste (Vacas Gordas, Mundo Novo)**, com o outro mirante do Parque Nacional de São Joaquim, e o bate-volta à Serra do Rio do Rastro, que pede boa parte de um dia só para ele. Os passeios de cada região estão em [o que fazer em Urubici](/destinos/urubici/o-que-fazer)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Em cada estação",
+      "md": "O exemplo é de junho, com frio, geada em muitas manhãs e mirantes que costumam abrir a vista depois que a neblina sobe. No inverno, a procura cresce e as férias de julho lotam a cidade: reserve pousada e agendamento cedo, e leia [Urubici no inverno](/destinos/urubici/inverno).\n\nNo verão, a serra tem dias amenos e noites frescas, mas é também uma das épocas com mais dias de chuva no nosso histórico: monte o fim de semana com um plano coberto, como o **Museu Brunken**, e deixe as cachoeiras para a janela seca. As quedas d'água perto do centro estão em [cachoeiras de Urubici](/destinos/urubici/cachoeiras)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para o fim de semana em Urubici",
+      "itens": [
+        "Base no centro: para dois ou três dias, é a que menos gasta estrada e deixa jantar sem dirigir na serra; compare em [onde ficar em Urubici](/destinos/urubici/onde-ficar).",
+        "Peça o agendamento do Morro da Igreja ao Parque Nacional de São Joaquim e confira quando ele é liberado e onde retirar o ingresso; sem agendamento, monte o sábado em volta das cachoeiras da serra leste.",
+        "Roupa em camadas e casaco corta-vento em qualquer mês: lá em cima faz frio mesmo no verão.",
+        "Baixe o mapa da região no celular: fora da cidade, o sinal pode falhar.",
+        "Não confirmamos Uber ou 99 na cidade: o fim de semana depende de carro.",
+        "Com crianças, os passeios ficam mais perto do centro; veja [Urubici com crianças](/destinos/urubici/com-criancas).",
+        "Volte no domingo depois do almoço, para fazer a serra com luz do dia; com geada ou neve, confirme a estrada antes de sair."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte o seu fim de semana em Urubici",
+      "texto": "Diga de onde sai, quem vai e o mês: o roteiro encaixa a serra leste no dia certo, mostra a hora de sair de casa e traz um plano coberto para a neblina.",
+      "dias": 3
+    }
+  ]
+}

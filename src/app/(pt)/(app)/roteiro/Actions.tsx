@@ -1,16 +1,25 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
+import { track } from "../_ui/track";
 
-/** The link others get: "só para ver" (ver=1), without this device's saved-trip id. */
-function viewLink(): string {
+/**
+ * The link others get: "só para ver" (ver=1), without this device's saved-trip id, through /r so the
+ * WhatsApp preview shows the city and the days (shared-link.tsx). `via` counts where visits come from.
+ */
+export function viewLink(via: "wa" | "link" | "pdf"): string {
   const url = new URL(window.location.href);
+  url.pathname = url.pathname.replace(/\/roteiro$/, "/r");
   url.searchParams.delete("salva");
+  url.searchParams.delete("via");
   url.searchParams.set("ver", "1");
+  url.searchParams.set("via", via);
   return url.toString();
 }
+
+const destinoNow = () => new URLSearchParams(window.location.search).get("destino") ?? undefined;
 
 /**
  * Two actions only: "Baixar PDF" and "Compartilhar". On phones the native share sheet already has
@@ -20,16 +29,24 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
   const [copied, setCopied] = useState(false);
   const [menu, setMenu] = useState(false);
   const A = useI18n().t.actions;
+  // "Baixar PDF" is the print dialog: counted on beforeprint, so Ctrl+P / the browser menu count too.
+  useEffect(() => {
+    const onPrint = () => track("pdf", destinoNow());
+    window.addEventListener("beforeprint", onPrint);
+    return () => window.removeEventListener("beforeprint", onPrint);
+  }, []);
 
   const share = async () => {
     if (navigator.share) {
-      await navigator.share({ title, url: viewLink() }).catch(() => {});
+      track("compartilhar", destinoNow());
+      await navigator.share({ title, url: viewLink("link") }).catch(() => {});
       return;
     }
     setMenu((open) => !open);
   };
   const copy = async () => {
-    await navigator.clipboard.writeText(viewLink()).catch(() => {});
+    track("compartilhar", destinoNow());
+    await navigator.clipboard.writeText(viewLink("link")).catch(() => {});
     setCopied(true);
     setTimeout(() => {
       setCopied(false);
@@ -61,7 +78,8 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
               rel="noopener noreferrer"
               onClick={(e) => {
                 // Built on click: the link carries the current state of the trip.
-                e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${title}\n${viewLink()}`)}`;
+                e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${title}\n${viewLink("wa")}`)}`;
+                track("compartilhar", destinoNow());
                 setMenu(false);
               }}
             >

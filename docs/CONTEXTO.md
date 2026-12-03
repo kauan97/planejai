@@ -69,6 +69,97 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 03/12/2026: lançamento para o Google, medição anônima e o PDF/WhatsApp trazendo gente
+
+Uma entrevista com um dono de agência trouxe 8 pedidos (número do voo, datas no texto, previsão mudando o roteiro, quartos, filtros de hotel, estacionamento). O plano foi feito, e o tech lead decidiu:
+- **Adiado:** API de voos (plano grátis da AeroDataBox, quando voltar), datas, previsão, hospedagem e estacionamento.
+- **Agora:** SEO e alcance.
+
+**Indexação ligada** (`SITE.indexable = true`, só local até o deploy):
+- **hreflang:** pt-BR/es/x-default só onde há tradução real, que são a home e os créditos (`LANG_PAIRS` e `langAlternates` em `site.ts`). Os guias, só em português, não têm hreflang.
+- **Sitemap:**
+  - ganhou `/es` e `/es/creditos`, com os alternates;
+  - as datas vêm de `REVIEWED` em `site.ts`. **Atualize essa data quando mudar o texto da página.**
+- **`src/app/seo.test.ts` cobre:**
+  - indexação ligada;
+  - `robots` sem bloqueio;
+  - sitemap sem tela da ferramenta e sem query;
+  - todo guia, hub e lugar presente;
+  - datas válidas;
+  - pares de hreflang;
+  - title e description sem repetição.
+- **Checagem local:** as 58 URLs do sitemap respondem 200, com `index, follow` e canonical igual à própria URL.
+- **FAQ visível:** fica para depois. O schema não tem FAQ, e o resultado rico do Google é limitado.
+
+**Medição anônima (funil):**
+- **Rota:** `POST /api/evento` com `{e, destino, via}`. A validação fica em `src/app/api/evento/event.ts`, porque um arquivo de rota só pode exportar os handlers.
+- **Tabela no D1:** `events(day, event, destino, via, n)`, com upsert (`migrations/0001_events.sql`). Não guarda IP, navegador, cookie nem id.
+- **Filtros:** bots (inclusive o `HeadlessChrome`, por isso o QA não conta) e requisições de outros sites são descartados.
+- **Eventos:**
+  - `inicio`: o formulário, no `PlanejarClient`;
+  - `roteiro`: uma vez por destino, dias e versão por aba;
+  - `pdf`: no `beforeprint`, para contar também o Ctrl+P;
+  - `compartilhar`;
+  - `reserva`: o clique num link de busca.
+  - Helper: `src/app/(pt)/(app)/_ui/track.ts` (`sendBeacon`).
+- **Origem da visita (`via`):** um script inline no `RootDocument` (zero JS no pacote) guarda na aba, nesta ordem:
+  - o parâmetro `via` ou `utm_source`;
+  - o host do referrer;
+  - `guia-<host>` quando a pessoa chega por um guia (`/destinos`).
+- **Links curtos dos vídeos:** `/v/vNN` (e `/es/v/vNN`) redirecionam para `/?via=video-vNN`.
+- **Leitura:** `npm run metrics` (produção) e `npm run metrics -- --local`. O funil sai por semana e por origem.
+- **Privacidade:** a página ganhou a seção "Contagem anônima de uso" (atualizada em 3/12).
+- **Antes do 1º deploy:**
+  - `npx wrangler d1 create roteirosc`;
+  - pôr o id em `wrangler.jsonc` (hoje há um id de mentira);
+  - `npx wrangler d1 migrations apply roteirosc --remote`.
+
+**O PDF e o WhatsApp trazendo gente:**
+- **`/r?...`** (pt e es, `src/app/(pt)/(app)/r/`):
+  - renderiza no servidor só a prévia (`og:title` "Roteiro de 3 dias em Urubici com crianças" e a descrição com o grupo);
+  - depois leva a `/roteiro` com `location.replace`;
+  - é `noindex`.
+- **Links que passam a usar `/r`:** "Compartilhar" (`via=link` ou `via=wa`) e o link do PDF (`via=pdf`, refeito no `beforeprint`).
+- **Roteiro compartilhado:** ganhou o botão "Montar o meu roteiro", que abre o formulário com o mesmo destino e os mesmos dias.
+- **Rodapé do PDF:** "Quer montar a sua viagem? Montar o roteiro é grátis em roteirosc.com.br" (`via=pdf`).
+
+**Revisão do `seo-critic` (03/12):** nada impede ligar a indexação. `/r` (`noindex`, fora do sitemap) e `/v` (307) não causam problema.
+- **Nunca** pôr link para `/r` numa página indexável.
+- **FAQPage:** não. O resultado rico do Google é só para sites de governo e de saúde. Seções de perguntas visíveis podem entrar depois, guia a guia, com base no Search Console.
+- **Regra das primeiras semanas:** publicar 2 a 3 guias por semana, nunca em lote, e não mudar títulos nem slugs.
+- **Depois do deploy, nesta ordem:**
+  1. Conferir `/robots.txt` e `/sitemap.xml` (200, sem `noindex`) e `curl -sI https://roteirosc.com.br/ | grep -i robots` (não pode ter `X-Robots-Tag`).
+  2. Search Console → Sitemaps: enviar `/sitemap.xml`.
+  3. Inspeção de URL, uma por vez ("Testar URL ativa" e "Solicitar indexação"): `/`, `/destinos`, `/destinos/florianopolis`, `/destinos/florianopolis/3-dias`, um guia de Urubici, um de Bombinhas, um de BC e `/es`. Em cada uma, o canonical declarado tem que ser igual ao escolhido pelo Google.
+  4. Inspecionar `/roteiro?destino=florianopolis&dias=3`: tem que dar "Excluída pela tag noindex".
+  5. Bing Webmaster: importar do Search Console e enviar o sitemap.
+  6. Aos 3 e 7 dias, ver o relatório Páginas. "Descoberta, mas não indexada" é normal no começo.
+  7. Aos 14 dias, ver as consultas e escolher 3 guias para reforçar.
+  8. Em paralelo: 5 a 10 links reais (bio do Instagram e do TikTok, parceiros).
+
+**Plano de vídeo e pousadas:** `docs/plano-videos.md` (`marketing-strategist`), com:
+- 10 roteiros de vídeo sem rosto;
+- calendário até o Carnaval;
+- kit de 10 pousadas;
+- critérios para dobrar ou matar o canal em ~02/01/2027.
+
+**Conteúdo:** lote de 8 guias escritos pelo `copywriter`. O `travel-critic` pediu correções em todos e o `copywriter` as aplicou.
+- **Fila de publicação:** `ALL_CONTENT_PAGES` (todos, com o filtro de qualidade) × `CONTENT_PAGES` (só os com `publicadoEm` ≤ data do build). Um guia da fila só vai ao ar no primeiro deploy na data ou depois dela.
+- **Datas:**
+  - 03/12: Floripa em janeiro, Carnaval 2027 e saindo de Curitiba;
+  - 10/12: BC no verão com crianças, saindo de Porto Alegre e saindo de São Paulo;
+  - 17/12: Bombinhas em 3 dias e Urubici no fim de semana.
+  - **Um deploy por semana publica a fila.**
+- **Motor (`travel-critic`):** na serra, o pôr do sol fica sempre a até 8–12 km da hospedagem, porque a volta é de noite, com curva e neblina. Lugares em `noSunset` (`local-facts.ts`) nunca entram no pôr do sol; hoje só o Morro da Igreja, que tem horário do ICMBio.
+
+**Proteção de SEO (pedido do tech lead):**
+- **Regra:** a seção "Guardrail de SEO" do CLAUDE.md lista o que pede alerta antes.
+- **`src/app/seo.test.ts` barra:**
+  - URL publicada que some;
+  - title publicado que muda;
+  - mais de 3 guias novos por semana.
+- **Registro:** o que está no ar fica em `src/app/seo-published.json`, atualizado com `npm run seo:snapshot` depois de cada deploy.
+
 ### 02/12/2026 (7): tela "Montando sua viagem" com arte por destino
 
 **Arte (`planejar/montando/TripArt.tsx`)**

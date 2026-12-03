@@ -60,7 +60,6 @@ import { destinoOf } from "@/prototype/recommend";
 import { Icon, type IconName } from "../_ui/Icon";
 import { Mascot } from "../_ui/Mascot";
 import s from "../prototipo.module.css";
-import { Actions } from "./Actions";
 import { FlipCard } from "./FlipCard";
 import { isStroll } from "@/prototype/registry";
 import { ReplaceContext } from "./replace";
@@ -75,6 +74,9 @@ import { destinationData, extrasLoaded } from "@/prototype/registry";
 import { loadExtrasClient } from "@/prototype/load-client";
 import type { Destination } from "@/data/destinations";
 import { DAY_COLORS, TripMap, type TripMapDay } from "./TripMap";
+import { Actions, viewLink } from "./Actions";
+import { track } from "../_ui/track";
+import { SITE } from "@/app/site";
 
 /** Same title pattern the public pages will use ("Roteiro de 4 dias em Florianópolis com crianças"). */
 export function itineraryTitle(raw: RawSearchParams, t: UiText): string {
@@ -196,6 +198,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const cityGuide = guides[destino]?.city;
   const versions = buildVersions(trip);
   const version = versions.find((v) => v.id === one("versao")) ?? versions[0]!;
+  // Funnel: one "roteiro" per trip and version in this tab (swaps and edits don't count again).
+  useEffect(() => track("roteiro", destino, `${destino}:${trip.dias}:${version.id}`), [destino, trip.dias, version.id]);
   const skipped = (one("pular") ?? "").split(",").filter(Boolean);
   const pinsRaw = one("fixo");
   const detailed = one("horarios") !== "periodos";
@@ -430,9 +434,15 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             <div className={`${s.card} ${s.stackSm} ${s.noPrint}`} role="note">
               <strong>{I.shared}</strong>
               <span className={`${s.small} ${s.muted}`}>{I.sharedText}</span>
-              <Link className={`${s.btnSoft} ${s.tapTarget}`} href={`${ROTEIRO}?${new URLSearchParams(Object.entries(raw).flatMap(([k, v]) => (k === "ver" || k === "salva" || v === undefined ? [] : [[k, Array.isArray(v) ? v[0]! : v] as [string, string]]))).toString()}`}>
-                {I.editCopy}
-              </Link>
+              <div className={s.row}>
+                <Link className={`${s.btnSoft} ${s.tapTarget}`} href={`${ROTEIRO}?${new URLSearchParams(Object.entries(raw).flatMap(([k, v]) => (k === "ver" || k === "salva" || k === "via" || v === undefined ? [] : [[k, Array.isArray(v) ? v[0]! : v] as [string, string]]))).toString()}`}>
+                  {I.editCopy}
+                </Link>
+                {/* Whoever got the link plans their own trip: same destination and days, their own group. */}
+                <Link className={`${s.btn} ${s.tapTarget}`} href={`${path("/planejar")}?${new URLSearchParams({ destino: trip.destino, dias: String(trip.dias) }).toString()}`}>
+                  {I.makeYours}
+                </Link>
+              </div>
             </div>
           )}
           <header className={`${s.card} ${s.stackSm} ${s.enter}`}>
@@ -1234,12 +1244,13 @@ function PrintView({
   const [onlineUrl, setOnlineUrl] = useState<string | null>(null);
   const [today, setToday] = useState("");
   useEffect(() => {
-    // Shared "só para ver" link, so whoever gets the PDF opens the current version without edit controls.
-    const url = new URL(window.location.href);
-    url.searchParams.delete("salva");
-    url.searchParams.set("ver", "1");
-    setOnlineUrl(url.toString());
+    // Shared "só para ver" link (via /r, counted as via=pdf), so whoever gets the PDF opens the current
+    // version without edit controls. Rebuilt before printing: swaps change the URL after mount.
+    const update = () => setOnlineUrl(viewLink("pdf"));
+    update();
+    window.addEventListener("beforeprint", update);
     setToday(new Date().toLocaleDateString(locale));
+    return () => window.removeEventListener("beforeprint", update);
   }, [locale]);
   const V = t.itinerary.vehicle;
   const vehicle = (mode: Version["arrival"]["mode"]) => (mode === "flight" ? V.flight : mode === "bus" ? V.bus : V.other);
@@ -1448,6 +1459,10 @@ function PrintView({
             <a href={onlineUrl}>{P.openOnline}</a>
           </p>
         )}
+        <p>
+          {P.makeYours}
+          <a href={`${SITE.url}${lang === "es" ? "/es" : "/"}?via=pdf`}>roteirosc.com.br</a>
+        </p>
         <p>{P.credits}</p>
       </footer>
     </div>
@@ -1866,7 +1881,7 @@ function Offers({ title, links, note = false }: { title: string; links: BookingL
       <span className={s.label}>{title}</span>
       <div className={s.offerRow}>
         {links.map((l) => (
-          <a key={l.id} className={s.offerBtn} href={l.url} {...EXT_NOFOLLOW}>
+          <a key={l.id} className={s.offerBtn} href={l.url} {...EXT_NOFOLLOW} onClick={() => track("reserva", new URLSearchParams(window.location.search).get("destino") ?? undefined)}>
             {l.label}
             <Icon name="externalLink" size={14} />
             <NewTab />

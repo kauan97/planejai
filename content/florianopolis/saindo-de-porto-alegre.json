@@ -1,0 +1,103 @@
+{
+  "destino": "florianopolis",
+  "pagina": "saindo-de-porto-alegre",
+  "tipo": "como-se-preparar",
+  "title": "Florianópolis saindo de Porto Alegre: carro, ônibus ou avião",
+  "description": "De Porto Alegre a Florianópolis: cerca de 460 km pela Freeway e BR-101, oito pedágios, o gargalo do Morro dos Cavalos, ônibus, voo direto e qual compensa.",
+  "h1": "Florianópolis saindo de Porto Alegre: de carro, de ônibus ou de avião",
+  "queryAlvo": "florianópolis saindo de porto alegre",
+  "publicadoEm": "2026-12-10",
+  "revisadoEm": "2026-12-03",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Valor Final: Porto Alegre a Florianópolis, 457 km pela BR-290 e BR-101, tempo de carro e de ônibus (cerca de 6 h em trânsito normal) e oito praças de pedágio (dados da ANTT de 18/08/2026)",
+      "url": "https://valorfinal.com.br/tempo-de-viagem/porto-alegre-para-florianopolis",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "Motiva ViaCosteira (23/01/2026): BR-101 Sul/SC, entre Paulo Lopes e Passo de Torres, com mais de 3,4 milhões de veículos de 1º a 20 de janeiro e recomendação de viajar antes das 8h ou depois das 19h",
+      "url": "https://www.nsctotal.com.br/noticias/pedagios-nas-rodovias-de-sc-onde-ficam-quanto-custam-e-como-pagar",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "Motiva ViaCosteira (23/01/2026): BR-101 Sul/SC, entre Paulo Lopes e Passo de Torres, com mais de 3,4 milhões de veículos de 1º a 20 de janeiro e recomendação de viajar antes das 8h ou depois das 19h",
+      "url": "https://rodovias.motiva.com.br/costeira/noticias/2026/janeiro/fluxo-na-br-101-sul-sc-continua-intenso-durante-os-primeiros-dia/",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NSC Total (17/04/2024): mais de 30 km de fila na BR-101 no Morro dos Cavalos, em Palhoça, com a pista reduzida para obras depois de um deslizamento",
+      "url": "https://www.nsctotal.com.br/noticias/br-101-em-palhoca-tem-quase-30km-de-fila-nesta-quarta-feira",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "PRF: condições das rodovias federais",
+      "url": "https://www.gov.br/prf/pt-br",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "DNIT: obras e condições da BR-101 em Santa Catarina",
+      "url": "https://www.gov.br/dnit/pt-br",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "Aeropuertos del Mundo: companhias e destinos do aeroporto de Florianópolis (voo direto de Porto Alegre pela Azul, Gol e LATAM; base da nossa tabela de rotas, confiança média)",
+      "url": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-FLN-lineas-aereas/",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "OpenStreetMap (aeroporto, Terminal Rodoviário Rita Maria, pontes e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "De Porto Alegre a Florianópolis são cerca de **460 km**, pela Freeway até Osório e depois pela BR-101 no sentido norte: perto de cinco horas de carro com trânsito normal, sem contar as paradas. Para família e para quem fica uma semana, o carro costuma ganhar. Para casal em viagem curta, o voo direto encurta o dia, e o ônibus resolve para quem vai ficar no Centro.\n\nO caminho tem oito pedágios e um gargalo conhecido no fim, já em Palhoça. Abaixo, a rota, os pedágios e onde o trânsito trava; o ônibus e o avião; e a escolha pelo tamanho do grupo e pelos dias."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De carro: Freeway, BR-101 e oito pedágios",
+      "md": "Saindo de Porto Alegre, a **Freeway** (BR-290) leva até Osório, e dali a **BR-101** segue pelo litoral norte gaúcho, passa por Torres, entra em Santa Catarina e corta o sul catarinense por Araranguá, Tubarão e Laguna até Palhoça, já na Grande Florianópolis. As pontes para a ilha ficam logo adiante.\n\nSão **oito praças de pedágio** no caminho: Gravataí e Santo Antônio da Patrulha, na Freeway; Três Cachoeiras, na BR-101 gaúcha; São João do Sul, Araranguá, Tubarão e Laguna, no trecho da ViaCosteira; e Palhoça, da Arteris Litoral Sul. No lado catarinense, as cabines aceitam dinheiro e cartão por aproximação, além da tag de pagamento automático, que poupa tempo nas filas de verão. Os valores mudam com os reajustes de cada concessionária: confira no site delas ou no da ANTT antes de sair."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Morro dos Cavalos e o verão na BR-101 Sul",
+      "md": "O trecho mais sensível é o do **Morro dos Cavalos**, em Palhoça, no fim da viagem, antes de chegar a São José e às pontes. Em abril de 2024, depois de um deslizamento, as obras reduziram a pista e a fila passou de 30 km, segundo a NSC Total. O trecho segue sujeito a interdições e filas, e as obras definitivas ainda não foram concluídas: confira a situação na PRF e no DNIT antes de sair, principalmente depois de vários dias de chuva.\n\nNo verão, o movimento sobe muito no trecho sul da BR-101 em Santa Catarina, entre Passo de Torres e Paulo Lopes, ao sul de Palhoça: de 1º a 20 de janeiro de 2026, mais de 3,4 milhões de veículos passaram por ali, e a concessionária ViaCosteira recomendou viajar nesse trecho antes das 8h ou depois das 19h. Saindo de Porto Alegre antes do amanhecer, você cruza o sul catarinense antes desse horário mais cheio e chega à ilha com o dia pela frente."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De ônibus: da rodoviária de Porto Alegre à Rita Maria",
+      "md": "Da rodoviária de Porto Alegre saem ônibus para Florianópolis, e a viagem leva cerca de 6 horas, segundo o Valor Final, com dados da ANTT; as paradas do itinerário mudam o tempo, então confira horários e duração na empresa. Se houver saída noturna, ela economiza uma diária e entrega você de manhã na ilha.\n\nA chegada é no **Terminal Rodoviário Rita Maria**, no Centro, ao lado das pontes. Para quem vem de ônibus, a base no Centro ou na Lagoa da Conceição é a mais prática; o resto da ilha fica a uma ou duas linhas de ônibus, com troca em terminal de integração. Como se virar sem carro está em [Florianópolis sem carro](/destinos/florianopolis/sem-carro)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De avião: voo direto de Porto Alegre",
+      "md": "Há voo direto de Porto Alegre para Florianópolis pela Azul, pela Gol e pela LATAM, segundo a nossa tabela de rotas; a oferta muda ao longo do ano, então confira na companhia. Como os aeroportos ficam a mais de 300 km um do outro em linha reta, o nosso planejador mostra o avião como opção e compara o porta a porta com o carro e o ônibus.\n\nO aeroporto de Florianópolis fica no sul da ilha, a cerca de 10 km do Centro em linha reta. Quem desce ali e vai ficar no **Sul da Ilha**, no Campeche ou na Armação, chega à hospedagem sem cruzar o Centro; o **Norte da Ilha** fica do outro lado, e no verão o caminho passa pela SC-401 congestionada."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Qual escolher, pelo grupo e pelos dias",
+      "itens": [
+        "Casal em feriado de três dias: voo direto, se a passagem estiver em conta, ou ônibus noturno, se houver, que poupa uma diária.",
+        "Casal com cinco dias ou mais: carro, para trocar de lado da ilha conforme o vento; a regra está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento).",
+        "Família: carro. Cabe a bagagem, a cadeirinha vai junto e o custo da estrada se divide.",
+        "Grupo de amigos: carro, dividindo combustível e os oito pedágios.",
+        "Indo de carro no verão: saia de Porto Alegre antes do amanhecer, para cruzar o trecho sul da BR-101 catarinense antes do horário mais cheio.",
+        "Antes de reservar, escolha a região pelo que vocês querem fazer: [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar).",
+        "Cinco dias com crianças? O [roteiro de 5 dias em Florianópolis](/destinos/florianopolis/5-dias) mostra o ritmo e a base."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte a viagem saindo de Porto Alegre",
+      "texto": "Informe Porto Alegre como origem, quem vai e quantos dias tem: o roteiro compara carro, ônibus e voo porta a porta e começa o primeiro dia na ilha.",
+      "dias": 5
+    }
+  ]
+}

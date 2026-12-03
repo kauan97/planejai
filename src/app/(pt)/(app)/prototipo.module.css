@@ -5255,6 +5255,12 @@
   isolation: isolate;
 }
 
+/* The selection frame is the visual cue; the scroll flash would paint the whole row, past the frame. */
+.stopSelected.flash {
+  animation: none;
+  background: none;
+}
+
 .stopSelected > :last-child::after {
   content: "";
   position: absolute;

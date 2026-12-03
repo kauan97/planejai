@@ -30,6 +30,11 @@ export const ui = {
     itinerary: "Seu roteiro",
     trips: "Minhas viagens",
     itineraryTitle: (days: number, place: string, kids: boolean) => `Roteiro de ${days} dia${s(days)} em ${place}${kids ? " com crianças" : ""}`,
+    /** Preview of a shared itinerary link (WhatsApp, /r): who goes and what the link opens. */
+    sharedDescription: (adults: number, kids: number, seniors: number) =>
+      `Roteiro dia a dia para ${[`${adults} adulto${s(adults)}`, kids ? `${kids} criança${s(kids)}` : "", seniors ? `${seniors} idoso${s(seniors)}` : ""].filter(Boolean).join(", ")}: onde ficar, o que fazer e quanto custa. Abra para ver e baixar o PDF.`,
+    opening: "Abrindo o roteiro…",
+    openNow: "Abrir o roteiro",
   },
   chrome: {
     home: "Roteiro SC, início",
@@ -318,6 +323,7 @@ export const ui = {
     shared: "Roteiro compartilhado com você",
     sharedText: "Dá para ver, baixar o PDF e abrir as rotas. Quer mudar algo? Edite a sua cópia: o roteiro de quem mandou não muda.",
     editCopy: "Editar uma cópia",
+    makeYours: "Montar o meu roteiro",
     title: (place: string, days: number) => `${place}, ${days} dia${s(days)}`,
     whyDates: "Por que essas datas?",
     noPriceCompare: "Ainda não comparamos preços entre as datas: isso entra com os parceiros de reserva.",
@@ -478,6 +484,7 @@ export const ui = {
     over: (gap: string) => `Fica cerca de R$ ${gap} acima do seu orçamento.`,
     updated: "Versão atualizada: ",
     openOnline: "abrir o roteiro no Roteiro SC",
+    makeYours: "Quer montar a sua viagem? Montar o roteiro é grátis em ",
     credits: "Dados © colaboradores do OpenStreetMap (ODbL). Fontes e créditos de fotos: roteirosc.com.br/creditos. Preços são valores de exemplo, não cotações.",
   },
   tune: {

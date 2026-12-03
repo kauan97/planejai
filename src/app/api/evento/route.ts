@@ -1,0 +1,24 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { readEvent, UPSERT, type D1 } from "./event";
+
+/**
+ * Anonymous funnel counter (track.ts): adds 1 to today's count of event × destination × via in D1.
+ * Stores nothing about the person (no IP, user agent or id). Requests from other sites and bots are dropped.
+ */
+export const dynamic = "force-dynamic";
+
+export async function POST(request: Request): Promise<Response> {
+  let body: unknown = null;
+  try {
+    body = JSON.parse(await request.text());
+  } catch {}
+  const ev = readEvent(body, request.headers, new URL(request.url).host);
+  if (!ev) return new Response(null, { status: 204 });
+  try {
+    const db = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;
+    if (db) await db.prepare(UPSERT).bind(new Date().toISOString().slice(0, 10), ev.event, ev.destino, ev.via).run();
+  } catch {
+    // Counting never breaks anything for the person.
+  }
+  return new Response(null, { status: 204 });
+}

@@ -89,3 +89,15 @@ describe("Urubici: Corvo Branco and the Rio do Rastro day trip (02/12/2026)", ()
   });
 });
 
+
+describe("mountain sunsets (travel-critic, 03/12/2026)", () => {
+  it("Urubici: never Morro da Igreja at sunset (ICMBio hours), and the sunset spot stays near the lodging", () => {
+    for (const mes of [1, 6, 7]) {
+      const trip = { ...DEFAULTS, destino: "urubici", dias: 3, mes, adultos: 2, criancas: [] } as TripParams;
+      const it = build(trip);
+      const sunsets = it.days.flatMap((d) => d.stops.filter((s) => s.slot === "sunset"));
+      expect(sunsets.some((s) => s.place.id === "morro-da-igreja"), `mês ${mes}`).toBe(false);
+      for (const s of sunsets) expect(s.travel?.km ?? 0, `${s.place.id} (mês ${mes})`).toBeLessThanOrEqual(14);
+    }
+  });
+});

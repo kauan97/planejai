@@ -1,0 +1,91 @@
+{
+  "destino": "bombinhas",
+  "pagina": "3-dias",
+  "tipo": "dias",
+  "title": "Roteiro de 3 dias em Bombinhas: praias, snorkel e mirantes",
+  "description": "Roteiro de 3 dias em Bombinhas para casal: base no Centro, praia de manhã, pôr do sol em mirante, o dia certo para o snorkel e o que fazer com chuva.",
+  "h1": "Roteiro de 3 dias em Bombinhas para casal, com base no Centro",
+  "queryAlvo": "roteiro 3 dias bombinhas",
+  "publicadoEm": "2026-12-17",
+  "revisadoEm": "2026-12-03",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, mirantes, trilhas, museus, restaurantes e distâncias)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: chuva, vento predominante e temperatura do mar por mês em Bombinhas",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental, período de cobrança e acesso único à cidade)",
+      "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Wikipedia: Reserva Biológica Marinha do Arvoredo (mergulho permitido na ponta sul da Ilha do Arvoredo, fora dos limites da reserva)",
+      "url": "https://en.wikipedia.org/wiki/Arvoredo_Marine_Biological_Reserve",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-03"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Em 3 dias, Bombinhas rende melhor com o casal hospedado no **Centro**, a região de onde se faz quase tudo a pé, e com um bairro da península por dia: praia de água clara de manhã, almoço perto dela, um mirante para o fim da tarde e o jantar de volta perto da pousada. O exemplo abaixo é o que o nosso planejador monta para um casal em março, quando o mar segue quente e a temporada já acabou.\n\nA península é pequena no mapa, mas os bairros ficam separados por morros e quase sem calçada entre eles. Por isso o roteiro não tenta visitar as dezenas de praias da cidade: escolhe poucas, perto umas das outras, e deixa tempo para ficar na água. Depois do exemplo, a lógica da base, como o mar muda a ordem dos dias e o que trocar se o tempo fechar."
+    },
+    {
+      "tipo": "roteiro",
+      "titulo": "Roteiro de 3 dias em Bombinhas, dia a dia",
+      "intro": "Para cada dia, o bairro, as paradas de cada período e o porquê de cada escolha. Os restaurantes ficam perto do programa do dia ou da base; dias e horários mudam fora da temporada, então confirme no site oficial antes de ir.",
+      "dias": 3,
+      "mes": 3,
+      "perfil": "casal"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por que a base no Centro e Quatro Ilhas",
+      "md": "Na região do **Centro e Quatro Ilhas**, Quatro Ilhas, a Praia da Sepultura e as prainhas do costão ficam a menos de 2 km da pousada em linha reta, e é ali que mapeamos mais restaurantes. É a única parte de Bombinhas onde o nosso planejador deixa o casal circular a pé e de bicicleta; para os outros bairros, conte com carro ou com uma corrida curta.\n\nQuem prefere sossego e vila de pescadores pode trocar a base por **Zimbros**; quem quer mar aberto e o Morro do Macaco perto, por **Mariscal e Canto Grande**. O que pesa contra cada um está em [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O mar decide a ordem dos dias",
+      "md": "Em Bombinhas, o vento muda a praia boa do dia. Com **vento sul**, as praias de Bombas e do Centro costumam ficar mais protegidas; com **nordeste**, vá para Zimbros ou para o Mar de Dentro do Canto Grande. Olhe a previsão na véspera e troque os dias de lugar se precisar: o roteiro aberto no planejador deixa mover uma parada para outro dia.\n\nO snorkel na **Piscina Natural da Sepultura** só vale com mar calmo, e o mesmo vale para o mergulho perto da Ilha do Arvoredo e para os passeios de barco. Reserve para eles o dia de menos ondulação da previsão e deixe o mais mexido para trilha e mirante. Mais sobre cada praia em [praias de Bombinhas](/destinos/bombinhas/praias)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Se chover",
+      "md": "Março ainda tem muitos dias de chuva no nosso histórico, mas a conta inclui chuva pequena: nem todo dia chuvoso perde a praia. Quando o dia fechar de vez, os museus pequenos da cidade viram o programa: a **Casa do Homem do Mar**, em Bombas, o **Museu Comunitário Engenho do Sertão**, a caminho de Zimbros, e o **Museu Eco 360**, no Canto Grande. Nenhum deles ocupa o dia inteiro: junte dois e encaixe um almoço demorado no meio. Dias e horários mudam fora da temporada; confira antes, principalmente em dia de chuva.\n\nDepois de chuva forte, confira o boletim de balneabilidade do IMA antes de voltar ao mar. Outras ideias para o dia fechado estão em [o que fazer em Bombinhas](/destinos/bombinhas/o-que-fazer)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para adaptar os 3 dias em Bombinhas",
+      "itens": [
+        "Com mais um dia, suba a Trilha Ecológica do Morro do Macaco de manhã ou faça a Trilha da Costeira de Zimbros até as praias sem rua; as duas estão em [trilhas em Bombinhas](/destinos/bombinhas/trilhas).",
+        "Com crianças, a base muda para Bombas, com praia de baía na porta: veja [Bombinhas com crianças](/destinos/bombinhas/com-criancas).",
+        "De dezembro a fevereiro, a cidade lota e o único acesso congestiona: chegue cedo e deixe o carro parado na pousada.",
+        "De 15 de novembro a 15 de abril, a prefeitura cobra a Taxa de Preservação Ambiental por veículo que entra: o roteiro de exemplo, em março, está no período da taxa. Valores e pagamento no site oficial.",
+        "Vindo de avião, o aeroporto mais perto é o de Navegantes, a cerca de 60 km de estrada, com mais tempo na alta temporada (estimativa nossa, a confirmar).",
+        "Para mergulho autônomo, combine com a operadora e leve a credencial, se tiver; quem nunca mergulhou pode pedir o batismo com instrutor.",
+        "Não gostou de uma parada? No roteiro aberto no planejador, Trocar mostra outras opções perto do resto do dia."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seus 3 dias em Bombinhas",
+      "texto": "Diga de onde sai, quem vai e o mês: o roteiro escolhe a base, põe o snorkel no dia de mar calmo e traz um programa coberto para cada dia.",
+      "dias": 3
+    }
+  ]
+}

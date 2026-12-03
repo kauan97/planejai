@@ -62,6 +62,25 @@ Planejador de viagens web. O usuário informa quem vai (adultos, crianças com i
 - **Metas de performance:** LCP < 2,0 s em 4G, INP < 200 ms, CLS < 0,05, JS inicial < 100 KB nas páginas de SEO como objetivo (desde 02/12/2026, o critério que bloqueia é Core Web Vitals em campo), Lighthouse SEO = 100. O CI e o Lighthouse CI ficam para depois, mas as metas já valem.
 - **SEO pesa em toda escolha técnica:** biblioteca, formato de dado, estrutura de rota e prática de código. Exemplos: slugs estáveis (renomear um lugar não muda a URL), HTML do servidor, pouco JS no cliente, imagens com dimensões fixas, dados únicos por página. Quando uma opção for pior para SEO, diga.
 
+## Guardrail de SEO (03/12/2026, site indexado)
+
+Pedido do tech lead: **antes de fazer algo que prejudique o SEO, pare, explique o risco e proponha o jeito seguro**. Só siga depois do ok, mesmo que o pedido seja direto. Isso vale para:
+- **URL:** mudar ou remover a URL de uma página publicada. Exige 301 (`next.config.ts` ou `npm run data:rename`).
+- **Title, H1 ou assunto:** mudar o de um guia ou hub já no ar. Só com motivo vindo do Search Console, uma vez a cada ~4 semanas por página.
+- **Publicação:** publicar mais de 3 guias novos por semana. Os guias entram numa fila pela data `publicadoEm` em `src/content/pages.ts`.
+- **Desindexar sem querer:** desligar `SITE.indexable`, pôr `noindex` ou `Disallow` numa página pública, ou linkar `/r` ou telas da ferramenta a partir de páginas indexáveis.
+- **Página rasa ou duplicada:** combinação sem conteúdo próprio, ou texto trocando só o nome da cidade.
+- **Peso e Core Web Vitals:** subir muito o JS, o LCP ou o CLS das páginas públicas (fonte nova, imagem sem dimensão, script de terceiro no `<head>`).
+- **Dados estruturados que não refletem a página:** `FAQPage` ou `Offer` com preço estimado.
+
+**Testes que barram** (`src/app/seo.test.ts`):
+- URL publicada que some;
+- title que muda;
+- mais de 3 guias por semana;
+- sitemap e robots fora da regra.
+
+O registro do que está no ar fica em `src/app/seo-published.json`. **Depois de cada deploy, rode `npm run seo:snapshot`.**
+
 ## Escopo do MVP (Fase 1, prioridade máxima)
 
 Destino: **Santa Catarina, começando por Florianópolis, Urubici (serra), Bombinhas (praia) e Balneário Camboriú com Itapema e Penha (liberado em 02/12/2026)**, para turistas de qualquer origem (decisão de 08/11/2026, que antecipou a expansão prevista para a Fase 2). Uma cidade por roteiro; pares fixos de cidades depois da etapa C.
@@ -195,7 +214,7 @@ Meta: volume muito grande de tráfego orgânico, mais tráfego pago no futuro. V
 - **JS < 100 KB:** Server Components, ilhas pequenas, sem `ViewTransition` nas páginas de SEO, PDF por `import()` só no clique.
 - **Dados estruturados** só onde é real: `TouristDestination`, `ItemList` de `TouristAttraction`, `BreadcrumbList`. Nunca `Offer` para preço estimado.
 - **Títulos** com as palavras da busca: "Roteiro de {N} dias em {Cidade}: o que fazer, onde ficar e quanto custa".
-- **Rotas e indexação (01/12/2026):** a ferramenta saiu de `/prototipo` e foi para `/`, `/planejar` (com `montando` e `sugestoes`), `/roteiro`, `/viagens` e `/creditos`, com 308 dos endereços antigos. `SITE.indexable` em `src/app/site.ts` fica `false` até o lançamento (tudo `noindex` e sitemap vazio); as telas da ferramenta têm sempre `noindex, follow`.
+- **Rotas e indexação (01/12/2026):** a ferramenta saiu de `/prototipo` e foi para `/`, `/planejar` (com `montando` e `sugestoes`), `/roteiro`, `/viagens` e `/creditos`, com 308 dos endereços antigos. `SITE.indexable` em `src/app/site.ts` foi ligado em 03/12/2026 (vale a partir do deploy). As telas da ferramenta têm sempre `noindex, follow`, o hreflang só aparece onde há tradução real (`LANG_PAIRS`), as datas do sitemap vêm de `REVIEWED` e `src/app/seo.test.ts` confere tudo isso.
 - **Páginas de conteúdo (01/12/2026):**
   - formato: `content/<cidade>/<pagina>.json`, com schema em `src/content/schema.ts`, filtro de qualidade em `src/content/content.test.ts` e rota SSG `/destinos/[cidade]/[pagina]`;
   - assinatura de pessoa: "Conteúdo revisado por Kauan Barros, morador de Florianópolis" (02/12/2026; desde 01/12, sem citar IA nem dados abertos na página: `apoioIA` fica só como registro interno), com `author` do tipo `Person` no JSON-LD;
@@ -380,6 +399,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 - `npm run qa:journey`: percorre a jornada no Chrome headless (precisa do `npm run dev` rodando) e grava relatório e prints em `.cache/qa/<data>/`.
 - `npm run -s eval:personas`: mede o "Conte sua viagem" contra os textos das 5 personas.
 - `npm run data:overture -- --dest=<id>`: importa lugares do Overture Maps (depois, `npm run data:runtime`).
+- `npm run metrics` (ou `-- --local`): funil anônimo por semana e por origem (`via`), lido do D1 (`/api/evento`, desde 03/12/2026).
 
 **Por enquanto, tudo fica local:** não faça commit, push nem deploy até eu pedir.
 

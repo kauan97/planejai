@@ -56,8 +56,27 @@ import bcOndeFicar from "../../content/balneario-camboriu/onde-ficar.json";
 import bcComCriancas from "../../content/balneario-camboriu/com-criancas.json";
 import bcBetoCarrero from "../../content/balneario-camboriu/beto-carrero.json";
 import bc3Dias from "../../content/balneario-camboriu/3-dias.json";
+import floripaJaneiro from "../../content/florianopolis/janeiro.json";
+import floripaCarnaval from "../../content/florianopolis/carnaval.json";
+import floripaDeCuritiba from "../../content/florianopolis/saindo-de-curitiba.json";
+import floripaDePortoAlegre from "../../content/florianopolis/saindo-de-porto-alegre.json";
+import floripaDeSaoPaulo from "../../content/florianopolis/saindo-de-sao-paulo.json";
+import bombinhas3Dias from "../../content/bombinhas/3-dias.json";
+import urubiciFimDeSemana from "../../content/urubici/fim-de-semana.json";
+import bcVeraoComCriancas from "../../content/balneario-camboriu/verao-com-criancas.json";
 
-export const CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027].map((p) => ContentPage.parse(p));
+/**
+ * Every guide in content/, published or queued. The quality gate (content.test.ts) runs on all of them.
+ * A guide goes live on its `publicadoEm` date, at the first deploy on or after it: a new domain should get
+ * 2–3 guides a week, never a batch (seo-critic, 03/12/2026; guarded in seo.test.ts).
+ */
+export const ALL_CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027, floripaJaneiro, floripaCarnaval, floripaDeCuritiba, floripaDePortoAlegre, floripaDeSaoPaulo, bombinhas3Dias, urubiciFimDeSemana, bcVeraoComCriancas].map((p) => ContentPage.parse(p));
+
+/** Build date (UTC, YYYY-MM-DD): the static build decides which queued guides are live. */
+const BUILD_DAY = new Date().toISOString().slice(0, 10);
+
+/** Published guides: the ones whose `publicadoEm` has come. Everything public (routes, sitemap, links) uses these. */
+export const CONTENT_PAGES: ContentPage[] = ALL_CONTENT_PAGES.filter((p) => p.publicadoEm <= BUILD_DAY);
 
 /** Name of a page's area: a destination, or the whole state for state-wide pages. */
 export const areaName = (destino: ContentPage["destino"], short = false) => (destino === STATE_ID ? (short ? "SC" : "Santa Catarina") : short ? DESTINATIONS[destino].shortName : DESTINATIONS[destino].name);

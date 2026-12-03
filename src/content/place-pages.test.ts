@@ -12,7 +12,7 @@ import { loadDestination } from "../prototype/data";
 import { photoOf, placeById } from "../prototype/engine";
 import { destinationData } from "../prototype/registry";
 import { plainText } from "./markdown";
-import { CITY_HUBS, CONTENT_PAGES, guidesCiting, PLACE_PAGES } from "./pages";
+import { ALL_CONTENT_PAGES as CONTENT_PAGES, CITY_HUBS, guidesCiting, PLACE_PAGES } from "./pages";
 import { PlacePage } from "./schema";
 
 const MIN_WORDS = 250;

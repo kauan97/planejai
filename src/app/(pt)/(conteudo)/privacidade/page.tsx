@@ -5,7 +5,7 @@ import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
 const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
-const UPDATED = "1º de dezembro de 2026";
+const UPDATED = "3 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -52,6 +52,15 @@ export default function PrivacyPage() {
           <li>Tema claro ou escuro e o aviso de idioma também ficam no navegador.</li>
         </ul>
         <p>Para apagar tudo, use “Remover” em Minhas viagens ou limpe os dados do site no seu navegador.</p>
+      </section>
+
+      <section className={s.contentText}>
+        <h2 className={s.contentH2}>Contagem anônima de uso</h2>
+        <p>
+          Para saber se o site ajuda, contamos por dia quantas vezes cada etapa acontece: abrir o formulário, ver um roteiro, baixar o PDF, compartilhar e abrir um link de
+          reserva. Cada contagem guarda só a data, a etapa, o destino e de onde a visita veio (por exemplo, um link de vídeo, do PDF ou de uma busca). Não guardamos IP,
+          navegador, cookie nem nada que identifique você; não dá para saber quem fez o quê.
+        </p>
       </section>
 
       <section className={s.contentText}>

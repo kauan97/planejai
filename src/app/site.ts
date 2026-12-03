@@ -1,11 +1,26 @@
 import type { Metadata } from "next";
 
 /**
- * Site-wide switches. `indexable` stays false until roteirosc.com.br points to the Worker and the app is
- * launched: until then the test deploy (workers.dev) must never be indexed. Tool screens (form, quiz,
- * itinerary with its state in the URL, saved trips) are always noindex; content pages follow `indexable`.
+ * Site-wide switches. `indexable` turned on for the launch (03/12/2026): public pages are indexed and listed
+ * in the sitemap. Tool screens (form, quiz, itinerary with its state in the URL, saved trips) are always
+ * noindex; content pages follow `indexable`.
  */
-export const SITE = { url: "https://roteirosc.com.br", indexable: false, email: "contato@roteirosc.com.br" } as const;
+export const SITE = { url: "https://roteirosc.com.br", indexable: true, email: "contato@roteirosc.com.br" } as const;
+
+/**
+ * Pages that exist in both languages (hreflang). Guides are Portuguese only and never get alternates:
+ * an hreflang must point to a real translation of the same page.
+ */
+export const LANG_PAIRS = { home: { pt: "/", es: "/es" }, creditos: { pt: "/creditos", es: "/es/creditos" } } as const;
+
+/** hreflang alternates of a page in both languages (x-default is the Portuguese one). */
+export const langAlternates = (pair: keyof typeof LANG_PAIRS) => ({ "pt-BR": LANG_PAIRS[pair].pt, es: LANG_PAIRS[pair].es, "x-default": LANG_PAIRS[pair].pt });
+
+/**
+ * When the text of each fixed page last changed (sitemap lastModified). Update it with the text: it is the
+ * date Google sees, never the build time.
+ */
+export const REVIEWED = { home: "2026-12-02", sobre: "2026-12-02", privacidade: "2026-12-03", termos: "2026-12-01", creditos: "2026-12-01" } as const;
 
 /**
  * Share image of the pages that set their own openGraph (a page's openGraph replaces the layout's, image

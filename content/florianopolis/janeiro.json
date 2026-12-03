@@ -1,0 +1,122 @@
+{
+  "destino": "florianopolis",
+  "pagina": "janeiro",
+  "tipo": "quando-ir",
+  "title": "Florianópolis em janeiro: clima, mar, vento e trânsito",
+  "description": "Florianópolis em janeiro: mar quente, chuva de verão, o vento que escolhe a praia, a ilha lotada e a SC-401 parada, e o que muda no roteiro.",
+  "h1": "Florianópolis em janeiro: clima, mar, vento e lotação",
+  "queryAlvo": "florianópolis em janeiro",
+  "publicadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-03",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: temperatura, dias com chuva e direção predominante do vento por mês e por região da ilha",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "Open-Meteo Marine, 2023–2025: temperatura da superfície do mar",
+      "url": "https://open-meteo.com/en/docs/marine-weather-api",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "Epagri/Ciram: previsão do tempo e do mar em Santa Catarina",
+      "url": "https://ciram.epagri.sc.gov.br/",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "Motiva ViaCosteira (23/01/2026): BR-101 Sul/SC, entre Paulo Lopes e Passo de Torres, com 826 mil veículos de 2 a 5 de janeiro de 2026 e recomendação de viajar antes das 8h ou depois das 19h",
+      "url": "https://rodovias.motiva.com.br/costeira/noticias/2026/janeiro/fluxo-na-br-101-sul-sc-continua-intenso-durante-os-primeiros-dia/",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "OpenStreetMap (praias, orientação da costa, terminais e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Wikipédia: Fortaleza de São José da Ponta Grossa (início da obra em 1740)",
+      "url": "https://pt.wikipedia.org/wiki/Fortaleza_de_S%C3%A3o_Jos%C3%A9_da_Ponta_Grossa",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-03"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Em janeiro, Florianópolis tem mar quente para banho, dias longos e a ilha no auge da temporada: praia cheia, fila em restaurante e trânsito na SC-401 e nas pontes. É também o mês com mais dias de chuva no nosso histórico de dez anos, então o roteiro de janeiro precisa de folga para trocar a ordem dos dias.\n\nAbaixo, o que esperar do tempo e do mar, qual lado da ilha costuma render com o vento de janeiro, onde o trânsito trava e o que o nosso planejador muda num roteiro de verão."
+    },
+    {
+      "tipo": "clima",
+      "titulo": "Clima de Florianópolis mês a mês: compare janeiro com fevereiro e março",
+      "intro": "Médias do **Norte da Ilha**, onde fica a maior parte das praias de baía procuradas por famílias em janeiro, em dez anos de histórico; a temperatura do mar é a média dos últimos três anos. É histórico, não previsão. Um dia conta como chuvoso a partir de uma chuva pequena, então uma pancada curta já entra na conta.",
+      "regiao": "norte"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Mar e calor: o melhor do ano para entrar na água",
+      "md": "Na tabela, o mar de janeiro está entre os mais quentes do ano; só fevereiro fica um pouco acima na média. Nas praias de baía do Norte, é o mês em que criança fica uma manhã inteira na água sem reclamar do frio. No Leste e no Sul, a água pode esfriar de repente com vento nordeste: confira a previsão da Epagri/Ciram e fique perto do guarda-vidas.\n\nO calor pesa mais na areia do que no termômetro: a faixa de areia tem pouca sombra e o sol do meio do dia castiga. Praia cedo, almoço demorado na sombra e volta no fim da tarde rendem mais do que um dia inteiro torrando."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Vento de janeiro: qual lado da ilha escolher",
+      "md": "Na média de dez anos, o vento de janeiro vem de **leste** na maior parte da ilha e de **nordeste** no Sul. O leste não protege nenhum dos dois lados: ele bate de frente em **Ingleses** e **Brava**, no Norte, e na **Barra da Lagoa** e na **Prainha do Leste**. Nesses dias, as praias de baía do Norte, como Jurerê e Canasvieiras, costumam ser a escolha mais tranquila. Com **nordeste**, Jurerê e Canasvieiras ficam mexidas; a Daniela e a Praia do Forte costumam segurar melhor.\n\nA média escolhe a base; a previsão decide a praia na véspera. Quando entra uma frente fria com vento sul, o mar aberto fica agitado e a baía norte vira o lugar mais calmo da ilha. A regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias de baía do Norte da Ilha para os dias de vento leste ou sul",
+      "intro": "Ficam viradas para a baía norte, de costas para o mar aberto: com vento leste ou sul, a água costuma estar mais parada do que em Ingleses ou na Barra da Lagoa. Com nordeste, prefira a Daniela e a Praia do Forte. Em janeiro, é alta temporada: chegue cedo para achar lugar na areia e para estacionar. A Praia do Forte fica ao lado da [Fortaleza de São José da Ponta Grossa](/destinos/florianopolis/fortaleza-de-sao-jose-da-ponta-grossa), obra iniciada em 1740, e junta banho e história no mesmo passeio.",
+      "ids": [
+        "praia-da-daniela",
+        "praia-do-forte",
+        "jurere",
+        "praia-de-canasvieiras"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lotação e trânsito: SC-401, pontes e a volta do Réveillon",
+      "md": "A primeira semana de janeiro ainda é Réveillon. No trecho sul da BR-101 em Santa Catarina, entre Paulo Lopes e Passo de Torres, a concessionária ViaCosteira contou 826 mil veículos de 2 a 5 de janeiro de 2026, na volta da virada, o pico do começo do ano, e recomendou viajar antes das 8h ou depois das 19h. Dentro da ilha, a **SC-401**, que leva ao Norte, e as pontes entre a ilha e o continente congestionam no fim da manhã e no fim da tarde durante todo o mês.\n\nO que funciona é tirar o carro da conta: hospedagem perto das praias que vocês vão usar, uma região por dia e saídas cedo. Quem vem para o Norte da Ilha e quer praia de baía todo dia faz quase tudo sem cruzar a ilha. Sem carro, a base certa muda; veja [Florianópolis sem carro](/destinos/florianopolis/sem-carro) e a comparação de bairros em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Chuva de verão: guarde um plano coberto",
+      "md": "Janeiro chove em muitos dias, mas nem todo dia chuvoso perde a praia: pela regra do histórico, uma garoa curta já conta. Olhe a previsão na noite anterior, deixe a praia para a janela seca e guarde um programa coberto para o resto.\n\nO plano coberto mais fácil fica no **Centro**: o Mercado Público e os museus em volta da Praça XV ficam a poucos quarteirões um do outro. Com chuva forte, fuja da SC-401 e da beira-mar, onde o trânsito piora. Mais opções por região em [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O que o roteiro muda em janeiro",
+      "md": "Quando o mês da viagem é janeiro, o nosso planejador aplica as regras de verão:\n\n- com criança pequena, a praia fica para as 8h e para as 15h30, com pausa no sol forte;\n- trilha de manhã começa às 7h30, antes do calor, e a volta é com luz do dia;\n- cada dia fica numa região da ilha, perto da hospedagem, para fugir das pontes e da SC-401;\n- o lado da ilha segue o vento do mês, e cada dia traz um plano B coberto.\n\nAs trilhas que pedem mais fôlego, como a da Lagoinha do Leste, rendem melhor bem cedo nessa época; as opções por nível estão em [trilhas em Florianópolis](/destinos/florianopolis/trilhas). Comparando com os outros meses, veja [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para ir a Florianópolis em janeiro",
+      "itens": [
+        "Reserve a hospedagem cedo e escolha o bairro pelas praias que vai usar: em janeiro, cada travessia da ilha custa caro em tempo.",
+        "Se puder, chegue depois da primeira semana do mês: a volta do Réveillon é o pico de movimento nas estradas e na ilha.",
+        "Vindo pelo sul do estado, siga o aviso da ViaCosteira para o trecho sul da BR-101: saia antes das 8h ou depois das 19h.",
+        "O IMA publica o boletim de balneabilidade das praias: confira a data da última coleta e o ponto da praia antes de entrar no mar, principalmente depois de chuva forte.",
+        "Leve chapéu, protetor solar e água para a areia; guarda-sol ajuda nas praias sem sombra.",
+        "Um casaco leve na mala: a passagem de uma frente fria derruba a temperatura de um dia para o outro, mesmo em janeiro.",
+        "Com crianças, as praias de baía e os cuidados por idade estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+        "Ainda sem data? Informe só o mês no planejador: ele foge dos picos e diz o motivo de cada escolha."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro de janeiro em Florianópolis",
+      "texto": "Diga de onde sai, quem vai e quantos dias tem: o roteiro sai com a praia certa para o vento do verão, horários fora do sol forte e um plano coberto para cada dia.",
+      "dias": 5,
+      "mes": 1
+    }
+  ]
+}

@@ -16,6 +16,9 @@
   ],
   // roteirosc.com.br follows the Worker (renamed from "planejai" on 02/12/2026).
   "routes": [{ "pattern": "roteirosc.com.br", "custom_domain": true }],
+  // Anonymous funnel counts (/api/evento, migrations/). Free plan. Local dev uses a local copy.
+  // Created on 03/12/2026. A new migration: `npx wrangler d1 migrations apply roteirosc --remote`.
+  "d1_databases": [{ "binding": "DB", "database_name": "roteirosc", "database_id": "33673acf-0666-4df7-b05e-0d7fc61eea38", "migrations_dir": "migrations" }],
   "observability": {
     "enabled": true
   }

@@ -18,10 +18,15 @@ const nextConfig: NextConfig = {
       ["/prototipo/viagens", "/viagens"],
       ["/prototipo", "/"],
     ];
-    return moved.flatMap(([from, to]) => [
-      { source: from, destination: to, permanent: true },
-      { source: `/es${from}`, destination: to === "/" ? "/es" : `/es${to}`, permanent: true },
-    ]);
+    return [
+      ...moved.flatMap(([from, to]) => [
+        { source: from, destination: to, permanent: true },
+        { source: `/es${from}`, destination: to === "/" ? "/es" : `/es${to}`, permanent: true },
+      ]),
+      // Short links said in videos (docs/plano-videos.md): roteirosc.com.br/v/v07 counts as via=video-v07.
+      { source: "/v/:id(v\\d{2})", destination: "/?via=video-:id", permanent: false },
+      { source: "/es/v/:id(v\\d{2})", destination: "/es?via=video-:id", permanent: false },
+    ];
   },
 };
 

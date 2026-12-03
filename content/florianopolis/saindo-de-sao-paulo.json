@@ -1,0 +1,88 @@
+{
+  "destino": "florianopolis",
+  "pagina": "saindo-de-sao-paulo",
+  "tipo": "como-se-preparar",
+  "title": "Florianópolis saindo de São Paulo: avião, carro ou ônibus",
+  "description": "De São Paulo a Florianópolis: voo direto de Guarulhos, Congonhas e Viracopos, 700 km de estrada com dez pedágios, ônibus noturno e qual compensa.",
+  "h1": "Florianópolis saindo de São Paulo: de avião, de carro ou de ônibus",
+  "queryAlvo": "florianópolis saindo de são paulo",
+  "publicadoEm": "2026-12-10",
+  "revisadoEm": "2026-12-03",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Valor Final: São Paulo a Florianópolis, 702 km pela BR-116, BR-376 e BR-101, tempo de carro com paradas, tempo de ônibus (9h14 a 12h01) e dez praças de pedágio (dados da ANTT de 18/08/2026)",
+      "url": "https://valorfinal.com.br/tempo-de-viagem/sao-paulo-para-florianopolis",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NSC Total (25/12/2025): praças de pedágio da BR-101 em SC e formas de pagamento",
+      "url": "https://www.nsctotal.com.br/noticias/pedagios-nas-rodovias-de-sc-onde-ficam-quanto-custam-e-como-pagar",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "Aeropuertos del Mundo: companhias e destinos dos aeroportos de Florianópolis e Navegantes (voos diretos de Guarulhos, Congonhas e Viracopos; base da nossa tabela de rotas, confiança média)",
+      "url": "https://www.aeropuertosdelmundo.net/mx/aeropuerto-NVT-lineas-aereas/",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "OpenStreetMap (aeroportos, Terminal Rodoviário Rita Maria e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-03"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Saindo de São Paulo, o jeito mais rápido de chegar a Florianópolis é o **avião**: há voo direto de Guarulhos, de Congonhas e de Viracopos. De carro são cerca de **700 km**, entre nove e dez horas com duas paradas, e o ônibus leva a noite. Para viagem de até cinco dias, o voo quase sempre compensa; o carro entra na conta para família de quatro ou mais que fica uma semana ou mais e quer rodar a ilha.\n\nAbaixo, como cada opção funciona na prática, o que fazer na chegada ao aeroporto de Florianópolis e a escolha pelo grupo e pelos dias."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De avião: Guarulhos, Congonhas ou Viracopos",
+      "md": "Pela nossa tabela de rotas, Gol e LATAM voam direto de **Guarulhos** e de **Congonhas** para Florianópolis, e a Azul sai de **Viracopos**, em Campinas. As rotas e as frequências mudam ao longo do ano: confira na companhia antes de comprar.\n\nO voo em si é curto; o que pesa é a ida ao aeroporto em São Paulo e a chegada do lado de cá. O aeroporto de Florianópolis fica no sul da ilha, a cerca de 10 km do Centro em linha reta. De lá, o **Sul da Ilha** e a **Lagoa da Conceição** estão perto; o **Norte da Ilha** fica do outro lado, e no verão o caminho passa pela SC-401 congestionada. Se a base for no Norte, programe a chegada para fora do fim da tarde.\n\nOs mesmos aeroportos de São Paulo também voam para **Navegantes**, no litoral norte catarinense. Ele serve a quem vai para Balneário Camboriú ou Bombinhas, não a quem vai para a ilha: daí até Florianópolis ainda é um trecho longo de BR-101."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Carro alugado ou aplicativo na ilha",
+      "md": "Quem chega de avião decide na hora o que vai usar na ilha. Com base no Centro ou na Lagoa e a ideia de ficar perto, o aplicativo e o ônibus resolvem. Com base no Sul ou no Norte, ou com vontade de trocar de lado da ilha conforme o vento, alugue o carro no próprio aeroporto e devolva na volta. As duas lógicas estão em [Florianópolis sem carro](/destinos/florianopolis/sem-carro) e em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De carro: Régis Bittencourt, Curitiba e dez pedágios",
+      "md": "A rota desce pela **Régis Bittencourt** (BR-116) até Curitiba, pega a **BR-376** até a divisa e segue pela **BR-101** até a Grande Florianópolis. São cerca de 700 km, e a estimativa com trânsito normal e duas paradas de meia hora fica perto de nove horas e meia; com trânsito pesado, passa de dez.\n\nNo caminho há **dez praças de pedágio**: seis na Régis até Curitiba, em São Lourenço da Serra, Miracatu, Juquiá, Cajati, Barra do Turvo e, a última, Campina Grande do Sul, já no Paraná; e quatro entre Curitiba e a ilha, em São José dos Pinhais, Garuva, Araquari e Porto Belo. Os valores mudam com os reajustes; confira na ANTT ou nos sites das concessionárias antes de sair.\n\nNa prática, a viagem consome um dia inteiro em cada sentido. Numa semana de férias, isso tira dois dias de praia. Quem prefere dividir dorme em Curitiba ou no litoral norte catarinense, em Balneário Camboriú, e transforma a parada em parte da viagem; veja [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De ônibus: da Tietê à Rita Maria",
+      "md": "Os ônibus saem do **Terminal Tietê** e chegam ao **Terminal Rodoviário Rita Maria**, no Centro de Florianópolis, ao lado das pontes. A viagem leva de 9 a 12 horas, segundo o Valor Final, com dados da ANTT; as paradas de cada empresa somam tempo, então confira horários e duração na hora de comprar.\n\nO ônibus noturno economiza uma diária, mas você chega cansado e o primeiro dia rende pouco: deixe para ele um programa leve, como o Mercado Público e a Praça XV, a uma caminhada da rodoviária. Para quem viaja só ou em casal sem pressa, com a base no Centro ou na Lagoa, funciona."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Qual escolher, pelo grupo e pelos dias",
+      "itens": [
+        "Casal em feriado de três ou quatro dias: o avião costuma compensar; a estrada comeria metade da viagem.",
+        "Casal ou amigos com orçamento apertado e sem pressa: ônibus noturno, com base no Centro ou na Lagoa da Conceição.",
+        "Família de quatro ou mais, uma semana ou mais: o carro passa a valer, porque divide o custo e leva a bagagem e a cadeirinha, obrigatória no banco de trás até completar 10 anos, a menos que a criança já tenha 1,45 m (Código de Trânsito, art. 64).",
+        "Família em viagem curta: avião e carro alugado no aeroporto; reserve a cadeirinha junto com o carro.",
+        "Indo de carro em feriado: saia de São Paulo de madrugada para passar por Curitiba antes do pico do litoral.",
+        "Para escolher a região da hospedagem, veja [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar); para o mês, [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir).",
+        "Cinco dias na ilha? O [roteiro de 5 dias em Florianópolis](/destinos/florianopolis/5-dias) mostra como dividir as regiões."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte a viagem saindo de São Paulo",
+      "texto": "Informe São Paulo como origem, quem vai e quantos dias tem: o roteiro compara voo, carro e ônibus porta a porta, com o aeroporto de saída mais perto de você.",
+      "dias": 5
+    }
+  ]
+}

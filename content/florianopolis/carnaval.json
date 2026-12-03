@@ -1,0 +1,118 @@
+{
+  "destino": "florianopolis",
+  "pagina": "carnaval",
+  "tipo": "como-se-preparar",
+  "title": "Carnaval 2027 em Florianópolis: praias, trânsito e onde ficar",
+  "description": "Carnaval 2027 em Florianópolis: a data, onde a folia se concentra, praias para família e casal longe das arenas, trânsito nas pontes e reserva antecipada.",
+  "h1": "Carnaval 2027 em Florianópolis: onde ficar, que praia escolher e como fugir do trânsito",
+  "queryAlvo": "carnaval 2027 florianópolis",
+  "publicadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-03",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "InfoMoney: quando é o Carnaval de 2027 (terça-feira, 9 de fevereiro; não é feriado nacional, e a folga depende de decretos e do empregador)",
+      "url": "https://www.infomoney.com.br/brasil/quando-e-carnaval-2027/",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NSC Total (13/01/2026): Carnaval 2026 em Florianópolis com mais de 100 blocos, arenas em nove bairros e trios elétricos no Centro Histórico",
+      "url": "https://www.nsctotal.com.br/noticias/carnaval-2026-em-florianopolis-tera-mais-de-100-blocos-e-circuito-de-shows-em-trios-eletricos",
+      "consultadoEm": "2026-12-03",
+      "validoAte": "2027-01-31"
+    },
+    {
+      "nome": "NSC Total (20/01/2026): Carnaval de rua em Florianópolis em 2026, com o Berbigão do Boca no Largo da Alfândega em 6 de fevereiro e trios perto da Praça XV e da Avenida Paulo Fontes",
+      "url": "https://www.nsctotal.com.br/noticias/tudo-sobre-o-carnaval-de-rua-em-florianopolis-em-2026",
+      "consultadoEm": "2026-12-03",
+      "validoAte": "2027-01-31"
+    },
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: chuva, vento e temperatura do mar em fevereiro",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "OpenStreetMap (praias, trilhas e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-03"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "O Carnaval de 2027 cai em fevereiro: a terça-feira de Carnaval é **9 de fevereiro**, e a Quarta-feira de Cinzas, dia 10. Em Florianópolis, é uma das semanas mais cheias do ano, junto com o Réveillon: a folia se concentra no **Centro Histórico** e em arenas espalhadas pelos bairros, e o resto da ilha recebe gente de fora atrás de praia.\n\nDá para passar o Carnaval na ilha em qualquer um dos dois modos: no meio dos blocos ou longe deles. O que decide é a base. Abaixo, onde a festa aconteceu no último ano, quais praias ficaram de fora das arenas, como lidar com o trânsito e o que muda para família e para casal. O Carnaval não é feriado nacional: no serviço público federal, a segunda e a terça costumam ser ponto facultativo. Para Santa Catarina e Florianópolis, confira o decreto do ano. O calendário de 2027 está em [feriados 2027](/destinos/santa-catarina/feriados-2027)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Onde fica a folia em Florianópolis",
+      "md": "Em 2026, a prefeitura espalhou a programação oficial em **arenas em nove bairros**: Centro, Santo Antônio de Lisboa, Sambaqui, Canasvieiras, Ponta das Canas, Ingleses, Lagoa da Conceição, Campeche e Pântano do Sul, segundo a NSC Total. No Centro Histórico, os trios elétricos passaram pelas ruas perto da Praça XV e da Avenida Paulo Fontes, e o bloco Berbigão do Boca abriu o pré-Carnaval no Largo da Alfândega em 6 de fevereiro de 2026, mais de uma semana antes da terça de Carnaval.\n\nA programação de 2027 ainda não tinha sido divulgada em 03/12/2026, quando revisamos este guia. Antes de escolher o bairro, confira no site da prefeitura onde ficam as arenas do ano: elas mudam de uma edição para outra, e morar ao lado de uma muda o seu sono."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Carnaval com crianças: praias de baía fora das arenas de 2026",
+      "intro": "A Daniela e a Praia do Forte, na baía norte, são as mais tranquilas: água mais calma e nenhuma arena oficial por perto em 2026. A Praia do Forte tem ao lado a Fortaleza de São José da Ponta Grossa; a visita cabe entre a praia e o almoço. Jurerê não estava na lista de arenas da prefeitura; festas privadas em clubes de praia são outra coisa, então confirme com a hospedagem. Canasvieiras, vizinha, recebeu arena: se a base for ali, conte com som à noite. Mais cuidados por idade em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+      "ids": [
+        "praia-do-forte",
+        "praia-da-daniela",
+        "jurere",
+        "fortaleza-de-sao-jose-da-ponta-grossa"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Casal que quer fugir dos blocos: Sul da Ilha e Ribeirão",
+      "intro": "No Sul, a Armação e o Matadeiro ficaram fora das arenas de 2026; Campeche e Pântano do Sul, não. A Lagoinha do Leste só se alcança por trilha, o que já filtra a multidão: saia cedo e volte com luz do dia. Na baía sul, a Freguesia do Ribeirão da Ilha tem casario açoriano e orla de água parada, mais para almoço longo e fim de tarde do que para dia de praia. As trilhas por nível estão em [trilhas em Florianópolis](/destinos/florianopolis/trilhas).",
+      "ids": [
+        "praia-da-armacao",
+        "praia-do-matadeiro",
+        "praia-da-lagoinha-do-leste",
+        "praia-da-freguesia-do-ribeirao-da-ilha"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Para quem quer o Carnaval: base no Centro ou na Lagoa",
+      "md": "Quem vem pelos blocos e quer voltar para casa a pé fica no **Centro** ou na **Lagoa da Conceição**, as duas regiões com festa no ano passado. No Centro, a Rodoviária Rita Maria fica perto e dá para chegar sem carro; na Lagoa, as praias de mar aberto do Leste ficam a poucos minutos para curar a ressaca de manhã. Nas duas, a noite é barulhenta na semana do Carnaval: famílias com criança pequena dormem melhor longe delas.\n\nA comparação dos bairros, com o que pesa contra cada um, está em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Trânsito no Carnaval: estrada, pontes e SC-401",
+      "md": "O trânsito pesa em três lugares: na BR-101, na chegada à Grande Florianópolis; nas pontes entre o continente e a ilha; e na SC-401, que leva ao Norte. Se puder, chegue antes da sexta-feira à tarde e volte depois da Quarta-feira de Cinzas: a véspera e o último dia do feriado costumam concentrar o trânsito. As concessionárias das rodovias divulgam os horários de maior fluxo antes de cada feriado: confira nos canais delas e na PRF antes de sair.\n\nDentro da ilha, evite atravessar o Centro de carro nos dias de bloco, por causa dos trios e das ruas fechadas. Uma região por dia, perto da base, rende mais do que qualquer atalho. Sem carro, veja [Florianópolis sem carro](/destinos/florianopolis/sem-carro)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Tempo e mar em fevereiro",
+      "md": "Fevereiro tem o mar mais quente do ano no nosso histórico, e chove em muitos dias, como em todo o verão. O vento médio do mês vem de leste: as praias de baía do Norte costumam ficar mais calmas do que Ingleses, Brava e Barra da Lagoa. Se entrar uma frente fria com vento sul, a baía norte segue protegida e o mar aberto fica agitado. A tabela mês a mês está em [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir); o verão em detalhe, em [Florianópolis em janeiro](/destinos/florianopolis/janeiro), e a regra do vento em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para o Carnaval em Florianópolis dar certo",
+      "itens": [
+        "Reserve a hospedagem o quanto antes e confira na reserva se há estadia mínima no feriado.",
+        "Antes de fechar, procure no mapa se há arena ou bloco perto do endereço; a programação do ano sai no site da prefeitura.",
+        "Com criança, combine um ponto de encontro na praia e deixe o seu telefone escrito numa pulseira ou etiqueta na roupa dela.",
+        "Água e protetor solar no bloco e na areia: o sol de fevereiro pesa, e o dia de festa é longo.",
+        "Bebeu, não dirija: para voltar do bloco, vá a pé, de ônibus ou de aplicativo, e combine antes o ponto de embarque, longe da rua fechada.",
+        "Confira o boletim de balneabilidade do IMA antes de entrar no mar, principalmente depois de chuva forte.",
+        "Dia de chuva no meio do feriado? O Mercado Público e os museus do Centro resolvem, mas confira os horários do feriado antes de ir, e nos dias de bloco a região fica cheia; outras opções em [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu Carnaval em Florianópolis",
+      "texto": "Diga de onde sai, quem vai e se quer folia ou sossego: o roteiro sai com a base, a praia certa para o vento de fevereiro e um plano coberto para cada dia.",
+      "dias": 5,
+      "mes": 2
+    }
+  ]
+}

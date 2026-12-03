@@ -30,6 +30,11 @@ export const ui: UiText = {
     itinerary: "Tu itinerario",
     trips: "Mis viajes",
     itineraryTitle: (days: number, place: string, kids: boolean) => `Itinerario de ${days} día${s(days)} en ${place}${kids ? " con chicos" : ""}`,
+    /** Preview of a shared itinerary link (WhatsApp, /r): who goes and what the link opens. */
+    sharedDescription: (adults: number, kids: number, seniors: number) =>
+      `Itinerario día por día para ${[`${adults} adulto${s(adults)}`, kids ? `${kids} chico${s(kids)}` : "", seniors ? `${seniors} mayor${seniors === 1 ? "" : "es"}` : ""].filter(Boolean).join(", ")}: dónde dormir, qué hacer y cuánto cuesta. Abrilo para verlo y bajar el PDF.`,
+    opening: "Abriendo el itinerario…",
+    openNow: "Abrir el itinerario",
   },
   chrome: {
     home: "Roteiro SC, inicio",
@@ -317,6 +322,7 @@ export const ui: UiText = {
     shared: "Itinerario compartido con vos",
     sharedText: "Podés verlo, bajar el PDF y abrir las rutas. ¿Querés cambiar algo? Editá tu copia: el itinerario de quien te lo mandó no cambia.",
     editCopy: "Editar una copia",
+    makeYours: "Armar mi itinerario",
     title: (place: string, days: number) => `${place}, ${days} día${s(days)}`,
     whyDates: "¿Por qué estas fechas?",
     noPriceCompare: "Todavía no comparamos precios entre fechas: eso llega con los socios de reservas.",
@@ -477,6 +483,7 @@ export const ui: UiText = {
     over: (gap: string) => `Queda unos R$ ${gap} por encima de tu presupuesto.`,
     updated: "Versión actualizada: ",
     openOnline: "abrir el itinerario en Roteiro SC",
+    makeYours: "¿Querés armar tu viaje? Armar el itinerario es gratis en ",
     credits: "Datos © colaboradores de OpenStreetMap (ODbL). Fuentes y créditos de fotos: roteirosc.com.br/es/creditos. Los precios son ejemplos, no cotizaciones.",
   },
   tune: {

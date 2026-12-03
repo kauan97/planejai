@@ -1102,7 +1102,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       case "beach":
         return [{ pool: D.places.beach, regions: ctx.nearby, score: (p) => withBase(slot, p, beachScore(t, p, month)), maxKm: 30, kmWeight: 0.4, near }];
       case "sunset":
-        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isViewpoint(p) || p.tags.natural === "peak") && p.tags.waterway !== "waterfall" && p.region ? completeness(p) + 1 : null), maxKm: mountain && ctx.first ? 8 : 20, kmWeight: 0.4, near: mountain && ctx.first ? base.geo : near }];
+        // Mountains (travel-critic, 03/12/2026): the drive back after the sunset is in the dark, on curves and
+        // often in fog or frost, so the sunset is always close to the lodging; places with controlled access
+        // and visiting hours (Morro da Igreja, ICMBio) are never a sunset stop.
+        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isViewpoint(p) || p.tags.natural === "peak") && p.tags.waterway !== "waterfall" && p.region && !localFactsOf(D.destination.id as DestinationId).noSunset.has(p.id) ? completeness(p) + 1 : null), maxKm: mountain ? (ctx.first ? 8 : 12) : 20, kmWeight: 0.4, near: mountain ? base.geo : near }];
       case "night":
         return [{ pool: D.places.bar, regions: ctx.nearby, score: (p) => withBase(slot, p, open(p) ? completeness(p) : null), maxKm: 6, kmWeight: 1.2, near: near ?? base.geo }];
       case "meal": {

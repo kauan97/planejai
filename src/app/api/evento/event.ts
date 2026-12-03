@@ -1,0 +1,24 @@
+import { DESTINATION_IDS } from "@/data/destinations";
+import { EVENTS, type TrackEvent } from "@/app/(pt)/(app)/_ui/track";
+
+/** Validation of a funnel beacon (route.ts). Kept out of the route file: a route may only export handlers. */
+export type D1 = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown> } } };
+
+export const UPSERT = "INSERT INTO events (day, event, destino, via, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT (day, event, destino, via) DO UPDATE SET n = n + 1";
+
+const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp/i;
+
+/** The event as stored, or null when the request is not a counted step from this site. */
+export function readEvent(body: unknown, headers: Headers, siteHost: string): { event: TrackEvent; destino: string; via: string } | null {
+  const origin = headers.get("origin");
+  const sameSite = headers.get("sec-fetch-site");
+  if (origin ? new URL(origin).host !== siteHost : sameSite !== null && sameSite !== "same-origin") return null;
+  if (BOT.test(headers.get("user-agent") ?? "")) return null;
+  if (!body || typeof body !== "object") return null;
+  const { e, destino, via } = body as Record<string, unknown>;
+  if (!EVENTS.includes(e as TrackEvent)) return null;
+  const dest = typeof destino === "string" && (DESTINATION_IDS as readonly string[]).includes(destino) ? destino : destino === "auto" ? "auto" : "-";
+  const v = typeof via === "string" && /^[a-z0-9._-]{1,40}$/.test(via) ? via : "direto";
+  return { event: e as TrackEvent, destino: dest, via: v };
+}
+

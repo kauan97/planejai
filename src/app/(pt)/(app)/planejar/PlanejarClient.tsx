@@ -1,6 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import type { TripParams } from "@/prototype/params";
 import { decodeTrip, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
@@ -11,6 +12,7 @@ import { Icon } from "../_ui/Icon";
 import { Mascot } from "../_ui/Mascot";
 import { Planner } from "./Planner";
 import { Understood } from "./Understood";
+import { track } from "../_ui/track";
 import s from "../prototipo.module.css";
 
 /**
@@ -24,6 +26,8 @@ export function PlanejarClient() {
   const decoded = withLang(decodeTrip(raw), lang);
   // No origin yet: each language starts from its main market (Spanish: Buenos Aires).
   const trip: TripParams = raw.de ? decoded : { ...decoded, de: DEFAULT_ORIGIN_OF[lang] };
+  // Funnel: the form was opened (once per tab; the destination may still be "auto").
+  useEffect(() => track("inicio", raw.destino, "form"), []); // eslint-disable-line react-hooks/exhaustive-deps
   const passo = Number(raw.passo);
   const answered = parseAnswered(raw.ja);
   const QUIZ = pendingQuiz(trip.destino, answered, lang);

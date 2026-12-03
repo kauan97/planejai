@@ -1,0 +1,118 @@
+{
+  "destino": "balneario-camboriu",
+  "pagina": "verao-com-criancas",
+  "tipo": "quando-ir",
+  "title": "Balneário Camboriú no verão com crianças: horários, sol e chuva",
+  "description": "Balneário Camboriú no verão com crianças: a que horas ir à praia, o que fazer no sol forte e na chuva, bondinho cedo e carro parado na garagem.",
+  "h1": "Balneário Camboriú no verão com crianças: como organizar o dia na temporada",
+  "queryAlvo": "balneário camboriú no verão com crianças",
+  "publicadoEm": "2026-12-10",
+  "revisadoEm": "2026-12-03",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Open-Meteo, histórico 2016–2025: temperatura, dias com chuva e temperatura do mar por mês em Balneário Camboriú",
+      "url": "https://open-meteo.com/en/docs/historical-weather-api",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Parque Unipraias, site oficial: bondinho entre a Barra Sul e Laranjeiras, com estação Mata Atlântica no alto do morro",
+      "url": "https://www.unipraias.com.br/",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "OpenStreetMap (praias, atrações, regiões e distâncias)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "Beto Carrero World, site oficial: calendário de funcionamento do parque",
+      "url": "https://www.betocarrero.com.br/",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "Melhores Destinos: quando ir ao Beto Carrero (janeiro, fevereiro, julho e dezembro entre os meses mais cheios)",
+      "url": "https://guia.melhoresdestinos.com.br/quando-ir-ao-beto-carrero-melhor-epoca.html",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-03"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "No verão, Balneário Camboriú com crianças funciona com o dia dividido em dois: **praia cedo**, pausa longa na sombra no meio do dia e **volta à areia no fim da tarde**. É assim que o nosso planejador monta o roteiro de dezembro a fevereiro para famílias com criança pequena, e é o que mais poupa birra, queimadura e fila.\n\nEste guia trata do dia a dia da temporada: o horário de cada coisa, o que fazer na tarde de chuva, como usar o bondinho e o carro com a cidade cheia. Quais praias têm água calma e quais passeios servem para cada idade estão em [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas)."
+    },
+    {
+      "tipo": "clima",
+      "titulo": "Clima de Balneário Camboriú mês a mês",
+      "intro": "Médias do **Centro e Barra Sul**, de dez anos de histórico; a temperatura do mar é a média dos últimos três anos. Compare dezembro, janeiro e fevereiro com março: o mar segue quente, e os dias de chuva diminuem aos poucos. Um dia conta como chuvoso a partir de uma chuva pequena.",
+      "regiao": "centro"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O horário de cada coisa no verão",
+      "md": "Com criança pequena, o planejador põe a praia às **8h** e às **15h30**, com a pausa no meio. De manhã, a areia ainda está fresca, há lugar perto do posto de guarda-vidas e o sol ainda não pesa. O meio do dia vai para almoço, soneca e programa coberto. No fim da tarde, a Praia Central volta a ser boa para a criança, mas não conte com o pôr do sol na areia: o sol se põe atrás dos prédios. Para ver o pôr do sol, vá até o Molhe da Barra Sul. O jantar fica perto da hospedagem e cedo.\n\nMesmo de manhã, use chapéu, camiseta com proteção e protetor solar, e reaplique depois do banho. Leve água para a areia e ofereça antes de a criança pedir: no calor, ela se distrai e esquece de beber."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Chuva de verão: a tarde que vira",
+      "md": "Na tabela, janeiro é o mês com mais dias de chuva em Balneário Camboriú, e dezembro e fevereiro vêm logo atrás. Nem todo dia chuvoso perde a praia: uma garoa curta já entra na conta. Por isso, a ordem que funciona no verão é praia primeiro e programa coberto como reserva, nunca o contrário.\n\nCom trovão, saia da areia e da água na hora, mesmo que ainda faça sol do seu lado. Depois de chuva forte, confira o boletim de balneabilidade do IMA antes de voltar ao mar, porque a água pode ficar imprópria em alguns pontos."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Programas cobertos para o meio do dia e a tarde de chuva",
+      "intro": "O **Oceanic Aquarium** e o **Classic Car Show**, o museu de carros antigos, ficam perto da Barra Sul e servem tanto para fugir do sol do meio-dia quanto para a tarde de temporal. Os dois são cobertos e cabem em uma ou duas horas; ingressos e dias de funcionamento mudam na temporada, então confira no site oficial.",
+      "ids": [
+        "oceanic-aquarium",
+        "classic-car-show"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Bondinho do Unipraias na temporada",
+      "md": "O **Parque Unipraias** liga a Barra Sul a Laranjeiras pelo alto do morro, com a estação Mata Atlântica no meio. Na temporada, vá de manhã, antes do sol forte: a procura é grande, e uma pancada de chuva pode parar o bondinho. Uma saída que funciona com criança é usar o bondinho como passeio de ida até Laranjeiras, passar a manhã nessa praia de água calma e voltar antes do almoço. Laranjeiras fica lotada no verão: chegue cedo e fique perto do guarda-vidas.\n\nCom tempo fechado ou dia de manutenção, o bondinho não roda: confira no site oficial no dia. Mais sobre as estações em [Parque Unipraias](/destinos/balneario-camboriu/parque-unipraias)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Carro, trânsito e a orla cheia",
+      "md": "No verão, a cidade enche e a orla vira trânsito lento, com vaga difícil perto da areia. Para a família hospedada no **Centro e Barra Sul** ou em **Pioneiros e Praia dos Amores**, o melhor é deixar o carro na garagem e fazer a orla a pé ou de carrinho. O carro fica para a saída de dia inteiro: as praias agrestes da Interpraias, Itapema ou Penha. Na Interpraias, só Laranjeiras e Taquaras são para criança pequena; o Pinho é praia de naturismo, e Taquarinhas e Estaleiro têm onda forte (veja [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas)).\n\nO **Beto Carrero World**, em Penha, é um desses dias. Janeiro, fevereiro e dezembro estão entre os meses mais cheios do parque: o parque nem sempre abre todos os dias, então confira o calendário no site oficial; chegue perto da abertura, nunca encaixe o parque no dia da chegada ou da volta e veja o resto em [Beto Carrero saindo de Balneário Camboriú](/destinos/balneario-camboriu/beto-carrero)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Fim de tarde com as crianças na orla",
+      "intro": "Depois da praia do fim da tarde, dois programas curtos e ao ar livre. A **Praça do Molhe da Barra Sul**, na ponta da Avenida Atlântica, é o lugar para ver o pôr do sol, que na Praia Central some atrás dos prédios: um passeio a pé até o molhe, olhando os barcos na foz do rio. A **FG Big Wheel**, em Pioneiros, mostra a cidade acendendo do alto. Os dois dependem de céu firme: com previsão de pancada, troque pela volta mais cedo à hospedagem.",
+      "ids": [
+        "praca-do-molhe-da-barra-sul",
+        "fg-big-wheel"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Na bolsa de praia e na rotina da temporada",
+      "itens": [
+        "Guarda-sol ou barraca, chapéu, camiseta com proteção, protetor solar e água: a areia da Praia Central é larga e tem pouca sombra no meio do dia.",
+        "Combine um ponto de encontro fixo na areia, como o posto de guarda-vidas mais perto, e mostre às crianças logo na chegada.",
+        "Deixe o seu telefone escrito numa pulseira ou etiqueta na roupa da criança: na temporada, a praia lota.",
+        "Fique perto do posto de guarda-vidas, respeite as bandeiras e nunca entre com bandeira vermelha.",
+        "Se houver aviso de água-viva, siga a orientação do guarda-vidas e tire as crianças da água.",
+        "Reserve a hospedagem cedo, de preferência a poucos minutos a pé da areia; compare as bases em [onde ficar em Balneário Camboriú](/destinos/balneario-camboriu/onde-ficar).",
+        "Três dias com as crianças? O [roteiro de 3 dias em Balneário Camboriú](/destinos/balneario-camboriu/3-dias) mostra como encaixar o parque no meio."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte o verão em Balneário Camboriú com as crianças",
+      "texto": "Informe a idade das crianças e o mês: o roteiro põe a praia fora do sol forte, guarda um programa coberto para a tarde de chuva e encaixa o dia de parque no meio da viagem.",
+      "dias": 4,
+      "mes": 1
+    }
+  ]
+}

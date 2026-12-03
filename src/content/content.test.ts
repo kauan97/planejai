@@ -11,7 +11,7 @@ import { buildItinerary, buildVersions, placeById, regionLabelOf } from "../prot
 import { DEFAULTS } from "../prototype/query";
 import { destinationData } from "../prototype/registry";
 import { plainText } from "./markdown";
-import { areaName, CONTENT_PAGES } from "./pages";
+import { areaName, ALL_CONTENT_PAGES as CONTENT_PAGES } from "./pages";
 import { ContentPage, STATE_ID } from "./schema";
 
 const MIN_WORDS = 350;

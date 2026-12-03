@@ -1,0 +1,103 @@
+{
+  "destino": "florianopolis",
+  "pagina": "saindo-de-curitiba",
+  "tipo": "como-se-preparar",
+  "title": "Florianópolis saindo de Curitiba: carro, ônibus ou avião",
+  "description": "De Curitiba a Florianópolis: cerca de 300 km pela BR-376 e BR-101, quatro pedágios, ônibus até a Rita Maria e por que o avião quase nunca compensa.",
+  "h1": "Florianópolis saindo de Curitiba: de carro, de ônibus ou de avião",
+  "queryAlvo": "florianópolis saindo de curitiba",
+  "publicadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-03",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Valor Final: Curitiba a Florianópolis, 303 km pela BR-376 e BR-101, tempo de carro e de ônibus (4h33 em trânsito normal, 5h17 em trânsito pesado) e praças de pedágio (dados da ANTT de 18/08/2026)",
+      "url": "https://valorfinal.com.br/tempo-de-viagem/curitiba-para-florianopolis",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NSC Total (25/12/2025): praças de pedágio em SC, quilômetro, concessionária e formas de pagamento",
+      "url": "https://www.nsctotal.com.br/noticias/pedagios-nas-rodovias-de-sc-onde-ficam-quanto-custam-e-como-pagar",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "Tribuna do Paraná: praças da Arteris Litoral Sul, com a do Paraná em São José dos Pinhais, na BR-376",
+      "url": "https://www.tribunapr.com.br/noticias/parana/antt-aceita-pedido-pedagio-entre-parana-sc-pode-subir/",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "PRF: condições das rodovias federais",
+      "url": "https://www.gov.br/prf/pt-br",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "Autopista Litoral Sul (Arteris): BR-376 e BR-101 entre Curitiba e Palhoça",
+      "url": "https://www.arteris.com.br/",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "OpenStreetMap (aeroporto, Terminal Rodoviário Rita Maria, pontes e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-03"
+    }
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "De Curitiba a Florianópolis são cerca de **300 km** pela BR-376 e pela BR-101, quase quatro horas de carro com trânsito normal. Para a maioria das viagens, o carro ganha: a distância é curta para avião e, na ilha, o carro ajuda a trocar de praia. O ônibus funciona bem para casal ou para quem viaja só e vai ficar no Centro ou na Lagoa.\n\nÉ distância de fim de semana: dá para sair numa sexta e ter dois dias inteiros de praia. Abaixo, a rota e os pedágios, onde o trânsito trava, as paradas no caminho, como chegar de ônibus e por que o nosso planejador nem oferece avião para quem sai de Curitiba."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De carro: a rota e os quatro pedágios",
+      "md": "A rota é uma só: **BR-376** até a divisa, descendo a serra até Garuva, e **BR-101** pelo litoral norte catarinense, passando por Joinville, Itajaí e Balneário Camboriú, até São José. Dali, as pontes levam à ilha.\n\nNo caminho há **quatro praças de pedágio**, todas da Arteris Litoral Sul: uma no Paraná, em São José dos Pinhais, e três em Santa Catarina, em Garuva, Araquari e Porto Belo. A praça de Palhoça fica ao sul de Florianópolis, então quem vai só até a ilha não passa por ela. Nas cabines aceitam dinheiro e cartão de débito por aproximação, além da tag de pagamento automático. Os valores mudam com os reajustes: confira no site da concessionária ou no da ANTT antes de sair."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Onde o trânsito trava",
+      "md": "Em véspera de feriado e nas sextas de verão, as quatro horas viram bem mais. Dois trechos costumam travar: a descida da Serra do Mar pela BR-376, que também sofre com neblina e chuva, e a BR-101 no litoral norte catarinense, entre Joinville, Itajaí e Balneário Camboriú. Confira antes de sair a situação na PRF e nos canais da Autopista Litoral Sul, e acompanhe o trânsito em tempo real no aplicativo de mapas.\n\nA saída é horário. Para um fim de semana, saia de Curitiba bem cedo no sábado ou depois do jantar na sexta, e volte no domingo antes do almoço ou no fim da noite. Na ilha, chegar ao Norte pela **SC-401** no fim da tarde de verão também custa tempo; se a base for lá, programe a chegada para cedo."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Paradas no caminho: litoral norte de Santa Catarina",
+      "md": "A BR-101 passa ao lado de destinos que muita gente de Curitiba visita na mesma viagem. **Balneário Camboriú** fica na própria rodovia, com orla, bondinho e praias agrestes; veja [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer). **Bombinhas** fica num desvio a partir de Porto Belo, com água clara para snorkel; veja [praias de Bombinhas](/destinos/bombinhas/praias). Com criança, o [Beto Carrero World](/destinos/balneario-camboriu/beto-carrero), em Penha, pede um dia inteiro: não tente encaixar na ida.\n\nUma parada dessas transforma a viagem em duas bases. Funciona em feriado de quatro dias ou mais; num fim de semana, escolha um destino só."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De ônibus: da rodoviária de Curitiba à Rita Maria",
+      "md": "Da rodoviária de Curitiba saem ônibus para Florianópolis. A viagem leva cerca de 4h30 a 5h20, segundo o Valor Final, com dados da ANTT; as paradas do itinerário mudam o tempo, então confira horários e duração na empresa.\n\nO ônibus chega ao **Terminal Rodoviário Rita Maria**, no Centro, ao lado das pontes. Dali, o Mercado Público e a Praça XV ficam a uma caminhada, e as linhas urbanas e o aplicativo levam ao resto da ilha. Para quem vai de ônibus, a base no Centro ou na Lagoa da Conceição é a que funciona; o Sul da Ilha sem carro dá trabalho. Os detalhes estão em [Florianópolis sem carro](/destinos/florianopolis/sem-carro)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De avião: quase nunca compensa",
+      "md": "Existem voos entre as duas capitais (confira na companhia), mas os dois aeroportos ficam a menos de 300 km em linha reta. Nessa distância, somando o trajeto até o aeroporto, a antecedência do embarque e a ida do aeroporto até a hospedagem, o carro e o ônibus chegam no mesmo tempo ou antes. Por isso o nosso planejador não sugere avião para quem sai de Curitiba e explica o motivo na tela.\n\nO avião só faz sentido se a passagem sair barata e a viagem for curta, sem carro. O aeroporto de Florianópolis fica no sul da ilha, a cerca de 10 km do Centro em linha reta, mais perto do **Sul da Ilha** e da **Lagoa da Conceição** do que do Norte."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Qual escolher, pelo grupo e pelos dias",
+      "itens": [
+        "Fim de semana a dois, base no Centro ou na Lagoa: ônibus, sem se preocupar com estacionamento.",
+        "Casal com quatro dias ou mais, ou base no Sul ou no Norte da Ilha: carro, para trocar de praia conforme o vento.",
+        "Família: carro. Divide o custo, leva a bagagem e a cadeirinha: a criança vai em cadeirinha ou assento de elevação no banco de trás até completar 10 anos, a menos que já tenha 1,45 m (Código de Trânsito, art. 64).",
+        "Quatro amigos: carro, com o custo do combustível e dos pedágios dividido por quatro.",
+        "Feriado prolongado: saia de madrugada ou um dia antes; a véspera do feriado concentra o trânsito da BR-101.",
+        "Para escolher a base pela praia que vocês querem, veja [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar).",
+        "Três dias na ilha? O [roteiro de 3 dias em Florianópolis](/destinos/florianopolis/3-dias) mostra como dividir as regiões."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte a viagem saindo de Curitiba",
+      "texto": "Informe Curitiba como origem, quem vai e quantos dias tem: o roteiro compara carro e ônibus, mostra quando sair e já começa o primeiro dia na ilha.",
+      "dias": 3
+    }
+  ]
+}

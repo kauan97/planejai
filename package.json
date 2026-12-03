@@ -11,6 +11,8 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "data:validate": "tsx src/data/validate.ts",
     "typecheck": "tsc --noEmit",
+    "metrics": "node scripts/metrics.mjs",
+    "seo:snapshot": "SEO_SNAPSHOT=1 vitest run src/app/seo.test.ts",
     "test": "vitest run",
     "data:import": "tsx src/data/import/run.ts",
     "data:photos": "tsx src/data/import/photos-run.ts",

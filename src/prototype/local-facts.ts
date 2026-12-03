@@ -59,14 +59,21 @@ const BC_ROUGH = new Set(["praia-do-buraco", "praia-de-taquarinhas", "praia-do-e
  * every id exists in its own destination.
  */
 /** `rough`: strong surf or dangerous for swimming (kept from children and from "mar agitado, não"). */
-export type LocalFacts = { beachAccess: Record<string, BeachAccess>; naturism: Set<string>; crowded: Set<string>; rough: Set<string> };
-const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set(), rough: new Set() };
+/** `noSunset`: never a sunset stop (controlled access with visiting hours; the way back is a mountain road in the dark). */
+export type LocalFacts = { beachAccess: Record<string, BeachAccess>; naturism: Set<string>; crowded: Set<string>; rough: Set<string>; noSunset: Set<string> };
+const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set(), rough: new Set(), noSunset: new Set() };
+
+/**
+ * Morro da Igreja: access controlled by the ICMBio (Parque Nacional de São Joaquim), with booking and visiting
+ * hours (a guide says 8h–17h, to be confirmed) and ~35 min of mountain road back (travel-critic, 03/12/2026).
+ */
+const URUBICI_NO_SUNSET = new Set(["morro-da-igreja"]);
 
 export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
-  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: new Set() },
-  urubici: NONE,
+  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: new Set(), noSunset: new Set() },
+  urubici: { ...NONE, noSunset: URUBICI_NO_SUNSET },
   bombinhas: NONE,
-  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH },
+  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set() },
 };
 
 export const localFactsOf = (id: DestinationId): LocalFacts => LOCAL_FACTS[id] ?? NONE;
