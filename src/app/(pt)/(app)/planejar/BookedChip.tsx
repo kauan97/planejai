@@ -5,6 +5,7 @@ import { readBookingEmail } from "@/prototype/booking-email";
 import type { TripParams } from "@/prototype/params";
 import { useI18n } from "@/i18n/context";
 import { savePendingBooking, type PendingBooking } from "../_ui/booking-store";
+import { HotelSearch } from "./HotelSearch";
 import s from "../prototipo.module.css";
 
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -72,7 +73,7 @@ export function BookedChip({ trip, update, icons }: { trip: TripParams; update: 
             setMail("");
             setPending({ lodging: null, arrivalNumber: null, departureNumber: null });
             savePendingBooking({ lodging: null, arrivalNumber: null, departureNumber: null });
-            update({ chega: undefined, parte: undefined });
+            update({ chega: undefined, parte: undefined, hosp: undefined });
           }}
         >
           {L.none}
@@ -96,10 +97,17 @@ export function BookedChip({ trip, update, icons }: { trip: TripParams; update: 
         </p>
       )}
 
-      <label className={s.label} htmlFor={`${id}-hotel`}>
-        {B.hotel}
-      </label>
-      <input id={`${id}-hotel`} className={s.input} value={pending.lodging ?? ""} autoComplete="off" placeholder={B.hotelPlaceholder} onChange={(e) => keep({ lodging: e.target.value || null })} />
+      <span className={s.label}>{B.hotel}</span>
+      <HotelSearch
+        destino={trip.destino}
+        picked={trip.hosp ?? null}
+        typed={pending.lodging ?? ""}
+        onPick={(hotelId, name) => {
+          keep({ lodging: name });
+          update({ hosp: hotelId });
+        }}
+        onType={(name) => keep({ lodging: name || null })}
+      />
 
       <span className={s.label}>{L.ticket}</span>
       <div className={s.chips} role="group" aria-label={L.ticket}>

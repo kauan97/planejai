@@ -95,6 +95,8 @@ export function TripMap({
   const [dark, setDark] = useState(false);
   const key = JSON.stringify([days.map((d) => d.stops.map((x) => x.anchor + x.lat + x.time)), base.lat, base.lng]);
   const showList = useRef(onShowInList);
+  /** The stop clicked on the map (not in the list): no glide nor day refit, which made the popup flicker. */
+  const pickedOnMap = useRef<string | null>(null);
   showList.current = onShowInList;
   const follow = useRef(followScroll);
   follow.current = followScroll;
@@ -184,6 +186,8 @@ export function TripMap({
             }
             // Next to the list (wide screens), a pin also brings its stop into view in the itinerary.
             el.addEventListener("click", () => {
+              // Picked on the map itself: the pin is in view and MapLibre opens its popup, so nothing moves.
+              pickedOnMap.current = stop.anchor;
               if (follow.current) showList.current(stop.anchor);
             });
             addPin(el, [stop.lng, stop.lat], card, d.number, stop.anchor);
@@ -246,10 +250,12 @@ export function TripMap({
     if (!target) return;
     // Next frame: a click on the pin itself already toggles its popup (MapLibre's own handler runs after
     // ours); opening it here first made that toggle close it again.
+    const onMap = pickedOnMap.current === selected;
     const frame = requestAnimationFrame(() => {
       for (const x of current.markers) if (x !== target && x.popup.isOpen()) x.popup.remove();
       if (!target.popup.isOpen()) target.marker.togglePopup();
-      current.map.easeTo({ center: target.at, zoom: Math.max(current.map.getZoom(), 12.5), duration: reducedMotion() ? 0 : 700 });
+      if (!onMap) current.map.easeTo({ center: target.at, zoom: Math.max(current.map.getZoom(), 12.5), duration: reducedMotion() ? 0 : 700 });
+      pickedOnMap.current = null;
     });
     return () => cancelAnimationFrame(frame);
   }, [selected, ready]);
@@ -271,6 +277,8 @@ export function TripMap({
       m.setPaintProperty(`dia-${d.number}`, "line-opacity", on ? 0.85 : 0.12);
       m.setPaintProperty(`dia-${d.number}-casing`, "line-opacity", on ? 0.6 : 0);
     }
+    // A pin picked on the map already sits in view: keep the frame (refitting moved the open popup).
+    if (pickedOnMap.current && pickedOnMap.current === selected) return;
     const shown = highlighted === null ? days : days.filter((d) => d.number === highlighted);
     const bounds = new lib.LngLatBounds([base.lng, base.lat], [base.lng, base.lat]);
     for (const d of shown) for (const x of d.stops) bounds.extend([x.lng, x.lat]);

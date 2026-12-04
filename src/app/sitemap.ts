@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE.url}/`, lastModified: REVIEWED.home, changeFrequency: "weekly", priority: 1, alternates: alt("home") },
     { url: `${SITE.url}/es`, lastModified: REVIEWED.home, changeFrequency: "weekly", priority: 0.8, alternates: alt("home") },
+    { url: `${SITE.url}/planejar`, lastModified: REVIEWED.planejar, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE.url}${GUIDES_PATH}`, lastModified: CONTENT_PAGES.map((p) => p.revisadoEm).sort().at(-1)!, changeFrequency: "weekly", priority: 0.9 },
     ...hubCities().map((h) => ({ url: `${SITE.url}${hubPath(h.destino)}`, lastModified: h.pages.map((p) => p.revisadoEm).sort().at(-1)!, changeFrequency: "weekly" as const, priority: 0.9 })),
     ...CONTENT_PAGES.map((p) => ({ url: `${SITE.url}${contentPath(p)}`, lastModified: p.revisadoEm, changeFrequency: "monthly" as const, priority: 0.8 })),

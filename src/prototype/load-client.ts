@@ -14,7 +14,7 @@ import {
   DEFAULT_ORIGIN,
   isOriginIndexLoaded,
   isShardLoaded,
-  nearestLoadedOrigin,
+  loadedOriginNamed, nearestLoadedOrigin,
   originById,
   originShardKey,
   registerOriginIndex,
@@ -94,5 +94,21 @@ export async function locateOriginClient(lat: number, lng: number, fetcher: type
   await loadOriginIndexClient(fetcher);
   const keys = shardsAround(lat, lng);
   await Promise.all(keys.map((key) => loadShard(key, fetcher)));
-  return keys.length ? nearestLoadedOrigin(lat, lng) : null;
+  if (!keys.length) return null;
+  // The municipality the point is IN (04/12/2026: Ingleses, in Florianópolis, snapped to Governador Celso
+  // Ramos, whose seat is closer across the bay). OSM's Nominatim answers it; the nearest seat is the fallback.
+  const city = await municipalityAt(lat, lng, fetcher).catch(() => null);
+  return (city && loadedOriginNamed(city.name, city.uf)) ?? nearestLoadedOrigin(lat, lng);
+}
+
+/** Municipality and state at a point (OSM Nominatim reverse, zoom 10 = city level). */
+export async function municipalityAt(lat: number, lng: number, fetcher: typeof fetch = fetch): Promise<{ name: string; uf: string } | null> {
+  const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=pt-BR&lat=${lat.toFixed(4)}&lon=${lng.toFixed(4)}`;
+  const res = await Promise.race([fetcher(url), new Promise<never>((_, reject) => setTimeout(() => reject(new Error("timeout")), 4000))]);
+  if (!res.ok) return null;
+  const data = (await res.json()) as { address?: { city?: string; town?: string; municipality?: string; village?: string; "ISO3166-2-lvl4"?: string } };
+  const a = data.address ?? {};
+  const name = a.city ?? a.town ?? a.municipality ?? a.village;
+  const uf = a["ISO3166-2-lvl4"]?.replace(/^BR-/, "") ?? "";
+  return name ? { name, uf } : null;
 }

@@ -76,6 +76,7 @@ import { loadExtrasClient } from "@/prototype/load-client";
 import type { Destination } from "@/data/destinations";
 import { DAY_COLORS, TripMap, type TripMapDay } from "./TripMap";
 import { Actions, viewLink } from "./Actions";
+import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip, usePersonalizeUsed } from "./PersonalizeTip";
 import { track } from "../_ui/track";
 import { SITE } from "@/app/site";
@@ -107,8 +108,11 @@ function useMediaQuery(query: string): boolean {
 let pendingSwap: { day: number; slot: string; from: string } | null = null;
 /** Set by "Deixar livre", "Mover para…" and "Adicionar": the line shown once the new itinerary renders. */
 let pendingEdit: string | null = null;
-export const noteEdit = (text: string) => {
+/** Where the edit landed (an idea put in a day): the toast offers to go there. */
+let pendingEditAnchor: string | null = null;
+export const noteEdit = (text: string, anchor: string | null = null) => {
   pendingEdit = text;
+  pendingEditAnchor = anchor;
 };
 
 function StateLink({ href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
@@ -230,6 +234,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const swapHref = (day: number, target: Parameters<typeof swapPins>[2], replacement: string, drop?: string) =>
     `${ROTEIRO}?${tripQuery(tripWithout(drop), { ...base, pular: skipped.join(",") || undefined, fixo: encodePins(swapPins(itinerary, day, target, replacement)) })}`;
   const swapped = Boolean(pinsRaw) || skipped.length > 0;
+  /** The trip without its edits: the swap lists stay the same while the traveler swaps (swap-ring.ts). */
+  const ringKey = tripQuery(trip, { versao: version.id });
   // "Desfazer alterações": any difference from the itinerary as first recommended (preferences included).
   const currentSearch = new URLSearchParams(Object.entries(raw).flatMap(([k, v]) => (Array.isArray(v) ? v.map((x) => [k, x]) : v === undefined ? [] : [[k, v]]))).toString();
   const [original, setOriginal] = useState<string | null>(null);
@@ -249,11 +255,14 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const unplacedIds = itinerary.unplaced.map((u) => u.id);
   const ideaPlaces = [...new Set([...ideias, ...unplacedIds])].map((id) => catalog.find((c) => c.id === id)).filter((c) => c !== undefined);
   const [swapNote, setSwapNote] = useState("");
+  const [noteAnchor, setNoteAnchor] = useState<string | null>(null);
   useEffect(() => {
     if (pendingEdit) {
       setSwapNote(pendingEdit);
+      setNoteAnchor(pendingEditAnchor);
       pendingEdit = null;
-    }
+      pendingEditAnchor = null;
+    } else if (pendingSwap) setNoteAnchor(null);
     const p = pendingSwap;
     if (!p) return;
     const now = itinerary.days[p.day]?.stops.find((x) => x.slot === p.slot)?.place.name;
@@ -722,7 +731,12 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                             detailed={detailed}
                             category={version.category}
                             editable={!viewOnly}
-                            swapHref={stop.swapTo ? swapHref(dayIndex, { slot: stop.slot }, stop.swapTo, stop.requested ? stop.place.id : undefined) : null}
+                            swapHref={(() => {
+                              const ring = swapRing(`${ringKey}|${dayIndex}|${stop.slot}`, stop.place.id, stop.alternatives);
+                              const next = nextInRing(ring, stop.place.id);
+                              return next ? swapHref(dayIndex, { slot: stop.slot }, next, stop.requested ? stop.place.id : undefined) : null;
+                            })()}
+                            ring={swapRing(`${ringKey}|${dayIndex}|${stop.slot}`, stop.place.id, stop.alternatives)}
                             onSwap={() => (pendingSwap = { day: dayIndex, slot: stop.slot, from: stop.place.name })}
                             freeHref={editHref(setSlotPins(itinerary, { day: dayIndex, slot: stop.slot }, FREE_SLOT), ideias, stop.requested ? stop.place.id : undefined)}
                             freeNote={I.freeNote(day.number, T.slot[stop.slot])}
@@ -870,6 +884,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                           label: I.ideaSpot(d.number, T.slot[slot], occupant ?? null, d.free.includes(slot)),
                           href: editHref(addPins(itinerary, { day: dayIndex, slot }, idea.id), ideias.filter((x) => x !== idea.id)),
                           note: I.addedNote(idea.name, d.number),
+                          anchor: `parada-${d.number}-${slot}`,
                         };
                       }),
                   );
@@ -893,7 +908,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                             <ul>
                               {spots.map((x) => (
                                 <li key={x.key}>
-                                  <StateLink href={x.href} onClickCapture={() => noteEdit(x.note)}>
+                                  <StateLink href={x.href} onClickCapture={() => noteEdit(x.note, x.anchor)}>
                                     {x.label}
                                   </StateLink>
                                 </li>
@@ -1100,11 +1115,26 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   <ul className={s.plainList}>
                     {itinerary.lodging.map((p) => (
                       <li key={p.id}>
-                        <a className={s.link} href={websiteOf(p) ?? mapsUrl(p)} {...EXT_NOFOLLOW}>
+                        {/* The name opens its Google Maps page (reviews and photos), not bare coordinates (04/12/2026). */}
+                        <a className={s.link} href={reviewsUrl(p, destination.name)} {...EXT_NOFOLLOW}>
                           {p.name}
                           <NewTab />
                         </a>{" "}
                         <span className={s.muted}>· {[T.lodgingType[p.tags.tourism ?? ""] ?? I.lodgingFallback, ...lodgingFacts(p, I)].join(" · ")}</span>
+                        {" · "}
+                        <a className={s.link} href={reviewsUrl(p, destination.name)} {...EXT_NOFOLLOW}>
+                          {I.lodgingReviews}
+                          <NewTab />
+                        </a>
+                        {websiteOf(p) && (
+                          <>
+                            {" · "}
+                            <a className={s.link} href={websiteOf(p)!} {...EXT_NOFOLLOW}>
+                              {I.lodgingSite}
+                              <NewTab />
+                            </a>
+                          </>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -1214,6 +1244,11 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           {swapNote && (
             <>
               <span>{swapNote}</span>
+              {noteAnchor && (
+                <button type="button" className={s.linkBtn} onClick={() => showInList(noteAnchor)}>
+                  {I.seeIt}
+                </button>
+              )}
               <StateLink className={s.linkBtn} href={undoHref}>
                 {I.undo}
               </StateLink>
@@ -1533,6 +1568,7 @@ function lodgingFacts(p: Candidate, I: UiText["itinerary"]): string[] {
 
 function StopView({
   editable,
+  ring,
   stop,
   detailed,
   category,
@@ -1553,6 +1589,8 @@ function StopView({
   detailed: boolean;
   category: Category;
   swapHref: string | null;
+  /** The frozen "Trocar" list of this stop (swap-ring.ts). */
+  ring: string[];
   onSwap: () => void;
   freeHref: string;
   freeNote: string;
@@ -1572,8 +1610,8 @@ function StopView({
   /** Restaurants, bars and attractions: "Avaliações" (Google Maps) is the place page; the others get "Google Maps". */
   const hasReviews = place.kind === "restaurant" || place.kind === "bar" || place.kind === "attraction";
   const kindGuide = useContext(GuidesContext)[destino]?.byKind[place.kind];
-  const position = Math.max(1, stop.alternatives.indexOf(place.id) + 1);
-  const optionLabel = X.option(position, Math.max(stop.alternatives.length, position));
+  const position = Math.max(1, ring.indexOf(place.id) + 1);
+  const optionLabel = X.option(position, Math.max(ring.length, position));
   const image = photo;
   // Inline sources ("segundo o OSM") read badly on screen; they are listed in /creditos.
   const [mainWhy, ...moreWhy] = stop.why.map(stripSource);

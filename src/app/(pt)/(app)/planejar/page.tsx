@@ -1,9 +1,17 @@
-import { toolRobots } from "@/app/site";
+import type { Metadata } from "next";
+import { publicRobots } from "@/app/site";
 import { Suspense } from "react";
 import { PlanejarClient } from "./PlanejarClient";
 
 // Static shell (no request-time work on the server); the form and the quiz run in the browser.
-export const metadata = { title: "Planejar viagem", robots: toolRobots };
+// Indexable since 04/12/2026 at its clean URL ("planejador de viagem SC"): every variant with the trip in
+// the query string points its canonical here, so only /planejar is indexed.
+export const metadata: Metadata = {
+  title: { absolute: "Planejar viagem para Santa Catarina: roteiro grátis em 2 minutos | Roteiro SC" },
+  description: "Diga de onde sai, quem vai, quantos dias e quanto quer gastar: o Roteiro SC monta a viagem para Florianópolis, Bombinhas, Urubici ou Balneário Camboriú, dia a dia e com PDF.",
+  alternates: { canonical: "/planejar" },
+  robots: publicRobots,
+};
 
 export default function PlanPage() {
   return (

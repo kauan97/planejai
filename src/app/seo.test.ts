@@ -13,7 +13,7 @@ import sitemap from "./sitemap";
 
 const entries = sitemap();
 const urls = entries.map((e) => e.url.slice(SITE.url.length) || "/");
-const TOOL = /^\/(es\/)?(planejar|roteiro|viagens|r|lp|api)(\/|$)/;
+const TOOL = /^\/(es\/)?(planejar\/|roteiro|viagens|r|lp|api)(\/|$)/;
 
 describe("launch: indexing and sitemap", () => {
   it("indexing is on and public pages are index, follow; tool screens stay noindex, follow", () => {

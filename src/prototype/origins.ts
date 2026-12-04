@@ -156,6 +156,13 @@ export function shardsAround(lat: number, lng: number, marginDeg = 0.6): string[
     .map(([key]) => key);
 }
 
+/** A loaded origin by municipality name and state (geolocation: the city the point is in). */
+export function loadedOriginNamed(name: string, uf: string): Origin | null {
+  const key = normalizeName(name);
+  for (const shard of shards.values()) for (const o of shard.values()) if (normalizeName(o.name) === key && (!uf || o.region === uf)) return o;
+  return null;
+}
+
 /** Nearest seat among the loaded shards (geolocation: "Usar minha localização"). */
 export function nearestLoadedOrigin(lat: number, lng: number): Origin | null {
   let best: Origin | null = null;

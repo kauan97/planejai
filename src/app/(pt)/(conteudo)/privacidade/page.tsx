@@ -5,7 +5,7 @@ import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
 const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
-const UPDATED = "3 de dezembro de 2026";
+const UPDATED = "4 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
             esse texto para nenhum servidor.
           </li>
           <li>
-            <strong>Sua localização</strong>, se você tocar em “usar minha localização”, serve só para achar a cidade de origem mais próxima, no aparelho. Não guardamos.
+            <strong>Sua localização</strong>, se você tocar em “usar minha localização”, serve só para achar a sua cidade de origem: o ponto (arredondado) vai ao serviço de endereços do OpenStreetMap (Nominatim), que responde o município. Não guardamos.
           </li>
           <li>Tema claro ou escuro e o aviso de idioma também ficam no navegador.</li>
         </ul>
