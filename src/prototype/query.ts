@@ -32,6 +32,11 @@ export const DEFAULTS: TripParams = {
   conhece: "any",
   ocasiao: "any",
   evitar: [],
+  gratis: "any",
+  trilha: "any",
+  dirigir: "any",
+  soneca: "any",
+  folga: "any",
   quero: [],
   lang: "pt",
 };

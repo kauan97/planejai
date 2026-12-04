@@ -488,6 +488,8 @@ export const ui: UiText = {
     credits: "Datos © colaboradores de OpenStreetMap (ODbL). Fuentes y créditos de fotos: roteirosc.com.br/es/creditos. Los precios son ejemplos, no cotizaciones.",
   },
   tune: {
+    tip: "Podés dejar el itinerario a tu medida: tocá Personalizar.",
+    tipClose: "Cerrar el consejo",
     aria: (answered: number, total: number) => `Personalizar el itinerario: comida, horario, traslados${answered ? ` (${answered} de ${total} preferencias)` : ""}`,
     label: "Personalizar",
     resetWarning: "Cambiar una preferencia arma el itinerario de nuevo y deshace los cambios que hiciste.",

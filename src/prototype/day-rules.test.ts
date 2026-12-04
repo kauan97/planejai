@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildItinerary, buildVersions, dayTripOffer, type Itinerary } from "./engine";
+import { buildItinerary, buildVersions, dayTripOffer, placePrice, type Itinerary } from "./engine";
 import type { TripParams } from "./params";
 import { DEFAULTS } from "./query";
 
@@ -99,5 +99,39 @@ describe("mountain sunsets (travel-critic, 03/12/2026)", () => {
       expect(sunsets.some((s) => s.place.id === "morro-da-igreja"), `mês ${mes}`).toBe(false);
       for (const s of sunsets) expect(s.travel?.km ?? 0, `${s.place.id} (mês ${mes})`).toBeLessThanOrEqual(14);
     }
+  });
+});
+
+describe("living Personalizar options change the itinerary (04/12/2026)", () => {
+  const F = { ...DEFAULTS, destino: "florianopolis", dias: 5, mes: 3, adultos: 2, criancas: [] } as TripParams;
+  const ids = (t: TripParams) => build(t).days.map((d) => d.stops.map((s) => `${s.slot}:${s.place.id}`).join("|")).join("/");
+
+  it("one lighter day: the middle day keeps at most morning, lunch and dinner", () => {
+    const it = build({ ...F, ritmo: "intense", folga: "sim" } as TripParams);
+    expect(it.days[2]!.stops.every((s) => ["morning", "lunch", "dinner"].includes(s.slot))).toBe(true);
+    expect(ids({ ...F, ritmo: "intense", folga: "sim" } as TripParams)).not.toBe(ids({ ...F, ritmo: "intense" } as TripParams));
+  });
+
+  it("nap: the afternoon program starts at 15h30 or later", () => {
+    const kids = { ...F, ritmo: "intense", criancas: [3] } as TripParams;
+    for (const s of build({ ...kids, soneca: "sim" } as TripParams).days.flatMap((d) => d.stops.filter((x) => x.slot === "afternoon"))) expect(minutes(s.start)).toBeGreaterThanOrEqual(15 * 60 + 30 - 5);
+  });
+
+  it("no driving after dark: sunset and dinner stay close to the lodging", () => {
+    const t = { ...F, chegada: "own_car", dirigir: "sem_noite" } as TripParams;
+    const it = build(t);
+    for (const s of it.days.flatMap((d) => d.stops.filter((x) => x.slot === "sunset"))) expect(s.travel?.km ?? 0).toBeLessThanOrEqual(20);
+  });
+
+  it("free places first changes the picks of a paying itinerary, and light trails exclude hard ones", () => {
+    const paidCount = (t: TripParams) => {
+      const it = build(t);
+      return it.days.flatMap((d) => d.stops).filter((x) => x.role !== "meal" && x.role !== "night" && placePrice(x.place, it.version.category).kind === "range").length;
+    };
+    const paid = { ...F, lugares: ["culture"], ritmo: "intense" } as TripParams;
+    expect(paidCount(paid)).toBeGreaterThan(0);
+    expect(paidCount({ ...paid, gratis: "free" } as TripParams)).toBeLessThan(paidCount(paid));
+    const hikers = { ...F, lugares: ["nature"], conhece: "knows_well" } as TripParams;
+    expect(ids({ ...hikers, trilha: "leve" } as TripParams)).not.toBe(ids({ ...hikers, trilha: "pesada" } as TripParams));
   });
 });

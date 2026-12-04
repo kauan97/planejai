@@ -234,7 +234,12 @@ export function TripMap({
   // A stop picked in the list: glide there and open its popup (the others close).
   useEffect(() => {
     const current = map.current;
-    if (!selected || !current || !ready) return;
+    if (!current || !ready) return;
+    // Selection cleared (the traveler scrolled the itinerary): close the popups.
+    if (!selected) {
+      for (const x of current.markers) if (x.popup.isOpen()) x.popup.remove();
+      return;
+    }
     const target = current.markers.find((x) => x.anchor === selected);
     if (!target) return;
     // Next frame: a click on the pin itself already toggles its popup (MapLibre's own handler runs after

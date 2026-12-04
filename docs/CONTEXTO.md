@@ -69,6 +69,43 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 04/12/2026: custo que acompanha o roteiro, botões com parceiro, Personalizar vivo e coruja
+
+**Notas:** sem Tripadvisor. O link "Avaliações" (Google Maps) no menu ⋯ resolve.
+
+**Custo dinâmico:**
+- `itineraryCosts` (`engine.ts`) soma as paradas: passeios pelo meio da faixa de cada parada, refeições pela base diária ajustada pelo restaurante, bar à noite. O que é "a confirmar" (parque, trilha) fica sem valor e entra na contagem.
+- Os cartões das sugestões usam o mesmo cálculo: o número do cartão é o do roteiro ao abrir.
+- A tela diz "Estimativa atualizada com as suas mudanças".
+- Teste: `src/prototype/costs.test.ts`.
+
+**Botões de reserva:** decisão do tech lead depois de ouvir produto, UX e comercial: mesmos botões, e o afiliado só troca o link.
+- Hospedagem: Booking + Airbnb (Hostelworld no Mochileiro). Ônibus: ClickBus + Buser. Voo: Google Voos + Skyscanner.
+- O link de parceiro ganha "★ parceiro" e `rel=sponsored`; o aviso só aparece em bloco com parceiro.
+- O clique sem parceiro é registrado como `-sem`.
+
+**Personalizar vivo:** 5 opções novas em `tuneQuiz(destino, lang, trip)`, cada uma só aparece quando se aplica:
+
+| Opção | Quando aparece | O que faz no motor |
+|---|---|---|
+| "Programas grátis primeiro" (`gratis`) | Econômico, Mochileiro ou orçamento informado | Bônus para o que é grátis, penalidade para o pago e a tarde sem atração forçada |
+| Trilhas leves, médias ou puxadas (`trilha`) | Destino escolhido | `affinity.effort` do rascunho: "leve" ≤ 0,35, sem dado nunca entra no "leve" |
+| "Dirigir à noite: prefiro evitar" (`dirigir`) | Viagem de carro | Pôr do sol a até 8 km da base e jantar perto dela |
+| "Soneca das crianças" (`soneca`) | Criança de até 5 anos | Tarde a partir das 15h30 |
+| "Um dia mais leve no meio" (`folga`) | 5 dias ou mais | O dia do meio fica com manhã, almoço e jantar |
+
+- Cada opção tem teste de que muda o roteiro.
+- **Depois (precisam de curadoria):** praia com estrutura, passeio de barco, nascer do sol, troca de dia por chuva.
+
+**Coruja + seta** (`PersonalizeTip.tsx`):
+- **Quando aparece:** balão acima do botão "Personalizar", só na 1ª vez em cada aparelho (`planejai:dica-personalizar`).
+- **Quando some:** ao tocar, ao rolar, depois de 8 s ou ao abrir o painel.
+- **Posição:** abre para o lado com espaço (à esquerda no celular).
+- **Depois:** um ponto laranja no botão até o primeiro uso (`planejai:personalizar-usado`).
+- **Medição:** evento `dica`.
+
+**Travelpayouts:** script de verificação só na home (`src/app/(pt)/(app)/page.tsx`), publicado em 04/12. No painel deles, manter desligadas as ferramentas que reescrevem links.
+
 ### 03/12/2026 (2): clima histórico com uso comercial e base dos afiliados
 
 **Clima histórico sem Open-Meteo.** A API gratuita do Open-Meteo não permite uso comercial; a previsão já tinha saído dela em 01/12.

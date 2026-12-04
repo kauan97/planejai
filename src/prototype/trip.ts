@@ -19,6 +19,11 @@ export const CROWD = ["popular", "hidden", "mix"] as const;
 export const KNOWS = ["first_time", "been_once", "knows_well"] as const;
 export const OCCASIONS = ["honeymoon", "proposal", "birthday", "friends", "first_trip_with_baby", "none"] as const;
 export const DEALBREAKERS = ["queues", "crowds", "hard_trails", "rough_sea", "dirt_roads", "early_wake_up"] as const;
+/** "Personalizar", 04/12/2026: options that only show when they apply (quiz.ts tuneQuiz). */
+export const FREE_FIRST = ["free"] as const;
+export const TRAIL_LEVELS = ["leve", "media", "pesada"] as const;
+export const NIGHT_DRIVE = ["sem_noite"] as const;
+export const YES = ["sim"] as const;
 export const CATEGORIES = ["mochileiro", "economico", "conforto", "luxo"] as const;
 export const ARRIVAL = ["flight", "bus", "own_car"] as const;
 
@@ -94,6 +99,11 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     noite: list(flat.noite, NIGHTS, 3),
     locomocao: choice(flat.locomocao, LOCAL_TRANSPORT),
     badalado: choice(flat.badalado, CROWD),
+    gratis: choice(flat.gratis, FREE_FIRST),
+    trilha: choice(flat.trilha, TRAIL_LEVELS),
+    dirigir: choice(flat.dirigir, NIGHT_DRIVE),
+    soneca: choice(flat.soneca, YES),
+    folga: choice(flat.folga, YES),
     conhece: choice(flat.conhece, KNOWS),
     ocasiao: choice(flat.ocasiao, OCCASIONS),
     evitar: list(flat.evitar, DEALBREAKERS, 6),

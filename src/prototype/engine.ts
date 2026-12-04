@@ -792,6 +792,17 @@ function beachScore(t: TripParams, p: Candidate, month: number): number | null {
   return s;
 }
 
+/**
+ * Trail level (Personalizar): the draft's effort (0–1) as a ceiling for "leve" and "média", a bonus for
+ * "pesada". A trail without effort data never passes the "leve" filter (no guess). null = excluded.
+ */
+function trailLevelFit(t: TripParams, effort: number | undefined): number | null {
+  if (t.trilha === "leve") return effort !== undefined && effort <= 0.35 ? 1 : null;
+  if (t.trilha === "media") return effort !== undefined && effort > 0.65 ? null : 0;
+  if (t.trilha === "pesada") return effort !== undefined ? effort * 3 : 0;
+  return 0;
+}
+
 function trailAllowed(t: TripParams): boolean {
   if (t.evitar.includes("hard_trails") && t.ritmo === "relaxed") return false;
   if (hasSmallKids(t) || t.idosos > 0 || t.mobilidade) return false;
@@ -987,7 +998,8 @@ function anchorOf(t: TripParams, slot: Slot, sunsetMin: number): number {
     case "lunch":
       return late ? 13 * 60 : 12 * 60 + 30;
     case "afternoon":
-      return 14 * 60 + 30;
+      // "Pausa depois do almoço" (small kids' nap, Personalizar): 13h–15h free, the afternoon starts at 15h30.
+      return t.soneca === "sim" ? 15 * 60 + 30 : 14 * 60 + 30;
     case "sunset":
       return sunsetMin - 45;
     case "dinner":
@@ -1069,6 +1081,8 @@ function slotsFor(t: TripParams, index: number, total: number, arrival: Arrival)
   // Known arrival/departure times (the traveler's tickets) filter by the clock later, in buildItinerary.
   if (index === 0 && arrival.hours > 3 && !t.chega) slots = slots.filter((s) => s !== "morning" && s !== "lunch");
   if (index === total - 1 && total > 1 && !t.parte) slots = slots.filter((s) => s === "morning" || s === "lunch");
+  // "Um dia mais leve" (Personalizar, 5+ days): the middle day keeps one morning program, lunch and dinner.
+  if (t.folga === "sim" && total >= 5 && index === Math.floor(total / 2)) slots = slots.filter((s) => s === "morning" || s === "lunch" || s === "dinner");
   // The proposal: a viewpoint at sunset, then dinner, on its day.
   if (t.ocasiao === "proposal" && index === proposalDay(total)) {
     if (!slots.includes("dinner")) slots.push("dinner");
@@ -1133,9 +1147,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const withBase = (slot: Slot, p: Candidate, score: number | null) => {
     if (score === null || (version.maxKmFromBase !== null && haversineKm(base.geo, p.geo) > version.maxKmFromBase)) return null;
     const bonus = draftFit(slot, p);
-    return bonus === null ? null : score + (baseNeighborhood !== null && p.neighborhood === baseNeighborhood ? 3 : 0) + bonus;
+    if (bonus === null) return null;
+    // "Programas grátis primeiro" (Personalizar): free with a source (beach, viewpoint, fee=no) up, paid down.
+    const free = t.gratis === "free" && slot !== "lunch" && slot !== "dinner" && slot !== "night" ? (placePrice(p, version.category).kind === "free" ? 2 : placePrice(p, version.category).kind === "range" ? -4 : 0) : 0;
+    return score + (baseNeighborhood !== null && p.neighborhood === baseNeighborhood ? 3 : 0) + bonus + free;
   };
   const mountain = D.destination.kind === "mountain";
+  /** "Sem dirigir à noite" (Personalizar, only offered with a car): sunset and dinner close to the lodging. */
+  const noNightDrive = t.dirigir === "sem_noite";
   // Places the traveler can pin: the curated ones and, once loaded, the search-only ones (Overture).
   // The engine never picks a search-only place by itself: they are not in D.places (the pools).
   const byId = new Map<string, Candidate>([...D.extras.values(), ...D.strolls.values(), ...Object.values(D.places).flat()].map((p) => [p.id, p]));
@@ -1147,7 +1166,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const open = (p: Candidate) => !knownClosed(p, ctx.weekday, anchorOf(t, slot, ctx.sunsetMin));
     switch (role) {
       case "trail":
-        return [{ pool: D.places.trail, regions: ctx.nearby, score: (p) => withBase(slot, p, completeness(p) + crowdBias(t, p, month)), maxKm: 25, kmWeight: 0.4, near }];
+        return [{ pool: D.places.trail, regions: ctx.nearby, score: (p) => withBase(slot, p, trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort) === null ? null : completeness(p) + crowdBias(t, p, month) + trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort)!), maxKm: 25, kmWeight: 0.4, near }];
       case "culture":
         return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, isRealAttraction(p) && !isViewpoint(p) && open(p) ? completeness(p) + crowdBias(t, p, month) : null), maxKm: 12, kmWeight: 0.4, near }];
       case "beach":
@@ -1156,13 +1175,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         // Mountains (travel-critic, 03/12/2026): the drive back after the sunset is in the dark, on curves and
         // often in fog or frost, so the sunset is always close to the lodging; places with controlled access
         // and visiting hours (Morro da Igreja, ICMBio) are never a sunset stop.
-        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isViewpoint(p) || p.tags.natural === "peak") && p.tags.waterway !== "waterfall" && p.region && !localFactsOf(D.destination.id as DestinationId).noSunset.has(p.id) ? completeness(p) + 1 : null), maxKm: mountain ? (ctx.first ? 8 : 12) : 20, kmWeight: 0.4, near: mountain ? base.geo : near }];
+        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isViewpoint(p) || p.tags.natural === "peak") && p.tags.waterway !== "waterfall" && p.region && !localFactsOf(D.destination.id as DestinationId).noSunset.has(p.id) ? completeness(p) + 1 : null), maxKm: noNightDrive ? 8 : mountain ? (ctx.first ? 8 : 12) : 20, kmWeight: 0.4, near: mountain || noNightDrive ? base.geo : near }];
       case "night":
         return [{ pool: D.places.bar, regions: ctx.nearby, score: (p) => withBase(slot, p, open(p) ? completeness(p) : null), maxKm: 6, kmWeight: 1.2, near: near ?? base.geo }];
       case "meal": {
         // Eat where you are: near the previous stop; dinner near the lodging only when the day ends close to it.
         const from = near ?? base.geo;
-        const nearBase = slot === "dinner" && (mountain || haversineKm(from, base.geo) <= 8);
+        const nearBase = slot === "dinner" && (mountain || noNightDrive || haversineKm(from, base.geo) <= 8);
         const mealRegions = nearBase ? [base.region!, ...neighborsOf(base.region!)] : ctx.nearby;
         const score = (p: Candidate) => withBase(slot, p, open(p) ? restaurantScore(t, p, slot) : null);
         // Mountain nights: frost and fog on curvy roads, so dinner stays within a few km of the lodging.
@@ -1443,7 +1462,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const wantTrail = trailAllowed(t) && slot === "morning" && index % 2 === 1;
         const trail = wantTrail ? pick(specFor("trail", slot, ctx, last), taken) : null;
         if (trail) return add(slot, "trail", trail);
-        const wantCulture = slot === "afternoon" && (has(t.lugares, "culture") || region === "centro");
+        // "Grátis primeiro": the afternoon is not forced into a (usually paid) attraction; beaches and viewpoints come first.
+        const wantCulture = t.gratis !== "free" && slot === "afternoon" && (has(t.lugares, "culture") || region === "centro");
         const attraction = wantCulture ? pick(specFor("culture", slot, ctx, last), taken) : null;
         if (attraction) return add(slot, "culture", attraction);
         const seaTemp = D.climate.find((c) => c.region === region && c.month === month)?.sea_temp_c;

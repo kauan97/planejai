@@ -3689,6 +3689,83 @@
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
+/* The owl's one-time tip, above the button (never over Dia 1); the dot stays until the first use. */
+.tuneAnchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.tuneTip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 32px));
+  padding: 8px 6px 8px 10px;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: var(--shadow-md);
+  animation: tune-tip-in 0.35s var(--ease) both;
+}
+
+.tuneTip[data-side="left"] {
+  right: auto;
+  left: 0;
+}
+
+.tuneTip[data-side="left"]::after {
+  right: auto;
+  left: 28px;
+}
+
+.tuneTip::after {
+  content: "";
+  position: absolute;
+  right: 28px;
+  top: 100%;
+  border: 7px solid transparent;
+  border-top-color: var(--ink);
+}
+
+.tuneTipClose {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: -8px -4px -8px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.tuneDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@keyframes tune-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuneTip {
+    animation: none;
+  }
+}
+
 .tuneToggle[aria-expanded="true"] {
   background: var(--ink);
   border-color: var(--ink);
@@ -5290,13 +5367,19 @@
   background: color-mix(in srgb, var(--brand-soft) 75%, transparent);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 55%, transparent);
   pointer-events: none;
-  animation: stop-selected-in 0.25s var(--ease) both;
+  animation: stop-selected 2.6s var(--ease) both;
 }
 
-@keyframes stop-selected-in {
-  from {
+@keyframes stop-selected {
+  0% {
     opacity: 0;
-    transform: scale(0.98);
+  }
+  10%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
   }
 }
 

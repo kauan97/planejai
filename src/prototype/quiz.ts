@@ -320,6 +320,46 @@ export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt", part
 }
 
 /** The other 6 questions: the itinerary's "Ajustar o roteiro" panel. */
-export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", party?: Party): QuizScreen[] {
-  return quizFor(destino, lang, party).filter((q) => !(CORE_KEYS as readonly string[]).includes(q.key));
+/** What the living "Personalizar" options look at (the trip itself): who goes, how they move, how long, how much. */
+export type TuneContext = Party & Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias">>;
+
+const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir: QuizScreen; soneca: QuizScreen; folga: QuizScreen }> = {
+  pt: {
+    gratis: { key: "gratis", title: "Programas pagos", options: [{ value: "free", label: "Prefiro os grátis", emoji: "🆓" }] },
+    trilha: { key: "trilha", title: "Trilhas", options: [{ value: "leve", label: "Leves", emoji: "🚶" }, { value: "media", label: "Médias", emoji: "🥾" }, { value: "pesada", label: "Puxadas", emoji: "⛰️" }] },
+    dirigir: { key: "dirigir", title: "Dirigir à noite", options: [{ value: "sem_noite", label: "Prefiro evitar", emoji: "🌙" }] },
+    soneca: { key: "soneca", title: "Soneca das crianças", options: [{ value: "sim", label: "Pausa depois do almoço", emoji: "😴" }] },
+    folga: { key: "folga", title: "Ritmo da viagem", options: [{ value: "sim", label: "Um dia mais leve no meio", emoji: "🛋️" }] },
+  },
+  es: {
+    gratis: { key: "gratis", title: "Programas pagos", options: [{ value: "free", label: "Prefiero los gratis", emoji: "🆓" }] },
+    trilha: { key: "trilha", title: "Senderos", options: [{ value: "leve", label: "Livianos", emoji: "🚶" }, { value: "media", label: "Medios", emoji: "🥾" }, { value: "pesada", label: "Exigentes", emoji: "⛰️" }] },
+    dirigir: { key: "dirigir", title: "Manejar de noche", options: [{ value: "sem_noite", label: "Prefiero evitarlo", emoji: "🌙" }] },
+    soneca: { key: "soneca", title: "Siesta de los chicos", options: [{ value: "sim", label: "Pausa después del almuerzo", emoji: "😴" }] },
+    folga: { key: "folga", title: "Ritmo del viaje", options: [{ value: "sim", label: "Un día más tranquilo en el medio", emoji: "🛋️" }] },
+  },
+};
+
+/** Small kids who still nap: up to 5 years old. */
+const NAP_MAX_AGE = 5;
+
+/**
+ * The "Personalizar" panel: the 6 questions the short quiz leaves out, plus the living options (04/12/2026)
+ * that only show when they apply to this trip: free places first (budget trips), trail level (destination
+ * chosen), no driving after dark (by car), the kids' nap (child up to 5) and one lighter day (5+ days).
+ * Without a context (old callers, tests) only the 6 base questions.
+ */
+export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?: TuneContext): QuizScreen[] {
+  const base = quizFor(destino, lang, ctx).filter((q) => !(CORE_KEYS as readonly string[]).includes(q.key));
+  if (!ctx || ctx.dias === undefined) return base;
+  const X = TUNE_EXTRA[lang];
+  const byCar = ctx.chegada === "own_car" || ctx.locomocao === "rental_car" || ctx.locomocao === "own_car";
+  return [
+    ...base,
+    ...(ctx.categoria === "economico" || ctx.categoria === "mochileiro" || ctx.orcamento !== undefined ? [X.gratis] : []),
+    ...(destino !== "auto" ? [X.trilha] : []),
+    ...(byCar ? [X.dirigir] : []),
+    ...(ctx.criancas.some((a) => a <= NAP_MAX_AGE) ? [X.soneca] : []),
+    ...(ctx.dias >= 5 ? [X.folga] : []),
+  ];
 }

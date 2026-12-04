@@ -443,6 +443,13 @@ Use só as contas pessoais abaixo. Nunca use as contas do trabalho nem mencione 
 - **Anúncios (AdSense), decidido em 01/12/2026 ouvindo growth, produto, SEO e UX: não ligar agora.** Gatilho: `SITE.indexable` ativo, 20+ guias bons, 30 mil+ pageviews/mês orgânicos, CWV verde em campo e afiliados ligados sem cobrir os custos. Antes: consentimento de cookies (CMP certificada), `ads.txt`, páginas de privacidade, contato e sobre, CSP. Forma: slots manuais (Auto ads desligado), rótulo "Publicidade", altura reservada, script só ao rolar; 300×250 na lateral abaixo do cartão do planejador e, no celular, um slot entre seções depois do 2º bloco; nunca acima da dobra, perto do CTA ou no app; concorrentes bloqueados. Até lá a lateral fica com o planejador e, depois, afiliado marcado.
 
 - Registrar a marca "Roteiro SC" no INPI.
+- **Personalizar, segundo lote (04/12/2026), dependem de curadoria antes de virar opção:**
+  - **praia com estrutura** (banheiro, guarda-vidas, quiosque) para criança pequena e idoso: curar `lifeguard`/estrutura nas ~30 praias principais por destino, com fonte (Bombeiros, prefeitura);
+  - **passeio de barco** (Bombinhas/Porto Belo, BC/Penha, Floripa: Campeche e Santo Antônio): lista curada de saídas, dias e restrições, num dia de mar calmo;
+  - **nascer do sol** num mirante voltado a leste, mais forte na serra de maio a setembro (horário pelo NOAA);
+  - **troca automática do dia por chuva** (usar a previsão MET Norway para levar praia/trilha ao dia seco e cair no plano B), junto com o pedido de "previsão mudando o roteiro";
+  - **pet com regra de praia por município** (só como aviso até haver fonte da legislação municipal).
+- **Pedidos da entrevista com a agência (03/12/2026), adiados:** número do voo → horário (API de voos), datas digitadas no "Conte sua viagem", previsão do tempo mudando atrações, quartos/quarto família e comodidades nos filtros de hotel (o filtro de quartos e nota 7+ já entrou), estacionamento perto da atração.
 - **Cadastros de afiliado (pessoa física), a fazer pelo tech lead:** Travelpayouts, Civitatis e Awin BR (detalhes em docs/plano-monetizacao.md). Ao aprovar, pôr o id em `src/prototype/affiliates.ts` e testar o link num celular.
 - Revisar a tabela bairro → região em `data/floripa/neighborhood-regions.json`, porque a divisão foi um palpite.
 - Lacunas no OSM: Açores e Solidão só existem como localidade sem "Praia" no nome, por isso ficaram de fora. Melhor corrigir no próprio OSM (`natural=beach` + `name`). A Fortaleza de Ratones (na ilha) e a Draga ficaram sem bairro.

@@ -76,6 +76,7 @@ import { loadExtrasClient } from "@/prototype/load-client";
 import type { Destination } from "@/data/destinations";
 import { DAY_COLORS, TripMap, type TripMapDay } from "./TripMap";
 import { Actions, viewLink } from "./Actions";
+import { PersonalizeTip, usePersonalizeUsed } from "./PersonalizeTip";
 import { track } from "../_ui/track";
 import { SITE } from "@/app/site";
 
@@ -372,19 +373,40 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       anchor: `parada-${d.number}-${x.slot}`,
     })),
   }));
-  /** The stop picked on the map or in the list: highlighted in the list, its popup open on the map. */
+  /**
+   * The stop picked on the map or in the list (04/12/2026): the list glides to it, a highlight fades out on it
+   * and its popup stays open on the map until the traveler scrolls the itinerary.
+   */
   const [selectedStop, setSelectedStop] = useState<string | null>(null);
+  /** The fading highlight: off and on again so picking the same stop twice replays it. */
+  const [highlightStop, setHighlightStop] = useState<string | null>(null);
+  /** Our own smooth scroll to the stop must not count as the traveler scrolling away. */
+  const autoScrollUntil = useRef(0);
+  const highlightTimer = useRef<number | undefined>(undefined);
   const showInList = (anchor: string) => {
     setView("list");
     setSelectedStop(anchor);
+    setHighlightStop(null);
+    window.clearTimeout(highlightTimer.current);
     requestAnimationFrame(() => {
+      setHighlightStop(anchor);
+      highlightTimer.current = window.setTimeout(() => setHighlightStop(null), 2600);
       const el = document.getElementById(anchor);
       if (!el) return;
+      autoScrollUntil.current = Date.now() + 1200;
       el.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      el.classList.add(s.flash!);
-      setTimeout(() => el.classList.remove(s.flash!), 1600);
     });
   };
+  // Scrolling the itinerary (by hand) closes the popup of the picked stop.
+  useEffect(() => {
+    if (!selectedStop) return;
+    const onScroll = () => {
+      if (Date.now() > autoScrollUntil.current) setSelectedStop(null);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [selectedStop]);
+  useEffect(() => () => window.clearTimeout(highlightTimer.current), []);
   const tripMap = (
     <TripMap
       days={mapDays}
@@ -537,7 +559,10 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               </StateLink>
             </nav>
             {!viewOnly && (
-              <TuneToggle trip={trip} open={tuneOpen} onToggle={() => setTuneOpen((o) => !o)} icon={<Icon name="sliders" size={16} />} />
+              <span className={s.tuneAnchor}>
+                <PersonalizeTip open={tuneOpen} destino={destino} />
+                <TuneToggle trip={trip} open={tuneOpen} onToggle={() => setTuneOpen((o) => !o)} icon={<Icon name="sliders" size={16} />} />
+              </span>
             )}
           </div>
           {/* After any edit, one quiet line to go back (the toast with the same link leaves after a few seconds). */}
@@ -647,12 +672,12 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                       <div
                         key={stop.slot}
                         id={`parada-${day.number}-${stop.slot}`}
-                        className={`${s.timelineItem} ${flash === `${dayIndex}-${stop.slot}` ? s.justSwapped : ""} ${selectedStop === `parada-${day.number}-${stop.slot}` ? s.stopSelected : ""} ${wide ? s.stopPickable : ""}`}
+                        className={`${s.timelineItem} ${flash === `${dayIndex}-${stop.slot}` ? s.justSwapped : ""} ${highlightStop === `parada-${day.number}-${stop.slot}` ? s.stopSelected : ""} ${wide ? s.stopPickable : ""}`}
                         style={{ order: day.slots.indexOf(stop.slot) }}
                         // Next to the map: a click on the stop (not on its buttons or links) shows it there.
                         onClick={(e) => {
                           if (!wide || (e.target as HTMLElement).closest("a, button, summary, input, select, textarea, details[open] > :not(summary)")) return;
-                          setSelectedStop(`parada-${day.number}-${stop.slot}`);
+                          showInList(`parada-${day.number}-${stop.slot}`);
                         }}
                       >
                         {(stop.travel || free >= 90) && (
@@ -1804,6 +1829,7 @@ function useForecast(destino: string, at: { lat: number; lng: number }, dates: s
 function TuneToggle({ trip, open, onToggle, icon }: { trip: TripParams; open: boolean; onToggle: () => void; icon: ReactNode }) {
   const { t } = useI18n();
   const screens = tuneQuiz(trip.destino, trip.lang, trip);
+  const used = usePersonalizeUsed(open);
   const answered = screens.filter((q) => {
     const v = trip[q.key];
     return Array.isArray(v) ? v.length > 0 : v !== "any";
@@ -1821,6 +1847,7 @@ function TuneToggle({ trip, open, onToggle, icon }: { trip: TripParams; open: bo
       {icon}
       {open ? t.tune.done : t.tune.label}
       {!open && answered > 0 && <span className={s.tuneCount}>{answered}</span>}
+      {!open && !used && answered === 0 && <span className={s.tuneDot} aria-hidden />}
     </button>
   );
 }

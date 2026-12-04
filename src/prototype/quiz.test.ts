@@ -42,3 +42,20 @@ describe("short quiz and fine-tuning", () => {
     expect(tuneQuiz("urubici").find((q) => q.key === "evitar")!.options.map((o) => o.value)).not.toContain("rough_sea");
   });
 });
+
+describe("living Personalizar options (04/12/2026)", () => {
+  const keys = (ctx: Parameters<typeof tuneQuiz>[2]) => tuneQuiz("florianopolis", "pt", ctx).map((q) => q.key);
+  const base = { adultos: 2, criancas: [] as number[], dias: 4 };
+  it("each option shows only when it applies to the trip", () => {
+    expect(keys(base)).not.toContain("gratis");
+    expect(keys({ ...base, categoria: "economico" })).toContain("gratis");
+    expect(keys(base)).toContain("trilha");
+    expect(tuneQuiz("auto", "pt", base).map((q) => q.key)).not.toContain("trilha");
+    expect(keys(base)).not.toContain("dirigir");
+    expect(keys({ ...base, chegada: "own_car" })).toContain("dirigir");
+    expect(keys({ ...base, criancas: [8] })).not.toContain("soneca");
+    expect(keys({ ...base, criancas: [3] })).toContain("soneca");
+    expect(keys(base)).not.toContain("folga");
+    expect(keys({ ...base, dias: 5 })).toContain("folga");
+  });
+});

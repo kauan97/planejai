@@ -19,7 +19,7 @@ const UNKNOWN = "unknown";
 const withChoice = <T extends readonly [string, ...string[]]>(values: T) =>
   z.enum([...values, ANY, UNKNOWN] as [string, ...string[]]).catch(ANY) as unknown as z.ZodType<T[number] | typeof ANY | typeof UNKNOWN>;
 
-import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, DEALBREAKERS, DIETARY, FOOD_STYLES, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHTS, OCCASIONS, PACES } from "./trip";
+import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, DEALBREAKERS, DIETARY, FOOD_STYLES, FREE_FIRST, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHT_DRIVE, NIGHTS, OCCASIONS, PACES, TRAIL_LEVELS, YES } from "./trip";
 
 // Constants and helpers live in trip.ts (no zod, safe for the browser); re-exported for server code.
 export * from "./trip";
@@ -62,6 +62,12 @@ export const TripParams = z.object({
   conhece: withChoice(KNOWS),
   ocasiao: withChoice(OCCASIONS),
   evitar: csv(z.enum(DEALBREAKERS), 6).catch([]),
+  /** "Personalizar" (04/12/2026), each shown only when it applies: free places first, trail level, no driving after dark, nap window for small kids, one lighter day. */
+  gratis: withChoice(FREE_FIRST),
+  trilha: withChoice(TRAIL_LEVELS),
+  dirigir: withChoice(NIGHT_DRIVE),
+  soneca: withChoice(YES),
+  folga: withChoice(YES),
   /** "Não quero perder": places (or `bairro-<id>` strolls) the itinerary is built around. */
   quero: csv(z.string().regex(/^[a-z0-9-]+$/), 8).catch([]),
   /**

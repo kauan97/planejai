@@ -3,7 +3,7 @@
  * count (event × destination × where the visit came from). No cookie, no id, nothing about the person.
  * Where the visit came from (`via`) is kept for the tab by the inline script in RootDocument.
  */
-export const EVENTS = ["inicio", "roteiro", "pdf", "compartilhar", "reserva"] as const;
+export const EVENTS = ["inicio", "roteiro", "pdf", "compartilhar", "reserva", "dica"] as const;
 export type TrackEvent = (typeof EVENTS)[number];
 
 /** sessionStorage key written by VIA_SCRIPT (RootDocument) on landing. */

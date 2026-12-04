@@ -489,6 +489,8 @@ export const ui = {
     credits: "Dados © colaboradores do OpenStreetMap (ODbL). Fontes e créditos de fotos: roteirosc.com.br/creditos. Preços são valores de exemplo, não cotações.",
   },
   tune: {
+    tip: "Dá para deixar o roteiro com a sua cara: toque em Personalizar.",
+    tipClose: "Fechar a dica",
     aria: (answered: number, total: number) => `Personalizar o roteiro: comida, horário, locomoção${answered ? ` (${answered} de ${total} preferências)` : ""}`,
     label: "Personalizar",
     resetWarning: "Mudar uma preferência monta o roteiro de novo e desfaz as trocas que você fez.",
