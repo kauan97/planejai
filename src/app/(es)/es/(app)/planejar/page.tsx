@@ -6,7 +6,7 @@ export const metadata = { title: "Planear el viaje", robots: toolRobots };
 
 export default function PlanPageEs() {
   return (
-    <Suspense>
+    <Suspense fallback={<div style={{ minHeight: "100dvh" }} aria-hidden />}>
       <PlanejarClient />
     </Suspense>
   );

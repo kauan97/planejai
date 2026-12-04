@@ -10,19 +10,7 @@ export const metadata: Metadata = {
   robots: publicRobots,
 };
 
-/**
- * Travelpayouts site verification (03/12/2026, tech lead's account). Only on the home (the page they check),
- * async, so the guides and the itinerary carry no third-party script (Core Web Vitals, LGPD). React hoists an
- * async <script src> into <head>. Keep the "Drive"/auto-link tools off in their panel: links are ours
- * (rel="sponsored", fixed order) — see docs/plano-monetizacao.md.
- */
-const TRAVELPAYOUTS_VERIFY = "https://tpembars.com/NjExMTky.js?t=611192";
-
 export default function PrototypeHome() {
-  return (
-    <>
-      <script async src={TRAVELPAYOUTS_VERIFY} data-cmp-ab="2" />
-      <HomeScreen lang="pt" />
-    </>
-  );
+  // The Travelpayouts verification script left on 04/12/2026 (site verified): it cost ~0,7 s of main thread on phones.
+  return <HomeScreen lang="pt" />;
 }

@@ -3,6 +3,7 @@ import { publicRobots } from "@/app/site";
 import { Suspense } from "react";
 import { PlanejarClient } from "./PlanejarClient";
 
+// The fallback holds the screen until the form hydrates: without it the footer jumped down (CLS 0,14).
 // Static shell (no request-time work on the server); the form and the quiz run in the browser.
 // Indexable since 04/12/2026 at its clean URL ("planejador de viagem SC"): every variant with the trip in
 // the query string points its canonical here, so only /planejar is indexed.
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function PlanPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<div style={{ minHeight: "100dvh" }} aria-hidden />}>
       <PlanejarClient />
     </Suspense>
   );
