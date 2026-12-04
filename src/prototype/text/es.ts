@@ -193,7 +193,7 @@ export const es: DomainText = {
   day: { arrival: (region: string) => `Llegada · ${region}` },
   warnings: {
     vegetarian: "Todavía tenemos pocos restaurantes con opción vegetariana confirmada en el mapa. Revisá la carta antes de ir.",
-    noLodging: (category: string, base: string) => `Todavía no tenemos alojamientos de categoría ${category.toLowerCase()} mapeados en ${base}.`,
+    noLodging: (category: string, base: string) => `No tenemos ejemplos de alojamiento de categoría ${category.toLowerCase()} mapeados cerca de ${base}: usá la búsqueda de abajo, que ya viene con las fechas y el grupo.`,
   },
   notesTrip: {
     wind: (month: string, wind: string, side: { kind: "south" | "north"; region: string } | null) =>

@@ -1649,11 +1649,17 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     warnings.push(X.warnings.vegetarian);
   }
 
-  const lodgingTypes: Record<Category, string[]> = { mochileiro: ["hostel"], economico: ["hostel", "guest_house"], conforto: ["guest_house", "hotel", "apartment"], luxo: ["hotel"] };
-  const lodging = D.places.lodging
-    .filter((p) => (version.baseId.startsWith("region:") ? p.region === version.region : p.neighborhood === version.baseId) && lodgingTypes[version.category].includes(p.tags.tourism ?? ""))
-    .sort((a, b) => completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1))
-    .slice(0, 3);
+  const lodgingTypes: Record<Category, string[]> = { mochileiro: ["hostel", "camp_site"], economico: ["hostel", "guest_house", "camp_site"], conforto: ["guest_house", "hotel", "apartment", "chalet"], luxo: ["hotel"] };
+  // Mapped examples in steps (04/12/2026: Taquaras has pousadas, but OSM maps only one hotel there):
+  // the base neighborhood, then its region, then the neighbor regions. The search link covers the rest.
+  const ofCategory = (p: Candidate) => lodgingTypes[version.category].includes(p.tags.tourism ?? "");
+  const rankLodging = (list: Candidate[]) => [...list].sort((a, b) => completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
+  const steps: ((p: Candidate) => boolean)[] = [
+    (p) => (version.baseId.startsWith("region:") ? p.region === version.region : p.neighborhood === version.baseId),
+    (p) => p.region === version.region,
+    (p) => neighborsOf(version.region).includes(p.region ?? ""),
+  ];
+  const lodging = steps.map((inArea) => rankLodging(D.places.lodging.filter((p) => inArea(p) && ofCategory(p)))).find((l) => l.length) ?? [];
   if (!lodging.length) warnings.push(X.warnings.noLodging(categoryLabel(version.category, L), version.baseName));
 
   const sides = D.destination.windSides;

@@ -173,7 +173,7 @@ export const pt = {
   day: { arrival: (region: string) => `Chegada · ${region}` },
   warnings: {
     vegetarian: "Ainda temos poucos restaurantes com opção vegetariana confirmada no mapa. Confira o cardápio antes de ir.",
-    noLodging: (category: string, base: string) => `Ainda não temos hospedagens ${category.toLowerCase()} mapeadas em ${base}.`,
+    noLodging: (category: string, base: string) => `Não temos exemplos de hospedagem ${category.toLowerCase()} mapeados perto de ${base}: use a busca abaixo, que já vem com as datas e o grupo.`,
   },
   notesTrip: {
     wind: (month: string, wind: string, side: { kind: "south" | "north"; region: string } | null) =>

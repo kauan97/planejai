@@ -254,7 +254,10 @@ export function TripMap({
     return () => cancelAnimationFrame(frame);
   }, [selected, ready]);
 
-  const highlighted = followScroll ? (showAll ? null : inView) : focusDay;
+  // A picked stop decides the day on the map (its id is "parada-<day>-<slot>"): centering it in the list can
+  // leave more of the previous day on screen, and the map used to jump back to that day (04/12/2026).
+  const selectedDay = selected ? Number(selected.split("-")[1]) || null : null;
+  const highlighted = followScroll ? (showAll ? null : (selectedDay ?? inView)) : focusDay;
   const current = days.find((d) => d.number === highlighted) ?? null;
 
   useEffect(() => {
