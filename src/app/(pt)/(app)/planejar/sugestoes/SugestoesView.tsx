@@ -2,7 +2,7 @@
 
 import { rememberOriginal } from "../../roteiro/original-trip";
 import Link from "next/link";
-import { budgetPlan, buildVersions, destinationOf, exampleRange, fmt, originOf, rangeLabel } from "@/prototype/engine";
+import { budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel } from "@/prototype/engine";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
@@ -22,13 +22,16 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   const destino = destinoOf(trip);
   const recommended = trip.destino === "auto" ? recommendDestination(trip) : null;
   const versions = buildVersions(trip);
+  // Card price = the itinerary's own estimate (same number the roteiro shows before any edit).
+  const costsOf = new Map(versions.map((v) => [v.id, itineraryCosts(trip, buildItinerary(trip, v))]));
+  const cost = (v: (typeof versions)[number]) => costsOf.get(v.id)!;
   const origin = originOf(trip);
   const people = travelerCount(trip);
   const query = tripQuery(trip);
   const plan = budgetPlan(trip, versions);
   const over = plan?.level === "over";
   // Over budget: the cheapest version first, labelled as the closest to the budget.
-  const shown = over ? [...versions].sort((a, b) => a.costs.total - b.costs.total) : versions;
+  const shown = over ? [...versions].sort((a, b) => cost(a).total - cost(b).total) : versions;
   const best = versions[0]!;
   const dest = destinationOf(destino);
   const maxLine = plan ? Math.max(plan.budget, plan.floor.total) : 1;
@@ -185,15 +188,15 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
             </div>
 
             <div className={s.row} style={{ alignItems: "baseline" }}>
-              <span className={s.price}>{rangeLabel(exampleRange(v.costs.total))}</span>
+              <span className={s.price}>{rangeLabel(exampleRange(cost(v).total))}</span>
               <span className={`${s.small} ${s.muted}`}>
-                {rangeLabel(exampleRange(v.costs.perPerson))} {t.common.perPerson}
+                {rangeLabel(exampleRange(cost(v).perPerson))} {t.common.perPerson}
               </span>
             </div>
-            {v.costs.gap !== null && v.costs.gap > 0 && (
+            {cost(v).gap !== null && cost(v).gap! > 0 && (
               <div className={s.overLine}>
                 <Icon name="info" size={14} />
-                {S.over(fmt(v.costs.gap))}
+                {S.over(fmt(cost(v).gap!))}
               </div>
             )}
 

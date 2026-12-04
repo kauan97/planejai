@@ -12,7 +12,8 @@ export const VIA_KEY = "planejai:via";
 /** Steps already counted in this tab (one "roteiro" per trip, not one per swap). */
 const sent = new Set<string>();
 
-export function track(event: TrackEvent, destino?: string, once?: string): void {
+/** `detail` (only for "reserva"): what was clicked, as "<tipo>-<programa>" (e.g. "hospedagem-booking"); never about the person. */
+export function track(event: TrackEvent, destino?: string, once?: string, detail?: string): void {
   if (typeof window === "undefined" || !navigator.sendBeacon) return;
   const key = `${event}:${once ?? Math.random()}`;
   if (sent.has(key)) return;
@@ -21,7 +22,7 @@ export function track(event: TrackEvent, destino?: string, once?: string): void 
   try {
     via = sessionStorage.getItem(VIA_KEY) ?? "";
   } catch {}
-  const body = JSON.stringify({ e: event, destino: destino ?? "", via });
+  const body = JSON.stringify({ e: event, destino: destino ?? "", via, ...(detail ? { d: detail } : {}) });
   try {
     navigator.sendBeacon("/api/evento", new Blob([body], { type: "text/plain" }));
   } catch {}

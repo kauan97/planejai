@@ -51,7 +51,7 @@ export async function CreditsPage({ lang }: { lang: Lang }) {
             </a>
           </li>
           <li>
-            <a href="https://open-meteo.com" target="_blank" rel="noopener">
+            <a href="https://power.larc.nasa.gov" target="_blank" rel="noopener">
               {C.climate}
             </a>
           </li>

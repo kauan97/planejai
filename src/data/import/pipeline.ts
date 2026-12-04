@@ -22,7 +22,7 @@ import {
   type NeighborhoodShape,
 } from "./geo";
 import type { Fetcher } from "./http";
-import { fetchClimate } from "./open-meteo";
+import { fetchClimate } from "./climate";
 import { buildNeighborhoodsQuery, buildPlacesQuery, parsePlaces, runOverpass, type RawPlace } from "./overpass";
 import { assignSlugs, sortKeys } from "./slugs";
 import { fetchWikidata } from "./wikidata";
@@ -239,17 +239,15 @@ export async function importDestination(options: ImportOptions): Promise<ImportR
   if (options.climate) {
     climate = [];
     for (const region of regions) {
-      log(`Clima: ${region.id} (Open-Meteo)`);
+      log(`Clima: ${region.id} (NASA POWER + NOAA OISST)`);
       const members = regionFeatures.get(region.id);
       climate.push(
         ...(await fetchClimate(fetcher, {
           region: region.id,
           at: members ? regionLabelPoint(members.map((m) => m.feature)) : destination.regions[region.id]!.center,
           sea: destination.seaPoint,
-          timezone: destination.timezone,
           from: destination.climate.from,
           to: destination.climate.to,
-          seaFrom: destination.climate.seaFrom,
         })),
       );
     }

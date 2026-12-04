@@ -30,9 +30,9 @@
       "consultadoEm": "2026-11-09"
     },
     {
-      "nome": "Open-Meteo, histórico 2016–2025: temperatura e dias com chuva por mês e por região de Urubici",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-09"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025, temperatura ajustada à altitude de cada região (relevo SRTM): temperatura e dias com chuva por mês em Urubici",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",

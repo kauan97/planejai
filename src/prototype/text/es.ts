@@ -78,6 +78,9 @@ export const es: DomainText = {
     days: (n: number) => `${n} días`,
     activities: "Paseos",
     activitiesDetail: "entradas y paseos pagos",
+    activitiesTrip: "Paseos del itinerario",
+    activitiesTripDetail: "entradas de las paradas y la noche (rango de ejemplo)",
+    toConfirm: (n: number) => `${n} ${n > 1 ? "ítems" : "ítem"} con precio a confirmar`,
     local: "Traslados en el destino",
   },
   version: {

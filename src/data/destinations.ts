@@ -92,8 +92,8 @@ export type Destination = {
   timezone: string;
   /** IBGE codes of the municipalities (official weather warnings, INMET, are listed by these codes). */
   ibge: readonly string[];
-  /** Air climate: full years averaged. Sea data only exists from 2023 on Open-Meteo Marine. */
-  climate: { from: string; to: string; seaFrom: string };
+  /** Air climate (NASA POWER): full years averaged. The sea uses NOAA OISST normals 1991–2020 (import/climate.ts). */
+  climate: { from: string; to: string };
   regions: Record<string, RegionDef>;
   /** Where long-distance travelers land (airport, and the intercity bus stop or terminal). */
   hubs: { airport: Hub; bus: Hub };
@@ -163,7 +163,7 @@ export const DESTINATIONS = {
     seaPoint: { lat: -27.6, lng: -48.4 },
     timezone: "America/Sao_Paulo",
     ibge: ["4205407"],
-    climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
+    climate: { from: "2016-01-01", to: "2025-12-31" },
     regions: {
       norte: { label: "Norte da Ilha", center: { lat: -27.466, lng: -48.464 }, neighbors: ["leste", "centro"] },
       leste: { label: "Leste da Ilha", center: { lat: -27.548, lng: -48.429 }, neighbors: ["lagoa", "norte"] },
@@ -197,7 +197,7 @@ export const DESTINATIONS = {
     seaPoint: null,
     timezone: "America/Sao_Paulo",
     ibge: ["4218905"],
-    climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
+    climate: { from: "2016-01-01", to: "2025-12-31" },
     // Bairros only exist in the urban area; the rest is split around OSM hamlets (place=hamlet).
     regions: {
       centro: { label: "Centro de Urubici", center: { lat: -28.0157, lng: -49.5925 }, neighbors: ["leste", "sudoeste", "norte"] },
@@ -266,7 +266,7 @@ export const DESTINATIONS = {
     seaPoint: { lat: -27.15, lng: -48.44 },
     timezone: "America/Sao_Paulo",
     ibge: ["4202453"],
-    climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
+    climate: { from: "2016-01-01", to: "2025-12-31" },
     regions: {
       bombas: { label: "Bombas e José Amândio", center: { lat: -27.14, lng: -48.512 }, neighbors: ["centro", "zimbros"] },
       centro: { label: "Centro e Quatro Ilhas", center: { lat: -27.152, lng: -48.485 }, neighbors: ["bombas", "mariscal"] },
@@ -312,7 +312,7 @@ export const DESTINATIONS = {
     seaPoint: { lat: -27.0, lng: -48.58 },
     timezone: "America/Sao_Paulo",
     ibge: ["4202008", "4208302", "4212502"],
-    climate: { from: "2016-01-01", to: "2025-12-31", seaFrom: "2023-01-01" },
+    climate: { from: "2016-01-01", to: "2025-12-31" },
     // OSM has no Barra Sul bairro: the whole Avenida Atlântica is "Centro", so Barra Sul goes with it.
     regions: {
       centro: { label: "Centro e Barra Sul", center: { lat: -26.995, lng: -48.632 }, neighbors: ["pioneiros", "barra", "interpraias"] },

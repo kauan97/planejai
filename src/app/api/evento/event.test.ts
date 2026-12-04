@@ -6,7 +6,7 @@ const h = (init: Record<string, string>) => new Headers({ "user-agent": "Mozilla
 
 describe("/api/evento (anonymous funnel)", () => {
   it("accepts a known step from this site, with a known destination and a clean via", () => {
-    expect(readEvent({ e: "roteiro", destino: "urubici", via: "video-v07" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "roteiro", destino: "urubici", via: "video-v07" });
+    expect(readEvent({ e: "roteiro", destino: "urubici", via: "video-v07" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "roteiro", destino: "urubici", via: "video-v07", detail: null });
   });
 
   it("drops other sites, bots and unknown steps", () => {
@@ -18,11 +18,20 @@ describe("/api/evento (anonymous funnel)", () => {
   });
 
   it("never stores free text: odd destination or via become placeholders", () => {
-    expect(readEvent({ e: "pdf", destino: "<script>", via: "Fulano da Silva 4899" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "pdf", destino: "-", via: "direto" });
-    expect(readEvent({ e: "inicio", destino: "auto" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "inicio", destino: "auto", via: "direto" });
+    expect(readEvent({ e: "pdf", destino: "<script>", via: "Fulano da Silva 4899" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "pdf", destino: "-", via: "direto", detail: null });
+    expect(readEvent({ e: "inicio", destino: "auto" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "inicio", destino: "auto", via: "direto", detail: null });
   });
 
   it("the upsert only adds 1 to the day's count (no person data in the table)", () => {
     expect(UPSERT).toMatch(/ON CONFLICT \(day, event, destino, via\) DO UPDATE SET n = n \+ 1/);
+  });
+});
+
+describe("booking clicks", () => {
+  const H = new Headers({ origin: "https://roteirosc.com.br", "user-agent": "Mozilla/5.0" });
+  it("keeps the type-program detail only for reserva, and only in the known shape", () => {
+    expect(readEvent({ e: "reserva", destino: "bombinhas", d: "hospedagem-booking" }, H, "roteirosc.com.br")?.detail).toBe("hospedagem-booking");
+    expect(readEvent({ e: "reserva", d: "email@x.com" }, H, "roteirosc.com.br")?.detail).toBeNull();
+    expect(readEvent({ e: "pdf", d: "hospedagem-booking" }, H, "roteirosc.com.br")?.detail).toBeNull();
   });
 });

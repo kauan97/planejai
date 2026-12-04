@@ -7,7 +7,7 @@
   "h1": "Melhor época para ir a Florianópolis, mês a mês",
   "queryAlvo": "melhor época para ir a florianópolis",
   "publicadoEm": "2026-12-01",
-  "revisadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-03",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -15,14 +15,14 @@
   "apoioIA": true,
   "fontes": [
     {
-      "nome": "Open-Meteo, histórico 2016–2025: temperatura, dias com chuva e direção do vento por mês",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-06"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: temperatura, dias com chuva e direção predominante do vento por mês",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
     },
     {
-      "nome": "Open-Meteo Marine, 2023–2025: temperatura da superfície do mar",
-      "url": "https://open-meteo.com/en/docs/marine-weather-api",
-      "consultadoEm": "2026-11-06"
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "IMA: balneabilidade das praias de Santa Catarina",
@@ -38,7 +38,7 @@
     {
       "tipo": "clima",
       "titulo": "Clima em Florianópolis mês a mês",
-      "intro": "Médias do Centro, de dez anos de histórico; a temperatura do mar é a média dos últimos três anos. É histórico, não previsão. O Sul da Ilha costuma ser um pouco mais fresco que o Centro e o Norte. Um dia conta como chuvoso a partir de uma chuva pequena, então uma pancada curta já entra na conta.",
+      "intro": "Médias do Centro: o ar em dez anos de histórico (2016 a 2025) e o mar pela média de 1991 a 2020. É histórico, não previsão, e vale para a ilha toda: os dados não separam as regiões. Um dia conta como chuvoso a partir de uma chuva pequena, então uma pancada curta já entra na conta.",
       "regiao": "centro"
     },
     {
@@ -54,7 +54,7 @@
     {
       "tipo": "texto",
       "titulo": "Inverno (junho a agosto): trilhas, mirantes e mar frio",
-      "md": "É o período mais seco: julho é o mês com menos dias de chuva da tabela. As máximas ficam amenas e as noites são frias, e o vento predominante vira para oeste e noroeste. O mar fica frio para banho de julho a setembro; nesses meses, o nosso planejador avisa que é praia para caminhar e ver a paisagem, não para nadar.\n\nCom menos calor, as trilhas longas, como a da Lagoinha do Leste, e as subidas aos mirantes ficam mais confortáveis; as opções por nível estão em [trilhas em Florianópolis](/destinos/florianopolis/trilhas). As **férias escolares de julho**, com datas que variam por estado, trazem mais famílias à ilha."
+      "md": "É o período mais seco: julho é o mês com menos dias de chuva da tabela. As máximas ficam amenas e as noites são frias, e o vento predominante vira para noroeste e norte. O mar fica frio para banho de junho a setembro; nesses meses, o nosso planejador avisa que é praia para caminhar e ver a paisagem, não para nadar.\n\nCom menos calor, as trilhas longas, como a da Lagoinha do Leste, e as subidas aos mirantes ficam mais confortáveis; as opções por nível estão em [trilhas em Florianópolis](/destinos/florianopolis/trilhas). As **férias escolares de julho**, com datas que variam por estado, trazem mais famílias à ilha."
     },
     {
       "tipo": "texto",

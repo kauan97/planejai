@@ -8,10 +8,35 @@
  * live; Booking, Hoteis.com and Skyscanner inferred from third-party docs (their sites block robots).
  * They change without notice: recheck them periodically (docs/CONTEXTO.md, pendências).
  */
+import { AFFILIATES, type ProgramId } from "./affiliates";
 import { normalizeName } from "./origins";
 
-/** `affiliate`: the link carries our affiliate id (only then the screen mentions a commission). Absent = plain search, as all are today. */
-export type BookingLink = { id: string; label: string; url: string; affiliate?: boolean };
+/** `affiliate`: the link carries our affiliate id (only then the screen mentions a commission). */
+export type BookingLink = { id: ProgramId; label: string; url: string; affiliate?: boolean };
+
+/**
+ * The same buttons with or without a partner (decision of 04/12/2026, product + UX): a program that
+ * approved us only swaps the link for our tracked one and marks it. Order = the builders' fixed order,
+ * never the commission; at most 2 per block.
+ */
+export function withPartners(links: BookingLink[]): BookingLink[] {
+  return links.slice(0, 2).map((l) => {
+    const a = AFFILIATES[l.id];
+    return a ? { ...l, url: a.wrap(l.url), affiliate: true } : l;
+  });
+}
+
+/** Minimum guest rating of the lodging searches (0–10 scale, tech lead's rule of 03/12/2026). */
+export const MIN_REVIEW_SCORE = 7;
+
+/**
+ * Rooms for the group: a couple or a family shares one room (children sleep with the adults); otherwise
+ * one room per two adults (4 friends → 2 rooms; two couples with children → 2 rooms).
+ */
+export function roomsFor(adults: number): number {
+  if (adults <= 2) return 1;
+  return Math.ceil(adults / 2);
+}
 
 export type StayQuery = {
   /** "Lagoa da Conceição, Florianópolis" — what the traveler would type. */
@@ -23,16 +48,17 @@ export type StayQuery = {
   adults: number;
   kidAges: number[];
   pets: boolean;
+  /** Rooms to search for (roomsFor). */
+  rooms: number;
   /** Hostelworld city id (only where we looked it up). */
   hostelworldCity?: { id: number; name: string } | null;
   budgetTravel?: boolean;
 };
 
 export function stayLinks(q: StayQuery): BookingLink[] {
-  const booking = new URLSearchParams({ ss: q.place, checkin: q.checkin, checkout: q.checkout, group_adults: String(q.adults), group_children: String(q.kidAges.length), no_rooms: "1", selected_currency: "BRL" });
+  // Booking: rooms, ages and "Nota 7+" (nflt=review_score=70, the site's own rating filter).
+  const booking = new URLSearchParams({ ss: q.place, checkin: q.checkin, checkout: q.checkout, group_adults: String(q.adults), group_children: String(q.kidAges.length), no_rooms: String(q.rooms), selected_currency: "BRL", nflt: `review_score=${MIN_REVIEW_SCORE * 10}` });
   for (const age of q.kidAges) booking.append("age", String(age));
-  const hoteis = new URLSearchParams({ destination: `${q.place}, Brasil`, startDate: q.checkin, endDate: q.checkout, adults: String(q.adults), rooms: "1" });
-  if (q.kidAges.length) hoteis.set("children", q.kidAges.map((a) => `1_${a}`).join(","));
   // Airbnb: children are 2–12, infants under 2; teenagers count as adults.
   const airbnb = new URLSearchParams({
     checkin: q.checkin,
@@ -42,16 +68,17 @@ export function stayLinks(q: StayQuery): BookingLink[] {
     infants: String(q.kidAges.filter((a) => a < 2).length),
     pets: q.pets ? "1" : "0",
   });
-  const links: BookingLink[] = [
-    { id: "booking", label: "Booking", url: `https://www.booking.com/searchresults.pt-br.html?${booking}` },
-    { id: "hoteis", label: "Hoteis.com", url: `https://www.hoteis.com/Hotel-Search?${hoteis}` },
-    { id: "airbnb", label: "Airbnb", url: `https://www.airbnb.com.br/s/${encodeURIComponent(`${q.city}--${q.uf}`)}/homes?${airbnb}` },
-  ];
-  if (q.budgetTravel && q.hostelworldCity) {
-    const hw = new URLSearchParams({ q: `${q.hostelworldCity.name}, Brasil`, country: "Brasil", city: q.hostelworldCity.name, type: "city", id: String(q.hostelworldCity.id), from: q.checkin, to: q.checkout, guests: String(q.adults + q.kidAges.length), page: "1" });
-    links.unshift({ id: "hostelworld", label: "Hostelworld", url: `https://www.hostelworld.com/pt/pwa/s?${hw}` });
-  }
-  return links;
+  // Fixed order: Booking (rooms and the 7+ filter), then Airbnb (whole homes); Hostelworld takes the
+  // second place for budget trips where we know its city id. Hoteis.com left on 04/12/2026 (max 2 buttons).
+  const second: BookingLink =
+    q.budgetTravel && q.hostelworldCity
+      ? {
+          id: "hostelworld",
+          label: "Hostelworld",
+          url: `https://www.hostelworld.com/pt/pwa/s?${new URLSearchParams({ q: `${q.hostelworldCity.name}, Brasil`, country: "Brasil", city: q.hostelworldCity.name, type: "city", id: String(q.hostelworldCity.id), from: q.checkin, to: q.checkout, guests: String(q.adults + q.kidAges.length), page: "1" })}`,
+        }
+      : { id: "airbnb", label: "Airbnb", url: `https://www.airbnb.com.br/s/${encodeURIComponent(`${q.city}--${q.uf}`)}/homes?${airbnb}` };
+  return [{ id: "booking", label: "Booking", url: `https://www.booking.com/searchresults.pt-br.html?${booking}` }, second];
 }
 
 export type TripQuery =

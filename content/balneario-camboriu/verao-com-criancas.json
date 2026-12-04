@@ -15,9 +15,14 @@
   "apoioIA": true,
   "fontes": [
     {
-      "nome": "Open-Meteo, histórico 2016–2025: temperatura, dias com chuva e temperatura do mar por mês em Balneário Camboriú",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-12-01"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: temperatura e dias com chuva por mês em Balneário Camboriú",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "Parque Unipraias, site oficial: bondinho entre a Barra Sul e Laranjeiras, com estação Mata Atlântica no alto do morro",
@@ -53,7 +58,7 @@
     {
       "tipo": "clima",
       "titulo": "Clima de Balneário Camboriú mês a mês",
-      "intro": "Médias do **Centro e Barra Sul**, de dez anos de histórico; a temperatura do mar é a média dos últimos três anos. Compare dezembro, janeiro e fevereiro com março: o mar segue quente, e os dias de chuva diminuem aos poucos. Um dia conta como chuvoso a partir de uma chuva pequena.",
+      "intro": "Médias do **Centro e Barra Sul**, com o ar em dez anos de histórico (2016 a 2025) e o mar pela média de 1991 a 2020. Compare dezembro, janeiro e fevereiro com março: o mar segue quente, e a chuva continua frequente. Um dia conta como chuvoso a partir de uma chuva pequena.",
       "regiao": "centro"
     },
     {
@@ -64,7 +69,7 @@
     {
       "tipo": "texto",
       "titulo": "Chuva de verão: a tarde que vira",
-      "md": "Na tabela, janeiro é o mês com mais dias de chuva em Balneário Camboriú, e dezembro e fevereiro vêm logo atrás. Nem todo dia chuvoso perde a praia: uma garoa curta já entra na conta. Por isso, a ordem que funciona no verão é praia primeiro e programa coberto como reserva, nunca o contrário.\n\nCom trovão, saia da areia e da água na hora, mesmo que ainda faça sol do seu lado. Depois de chuva forte, confira o boletim de balneabilidade do IMA antes de voltar ao mar, porque a água pode ficar imprópria em alguns pontos."
+      "md": "Na tabela, janeiro é o mês com mais dias de chuva em Balneário Camboriú, e dezembro e fevereiro também têm chuva em boa parte dos dias. Nem todo dia chuvoso perde a praia: uma garoa curta já entra na conta. Por isso, a ordem que funciona no verão é praia primeiro e programa coberto como reserva, nunca o contrário.\n\nCom trovão, saia da areia e da água na hora, mesmo que ainda faça sol do seu lado. Depois de chuva forte, confira o boletim de balneabilidade do IMA antes de voltar ao mar, porque a água pode ficar imprópria em alguns pontos."
     },
     {
       "tipo": "lugares",

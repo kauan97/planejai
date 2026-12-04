@@ -3607,6 +3607,26 @@
   gap: 8px;
 }
 
+/* Phones: one full-width button per line (no label cut at 320 px), same style for partner or not. */
+@media (max-width: 599px) {
+  .offerRow {
+    flex-direction: column;
+  }
+  .offerRow > .offerBtn {
+    justify-content: center;
+  }
+}
+
+/* "parceiro" next to each booking button: the label the disclosure rules ask for (03/12/2026). */
+.offerPartner {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .offerBtn {
   display: inline-flex;
   align-items: center;

@@ -20,7 +20,7 @@ export const langAlternates = (pair: keyof typeof LANG_PAIRS) => ({ "pt-BR": LAN
  * When the text of each fixed page last changed (sitemap lastModified). Update it with the text: it is the
  * date Google sees, never the build time.
  */
-export const REVIEWED = { home: "2026-12-02", sobre: "2026-12-02", privacidade: "2026-12-03", termos: "2026-12-01", creditos: "2026-12-01" } as const;
+export const REVIEWED = { home: "2026-12-02", sobre: "2026-12-03", privacidade: "2026-12-03", termos: "2026-12-01", creditos: "2026-12-01" } as const;
 
 /**
  * Share image of the pages that set their own openGraph (a page's openGraph replaces the layout's, image

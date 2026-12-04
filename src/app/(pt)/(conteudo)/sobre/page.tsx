@@ -95,9 +95,15 @@ export default function AboutPage() {
           Como o Roteiro SC se sustenta
         </h2>
         <p>
-          Montar o roteiro é grátis e vai continuar sendo. No futuro, podemos ganhar uma comissão quando você reservar hospedagem ou passagem por um link nosso, sem
-          pagar nada a mais por isso. Esses links virão identificados, e quem aparece no roteiro nunca paga para ter posição.
+          Montar o roteiro é grátis e vai continuar sendo. No fim do roteiro aparecem botões de busca de hospedagem e passagem já preenchidos. Os de sites que são nossos
+          parceiros levam a marca “★ parceiro”: se você reservar por eles, ganhamos uma pequena comissão, e o preço para você é o mesmo.
         </p>
+        <ul className={s.contentTips}>
+          <li>Os botões são os mesmos com ou sem parceiro, sempre na mesma ordem e no fim do roteiro, depois dos dias; o parceiro só troca o link e ganha a marca.</li>
+          <li>A comissão não muda o que recomendamos: o bairro, a chegada e os lugares saem das mesmas regras com ou sem parceiro.</li>
+          <li>As buscas já vêm preenchidas com as datas, o grupo e o número de quartos e, quando o site parceiro permite, com o filtro de nota 7 ou mais; a reserva é feita no site do parceiro.</li>
+          <li>Não há botão de parceiro no PDF, nos guias nem nas páginas de lugar.</li>
+        </ul>
       </section>
 
       <section className={s.contentText} aria-labelledby="contato">

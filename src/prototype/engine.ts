@@ -1,5 +1,5 @@
 /**
- * Prototype itinerary engine. No AI: deterministic rules over real data (OSM places, Open-Meteo
+ * Prototype itinerary engine. No AI: deterministic rules over real data (OSM places, NASA POWER / NOAA
  * climate, astronomical sunset, haversine distances). Prices are EXAMPLE values (prices.ts).
  * Since 09/11/2026 the AI drafts add the spec's affinity model and hard filters on top (affinity.ts).
  */
@@ -297,6 +297,57 @@ export function costsFor(t: TripParams, category: Category, arrival: Arrival, lo
   const reserve = Math.round((subtotal * 0.1) / 10) * 10;
   const total = subtotal + reserve;
   return { lines, reserve, total, perPerson: Math.round(total / people), gap: t.orcamento ? total - t.orcamento : null };
+}
+
+/** The itinerary's own estimate: `toConfirm` counts the stops without any price source (theme parks, trails…). */
+export type ItineraryCosts = Costs & { toConfirm: number };
+
+/**
+ * Costs of the itinerary as it is on screen (03/12/2026: swapping, freeing or adding a stop changes the total).
+ * Arrival, lodging and local transport come from the version (they do not depend on the stops); "Passeios" is
+ * the sum of the stops' example ranges (midpoint) and the meals are the daily base with each planned
+ * meal priced as its own restaurant. A freed meal keeps the default (people still eat). Never invents a
+ * price: stops whose tag is "a confirmar" add 0 and are counted in `toConfirm`.
+ */
+export function itineraryCosts(t: TripParams, it: Itinerary): ItineraryCosts {
+  const { version } = it;
+  const category = version.category;
+  const people = travelerCount(t);
+  const adults = t.adultos + t.idosos;
+  const mealPeople = people - t.criancas.filter((a) => a < 12).length / 2;
+  const [mealMin, mealMax] = EXAMPLE_ITEM_PRICES.meal[category];
+  const defaultMeal = (mealMin + mealMax) / 2;
+  const mid = (tag: PriceTag) => (tag.kind === "range" ? (tag.min + tag.max) / 2 : 0);
+  let mealsDelta = 0;
+  let activities = 0;
+  let toConfirm = 0;
+  for (const day of it.days)
+    for (const stop of day.stops) {
+      const tag = placePrice(stop.place, category, t.lang);
+      if (stop.role === "meal") {
+        if (tag.kind === "range") mealsDelta += (mid(tag) - defaultMeal) * mealPeople;
+      } else if (stop.role === "night") activities += mid(tag) * adults;
+      else {
+        if (tag.kind === "check") toConfirm += 1;
+        activities += mid(tag) * people;
+      }
+    }
+  const C = textOf(t.lang).costs;
+  const kept = (key: string) => version.costs.lines.find((l) => l.key === key);
+  const meals = EXAMPLE_PRICES.mealsPerPersonDay[category] * mealPeople * t.dias + mealsDelta;
+  const lines: CostLine[] = [
+    kept("arrival"),
+    ...(it.ownLodging ? [] : [kept("lodging")]),
+    { key: "meals", label: C.meals, value: Math.max(0, meals), detail: C.days(t.dias) },
+    { key: "activities", label: C.activitiesTrip, value: activities, detail: C.activitiesTripDetail },
+    kept("local"),
+  ]
+    .filter((l): l is CostLine => Boolean(l))
+    .map((l) => ({ ...l, value: Math.round(l.value / 10) * 10 }));
+  const subtotal = lines.reduce((s, l) => s + l.value, 0);
+  const reserve = Math.round((subtotal * 0.1) / 10) * 10;
+  const total = subtotal + reserve;
+  return { lines, reserve, total, perPerson: Math.round(total / Math.max(1, people)), gap: t.orcamento ? total - t.orcamento : null, toConfirm };
 }
 
 function requestedTickets(t: TripParams, category: Category, people: number): { key: string; label: string; value: number; detail: string }[] {

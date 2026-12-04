@@ -7,7 +7,7 @@
   "h1": "Qual praia ir em Florianópolis com vento: o lado certo da ilha",
   "queryAlvo": "qual praia ir em florianópolis com vento",
   "publicadoEm": "2026-12-01",
-  "revisadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-03",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -20,9 +20,9 @@
       "consultadoEm": "2026-11-09"
     },
     {
-      "nome": "Open-Meteo, histórico 2016–2025: direção predominante do vento por mês",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-06"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: direção predominante do vento por mês",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "NSC Total (02/07/2026): ciclone, vento sul persistente, queda de temperatura e mar agitado em SC, segundo Epagri/Ciram e Defesa Civil",
@@ -77,7 +77,7 @@
     {
       "tipo": "texto",
       "titulo": "Vento do mês ou vento do dia?",
-      "md": "O planejador usa a direção de vento mais comum em cada mês, numa média de dez anos. Nessa média, de setembro a março o vento vem mais de leste e nordeste; de abril a agosto, de oeste e noroeste. Quando o vento do mês é nordeste, os dias de praia vão para o Sul. Quando é leste, que não protege nenhum lado, as praias saem pelo perfil de quem viaja.\n\nO vento sul quase nunca é o mais comum do mês: ele chega em episódios, com as frentes frias, e muda a praia certa de um dia para o outro. Por isso a média serve para escolher a base e a ordem dos dias, e a previsão decide a praia na véspera. Ficar no meio da ilha, na **Lagoa da Conceição** ou no Centro, deixa você trocar de lado sem atravessar tudo; veja a comparação em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar). Como o vento muda ao longo do ano está no guia de [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir)."
+      "md": "O planejador usa a direção de vento mais comum em cada mês, numa média de dez anos. Nessa média, na maior parte da ilha, de setembro a abril o vento vem de leste ou nordeste; em maio e agosto, de norte; em junho e julho, de noroeste. Quando o vento do mês é norte ou nordeste, os dias de praia vão para o Sul. Quando é leste ou noroeste, que a regra não associa a nenhum dos dois lados, as praias saem pelo perfil de quem viaja.\n\nO vento sul quase nunca é o mais comum do mês: ele chega em episódios, com as frentes frias, e muda a praia certa de um dia para o outro. Por isso a média serve para escolher a base e a ordem dos dias, e a previsão decide a praia na véspera. Ficar no meio da ilha, na **Lagoa da Conceição** ou no Centro, deixa você trocar de lado sem atravessar tudo; veja a comparação em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar). Como o vento muda ao longo do ano está no guia de [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir)."
     },
     {
       "tipo": "dicas",

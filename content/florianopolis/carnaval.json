@@ -32,9 +32,14 @@
       "validoAte": "2027-01-31"
     },
     {
-      "nome": "Open-Meteo, histórico 2016–2025: chuva, vento e temperatura do mar em fevereiro",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-06"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: dias com chuva e direção predominante do vento em fevereiro",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "OpenStreetMap (praias, trilhas e regiões)",

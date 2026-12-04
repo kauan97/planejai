@@ -45,7 +45,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 2. O produto em uma página
 
-**Roteiro SC** (domínio `roteirosc.com.br`, desde 01/12/2026; antes Planejaí, `planejai.com.br`): planejador de viagens web, gratuito para o viajante. A pessoa diz quem vai, quantos dias, quanto quer gastar e de onde sai; recebe um **roteiro dia a dia** com chegada, hospedagem, locomoção, comida, lazer e orçamento, para ver na tela e baixar em PDF.
+**Roteiro SC** (domínio `roteirosc.com.br`, desde 01/12/2026; antes Planejaí, só um nome provisório: `planejai.com.br` é de outra pessoa): planejador de viagens web, gratuito para o viajante. A pessoa diz quem vai, quantos dias, quanto quer gastar e de onde sai; recebe um **roteiro dia a dia** com chegada, hospedagem, locomoção, comida, lazer e orçamento, para ver na tela e baixar em PDF.
 
 - **Proposta:** "Diga quem vai, quantos dias e quanto quer gastar; a gente monta a viagem inteira saindo de onde você está."
 - **Público inicial:** famílias e casais brasileiros de classe média, feriados e férias de 3 a 10 dias.
@@ -68,6 +68,33 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 03/12/2026 (2): clima histórico com uso comercial e base dos afiliados
+
+**Clima histórico sem Open-Meteo.** A API gratuita do Open-Meteo não permite uso comercial; a previsão já tinha saído dela em 01/12.
+- **Fontes novas** (`src/data/import/climate.ts`, comando `npm run data:climate -- --all`, sem mexer nos lugares):
+  - **NASA POWER** diário de 2016 a 2025: temperatura, chuva, dias de chuva e vento;
+  - **NOAA OISST**: normais mensais de 1991 a 2020 da temperatura do mar, pelo servidor da NOAA PSL;
+  - **altitude:** na serra (acima de 400 m), a temperatura é levada à altitude real do ponto (relevo SRTM pela OpenTopoData, −6,5 °C/1.000 m). Sem isso, Urubici ficava 1 a 6 °C mais quente.
+- **Efeito:**
+  - **Grade mais grossa (~50 km):** regiões vizinhas do litoral passam a ter os mesmos números (Norte, Sul e Centro de Floripa).
+  - **Leste de Floripa:** cai numa célula de mar e é a única com vento próprio (E de janeiro a março).
+  - **Floripa ficou mais perto das normais do INMET:** máxima de janeiro de 29 °C.
+- **Guias:** o `copywriter` trocou as fontes em 22 guias e reescreveu as afirmações que mudaram. Exemplos: o vento por mês no guia do lado da ilha; o mar frio de junho a setembro; "o Sul é mais fresco" saiu; a chuva no verão de BC. Em Urubici, as frases do sudoeste mais frio e da mínima de julho perto de 7 °C voltaram depois da correção por altitude.
+- **Créditos e textos do roteiro:** passam a citar NASA POWER e NOAA.
+
+**Base dos afiliados** (decisões do tech lead: pessoa física, só aparece o que paga, busca filtrada):
+- **`src/prototype/affiliates.ts`:** `AFFILIATES` vazio. Sem aprovação, sem botão: hoje "Como chegar" e "Onde ficar" não mostram nenhum link de reserva.
+- **`booking.ts`:**
+  - `monetized()` mostra só os links de programas aprovados, embrulhados com o nosso id;
+  - `roomsFor()`: casal ou família = 1 quarto, senão 1 a cada 2 adultos;
+  - nota 7+ (`nflt=review_score=70`). Confirmar, depois da aprovação, que o redirect do afiliado mantém os parâmetros.
+- **Botões:** `rel="sponsored nofollow noopener"`, a marca "parceiro" e o aviso "Reservando por estes botões, você ajuda a manter o Roteiro SC grátis…".
+- **Passagem já comprada:** com `chega`/`parte` informados, a busca de passagem não aparece.
+- **Clique por tipo e programa:** tabela `clicks` no D1 (`migrations/0002_clicks.sql`, aplicar no remoto no próximo deploy).
+- **Teste:** o motor não importa `booking.ts` nem `affiliates.ts`.
+- **`/sobre`:** "Como o Roteiro SC se sustenta" explica os botões de parceiro.
+- **Pesquisa para pessoa física** (resumo em `docs/plano-monetizacao.md`): Travelpayouts (Booking e Agoda), Quero Passagem na Awin, Civitatis. Voo fica sem programa por ora. O tech lead faz os cadastros depois.
 
 ### 03/12/2026: lançamento para o Google, medição anônima e o PDF/WhatsApp trazendo gente
 
@@ -556,7 +583,7 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 
 ### 01/12/2026 (5) — o app vira Roteiro SC
 
-- **Decisão do tech lead:** o nome passa a ser **Roteiro SC**, no domínio `roteirosc.com.br`, escolhido pelos domínios livres, pela proposta e pela área de atuação (só SC). "Planejaí" sai; `planejai.com.br` deve redirecionar (301) e fica guardado para uma eventual marca nacional.
+- **Decisão do tech lead:** o nome passa a ser **Roteiro SC**, no domínio `roteirosc.com.br`, escolhido pelos domínios livres, pela proposta e pela área de atuação (só SC). "Planejaí" sai. (Correção de 03/12/2026: `planejai.com.br` nunca foi nosso; não há redirect a fazer.)
 - **Riscos discutidos e aceitos:** um teto geográfico (sair de SC exigiria outro domínio ou uma migração com 301); a leitura "roteiros c" (escrever sempre "Roteiro **SC**"); não imitar a identidade do governo de SC nem da Santur.
 - **Trocado:** textos de interface pt/es (início, PDF, voz), títulos e Open Graph, `metadataBase`, sitemap e robots (`roteirosc.com.br`), user-agent das importações (`roteirosc-data-import`, fora da chave do cache), CLAUDE.md, especificação, agentes e skill. O slogan da home virou "Diz quem vai e quanto quer gastar. A gente monta o roteiro." (es: "Nosotros armamos el itinerario").
 - **Logo novo** feito por um agente à parte (prancha com 3 conceitos).
@@ -708,7 +735,7 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
   - o texto fica no componente, em espanhol, e não no dicionário pt.
 
 ### 30/11/2026 (noite) — versão em espanhol, etapa E1
-- **Decisões do tech lead:** espanhol rioplatense (*vos*); preços em R$ (o US$ aproximado pela PTAX entra na E3); vídeo sem rosto; domínio `planejai.com.br` comprado.
+- **Decisões do tech lead:** espanhol rioplatense (*vos*); preços em R$ (o US$ aproximado pela PTAX entra na E3); vídeo sem rosto; domínio próprio a definir (depois: `roteirosc.com.br`; `planejai.com.br` nunca foi nosso).
 - **Rotas:** `/es/...` no mesmo domínio. Há dois layouts raiz por *route group*: `src/app/(pt)/` e `src/app/(es)/`. Cada um tem seu `<html lang>` e compartilham o documento em `src/app/_root/RootDocument.tsx`. As telas do protótipo continuam em `src/app/(pt)/prototipo/`, e `src/app/(es)/es/prototipo/` tem só cascas que as reaproveitam. `robots.ts` bloqueia também `/es/prototipo`.
 - **Idioma da viagem:** `TripParams.lang`, que vem da rota e nunca entra no `tripQuery`. As telas usam `withLang(decodeTrip(raw), lang)`. O motor lê o idioma junto com o destino (`use(t)`), sem estado global entre páginas.
 - **Textos do domínio** (motor, datas, horários, quiz, versões, acesso às praias, regiões e terminais) ficam em `src/prototype/text/{pt,es}.ts`. O `es` é tipado pelo `pt`. As pernas da chegada ganharam `kind`, e ícones e a "perna principal" deixaram de ser lidos do texto.

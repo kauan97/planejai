@@ -1,9 +1,9 @@
 /**
- * Imports a destination from OpenStreetMap, Wikidata/Commons and Open-Meteo.
+ * Imports a destination from OpenStreetMap, Wikidata/Commons and the climate history (NASA POWER + NOAA OISST).
  *
  *   npm run data:import                         # everything, Florianópolis
  *   npm run data:import -- --only=beach,trail   # some place kinds (others keep their files)
- *   npm run data:import -- --no-climate         # skip Open-Meteo
+ *   npm run data:import -- --no-climate         # skip the climate history
  *   npm run data:import -- --refresh            # ignore the HTTP cache in .cache/http
  *   npm run data:import -- --dest=florianopolis
  *

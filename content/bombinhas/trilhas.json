@@ -7,7 +7,7 @@
   "h1": "Trilhas em Bombinhas: das curtas no Centro à costeira de Zimbros",
   "queryAlvo": "trilhas em bombinhas",
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-03",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -20,9 +20,9 @@
       "consultadoEm": "2026-11-09"
     },
     {
-      "nome": "Open-Meteo: histórico de chuva em Bombinhas, 2016 a 2025",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-09"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: dias com chuva por mês em Bombinhas",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
     }
   ],
   "blocos": [

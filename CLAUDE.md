@@ -15,8 +15,10 @@ Vem do [prompt-mestre.md](prompt-mestre.md).
 - Se faltar informação, pergunte, no máximo 3 perguntas por vez.
 - Código e nomes técnicos em inglês. Textos de interface e conversa em português.
 - **Documentação viva:** [docs/CONTEXTO.md](docs/CONTEXTO.md) guarda o histórico de decisões, o estado atual e as pendências, com detalhe suficiente para retomar em outra sessão ou em outro PC. Atualize-o a cada entrega relevante (histórico datado e seções afetadas).
+- **Custo do roteiro (04/12/2026):** `itineraryCosts` (engine.ts) soma as paradas do roteiro na tela (passeios pela faixa de cada parada, refeições pelo restaurante, "a confirmar" sem valor); chegada, hospedagem e locomoção vêm da versão. Cartões das sugestões usam o mesmo cálculo. `costsFor` segue só para categoria, piso e `budgetPlan`.
 - **Revisão automática (30/11/2026):** depois de toda entrega maior (tela ou fluxo novo, mudança visual relevante, regra nova no motor, dados novos), rode a skill `/revisao` sem esperar pedido: testes, typecheck, dados, `eval:personas`, `qa:journey` (jornada no Chrome headless, com prints) e os revisores pertinentes. Corrija o que for claro e traga o resto filtrado. Em mudança pequena, só testes e typecheck.
 - **Revisores:** `product-critic` (produto), `ux-critic` (UX/UI), `travel-critic` (viagens em SC: logística, temporada, horários, perfil), `seo-critic` (SEO técnico, conteúdo e busca de viagem no Brasil, criado em 09/11/2026) e `marketing-strategist` (crescimento com orçamento perto de zero, canais e calendário, criado em 30/11/2026), em `.claude/agents/`.
+- **Comercial (03/12/2026):** `revenue-strategist` pesquisa e sequencia formas de receita (afiliados de viagem no Brasil, pousadas parceiras, anúncios), conferindo termos reais. Só pesquisa e planeja. O plano vigente está em [docs/plano-monetizacao.md](docs/plano-monetizacao.md).
 - **Copywriter (01/12/2026):** `copywriter` escreve e revisa os guias (SEO, tráfego orgânico, cidades de SC). É o único agente que edita, e só `content/**/*.json`; fato alterado por ele passa pelo `travel-critic`. Usar em guia novo e revisão de títulos e textos.
 - **Simplicidade (30/11/2026):** o app tem que ser intuitivo para uma família no celular. Função nova entra escondida no toque (⋯, "Por que aqui?", acordeão), não como mais um bloco fixo na tela; o 1º dia do roteiro aparece na primeira tela do celular.
   - Quando usar: ao desenhar uma jornada ou um componente novo e depois de uma entrega visual relevante.
@@ -202,7 +204,7 @@ Meta: volume muito grande de tráfego orgânico, mais tráfego pago no futuro. V
 
 - **Decidido em 09/11/2026:**
   - páginas públicas estáticas ou ISR com cache de borda, para crescer sem plano pago;
-  - domínio `roteirosc.com.br` (decidido em 01/12/2026, no lugar de `planejai.com.br`): usar em canonical, sitemap e `metadataBase` (já aplicado no código).
+  - domínio `roteirosc.com.br` (decidido em 01/12/2026): usar em canonical, sitemap e `metadataBase` (já aplicado no código).
 
 - **Duas camadas.** Páginas de conteúdo indexáveis com URL limpa (`/destinos/<cidade>`, `/destinos/<cidade>/<N>-dias`, `/destinos/<cidade>/<perfil>`), estáticas ou ISR. A ferramenta (formulário, quiz, roteiro personalizado) é `noindex`, com estado na query string. Parâmetro inválido numa página pública vira 404 ou 301, nunca 200 com fallback.
 - **Escala sem conteúdo raso.** Uma combinação cidade × duração × perfil só vira página se tiver conteúdo próprio (roteiro diferente do vizinho, clima do mês, bloco exclusivo). O gate de qualidade fica no build, e a prioridade vem do volume de busca real.
@@ -406,16 +408,17 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 ## Nome e marca
 
 - **Receita (02/12/2026):** montar o roteiro deve continuar sempre grátis; a receita vem das reservas (links de afiliado de hospedagem, passagem e passeios) e de parcerias com negócios locais, sempre identificadas. Anúncio só pelo gatilho das Pendências.
+- **Afiliados (03/12/2026):** pessoa física nesta fase; **mesmos botões com ou sem parceiro** (decidido em 04/12/2026 com produto e UX: hospedagem Booking + Airbnb, ônibus ClickBus + Buser, voo Google Voos + Skyscanner; no máximo 2, ordem fixa; o programa aprovado em `src/prototype/affiliates.ts` só troca o link e ganha "★ parceiro"; o aviso de comissão só aparece em bloco com parceiro); busca de hospedagem já filtrada (quartos pelo grupo, nota 7+); links `rel="sponsored"` com a marca "parceiro" e o aviso "ajuda a manter grátis"; nada de afiliado no PDF, nos guias e nas páginas de lugar por enquanto; o motor nunca importa `booking.ts`/`affiliates.ts` (teste). Plano em [docs/plano-monetizacao.md](docs/plano-monetizacao.md).
 - **"Grátis" (02/12/2026):** "montar o roteiro é grátis" no selo da home, no title/description da home e no cartão dos guias; nunca nos títulos dos guias nem no H1; nunca prometer "sem anúncios".
 - **Cor (02/12/2026):** azul-mar `#0b6fa4` (antes teal `#0a7d87`), neutros cinza-azulados e acento laranja; tokens em `prototipo.module.css`.
 
 - **Nome (01/12/2026): Roteiro SC**, no domínio `roteirosc.com.br`. Escolhido pelos domínios livres, pela proposta (roteiro pronto) e pela área de atuação (só SC por enquanto). Logo e títulos escrevem "Roteiro **SC**", nunca "roteirosc".
-- **Antes:** "Planejador de Viagens" (documentos antigos) e "Planejaí" (até 01/12/2026). É o mesmo projeto. `planejai.com.br` (comprado em 30/11/2026) deve redirecionar (301) para `roteirosc.com.br` e fica guardado para uma eventual marca nacional.
+- **Antes:** "Planejador de Viagens" (documentos antigos) e "Planejaí" (só o primeiro nome pensado; o domínio e um produto com esse nome são de outra pessoa). É o mesmo projeto. **Não temos `planejai.com.br`**: nada de redirect nem menção a ele (corrigido pelo tech lead em 03/12/2026).
 - **Identificadores internos continuam `planejai`:** pasta e repo, `package.json`, chaves do `localStorage` (`planejai:viagens:v1`, `planejai-theme`…, trocar apagaria as viagens salvas) e a tag interna `planejai=stroll`. Não aparecem para o usuário.
 - **Slogan da home:** "Diz quem vai e quanto quer gastar. A gente monta o roteiro."
 - **Cuidado de marca:** não imitar a identidade oficial do governo de SC nem da Santur (brasão, placas). Somos um produto independente.
 - **Descartados:** Planejaí, Tripper, Zarpar, NexTrip, CustomTrip. "Roteiro Floripa, by Roteiro SC" pode ser campanha de lançamento.
-- **Pendente:** DNS de `roteirosc.com.br`, 301 de `planejai.com.br` e o INPI, nas classes 39 e 42.
+- **Pendente:** registro da marca "Roteiro SC" no INPI, nas classes 39 e 42 (o DNS de `roteirosc.com.br` está feito).
 
 ## Contas
 
@@ -439,7 +442,8 @@ Use só as contas pessoais abaixo. Nunca use as contas do trabalho nem mencione 
 
 - **Anúncios (AdSense), decidido em 01/12/2026 ouvindo growth, produto, SEO e UX: não ligar agora.** Gatilho: `SITE.indexable` ativo, 20+ guias bons, 30 mil+ pageviews/mês orgânicos, CWV verde em campo e afiliados ligados sem cobrir os custos. Antes: consentimento de cookies (CMP certificada), `ads.txt`, páginas de privacidade, contato e sobre, CSP. Forma: slots manuais (Auto ads desligado), rótulo "Publicidade", altura reservada, script só ao rolar; 300×250 na lateral abaixo do cartão do planejador e, no celular, um slot entre seções depois do 2º bloco; nunca acima da dobra, perto do CTA ou no app; concorrentes bloqueados. Até lá a lateral fica com o planejador e, depois, afiliado marcado.
 
-- Configurar o DNS de `roteirosc.com.br` e o 301 de `planejai.com.br` (o site continua `noindex` até ligar `SITE.indexable`), e registrar "Roteiro SC" no INPI.
+- Registrar a marca "Roteiro SC" no INPI.
+- **Cadastros de afiliado (pessoa física), a fazer pelo tech lead:** Travelpayouts, Civitatis e Awin BR (detalhes em docs/plano-monetizacao.md). Ao aprovar, pôr o id em `src/prototype/affiliates.ts` e testar o link num celular.
 - Revisar a tabela bairro → região em `data/floripa/neighborhood-regions.json`, porque a divisão foi um palpite.
 - Lacunas no OSM: Açores e Solidão só existem como localidade sem "Praia" no nome, por isso ficaram de fora. Melhor corrigir no próprio OSM (`natural=beach` + `name`). A Fortaleza de Ratones (na ilha) e a Draga ficaram sem bairro.
 - Validar as regras de CLT com um advogado trabalhista antes de lançar o otimizador de férias.

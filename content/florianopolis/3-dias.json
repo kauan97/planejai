@@ -7,7 +7,7 @@
   "h1": "Roteiro de 3 dias em Florianópolis para casal",
   "queryAlvo": "roteiro 3 dias florianópolis",
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-03",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -20,9 +20,14 @@
       "consultadoEm": "2026-11-09"
     },
     {
-      "nome": "Open-Meteo, histórico 2016–2025: direção predominante do vento, chuva e temperatura do mar por mês",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-06"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: direção predominante do vento e dias com chuva por mês",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "IMA: balneabilidade das praias de Santa Catarina",
@@ -51,7 +56,7 @@
     {
       "tipo": "texto",
       "titulo": "Vento, praia do dia e pôr do sol",
-      "md": "Em Florianópolis, o vento decide a praia. Com **vento sul**, as praias de baía do **Norte da Ilha** ficam protegidas; com **vento norte ou nordeste**, o lado abrigado é o **Sul da Ilha**. O planejador olha o vento mais comum no mês da viagem, numa média de dez anos, e puxa os dias de praia para o lado certo. Em março, essa média aponta vento de leste a norte, conforme o ponto da ilha. A regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento).\n\nA média escolhe a ordem dos dias; a previsão decide na véspera. Se entrar uma frente fria com vento sul, troque o dia de praia de mar aberto por um dia no Norte ou pelo plano coberto.\n\nO fim de tarde vai para um mirante, com o horário calculado para o pôr do sol daquela data. No último dia, o roteiro fica mais curto: o resto do tempo é da volta, que depende de onde vocês saem e do horário da passagem."
+      "md": "Em Florianópolis, o vento decide a praia. Com **vento sul**, as praias de baía do **Norte da Ilha** ficam protegidas; com **vento norte ou nordeste**, o lado abrigado é o **Sul da Ilha**. O planejador olha o vento mais comum no mês da viagem, numa média de dez anos, e puxa os dias de praia para o lado certo. Em março, essa média aponta vento nordeste na maior parte da ilha, e o Sul fica do lado abrigado. A regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento).\n\nA média escolhe a ordem dos dias; a previsão decide na véspera. Se entrar uma frente fria com vento sul, troque o dia de praia de mar aberto por um dia no Norte ou pelo plano coberto.\n\nO fim de tarde vai para um mirante, com o horário calculado para o pôr do sol daquela data. No último dia, o roteiro fica mais curto: o resto do tempo é da volta, que depende de onde vocês saem e do horário da passagem."
     },
     {
       "tipo": "texto",

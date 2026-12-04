@@ -1,7 +1,7 @@
 /**
  * Picks trip dates when the traveler gives only the month, and explains the choice.
  * Criteria we can actually back with data: weekdays and national holidays (law), historical rain
- * chance per day (Open-Meteo, climate.json) and the known peak weeks. Prices are NOT a criterion
+ * chance per day (NASA POWER, climate.json) and the known peak weeks. Prices are NOT a criterion
  * yet: they need the booking partners.
  */
 import type { ClimateMonth } from "../data/schemas";

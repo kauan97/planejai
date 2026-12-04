@@ -57,6 +57,9 @@ export const pt = {
     days: (n: number) => `${n} dias`,
     activities: "Passeios",
     activitiesDetail: "entradas e passeios pagos",
+    activitiesTrip: "Passeios do roteiro",
+    activitiesTripDetail: "entradas das paradas e a noite (faixa de exemplo)",
+    toConfirm: (n: number) => `${n} ${n > 1 ? "itens" : "item"} com preço a confirmar`,
     local: "Locomoção no destino",
   },
   version: {

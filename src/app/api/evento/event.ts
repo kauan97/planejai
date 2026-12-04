@@ -9,16 +9,20 @@ export const UPSERT = "INSERT INTO events (day, event, destino, via, n) VALUES (
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|whatsapp/i;
 
 /** The event as stored, or null when the request is not a counted step from this site. */
-export function readEvent(body: unknown, headers: Headers, siteHost: string): { event: TrackEvent; destino: string; via: string } | null {
+/** Booking clicks by type and program ("hospedagem-booking"): which offers people use. */
+export const CLICK_UPSERT = "INSERT INTO clicks (day, detail, destino, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, detail, destino) DO UPDATE SET n = n + 1";
+
+export function readEvent(body: unknown, headers: Headers, siteHost: string): { event: TrackEvent; destino: string; via: string; detail: string | null } | null {
   const origin = headers.get("origin");
   const sameSite = headers.get("sec-fetch-site");
   if (origin ? new URL(origin).host !== siteHost : sameSite !== null && sameSite !== "same-origin") return null;
   if (BOT.test(headers.get("user-agent") ?? "")) return null;
   if (!body || typeof body !== "object") return null;
-  const { e, destino, via } = body as Record<string, unknown>;
+  const { e, destino, via, d } = body as Record<string, unknown>;
   if (!EVENTS.includes(e as TrackEvent)) return null;
   const dest = typeof destino === "string" && (DESTINATION_IDS as readonly string[]).includes(destino) ? destino : destino === "auto" ? "auto" : "-";
   const v = typeof via === "string" && /^[a-z0-9._-]{1,40}$/.test(via) ? via : "direto";
-  return { event: e as TrackEvent, destino: dest, via: v };
+  const detail = e === "reserva" && typeof d === "string" && /^(hospedagem|voo|onibus|passeio|carro)-[a-z0-9-]{2,30}$/.test(d) ? d : null;
+  return { event: e as TrackEvent, destino: dest, via: v, detail };
 }
 

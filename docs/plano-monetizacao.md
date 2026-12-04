@@ -1,0 +1,138 @@
+# Plano de monetização (03/12/2026)
+
+Os agentes consultados foram `revenue-strategist` (comercial, criado hoje), `product-critic`, `marketing-strategist` e `seo-critic`. As comissões vêm de pesquisa web de 03/12/2026, com as fontes no fim. **As receitas são estimativas**, porque ainda não temos dado real de clique nem de conversão.
+
+## A decisão em uma frase
+
+Montar o roteiro continua grátis. A receita vem de **links de afiliado nas buscas de reserva que já existem**, sem mudar a ordem nem o que o motor recomenda:
+- primeiro hospedagem, passeios e ônibus;
+- voo só como extra, porque paga quase nada;
+- depois um **piloto de pousadas parceiras**, que no começo deve render mais que os afiliados.
+
+AdSense continua esperando o gatilho do CLAUDE.md.
+
+## Decisões do tech lead (03/12/2026)
+
+- **Pessoa física** nesta primeira fase, sem MEI. Os programas têm de aceitar CPF.
+- ~~Só aparece o que paga~~ → **revisto em 04/12/2026 (produto + UX, escolha do tech lead): mesmos botões com ou sem parceiro.** Hospedagem: Booking + Airbnb (Hostelworld no Mochileiro); ônibus: ClickBus + Buser (Quero Passagem quando aprovar); voo: Google Voos + Skyscanner. O programa aprovado só troca o link e ganha "★ parceiro"; o aviso de comissão só aparece em bloco com parceiro; o clique sem parceiro é medido como `-sem` para ver a canibalização.
+- **A busca já vem filtrada:** quartos pelo grupo (`roomsFor`: casal ou família = 1 quarto; senão 1 a cada 2 adultos) e nota mínima 7 (`MIN_REVIEW_SCORE`, `nflt=review_score=70` na Booking).
+- **Aviso no tom de "apoie":** "Reservando por estes botões, você ajuda a manter o Roteiro SC grátis…", sempre dizendo que há comissão e que o preço não muda.
+- **Cadastros nos programas:** o tech lead faz depois (pendente).
+
+## Programas para pessoa física (pesquisa do `revenue-strategist`, 03/12/2026)
+
+| Ordem | Categoria | Programa | Aceita CPF? | Comissão / cookie |
+|---|---|---|---|---|
+| 1 | Hospedagem | **Travelpayouts → Booking** (Agoda na mesma conta, para comparar) | sim, "qualquer pessoa com canal público" | 4–5%, só a sessão (Agoda 6%, 1 dia) |
+| 1 | Ônibus | **Quero Passagem (Awin)** | sim (PF listada) | 5%, 30 dias |
+| 1 | Passeios | **Civitatis direto** (GetYourGuide pela Travelpayouts como segunda opção) | a confirmar por e-mail | 8–10%, 30 dias |
+| 2 | Ônibus | DeÔnibus (Awin) | sim | 5%, 1 dia |
+| 2 | Carro | Rentalcars (Travelpayouts) | sim (mesma conta) | 5% pré-pago |
+| — | Fora por exigir CNPJ | Decolar, Buser; Booking BR na Awin está fechado | não | — |
+| — | Voo | Nenhum programa para PF com comissão relevante | — | o bloco de voo fica vazio |
+
+- **Pagamento:** Travelpayouts por PayPal ou transferência, em USD; Awin em euro, com 5% de desconto do câmbio.
+- **Imposto:** renda do exterior vai para o carnê-leão. A retenção de INSS/ISS/IR na Awin para pessoa física está a confirmar com eles e com um contador.
+- **Teste obrigatório depois de aprovado:** conferir num navegador e no celular se o redirect do afiliado mantém `no_rooms`, `age` e `nflt=review_score=70`. Antes do teste, a nota 7+ não é promessa.
+- **Até a primeira aprovação:** o "Onde ficar" mostra o bairro e o motivo, sem botão; "Já tenho reserva" continua.
+
+## O que os agentes concluíram
+
+- **Voo paga pouco:** a Aviasales dá cerca de 1,1% da passagem, uns R$ 10 por bilhete. Skyscanner e Kayak recusam site novo.
+- **Onde está o dinheiro:**
+  - hospedagem (Booking via Travelpayouts ou Awin);
+  - passeios: a Civitatis paga 8–10% com cookie de 30 dias e já vende o bate-volta para BC/Unipraias e o Beto Carrero;
+  - ônibus (DeÔnibus, Quero Passagem, FlixBus e Buser), que importa porque o nosso público viaja por terra.
+- **A Booking fechou o programa direto em 06/2025.** No Brasil, o caminho é Awin ou Travelpayouts. O cookie dela dura só a sessão.
+- **Sem comissão:** Airbnb, ClickBus e Google Voos continuam como links simples.
+- **Receita estimada por 1.000 roteiros:** R$ 20 (pessimista), R$ 150 (base) ou R$ 800 (otimista), ou seja, R$ 0,02 a R$ 0,80 por roteiro. As comissões entram 60–120 dias depois do checkout. Nos primeiros 6 meses, a receita deve ser **pequena (R$ 50–1.700 no total)**. O valor desse período está em medir e criar vínculos.
+- **Pousadas parceiras:** 10 pousadas a ~R$ 49/mês dão ~R$ 490/mês, mais que os afiliados até uns 3 mil roteiros/mês.
+  - Elas aparecem num bloco separado, "Pousadas parceiras em <bairro>", marcado "Parceiro", e nunca mudam a escolha do motor.
+  - Só cobrar depois de mostrar dados da própria pousada: pelo menos 10 hóspedes que abriram o roteiro.
+  - Formato mínimo: o parâmetro `parceiro=<slug>` põe o logo e o contato da pousada no PDF e usa a pousada como base. Nada de widget nem painel antes de 5 clientes.
+
+## Regras (produto + SEO)
+
+1. **O motor decide, nunca a comissão.**
+   - Um teste barra `engine.ts` e `affinity.ts` de importarem `booking.ts`.
+   - A ordem dos botões é fixa, declarada no código.
+   - Sem "melhor oferta", "recomendado" ou preço sem fonte e data.
+2. **Onde os links aparecem:** só em "Como chegar" e "Onde ficar", no Resumo, depois dos dias.
+   - Nada nas sugestões, no quiz, no "Montando", no topo do roteiro ou nos cartões de parada.
+   - Passeios da Civitatis só no menu ⋯ das paradas com produto correspondente (lista curada).
+3. **Celular:** no máximo 2 botões por bloco.
+4. **PDF:** sem afiliado; só o link de volta ao site.
+5. **Guias e páginas de lugar:** sem afiliado por enquanto. **O roteiro ganha os links já:** ele não é indexado, então o Google não o avalia (domínio novo + monetização é o pior cenário para a avaliação de qualidade do Google). Reavaliar em 4–6 semanas com o Search Console, começando por 3–5 guias fortes, com até 1 link por seção.
+6. **Aviso** (texto escolhido pelo tech lead em 03/12/2026, com o tom de "apoie"):
+   - a linha "Reservando por estes botões, você ajuda a manter o Roteiro SC grátis: ganhamos uma pequena comissão, o preço para você não muda e isso não interfere no que recomendamos." fica logo acima dos botões;
+   - ela aparece **só** quando o link é de parceiro, com a marca "parceiro" ao lado do botão;
+   - a parte da comissão e do preço não pode sair do texto (CONAR, CDC e termos dos programas);
+   - a página `/sobre` ganha "Como ganhamos dinheiro".
+7. **Links de afiliado:**
+   - `rel="sponsored nofollow noopener"`;
+   - link direto do programa, sem rota `/ir/` própria: menos requisições ao Worker e destino visível;
+   - nenhum script ou widget de afiliado (CWV e LGPD);
+   - nunca `Offer` nem `AggregateRating` no JSON-LD.
+8. **"Já tenho reserva" vence o botão:**
+   - com o hotel informado, o "Onde ficar" já esconde a busca;
+   - **fazer o mesmo com a passagem** quando `chega`/`parte` estiverem informados;
+   - ao voltar à aba depois de um clique de reserva, mostrar "Já reservou? Informe aqui e ajustamos o roteiro".
+9. **Medir sem dado pessoal:**
+   - `reserva` com `tipo` (hospedagem, ônibus, voo, passeio), `parceiro` (id do link) e `local`;
+   - `reserva_vista`, quando o bloco aparece na tela;
+   - `reserva_informada`, quando a pessoa preenche "Já tenho reserva";
+   - um `subid` por tipo e local no link, nunca por pessoa;
+   - a conversão real sai do painel de cada programa.
+
+## Fases
+
+| Quando | O que | Quem |
+|---|---|---|
+| **Esta semana** | Inscrição na **Travelpayouts** (aceita pessoa física, sem tráfego mínimo; Booking, GetYourGuide, Rentalcars, Aviasales) | tech lead |
+| | Inscrição na **Civitatis** direto (afiliados.pt@civitatis.com) | tech lead |
+| | Inscrição na **Awin Brasil** como PF: Booking BR, DeÔnibus, Rentcars, Quero Passagem, FlixBus | tech lead |
+| | E-mail ao Open-Meteo perguntando sobre o uso comercial do histórico já agregado | tech lead |
+| | Código das regras 1–9, ainda sem ids de afiliado (fica pronto para ligar link por link) | Claude |
+| | Trocar a fonte do histórico climático por fontes que permitem uso comercial | Claude, se aprovado |
+| **Ao aprovar cada programa** | Pôr o id e ligar `affiliate: true` naquele link; conferir o deep link num celular real | Claude + tech lead |
+| **Mês 2–3** | MEI (destrava Buser, Decolar, NF da Awin e as pousadas); piloto de pousadas com `parceiro=` | tech lead + Claude |
+| **Mês 4–6** | Testar preço com 3–5 pousadas; afiliado em 3–5 guias se o Search Console permitir | ambos |
+| **12 meses** | Negociar taxa própria (Civitatis 10%, Rentcars); seguro viagem só no espanhol (E3); AdSense pelo gatilho | ambos |
+
+**Métrica que manda:** cliques em reserva por 100 roteiros, por tipo e programa. Se o bloco for visto por mais de 60% e o clique ficar abaixo de 2%, o problema é o lugar ou a oferta, não o tráfego.
+
+## Bloqueios
+
+- **Histórico climático:**
+  - **Situação:** o motor usa dados do Open-Meteo baixados pela API gratuita, que é só para uso não comercial. A previsão já saiu do Open-Meteo e vem do MET Norway.
+  - **Opções:**
+    - (a) e-mail ao Open-Meteo, de graça;
+    - (b) 1 mês do plano comercial, por ~US$ 99, a confirmar;
+    - (c) trocar a fonte. Para temperatura, chuva e vento: **NASA POWER**, uso comercial permitido. Para temperatura do mar: **NOAA OISST**, domínio público. A alternativa é o ERA5 do Copernicus.
+  - **Recomendação:** (a) + (c).
+- **MEI/CNPJ:** Travelpayouts, Civitatis e Awin (na entrada) aceitam pessoa física; receita do exterior vai para o carnê-leão. Buser, Decolar e as pousadas exigem CNPJ. Confirmar o CNAE com um contador e as regras novas de NFS-e para afiliados. Ter emprego CLT não impede ter MEI, salvo cláusula no contrato de trabalho.
+- **Domínio novo:** a Awin pode recusar. O plano B é Travelpayouts mais Stay22.
+
+## O que não fazer
+
+- Ordenar por comissão.
+- Pop-up, interstitial, banner fixo, urgência falsa ou "a partir de R$" sem fonte.
+- Afiliado no PDF ou nos guias agora.
+- Script de afiliado que reescreve links (o "drive" da Travelpayouts).
+- Lomadee, Skyscanner ou Kayak agora.
+- Seguro viagem doméstico.
+- Páginas "melhores hotéis em X".
+- Cobrar de pousada antes de provar valor.
+- Ligar AdSense junto com os afiliados.
+
+## Fontes principais (consultadas em 03/12/2026)
+
+- [Travelpayouts/Booking](https://www.travelpayouts.com/en/offers/bookingcom-affiliate-program)
+- [Skift sobre o fim do programa direto da Booking](https://skift.com/2025/05/30/why-booking-com-cut-thousands-of-affiliate-partners-and-what-comes-next/)
+- [Civitatis afiliados](https://www.civitatis.com/br/afiliados/)
+- [Awin DeÔnibus](https://ui.awin.com/merchant-profile/65292)
+- [Awin Buser](https://ui.awin.com/merchant-profile/121032)
+- [Awin Rentcars](https://ui.awin.com/merchant-profile/114348/commission-groups)
+- [Termos Awin BR](https://www.awin.com/docs.awin.com/Legal/Publisher+Terms/2025/BR_PT-Awin-Brazil-Publisher-terms-August-2025.pdf)
+- [Open-Meteo pricing](https://open-meteo.com/en/pricing)
+- [Sebrae PR sobre NF de afiliados](https://sebraepr.com.br/comunidade/artigo/programa-de-afiliados-e-nota-fiscal-o-que-muda-a-partir-de-agosto-de-2026)

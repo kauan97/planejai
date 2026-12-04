@@ -7,7 +7,7 @@
   "h1": "O que fazer em Florianópolis com chuva",
   "queryAlvo": "o que fazer em florianópolis com chuva",
   "publicadoEm": "2026-12-01",
-  "revisadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-03",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -25,9 +25,19 @@
       "consultadoEm": "2026-11-09"
     },
     {
-      "nome": "Open-Meteo: histórico de chuva 2016–2025 e previsão de até 16 dias",
-      "url": "https://open-meteo.com/en/docs",
-      "consultadoEm": "2026-11-06"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: dias com chuva por mês e chance de chuva por dia do ano",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "MET Norway Locationforecast 2.0: previsão do tempo de até 9 dias",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/documentation",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "INMET: avisos meteorológicos oficiais",
+      "url": "https://alertas2.inmet.gov.br/",
+      "consultadoEm": "2026-12-03"
     }
   ],
   "blocos": [
@@ -84,7 +94,7 @@
         "Escolha o plano coberto mais perto da hospedagem, não o mais famoso: atravessar a ilha na chuva gasta o tempo que sobraria para o passeio.",
         "Sem carro, o Centro é o plano B mais fácil, porque os museus ficam perto do terminal de ônibus; veja [Florianópolis sem carro](/destinos/florianopolis/sem-carro).",
         "Com criança, alterne museu curto e pausa para lanche no Mercado Público; mais ideias em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
-        "No nosso roteiro, cada dia mostra a chance histórica de chuva daquela data e, a até 16 dias da viagem, a previsão do tempo."
+        "No nosso roteiro, cada dia mostra a chance histórica de chuva daquela data e, a até 9 dias da viagem, a previsão do tempo e os avisos oficiais do INMET para a cidade."
       ]
     },
     {

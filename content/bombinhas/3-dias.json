@@ -20,9 +20,14 @@
       "consultadoEm": "2026-11-09"
     },
     {
-      "nome": "Open-Meteo, histórico 2016–2025: chuva, vento predominante e temperatura do mar por mês em Bombinhas",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-09"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: dias com chuva e direção predominante do vento por mês em Bombinhas",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental, período de cobrança e acesso único à cidade)",

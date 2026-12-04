@@ -2,8 +2,14 @@
   "destino": "bombinhas",
   "title": "Bombinhas: praias, o que fazer e onde ficar",
   "description": "Guia de Bombinhas: praias de baía e de mar aberto, snorkel e mergulho, trilhas curtas, o bairro certo para ficar e o que levar em conta com crianças.",
-  "intro": "Bombinhas ocupa uma península no litoral norte de Santa Catarina e atrai quem organiza a viagem em torno do mar: banho em praia de baía, snorkel nos costões e mergulho perto da Ilha do Arvoredo. Para família, a base mais tranquila é **Bombas**, de água parada; casal costuma preferir o **Centro e Quatro Ilhas**, onde quase tudo se resolve a pé e as trilhas são curtas. Pelos nossos dados, o mar passa de 26 °C de janeiro a março e cai para perto de 18 °C em julho e agosto. Dezembro a fevereiro é alta temporada, e de 15 de novembro a 15 de abril a prefeitura cobra a Taxa de Preservação Ambiental por veículo. O aeroporto mais próximo é o de Navegantes (NVT), e os ônibus intermunicipais chegam ao centro; entre bairros há morro e pouca calçada, então o carro ajuda.",
+  "intro": "Bombinhas ocupa uma península no litoral norte de Santa Catarina e atrai quem organiza a viagem em torno do mar: banho em praia de baía, snorkel nos costões e mergulho perto da Ilha do Arvoredo. Para família, a base mais tranquila é **Bombas**, de água parada; casal costuma preferir o **Centro e Quatro Ilhas**, onde quase tudo se resolve a pé e as trilhas são curtas. Pelos nossos dados, o mar fica perto de 26 °C de janeiro a março e cai para perto de 18 °C em julho e agosto. Dezembro a fevereiro é alta temporada, e de 15 de novembro a 15 de abril a prefeitura cobra a Taxa de Preservação Ambiental por veículo. O aeroporto mais próximo é o de Navegantes (NVT), e os ônibus intermunicipais chegam ao centro; entre bairros há morro e pouca calçada, então o carro ajuda.",
   "comecar": ["praias", "onde-ficar", "o-que-fazer"],
-  "revisadoEm": "2026-12-02",
-  "fontes": []
+  "revisadoEm": "2026-12-03",
+  "fontes": [
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-03"
+    }
+  ]
 }

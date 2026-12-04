@@ -42,13 +42,14 @@ import {
   type PriceTag,
   type Slot,
   type Stop,
+  itineraryCosts,
 } from "@/prototype/engine";
 import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { stripSource } from "@/content/reason";
 import { alertsOn, fetchForecast, weatherSummary, type DayForecast, type Forecast } from "@/prototype/forecast";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, hasSmallKids, travelerCount, withLang, type Category } from "@/prototype/trip";
-import { hubName } from "@/prototype/text";
+import { hubName, textOf } from "@/prototype/text";
 import type { DomainText } from "@/prototype/text";
 import { useI18n } from "@/i18n/context";
 import type { Lang } from "@/i18n/lang";
@@ -69,7 +70,7 @@ import { DayNav, type DayNavItem } from "./DayNav";
 import { AddPlace } from "./AddPlace";
 import { SaveTrip } from "./SaveTrip";
 import { MyBookings } from "./MyBookings";
-import { stayLinks, tripLinks, type BookingLink } from "@/prototype/booking";
+import { roomsFor, stayLinks, tripLinks, withPartners, type BookingLink } from "@/prototype/booking";
 import { destinationData, extrasLoaded } from "@/prototype/registry";
 import { loadExtrasClient } from "@/prototype/load-client";
 import type { Destination } from "@/data/destinations";
@@ -204,6 +205,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const pinsRaw = one("fixo");
   const detailed = one("horarios") !== "periodos";
   const itinerary = buildItinerary(trip, version, { skip: new Set(skipped), pins: parsePins(pinsRaw) });
+  /** The estimate follows the stops on screen (swaps, "Deixar livre", "Adicionar"), not just the version. */
+  const costs = itineraryCosts(trip, itinerary);
   const forecast = useForecast(destino, itinerary.baseGeo, itinerary.days.map((d) => d.date));
   /** Official INMET warnings that touch any day of the trip. */
   const tripAlerts = (forecast?.alerts ?? []).filter((a) => itinerary.days.some((d) => alertsOn([a], d.date).length > 0));
@@ -302,7 +305,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const stateQuery = new URLSearchParams(
     Object.entries(raw).flatMap(([k, v]) => (k === "salva" || v === undefined ? [] : [[k, Array.isArray(v) ? v[0]! : v] as [string, string]])),
   ).toString();
-  const maxLine = Math.max(...version.costs.lines.map((l) => l.value), 1);
+  const maxLine = Math.max(...costs.lines.map((l) => l.value), 1);
   const { climate } = itinerary;
   const first = itinerary.days[0];
   const last = itinerary.days[itinerary.days.length - 1];
@@ -310,13 +313,13 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const doorToDoor = itinerary.arrivalLegs.reduce((sum, l) => sum + l.minutes, 0);
 
   const adults = trip.adultos + trip.idosos;
-  const totalRange = exampleRange(version.costs.total);
-  const perPersonRange = exampleRange(version.costs.perPerson);
-  // "Reservar": filled-in searches (plain links until the affiliate programs approve us).
+  const totalRange = exampleRange(costs.total);
+  const perPersonRange = exampleRange(costs.perPerson);
+  // "Reservar": filled-in searches, same buttons with or without a partner (withPartners, 04/12/2026).
   const origin = originOf(trip);
   const stayOffers: BookingLink[] =
     first && last
-      ? stayLinks({
+      ? withPartners(stayLinks({
           place: `${version.baseName}, ${destination.name}`,
           city: destination.name,
           uf: "SC",
@@ -325,18 +328,22 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           adults,
           kidAges: trip.criancas,
           pets: trip.pet,
+          rooms: roomsFor(trip.adultos + trip.idosos),
           hostelworldCity: (destination as Destination).hostelworldCity ?? null,
           budgetTravel: version.category === "mochileiro" || version.category === "economico",
-        })
+        }))
       : [];
+  // Ticket already booked ("Já tenho reserva": arrival/departure times known): no ticket search.
   const arrivalOffers: BookingLink[] =
-    !first || !last
+    !first || !last || trip.chega || trip.parte
       ? []
-      : version.arrival.mode === "flight" && version.arrival.flight && destination.hubs.airport.iata
-        ? tripLinks({ mode: "flight", from: version.arrival.flight.from.iata, to: destination.hubs.airport.iata, depart: first.date, back: last.date, adults, kidAges: trip.criancas })
-        : version.arrival.mode === "bus" && /^[A-Z]{2}$/.test(origin.region)
-          ? tripLinks({ mode: "bus", fromCity: origin.name, fromUf: origin.region, toCity: destination.name, toUf: "SC", depart: first.date, back: last.date })
-          : [];
+      : withPartners(
+          version.arrival.mode === "flight" && version.arrival.flight && destination.hubs.airport.iata
+            ? tripLinks({ mode: "flight", from: version.arrival.flight.from.iata, to: destination.hubs.airport.iata, depart: first.date, back: last.date, adults, kidAges: trip.criancas })
+            : version.arrival.mode === "bus" && /^[A-Z]{2}$/.test(origin.region)
+              ? tripLinks({ mode: "bus", fromCity: origin.name, fromUf: origin.region, toCity: destination.name, toUf: "SC", depart: first.date, back: last.date })
+              : [],
+        );
   const lodgingOptions = [
     ...destinationData(destino).places.lodging.map((p) => ({ id: p.id, name: p.name, area: regionLabelOf(destino, p.region ?? "", lang) })),
     ...[...destinationData(destino).extras.values()].filter((p) => p.kind === "lodging").map((p) => ({ id: p.id, name: p.name, area: p.locality ?? regionLabelOf(destino, p.region ?? "", lang) })),
@@ -1011,7 +1018,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 </ul>
               )}
               {arrivalTag && <Price tag={arrivalTag} />}
-              {arrivalOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchFlights : I.searchBus} links={arrivalOffers} note />}
+              {arrivalOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchFlights : I.searchBus} links={arrivalOffers} kind={version.arrival.mode === "flight" ? "voo" : "onibus"} />}
               <p className={`${s.tiny} ${s.muted}`} style={{ margin: 0 }}>
                 {I.estimate(version.arrival.reason, version.arrival.mode === "flight", destination.roadFactor.toString().replace(".", ","))}
               </p>
@@ -1050,7 +1057,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   </span>
                 </p>
               ) : (
-                stayOffers.length > 0 && <Offers title={I.searchStay(version.baseName)} links={stayOffers} note={arrivalOffers.length === 0} />
+                stayOffers.length > 0 && <Offers title={I.searchStay(version.baseName)} links={stayOffers} kind="hospedagem" />
               )}
               {itinerary.lodging.length > 0 && !itinerary.ownLodging && (
                 <details className={`${s.details} ${s.small}`}>
@@ -1089,7 +1096,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             <details className={s.details}>
               <summary>{I.splitDetail}</summary>
               <div className={s.stack} style={{ paddingBottom: 8 }}>
-                {version.costs.lines.map((l) => (
+                {costs.lines.map((l) => (
                   <div key={l.key} className={s.stackSm}>
                     <div className={s.costRow}>
                       <span>
@@ -1104,7 +1111,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 ))}
                 <div className={s.costRow}>
                   <span>{I.reserve}</span>
-                  <strong>R$ {fmt(version.costs.reserve)}</strong>
+                  <strong>R$ {fmt(costs.reserve)}</strong>
                 </div>
               </div>
             </details>
@@ -1112,13 +1119,18 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               <strong>{I.total}</strong>
               <strong>{rangeLabel(totalRange)}</strong>
             </div>
-            {version.costs.gap !== null &&
-              (version.costs.gap > 0 ? (
+            {(changed || costs.toConfirm > 0) && (
+              <span className={`${s.tiny} ${s.muted}`}>
+                {[changed ? I.costsUpdated : null, costs.toConfirm > 0 ? textOf(lang).costs.toConfirm(costs.toConfirm) : null].filter(Boolean).join(" · ")}
+              </span>
+            )}
+            {costs.gap !== null &&
+              (costs.gap > 0 ? (
                 <div className={s.warn}>
                   <Mascot mood="thinking" size={34} />
                   <span>
                     {I.overBudget[0]}
-                    <strong>R$ {fmt(version.costs.gap)}</strong>
+                    <strong>R$ {fmt(costs.gap)}</strong>
                     {I.overBudget[1]}{" "}
                     <Link className={s.link} href={`${path("/planejar/sugestoes")}?${tripQuery(trip)}`} transitionTypes={["back"]}>
                       {I.makeFit}
@@ -1128,7 +1140,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               ) : (
                 <div className={s.callout}>
                   <Icon name="piggyBank" size={18} />
-                  <span>{I.fits(fmt(-version.costs.gap))}</span>
+                  <span>{I.fits(fmt(-costs.gap))}</span>
                 </div>
               ))}
           </section>
@@ -1236,6 +1248,7 @@ function PrintView({
   regionLabel: (id: string) => string;
   detailed: boolean;
 }) {
+  const costs = itineraryCosts(trip, itinerary);
   const first = itinerary.days[0];
   const last = itinerary.days[itinerary.days.length - 1];
   const { climate } = itinerary;
@@ -1418,7 +1431,7 @@ function PrintView({
         <h2>{P.budget(trip.orcamento ? fmt(trip.orcamento) : null)}</h2>
         <table className={s.pBudget}>
           <tbody>
-            {version.costs.lines.map((l) => (
+            {costs.lines.map((l) => (
               <tr key={l.key}>
                 <td>
                   {l.label} <span>· {l.detail}</span>
@@ -1428,7 +1441,7 @@ function PrintView({
             ))}
             <tr>
               <td>{t.itinerary.reserve}</td>
-              <td>R$ {fmt(version.costs.reserve)}</td>
+              <td>R$ {fmt(costs.reserve)}</td>
             </tr>
             <tr className={s.pTotal}>
               <td>{P.totalEstimate}</td>
@@ -1436,9 +1449,9 @@ function PrintView({
             </tr>
           </tbody>
         </table>
-        {version.costs.gap !== null && (
-          <p className={version.costs.gap > 0 ? s.pWarn : s.pMeta}>
-            {version.costs.gap > 0 ? P.over(fmt(version.costs.gap)) : t.itinerary.fits(fmt(-version.costs.gap))}
+        {costs.gap !== null && (
+          <p className={costs.gap > 0 ? s.pWarn : s.pMeta}>
+            {costs.gap > 0 ? P.over(fmt(costs.gap)) : t.itinerary.fits(fmt(-costs.gap))}
           </p>
         )}
       </section>
@@ -1763,7 +1776,7 @@ function StopView({
 }
 
 /**
- * Forecast straight from Open-Meteo in the browser, only when the trip is within its 16-day
+ * Forecast (MET Norway + INMET alerts, via /api/tempo), only when the trip is within its 9-day
  * horizon (fetchForecast returns null otherwise). Until it answers, the page shows the historical
  * climate, which is always there.
  */
@@ -1870,30 +1883,38 @@ function TuneFace({ trip, extra, swapped, onDone, icon }: { trip: TripParams; ex
 }
 
 /**
- * "Reservar" links: filled-in searches on the big channels. The note says what they are today
- * (searches on third-party sites); the commission line appears only when a link really is an affiliate one.
+ * "Reservar": filled-in searches, only from programs that pay us (monetized), in a fixed order. Shown in
+ * the Resumo after the days ("Como chegar", "Onde ficar"), never in the PDF; rel="sponsored".
  */
-function Offers({ title, links, note = false }: { title: string; links: BookingLink[]; note?: boolean }) {
-  const affiliate = links.some((l) => l.affiliate);
+function Offers({ title, links, kind }: { title: string; links: BookingLink[]; kind: "hospedagem" | "voo" | "onibus" }) {
   const { t } = useI18n();
+  const partner = links.some((l) => l.affiliate);
   return (
     <div className={`${s.stackSm} ${s.noPrint}`}>
       <span className={s.label}>{title}</span>
       <div className={s.offerRow}>
         {links.map((l) => (
-          <a key={l.id} className={s.offerBtn} href={l.url} {...EXT_NOFOLLOW} onClick={() => track("reserva", new URLSearchParams(window.location.search).get("destino") ?? undefined)}>
+          <a
+            key={l.id}
+            className={s.offerBtn}
+            href={l.url}
+            target="_blank"
+            rel={l.affiliate ? "sponsored nofollow noopener" : "nofollow noopener noreferrer"}
+            onClick={() => track("reserva", new URLSearchParams(window.location.search).get("destino") ?? undefined, undefined, `${kind}-${l.id}${l.affiliate ? "" : "-sem"}`)}
+          >
             {l.label}
+            {l.affiliate && (
+              <span className={s.offerPartner} aria-label={t.offers.partnerAria}>
+                ★ {t.offers.partner}
+              </span>
+            )}
             <Icon name="externalLink" size={14} />
             <NewTab />
           </a>
         ))}
       </div>
-      {(note || affiliate) && (
-        <span className={`${s.tiny} ${s.muted}`}>
-          {t.offers.note}
-          {affiliate ? t.offers.commission : ""}
-        </span>
-      )}
+      {/* Disclosure only where a partner link is shown (a mixed block names which ones). */}
+      <span className={`${s.tiny} ${s.muted}`}>{partner ? t.offers.support : t.offers.note}</span>
     </div>
   );
 }

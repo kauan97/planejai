@@ -7,7 +7,7 @@
   "h1": "O que fazer em Urubici: mirantes, cachoeiras e passeios por região",
   "queryAlvo": "o que fazer em urubici",
   "publicadoEm": "2026-12-01",
-  "revisadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-03",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -20,9 +20,9 @@
       "consultadoEm": "2026-11-09"
     },
     {
-      "nome": "Open-Meteo: histórico de temperatura por região de Urubici, 2016 a 2025",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-09"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025, temperatura ajustada à altitude de cada região (relevo SRTM): temperatura por mês em Urubici",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "ICMBio: Parque Nacional de São Joaquim e regras de visitação",

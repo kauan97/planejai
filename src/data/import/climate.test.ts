@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import archiveFixture from "./__fixtures__/open-meteo-archive.json";
-import { aggregateAir, aggregateSea, archiveUrl, meanDirection, rainChanceByDay, type ArchiveDaily } from "./open-meteo";
+import powerFixture from "./__fixtures__/nasa-power-daily.json";
+import { aggregateAir, fromPower, lapseCorrection, meanDirection, oisstCell, oisstUrl, parseOisstAscii, powerUrl, rainChanceByDay, type ArchiveDaily, type PowerResponse } from "./climate";
 
 const day = (time: string, values: Partial<Record<keyof Omit<ArchiveDaily, "time">, number | null>> = {}) => ({
   time,
@@ -53,31 +53,45 @@ describe("aggregateAir", () => {
     expect(jan!.temp_max_c).toBe(30);
   });
 
-  it("aggregates a real Open-Meteo response (62 days of 2016: Jan, leap Feb and 2 days of Mar)", () => {
-    const stats = aggregateAir((archiveFixture as { daily: ArchiveDaily }).daily);
+  it("aggregates a real NASA POWER response (62 days of 2016: Jan, leap Feb and 2 days of Mar)", () => {
+    const stats = aggregateAir(fromPower(powerFixture as PowerResponse));
     expect(stats.map((s) => s.month)).toEqual([1, 2, 3]);
     for (const s of stats) {
       expect(s.temp_max_c).toBeGreaterThan(s.temp_min_c);
       expect(s.temp_max_c).toBeGreaterThan(20); // summer in Florianópolis
-      expect(s.temp_max_c).toBeLessThan(35);
+      expect(s.temp_max_c).toBeLessThan(36);
     }
   });
 });
 
-describe("aggregateSea", () => {
-  it("averages per month and skips days without data", () => {
-    const sea = aggregateSea({
-      daily: { time: ["2023-01-01", "2023-01-02", "2023-02-01"], sea_surface_temperature_mean: [24, 26, null] },
+describe("NASA POWER", () => {
+  it("turns fill values into null, dates into ISO and wind m/s into km/h", () => {
+    const daily = fromPower({
+      header: { fill_value: -999 },
+      properties: { parameter: { T2M_MAX: { "20250102": 30, "20250101": -999 }, T2M_MIN: { "20250101": 20, "20250102": 21 }, PRECTOTCORR: { "20250101": 2, "20250102": 0 }, WD10M: { "20250101": 90, "20250102": 180 }, WS10M_MAX: { "20250101": 5, "20250102": 10 } } },
     });
-    expect([...sea.entries()]).toEqual([[1, 25]]);
+    expect(daily.time).toEqual(["2025-01-01", "2025-01-02"]);
+    expect(daily.temperature_2m_max).toEqual([null, 30]);
+    expect(daily.wind_speed_10m_max).toEqual([18, 36]);
+  });
+
+  it("asks for the daily parameters of the whole period, in local solar time", () => {
+    const url = new URL(powerUrl({ at: { lat: -27.6, lng: -48.5 }, from: "2016-01-01", to: "2025-12-31" }));
+    expect(url.searchParams.get("start")).toBe("20160101");
+    expect(url.searchParams.get("parameters")).toContain("PRECTOTCORR");
+    expect(url.searchParams.get("time-standard")).toBe("LST");
   });
 });
 
-describe("archiveUrl", () => {
-  it("asks for daily values in the destination timezone", () => {
-    const url = new URL(archiveUrl({ at: { lat: -27.6, lng: -48.5 }, timezone: "America/Sao_Paulo", from: "2016-01-01", to: "2025-12-31" }));
-    expect(url.searchParams.get("timezone")).toBe("America/Sao_Paulo");
-    expect(url.searchParams.get("daily")).toContain("wind_direction_10m_dominant");
+describe("NOAA OISST", () => {
+  it("picks the 0.25° cell around the sea point (Florianópolis: -27.625, 311.625)", () => {
+    expect(oisstCell({ lat: -27.6, lng: -48.4 })).toEqual({ lat: 249, lon: 1246 });
+    expect(oisstUrl({ lat: -27.6, lng: -48.4 })).toContain("sst%5B0:11%5D%5B249%5D%5B1246%5D");
+  });
+
+  it("reads the 12 monthly normals of the OPeNDAP ASCII answer and drops land (missing) cells", () => {
+    const body = ["Dataset {", "} x;", "sst.sst[12][1][1]", "[0][0], 25.912", "[1][0], 26.5", "[2][0], -9.96921E36", "", "sst.time[12]", "-657073.0"].join("\n");
+    expect([...parseOisstAscii(body)]).toEqual([[1, 25.9], [2, 26.5]]);
   });
 });
 
@@ -104,5 +118,18 @@ describe("rainChanceByDay", () => {
     expect(jan!.rain_chance_by_day[0]).toBe(0.5);
     expect(jan!.rain_chance_by_day[4]).toBe(0); // Jan 5 only sees Jan 2 (dry) in its window
     expect(jan!.rain_chance_by_day[30]).toBe(0.4); // gap filled with the mean of the known days
+  });
+});
+
+describe("altitude correction (serra)", () => {
+  it("moves mountain temperatures to the site's altitude with the standard lapse rate", () => {
+    expect(lapseCorrection(738, 901)).toBe(-1.1); // Urubici centro
+    expect(lapseCorrection(467, 1394)).toBe(-6); // Rio do Rastro viewpoint
+  });
+
+  it("leaves the coast alone (mixed land and sea cell) and missing data", () => {
+    expect(lapseCorrection(210, 63)).toBe(0);
+    expect(lapseCorrection(null, 900)).toBe(0);
+    expect(lapseCorrection(700, null)).toBe(0);
   });
 });

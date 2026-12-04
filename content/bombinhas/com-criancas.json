@@ -7,7 +7,7 @@
   "h1": "Bombinhas com crianças: praias de mar calmo, base e cuidados",
   "queryAlvo": "bombinhas com crianças",
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-03",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -20,9 +20,14 @@
       "consultadoEm": "2026-11-09"
     },
     {
-      "nome": "Open-Meteo: histórico de clima e temperatura do mar em Bombinhas",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-09"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: temperatura e chuva por mês em Bombinhas",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
+    },
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "IMA: balneabilidade das praias de Santa Catarina",

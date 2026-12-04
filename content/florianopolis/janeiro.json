@@ -15,14 +15,14 @@
   "apoioIA": true,
   "fontes": [
     {
-      "nome": "Open-Meteo, histórico 2016–2025: temperatura, dias com chuva e direção predominante do vento por mês e por região da ilha",
-      "url": "https://open-meteo.com/en/docs/historical-weather-api",
-      "consultadoEm": "2026-11-06"
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: temperatura, dias com chuva e direção predominante do vento por mês",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-03"
     },
     {
-      "nome": "Open-Meteo Marine, 2023–2025: temperatura da superfície do mar",
-      "url": "https://open-meteo.com/en/docs/marine-weather-api",
-      "consultadoEm": "2026-11-06"
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-03"
     },
     {
       "nome": "Epagri/Ciram: previsão do tempo e do mar em Santa Catarina",
@@ -58,7 +58,7 @@
     {
       "tipo": "clima",
       "titulo": "Clima de Florianópolis mês a mês: compare janeiro com fevereiro e março",
-      "intro": "Médias do **Norte da Ilha**, onde fica a maior parte das praias de baía procuradas por famílias em janeiro, em dez anos de histórico; a temperatura do mar é a média dos últimos três anos. É histórico, não previsão. Um dia conta como chuvoso a partir de uma chuva pequena, então uma pancada curta já entra na conta.",
+      "intro": "Médias do **Norte da Ilha**, onde fica a maior parte das praias de baía procuradas por famílias em janeiro, com o ar em dez anos de histórico (2016 a 2025) e o mar pela média de 1991 a 2020. É histórico, não previsão, e vale para a ilha toda: os dados não separam as regiões. Um dia conta como chuvoso a partir de uma chuva pequena, então uma pancada curta já entra na conta.",
       "regiao": "norte"
     },
     {
@@ -69,7 +69,7 @@
     {
       "tipo": "texto",
       "titulo": "Vento de janeiro: qual lado da ilha escolher",
-      "md": "Na média de dez anos, o vento de janeiro vem de **leste** na maior parte da ilha e de **nordeste** no Sul. O leste não protege nenhum dos dois lados: ele bate de frente em **Ingleses** e **Brava**, no Norte, e na **Barra da Lagoa** e na **Prainha do Leste**. Nesses dias, as praias de baía do Norte, como Jurerê e Canasvieiras, costumam ser a escolha mais tranquila. Com **nordeste**, Jurerê e Canasvieiras ficam mexidas; a Daniela e a Praia do Forte costumam segurar melhor.\n\nA média escolhe a base; a previsão decide a praia na véspera. Quando entra uma frente fria com vento sul, o mar aberto fica agitado e a baía norte vira o lugar mais calmo da ilha. A regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+      "md": "Na média de dez anos, o vento de janeiro vem de **leste** em toda a ilha. O leste não protege nenhum dos dois lados: ele bate de frente em **Ingleses** e **Brava**, no Norte, e na **Barra da Lagoa** e na **Prainha do Leste**. Nesses dias, as praias de baía do Norte, como Jurerê e Canasvieiras, costumam ser a escolha mais tranquila. Com **nordeste**, Jurerê e Canasvieiras ficam mexidas; a Daniela e a Praia do Forte costumam segurar melhor.\n\nA média escolhe a base; a previsão decide a praia na véspera. Quando entra uma frente fria com vento sul, o mar aberto fica agitado e a baía norte vira o lugar mais calmo da ilha. A regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
     },
     {
       "tipo": "lugares",

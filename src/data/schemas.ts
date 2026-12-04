@@ -87,7 +87,7 @@ export type Affinity = z.infer<typeof Affinity>;
 // ---------------------------------------------------------------------------
 
 export const Source = z.object({
-  type: z.enum(["osm", "wikidata", "commons", "open_meteo", "ima", "gov", "ibge", "ourairports", "overture", "news", "affiliate", "owner", "manual"]),
+  type: z.enum(["osm", "wikidata", "commons", "open_meteo", "nasa_power", "noaa", "srtm", "ima", "gov", "ibge", "ourairports", "overture", "news", "affiliate", "owner", "manual"]),
   ref: z.string().min(1), // ID externo ou URL
   fetched_at: IsoDate,
 });
