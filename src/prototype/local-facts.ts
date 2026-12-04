@@ -27,7 +27,14 @@ const FLORIPA_NATURISM = new Set(["praia-da-galheta"]);
 const FLORIPA_CROWDED = new Set([
   "praia-brava", "praia-mole", "praia-da-barra-da-lagoa", "jurere", "praia-de-canasvieiras", "praia-dos-ingleses",
   "praia-da-joaquina", "praia-do-campeche", "praia-do-santinho", "praia-da-lagoinha",
+  // travel-critic, 50-profile eval (04/12/2026): the north bay beaches are packed in summer too.
+  "praia-da-daniela", "praia-do-forte", "praia-da-cachoeira-do-bom-jesus", "praia-de-ponta-das-canas",
 ]);
+/** Open sea with strong surf or currents (travel-critic, 50-profile eval 04/12/2026; review): never with children under 12 or older travelers. */
+const FLORIPA_ROUGH = new Set(["praia-do-mocambique", "prainha-do-leste", "praia-mole", "praia-da-joaquina"]);
+/** Bombinhas (travel-critic, 04/12/2026; review): open-sea beaches, and the packed ones in summer. */
+const BOMBINHAS_ROUGH = new Set(["praia-de-quatro-ilhas", "praia-do-mariscal", "praia-de-morrinhos", "praia-da-tainha", "praia-do-cacao", "praia-de-canto-grande-mar-de-fora"]);
+const BOMBINHAS_CROWDED = new Set(["praia-de-bombas", "praia-de-bombinhas"]);
 
 /**
  * Balneário Camboriú + Itapema + Penha (travel-critic review of 01/12/2026, to be checked by the tech lead).
@@ -44,7 +51,7 @@ const BC_BEACH_ACCESS: Record<string, BeachAccess> = {
 /** Praia do Pinho: known naturism beach (OSM links the 2026 TJSC news; one source says it is not official). */
 const BC_NATURISM = new Set(["praia-do-pinho"]);
 /** Packed in summer: the city beaches of BC and Itapema, Laranjeiras (cable car) and Penha's Armação. */
-const BC_CROWDED = new Set(["praia-central-centro", "praia-central", "meia-praia", "praia-de-laranjeiras", "praia-da-armacao-do-itapocoroi"]);
+const BC_CROWDED = new Set(["praia-central-centro", "praia-central", "meia-praia", "praia-de-laranjeiras", "praia-da-armacao-do-itapocoroi", "canto-da-praia"]);
 /**
  * Strong surf or risky for swimming, with a source (02/12/2026): Buraco isolated, no lifeguard post, rough sea
  * (essemundoenosso.com.br, melhoresdestinos.com.br); Taquarinhas "mar agitado" and Estaleiro "ondas fortes"
@@ -70,9 +77,9 @@ const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Se
 const URUBICI_NO_SUNSET = new Set(["morro-da-igreja"]);
 
 export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
-  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: new Set(), noSunset: new Set() },
+  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: new Set() },
   urubici: { ...NONE, noSunset: URUBICI_NO_SUNSET },
-  bombinhas: NONE,
+  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH },
   "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set() },
 };
 

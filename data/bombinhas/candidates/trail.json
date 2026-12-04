@@ -5,8 +5,8 @@
     "name": "Trilha da Costeira de Zimbros",
     "osm": "way/92736143",
     "geo": {
-      "lat": -27.196651,
-      "lng": -48.563654
+      "lat": -27.197653,
+      "lng": -48.56234
     },
     "neighborhood": "zimbros",
     "region": "zimbros",
@@ -28,8 +28,8 @@
     "name": "Trilha da Galheta",
     "osm": "way/93570670",
     "geo": {
-      "lat": -27.124557,
-      "lng": -48.510915
+      "lat": -27.123791,
+      "lng": -48.51172
     },
     "neighborhood": "bombas",
     "region": "bombas",
@@ -102,8 +102,8 @@
     "name": "Trilha de Quatro Ilhas",
     "osm": "way/453521733",
     "geo": {
-      "lat": -27.158157,
-      "lng": -48.484504
+      "lat": -27.15807,
+      "lng": -48.48526
     },
     "neighborhood": "quatro-ilhas",
     "region": "centro",
@@ -123,8 +123,8 @@
     "name": "Trilha do Retiro dos Padres",
     "osm": "way/453523833",
     "geo": {
-      "lat": -27.14909,
-      "lng": -48.475754
+      "lat": -27.149893,
+      "lng": -48.474312
     },
     "neighborhood": "quatro-ilhas",
     "region": "centro",
@@ -144,8 +144,8 @@
     "name": "Trilha Ecológica Morro do Macaco",
     "osm": "way/111508357",
     "geo": {
-      "lat": -27.202482,
-      "lng": -48.496918
+      "lat": -27.203081,
+      "lng": -48.496552
     },
     "neighborhood": "canto-grande",
     "region": "mariscal",
@@ -169,8 +169,8 @@
     "name": "Trilha Ecológica Tainha",
     "osm": "way/336938255",
     "geo": {
-      "lat": -27.206808,
-      "lng": -48.503647
+      "lat": -27.208465,
+      "lng": -48.502603
     },
     "neighborhood": "canto-grande",
     "region": "mariscal",

@@ -301,7 +301,7 @@ export const es: DomainText = {
     "balneario-camboriu": {
       agito: { title: "Movida en la Avenida Atlântica", pitch: "Barra Sul, la rueda gigante, el teleférico de Unipraias y noche animada, casi todo a pie" },
       familia: { title: "En familia en Pioneiros", pitch: "Punta norte de la costanera, más tranquila, cerca de Praia dos Amores y con salida fácil a Penha" },
-      sossego: { title: "Tranquilidad en Meia Praia", pitch: "La larga costanera de Itapema y mar calmo, con las playas agrestes de la Interpraias camino a BC" },
+      sossego: { title: "Tranquilidad en la Interpraias", pitch: "Playas agrestes de Taquaras y Estaleiro, mar azul y posadas tranquilas, a 15 minutos del Centro de BC" },
     },
   },
 };

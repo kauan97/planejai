@@ -282,7 +282,7 @@ export const pt = {
     "balneario-camboriu": {
       agito: { title: "Agito na Avenida Atlântica", pitch: "Barra Sul, roda-gigante, bondinho do Unipraias e noite animada, quase tudo a pé" },
       familia: { title: "Família em Pioneiros", pitch: "Ponta norte da orla, mais calma, perto da Praia dos Amores e com saída fácil para Penha" },
-      sossego: { title: "Sossego em Meia Praia", pitch: "Orla longa de Itapema e mar calmo, com as praias agrestes da Interpraias no caminho para BC" },
+      sossego: { title: "Sossego na Interpraias", pitch: "Praias agrestes de Taquaras e Estaleiro, mar azul e pousadas tranquilas, a 15 minutos do Centro de BC" },
     },
   } as Record<DestinationId, Record<string, { title: string; pitch: string }>>,
 };

@@ -1,0 +1,502 @@
+{
+  "caminho-da-gurita": {
+    "lat": -27.747749,
+    "lng": -48.527452,
+    "from": {
+      "lat": -27.745723,
+      "lng": -48.527645
+    },
+    "osm": "relation/13885681",
+    "reason": "line"
+  },
+  "caminho-do-sertao-do-ribeirao": {
+    "lat": -27.749643,
+    "lng": -48.542314,
+    "from": {
+      "lat": -27.750022,
+      "lng": -48.541656
+    },
+    "osm": "relation/13885682",
+    "reason": "line"
+  },
+  "caminho-dos-pescadores": {
+    "lat": -27.61187,
+    "lng": -48.436957,
+    "from": {
+      "lat": -27.610758,
+      "lng": -48.435654
+    },
+    "osm": "relation/13651880",
+    "reason": "line"
+  },
+  "jurere": {
+    "lat": -27.436975,
+    "lng": -48.498579,
+    "from": {
+      "lat": -27.434902,
+      "lng": -48.498177
+    },
+    "osm": "relation/3418711",
+    "reason": "outside"
+  },
+  "praca-e-parque-ecologico-ilha-das-conchas": {
+    "lat": -27.606145,
+    "lng": -48.596492,
+    "from": {
+      "lat": -27.606244,
+      "lng": -48.596055
+    },
+    "osm": "way/1496802874",
+    "reason": "outside"
+  },
+  "praia-brava": {
+    "lat": -27.399518,
+    "lng": -48.413445,
+    "from": {
+      "lat": -27.399279,
+      "lng": -48.412915
+    },
+    "osm": "relation/6436272",
+    "reason": "outside"
+  },
+  "praia-comprida": {
+    "lat": -27.514792,
+    "lng": -48.515269,
+    "from": {
+      "lat": -27.514774,
+      "lng": -48.515994
+    },
+    "osm": "way/1575839458",
+    "reason": "outside"
+  },
+  "praia-da-armacao": {
+    "lat": -27.736029,
+    "lng": -48.507745,
+    "from": {
+      "lat": -27.736022,
+      "lng": -48.506638
+    },
+    "osm": "relation/6442370",
+    "reason": "outside"
+  },
+  "praia-da-barra-da-lagoa": {
+    "lat": -27.571738,
+    "lng": -48.426482,
+    "from": {
+      "lat": -27.57132,
+      "lng": -48.425775
+    },
+    "osm": "relation/4199191",
+    "reason": "outside"
+  },
+  "praia-da-barra-do-sambaqui": {
+    "lat": -27.488525,
+    "lng": -48.537773,
+    "from": {
+      "lat": -27.488346,
+      "lng": -48.538509
+    },
+    "osm": "relation/6464179",
+    "reason": "outside"
+  },
+  "praia-da-cachoeira-do-bom-jesus": {
+    "lat": -27.4215,
+    "lng": -48.436941,
+    "from": {
+      "lat": -27.418918,
+      "lng": -48.438625
+    },
+    "osm": "relation/6448200",
+    "reason": "outside"
+  },
+  "praia-da-caiacanga-acu-sul": {
+    "lat": -27.76521,
+    "lng": -48.576164,
+    "from": {
+      "lat": -27.7659,
+      "lng": -48.57662
+    },
+    "osm": "relation/6701168",
+    "reason": "outside"
+  },
+  "praia-da-daniela": {
+    "lat": -27.447169,
+    "lng": -48.53403,
+    "from": {
+      "lat": -27.448872,
+      "lng": -48.533084
+    },
+    "osm": "relation/6464169",
+    "reason": "outside"
+  },
+  "praia-da-galheta": {
+    "lat": -27.592497,
+    "lng": -48.425055,
+    "from": {
+      "lat": -27.593484,
+      "lng": -48.424506
+    },
+    "osm": "relation/6455058",
+    "reason": "outside"
+  },
+  "praia-da-joaquina": {
+    "lat": -27.633876,
+    "lng": -48.453831,
+    "from": {
+      "lat": -27.634466,
+      "lng": -48.453201
+    },
+    "osm": "relation/6455059",
+    "reason": "outside"
+  },
+  "praia-da-lagoinha": {
+    "lat": -27.38923,
+    "lng": -48.424956,
+    "from": {
+      "lat": -27.388935,
+      "lng": -48.424903
+    },
+    "osm": "relation/13184048",
+    "reason": "outside"
+  },
+  "praia-da-lagoinha-do-leste": {
+    "lat": -27.77353,
+    "lng": -48.486177,
+    "from": {
+      "lat": -27.773895,
+      "lng": -48.48549
+    },
+    "osm": "relation/6442368",
+    "reason": "outside"
+  },
+  "praia-da-saudade": {
+    "lat": -27.611023,
+    "lng": -48.579819,
+    "from": {
+      "lat": -27.611642,
+      "lng": -48.579626
+    },
+    "osm": "relation/7889565",
+    "reason": "outside"
+  },
+  "praia-das-palmeiras": {
+    "lat": -27.615754,
+    "lng": -48.595641,
+    "from": {
+      "lat": -27.616045,
+      "lng": -48.595728
+    },
+    "osm": "relation/8311414",
+    "reason": "outside"
+  },
+  "praia-de-canasvieiras": {
+    "lat": -27.427154,
+    "lng": -48.461108,
+    "from": {
+      "lat": -27.426823,
+      "lng": -48.461136
+    },
+    "osm": "relation/6436280",
+    "reason": "outside"
+  },
+  "praia-de-ponta-das-canas": {
+    "lat": -27.402132,
+    "lng": -48.429184,
+    "from": {
+      "lat": -27.402911,
+      "lng": -48.43186
+    },
+    "osm": "relation/4453499",
+    "reason": "outside"
+  },
+  "praia-do-bom-abrigo": {
+    "lat": -27.611651,
+    "lng": -48.597228,
+    "from": {
+      "lat": -27.611829,
+      "lng": -48.59747
+    },
+    "osm": "relation/6464173",
+    "reason": "outside"
+  },
+  "praia-do-cacupe-grande": {
+    "lat": -27.54215,
+    "lng": -48.525258,
+    "from": {
+      "lat": -27.542536,
+      "lng": -48.525557
+    },
+    "osm": "relation/9244984",
+    "reason": "outside"
+  },
+  "praia-do-campeche": {
+    "lat": -27.687171,
+    "lng": -48.481153,
+    "from": {
+      "lat": -27.685981,
+      "lng": -48.485816
+    },
+    "osm": "relation/6455060",
+    "reason": "outside"
+  },
+  "praia-do-matadeiro": {
+    "lat": -27.754644,
+    "lng": -48.498576,
+    "from": {
+      "lat": -27.754448,
+      "lng": -48.49807
+    },
+    "osm": "relation/6442371",
+    "reason": "outside"
+  },
+  "praia-do-meio": {
+    "lat": -27.613565,
+    "lng": -48.585049,
+    "from": {
+      "lat": -27.613854,
+      "lng": -48.584878
+    },
+    "osm": "relation/9259456",
+    "reason": "outside"
+  },
+  "praia-do-mocambique": {
+    "lat": -27.519676,
+    "lng": -48.414539,
+    "from": {
+      "lat": -27.524148,
+      "lng": -48.40533
+    },
+    "osm": "relation/4278016",
+    "reason": "outside"
+  },
+  "praia-do-morro-das-pedras": {
+    "lat": -27.71056,
+    "lng": -48.499837,
+    "from": {
+      "lat": -27.710704,
+      "lng": -48.499496
+    },
+    "osm": "relation/6872878",
+    "reason": "outside"
+  },
+  "praia-do-pantano-do-sul": {
+    "lat": -27.782686,
+    "lng": -48.520879,
+    "from": {
+      "lat": -27.785795,
+      "lng": -48.518795
+    },
+    "osm": "relation/6464167",
+    "reason": "outside"
+  },
+  "praia-do-rio-tavares": {
+    "lat": -27.653766,
+    "lng": -48.468695,
+    "from": {
+      "lat": -27.654372,
+      "lng": -48.467791
+    },
+    "osm": "relation/13108776",
+    "reason": "outside"
+  },
+  "praia-do-rita": {
+    "lat": -27.722792,
+    "lng": -48.563859,
+    "from": {
+      "lat": -27.722963,
+      "lng": -48.564139
+    },
+    "osm": "relation/6942488",
+    "reason": "outside"
+  },
+  "praia-do-santinho": {
+    "lat": -27.457795,
+    "lng": -48.374654,
+    "from": {
+      "lat": -27.458016,
+      "lng": -48.373986
+    },
+    "osm": "relation/6448201",
+    "reason": "outside"
+  },
+  "praia-do-teodoro": {
+    "lat": -27.536706,
+    "lng": -48.528984,
+    "from": {
+      "lat": -27.537129,
+      "lng": -48.528661
+    },
+    "osm": "relation/9244983",
+    "reason": "outside"
+  },
+  "praia-dos-ingleses": {
+    "lat": -27.433668,
+    "lng": -48.392633,
+    "from": {
+      "lat": -27.429482,
+      "lng": -48.386915
+    },
+    "osm": "relation/6435396",
+    "reason": "outside"
+  },
+  "trilha-barra-da-lagoa-praia-da-galheta": {
+    "lat": -27.585633,
+    "lng": -48.424994,
+    "from": {
+      "lat": -27.585881,
+      "lng": -48.423907
+    },
+    "osm": "way/219225639",
+    "reason": "line"
+  },
+  "trilha-berne": {
+    "lat": -27.620506,
+    "lng": -48.511245,
+    "from": {
+      "lat": -27.6205,
+      "lng": -48.510605
+    },
+    "osm": "way/343118264",
+    "reason": "line"
+  },
+  "trilha-da-antena": {
+    "lat": -27.621498,
+    "lng": -48.515104,
+    "from": {
+      "lat": -27.621627,
+      "lng": -48.515613
+    },
+    "osm": "way/810256578",
+    "reason": "line"
+  },
+  "trilha-da-barra-do-sambaqui": {
+    "lat": -27.471923,
+    "lng": -48.528436,
+    "from": {
+      "lat": -27.472237,
+      "lng": -48.528194
+    },
+    "osm": "way/410010280",
+    "reason": "line"
+  },
+  "trilha-da-lagoa-pequena": {
+    "lat": -27.659837,
+    "lng": -48.476351,
+    "from": {
+      "lat": -27.660199,
+      "lng": -48.476347
+    },
+    "osm": "way/974835427",
+    "reason": "line"
+  },
+  "trilha-das-feiticeiras": {
+    "lat": -27.412517,
+    "lng": -48.412035,
+    "from": {
+      "lat": -27.411629,
+      "lng": -48.409486
+    },
+    "osm": "way/824691021",
+    "reason": "line"
+  },
+  "trilha-de-naufragados": {
+    "lat": -27.825373,
+    "lng": -48.560956,
+    "from": {
+      "lat": -27.825315,
+      "lng": -48.56179
+    },
+    "osm": "way/203425559",
+    "reason": "line"
+  },
+  "trilha-do-dolmen-da-oracao": {
+    "lat": -27.58976,
+    "lng": -48.428883,
+    "from": {
+      "lat": -27.589329,
+      "lng": -48.43019
+    },
+    "osm": "way/661811608",
+    "reason": "line"
+  },
+  "trilha-do-farol": {
+    "lat": -27.834131,
+    "lng": -48.567668,
+    "from": {
+      "lat": -27.833161,
+      "lng": -48.568443
+    },
+    "osm": "way/203425560",
+    "reason": "line"
+  },
+  "trilha-do-macico": {
+    "lat": -27.621119,
+    "lng": -48.497279,
+    "from": {
+      "lat": -27.619871,
+      "lng": -48.502548
+    },
+    "osm": "way/343118267",
+    "reason": "line"
+  },
+  "trilha-do-pocao": {
+    "lat": -27.612881,
+    "lng": -48.504759,
+    "from": {
+      "lat": -27.612881,
+      "lng": -48.505604
+    },
+    "osm": "way/232190484",
+    "reason": "line"
+  },
+  "trilha-face-da-rocha": {
+    "lat": -27.441358,
+    "lng": -48.369591,
+    "from": {
+      "lat": -27.441819,
+      "lng": -48.367722
+    },
+    "osm": "way/410003375",
+    "reason": "line"
+  },
+  "trilha-lagoa-do-peri-sul": {
+    "lat": -27.732944,
+    "lng": -48.512853,
+    "from": {
+      "lat": -27.732907,
+      "lng": -48.511971
+    },
+    "osm": "way/207082915",
+    "reason": "line"
+  },
+  "trilha-parque-estadual-do-rio-vermelho": {
+    "lat": -27.532267,
+    "lng": -48.433837,
+    "from": {
+      "lat": -27.536039,
+      "lng": -48.439917
+    },
+    "osm": "way/661872317",
+    "reason": "line"
+  },
+  "trilha-pelas-pedras": {
+    "lat": -27.430833,
+    "lng": -48.517903,
+    "from": {
+      "lat": -27.431156,
+      "lng": -48.517787
+    },
+    "osm": "way/675205410",
+    "reason": "line"
+  },
+  "trilha-ponta-das-canas": {
+    "lat": -27.390237,
+    "lng": -48.433362,
+    "from": {
+      "lat": -27.391147,
+      "lng": -48.43251
+    },
+    "osm": "way/646323150",
+    "reason": "line"
+  }
+}

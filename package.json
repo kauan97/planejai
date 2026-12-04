@@ -13,6 +13,8 @@
     "typecheck": "tsc --noEmit",
     "metrics": "node scripts/metrics.mjs",
     "data:climate": "tsx src/data/import/climate-run.ts",
+    "data:fix-geo": "tsx src/data/import/fix-geo.ts",
+    "eval:trips": "EVAL_STRICT=1 vitest run src/prototype/trip-personas.test.ts",
     "seo:snapshot": "SEO_SNAPSHOT=1 vitest run src/app/seo.test.ts",
     "test": "vitest run",
     "data:import": "tsx src/data/import/run.ts",

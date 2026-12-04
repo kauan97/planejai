@@ -18,7 +18,6 @@ export type TripMapStop = {
   region: string;
   /** Sunset time for the sunset stop ("19:12"). */
   sunset: string | null;
-  routeUrl: string;
   /** id of the stop in the list (`parada-<day>-<slot>`). */
   anchor: string;
 };
@@ -173,13 +172,16 @@ export function TripMap({
             );
             if (stop.sunset) card.append(line(M.sunset(stop.sunset)));
             if (stop.travel) card.append(line(stop.travel));
-            const actions = document.createElement("div");
-            actions.className = s.tripPopupActions!;
-            const go = Object.assign(document.createElement("button"), { type: "button", textContent: M.showInList });
-            go.onclick = () => showList.current(stop.anchor);
-            const route = Object.assign(document.createElement("a"), { href: stop.routeUrl, target: "_blank", rel: "noopener noreferrer", textContent: M.route });
-            actions.append(go, route);
-            card.append(actions);
+            // Lean popup (04/12/2026): next to the list a click on the pin already shows the stop, and "Rota"
+            // lives in the stop itself. Only phones (map alone on screen) keep the way back to the list.
+            if (!follow.current) {
+              const actions = document.createElement("div");
+              actions.className = s.tripPopupActions!;
+              const go = Object.assign(document.createElement("button"), { type: "button", textContent: M.showInList });
+              go.onclick = () => showList.current(stop.anchor);
+              actions.append(go);
+              card.append(actions);
+            }
             // Next to the list (wide screens), a pin also brings its stop into view in the itinerary.
             el.addEventListener("click", () => {
               if (follow.current) showList.current(stop.anchor);

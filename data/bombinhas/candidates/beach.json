@@ -218,8 +218,8 @@
     "name": "Praia de Bombas",
     "osm": "relation/6423912",
     "geo": {
-      "lat": -27.139122,
-      "lng": -48.506983
+      "lat": -27.140003,
+      "lng": -48.507944
     },
     "neighborhood": "bombas",
     "region": "bombas",
@@ -253,8 +253,8 @@
     "name": "Praia de Bombinhas",
     "osm": "relation/6610356",
     "geo": {
-      "lat": -27.147306,
-      "lng": -48.489447
+      "lat": -27.148139,
+      "lng": -48.489609
     },
     "neighborhood": "centro",
     "region": "centro",
@@ -277,8 +277,8 @@
     "name": "Praia de Canto Grande Mar de Dentro",
     "osm": "relation/6610012",
     "geo": {
-      "lat": -27.193178,
-      "lng": -48.505452
+      "lat": -27.192463,
+      "lng": -48.50444
     },
     "neighborhood": "canto-grande",
     "region": "mariscal",
@@ -301,8 +301,8 @@
     "name": "Praia de Canto Grande Mar de Fora",
     "osm": "relation/6610013",
     "geo": {
-      "lat": -27.194046,
-      "lng": -48.496136
+      "lat": -27.194366,
+      "lng": -48.497173
     },
     "neighborhood": "canto-grande",
     "region": "mariscal",
@@ -325,8 +325,8 @@
     "name": "Praia de Morrinhos",
     "osm": "relation/6610015",
     "geo": {
-      "lat": -27.183629,
-      "lng": -48.5168
+      "lat": -27.183184,
+      "lng": -48.516567
     },
     "neighborhood": "morrinhos",
     "region": "mariscal",
@@ -360,8 +360,8 @@
     "name": "Praia de Quatro Ilhas",
     "osm": "relation/4214085",
     "geo": {
-      "lat": -27.156882,
-      "lng": -48.482984
+      "lat": -27.156291,
+      "lng": -48.484418
     },
     "neighborhood": "quatro-ilhas",
     "region": "centro",
@@ -384,8 +384,8 @@
     "name": "Praia de Zimbros",
     "osm": "relation/6610016",
     "geo": {
-      "lat": -27.181362,
-      "lng": -48.531929
+      "lat": -27.180322,
+      "lng": -48.532037
     },
     "neighborhood": "zimbros",
     "region": "zimbros",
@@ -539,8 +539,8 @@
     "name": "Praia do Mariscal",
     "osm": "relation/6610014",
     "geo": {
-      "lat": -27.177538,
-      "lng": -48.498685
+      "lat": -27.177468,
+      "lng": -48.499543
     },
     "neighborhood": "canto-grande",
     "region": "mariscal",
@@ -598,8 +598,8 @@
     "name": "Praia Retiro dos Padres",
     "osm": "relation/6687876",
     "geo": {
-      "lat": -27.144796,
-      "lng": -48.476068
+      "lat": -27.145023,
+      "lng": -48.476421
     },
     "neighborhood": "centro",
     "region": "centro",

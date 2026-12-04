@@ -28,8 +28,8 @@
     "name": "Trilha da Antena",
     "osm": "way/386838641",
     "geo": {
-      "lat": -26.965601,
-      "lng": -48.634691
+      "lat": -26.965854,
+      "lng": -48.63482
     },
     "neighborhood": "pioneiros",
     "region": "pioneiros",
@@ -79,8 +79,8 @@
     "name": "Trilha da Pedreira",
     "osm": "way/386819012",
     "geo": {
-      "lat": -27.0622,
-      "lng": -48.61879
+      "lat": -27.063207,
+      "lng": -48.619022
     },
     "neighborhood": "ilhota",
     "region": "itapema",
@@ -107,8 +107,8 @@
     "name": "Trilha do Dedega",
     "osm": "way/386791376",
     "geo": {
-      "lat": -27.092203,
-      "lng": -48.656314
+      "lat": -27.090128,
+      "lng": -48.657407
     },
     "neighborhood": null,
     "region": "itapema",
@@ -130,8 +130,8 @@
     "name": "Trilha do Machado",
     "osm": "way/397253478",
     "geo": {
-      "lat": -27.072512,
-      "lng": -48.615265
+      "lat": -27.071453,
+      "lng": -48.614903
     },
     "neighborhood": "sertaozinho",
     "region": "itapema",
@@ -154,8 +154,8 @@
     "name": "Trilha do Pinho",
     "osm": "way/386819811",
     "geo": {
-      "lat": -27.017769,
-      "lng": -48.577713
+      "lat": -27.017539,
+      "lng": -48.577536
     },
     "neighborhood": "estaleiro",
     "region": "interpraias",
@@ -177,8 +177,8 @@
     "name": "Trilha Estaleirinho",
     "osm": "way/386990756",
     "geo": {
-      "lat": -27.043959,
-      "lng": -48.597581
+      "lat": -27.044416,
+      "lng": -48.598641
     },
     "neighborhood": "estaleirinho",
     "region": "interpraias",
@@ -221,8 +221,8 @@
     "name": "Trilha Praia da Faceira",
     "osm": "way/1263349846",
     "geo": {
-      "lat": -26.775361,
-      "lng": -48.598809
+      "lat": -26.775467,
+      "lng": -48.598435
     },
     "neighborhood": "praia-da-armacao-do-itapocoroi",
     "region": "penha",
@@ -263,8 +263,8 @@
     "name": "Trilha Praia Galheta",
     "osm": "way/97537242",
     "geo": {
-      "lat": -26.822892,
-      "lng": -48.604689
+      "lat": -26.82441,
+      "lng": -48.604792
     },
     "neighborhood": "gravata",
     "region": "penha",
@@ -284,8 +284,8 @@
     "name": "Trilha Praia Grossa",
     "osm": "way/386822640",
     "geo": {
-      "lat": -27.087057,
-      "lng": -48.596778
+      "lat": -27.084806,
+      "lng": -48.596228
     },
     "neighborhood": "ilhota",
     "region": "itapema",
@@ -332,8 +332,8 @@
     "name": "Trilha Praia Grossa - BR-101",
     "osm": "way/386822648",
     "geo": {
-      "lat": -27.085874,
-      "lng": -48.599545
+      "lat": -27.085622,
+      "lng": -48.599428
     },
     "neighborhood": "ilhota",
     "region": "itapema",

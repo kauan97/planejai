@@ -69,6 +69,36 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 04/12/2026 (2): avaliação com 50 perfis, coordenadas no lugar certo e popup do mapa
+
+**Avaliação com 50 perfis** (pedido do tech lead depois de um teste de BC low cost com praia deserta que veio caro e com avião):
+- **O que foi montado:**
+  - **casos:** `src/prototype/__fixtures__/trip-personas.json` traz 50 viajantes (famílias com bebê, 3 gerações, idosos, casais, amigos, mochileiros, argentinos e uruguaios, pet, cadeirante, "Me recomende"), com o que digitam e escolhem e o que esperam receber;
+  - **avaliador:** `trip-personas.eval.ts`, rodado por `npm run eval:trips`, aplica as checagens automáticas (orçamento, chegada, praia sossegada, noite, trilha, mar agitado, programas pagos) e gera um relatório para os agentes;
+  - **avaliação qualitativa:** dois `travel-critic` deram nota de 1 a 5 se colocando no lugar de cada pessoa, e o `product-critic` olhou o conjunto.
+- **Correções no motor:**
+  - com Econômico ou Mochileiro, todas as versões chegam e circulam do jeito barato (ônibus de até ~14 h, ônibus urbano);
+  - a categoria Mochileiro é respeitada quando há orçamento, e os programas grátis vêm primeiro para ela;
+  - praia lotada leva −6 para quem pediu sossego ou marcou evitar multidão;
+  - a versão "Sossego" de BC saiu de Meia Praia (lotada) e foi para a Interpraias (base Taquaras);
+  - nunca aparecem duas versões com a mesma base e a mesma categoria, e a versão "gastando menos" desce só um degrau de categoria;
+  - região sem programa (Rio do Rastro) não recebe dia próprio, o que acabou com o "dia livre" em Urubici;
+  - com "jantar e cama" ou com idosos, o jantar é às 19h30 no máximo;
+  - monumento público conta como grátis, e atração sem preço conhecido aparece como "a confirmar" (antes, "R$ 0–40");
+  - **dados com revisão pendente:** novas praias lotadas (norte de Floripa, Canto da Praia) e de mar agitado (Moçambique, Prainha do Leste, Mole, Joaquina; Quatro Ilhas, Mariscal, Morrinhos, Tainha, Cação e Canto Grande, este de mar de fora).
+- **Resultado:** de 41/50 para 48/50 nas checagens automáticas. As 2 falhas que restam ficam até 3,5% acima do teto estimado. O que depende de curadoria ficou nas Pendências do CLAUDE.md.
+
+**Coordenadas:** o Overpass "out center" usa o centro do retângulo do lugar. Em praia em meia-lua, isso cai no mar (a Praia Central de BC estava a 921 m da areia).
+- `npm run data:fix-geo -- --all` lê a geometria na API do OSM e leva o ponto para a borda mais próxima quando ele cai fora da área, ou fica fora da linha da trilha.
+- As correções ficam em `data/<destino>/geo-fixes.json`, e toda importação volta a aplicá-las.
+- 106 lugares foram corrigidos nos 4 destinos.
+
+**Mapa e roteiro:**
+- clicar no número ou no item rola até a parada, o destaque some com fade e o popup fica aberto;
+- rolar com a mão (mais de 120 px) fecha o popup;
+- o popup não tem mais "Ver no roteiro" nem "Rota" no desktop; no celular fica só "Ver no roteiro";
+- o menu ⋯ de restaurante, bar e atração mostra só "Avaliações", que já abre o Google Maps.
+
 ### 04/12/2026: custo que acompanha o roteiro, botões com parceiro, Personalizar vivo e coruja
 
 **Notas:** sem Tripadvisor. O link "Avaliações" (Google Maps) no menu ⋯ resolve.

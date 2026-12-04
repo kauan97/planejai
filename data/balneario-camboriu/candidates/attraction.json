@@ -98,8 +98,8 @@
     "name": "Beto Carrero World",
     "osm": "way/25101921",
     "geo": {
-      "lat": -26.804229,
-      "lng": -48.617468
+      "lat": -26.804241,
+      "lng": -48.618064
     },
     "neighborhood": "praia-da-armacao-do-itapocoroi",
     "region": "penha",
@@ -752,8 +752,8 @@
     "name": "Parque Linear Orla do Centro João Amadeu Russi",
     "osm": "relation/17065517",
     "geo": {
-      "lat": -27.101548,
-      "lng": -48.612962
+      "lat": -27.101683,
+      "lng": -48.61376
     },
     "neighborhood": "centro-itapema",
     "region": "itapema",

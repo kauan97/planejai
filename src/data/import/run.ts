@@ -17,6 +17,7 @@ import { CANDIDATES_DIR, CandidateKind, IdMap, NEIGHBORHOOD_CANDIDATES_FILE, Nei
 import { validate } from "../validate";
 import { createFetcher } from "./http";
 import { ALL_KINDS, importDestination } from "./pipeline";
+import { applyGeoFixes, readGeoFixes } from "./fix-geo";
 
 const { values } = parseArgs({
   options: {
@@ -70,7 +71,9 @@ async function main() {
   const candidatesDir = join(dir, CANDIDATES_DIR);
   mkdirSync(candidatesDir, { recursive: true });
   writeJson(join(candidatesDir, NEIGHBORHOOD_CANDIDATES_FILE), result.neighborhoods);
-  for (const [kind, list] of Object.entries(result.candidates)) writeJson(join(candidatesDir, `${kind}.json`), list);
+  // Places mapped as areas/lines keep the point on their own shape (fix-geo.ts, geo-fixes.json).
+  const geoFixes = readGeoFixes(dir);
+  for (const [kind, list] of Object.entries(result.candidates)) writeJson(join(candidatesDir, `${kind}.json`), applyGeoFixes(list as { id: string; geo: { lat: number; lng: number } }[], geoFixes));
   writeJson(join(dir, "regions.json"), result.regions);
   if (result.climate) writeJson(join(dir, "climate.json"), result.climate);
   writeJson(idsPath, result.ids);

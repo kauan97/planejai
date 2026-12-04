@@ -366,7 +366,7 @@ export const categoryLabel = (c: Category, lang: Lang = "pt") => textOf(lang).ca
 
 function categoryFor(t: TripParams, arrival: Arrival, local: Version["local"], lodgingFactor = 1): { category: Category; reason: string } {
   const V = textOf(t.lang).version;
-  if (t.categoria === "economico" || t.categoria === "conforto" || t.categoria === "luxo") return { category: t.categoria, reason: V.categoryChosen };
+  if (t.categoria === "mochileiro" || t.categoria === "economico" || t.categoria === "conforto" || t.categoria === "luxo") return { category: t.categoria, reason: V.categoryChosen };
   if (!t.orcamento) return { category: "conforto", reason: V.noBudget };
   for (const c of ["luxo", "conforto", "economico", "mochileiro"] as const) {
     if (costsFor(t, c, arrival, local, lodgingFactor).total <= t.orcamento) return { category: c, reason: V.bestFit(fmt(t.orcamento)) };
@@ -389,6 +389,9 @@ function baseOf(a: Archetype): { id: string; name: string; region: string; geo: 
   return { id: n.id, name: n.name === "Centro" ? X.version.centerOf(D.destination.shortName) : n.name, region: n.region!, geo: n.geo };
 }
 
+/** One category down for the cheaper take (Mochileiro stays). */
+const STEP_DOWN: Record<Category, Category> = { luxo: "conforto", conforto: "economico", economico: "mochileiro", mochileiro: "mochileiro" };
+
 export function buildVersions(t: TripParams): Version[] {
   use(t);
   const archetypes = ARCHETYPES[destinoOf(t)];
@@ -407,11 +410,16 @@ export function buildVersions(t: TripParams): Version[] {
     const suggested = baseOf(a);
     const base = hotel ? { ...suggested, name: hotel.name, region: (hotel.region ?? suggested.region) as RegionId, geo: hotel.geo } : suggested;
     const words = X.archetypes[destinoOf(t)]?.[a.id] ?? { title: a.title, pitch: a.pitch };
-    const arrival = arrivalFor(t, cheap);
-    const local = localTransportFor(t, arrival, cheap, base.region);
-    const { category, reason } = cheap
-      ? { category: t.categoria === "mochileiro" ? ("mochileiro" as const) : ("economico" as const), reason: V.cheapest }
-      : categoryFor(t, arrival, local, a.lodgingFactor ?? 1);
+    // Economico/Mochileiro chosen (or the cheaper take): every version arrives and moves around the
+    // budget way (bus up to ~14 h, local bus where there is one), not only the "gastando menos" card
+    // (tech lead's test of 04/12/2026: low-cost friends from SP got a flight in the first version).
+    const frugal = cheap || t.categoria === "economico" || t.categoria === "mochileiro";
+    const arrival = arrivalFor(t, frugal);
+    const local = localTransportFor(t, arrival, frugal, base.region);
+    const chosen = categoryFor(t, arrival, local, a.lodgingFactor ?? 1);
+    // The cheaper take goes one step down, not to the bottom (eval: Luxo R$ 13,7 mil → Econômico R$ 4,1 mil
+    // was another product, not an alternative).
+    const { category, reason } = cheap ? { category: STEP_DOWN[chosen.category], reason: V.cheapest } : chosen;
     return {
       id: cheap ? `${a.id}-economica` : a.id,
       title: cheap ? V.cheaperTitle(words.title) : words.title,
@@ -428,11 +436,22 @@ export function buildVersions(t: TripParams): Version[] {
     };
   };
 
+  // Never two cards alike (eval: "escolha entre A e A"): a version must differ in base or in category.
+  const same = (a: Version, b: Version) => a.baseId === b.baseId && a.category === b.category;
   const main = make(first, false);
-  const versions = [main, make(second, false)];
-  // Third: the cheapest take on the best match (unless the main one is already the cheapest).
+  const versions = [main];
+  for (const a of ranked.slice(1)) {
+    const v = make(a, false);
+    if (!versions.some((x) => same(x, v))) {
+      versions.push(v);
+      break;
+    }
+  }
+  // Third: the one-step-cheaper take on the best match, else the next different archetype.
   const cheap = make(first, true);
-  versions.push(cheap.costs.total < main.costs.total ? cheap : make(ranked[2]!, false));
+  const candidates = [cheap.costs.total < main.costs.total ? cheap : null, ...ranked.slice(1).map((a) => make(a, false))].filter((v): v is Version => v !== null);
+  const third = candidates.find((v) => !versions.some((x) => same(x, v))) ?? make(ranked[2] ?? second, false);
+  versions.push(third);
   return versions;
 }
 
@@ -788,7 +807,8 @@ function beachScore(t: TripParams, p: Candidate, month: number): number | null {
   let s = crowdBias(t, p, month) + completeness(p);
   if (F.beachAccess[p.id] && !trailAllowed(t)) s -= 3;
   if (has(t.lugares, "beach_lively")) s += isSurf(p) || isClassic(p) ? 2 : 0;
-  if (has(t.lugares, "beach_quiet")) s += isClassic(p) || F.crowded.has(p.id) ? 0 : 2;
+  // Quiet beach asked (or crowds to avoid): a packed beach is the last resort, not a tie (50-profile eval).
+  if (has(t.lugares, "beach_quiet") || t.evitar.includes("crowds")) s += F.crowded.has(p.id) ? -6 : isClassic(p) ? 0 : 2;
   return s;
 }
 
@@ -1006,6 +1026,8 @@ function anchorOf(t: TripParams, slot: Slot, sunsetMin: number): number {
       // Intense: straight from the sunset to dinner. Otherwise there is time to go back, shower and rest.
       // Children under 10: dinner right after the sunset, by 20h at the latest (summer sunsets are past 19h).
       if (t.criancas.some((age) => age < 10)) return Math.min(20 * 60, Math.max(19 * 60, sunsetMin + 30));
+      // "Jantar e cama" or older travelers: dinner by 19h30 at the latest (eval: 20h10 for a 72-year-old).
+      if (t.noite.includes("early_night") || t.idosos > 0) return Math.min(19 * 60 + 30, Math.max(18 * 60 + 30, sunsetMin + 20));
       return t.ritmo === "intense" ? Math.max(19 * 60 + 30, sunsetMin + 30) : Math.max(20 * 60, sunsetMin + 75);
     case "night":
       return 21 * 60 + 30;
@@ -1053,7 +1075,9 @@ function dayRegions(t: TripParams, base: RegionId, windFrom: string | null): Reg
   // Small kids, seniors or a slow pace: stay around the base instead of crossing the destination every day.
   const stayClose = hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.ritmo === "relaxed";
   const allowed = stayClose ? new Set<RegionId>([base, ...neighborsOf(base)]) : null;
-  for (const r of wish) if (!order.includes(r) && (!allowed || allowed.has(r))) order.push(r);
+  // A region with almost nothing to do (Rio do Rastro: only the day trip) never gets a day of its own (eval: "dia livre").
+  const programs = (r: RegionId) => [...D.places.beach, ...D.places.attraction, ...D.places.trail].filter((p) => p.region === r).length;
+  for (const r of wish) if (!order.includes(r) && (!allowed || allowed.has(r)) && programs(r) >= 3) order.push(r);
   return Array.from({ length: t.dias }, (_, i) => order[i % order.length]!);
 }
 
@@ -1149,7 +1173,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const bonus = draftFit(slot, p);
     if (bonus === null) return null;
     // "Programas grátis primeiro" (Personalizar): free with a source (beach, viewpoint, fee=no) up, paid down.
-    const free = t.gratis === "free" && slot !== "lunch" && slot !== "dinner" && slot !== "night" ? (placePrice(p, version.category).kind === "free" ? 2 : placePrice(p, version.category).kind === "range" ? -4 : 0) : 0;
+    // Mochileiro gets the same bias without asking: free programs first (50-profile eval, 04/12/2026).
+    const freeFirst = t.gratis === "free" || version.category === "mochileiro";
+    const free = freeFirst && slot !== "lunch" && slot !== "dinner" && slot !== "night" ? (placePrice(p, version.category).kind === "free" ? 2 : placePrice(p, version.category).kind === "range" ? -4 : 0) : 0;
     return score + (baseNeighborhood !== null && p.neighborhood === baseNeighborhood ? 3 : 0) + bonus + free;
   };
   const mountain = D.destination.kind === "mountain";
@@ -1463,7 +1489,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const trail = wantTrail ? pick(specFor("trail", slot, ctx, last), taken) : null;
         if (trail) return add(slot, "trail", trail);
         // "Grátis primeiro": the afternoon is not forced into a (usually paid) attraction; beaches and viewpoints come first.
-        const wantCulture = t.gratis !== "free" && slot === "afternoon" && (has(t.lugares, "culture") || region === "centro");
+        const wantCulture = t.gratis !== "free" && version.category !== "mochileiro" && slot === "afternoon" && (has(t.lugares, "culture") || region === "centro");
         const attraction = wantCulture ? pick(specFor("culture", slot, ctx, last), taken) : null;
         if (attraction) return add(slot, "culture", attraction);
         const seaTemp = D.climate.find((c) => c.region === region && c.month === month)?.sea_temp_c;
@@ -1771,7 +1797,11 @@ export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"):
     const [min, max] = EXAMPLE_ITEM_PRICES.bar[category];
     return range(min, max, P.perPerson);
   }
-  if (p.kind === "attraction") return p.tags.historic === "church" ? { kind: "check", label: P.church } : range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson);
+  // Public monuments, memorials and street art: no ticket (50-profile eval: "Monumento à Rendeira R$ 0–40").
+  if (p.kind === "attraction" && (/^(monument|memorial)$/.test(p.tags.historic ?? "") || p.tags.tourism === "artwork")) return { kind: "free", label: P.free };
+  // Attraction without a known fee: "a confirmar" (50-profile eval: "R$ 0–40" told the traveler nothing and
+  // inflated or deflated the sum). Churches keep their own wording.
+  if (p.kind === "attraction") return p.tags.historic === "church" ? { kind: "check", label: P.church } : p.tags.fee === "yes" ? range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson) : { kind: "check", label: P.unknown };
   if (p.kind === "lodging") return lodgingPrice(category, lang);
   return { kind: "check", label: P.unknown };
 }

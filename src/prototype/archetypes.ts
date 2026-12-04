@@ -131,9 +131,11 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
     },
     {
       id: "sossego",
-      title: "Sossego em Meia Praia",
-      base: "meia-praia",
-      pitch: "Orla longa de Itapema e mar calmo, com as praias agrestes da Interpraias no caminho para BC",
+      // 50-profile eval (04/12/2026): Meia Praia is packed in summer (local-facts crowded); the quiet take is the
+      // Interpraias, between BC and Itapema (Taquaras, Estaleiro), 15 min from the Centro.
+      title: "Sossego na Interpraias",
+      base: "taquaras",
+      pitch: "Praias agrestes de Taquaras e Estaleiro, mar azul e pousadas tranquilas, a 15 minutos do Centro de BC",
       score: (t) => pts(has(t.lugares, "beach_quiet"), 3) + pts(t.badalado === "hidden", 2) + pts(t.evitar.includes("crowds"), 1) + pts(t.ritmo === "relaxed", 1) + pts(has(t.lugares, "gastronomy"), 1),
     },
   ],

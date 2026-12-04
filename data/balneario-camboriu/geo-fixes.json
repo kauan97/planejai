@@ -1,0 +1,272 @@
+{
+  "beto-carrero-world": {
+    "lat": -26.804241,
+    "lng": -48.618064,
+    "from": {
+      "lat": -26.804229,
+      "lng": -48.617468
+    },
+    "osm": "way/25101921",
+    "reason": "outside"
+  },
+  "canto-da-praia": {
+    "lat": -27.091873,
+    "lng": -48.609108,
+    "from": {
+      "lat": -27.093056,
+      "lng": -48.608397
+    },
+    "osm": "relation/6423905",
+    "reason": "outside"
+  },
+  "meia-praia": {
+    "lat": -27.127635,
+    "lng": -48.600715,
+    "from": {
+      "lat": -27.126371,
+      "lng": -48.598657
+    },
+    "osm": "relation/6328134",
+    "reason": "outside"
+  },
+  "parque-linear-orla-do-centro-joao-amadeu-russi": {
+    "lat": -27.101683,
+    "lng": -48.61376,
+    "from": {
+      "lat": -27.101548,
+      "lng": -48.612962
+    },
+    "osm": "relation/17065517",
+    "reason": "outside"
+  },
+  "praia-alegre": {
+    "lat": -26.772312,
+    "lng": -48.656725,
+    "from": {
+      "lat": -26.771871,
+      "lng": -48.656644
+    },
+    "osm": "relation/6480699",
+    "reason": "outside"
+  },
+  "praia-central": {
+    "lat": -27.101655,
+    "lng": -48.613533,
+    "from": {
+      "lat": -27.101542,
+      "lng": -48.612605
+    },
+    "osm": "relation/6423909",
+    "reason": "outside"
+  },
+  "praia-central-centro": {
+    "lat": -26.990882,
+    "lng": -48.628294,
+    "from": {
+      "lat": -26.988898,
+      "lng": -48.619278
+    },
+    "osm": "relation/12335414",
+    "reason": "outside"
+  },
+  "praia-da-armacao": {
+    "lat": -26.78682,
+    "lng": -48.624788,
+    "from": {
+      "lat": -26.782636,
+      "lng": -48.621869
+    },
+    "osm": "relation/6480705",
+    "reason": "outside"
+  },
+  "praia-da-armacao-do-itapocoroi": {
+    "lat": -26.785221,
+    "lng": -48.602857,
+    "from": {
+      "lat": -26.78484,
+      "lng": -48.603585
+    },
+    "osm": "relation/6480704",
+    "reason": "outside"
+  },
+  "praia-da-ilhota": {
+    "lat": -27.076043,
+    "lng": -48.594734,
+    "from": {
+      "lat": -27.075822,
+      "lng": -48.593178
+    },
+    "osm": "relation/6423911",
+    "reason": "outside"
+  },
+  "praia-da-saudade": {
+    "lat": -26.765636,
+    "lng": -48.643944,
+    "from": {
+      "lat": -26.765243,
+      "lng": -48.643509
+    },
+    "osm": "relation/6480707",
+    "reason": "outside"
+  },
+  "praia-de-sao-miguel": {
+    "lat": -26.825454,
+    "lng": -48.61321,
+    "from": {
+      "lat": -26.825982,
+      "lng": -48.613269
+    },
+    "osm": "relation/6480713",
+    "reason": "outside"
+  },
+  "praia-de-taquaras": {
+    "lat": -27.007128,
+    "lng": -48.581113,
+    "from": {
+      "lat": -27.006897,
+      "lng": -48.580437
+    },
+    "osm": "relation/6480788",
+    "reason": "outside"
+  },
+  "praia-do-estaleiro": {
+    "lat": -27.031085,
+    "lng": -48.58153,
+    "from": {
+      "lat": -27.031021,
+      "lng": -48.580113
+    },
+    "osm": "relation/6480791",
+    "reason": "outside"
+  },
+  "praia-do-monge": {
+    "lat": -26.796776,
+    "lng": -48.590938,
+    "from": {
+      "lat": -26.797314,
+      "lng": -48.590696
+    },
+    "osm": "relation/6480720",
+    "reason": "outside"
+  },
+  "praia-do-porto": {
+    "lat": -27.06383,
+    "lng": -48.594237,
+    "from": {
+      "lat": -27.063856,
+      "lng": -48.59353
+    },
+    "osm": "relation/6048314",
+    "reason": "outside"
+  },
+  "praia-grande": {
+    "lat": -26.781316,
+    "lng": -48.596578,
+    "from": {
+      "lat": -26.781112,
+      "lng": -48.593628
+    },
+    "osm": "relation/6480701",
+    "reason": "outside"
+  },
+  "trilha-da-antena": {
+    "lat": -26.965854,
+    "lng": -48.63482,
+    "from": {
+      "lat": -26.965601,
+      "lng": -48.634691
+    },
+    "osm": "way/386838641",
+    "reason": "line"
+  },
+  "trilha-da-pedreira": {
+    "lat": -27.063207,
+    "lng": -48.619022,
+    "from": {
+      "lat": -27.0622,
+      "lng": -48.61879
+    },
+    "osm": "way/386819012",
+    "reason": "line"
+  },
+  "trilha-do-dedega": {
+    "lat": -27.090128,
+    "lng": -48.657407,
+    "from": {
+      "lat": -27.092203,
+      "lng": -48.656314
+    },
+    "osm": "way/386791376",
+    "reason": "line"
+  },
+  "trilha-do-machado": {
+    "lat": -27.071453,
+    "lng": -48.614903,
+    "from": {
+      "lat": -27.072512,
+      "lng": -48.615265
+    },
+    "osm": "way/397253478",
+    "reason": "line"
+  },
+  "trilha-do-pinho": {
+    "lat": -27.017539,
+    "lng": -48.577536,
+    "from": {
+      "lat": -27.017769,
+      "lng": -48.577713
+    },
+    "osm": "way/386819811",
+    "reason": "line"
+  },
+  "trilha-estaleirinho": {
+    "lat": -27.044416,
+    "lng": -48.598641,
+    "from": {
+      "lat": -27.043959,
+      "lng": -48.597581
+    },
+    "osm": "way/386990756",
+    "reason": "line"
+  },
+  "trilha-praia-da-faceira": {
+    "lat": -26.775467,
+    "lng": -48.598435,
+    "from": {
+      "lat": -26.775361,
+      "lng": -48.598809
+    },
+    "osm": "way/1263349846",
+    "reason": "line"
+  },
+  "trilha-praia-galheta": {
+    "lat": -26.82441,
+    "lng": -48.604792,
+    "from": {
+      "lat": -26.822892,
+      "lng": -48.604689
+    },
+    "osm": "way/97537242",
+    "reason": "line"
+  },
+  "trilha-praia-grossa": {
+    "lat": -27.084806,
+    "lng": -48.596228,
+    "from": {
+      "lat": -27.087057,
+      "lng": -48.596778
+    },
+    "osm": "way/386822640",
+    "reason": "line"
+  },
+  "trilha-praia-grossa-br-101": {
+    "lat": -27.085622,
+    "lng": -48.599428,
+    "from": {
+      "lat": -27.085874,
+      "lng": -48.599545
+    },
+    "osm": "way/386822648",
+    "reason": "line"
+  }
+}

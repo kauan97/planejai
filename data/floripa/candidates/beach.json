@@ -5,8 +5,8 @@
     "name": "Jurerê",
     "osm": "relation/3418711",
     "geo": {
-      "lat": -27.434902,
-      "lng": -48.498177
+      "lat": -27.436975,
+      "lng": -48.498579
     },
     "neighborhood": "jurere",
     "region": "norte",
@@ -74,8 +74,8 @@
     "name": "Praia Brava",
     "osm": "relation/6436272",
     "geo": {
-      "lat": -27.399279,
-      "lng": -48.412915
+      "lat": -27.399518,
+      "lng": -48.413445
     },
     "neighborhood": "praia-brava",
     "region": "norte",
@@ -99,8 +99,8 @@
     "name": "Praia Comprida",
     "osm": "way/1575839458",
     "geo": {
-      "lat": -27.514774,
-      "lng": -48.515994
+      "lat": -27.514792,
+      "lng": -48.515269
     },
     "neighborhood": "santo-antonio-de-lisboa",
     "region": "norte",
@@ -122,8 +122,8 @@
     "name": "Praia da Armação",
     "osm": "relation/6442370",
     "geo": {
-      "lat": -27.736022,
-      "lng": -48.506638
+      "lat": -27.736029,
+      "lng": -48.507745
     },
     "neighborhood": "armacao",
     "region": "sul",
@@ -169,8 +169,8 @@
     "name": "Praia da Barra da Lagoa",
     "osm": "relation/4199191",
     "geo": {
-      "lat": -27.57132,
-      "lng": -48.425775
+      "lat": -27.571738,
+      "lng": -48.426482
     },
     "neighborhood": "barra-da-lagoa",
     "region": "leste",
@@ -193,8 +193,8 @@
     "name": "Praia da Barra do Sambaqui",
     "osm": "relation/6464179",
     "geo": {
-      "lat": -27.488346,
-      "lng": -48.538509
+      "lat": -27.488525,
+      "lng": -48.537773
     },
     "neighborhood": "sambaqui",
     "region": "norte",
@@ -217,8 +217,8 @@
     "name": "Praia da Cachoeira do Bom Jesus",
     "osm": "relation/6448200",
     "geo": {
-      "lat": -27.418918,
-      "lng": -48.438625
+      "lat": -27.4215,
+      "lng": -48.436941
     },
     "neighborhood": "cachoeira-do-bom-jesus",
     "region": "norte",
@@ -276,8 +276,8 @@
     "name": "Praia da Caiacanga-Açu Sul",
     "osm": "relation/6701168",
     "geo": {
-      "lat": -27.7659,
-      "lng": -48.57662
+      "lat": -27.76521,
+      "lng": -48.576164
     },
     "neighborhood": "ribeirao-da-ilha",
     "region": "sul",
@@ -324,8 +324,8 @@
     "name": "Praia da Daniela",
     "osm": "relation/6464169",
     "geo": {
-      "lat": -27.448872,
-      "lng": -48.533084
+      "lat": -27.447169,
+      "lng": -48.53403
     },
     "neighborhood": "daniela",
     "region": "norte",
@@ -383,8 +383,8 @@
     "name": "Praia da Galheta",
     "osm": "relation/6455058",
     "geo": {
-      "lat": -27.593484,
-      "lng": -48.424506
+      "lat": -27.592497,
+      "lng": -48.425055
     },
     "neighborhood": "barra-da-lagoa",
     "region": "leste",
@@ -429,8 +429,8 @@
     "name": "Praia da Joaquina",
     "osm": "relation/6455059",
     "geo": {
-      "lat": -27.634466,
-      "lng": -48.453201
+      "lat": -27.633876,
+      "lng": -48.453831
     },
     "neighborhood": "lagoa-da-conceicao",
     "region": "lagoa",
@@ -476,8 +476,8 @@
     "name": "Praia da Lagoinha",
     "osm": "relation/13184048",
     "geo": {
-      "lat": -27.388935,
-      "lng": -48.424903
+      "lat": -27.38923,
+      "lng": -48.424956
     },
     "neighborhood": "ponta-das-canas",
     "region": "norte",
@@ -511,8 +511,8 @@
     "name": "Praia da Lagoinha do Leste",
     "osm": "relation/6442368",
     "geo": {
-      "lat": -27.773895,
-      "lng": -48.48549
+      "lat": -27.77353,
+      "lng": -48.486177
     },
     "neighborhood": "pantano-do-sul",
     "region": "sul",
@@ -556,8 +556,8 @@
     "name": "Praia da Saudade",
     "osm": "relation/7889565",
     "geo": {
-      "lat": -27.611642,
-      "lng": -48.579626
+      "lat": -27.611023,
+      "lng": -48.579819
     },
     "neighborhood": "coqueiros",
     "region": "continente",
@@ -604,8 +604,8 @@
     "name": "Praia das Palmeiras",
     "osm": "relation/8311414",
     "geo": {
-      "lat": -27.616045,
-      "lng": -48.595728
+      "lat": -27.615754,
+      "lng": -48.595641
     },
     "neighborhood": "itaguacu",
     "region": "continente",
@@ -672,8 +672,8 @@
     "name": "Praia de Canasvieiras",
     "osm": "relation/6436280",
     "geo": {
-      "lat": -27.426823,
-      "lng": -48.461136
+      "lat": -27.427154,
+      "lng": -48.461108
     },
     "neighborhood": "canasvieiras",
     "region": "norte",
@@ -717,8 +717,8 @@
     "name": "Praia de Ponta das Canas",
     "osm": "relation/4453499",
     "geo": {
-      "lat": -27.402911,
-      "lng": -48.43186
+      "lat": -27.402132,
+      "lng": -48.429184
     },
     "neighborhood": "ponta-das-canas",
     "region": "norte",
@@ -777,8 +777,8 @@
     "name": "Praia do Bom Abrigo",
     "osm": "relation/6464173",
     "geo": {
-      "lat": -27.611829,
-      "lng": -48.59747
+      "lat": -27.611651,
+      "lng": -48.597228
     },
     "neighborhood": "bom-abrigo",
     "region": "continente",
@@ -821,8 +821,8 @@
     "name": "Praia do Cacupé Grande",
     "osm": "relation/9244984",
     "geo": {
-      "lat": -27.542536,
-      "lng": -48.525557
+      "lat": -27.54215,
+      "lng": -48.525258
     },
     "neighborhood": "cacupe",
     "region": "norte",
@@ -845,8 +845,8 @@
     "name": "Praia do Campeche",
     "osm": "relation/6455060",
     "geo": {
-      "lat": -27.685981,
-      "lng": -48.485816
+      "lat": -27.687171,
+      "lng": -48.481153
     },
     "neighborhood": "campeche",
     "region": "sul",
@@ -1030,8 +1030,8 @@
     "name": "Praia do Matadeiro",
     "osm": "relation/6442371",
     "geo": {
-      "lat": -27.754448,
-      "lng": -48.49807
+      "lat": -27.754644,
+      "lng": -48.498576
     },
     "neighborhood": "armacao",
     "region": "sul",
@@ -1077,8 +1077,8 @@
     "name": "Praia do Meio",
     "osm": "relation/9259456",
     "geo": {
-      "lat": -27.613854,
-      "lng": -48.584878
+      "lat": -27.613565,
+      "lng": -48.585049
     },
     "neighborhood": "coqueiros",
     "region": "continente",
@@ -1101,8 +1101,8 @@
     "name": "Praia do Moçambique",
     "osm": "relation/4278016",
     "geo": {
-      "lat": -27.524148,
-      "lng": -48.40533
+      "lat": -27.519676,
+      "lng": -48.414539
     },
     "neighborhood": "mocambique",
     "region": "leste",
@@ -1148,8 +1148,8 @@
     "name": "Praia do Morro das Pedras",
     "osm": "relation/6872878",
     "geo": {
-      "lat": -27.710704,
-      "lng": -48.499496
+      "lat": -27.71056,
+      "lng": -48.499837
     },
     "neighborhood": "morro-das-pedras",
     "region": "sul",
@@ -1193,8 +1193,8 @@
     "name": "Praia do Pântano do Sul",
     "osm": "relation/6464167",
     "geo": {
-      "lat": -27.785795,
-      "lng": -48.518795
+      "lat": -27.782686,
+      "lng": -48.520879
     },
     "neighborhood": "pantano-do-sul",
     "region": "sul",
@@ -1320,8 +1320,8 @@
     "name": "Praia do Rio Tavares",
     "osm": "relation/13108776",
     "geo": {
-      "lat": -27.654372,
-      "lng": -48.467791
+      "lat": -27.653766,
+      "lng": -48.468695
     },
     "neighborhood": "rio-tavares",
     "region": "sul",
@@ -1346,8 +1346,8 @@
     "name": "Praia do Rita",
     "osm": "relation/6942488",
     "geo": {
-      "lat": -27.722963,
-      "lng": -48.564139
+      "lat": -27.722792,
+      "lng": -48.563859
     },
     "neighborhood": "ribeirao-da-ilha",
     "region": "sul",
@@ -1394,8 +1394,8 @@
     "name": "Praia do Santinho",
     "osm": "relation/6448201",
     "geo": {
-      "lat": -27.458016,
-      "lng": -48.373986
+      "lat": -27.457795,
+      "lng": -48.374654
     },
     "neighborhood": "santinho",
     "region": "norte",
@@ -1463,8 +1463,8 @@
     "name": "Praia do Teodoro",
     "osm": "relation/9244983",
     "geo": {
-      "lat": -27.537129,
-      "lng": -48.528661
+      "lat": -27.536706,
+      "lng": -48.528984
     },
     "neighborhood": "cacupe",
     "region": "norte",
@@ -1511,8 +1511,8 @@
     "name": "Praia dos Ingleses",
     "osm": "relation/6435396",
     "geo": {
-      "lat": -27.429482,
-      "lng": -48.386915
+      "lat": -27.433668,
+      "lng": -48.392633
     },
     "neighborhood": "ingleses",
     "region": "norte",

@@ -369,7 +369,6 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       travel: x.travel ? `~${x.travel.minutes} min · ${String(x.travel.km).replace(".", ",")} km ${k === 0 ? I.fromLodging : I.fromPrevious}` : null,
       region: regionLabelOf(destino, x.place.region ?? d.region, lang),
       sunset: x.slot === "sunset" ? d.sunset : null,
-      routeUrl: directionsUrl(x.from, x.place.geo),
       anchor: `parada-${d.number}-${x.slot}`,
     })),
   }));
@@ -382,6 +381,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const [highlightStop, setHighlightStop] = useState<string | null>(null);
   /** Our own smooth scroll to the stop must not count as the traveler scrolling away. */
   const autoScrollUntil = useRef(0);
+  /** Where the list stopped after our scroll: small nudges (the map's chip bar) do not count, ~a screen third does. */
+  const settledAt = useRef<number | null>(null);
   const highlightTimer = useRef<number | undefined>(undefined);
   const showInList = (anchor: string) => {
     setView("list");
@@ -393,15 +394,24 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       highlightTimer.current = window.setTimeout(() => setHighlightStop(null), 2600);
       const el = document.getElementById(anchor);
       if (!el) return;
-      autoScrollUntil.current = Date.now() + 1200;
+      // Ignore scroll events until our smooth scroll ends ("scrollend"; 3 s fallback where it is not supported).
+      autoScrollUntil.current = Date.now() + 3000;
+      const settle = () => {
+        autoScrollUntil.current = Date.now() + 150;
+        settledAt.current = window.scrollY;
+        window.removeEventListener("scrollend", settle);
+      };
+      window.addEventListener("scrollend", settle);
       el.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   };
   // Scrolling the itinerary (by hand) closes the popup of the picked stop.
   useEffect(() => {
     if (!selectedStop) return;
+    settledAt.current = window.scrollY;
     const onScroll = () => {
-      if (Date.now() > autoScrollUntil.current) setSelectedStop(null);
+      if (Date.now() <= autoScrollUntil.current) return;
+      if (settledAt.current === null || Math.abs(window.scrollY - settledAt.current) > 120) setSelectedStop(null);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -1559,6 +1569,8 @@ function StopView({
   const { lang, t, T } = useI18n();
   const X = t.stop;
   const site = websiteOf(place);
+  /** Restaurants, bars and attractions: "Avaliações" (Google Maps) is the place page; the others get "Google Maps". */
+  const hasReviews = place.kind === "restaurant" || place.kind === "bar" || place.kind === "attraction";
   const kindGuide = useContext(GuidesContext)[destino]?.byKind[place.kind];
   const position = Math.max(1, stop.alternatives.indexOf(place.id) + 1);
   const optionLabel = X.option(position, Math.max(stop.alternatives.length, position));
@@ -1732,7 +1744,7 @@ function StopView({
             </summary>
             <div className={s.moreMenu}>
               {stop.description && <p className={s.moreDesc}>{stripSource(stop.description)}</p>}
-              {(place.kind === "restaurant" || place.kind === "bar" || place.kind === "attraction") && (
+              {hasReviews && (
                 <a href={reviewsUrl(place, city)} {...EXT}>
                   <Icon name="star" size={16} />
                   {X.reviews}
@@ -1746,11 +1758,14 @@ function StopView({
                   <NewTab />
                 </a>
               )}
-              <a href={mapsUrl(place)} {...EXT}>
-                <Icon name="map" size={16} />
-                {X.googleMaps}
-                <NewTab />
-              </a>
+              {/* "Avaliações" already opens the place on Google Maps: one link, not two (04/12/2026). */}
+              {!hasReviews && (
+                <a href={mapsUrl(place)} {...EXT}>
+                  <Icon name="map" size={16} />
+                  {X.googleMaps}
+                  <NewTab />
+                </a>
+              )}
               <a href={wazeUrl(place.geo)} {...EXT}>
                 <Icon name="navigation" size={16} />
                 {X.waze}

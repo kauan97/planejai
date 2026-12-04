@@ -1,0 +1,152 @@
+{
+  "praia-de-bombas": {
+    "lat": -27.140003,
+    "lng": -48.507944,
+    "from": {
+      "lat": -27.139122,
+      "lng": -48.506983
+    },
+    "osm": "relation/6423912",
+    "reason": "outside"
+  },
+  "praia-de-bombinhas": {
+    "lat": -27.148139,
+    "lng": -48.489609,
+    "from": {
+      "lat": -27.147306,
+      "lng": -48.489447
+    },
+    "osm": "relation/6610356",
+    "reason": "outside"
+  },
+  "praia-de-canto-grande-mar-de-dentro": {
+    "lat": -27.192463,
+    "lng": -48.50444,
+    "from": {
+      "lat": -27.193178,
+      "lng": -48.505452
+    },
+    "osm": "relation/6610012",
+    "reason": "outside"
+  },
+  "praia-de-canto-grande-mar-de-fora": {
+    "lat": -27.194366,
+    "lng": -48.497173,
+    "from": {
+      "lat": -27.194046,
+      "lng": -48.496136
+    },
+    "osm": "relation/6610013",
+    "reason": "outside"
+  },
+  "praia-de-morrinhos": {
+    "lat": -27.183184,
+    "lng": -48.516567,
+    "from": {
+      "lat": -27.183629,
+      "lng": -48.5168
+    },
+    "osm": "relation/6610015",
+    "reason": "outside"
+  },
+  "praia-de-quatro-ilhas": {
+    "lat": -27.156291,
+    "lng": -48.484418,
+    "from": {
+      "lat": -27.156882,
+      "lng": -48.482984
+    },
+    "osm": "relation/4214085",
+    "reason": "outside"
+  },
+  "praia-de-zimbros": {
+    "lat": -27.180322,
+    "lng": -48.532037,
+    "from": {
+      "lat": -27.181362,
+      "lng": -48.531929
+    },
+    "osm": "relation/6610016",
+    "reason": "outside"
+  },
+  "praia-do-mariscal": {
+    "lat": -27.177468,
+    "lng": -48.499543,
+    "from": {
+      "lat": -27.177538,
+      "lng": -48.498685
+    },
+    "osm": "relation/6610014",
+    "reason": "outside"
+  },
+  "praia-retiro-dos-padres": {
+    "lat": -27.145023,
+    "lng": -48.476421,
+    "from": {
+      "lat": -27.144796,
+      "lng": -48.476068
+    },
+    "osm": "relation/6687876",
+    "reason": "outside"
+  },
+  "trilha-da-costeira-de-zimbros": {
+    "lat": -27.197653,
+    "lng": -48.56234,
+    "from": {
+      "lat": -27.196651,
+      "lng": -48.563654
+    },
+    "osm": "way/92736143",
+    "reason": "line"
+  },
+  "trilha-da-galheta": {
+    "lat": -27.123791,
+    "lng": -48.51172,
+    "from": {
+      "lat": -27.124557,
+      "lng": -48.510915
+    },
+    "osm": "way/93570670",
+    "reason": "line"
+  },
+  "trilha-de-quatro-ilhas": {
+    "lat": -27.15807,
+    "lng": -48.48526,
+    "from": {
+      "lat": -27.158157,
+      "lng": -48.484504
+    },
+    "osm": "way/453521733",
+    "reason": "line"
+  },
+  "trilha-do-retiro-dos-padres": {
+    "lat": -27.149893,
+    "lng": -48.474312,
+    "from": {
+      "lat": -27.14909,
+      "lng": -48.475754
+    },
+    "osm": "way/453523833",
+    "reason": "line"
+  },
+  "trilha-ecologica-morro-do-macaco": {
+    "lat": -27.203081,
+    "lng": -48.496552,
+    "from": {
+      "lat": -27.202482,
+      "lng": -48.496918
+    },
+    "osm": "way/111508357",
+    "reason": "line"
+  },
+  "trilha-ecologica-tainha": {
+    "lat": -27.208465,
+    "lng": -48.502603,
+    "from": {
+      "lat": -27.206808,
+      "lng": -48.503647
+    },
+    "osm": "way/336938255",
+    "reason": "line"
+  }
+}

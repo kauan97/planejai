@@ -5,8 +5,8 @@
     "name": "Canto da Praia",
     "osm": "relation/6423905",
     "geo": {
-      "lat": -27.093056,
-      "lng": -48.608397
+      "lat": -27.091873,
+      "lng": -48.609108
     },
     "neighborhood": "centro-itapema",
     "region": "itapema",
@@ -77,8 +77,8 @@
     "name": "Meia Praia",
     "osm": "relation/6328134",
     "geo": {
-      "lat": -27.126371,
-      "lng": -48.598657
+      "lat": -27.127635,
+      "lng": -48.600715
     },
     "neighborhood": "meia-praia",
     "region": "meia-praia",
@@ -101,8 +101,8 @@
     "name": "Praia Alegre",
     "osm": "relation/6480699",
     "geo": {
-      "lat": -26.771871,
-      "lng": -48.656644
+      "lat": -26.772312,
+      "lng": -48.656725
     },
     "neighborhood": "centro-penha",
     "region": "penha",
@@ -149,8 +149,8 @@
     "name": "Praia Central",
     "osm": "relation/6423909",
     "geo": {
-      "lat": -27.101542,
-      "lng": -48.612605
+      "lat": -27.101655,
+      "lng": -48.613533
     },
     "neighborhood": "centro-itapema",
     "region": "itapema",
@@ -185,8 +185,8 @@
     "name": "Praia Central",
     "osm": "relation/12335414",
     "geo": {
-      "lat": -26.988898,
-      "lng": -48.619278
+      "lat": -26.990882,
+      "lng": -48.628294
     },
     "neighborhood": "centro",
     "region": "centro",
@@ -209,8 +209,8 @@
     "name": "Praia da Armação",
     "osm": "relation/6480705",
     "geo": {
-      "lat": -26.782636,
-      "lng": -48.621869
+      "lat": -26.78682,
+      "lng": -48.624788
     },
     "neighborhood": "praia-da-armacao-do-itapocoroi",
     "region": "penha",
@@ -233,8 +233,8 @@
     "name": "Praia da Armação do Itapocorói",
     "osm": "relation/6480704",
     "geo": {
-      "lat": -26.78484,
-      "lng": -48.603585
+      "lat": -26.785221,
+      "lng": -48.602857
     },
     "neighborhood": "praia-da-armacao-do-itapocoroi",
     "region": "penha",
@@ -280,8 +280,8 @@
     "name": "Praia da Ilhota",
     "osm": "relation/6423911",
     "geo": {
-      "lat": -27.075822,
-      "lng": -48.593178
+      "lat": -27.076043,
+      "lng": -48.594734
     },
     "neighborhood": "ilhota",
     "region": "itapema",
@@ -340,8 +340,8 @@
     "name": "Praia da Saudade",
     "osm": "relation/6480707",
     "geo": {
-      "lat": -26.765243,
-      "lng": -48.643509
+      "lat": -26.765636,
+      "lng": -48.643944
     },
     "neighborhood": "centro-penha",
     "region": "penha",
@@ -422,8 +422,8 @@
     "name": "Praia de São Miguel",
     "osm": "relation/6480713",
     "geo": {
-      "lat": -26.825982,
-      "lng": -48.613269
+      "lat": -26.825454,
+      "lng": -48.61321
     },
     "neighborhood": "gravata",
     "region": "penha",
@@ -446,8 +446,8 @@
     "name": "Praia de Taquaras",
     "osm": "relation/6480788",
     "geo": {
-      "lat": -27.006897,
-      "lng": -48.580437
+      "lat": -27.007128,
+      "lng": -48.581113
     },
     "neighborhood": "taquaras",
     "region": "interpraias",
@@ -589,8 +589,8 @@
     "name": "Praia do Estaleiro",
     "osm": "relation/6480791",
     "geo": {
-      "lat": -27.031021,
-      "lng": -48.580113
+      "lat": -27.031085,
+      "lng": -48.58153
     },
     "neighborhood": "estaleiro",
     "region": "interpraias",
@@ -648,8 +648,8 @@
     "name": "Praia Do Monge",
     "osm": "relation/6480720",
     "geo": {
-      "lat": -26.797314,
-      "lng": -48.590696
+      "lat": -26.796776,
+      "lng": -48.590938
     },
     "neighborhood": "praia-da-armacao-do-itapocoroi",
     "region": "penha",
@@ -719,8 +719,8 @@
     "name": "Praia do Porto",
     "osm": "relation/6048314",
     "geo": {
-      "lat": -27.063856,
-      "lng": -48.59353
+      "lat": -27.06383,
+      "lng": -48.594237
     },
     "neighborhood": "ilhota",
     "region": "itapema",
@@ -767,8 +767,8 @@
     "name": "Praia Grande",
     "osm": "relation/6480701",
     "geo": {
-      "lat": -26.781112,
-      "lng": -48.593628
+      "lat": -26.781316,
+      "lng": -48.596578
     },
     "neighborhood": "praia-da-armacao-do-itapocoroi",
     "region": "penha",

@@ -449,6 +449,14 @@ Use só as contas pessoais abaixo. Nunca use as contas do trabalho nem mencione 
   - **nascer do sol** num mirante voltado a leste, mais forte na serra de maio a setembro (horário pelo NOAA);
   - **troca automática do dia por chuva** (usar a previsão MET Norway para levar praia/trilha ao dia seco e cair no plano B), junto com o pedido de "previsão mudando o roteiro";
   - **pet com regra de praia por município** (só como aviso até haver fonte da legislação municipal).
+- **Avaliação de 50 perfis (04/12/2026, `npm run eval:trips`, relatório em `.cache/eval/trip-personas.md`), o que falta e depende de curadoria:**
+  - **noite de verdade:** catálogo sem baladas/clubes (Green Valley, Warung) nem blocos de Carnaval; quem pede `party` recebe bar de jantar;
+  - **serra:** vinícolas (São Joaquim), cafés coloniais, hospedagem com lareira/hidromassagem/pet, Avencal e Véu de Noiva mais visíveis; Corvo Branco aparece em quase todo roteiro de Urubici (variar e avisar estrada de terra/gelo); Urubici sem carro (idoso de ônibus) não funciona: avisar ou filtrar;
+  - **avisos de época:** Réveillon, Carnaval, feriados, TPA de Bombinhas, fila de carro, água fria fora do verão, restaurantes fechados na baixa;
+  - **acessibilidade e pet:** praia com calçadão/acesso para cadeirante; Beto Carrero não aceita cães (avisar);
+  - **passeios pagos de conforto/luxo:** barco, mergulho (Bombinhas), vinícola;
+  - **"Me recomende":** descartar destino cujo piso não cabe no orçamento e explicar a escolha (`recommend.ts`);
+  - **início do dia por perfil:** nascer do sol para fotógrafo, trilha longa cedo; limitar pôr do sol a 2–3 por viagem com criança pequena.
 - **Pedidos da entrevista com a agência (03/12/2026), adiados:** número do voo → horário (API de voos), datas digitadas no "Conte sua viagem", previsão do tempo mudando atrações, quartos/quarto família e comodidades nos filtros de hotel (o filtro de quartos e nota 7+ já entrou), estacionamento perto da atração.
 - **Cadastros de afiliado (pessoa física), a fazer pelo tech lead:** Travelpayouts, Civitatis e Awin BR (detalhes em docs/plano-monetizacao.md). Ao aprovar, pôr o id em `src/prototype/affiliates.ts` e testar o link num celular.
 - Revisar a tabela bairro → região em `data/floripa/neighborhood-regions.json`, porque a divisão foi um palpite.
