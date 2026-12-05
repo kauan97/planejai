@@ -21,8 +21,8 @@ export type BookingLink = { id: ProgramId; label: string; url: string; affiliate
  */
 export function withPartners(links: BookingLink[]): BookingLink[] {
   return links.slice(0, 2).map((l) => {
-    const a = AFFILIATES[l.id];
-    return a ? { ...l, url: a.wrap(l.url), affiliate: true } : l;
+    const tracked = AFFILIATES[l.id]?.wrap(l.url) ?? null;
+    return tracked ? { ...l, url: tracked, affiliate: true } : l;
   });
 }
 
@@ -82,7 +82,7 @@ export function stayLinks(q: StayQuery): BookingLink[] {
 }
 
 export type TripQuery =
-  | { mode: "flight"; from: string; to: string; depart: string; back: string; adults: number; kidAges: number[] }
+  | { mode: "flight"; from: string; to: string; depart: string; back: string; adults: number; kidAges: number[]; lang?: "pt" | "es" }
   | { mode: "bus"; fromCity: string; fromUf: string; toCity: string; toUf: string; depart: string; back: string };
 
 const yymmdd = (iso: string) => iso.slice(2).replace(/-/g, "");
@@ -94,7 +94,8 @@ export function tripLinks(q: TripQuery): BookingLink[] {
     const sky = new URLSearchParams({ adultsv2: String(q.adults), cabinclass: "economy", rtn: "1" });
     if (q.kidAges.length) sky.set("childrenv2", q.kidAges.join("|"));
     return [
-      { id: "google-voos", label: "Google Voos", url: `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${q.to} from ${q.from} on ${q.depart} through ${q.back}`)}&hl=pt-BR&curr=BRL` },
+      // Google's own product name per language: "Google Voos" in Brazil, "Google Vuelos" in Spanish.
+      { id: "google-voos", label: q.lang === "es" ? "Google Vuelos" : "Google Voos", url: `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${q.to} from ${q.from} on ${q.depart} through ${q.back}`)}&hl=${q.lang === "es" ? "es-419" : "pt-BR"}&curr=BRL` },
       { id: "skyscanner", label: "Skyscanner", url: `https://www.skyscanner.com.br/transporte/passagens-aereas/${q.from.toLowerCase()}/${q.to.toLowerCase()}/${yymmdd(q.depart)}/${yymmdd(q.back)}/?${sky}` },
     ];
   }
@@ -103,5 +104,50 @@ export function tripLinks(q: TripQuery): BookingLink[] {
   return [
     { id: "clickbus", label: "ClickBus", url: `https://www.clickbus.com.br/onibus/${from}/${to}?departureDate=${q.depart}` },
     { id: "buser", label: "Buser", url: `https://www.buser.com.br/onibus/${from}/${to}?ida=${q.depart}` },
+  ];
+}
+
+/**
+ * Car rental at the arrival airport, for the versions that plan a rented car (04/12/2026). Fixed order:
+ * Rentcars (Brazilian, compares Localiza, Movida, Unidas, Foco; plain link until Awin approves us), then
+ * QEEQ (Travelpayouts partner; its tracked links are per page, see QEEQ_LINKS). No dates: QEEQ's link is
+ * a fixed page and Rentcars blocks robots, so its search format could not be checked.
+ * Rentcars URLs: its pt-br airport pages, confirmed by the tech lead in a browser on 04/12/2026 (the site
+ * blocks robots, so automated checks get a 403).
+ */
+const CAR_PAGES: Record<string, { city: string; rentcars: string; qeeq: string }> = {
+  FLN: {
+    city: "Florianópolis",
+    rentcars: "https://www.rentcars.com/pt-br/aeroportos/brasil/fln-hercilio-luz-florianopolis-santa-catarina",
+    qeeq: "https://www.qeeq.com/locations/airports/car-rental-florianopolis-airport-id-98662",
+  },
+  NVT: {
+    city: "Navegantes",
+    rentcars: "https://www.rentcars.com/pt-br/aeroportos/brasil/nvt-ministro-victor-konder-navegantes-santa-catarina",
+    qeeq: "https://www.qeeq.com/locations/airports/car-rental-navegantes-airport-id-98422",
+  },
+};
+
+/** City of the pickup airport ("Alugar carro em Florianópolis" for who does not land there). */
+export const carPickupCity = (iata: string | undefined): string | null => (iata ? CAR_PAGES[iata]?.city ?? null : null);
+
+export function carLinks(iata: string | undefined): BookingLink[] {
+  const pages = iata ? CAR_PAGES[iata] : undefined;
+  if (!pages) return [];
+  return [
+    { id: "rentcars", label: "Rentcars", url: pages.rentcars },
+    { id: "qeeq", label: "QEEQ", url: pages.qeeq },
+  ];
+}
+
+/**
+ * eSIM for travelers from abroad (04/12/2026): Brazilian numbers are not needed by Brazilians, but
+ * Argentines, Uruguayans, Paraguayans and Chileans land without data. Fixed order by how well known the
+ * brand is, not by commission: Airalo, then Saily. No price here: the plans and prices live on their sites.
+ */
+export function esimLinks(): BookingLink[] {
+  return [
+    { id: "airalo", label: "Airalo", url: "https://www.airalo.com/brazil-esim" },
+    { id: "saily", label: "Saily", url: "https://saily.com/esim-brazil/" },
   ];
 }

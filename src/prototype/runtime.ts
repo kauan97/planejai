@@ -14,8 +14,10 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
+import { lodgingExamples, promotedMeals } from "../data/import/overture";
+import { haversine } from "../data/import/origins";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
 /** OSM tags read by engine.ts and the screens. Add a key here when new code reads it. */
@@ -45,6 +47,8 @@ export const RuntimePlace = Candidate.pick({ id: true, kind: true, name: true, g
   tags: z.partialRecord(z.enum(RUNTIME_TAGS), z.string()),
   /** Only whether there is a Wikidata item and an image: the engine uses them as "classic" signals. */
   wikidata: z.object({ id: z.string(), has_image: z.boolean() }).nullable(),
+  /** "overture": from Overture Maps (lodging example; restaurant/bar confirmed by Foursquare); absent: OSM. */
+  source: z.literal("overture").optional(),
 });
 export type RuntimePlace = z.infer<typeof RuntimePlace>;
 
@@ -136,6 +140,18 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   }
 
   const neighborhoods = (readJson(join(dir, CANDIDATES_DIR, NEIGHBORHOOD_CANDIDATES_FILE)) as NeighborhoodCandidate[]).map(({ id, name, region, geo }) => ({ id, name, region, geo }));
+
+  // Overture lodging as "Onde ficar" examples (04/12/2026): after OSM in the engine's ranking, never luxo.
+  // The neighborhood is the closest center in the same region, when it is near enough to call it that.
+  const extra = overtureLodging(dir, neighborhoods);
+  if (extra.length) places.lodging = byId([...(places.lodging ?? []), ...extra.filter((p) => isPresentable({ ...p } as unknown as Candidate))]);
+  // Restaurants and bars from Overture that Foursquare confirms (data plan, 04/12/2026): the engine may pick them.
+  // Same name rules as OSM (no university canteens, no descriptions as names).
+  const presentable = (p: RuntimePlace) => isPresentable({ ...p, tags: p.tags } as unknown as Candidate);
+  for (const p of overtureMeals(dir, neighborhoods).filter(presentable)) places[p.kind] = byId([...(places[p.kind] ?? []), p]);
+  // Places Foursquare lists as closed (and nowhere open) leave the runtime.
+  const closed = closedIds(dir);
+  if (closed.size) for (const kind of Object.keys(places)) places[kind] = places[kind]!.filter((p) => !closed.has(p.id));
   const photosPath = join(dir, "photos.json");
   const allPhotos = existsSync(photosPath) ? z.record(z.string(), Photo).parse(readJson(photosPath)) : {};
   // Only photos a person reviewed, or with a Commons quality mark: automatic picks showed streets and strangers.
@@ -183,6 +199,63 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   };
 }
 
+const NEIGHBORHOOD_KM = 1.5;
+
+function overtureLodging(dir: string, neighborhoods: { id: string; region: string | null; geo: { lat: number; lng: number } }[]): RuntimePlace[] {
+  const path = join(dir, OVERTURE_FILE);
+  if (!existsSync(path)) return [];
+  const closed = closedIds(dir);
+  return lodgingExamples(OvertureFile.parse(readJson(path)).places).filter((p) => !closed.has(p.id)).map((p) => {
+    return {
+      id: p.id,
+      kind: "lodging",
+      name: cleanName(p.name),
+      geo: p.geo,
+      neighborhood: nearestNeighborhood(neighborhoods, p.region, p.geo),
+      region: p.region,
+      tags: { tourism: p.tourism, ...(p.website ? { website: p.website } : {}) },
+      wikidata: null,
+      source: "overture",
+    };
+  });
+}
+
+const foursquareOf = (dir: string): FoursquareFile | null => (existsSync(join(dir, FOURSQUARE_FILE)) ? FoursquareFile.parse(readJson(join(dir, FOURSQUARE_FILE))) : null);
+const closedIds = (dir: string) => new Set(foursquareOf(dir)?.closed.map((c) => c.id) ?? []);
+const nearestNeighborhood = (neighborhoods: { id: string; region: string | null; geo: { lat: number; lng: number } }[], region: string, geo: { lat: number; lng: number }) => {
+  const near = neighborhoods
+    .filter((n) => n.region === region)
+    .map((n) => ({ id: n.id, km: haversine(n.geo, geo) }))
+    .sort((a, b) => a.km - b.km)[0];
+  return near && near.km <= NEIGHBORHOOD_KM ? near.id : null;
+};
+
+function overtureMeals(dir: string, neighborhoods: { id: string; region: string | null; geo: { lat: number; lng: number } }[]): RuntimePlace[] {
+  const fsq = foursquareOf(dir);
+  const path = join(dir, OVERTURE_FILE);
+  if (!fsq || !existsSync(path)) return [];
+  return promotedMeals(OvertureFile.parse(readJson(path)).places, new Set(Object.keys(fsq.overture_confirmed))).map((p) => ({
+    id: p.id,
+    kind: p.kind,
+    name: cleanName(p.name),
+    geo: p.geo,
+    neighborhood: nearestNeighborhood(neighborhoods, p.region, p.geo),
+    region: p.region,
+    tags: { amenity: p.amenity, ...(p.website ? { website: p.website } : {}) },
+    wikidata: null,
+    source: "overture",
+  }));
+}
+
+/** Ids of the Overture places the runtime already carries (lodging examples): left out of the search file. */
+export function promotedOvertureIds(dir: string): Set<string> {
+  const path = join(dir, OVERTURE_FILE);
+  if (!existsSync(path)) return new Set();
+  const places = OvertureFile.parse(readJson(path)).places;
+  const confirmed = new Set(Object.keys(foursquareOf(dir)?.overture_confirmed ?? {}));
+  return new Set([...lodgingExamples(places), ...promotedMeals(places, confirmed)].map((p) => p.id).concat([...closedIds(dir)]));
+}
+
 export const runtimePath = (id: string) => join("src/prototype/runtime", `${id}.json`);
 /** Search-only places (Overture) of a destination: a separate file, fetched only when the traveler searches. */
 export const extrasPath = (id: string) => join("src/prototype/runtime", `${id}-busca.json`);
@@ -201,9 +274,10 @@ export function buildExtras(dest: Destination): RuntimeExtras {
   const path = join(dest.dataDir, OVERTURE_FILE);
   if (!existsSync(path)) return { source: "", places: [] };
   const file = OvertureFile.parse(readJson(path));
+  const promoted = promotedOvertureIds(dest.dataDir);
   return {
     source: `Overture Maps Foundation, release ${file.release} (CDLA-Permissive-2.0)`,
-    places: file.places.map((p) => [p.id, p.name, p.kind, Math.round(p.geo.lat * 1e4) / 1e4, Math.round(p.geo.lng * 1e4) / 1e4, p.region, p.locality]),
+    places: file.places.filter((p) => !promoted.has(p.id)).map((p) => [p.id, p.name, p.kind, Math.round(p.geo.lat * 1e4) / 1e4, Math.round(p.geo.lng * 1e4) / 1e4, p.region, p.locality]),
   };
 }
 export const serializeExtras = (data: RuntimeExtras) => `${JSON.stringify(data)}\n`;

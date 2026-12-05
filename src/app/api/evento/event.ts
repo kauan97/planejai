@@ -22,7 +22,7 @@ export function readEvent(body: unknown, headers: Headers, siteHost: string): { 
   if (!EVENTS.includes(e as TrackEvent)) return null;
   const dest = typeof destino === "string" && (DESTINATION_IDS as readonly string[]).includes(destino) ? destino : destino === "auto" ? "auto" : "-";
   const v = typeof via === "string" && /^[a-z0-9._-]{1,40}$/.test(via) ? via : "direto";
-  const detail = e === "reserva" && typeof d === "string" && /^(hospedagem|voo|onibus|passeio|carro)-[a-z0-9-]{2,30}$/.test(d) ? d : null;
+  const detail = e === "reserva" && typeof d === "string" && /^(hospedagem|voo|onibus|passeio|carro|esim)-[a-z0-9-]{2,30}$/.test(d) ? d : null;
   return { event: e as TrackEvent, destino: dest, via: v, detail };
 }
 

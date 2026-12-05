@@ -41,6 +41,11 @@ export async function CreditsPage({ lang }: { lang: Lang }) {
             </a>
           </li>
           <li>
+            <a href="https://docs.foursquare.com/data-products/docs/fsq-places-open-source" target="_blank" rel="noopener">
+              {C.foursquare}
+            </a>
+          </li>
+          <li>
             <a href="https://openfreemap.org" target="_blank" rel="noopener">
               {C.tiles}
             </a>

@@ -1,6 +1,17 @@
 # Plano de dados: além do OpenStreetMap (04/12/2026, para aprovação)
 
-Pesquisa do `revenue-strategist` (termos das fontes) e do `travel-critic` (curadoria por cidade), em 04/12/2026, depois da avaliação com 50 perfis. Nada aqui foi implementado ainda.
+Pesquisa do `revenue-strategist` (termos das fontes) e do `travel-critic` (curadoria por cidade), em 04/12/2026, depois da avaliação com 50 perfis. Aprovado no mesmo dia.
+
+**Andamento (04/12/2026):**
+- **Feito:**
+  - avisos de época e de lugar (`src/prototype/notices.ts`);
+  - hospedagem do Overture como exemplo;
+  - Overture de BC;
+  - Foursquare importado;
+  - restaurante e bar do Overture promovidos com dupla fonte;
+  - lugares fechados retirados.
+- **Esperando revisão:** curadoria por cidade. O levantamento está em `docs/CONTEXTO.md`, e as casas noturnas do Foursquare estão em `data/<dest>/foursquare.json`.
+- **Esperando os passeios curados:** Cadastur (campos já conferidos).
 
 ## Por que
 

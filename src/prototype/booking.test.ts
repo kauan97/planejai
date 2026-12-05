@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { citySlug, MIN_REVIEW_SCORE, roomsFor, stayLinks, tripLinks, withPartners } from "./booking";
-import { AFFILIATES } from "./affiliates";
+import { carLinks, carPickupCity, citySlug, esimLinks, MIN_REVIEW_SCORE, roomsFor, stayLinks, tripLinks, withPartners } from "./booking";
+import { AFFILIATES, PAGE_LINKS, TRAVELPAYOUTS_MARKER } from "./affiliates";
+import { DESTINATIONS, DESTINATION_IDS } from "../data/destinations";
 
 const stay = { place: "Lagoa da Conceição, Florianópolis", city: "Florianópolis", uf: "SC", checkin: "2027-01-22", checkout: "2027-01-25", adults: 2, kidAges: [5, 1, 14], pets: true, rooms: 1 };
 
@@ -66,5 +67,67 @@ describe("monetization rules (03/12/2026)", () => {
       if (!existsSync(f)) continue;
       expect(readFileSync(f, "utf8"), f).not.toMatch(/from "\.\/(booking|affiliates)"/);
     }
+  });
+});
+
+describe("car rental at the arrival airport (04/12/2026)", () => {
+  it("Rentcars then QEEQ, for the two airports we serve; nothing elsewhere", () => {
+    expect(carLinks("FLN").map((l) => l.id)).toEqual(["rentcars", "qeeq"]);
+    expect(carLinks("NVT").map((l) => l.id)).toEqual(["rentcars", "qeeq"]);
+    expect(carLinks("GRU")).toEqual([]);
+    expect(carLinks(undefined)).toEqual([]);
+  });
+
+  it("QEEQ becomes our tracked short link on both airports, Rentcars stays plain until Awin approves", () => {
+    for (const iata of ["FLN", "NVT"]) {
+      const [rentcars, qeeq] = withPartners(carLinks(iata));
+      expect(rentcars!.affiliate).toBeUndefined();
+      expect(rentcars!.url).toMatch(/^https:\/\/www\.rentcars\.com\/pt-br\//);
+      expect(qeeq!.affiliate).toBe(true);
+      expect(qeeq!.url).toMatch(/^https:\/\/qeeq\.tpm\.li\//);
+    }
+  });
+
+  it("every destination's arrival airport has car pages (docs/checklist-nova-cidade.md, step 3)", () => {
+    for (const id of DESTINATION_IDS) {
+      const iata = DESTINATIONS[id].hubs.airport.iata;
+      expect(carLinks(iata).length, `${id}: aeroporto ${iata} sem páginas de aluguel de carro`).toBe(2);
+      expect(withPartners(carLinks(iata))[1]!.affiliate, `${id}: falta o link da QEEQ em PAGE_LINKS`).toBe(true);
+    }
+  });
+
+  it("a partner page without a tracked link stays plain (never a broken or unmarked partner link)", () => {
+    const odd = withPartners([{ id: "qeeq", label: "QEEQ", url: "https://www.qeeq.com/outra-pagina" }]);
+    expect(odd[0]!.affiliate).toBeUndefined();
+    expect(odd[0]!.url).toBe("https://www.qeeq.com/outra-pagina");
+    expect(Object.keys(PAGE_LINKS).every((u) => u.startsWith("https://"))).toBe(true);
+    expect(TRAVELPAYOUTS_MARKER).toMatch(/^\d+$/);
+  });
+});
+
+describe("eSIM for travelers from abroad (04/12/2026)", () => {
+  it("Airalo then Saily, both as our tracked short links", () => {
+    const links = withPartners(esimLinks());
+    expect(links.map((l) => l.id)).toEqual(["airalo", "saily"]);
+    expect(links.every((l) => l.affiliate)).toBe(true);
+    expect(links[0]!.url).toMatch(/^https:\/\/airalo\.tpm\.li\//);
+    expect(links[1]!.url).toMatch(/^https:\/\/saily\.tpm\.li\//);
+  });
+});
+
+describe("flight button in Spanish", () => {
+  it("says Google Vuelos and opens Google Flights in Spanish", () => {
+    const [g] = tripLinks({ mode: "flight", from: "AEP", to: "NVT", depart: "2027-01-22", back: "2027-01-25", adults: 2, kidAges: [], lang: "es" });
+    expect(g!.label).toBe("Google Vuelos");
+    expect(g!.url).toContain("hl=es-419");
+    expect(tripLinks({ mode: "flight", from: "GRU", to: "FLN", depart: "2027-01-22", back: "2027-01-25", adults: 2, kidAges: [] })[0]!.label).toBe("Google Voos");
+  });
+});
+
+describe("car pickup city", () => {
+  it("names the airport's city for who arrives by bus or car", () => {
+    expect(carPickupCity("FLN")).toBe("Florianópolis");
+    expect(carPickupCity("NVT")).toBe("Navegantes");
+    expect(carPickupCity("GRU")).toBeNull();
   });
 });

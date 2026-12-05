@@ -46,9 +46,9 @@ const NOT_A_MEAL = /^(cacau show|kopenhagen|brasil cacau|lindt|chocolates? )/i;
 /** Ref used in overture-ids.json (shaped like an OSM ref, so the slug fallback gets a short suffix). */
 export const overtureRef = (id: string) => `overture/${id.slice(0, 12)}`;
 
-const norm = (s: string) => slugify(s).replace(/-/g, " ");
+export const norm = (s: string) => slugify(s).replace(/-/g, " ");
 /** "Restaurante Ponto Chic" vs "Ponto Chic": one name inside the other counts as the same. */
-const sameName = (a: string, b: string) => {
+export const sameName = (a: string, b: string) => {
   const x = norm(a);
   const y = norm(b);
   return x === y || (Math.min(x.length, y.length) >= 5 && (x.includes(y) || y.includes(x)));
@@ -119,4 +119,62 @@ export function buildOverturePlaces(
     };
   });
   return { places: places.sort((a, b) => a.kind.localeCompare(b.kind) || a.id.localeCompare(b.id)), ids: map };
+}
+
+// ---------------------------------------------------------------------------
+// Lodging examples for "Onde ficar" (data plan, step 1, 04/12/2026)
+// ---------------------------------------------------------------------------
+
+/** High bar for an example the traveler sees without searching. */
+export const LODGING_EXAMPLE_MIN_CONFIDENCE = 0.9;
+
+/**
+ * The lodging type an Overture place's own name states ("Pousada X", "Hostel Y", "Camping Z"), as the
+ * OSM tourism value the engine already ranks; null when the name does not say it. Overture's category
+ * alone files nursing homes and travel agencies as lodging, and private rentals carry listing titles,
+ * so the name is the evidence. Apart-hotels count as hotels; nothing here is ever luxo (the engine
+ * keeps luxo to OSM hotels).
+ */
+export function lodgingTypeFromName(name: string, category: string): string | null {
+  if (category === "private_lodging") return null;
+  const n = norm(name);
+  if (/\b(repouso|geriatric[oa]|clinica|imobiliaria|corretor|turismo|condominio|residencial)\b/.test(n)) return null;
+  if (/\b(hostel|albergue)\b/.test(n)) return "hostel";
+  if (/\bcamping\b/.test(n)) return "camp_site";
+  if (/\b(pousada|inn|guest ?house|bed and breakfast)\b/.test(n)) return "guest_house";
+  if (/\b(cabanas?|chales?|chalets?)\b/.test(n)) return "chalet";
+  if (/\b(hotel|resort)\b/.test(n)) return "hotel";
+  return null;
+}
+
+/** Overture lodging promoted to examples: confident, with a type its name states. */
+export function lodgingExamples(places: OverturePlace[]): (OverturePlace & { tourism: string })[] {
+  return places.flatMap((p) => {
+    if (p.kind !== "lodging" || p.confidence < LODGING_EXAMPLE_MIN_CONFIDENCE) return [];
+    const tourism = lodgingTypeFromName(p.name, p.category);
+    return tourism ? [{ ...p, tourism }] : [];
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Restaurants and bars the engine may pick (data plan, 04/12/2026): two sources
+// ---------------------------------------------------------------------------
+
+/** Overture confidence for a meal or bar the engine picks by itself (with a Foursquare twin, open and recent). */
+export const MEAL_MIN_CONFIDENCE = 0.8;
+/** Ice cream, açaí, bakeries and sweet shops: filed as eateries, never a lunch or a dinner (04/12/2026: "Mio Sorvete" as dinner). */
+const SWEETS = /\b(sorvet\w*|gelat\w*|acai|doceria|doces|confeitaria|padaria|panificadora|chocolat\w*|brigadeir\w*|emporio|mercado|cacau)\b/;
+/** Overture category → OSM amenity the engine reads. Wineries (shops, in Floripa), food trucks and juice bars stay search-only. */
+const MEAL_AMENITY: Record<string, string> = {
+  restaurant: "restaurant", casual_eatery: "restaurant", cafe: "cafe", coffee_shop: "cafe", fast_food_restaurant: "fast_food",
+  bar: "bar", brewery: "bar", nightlife_venue: "bar",
+};
+
+export function promotedMeals(places: OverturePlace[], confirmed: Set<string>): (OverturePlace & { kind: "restaurant" | "bar"; amenity: string })[] {
+  return places.flatMap((p) => {
+    const amenity = MEAL_AMENITY[p.category];
+    if ((p.kind !== "restaurant" && p.kind !== "bar") || !amenity || p.confidence < MEAL_MIN_CONFIDENCE || !confirmed.has(p.id)) return [];
+    if (!/^[\p{Lu}\d]/u.test(p.name.trim()) || NOT_A_MEAL.test(p.name) || SWEETS.test(norm(p.name))) return [];
+    return [{ ...p, kind: p.kind, amenity }];
+  });
 }

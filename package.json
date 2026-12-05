@@ -32,7 +32,8 @@
     "qa:layout": "node scripts/qa/layout.mjs",
     "qa:journey": "node scripts/qa/journey.mjs",
     "eval:personas": "tsx src/prototype/personas.eval.ts",
-    "data:overture": "tsx src/data/import/overture-run.ts"
+    "data:overture": "tsx src/data/import/overture-run.ts",
+    "data:foursquare": "tsx src/data/import/foursquare-run.ts"
   },
   "engines": {
     "node": ">=22"

@@ -87,7 +87,7 @@ export type Affinity = z.infer<typeof Affinity>;
 // ---------------------------------------------------------------------------
 
 export const Source = z.object({
-  type: z.enum(["osm", "wikidata", "commons", "open_meteo", "nasa_power", "noaa", "srtm", "ima", "gov", "ibge", "ourairports", "overture", "news", "affiliate", "owner", "manual"]),
+  type: z.enum(["osm", "wikidata", "commons", "open_meteo", "nasa_power", "noaa", "srtm", "ima", "gov", "ibge", "ourairports", "overture", "foursquare", "news", "affiliate", "owner", "manual"]),
   ref: z.string().min(1), // ID externo ou URL
   fetched_at: IsoDate,
 });
@@ -666,6 +666,26 @@ export const OVERTURE_FILE = "overture.json";
 /** Overture id → slug, kept forever like ids.json (a URL never changes, never comes back for another place). */
 export const OVERTURE_IDS_FILE = "overture-ids.json";
 export const OvertureIds = z.record(z.string().regex(/^overture\/[0-9a-f-]{12}$/), Slug);
+
+/**
+ * Foursquare OS Places (Apache 2.0, © Foursquare Labs, Inc.), in its own file: a second source for Overture
+ * places, closures and night clubs for curation. Never mixed into the OSM candidates (ODbL is share-alike).
+ */
+export const FoursquareFile = z
+  .object({
+    release: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    sources: z.array(Source).min(1),
+    /** Overture slug → Foursquare id of its open twin (same name, within 80 m). */
+    overture_confirmed: z.record(Slug, z.string().min(1)),
+    /** Our places (OSM or Overture) whose only Foursquare twin is closed. */
+    closed: z.array(z.object({ id: Slug, fsq_id: z.string().min(1), date_closed: z.string().min(1) }).strict()),
+    nightlife: z.array(
+      z.object({ fsq_id: z.string().min(1), name: z.string().min(1), geo: Geo, category: z.string().min(1), locality: z.string().nullable(), website: z.string().nullable() }).strict(),
+    ),
+  })
+  .strict();
+export type FoursquareFile = z.infer<typeof FoursquareFile>;
+export const FOURSQUARE_FILE = "foursquare.json";
 
 export const PLACES_DIR = "places";
 /** Saída da importação, entrada do preenchimento por IA: candidates/<kind>.json e candidates/neighborhoods.json. */

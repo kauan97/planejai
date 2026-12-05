@@ -70,7 +70,7 @@ import { DayNav, type DayNavItem } from "./DayNav";
 import { AddPlace } from "./AddPlace";
 import { SaveTrip } from "./SaveTrip";
 import { MyBookings } from "./MyBookings";
-import { roomsFor, stayLinks, tripLinks, withPartners, type BookingLink } from "@/prototype/booking";
+import { carLinks, carPickupCity, esimLinks, roomsFor, stayLinks, tripLinks, withPartners, type BookingLink } from "@/prototype/booking";
 import { destinationData, extrasLoaded } from "@/prototype/registry";
 import { loadExtrasClient } from "@/prototype/load-client";
 import type { Destination } from "@/data/destinations";
@@ -349,11 +349,15 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       ? []
       : withPartners(
           version.arrival.mode === "flight" && version.arrival.flight && destination.hubs.airport.iata
-            ? tripLinks({ mode: "flight", from: version.arrival.flight.from.iata, to: destination.hubs.airport.iata, depart: first.date, back: last.date, adults, kidAges: trip.criancas })
+            ? tripLinks({ mode: "flight", from: version.arrival.flight.from.iata, to: destination.hubs.airport.iata, depart: first.date, back: last.date, adults, kidAges: trip.criancas, lang })
             : version.arrival.mode === "bus" && /^[A-Z]{2}$/.test(origin.region)
               ? tripLinks({ mode: "bus", fromCity: origin.name, fromUf: origin.region, toCity: destination.name, toUf: "SC", depart: first.date, back: last.date })
               : [],
         );
+  // Rented car in the plan: pick it up at the arrival airport (also useful with the ticket already booked).
+  const carOffers: BookingLink[] = version.local === "rental_car" ? withPartners(carLinks(destination.hubs.airport.iata)) : [];
+  // From abroad: an eSIM to land with mobile data (the origin decides, not the page language).
+  const esimOffers: BookingLink[] = origin.id.startsWith("ext-") ? withPartners(esimLinks()) : [];
   const lodgingOptions = [
     ...destinationData(destino).places.lodging.map((p) => ({ id: p.id, name: p.name, area: regionLabelOf(destino, p.region ?? "", lang) })),
     ...[...destinationData(destino).extras.values()].filter((p) => p.kind === "lodging").map((p) => ({ id: p.id, name: p.name, area: p.locality ?? regionLabelOf(destino, p.region ?? "", lang) })),
@@ -460,14 +464,20 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const departureMinutes = itinerary.departure?.legs.reduce((sum, l) => sum + l.minutes, 0) ?? 0;
   const vehicle = version.arrival.mode === "flight" ? I.vehicle.flight : version.arrival.mode === "bus" ? I.vehicle.bus : I.vehicle.other;
   /** "Antes de ir": the same list on screen and in the PDF. */
-  const checklist = [
-    itinerary.ownLodging ? null : I.checkLodging(version.baseName),
-    version.arrival.mode === "flight" && !trip.chega ? I.checkFlight(hubName(lang, destino, "airport")) : null,
-    version.arrival.mode === "bus" && !trip.chega ? I.checkBus(hubName(lang, destino, "bus")) : null,
-    version.local === "rental_car" ? I.checkCar : null,
-    hasSmallKids(trip) && (version.local === "rental_car" || version.arrival.mode === "own_car") ? (version.local === "rental_car" ? I.checkSeatRental : I.checkSeatOwn) : null,
-    I.checkHours,
-  ].filter((x): x is string => x !== null);
+  // On screen each booking item carries the same buttons as its block (a quick shortcut); the PDF gets the
+  // text only (no affiliate links in the PDF).
+  const checklistItems = [
+    itinerary.ownLodging ? null : { text: I.checkLodging(version.baseName), links: stayOffers, kind: "hospedagem" as const },
+    version.arrival.mode === "flight" && !trip.chega ? { text: I.checkFlight(hubName(lang, destino, "airport")), links: arrivalOffers, kind: "voo" as const } : null,
+    version.arrival.mode === "bus" && !trip.chega ? { text: I.checkBus(hubName(lang, destino, "bus")), links: arrivalOffers, kind: "onibus" as const } : null,
+    version.local === "rental_car" ? { text: I.checkCar, links: carOffers, kind: "carro" as const } : null,
+    esimOffers.length > 0 ? { text: I.checkEsim, links: esimOffers, kind: "esim" as const } : null,
+    hasSmallKids(trip) && (version.local === "rental_car" || version.arrival.mode === "own_car") ? { text: version.local === "rental_car" ? I.checkSeatRental : I.checkSeatOwn, links: [], kind: null } : null,
+    { text: I.checkHours, links: [], kind: null },
+  ].filter((x) => x !== null);
+  const checklist = checklistItems.map((x) => x.text);
+  // "Reserve pelos links…" only when a link there really pays us (otherwise the sentence would be false).
+  const anyPartner = checklistItems.some((x) => x.links.some((l) => l.affiliate));
 
   return (
     <div className={s.stackLg}>
@@ -713,7 +723,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                               {stop.travel && (
                                 <>
                                   <Icon name={version.local === "public_transit" ? "bus" : "car"} size={14} />~{stop.travel.minutes} min {i === 0 ? I.fromLodging : ""} ·{" "}
-                                  {stop.travel.km} km
+                                  {stop.travel.km.toLocaleString(locale)} km
                                 </>
                               )}
                             </span>
@@ -814,7 +824,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                           <Icon name={legIcon(leg)} size={18} />
                           <span>
                             {leg.label}
-                            {leg.km !== null ? <span className={s.muted}> · {leg.km} km</span> : null}
+                            {leg.km !== null ? <span className={s.muted}> · {Math.round(leg.km)} km</span> : null}
                           </span>
                           <span>~{minutesLabel(leg.minutes)}</span>
                         </li>
@@ -1040,6 +1050,21 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   <span>{itinerary.seasonNote}</span>
                 </div>
               )}
+              {itinerary.notices.map((n) => (
+                <div key={n.id} className={s.warn}>
+                  <Icon name="alert" size={18} />
+                  <span>
+                    {n.text}{" "}
+                    {n.source.local ? (
+                      <span className={s.tiny}>{I.noticeLocal(n.source.checked)}</span>
+                    ) : (
+                      <a href={n.source.url} target="_blank" rel="noopener noreferrer nofollow" className={`${s.tiny} ${s.link}`}>
+                        {I.noticeSource(n.source.label, n.source.checked)}
+                      </a>
+                    )}
+                  </span>
+                </div>
+              ))}
               {itinerary.warnings.map((w) => (
                 <div key={w} className={s.warn}>
                   <Icon name="alert" size={18} />
@@ -1060,7 +1085,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                       <Icon name={legIcon(leg)} size={18} />
                       <span>
                         {leg.label}
-                        {leg.km !== null ? <span className={s.muted}> · {leg.km} km</span> : null}
+                        {leg.km !== null ? <span className={s.muted}> · {Math.round(leg.km)} km</span> : null}
                       </span>
                       <span>~{minutesLabel(leg.minutes)}</span>
                     </li>
@@ -1068,7 +1093,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 </ul>
               )}
               {arrivalTag && <Price tag={arrivalTag} />}
-              {arrivalOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchFlights : I.searchBus} links={arrivalOffers} kind={version.arrival.mode === "flight" ? "voo" : "onibus"} />}
+              {arrivalOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchFlights : I.searchBus} links={arrivalOffers} kind={version.arrival.mode === "flight" ? "voo" : "onibus"} note={carOffers.length === 0 && esimOffers.length === 0} />}
+              {carOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchCar(destination.hubs.airport.iata ?? "") : I.searchCarCity(carPickupCity(destination.hubs.airport.iata) ?? destination.name)} links={carOffers} kind="carro" note={esimOffers.length === 0} />}
+              {esimOffers.length > 0 && <Offers title={I.esimTitle} hint={I.esimHint} links={esimOffers} kind="esim" />}
               <p className={`${s.tiny} ${s.muted}`} style={{ margin: 0 }}>
                 {I.estimate(version.arrival.reason, version.arrival.mode === "flight", destination.roadFactor.toString().replace(".", ","))}
               </p>
@@ -1213,11 +1240,26 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           {/* Checklist */}
           <section className={`${s.card} ${s.stack}`}>
             <h2 className={s.h3}>{I.beforeYouGo}</h2>
+            {anyPartner && !viewOnly && (
+              <p className={`${s.small} ${s.reserveHere} ${s.noPrint}`} style={{ margin: 0 }}>
+                <Icon name="heart" size={16} />
+                <span>{t.offers.reserveHere}</span>
+              </p>
+            )}
             <ul className={s.checklist}>
-              {checklist.map((item) => (
-                <li key={item}>
+              {checklistItems.map((item) => (
+                <li key={item.text}>
                   <Icon name="check" size={16} />
-                  {item}
+                  <span>
+                    {item.text}
+                    {item.kind && item.links.length > 0 && !viewOnly && (
+                      // One discreet shortcut after the item: our partner when the item has one, else the first option.
+                      <span className={`${s.noPrint} ${s.offerShortcutWrap}`}>
+                        {" · "}
+                        <OfferLink link={item.links.find((l) => l.affiliate) ?? item.links[0]!} kind={item.kind} className={s.offerShortcut} text={t.offers.reserveAt} />
+                      </span>
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -1402,6 +1444,11 @@ function PrintView({
             )}
             {itinerary.windNote && <p>{itinerary.windNote}</p>}
             {itinerary.seasonNote && <p className={s.pWarn}>{itinerary.seasonNote}</p>}
+            {itinerary.notices.map((n) => (
+              <p key={n.id} className={s.pWarn}>
+                {n.text}
+              </p>
+            ))}
           </section>
         </div>
         {itinerary.warnings.map((w) => (
@@ -1962,40 +2009,48 @@ function TuneFace({ trip, extra, swapped, onDone, icon }: { trip: TripParams; ex
   );
 }
 
+type OfferKind = "hospedagem" | "voo" | "onibus" | "carro" | "esim";
+
 /**
- * "Reservar": filled-in searches, only from programs that pay us (monetized), in a fixed order. Shown in
- * the Resumo after the days ("Como chegar", "Onde ficar"), never in the PDF; rel="sponsored".
+ * "Reservar": filled-in searches in a fixed order, the same with or without a partner (withPartners), on a
+ * warm band that draws the eye (tech lead, 04/12/2026); no badge per button: the disclosure is the "Reserve
+ * pelos links do Roteiro SC" line in "Antes de ir". Partner links keep rel="sponsored". Never in the PDF.
  */
-function Offers({ title, links, kind }: { title: string; links: BookingLink[]; kind: "hospedagem" | "voo" | "onibus" }) {
+const OFFER_ICON: Record<OfferKind, IconName> = { hospedagem: "house", voo: "plane", onibus: "bus", carro: "car", esim: "globe" };
+
+/** `note`: the "buscas já preenchidas" line, once per card (the last block of the card shows it). */
+function Offers({ title, hint, links, kind, note = true }: { title: string; hint?: string; links: BookingLink[]; kind: OfferKind; note?: boolean }) {
   const { t } = useI18n();
-  const partner = links.some((l) => l.affiliate);
   return (
-    <div className={`${s.stackSm} ${s.noPrint}`}>
-      <span className={s.label}>{title}</span>
+    <div className={`${s.stackSm} ${s.offerBand} ${s.noPrint}`}>
+      <span className={`${s.label} ${s.offerTitle}`}>
+        <Icon name={OFFER_ICON[kind]} size={18} />
+        {title}
+      </span>
+      {hint && <span className={`${s.small} ${s.muted}`}>{hint}</span>}
       <div className={s.offerRow}>
         {links.map((l) => (
-          <a
-            key={l.id}
-            className={s.offerBtn}
-            href={l.url}
-            target="_blank"
-            rel={l.affiliate ? "sponsored nofollow noopener" : "nofollow noopener noreferrer"}
-            onClick={() => track("reserva", new URLSearchParams(window.location.search).get("destino") ?? undefined, undefined, `${kind}-${l.id}${l.affiliate ? "" : "-sem"}`)}
-          >
-            {l.label}
-            {l.affiliate && (
-              <span className={s.offerPartner} aria-label={t.offers.partnerAria}>
-                ★ {t.offers.partner}
-              </span>
-            )}
-            <Icon name="externalLink" size={14} />
-            <NewTab />
-          </a>
+          <OfferLink key={l.id} link={l} kind={kind} className={s.offerBtn} />
         ))}
       </div>
-      {/* Disclosure only where a partner link is shown (a mixed block names which ones). */}
-      <span className={`${s.tiny} ${s.muted}`}>{partner ? t.offers.support : t.offers.note}</span>
+      {note && <span className={`${s.tiny} ${s.muted}`}>{t.offers.note}</span>}
     </div>
+  );
+}
+
+function OfferLink({ link: l, kind, className, text }: { link: BookingLink; kind: OfferKind; className: string | undefined; text?: (label: string) => string }) {
+  return (
+    <a
+      className={className}
+      href={l.url}
+      target="_blank"
+      rel={l.affiliate ? "sponsored nofollow noopener" : "nofollow noopener noreferrer"}
+      onClick={() => track("reserva", new URLSearchParams(window.location.search).get("destino") ?? undefined, undefined, `${kind}-${l.id}${l.affiliate ? "" : "-sem"}`)}
+    >
+      {text ? text(l.label) : l.label}
+      <Icon name="externalLink" size={14} />
+      <NewTab />
+    </a>
   );
 }
 

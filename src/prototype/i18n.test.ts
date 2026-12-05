@@ -40,7 +40,7 @@ function engineText(t: TripParams): string[] {
   for (const v of versions) {
     out.push(v.title, v.pitch, ...v.reasons, v.arrival.label, v.arrival.reason, ...v.costs.lines.flatMap((l) => [l.label, l.detail]));
     const it = buildItinerary(t, v, { today: "2026-11-30" });
-    out.push(...it.warnings, it.windNote ?? "", it.seasonNote ?? "", ...(it.dateChoice?.reasons ?? []), ...it.arrivalLegs.map((l) => l.label), ...(it.departure?.legs.map((l) => l.label) ?? []));
+    out.push(...it.warnings, it.windNote ?? "", it.seasonNote ?? "", ...it.notices.map((n) => n.text), ...(it.dateChoice?.reasons ?? []), ...it.arrivalLegs.map((l) => l.label), ...(it.departure?.legs.map((l) => l.label) ?? []));
     out.push(lodgingPrice(v.category, "es").kind === "range" ? (lodgingPrice(v.category, "es") as { unit: string }).unit : "");
     const arrival = arrivalPrice(t, v);
     if (arrival?.kind === "range") out.push(arrival.unit);

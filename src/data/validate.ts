@@ -26,6 +26,8 @@ import {
   OriginsFile,
   OriginOverrides,
   OVERTURE_FILE,
+  FOURSQUARE_FILE,
+  FoursquareFile,
   OVERTURE_IDS_FILE,
   OvertureFile,
   OvertureIds,
@@ -151,6 +153,7 @@ export function validate(dir: string): Issue[] {
   }
   validateDrafts(dir, candidateIds, issues);
   validateOverture(dir, candidateIds, destination, issues);
+  validateFoursquare(dir, candidateIds, issues);
   const renames = loaded["slug-renames.json"] as SlugRenames | null | undefined;
   const ids = loaded["ids.json"] as IdMap | null | undefined;
   if (renames && ids) {
@@ -230,6 +233,17 @@ function validateOverture(dir: string, candidateIds: Set<string> | null, destina
     if (destination && !(p.region in destination.regions)) issues.push({ file: OVERTURE_FILE, message: `${p.id}: região '${p.region}' não existe em ${destination.id}` });
     if (ids && !mapped.has(p.id)) issues.push({ file: OVERTURE_IDS_FILE, message: `${p.id}: sem entrada no mapa de slugs` });
   }
+}
+
+/** foursquare.json: schema, and every id it points at exists (an Overture slug, or one of our places). */
+function validateFoursquare(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
+  const path = join(dir, FOURSQUARE_FILE);
+  if (!existsSync(path)) return;
+  const file = check(FOURSQUARE_FILE, FoursquareFile, readJson(path), issues);
+  if (!file) return;
+  const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
+  for (const id of Object.keys(file.overture_confirmed)) if (!overture.has(id)) issues.push({ file: FOURSQUARE_FILE, message: `${id}: não existe em ${OVERTURE_FILE}` });
+  for (const c of file.closed) if (!overture.has(c.id) && candidateIds && !candidateIds.has(c.id)) issues.push({ file: FOURSQUARE_FILE, message: `${c.id}: lugar fechado que não existe nos dados` });
 }
 
 function validateDrafts(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {

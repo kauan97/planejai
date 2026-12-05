@@ -48,3 +48,43 @@ describe("Overture import", () => {
     expect(regionOf(DESTINATIONS.florianopolis, { lat: -27.6, lng: -48.63 })).toBe("continente"); // São José
   });
 });
+
+describe("Overture lodging examples (name states the type)", () => {
+  it("reads the type from the name and drops what the name does not prove", async () => {
+    const { lodgingTypeFromName, lodgingExamples } = await import("./overture");
+    expect(lodgingTypeFromName("Pousada Valle do Avencal", "lodging")).toBe("guest_house");
+    expect(lodgingTypeFromName("Abaporu Art Hostel", "lodging")).toBe("hostel");
+    expect(lodgingTypeFromName("Camping do Motochileiro", "hotel")).toBe("camp_site");
+    expect(lodgingTypeFromName("Chalés do Parque Hospedagem", "lodging")).toBe("chalet");
+    expect(lodgingTypeFromName("Fragata Apart Hotel", "hotel")).toBe("hotel");
+    expect(lodgingTypeFromName("Aconchego Casa de Repouso e Centro Dia", "lodging")).toBeNull();
+    expect(lodgingTypeFromName("Bomar Turismo", "hotel")).toBeNull();
+    expect(lodgingTypeFromName("A Primeira Vista", "lodging")).toBeNull();
+    expect(lodgingTypeFromName("Pousada linda perto da praia", "private_lodging")).toBeNull();
+    const base = { overture_id: "x", kind: "lodging" as const, geo: { lat: 0, lng: 0 }, region: "centro", locality: null, website: null, phone: null };
+    const out = lodgingExamples([
+      { ...base, id: "a", name: "Pousada A", category: "lodging", confidence: 0.95 },
+      { ...base, id: "b", name: "Pousada B", category: "lodging", confidence: 0.85 },
+    ]);
+    expect(out.map((p) => p.id)).toEqual(["a"]);
+  });
+});
+
+describe("Overture meals the engine may pick (two sources)", () => {
+  it("needs confidence 0.8, a Foursquare twin and a real meal place", async () => {
+    const { promotedMeals } = await import("./overture");
+    const base = { overture_id: "x", kind: "restaurant" as const, geo: { lat: 0, lng: 0 }, region: "centro", locality: null, website: null, phone: null, category: "restaurant", confidence: 0.9 };
+    const out = promotedMeals(
+      [
+        { ...base, id: "ok", name: "Restaurante Taquaras" },
+        { ...base, id: "unconfirmed", name: "Outro Restaurante" },
+        { ...base, id: "low", name: "Restaurante Baixo", confidence: 0.75 },
+        { ...base, id: "ice", name: "Mio Sorvete Artesanal" },
+        { ...base, id: "bakery", name: "Galeria de Pães e Doces Rosa" },
+        { ...base, id: "winery", name: "Ponto do Malte", kind: "bar" as const, category: "winery" },
+      ],
+      new Set(["ok", "low", "ice", "bakery", "winery"]),
+    );
+    expect(out.map((p) => p.id)).toEqual(["ok"]);
+  });
+});

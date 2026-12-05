@@ -3617,14 +3617,25 @@
   }
 }
 
-/* "parceiro" next to each booking button: the label the disclosure rules ask for (03/12/2026). */
-.offerPartner {
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--brand-soft);
-  color: var(--ink);
-  font-size: 12px;
-  font-weight: 600;
+/* Booking area: a warm band so the eye finds it; the buttons themselves stay quiet and equal (04/12/2026). */
+/* Action = white with a blue frame and a 4px bar (warnings are filled orange, info is filled blue-grey). */
+.offerBand {
+  padding: 12px 14px;
+  border: 1.5px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.offerTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.offerTitle svg {
+  flex: none;
+  color: var(--brand);
 }
 
 .offerBtn {
@@ -3644,6 +3655,42 @@
 
 .offerBtn:hover {
   border-color: var(--brand);
+}
+
+/* "Antes de ir": one discreet link per booking item ("Reservar no QEEQ"). */
+.offerShortcutWrap {
+  white-space: nowrap;
+}
+
+.offerShortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 6px;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The one disclosure line: why booking through our links matters (same price, keeps the app free). */
+.reserveHere {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-left: 4px solid var(--brand);
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.reserveHere svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent, var(--brand));
 }
 
 .bookedGrid {

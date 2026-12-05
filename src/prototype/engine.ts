@@ -18,6 +18,7 @@ import { hasKids, hasSmallKids, travelerCount, type Category } from "./trip";
 import { localFactsOf } from "./local-facts";
 import { EXAMPLE_ITEM_PRICES, EXAMPLE_PRICES } from "./prices";
 import { pickDates, type DateChoice } from "./dates";
+import { placeNotes, tripNotices, type TripNotice } from "./notices";
 import { describeOpeningHours, isOpenAt, parseOpeningHours, type WeekHours } from "./hours";
 import { sunsetLocal } from "./sun";
 import { draftBlocks, draftBonus, draftDuration, profileOf } from "./affinity";
@@ -622,6 +623,8 @@ export type Itinerary = {
   dateChoice: DateChoice | null;
   windNote: string | null;
   seasonNote: string | null;
+  /** Season and place notices with source (notices.ts): TPA, Réveillon, Carnaval. */
+  notices: TripNotice[];
   warnings: string[];
   /** "Não quero perder": requests placed (ids) and those that did not fit (shown in Ideias). */
   requested: string[];
@@ -766,7 +769,9 @@ export function placeById(destino: DestinationId, id: string): Candidate | null 
 }
 
 const isClassic = (p: Candidate) => p.wikidata !== null || p.tags.wikipedia !== undefined;
+// Overture places (two sources, no review yet) fill gaps; reviewed OSM places come first on a tie.
 const completeness = (p: Candidate) =>
+  (p.source === "overture" ? -1 : 0) +
   (p.tags.opening_hours ? 2 : 0) + (p.tags.website || p.tags["contact:website"] || p.tags["contact:instagram"] ? 1 : 0) + (p.wikidata ? 2 : 0) + (p.wikidata?.has_image ? 1 : 0) + (p.tags.cuisine ? 1 : 0);
 
 function crowdBias(t: TripParams, p: Candidate, month: number): number {
@@ -1652,8 +1657,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const lodgingTypes: Record<Category, string[]> = { mochileiro: ["hostel", "camp_site"], economico: ["hostel", "guest_house", "camp_site"], conforto: ["guest_house", "hotel", "apartment", "chalet"], luxo: ["hotel"] };
   // Mapped examples in steps (04/12/2026: Taquaras has pousadas, but OSM maps only one hotel there):
   // the base neighborhood, then its region, then the neighbor regions. The search link covers the rest.
-  const ofCategory = (p: Candidate) => lodgingTypes[version.category].includes(p.tags.tourism ?? "");
-  const rankLodging = (list: Candidate[]) => [...list].sort((a, b) => completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
+  // Overture examples (name states the type) come after OSM and never stand for luxo.
+  const ofCategory = (p: Candidate) => lodgingTypes[version.category].includes(p.tags.tourism ?? "") && !(p.source === "overture" && version.category === "luxo");
+  const rankLodging = (list: Candidate[]) => [...list].sort((a, b) => (a.source ? 1 : 0) - (b.source ? 1 : 0) || completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
   const steps: ((p: Candidate) => boolean)[] = [
     (p) => (version.baseId.startsWith("region:") ? p.region === version.region : p.neighborhood === version.baseId),
     (p) => p.region === version.region,
@@ -1697,8 +1703,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     .filter((id) => !placedIds.has(id) && !highlightIds.has(id))
     .map((id) => byId.get(id)!)
     .map((p) => ({ id: p.id, name: isStroll(p) ? strollName(L, p.name, D.destination.shortName) : p.name }));
+  const hasCarTrip = version.arrival.mode === "own_car" || version.local === "own_car" || version.local === "rental_car";
+  const stopIds = new Set(days.flatMap((d) => d.stops.map((st) => st.place.id)));
+  for (const d of days) for (const st of d.stops) st.notes = [...st.notes, ...placeNotes(st.place.id, { month, pet: t.pet, start: dates[0]! }, L)];
+  const notices = tripNotices({ destino: D.destination.id, dates, hasCar: hasCarTrip, pet: t.pet, placeIds: stopIds }, L);
   void anchorUnplaced; // the final list also catches requests whose slot vanished (tickets) or were moved by hand
-  return { version, days, lodging, arrivalLegs: arrival, departure, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, warnings, requested: [...placedIds], unplaced };
+  return { version, days, lodging, arrivalLegs: arrival, departure, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, notices, warnings, requested: [...placedIds], unplaced };
 }
 
 function beachWhy(t: TripParams, p: Candidate, region: RegionId, windFrom: string | null): string[] {

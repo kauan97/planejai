@@ -14,7 +14,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 ## Decisões do tech lead (03/12/2026)
 
 - **Pessoa física** nesta primeira fase, sem MEI. Os programas têm de aceitar CPF.
-- ~~Só aparece o que paga~~ → **revisto em 04/12/2026 (produto + UX, escolha do tech lead): mesmos botões com ou sem parceiro.** Hospedagem: Booking + Airbnb (Hostelworld no Mochileiro); ônibus: ClickBus + Buser (Quero Passagem quando aprovar); voo: Google Voos + Skyscanner. O programa aprovado só troca o link e ganha "★ parceiro"; o aviso de comissão só aparece em bloco com parceiro; o clique sem parceiro é medido como `-sem` para ver a canibalização.
+- ~~Só aparece o que paga~~ → **revisto em 04/12/2026 (produto + UX, escolha do tech lead): mesmos botões com ou sem parceiro.** Hospedagem: Booking + Airbnb (Hostelworld no Mochileiro); ônibus: ClickBus + Buser (Quero Passagem quando aprovar); voo: Google Voos + Skyscanner. O programa aprovado só troca o link. Desde 04/12/2026 não há "★ parceiro" por botão: a identificação é a linha "Reserve pelos links do Roteiro SC…" em "Antes de ir", que traz atalhos para as reservas; o clique sem parceiro é medido como `-sem` para ver a canibalização.
 - **A busca já vem filtrada:** quartos pelo grupo (`roomsFor`: casal ou família = 1 quarto; senão 1 a cada 2 adultos) e nota mínima 7 (`MIN_REVIEW_SCORE`, `nflt=review_score=70` na Booking).
 - **Aviso no tom de "apoie":** "Reservando por estes botões, você ajuda a manter o Roteiro SC grátis…", sempre dizendo que há comissão e que o preço não muda.
 - **Cadastros nos programas:** o tech lead faz depois (pendente).
@@ -27,7 +27,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 | 1 | Ônibus | **Quero Passagem (Awin)** | sim (PF listada) | 5%, 30 dias |
 | 1 | Passeios | **Civitatis direto** (GetYourGuide pela Travelpayouts como segunda opção) | a confirmar por e-mail | 8–10%, 30 dias |
 | 2 | Ônibus | DeÔnibus (Awin) | sim | 5%, 1 dia |
-| 2 | Carro | Rentalcars (Travelpayouts) | sim (mesma conta) | 5% pré-pago |
+| 2 | Carro | **QEEQ (Travelpayouts), ligada em 04/12/2026**; Rentcars (Awin) como primeiro botão, simples até aprovar. Rentalcars saiu do catálogo da Travelpayouts | sim (mesma conta) | 5–10%, 30 dias |
 | — | Fora por exigir CNPJ | Decolar, Buser; Booking BR na Awin está fechado | não | — |
 | — | Voo | Nenhum programa para PF com comissão relevante | — | o bloco de voo fica vazio |
 
@@ -136,3 +136,17 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 - [Termos Awin BR](https://www.awin.com/docs.awin.com/Legal/Publisher+Terms/2025/BR_PT-Awin-Brazil-Publisher-terms-August-2025.pdf)
 - [Open-Meteo pricing](https://open-meteo.com/en/pricing)
 - [Sebrae PR sobre NF de afiliados](https://sebraepr.com.br/comunidade/artigo/programa-de-afiliados-e-nota-fiscal-o-que-muda-a-partir-de-agosto-de-2026)
+
+## Pedidos em andamento (04/12/2026)
+
+- **Awin BR (aprovada):**
+  - pendentes: Rentcars, Buser, DeÔnibus, FlixBus, Quero Passagem, Outlet de Passagens, Expedia, Allianz Travel, Melhor Seguro e Viator;
+  - **Quero Passagem:** não usar mesmo se aprovar (conversão de 0,01%, eCPC zero);
+  - **Outlet de Passagens:** só entra se tiver nota acima de 7 no Reclame Aqui nos últimos 6 meses e vender passagem comum;
+  - **Seguro (Melhor Seguro em 1º, por ser comparador, e Allianz em 2º):** antes de propor o lugar, conferir se vendem para quem não mora no Brasil.
+- **Travelpayouts:**
+  - ligados: QEEQ, Airalo e Saily;
+  - em análise: Booking;
+  - **a cadastrar depois:** Agoda e Trip.com, os dois bloqueados até a análise da conta;
+  - o Hotellook foi encerrado em 10/2025.
+- **Civitatis:** cadastro em aprovação.

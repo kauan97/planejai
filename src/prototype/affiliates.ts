@@ -1,24 +1,62 @@
 /**
- * Our affiliate ids, one per program. A booking link is shown ONLY when its program is monetized here
- * (tech lead's decision of 03/12/2026: never show an option that pays us nothing). Until a program
- * approves us, its id stays null and its button does not appear.
+ * Our affiliate programs. Same buttons with or without a partner (decision of 04/12/2026, product + UX):
+ * a program listed here only swaps the plain link for our tracked one (no badge per button since
+ * 04/12/2026; the disclosure is the "Reserve pelos links do Roteiro SC" line in "Antes de ir")
+ * (withPartners in booking.ts). A program not listed keeps its plain link.
  *
  * These ids are public by nature (they travel in the link), so they live in the code. Never read by the
  * engine: the recommendation (neighborhood, arrival mode, places) cannot depend on a commission
  * (guarded by booking.test.ts).
  */
-export type ProgramId = "booking" | "hoteis" | "airbnb" | "hostelworld" | "google-voos" | "skyscanner" | "aviasales" | "clickbus" | "buser" | "deonibus" | "civitatis";
+export type ProgramId =
+  | "booking"
+  | "hoteis"
+  | "airbnb"
+  | "hostelworld"
+  | "google-voos"
+  | "skyscanner"
+  | "aviasales"
+  | "clickbus"
+  | "buser"
+  | "deonibus"
+  | "civitatis"
+  | "rentcars"
+  | "qeeq"
+  | "airalo"
+  | "saily";
 
 export type Affiliate = {
-  /** How the plain search URL becomes our tracked link. */
-  wrap: (url: string) => string;
+  /** How the plain URL becomes our tracked link; null = no tracked link for that page (keep it plain). */
+  wrap: (url: string) => string | null;
 };
+
+/** Travelpayouts account (marker shown in the dashboard as "ID"). */
+export const TRAVELPAYOUTS_MARKER = "816518";
+
+/**
+ * Travelpayouts programs that give one short link per page (generated in the dashboard; the click adds
+ * our marker) instead of a deep-link format: each page we link to is mapped to its short link. A page
+ * not mapped stays a plain link (wrap → null). Resolved on 04/12/2026: each lands on the intended page.
+ * - QEEQ (5–10%, 30-day cookie): airport pages, in Portuguese and reais.
+ * - Airalo (12%, 30 days) and Saily (15%, 30 days): the Brazil eSIM page, for travelers from abroad.
+ */
+export const PAGE_LINKS: Record<string, string> = {
+  "https://www.qeeq.com/locations/airports/car-rental-florianopolis-airport-id-98662": "https://qeeq.tpm.li/n351ROdx",
+  "https://www.qeeq.com/locations/airports/car-rental-navegantes-airport-id-98422": "https://qeeq.tpm.li/k4ZUOqNc",
+  "https://www.airalo.com/brazil-esim": "https://airalo.tpm.li/A7D7wG77",
+  "https://saily.com/esim-brazil/": "https://saily.tpm.li/KBgn6HXD",
+};
+const byPage = (url: string) => PAGE_LINKS[url] ?? null;
 
 /**
  * Approved programs. Example, once Travelpayouts approves Booking:
- *   booking: { wrap: (url) => `https://tp.media/r?marker=<MARKER>&trs=<TRS>&p=<P>&u=${encodeURIComponent(url)}` },
+ *   booking: { wrap: (url) => `https://tp.media/r?marker=${TRAVELPAYOUTS_MARKER}&trs=<TRS>&p=<P>&u=${encodeURIComponent(url)}` },
  * (exact format from the program's dashboard; test the deep link on a phone before turning it on).
  */
-export const AFFILIATES: Partial<Record<ProgramId, Affiliate>> = {};
+export const AFFILIATES: Partial<Record<ProgramId, Affiliate>> = {
+  qeeq: { wrap: byPage },
+  airalo: { wrap: byPage },
+  saily: { wrap: byPage },
+};
 
 export const isMonetized = (id: string): boolean => id in AFFILIATES;

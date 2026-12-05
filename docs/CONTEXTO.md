@@ -69,6 +69,97 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 04/12/2026 (4): aluguel de carro com parceiro e checklist de cidade nova (local, sem deploy)
+
+- **Travelpayouts ativa** (marker 816518, projeto "Roteirosc" verificado).
+  - **Booking:** em análise.
+  - **Rentalcars:** saiu do catálogo.
+  - **QEEQ:** aprovada (5–10%, cookie de 30 dias). Abre em português e em reais, com páginas para os aeroportos FLN e NVT.
+  - **Localrent e GetRentacar:** sem evidência de atuação em SC.
+- **Bloco "Alugar carro no aeroporto (IATA)"** no card de chegada, só quando `version.local === "rental_car"`. Fica fora do PDF.
+  - Botões em ordem fixa: Rentcars (link simples até a Awin aprovar) e QEEQ (★ parceiro).
+  - A QEEQ só gera link curto por página, sem formato de deep link, então `QEEQ_LINKS` mapeia página → link e `wrap` devolve `null` para página sem link (fica simples).
+  - Clique registrado como `carro-qeeq` e `carro-rentcars-sem`.
+  - As URLs da Rentcars (`/pt-br/aeroportos/brasil/<slug>`) foram confirmadas pelo tech lead no navegador. Um robô recebe 403.
+- **eSIM para quem vem do exterior:** bloco "Internet no Brasil (eSIM)" no card de chegada.
+  - Só aparece com origem `ext-*`, em pt e em es (quem decide é a origem, não o idioma).
+  - Botões: Airalo e Saily, ambos ★ parceiro pela Travelpayouts, com links curtos para a página do Brasil.
+  - Texto: só funciona em aparelho compatível e desbloqueado; alternativa de chip pré-pago com passaporte; sem preço.
+  - `QEEQ_LINKS` virou `PAGE_LINKS`, que serve a todo programa de link por página.
+  - O clique é registrado como `esim-*` (aceito no `/api/evento`).
+  - Verificação: 595 testes; `qa:layout` com 275/275; prints `esim-pt.png` e `esim-es.png`. Origem brasileira não mostra o bloco.
+- Distâncias: a perna de chegada aparece arredondada ("143 km", não "142.6 km") e a distância entre paradas sai no formato do idioma ("3,4 km").
+- **Reservas em destaque (pedido do tech lead):**
+  - Tirei a "★ parceiro" e o aviso por bloco. Os botões de reserva ficaram fortes, na cor da marca, iguais para todas as opções.
+  - "Antes de ir" ganhou atalhos com os mesmos links (chips) em hospedagem, passagem, carro e eSIM, mais a linha "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis".
+  - A linha só aparece se houver parceiro no roteiro, porque sem parceiro a frase seria falsa.
+  - Ela é a identificação exigida pelo CDC (art. 36) e pelo CONAR. O tech lead aceitou mantê-la, então não remover sem nova decisão.
+  - O `/sobre` foi atualizado.
+  - "Google Vuelos" no espanhol.
+  - Revisto em seguida pelo tech lead:
+    - Os botões voltaram ao contorno de antes, e cada bloco de reserva fica numa faixa para chamar atenção.
+    - Depois da revisão do `ux-critic`, a faixa (`.offerBand`) ficou branca com moldura azul e barra de 4 px, porque o laranja se confundia com o aviso de alta temporada.
+    - Cada faixa tem o ícone do serviço no título, e a nota "buscas já preenchidas" aparece uma vez por card.
+    - A linha do coração ganhou a mesma barra azul.
+    - O link do checklist não quebra mais longe do ponto.
+    - Em "Antes de ir", os chips viraram um link discreto depois de cada item, "· Reservar no X", que leva ao parceiro quando o item tem um e, senão, à primeira opção.
+    - Quem não chega de avião vê "Alugar carro em Florianópolis/Navegantes (retirada no aeroporto)" (`carPickupCity`).
+- **Checklist de cidade nova** em `docs/checklist-nova-cidade.md`. O `booking.test.ts` falha se o aeroporto de algum destino não tiver as páginas de carro.
+- Verificação:
+  - testes e typecheck passam;
+  - `qa:layout` deu 275/275 sem problemas;
+  - prints de Urubici (FLN) e BC (NVT) em `.cache/qa/carro/`.
+
+### 04/12/2026 (3): plano de dados, primeiras etapas (local, sem deploy)
+
+Aplicação do [plano-dados.md](plano-dados.md), aprovada pelo tech lead. Antes disso, o lote de Lighthouse foi publicado (script da Travelpayouts removido depois da verificação; `/planejar` sem salto de layout). No celular: home 88 e `/planejar` 77 em desempenho, 100 no resto.
+
+- **Avisos de época e de lugar** ([src/prototype/notices.ts](../src/prototype/notices.ts)): ficaram em TypeScript com pt/es, e não em `rules.json`, porque o `LocalRule` só tem texto em português e o motor nunca o leu. Cada aviso tem fonte, data de conferência e `validUntil`.
+  - **No Resumo** (`Itinerary.notices`, com a fonte ao lado):
+    - **TPA de Bombinhas:** de 15/11 a 15/04, só quando há carro. R$ 40 até 15/04/2027; depois disso o aviso some até a fonte ser conferida de novo.
+    - **Réveillon:** BC e Floripa.
+    - **Carnaval:** BC e Floripa, com a semana calculada pela Páscoa.
+  - **Na própria parada** (`Stop.notes`):
+    - **Corvo Branco:** estrada de terra e obras; gelo só de maio a setembro.
+    - **Beto Carrero com pet:** "confirme com o parque".
+  - Teste: `notices.test.ts`.
+- **Hospedagem do Overture como exemplo no "Onde ficar"** (`lodgingExamples` em `src/data/import/overture.ts` e `overtureLodging` em `runtime.ts`):
+  - **O que entra:** confiança ≥ 0,9, com o tipo dito pelo próprio nome (pousada, hostel, hotel, camping, cabana/chalé). A categoria do Overture classifica casa de repouso e agência como hospedagem, e o `private_lodging` traz título de anúncio no lugar do nome, por isso fica fora.
+  - **Ordem e categoria:** entram depois das do OSM e nunca como luxo. O bairro é o centro mais próximo da mesma região, até 1,5 km.
+  - **Quantidades:**
+    - Floripa: 221 → 627;
+    - BC: 66 → 360;
+    - Bombinhas: 67 → 197;
+    - Urubici: 42 → 112.
+  - Saem do arquivo de busca, para não aparecer em dobro. A nota da lista cita o Overture.
+  - Pioneiros (BC) e o campo de Urubici passaram a ter exemplos econômicos.
+- **Overture de BC importado:** 1.957 lugares fora do OSM (bar 172, hospedagem 562, restaurante 1.223), release 2026-11-18.0.
+- **Foursquare OS Places, importado** (`npm run data:foursquare`; `HF_TOKEN` no `.env.local`, porque o dataset é restrito no Hugging Face; uma consulta DuckDB para as 4 áreas, ~70 s, com cache em `.cache/foursquare/`). Fica em arquivo próprio, `data/<dest>/foursquare.json`, separado do ODbL, com o NOTICE em `data/br/foursquare-NOTICE.txt` e o crédito em `/creditos`. Calibração com os dados reais:
+  - **Gêmeo:** mesmo nome a até 80 m. Só confirma se estiver aberto e tiver sido atualizado desde 2025; ~90% dos gêmeos são de 2025-26.
+  - **Promoção** (`promotedMeals`): restaurante e bar do Overture com confiança ≥ 0,8 e confirmados pelo Foursquare passam a ser escolhidos pelo motor.
+    - Ficam fora sorveteria, açaí, padaria e doceria (uma sorveteria virava jantar), além de "winery", que em Floripa são lojas.
+    - O nome passa pelo mesmo `isPresentable` do OSM.
+    - Entram com −1 de completude, preenchendo lacunas sem tomar o lugar do OSM revisado.
+    - Restaurantes no runtime:
+      - Floripa: +961 (de ~480 para ~1.440);
+      - BC: +385 (Taquaras ganhou restaurantes);
+      - Bombinhas: +87;
+      - Urubici: +19.
+  - **Fechados:** lugar nosso cujo único gêmeo tem `date_closed` sai do runtime e da busca. São 82 em Floripa (ex.: Academia da Cerveja, fechada em 2014), 22 em BC, 2 em Bombinhas e 1 em Urubici.
+  - **Casas noturnas,** só para a curadoria (o motor não usa): "Night Club" ou "Beach Club" atualizados desde 2025, sem nomes adultos.
+    - Floripa: 70, inclusive P12, Pacha, Posh e Café de la Musique.
+    - BC: 39, com Warung Beach Club e Green Valley; o Warung aparece aberto.
+    - Bombinhas: 6.
+  - **Efeito nos 50 perfis:** 19% das refeições vêm do Overture e a avaliação subiu para 49/50; o caso mãe e filho em BC voltou a caber no orçamento.
+  - **Peso:** os dados de Floripa no celular passaram de 56 para 109 KB comprimidos, só na tela do roteiro.
+  - **Ainda sem rascunho:** os promovidos têm afinidade neutra. Rodar o enriquecimento e a revisão do `travel-critic` neles é o próximo passo de qualidade.
+- **Curadoria por cidade, só levantamento:** com fonte nos dados temos Bar do Boni e Café de la Musique (OSM), Posh Club (Overture, 0,77), Vinícola Serra do Sol (Overture, 0,94) e Aventura Pirata em BC (OSM). Thera, Pericó, Villa Francioni, Quinta da Neve, P12, Pacha e Stage não estão no OSM nem no Overture. As categorias "winery" do Overture em Floripa são lojas (Ponto do Malte, Abreu Garcia), ou seja, ruído. Nada foi ligado ao motor: falta a revisão do tech lead.
+- **Cadastur, campos conferidos** (dados.turismo.gov.br, ODbL, XLSX trimestral; o último é o 3º trimestre de 2026):
+  - **Agências:** CNPJ, nome fantasia, situação, município, site, validade do certificado, segmentos e número de embarcações. **Sem coordenada.**
+  - **Guias:** pessoa física, com nome, telefone e e-mail pessoais. **Não usar** (LGPD).
+  - **Agências regulares:** Floripa 602 (92 com barco ou segmento náutico), BC 173, Itapema 51, Penha 36, Bombinhas 31, Urubici 13, Porto Belo 12.
+  - O selo só faz sentido quando houver passeios curados para casar por nome e município.
+
 ### 04/12/2026 (2): avaliação com 50 perfis, coordenadas no lugar certo e popup do mapa
 
 **Avaliação com 50 perfis** (pedido do tech lead depois de um teste de BC low cost com praia deserta que veio caro e com avião):
