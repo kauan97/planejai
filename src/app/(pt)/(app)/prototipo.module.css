@@ -3143,6 +3143,26 @@
   padding-right: 60px;
 }
 
+.clearBtn {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.clearBtn:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
 .micBtn {
   position: absolute;
   right: 8px;
@@ -3620,11 +3640,30 @@
 /* Booking area: a warm band so the eye finds it; the buttons themselves stay quiet and equal (04/12/2026). */
 /* Action = white with a blue frame and a 4px bar (warnings are filled orange, info is filled blue-grey). */
 .offerBand {
-  padding: 12px 14px;
+  position: relative;
+  padding: 16px 14px 12px;
   border: 1.5px solid color-mix(in srgb, var(--brand) 55%, transparent);
   border-left: 4px solid var(--brand);
   border-radius: 14px;
   background: var(--surface);
+}
+
+/* A label sitting on the band's top border (one detail per card, text not just color). */
+.offerTag {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .offerTitle {
@@ -5432,6 +5471,80 @@
 
 @media (prefers-reduced-motion: reduce) {
   .stopSelected > :last-child::after {
+    animation: none;
+  }
+}
+
+/* Swipe-up gesture (phones): a translucent hand in the middle of the screen sliding from bottom to top,
+   until the first scroll. Never blocks a tap. */
+.scrollHint {
+  position: fixed;
+  inset: 0;
+  z-index: 16;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+/* The caption stays still under the moving hand: a solid pill, so the page behind never shows through. */
+.scrollHintText {
+  margin-top: 120px; /* below the hand's path (it travels 90px each way) */
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
+  animation: scrollHintIn 0.3s ease-out both;
+}
+
+@keyframes scrollHintIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Only the hand's outline, black at medium opacity (tech lead, 05/12/2026), with a halo in the page color so it
+   reads over cards and text. Decorative: the text is for screen readers. */
+.scrollHintHand {
+  display: grid;
+  place-items: center;
+  color: rgb(0 0 0 / 0.55);
+  filter: drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 6px var(--bg)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.18));
+  opacity: 0;
+  animation: swipeUp 1.8s ease-in-out infinite;
+}
+
+/* Dark theme: black would vanish on the dark page, so the same hand in white at a similar weight. */
+:global(html[data-theme="dark"]) .scrollHintHand {
+  color: rgb(255 255 255 / 0.6);
+}
+
+@keyframes swipeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(90px);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.9;
+    transform: translateY(-90px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-110px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollHintHand {
+    opacity: 0.9;
     animation: none;
   }
 }

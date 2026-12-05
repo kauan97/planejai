@@ -24,7 +24,7 @@ const destinationChoices = (t: UiText["planner"]): { id: TripParams["destino"]; 
   { id: "auto", name: t.recommend, emoji: "🧭", hint: t.destinations.auto },
 ];
 
-export type PlannerIcons = { minus: ReactNode; plus: ReactNode; locate: ReactNode; next: ReactNode; back: ReactNode; ticket: ReactNode };
+export type PlannerIcons = { minus: ReactNode; plus: ReactNode; locate: ReactNode; next: ReactNode; back: ReactNode; ticket: ReactNode; pointer: ReactNode };
 type Props = {
   initial: TripParams;
   step: number;
@@ -505,6 +505,7 @@ function TripForm({
       </details>
 
       </div>
+      <ScrollHint text={L.scrollHint} icon={icons.pointer} />
       <div className={s.bottomBar}>
         <button type="submit" className={`${s.btn} ${s.btnBlock}`}>
           {L.next}
@@ -512,5 +513,41 @@ function TripForm({
         </button>
       </div>
     </form>
+  );
+}
+
+/**
+ * Phones (user interview, 04/12/2026): people pressed "Próximo" without seeing the dates and the budget
+ * below the fold. A hand sliding up in the middle of the screen, every time the form opens, until the first scroll.
+ * Reduced motion: the hand stays still.
+ */
+function ScrollHint({ text, icon }: { text: string; icon: ReactNode }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    // Every time the form opens on a phone (tech lead, 05/12/2026), until the first scroll.
+    const phone = window.matchMedia("(max-width: 599px)").matches;
+    const below = document.documentElement.scrollHeight - window.innerHeight > 240;
+    if (!phone || !below || window.scrollY > 80) return;
+    const t = window.setTimeout(() => setShow(true), 900);
+    const hide = () => {
+      if (window.scrollY < 60) return;
+      setShow(false);
+      window.removeEventListener("scroll", hide);
+    };
+    window.addEventListener("scroll", hide, { passive: true });
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("scroll", hide);
+    };
+  }, []);
+  if (!show) return null;
+  // The swipe-up gesture: a translucent hand in the middle of the screen sliding up (tech lead, 04/12/2026).
+  return (
+    <div className={s.scrollHint} role="note">
+      <span className={s.scrollHintHand} aria-hidden>
+        {icon}
+      </span>
+      <span className={s.scrollHintText}>{text}</span>
+    </div>
   );
 }

@@ -98,6 +98,30 @@
     ]
   },
   {
+    "id": "ilha-joao-da-cunha-bitencourt",
+    "kind": "attraction",
+    "name": "Ilha João da Cunha Bitencourt",
+    "osm": "relation/7798186",
+    "geo": {
+      "lat": -27.140201,
+      "lng": -48.544368
+    },
+    "neighborhood": null,
+    "region": "bombas",
+    "tags": {
+      "place": "islet",
+      "website": "https://ilhadeportobelo.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7798186",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
     "id": "mirante-da-conceicao",
     "kind": "attraction",
     "name": "Mirante da Conceição",

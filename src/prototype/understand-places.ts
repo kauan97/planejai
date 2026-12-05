@@ -9,7 +9,38 @@ import { normalizeName } from "./origins";
 import { MAX_REQUESTS } from "./trip";
 
 const GENERIC = new Set(["centro", "praia", "mirante", "lagoa", "trilha", "bar", "restaurante", "ilha", "morro", "ponta", "canto", "barra", "costa", "rio", "porto"]);
-const WALK = "(?:bairro|passear (?:em|no|na|por|pelo|pela)|passeio (?:em|no|na|por|pelo|pela)|(?:dar )?uma volta (?:em|no|na|por|pelo|pela)|caminhar (?:em|no|na|por|pelo|pela)|conhecer o bairro)";
+// A walk, or a visit ("conhecer a Lagoa da Conceição", "ir no Santo Antônio"): never "ficar em", which is lodging.
+const WALK =
+  "(?:bairro|passear (?:em|no|na|por|pelo|pela)|passeio (?:em|no|na|por|pelo|pela)|(?:dar )?uma volta (?:em|no|na|por|pelo|pela)|caminhar (?:em|no|na|por|pelo|pela)|conhecer o bairro|conhecer|visitar|ver|ir (?:em|no|na|ao|a|pro|pra|para o|para a))";
+/** Words people drop when they name a place: the town at the end ("Projeto Tamar Florianópolis"), "World". */
+const TOWNS = "florianopolis|floripa|balneario camboriu|camboriu|bombinhas|urubici|itapema|penha|porto belo|navegantes|itajai|sc|world";
+const TRAILING = new RegExp(`(?: (?:${TOWNS}))+$`);
+const TOWN = new RegExp(`^(?:${TOWNS})$`);
+/** ...and the kind at the start of a long name ("Mirante da Serra do Rio do Rastro" → "Serra do Rio do Rastro"). */
+const LEADING = /^(?:mirante|parque|complexo) (?:da |do |de |dos |das )?/;
+
+/**
+ * The full name and the short forms people say. Without the town: two words or a long distinctive one,
+ * never the bare town. Without the kind: only long names (4+ words), so "Mirante da Lagoa da Conceição"
+ * never steals "Lagoa da Conceição" from the walk there, nor "Mirante de Urubici" the town itself.
+ */
+function variants(name: string): string[] {
+  const out = new Set([name]);
+  const short = name.replace(TRAILING, "");
+  const ok = (v: string, minWords: number) => {
+    const words = v.split(" ").filter(Boolean);
+    return !TOWN.test(v) && (words.length >= minWords || (minWords <= 2 && words.length === 1 && words[0]!.length >= 6 && !GENERIC.has(words[0]!)));
+  };
+  if (ok(short, 2)) out.add(short);
+  for (const v of [name.replace(LEADING, ""), short.replace(LEADING, "")]) if (v !== name && v !== short && ok(v, 4)) out.add(v);
+  return [...out];
+}
+
+/** Names people say that no rule derives from the official name (normalized → place id). */
+const ALIASES: Record<string, string[]> = {
+  "ilha-de-anhatomirim": ["anhatomirim", "ilha de anhatomirim", "fortaleza de anhatomirim"],
+  "ilha-joao-da-cunha-bitencourt": ["ilha de porto belo", "ilha joao da cunha"],
+};
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -22,7 +53,9 @@ export function matchPlaces(text: string, catalog: CatalogEntry[]): string[] {
     const name = normalizeName(e.name);
     const words = name.split(" ").filter(Boolean);
     if (!words.length || (words.length === 1 && (GENERIC.has(words[0]!) || words[0]!.length < 5))) continue;
-    const re = e.stroll ? new RegExp(` ${WALK} (?:o |a |de |do |da )?(${escape(name)}) `) : new RegExp(` (${escape(name)}) `);
+    const forms = e.stroll ? [name] : [...variants(name), ...(ALIASES[e.id] ?? [])];
+    const alt = forms.map(escape).sort((a, b) => b.length - a.length).join("|");
+    const re = e.stroll ? new RegExp(` ${WALK} (?:o |a |de |do |da )?(${alt}) `) : new RegExp(` (${alt}) `);
     const m = re.exec(norm);
     if (!m) continue;
     const start = m.index + m[0].lastIndexOf(m[1]!);

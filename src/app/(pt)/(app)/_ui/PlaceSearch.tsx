@@ -8,6 +8,13 @@ import s from "../prototipo.module.css";
 
 const MAX_RESULTS = 8;
 
+const SIGHTS = new Set(["beach", "trail", "attraction"]);
+function searchRank(e: CatalogEntry, q: string): number {
+  const prefix = normalizeName(e.name).startsWith(q) ? 0 : 10;
+  const kind = e.source === "overture" ? 3 : e.stroll ? 0 : SIGHTS.has(e.kind) ? 1 : 2;
+  return prefix + kind;
+}
+
 /**
  * Search over a destination's places (already in memory): a combobox (ARIA listbox, arrows + Enter),
  * each result a full-width row with "+". Used by "＋ Adicionar" (roteiro) and "Não quero perder" (formulário).
@@ -58,6 +65,12 @@ export function PlaceSearch({
           const name = normalizeName(e.name).split(" ");
           return words.every((w) => name.some((n) => n.startsWith(w)));
         })
+        // Since the Foursquare-confirmed restaurants joined the catalog (hundreds of "… Jurerê" names), the
+        // sights must not drown: name starting with the query first, then walks and sights, then food,
+        // then search-only places. Stable sort keeps the catalog order inside each group.
+        .map((e) => ({ e, rank: searchRank(e, normalizeName(query)) }))
+        .sort((a, b) => a.rank - b.rank)
+        .map((x) => x.e)
         .slice(0, MAX_RESULTS)
     : [];
   const listOpen = words.length > 0 && results.length > 0;

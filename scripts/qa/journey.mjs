@@ -239,7 +239,9 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await wait(400);
   await check(b, "Adicionar: busca no catálogo", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=addResults] [role=option]").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=addResults] [role=option]")?.textContent ?? ""`) }));
   // A restaurant only Overture has (OSM does not): the search must find it, with its source.
-  const extra = JSON.parse(readFileSync("data/floripa/overture.json", "utf8")).places.find((p) => p.kind === "restaurant" && p.locality === "Florianópolis" && /^[A-Za-zÀ-ú ]{10,30}$/.test(p.name));
+  // Only a place still search-only (not promoted by the Foursquare confirmation since 04/12/2026).
+  const searchOnly = readFileSync("src/prototype/runtime/florianopolis-busca.json", "utf8");
+  const extra = JSON.parse(readFileSync("data/floripa/overture.json", "utf8")).places.find((p) => p.kind === "restaurant" && p.locality === "Florianópolis" && /^[A-Za-zÀ-ú ]{10,30}$/.test(p.name) && searchOnly.includes(`"${p.id}"`));
   await b.ev(setField(`[class*=addSearch] input[role=combobox]`, extra.name));
   await check(b, "Adicionar: acha lugar que só o Overture tem", async () => ({
     ok: await b.until(`[...document.querySelectorAll("[class*=addResults] [role=option]")].some((li) => li.textContent.includes(${JSON.stringify(extra.name)}) && li.textContent.includes("Overture"))`),
@@ -367,6 +369,8 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await b.until(`location.search !== ${JSON.stringify(before)}`, 8000);
   await wait(800);
   await check(b, "Desfazer aparece depois de mudar uma preferência e volta ao roteiro recomendado", async () => {
+    // Wait for the link itself: the first rebuild redraws the desktop map, slow in headless Chrome (software WebGL).
+    await b.until(`[...document.querySelectorAll("a")].some((x) => x.textContent.trim() === "Desfazer alterações")`, 10000);
     const link = await b.ev(`[...document.querySelectorAll("a")].find((x) => x.textContent.trim() === "Desfazer alterações")?.getAttribute("href") ?? ""`);
     return { ok: link.length > 0, detail: link.slice(0, 80) };
   });

@@ -271,6 +271,73 @@
     }
   },
   {
+    "skip": null,
+    "description": "Ilha em frente a Porto Belo, acessível só de barco a partir do píer da cidade, com praia, trilhas e snorkel.",
+    "facts": {
+      "boat_from": "píer de Porto Belo"
+    },
+    "review_notes": [
+      "Preço, horários e regras de visita sem fonte oficial: confirmar com o operador."
+    ],
+    "verification": "ai_extracted",
+    "updated_at": "2026-12-04",
+    "id": "ilha-joao-da-cunha-bitencourt",
+    "kind": "attraction",
+    "display_name": "Ilha de Porto Belo (João da Cunha)",
+    "affinity": {
+      "nature": 0.8,
+      "beach_quiet": 0.6,
+      "beach_lively": 0.4,
+      "photogenic": 0.8,
+      "kids": 0.6,
+      "crowd": 0.6,
+      "effort": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "boat"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": true,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ilha em frente a Porto Belo, com praia, trilhas e snorkel, a poucos minutos de barco do píer."
+    ],
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7798186",
+        "fetched_at": "2026-12-04"
+      },
+      {
+        "type": "news",
+        "ref": "https://airial.travel/attractions/brazil/ilha-de-porto-belo-R326XXiX",
+        "fetched_at": "2026-12-04"
+      }
+    ]
+  },
+  {
     "id": "mirante-da-conceicao",
     "kind": "attraction",
     "display_name": "Mirante da Conceição",

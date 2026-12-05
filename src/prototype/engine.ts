@@ -1339,10 +1339,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       ? []
       : (D.destination.highlights ?? [])
           .filter((h) => byId.has(h.place) && !requestedIds.has(h.place) && (!h.needsCar || hasCarHere) && dates.length >= h.minDays && !t.criancas.some((age) => age < h.minKidAge))
+          .filter((h) => !h.months || h.months.includes(Number((dates[0] ?? "").slice(5, 7))))
+          .filter((h) => !h.interests || t.lugares.length === 0 || h.interests.some((i) => t.lugares.includes(i)))
           .filter((h) => {
             const draft = D.drafts.get(h.place);
             return !(draft && draftBlocks(t, draft, fitCtx));
           })
+          // One per group: the first that fits (curated order), never two islands by boat.
+          .filter((h, i, all) => !h.group || all.findIndex((x) => x.group === h.group) === i)
           .map((h) => h.place),
   );
   for (const id of highlightIds) requestedIds.add(id);

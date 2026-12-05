@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { catalogOf } from "@/prototype/engine";
 import { loadDestinationClient, loadOriginIndexClient } from "@/prototype/load-client";
 import { matchPlaces } from "@/prototype/understand-places";
@@ -25,11 +25,14 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
   const router = useRouter();
   const id = useId();
   const [text, setText] = useState("");
+  const inputRef = useRef<HTMLTextAreaElement>(null);
   const [busy, setBusy] = useState(false);
   // Back on the home page, the text is still there (this tab only); emptied, it is forgotten.
   const [restored, setRestored] = useState(false);
   useEffect(() => {
-    setText(readTellDraft());
+    // Reloading the page starts clean (tech lead, 05/12/2026); coming back to the home inside the app keeps the text.
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    setText(nav?.type === "reload" ? "" : readTellDraft());
     setRestored(true);
   }, []);
   useEffect(() => {
@@ -111,6 +114,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
       </label>
       <div className={s.tellBox}>
         <textarea
+          ref={inputRef}
           id={id}
           className={`${s.input} ${s.tellInput}`}
           rows={4}
@@ -120,6 +124,22 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
           readOnly={voice.listening}
           maxLength={1500}
         />
+        {/* Clear and start over (user interview, 04/12/2026): empties the text and puts the cursor back. */}
+        {text && !voice.listening && (
+          <button
+            type="button"
+            className={s.clearBtn}
+            aria-label="Limpar o texto"
+            onClick={() => {
+              setText("");
+              inputRef.current?.focus();
+            }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden focusable="false">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        )}
         {voice.supported && (
           <button
             type="button"

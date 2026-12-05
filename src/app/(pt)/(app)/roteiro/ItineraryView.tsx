@@ -327,10 +327,10 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const perPersonRange = exampleRange(costs.perPerson);
   // "Reservar": filled-in searches, same buttons with or without a partner (withPartners, 04/12/2026).
   const origin = originOf(trip);
-  const stayOffers: BookingLink[] =
+  const stayQuery = (place: string) =>
     first && last
-      ? withPartners(stayLinks({
-          place: `${version.baseName}, ${destination.name}`,
+      ? {
+          place,
           city: destination.name,
           uf: "SC",
           checkin: first.date,
@@ -341,8 +341,15 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           rooms: roomsFor(trip.adultos + trip.idosos),
           hostelworldCity: (destination as Destination).hostelworldCity ?? null,
           budgetTravel: version.category === "mochileiro" || version.category === "economico",
-        }))
-      : [];
+        }
+      : null;
+  const baseStay = stayQuery(`${version.baseName}, ${destination.name}`);
+  const stayOffers: BookingLink[] = baseStay ? withPartners(stayLinks(baseStay)) : [];
+  /** "Reservar no Booking" for one mapped lodging: the Booking search by its name, with dates and group. */
+  const lodgingOffer = (name: string): BookingLink | null => {
+    const q = stayQuery(`${name}, ${destination.name}`);
+    return q ? withPartners(stayLinks(q).slice(0, 1))[0] ?? null : null;
+  };
   // Ticket already booked ("Já tenho reserva": arrival/departure times known): no ticket search.
   const arrivalOffers: BookingLink[] =
     !first || !last || trip.chega || trip.parte
@@ -1093,8 +1100,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 </ul>
               )}
               {arrivalTag && <Price tag={arrivalTag} />}
-              {arrivalOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchFlights : I.searchBus} links={arrivalOffers} kind={version.arrival.mode === "flight" ? "voo" : "onibus"} note={carOffers.length === 0 && esimOffers.length === 0} />}
-              {carOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchCar(destination.hubs.airport.iata ?? "") : I.searchCarCity(carPickupCity(destination.hubs.airport.iata) ?? destination.name)} links={carOffers} kind="carro" note={esimOffers.length === 0} />}
+              {arrivalOffers.length + carOffers.length + esimOffers.length > 0 && <p className={`${s.tiny} ${s.muted} ${s.noPrint}`} style={{ margin: 0 }}>{t.offers.note}</p>}
+              {arrivalOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchFlights : I.searchBus} links={arrivalOffers} kind={version.arrival.mode === "flight" ? "voo" : "onibus"} />}
+              {carOffers.length > 0 && <Offers title={version.arrival.mode === "flight" ? I.searchCar(destination.hubs.airport.iata ?? "") : I.searchCarCity(carPickupCity(destination.hubs.airport.iata) ?? destination.name)} links={carOffers} kind="carro" />}
               {esimOffers.length > 0 && <Offers title={I.esimTitle} hint={I.esimHint} links={esimOffers} kind="esim" />}
               <p className={`${s.tiny} ${s.muted}`} style={{ margin: 0 }}>
                 {I.estimate(version.arrival.reason, version.arrival.mode === "flight", destination.roadFactor.toString().replace(".", ","))}
@@ -1134,7 +1142,16 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   </span>
                 </p>
               ) : (
-                stayOffers.length > 0 && <Offers title={I.searchStay(version.baseName)} links={stayOffers} kind="hospedagem" />
+                stayOffers.length > 0 && (
+                  <>
+                    {arrivalOffers.length + carOffers.length + esimOffers.length === 0 && (
+                      <p className={`${s.tiny} ${s.muted}`} style={{ margin: 0 }}>
+                        {t.offers.note}
+                      </p>
+                    )}
+                    <Offers title={I.searchStay(version.baseName)} links={stayOffers} kind="hospedagem" />
+                  </>
+                )
               )}
               {itinerary.lodging.length > 0 && !itinerary.ownLodging && (
                 <details className={`${s.details} ${s.small}`}>
@@ -1142,26 +1159,19 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   <ul className={s.plainList}>
                     {itinerary.lodging.map((p) => (
                       <li key={p.id}>
-                        {/* The name opens its Google Maps page (reviews and photos), not bare coordinates (04/12/2026). */}
-                        <a className={s.link} href={reviewsUrl(p, destination.name)} {...EXT_NOFOLLOW}>
-                          {p.name}
-                          <NewTab />
-                        </a>{" "}
+                        {/* One link per lodging, "Reservar no Booking" (tech lead, 04/12/2026: reviews and site links were noise). */}
+                        <strong>{p.name}</strong>{" "}
                         <span className={s.muted}>· {[T.lodgingType[p.tags.tourism ?? ""] ?? I.lodgingFallback, ...lodgingFacts(p, I)].join(" · ")}</span>
-                        {" · "}
-                        <a className={s.link} href={reviewsUrl(p, destination.name)} {...EXT_NOFOLLOW}>
-                          {I.lodgingReviews}
-                          <NewTab />
-                        </a>
-                        {websiteOf(p) && (
-                          <>
-                            {" · "}
-                            <a className={s.link} href={websiteOf(p)!} {...EXT_NOFOLLOW}>
-                              {I.lodgingSite}
-                              <NewTab />
-                            </a>
-                          </>
-                        )}
+                        {/* Interview 04/12/2026: every suggested lodging can be booked through our link. */}
+                        {(() => {
+                          const offer = lodgingOffer(p.name);
+                          return offer ? (
+                            <span className={s.offerShortcutWrap}>
+                              {" · "}
+                              <OfferLink link={offer} kind="hospedagem" className={s.offerShortcut} text={t.offers.reserveAt} />
+                            </span>
+                          ) : null;
+                        })()}
                       </li>
                     ))}
                   </ul>
@@ -2018,11 +2028,12 @@ type OfferKind = "hospedagem" | "voo" | "onibus" | "carro" | "esim";
  */
 const OFFER_ICON: Record<OfferKind, IconName> = { hospedagem: "house", voo: "plane", onibus: "bus", carro: "car", esim: "globe" };
 
-/** `note`: the "buscas já preenchidas" line, once per card (the last block of the card shows it). */
-function Offers({ title, hint, links, kind, note = true }: { title: string; hint?: string; links: BookingLink[]; kind: OfferKind; note?: boolean }) {
+/** A small true label on each booking band (ux-critic, 04/12/2026): the moment or what the link already carries. */
+function Offers({ title, hint, links, kind }: { title: string; hint?: string; links: BookingLink[]; kind: OfferKind }) {
   const { t } = useI18n();
   return (
     <div className={`${s.stackSm} ${s.offerBand} ${s.noPrint}`}>
+      <span className={s.offerTag}>{t.offers.tag[kind]}</span>
       <span className={`${s.label} ${s.offerTitle}`}>
         <Icon name={OFFER_ICON[kind]} size={18} />
         {title}
@@ -2033,7 +2044,6 @@ function Offers({ title, hint, links, kind, note = true }: { title: string; hint
           <OfferLink key={l.id} link={l} kind={kind} className={s.offerBtn} />
         ))}
       </div>
-      {note && <span className={`${s.tiny} ${s.muted}`}>{t.offers.note}</span>}
     </div>
   );
 }

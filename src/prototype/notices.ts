@@ -150,6 +150,35 @@ export const PLACE_RULES: PlaceRule[] = [
     },
     source: LOCAL_CURATION,
   },
+  // Islands by boat (04/12/2026, travel-critic research): only facts with a source; prices are not given.
+  {
+    id: "ilha-do-campeche",
+    places: ["ilha-do-campeche"],
+    text: {
+      pt: "Ilha do Campeche: cota de 800 visitantes por dia e autorização individual no site da prefeitura (ilhadocampeche.pmf.sc.gov.br). Reserve o barco antes; com mar ruim, as saídas são canceladas. Confira a taxa da temporada.",
+      es: "Ilha do Campeche: cupo de 800 visitantes por día y autorización individual en el sitio de la municipalidad (ilhadocampeche.pmf.sc.gov.br). Reservá el barco antes; con mar feo se cancelan las salidas. Revisá la tasa de la temporada.",
+    },
+    source: { url: "https://www.nsctotal.com.br/?p=7740996", checked: "2026-12-04", label: "NSC Total (temporada 2025/26)" },
+    validUntil: "2027-04-30",
+  },
+  {
+    id: "anhatomirim",
+    places: ["ilha-de-anhatomirim"],
+    text: {
+      pt: "Anhatomirim: o ingresso da fortaleza é vendido pela UFSC, à parte do barco (fortalezas.eventos.ufsc.br). A escuna sai de Canasvieiras em dias fixos; fora do verão, só com reserva.",
+      es: "Anhatomirim: la entrada a la fortaleza la vende la UFSC, aparte del barco (fortalezas.eventos.ufsc.br). La goleta sale de Canasvieiras en días fijos; fuera del verano, solo con reserva.",
+    },
+    source: { url: "https://fortalezas.eventos.ufsc.br/ingressos/", checked: "2026-12-04", label: "UFSC" },
+  },
+  {
+    id: "ilha-de-porto-belo",
+    places: ["ilha-joao-da-cunha-bitencourt"],
+    text: {
+      pt: "Ilha de Porto Belo: só de barco, saindo do píer de Porto Belo. Confira horários e preço no píer; com mar agitado, não há saída.",
+      es: "Ilha de Porto Belo: solo en barco, desde el muelle de Porto Belo. Revisá horarios y precio en el muelle; con mar movido no hay salidas.",
+    },
+    source: LOCAL_CURATION,
+  },
 ];
 
 const mmdd = (iso: string) => iso.slice(5, 10);

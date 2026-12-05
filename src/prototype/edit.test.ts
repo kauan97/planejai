@@ -66,8 +66,8 @@ describe("editing the itinerary (fixo in the URL)", () => {
     expect(stop.place.id).toBe(farthest.id);
     expect(stop.travel!.minutes).toBeGreaterThan(45);
     expect(stop.notes).toContain(`~${stop.travel!.minutes} min do programa anterior`);
-    // A place the engine picked itself carries no note.
-    expect(it0.days.flatMap((d) => d.stops).every((s) => s.notes.length === 0)).toBe(true);
+    // A place the engine picked itself carries no edit note (a curated place notice, like an island's quota, is not one).
+    expect(it0.days.flatMap((d) => d.stops).every((s) => s.notes.every((n) => !/programa anterior|Escolha sua|mantivemos porque/.test(n)))).toBe(true);
   });
 
   it("keeps links shared before the edit tools working", () => {

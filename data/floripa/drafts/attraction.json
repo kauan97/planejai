@@ -19261,5 +19261,160 @@
       "reason": "Atração turística real e coerente com o tipo, a duração e os horários do rascunho",
       "at": "2026-11-09"
     }
+  },
+  {
+    "skip": null,
+    "description": "Ilha de visitação controlada, com cota diária e autorização individual emitida no site da prefeitura; barcos saem da Armação, da Barra da Lagoa e do Campeche.",
+    "facts": {
+      "daily_visitor_limit_2025_26": 800,
+      "boarding_hours_2025_26": "9h-17h",
+      "authorization": "ilhadocampeche.pmf.sc.gov.br",
+      "wikipedia": "pt:Ilha do Campeche"
+    },
+    "review_notes": [
+      "Taxa da temporada 2026/27 em conflito nas fontes (R$ 15 em 2025/26; menção a R$ 35): confirmar na prefeitura.",
+      "Preço do barco sem fonte datada: só faixa 'a confirmar'."
+    ],
+    "verification": "ai_extracted",
+    "updated_at": "2026-12-04",
+    "id": "ilha-do-campeche",
+    "kind": "attraction",
+    "display_name": "Ilha do Campeche",
+    "affinity": {
+      "nature": 0.95,
+      "beach_quiet": 0.7,
+      "photogenic": 0.95,
+      "heritage": 0.6,
+      "culture": 0.4,
+      "kids": 0.5,
+      "crowd": 0.7,
+      "effort": 0.4,
+      "romance": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": false,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "boat"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": true,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Água cristalina e trilhas com inscrições rupestres, a cerca de 30 min de barco.",
+      "Visitação controlada por cota diária: a ilha fica preservada e menos cheia."
+    ],
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455065",
+        "fetched_at": "2026-12-04"
+      },
+      {
+        "type": "news",
+        "ref": "https://www.nsctotal.com.br/?p=7740996",
+        "fetched_at": "2026-12-04"
+      },
+      {
+        "type": "news",
+        "ref": "https://www.grupodicas.com/passeio-de-barco-a-ilha-do-campeche",
+        "fetched_at": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "skip": null,
+    "description": "Fortaleza de Santa Cruz, administrada pela UFSC, que vende o ingresso antecipado à parte do barco; a escuna sai do trapiche de Canasvieiras.",
+    "facts": {
+      "operator": "UFSC",
+      "tickets": "fortalezas.eventos.ufsc.br",
+      "ticket_separate_from_boat": true,
+      "boat_from": "Canasvieiras"
+    },
+    "review_notes": [
+      "Dias e horários da escuna vêm de guia sem data: confirmar antes da temporada.",
+      "Escadas e pedras na fortaleza: mobilidade reduzida a confirmar."
+    ],
+    "verification": "ai_extracted",
+    "updated_at": "2026-12-04",
+    "id": "ilha-de-anhatomirim",
+    "kind": "attraction",
+    "display_name": "Fortaleza de Anhatomirim",
+    "affinity": {
+      "heritage": 0.95,
+      "culture": 0.8,
+      "nature": 0.6,
+      "photogenic": 0.8,
+      "kids": 0.6,
+      "crowd": 0.4,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 330
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": false,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "boat"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": true,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fortaleza de Santa Cruz, do século XVIII, numa ilha da Baía Norte, aberta à visitação pela UFSC.",
+      "A escuna sai de Canasvieiras e passa pela Baía dos Golfinhos."
+    ],
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7107907",
+        "fetched_at": "2026-12-04"
+      },
+      {
+        "type": "gov",
+        "ref": "https://fortalezas.eventos.ufsc.br/ingressos/",
+        "fetched_at": "2026-12-04"
+      },
+      {
+        "type": "news",
+        "ref": "https://en.guiafloripa.com.br/tourism/florianopolis-tours/schooner-trips",
+        "fetched_at": "2026-12-04"
+      }
+    ]
   }
 ]

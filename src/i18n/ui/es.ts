@@ -107,6 +107,7 @@ export const ui: UiText = {
     art: { day: "Día 1 · 9:00", calm: "Playa de mar calmo", sunset: "18:40 · atardecer", viewpoint: "Mirador cerca de la base", budget: "Presupuesto repartido", parts: "alojamiento · comida · paseos" },
   },
   planner: {
+    scrollHint: "Deslizá para ver fechas y presupuesto",
     must: {
       title: "¿Algún lugar imperdible para vos?",
       optional: "Opcional",
@@ -425,8 +426,6 @@ export const ui: UiText = {
     booked: ["Ya tenés reserva en ", ": el itinerario sale de ahí."],
     searchStay: (base: string) => `Buscar alojamiento en ${base}`,
     mappedLodging: "Algunos alojamientos mapeados en el barrio",
-    lodgingReviews: "reseñas en Google",
-    lodgingSite: "sitio",
     lodgingFallback: "Alojamiento",
     stars: (n: string) => `${n} estrellas`,
     rooms: (n: string) => `${n} habitaciones`,
@@ -510,7 +509,8 @@ export const ui: UiText = {
     updated: "Itinerario rearmado con tus elecciones.",
   },
   offers: {
-    note: "Búsquedas ya completadas en sitios de terceros: la reserva se hace allá.",
+    note: "Búsquedas listas: reservás directo en el sitio.",
+    tag: { voo: "Ida y vuelta", onibus: "Búsqueda lista", carro: "Al llegar", esim: "Antes de viajar", hospedagem: "Búsqueda lista" },
     reserveHere: "Reservá con los links de Roteiro SC: pagás el mismo precio y nos ayudás a que la app siga siendo gratis.",
     reserveAt: (site: string) => `Reservar en ${site}`,
   },

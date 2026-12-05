@@ -127,7 +127,19 @@ export type Destination = {
    * a miss). Curated by the travel critic; placed like a request (its own day and slot) but not marked as one,
    * only in a fresh itinerary (no manual edits), and only with a car / enough days / no child under the age.
    */
-  highlights?: readonly { place: string; needsCar: boolean; minDays: number; minKidAge: number; note?: { pt: string; es: string } }[];
+  highlights?: readonly {
+    place: string;
+    needsCar: boolean;
+    minDays: number;
+    minKidAge: number;
+    note?: { pt: string; es: string };
+    /** Only in these months (season of the boat trips, 04/12/2026). */
+    months?: readonly number[];
+    /** Only when the traveler wants one of these ("Que tipo de lugar?"); an unanswered question counts as yes. */
+    interests?: readonly ("beach_lively" | "beach_quiet" | "nature" | "culture" | "gastronomy")[];
+    /** At most one highlight of a group per trip (one island by boat, not two). */
+    group?: string;
+  }[];
   /** Local knowledge in this entry that still needs review by someone who lives there. */
   review?: string;
   /**
@@ -160,6 +172,15 @@ export const DESTINATIONS = {
     neighborhoodAdminLevel: 10,
     // Greater Florianópolis; Ilha do Arvoredo (-27.28) is deliberately outside the pilot.
     bounds: { minLat: -28.0, maxLat: -27.3, minLng: -48.8, maxLng: -48.3 },
+    // Islands visited by boat (Campeche, Anhatomirim): place=islet in OSM, no selector reads them (04/12/2026).
+    extraOsm: { attraction: ["relation(6455065)", "relation(7107907)"] },
+    // One island by boat when it fits (04/12/2026, travel-critic research): Campeche in the summer for beach and
+    // nature lovers; Anhatomirim (the fort) from October to March for history lovers. Never a baby; the boat
+    // depends on the sea, said in the island's notice.
+    highlights: [
+      { place: "ilha-do-campeche", needsCar: false, minDays: 4, minKidAge: 4, months: [12, 1, 2, 3], interests: ["beach_quiet", "nature"], group: "island" },
+      { place: "ilha-de-anhatomirim", needsCar: false, minDays: 4, minKidAge: 3, months: [10, 11, 12, 1, 2, 3], interests: ["culture"], group: "island" },
+    ],
     seaPoint: { lat: -27.6, lng: -48.4 },
     timezone: "America/Sao_Paulo",
     ibge: ["4205407"],
@@ -263,6 +284,9 @@ export const DESTINATIONS = {
     osmRelation: 296743,
     neighborhoodAdminLevel: 10,
     bounds: { minLat: -27.26, maxLat: -27.08, minLng: -48.62, maxLng: -48.42 },
+    // Ilha de Porto Belo (João da Cunha), by boat from the Porto Belo pier (04/12/2026).
+    extraOsm: { attraction: ["relation(7798186)"] },
+    highlights: [{ place: "ilha-joao-da-cunha-bitencourt", needsCar: false, minDays: 3, minKidAge: 3, months: [12, 1, 2, 3], interests: ["beach_quiet", "beach_lively", "nature"], group: "island" }],
     seaPoint: { lat: -27.15, lng: -48.44 },
     timezone: "America/Sao_Paulo",
     ibge: ["4202453"],

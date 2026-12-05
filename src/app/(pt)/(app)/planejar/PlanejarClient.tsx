@@ -64,6 +64,7 @@ export function PlanejarClient() {
         plus: <Icon name="plus" size={18} />,
         locate: <Icon name="locate" size={16} />,
         ticket: <Icon name="ticket" size={18} />,
+        pointer: <Icon name="pointer" size={64} strokeWidth={2} />,
         next: <Icon name="chevronRight" size={18} />,
         back: <Icon name="arrowLeft" size={18} />,
       }}

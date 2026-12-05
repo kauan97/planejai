@@ -1509,6 +1509,74 @@
     ]
   },
   {
+    "id": "ilha-de-anhatomirim",
+    "kind": "attraction",
+    "name": "Ilha de Anhatomirim",
+    "osm": "relation/7107907",
+    "geo": {
+      "lat": -27.427513,
+      "lng": -48.564512
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "historic": "fort",
+      "place": "islet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7107907",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ilha-do-campeche",
+    "kind": "attraction",
+    "name": "Ilha do Campeche",
+    "osm": "relation/6455065",
+    "geo": {
+      "lat": -27.697865,
+      "lng": -48.464705
+    },
+    "neighborhood": null,
+    "region": "sul",
+    "tags": {
+      "place": "islet",
+      "wikidata": "Q2727385",
+      "wikipedia": "pt:Ilha do Campeche"
+    },
+    "wikidata": {
+      "id": "Q2727385",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Ilha_do_Campeche",
+      "image": {
+        "file": "Florianopolis Campeche Ilha.JPG",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Florianopolis_Campeche_Ilha.JPG/1280px-Florianopolis_Campeche_Ilha.JPG",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Florianopolis_Campeche_Ilha.JPG",
+        "author": "Lionel Baur",
+        "license": "CC BY-SA 3.0",
+        "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6455065",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q2727385",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
     "id": "instituto-historico-e-geografico",
     "kind": "attraction",
     "name": "Instituto Histórico e Geográfico",

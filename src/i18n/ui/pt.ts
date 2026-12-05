@@ -107,6 +107,7 @@ export const ui = {
     art: { day: "Dia 1 · 9:00", calm: "Praia com mar calmo", sunset: "18:40 · pôr do sol", viewpoint: "Mirante perto da base", budget: "Orçamento dividido", parts: "hospedagem · comida · passeios" },
   },
   planner: {
+    scrollHint: "Role para ver datas e orçamento",
     must: {
       title: "Algum lugar imperdível para você?",
       optional: "Opcional",
@@ -426,8 +427,6 @@ export const ui = {
     booked: ["Você já tem reserva em ", ": o roteiro sai de lá."] as [string, string],
     searchStay: (base: string) => `Buscar hospedagem em ${base}`,
     mappedLodging: "Algumas hospedagens mapeadas no bairro",
-    lodgingReviews: "avaliações no Google",
-    lodgingSite: "site",
     lodgingFallback: "Hospedagem",
     stars: (n: string) => `${n} estrelas`,
     rooms: (n: string) => `${n} quartos`,
@@ -511,7 +510,9 @@ export const ui = {
     updated: "Roteiro refeito com suas escolhas.",
   },
   offers: {
-    note: "Buscas já preenchidas em sites de terceiros: a reserva é feita lá.",
+    note: "Buscas prontas: você reserva direto no site.",
+    // Always true: the flight link is round trip with dates; the others carry dates and people.
+    tag: { voo: "Ida e volta", onibus: "Busca pronta", carro: "Na chegada", esim: "Antes de embarcar", hospedagem: "Busca pronta" },
     reserveHere: "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis.",
     reserveAt: (site: string) => `Reservar no ${site}`,
   },

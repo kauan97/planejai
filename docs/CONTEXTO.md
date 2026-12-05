@@ -69,6 +69,52 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 04/12/2026 (5): melhorias da entrevista com usuário (local, sem deploy)
+
+- **"Conte sua viagem" → "Não quero perder"** (`understand-places.ts`):
+  - aceita o nome como as pessoas falam: sem a cidade nem "World" no fim ("beto carrero", "projeto tamar") e, em nomes longos, sem "Mirante/Parque" no começo ("serra do rio do rastro");
+  - bairro conta também como visita ("conhecer a lagoa da conceição"), mas nunca "ficar em";
+  - não houve nenhum falso positivo nos 20 textos das personas, e o `eval:personas` segue em 184/184;
+  - a Ilha do Campeche não está no catálogo e não é inventada.
+- **Hospedagens sugeridas com link:** cada hotel de "Algumas hospedagens mapeadas" ganhou "· Reservar no Booking", que abre a busca pelo nome com as datas e o grupo. Vira link de parceiro sozinho quando a Travelpayouts aprovar o Booking.
+- **Mãozinha no formulário (celular):** a pílula "Role para revisar datas e orçamento" com a mão (`ScrollHint` em `Planner.tsx`) aparece acima do "Continuar" quando há campos abaixo da dobra. Some no primeiro rolar e não volta na sessão; com movimento reduzido fica parada; no desktop não aparece.
+- **Botão "×" no "Conte sua viagem":** limpa o texto e devolve o foco para a caixa.
+- **Ajustes pedidos pelo tech lead em 05/12/2026:**
+  - **Mãozinha:**
+    - só o contorno, preto a 55% (branco a 60% no tema escuro), com um brilho na cor do fundo;
+    - legenda "Role para ver datas e orçamento" numa pílula sólida, 120 px abaixo, fora do caminho da mão;
+    - aparece toda vez que o formulário abre no celular, não só uma vez por sessão, e some no primeiro rolar.
+  - **"Conte sua viagem":** ao atualizar a página (`PerformanceNavigationTiming.type === "reload"`), o texto começa vazio. Voltando à home por dentro do app, continua lá.
+- **Cidades combinadas:** o desenho está em `docs/desenho-cidades-combinadas.md`, aguardando aprovação, com 3 perguntas.
+- **Mãozinha refeita a pedido:** virou o gesto de "deslize para cima", uma mão translúcida num círculo no meio da tela, subindo em loop até o primeiro rolar. O texto fica só para leitor de tela.
+- **Lista de hospedagens mapeadas:** ficou só com o nome, o tipo e "Reservar no Booking". Os links "avaliações no Google" e "site" saíram, a pedido do tech lead, por poluírem a lista.
+- **Busca de lugares (`PlaceSearch`), bug já no ar:** os restaurantes promovidos pelo Foursquare ("… Jurerê") ocupavam as 8 vagas e escondiam o "Passeio por Jurerê".
+  - Agora a ordem é: nome que começa com o texto, depois passeios, depois praias, trilhas e atrações, depois comida e por último os lugares só de busca.
+  - A jornada no navegador usa um restaurante que ainda é só de busca.
+- **Ilhas visitadas de barco:**
+  - **Por que faltavam:** no OSM elas são `place=islet`, e nenhum seletor da importação lia esse tipo. Foram trazidas por `extraOsm`:
+    - Ilha do Campeche (`relation 6455065`) e Anhatomirim (`relation 7107907`), em Floripa;
+    - João da Cunha, a Ilha de Porto Belo (`relation 7798186`), em Bombinhas.
+  - **Importação:** entraram só as 3 ilhas, coladas em `candidates/attraction.json` e `ids.json`. A importação completa de atrações trazia uma versão nova do OSM e mudava a classificação de praias, porque o `--only` não respeita o tipo já reivindicado.
+  - **Fichas (`drafts`):** acesso por barco, mar calmo, sem carrinho nem cadeira de rodas, fatos com fonte e preço "a confirmar".
+  - **Avisos em `notices.ts`:**
+    - Campeche: cota de 800 por dia e autorização no site da prefeitura (temporada 2025/26; o aviso vale até 30/04/2027);
+    - Anhatomirim: ingresso da UFSC à parte do barco, escuna saindo de Canasvieiras;
+    - Porto Belo: só de barco, saindo do píer.
+  - **Busca:** o texto reconhece "anhatomirim" e "ilha de porto belo" por apelidos (`ALIASES`).
+  - **Sugestão automática (pedido do tech lead):** os `highlights` de `destinations.ts` ganharam `months`, `interests` e `group` (no máximo um de cada grupo por viagem).
+    - Floripa: Campeche de dezembro a março, para quem quer praia sossegada ou natureza, a partir de 4 dias e criança com 4 anos ou mais; ou Anhatomirim de outubro a março, para quem quer cultura. Nunca as duas.
+    - Bombinhas: Ilha de Porto Belo de dezembro a março, a partir de 3 dias.
+    - Pergunta não respondida conta como sim. A ficha bloqueia quem não pode ir (barco, mobilidade).
+    - O dia escolhido é o mais seco, e o aviso diz que o barco depende do mar.
+    - Nos 50 perfis, 6 ganharam uma ilha (lua de mel, uruguaios, mochileiros, mergulho, Carnaval e Réveillon com adolescentes) e continuam 49 de 50 sem falha.
+  - **Arvoredo:** ficou de fora. O desembarque é proibido, só dá para mergulhar na ponta sul, e a saída é de madrugada, de Ponta das Canas.
+  - **Pendente:**
+    - revisão das fichas pelo `travel-critic`;
+    - taxa da temporada 2026/27 do Campeche (as fontes trazem R$ 15 e R$ 35);
+    - dias e horários da escuna de Anhatomirim.
+
+
 ### 04/12/2026 (4): aluguel de carro com parceiro e checklist de cidade nova (local, sem deploy)
 
 - **Travelpayouts ativa** (marker 816518, projeto "Roteirosc" verificado).
@@ -102,6 +148,8 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
     - Cada faixa tem o ícone do serviço no título, e a nota "buscas já preenchidas" aparece uma vez por card.
     - A linha do coração ganhou a mesma barra azul.
     - O link do checklist não quebra mais longe do ponto.
+    - **Selo por faixa (`.offerTag`), proposta do `ux-critic`:** uma pílula pequena sobre a borda superior, sempre com algo verdadeiro: "Ida e volta" (voo), "Na chegada" (carro), "Antes de embarcar" (eSIM), "Busca pronta" (ônibus e hospedagem).
+    - A nota "Buscas prontas: você reserva direto no site." virou uma linha só, antes do primeiro bloco de reserva do Resumo.
     - Em "Antes de ir", os chips viraram um link discreto depois de cada item, "· Reservar no X", que leva ao parceiro quando o item tem um e, senão, à primeira opção.
     - Quem não chega de avião vê "Alugar carro em Florianópolis/Navegantes (retirada no aeroporto)" (`carPickupCity`).
 - **Checklist de cidade nova** em `docs/checklist-nova-cidade.md`. O `booking.test.ts` falha se o aeroporto de algum destino não tiver as páginas de carro.
