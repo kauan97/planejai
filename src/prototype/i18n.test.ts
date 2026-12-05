@@ -24,7 +24,7 @@ function namesOf(destino: DestinationId): string[] {
   const data = destinationData(destino);
   const places = Object.values(data.places).flat().map((p) => p.name);
   const regions = Object.keys(DESTINATIONS[destino].regions).flatMap((id) => [regionName("es", destino, id), regionName("pt", destino, id)]);
-  return [...places, ...data.neighborhoods.map((n) => n.name), ...regions, "Pântano do Sul", "Santo Antônio", "Quatro Ilhas", "José Amândio", "Águas Brancas", "Joaquina", "Solidão", "Costa da Lagoa"]
+  return [...places, ...data.sweets.map((x) => x.name), ...data.neighborhoods.map((n) => n.name), ...regions, "Pântano do Sul", "Santo Antônio", "Quatro Ilhas", "José Amândio", "Águas Brancas", "Joaquina", "Solidão", "Costa da Lagoa"]
     .filter(Boolean)
     .sort((a, b) => b.length - a.length);
 }
@@ -166,7 +166,7 @@ describe("Spanish interface text", () => {
     const ptStrings = new Set(allStrings(pt).filter((s) => s.length > 12));
     const same = allStrings(es).filter((s) => ptStrings.has(s) && !/^[^a-záéíóú]*$/i.test(s));
     // Same words in both languages, checked by hand.
-    const sameInBoth = ["© OpenStreetMap", "Usar tema claro", "São Paulo, SP", "Reserva para imprevistos (10%)", "Total estimado", "Destino recomendado"];
+    const sameInBoth = ["© OpenStreetMap", " · Foursquare", "Usar tema claro", "São Paulo, SP", "Reserva para imprevistos (10%)", "Total estimado", "Destino recomendado"];
     expect(same.filter((s) => !s.startsWith("Florianópolis ·") && !s.startsWith("Clima típico de") && !sameInBoth.includes(s))).toEqual([]);
   });
 

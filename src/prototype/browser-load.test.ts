@@ -8,7 +8,7 @@ describe("engine in the browser, with only the trip's destination loaded", () =>
     const engine = await import("./engine");
     const { DEFAULTS } = await import("./query");
     const raw = (await import("./runtime/urubici.json")).default;
-    register("urubici", raw as Parameters<typeof register>[1]);
+    register("urubici", raw as unknown as Parameters<typeof register>[1]);
     expect(isLoaded("florianopolis")).toBe(false);
     // Only the origin's state shard, as the browser loads it (load-client.ts).
     const { readFileSync } = await import("node:fs");

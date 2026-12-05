@@ -13,6 +13,8 @@ import { PackingTrack } from "../_ui/PackingTrack";
 import { DestinationAside, DestinationStrip } from "./DestinationPreview";
 import { BookedChip } from "./BookedChip";
 import { MustSee } from "./MustSee";
+import { combinableWith, comboMinDays, comboPair, noCarChosen } from "@/prototype/combo-pairs";
+import { DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { OriginField } from "./OriginField";
 import s from "../prototipo.module.css";
 
@@ -23,6 +25,9 @@ const destinationChoices = (t: UiText["planner"]): { id: TripParams["destino"]; 
   { id: "balneario-camboriu", name: "Balneário Camboriú", emoji: "🎡", hint: t.destinations["balneario-camboriu"] },
   { id: "auto", name: t.recommend, emoji: "🧭", hint: t.destinations.auto },
 ];
+
+/** Set once the traveler scrolled the form down to "Continuar"; cleared at the home page (a new trip). */
+export const FORM_SEEN_KEY = "planejai:form-seen";
 
 export type PlannerIcons = { minus: ReactNode; plus: ReactNode; locate: ReactNode; next: ReactNode; back: ReactNode; ticket: ReactNode; pointer: ReactNode };
 type Props = {
@@ -359,6 +364,33 @@ function TripForm({
   /** Requests belong to one destination: changing it clears them (and says so). */
   const [mustCleared, setMustCleared] = useState(false);
 
+  // "Continuar" sits after the last card until the traveler has scrolled down to it once (tech lead, 05/12/2026);
+  // from then on it is fixed again, also back from the quiz, until a new trip starts at the home page.
+  const barRef = useRef<HTMLDivElement>(null);
+  const [seenAll, setSeenAll] = useState(false);
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(FORM_SEEN_KEY) === "1";
+    } catch {}
+    if (seen) return setSeenAll(true);
+    const el = barRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setSeenAll(true);
+        try {
+          sessionStorage.setItem(FORM_SEEN_KEY, "1");
+        } catch {}
+        io.disconnect();
+      },
+      { threshold: 1 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const setKids = (n: number) => {
     const ages = trip.criancas.slice(0, n);
     while (ages.length < n) ages.push(6);
@@ -388,7 +420,9 @@ function TripForm({
           {destinationChoices(L).map((d) => (
             <button key={d.id} type="button" className={s.destOption} aria-pressed={trip.destino === d.id} onClick={() => {
                 const clears = d.id !== trip.destino && trip.quero.length > 0;
-                update(clears ? { destino: d.id, quero: [] } : { destino: d.id });
+                // The second city of a combined trip goes when it no longer pairs with the new destination.
+                const keepCom = trip.com && d.id !== "auto" && d.id !== trip.com && comboPair(d.id as DestinationId, trip.com) ? trip.com : undefined;
+                update(clears ? { destino: d.id, quero: [], com: keepCom } : { destino: d.id, com: keepCom });
                 setMustCleared(clears);
                 setTappedDestination(true);
               }}
@@ -398,10 +432,21 @@ function TripForm({
               </span>
               <strong>{d.name}</strong>
               <span className={`${s.small} ${s.muted}`}>{d.hint}</span>
+              {/* Combined trip: the second city inside the chosen card ("+ 🏝️ Florianópolis"). */}
+              {trip.destino === d.id && trip.com && (() => {
+                const other = destinationChoices(L).find((c) => c.id === trip.com);
+                return other ? (
+                  <span className={s.destPlus}>
+                    <span aria-hidden className={s.destEmoji}>+ {other.emoji}</span>
+                    <span>{other.name}</span>
+                  </span>
+                ) : null;
+              })()}
             </button>
           ))}
         </div>
         <DestinationStrip destino={tappedDestination ? trip.destino : null} />
+        {trip.destino !== "auto" && <JoinCity trip={trip} update={update} />}
       </div>
 
       <MustSee destino={trip.destino} value={trip.quero} onChange={(quero) => { update({ quero }); setMustCleared(false); }} />
@@ -505,8 +550,10 @@ function TripForm({
       </details>
 
       </div>
-      <ScrollHint text={L.scrollHint} icon={icons.pointer} />
-      <div className={s.bottomBar}>
+      <ScrollHint icon={icons.pointer} label={L.scrollHint} />
+      {/* Not fixed (tech lead, 05/12/2026): the button sits after the last card, so on a phone the traveler
+          scrolls past the dates and the budget before continuing. */}
+      <div ref={barRef} className={`${s.bottomBar} ${seenAll ? "" : s.bottomBarInline}`}>
         <button type="submit" className={`${s.btn} ${s.btnBlock}`}>
           {L.next}
           {icons.next}
@@ -516,38 +563,113 @@ function TripForm({
   );
 }
 
+
 /**
- * Phones (user interview, 04/12/2026): people pressed "Próximo" without seeing the dates and the budget
- * below the fold. A hand sliding up in the middle of the screen, every time the form opens, until the first scroll.
- * Reduced motion: the hand stays still.
+ * "＋ Juntar outra cidade" (combined trip, stage A, 05/12/2026): hidden behind a tap, only the coast pairs.
+ * Picking a city with too few days raises the days to the minimum and says so (2 nights in each city).
  */
-function ScrollHint({ text, icon }: { text: string; icon: ReactNode }) {
+function JoinCity({ trip, update }: { trip: TripParams; update: (patch: Partial<TripParams>) => void }) {
+  const { t } = useI18n();
+  const J = t.planner.join;
+  const destino = trip.destino as DestinationId;
+  // Without a car (bus, Uber, on foot), only the pairs that work without one (Floripa + BC).
+  const options = combinableWith(destino).filter((id) => !(noCarChosen(trip.locomocao) && comboPair(destino, id)!.needsCar));
+  const [open, setOpen] = useState(Boolean(trip.com));
+  const [raised, setRaised] = useState<number | null>(null);
+  if (!options.length) return null;
+  if (!open)
+    return (
+      <button type="button" className={`${s.linkBtn} ${s.tapTarget}`} onClick={() => setOpen(true)} style={{ justifySelf: "start" }}>
+        {J.open}
+      </button>
+    );
+  return (
+    <div className={s.stackSm} role="group" aria-label={J.label}>
+      <span className={s.label}>{J.label}</span>
+      <div className={s.chips}>
+        {options.map((id) => (
+          <button
+            key={id}
+            type="button"
+            className={s.chip}
+            aria-pressed={trip.com === id}
+            onClick={() => {
+              if (trip.com === id) {
+                update({ com: undefined });
+                setRaised(null);
+                return;
+              }
+              const min = comboMinDays(destino, id, trip.inicio ? Number(trip.inicio.slice(5, 7)) : trip.mes, trip.criancas)!;
+              update(trip.dias < min ? { com: id, dias: min } : { com: id });
+              setRaised(trip.dias < min ? min : null);
+            }}
+          >
+            {trip.com === id ? "✓" : "＋"} {DESTINATIONS[id].name}
+          </button>
+        ))}
+      </div>
+      <span className={`${s.small} ${s.muted}`} role="status" aria-live="polite">
+        {raised ? J.raised(raised) : trip.com ? `${J.how}${comboPair(destino, trip.com)?.needsCar ? ` ${J.byCar}` : ""}` : J.hint}
+      </span>
+    </div>
+  );
+}
+
+/**
+ * Phones (tech lead, 05/12/2026): a translucent right hand, tilted, on the right side of the screen, swiping up
+ * while the page itself scrolls a little with it (twice), so the traveler sees there is more below. No caption
+ * on screen (the label is for screen readers). Gone at the first touch, wheel or key; reduced motion: still hand,
+ * no scrolling.
+ */
+function ScrollHint({ icon, label }: { icon: ReactNode; label: string }) {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    // Every time the form opens on a phone (tech lead, 05/12/2026), until the first scroll.
     const phone = window.matchMedia("(max-width: 599px)").matches;
     const below = document.documentElement.scrollHeight - window.innerHeight > 240;
-    if (!phone || !below || window.scrollY > 80) return;
-    const t = window.setTimeout(() => setShow(true), 900);
-    const hide = () => {
-      if (window.scrollY < 60) return;
+    // Opened at a section ("Escolher outras datas" → #datas): the page is already going there, no hint.
+    if (!phone || !below || window.scrollY > 80 || window.location.hash) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const timers: number[] = [];
+    const stop = () => {
       setShow(false);
-      window.removeEventListener("scroll", hide);
+      cancelAnimationFrame(raf);
+      timers.forEach((id) => window.clearTimeout(id));
+      for (const e of ["touchstart", "wheel", "keydown", "pointerdown"]) window.removeEventListener(e, stop);
     };
-    window.addEventListener("scroll", hide, { passive: true });
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener("scroll", hide);
+    for (const e of ["touchstart", "wheel", "keydown", "pointerdown"]) window.addEventListener(e, stop, { passive: true });
+    /** The page follows the finger: down a little while the hand goes up, then back (CYCLE ms, like the CSS). */
+    const CYCLE = 1800;
+    const nudge = () => {
+      const top = window.scrollY;
+      const t0 = performance.now();
+      const frame = (now: number) => {
+        const p = (now - t0) / CYCLE;
+        if (p >= 1) return window.scrollTo(0, top);
+        // 20%–75% of the cycle: up to 70 px down (the swipe); then ease back to the top.
+        const y = p < 0.2 ? 0 : p < 0.75 ? 70 * Math.sin((((p - 0.2) / 0.55) * Math.PI) / 2) : 70 * (1 - (p - 0.75) / 0.25);
+        window.scrollTo(0, top + y);
+        raf = requestAnimationFrame(frame);
+      };
+      raf = requestAnimationFrame(frame);
     };
+    timers.push(
+      window.setTimeout(() => {
+        setShow(true);
+        if (reduced) return;
+        nudge();
+        timers.push(window.setTimeout(nudge, CYCLE));
+      }, 900),
+    );
+    return stop;
   }, []);
   if (!show) return null;
-  // The swipe-up gesture: a translucent hand in the middle of the screen sliding up (tech lead, 04/12/2026).
   return (
     <div className={s.scrollHint} role="note">
       <span className={s.scrollHintHand} aria-hidden>
-        {icon}
+        <span className={s.scrollHintTilt}>{icon}</span>
       </span>
-      <span className={s.scrollHintText}>{text}</span>
+      <span className={s.srOnly}>{label}</span>
     </div>
   );
 }

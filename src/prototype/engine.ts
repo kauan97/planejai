@@ -41,17 +41,33 @@ let D: DestinationData = configOnly("florianopolis");
 let L: Lang = "pt";
 let X: DomainText = TEXT.pt;
 /** Loaded data of the trip's destination; config only when it was not loaded (budget comparison). */
+/** Combined trips: both legs fly in and out of the same airport (tech lead, 05/12/2026), set by `withAirportOf`. */
+let airportOverride: DestinationId | null = null;
 const use = (t: TripParams) => {
   const id = destinoOf(t);
   L = t.lang ?? "pt";
   X = textOf(L);
-  return (D = isLoaded(id) ? destinationData(id) : configOnly(id));
+  const data = isLoaded(id) ? destinationData(id) : configOnly(id);
+  D = airportOverride && airportOverride !== id ? { ...data, destination: { ...data.destination, hubs: { ...data.destination.hubs, airport: DESTINATIONS[airportOverride].hubs.airport } } } : data;
+  return D;
 };
+/** Runs `fn` with every destination using the airport of `id` (a combined trip has one airport). */
+export function withAirportOf<T>(id: DestinationId | null, fn: () => T): T {
+  const before = airportOverride;
+  airportOverride = id;
+  try {
+    return fn();
+  } finally {
+    airportOverride = before;
+  }
+}
 const regionLabel = (id: string) => regionName(L, D.destination.id, id);
 const neighborsOf = (id: string): string[] => [...(D.destination.regions[id]?.neighbors ?? [])];
 const isHighSeason = (month: number) => (D.destination.highSeason as readonly number[]).includes(month);
 /** Strong midday sun on the coast (southern summer): small kids at the beach early and late. */
 const strongSun = (month: number) => [11, 12, 1, 2, 3].includes(month);
+/** A short walk from the beach for the ice cream tip. */
+const SWEET_KM = 1.2;
 export const regionLabelOf = (destino: DestinationId, id: string, lang: Lang = "pt") => regionName(lang, destino, id);
 export const destinationOf = (destino: DestinationId) => DESTINATIONS[destino];
 /**
@@ -223,7 +239,7 @@ export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
   const viaAirport = mode === "flight" && flight && flight.accessKm > AIRPORT_ACCESS_LEG_KM ? flight : null;
   const label =
     mode === "flight"
-      ? A.flight(hubName(L, destination.id, "airport"), viaAirport ? viaAirport.from.city : null, flight ? connectionText(flight) : "")
+      ? A.flight(hubName(L, airportOverride ?? destination.id, "airport"), viaAirport ? viaAirport.from.city : null, flight ? connectionText(flight) : "")
       : mode === "bus"
         ? A.bus(hubName(L, destination.id, "bus"))
         : A.ownCar;
@@ -632,6 +648,12 @@ export type Itinerary = {
 };
 
 
+/** Dates of a trip (the month's best stretch when only the month is given), for the combined trip's legs. */
+export function tripDatesOf(t: TripParams, today: string): { dates: string[]; choice: DateChoice | null } {
+  use(t);
+  return tripDates(t, today);
+}
+
 function tripDates(t: TripParams, today: string): { dates: string[]; choice: DateChoice | null } {
   const choice = t.inicio ? null : pickDates(t.mes, t.dias, D.climate, today, t.lang);
   const start = t.inicio ?? choice!.start;
@@ -744,8 +766,8 @@ export type CatalogEntry = {
   region: string | null;
   geo: LatLng;
   tags: Candidate["tags"];
-  /** "overture": search-only place (shown with its source and town); undefined: curated. */
-  source?: "overture";
+  /** Search-only place (shown with its source and town): Overture or Foursquare; undefined: curated. */
+  source?: "overture" | "foursquare";
   locality?: string | null;
   /** "Passeio por <bairro>" (`bairro-<id>`): only for "Não quero perder" and "＋ Adicionar". */
   stroll?: true;
@@ -757,7 +779,7 @@ export function catalogOf(destino: DestinationId): CatalogEntry[] {
   const curated = CATALOG_KINDS.flatMap((kind) => data.places[kind].map((p): CatalogEntry => ({ id: p.id, name: p.name, kind: p.kind, region: p.region, geo: p.geo, tags: p.tags })));
   const extras = [...data.extras.values()]
     .filter((p) => p.kind !== "lodging")
-    .map((p): CatalogEntry => ({ id: p.id, name: p.name, kind: p.kind, region: p.region, geo: p.geo, tags: p.tags, source: "overture", locality: p.locality }));
+    .map((p): CatalogEntry => ({ id: p.id, name: p.name, kind: p.kind, region: p.region, geo: p.geo, tags: p.tags, source: p.source === "foursquare" ? "foursquare" : "overture", locality: p.locality }));
   const strolls = [...data.strolls.values()].map((p): CatalogEntry => ({ id: p.id, name: p.name, kind: p.kind, region: p.region, geo: p.geo, tags: p.tags, stroll: true }));
   return [...curated, ...strolls, ...extras];
 }
@@ -888,7 +910,7 @@ export function arrivalLegs(t: TripParams, arrival: Arrival, to: { lat: number; 
         ? [{ label: G.toAirportOfOrigin(origin.name, f.from.city, f.from.iata), minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm, kind: "transfer" as const }]
         : []),
       { label: G.early(f.from.city), minutes: 90, km: null, kind: "wait" },
-      { label: G.flight(`${f.from.city} (${f.from.iata})`, hubName(L, D.destination.id, "airport"), connectionText(f), f.unconfirmed), minutes: flightMinutes(f), km: f.km, kind: "flight" },
+      { label: G.flight(`${f.from.city} (${f.from.iata})`, hubName(L, airportOverride ?? D.destination.id, "airport"), connectionText(f), f.unconfirmed), minutes: flightMinutes(f), km: f.km, kind: "flight" },
       { label: G.landing, minutes: 30, km: null, kind: "landing" },
       { label: G.airportTo(baseName, transferBy), minutes: transfer.minutes, km: transfer.km, kind: "transfer" },
     ];
@@ -924,7 +946,7 @@ export function departureLegs(t: TripParams, arrival: Arrival, from: LatLng, fro
     return [
       { label: G.toAirport(fromName, by), minutes: transfer.minutes, km: transfer.km, kind: "transfer" },
       { label: G.checkIn, minutes: 120, km: null, kind: "wait" },
-      { label: G.flight(hubName(L, D.destination.id, "airport"), `${f.from.city} (${f.from.iata})`, connectionText(f), f.unconfirmed), minutes: flightMinutes(f), km: f.km, kind: "flight" },
+      { label: G.flight(hubName(L, airportOverride ?? D.destination.id, "airport"), `${f.from.city} (${f.from.iata})`, connectionText(f), f.unconfirmed), minutes: flightMinutes(f), km: f.km, kind: "flight" },
       ...(f.accessKm > AIRPORT_ACCESS_LEG_KM
         ? [{ label: G.airportHome(f.from.city, origin.name), minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm, kind: "transfer" as const }]
         : []),
@@ -1712,6 +1734,23 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   for (const d of days) for (const st of d.stops) st.notes = [...st.notes, ...placeNotes(st.place.id, { month, pet: t.pet, start: dates[0]! }, L)];
   const notices = tripNotices({ destino: D.destination.id, dates, hasCar: hasCarTrip, pet: t.pet, placeIds: stopIds }, L);
   void anchorUnplaced; // the final list also catches requests whose slot vanished (tickets) or were moved by hand
+  // "Sorvete por perto" (05/12/2026, tech lead): summer beach days get the nearest ice cream or açaí with two
+  // sources (Overture + Foursquare) within a short walk of the beach; a different one each day.
+  if (strongSun(month) && D.destination.kind === "beach" && D.sweets.length) {
+    const offered = new Set<string>();
+    for (const day of days) {
+      const beach = [...day.stops].reverse().find((s) => s.role === "beach");
+      if (!beach) continue;
+      const near = D.sweets
+        .filter((x) => !offered.has(x.id))
+        .map((x) => ({ x, km: haversineKm(beach.place.geo, x.geo) }))
+        .filter((c) => c.km <= SWEET_KM)
+        .sort((a, b) => a.km - b.km)[0];
+      if (!near) continue;
+      offered.add(near.x.id);
+      day.tips.push(X.tips.sweets(near.x.name, Math.max(50, Math.round((near.km * 1000) / 50) * 50), beach.place.name));
+    }
+  }
   return { version, days, lodging, arrivalLegs: arrival, departure, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, notices, warnings, requested: [...placedIds], unplaced };
 }
 

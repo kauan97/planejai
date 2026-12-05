@@ -3,7 +3,7 @@
  * itinerary and the quiz run there). params.ts holds the Zod schema for the server; a test checks
  * that `decodeTrip` and `parseTrip` agree on every input.
  */
-import { DESTINATION_IDS } from "../data/destinations";
+import { DESTINATION_IDS, type DestinationId } from "../data/destinations";
 import { normalizeOriginId } from "./origins";
 import { LANGS, type Lang } from "../i18n/lang";
 import type { TripParams } from "./params";
@@ -76,6 +76,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
   const budget = flat.orcamento === undefined ? undefined : Number(flat.orcamento);
   return {
     destino: oneOf(flat.destino, ["auto", ...DESTINATION_IDS] as const, "florianopolis"),
+    com: (DESTINATION_IDS as readonly string[]).includes(flat.com ?? "") ? (flat.com as DestinationId) : undefined,
     de: normalizeOriginId(flat.de),
     adultos: int(flat.adultos, 1, 12, 2),
     criancas: kids.length <= 10 && kidAges.every((a) => Number.isInteger(a) && a >= 0 && a <= 17) ? kidAges : [],

@@ -27,6 +27,8 @@ export * from "./trip";
 export const TripParams = z.object({
   /** Destination id (see src/data/destinations.ts), or "auto" = "Me recomende" (recommend.ts). */
   destino: z.enum(["auto", ...DESTINATION_IDS] as [DestinationId | "auto", ...(DestinationId | "auto")[]]).catch("florianopolis"),
+  /** Combined trip (stage A, 05/12/2026): the second city; the engine decides the order and the nights (combo.ts). */
+  com: z.enum(DESTINATION_IDS as unknown as [DestinationId, ...DestinationId[]]).optional().catch(undefined),
   /** Origin city id (see cities.ts); geolocation picks the nearest one. */
   /** IBGE code or ext-<slug>; old slugs map to codes (links already shared). Existence is checked by the engine. */
   de: z.string().optional().catch(undefined).transform(normalizeOriginId),

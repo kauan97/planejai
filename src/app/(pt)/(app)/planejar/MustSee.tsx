@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { DestinationId } from "@/data/destinations";
 import { catalogOf, type CatalogEntry } from "@/prototype/engine";
-import { loadDestinationClient } from "@/prototype/load-client";
-import { isLoaded } from "@/prototype/registry";
+import { loadDestinationClient, loadExtrasClient } from "@/prototype/load-client";
+import { extrasLoaded, isLoaded } from "@/prototype/registry";
 import { MAX_REQUESTS as MAX_MUST } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { strollName } from "@/prototype/text";
@@ -51,6 +51,19 @@ export function MustSee({ destino, value, onChange }: { destino: DestinationId |
   const [said, setSaid] = useState("");
   // Closed by default: one line under "Para onde?", so the required fields stay in view. Open once used.
   const [open, setOpen] = useState(value.length > 0);
+  // Search-only places (Overture, Foursquare: the pizzeria nobody mapped) load once the search is open.
+  useEffect(() => {
+    if (!open || !catalog || destino === "auto" || extrasLoaded(destino)) return;
+    const id = destino;
+    let alive = true;
+    loadExtrasClient(id).then(
+      () => alive && setCatalog(catalogOf(id)),
+      () => {},
+    );
+    return () => {
+      alive = false;
+    };
+  }, [open, catalog, destino]);
   const remove = (id: string) => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const name = nameOf(id);

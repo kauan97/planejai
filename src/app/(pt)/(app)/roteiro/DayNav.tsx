@@ -5,7 +5,8 @@ import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
 
 /** `color`: the day's color on the map, repeated here so list and map read as one. */
-export type DayNavItem = { id: string; label: string; sub?: string; color?: string };
+/** `city`: combined trip, said on the first chip of each city (and "→ city" on the moving day); `groupStart` adds a separator. */
+export type DayNavItem = { id: string; label: string; sub?: string; color?: string; city?: string; groupStart?: boolean };
 
 /**
  * Jump links for the itinerary with a light scroll-spy: the section in view is marked
@@ -40,11 +41,12 @@ export function DayNav({ items }: { items: DayNavItem[] }) {
   return (
     <nav ref={nav} className={s.dayNav} aria-label={t.dayNav.aria}>
       {items.map((item) => (
-        <a key={item.id} href={`#${item.id}`} data-id={item.id} aria-current={active === item.id ? "location" : undefined}>
+        <a key={item.id} href={`#${item.id}`} data-id={item.id} data-group-start={item.groupStart || undefined} aria-current={active === item.id ? "location" : undefined}>
           <span className={s.dayNavLabel}>
             {item.color && <span className={s.dayDot} style={{ background: item.color }} aria-hidden />}
             {item.label}
           </span>
+          {item.city && <small className={s.dayNavCity}>{item.city}</small>}
           {item.sub && <small>{item.sub}</small>}
         </a>
       ))}

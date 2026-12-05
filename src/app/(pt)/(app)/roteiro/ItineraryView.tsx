@@ -9,6 +9,7 @@ import {
   originOf,
   buildItinerary,
   catalogOf,
+  placeById,
   dayTripOffer,
   FREE_SLOT,
   movePins,
@@ -73,7 +74,8 @@ import { MyBookings } from "./MyBookings";
 import { carLinks, carPickupCity, esimLinks, roomsFor, stayLinks, tripLinks, withPartners, type BookingLink } from "@/prototype/booking";
 import { destinationData, extrasLoaded } from "@/prototype/registry";
 import { loadExtrasClient } from "@/prototype/load-client";
-import type { Destination } from "@/data/destinations";
+import type { Destination, DestinationId } from "@/data/destinations";
+import { buildCombo, comboCosts, comboMinDays, comboPair, noCarChosen, type ComboItinerary } from "@/prototype/combo";
 import { DAY_COLORS, TripMap, type TripMapDay } from "./TripMap";
 import { Actions, viewLink } from "./Actions";
 import { nextInRing, swapRing } from "./swap-ring";
@@ -84,7 +86,8 @@ import { SITE } from "@/app/site";
 /** Same title pattern the public pages will use ("Roteiro de 4 dias em Florianópolis com crianças"). */
 export function itineraryTitle(raw: RawSearchParams, t: UiText): string {
   const trip = decodeTrip(raw);
-  return t.meta.itineraryTitle(trip.dias, destinationOf(destinoOf(trip)).name, trip.criancas.length > 0);
+  const name = trip.com && trip.com !== trip.destino && trip.destino !== "auto" ? `${destinationOf(trip.destino).shortName} + ${destinationOf(trip.com).shortName}` : destinationOf(destinoOf(trip)).name;
+  return t.meta.itineraryTitle(trip.dias, name, trip.criancas.length > 0);
 }
 
 /**
@@ -209,9 +212,16 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const skipped = (one("pular") ?? "").split(",").filter(Boolean);
   const pinsRaw = one("fixo");
   const detailed = one("horarios") !== "periodos";
-  const itinerary = buildItinerary(trip, version, { skip: new Set(skipped), pins: parsePins(pinsRaw) });
+  // A combined trip (combo.ts, stage A): two single-city itineraries joined by a moving day.
+  const combo = buildCombo(trip, version, { skip: new Set(skipped), pins: parsePins(pinsRaw) });
+  const itinerary = combo ?? buildItinerary(trip, version, { skip: new Set(skipped), pins: parsePins(pinsRaw) });
   /** The estimate follows the stops on screen (swaps, "Deixar livre", "Adicionar"), not just the version. */
-  const costs = itineraryCosts(trip, itinerary);
+  const costs = combo ? comboCosts(trip, combo) : itineraryCosts(trip, itinerary);
+  const legs = combo?.combo.legs ?? null;
+  /** City of a place (a combined trip has two): the first leg's when it knows the place, else the second's. */
+  const destOf = (placeId: string): DestinationId => (legs ? (placeById(legs[0]!.destino, placeId) ? legs[0]!.destino : legs[1]!.destino) : destino);
+  /** City of a day; the moving day belongs to the second city from the afternoon. */
+  const dayDest = (index: number): DestinationId => (legs && combo ? (index < combo.combo.movingDay ? legs[0]!.destino : legs[1]!.destino) : destino);
   const forecast = useForecast(destino, itinerary.baseGeo, itinerary.days.map((d) => d.date));
   /** Official INMET warnings that touch any day of the trip. */
   const tripAlerts = (forecast?.alerts ?? []).filter((a) => itinerary.days.some((d) => alertsOn([a], d.date).length > 0));
@@ -250,7 +260,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const needExtras = () => {
     if (!extrasLoaded(destino)) loadExtrasClient(destino).then(() => setExtrasTick((n) => n + 1), () => {});
   };
-  const catalog = catalogOf(destino);
+  const catalog = legs ? [...catalogOf(legs[0]!.destino), ...catalogOf(legs[1]!.destino).filter((e) => !placeById(legs[0]!.destino, e.id))] : catalogOf(destino);
   // Requests that did not fit show in Ideias too, marked, ready to go into a day.
   const unplacedIds = itinerary.unplaced.map((u) => u.id);
   const ideaPlaces = [...new Set([...ideias, ...unplacedIds])].map((id) => catalog.find((c) => c.id === id)).filter((c) => c !== undefined);
@@ -344,6 +354,13 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
         }
       : null;
   const baseStay = stayQuery(`${version.baseName}, ${destination.name}`);
+  /** Combined trip: one lodging per city, searched with that city's own nights. */
+  const legStays = (legs ?? []).map((leg) => {
+    const days = leg.itinerary.days;
+    const city = destinationOf(leg.destino);
+    const q = baseStay ? { ...baseStay, place: `${leg.version.baseName}, ${city.name}`, city: city.name, checkin: days[0]!.date, checkout: days[days.length - 1]!.date, hostelworldCity: (city as Destination).hostelworldCity ?? null } : null;
+    return { leg, offers: q ? withPartners(stayLinks(q)) : [] };
+  });
   const stayOffers: BookingLink[] = baseStay ? withPartners(stayLinks(baseStay)) : [];
   /** "Reservar no Booking" for one mapped lodging: the Booking search by its name, with dates and group. */
   const lodgingOffer = (name: string): BookingLink | null => {
@@ -387,7 +404,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       when: T.slot[x.slot],
       time: detailed && x.start ? `${x.start}–${x.end}` : null,
       travel: x.travel ? `~${x.travel.minutes} min · ${String(x.travel.km).replace(".", ",")} km ${k === 0 ? I.fromLodging : I.fromPrevious}` : null,
-      region: regionLabelOf(destino, x.place.region ?? d.region, lang),
+      region: regionLabelOf(destOf(x.place.id), x.place.region ?? d.region, lang),
       sunset: x.slot === "sunset" ? d.sunset : null,
       anchor: `parada-${d.number}-${x.slot}`,
     })),
@@ -449,7 +466,14 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     />
   );
   const navItems: DayNavItem[] = [
-    ...itinerary.days.map((d, i) => ({ id: `dia-${d.number}`, label: I.day(d.number), sub: `${d.weekday.slice(0, 3)} ${Number(d.date.slice(8, 10))}`, color: DAY_COLORS[i % DAY_COLORS.length] })),
+    ...itinerary.days.map((d, i) => ({
+      id: `dia-${d.number}`,
+      label: I.day(d.number),
+      sub: `${d.weekday.slice(0, 3)} ${Number(d.date.slice(8, 10))}`,
+      color: DAY_COLORS[i % DAY_COLORS.length],
+      // Combined trip: the city on its first day and "→ city" on the moving day (ux-critic, 05/12/2026).
+      ...(legs && combo ? { city: i === 0 ? legs[0]!.name : i === combo.combo.movingDay ? `→ ${legs[1]!.name}` : undefined, groupStart: i === combo.combo.movingDay } : {}),
+    })),
     ...(ideaPlaces.length ? [{ id: "ideias", label: I.ideas(ideaPlaces.length) }] : []),
     { id: "resumo", label: I.summary },
     { id: "orcamento", label: I.budget },
@@ -474,7 +498,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   // On screen each booking item carries the same buttons as its block (a quick shortcut); the PDF gets the
   // text only (no affiliate links in the PDF).
   const checklistItems = [
-    itinerary.ownLodging ? null : { text: I.checkLodging(version.baseName), links: stayOffers, kind: "hospedagem" as const },
+    ...(legs ? legStays.map(({ leg, offers }) => ({ text: I.checkLodging(`${leg.version.baseName} (${leg.name})`), links: offers, kind: "hospedagem" as const })) : [itinerary.ownLodging ? null : { text: I.checkLodging(version.baseName), links: stayOffers, kind: "hospedagem" as const }]),
     version.arrival.mode === "flight" && !trip.chega ? { text: I.checkFlight(hubName(lang, destino, "airport")), links: arrivalOffers, kind: "voo" as const } : null,
     version.arrival.mode === "bus" && !trip.chega ? { text: I.checkBus(hubName(lang, destino, "bus")), links: arrivalOffers, kind: "onibus" as const } : null,
     version.local === "rental_car" ? { text: I.checkCar, links: carOffers, kind: "carro" as const } : null,
@@ -512,9 +536,21 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           )}
           <header className={`${s.card} ${s.stackSm} ${s.enter}`}>
             <span className={s.overline}>{version.title}</span>
-            <h1 className={s.h2}>{I.title(destination.name, trip.dias)}</h1>
+            <h1 className={s.h2}>{I.title(legs ? legs.map((l) => l.name).join(" + ") : destination.name, trip.dias)}</h1>
+            {!combo && trip.com && trip.com !== trip.destino && trip.destino !== "auto" && (
+              // Asked for two cities but it does not hold (too few days, or Bombinhas without a car): say why.
+              <p className={`${s.small} ${s.warn}`} style={{ margin: 0 }} role="note">
+                {comboPair(trip.destino, trip.com)?.needsCar && noCarChosen(trip.locomocao) ? I.comboNeedsCar(destinationOf(trip.com).shortName) : I.comboNeedsDays(destinationOf(trip.com).shortName, comboMinDays(trip.destino, trip.com, trip.inicio ? Number(trip.inicio.slice(5, 7)) : trip.mes, trip.criancas) ?? 5)}
+              </p>
+            )}
+            {legs && combo && (
+              <p className={`${s.small} ${s.comboBand}`} style={{ margin: 0 }}>
+                <Icon name="route" size={16} />
+                <span>{I.comboBand(legs[0]!.name, combo.combo.movingDay + 1, legs[1]!.name)}</span>
+              </p>
+            )}
             <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
-              {[first && last ? t.common.dateRange(shortDate(first.date, T), shortDate(last.date, T)) : null, t.common.people(people), version.baseName, categoryLabel(version.category, lang)]
+              {[first && last ? t.common.dateRange(shortDate(first.date, T), shortDate(last.date, T)) : null, t.common.people(people), legs ? null : version.baseName, categoryLabel(version.category, lang)]
                 .filter(Boolean)
                 .join(" · ")}
             </p>
@@ -645,7 +681,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                       {I.day(day.number)}
                     </span>
                     <span className={`${s.small} ${s.muted}`}>
-                      {day.weekday.slice(0, 3)}, {shortDate(day.date, T)} · {regionLabelOf(destino, day.region, lang)}
+                      {day.weekday.slice(0, 3)}, {shortDate(day.date, T)} ·{" "}
+                      {combo && dayIndex === combo.combo.movingDay ? `${legs![0]!.name} → ${legs![1]!.name}` : regionLabelOf(dayDest(dayIndex), day.region, lang)}
                     </span>
                   </div>
                   <h3 className={s.h2} style={{ fontSize: 21 }}>
@@ -690,6 +727,29 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 </div>
 
                 <div className={s.timeline}>
+                  {combo && dayIndex === combo.combo.movingDay && (
+                    // The drive between the cities, between the first city's morning and the second's afternoon.
+                    <div className={s.transferRow} style={{ order: combo.combo.legs[0]!.itinerary.days.at(-1)!.slots.length }}>
+                      <Icon name={combo.combo.transfer.byCar ? "car" : "bus"} size={18} />
+                      <span>
+                        <strong>{I.transferTitle(combo.combo.transfer.fromCity, combo.combo.transfer.toCity)}</strong>
+                        <br />
+                        <span className={s.muted}>
+                          {I.transferLine(combo.combo.transfer.leaveAt, minutesLabel(combo.combo.transfer.minutes), combo.combo.transfer.km, combo.combo.transfer.to)
+                            .split("\n")
+                            .map((line, k) => (
+                              <Fragment key={k}>
+                                {k > 0 && <br />}
+                                {line}
+                              </Fragment>
+                            ))}
+                          {combo.combo.transfer.byCar ? "" : ` ${I.transferBus}`}
+                        </span>
+                        {combo.combo.transfer.heavyTraffic && <span className={`${s.small} ${s.muted}`} style={{ display: "block", marginTop: 4 }}>{I.transferTraffic}</span>}
+                        {combo.combo.transfer.busToBombinhas && <span className={`${s.small}`} style={{ display: "block", marginTop: 4, fontWeight: 600 }}>{I.transferNoCarBombinhas}</span>}
+                      </span>
+                    </div>
+                  )}
                   {day.free.map((slot) => (
                     <div key={`free-${slot}`} className={s.freeSlot} style={{ order: day.slots.indexOf(slot) }}>
                       <span>
@@ -703,7 +763,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                     </div>
                   ))}
                   {day.stops.map((stop, i) => {
-                    const free = detailed && i > 0 ? freeMinutes(day.stops[i - 1]!, stop) : 0;
+                    // On the moving day the gap after lunch is the drive, not free time.
+                    const afterDrive = combo !== null && dayIndex === combo.combo.movingDay && i === combo.combo.legs[0]!.itinerary.days.at(-1)!.stops.length;
+                    const free = detailed && i > 0 && !afterDrive ? freeMinutes(day.stops[i - 1]!, stop) : 0;
                     return (
                       <div
                         key={stop.slot}
@@ -716,7 +778,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                           showInList(`parada-${day.number}-${stop.slot}`);
                         }}
                       >
-                        {(stop.travel || free >= 90) && (
+                        {/* After the drive the leg from the new lodging reads as from lunch: the transfer card says it. */}
+                        {!afterDrive && (stop.travel || free >= 90) && (
                           <div className={s.connector} aria-hidden={!stop.travel}>
                             <span />
                             <span />
@@ -768,9 +831,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                                 href: editHref(movePins(itinerary, { day: dayIndex, slot: stop.slot }, to)),
                               };
                             })}
-                            photo={photoOf(destino, stop.place.id)}
-                            city={destination.name}
-                            destino={destino}
+                            photo={photoOf(destOf(stop.place.id), stop.place.id)}
+                            city={destinationOf(destOf(stop.place.id)).name}
+                            destino={destOf(stop.place.id)}
                             pin={{ number: i + 1, color: DAY_COLORS[dayIndex % DAY_COLORS.length]! }}
                           />
                         </ViewTransition>
@@ -864,7 +927,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                         {day.rainPlan.name}
                         <NewTab />
                       </a>
-                      <span className={s.muted}>{I.covered(regionLabelOf(destino, day.rainPlan.region ?? day.region, lang))}</span>
+                      <span className={s.muted}>{I.covered(regionLabelOf(destOf(day.rainPlan.id), day.rainPlan.region ?? day.region, lang))}</span>
                     </span>
                     {day.rainSwapTo && (
                       <StateLink className={`${s.action} ${s.noPrint}`} href={swapHref(dayIndex, "rain", day.rainSwapTo)}>
@@ -951,7 +1014,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             </h2>
             {!viewOnly && (
               <DayTripCard
-                offer={dayTripOffer(trip, version, itinerary)}
+                offer={combo ? null : dayTripOffer(trip, version, itinerary)}
                 destino={destino}
                 addHref={(place) => `${ROTEIRO}?${tripQuery({ ...trip, quero: [...trip.quero, place] }, { ...base, pular: skipped.join(",") || undefined })}`}
               />
@@ -1122,6 +1185,20 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               />
             )}
 
+            {legs &&
+              legStays.map(({ leg, offers }) => (
+                <div key={leg.destino} className={`${s.card} ${s.stack}`}>
+                  <div className={s.stackSm} style={{ gap: 2 }}>
+                    <h3 className={s.h3}>{I.whereToStayIn(leg.name, leg.version.baseName)}</h3>
+                    <Price tag={lodgingPrice(leg.version.category, lang)} />
+                  </div>
+                  <p className={s.small} style={{ margin: 0 }}>
+                    {I.stayPitchDays(leg.version.pitch, leg.firstDay + 1, leg.firstDay + leg.days, categoryLabel(leg.version.category, lang))}
+                  </p>
+                  {offers.length > 0 && <Offers title={I.searchStay(leg.version.baseName)} links={offers} kind="hospedagem" />}
+                </div>
+              ))}
+            {!legs && (
             <div className={`${s.card} ${s.stack}`}>
               <div className={s.stackSm} style={{ gap: 2 }}>
                 <h3 className={s.h3}>{itinerary.ownLodging ? I.ownLodging(itinerary.ownLodging.name) : I.whereToStay(version.baseName)}</h3>
@@ -1181,6 +1258,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 </details>
               )}
             </div>
+            )}
             {cityGuide && (
               <p className={`${s.small} ${s.guideLine}`}>
                 <Icon name="bookOpen" size={16} />
@@ -1317,7 +1395,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
         trip={trip}
         itinerary={itinerary}
         version={version}
-        destinationName={destination.name}
+        destinationName={legs ? legs.map((l) => l.name).join(" + ") : destination.name}
         people={people}
         totalRange={totalRange}
         perPersonRange={perPersonRange}
@@ -1325,7 +1403,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
         arrivalText={arrivalTag ? `${priceText(arrivalTag, T)} · ${version.arrival.reason}.` : `${version.arrival.reason}.`}
         doorToDoor={doorToDoor}
         checklist={checklist}
-        regionLabel={(id) => regionLabelOf(destino, id, lang)}
+        regionLabel={(id, dayIndex = 0) => regionLabelOf(dayDest(dayIndex), id, lang)}
         detailed={detailed}
       />
     </div>
@@ -1367,10 +1445,11 @@ function PrintView({
   arrivalText: string | null;
   doorToDoor: number;
   checklist: string[];
-  regionLabel: (id: string) => string;
+  regionLabel: (id: string, dayIndex?: number) => string;
   detailed: boolean;
 }) {
-  const costs = itineraryCosts(trip, itinerary);
+  const pCombo = "combo" in itinerary ? (itinerary as ComboItinerary).combo : null;
+  const costs = pCombo ? comboCosts(trip, itinerary as ComboItinerary) : itineraryCosts(trip, itinerary);
   const first = itinerary.days[0];
   const last = itinerary.days[itinerary.days.length - 1];
   const { climate } = itinerary;
@@ -1441,9 +1520,21 @@ function PrintView({
             {arrivalText && <p>{arrivalText}</p>}
           </section>
           <section>
-            <h2>{itinerary.ownLodging ? P.whereYouStay : t.itinerary.whereToStay(version.baseName)}</h2>
-            <p>{itinerary.ownLodging ? P.bookedAt(itinerary.ownLodging.name) : `${version.pitch}.`}</p>
-            {!itinerary.ownLodging && <p>{priceText(lodgingPrice(version.category, lang), T)}</p>}
+            {pCombo ? (
+              pCombo.legs.map((leg) => (
+                <Fragment key={leg.destino}>
+                  <h2>{t.itinerary.whereToStayIn(leg.name, leg.version.baseName)}</h2>
+                  <p>{leg.version.pitch}.</p>
+                  <p>{priceText(lodgingPrice(leg.version.category, lang), T)}</p>
+                </Fragment>
+              ))
+            ) : (
+              <>
+                <h2>{itinerary.ownLodging ? P.whereYouStay : t.itinerary.whereToStay(version.baseName)}</h2>
+                <p>{itinerary.ownLodging ? P.bookedAt(itinerary.ownLodging.name) : `${version.pitch}.`}</p>
+                {!itinerary.ownLodging && <p>{priceText(lodgingPrice(version.category, lang), T)}</p>}
+              </>
+            )}
           </section>
           <section>
             <h2>{P.climate}</h2>
@@ -1487,11 +1578,17 @@ function PrintView({
               <div>
                 <h2>{day.title}</h2>
                 <p>
-                  {day.weekday}, {dateLabel(day.date, t, T)} · {regionLabel(day.region)}
+                  {day.weekday}, {dateLabel(day.date, t, T)} · {regionLabel(day.region, dayIndex)}
                 </p>
               </div>
             </div>
             {meta.length > 0 && <p className={s.pMeta}>{meta.join(" · ")}</p>}
+            {pCombo && dayIndex === pCombo.movingDay && (
+              <p className={s.pMeta}>
+                {t.itinerary.transferTitle(pCombo.transfer.fromCity, pCombo.transfer.toCity)}: {t.itinerary.transferLine(pCombo.transfer.leaveAt, minutesLabel(pCombo.transfer.minutes), pCombo.transfer.km, pCombo.transfer.to)}
+                {pCombo.transfer.byCar ? "" : ` ${t.itinerary.transferBus}`}
+              </p>
+            )}
             <table className={s.pTable}>
               <tbody>
                 {rows.map((row) =>

@@ -374,6 +374,16 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const link = await b.ev(`[...document.querySelectorAll("a")].find((x) => x.textContent.trim() === "Desfazer alterações")?.getAttribute("href") ?? ""`);
     return { ok: link.length > 0, detail: link.slice(0, 80) };
   });
+  // 05/12: combined trip (stage A): one title for both cities, the drive on the moving day, a lodging per city.
+  await b.go("/roteiro?destino=florianopolis&com=bombinhas&dias=7&de=4106902&chegada=own_car&mes=3", 12000);
+  await check(b, "Cidades combinadas: título, dia de troca e uma hospedagem por cidade", async () => {
+    await b.until(`!!document.querySelector("[class*=transferRow]")`, 15000);
+    const h1 = await b.ev(`document.querySelector("h1")?.textContent ?? ""`);
+    const stays = await b.ev(`[...document.querySelectorAll("h3")].filter((h) => /Onde ficar em/.test(h.textContent)).length`);
+    await b.ev(`document.querySelector("[class*=transferRow]")?.scrollIntoView({ block: "center" })`);
+    await b.shot("roteiro-cidades-combinadas");
+    return { ok: /\+/.test(h1) && stays === 2, detail: `${h1} · ${stays} hospedagens` };
+  });
   b.close();
 }
 

@@ -69,6 +69,69 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 05/12/2026: cidades combinadas (etapa A) e comércios só do Foursquare na busca (local, sem deploy)
+
+- **Cidades combinadas, etapa A** (desenho em `docs/desenho-cidades-combinadas.md`, decisões do tech lead: a pessoa pode combinar; ida e volta pelo mesmo aeroporto; só a etapa A agora):
+  - **Motor (`src/prototype/combo.ts`):**
+    - a combinação é formada por dois roteiros de uma cidade, unidos pelo dia de troca;
+    - a URL ganhou `com=<cidade>`, que é opcional;
+    - pares em `combo-pairs.ts`, um módulo leve sem o motor, para não pesar a home: Floripa + Bombinhas, Floripa + BC e BC + Bombinhas;
+    - mínimo de 5 dias, ou 6 na alta temporada (dez–fev) ou com criança de até 5 anos; BC + Bombinhas a partir de 6;
+    - ordem: de avião, um aeroporto só (`withAirportOf` no motor; FLN se Floripa está no par) e a última cidade é a do aeroporto; por estrada, a última é a mais perto de casa;
+    - noites: a cidade escolhida primeiro leva a extra, nunca menos de 2;
+    - datas únicas para a viagem toda (`tripDatesOf`).
+  - **Dia de troca:**
+    - manhã e almoço na 1ª cidade; com trânsito pesado (alta temporada), só a manhã, e a saída vem logo depois;
+    - trecho entre as bases = linha reta × fator de estrada (1,45 saindo da ilha) ÷ 55 km/h + 15 a 25 min;
+    - multiplicador de trânsito: ×1,6 na alta temporada, ×1,8 no fim de semana de verão, ×2 no pico de 26/12 a 05/01;
+    - chegada mínima às 14h; o mesmo carro nas duas cidades;
+    - custo de exemplo: carro a 0,70/km, ônibus a 0,32/km por pessoa;
+    - avisos de trânsito e, sem carro, de como chegar a Bombinhas.
+  - **Telas:**
+    - formulário: chips "＋ Juntar outra cidade", que sobem os dias até o mínimo e avisam;
+    - "Conte sua viagem": "floripa e bombinhas" vira combinação, e "ou" continua como "me ajude a escolher";
+    - sugestões: linha "Bombinhas 3 noites → Floripa 3 noites" no cartão;
+    - roteiro:
+      - título "Floripa + Bombinhas" e a faixa "Floripa até o dia 4, depois Bombinhas";
+      - cartão do trecho no dia de troca;
+      - uma hospedagem por cidade, com "Os dias X a Y saem daqui" e um bloco de reserva para cada;
+      - custo com a linha do trecho;
+      - PDF por cidade.
+  - **Revisores:**
+    - `ux-critic` e `travel-critic` revisaram, e o que era claro foi aplicado.
+    - **Decididos pelo tech lead e feitos no mesmo dia:**
+      - **Bombinhas exige carro (`needsCar` em `combo-pairs.ts`):** sem preferência, as duas cidades vêm com carro alugado; com ônibus, Uber ou a pé escolhidos, a combinação com Bombinhas não é montada e o topo explica o motivo. Sem carro, só Floripa + BC.
+      - **Distâncias reais (`npm run data:combo-routes`):** tabela `data/br/combo-routes.json` com 33 rotas OSRM entre os bairros-base das versões, por exemplo Campeche → Centro de Bombinhas com 84 km e 82 min sem trânsito. O motor aplica +15%, +10 min e o trânsito da época; a linha reta só fica para hotel próprio.
+      - **DayNav:** a cidade aparece no 1º dia ("Floripa"), o dia de troca mostra "→ Bombinhas", e há um espaço extra entre os dois grupos.
+    - **Pedido do tech lead:** o cartão da cidade escolhida mostra também a segunda, "+ 🏝️ Florianópolis", no formulário.
+    - **Fica para depois:** um "desfazer" na subida automática de dias.
+- **Comércios só do Foursquare:**
+  - restaurantes, bares, cafés, padarias e sorveterias que só o Foursquare tem entram na busca como lugares só de busca (`search_only` em `foursquare.json`, marca "· Foursquare");
+  - abertos, atualizados desde 2025 e sem gêmeo no OSM nem no Overture;
+  - o motor não os escolhe sozinho;
+  - são 3.025 em Floripa, 2.223 em BC, 474 em Bombinhas e 47 em Urubici; a Don Zarichta Pizzaria entrou;
+  - a busca de Floripa passou de 75 para 151 KB comprimidos, baixados só ao abrir a busca.
+- **"Não quero perder" no formulário:** passou a carregar os lugares só de busca ao abrir. Antes eles nunca apareciam ali, como a Monte Pelmo.
+- **"Sorvete por perto" (opção 3 aprovada pelo tech lead):**
+  - nos dias de praia de novembro a março, o dia ganha a dica da sorveteria ou do açaí mais perto da praia, a até 1,2 km, com uma diferente a cada dia;
+  - só entram lugares com duas fontes, isto é, do Overture com gêmeo aberto no Foursquare, e lanchonetes que também vendem açaí ficam de fora;
+  - os dados ficam em `sweets` no arquivo de runtime: 50 em Floripa (inclusive a Monte Pelmo), 31 em BC e 11 em Bombinhas.
+- **Busca:** lugares só do Foursquare aparecem depois dos do Overture.
+- **Bug corrigido antes de publicar:** um lugar só do Foursquare podia receber o id de um restaurante do Overture já promovido (`a-brasileira`). Agora os ids nunca se repetem, e o `runtime.test.ts` confere isso.
+- **Mãozinha de volta (pedido seguinte do tech lead):**
+  - sem legenda na tela (o texto fica só para leitor de tela);
+  - desenho próprio no formato da referência do tech lead (`_ui/SwipeHand.tsx`): mão direita com dois dedos esticados na diagonal, punho e setas ↑↓, só contorno, translúcida, com sombra, à direita da tela;
+  - a página rola ~70 px junto com o gesto, duas vezes, e volta;
+  - some no primeiro toque, roda do mouse ou tecla; com movimento reduzido fica parada e não rola;
+  - o "Continuar" fica no fim da página até a pessoa rolar até ele uma vez (`IntersectionObserver`, `FORM_SEEN_KEY` no `sessionStorage`). Depois volta a ser fixo, também na volta do quiz, até um roteiro novo começar na home (`NewTripReset` na `HomeScreen`, pt e es).
+- **Antes, no mesmo dia, a mãozinha tinha sido removida:** o `ScrollHint`, a legenda, o ícone e o texto saíram. No lugar, o "Continuar" do formulário (1º passo) deixou de ser fixo (`.bottomBarInline`): ele fica depois do último cartão, e no celular a pessoa passa pelas datas e pelo orçamento antes de continuar. O quiz e as outras telas seguem com a barra fixa.
+- **Datas exatas no "Conte sua viagem" (pedido do tech lead, `exactDates` em `understand.ts`):**
+  - "11 de maio, 4 noites" vira de 11 a 15/05; "de 11 a 15 de maio", "11/05 a 15/05" e "28 de dezembro a 2 de janeiro" também funcionam;
+  - "voltando dia 15 de maio" com o número de dias calcula o início; sem o número de dias, não inventa;
+  - uma data que já passou neste ano vai para o ano seguinte, e mês sozinho continua sendo só mês;
+  - o cartão "Entendi" mostra "De 11 de maio a 15 de maio";
+  - personas seguem em 184/184.
+
 ### 04/12/2026 (5): melhorias da entrevista com usuário (local, sem deploy)
 
 - **"Conte sua viagem" → "Não quero perder"** (`understand-places.ts`):

@@ -86,7 +86,7 @@ O registro do que está no ar fica em `src/app/seo-published.json`. **Depois de 
 
 ## Escopo do MVP (Fase 1, prioridade máxima)
 
-Destino: **Santa Catarina, começando por Florianópolis, Urubici (serra), Bombinhas (praia) e Balneário Camboriú com Itapema e Penha (liberado em 02/12/2026)**, para turistas de qualquer origem (decisão de 08/11/2026, que antecipou a expansão prevista para a Fase 2). Uma cidade por roteiro; pares fixos de cidades depois da etapa C.
+Destino: **Santa Catarina, começando por Florianópolis, Urubici (serra), Bombinhas (praia) e Balneário Camboriú com Itapema e Penha (liberado em 02/12/2026)**, para turistas de qualquer origem (decisão de 08/11/2026, que antecipou a expansão prevista para a Fase 2). **Cidades combinadas (05/12/2026), etapa A:** pares no litoral (Floripa + Bombinhas, Floripa + BC, BC + Bombinhas), em `src/prototype/combo.ts`, com o desenho em `docs/desenho-cidades-combinadas.md`. Floripa + Urubici, 3 cidades e 4 cidades ficam para as etapas B e C.
 
 - **Fluxo:** formulário (3 campos obrigatórios: origem, viajantes, dias), depois quiz visual de um toque por tela, depois 3 sugestões, escolha e ajuste, roteiro na tela com "Baixar PDF". No máximo três telas e menos de dois minutos até o roteiro.
 - **"Tanto faz" ≠ "Não sei":** "tanto faz" deixa o peso neutro; "não sei" significa "me recomende", e o sistema decide e explica a decisão.

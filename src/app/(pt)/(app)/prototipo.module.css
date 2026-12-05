@@ -3475,6 +3475,19 @@
   list-style: none;
 }
 
+/* Long readings ("Destino: me ajude a escolher (Bombinhas ou Florianópolis)") wrap inside the chip instead of
+   pushing the page sideways on a phone. */
+.tellChips > li {
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
 /* ------------------------------------------------------------------ Minhas viagens */
 
 .savedBadge {
@@ -5475,51 +5488,103 @@
   }
 }
 
-/* Swipe-up gesture (phones): a translucent hand in the middle of the screen sliding from bottom to top,
-   until the first scroll. Never blocks a tap. */
+/* The form's "Continuar" in the flow, not stuck to the screen (05/12/2026): reaching it means passing the
+   dates and the budget. */
+.bottomBarInline {
+  position: static;
+  margin: 8px 0 0;
+  padding: 0;
+  border-top: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Combined trip (combo.ts): the line under the title and the drive on the moving day. */
+.comboBand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.comboBand svg {
+  color: var(--brand);
+}
+
+.transferRow {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 14px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 50%, transparent);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.transferRow > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+/* DayNav of a combined trip: the city on the first chip of each city, a separator where it changes. */
+.dayNavCity {
+  color: var(--brand) !important;
+  font-weight: 700;
+}
+
+.dayNav a[data-group-start] {
+  margin-left: 12px;
+}
+
+/* The second city of a combined trip, inside the chosen destination card. */
+.destPlus {
+  display: grid;
+  gap: 2px;
+  justify-self: stretch;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed color-mix(in srgb, var(--brand) 40%, transparent);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Swipe-up hint (phones): a tilted right hand on the right side, swiping up; never blocks a tap. */
 .scrollHint {
   position: fixed;
   inset: 0;
   z-index: 16;
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 4px;
+  align-content: center;
+  justify-items: end;
+  padding-right: 16%;
   pointer-events: none;
 }
 
-/* The caption stays still under the moving hand: a solid pill, so the page behind never shows through. */
-.scrollHintText {
-  margin-top: 120px; /* below the hand's path (it travels 90px each way) */
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.12);
-  animation: scrollHintIn 0.3s ease-out both;
-}
-
-@keyframes scrollHintIn {
-  from {
-    opacity: 0;
-  }
-}
-
-/* Only the hand's outline, black at medium opacity (tech lead, 05/12/2026), with a halo in the page color so it
-   reads over cards and text. Decorative: the text is for screen readers. */
 .scrollHintHand {
   display: grid;
-  place-items: center;
   color: rgb(0 0 0 / 0.55);
-  filter: drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 6px var(--bg)) drop-shadow(0 4px 10px rgb(0 0 0 / 0.18));
   opacity: 0;
   animation: swipeUp 1.8s ease-in-out infinite;
 }
 
-/* Dark theme: black would vanish on the dark page, so the same hand in white at a similar weight. */
+/* Diagonal, with depth: the hand leans like a real one on the glass, a soft shadow under it. */
+.scrollHintTilt {
+  display: grid;
+  transform: perspective(240px) rotateX(12deg);
+  filter: drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 6px var(--bg)) drop-shadow(6px 10px 8px rgb(0 0 0 / 0.22));
+}
+
 :global(html[data-theme="dark"]) .scrollHintHand {
   color: rgb(255 255 255 / 0.6);
 }
@@ -5527,24 +5592,24 @@
 @keyframes swipeUp {
   0% {
     opacity: 0;
-    transform: translateY(90px);
+    transform: translate(10px, 90px);
   }
   20% {
-    opacity: 0.9;
+    opacity: 0.95;
   }
   75% {
-    opacity: 0.9;
-    transform: translateY(-90px);
+    opacity: 0.95;
+    transform: translate(-6px, -90px);
   }
   100% {
     opacity: 0;
-    transform: translateY(-110px);
+    transform: translate(-10px, -110px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scrollHintHand {
-    opacity: 0.9;
+    opacity: 0.95;
     animation: none;
   }
 }

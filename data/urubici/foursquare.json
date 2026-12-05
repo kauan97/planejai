@@ -79,5 +79,571 @@
       "date_closed": "2024-05-22"
     }
   ],
-  "nightlife": []
+  "nightlife": [],
+  "search_only": [
+    {
+      "id": "zeca-bar-restaurante-e-lanchonete",
+      "fsq_id": "3217ad16153f407df573a3e0",
+      "name": "Zeca'Bar Restaurante e Lanchonete",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.01053,
+        "lng": -49.59068
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "la-man-bistro",
+      "fsq_id": "3c6d474ee0ce4d1f35f3bb6e",
+      "name": "La Man Bistrô",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.01497,
+        "lng": -49.59272
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "restaurante-e-pizzaria-sabor-da-carne",
+      "fsq_id": "4e96fef7e5fa60039ee8086c",
+      "name": "Restaurante E Pizzaria Sabor Da Carne",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.99598,
+        "lng": -49.58514
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "pizzaria-fratele",
+      "fsq_id": "4f821cdce4b0ac16a3570ab9",
+      "name": "Pizzaria Fratele",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.86185,
+        "lng": -49.78081
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Rio Rufino"
+    },
+    {
+      "id": "restaurante-o-bifao",
+      "fsq_id": "4fb03d93e4b09f9a2afed451",
+      "name": "Restaurante O Bifão",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.99377,
+        "lng": -49.58326
+      },
+      "category": "Dining and Drinking > Restaurant > Steakhouse",
+      "locality": "Urubici, SC"
+    },
+    {
+      "id": "churrascaria-amorim",
+      "fsq_id": "4fb90794e4b0d0dd7ea00c59",
+      "name": "Churrascaria Amorim",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.98775,
+        "lng": -49.58175
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": "Urubici"
+    },
+    {
+      "id": "pizzaria-rota-da-neve",
+      "fsq_id": "5570cd54498e24b19695a039",
+      "name": "Pizzaria Rota da Neve",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00171,
+        "lng": -49.58536
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Urubici"
+    },
+    {
+      "id": "restaurante-veu-de-noiva",
+      "fsq_id": "56bdf840498eef03fcf188c2",
+      "name": "Restaurante Véu de Noiva",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07549,
+        "lng": -49.51846
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Southern Brazilian Restaurant",
+      "locality": null
+    },
+    {
+      "id": "restaurante-recanto-da-serra",
+      "fsq_id": "57862cc4498e2aaa98493708",
+      "name": "Restaurante Recanto da Serra",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.01289,
+        "lng": -49.59168
+      },
+      "category": "Dining and Drinking > Breakfast Spot",
+      "locality": null
+    },
+    {
+      "id": "restaurante-morro-da-igreja",
+      "fsq_id": "59696ab2356b491217b61530",
+      "name": "Restaurante Morro Da Igreja",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.05252,
+        "lng": -49.4857
+      },
+      "category": "Dining and Drinking > Restaurant > Comfort Food Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "montes-restaurante",
+      "fsq_id": "5a7cd47566fc653daddd9236",
+      "name": "Montês Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.01324,
+        "lng": -49.59184
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "pizzaria-don-raffaelle",
+      "fsq_id": "5a7e1ed4a5a3154e5b92aaa1",
+      "name": "Pizzaria Don Raffaelle",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0086,
+        "lng": -49.59017
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Urubici"
+    },
+    {
+      "id": "semola",
+      "fsq_id": "5ae8f6d4a6fe4d002cefe7a1",
+      "name": "Semola",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.99463,
+        "lng": -49.58425
+      },
+      "category": "Dining and Drinking > Restaurant > Italian Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "cafe-el-torrador",
+      "fsq_id": "5c1e6ede1c0b34002c3c556e",
+      "name": "Café El Torrador",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0011,
+        "lng": -49.58688
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Urubici"
+    },
+    {
+      "id": "dog-dog-do-pirao",
+      "fsq_id": "5c2410591ffed7002cd34241",
+      "name": "Dog-Dog Do Pirão",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00266,
+        "lng": -49.58799
+      },
+      "category": "Dining and Drinking > Restaurant > Hot Dog Joint",
+      "locality": "Urubici"
+    },
+    {
+      "id": "casa-negra-trutaria",
+      "fsq_id": "5c96ab4a5455b2002c7128f6",
+      "name": "Casa Negra Trutaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.05313,
+        "lng": -49.57517
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "taipa-cafe",
+      "fsq_id": "5cf56aae7b4669002baa6c8c",
+      "name": "Taipa Cafe",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.99951,
+        "lng": -49.58657
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "Urubici"
+    },
+    {
+      "id": "royal-salud-pizzaria",
+      "fsq_id": "5e13c53dbe86b50008edf619",
+      "name": "Royal Salud Pizzaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.99457,
+        "lng": -49.58419
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Urubici"
+    },
+    {
+      "id": "illa-gastro-cafe",
+      "fsq_id": "5e519177f5baed000876098b",
+      "name": "Illa Gastro Café",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.9909,
+        "lng": -49.58324
+      },
+      "category": "Dining and Drinking > Restaurant > Bistro",
+      "locality": "Urubici"
+    },
+    {
+      "id": "don-ventura",
+      "fsq_id": "60c788f23008915c3a311601",
+      "name": "Don Ventura",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.04748,
+        "lng": -49.61658
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Southern Brazilian Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "lanchonete-parque-cachoeira-papua",
+      "fsq_id": "60fdb4e0a5281a692038dec2",
+      "name": "Lanchonete Parque Cachoeira Papuã",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.04799,
+        "lng": -49.63311
+      },
+      "category": "Dining and Drinking > Restaurant > Deli",
+      "locality": "Urubici"
+    },
+    {
+      "id": "chocolates-avencal",
+      "fsq_id": "618e8df9fb41d06a308fb22c",
+      "name": "Chocolates Avencal",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.05,
+        "lng": -49.38103
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Urubici"
+    },
+    {
+      "id": "paradouro-morro-do-campestre",
+      "fsq_id": "62053af610839344fd2ac8a1",
+      "name": "Paradouro Morro Do Campestre",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.96919,
+        "lng": -49.64477
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": null
+    },
+    {
+      "id": "trattoria-donna-otilia",
+      "fsq_id": "657b46ff7e44924515d2dbca",
+      "name": "Trattoria Donna Otilia",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00674,
+        "lng": -49.5356
+      },
+      "category": "Dining and Drinking > Restaurant > Italian Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "mio-sorveteria",
+      "fsq_id": "6591d37f3111e667d0881607",
+      "name": "Mio Sorveteria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0128,
+        "lng": -49.5915
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Urubici"
+    },
+    {
+      "id": "della-bistro-cascata-novo-mundo",
+      "fsq_id": "6596d4a4a5785e0a5342deff",
+      "name": "Della Bistrô Cascata Novo Mundo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.05324,
+        "lng": -49.61726
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "padaria-armazem-do-pao",
+      "fsq_id": "659dba3ec5e3173f375fc8d2",
+      "name": "Padaria Armazém Do Pão",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.8617,
+        "lng": -49.7808
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Rio Rufino"
+    },
+    {
+      "id": "mr-pug-coffee",
+      "fsq_id": "65b2d03e791d2955fe493545",
+      "name": "Mr. Pug Coffee",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00251,
+        "lng": -49.58776
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Urubici"
+    },
+    {
+      "id": "azzurro-galeteria-restaurante",
+      "fsq_id": "664dfbde703de933213e7e82",
+      "name": "Azzurro Galeteria Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.01124,
+        "lng": -49.59121
+      },
+      "category": "Dining and Drinking > Restaurant > Italian Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "restaurante-veu-de-noiva-66c1ba",
+      "fsq_id": "66c1ba84d5a64b87231dc505",
+      "name": "Restaurante Véu de Noiva",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.01511,
+        "lng": -49.59234
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "churrascaria-tradicao-desde-2005",
+      "fsq_id": "671e74061368062b64d8d4c0",
+      "name": "Churrascaria Tradição Desde 2005",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00053,
+        "lng": -49.54774
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Churrascaria",
+      "locality": "Urubici"
+    },
+    {
+      "id": "green-barn",
+      "fsq_id": "67bceceb95afa8595d62c8c0",
+      "name": "Green Barn",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.97583,
+        "lng": -49.56912
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "casa-muller",
+      "fsq_id": "688648ec4f312c55348cdbdd",
+      "name": "Casa Muller",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.99722,
+        "lng": -49.58542
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Urubici"
+    },
+    {
+      "id": "mundo-neve",
+      "fsq_id": "68cc650751ef7b42229f6e6a",
+      "name": "Mundo Neve",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07521,
+        "lng": -49.61843
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Urubici"
+    },
+    {
+      "id": "mundo-neve-68cc67",
+      "fsq_id": "68cc673882848c502234cf2a",
+      "name": "Mundo Neve",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07519,
+        "lng": -49.61855
+      },
+      "category": "Dining and Drinking > Restaurant > Bistro",
+      "locality": null
+    },
+    {
+      "id": "gunera-cafe",
+      "fsq_id": "6920b49a18a1dd4f17027c9a",
+      "name": "Gunera Café",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.05975,
+        "lng": -49.36937
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": null
+    },
+    {
+      "id": "serranos-burger-lounge",
+      "fsq_id": "6920e371cb863575ff1375bf",
+      "name": "Serranos Burger & Lounge",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02179,
+        "lng": -49.50218
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": null
+    },
+    {
+      "id": "brazza-parrilla",
+      "fsq_id": "6921e1cf18a1dd4f17e80d54",
+      "name": "Brazza Parrilla",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00916,
+        "lng": -49.58971
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Churrascaria",
+      "locality": null
+    },
+    {
+      "id": "confeitaria-beckhauser",
+      "fsq_id": "6a46a0867249ca6bcd85ebe1",
+      "name": "Confeitaria Beckhauser",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.9899,
+        "lng": -49.58261
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Urubici"
+    },
+    {
+      "id": "sabor-do-sul-espetaria",
+      "fsq_id": "6a4701cd3107bc017ecd8c4e",
+      "name": "Sabor do sul espetaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00736,
+        "lng": -49.59128
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "panificadora-coffee-lounge",
+      "fsq_id": "6a48f1db39ca975554c52b01",
+      "name": "Panificadora Coffee Lounge",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00894,
+        "lng": -49.58998
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Urubici"
+    },
+    {
+      "id": "lugano-gramado",
+      "fsq_id": "6a4952bb243a40149f40d8d2",
+      "name": "Lugano Gramado",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00916,
+        "lng": -49.59011
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House",
+      "locality": "Urubici"
+    },
+    {
+      "id": "zencke-restaurante",
+      "fsq_id": "6a5a4e413473690a29c0b262",
+      "name": "Zencke Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00025,
+        "lng": -49.58646
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "Urubici"
+    },
+    {
+      "id": "moller-haus-cafe-fondue-artesanal",
+      "fsq_id": "6a5a5bc11f9ec319f3aee3f2",
+      "name": "Möller Haus Café & Fondue Artesanal",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.98814,
+        "lng": -49.58189
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": null
+    },
+    {
+      "id": "vinicola-thera",
+      "fsq_id": "ab1ad7de150c455375c879e7",
+      "name": "Vinicola Thera",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.85324,
+        "lng": -49.57405
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Bom Retiro"
+    },
+    {
+      "id": "barba-premium-restaurante-pub",
+      "fsq_id": "c29f1d24b2ad428e8e3a572e",
+      "name": "Barba Premium Restaurante & Pub",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.00774,
+        "lng": -49.58946
+      },
+      "category": "Dining and Drinking > Bar > Sports Bar",
+      "locality": "Urubici"
+    },
+    {
+      "id": "pimenta-rosa-urubici",
+      "fsq_id": "f381818fed68eacccdf0cddb",
+      "name": "Pimenta Rosa Urubici",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.99368,
+        "lng": -49.58421
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Urubici"
+    }
+  ]
 }

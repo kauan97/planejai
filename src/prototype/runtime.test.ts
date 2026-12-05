@@ -61,3 +61,17 @@ describe("runtime files (run npm run data:runtime when these fail)", () => {
     expect(shardTexts.map(([key]) => key)).toHaveLength(28);
   });
 });
+
+describe("search-only places from Foursquare (05/12/2026)", () => {
+  it("never reuse an id of a place we already have", async () => {
+    const { readFileSync } = await import("node:fs");
+    for (const id of ["florianopolis", "balneario-camboriu", "bombinhas", "urubici"]) {
+      const main = JSON.parse(readFileSync(`src/prototype/runtime/${id}.json`, "utf8")) as { places: Record<string, { id: string }[]> };
+      const ids = new Set(Object.values(main.places).flat().map((p) => p.id));
+      const extras = JSON.parse(readFileSync(`src/prototype/runtime/${id}-busca.json`, "utf8")) as { places: [string][] };
+      const clash = extras.places.map((p) => p[0]).filter((x) => ids.has(x));
+      expect(clash).toEqual([]);
+      expect(new Set(extras.places.map((p) => p[0])).size).toBe(extras.places.length);
+    }
+  });
+});

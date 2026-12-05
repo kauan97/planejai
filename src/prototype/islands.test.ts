@@ -49,3 +49,17 @@ describe("islands suggested by the engine when they fit (04/12/2026)", () => {
     expect(idsOf({ destino: "bombinhas", lugares: ["beach_quiet"] })).toContain("ilha-joao-da-cunha-bitencourt");
   });
 });
+
+describe("summer ice cream tip (05/12/2026)", () => {
+  it("a beach day in Floripa in January gets the nearest two-source ice cream; July and the serra do not", () => {
+    loadDestination("florianopolis");
+    const tips = (mes: number, inicio: string) => {
+      const trip = { ...DEFAULTS, destino: "florianopolis", dias: 5, mes, inicio } as TripParams;
+      return buildItinerary(trip, buildVersions(trip)[0]!, { today: "2026-11-09" }).days.flatMap((d) => d.tips);
+    };
+    const summer = tips(1, "2027-01-11").filter((x) => x.startsWith("Sorvete por perto"));
+    expect(summer.length).toBeGreaterThan(0);
+    expect(new Set(summer).size).toBe(summer.length); // a different one each day
+    expect(tips(7, "2027-07-12").some((x) => x.startsWith("Sorvete por perto"))).toBe(false);
+  });
+});

@@ -9,6 +9,7 @@ import { ORGANIZATION, SITE } from "@/app/site";
 import { HeroArt } from "./HeroArt";
 import { Icon, type IconName } from "./Icon";
 import { TellTrip } from "./TellTrip";
+import { NewTripReset } from "./NewTripReset";
 import s from "../prototipo.module.css";
 
 /**
@@ -75,6 +76,7 @@ export function HomeScreen({ lang }: { lang: Lang }) {
             ))}
           </div>
           {/* "Conte sua viagem" reads Portuguese only; Spanish gets its own rules in stage E4. Until then, straight to the form. */}
+          <NewTripReset />
           {lang === "pt" ? (
             <TellTrip nextIcon={<Icon name="chevronRight" size={18} className={s.nudge} />} micIcon={<Icon name="mic" size={20} />} />
           ) : (

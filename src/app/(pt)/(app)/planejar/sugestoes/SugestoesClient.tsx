@@ -11,7 +11,10 @@ import { SugestoesView } from "./SugestoesView";
 export function SugestoesClient() {
   const raw = Object.fromEntries(useSearchParams());
   const trip = decodeTrip(raw);
-  const state = useDestinationReady(destinoOf(trip), trip.de);
+  const first = useDestinationReady(destinoOf(trip), trip.de);
+  // A combined trip needs the second city too (combo.ts).
+  const second = useDestinationReady(trip.com ?? destinoOf(trip), trip.de);
+  const state = first !== "ready" ? first : second;
   if (state === "failed") return <DestinationFailed />;
   if (state === "loading") return <SugestoesLoading />;
   return <SugestoesView raw={raw} />;

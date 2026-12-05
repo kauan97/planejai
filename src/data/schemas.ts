@@ -682,10 +682,28 @@ export const FoursquareFile = z
     nightlife: z.array(
       z.object({ fsq_id: z.string().min(1), name: z.string().min(1), geo: Geo, category: z.string().min(1), locality: z.string().nullable(), website: z.string().nullable() }).strict(),
     ),
+    /**
+     * Food and drink only Foursquare has (open, refreshed since 2025, no twin in OSM or Overture): search-only
+     * places (05/12/2026, "Don Zarichta"), never picked by the engine on its own (one source).
+     */
+    search_only: z
+      .array(z.object({ id: Slug, fsq_id: z.string().min(1), name: z.string().min(1), kind: z.enum(["restaurant", "bar"]), geo: Geo, category: z.string().min(1), locality: z.string().nullable() }).strict())
+      .default([]),
   })
   .strict();
 export type FoursquareFile = z.infer<typeof FoursquareFile>;
 export const FOURSQUARE_FILE = "foursquare.json";
+
+/** Road km and free-flow minutes between the lodging bases of combined-trip cities (OSRM, offline import). */
+export const ComboRoutesFile = z
+  .object({
+    source: Source,
+    /** "<dest>:<base>|<dest>:<base>" (keys sorted) → road distance and driving time without traffic. */
+    routes: z.record(z.string().regex(/^[a-z-]+:[a-z:-]+\|[a-z-]+:[a-z:-]+$/), z.object({ km: z.number().positive(), minutes: z.number().positive() }).strict()),
+  })
+  .strict();
+export type ComboRoutesFile = z.infer<typeof ComboRoutesFile>;
+export const COMBO_ROUTES_PATH = "data/br/combo-routes.json";
 
 export const PLACES_DIR = "places";
 /** Saída da importação, entrada do preenchimento por IA: candidates/<kind>.json e candidates/neighborhoods.json. */

@@ -3,6 +3,7 @@
 import { rememberOriginal } from "../../roteiro/original-trip";
 import Link from "next/link";
 import { budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel } from "@/prototype/engine";
+import { buildCombo, comboCosts } from "@/prototype/combo";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
@@ -23,7 +24,9 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   const recommended = trip.destino === "auto" ? recommendDestination(trip) : null;
   const versions = buildVersions(trip);
   // Card price = the itinerary's own estimate (same number the roteiro shows before any edit).
-  const costsOf = new Map(versions.map((v) => [v.id, itineraryCosts(trip, buildItinerary(trip, v))]));
+  // Combined trip: each card is the whole trip with that version in the first city (combo.ts).
+  const combos = new Map(versions.map((v) => [v.id, buildCombo(trip, v)]));
+  const costsOf = new Map(versions.map((v) => { const c = combos.get(v.id); return [v.id, c ? comboCosts(trip, c) : itineraryCosts(trip, buildItinerary(trip, v))]; }));
   const cost = (v: (typeof versions)[number]) => costsOf.get(v.id)!;
   const origin = originOf(trip);
   const people = travelerCount(trip);
@@ -56,7 +59,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
             </>
           ) : (
             <>
-              {S.three(dest.shortName)}
+              {S.three(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : dest.shortName)}
               <strong>{best.title}</strong>.
             </>
           )}
@@ -185,6 +188,12 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
               <p className={`${s.muted} ${s.small}`} style={{ margin: 0 }}>
                 {v.pitch}
               </p>
+              {combos.get(v.id) && (
+                <p className={`${s.small} ${s.comboBand}`} style={{ margin: "6px 0 0" }}>
+                  <Icon name="route" size={16} />
+                  <span>{S.comboLine(combos.get(v.id)!.combo.legs.map((l) => S.comboNights(l.name, l.nights)).join(" → "))}</span>
+                </p>
+              )}
             </div>
 
             <div className={s.row} style={{ alignItems: "baseline" }}>

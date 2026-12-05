@@ -16,7 +16,7 @@ import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
 import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
-import { lodgingExamples, promotedMeals } from "../data/import/overture";
+import { lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
@@ -48,7 +48,7 @@ export const RuntimePlace = Candidate.pick({ id: true, kind: true, name: true, g
   /** Only whether there is a Wikidata item and an image: the engine uses them as "classic" signals. */
   wikidata: z.object({ id: z.string(), has_image: z.boolean() }).nullable(),
   /** "overture": from Overture Maps (lodging example; restaurant/bar confirmed by Foursquare); absent: OSM. */
-  source: z.literal("overture").optional(),
+  source: z.enum(["overture", "foursquare"]).optional(),
 });
 export type RuntimePlace = z.infer<typeof RuntimePlace>;
 
@@ -80,8 +80,14 @@ export const RuntimeData = z.object({
   climate: z.array(ClimateMonth),
   photos: z.record(z.string(), RuntimePhoto),
   drafts: z.array(RuntimeDraft),
+  /** Ice cream and açaí with two sources (Overture + an open Foursquare twin): the summer "sorvete por perto" tip. */
+  sweets: z.array(z.tuple([z.string(), z.string(), z.number(), z.number()])).default([]),
 });
 export type RuntimeData = z.infer<typeof RuntimeData>;
+
+const SWEET_SHOP = /sorvet|gelat|a[cç]a[ií]|picol/i;
+/** A snack bar that also sells açaí is not an ice cream stop ("Caldo de cana, pastel e açaí"). */
+const NOT_SWEET_SHOP = /pastel|caldo|lanch|restaurante|pizz|hamb[uú]rg|burger|espeto|bar\b/i;
 
 /** "Morro do Parapente - Urubici/SC" → "Morro do Parapente": the city is already on screen. */
 export const cleanName = (name: string) => name.replace(/\s*[-–|]\s*[^-–|]*\/\s*SC\s*$/i, "").trim() || name;
@@ -176,7 +182,18 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   }
   const sortedPhotos = Object.fromEntries(Object.entries(photos).sort(([a], [b]) => (a < b ? -1 : 1)));
 
+  // Sweets: Overture ice cream/gelato/açaí confirmed by Foursquare (two sources), never one closed.
+  const confirmedSweets = new Set(Object.keys(foursquareOf(dir)?.overture_confirmed ?? {}));
+  const gone = closedIds(dir);
+  const sweetsFile = join(dir, OVERTURE_FILE);
+  const sweets: RuntimeData["sweets"] = existsSync(sweetsFile)
+    ? OvertureFile.parse(readJson(sweetsFile))
+        .places.filter((p) => SWEET_SHOP.test(p.name) && !NOT_SWEET_SHOP.test(p.name) && confirmedSweets.has(p.id) && !gone.has(p.id))
+        .sort((a, b) => (a.id < b.id ? -1 : 1))
+        .map((p) => [p.id, cleanName(p.name), Math.round(p.geo.lat * 1e5) / 1e5, Math.round(p.geo.lng * 1e5) / 1e5])
+    : [];
   return {
+    sweets,
     places: places as RuntimeData["places"],
     neighborhoods: byId(neighborhoods),
     climate: ClimateMonth.array().parse(readJson(join(dir, "climate.json"))),
@@ -260,11 +277,19 @@ export const runtimePath = (id: string) => join("src/prototype/runtime", `${id}.
 /** Search-only places (Overture) of a destination: a separate file, fetched only when the traveler searches. */
 export const extrasPath = (id: string) => join("src/prototype/runtime", `${id}-busca.json`);
 
-/** [id, name, kind, lat, lng, region, locality] — tuples keep thousands of rows small (no websites: search does not need them). */
+/**
+ * [id, name, kind, lat, lng, region, locality, source?] — tuples keep thousands of rows small (no websites: search
+ * does not need them). The 8th item "f" marks a Foursquare-only place (05/12/2026); absent = Overture.
+ */
 export const RuntimeExtras = z
   .object({
     source: z.string(),
-    places: z.array(z.tuple([z.string(), z.string(), z.enum(["restaurant", "bar", "lodging"]), z.number(), z.number(), z.string(), z.string().nullable()])),
+    places: z.array(
+      z.union([
+        z.tuple([z.string(), z.string(), z.enum(["restaurant", "bar", "lodging"]), z.number(), z.number(), z.string(), z.string().nullable()]),
+        z.tuple([z.string(), z.string(), z.enum(["restaurant", "bar", "lodging"]), z.number(), z.number(), z.string(), z.string().nullable(), z.literal("f")]),
+      ]),
+    ),
   })
   .strict();
 export type RuntimeExtras = z.infer<typeof RuntimeExtras>;
@@ -275,9 +300,21 @@ export function buildExtras(dest: Destination): RuntimeExtras {
   if (!existsSync(path)) return { source: "", places: [] };
   const file = OvertureFile.parse(readJson(path));
   const promoted = promotedOvertureIds(dest.dataDir);
+  const overture: RuntimeExtras["places"] = file.places.filter((p) => !promoted.has(p.id)).map((p) => [p.id, p.name, p.kind, Math.round(p.geo.lat * 1e4) / 1e4, Math.round(p.geo.lng * 1e4) / 1e4, p.region, p.locality]);
+  // Foursquare-only food and drink (no twin in OSM or Overture): searchable, never picked by the engine alone.
+  const fsq = foursquareOf(dest.dataDir);
+  const idsFile = join(dest.dataDir, "ids.json");
+  const known = existsSync(idsFile) ? Object.values((JSON.parse(readFileSync(idsFile, "utf8")) as { places: Record<string, string> }).places) : [];
+  // Every id already taken: OSM (ids.json) and every Overture place, promoted or search-only.
+  const used = new Set([...file.places.map((p) => p.id), ...known]);
+  const foursquare: RuntimeExtras["places"] = (fsq?.search_only ?? []).map((p) => {
+    const id = used.has(p.id) ? `${p.id}-${p.fsq_id.slice(0, 6).toLowerCase()}` : p.id;
+    used.add(id);
+    return [id, p.name, p.kind, Math.round(p.geo.lat * 1e4) / 1e4, Math.round(p.geo.lng * 1e4) / 1e4, regionOf(dest, p.geo), p.locality, "f"];
+  });
   return {
-    source: `Overture Maps Foundation, release ${file.release} (CDLA-Permissive-2.0)`,
-    places: file.places.filter((p) => !promoted.has(p.id)).map((p) => [p.id, p.name, p.kind, Math.round(p.geo.lat * 1e4) / 1e4, Math.round(p.geo.lng * 1e4) / 1e4, p.region, p.locality]),
+    source: `Overture Maps Foundation, release ${file.release} (CDLA-Permissive-2.0)${fsq ? `; Foursquare OS Places, release ${fsq.release} (Apache-2.0)` : ""}`,
+    places: [...overture, ...foursquare],
   };
 }
 export const serializeExtras = (data: RuntimeExtras) => `${JSON.stringify(data)}\n`;

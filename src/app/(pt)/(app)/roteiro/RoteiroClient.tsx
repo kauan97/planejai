@@ -30,7 +30,10 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
   const raw = useMemo(() => Object.fromEntries(new URLSearchParams(query)), [query]);
   const trip = parseTrip(raw);
   const destino = destinoOf(trip);
-  const base = useDestinationReady(destino, trip.de);
+  const first = useDestinationReady(destino, trip.de);
+  // A combined trip (combo.ts) needs the second city's data too; same hook, same city when there is none.
+  const second = useDestinationReady(trip.com ?? destino, trip.de);
+  const base = first !== "ready" ? first : second;
   // A link may point to a search-only place (added restaurant, booked hotel, idea): fetch those first.
   const referenced = [
     ...(raw.fixo ? parsePins(String(raw.fixo)).flatMap((d) => [...d.stops, d.rain]) : []),

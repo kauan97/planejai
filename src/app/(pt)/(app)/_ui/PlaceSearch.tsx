@@ -11,7 +11,8 @@ const MAX_RESULTS = 8;
 const SIGHTS = new Set(["beach", "trail", "attraction"]);
 function searchRank(e: CatalogEntry, q: string): number {
   const prefix = normalizeName(e.name).startsWith(q) ? 0 : 10;
-  const kind = e.source === "overture" ? 3 : e.stroll ? 0 : SIGHTS.has(e.kind) ? 1 : 2;
+  // Search-only last; Overture (often with a Foursquare twin) before Foursquare-only.
+  const kind = e.source === "foursquare" ? 4 : e.source ? 3 : e.stroll ? 0 : SIGHTS.has(e.kind) ? 1 : 2;
   return prefix + kind;
 }
 
@@ -75,7 +76,7 @@ export function PlaceSearch({
     : [];
   const listOpen = words.length > 0 && results.length > 0;
   const kindOf = (e: CatalogEntry) => (e.stroll ? A.stroll : T.kind[e.kind]);
-  const meta = (e: CatalogEntry) => `${kindOf(e)}${e.locality ? ` · ${e.locality}` : ""}${e.source === "overture" ? A.overture : ""}`;
+  const meta = (e: CatalogEntry) => `${kindOf(e)}${e.locality ? ` · ${e.locality}` : ""}${e.source === "overture" ? A.overture : e.source === "foursquare" ? A.foursquare : ""}`;
   const pick = (e: CatalogEntry) => {
     setQuery("");
     setActive(0);

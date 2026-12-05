@@ -74,6 +74,33 @@ export function buildFoursquareFile(release: string, rows: FsqRow[], osm: Ours[]
     const open = check(p);
     if (open) overture_confirmed[p.id] = open.id;
   }
+  // Search-only food and drink: what nobody else has. Twins of our places are found by the same name within 80 m.
+  const oursNear = (() => {
+    const grid = new Map<string, { name: string; geo: { lat: number; lng: number } }[]>();
+    for (const p of [...osm, ...overture]) {
+      const k = cellKey(p.geo.lat, p.geo.lng);
+      (grid.get(k) ?? grid.set(k, []).get(k)!).push(p);
+    }
+    return (r: FsqRow) => {
+      const [y, x] = [Math.floor(r.lat / CELL), Math.floor(r.lng / CELL)];
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) for (const p of grid.get(`${y + dy}:${x + dx}`) ?? []) if (sameName(r.name!, p.name) && haversine(r, p.geo) <= MATCH_KM) return true;
+      return false;
+    };
+  })();
+  const taken = new Set<string>();
+  const slugOf = (r: FsqRow) => {
+    const base = slugify(r.name!) || "lugar";
+    const id = taken.has(base) ? `${base}-${r.id.slice(0, 6).toLowerCase()}` : base;
+    taken.add(id);
+    return id;
+  };
+  const search_only = rows
+    .filter((r) => r.name && !r.closed && (r.refreshed ?? "") >= RECENT && !ADULT.test(r.name) && foodCategory(r) !== null && !oursNear(r))
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((r) => {
+      const cat = foodCategory(r)!;
+      return { id: slugOf(r), fsq_id: r.id, name: r.name!, kind: BAR.test(cat) ? ("bar" as const) : ("restaurant" as const), geo: { lat: round(r.lat), lng: round(r.lng) }, category: cat, locality: r.locality };
+    });
   const nightlife = rows
     .filter((r) => r.name && !r.closed && (r.refreshed ?? "") >= RECENT && !ADULT.test(r.name) && r.categories.some((c) => NIGHTLIFE.test(c)))
     .map((r) => ({ fsq_id: r.id, name: r.name!, geo: { lat: round(r.lat), lng: round(r.lng) }, category: r.categories.find((c) => NIGHTLIFE.test(c))!, locality: r.locality, website: r.website }))
@@ -84,5 +111,19 @@ export function buildFoursquareFile(release: string, rows: FsqRow[], osm: Ours[]
     overture_confirmed: Object.fromEntries(Object.entries(overture_confirmed).sort(([a], [b]) => a.localeCompare(b))),
     closed: closed.sort((a, b) => a.id.localeCompare(b.id)),
     nightlife,
+    search_only,
   };
 }
+
+/** Food and drink categories a traveler may look for (not food trucks, courts or stands: they move or are inside). */
+const FOOD = /^Dining and Drinking > (Restaurant|Bar|Brewery|Cafe, Coffee, and Tea House|Bakery|Dessert Shop|Breakfast Spot|Creperie|Juice Bar)\b/;
+const BAR = /^Dining and Drinking > (Bar|Brewery)\b/;
+const foodCategory = (r: FsqRow) => r.categories.find((c) => FOOD.test(c)) ?? null;
+const slugify = (name: string) =>
+  name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60);

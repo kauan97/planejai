@@ -1,5 +1,6 @@
 "use client";
 
+import { SwipeHand } from "../_ui/SwipeHand";
 import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import type { TripParams } from "@/prototype/params";
@@ -64,7 +65,7 @@ export function PlanejarClient() {
         plus: <Icon name="plus" size={18} />,
         locate: <Icon name="locate" size={16} />,
         ticket: <Icon name="ticket" size={18} />,
-        pointer: <Icon name="pointer" size={64} strokeWidth={2} />,
+        pointer: <SwipeHand size={96} />,
         next: <Icon name="chevronRight" size={18} />,
         back: <Icon name="arrowLeft" size={18} />,
       }}

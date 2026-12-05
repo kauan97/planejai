@@ -1,0 +1,141 @@
+{
+  "source": {
+    "type": "osm",
+    "ref": "https://router.project-osrm.org table/v1/driving (OSRM, dados © colaboradores do OpenStreetMap, ODbL)",
+    "fetched_at": "2026-12-05"
+  },
+  "routes": {
+    "balneario-camboriu:centro|bombinhas:bombas": {
+      "km": 31,
+      "minutes": 40
+    },
+    "balneario-camboriu:centro|bombinhas:centro": {
+      "km": 34,
+      "minutes": 45
+    },
+    "balneario-camboriu:centro|bombinhas:zimbros": {
+      "km": 34,
+      "minutes": 46
+    },
+    "balneario-camboriu:centro|florianopolis:campeche": {
+      "km": 91,
+      "minutes": 77
+    },
+    "balneario-camboriu:centro|florianopolis:jurere": {
+      "km": 104,
+      "minutes": 90
+    },
+    "balneario-camboriu:centro|florianopolis:lagoa-da-conceicao": {
+      "km": 94,
+      "minutes": 83
+    },
+    "balneario-camboriu:centro|florianopolis:santo-antonio-de-lisboa": {
+      "km": 98,
+      "minutes": 84
+    },
+    "balneario-camboriu:pioneiros|bombinhas:bombas": {
+      "km": 33,
+      "minutes": 44
+    },
+    "balneario-camboriu:pioneiros|bombinhas:centro": {
+      "km": 36,
+      "minutes": 49
+    },
+    "balneario-camboriu:pioneiros|bombinhas:zimbros": {
+      "km": 36,
+      "minutes": 50
+    },
+    "balneario-camboriu:pioneiros|florianopolis:campeche": {
+      "km": 94,
+      "minutes": 81
+    },
+    "balneario-camboriu:pioneiros|florianopolis:jurere": {
+      "km": 107,
+      "minutes": 93
+    },
+    "balneario-camboriu:pioneiros|florianopolis:lagoa-da-conceicao": {
+      "km": 98,
+      "minutes": 87
+    },
+    "balneario-camboriu:pioneiros|florianopolis:santo-antonio-de-lisboa": {
+      "km": 101,
+      "minutes": 88
+    },
+    "balneario-camboriu:taquaras|bombinhas:bombas": {
+      "km": 29,
+      "minutes": 40
+    },
+    "balneario-camboriu:taquaras|bombinhas:centro": {
+      "km": 32,
+      "minutes": 45
+    },
+    "balneario-camboriu:taquaras|bombinhas:zimbros": {
+      "km": 31,
+      "minutes": 46
+    },
+    "balneario-camboriu:taquaras|florianopolis:campeche": {
+      "km": 90,
+      "minutes": 80
+    },
+    "balneario-camboriu:taquaras|florianopolis:jurere": {
+      "km": 103,
+      "minutes": 93
+    },
+    "balneario-camboriu:taquaras|florianopolis:lagoa-da-conceicao": {
+      "km": 93,
+      "minutes": 86
+    },
+    "balneario-camboriu:taquaras|florianopolis:santo-antonio-de-lisboa": {
+      "km": 96,
+      "minutes": 87
+    },
+    "bombinhas:bombas|florianopolis:campeche": {
+      "km": 81,
+      "minutes": 77
+    },
+    "bombinhas:bombas|florianopolis:jurere": {
+      "km": 94,
+      "minutes": 89
+    },
+    "bombinhas:bombas|florianopolis:lagoa-da-conceicao": {
+      "km": 84,
+      "minutes": 83
+    },
+    "bombinhas:bombas|florianopolis:santo-antonio-de-lisboa": {
+      "km": 87,
+      "minutes": 84
+    },
+    "bombinhas:centro|florianopolis:campeche": {
+      "km": 84,
+      "minutes": 82
+    },
+    "bombinhas:centro|florianopolis:jurere": {
+      "km": 97,
+      "minutes": 94
+    },
+    "bombinhas:centro|florianopolis:lagoa-da-conceicao": {
+      "km": 87,
+      "minutes": 88
+    },
+    "bombinhas:centro|florianopolis:santo-antonio-de-lisboa": {
+      "km": 90,
+      "minutes": 89
+    },
+    "bombinhas:zimbros|florianopolis:campeche": {
+      "km": 83,
+      "minutes": 83
+    },
+    "bombinhas:zimbros|florianopolis:jurere": {
+      "km": 96,
+      "minutes": 96
+    },
+    "bombinhas:zimbros|florianopolis:lagoa-da-conceicao": {
+      "km": 87,
+      "minutes": 89
+    },
+    "bombinhas:zimbros|florianopolis:santo-antonio-de-lisboa": {
+      "km": 90,
+      "minutes": 90
+    }
+  }
+}

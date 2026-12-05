@@ -68,7 +68,7 @@ export function AddPlace({
     replace(href);
   };
   const meta = (e: CatalogEntry) =>
-    `${e.stroll ? A.stroll : T.kind[e.kind]}${e.locality ? ` · ${e.locality}` : ""}${e.source === "overture" ? A.overture : ""}`;
+    `${e.stroll ? A.stroll : T.kind[e.kind]}${e.locality ? ` · ${e.locality}` : ""}${e.source === "overture" ? A.overture : e.source === "foursquare" ? A.foursquare : ""}`;
 
   if (!open)
     return (

@@ -97,7 +97,16 @@ São do `travel-critic`. Os tempos de estrada são aproximados e precisam de con
 
 Estimativa: a fase A é a maior, por causa do motor por trechos e de todas as telas. As fases B e C reaproveitam o que a A construir.
 
-## Perguntas ao tech lead
+## Decisões do tech lead (05/12/2026)
+
+1. **A pessoa pode montar a combinação.** Ela entra pelo formulário ("＋ Juntar outra cidade"), além das sugestões e do "Conte sua viagem".
+2. **Ida e volta pelo mesmo aeroporto.** Não oferecemos voltar por outro (Navegantes fica fora de Floripa). Para isso, a ordem das cidades é montada de forma que a última fique perto do aeroporto ou da rodoviária de chegada. Exemplo: quem chega em FLN começa em Bombinhas e termina em Floripa, e o trecho até o aeroporto no último dia fica curto.
+
+3. **Sem carro, só Floripa + BC.** Com Bombinhas, a viagem vai de carro (05/12/2026).
+4. **Distâncias pela tabela OSRM** entre os bairros-base (`data/br/combo-routes.json`), com o trânsito da época por cima.
+5. **Só a etapa A neste primeiro momento.**
+
+## Perguntas ao tech lead (versão original)
 
 1. **Escolha manual:** a pessoa pode montar a combinação no formulário ("＋ Juntar outra cidade"), ou, no começo, ela vem só como sugestão do sistema (recomendação do `product-critic`)?
 2. **Voltar por outro aeroporto** (chegar em FLN e voltar por NVT, quando o roteiro termina no norte): isso é o padrão, com o motivo, ou só uma opção?

@@ -26,6 +26,8 @@ export type DestinationData = {
    * `planejai=stroll`), usable only when the traveler asks for it ("Não quero perder"), never picked by the engine.
    */
   strolls: Map<string, RuntimePlace>;
+  /** Ice cream and açaí with two sources, for the summer tip after the beach. */
+  sweets: { id: string; name: string; geo: { lat: number; lng: number } }[];
 };
 
 export const STROLL_PREFIX = "bairro-";
@@ -54,6 +56,7 @@ export function register(id: DestinationId, raw: RuntimeData): DestinationData {
     extras: loaded.get(id)?.extras ?? new Map(),
     extrasLoaded: loaded.get(id)?.extrasLoaded ?? false,
     strolls: strollsOf(raw),
+    sweets: (raw.sweets ?? []).map(([sid, name, lat, lng]) => ({ id: sid, name, geo: { lat, lng } })),
   };
   loaded.set(id, data);
   return data;
@@ -66,7 +69,7 @@ export function registerExtras(id: DestinationId, raw: RuntimeExtras): void {
   const data = loaded.get(id);
   if (!data) throw new Error(`destino '${id}' não carregado antes da busca`);
   data.extras = new Map(
-    raw.places.map(([pid, name, kind, lat, lng, region, locality]) => [pid, { id: pid, name, kind, geo: { lat, lng }, region, neighborhood: null, tags: {}, wikidata: null, locality }]),
+    raw.places.map(([pid, name, kind, lat, lng, region, locality, from]) => [pid, { id: pid, name, kind, geo: { lat, lng }, region, neighborhood: null, tags: {}, wikidata: null, locality, source: from === "f" ? ("foursquare" as const) : ("overture" as const) }]),
   );
   data.extrasLoaded = true;
 }
@@ -114,5 +117,6 @@ export function configOnly(id: DestinationId): DestinationData {
     extras: new Map(),
     extrasLoaded: false,
     strolls: new Map(),
+    sweets: [],
   };
 }

@@ -49,7 +49,7 @@ export function matchPlaces(text: string, catalog: CatalogEntry[]): string[] {
   type Hit = { id: string; start: number; end: number };
   const hits: Hit[] = [];
   for (const e of catalog) {
-    if (e.source === "overture") continue; // thousands of small names: too many false hits
+    if (e.source) continue; // thousands of small names: too many false hits
     const name = normalizeName(e.name);
     const words = name.split(" ").filter(Boolean);
     if (!words.length || (words.length === 1 && (GENERIC.has(words[0]!) || words[0]!.length < 5))) continue;

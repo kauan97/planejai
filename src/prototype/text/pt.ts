@@ -157,6 +157,7 @@ export const pt = {
     hop: (minutes: number) => `~${minutes} min do programa anterior`,
   },
   tips: {
+    sweets: (name: string, meters: number, _beach: string) => `Sorvete por perto: ${name}, a ~${meters} m da praia`,
     sc401: "Temporada: a SC-401, que leva ao Norte da Ilha, trava nos horários de praia; saia até as 8h",
     sunset: (time: string) => `Pôr do sol por volta das ${time}`,
     proposal: (time: string, dinner: string | null) =>

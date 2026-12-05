@@ -177,6 +177,7 @@ export const es: DomainText = {
     hop: (minutes: number) => `~${minutes} min de la actividad anterior`,
   },
   tips: {
+    sweets: (name: string, meters: number, _beach: string) => `Helado cerca: ${name}, a ~${meters} m de la playa`,
     sc401: "Temporada: la SC-401, que lleva al Norte de la Isla, se traba en los horarios de playa; salí antes de las 8",
     sunset: (time: string) => `Atardecer alrededor de las ${time}`,
     proposal: (time: string, dinner: string | null) =>

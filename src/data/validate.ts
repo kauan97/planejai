@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import {
+  ComboRoutesFile,
   CANDIDATES_DIR,
   Candidate,
   DRAFTS_DIR,
@@ -203,6 +204,9 @@ export function validateOrigins(dir: string): Issue[] {
     else if (kmBetween(match.geo, hub.geo) > HUB_AIRPORT_MAX_KM) issues.push({ file: "airports.json", message: `${d.id}: ${hub.iata} fica a mais de ${HUB_AIRPORT_MAX_KM} km do hub` });
     if (hub.iata) hubIatas.add(hub.iata);
   }
+  // Combined trips: road km and minutes between bases (npm run data:combo-routes).
+  const comboPath = join(dir, "combo-routes.json");
+  if (existsSync(comboPath)) check("combo-routes.json", ComboRoutesFile, readJson(comboPath), issues);
   const routesPath = join(dir, "airport-routes.json");
   const routes = existsSync(routesPath) ? check("airport-routes.json", AirportRoutesFile, readJson(routesPath), issues) : null;
   for (const iata of duplicates(routes?.routes.map((r) => r.iata) ?? [])) issues.push({ file: "airport-routes.json", message: `rota duplicada: ${iata}` });

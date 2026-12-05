@@ -8,6 +8,7 @@
  * (__fixtures__/personas.json, `npx tsx src/prototype/personas.eval.ts`).
  */
 import { DESTINATIONS, LISTED_IDS, type DestinationId } from "../data/destinations";
+import { comboPair } from "./combo-pairs";
 import type { TripParams } from "./params";
 
 export type Understood = {
@@ -109,7 +110,7 @@ function readMoney(text: string): { value: number; at: number; end: number } | n
   return best;
 }
 
-export function understand(input: string): Understood {
+export function understand(input: string, today: string = new Date().toISOString().slice(0, 10)): Understood {
   let text = fold(input);
   const trip: Partial<TripParams> = {};
   const answered = new Set<keyof TripParams>();
@@ -140,7 +141,16 @@ export function understand(input: string): Understood {
   const covered = COVERED.filter((d) => d.pattern.test(destinationText));
   // One covered destination wins ("Gramado ou Floripa" → Floripa, Gramado said as "not yet");
   // two of ours, or "praia ou serra?", "me ajuda a decidir": the engine recommends.
-  if (covered.length === 1) {
+  // Two of ours joined by "e", "+", "depois", "juntar/combinar" (never "ou"): a combined trip (combo.ts, 05/12/2026).
+  const at = (d: (typeof covered)[number]) => destinationText.search(d.pattern);
+  const pair = covered.length === 2 ? [...covered].sort((x, y) => at(x) - at(y)) : null;
+  const between = pair ? destinationText.slice(at(pair[0]!), at(pair[1]!)) : "";
+  const combined = pair !== null && !/\bou\b/.test(between) && (/(\be\b|\+|\bdepois\b)/.test(between) || /\b(juntar|combinar|dividir|duas cidades)\b/.test(text)) && comboPair(pair[0]!.id, pair[1]!.id) !== null;
+  if (combined) {
+    trip.destino = pair[0]!.id;
+    trip.com = pair[1]!.id;
+    chips.push(`${pair[0]!.label} + ${pair[1]!.label}`);
+  } else if (covered.length === 1) {
     trip.destino = covered[0]!.id;
     chips.push(covered[0]!.label);
   } else if (covered.length >= 2 || ASKS_TO_PICK.test(text)) {
@@ -166,7 +176,20 @@ export function understand(input: string): Understood {
 
   // ---- When: month (abbreviations like "mar" collide with the sea, so only full names).
   const month = MONTHS.findIndex((m) => new RegExp(`\\b${m}\\b`).test(text));
-  if (month >= 0) {
+  // ---- Exact dates (tech lead, 05/12/2026): "11 de maio", "de 11 a 15 de maio", "11/05 a 15/05", "até 15 de maio".
+  // With the nights or days, the other end follows ("11 de maio, 4 noites" → until 15 de maio).
+  const exact = exactDates(text, today, trip.dias ?? null);
+  if (exact) {
+    trip.inicio = exact.start;
+    trip.mes = Number(exact.start.slice(5, 7));
+    if (exact.days) trip.dias = exact.days;
+    const label = (iso: string) => `${Number(iso.slice(8, 10))} de ${MONTH_LABEL[Number(iso.slice(5, 7)) - 1]}`;
+    const end = trip.dias ? addDaysIso(exact.start, trip.dias - 1) : null;
+    // One chip for when and how long ("De 11 de maio a 15 de maio (5 dias)") instead of two.
+    const daysChip = chips.findIndex((c) => /^\d+ dias?\b/.test(c));
+    if (end && daysChip >= 0) chips.splice(daysChip, 1);
+    chips.push(end ? `De ${label(exact.start)} a ${label(end)} (${trip.dias} dia${trip.dias! > 1 ? "s" : ""})` : `A partir de ${label(exact.start)}`);
+  } else if (month >= 0) {
     trip.mes = month + 1;
     chips.push(`Em ${MONTH_LABEL[month]}`);
   }
@@ -337,3 +360,66 @@ const AVOID_LABEL: Record<NonNullable<TripParams["evitar"]>[number], string> = {
   dirt_roads: "estrada de terra",
   early_wake_up: "acordar cedo",
 };
+
+const MONTH_RE = MONTHS.join("|");
+const addDaysIso = (iso: string, n: number) => {
+  const [y, m, d] = iso.split("-").map(Number) as [number, number, number];
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+};
+/** Day and month → the next date on or after today (this year or the next). */
+function nextDate(day: number, month: number, today: string): string | null {
+  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
+  const year = Number(today.slice(0, 4));
+  for (const y of [year, year + 1]) {
+    const d = new Date(Date.UTC(y, month - 1, day));
+    if (d.getUTCMonth() !== month - 1) return null; // 31 de abril
+    const iso = d.toISOString().slice(0, 10);
+    if (iso >= today) return iso;
+  }
+  return null;
+}
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000);
+
+/**
+ * Exact dates in the text: a range gives the start and the days; one date is the start, or the end when said
+ * as "até/voltando/volta dia"; the end with known days gives the start. Null when there is no date.
+ */
+export function exactDates(text: string, today: string, days: number | null): { start: string; days: number | null } | null {
+  const month = (name: string) => MONTHS.indexOf(name) + 1;
+  // Ranges: "de 11 a 15 de maio", "11 de maio a 2 de junho", "11/05 a 15/05".
+  const range =
+    new RegExp(`\\b(\\d{1,2})(?: de (${MONTH_RE}))? (?:a|ate|-) (?:o dia |dia )?(\\d{1,2}) de (${MONTH_RE})\\b`).exec(text) ??
+    null;
+  const numRange = /\b(\d{1,2})\/(\d{1,2}) (?:a|ate|-) (\d{1,2})\/(\d{1,2})\b/.exec(text);
+  let from: [number, number] | null = null;
+  let to: [number, number] | null = null;
+  if (range) {
+    const endMonth = month(range[4]!);
+    from = [Number(range[1]), range[2] ? month(range[2]) : endMonth];
+    to = [Number(range[3]), endMonth];
+  } else if (numRange) {
+    from = [Number(numRange[1]), Number(numRange[2])];
+    to = [Number(numRange[3]), Number(numRange[4])];
+  }
+  if (from && to) {
+    const start = nextDate(from[0], from[1], today);
+    if (!start) return null;
+    const end = nextDate(to[0], to[1], start);
+    if (!end) return null;
+    const n = daysBetween(start, end) + 1;
+    return n >= 1 && n <= 15 ? { start, days: n } : { start, days: null };
+  }
+  // One date: "11 de maio", "dia 11/05". The end when said as "até", "voltando", "volta".
+  const one = new RegExp(`\\b(ate |voltando |volta |retorno |retornando )?(?:o |no )?(?:dia )?(\\d{1,2}) de (${MONTH_RE})\\b`).exec(text);
+  const oneNum = /\b(ate |voltando |volta |retorno |retornando )?(?:o |no )?(?:dia )?(\d{1,2})\/(\d{1,2})\b(?!\/|\d)/.exec(text);
+  const hit = one ? { end: Boolean(one[1]), day: Number(one[2]), month: month(one[3]!) } : oneNum ? { end: Boolean(oneNum[1]), day: Number(oneNum[2]), month: Number(oneNum[3]) } : null;
+  if (!hit) return null;
+  const date = nextDate(hit.day, hit.month, today);
+  if (!date) return null;
+  if (hit.end) {
+    if (!days) return null; // only the way back, without how long: the form asks
+    const start = addDaysIso(date, -(days - 1));
+    return start >= today ? { start, days } : null;
+  }
+  return { start: date, days: null };
+}
