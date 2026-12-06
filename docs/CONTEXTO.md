@@ -69,6 +69,20 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 06/12/2026 (9): deploy, com Blumenau e Garopaba liberadas
+- **Pedido do tech lead:** publicar tudo e deixar visível. Ele escolheu liberar **Blumenau e Garopaba** (`listed` ligado; as pendências de curadoria de 05/12 (2) continuam valendo como melhorias) e **manter a fila dos 5 guias** (3 em 10/12, 2 em 17/12; entram no primeiro deploy a partir dessas datas).
+- **Fotos de Blumenau:** nenhuma das 18 estava revisada, e o app não mostra foto sem revisão. Revisei 10 e rejeitei 8: placas, fachada de empresa, detalhe sem contexto, foto pequena, rua com fiação e a de Pomerode, com data impressa. Ficam em `photo-overrides.json`, com cópias locais.
+- **D1:** migrações 0003, 0004 e 0005 aplicadas no remoto.
+- **Commit e deploy:**
+  - commit `93b8405` no branch `feat/espanhol-imprescindiveis-previa`, sem push;
+  - deploy no Workers, versão `6e223dea`.
+- **Conferido em produção:**
+  - páginas principais, guias, página de lugar e sitemap respondem 200;
+  - Blumenau e Garopaba aparecem no formulário, e o roteiro de Blumenau abre sem erro;
+  - link curto de ponta a ponta: pessoa → `/roteiro`, robô do WhatsApp → `/r`, com `noindex` e `Vary`.
+- **SEO:** o `seo:snapshot` não mudou nada (nenhuma URL nova).
+- **Ainda pendente:** testar PDF e compartilhar num iPhone real.
+
 ### 06/12/2026 (8): revisão dos 7 agentes aplicada (local, sem deploy)
 - **Pedido do tech lead:** todos os agentes (ux, seo, produto, viagens, marketing, comercial, copywriter) revisaram a rodada (7). Ele aprovou as sugestões filtradas, com duas decisões próprias: **"ES" só onde há tradução** (saiu do cabeçalho das páginas de conteúdo; o tema continua em todas) e **"Resumo do guia"** no lugar de "Leitura resumida em 30 segundos". Guias em espanhol: adiados (seção 12).
 - **Motor e dados:**
