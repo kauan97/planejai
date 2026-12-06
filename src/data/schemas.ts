@@ -716,6 +716,30 @@ export const ClosedOverridesFile = z
 export type ClosedOverridesFile = z.infer<typeof ClosedOverridesFile>;
 export const CLOSED_OVERRIDES_FILE = "closed-overrides.json";
 
+/**
+ * Breweries and colonial cafés worth a stop (tech lead, 06/12/2026, every city now and later): a short hand-checked
+ * list per destination, each place already in our sources (OSM candidate or Overture), with a web page read
+ * on a date. `visit`: the brewery has a tour or tasting (an afternoon program); otherwise it is a bar at night.
+ * No item is ever invented: a city without any keeps the file with `items: []` and `none` saying why.
+ */
+export const Experience = z
+  .object({
+    id: Slug,
+    type: z.enum(["brewery", "colonial_cafe"]),
+    name: z.string().min(2),
+    visit: z.boolean().nullable(),
+    note: z.string().max(300).optional(),
+    sources: z.array(Source).min(1),
+  })
+  .strict();
+export type Experience = z.infer<typeof Experience>;
+export const ExperiencesFile = z
+  .object({ checked: IsoDate, items: z.array(Experience), none: z.string().min(10).optional() })
+  .strict()
+  .refine((f) => f.items.length > 0 || f.none !== undefined, { message: "sem itens: diga o motivo em `none`" });
+export type ExperiencesFile = z.infer<typeof ExperiencesFile>;
+export const EXPERIENCES_FILE = "experiences.json";
+
 /** Road km and free-flow minutes between the lodging bases of combined-trip cities (OSRM, offline import). */
 export const ComboRoutesFile = z
   .object({

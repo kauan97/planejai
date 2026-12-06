@@ -14,17 +14,19 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
 /** OSM tags read by engine.ts and the screens. Add a key here when new code reads it. */
+/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" (experiences.json). */
 export const RUNTIME_TAGS = [
   "amenity",
   "contact:instagram",
   "contact:website",
+  "roteirosc:experience",
   "cuisine",
   "diet:vegan",
   "diet:vegetarian",
@@ -128,9 +130,12 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
 
   const places: Record<string, RuntimePlace[]> = {};
   const shownIds = new Set<string>();
+  /** Every candidate read, kept for the curated experiences a name or draft rule would otherwise leave out. */
+  const allCandidates = new Map<string, Candidate>();
   for (const kind of Candidate.shape.kind.options) {
     const path = join(dir, CANDIDATES_DIR, `${kind}.json`);
     const list = existsSync(path) ? Candidate.array().parse(readJson(path)) : [];
+    for (const c of list) allCandidates.set(c.id, c);
     // Lodging, car rentals and hubs are shown as context, not picked by name quality.
     const keepAll = kind === "car_rental" || kind === "transit_hub";
     places[kind] = byId(
@@ -170,6 +175,49 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   // Same name rules as OSM (no university canteens, no descriptions as names).
   const presentable = (p: RuntimePlace) => isPresentable({ ...p, tags: p.tags } as unknown as Candidate);
   for (const p of overtureMeals(dir, neighborhoods).filter(presentable)) places[p.kind] = byId([...(places[p.kind] ?? []), p]);
+  // Breweries and colonial cafés (experiences.json, hand-checked): tagged for the engine. One left out by the
+  // name rules, or only in Overture, joins the runtime: a person checked it on the web.
+  const expPath = join(dir, EXPERIENCES_FILE);
+  if (existsSync(expPath)) {
+    const overture = existsSync(join(dir, OVERTURE_FILE)) ? OvertureFile.parse(readJson(join(dir, OVERTURE_FILE))).places : [];
+    for (const e of ExperiencesFile.parse(readJson(expPath)).items) {
+      const tag = e.type === "colonial_cafe" ? "colonial_cafe" : e.visit ? "brewery_visit" : "brewery";
+      const kindNow = Object.keys(places).find((k) => places[k]!.some((p) => p.id === e.id));
+      if (kindNow) {
+        places[kindNow] = places[kindNow]!.map((p) => (p.id === e.id ? { ...p, name: e.name, tags: { ...p.tags, "roteirosc:experience": tag } } : p));
+        continue;
+      }
+      const kind = e.type === "colonial_cafe" ? "restaurant" : "bar";
+      const amenity = e.type === "colonial_cafe" ? "cafe" : "bar";
+      const c = allCandidates.get(e.id);
+      const o = c ? null : overture.find((p) => p.id === e.id);
+      if (!c && !o) continue; // validate.ts reports it
+      const place: RuntimePlace = c
+        ? {
+            id: c.id,
+            kind: c.kind === "attraction" ? "attraction" : kind,
+            name: e.name,
+            geo: c.geo,
+            neighborhood: c.neighborhood,
+            region: c.region,
+            tags: { ...Object.fromEntries(RUNTIME_TAGS.flatMap((k) => (c.tags[k] !== undefined ? [[k, c.tags[k]]] : []))), "roteirosc:experience": tag },
+            wikidata: c.wikidata ? { id: c.wikidata.id, has_image: c.wikidata.image !== null } : null,
+          }
+        : {
+            id: o!.id,
+            kind,
+            name: e.name,
+            geo: o!.geo,
+            neighborhood: nearestNeighborhood(neighborhoods, o!.region, o!.geo),
+            region: o!.region,
+            tags: { amenity, "roteirosc:experience": tag, ...(o!.website ? { website: o!.website } : {}) },
+            wikidata: null,
+            source: "overture",
+          };
+      shownIds.add(place.id);
+      places[place.kind] = byId([...(places[place.kind] ?? []), place]);
+    }
+  }
   // Places Foursquare lists as closed (and nowhere open) leave the runtime.
   const closed = closedIds(dir);
   if (closed.size) for (const kind of Object.keys(places)) places[kind] = places[kind]!.filter((p) => !closed.has(p.id));
@@ -290,7 +338,9 @@ export function promotedOvertureIds(dir: string): Set<string> {
   if (!existsSync(path)) return new Set();
   const places = OvertureFile.parse(readJson(path)).places;
   const confirmed = new Set(Object.keys(foursquareOf(dir)?.overture_confirmed ?? {}));
-  return new Set([...lodgingExamples(places), ...promotedMeals(places, confirmed)].map((p) => p.id).concat([...closedIds(dir)]));
+  // Curated breweries and colonial cafés already ride in the runtime too.
+  const curated = existsSync(join(dir, EXPERIENCES_FILE)) ? ExperiencesFile.parse(readJson(join(dir, EXPERIENCES_FILE))).items.map((e) => e.id) : [];
+  return new Set([...lodgingExamples(places), ...promotedMeals(places, confirmed)].map((p) => p.id).concat([...closedIds(dir)], curated));
 }
 
 export const runtimePath = (id: string) => join("src/prototype/runtime", `${id}.json`);

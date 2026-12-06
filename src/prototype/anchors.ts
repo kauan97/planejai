@@ -18,6 +18,8 @@ export type AnchorPlace = {
   slots: Slot[];
   /** Where it is: requests far apart do not share a day (no crossing the island twice). */
   geo?: { lat: number; lng: number };
+  /** Our own extra (a colonial café, a brewery): placed after every request, and never reported as unplaced. */
+  optional?: boolean;
 };
 
 export type AnchorDay = {
@@ -119,7 +121,7 @@ export function planAnchors(places: AnchorPlace[], days: AnchorDay[], env: Ancho
   // 1. Greedy: most constrained first; each takes its best spot given the ones already placed.
   const plan = new Map<string, Spot>();
   const unplaced: string[] = [];
-  const order = places.map((p, i) => ({ p, i, n: spotsOf(p).length })).sort((a, b) => a.n - b.n || a.i - b.i);
+  const order = places.map((p, i) => ({ p, i, n: spotsOf(p).length })).sort((a, b) => Number(Boolean(a.p.optional)) - Number(Boolean(b.p.optional)) || a.n - b.n || a.i - b.i);
   for (const { p } of order) {
     let best: { spot: Spot; score: number } | null = null;
     for (const spot of spotsOf(p)) {
@@ -130,7 +132,7 @@ export function planAnchors(places: AnchorPlace[], days: AnchorDay[], env: Ancho
       if (!best || score > best.score) best = { spot, score };
     }
     if (best) plan.set(p.id, best.spot);
-    else unplaced.push(p.id);
+    else if (!p.optional) unplaced.push(p.id);
   }
 
   // 2. Local search: move one request, or swap two, while the plan improves (bounded, deterministic).
@@ -167,7 +169,9 @@ export function planAnchors(places: AnchorPlace[], days: AnchorDay[], env: Ancho
     if (!days[spot.day]!.slots.includes(spot.slot)) opened.set(spot.day, [...(opened.get(spot.day) ?? []), spot.slot]);
   }
   days.forEach((d, day) => {
-    const here = places.filter((p) => plan.get(p.id)?.day === day && p.region);
+    // An optional place (brewery, colonial café) never pulls the day: it is a bonus, and a rebuild with pins
+    // (no anchoring) must see the same regions, or the "Trocar" options reshuffle.
+    const here = places.filter((p) => plan.get(p.id)?.day === day && p.region && !p.optional);
     if (!here.length || here.some((p) => p.region === d.region)) return;
     // The day takes the region of its requests (the most common one), so the rest is filled nearby.
     const counts = new Map<string, number>();

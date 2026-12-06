@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-06",
+  "items": [
+    {
+      "id": "tracado-cervejaria",
+      "type": "brewery",
+      "name": "Traçado Cervejaria",
+      "visit": false,
+      "note": "Taproom/restaurante com lareira, nota 4,7 em 186 avaliações; não achei visita guiada à produção. Horários: a confirmar (telefone na listagem). Boa pedida à noite no frio.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://wanderlog.com/place/details/9687261",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}

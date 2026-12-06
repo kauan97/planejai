@@ -69,6 +69,16 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 06/12/2026 (10): cervejarias e cafés coloniais em todas as cidades (local, sem deploy)
+
+Pedido do tech lead: cervejarias e cafés nas cidades atuais e futuras. Desenho escolhido: **café colonial como parada no fim da tarde** e **cervejaria com visita de dia + bar à noite**.
+
+- **Dados:** `data/<dir>/experiences.json` por cidade (schema `ExperiencesFile` em `schemas.ts`, conferido no `data:validate`: id existe nos candidatos ou no Overture e não está fechado no Foursquare). O runtime marca cada item com a tag `roteirosc:experience` (`colonial_cafe`, `brewery_visit`, `brewery`) e traz do Overture o que faltava.
+- **Curadoria (22 itens):** Floripa 7 (6 cervejarias, 1 café colonial), Urubici 1 (Traçado, só bar), Bombinhas 1 (Maria Chorona, só bar), BC 4, Blumenau 8 (6 cervejarias, com visita em Bierland, Schornstein e Alles Blau; Mahlzeit e Torten Paradies como cafés coloniais), Garopaba 1 (Imbé, com visita). Ficaram de fora por falta de fonte ou por estarem só no Foursquare: Ana Maria, Paiol, Rio dos Bugres, Bodegão, Trem de Minas e Das Bier. Faltam nas nossas fontes (corrigir no OSM): Narcose (Garopaba), Cafehaus Glória, café da Nugali e EisenHaus.
+- **Motor (`engine.ts`, `anchors.ts`):** papéis novos `teatime` (café colonial, a partir das 15h30, ~R$ 60–120 por pessoa nas refeições, dica de jantar leve) e `brewery` (visita, preço "a confirmar"). No roteiro novo (sem `fixo`, 2+ dias): um café colonial por viagem fora do litoral e uma visita a cervejaria para grupo só de adultos com 3+ dias, o mais perto da hospedagem, sempre à tarde. É âncora opcional: entra depois dos pedidos, nunca no dia mais leve, nunca aparece como "não coube" e não puxa a região do dia (senão o "Trocar" reembaralha). À noite, bar de cervejaria ganha bônus. No dia 1, a dica do café mais perto da hospedagem (até 600 m).
+- **Testes:** `experiences.test.ts` (arquivo por cidade, horário, custo, só adultos, sem café colonial no litoral, bar sem visita nunca à tarde). Checklist de cidade nova atualizado.
+- **Em aberto:** Eisenbahn e Wunder Bier com `visit: null` (confirmar visita guiada); Schornstein não recebe menores de 18 (hoje coberto pela regra "só adultos").
+
 ### 06/12/2026 (9): deploy, com Blumenau e Garopaba liberadas
 - **Pedido do tech lead:** publicar tudo e deixar visível. Ele escolheu liberar **Blumenau e Garopaba** (`listed` ligado; as pendências de curadoria de 05/12 (2) continuam valendo como melhorias) e **manter a fila dos 5 guias** (3 em 10/12, 2 em 17/12; entram no primeiro deploy a partir dessas datas).
 - **Fotos de Blumenau:** nenhuma das 18 estava revisada, e o app não mostra foto sem revisão. Revisei 10 e rejeitei 8: placas, fachada de empresa, detalhe sem contexto, foto pequena, rua com fiação e a de Pomerode, com data impressa. Ficam em `photo-overrides.json`, com cópias locais.

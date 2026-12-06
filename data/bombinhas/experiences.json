@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-06",
+  "items": [
+    {
+      "id": "maria-chorona-cervejaria-e-restaurante",
+      "type": "brewery",
+      "name": "Maria Chorona Cervejaria e Restaurante",
+      "visit": false,
+      "note": "Wanderlog descreve como pub com cerveja, petiscos e música ao vivo; produção própria e visita não confirmadas: a confirmar. É um bar, não programa de fábrica.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://wanderlog.com/place/details/2837526/maria-chorona-cervejaria-e-restaurante",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}

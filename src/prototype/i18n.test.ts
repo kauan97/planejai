@@ -17,7 +17,8 @@ import { decodeTrip, withLang } from "./trip";
  * Portuguese that must never reach a Spanish screen. Spanish has none of ã, õ, ç; the words are
  * Portuguese-only or spelled differently in Spanish ("você", "não", "ônibus", "praia", "confira").
  */
-const PORTUGUESE = /ã|õ|ç|\b(você|vocês|não|nao|com|para o|ônibus|praia|praias|passeio|trilha|hospedagem|chegada|saída|horário|confira|perto|gratuito|noite|dias úteis|roteiro|aqui|até|mais|lugar coberto|ficar)\b/i;
+// Word edges by letter, not \b: \b is ASCII-only, so "com" matched inside the Spanish "común".
+const PORTUGUESE = /ã|õ|ç|(?<!\p{L})(você|vocês|não|nao|com|para o|ônibus|praia|praias|passeio|trilha|hospedagem|chegada|saída|horário|confira|perto|gratuito|noite|dias úteis|roteiro|aqui|até|mais|lugar coberto|ficar)(?!\p{L})/iu;
 
 /** Names are names in any language: places, neighborhoods, regions, origin cities, airports. */
 function namesOf(destino: DestinationId): string[] {

@@ -27,6 +27,7 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
 - [ ] Conhecimento local: `local-facts.ts` e avisos de época em `src/prototype/notices.ts` (taxas, Réveillon, Carnaval, estradas), com fonte e `validUntil`.
 - [ ] Pela curadoria, só o que tiver fonte: casas noturnas, passeios de barco e praias com estrutura.
 - [ ] **Comércio que dá sabor ao roteiro (padrão desde 05/12/2026):** cafés, padarias e confeitarias, cafés coloniais, cervejarias e choperias, sorveterias e a cozinha típica da cidade (alemã no Vale, frutos do mar no litoral, truta e fondue na serra). Conferir no OSM, no Overture e no Foursquare os mais conhecidos da cidade; o que existir entra em rascunho e revisão, e o que não existir em nenhuma fonte vira pendência (corrigir no OSM), nunca invenção. Conferir no teste de fumaça que almoço e jantar trazem a cozinha típica, não só pizzaria.
+  - **Cafés coloniais e cervejarias (06/12/2026):** gravar `data/<dir>/experiences.json` (schema `ExperiencesFile`): cada item com `id` do candidato ou do Overture, `type` (`colonial_cafe` ou `brewery`), `visit` (`true` se há visita guiada ou degustação com fonte, `false` se é só bar, `null` se não confirmado; sempre `null` em café colonial) e a fonte. Sem nenhum na cidade, `{"none": "<motivo>"}`. O `experiences.test.ts` falha se o arquivo faltar. Depois, `npm run data:runtime`.
 - [ ] `npm run data:runtime` e `npm run data:validate`.
 
 ## 3. Reservas e afiliados

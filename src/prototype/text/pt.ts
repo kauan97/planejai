@@ -112,6 +112,10 @@ export const pt = {
     pair: (a: string, b: string) => `${a} e ${b}`,
   },
   why: {
+    colonialCafe: "Café colonial: a mesa farta de bolos, pães, cucas e frios da tradição dos imigrantes",
+    breweryVisit: "Cervejaria da região com visita ou degustação",
+    breweryKids: "Degustação só para maiores de 18; confira no site se a visita aceita crianças",
+    brewery: "Cervejaria da região",
     parkDay: "Dia inteiro no parque: chegada sugerida perto da abertura e almoço lá dentro",
     dayTrip: (town: string, minutes: number) => `Bate-volta a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de carro de cada lado (estimativa), dia inteiro`,
     requested: (region: string) => `Você pediu: o resto do dia foi montado por perto (${region})`,
@@ -157,6 +161,8 @@ export const pt = {
     hop: (minutes: number) => `~${minutes} min do programa anterior`,
   },
   tips: {
+    cafeNearby: (name: string, meters: number) => `Para um café perto da hospedagem: ${name}, a ~${meters} m`,
+    colonialLight: "O café colonial é farto: deixe o jantar leve, ou troque por um lanche",
     sweets: (name: string, meters: number, _beach: string) => `Sorvete por perto: ${name}, a ~${meters} m da praia`,
     sc401: "Temporada: a SC-401, que leva ao Norte da Ilha, trava nos horários de praia; saia até as 8h",
     sunset: (time: string) => `Pôr do sol por volta das ${time}`,
@@ -186,6 +192,7 @@ export const pt = {
     july: "Férias escolares de julho (as datas variam por estado): mais famílias viajando, reserve a hospedagem com antecedência.",
   },
   price: {
+    breweryVisit: "Visita: confira valor e horários no site",
     park: "Ingresso: confira no site oficial",
     stroll: "Passeio a pé em área pública, sem ingresso",
     freeOsm: "Gratuito (OpenStreetMap)",

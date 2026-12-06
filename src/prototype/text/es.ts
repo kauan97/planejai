@@ -149,6 +149,10 @@ export const es: DomainText = {
     pair: (a: string, b: string) => `${a} y ${b}`,
   },
   why: {
+    colonialCafe: "Café colonial: la mesa abundante de tortas, panes, cucas y fiambres de la tradición de los inmigrantes",
+    breweryVisit: "Cervecería de la zona con visita o degustación",
+    breweryKids: "Degustación solo para mayores de 18; fijate en el sitio si la visita acepta chicos",
+    brewery: "Cervecería de la zona",
     parkDay: "Día entero en el parque: llegada sugerida cerca de la apertura y almuerzo adentro",
     dayTrip: (town: string, minutes: number) => `Excursión de un día a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de auto por trayecto (estimación), día entero`,
     requested: (region: string) => `Lo pediste: el resto del día se armó cerca (${region})`,
@@ -193,6 +197,8 @@ export const es: DomainText = {
     hop: (minutes: number) => `~${minutes} min de la actividad anterior`,
   },
   tips: {
+    cafeNearby: (name: string, meters: number) => `Para un café cerca del alojamiento: ${name}, a ~${meters} m`,
+    colonialLight: "El café colonial es abundante: cená liviano, o cambiá la cena por algo chico",
     sweets: (name: string, meters: number, _beach: string) => `Helado cerca: ${name}, a ~${meters} m de la playa`,
     sc401: "Temporada: la SC-401, que lleva al Norte de la Isla, se traba en los horarios de playa; salí antes de las 8",
     sunset: (time: string) => `Atardecer alrededor de las ${time}`,
@@ -222,6 +228,7 @@ export const es: DomainText = {
     july: "Vacaciones de invierno de Brasil en julio (las fechas cambian por estado): más familias viajando, reservá el alojamiento con anticipación.",
   },
   price: {
+    breweryVisit: "Visita: revisá valor y horarios en el sitio",
     park: "Entrada: revisá el sitio oficial",
     stroll: "Paseo a pie por la calle, sin entrada",
     freeOsm: "Gratis (OpenStreetMap)",

@@ -1,0 +1,117 @@
+{
+  "checked": "2026-12-06",
+  "items": [
+    {
+      "id": "cervejaria-bierland",
+      "type": "brewery",
+      "name": "Cervejaria Bierland",
+      "visit": true,
+      "note": "NSC (atualizada 23/10/2024) descreve visita à fábrica de ~30 min (grupos de até 20) com degustação no bar/loja; menor de 18 só com responsável. Dias/horários da loja (ter-sáb) e se exige agendamento: a confirmar. Um guia de 2019 dizia visita suspensa por reforma: a confirmar que voltou.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=7861162",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "eisenbahn",
+      "type": "brewery",
+      "name": "Eisenbahn",
+      "visit": null,
+      "note": "Bar da cervejaria aberto só à tarde/noite (17h em diante, a confirmar; NSC 23/10/2024). Visita guiada: guias de 2017 e 2019 citam palestra com degustação, sem confirmação atual: a confirmar. Crianças: a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=7861162",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "wunder-bier",
+      "type": "brewery",
+      "name": "Wunder Bier",
+      "visit": null,
+      "note": "Fontes conflitam: PANROTAS (2017) diz que não faz visita, só tem bar anexo; Melhores Destinos e Wanderlog dizem visita agendada. Tratar como bar de fábrica; visita a confirmar por telefone.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.panrotas.com.br/noticia-turismo/destinos/2017/07/conheca-o-roteiro-cervejeiro-de-blumenau-e-arredores_147843.html",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "schornstein-kneipe",
+      "type": "brewery",
+      "name": "Schornstein (fábrica e Kneipe)",
+      "visit": true,
+      "note": "Visita guiada à fábrica vendida no Sympla (evento de 14/11/2026, já encerrado: tour + 2 chopes do tanque), então existe e é por data marcada. MENORES DE 18 ANOS NÃO ENTRAM NA FÁBRICA (calçado fechado e calça). O bar (Kneipe) fica ao lado; NSC 2024: bar fecha seg/ter, a confirmar. Não serve de progra",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.sympla.com.br/evento/visita-guiada-a-fabrica-10h-cervejaria-schornstein/3602963",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "cervejaria-alles-blau-chope-artesanal-em-blumenau-distribuidora-de-chope-para-eventos-cerveja-artesanal-barril-de-chope",
+      "type": "brewery",
+      "name": "Alles Blau",
+      "visit": true,
+      "note": "NSC (23/10/2024): visita de ~15 min com 3 chopes, em dias fixos (qua e sex às 16h, a confirmar); loja/bar diário. Crianças: a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=7861162",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "cervejaria-pomerania-microcervejaria-visita-na-fabrica-loja-de-fabrica-cervejas-artesanais",
+      "type": "brewery",
+      "name": "Cervejaria Pomerânia",
+      "visit": null,
+      "note": "Só o nome do cadastro Overture cita \"visita na fábrica\"; não achei página própria nem confirmação de funcionamento em 2026-12-06: a confirmar antes de usar. No OSM há o Biergarten Pomerânia (biergarten-pomerania, Rua XV de Novembro, 367), possível bar do mesmo grupo, também sem confirmação.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=7861162",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "mahlzeit-cafe-colonial",
+      "type": "colonial_cafe",
+      "name": "Mahlzeit Café Colonial",
+      "visit": null,
+      "note": "Site oficial: buffet livre, qui a seg 11h-18h (ter/qua fechado, a confirmar), Rua Testo Alto 7097, casa histórica. Reserva e política para crianças: a confirmar. Reportagem de 2026 menciona abertura recente: conferir se funciona.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.mahlzeit.com.br",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "torten-paradies",
+      "type": "colonial_cafe",
+      "name": "Torten Paradies",
+      "visit": null,
+      "note": "Confeitaria conhecida com café colonial (Wanderlog, ~9 mil avaliações, nota 4,6). OSM: ter-sáb 7h30-19h, dom 8h-19h, seg fechado (a confirmar). Formato do café colonial (buffet ou à la carte): a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://wanderlog.com/place/details/2918875",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}

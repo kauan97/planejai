@@ -43,6 +43,8 @@ export const EXAMPLE_ITEM_PRICES = {
   bar: { mochileiro: [20, 40], economico: [30, 60], conforto: [50, 100], luxo: [100, 200] },
   /** Per person: museums, forts and other paid attractions. */
   attraction: [0, 40],
+  /** Per person: a colonial café (one fixed price for the whole table, the same in every category). */
+  colonialCafe: [60, 120],
   /** Range around the per-night lodging value above. */
   lodgingSpread: [0.75, 1.35],
   /** Range around the transport estimate. */
@@ -51,6 +53,7 @@ export const EXAMPLE_ITEM_PRICES = {
   meal: Record<Category, readonly [number, number]>;
   bar: Record<Category, readonly [number, number]>;
   attraction: readonly [number, number];
+  colonialCafe: readonly [number, number];
   lodgingSpread: readonly [number, number];
   transportSpread: readonly [number, number];
 };

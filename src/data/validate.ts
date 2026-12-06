@@ -30,6 +30,8 @@ import {
   FOURSQUARE_FILE,
   CLOSED_OVERRIDES_FILE,
   ClosedOverridesFile,
+  EXPERIENCES_FILE,
+  ExperiencesFile,
   FoursquareFile,
   OVERTURE_IDS_FILE,
   OvertureFile,
@@ -158,6 +160,7 @@ export function validate(dir: string): Issue[] {
   validateOverture(dir, candidateIds, destination, issues);
   validateFoursquare(dir, candidateIds, issues);
   validateClosedOverrides(dir, candidateIds, issues);
+  validateExperiences(dir, candidateIds, issues);
   const renames = loaded["slug-renames.json"] as SlugRenames | null | undefined;
   const ids = loaded["ids.json"] as IdMap | null | undefined;
   if (renames && ids) {
@@ -261,6 +264,22 @@ function validateClosedOverrides(dir: string, candidateIds: Set<string> | null, 
   if (!file) return;
   const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
   for (const c of file) if (!overture.has(c.id) && candidateIds && !candidateIds.has(c.id)) issues.push({ file: CLOSED_OVERRIDES_FILE, message: `${c.id}: lugar fechado que não existe nos dados` });
+}
+
+/** experiences.json: schema, every id exists in our data (OSM candidate or Overture), none listed as closed, no repeats. */
+function validateExperiences(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
+  const path = join(dir, EXPERIENCES_FILE);
+  if (!existsSync(path)) return;
+  const file = check(EXPERIENCES_FILE, ExperiencesFile, readJson(path), issues);
+  if (!file) return;
+  const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
+  const closed = existsSync(join(dir, FOURSQUARE_FILE)) ? new Set((readJson(join(dir, FOURSQUARE_FILE)) as { closed: { id: string }[] }).closed.map((c) => c.id)) : new Set<string>();
+  for (const id of duplicates(file.items.map((e) => e.id))) issues.push({ file: EXPERIENCES_FILE, message: `id duplicado: ${id}` });
+  for (const e of file.items) {
+    if (!overture.has(e.id) && candidateIds && !candidateIds.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: não existe nos dados (OSM ou Overture)` });
+    if (closed.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: o Foursquare diz que fechou` });
+    if (e.type === "colonial_cafe" && e.visit !== null) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: \`visit\` só vale para cervejaria (use null)` });
+  }
 }
 
 function validateDrafts(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {

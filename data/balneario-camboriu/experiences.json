@@ -1,0 +1,61 @@
+{
+  "checked": "2026-12-06",
+  "items": [
+    {
+      "id": "marchand-beer-co",
+      "type": "brewery",
+      "name": "Marchand Beer Co. (taproom)",
+      "visit": null,
+      "note": "Untappd lista como brewpub em BC; Wanderlog elogia comida e cervejas. Visita à produção, horários e crianças: a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://untappd.com/MarchandBeerCo",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "cervejaria-barra-sul",
+      "type": "brewery",
+      "name": "Cervejaria Barra Sul",
+      "visit": null,
+      "note": "Untappd: microcervejaria em BC. OSM: seg-dom 10h-22h (a confirmar). Visita guiada: não achei.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://untappd.com/cervejabarrasul",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "penhasco-cervejaria",
+      "type": "brewery",
+      "name": "Penhasco Cervejaria",
+      "visit": null,
+      "note": "Cervejaria artesanal em Penha, elogiada, com reclamação de demora em horário de pico. OSM: qui-dom 9h-18h (a confirmar). Combina com dia de Beto Carrero/Penha. Visita guiada: não achei.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://wanderlog.com/place/details/9687849",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "cafe-colonial-tirolez",
+      "type": "colonial_cafe",
+      "name": "Café Colonial Tirolez",
+      "visit": null,
+      "note": "Listagens descrevem menu fixo de tema colonial, na BR-101; horário e formato: a confirmar (a fonte web é uma listagem agregadora, sem data). O Café Colonial do Tirolez também aparece no Foursquare (itapema).",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.tripadvisor.com/Restaurant_Review-g303581-d5750438-Reviews-Rancho_do_Opa-Itapema_State_of_Santa_Catarina.html",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}

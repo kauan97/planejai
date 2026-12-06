@@ -1,0 +1,103 @@
+{
+  "checked": "2026-12-06",
+  "items": [
+    {
+      "id": "cervejaria-da-ilha",
+      "type": "brewery",
+      "name": "Cervejaria da Ilha",
+      "visit": true,
+      "note": "Rota cervejeira da Grande Floripa (matéria de 04/11/2024) lista a Cervejaria da Ilha entre as que recebem visita agendada, direto com a fábrica ou pelo Instagram @uniaocervejeira: a confirmar hoje. Site oficial estava com certificado vencido na leitura. Crianças: a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://acontecendoaqui.com.br/?p=207656",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "cervejaria-kairos",
+      "type": "brewery",
+      "name": "Cervejaria Kairós",
+      "visit": true,
+      "note": "Site oficial confirma a cervejaria (Estrada Cristóvão Machado de Campos, Vargem Grande) mas não cita taproom nem visita; a visita agendada vem da rota cervejeira (04/11/2024): a confirmar. Crianças: a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://acontecendoaqui.com.br/?p=207656",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "cervejaria-e-pizzaria-refugio",
+      "type": "brewery",
+      "name": "Cervejaria Refúgio",
+      "visit": true,
+      "note": "Site: cervejaria independente com bar de fábrica e jardim, ter-sáb 17h-23h (a confirmar). Refúgio consta na rota cervejeira com visita agendada (04/11/2024): a confirmar. Cidade/bairro não aparecem no site; região sul vem do Overture. Crianças: a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://cervejariarefugio.com.br/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "castrum-brew-pub",
+      "type": "brewery",
+      "name": "Castrum Brew Pub",
+      "visit": true,
+      "note": "Consta na rota cervejeira (04/11/2024) com visita agendada: a confirmar. Fica no continente, fora do eixo da ilha.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://acontecendoaqui.com.br/?p=207656",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "cervejaria-4-0-no-bosque",
+      "type": "brewery",
+      "name": "Cervejaria 4.0 (Bruxa do Bosque)",
+      "visit": true,
+      "note": "\"Quatro Ponto Zero\" consta na rota cervejeira (04/11/2024) com visita agendada: a confirmar. Associação ao cadastro \"4.0 no Bosque\" (site bruxadobosque.com) é inferência: conferir.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://acontecendoaqui.com.br/?p=207656",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "ratones-craft-beer",
+      "type": "brewery",
+      "name": "Ratones Craft Beer (brewpub)",
+      "visit": null,
+      "note": "Site tem páginas de brewpub e eventos; não achei menção a visita guiada, horários nem política para crianças: a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "http://ratonescraftbeer.com.br/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "restaurante-delicias-do-campo",
+      "type": "colonial_cafe",
+      "name": "Delícias do Campo",
+      "visit": null,
+      "note": "NSC (07/06/2025): café colonial em buffet, seg-sáb 16h30-19h15 (a confirmar); a matéria não indica se há desconto para criança.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=7534123",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}

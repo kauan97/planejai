@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-06",
+  "items": [
+    {
+      "id": "cervejaria-imbe-casa-imbe-brew-pub",
+      "type": "brewery",
+      "name": "Cervejaria Imbé (Casa Imbé Brew Pub)",
+      "visit": true,
+      "note": "Site oficial oferece degustação guiada e link para agendar visita à fábrica. Horários, preço e crianças: a confirmar (WhatsApp no site).",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.cervejaimbe.com.br/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    }
+  ]
+}

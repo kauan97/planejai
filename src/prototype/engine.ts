@@ -68,6 +68,8 @@ const isHighSeason = (month: number) => (D.destination.highSeason as readonly nu
 const strongSun = (month: number) => [11, 12, 1, 2, 3].includes(month);
 /** A short walk from the beach for the ice cream tip. */
 const SWEET_KM = 1.2;
+/** "Café perto da hospedagem": a short walk (about 8 minutes). */
+const CAFE_KM = 0.6;
 export const regionLabelOf = (destino: DestinationId, id: string, lang: Lang = "pt") => regionName(lang, destino, id);
 export const destinationOf = (destino: DestinationId) => DESTINATIONS[destino];
 /**
@@ -343,7 +345,8 @@ export function itineraryCosts(t: TripParams, it: Itinerary): ItineraryCosts {
       const tag = placePrice(stop.place, category, t.lang);
       if (stop.role === "meal") {
         if (tag.kind === "range") mealsDelta += (mid(tag) - defaultMeal) * mealPeople;
-      } else if (stop.role === "night") activities += mid(tag) * adults;
+      } else if (stop.role === "teatime") mealsDelta += mid(tag) * mealPeople; // an extra table, on top of the day's meals
+      else if (stop.role === "night") activities += mid(tag) * adults;
       else {
         if (tag.kind === "check") toConfirm += 1;
         activities += mid(tag) * people;
@@ -581,7 +584,8 @@ const SLOT_ICON: Record<Slot, string> = { morning: "☀️", lunch: "🍽️", a
 export const slotIcon = (s: Slot) => SLOT_ICON[s];
 
 /** What a stop is for; a swap keeps the role (a beach is replaced by a beach). */
-export type Role = "trail" | "culture" | "beach" | "meal" | "sunset" | "night";
+/** "teatime": a colonial café in the afternoon; "brewery": a brewery tour or tasting (experiences.json). */
+export type Role = "trail" | "culture" | "beach" | "meal" | "sunset" | "night" | "teatime" | "brewery";
 
 export type Stop = {
   slot: Slot;
@@ -763,6 +767,9 @@ export function moveTargets(itinerary: Itinerary, from: SlotRef): SlotRef[] {
 
 /** Role a place can play in a slot; null when it does not fit (a restaurant is not a morning program). */
 export function roleFor(slot: Slot, p: { kind: Candidate["kind"]; tags: Candidate["tags"] }): Role | null {
+  const experience = p.tags["roteirosc:experience"];
+  if (slot === "afternoon" && experience === "colonial_cafe") return "teatime";
+  if (slot === "afternoon" && experience === "brewery_visit") return "brewery";
   if (p.kind === "trail" && (slot === "morning" || slot === "afternoon")) return "trail";
   if (p.kind === "beach" && (slot === "morning" || slot === "afternoon")) return "beach";
   if (p.kind === "attraction" && slot === "sunset") return p.tags.tourism === "viewpoint" ? "sunset" : null;
@@ -1096,6 +1103,7 @@ function durationOf(role: Role, slot: Slot): number {
   if (role === "culture") return 90;
   if (role === "meal") return 90;
   if (role === "night") return 120;
+  if (role === "teatime" || role === "brewery") return 90;
   return 65;
 }
 
@@ -1322,7 +1330,16 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         // dark (travel-critic, 06/12/2026).
         return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isViewpoint(p) || p.tags.natural === "peak") && p.tags.waterway !== "waterfall" && p.region && !localFactsOf(D.destination.id as DestinationId).noSunset.has(p.id) && !darkDescent(p) ? completeness(p) + 1 : null), maxKm: noNightDrive ? 8 : mountain ? (ctx.first ? 8 : 12) : 20, kmWeight: 0.4, near: mountain || noNightDrive ? base.geo : near }];
       case "night":
-        return [{ pool: D.places.bar, regions: ctx.nearby, score: (p) => withBase(slot, p, open(p) ? completeness(p) : null), maxKm: 6, kmWeight: 1.2, near: near ?? base.geo }];
+        // A curated brewery (experiences.json) is the bar people travel for: it leads among the bars nearby.
+        return [{ pool: D.places.bar, regions: ctx.nearby, score: (p) => withBase(slot, p, open(p) ? completeness(p) + (p.tags["roteirosc:experience"] ? 1.5 : 0) : null), maxKm: 6, kmWeight: 1.2, near: near ?? base.geo }];
+      case "teatime":
+      case "brewery": {
+        // "Trocar" on a colonial café or a brewery visit: the other curated ones of the same kind.
+        const tag = role === "teatime" ? "colonial_cafe" : "brewery_visit";
+        const curated = (p: Candidate) => (p.tags["roteirosc:experience"] === tag && open(p) ? completeness(p) : null);
+        const pools = [D.places.restaurant, D.places.bar, D.places.attraction];
+        return pools.map((pool) => ({ pool, regions: ctx.nearby, score: curated, maxKm: 40, kmWeight: 0.3, near: near ?? base.geo }));
+      }
       case "meal": {
         // Eat where you are: near the previous stop; dinner near the lodging only when the day ends close to it.
         const from = near ?? base.geo;
@@ -1385,7 +1402,11 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       case "sunset":
         return [W.sunset];
       case "night":
-        return [...W.night];
+        return place.tags["roteirosc:experience"] ? [W.brewery, ...W.night] : [...W.night];
+      case "teatime":
+        return [W.colonialCafe];
+      case "brewery":
+        return t.criancas.length ? [W.breweryVisit, W.breweryKids] : [W.breweryVisit];
       case "meal": {
         const from = near ?? base.geo;
         const nearBase = slot === "dinner" && haversineKm(from, base.geo) <= 8;
@@ -1468,6 +1489,22 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
           .filter((h, i, all) => !h.group || all.findIndex((x) => x.group === h.group) === i)
           .map((h) => h.place),
   );
+  // Breweries and colonial cafés (experiences.json, tech lead 06/12/2026): in a fresh itinerary, one colonial café
+  // per trip in the Vale and the mountains (never on the beach coast), and one brewery tour or tasting for a
+  // group of adults; both in an afternoon, the one nearest the lodging. Asked for by name, they come as requests.
+  const experienceIds = new Set<string>();
+  // Unlike the highlights, also after a "Trocar" (skip): the afternoon it opened must stay, or the days reshuffle.
+  if (!pins.length && dates.length >= 2) {
+    const nearest = (tag: string) =>
+      [...(D.places.restaurant ?? []), ...(D.places.bar ?? []), ...(D.places.attraction ?? [])]
+        .filter((p) => p.tags["roteirosc:experience"] === tag && !requestedIds.has(p.id) && !pinned.has(p.id) && !options.skip?.has(p.id))
+        .sort((a, b) => haversineKm(a.geo, base.geo) - haversineKm(b.geo, base.geo))[0];
+    const cafe = D.destination.kind !== "beach" ? nearest("colonial_cafe") : undefined;
+    if (cafe) experienceIds.add(cafe.id);
+    const brewery = t.criancas.length === 0 && dates.length >= 3 ? nearest("brewery_visit") : undefined;
+    if (brewery) experienceIds.add(brewery.id);
+  }
+  for (const id of experienceIds) highlightIds.add(id);
   for (const id of highlightIds) requestedIds.add(id);
   const isRequest = (id: string) => requestedIds.has(id) && !highlightIds.has(id);
 
@@ -1518,13 +1555,15 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const p = byId.get(id)!;
         const preferred = preferredSlots(p.kind, isViewpoint(p) || p.tags.natural === "peak", isStroll(p)).filter((slot) => roleFor(slot, p) !== null);
         // A classic keeps its reviewed time of day (the Corvo Branco cut: morning, never the sunset slot).
+        if (experienceIds.has(id)) return { id, kind: p.kind, region: p.region, geo: p.geo, slots: ["afternoon"] as Slot[], optional: true };
         const reviewed = highlightIds.has(id) ? (D.drafts.get(id)?.best_slots ?? []).filter((slot): slot is Slot => roleFor(slot as Slot, p) !== null) : [];
         return { id, kind: p.kind, region: p.region, geo: p.geo, slots: reviewed.length ? reviewed : preferred };
       });
     const plan = planAnchors(anchorPlaces, anchorDays, {
       neighbors: (r) => neighborsOf(r),
       // The lighter day takes no boat trip, trail or day trip, even a curated classic (Ilha do Campeche).
-      isOpen: (id, day, slot) => !(lightSet.has(day) && notCalm(byId.get(id)!)) && !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
+      // Nor a colonial café or a brewery: the lighter day keeps its free afternoon.
+      isOpen: (id, day, slot) => !(lightSet.has(day) && (notCalm(byId.get(id)!) || experienceIds.has(id))) && !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
       fixed: (day, slot) => {
         if (day === parkDay && slot === "morning") return true;
         const dayPins = pins[day];
@@ -1663,14 +1702,16 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
           ? Math.min(anchorOf(t, stop.slot, ctx.sunsetMin), 7 * 60 + 30)
           : summerKids
             ? stop.slot === "morning" ? 8 * 60 : 15 * 60 + 30 // strong sun 10h–15h: beach early and late
-            : anchorOf(t, stop.slot, ctx.sunsetMin);
+            : stop.role === "teatime"
+              ? Math.max(anchorOf(t, stop.slot, ctx.sunsetMin), 15 * 60 + 30) // the colonial café is a late-afternoon table
+              : anchorOf(t, stop.slot, ctx.sunsetMin);
       const arrive: number | null = clockMin === null ? null : clockMin + (stop.travel?.minutes ?? 0);
       const startMin: number = arrive === null ? anchor : Math.max(anchor, arrive);
       if (clockMin === null) leaveAt = clock(startMin - (stop.travel?.minutes ?? 0));
       const endMin: number =
         stop.fullDay
           ? trip ? 15 * 60 + 30 : 17 * 60 // a day trip: head back mid-afternoon, on the road with daylight
-          : stop.role === "sunset" ? Math.max(startMin + 30, ctx.sunsetMin + 20) : summerKids && stop.slot === "morning" ? startMin + 150 : startMin + (stop.role === "meal" || stop.role === "night" ? durationOf(stop.role, stop.slot) : draftDuration(D.drafts.get(stop.place.id), durationOf(stop.role, stop.slot)));
+          : stop.role === "sunset" ? Math.max(startMin + 30, ctx.sunsetMin + 20) : summerKids && stop.slot === "morning" ? startMin + 150 : startMin + (stop.role === "meal" || stop.role === "night" || stop.role === "teatime" ? durationOf(stop.role, stop.slot) : draftDuration(D.drafts.get(stop.place.id), durationOf(stop.role, stop.slot)));
       const open = OUTDOORS(stop.place) ? null : isOpenAt(hoursOf(stop.place), weekdayIndex, startMin);
       Object.assign(stop, { start: clock(startMin), end: clock(endMin), hoursNote: hoursNote(stop.place, open), closedAtStart: open === false });
       clockMin = endMin;
@@ -1835,6 +1876,16 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   for (const d of days) for (const st of d.stops) st.notes = [...st.notes, ...placeNotes(st.place.id, { month, pet: t.pet, start: dates[0]! }, L)];
   const notices = tripNotices({ destino: D.destination.id, dates, hasCar: hasCarTrip, pet: t.pet, placeIds: stopIds }, L);
   void anchorUnplaced; // the final list also catches requests whose slot vanished (tickets) or were moved by hand
+  // "Café perto da hospedagem" (tech lead, 06/12/2026): on day 1, the nearest café within a short walk of the
+  // lodging (OSM or Overture confirmed by Foursquare: two sources, like the ice cream tip). Not a colonial café.
+  const cafeNear = (D.places.restaurant ?? [])
+    .filter((p) => isCafe(p) && !p.tags["roteirosc:experience"])
+    .map((p) => ({ p, km: haversineKm(base.geo, p.geo) }))
+    .filter((c) => c.km <= CAFE_KM)
+    .sort((a, b) => a.km - b.km)[0];
+  if (cafeNear && days[0]) days[0].tips.push(X.tips.cafeNearby(cafeNear.p.name, Math.max(50, Math.round((cafeNear.km * 1000) / 50) * 50)));
+  // A colonial café is a meal of its own: the day's dinner can be light.
+  for (const day of days) if (day.stops.some((s) => s.role === "teatime")) day.tips.push(X.tips.colonialLight);
   // "Sorvete por perto" (05/12/2026, tech lead): summer beach days get the nearest ice cream or açaí with two
   // sources (Overture + Foursquare) within a short walk of the beach; a different one each day.
   if (strongSun(month) && D.destination.kind === "beach" && D.sweets.length) {
@@ -1941,6 +1992,8 @@ function cuisineFactor(cuisine: string, cafe: boolean): number {
 export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"): PriceTag {
   const P = textOf(lang).price;
   if (isStroll(p)) return { kind: "free", label: P.stroll };
+  if (p.tags["roteirosc:experience"] === "colonial_cafe") return range(...EXAMPLE_ITEM_PRICES.colonialCafe, P.perPerson);
+  if (p.tags["roteirosc:experience"] === "brewery_visit") return { kind: "check", label: P.breweryVisit };
   // Theme parks: no source for the ticket price, so no example range either (never invent a price).
   if (FULL_DAY_IDS.has(p.id)) return { kind: "check", label: P.park };
   if (p.tags.fee === "no") return { kind: "free", label: P.freeOsm };
