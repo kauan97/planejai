@@ -6,6 +6,7 @@
   "description": "Melhor época para ir a Florianópolis: temperatura, chuva e mar mês a mês, quando a ilha lota (Réveillon, Carnaval, julho) e o que fazer em cada estação.",
   "h1": "Melhor época para ir a Florianópolis, mês a mês",
   "queryAlvo": "melhor época para ir a florianópolis",
+  "capa": "mirante-da-boa-vista",
   "publicadoEm": "2026-12-01",
   "revisadoEm": "2026-12-03",
   "revisor": {
@@ -29,6 +30,11 @@
       "url": "https://balneabilidade.ima.sc.gov.br/",
       "consultadoEm": "2026-12-01"
     }
+  ],
+  "resumo": [
+    "Mar quente: **de dezembro a março**, com ilha cheia e mais dias de chuva no verão.",
+    "Mar morno e menos gente: março depois do Carnaval e abril, fora da Semana Santa.",
+    "Trilha e mirante: de junho a agosto, com menos chuva e mar frio para banho."
   ],
   "blocos": [
     {

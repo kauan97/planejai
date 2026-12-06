@@ -21,5 +21,7 @@ export function isPresentable(p: Candidate): boolean {
   if (INSTITUTIONAL.test(name)) return false;
   if ((p.kind === "restaurant" || p.kind === "bar") && INSTITUTIONAL_OPERATOR.test(p.tags.operator ?? "")) return false;
   if (p.tags.access === "private" || p.tags.access === "no") return false;
+  if (p.tags.opening_hours === "closed" || p.tags.opening_hours === "off") return false; // OSM says it does not open
+
   return true;
 }

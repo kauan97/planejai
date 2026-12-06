@@ -98,3 +98,12 @@ export function Icon({ name, size = 18, strokeWidth = 1.8, ...rest }: { name: Ic
     </svg>
   );
 }
+
+/** The same icon drawn inline, for pages without the sprite (content pages ship only the icons they use). */
+export function InlineIcon({ name, size = 18, strokeWidth = 1.8, ...rest }: { name: IconName; size?: number; strokeWidth?: number } & Omit<SVGProps<SVGSVGElement>, "name">) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable="false" {...rest}>
+      {ICONS[name].map(([tag, attrs], i) => createElement(tag, { key: i, ...attrs }))}
+    </svg>
+  );
+}

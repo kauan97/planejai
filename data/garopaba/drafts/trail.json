@@ -1,0 +1,805 @@
+[
+  {
+    "id": "trilha-da-caranha",
+    "kind": "trail",
+    "display_name": "Trilha da Caranha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.3,
+      "photogenic": 0.4,
+      "hidden_gem": 0.6,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 75
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha curta de areia perto da Praia do Ouvidor."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Não sei aonde a trilha leva; confirmar destino e extensão.",
+      "OSM não informa dificuldade."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467747512",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/471121979",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-morro-de-itapiruba",
+    "kind": "trail",
+    "display_name": "Trilha do Morro de Itapirubá",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Subida ao Morro de Itapirubá, no sul de Imbituba, com vista para o mar."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "OSM não informa extensão nem dificuldade.",
+      "Confirmar se o topo serve como ponto de observação de baleias (jul–nov)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660244184",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-para-moradores",
+    "kind": "trail",
+    "display_name": "Trilha para moradores",
+    "skip": {
+      "reason": "O próprio nome indica caminho de uso local, não uma trilha turística."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660248509",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: O próprio nome indica caminho de uso local, não uma trilha turística.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-praia-da-ferrugem",
+    "kind": "trail",
+    "display_name": "Trilha Praia da Ferrugem",
+    "skip": {
+      "reason": "Nome genérico; parece caminho de acesso à praia, coberto pela trilha Ouvidor–Ferrugem."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Confirmar se é a trilha Silveira–Ferrugem pelo morro; se for, reativar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483999718",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Nome genérico; parece caminho de acesso à praia, coberto pela trilha Ouvidor–Ferrugem.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-praia-do-luz-caminho-do-rei",
+    "kind": "trail",
+    "display_name": "Trilha do Caminho do Rei (Rosa–Praia do Luz)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.5,
+      "photogenic": 0.7,
+      "hidden_gem": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha costeira entre a Praia do Rosa e a Praia do Luz.",
+      "OSM classifica como trilha de montanha, com caminho bem visível."
+    ],
+    "description": null,
+    "facts": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "review_notes": [
+      "Confirmar duração ida e volta.",
+      "Confirmar se é a mesma trilha registrada como Rosa–Praia do Luz."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467535312",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/843131337",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/945453842",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha costeira sac_scale mountain_hiking, sem restrição para criança pequena: min_kid_age 6.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-praia-do-ouvidor-praia-da-ferrugem",
+    "kind": "trail",
+    "display_name": "Trilha Ouvidor–Ferrugem",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha costeira que liga a Praia do Ouvidor à Ferrugem."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "OSM não informa extensão nem dificuldade."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/790248740",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/790248741",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha de costão sem dados de dificuldade; por cautela min_kid_age 6.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-praia-do-rosa",
+    "kind": "trail",
+    "display_name": "Trilha da Praia do Rosa",
+    "skip": {
+      "reason": "Nome genérico; parece o caminho de descida até a praia, que já é candidata."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Confirmar se é só o acesso do Centrinho à areia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483819715",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Nome genérico; parece o caminho de descida até a praia, que já é candidata.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-praia-do-rosa-praia-do-luz",
+    "kind": "trail",
+    "display_name": "Trilha Rosa–Praia do Luz",
+    "skip": {
+      "reason": "Provável duplicata da trilha do Caminho do Rei, que faz o mesmo trajeto."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Confirmar no mapa que os traçados coincidem."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467535318",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/467747524",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/467747531",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/843131334",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Provável duplicata da trilha do Caminho do Rei, que faz o mesmo trajeto.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-praia-do-rosa-praia-vermelha",
+    "kind": "trail",
+    "display_name": "Trilha Rosa–Praia Vermelha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "effort": 0.5,
+      "photogenic": 0.7,
+      "hidden_gem": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha costeira do Rosa até a Praia Vermelha.",
+      "OSM classifica como trilha de montanha, com caminho bem visível."
+    ],
+    "description": null,
+    "facts": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "review_notes": [
+      "Confirmar duração ida e volta."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467747523",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha costeira sac_scale mountain_hiking sobre costão: min_kid_age 6.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-praia-do-rosa-praia-vermelha-grama",
+    "kind": "trail",
+    "display_name": "Trilha Rosa–Praia Vermelha",
+    "skip": {
+      "reason": "Outro trecho da mesma trilha Rosa–Praia Vermelha (mesmo nome e tags)."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/843169605",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1489819027",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Outro trecho da mesma trilha Rosa–Praia Vermelha (mesmo nome e tags).",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-praia-vermelha-praia-do-ouvidor",
+    "kind": "trail",
+    "display_name": "Trilha Praia Vermelha–Ouvidor",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 6,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha costeira entre a Praia Vermelha e a Praia do Ouvidor."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "OSM não informa extensão nem dificuldade.",
+      "Pode formar com Rosa–Vermelha e Ouvidor–Ferrugem uma travessia; avaliar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467747522",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Trilha de costão sem dados de dificuldade; por cautela min_kid_age 6.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-siriu-gamboa",
+    "kind": "trail",
+    "display_name": "Trilha Siriú–Gamboa",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "effort": 0.4,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.2,
+      "beach_quiet": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha entre a Praia do Siriú e a Praia da Gamboa, no norte de Garopaba."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "OSM não informa extensão nem dificuldade."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/568797824",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  }
+]

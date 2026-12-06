@@ -46,7 +46,7 @@ function once<T>(key: string, url: string, fetcher: typeof fetch, done: (raw: ne
 export function loadDestinationClient(id: DestinationId, fetcher: typeof fetch = fetch): Promise<DestinationData> {
   const ready = loadedData(id);
   if (ready) return Promise.resolve(ready);
-  return once(`dest:${id}`, RUNTIME_ASSETS[id], fetcher, (raw: RuntimeData) => register(id, raw));
+  return once(`dest:${id}`, (RUNTIME_ASSETS as Record<DestinationId, string>)[id], fetcher, (raw: RuntimeData) => register(id, raw));
 }
 
 /**
@@ -56,7 +56,7 @@ export function loadDestinationClient(id: DestinationId, fetcher: typeof fetch =
 export async function loadExtrasClient(id: DestinationId, fetcher: typeof fetch = fetch): Promise<void> {
   await loadDestinationClient(id, fetcher);
   if (extrasLoaded(id)) return;
-  await once(`extras:${id}`, RUNTIME_EXTRAS[id], fetcher, (raw: RuntimeExtras) => registerExtras(id, raw));
+  await once(`extras:${id}`, (RUNTIME_EXTRAS as Record<DestinationId, string>)[id], fetcher, (raw: RuntimeExtras) => registerExtras(id, raw));
 }
 
 /** Starts the download without waiting (errors surface later, when the itinerary loads). */

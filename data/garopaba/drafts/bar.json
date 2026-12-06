@@ -1,0 +1,564 @@
+[
+  {
+    "id": "agua-na-boca",
+    "kind": "bar",
+    "display_name": "Água na Boca",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro de Garopaba, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1044381532",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Pôr do sol sem sustentação para um pub no Centro de Garopaba; deixar jantar e noite.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "arena-praia",
+    "kind": "bar",
+    "display_name": "Arena Praia",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.2,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro de Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Nome sugere bar de praia; confirmar localização e se abre fora do verão."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13809664234",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bali-hai-garopaba",
+    "kind": "bar",
+    "display_name": "Bali Hai Garopaba",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.9,
+      "live_music": 0.5,
+      "crowd": 0.8
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna em Garopaba; confira a agenda no site antes de ir."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub",
+      "website": "https://balihai.com.br/"
+    },
+    "review_notes": [
+      "Casa noturna costuma abrir só em temporada e fins de semana; confirmar agenda no site."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4660390094",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Casa noturna de funcionamento sazonal: o texto deve mandar conferir a agenda no site.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-dreno",
+    "kind": "bar",
+    "display_name": "Bar do Dreno",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.1,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar em Campo d'Una, Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10781728827",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-errado",
+    "kind": "bar",
+    "display_name": "Bar do Errado",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.1,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro de Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13809664236",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-vila-nova-atletico-clube",
+    "kind": "bar",
+    "display_name": "Bar do Vila Nova Atlético Clube",
+    "skip": {
+      "reason": "Bar de clube esportivo de bairro em Imbituba, voltado aos sócios e moradores."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de clube."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995392",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar de clube esportivo de bairro em Imbituba, voltado aos sócios e moradores.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "beleza-pura",
+    "kind": "bar",
+    "display_name": "Beleza Pura",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.8,
+      "live_music": 0.4,
+      "crowd": 0.7
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 180,
+      "typical": 300
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna em Ibiraquera, perto do Rosa; confirme se está aberta na data."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [
+      "Sem fonte além do OSM; confirmar se ainda funciona e se abre só em temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765682100",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só há o OSM como fonte e a casa pode abrir só em temporada: texto manda confirmar antes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "kinka-s-bar-e-petisqueria",
+    "kind": "bar",
+    "display_name": "Kinka's Bar & Petisqueria",
+    "skip": {
+      "reason": "Petisqueria de bairro no Centro de Imbituba, só com amenity no OSM e sem evidência recente de funcionamento nem de interesse turístico."
+    },
+    "affinity": {
+      "nightlife": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e petisqueria no Centro de Imbituba, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Única menção achada é uma listagem antiga do Foursquare; confirmar se segue aberto antes de liberar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5404458889",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Petisqueria de bairro no Centro de Imbituba, só com amenity no OSM e sem evidência recente de funcionamento nem de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mar-del-rosa",
+    "kind": "bar",
+    "display_name": "Mar del Rosa",
+    "skip": {
+      "reason": "Casa noturna em Ibiraquera só com amenity=nightclub no OSM; não achei evidência de que segue funcionando nem horários de temporada."
+    },
+    "affinity": {
+      "nightlife": 0.7,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna perto da Praia do Rosa, segundo o OSM."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [
+      "Pendência de 'noite de verdade': se o tech lead confirmar que abre na temporada, vale reativar como opção de balada no Rosa.",
+      "Na web só aparece como ponto de referência em sites de hotel; confirmar que é balada e não restaurante ou pousada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765682065",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Casa noturna em Ibiraquera só com amenity=nightclub no OSM; não achei evidência de que segue funcionando nem horários de temporada.",
+      "at": "2026-12-05"
+    }
+  }
+]

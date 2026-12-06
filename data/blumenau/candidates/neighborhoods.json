@@ -1,0 +1,962 @@
+[
+  {
+    "id": "agua-verde",
+    "name": "Água Verde",
+    "osm": "relation/4675989",
+    "region": "velha",
+    "geo": {
+      "lat": -26.91017,
+      "lng": -49.11085
+    },
+    "area_km2": 5.15,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4675989",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "badenfurt",
+    "name": "Badenfurt",
+    "osm": "relation/4666085",
+    "region": "norte",
+    "geo": {
+      "lat": -26.87728,
+      "lng": -49.14981
+    },
+    "area_km2": 11.56,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4666085",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "boa-vista",
+    "name": "Boa Vista",
+    "osm": "relation/4672598",
+    "region": "centro",
+    "geo": {
+      "lat": -26.90524,
+      "lng": -49.07126
+    },
+    "area_km2": 1.45,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4672598",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bom-retiro",
+    "name": "Bom Retiro",
+    "osm": "relation/4681172",
+    "region": "centro",
+    "geo": {
+      "lat": -26.92657,
+      "lng": -49.07511
+    },
+    "area_km2": 1.28,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681172",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "centro",
+    "name": "Centro",
+    "osm": "relation/4676377",
+    "region": "centro",
+    "geo": {
+      "lat": -26.91848,
+      "lng": -49.06987
+    },
+    "area_km2": 2.32,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4676377",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "centro-pomerode",
+    "name": "Centro",
+    "osm": "relation/20268023",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.74157,
+      "lng": -49.17078
+    },
+    "area_km2": 12.14,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20268023",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "da-gloria",
+    "name": "Da Glória",
+    "osm": "relation/4681244",
+    "region": "garcia",
+    "geo": {
+      "lat": -26.96952,
+      "lng": -49.05597
+    },
+    "area_km2": 2.08,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681244",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "do-salto",
+    "name": "Do Salto",
+    "osm": "relation/4675352",
+    "region": "velha",
+    "geo": {
+      "lat": -26.88721,
+      "lng": -49.1041
+    },
+    "area_km2": 2.45,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4675352",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "escola-agricola",
+    "name": "Escola Agrícola",
+    "osm": "relation/4675392",
+    "region": "velha",
+    "geo": {
+      "lat": -26.89838,
+      "lng": -49.10373
+    },
+    "area_km2": 4.1,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4675392",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "fidelis",
+    "name": "Fidélis",
+    "osm": "relation/4670953",
+    "region": "norte",
+    "geo": {
+      "lat": -26.83413,
+      "lng": -49.06629
+    },
+    "area_km2": 8.73,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4670953",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "fortaleza",
+    "name": "Fortaleza",
+    "osm": "relation/4671319",
+    "region": "norte",
+    "geo": {
+      "lat": -26.8707,
+      "lng": -49.06861
+    },
+    "area_km2": 5.3,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4671319",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "fortaleza-alta",
+    "name": "Fortaleza Alta",
+    "osm": "relation/4671087",
+    "region": "norte",
+    "geo": {
+      "lat": -26.84888,
+      "lng": -49.05213
+    },
+    "area_km2": 4.78,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4671087",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "garcia",
+    "name": "Garcia",
+    "osm": "relation/4681254",
+    "region": "garcia",
+    "geo": {
+      "lat": -26.94168,
+      "lng": -49.05829
+    },
+    "area_km2": 4.62,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681254",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "itoupava-central",
+    "name": "Itoupava Central",
+    "osm": "relation/4663956",
+    "region": "norte",
+    "geo": {
+      "lat": -26.78634,
+      "lng": -49.0898
+    },
+    "area_km2": 45.06,
+    "wikidata": {
+      "id": "Q10304286",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4663956",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10304286",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "itoupava-norte",
+    "name": "Itoupava Norte",
+    "osm": "relation/4671330",
+    "region": "norte",
+    "geo": {
+      "lat": -26.87772,
+      "lng": -49.07601
+    },
+    "area_km2": 5.43,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4671330",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "itoupava-seca",
+    "name": "Itoupava Seca",
+    "osm": "relation/4673271",
+    "region": "centro",
+    "geo": {
+      "lat": -26.89503,
+      "lng": -49.08562
+    },
+    "area_km2": 2.76,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4673271",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "itoupavazinha",
+    "name": "Itoupavazinha",
+    "osm": "relation/4665985",
+    "region": "norte",
+    "geo": {
+      "lat": -26.85399,
+      "lng": -49.10412
+    },
+    "area_km2": 11.71,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4665985",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "jardim-blumenau",
+    "name": "Jardim Blumenau",
+    "osm": "relation/4681184",
+    "region": "centro",
+    "geo": {
+      "lat": -26.92814,
+      "lng": -49.06419
+    },
+    "area_km2": 0.63,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681184",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "nova-esperanca",
+    "name": "Nova Esperança",
+    "osm": "relation/4672292",
+    "region": "centro",
+    "geo": {
+      "lat": -26.88642,
+      "lng": -49.05129
+    },
+    "area_km2": 1.74,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4672292",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "passo-manso",
+    "name": "Passo Manso",
+    "osm": "relation/4681081",
+    "region": "velha",
+    "geo": {
+      "lat": -26.91297,
+      "lng": -49.14815
+    },
+    "area_km2": 7.22,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681081",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pomerode-fundos",
+    "name": "Pomerode Fundos",
+    "osm": "relation/20268022",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.72728,
+      "lng": -49.20407
+    },
+    "area_km2": 32.77,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20268022",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ponta-aguda",
+    "name": "Ponta Aguda",
+    "osm": "relation/4672431",
+    "region": "centro",
+    "geo": {
+      "lat": -26.90605,
+      "lng": -49.0437
+    },
+    "area_km2": 7.35,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4672431",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "progresso",
+    "name": "Progresso",
+    "osm": "relation/4681234",
+    "region": "garcia",
+    "geo": {
+      "lat": -26.98358,
+      "lng": -49.08958
+    },
+    "area_km2": 7.57,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681234",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "rega",
+    "name": "Rega",
+    "osm": "relation/20268019",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.66888,
+      "lng": -49.14982
+    },
+    "area_km2": 24.44,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20268019",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ribeirao-areia",
+    "name": "Ribeirão Areia",
+    "osm": "relation/20268021",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.71628,
+      "lng": -49.18406
+    },
+    "area_km2": 3.69,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20268021",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ribeirao-clara",
+    "name": "Ribeirão Clara",
+    "osm": "relation/20267653",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.75342,
+      "lng": -49.1825
+    },
+    "area_km2": 2.85,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20267653",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ribeirao-fresco",
+    "name": "Ribeirão Fresco",
+    "osm": "relation/4681255",
+    "region": "centro",
+    "geo": {
+      "lat": -26.92709,
+      "lng": -49.0436
+    },
+    "area_km2": 1.41,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681255",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ribeirao-herdt",
+    "name": "Ribeirão Herdt",
+    "osm": "relation/20267652",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.77118,
+      "lng": -49.19016
+    },
+    "area_km2": 11.83,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20267652",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ribeirao-luebke",
+    "name": "Ribeirão Luebke",
+    "osm": "relation/20267649",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.83413,
+      "lng": -49.18104
+    },
+    "area_km2": 3.75,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20267649",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ribeirao-souto",
+    "name": "Ribeirão Souto",
+    "osm": "relation/20267650",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.80955,
+      "lng": -49.19792
+    },
+    "area_km2": 11.64,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20267650",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "salto-do-norte",
+    "name": "Salto do Norte",
+    "osm": "relation/4666090",
+    "region": "norte",
+    "geo": {
+      "lat": -26.86946,
+      "lng": -49.09814
+    },
+    "area_km2": 6.97,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4666090",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "salto-weissbach",
+    "name": "Salto Weissbach",
+    "osm": "relation/4675845",
+    "region": "velha",
+    "geo": {
+      "lat": -26.89995,
+      "lng": -49.12561
+    },
+    "area_km2": 4.13,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4675845",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "testo-alto",
+    "name": "Testo Alto",
+    "osm": "relation/20268020",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.66527,
+      "lng": -49.18076
+    },
+    "area_km2": 45.78,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20268020",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "testo-central",
+    "name": "Testo Central",
+    "osm": "relation/20267651",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.8159,
+      "lng": -49.16368
+    },
+    "area_km2": 16.74,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20267651",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "testo-central-alto",
+    "name": "Testo Central Alto",
+    "osm": "relation/20267654",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.76366,
+      "lng": -49.16685
+    },
+    "area_km2": 3.58,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20267654",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "testo-rega",
+    "name": "Testo Rega",
+    "osm": "relation/20268018",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.70472,
+      "lng": -49.16187
+    },
+    "area_km2": 2.37,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20268018",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "testo-salto",
+    "name": "Testo Salto",
+    "osm": "relation/4666040",
+    "region": "norte",
+    "geo": {
+      "lat": -26.84411,
+      "lng": -49.16416
+    },
+    "area_km2": 15.15,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4666040",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "tribess",
+    "name": "Tribess",
+    "osm": "relation/4671197",
+    "region": "norte",
+    "geo": {
+      "lat": -26.87367,
+      "lng": -49.05199
+    },
+    "area_km2": 3.52,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4671197",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vale-do-selke-grande",
+    "name": "Vale do Selke Grande",
+    "osm": "relation/20268016",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.79461,
+      "lng": -49.13838
+    },
+    "area_km2": 16.55,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20268016",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vale-do-selke-pequeno",
+    "name": "Vale do Selke Pequeno",
+    "osm": "relation/20267655",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.76597,
+      "lng": -49.15222
+    },
+    "area_km2": 7.38,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20267655",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "valparaiso",
+    "name": "Valparaíso",
+    "osm": "relation/4681189",
+    "region": "garcia",
+    "geo": {
+      "lat": -26.95053,
+      "lng": -49.08258
+    },
+    "area_km2": 2.03,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681189",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "velha",
+    "name": "Velha",
+    "osm": "relation/4681165",
+    "region": "velha",
+    "geo": {
+      "lat": -26.92065,
+      "lng": -49.09815
+    },
+    "area_km2": 6.11,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681165",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "velha-central",
+    "name": "Velha Central",
+    "osm": "relation/4681123",
+    "region": "velha",
+    "geo": {
+      "lat": -26.93221,
+      "lng": -49.13794
+    },
+    "area_km2": 7.38,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681123",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "velha-grande",
+    "name": "Velha Grande",
+    "osm": "relation/4681115",
+    "region": "velha",
+    "geo": {
+      "lat": -26.95266,
+      "lng": -49.13485
+    },
+    "area_km2": 2.43,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681115",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "victor-konder",
+    "name": "Victor Konder",
+    "osm": "relation/4672599",
+    "region": "centro",
+    "geo": {
+      "lat": -26.91001,
+      "lng": -49.07377
+    },
+    "area_km2": 0.67,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4672599",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-formosa",
+    "name": "Vila Formosa",
+    "osm": "relation/4681187",
+    "region": "garcia",
+    "geo": {
+      "lat": -26.93884,
+      "lng": -49.07429
+    },
+    "area_km2": 0.75,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4681187",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-itoupava",
+    "name": "Vila Itoupava",
+    "osm": "relation/4663904",
+    "region": "norte",
+    "geo": {
+      "lat": -26.73184,
+      "lng": -49.06747
+    },
+    "area_km2": 11.28,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4663904",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-nova",
+    "name": "Vila Nova",
+    "osm": "relation/4673503",
+    "region": "centro",
+    "geo": {
+      "lat": -26.90677,
+      "lng": -49.09104
+    },
+    "area_km2": 1.92,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4673503",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vorstadt",
+    "name": "Vorstadt",
+    "osm": "relation/4676425",
+    "region": "centro",
+    "geo": {
+      "lat": -26.91019,
+      "lng": -49.03419
+    },
+    "area_km2": 3.25,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4676425",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "wunderwald",
+    "name": "Wunderwald",
+    "osm": "relation/20268017",
+    "region": "pomerode",
+    "geo": {
+      "lat": -26.72678,
+      "lng": -49.14516
+    },
+    "area_km2": 19.17,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/20268017",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

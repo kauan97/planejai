@@ -13,7 +13,7 @@ import { Icon } from "../_ui/Icon";
 import { Mascot } from "../_ui/Mascot";
 import { Planner } from "./Planner";
 import { Understood } from "./Understood";
-import { track } from "../_ui/track";
+import { markStart, track } from "../_ui/track";
 import s from "../prototipo.module.css";
 
 /**
@@ -28,7 +28,10 @@ export function PlanejarClient() {
   // No origin yet: each language starts from its main market (Spanish: Buenos Aires).
   const trip: TripParams = raw.de ? decoded : { ...decoded, de: DEFAULT_ORIGIN_OF[lang] };
   // Funnel: the form was opened (once per tab; the destination may still be "auto").
-  useEffect(() => track("inicio", raw.destino, "form"), []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    markStart();
+    track("inicio", raw.destino, "form");
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const passo = Number(raw.passo);
   const answered = parseAnswered(raw.ja);
   const QUIZ = pendingQuiz(trip.destino, answered, lang);
@@ -41,7 +44,7 @@ export function PlanejarClient() {
   return (
     // key: each step is a fresh component, seeded from the URL (the URL is the state).
     <div className={s.narrow}>
-    {raw.via === "texto" && (step === 0 || step === 1) && <Understood fixHref={step === 1 ? `${path("/planejar")}?${tripQuery(trip, { ja: raw.ja, via: "texto" })}` : null} />}
+    {raw.via === "texto" && (step === 0 || step === 1) && <Understood fixHref={step === 1 ? `${path("/planejar")}?${tripQuery(trip, { ja: raw.ja, via: "texto" })}` : null} onlyMonth={trip.inicio ? null : trip.mes} />}
     <Planner
       key={step}
       initial={trip}
@@ -68,6 +71,10 @@ export function PlanejarClient() {
         pointer: <SwipeHand size={96} />,
         next: <Icon name="chevronRight" size={18} />,
         back: <Icon name="arrowLeft" size={18} />,
+        where: <Icon name="mapPin" size={18} />,
+        who: <Icon name="users" size={18} />,
+        when: <Icon name="calendar" size={18} />,
+        budget: <Icon name="wallet" size={18} />,
       }}
     />
     </div>

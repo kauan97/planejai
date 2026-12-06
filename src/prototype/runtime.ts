@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -107,6 +107,15 @@ export const localPhotoBase = (dataDir: string, id: string, url: string) =>
 /** Widths a photo is stored at: never above the original (Commons refuses to upscale), at least the smallest. */
 export const localWidths = (originalWidth: number) => LOCAL_PHOTO_WIDTHS.filter((w, i) => i === 0 || w <= originalWidth);
 
+/**
+ * Viewpoints inside a paid park whose OSM point has no `fee` (travel-critic, 06/12/2026): they take the park's
+ * own `fee=yes`, so they never read "Gratuito". Hand-picked by data dir; the park has to carry fee=yes in OSM.
+ * Urubici: the Passarela de Vidro ("Mirante 1" and "Mirante 2" in OSM) is inside Parque Altos do Corvo Branco.
+ */
+const INSIDE_PAID_PARK: Record<string, Record<string, string>> = {
+  urubici: { "mirante-da-passarela-de-vidro": "parque-altos-corvo-branco", "mirante-2": "parque-altos-corvo-branco" },
+};
+
 export function buildRuntime(destination: Pick<Destination, "dataDir">): RuntimeData {
   const dir = destination.dataDir;
   const draftsDir = join(dir, DRAFTS_DIR);
@@ -143,6 +152,12 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
           };
         }),
     );
+  }
+
+  for (const [id, parkId] of Object.entries(INSIDE_PAID_PARK[basename(dir)] ?? {})) {
+    const place = places.attraction?.find((p) => p.id === id);
+    const park = places.attraction?.find((p) => p.id === parkId);
+    if (place && park?.tags.fee === "yes" && place.tags.fee === undefined) place.tags = { ...place.tags, fee: "yes" };
   }
 
   const neighborhoods = (readJson(join(dir, CANDIDATES_DIR, NEIGHBORHOOD_CANDIDATES_FILE)) as NeighborhoodCandidate[]).map(({ id, name, region, geo }) => ({ id, name, region, geo }));
@@ -238,7 +253,12 @@ function overtureLodging(dir: string, neighborhoods: { id: string; region: strin
 }
 
 const foursquareOf = (dir: string): FoursquareFile | null => (existsSync(join(dir, FOURSQUARE_FILE)) ? FoursquareFile.parse(readJson(join(dir, FOURSQUARE_FILE))) : null);
-const closedIds = (dir: string) => new Set(foursquareOf(dir)?.closed.map((c) => c.id) ?? []);
+/** Closed: Foursquare's closures plus the hand-checked overrides (works only until `ate`). */
+const closedIds = (dir: string) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const manual = existsSync(join(dir, CLOSED_OVERRIDES_FILE)) ? ClosedOverridesFile.parse(readJson(join(dir, CLOSED_OVERRIDES_FILE))) : [];
+  return new Set([...(foursquareOf(dir)?.closed.map((c) => c.id) ?? []), ...manual.filter((c) => c.tipo === "permanente" || (c.ate ?? "") >= today).map((c) => c.id)]);
+};
 const nearestNeighborhood = (neighborhoods: { id: string; region: string | null; geo: { lat: number; lng: number } }[], region: string, geo: { lat: number; lng: number }) => {
   const near = neighborhoods
     .filter((n) => n.region === region)

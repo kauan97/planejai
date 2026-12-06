@@ -1,0 +1,26 @@
+[
+  {
+    "id": "luan-veiculos",
+    "kind": "car_rental",
+    "name": "Luan Veículos",
+    "osm": "node/10704294454",
+    "geo": {
+      "lat": -28.096652,
+      "lng": -48.671311
+    },
+    "neighborhood": "campo-d-una",
+    "region": "rosa",
+    "tags": {
+      "amenity": "car_rental",
+      "phone": "+55 48 3354-0853"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10704294454",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

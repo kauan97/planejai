@@ -50,6 +50,12 @@
       "consultadoEm": "2026-12-03"
     }
   ],
+  "resumo": [
+    "Praia cedo, sombra no meio do dia e **volta à areia no fim da tarde**.",
+    "No sol forte ou na chuva, aquário e museu de carros, cobertos, perto da Barra Sul.",
+    "Carro na garagem: orla a pé, e o pôr do sol no Molhe da Barra Sul, longe da sombra dos prédios."
+  ],
+  "capa": "praca-do-molhe-da-barra-sul",
   "blocos": [
     {
       "tipo": "texto",

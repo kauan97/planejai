@@ -30,6 +30,12 @@
       "consultadoEm": "2026-12-01"
     }
   ],
+  "resumo": [
+    "As mais fáceis ficam perto do centro: **Avencal**, Neve, Papuã e Mundo Novo.",
+    "A maioria fica em área particular e cobra ingresso: confirme valor e dias no site.",
+    "Namorados, Boca da Serra e Três Quedas terminam em trilha; com chuva forte, adie."
+  ],
+  "capa": "cascata-veu-de-noiva",
   "blocos": [
     {
       "tipo": "texto",

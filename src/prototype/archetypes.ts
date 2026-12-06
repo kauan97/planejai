@@ -139,4 +139,53 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       score: (t) => pts(has(t.lugares, "beach_quiet"), 3) + pts(t.badalado === "hidden", 2) + pts(t.evitar.includes("crowds"), 1) + pts(t.ritmo === "relaxed", 1) + pts(has(t.lugares, "gastronomy"), 1),
     },
   ],
+  // 05/12/2026, plano pré-aprovado: bases e pesos a revisar pelo tech lead e pelo travel-critic.
+  blumenau: [
+    {
+      id: "germanica",
+      title: "Centro e Vila Germânica",
+      base: "centro",
+      pitch: "Rua XV, casas enxaimel, cervejarias e a Vila Germânica, quase tudo perto",
+      score: (t) => pts(has(t.lugares, "culture"), 3) + pts(has(t.lugares, "gastronomy"), 2) + pts(t.noite.includes("party") || t.noite.includes("live_music"), 2) + pts(t.conhece === "first_time", 1) + pts(t.ocasiao === "friends", 1),
+    },
+    {
+      id: "pomerode",
+      title: "Pomerode, a cidade mais alemã",
+      base: "centro-pomerode",
+      lodgingFactor: 0.9,
+      pitch: "Ritmo de interior, rota do enxaimel, café colonial e o zoológico, a 30 minutos de Blumenau",
+      score: (t) => pts(t.ritmo === "relaxed", 2) + pts(t.badalado === "hidden", 2) + pts(hasKids(t), 2) + pts(t.evitar.includes("crowds"), 1) + pts(t.idosos > 0, 1) + pts(has(t.lugares, "culture"), 1),
+    },
+    {
+      id: "natureza",
+      title: "Natureza no Garcia",
+      base: "garcia",
+      pitch: "Base perto do Parque das Nascentes e do Spitzkopf, com cachoeiras e trilhas de Mata Atlântica",
+      score: (t) => pts(has(t.lugares, "nature"), 3) + pts(t.ritmo === "intense", 1) + pts(t.evitar.includes("crowds"), 1) - pts(t.evitar.includes("hard_trails"), 2) - pts(hasSmallKids(t), 1),
+    },
+  ],
+  garopaba: [
+    {
+      id: "rosa",
+      title: "Praia do Rosa",
+      base: "region:rosa",
+      lodgingFactor: 1.15,
+      pitch: "Pousadas no morro, trilhas até a praia, restaurantes caprichados e a Lagoa de Ibiraquera",
+      score: (t) => pts(t.ocasiao === "honeymoon" || t.ocasiao === "proposal", 3) + pts(has(t.lugares, "gastronomy"), 2) + pts(has(t.lugares, "beach_quiet"), 1) + pts(t.noite.includes("sunset_drinks"), 1) + pts(has(t.lugares, "nature"), 1),
+    },
+    {
+      id: "familia",
+      title: "Família no Centro de Garopaba",
+      base: "centro",
+      pitch: "Enseada de mar mais calmo, centrinho com tudo a pé e saída para as outras praias",
+      score: (t) => pts(hasKids(t), 4) + pts(t.idosos > 0 || t.mobilidade, 2) + pts(t.ocasiao === "first_trip_with_baby", 2) + pts(t.evitar.includes("rough_sea"), 1),
+    },
+    {
+      id: "silveira",
+      title: "Surfe e trilhas no Silveira",
+      base: "prainha-do-silveira",
+      pitch: "Ondas do Silveira, trilha da Praia da Gamboa e a Ferrugem perto para a noite",
+      score: (t) => pts(has(t.lugares, "beach_lively"), 2) + pts(has(t.lugares, "nature"), 2) + pts(t.ocasiao === "friends", 2) + pts(t.ritmo === "intense", 1) + pts(t.noite.includes("party"), 1) - pts(hasSmallKids(t), 3),
+    },
+  ],
 };

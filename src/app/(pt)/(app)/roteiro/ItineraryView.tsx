@@ -66,7 +66,7 @@ import { FlipCard } from "./FlipCard";
 import { isStroll } from "@/prototype/registry";
 import { ReplaceContext } from "./replace";
 import { normalizeSearch, originalFor } from "./original-trip";
-import { GuidesContext } from "./guides";
+import { GuidesContext, tripGuides } from "./guides";
 import { DayNav, type DayNavItem } from "./DayNav";
 import { AddPlace } from "./AddPlace";
 import { SaveTrip } from "./SaveTrip";
@@ -78,9 +78,11 @@ import type { Destination, DestinationId } from "@/data/destinations";
 import { buildCombo, comboCosts, comboMinDays, comboPair, noCarChosen, type ComboItinerary } from "@/prototype/combo";
 import { DAY_COLORS, TripMap, type TripMapDay } from "./TripMap";
 import { Actions, viewLink } from "./Actions";
+import { ENGAGED_EVENT, FeedbackBox, type FeedbackSignal } from "./FeedbackBox";
+import { currentShortLink, SHORT_LINK_EVENT, type ShortLink } from "./short-link";
 import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip, usePersonalizeUsed } from "./PersonalizeTip";
-import { track } from "../_ui/track";
+import { track, reportPlace, timeToItinerary } from "../_ui/track";
 import { SITE } from "@/app/site";
 
 /** Same title pattern the public pages will use ("Roteiro de 4 dias em Florianópolis com crianças"). */
@@ -125,6 +127,7 @@ function StateLink({ href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & 
       href={href}
       {...rest}
       onClick={(e) => {
+        rest.onClick?.(e);
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
         replace(href);
@@ -208,7 +211,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const versions = buildVersions(trip);
   const version = versions.find((v) => v.id === one("versao")) ?? versions[0]!;
   // Funnel: one "roteiro" per trip and version in this tab (swaps and edits don't count again).
-  useEffect(() => track("roteiro", destino, `${destino}:${trip.dias}:${version.id}`), [destino, trip.dias, version.id]);
+  // The first one also says how long it took from the form (a bucket, nothing about the person).
+  useEffect(() => track("roteiro", destino, `${destino}:${trip.dias}:${version.id}`, timeToItinerary() ?? undefined), [destino, trip.dias, version.id]);
   const skipped = (one("pular") ?? "").split(",").filter(Boolean);
   const pinsRaw = one("fixo");
   const detailed = one("horarios") !== "periodos";
@@ -222,6 +226,11 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const destOf = (placeId: string): DestinationId => (legs ? (placeById(legs[0]!.destino, placeId) ? legs[0]!.destino : legs[1]!.destino) : destino);
   /** City of a day; the moving day belongs to the second city from the afternoon. */
   const dayDest = (index: number): DestinationId => (legs && combo ? (index < combo.combo.movingDay ? legs[0]!.destino : legs[1]!.destino) : destino);
+  // A lighter day was shown (the base for the "Prefiro o ritmo normal" rate), once per trip in this tab.
+  const hasLight = itinerary.days.some((d) => d.light);
+  useEffect(() => {
+    if (hasLight) track("dia-leve", destino, `${destino}:${trip.dias}`);
+  }, [hasLight, destino, trip.dias]);
   const forecast = useForecast(destino, itinerary.baseGeo, itinerary.days.map((d) => d.date));
   /** Official INMET warnings that touch any day of the trip. */
   const tripAlerts = (forecast?.alerts ?? []).filter((a) => itinerary.days.some((d) => alertsOn([a], d.date).length > 0));
@@ -230,6 +239,32 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const salva = one("salva") ?? undefined;
   /** A link someone shared "só para ver": no edit controls; "Editar uma cópia" drops the flag. */
   const viewOnly = one("ver") === "1";
+  // "Esse roteiro ajudou?" only after a sign of use (product-critic, 06/12/2026): PDF, share, or the last
+  // day on screen for 3 s. Asking everyone at the end skews the ratings to those who already decided.
+  const [engaged, setEngaged] = useState<FeedbackSignal | null>(null);
+  const lastDayNumber = itinerary.days.length;
+  useEffect(() => {
+    if (viewOnly || engaged) return;
+    const onEngaged = (e: Event) => setEngaged((e as CustomEvent<FeedbackSignal>).detail);
+    const onPrint = () => setEngaged("pdf");
+    window.addEventListener(ENGAGED_EVENT, onEngaged);
+    window.addEventListener("beforeprint", onPrint);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const el = document.getElementById(`dia-${lastDayNumber}`);
+    const observer = el
+      ? new IntersectionObserver(([entry]) => {
+          clearTimeout(timer);
+          if (entry?.isIntersecting) timer = setTimeout(() => setEngaged("scroll"), 3000);
+        }, { threshold: 0.3 })
+      : null;
+    if (el) observer?.observe(el);
+    return () => {
+      window.removeEventListener(ENGAGED_EVENT, onEngaged);
+      window.removeEventListener("beforeprint", onPrint);
+      observer?.disconnect();
+      clearTimeout(timer);
+    };
+  }, [viewOnly, engaged, lastDayNumber]);
   /** "Ideias": places kept aside for later (not in any day), in the URL like the rest of the state. */
   const ideias = (one("ideias") ?? "").split(",").filter((id) => /^[a-z0-9-]+$/.test(id));
   const ideiasParam = (list: string[]) => [...new Set(list)].join(",") || undefined;
@@ -689,6 +724,23 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                     {day.title}
                   </h3>
                   <div className={s.metaRow}>
+                    {day.light && (
+                      // "Dia mais leve" (06/12/2026): the tag says it, the reason and the way out stay behind a tap.
+                      <details className={s.lightDay}>
+                        <summary>
+                          <Icon name="sun" size={15} />
+                          {I.lightDay}
+                        </summary>
+                        <span>
+                          {I.lightDayWhy}{" "}
+                          {!viewOnly && (
+                            <StateLink className={s.link} href={`${ROTEIRO}?${tripQuery({ ...trip, folga: "nao" }, { versao: version.id })}`} onClick={() => track("ritmo-normal", destino, `${destino}:${trip.dias}`)}>
+                              {I.lightDayOff}
+                            </StateLink>
+                          )}
+                        </span>
+                      </details>
+                    )}
                     {detailed && day.leaveAt && dayIndex === 0 && arrivalPlan ? (
                       <span>
                         <Icon name="clock" size={15} />
@@ -746,6 +798,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                           {combo.combo.transfer.byCar ? "" : ` ${I.transferBus}`}
                         </span>
                         {combo.combo.transfer.heavyTraffic && <span className={`${s.small} ${s.muted}`} style={{ display: "block", marginTop: 4 }}>{I.transferTraffic}</span>}
+                        {combo.combo.transfer.mountain && <span className={`${s.small}`} style={{ display: "block", marginTop: 4, fontWeight: 600 }}>{I.transferMountain}</span>}
                         {combo.combo.transfer.busToBombinhas && <span className={`${s.small}`} style={{ display: "block", marginTop: 4, fontWeight: 600 }}>{I.transferNoCarBombinhas}</span>}
                       </span>
                     </div>
@@ -818,6 +871,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                             })()}
                             ring={swapRing(`${ringKey}|${dayIndex}|${stop.slot}`, stop.place.id, stop.alternatives)}
                             onSwap={() => (pendingSwap = { day: dayIndex, slot: stop.slot, from: stop.place.name })}
+                            onNoSwap={() => setSwapNote(I.noSwapNote(stop.place.name))}
                             freeHref={editHref(setSlotPins(itinerary, { day: dayIndex, slot: stop.slot }, FREE_SLOT), ideias, stop.requested ? stop.place.id : undefined)}
                             freeNote={I.freeNote(day.number, T.slot[stop.slot])}
                             ideaHref={editHref(setSlotPins(itinerary, { day: dayIndex, slot: stop.slot }, FREE_SLOT), [...ideias, stop.place.id], stop.requested ? stop.place.id : undefined)}
@@ -1268,6 +1322,15 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 </a>
               </p>
             )}
+            {tripGuides(trip, itinerary.days, itinerary.climate, guides[destino]?.byTopic).map((g) => (
+              <p key={g.href} className={`${s.small} ${s.guideLine}`}>
+                <Icon name="bookOpen" size={16} />
+                <a className={s.link} href={g.href} target="_blank" rel="noopener">
+                  {g.label}
+                  <NewTab />
+                </a>
+              </p>
+            ))}
           </section>
 
           {/* Budget */}
@@ -1352,6 +1415,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               ))}
             </ul>
           </section>
+
+          {!viewOnly && engaged && <FeedbackBox destino={destination.id} dias={trip.dias} via="tela" sinal={engaged} />}
 
           <div className={`${s.between} ${s.noPrint}`}>
             <Link className={s.linkBtn} href={`${path("/planejar/sugestoes")}?${tripQuery(trip)}`} transitionTypes={["back"]}>
@@ -1456,16 +1521,28 @@ function PrintView({
   const { lang, t, T, locale } = useI18n();
   const P = t.print;
   const [onlineUrl, setOnlineUrl] = useState<string | null>(null);
+  // Short link + QR code (short-link.ts), prepared by "Baixar PDF"; Ctrl+P keeps the long link.
+  const [shortLink, setShortLink] = useState<ShortLink | null>(null);
   const [today, setToday] = useState("");
   useEffect(() => {
     // Shared "só para ver" link (via /r, counted as via=pdf), so whoever gets the PDF opens the current
     // version without edit controls. Rebuilt before printing: swaps change the URL after mount.
     const update = () => setOnlineUrl(viewLink("pdf"));
+    const onShort = () => setShortLink(currentShortLink());
     update();
     window.addEventListener("beforeprint", update);
+    window.addEventListener(SHORT_LINK_EVENT, onShort);
     setToday(new Date().toLocaleDateString(locale));
-    return () => window.removeEventListener("beforeprint", update);
+    return () => {
+      window.removeEventListener("beforeprint", update);
+      window.removeEventListener(SHORT_LINK_EVENT, onShort);
+    };
   }, [locale]);
+  // "Esse roteiro ajudou?" from paper: /avaliar with the itinerary's short code when there is one.
+  const feedbackPath = `${lang === "es" ? "/es" : ""}/avaliar`;
+  const feedbackCode = shortLink?.url.match(/\/r\/([0-9A-Za-z]+)/)?.[1];
+  const feedbackUrl = `${SITE.url}${feedbackPath}?via=pdf${feedbackCode ? `&r=${feedbackCode}` : ""}`;
+  const feedbackLabel = `roteirosc.com.br${feedbackPath}`;
   const V = t.itinerary.vehicle;
   const vehicle = (mode: Version["arrival"]["mode"]) => (mode === "flight" ? V.flight : mode === "bus" ? V.bus : V.other);
   return (
@@ -1604,7 +1681,9 @@ function PrintView({
                           {T.kind[row.stop.place.kind]}
                           {row.stop.travel ? P.travel(row.stop.travel.minutes) : ""}
                         </span>
-                        <strong className={s.pPlace}>{row.stop.place.name}</strong>
+                        <strong className={s.pPlace}>
+                          {row.stop.place.name} <a className={s.pMap} href={mapsUrl(row.stop.place)}>{P.map}</a>
+                        </strong>
                         {row.stop.why.slice(0, 2).map((w) => (
                           <span key={w} className={s.pWhy}>
                             {w}
@@ -1678,6 +1757,7 @@ function PrintView({
             {costs.gap > 0 ? P.over(fmt(costs.gap)) : t.itinerary.fits(fmt(-costs.gap))}
           </p>
         )}
+        {"toConfirm" in costs && costs.toConfirm > 0 && <p className={s.pMeta}>{textOf(lang).costs.toConfirm(costs.toConfirm)}</p>}
       </section>
 
       <section className={s.pBlock}>
@@ -1690,12 +1770,27 @@ function PrintView({
       </section>
 
       <footer className={s.pFooter}>
-        {onlineUrl && (
-          <p>
-            {P.updated}
-            <a href={onlineUrl}>{P.openOnline}</a>
-          </p>
+        {shortLink ? (
+          <div className={s.pQr}>
+            {/* Our own SVG from uqr (no user text inside), so injecting it is safe. */}
+            <span className={s.pQrCode} dangerouslySetInnerHTML={{ __html: shortLink.qrSvg }} />
+            <p>
+              {P.qrLine}
+              <a href={shortLink.url}>{shortLink.label}</a>
+            </p>
+          </div>
+        ) : (
+          onlineUrl && (
+            <p>
+              {P.updated}
+              <a href={onlineUrl}>{P.openOnline}</a>
+            </p>
+          )
         )}
+        <p>
+          {t.feedback.pdfLine}
+          <a href={feedbackUrl}>{feedbackLabel}</a>
+        </p>
         <p>
           {P.makeYours}
           <a href={`${SITE.url}${lang === "es" ? "/es" : "/"}?via=pdf`}>roteirosc.com.br</a>
@@ -1728,6 +1823,7 @@ function StopView({
   category,
   swapHref,
   onSwap,
+  onNoSwap,
   freeHref,
   freeNote,
   ideaHref,
@@ -1746,6 +1842,8 @@ function StopView({
   /** The frozen "Trocar" list of this stop (swap-ring.ts). */
   ring: string[];
   onSwap: () => void;
+  /** Tapped "Trocar" with no other option: a note (not an error) in the toast. */
+  onNoSwap: () => void;
   freeHref: string;
   freeNote: string;
   ideaHref: string;
@@ -1925,9 +2023,10 @@ function StopView({
               <Icon name="shuffle" size={18} />
             </StateLink>
           ) : (
-            <span className={s.iconAction} aria-disabled="true" title={X.noSwap}>
+            // Always enabled (tech lead, 05/12/2026): with nothing to swap, a friendly note instead of a dead button.
+            <button type="button" className={s.iconAction} onClick={onNoSwap} aria-label={X.swapAria(place.name, optionLabel)} title={X.swapTitle(optionLabel)}>
               <Icon name="shuffle" size={18} />
-            </span>
+            </button>
           )}
           <details className={s.more}>
             <summary aria-label={X.moreAria(place.name)}>
@@ -1999,6 +2098,29 @@ function StopView({
                   </ul>
                 </details>
               )}
+              {/* Anonymous report (06/12/2026): counted per day, reviewed by hand before anything changes. */}
+              <details className={s.moveMenu}>
+                <summary>
+                  <Icon name="alert" size={16} />
+                  {X.reportTitle}
+                </summary>
+                <ul>
+                  {(["closed", "wrong"] as const).map((kind) => (
+                    <li key={kind}>
+                      <button
+                        type="button"
+                        className={s.linkBtn}
+                        onClick={() => {
+                          reportPlace(destino, place.id, kind);
+                          noteEdit(X.reportThanks);
+                        }}
+                      >
+                        {kind === "closed" ? X.reportClosed : X.reportWrong}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </div>
           </details>
         </div>
@@ -2138,14 +2260,20 @@ function Offers({ title, hint, links, kind }: { title: string; hint?: string; li
       {hint && <span className={`${s.small} ${s.muted}`}>{hint}</span>}
       <div className={s.offerRow}>
         {links.map((l) => (
-          <OfferLink key={l.id} link={l} kind={kind} className={s.offerBtn} />
+          <OfferLink key={l.id} link={l} kind={kind} className={s.offerBtn} star />
         ))}
       </div>
     </div>
   );
 }
 
-function OfferLink({ link: l, kind, className, text }: { link: BookingLink; kind: OfferKind; className: string | undefined; text?: (label: string) => string }) {
+/**
+ * `star`: reservation buttons mark a partner link with ★ (tech lead, 05/12/2026); the plain "Reservar no X" links
+ * in "Antes de ir" do not.
+ */
+function OfferLink({ link: l, kind, className, text, star }: { link: BookingLink; kind: OfferKind; className: string | undefined; text?: (label: string) => string; star?: boolean }) {
+  const { t } = useI18n();
+  const partner = star && l.affiliate;
   return (
     <a
       className={className}
@@ -2154,7 +2282,13 @@ function OfferLink({ link: l, kind, className, text }: { link: BookingLink; kind
       rel={l.affiliate ? "sponsored nofollow noopener" : "nofollow noopener noreferrer"}
       onClick={() => track("reserva", new URLSearchParams(window.location.search).get("destino") ?? undefined, undefined, `${kind}-${l.id}${l.affiliate ? "" : "-sem"}`)}
     >
+      {partner && (
+        <span className={s.offerStar} aria-hidden="true" title={t.offers.partner}>
+          ★
+        </span>
+      )}
       {text ? text(l.label) : l.label}
+      {partner && <span className={s.srOnly}> ({t.offers.partner})</span>}
       <Icon name="externalLink" size={14} />
       <NewTab />
     </a>

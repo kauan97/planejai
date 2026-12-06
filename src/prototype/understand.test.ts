@@ -47,3 +47,18 @@ describe("Conte sua viagem (free text → trip parameters, by rules)", () => {
     expect(understand("no Natal, um lugar bonito com praia").outside).toEqual([]);
   });
 });
+
+describe("negations and look-alike occasions (interview, 06/12/2026)", () => {
+  it("'sem balada' is not a party night, and a wedding anniversary is not a birthday", () => {
+    const r = understand("Somos um casal saindo de Curitiba, 4 dias em Bombinhas em maio, ritmo tranquilo, sem balada, aniversário de casamento");
+    expect(r.trip.noite).not.toEqual(["party"]);
+    expect(r.chips).not.toContain("Balada");
+    expect(r.trip.ocasiao).toBe("honeymoon");
+    expect(r.chips).toContain("Bodas");
+    expect(understand("vamos curtir a balada no aniversário dela").chips).toEqual(expect.arrayContaining(["Balada", "Aniversário"]));
+    expect(understand("nada de bares, preferimos dormir cedo").trip.noite).toEqual(["early_night"]);
+    expect(understand("viagem de bodas, vamos fazer 10 anos de casados").trip.ocasiao).toBe("honeymoon");
+    expect(understand("comemorar 10 anos juntos").trip.ocasiao).toBe("honeymoon");
+    expect(understand("meu pai vai fazer 70 anos").trip.ocasiao).toBe("birthday");
+  });
+});

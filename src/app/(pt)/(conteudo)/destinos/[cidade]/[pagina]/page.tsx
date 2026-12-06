@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { InlineIcon, type IconName } from "../../../../(app)/_ui/Icon";
+import { PhotoCredit } from "../../PhotoCredit";
+import { readingMinutes } from "@/content/reading";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ORGANIZATION, PERSON, publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
-import { areaName, CONTENT_PAGES, contentPath, findContent, findPlacePage, hasHub, hasPlacePage, hubPath, GUIDES_PATH, isStatePage, PLACE_PAGES, placePagePath, relatedPages } from "@/content/pages";
+import { areaName, CONTENT_PAGES, contentPath, findContent, findPlacePage, hasHub, hasPlacePage, hubPath, GUIDES_PATH, isStatePage, PLACE_PAGES, placePagePath, relatedPages, guideKind } from "@/content/pages";
 import { PlaceView } from "./PlaceView";
 import { Markdown, inline } from "@/content/markdown";
 import { guideReason } from "@/content/reason";
@@ -79,8 +82,13 @@ export default async function ContentPageView({ params }: { params: Params }) {
   // "N dias": the example itinerary, built once here for the page and its structured data.
   const trips = destino ? page.blocos.flatMap((b) => (b.tipo === "roteiro" ? [exampleTrip(destino, b)] : [])) : [];
 
+  // Reading time from what the page shows (reading.ts): our text plus the places and stops our data adds.
+  const minutes = readingMinutes(page, { places: places.length, stops: trips.reduce((n, tr) => n + tr.itinerary.days.reduce((m, d) => m + d.stops.length, 0), 0) });
+
   // Structured data only where it is real: breadcrumb, the article (dated) and the list of attractions. No Offer, no price.
-  const firstPhotoOf = [...places.map((x) => photoOf(x.d, x.p.id)), ...(destino ? trips.flatMap((t) => t.itinerary.days.flatMap((d) => d.stops.map((st) => photoOf(destino, st.place.id)))) : [])].find(Boolean) ?? null;
+  const cover = page.capa && destino ? photoOf(destino, page.capa) : null;
+  const coverPlace = cover && destino ? placeById(destino, page.capa!) : null;
+  const firstPhotoOf = [cover,...places.map((x) => photoOf(x.d, x.p.id)), ...(destino ? trips.flatMap((t) => t.itinerary.days.flatMap((d) => d.stops.map((st) => photoOf(destino, st.place.id)))) : [])].find(Boolean) ?? null;
   const firstPhoto = firstPhotoOf ? photoSrc(firstPhotoOf, 1200) : null;
   const related = relatedPages(page);
   const jsonLd = [
@@ -92,7 +100,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
         { "@type": "ListItem", position: 1, name: "Roteiro SC", item: `${SITE.url}/` },
         { "@type": "ListItem", position: 2, name: "Guias", item: `${SITE.url}${GUIDES_PATH}` },
         ...(destino && hasHub(destino) ? [{ "@type": "ListItem", position: 3, name: city, item: `${SITE.url}${hubPath(destino)}` }] : []),
-        { "@type": "ListItem", position: destino && hasHub(destino) ? 4 : 3, name: page.h1, item: url },
+        { "@type": "ListItem", position: destino && hasHub(destino) ? 4 : 3, name: guideKind(page).label, item: url },
       ],
     },
     {
@@ -102,6 +110,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
       description: page.description,
       datePublished: page.publicadoEm,
       dateModified: page.revisadoEm,
+      timeRequired: `PT${minutes}M`,
       inLanguage: "pt-BR",
       author: page.revisor.nome === PERSON.name ? PERSON : { "@type": "Person", name: page.revisor.nome, description: page.revisor.sobre },
       publisher: ORGANIZATION,
@@ -143,15 +152,55 @@ export default async function ContentPageView({ params }: { params: Params }) {
     <article className={`${s.guideMain} ${s.contentPage}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav aria-label="Você está em" className={`${s.small} ${s.muted} ${s.crumbs}`}>
-        <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › {destino && hasHub(destino) ? <Link href={hubPath(destino)}>{city}</Link> : <span>{city}</span>}
+        <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › {destino && hasHub(destino) ? <Link href={hubPath(destino)}>{city}</Link> : <span>{city}</span>} ›{" "}
+        {/* The guide itself, short (seo-critic, 06/12/2026): the kind, not the H1 repeated just below; same name in the JSON-LD. */}
+        <span aria-current="page" className={s.crumbCurrent}>
+          {guideKind(page).label}
+        </span>
       </nav>
       <h1 className={s.contentH1}>{page.h1}</h1>
       <p className={`${s.small} ${s.muted}`}>
-        Conteúdo revisado por {page.revisor.nome === PERSON.name ? <Link href="/sobre#quem-faz">{page.revisor.nome}</Link> : page.revisor.nome}, {page.revisor.sobre}, em{" "}
+        <span className={s.readingTime}>
+          <InlineIcon name="clock" size={15} strokeWidth={2} />
+          {minutes} min de leitura
+        </span>{" "}
+        · Conteúdo revisado por {page.revisor.nome === PERSON.name ? <Link href="/sobre#quem-faz">{page.revisor.nome}</Link> : page.revisor.nome}, {page.revisor.sobre}, em{" "}
         {longDate(page.revisadoEm)}.
       </p>
+      {cover && coverPlace && (
+        // The guide's cover (capa, picked by hand), right under the title (06/12/2026): the page's LCP.
+        <figure className={`${s.photoFigure} ${s.guideCover}`}>
+          <img
+            className={s.contentPhoto}
+            src={photoSrc(cover, 1200)}
+            srcSet={photoSrcSet(cover)}
+            sizes="(min-width: 760px) 704px, 100vw"
+            width={cover.width}
+            height={cover.height}
+            alt={`${coverPlace.name}, ${city}`}
+            fetchPriority="high"
+            decoding="async"
+          />
+          <PhotoCredit photo={cover} name={coverPlace.name} thumb={false} />
+        </figure>
+      )}
+      {page.resumo && (
+        // A label, not a heading: the same H2 on every guide would be the site's only repeated one (seo-critic).
+        <aside className={s.contentSummary} aria-labelledby="em-30-segundos">
+          {/* "Resumo do guia" (tech lead + copywriter, 06/12/2026): a bare "Em 30 segundos" read like "the trip in 30 seconds". */}
+          <p id="em-30-segundos" className={s.contentSummaryTitle}>
+            <InlineIcon name="bookOpen" size={16} strokeWidth={2} />
+            Resumo do guia
+          </p>
+          <ul>
+            {page.resumo.map((line) => (
+              <li key={line}>{inline(line)}</li>
+            ))}
+          </ul>
+        </aside>
+      )}
       {sections.length >= 3 && (
-        <nav aria-label="Nesta página" className={s.guideInline}>
+        <nav aria-label="Nesta página" className={`${s.guideInline} ${s.guideChips}`}>
           <ul className={s.contentToc}>
             {sections.map((x) => (
               <li key={x.id}>
@@ -174,7 +223,8 @@ export default async function ContentPageView({ params }: { params: Params }) {
           destino={destino}
           city={city}
           trip={block.tipo === "roteiro" ? trips[page.blocos.slice(0, i).filter((b) => b.tipo === "roteiro").length] : undefined}
-          first={i === page.blocos.findIndex((b) => b.tipo === "lugares")}
+          first={!cover && i === page.blocos.findIndex((b) => b.tipo === "lugares")}
+          cover={cover ? page.capa : undefined}
         />
       ))}
       {related.same.length + related.other.length > 0 && (
@@ -182,20 +232,26 @@ export default async function ContentPageView({ params }: { params: Params }) {
           <h2 id="veja-tambem" className={s.contentH2}>
             {related.same.length > 0 ? `Mais guias de ${areaName(page.destino)}` : "Veja também"}
           </h2>
-          <ul className={s.contentTips}>
+          <ul className={s.contentLinkList}>
             {related.same.map((p) => (
               <li key={contentPath(p)}>
-                <Link href={contentPath(p)}>{p.h1}</Link>
+                <Link href={contentPath(p)}>
+                  <InlineIcon name="chevronRight" size={16} strokeWidth={2} />
+                  {p.h1}
+                </Link>
               </li>
             ))}
           </ul>
           {related.other.length > 0 && (
             <>
               <h3 className={s.contentH3}>Em outras cidades</h3>
-              <ul className={s.contentTips}>
+              <ul className={s.contentLinkList}>
                 {related.other.map((p) => (
                   <li key={contentPath(p)}>
-                    <Link href={contentPath(p)}>{p.h1}</Link>
+                    <Link href={contentPath(p)}>
+                  <InlineIcon name="chevronRight" size={16} strokeWidth={2} />
+                  {p.h1}
+                </Link>
                   </li>
                 ))}
               </ul>
@@ -208,19 +264,26 @@ export default async function ContentPageView({ params }: { params: Params }) {
           )}
         </nav>
       )}
-      <section className={s.contentSources}>
-        <h2 className={s.h3}>Fontes</h2>
+      {/* Closed by default (tech lead, 06/12/2026): the list stays in the HTML, one tap to open. */}
+      <details className={`${s.details} ${s.contentSources}`}>
+        <summary>
+          <h2 className={s.h3} style={{ margin: 0 }}>
+            Fontes <span className={s.muted}>({page.fontes.length})</span>
+          </h2>
+        </summary>
         <ul>
           {page.fontes.map((f) => (
             <li key={f.url}>
-              <a href={f.url} target="_blank" rel="noopener">
+              <a href={f.url} target="_blank" rel="noopener" className={s.extLink}>
                 {f.nome}
+                <InlineIcon name="externalLink" size={13} strokeWidth={2} />
+                <span className={s.srOnly}> (abre em nova aba)</span>
               </a>
               , consultado em {longDate(f.consultadoEm)}
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </article>
     <aside className={s.guideAside} aria-label="Nesta página e planejador">
       {sections.length >= 3 && (
@@ -259,6 +322,8 @@ const MONTHS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Jul
 type ExampleTrip = ReturnType<typeof exampleTrip>;
 
 const PROFILE_LABEL = { casal: "casal", familia: "família com duas crianças", amigos: "grupo de quatro amigos" } as const;
+/** The part of the day at a glance (06/12/2026, ux-critic): the label stays, the icon only reinforces it. */
+const SLOT_ICON: Record<string, IconName> = { morning: "sun", lunch: "utensils", afternoon: "cloudSun", sunset: "sunset", dinner: "utensils", night: "moon" };
 const SLOT_LABEL: Record<string, string> = { morning: "Manhã", lunch: "Almoço", afternoon: "Tarde", sunset: "Pôr do sol", dinner: "Jantar", night: "Noite" };
 
 /**
@@ -272,7 +337,7 @@ function exampleTrip(destino: DestinationId, b: Extract<ContentBlock, { tipo: "r
   return { perfil: b.perfil, trip, version, itinerary: buildItinerary(trip, version) };
 }
 
-function Block({ id, block, destino, city, first, trip }: { id: string; block: ContentBlock; destino: DestinationId | null; city: string; first: boolean; trip?: ExampleTrip }) {
+function Block({ id, block, destino, city, first, trip, cover }: { id: string; block: ContentBlock; destino: DestinationId | null; city: string; first: boolean; trip?: ExampleTrip; cover?: string }) {
   if (block.tipo === "texto")
     return (
       <section className={s.contentText}>
@@ -287,10 +352,11 @@ function Block({ id, block, destino, city, first, trip }: { id: string; block: C
   if (block.tipo === "dicas")
     return (
       <section className={s.contentText}>
-        <h2 id={id} className={s.contentH2}>
+        <h2 id={id} className={`${s.contentH2} ${s.contentH2Icon}`}>
+          <InlineIcon name="lightbulb" size={22} strokeWidth={1.8} />
           {block.titulo}
         </h2>
-        <ul className={s.contentTips}>
+        <ul className={s.contentTipCards}>
           {block.itens.map((item) => (
             <li key={item}>{inline(item)}</li>
           ))}
@@ -370,7 +436,8 @@ function Block({ id, block, destino, city, first, trip }: { id: string; block: C
           const place = placeById(placesOf, id);
           if (!place) return null;
           const draft = data.drafts.get(id);
-          const photo = photoOf(placesOf, id);
+          // The cover is already on top of the page: its place keeps the text, not the same photo again.
+          const photo = id === cover ? null : photoOf(placesOf, id);
           const reason = guideReason(draft?.description ?? draft?.why_templates[0]);
           const access = facts.beachAccess[id];
           return (
@@ -390,28 +457,7 @@ function Block({ id, block, destino, city, first, trip }: { id: string; block: C
                     fetchPriority={first && i === 0 ? "high" : undefined}
                     decoding="async"
                   />
-                  <details className={i === 0 ? s.photoInfo : `${s.photoInfo} ${s.photoInfoThumb}`} name="credito-foto">
-                    <summary aria-label={`Crédito da foto: ${place.name}`}>i</summary>
-                    {photo.source === "unsplash" ? (
-                      <span>
-                        Foto de{" "}
-                        <a href={photo.author_url} target="_blank" rel="noopener noreferrer">
-                          {photo.author}
-                        </a>{" "}
-                        no{" "}
-                        <a href={photo.page_url} target="_blank" rel="noopener noreferrer">
-                          Unsplash
-                        </a>
-                      </span>
-                    ) : (
-                      <span>
-                        Foto: {photo.author} ·{" "}
-                        <a href={photo.page_url} target="_blank" rel="noopener noreferrer">
-                          {photo.license}
-                        </a>
-                      </span>
-                    )}
-                  </details>
+                  <PhotoCredit photo={photo} name={place.name} thumb={i > 0} />
                 </figure>
               )}
               <div className={s.contentPlaceBody}>
@@ -478,7 +524,10 @@ function ExampleItinerary({ id, block, destino, trip }: { id: string; block: Ext
               <ul className={s.exampleStops}>
                 {day.stops.map((st) => (
                   <li key={`${st.slot}-${st.place.id}`}>
-                    <span className={s.exampleSlot}>{SLOT_LABEL[st.slot] ?? st.slot}</span>
+                    <span className={s.exampleSlot}>
+                      {SLOT_ICON[st.slot] && <InlineIcon name={SLOT_ICON[st.slot]!} size={15} strokeWidth={2} />}
+                      {SLOT_LABEL[st.slot] ?? st.slot}
+                    </span>
                     <span>
                       <strong>{st.place.name}</strong>
                       {guideReason(st.why[0]) ? <span className={s.muted}> · {guideReason(st.why[0])}</span> : null}
@@ -555,3 +604,4 @@ function Holidays({ id, block }: { id: string; block: Extract<ContentBlock, { ti
     </section>
   );
 }
+

@@ -328,9 +328,11 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: ok && side, detail: `fotos ${ok}, à direita do formulário ${side}` };
   });
   await b.go(ITINERARY, 12000);
+  // MapLibre loads its chunk and tiles after the list: wait for the pins instead of a fixed delay (06/12/2026).
+  await b.until(`!!document.querySelector("[class*=tripMapSide] canvas") && document.querySelectorAll("[class*=tripPin]").length > 3`, 20000);
   await check(b, "Desktop: mapa fixo ao lado da lista", async () => ({ ok: (await b.ev(`!!document.querySelector("[class*=tripMapSide] canvas")`)) && (await b.ev(`document.querySelectorAll("[class*=tripPin]").length`)) > 3 }));
   await b.ev(`document.getElementById("dia-3").scrollIntoView()`);
-  await wait(4000);
+  await b.until(`document.querySelectorAll("[class*=tripPinDim]").length > 0`, 8000);
   await check(b, "Desktop: o dia em tela fica em destaque no mapa", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=tripPinDim]").length`)) > 0 }));
   // 02/12: list ↔ map. A stop clicked in the list opens its popup on the map; a pin clicked selects its stop.
   await b.ev(`(() => { const st = document.querySelector("#dia-2 [id^=parada-] [class*=stopName], #dia-2 [id^=parada-] h3"); st?.scrollIntoView({ block: "center" }); st?.click(); })()`);
@@ -462,6 +464,16 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const a = await b.ev(`(() => { const a = document.querySelector("#resumo a[href='/destinos/florianopolis']"); a?.scrollIntoView({ block: "center" }); return a ? a.target : null })()`);
     await wait(300);
     return { ok: a === "_blank", detail: `target ${a}` };
+  });
+  await check(b, "Roteiro: Esse roteiro ajudou? só depois de um sinal de uso, e abre o comentário depois da nota", async () => {
+    const before = await b.ev(`!!document.querySelector("[aria-labelledby=avaliar-titulo]")`);
+    await b.ev(`window.dispatchEvent(new CustomEvent("roteirosc:engaged", { detail: "share" }))`);
+    await b.until(`!!document.querySelector("[aria-labelledby=avaliar-titulo]")`, 5000);
+    if (before) return { ok: false, detail: "a caixa apareceu antes de qualquer sinal" };
+    await b.ev(`(() => { const s = document.querySelector("[aria-labelledby=avaliar-titulo]"); s?.scrollIntoView({ block: "center" }); s?.querySelector("button[aria-label='Nota 4 de 5']")?.click(); })()`);
+    const ok = await b.until(`!!document.querySelector("[aria-labelledby=avaliar-titulo] textarea")`, 5000);
+    await b.shot("roteiro-avaliar");
+    return { ok, detail: ok ? "nota 4, comentário aberto" : "sem o campo de comentário" };
   });
   await b.go("/destinos/florianopolis");
   await check(b, "Conteúdo: hub de Floripa lista os guias, sem rolagem lateral", async () => {

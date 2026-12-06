@@ -55,7 +55,7 @@ describe("living Personalizar options (04/12/2026)", () => {
     expect(keys({ ...base, chegada: "own_car" })).toContain("dirigir");
     expect(keys({ ...base, criancas: [8] })).not.toContain("soneca");
     expect(keys({ ...base, criancas: [3] })).toContain("soneca");
-    expect(keys(base)).not.toContain("folga");
-    expect(keys({ ...base, dias: 5 })).toContain("folga");
+    expect(keys({ ...base, dias: 3 })).not.toContain("folga");
+    expect(keys({ ...base, dias: 4 })).toContain("folga");
   });
 });

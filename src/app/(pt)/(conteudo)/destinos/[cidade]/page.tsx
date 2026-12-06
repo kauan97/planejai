@@ -3,13 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
-import { contentPath, GUIDES_PATH, hubCities, hubContentOf, hubPath, PLACE_PAGES, placePagePath } from "@/content/pages";
+import { byIntent, CITY_COVERS, contentPath, GUIDES_PATH, hubCities, hubContentOf, hubPath, PLACE_PAGES, placePagePath } from "@/content/pages";
 import { photoOf, placeById } from "@/prototype/engine";
-import { photoSrc } from "@/prototype/photo-src";
+import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { Markdown } from "@/content/markdown";
 import { regionLabelOf } from "@/prototype/engine";
 import { loadDestination } from "@/prototype/data";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
+import { GuideCards } from "../GuideCards";
+import { PhotoCredit } from "../PhotoCredit";
 import s from "../../../(app)/prototipo.module.css";
 
 /** City hub: only for cities with HUB_MIN_PAGES guides; any other city is a 404. */
@@ -38,6 +40,9 @@ export default async function CityHub({ params }: { params: Params }) {
   if (!hub) notFound();
   const destino = hub.destino as DestinationId;
   await loadDestination(destino);
+  const cityCoverId = CITY_COVERS[destino];
+  const cityCover = cityCoverId ? photoOf(destino, cityCoverId) : null;
+  const cityCoverPlace = cityCoverId ? placeById(destino, cityCoverId) : null;
   const d = DESTINATIONS[destino];
   const url = `${SITE.url}${hubPath(destino)}`;
   const text = hubContentOf(destino);
@@ -59,6 +64,8 @@ export default async function CityHub({ params }: { params: Params }) {
       "@type": "TouristDestination",
       name: d.name,
       url,
+      ...(text?.description ? { description: text.description } : {}),
+      ...(cityCover ? { image: photoSrc(cityCover, 1200) } : {}),
       containedInPlace: { "@type": "State", name: "Santa Catarina" },
       touristType: ["famílias", "casais", "amigos"],
     },
@@ -67,9 +74,26 @@ export default async function CityHub({ params }: { params: Params }) {
     <article className={`${s.guideNarrow} ${s.contentPage}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav aria-label="Você está em" className={`${s.small} ${s.muted} ${s.crumbs}`}>
-        <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › <span>{d.name}</span>
+        <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › <span aria-current="page" className={s.crumbCurrent}>{d.name}</span>
       </nav>
       <h1 className={s.contentH1}>Guia de {d.name}</h1>
+      {cityCover && cityCoverPlace && (
+        // The city's photo opens its hub (06/12/2026: it left /destinos, where it read as a photo gallery).
+        <figure className={`${s.photoFigure} ${s.guideCover}`}>
+          <img
+            className={s.contentPhoto}
+            src={photoSrc(cityCover, 1200)}
+            srcSet={photoSrcSet(cityCover)}
+            sizes="(min-width: 760px) 704px, 100vw"
+            width={cityCover.width}
+            height={cityCover.height}
+            alt={`${cityCoverPlace.name}, ${d.name}`}
+            fetchPriority="high"
+            decoding="async"
+          />
+          <PhotoCredit photo={cityCover} name={cityCoverPlace.name} thumb={false} />
+        </figure>
+      )}
       {text ? (
         <div className={s.contentText}>
           <Markdown md={text.intro} />
@@ -93,16 +117,8 @@ export default async function CityHub({ params }: { params: Params }) {
       )}
       <section className={s.contentText}>
         <h2 className={s.contentH2}>Todos os guias de {d.name}</h2>
-        <ul className={s.contentPlaces}>
-          {hub.pages.map((p) => (
-            <li key={p.pagina} className={s.contentPlaceBody}>
-              <h3 className={s.contentH3}>
-                <Link href={contentPath(p)}>{p.h1}</Link>
-              </h3>
-              <p className={s.muted}>{p.description}</p>
-            </li>
-          ))}
-        </ul>
+        {/* Same cards as /destinos (06/12/2026), in the order people look for them. */}
+        <GuideCards pages={byIntent(hub.pages)} />
       </section>
       {places.length > 0 && (
         <section className={s.contentText} aria-labelledby="lugares">

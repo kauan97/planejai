@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { arrivalFor, originOf } from "@/prototype/engine";
 import { decodeTrip, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
-import { DESTINATIONS } from "@/data/destinations";
+import { DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { RUNTIME_PLACE_COUNTS } from "@/prototype/runtime/manifest";
 import { tripQuery } from "@/prototype/query";
 import { destinoOf } from "@/prototype/recommend";
@@ -28,7 +28,7 @@ export function MontandoClient() {
   const origin = originReady ? originOf(trip) : null;
   const arrival = originReady ? arrivalFor(trip, false) : null;
   const destination = DESTINATIONS[destino];
-  const places = RUNTIME_PLACE_COUNTS[destino];
+  const places = (RUNTIME_PLACE_COUNTS as Partial<Record<DestinationId, number>>)[destino] ?? 0;
   const icon = (name: Parameters<typeof Icon>[0]["name"]) => <Icon name={name} size={16} />;
 
   // Each step says something about this trip (02/12/2026): who goes, from where, the month, what they like.

@@ -20,6 +20,12 @@
       "consultadoEm": "2026-11-09"
     }
   ],
+  "resumo": [
+    "**Norte** para família com criança pequena, nas praias de baía; a SC-401 trava no verão.",
+    "Lagoa da Conceição para casal ou amigos na primeira viagem; Sul para trilha e sossego.",
+    "Centro para quem vem sem carro, com rodoviária, mercado e museus a pé."
+  ],
+  "capa": "mirante-da-lagoa-da-conceicao",
   "blocos": [
     {
       "tipo": "texto",

@@ -45,6 +45,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Para nadar, as de **baía**: Bombas, Zimbros, Morrinhos e o Mar de Dentro do Canto Grande.",
+    "Mariscal, Quatro Ilhas e o Mar de Fora são mar aberto, com onda e correnteza.",
+    "Com vento sul, Bombas e o centro; com nordeste, Zimbros, Morrinhos ou o Mar de Dentro."
+  ],
+  "capa": "praia-da-tainha",
   "blocos": [
     {
       "tipo": "texto",

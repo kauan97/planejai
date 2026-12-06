@@ -30,6 +30,11 @@
       "consultadoEm": "2026-12-01"
     }
   ],
+  "resumo": [
+    "Geada é comum nas manhãs de junho a agosto; **neve não é garantida**.",
+    "Suba aos mirantes a partir das 10h, quando a neblina costuma abrir.",
+    "Segunda pele, corta-vento, gorro e luvas; volte para a pousada ainda com luz do dia."
+  ],
   "blocos": [
     {
       "tipo": "texto",

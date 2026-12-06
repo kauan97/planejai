@@ -30,6 +30,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Fique nas **praias de baía do Norte**, como Jurerê, Canasvieiras e Daniela.",
+    "No verão, praia cedo e no fim da tarde; Joaquina, Mole e Moçambique têm ondas fortes.",
+    "Com bebê, no máximo um passeio longe por dia e guarda-sol próprio: a sombra é pouca."
+  ],
+  "capa": "praia-da-daniela",
   "blocos": [
     {
       "tipo": "texto",

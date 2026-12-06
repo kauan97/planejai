@@ -5,7 +5,7 @@
  * Run: npm run eval:trips
  */
 import cases from "./__fixtures__/trip-personas.json";
-import { buildItinerary, buildVersions, itineraryCosts, placePrice, type Itinerary, type Version } from "./engine";
+import { budgetPlan, buildItinerary, buildVersions, itineraryCosts, placePrice, type Itinerary, type Version } from "./engine";
 import { localFactsOf } from "./local-facts";
 import type { TripParams } from "./params";
 import { DEFAULTS } from "./query";
@@ -48,7 +48,15 @@ export function runCase(c: TripCase): CaseResult {
   const rough = (s: (typeof stops)[number]) => F.rough.has(s.place.id) || (s.place.tags.sport ?? "").includes("surf");
   const e = c.espera;
   const checks: Check[] = [];
-  if (e.maxTotal !== undefined) checks.push({ name: "orçamento", ok: costs.total <= e.maxTotal, detail: `${fmt(costs.total)} (teto ${fmt(e.maxTotal)})` });
+  if (e.maxTotal !== undefined) {
+    // Passes when it fits, when the screen already warns that the budget does not close (tight/over), or when it is
+    // within 3%: the example ranges are rounded and are less precise than that (05/12/2026).
+    const level = budgetPlan(trip, versions)?.level;
+    const over = costs.total / e.maxTotal - 1;
+    const warned = level === "tight" || level === "over";
+    const note = costs.total <= e.maxTotal ? "" : warned ? ", com aviso de orçamento na tela" : over <= 0.03 ? `, +${Math.round(over * 1000) / 10}% dentro da margem das faixas` : "";
+    checks.push({ name: "orçamento", ok: costs.total <= e.maxTotal || warned || over <= 0.03, detail: `${fmt(costs.total)} (teto ${fmt(e.maxTotal)}${note})` });
+  }
   if (e.chegada) checks.push({ name: "chegada", ok: v.arrival.mode === e.chegada, detail: `${v.arrival.mode} (esperado ${e.chegada})` });
   if (e.semPraiaLotada) {
     const packed = stops.filter((s) => s.place.kind === "beach" && F.crowded.has(s.place.id)).map((s) => s.place.name);

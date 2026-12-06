@@ -14,22 +14,26 @@ import { DestinationAside, DestinationStrip } from "./DestinationPreview";
 import { BookedChip } from "./BookedChip";
 import { MustSee } from "./MustSee";
 import { combinableWith, comboMinDays, comboPair, noCarChosen } from "@/prototype/combo-pairs";
-import { DESTINATIONS, type DestinationId } from "@/data/destinations";
+import { DESTINATIONS, LISTED_IDS, type DestinationId } from "@/data/destinations";
 import { OriginField } from "./OriginField";
 import s from "../prototipo.module.css";
 
-const destinationChoices = (t: UiText["planner"]): { id: TripParams["destino"]; name: string; emoji: string; hint: string }[] => [
+type DestinationChoice = { id: TripParams["destino"]; name: string; emoji: string; hint: string };
+const destinationChoices = (t: UiText["planner"]): DestinationChoice[] => ([
   { id: "florianopolis", name: "Florianópolis", emoji: "🏝️", hint: t.destinations.florianopolis },
   { id: "bombinhas", name: "Bombinhas", emoji: "🐠", hint: t.destinations.bombinhas },
   { id: "urubici", name: "Urubici", emoji: "🏔️", hint: t.destinations.urubici },
   { id: "balneario-camboriu", name: "Balneário Camboriú", emoji: "🎡", hint: t.destinations["balneario-camboriu"] },
+  { id: "blumenau", name: "Blumenau", emoji: "🍺", hint: t.destinations.blumenau },
+  { id: "garopaba", name: "Garopaba", emoji: "🐋", hint: t.destinations.garopaba },
   { id: "auto", name: t.recommend, emoji: "🧭", hint: t.destinations.auto },
-];
+] satisfies DestinationChoice[] as DestinationChoice[]).filter((d) => d.id === "auto" || (LISTED_IDS as readonly string[]).includes(d.id));
 
 /** Set once the traveler scrolled the form down to "Continuar"; cleared at the home page (a new trip). */
 export const FORM_SEEN_KEY = "planejai:form-seen";
 
-export type PlannerIcons = { minus: ReactNode; plus: ReactNode; locate: ReactNode; next: ReactNode; back: ReactNode; ticket: ReactNode; pointer: ReactNode };
+/** `where`, `who`, `when`, `budget`: next to the card titles (06/12/2026, ux-critic), decorative (the words say it). */
+export type PlannerIcons = { minus: ReactNode; plus: ReactNode; locate: ReactNode; next: ReactNode; back: ReactNode; ticket: ReactNode; pointer: ReactNode; where: ReactNode; who: ReactNode; when: ReactNode; budget: ReactNode };
 type Props = {
   initial: TripParams;
   step: number;
@@ -211,6 +215,8 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
   const [arrived, setArrived] = useState(false);
   useEffect(() => {
     if (location.hash !== `#${DATES_ANCHOR}`) return;
+    // Came to give dates ("Já tem as datas?", "Escolher outras datas"): open the departure/return pane.
+    setMode("dates");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = setTimeout(() => {
       card.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -229,7 +235,8 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
       role="group"
       aria-labelledby="quando"
     >
-      <span id="quando" className={s.label}>
+      <span id="quando" className={`${s.label} ${s.labelIcon}`}>
+        {icons.when}
         {L.when}
       </span>
       <p className={s.whenSummary} aria-live="polite">
@@ -413,7 +420,8 @@ function TripForm({
       <DestinationAside destino={trip.destino} />
       {/* A div group, not a fieldset: Safari places a <legend> on the card border, outside its padding. */}
       <div className={`${s.card} ${s.stackSm} ${s.enter}`} role="group" aria-labelledby="para-onde">
-        <span id="para-onde" className={s.label}>
+        <span id="para-onde" className={`${s.label} ${s.labelIcon}`}>
+          {icons.where}
           {L.where}
         </span>
         <div className={s.destGrid}>
@@ -457,7 +465,8 @@ function TripForm({
       <OriginField value={trip.de} onChange={(de) => update({ de })} locateIcon={icons.locate} />
 
       <div className={`${s.card} ${s.stackSm} ${s.enter}`} style={{ ["--i" as string]: 1 }} role="group" aria-labelledby="quem-vai">
-        <span id="quem-vai" className={s.label}>
+        <span id="quem-vai" className={`${s.label} ${s.labelIcon}`}>
+          {icons.who}
           {L.who}
         </span>
         <Stepper icons={icons} label={L.adults} value={trip.adultos} min={1} max={12} onChange={(v) => update({ adultos: v })} />
@@ -500,7 +509,8 @@ function TripForm({
       <details className={`${s.card} ${s.details} ${s.enter}`} style={{ ["--i" as string]: 3 }}>
         <summary>{L.optional}</summary>
         <div className={s.stack} style={{ marginTop: 8 }}>
-          <label className={s.label} htmlFor="orcamento">
+          <label className={`${s.label} ${s.labelIcon}`} htmlFor="orcamento">
+            {icons.budget}
             {L.budget}
           </label>
           <div className={s.moneyField}>

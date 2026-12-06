@@ -1,0 +1,2479 @@
+[
+  {
+    "id": "ahoy-tavern-club",
+    "kind": "bar",
+    "name": "Ahoy Tavern Club",
+    "osm": "way/592116289",
+    "geo": {
+      "lat": -26.89941,
+      "lng": -49.077233
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2083",
+      "addr:street": "Rua São Paulo",
+      "amenity": "bar",
+      "contact:instagram": "ahoyblumenau",
+      "contact:phone": "+55 47 3209-0970",
+      "contact:website": "https://ahoyblumenau.com.br",
+      "opening_hours": "Fr,Sa 22:00+ open \"Consultar programação\"",
+      "reservation": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/592116289",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "alek-bar",
+    "kind": "bar",
+    "name": "Alek Bar",
+    "osm": "node/10832955341",
+    "geo": {
+      "lat": -26.914652,
+      "lng": -49.09096
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub",
+      "contact:instagram": "alekbaroficial",
+      "opening_hours": "Tu-Fr 17:00-23:00; Sa 11:00-23:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10832955341",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "alive-music-club",
+    "kind": "bar",
+    "name": "Alive Music Club",
+    "osm": "node/6814208896",
+    "geo": {
+      "lat": -26.875689,
+      "lng": -49.102889
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "nightclub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6814208896",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "almirantes-bar-altas-horas",
+    "kind": "bar",
+    "name": "Almirantes Bar Altas Horas",
+    "osm": "node/5595475826",
+    "geo": {
+      "lat": -26.895784,
+      "lng": -49.086512
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5595475826",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "baader-kaffee-bar",
+    "kind": "bar",
+    "name": "Baader Kaffee Bar",
+    "osm": "node/4168433434",
+    "geo": {
+      "lat": -26.913499,
+      "lng": -49.071457
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:phone": "+55 47 3340 0513",
+      "internet_access": "wlan",
+      "opening_hours": "Tu-Th 18:00-24:00; Fr,Sa 00:00-02:45,18:00-24:00; Su 00:00-02:30; Mo off",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4168433434",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "baka-s-bier",
+    "kind": "bar",
+    "name": "Baka's Bier",
+    "osm": "node/4331576659",
+    "geo": {
+      "lat": -26.922032,
+      "lng": -49.063824
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:instagram": "bakasbier",
+      "opening_hours": "Tu-Fr 17:00-24:00; Sa 11:00-24:00; Su,Mo off",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4331576659",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "balburdia-cervejeira-bar",
+    "kind": "bar",
+    "name": "Balbúrdia Cervejeira Bar",
+    "osm": "node/13399139621",
+    "geo": {
+      "lat": -26.907788,
+      "lng": -49.079983
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:phone": "+55 47 3080-5020",
+      "opening_hours": "Tu-Su 17:00+",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13399139621",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-da-deja",
+    "kind": "bar",
+    "name": "Bar da Deja",
+    "osm": "node/13787810219",
+    "geo": {
+      "lat": -26.867083,
+      "lng": -49.144135
+    },
+    "neighborhood": "testo-salto",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13787810219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-da-marli",
+    "kind": "bar",
+    "name": "Bar da Marli",
+    "osm": "node/5643760037",
+    "geo": {
+      "lat": -26.919941,
+      "lng": -49.095326
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5643760037",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-da-morena",
+    "kind": "bar",
+    "name": "Bar da Morena",
+    "osm": "node/12136668452",
+    "geo": {
+      "lat": -26.717594,
+      "lng": -49.171463
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12136668452",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-da-tere",
+    "kind": "bar",
+    "name": "Bar da Tere",
+    "osm": "node/6874515402",
+    "geo": {
+      "lat": -26.876345,
+      "lng": -49.13479
+    },
+    "neighborhood": "badenfurt",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub",
+      "contact:phone": "+55 47 99651-7216"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6874515402",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-barba",
+    "kind": "bar",
+    "name": "Bar do Barba",
+    "osm": "node/6032273088",
+    "geo": {
+      "lat": -26.893304,
+      "lng": -49.127533
+    },
+    "neighborhood": "salto-weissbach",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6032273088",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-braz",
+    "kind": "bar",
+    "name": "Bar do Braz",
+    "osm": "way/585534533",
+    "geo": {
+      "lat": -26.902036,
+      "lng": -49.089171
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1020",
+      "addr:street": "Rua Almirante Barroso",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585534533",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-machado",
+    "kind": "bar",
+    "name": "Bar do Machado",
+    "osm": "node/7055406338",
+    "geo": {
+      "lat": -26.937046,
+      "lng": -49.140761
+    },
+    "neighborhood": "velha-central",
+    "region": "velha",
+    "tags": {
+      "addr:street": "Rua José Seibt",
+      "addr:suburb": "Velha central",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7055406338",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-nei",
+    "kind": "bar",
+    "name": "Bar do Nei",
+    "osm": "node/13315557683",
+    "geo": {
+      "lat": -26.908772,
+      "lng": -49.126439
+    },
+    "neighborhood": "agua-verde",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13315557683",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-paulista",
+    "kind": "bar",
+    "name": "Bar do Paulista",
+    "osm": "way/466204642",
+    "geo": {
+      "lat": -26.912196,
+      "lng": -49.084722
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/466204642",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-ribeiro",
+    "kind": "bar",
+    "name": "Bar do Ribeiro",
+    "osm": "node/9797498512",
+    "geo": {
+      "lat": -26.947408,
+      "lng": -49.079361
+    },
+    "neighborhood": "valparaiso",
+    "region": "garcia",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Sa 08:00-20:00",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9797498512",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-cancha-berg-lan",
+    "kind": "bar",
+    "name": "Bar e Cancha Berg Lan",
+    "osm": "node/5646031973",
+    "geo": {
+      "lat": -26.81214,
+      "lng": -49.205065
+    },
+    "neighborhood": "ribeirao-souto",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5646031973",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-cancha-do-osni-just",
+    "kind": "bar",
+    "name": "Bar e Cancha do Osni Just",
+    "osm": "node/6440996639",
+    "geo": {
+      "lat": -26.819708,
+      "lng": -49.181322
+    },
+    "neighborhood": "ribeirao-souto",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6440996639",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-cancha-garcia",
+    "kind": "bar",
+    "name": "Bar e Cancha Garcia",
+    "osm": "node/7105871597",
+    "geo": {
+      "lat": -26.868259,
+      "lng": -49.142636
+    },
+    "neighborhood": "testo-salto",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7105871597",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-cancha-maiquinho",
+    "kind": "bar",
+    "name": "Bar e Cancha Maiquinho",
+    "osm": "node/13093224964",
+    "geo": {
+      "lat": -26.819948,
+      "lng": -49.164057
+    },
+    "neighborhood": "testo-central",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13093224964",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-cervejaria-schornstein",
+    "kind": "bar",
+    "name": "Bar e Cervejaria Schornstein",
+    "osm": "node/13740219802",
+    "geo": {
+      "lat": -26.921427,
+      "lng": -49.06459
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "126",
+      "addr:street": "Rua Curt Hering",
+      "amenity": "bar",
+      "contact:instagram": "schornstein.shoppingh",
+      "opening_hours": "Mo-Sa 11:00-23:00; Su,PH 10:00-22:00",
+      "outdoor_seating": "yes",
+      "website": "https://linktr.ee/wtiagojunior"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13740219802",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-lanchonete-beira-rio",
+    "kind": "bar",
+    "name": "Bar e Lanchonete Beira Rio",
+    "osm": "node/5180844742",
+    "geo": {
+      "lat": -26.730856,
+      "lng": -49.17664
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "740",
+      "addr:street": "Rua Luiz Abry",
+      "amenity": "pub",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5180844742",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-lanchonete-do-edson",
+    "kind": "bar",
+    "name": "Bar e Lanchonete do Edson",
+    "osm": "node/9316535779",
+    "geo": {
+      "lat": -26.90338,
+      "lng": -49.03471
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9316535779",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-lanchonete-do-paulista",
+    "kind": "bar",
+    "name": "Bar e Lanchonete do Paulista",
+    "osm": "node/6053755027",
+    "geo": {
+      "lat": -26.701552,
+      "lng": -49.171872
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6053755027",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-lanchonete-kankam",
+    "kind": "bar",
+    "name": "Bar e Lanchonete Kankam",
+    "osm": "node/8280230048",
+    "geo": {
+      "lat": -26.883159,
+      "lng": -49.141435
+    },
+    "neighborhood": "badenfurt",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8280230048",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-lanchonete-vinhais",
+    "kind": "bar",
+    "name": "Bar e Lanchonete Vinhais",
+    "osm": "node/5576335009",
+    "geo": {
+      "lat": -26.91341,
+      "lng": -49.077335
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5576335009",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-e-mercearia-gilmar",
+    "kind": "bar",
+    "name": "Bar e Mercearia Gilmar",
+    "osm": "node/5811053477",
+    "geo": {
+      "lat": -26.80658,
+      "lng": -49.139419
+    },
+    "neighborhood": "vale-do-selke-grande",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub",
+      "contact:phone": "+55 47 3395-1402"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5811053477",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-guaricanas",
+    "kind": "bar",
+    "name": "Bar Guaricanas",
+    "osm": "node/7055406363",
+    "geo": {
+      "lat": -26.935008,
+      "lng": -49.139645
+    },
+    "neighborhood": "velha-central",
+    "region": "velha",
+    "tags": {
+      "addr:street": "Rua Alcida da Silva Telles",
+      "addr:suburb": "Velha Central",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7055406363",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-sao-roque",
+    "kind": "bar",
+    "name": "Bar São Roque",
+    "osm": "node/6852884276",
+    "geo": {
+      "lat": -26.872514,
+      "lng": -49.087021
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6852884276",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "beer-ball-soccer",
+    "kind": "bar",
+    "name": "Beer Ball Soccer",
+    "osm": "way/944427846",
+    "geo": {
+      "lat": -26.882754,
+      "lng": -49.068605
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "bar",
+      "contact:phone": "+55 47 3304-2653"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/944427846",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "biergarten-pomerania",
+    "kind": "bar",
+    "name": "Biergarten Pomerânia",
+    "osm": "node/4476067325",
+    "geo": {
+      "lat": -26.740354,
+      "lng": -49.175788
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "367",
+      "addr:street": "Rua XV de Novembro",
+      "addr:suburb": "Centro",
+      "amenity": "biergarten",
+      "contact:instagram": "biergartenpomerania",
+      "contact:phone": "+55 47 3306-3995",
+      "contact:website": "https://biergartenpomerania.com.br",
+      "cuisine": "german",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4476067325",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bierstelle",
+    "kind": "bar",
+    "name": "Bierstelle",
+    "osm": "node/5355555587",
+    "geo": {
+      "lat": -26.908472,
+      "lng": -49.079693
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:instagram": "bierstelle",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5355555587",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bistro-bazza",
+    "kind": "bar",
+    "name": "Bistrô Bazza",
+    "osm": "node/9502927390",
+    "geo": {
+      "lat": -26.917806,
+      "lng": -49.067699
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9502927390",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "black-nightclub",
+    "kind": "bar",
+    "name": "Black Nightclub",
+    "osm": "way/549812340",
+    "geo": {
+      "lat": -26.903156,
+      "lng": -49.067403
+    },
+    "neighborhood": "boa-vista",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "950",
+      "addr:street": "Rua Carlos Rischbieter",
+      "amenity": "nightclub",
+      "contact:instagram": "black.bnu",
+      "contact:phone": "+55 47 98845-6240"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/549812340",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bons-amigos-bar-e-cancha",
+    "kind": "bar",
+    "name": "Bons Amigos Bar e Cancha",
+    "osm": "node/13012409171",
+    "geo": {
+      "lat": -26.902217,
+      "lng": -49.098173
+    },
+    "neighborhood": "escola-agricola",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13012409171",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "boteco-25",
+    "kind": "bar",
+    "name": "Boteco 25",
+    "osm": "node/6943966679",
+    "geo": {
+      "lat": -26.879891,
+      "lng": -49.078095
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub",
+      "contact:phone": "+55 47 3323-4540"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6943966679",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "boteco-da-noila",
+    "kind": "bar",
+    "name": "Boteco da Noila",
+    "osm": "node/12078507588",
+    "geo": {
+      "lat": -26.683252,
+      "lng": -49.148522
+    },
+    "neighborhood": "rega",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12078507588",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "boteco-sao-jorge",
+    "kind": "bar",
+    "name": "Boteco São Jorge",
+    "osm": "node/3930285922",
+    "geo": {
+      "lat": -26.915087,
+      "lng": -49.090736
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub",
+      "contact:phone": "+55 47 3328-3633",
+      "description": "Anexo à floricultura",
+      "opening_hours": "Tu-Th 18:00-23:00; Fr,Sa 17:00-01:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3930285922",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-21-wine-bar",
+    "kind": "bar",
+    "name": "Casa 21 Wine Bar",
+    "osm": "node/11873033757",
+    "geo": {
+      "lat": -26.736666,
+      "lng": -49.17869
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub",
+      "contact:instagram": "casa21winebar",
+      "opening_hours": "We 17:30-24:00; Th-Sa 00:00-02:00,17:30-24:00; Su 14:00-22:00; Mo-Tu off"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11873033757",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "clube-da-sinuca",
+    "kind": "bar",
+    "name": "Clube da Sinuca",
+    "osm": "node/4187471816",
+    "geo": {
+      "lat": -26.90596,
+      "lng": -49.075143
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1166",
+      "addr:street": "Rua São Paulo",
+      "amenity": "bar",
+      "contact:phone": "+55 47 3035-2113",
+      "opening_hours": "Mo-Sa 17:00-04:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4187471816",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "corner",
+    "kind": "bar",
+    "name": "Corner",
+    "osm": "node/14406885810",
+    "geo": {
+      "lat": -26.921417,
+      "lng": -49.064386
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar",
+      "contact:instagram": "cornerbarbnu"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14406885810",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "curt-wine-e-bar",
+    "kind": "bar",
+    "name": "Curt Wine e Bar",
+    "osm": "node/4369869012",
+    "geo": {
+      "lat": -26.921782,
+      "lng": -49.064454
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "99",
+      "addr:street": "Rua Caetano Deeke",
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4369869012",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "debora-lanchonete",
+    "kind": "bar",
+    "name": "Débora Lanchonete",
+    "osm": "node/4484824797",
+    "geo": {
+      "lat": -26.752772,
+      "lng": -49.17928
+    },
+    "neighborhood": "ribeirao-clara",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "bar",
+      "contact:phone": "+55 47 3387-5605"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4484824797",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "don-pub",
+    "kind": "bar",
+    "name": "Don Pub",
+    "osm": "node/9977521221",
+    "geo": {
+      "lat": -26.920987,
+      "lng": -49.066765
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9977521221",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "duvidoso-bar",
+    "kind": "bar",
+    "name": "Duvidoso Bar",
+    "osm": "node/14190636877",
+    "geo": {
+      "lat": -26.911413,
+      "lng": -49.085907
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14190636877",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "eisenbahn",
+    "kind": "bar",
+    "name": "Eisenbahn",
+    "osm": "node/12229699852",
+    "geo": {
+      "lat": -26.914211,
+      "lng": -49.083776
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12229699852",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "eisenhaus",
+    "kind": "bar",
+    "name": "EisenHaus",
+    "osm": "node/3709781443",
+    "geo": {
+      "lat": -26.893296,
+      "lng": -49.126255
+    },
+    "neighborhood": "salto-weissbach",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub",
+      "contact:instagram": "aeisen.haus",
+      "opening_hours": "Mo-Su 10:00-23:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3709781443",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "estacao-choperia-centro",
+    "kind": "bar",
+    "name": "Estação Choperia",
+    "osm": "node/5633013391",
+    "geo": {
+      "lat": -26.919936,
+      "lng": -49.069247
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5633013391",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "factory",
+    "kind": "bar",
+    "name": "Factory",
+    "osm": "node/4510519747",
+    "geo": {
+      "lat": -26.906013,
+      "lng": -49.077145
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "69",
+      "addr:street": "Rua Antônio da Veiga",
+      "amenity": "pub",
+      "contact:phone": "+55 47 3037-3113",
+      "contact:website": "https://www.factorybnu.com.br",
+      "opening_hours": "Fr,Sa 22:00+ open \"Consultar programação\"",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4510519747",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ferrari-bar-e-restaurante",
+    "kind": "bar",
+    "name": "Ferrari Bar e Restaurante",
+    "osm": "node/13021969089",
+    "geo": {
+      "lat": -26.893563,
+      "lng": -49.067347
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13021969089",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "floriano-gastrobar",
+    "kind": "bar",
+    "name": "Floriano Gastrobar",
+    "osm": "node/3536743569",
+    "geo": {
+      "lat": -26.921919,
+      "lng": -49.063333
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "39",
+      "addr:street": "Rua Floriano Peixoto",
+      "amenity": "pub",
+      "outdoor_seating": "street"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3536743569",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "galeria-garden-wine-bar",
+    "kind": "bar",
+    "name": "Galeria Garden Wine Bar",
+    "osm": "node/6341957846",
+    "geo": {
+      "lat": -26.917952,
+      "lng": -49.063048
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6341957846",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "galinho-snooker-bar",
+    "kind": "bar",
+    "name": "Galinho Snooker Bar",
+    "osm": "node/12349577815",
+    "geo": {
+      "lat": -26.722838,
+      "lng": -49.179762
+    },
+    "neighborhood": "ribeirao-areia",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12349577815",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "gasthof-zum-bierpark",
+    "kind": "bar",
+    "name": "Gasthof Zum Bierpark",
+    "osm": "way/369435936",
+    "geo": {
+      "lat": -26.913402,
+      "lng": -49.085507
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "addr:housenumber": "415",
+      "addr:street": "Rua Alberto Stein",
+      "amenity": "pub",
+      "opening_hours": "Tu-Sa 09:00-24:00; PH,Su 09:00-22:00; Mo 16:00-22:00",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/369435936",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "grappa-wine-bar",
+    "kind": "bar",
+    "name": "Grappa Wine Bar",
+    "osm": "node/11004565018",
+    "geo": {
+      "lat": -26.885809,
+      "lng": -49.070038
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11004565018",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hofbrauhaus-blumenau",
+    "kind": "bar",
+    "name": "Hofbräuhaus Blumenau",
+    "osm": "node/14254857794",
+    "geo": {
+      "lat": -26.921732,
+      "lng": -49.059057
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "biergarten",
+      "opening_hours": "Tu-Su 11:00-24:00; Mo off",
+      "start_date": "2026-10-03"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14254857794",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hofbrauhaus-blumenau-centro",
+    "kind": "bar",
+    "name": "Hofbräuhaus Blumenau",
+    "osm": "way/357810178",
+    "geo": {
+      "lat": -26.921921,
+      "lng": -49.059161
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "160",
+      "addr:street": "Rua XV de Novembro",
+      "amenity": "pub",
+      "contact:instagram": "hofbrauhausblumenau",
+      "opening_hours": "Tu-Sa 11:00-24:00; Su 11:00-22:00; Mo off",
+      "reservation": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357810178",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hookah-beer",
+    "kind": "bar",
+    "name": "Hookah Beer",
+    "osm": "way/483144972",
+    "geo": {
+      "lat": -26.905243,
+      "lng": -49.07662
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1338 A",
+      "addr:street": "Rua São Paulo",
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483144972",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ill-gatto-nero",
+    "kind": "bar",
+    "name": "Ill Gatto Nero",
+    "osm": "node/6143228648",
+    "geo": {
+      "lat": -26.925067,
+      "lng": -49.06134
+    },
+    "neighborhood": "jardim-blumenau",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "Mo-Fr 18:00-24:00; Sa 11:00-19:00",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6143228648",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "imperio-s-choperia",
+    "kind": "bar",
+    "name": "Império's Choperia",
+    "osm": "way/492896624",
+    "geo": {
+      "lat": -26.868128,
+      "lng": -49.089957
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/492896624",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "jaco-s-bar-e-lanchonete",
+    "kind": "bar",
+    "name": "Jacó's Bar e Lanchonete",
+    "osm": "node/8898826881",
+    "geo": {
+      "lat": -26.934082,
+      "lng": -49.131495
+    },
+    "neighborhood": "velha-central",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8898826881",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "japa-haus",
+    "kind": "bar",
+    "name": "Japa Haus",
+    "osm": "node/5251355501",
+    "geo": {
+      "lat": -26.91336,
+      "lng": -49.085102
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "amenity": "bar",
+      "cuisine": "japanese",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5251355501",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "jn",
+    "kind": "bar",
+    "name": "JN",
+    "osm": "node/4527216844",
+    "geo": {
+      "lat": -26.913985,
+      "lng": -49.135437
+    },
+    "neighborhood": "agua-verde",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4527216844",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "lanchonete-pomerana",
+    "kind": "bar",
+    "name": "Lanchonete Pomerana",
+    "osm": "node/5307160711",
+    "geo": {
+      "lat": -26.735167,
+      "lng": -49.174115
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5307160711",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mad-dwarf-biergarten",
+    "kind": "bar",
+    "name": "Mad Dwarf Biergarten",
+    "osm": "way/367177944",
+    "geo": {
+      "lat": -26.918457,
+      "lng": -49.063745
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Uruguai",
+      "amenity": "biergarten",
+      "contact:phone": "+55 47 3285-5652;+55 47 99639-4421",
+      "opening_hours": "We-Fr 17:00-01:00, Sa 19:00-01:00; Mo,Tu off",
+      "outdoor_seating": "yes",
+      "takeaway": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/367177944",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "manga-rock-bar",
+    "kind": "bar",
+    "name": "Manga Rock Bar",
+    "osm": "node/12101698714",
+    "geo": {
+      "lat": -26.763786,
+      "lng": -49.169867
+    },
+    "neighborhood": "testo-central-alto",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12101698714",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "minimercado-e-bar-do-schliba",
+    "kind": "bar",
+    "name": "Minimercado e Bar do Schliba",
+    "osm": "node/11709452297",
+    "geo": {
+      "lat": -26.750532,
+      "lng": -49.178727
+    },
+    "neighborhood": "ribeirao-clara",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11709452297",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "my-beer-factory-e-pub",
+    "kind": "bar",
+    "name": "My Beer Factory & Pub",
+    "osm": "way/586112020",
+    "geo": {
+      "lat": -26.925488,
+      "lng": -49.061485
+    },
+    "neighborhood": "jardim-blumenau",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "346",
+      "addr:street": "Alameda Rio Branco",
+      "amenity": "pub",
+      "contact:instagram": "https://www.instagram.com/mybeeroficial/",
+      "opening_hours": "Tu-Fr 17:00-23:00; Sa 11:00-23:00; Su 11:00-16:00; Mo off",
+      "outdoor_seating": "yes",
+      "takeaway": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/586112020",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "no-jardim-resto-bar",
+    "kind": "bar",
+    "name": "No Jardim Restô Bar",
+    "osm": "node/10949187959",
+    "geo": {
+      "lat": -26.730422,
+      "lng": -49.176181
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "bar",
+      "contact:instagram": "nojardimpomerode",
+      "contact:phone": "+55 47 3304-5853",
+      "contact:website": "https://linktr.ee/nojardimrestobar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10949187959",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "norden-bar-e-biergarten",
+    "kind": "bar",
+    "name": "Norden Bar & Biergarten",
+    "osm": "way/993321886",
+    "geo": {
+      "lat": -26.899661,
+      "lng": -49.075596
+    },
+    "neighborhood": "boa-vista",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "100",
+      "addr:street": "Rua Xavantina",
+      "amenity": "biergarten",
+      "contact:instagram": "https://www.instagram.com/nordenblumenau/",
+      "opening_hours": "Tu-Fr 16:30-24:00; Sa,Su 11:00-24:00 open \"Biergarten\"; Mo-Fr 11:00-14:00 open \"Almoço\"",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/993321886",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "okto-s-bar",
+    "kind": "bar",
+    "name": "Okto's Bar",
+    "osm": "node/3735362965",
+    "geo": {
+      "lat": -26.908339,
+      "lng": -49.080682
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "552",
+      "addr:street": "Rua Antônio da Veiga",
+      "addr:suburb": "Vila Nova",
+      "amenity": "pub",
+      "contact:instagram": "baroktos",
+      "contact:phone": "+55 47 99785-6730",
+      "opening_hours": "Mo-We 11:00-14:00,17:00-24:00; Th,Fr 00:00-01:00,11:00-14:00,17:00-24:00; Sa 00:00-01:00,11:00-24:00; Su off"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3735362965",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "omas-hauss",
+    "kind": "bar",
+    "name": "Omas Hauss",
+    "osm": "node/9161385561",
+    "geo": {
+      "lat": -26.917472,
+      "lng": -49.061834
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "223",
+      "addr:street": "Rua Paraguai",
+      "amenity": "pub",
+      "contact:phone": "+55 47 3042-2608",
+      "contact:website": "https://omas-haus-brewpub.negocio.site/",
+      "opening_hours": "Tu-Su 17:00-23:45; Mo off",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9161385561",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "oz-bar-e-disco",
+    "kind": "bar",
+    "name": "OZ Bar e Disco",
+    "osm": "node/2405490118",
+    "geo": {
+      "lat": -26.919182,
+      "lng": -49.065494
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:instagram": "ozbaredisco",
+      "contact:website": "https://ozbaredisco.com",
+      "opening_hours": "Tu 18:00-24:00; We,Th 00:00-02:00,18:00-24:00; Fr 00:00-02:00,21:00-24:00; Sa 00:00-04:00,21:00-24:00; Su 00:00-04:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2405490118",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "patagonia",
+    "kind": "bar",
+    "name": "Patagônia",
+    "osm": "node/9527825953",
+    "geo": {
+      "lat": -26.9222,
+      "lng": -49.060968
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "opening_hours": "11:00-23:00",
+      "outdoor_seating": "only"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9527825953",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pepper-jack",
+    "kind": "bar",
+    "name": "Pepper Jack",
+    "osm": "way/357003553",
+    "geo": {
+      "lat": -26.907865,
+      "lng": -49.082471
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "148",
+      "addr:street": "Rua Joinville",
+      "amenity": "pub",
+      "contact:phone": "+55 47 3041-2922",
+      "contact:website": "http://www.pepperjack.com.br/",
+      "opening_hours": "Mo-Sa 18:00+"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357003553",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "place-611",
+    "kind": "bar",
+    "name": "Place 611",
+    "osm": "way/586447778",
+    "geo": {
+      "lat": -26.915377,
+      "lng": -49.080559
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "611",
+      "addr:street": "Rua João Pessoa",
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/586447778",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "quiosque-chopp-bhrama",
+    "kind": "bar",
+    "name": "Quiosque Chopp Bhrama",
+    "osm": "node/4890135801",
+    "geo": {
+      "lat": -26.887356,
+      "lng": -49.0691
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4890135801",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "rivage",
+    "kind": "bar",
+    "name": "Rivage",
+    "osm": "way/349939915",
+    "geo": {
+      "lat": -26.879226,
+      "lng": -49.076615
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "907",
+      "addr:street": "Rua 25 de Julho",
+      "amenity": "nightclub",
+      "contact:phone": "+55 47 3323-2296"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/349939915",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "rosa-mexicano",
+    "kind": "bar",
+    "name": "Rosa Mexicano",
+    "osm": "way/331751744",
+    "geo": {
+      "lat": -26.907262,
+      "lng": -49.073115
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "64",
+      "addr:street": "Rua Carlos Rischbieter",
+      "amenity": "bar",
+      "contact:phone": "+55 47 3288-3096",
+      "contact:website": "http://rosamexicano.com.br/",
+      "cuisine": "mexican",
+      "opening_hours": "Mo-Su 18:00-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/331751744",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "schornstein-kneipe",
+    "kind": "bar",
+    "name": "Schornstein Kneipe",
+    "osm": "way/356937685",
+    "geo": {
+      "lat": -26.738282,
+      "lng": -49.173542
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "60",
+      "addr:street": "Rua Hermann Weege",
+      "addr:suburb": "Centro",
+      "amenity": "pub",
+      "contact:instagram": "kneipe.schornstein",
+      "contact:phone": "+55 47 3306 6262",
+      "contact:website": "https://schornstein.com.br",
+      "internet_access": "wlan",
+      "opening_hours": "We-Mo 18:30-23:00",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356937685",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sociedade-palmeiras",
+    "kind": "bar",
+    "name": "Sociedade Palmeiras",
+    "osm": "way/180990594",
+    "geo": {
+      "lat": -26.858875,
+      "lng": -49.08749
+    },
+    "neighborhood": "itoupavazinha",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Doutor Pedro Zimmermann",
+      "amenity": "nightclub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/180990594",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sociedade-salto-do-norte",
+    "kind": "bar",
+    "name": "Sociedade Salto do Norte",
+    "osm": "way/180990593",
+    "geo": {
+      "lat": -26.872946,
+      "lng": -49.105949
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1546",
+      "addr:street": "Rua Engenheiro Udo Deeke",
+      "addr:suburb": "Salto do Norte",
+      "amenity": "nightclub",
+      "contact:phone": "+55 47 3334-0505"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/180990593",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "spaco",
+    "kind": "bar",
+    "name": "Spaçô!",
+    "osm": "way/1533145338",
+    "geo": {
+      "lat": -26.921384,
+      "lng": -49.064419
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "60",
+      "addr:street": "Rua Caetano Deeke",
+      "amenity": "bar",
+      "contact:instagram": "spacoblumenau",
+      "opening_hours": "Tu-Su 11:00-23:00; Mo off",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1533145338",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "stannis-pub",
+    "kind": "bar",
+    "name": "Stannis Pub",
+    "osm": "node/3658058969",
+    "geo": {
+      "lat": -26.919933,
+      "lng": -49.065566
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar",
+      "opening_hours": "Tu-Sa 18:00-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3658058969",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sub",
+    "kind": "bar",
+    "name": "Sub",
+    "osm": "way/352100639",
+    "geo": {
+      "lat": -26.946578,
+      "lng": -49.07498
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "amenity": "nightclub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/352100639",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "the-basement-english-pub",
+    "kind": "bar",
+    "name": "The Basement English Pub",
+    "osm": "node/2417264210",
+    "geo": {
+      "lat": -26.920702,
+      "lng": -49.064856
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "35",
+      "addr:street": "Rua Paul Hering",
+      "amenity": "bar",
+      "contact:phone": "+55 47 3340-0534;+55 47 3035-4917",
+      "contact:website": "http://www.basementpub.com.br/",
+      "opening_hours": "Mo-Sa 18:00-01:00",
+      "reservation": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2417264210",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "tio-ari",
+    "kind": "bar",
+    "name": "Tio Ari",
+    "osm": "node/5762346698",
+    "geo": {
+      "lat": -26.915464,
+      "lng": -49.088031
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5762346698",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "to-no-trabalho",
+    "kind": "bar",
+    "name": "Tô no Trabalho",
+    "osm": "node/5742381439",
+    "geo": {
+      "lat": -26.879435,
+      "lng": -49.060787
+    },
+    "neighborhood": "tribess",
+    "region": "norte",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5742381439",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trezze-rooftop",
+    "kind": "bar",
+    "name": "Trezze Rooftop",
+    "osm": "node/10784084105",
+    "geo": {
+      "lat": -26.922706,
+      "lng": -49.06467
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar",
+      "contact:instagram": "trezzerooftop",
+      "opening_hours": "Th-Sa 19:00-24:00; Fr-Su 00:00-02:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10784084105",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "tunga",
+    "kind": "bar",
+    "name": "Tunga",
+    "osm": "way/360912134",
+    "geo": {
+      "lat": -26.918895,
+      "lng": -49.065939
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1020",
+      "addr:street": "Rua XV de Novembro",
+      "amenity": "pub",
+      "contact:phone": "+55 47 3322-2549",
+      "opening_hours": "Mo-Sa 10:00-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360912134",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "veiga-s-484",
+    "kind": "bar",
+    "name": "Veiga's 484",
+    "osm": "node/3735362964",
+    "geo": {
+      "lat": -26.907881,
+      "lng": -49.080107
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3735362964",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "velharia",
+    "kind": "bar",
+    "name": "Velharia",
+    "osm": "node/11950776083",
+    "geo": {
+      "lat": -26.898225,
+      "lng": -49.077428
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "contact:instagram": "velharia.bnu"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11950776083",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "verdant-music-bar",
+    "kind": "bar",
+    "name": "Verdant Music Bar",
+    "osm": "node/9318711665",
+    "geo": {
+      "lat": -26.873272,
+      "lng": -49.10238
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "bar",
+      "contact:phone": "+55 47 99216-8299"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9318711665",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vidigal-concept",
+    "kind": "bar",
+    "name": "Vidigal Concept",
+    "osm": "way/583388875",
+    "geo": {
+      "lat": -26.896361,
+      "lng": -49.08731
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "378",
+      "addr:street": "Rua Almirante Barroso",
+      "amenity": "nightclub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/583388875",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-s-bar",
+    "kind": "bar",
+    "name": "Vila's Bar",
+    "osm": "node/6226137509",
+    "geo": {
+      "lat": -26.906478,
+      "lng": -49.122869
+    },
+    "neighborhood": "agua-verde",
+    "region": "velha",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6226137509",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "winchester-pub",
+    "kind": "bar",
+    "name": "Winchester Pub",
+    "osm": "way/358985405",
+    "geo": {
+      "lat": -26.906414,
+      "lng": -49.085767
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "492",
+      "addr:street": "Rua Theodoro Holtrup",
+      "amenity": "bar",
+      "contact:phone": "+55 47 3035-1559",
+      "opening_hours": "Th 21:30-02:00, Fr,Sa 22:30-04:00",
+      "reservation": "recommended"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/358985405",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "wine-bar-decanter",
+    "kind": "bar",
+    "name": "Wine Bar Decanter",
+    "osm": "node/9184189483",
+    "geo": {
+      "lat": -26.915392,
+      "lng": -49.065028
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar",
+      "opening_hours": "Tu-Th 19:00-22:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9184189483",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "wunder-bier",
+    "kind": "bar",
+    "name": "Wunder Bier",
+    "osm": "node/6577888897",
+    "geo": {
+      "lat": -26.882115,
+      "lng": -49.062082
+    },
+    "neighborhood": "fortaleza",
+    "region": "norte",
+    "tags": {
+      "amenity": "biergarten",
+      "contact:instagram": "cervejariawunderbier",
+      "contact:phone": "+55 47 3339-0001"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6577888897",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

@@ -1,0 +1,5688 @@
+[
+  {
+    "id": "1-predio-do-museu-hering",
+    "kind": "attraction",
+    "name": "1º Prédio do Museu Hering",
+    "osm": "way/369306427",
+    "geo": {
+      "lat": -26.925617,
+      "lng": -49.077094
+    },
+    "neighborhood": "bom-retiro",
+    "region": "centro",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/369306427",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "alwin-schrader",
+    "kind": "attraction",
+    "name": "Alwin Schrader",
+    "osm": "node/5600961417",
+    "geo": {
+      "lat": -26.921143,
+      "lng": -49.057707
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Homenagem da comunidade ao ex-prefeito de Blumenau Alwin Schrader.",
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5600961417",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "antigo-frohsinn-extra-gut",
+    "kind": "attraction",
+    "name": "Antigo Frohsinn Extra Gut",
+    "osm": "way/351277080",
+    "geo": {
+      "lat": -26.919822,
+      "lng": -49.057121
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1",
+      "addr:street": "Rua Gertrud Sierich",
+      "description": "Fechado",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/351277080",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "biblia-sagrada",
+    "kind": "attraction",
+    "name": "Bíblia Sagrada",
+    "osm": "node/9291278464",
+    "geo": {
+      "lat": -26.92243,
+      "lng": -49.059076
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial",
+      "start_date": "1975-12-14"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9291278464",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bioparque-zoo-pomerode",
+    "kind": "attraction",
+    "name": "Bioparque Zoo Pomerode",
+    "osm": "relation/10555261",
+    "geo": {
+      "lat": -26.736913,
+      "lng": -49.172252
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "180",
+      "addr:street": "Rua Hermann Weege",
+      "addr:suburb": "Centro",
+      "contact:instagram": "zoopomerode",
+      "contact:phone": "+55 47 3387-2659;+55 47 3387-4260",
+      "contact:website": "https://zoopomerode.com.br",
+      "fee": "yes",
+      "opening_hours": "Mo-Su 08:00-18:00",
+      "tourism": "zoo",
+      "wikidata": "Q56642258"
+    },
+    "wikidata": {
+      "id": "Q56642258",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/10555261",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56642258",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bugerkopf",
+    "kind": "attraction",
+    "name": "Bugerkopf",
+    "osm": "node/5290689788",
+    "geo": {
+      "lat": -27.0086,
+      "lng": -49.079769
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "ele": "610",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5290689788",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-ribeirao-saxonia",
+    "kind": "attraction",
+    "name": "Cachoeira do Ribeirão Saxônia",
+    "osm": "node/5640581908",
+    "geo": {
+      "lat": -26.736599,
+      "lng": -49.065464
+    },
+    "neighborhood": "vila-itoupava",
+    "region": "norte",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5640581908",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "campanario-da-igreja-matriz",
+    "kind": "attraction",
+    "name": "Campanário da Igreja Matriz",
+    "osm": "way/391893110",
+    "geo": {
+      "lat": -26.91967,
+      "lng": -49.065655
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "clock",
+      "ele": "45",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/391893110",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "carros-de-molas-nilo-volkmann",
+    "kind": "attraction",
+    "name": "Carros de Molas Nilo Volkmann",
+    "osm": "way/397386886",
+    "geo": {
+      "lat": -26.687495,
+      "lng": -49.176833
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "3250",
+      "addr:street": "Rua Progresso",
+      "addr:suburb": "Testo Alto",
+      "contact:phone": "+55 47 3387-2576",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/397386886",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-do-escultor-ervin-curt-teichmann",
+    "kind": "attraction",
+    "name": "Casa do Escultor Ervin Curt Teichmann",
+    "osm": "way/439547721",
+    "geo": {
+      "lat": -26.743749,
+      "lng": -49.174059
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "791",
+      "addr:street": "Rua XV de Novembro",
+      "addr:suburb": "Testo Central",
+      "contact:phone": "+55 47 3387-0282",
+      "description": "Esculturas em madeira",
+      "opening_hours": "09:00-17:00",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/439547721",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-do-imigrante-carl-weege",
+    "kind": "attraction",
+    "name": "Casa do Imigrante Carl Weege",
+    "osm": "way/444337884",
+    "geo": {
+      "lat": -26.722616,
+      "lng": -49.203938
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "11",
+      "addr:street": "Rua Leopoldo Blaese",
+      "contact:phone": "+55 47 3387 2613",
+      "historic": "yes",
+      "opening_hours": "Tu-Fr 08:00-12:00, 13:00-17:00;Sa-Su,PH 09:00-12:00, 13:00-16:00; Mo off",
+      "tourism": "museum",
+      "wikidata": "Q108220698",
+      "wikipedia": "pt:Museu Casa do Imigrante Carl Weege"
+    },
+    "wikidata": {
+      "id": "Q108220698",
+      "description": "bem tombado em Pomerode, Santa Catarina, Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_Casa_do_Imigrante_Carl_Weege",
+      "image": {
+        "file": "Museu Casa do Imigrante Carl Weege 2.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Museu_Casa_do_Imigrante_Carl_Weege_2.jpg/1280px-Museu_Casa_do_Imigrante_Carl_Weege_2.jpg",
+        "width": 1280,
+        "height": 853,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museu_Casa_do_Imigrante_Carl_Weege_2.jpg",
+        "author": "Silvio Klotz",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/444337884",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q108220698",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-fritz-muller",
+    "kind": "attraction",
+    "name": "Casa Fritz Müller",
+    "osm": "way/432510675",
+    "geo": {
+      "lat": -26.910059,
+      "lng": -49.044163
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2195",
+      "addr:street": "Rua Itajaí",
+      "contact:instagram": "casafritzmuller",
+      "contact:phone": "+55 47 3381 6374",
+      "description": "Abriga cerca de quatro mil itens, entre insetos, animais taxidermizados, animais conservados em meio líquido, fósseis, ossos, peles, minerais, além de pertences do biólogo e de sua família.",
+      "fee": "no",
+      "opening_hours": "Tu-Fr 10:00-16:00; Sa 09:00-13:00; Su-Mo off",
+      "start_date": "1936",
+      "tourism": "museum",
+      "wikidata": "Q10333825",
+      "wikipedia": "pt:Museu de Ecologia Fritz Müller"
+    },
+    "wikidata": {
+      "id": "Q10333825",
+      "description": "Museu em Blumenau, Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_de_Ecologia_Fritz_M%C3%BCller",
+      "image": {
+        "file": "Museu-fritz-muller.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Museu-fritz-muller.jpg/1280px-Museu-fritz-muller.jpg",
+        "width": 1280,
+        "height": 720,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museu-fritz-muller.jpg",
+        "author": "Bruna C. R.",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/432510675",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10333825",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-haut",
+    "kind": "attraction",
+    "name": "Casa Haut",
+    "osm": "way/576119531",
+    "geo": {
+      "lat": -26.706871,
+      "lng": -49.164755
+    },
+    "neighborhood": "testo-rega",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "719",
+      "addr:street": "Rua Presidente Costa e Silva",
+      "historic": "building",
+      "start_date": "1901",
+      "tourism": "attraction",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/576119531",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-iluminada-de-martim-grodiski",
+    "kind": "attraction",
+    "name": "Casa Iluminada de Martim Grodiski",
+    "osm": "way/545870180",
+    "geo": {
+      "lat": -26.884484,
+      "lng": -49.074434
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "163",
+      "addr:street": "Rua Antonina",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/545870180",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-johannastift",
+    "kind": "attraction",
+    "name": "Casa Johannastift",
+    "osm": "way/358955369",
+    "geo": {
+      "lat": -26.92404,
+      "lng": -49.060571
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "165",
+      "addr:street": "Alameda Rio Branco",
+      "addr:suburb": "Centro",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/358955369",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-raduenz",
+    "kind": "attraction",
+    "name": "Casa Raduenz",
+    "osm": "way/608131897",
+    "geo": {
+      "lat": -26.656512,
+      "lng": -49.186134
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "377",
+      "addr:street": "Rua Curitiba",
+      "contact:phone": "+55 47 99704-2347",
+      "heritage": "8",
+      "historic": "building",
+      "opening_hours": "Mo-Tu 10:00-17:00; We off; Th-Sa 10:00-17:00; Su 10:00-12:00",
+      "reservation": "no",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/608131897",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-siewert",
+    "kind": "attraction",
+    "name": "Casa Siewert",
+    "osm": "way/397386887",
+    "geo": {
+      "lat": -26.647324,
+      "lng": -49.187985
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "8019",
+      "addr:street": "Rua Testo Alto",
+      "addr:suburb": "Testo Alto",
+      "contact:instagram": "casasiewert",
+      "description": "Visita guiada",
+      "historic": "building",
+      "opening_hours": "Mo-Fr 09:00-11:30, 13:00-16:30; Sa 09:00-17:00; Su 09:00-11:00",
+      "phone": "+55 47 3387-3383;+55 47 99683-7043",
+      "reservation": "recommended",
+      "start_date": "1913",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/397386887",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-strutz",
+    "kind": "attraction",
+    "name": "Casa Strutz",
+    "osm": "way/592472835",
+    "geo": {
+      "lat": -26.69866,
+      "lng": -49.17306
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "2098",
+      "addr:street": "Rua Testo Alto",
+      "addr:suburb": "Testo Alto",
+      "heritage": "8",
+      "historic": "building",
+      "start_date": "1895",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/592472835",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-vianna",
+    "kind": "attraction",
+    "name": "Casa Vianna",
+    "osm": "way/1010052799",
+    "geo": {
+      "lat": -26.916185,
+      "lng": -49.057633
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "574",
+      "addr:street": "Rua Itajaí",
+      "heritage": "yes",
+      "historic": "heritage",
+      "start_date": "1913"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1010052799",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casarao-breves-filho",
+    "kind": "attraction",
+    "name": "Casarão Breves Filho",
+    "osm": "way/586135116",
+    "geo": {
+      "lat": -26.921328,
+      "lng": -49.056774
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "89",
+      "addr:street": "Rua Alwin Schrader",
+      "historic": "manor",
+      "start_date": "1900"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/586135116",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casarao-curt-hering",
+    "kind": "attraction",
+    "name": "Casarão Curt Hering",
+    "osm": "way/538119520",
+    "geo": {
+      "lat": -26.926299,
+      "lng": -49.066879
+    },
+    "neighborhood": "bom-retiro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "151",
+      "addr:street": "Rua Hermann Hering",
+      "heritage": "yes",
+      "historic": "heritage",
+      "start_date": "1917"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/538119520",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casarao-jansen-e-schmidt",
+    "kind": "attraction",
+    "name": "Casarão Jansen e Schmidt",
+    "osm": "way/456677403",
+    "geo": {
+      "lat": -26.920884,
+      "lng": -49.058168
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "35",
+      "addr:street": "Rua Itajaí",
+      "historic": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/456677403",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casarao-klitzke",
+    "kind": "attraction",
+    "name": "Casarão Klitzke",
+    "osm": "way/988680173",
+    "geo": {
+      "lat": -26.953948,
+      "lng": -49.069975
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "addr:housenumber": "4100",
+      "addr:street": "Rua Amazonas",
+      "heritage": "yes",
+      "historic": "building",
+      "start_date": "1951"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/988680173",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casarao-sasse",
+    "kind": "attraction",
+    "name": "Casarão Sasse",
+    "osm": "way/988706653",
+    "geo": {
+      "lat": -26.875341,
+      "lng": -49.056674
+    },
+    "neighborhood": "tribess",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Hermann Hering",
+      "historic": "yes",
+      "start_date": "1909"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/988706653",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cascata-do-haut",
+    "kind": "attraction",
+    "name": "Cascata do Haut",
+    "osm": "node/4880150183",
+    "geo": {
+      "lat": -26.632657,
+      "lng": -49.201303
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4880150183",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cascata-do-ouro",
+    "kind": "attraction",
+    "name": "Cascata do Ouro",
+    "osm": "node/2669485358",
+    "geo": {
+      "lat": -27.010024,
+      "lng": -49.111811
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2669485358",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cascata-ferdinand-schadrack",
+    "kind": "attraction",
+    "name": "Cascata Ferdinand Schadrack",
+    "osm": "node/2669499468",
+    "geo": {
+      "lat": -27.006359,
+      "lng": -49.117244
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2669499468",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cascata-udo-schadrack",
+    "kind": "attraction",
+    "name": "Cascata Udo Schadrack",
+    "osm": "node/2669499469",
+    "geo": {
+      "lat": -27.006404,
+      "lng": -49.116026
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2669499469",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cascatinha-da-frida",
+    "kind": "attraction",
+    "name": "Cascatinha da Frida",
+    "osm": "node/2740708555",
+    "geo": {
+      "lat": -26.776911,
+      "lng": -49.040268
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2740708555",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cascatinha-do-fritz",
+    "kind": "attraction",
+    "name": "Cascatinha do Fritz",
+    "osm": "node/3692435080",
+    "geo": {
+      "lat": -26.776681,
+      "lng": -49.039566
+    },
+    "neighborhood": null,
+    "region": "norte",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3692435080",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "catedral-sao-paulo-apostolo",
+    "kind": "attraction",
+    "name": "Catedral São Paulo Apóstolo",
+    "osm": "way/96949320",
+    "geo": {
+      "lat": -26.919721,
+      "lng": -49.066371
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "place_of_worship",
+      "contact:phone": "+55 47 3322-0699",
+      "opening_hours": "Mo-Su 07:00-21:00",
+      "wheelchair": "yes",
+      "wikidata": "Q107191233",
+      "wikipedia": "pt:Diocese de Blumenau"
+    },
+    "wikidata": {
+      "id": "Q107191233",
+      "description": "igreja em Blumenau, SC",
+      "wikipedia_url": null,
+      "image": {
+        "file": "Vista panorâmica de Blumenau 02.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Vista_panor%C3%A2mica_de_Blumenau_02.jpg/1280px-Vista_panor%C3%A2mica_de_Blumenau_02.jpg",
+        "width": 1280,
+        "height": 491,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Vista_panor%C3%A2mica_de_Blumenau_02.jpg",
+        "author": "Rodrigo.Argenton",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/96949320",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q107191233",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cemiterio-dos-gatos",
+    "kind": "attraction",
+    "name": "Cemitério dos Gatos",
+    "osm": "node/4112171901",
+    "geo": {
+      "lat": -26.922615,
+      "lng": -49.057756
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "contact:phone": "+55 47 3381-7516",
+      "description": "A doadora de grande parte do patrimônio museológico, Edith Gaertner, tinha vários gatos como animais de estimação. Como dedicava a eles especial atenção, sepultava os que morriam nos fundos do terreno de sua casa, dando origem ao atual Cemitério de Gatos.",
+      "opening_hours": "Mo-Su,PH 10:00-16:00",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4112171901",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cemiterio-dos-imigrantes",
+    "kind": "attraction",
+    "name": "Cemitério dos Imigrantes",
+    "osm": "way/610649771",
+    "geo": {
+      "lat": -26.738687,
+      "lng": -49.175808
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "amenity": "grave_yard",
+      "historic": "yes",
+      "wikidata": "Q108222044"
+    },
+    "wikidata": {
+      "id": "Q108222044",
+      "description": "bem tombado em Pomerode, Santa Catarina, Brasil",
+      "wikipedia_url": null,
+      "image": {
+        "file": "Cemitério dos Imigrantes1.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Cemit%C3%A9rio_dos_Imigrantes1.jpg/1280px-Cemit%C3%A9rio_dos_Imigrantes1.jpg",
+        "width": 1280,
+        "height": 853,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_dos_Imigrantes1.jpg",
+        "author": "Silvio Klotz",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/610649771",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q108222044",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "compre-facil-fifo",
+    "kind": "attraction",
+    "name": "Compre Fácil (Fifo)",
+    "osm": "node/12840365935",
+    "geo": {
+      "lat": -26.859527,
+      "lng": -49.047717
+    },
+    "neighborhood": "fortaleza-alta",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "4015",
+      "addr:street": "Rua Francisco Vahldieck",
+      "addr:suburb": "Fortaleza Alta",
+      "amenity": "marketplace",
+      "opening_hours": "Mo-Su 07:00-22:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12840365935",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "curt-hering",
+    "kind": "attraction",
+    "name": "Curt Hering",
+    "osm": "node/4840228841",
+    "geo": {
+      "lat": -26.925488,
+      "lng": -49.069245
+    },
+    "neighborhood": "bom-retiro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4840228841",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "doutor-blumenau",
+    "kind": "attraction",
+    "name": "Doutor Blumenau",
+    "osm": "node/9291278448",
+    "geo": {
+      "lat": -26.922677,
+      "lng": -49.058914
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "tomb"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9291278448",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "doutor-hermann-blumenau",
+    "kind": "attraction",
+    "name": "Doutor Hermann Blumenau",
+    "osm": "node/5290570509",
+    "geo": {
+      "lat": -26.922417,
+      "lng": -49.058981
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5290570509",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ecomuseu-doutor-agobar-fagundes",
+    "kind": "attraction",
+    "name": "Ecomuseu Doutor Agobar Fagundes",
+    "osm": "way/428999214",
+    "geo": {
+      "lat": -27.033405,
+      "lng": -49.101433
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {
+      "addr:street": "Rua Minas da Prata",
+      "contact:phone": "+55 47 3322 3099; +55 47 99915 7229",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/428999214",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "emilio-baumgart",
+    "kind": "attraction",
+    "name": "Emílio Baumgart",
+    "osm": "node/13477982320",
+    "geo": {
+      "lat": -26.921631,
+      "lng": -49.058917
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial",
+      "start_date": "1970-12-11"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13477982320",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "escola-n-1",
+    "kind": "attraction",
+    "name": "Escola nº 1",
+    "osm": "way/590891812",
+    "geo": {
+      "lat": -26.802035,
+      "lng": -49.089276
+    },
+    "neighborhood": "itoupava-central",
+    "region": "norte",
+    "tags": {
+      "historic": "yes",
+      "start_date": "1872"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590891812",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "estacao-unifique",
+    "kind": "attraction",
+    "name": "Estação Unifique",
+    "osm": "way/347263431",
+    "geo": {
+      "lat": -26.914467,
+      "lng": -49.069436
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park",
+      "lit": "yes",
+      "start_date": "2023-07-20"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/347263431",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "exposicao-cientifica-fritz-muller",
+    "kind": "attraction",
+    "name": "Exposição Científica Fritz Müller",
+    "osm": "node/13822463125",
+    "geo": {
+      "lat": -26.905637,
+      "lng": -49.079827
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "fee": "no",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13822463125",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feira-livre-da-escola-agricola",
+    "kind": "attraction",
+    "name": "Feira Livre da Escola Agrícola",
+    "osm": "way/357942519",
+    "geo": {
+      "lat": -26.889934,
+      "lng": -49.097432
+    },
+    "neighborhood": "escola-agricola",
+    "region": "velha",
+    "tags": {
+      "addr:street": "Rua Benjamin Constant",
+      "amenity": "marketplace",
+      "opening_hours": "We 09:00-19:00; Sa 10:00-20:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357942519",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feira-livre-da-itoupava-central",
+    "kind": "attraction",
+    "name": "Feira Livre da Itoupava Central",
+    "osm": "way/356943515",
+    "geo": {
+      "lat": -26.799993,
+      "lng": -49.086985
+    },
+    "neighborhood": "itoupava-central",
+    "region": "norte",
+    "tags": {
+      "amenity": "marketplace"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356943515",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feira-livre-da-itoupavazinha-ii",
+    "kind": "attraction",
+    "name": "Feira Livre da Itoupavazinha II",
+    "osm": "way/413004386",
+    "geo": {
+      "lat": -26.853375,
+      "lng": -49.120373
+    },
+    "neighborhood": "itoupavazinha",
+    "region": "norte",
+    "tags": {
+      "amenity": "marketplace",
+      "opening_hours": "We 07:00-14:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/413004386",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feira-livre-da-ponta-aguda",
+    "kind": "attraction",
+    "name": "Feira Livre da Ponta Aguda",
+    "osm": "way/545690312",
+    "geo": {
+      "lat": -26.900983,
+      "lng": -49.047231
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Luiz Eleodoro da Silva",
+      "amenity": "marketplace",
+      "opening_hours": "Tu,Sa 05:30-11:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/545690312",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feira-livre-da-velha",
+    "kind": "attraction",
+    "name": "Feira Livre da Velha",
+    "osm": "way/386103005",
+    "geo": {
+      "lat": -26.918381,
+      "lng": -49.095316
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "access": "yes",
+      "amenity": "marketplace",
+      "opening_hours": "Tu 10:00-19:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/386103005",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feira-livre-da-vila-germanica",
+    "kind": "attraction",
+    "name": "Feira Livre da Vila Germânica",
+    "osm": "way/241050249",
+    "geo": {
+      "lat": -26.913901,
+      "lng": -49.084501
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "addr:housenumber": "440",
+      "addr:street": "Rua Humberto de Campos",
+      "amenity": "marketplace",
+      "opening_hours": "Mo,Th 07:00-18:00; Sa 07:00-12:00; Su,PH off"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/241050249",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feira-livre-do-fidelis",
+    "kind": "attraction",
+    "name": "Feira livre do Fidélis",
+    "osm": "node/4139463463",
+    "geo": {
+      "lat": -26.849129,
+      "lng": -49.069331
+    },
+    "neighborhood": "fidelis",
+    "region": "norte",
+    "tags": {
+      "amenity": "marketplace",
+      "opening_hours": "Fr 05:30-12:30"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4139463463",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feirinha-da-servidao",
+    "kind": "attraction",
+    "name": "Feirinha da Servidão",
+    "osm": "node/4612600045",
+    "geo": {
+      "lat": -26.864311,
+      "lng": -49.086469
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "marketplace",
+      "opening_hours": "Sa[3],Su[3] 10:00-19:00; Mo-Fr off",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4612600045",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "feirinha-da-vila",
+    "kind": "attraction",
+    "name": "Feirinha da Vila",
+    "osm": "node/9325746259",
+    "geo": {
+      "lat": -26.724079,
+      "lng": -49.067539
+    },
+    "neighborhood": "vila-itoupava",
+    "region": "norte",
+    "tags": {
+      "amenity": "marketplace",
+      "opening_hours": "Sa[2] 08:00-12:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9325746259",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "fritz-muller",
+    "kind": "attraction",
+    "name": "Fritz Müller",
+    "osm": "node/5521236429",
+    "geo": {
+      "lat": -26.908816,
+      "lng": -49.073066
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5521236429",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "glas-park",
+    "kind": "attraction",
+    "name": "Glas Park",
+    "osm": "way/390344235",
+    "geo": {
+      "lat": -26.892698,
+      "lng": -49.120871
+    },
+    "neighborhood": "salto-weissbach",
+    "region": "velha",
+    "tags": {
+      "addr:housenumber": "233",
+      "addr:street": "Rua Rudolf Roedel",
+      "contact:instagram": "glas.park",
+      "contact:phone": "+55 47 3327-1261",
+      "description": "O Museu do Cristal conta a história da arte de transformar areia e fogo em cristal e de todos os processos pelos quais passa o material. Horário de fabricação: de segunda a sexta-feira das 9h às 13:30. Sábados das 9h às 11h.",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa 09:00-13:00",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/390344235",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "gruta-nossa-senhora-desatadora-dos-nos",
+    "kind": "attraction",
+    "name": "Gruta Nossa Senhora Desatadora dos Nós",
+    "osm": "node/6379858360",
+    "geo": {
+      "lat": -26.90085,
+      "lng": -49.11071
+    },
+    "neighborhood": "escola-agricola",
+    "region": "velha",
+    "tags": {
+      "historic": "wayside_shrine"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6379858360",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "horto-botanico-edith-gaertner",
+    "kind": "attraction",
+    "name": "Horto Botânico Edith Gaertner",
+    "osm": "way/1007128954",
+    "geo": {
+      "lat": -26.922766,
+      "lng": -49.058065
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "opening_hours": "Tu-Fr,PH 10:00-16:00",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1007128954",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ich-blumenau",
+    "kind": "attraction",
+    "name": "Ich ♥ Blumenau",
+    "osm": "node/5471398433",
+    "geo": {
+      "lat": -26.914076,
+      "lng": -49.068735
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5471398433",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ich-blumenau-vorstadt",
+    "kind": "attraction",
+    "name": "Ich ♥ Blumenau",
+    "osm": "node/9291524332",
+    "geo": {
+      "lat": -26.907288,
+      "lng": -49.033324
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9291524332",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ich-garcia",
+    "kind": "attraction",
+    "name": "Ich ♥ Garcia",
+    "osm": "node/5569761829",
+    "geo": {
+      "lat": -26.926631,
+      "lng": -49.056753
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5569761829",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "igreja-do-espirito-santo",
+    "kind": "attraction",
+    "name": "Igreja do Espírito Santo",
+    "osm": "way/523117639",
+    "geo": {
+      "lat": -26.924651,
+      "lng": -49.05562
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "addr:housenumber": "119",
+      "addr:street": "Rua Amazonas",
+      "amenity": "place_of_worship",
+      "contact:phone": "+55 47 3322-2579",
+      "heritage": "yes",
+      "historic": "heritage",
+      "start_date": "1877",
+      "website": "https://www.luteranos.com.br/conteudo_organizacao/blumenau-centro/igreja-do-espirito-santo"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/523117639",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "igreja-universal",
+    "kind": "attraction",
+    "name": "Igreja Universal",
+    "osm": "node/13478183145",
+    "geo": {
+      "lat": -26.94402,
+      "lng": -49.071428
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "amenity": "place_of_worship",
+      "historic": "church"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13478183145",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "locomotiva-h-k-porter",
+    "kind": "attraction",
+    "name": "Locomotiva H. K Porter",
+    "osm": "node/9613578325",
+    "geo": {
+      "lat": -26.914142,
+      "lng": -49.056608
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "historic": "locomotive",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9613578325",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "locomotiva-macuca",
+    "kind": "attraction",
+    "name": "Locomotiva Macuca",
+    "osm": "node/3385994939",
+    "geo": {
+      "lat": -26.914568,
+      "lng": -49.069297
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "locomotive",
+      "tourism": "attraction",
+      "wikidata": "Q10322848",
+      "wikipedia": "pt:Macuca"
+    },
+    "wikidata": {
+      "id": "Q10322848",
+      "description": "old locomotive, tourist attraction in the city of Blumenau",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Macuca",
+      "image": {
+        "file": "Locomotiva Macuca Blumenau SC (26011111957).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Locomotiva_Macuca_Blumenau_SC_%2826011111957%29.jpg/1280px-Locomotiva_Macuca_Blumenau_SC_%2826011111957%29.jpg",
+        "width": 1280,
+        "height": 854,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Locomotiva_Macuca_Blumenau_SC_(26011111957).jpg",
+        "author": "Renato Soares/ MTur Destinos",
+        "license": "Attribution",
+        "license_url": null
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3385994939",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10322848",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "martin-luther",
+    "kind": "attraction",
+    "name": "Martin Luther",
+    "osm": "node/13477982321",
+    "geo": {
+      "lat": -26.921772,
+      "lng": -49.059006
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial",
+      "start_date": "2017-11-10"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13477982321",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mausoleu-doutor-blumenau",
+    "kind": "attraction",
+    "name": "Mausoléu Doutor Blumenau",
+    "osm": "way/360809340",
+    "geo": {
+      "lat": -26.922623,
+      "lng": -49.058895
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua XV de Novembro",
+      "contact:phone": "+55 47 3381-6192",
+      "fee": "no",
+      "opening_hours": "Mo-Su,PH 10:00-16:00",
+      "reservation": "yes",
+      "start_date": "1974",
+      "tourism": "museum",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360809340",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "memorial-arthur-schmidt",
+    "kind": "attraction",
+    "name": "Memorial Arthur Schmidt",
+    "osm": "node/6578826205",
+    "geo": {
+      "lat": -26.730365,
+      "lng": -49.177087
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "849",
+      "addr:street": "Rua Luiz Abry",
+      "contact:phone": "+55 47 3387-0665",
+      "opening_hours": "Mo 12:30-18:00, Tu-Fr 09:00-12:00, 13:00-18:00; Sa 08:30-12:00, 13:00-16:00; Su off",
+      "tourism": "museum",
+      "wikidata": "Q106118215",
+      "wikipedia": "pt:Memorial Arthur Schmidt"
+    },
+    "wikidata": {
+      "id": "Q106118215",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Memorial_Arthur_Schmidt",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6578826205",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q106118215",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "memorial-de-torgelow",
+    "kind": "attraction",
+    "name": "Memorial de Torgelow",
+    "osm": "node/13449355141",
+    "geo": {
+      "lat": -26.704726,
+      "lng": -49.163015
+    },
+    "neighborhood": "testo-rega",
+    "region": "pomerode",
+    "tags": {
+      "fee": "no",
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13449355141",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "memorias-karsten",
+    "kind": "attraction",
+    "name": "Memórias Karsten",
+    "osm": "way/570109262",
+    "geo": {
+      "lat": -26.853008,
+      "lng": -49.155868
+    },
+    "neighborhood": "testo-salto",
+    "region": "norte",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/570109262",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-claus-feldmann",
+    "kind": "attraction",
+    "name": "Mirante Claus Feldmann",
+    "osm": "node/5640581914",
+    "geo": {
+      "lat": -26.718808,
+      "lng": -49.059268
+    },
+    "neighborhood": "vila-itoupava",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5640581914",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-morro-azul",
+    "kind": "attraction",
+    "name": "Mirante Morro Azul",
+    "osm": "node/7763975870",
+    "geo": {
+      "lat": -26.762809,
+      "lng": -49.20434
+    },
+    "neighborhood": "ribeirao-herdt",
+    "region": "pomerode",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7763975870",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-morro-da-turquia",
+    "kind": "attraction",
+    "name": "Mirante Morro da Turquia",
+    "osm": "node/6876124092",
+    "geo": {
+      "lat": -26.739926,
+      "lng": -49.186909
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "description": "View down to Pomerode",
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6876124092",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-morro-do-sapo",
+    "kind": "attraction",
+    "name": "Mirante Morro do Sapo",
+    "osm": "node/7253608481",
+    "geo": {
+      "lat": -27.070087,
+      "lng": -49.104148
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7253608481",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-spitzkopf",
+    "kind": "attraction",
+    "name": "Mirante Spitzkopf",
+    "osm": "node/3725457206",
+    "geo": {
+      "lat": -27.025197,
+      "lng": -49.132555
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3725457206",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-banana",
+    "kind": "attraction",
+    "name": "Morro da Banana",
+    "osm": "node/5732984049",
+    "geo": {
+      "lat": -26.902429,
+      "lng": -49.071679
+    },
+    "neighborhood": "boa-vista",
+    "region": "centro",
+    "tags": {
+      "ele": "166",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5732984049",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-pedreira",
+    "kind": "attraction",
+    "name": "Morro da Pedreira",
+    "osm": "node/3559943798",
+    "geo": {
+      "lat": -26.895421,
+      "lng": -49.051054
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "ele": "100",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3559943798",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-turquia",
+    "kind": "attraction",
+    "name": "Morro da Turquia",
+    "osm": "node/3404138036",
+    "geo": {
+      "lat": -26.744337,
+      "lng": -49.199999
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "ele": "586",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3404138036",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-abacaxi",
+    "kind": "attraction",
+    "name": "Morro do Abacaxi",
+    "osm": "node/4239219301",
+    "geo": {
+      "lat": -26.877851,
+      "lng": -49.044039
+    },
+    "neighborhood": "tribess",
+    "region": "norte",
+    "tags": {
+      "ele": "150",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4239219301",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-aipim",
+    "kind": "attraction",
+    "name": "Morro do Aipim",
+    "osm": "node/4239219302",
+    "geo": {
+      "lat": -26.917455,
+      "lng": -49.0539
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "ele": "100",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4239219302",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-cego",
+    "kind": "attraction",
+    "name": "Morro do Cego",
+    "osm": "node/5290689911",
+    "geo": {
+      "lat": -26.988649,
+      "lng": -49.127748
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "ele": "498",
+      "natural": "peak",
+      "wikidata": "Q22068408"
+    },
+    "wikidata": {
+      "id": "Q22068408",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5290689911",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22068408",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-gato",
+    "kind": "attraction",
+    "name": "Morro do Gato",
+    "osm": "node/7460180300",
+    "geo": {
+      "lat": -26.955364,
+      "lng": -49.107037
+    },
+    "neighborhood": "valparaiso",
+    "region": "garcia",
+    "tags": {
+      "ele": "430",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7460180300",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-sapo",
+    "kind": "attraction",
+    "name": "Morro do Sapo",
+    "osm": "node/7259572768",
+    "geo": {
+      "lat": -27.077102,
+      "lng": -49.103658
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {
+      "ele": "798",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7259572768",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-schmidt",
+    "kind": "attraction",
+    "name": "Morro do Schmidt",
+    "osm": "node/3404138035",
+    "geo": {
+      "lat": -26.672646,
+      "lng": -49.21469
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "ele": "931",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3404138035",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-dos-porcos",
+    "kind": "attraction",
+    "name": "Morro dos Porcos",
+    "osm": "node/5290689789",
+    "geo": {
+      "lat": -26.947972,
+      "lng": -49.097686
+    },
+    "neighborhood": "valparaiso",
+    "region": "garcia",
+    "tags": {
+      "ele": "485",
+      "natural": "peak",
+      "wikidata": "Q22068401"
+    },
+    "wikidata": {
+      "id": "Q22068401",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5290689789",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22068401",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-mini-spitz",
+    "kind": "attraction",
+    "name": "Morro Mini Spitz",
+    "osm": "node/5391168439",
+    "geo": {
+      "lat": -26.993317,
+      "lng": -49.056427
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "ele": "515",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5391168439",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-benetton-harleyro",
+    "kind": "attraction",
+    "name": "Museu Benetton Harleyro",
+    "osm": "node/12981521463",
+    "geo": {
+      "lat": -26.725936,
+      "lng": -49.179696
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "benettonharleyro",
+      "contact:phone": "+55 48 99972-3182",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12981521463",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-da-agua",
+    "kind": "attraction",
+    "name": "Museu da Água",
+    "osm": "way/550239012",
+    "geo": {
+      "lat": -26.910272,
+      "lng": -49.070154
+    },
+    "neighborhood": "boa-vista",
+    "region": "centro",
+    "tags": {
+      "contact:phone": "+55 47 3340-1742",
+      "fee": "no",
+      "opening_hours": "Mo-Su 09:00-18:00 open \"Sem Agendamento\"; Mo-Su 18:00-22:00 open \"Agendamento por email\"",
+      "tourism": "museum",
+      "wikidata": "Q10333723",
+      "wikipedia": "pt:Museu da Água (Blumenau)"
+    },
+    "wikidata": {
+      "id": "Q10333723",
+      "description": "museu na cidade de Blumenau",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_da_%C3%81gua_(Blumenau)",
+      "image": {
+        "file": "Museudaaguablumenau.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Museudaaguablumenau.jpg/1280px-Museudaaguablumenau.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museudaaguablumenau.jpg",
+        "author": "Andrevruas",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/550239012",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10333723",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-da-cerveja",
+    "kind": "attraction",
+    "name": "Museu da Cerveja",
+    "osm": "way/357810176",
+    "geo": {
+      "lat": -26.921612,
+      "lng": -49.058695
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "160",
+      "addr:street": "Rua XV de Novembro",
+      "charge": "30.00 BRL",
+      "contact:instagram": "museudacervejablumenau",
+      "contact:phone": "+55 47 3326-7714",
+      "contact:website": "https://museudacervejadeblumenau.com.br",
+      "opening_hours": "Mo-Su,PH 09:30-16:00; Su[-1] off",
+      "start_date": "1996",
+      "tourism": "museum",
+      "wikidata": "Q17167641",
+      "wikipedia": "pt:Museu da Cerveja (Blumenau)"
+    },
+    "wikidata": {
+      "id": "Q17167641",
+      "description": "museu em Blumenau, Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_da_Cerveja_(Blumenau)",
+      "image": {
+        "file": "Museu da Cerveja (4027738575) (2).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Museu_da_Cerveja_%284027738575%29_%282%29.jpg/1280px-Museu_da_Cerveja_%284027738575%29_%282%29.jpg",
+        "width": 1280,
+        "height": 1707,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museu_da_Cerveja_(4027738575)_(2).jpg",
+        "author": "Luís Guilherme Fernandes Pereira from Rio de Janeiro, Brazil",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357810176",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q17167641",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-da-familia-colonial",
+    "kind": "attraction",
+    "name": "Museu da Família Colonial",
+    "osm": "way/586146176",
+    "geo": {
+      "lat": -26.922381,
+      "lng": -49.057641
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "78",
+      "addr:street": "Alameda Duque de Caxias",
+      "charge": "5BRL",
+      "contact:phone": "+55 47 3381-7516",
+      "description": "O Museu da Família Colonial é constituído por um complexo de três casas tombadas pelo Patrimônio Histórico do Estado de Santa Catarina. Criado em 1967, é responsável por guardar e preservar a cultura material de diversas famílias blumenauenses.",
+      "historic": "building",
+      "opening_hours": "Tu-Su,PH 10:00-16:00",
+      "start_date": "1864",
+      "tourism": "museum",
+      "wikidata": "Q10333678",
+      "wikipedia": "pt:Museu da Família Colonial"
+    },
+    "wikidata": {
+      "id": "Q10333678",
+      "description": "Museu em Blumenau, Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_da_Fam%C3%ADlia_Colonial",
+      "image": {
+        "file": "Museu da Família Colonial.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Museu_da_Fam%C3%ADlia_Colonial.jpg/1280px-Museu_da_Fam%C3%ADlia_Colonial.jpg",
+        "width": 1280,
+        "height": 720,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museu_da_Fam%C3%ADlia_Colonial.jpg",
+        "author": "Patricia Theis Schadrack",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/586146176",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10333678",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-de-arte-de-blumenau",
+    "kind": "attraction",
+    "name": "Museu de Arte de Blumenau",
+    "osm": "node/9291278447",
+    "geo": {
+      "lat": -26.92231,
+      "lng": -49.058627
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "contact:phone": "+55 47 3381-6176",
+      "fee": "no",
+      "opening_hours": "Tu-Fr;PH 10:00-16:00",
+      "reservation": "yes",
+      "tourism": "museum",
+      "wheelchair": "no",
+      "wikidata": "Q56694077"
+    },
+    "wikidata": {
+      "id": "Q56694077",
+      "description": "museu em Blumenau, Santa Catarina",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9291278447",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56694077",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-de-habitos-e-costumes",
+    "kind": "attraction",
+    "name": "Museu de Hábitos e Costumes",
+    "osm": "way/456677411",
+    "geo": {
+      "lat": -26.921289,
+      "lng": -49.057802
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "25",
+      "addr:street": "Rua XV de Novembro",
+      "charge": "5BRL",
+      "contact:phone": "+55 47 3381-7979",
+      "fee": "yes",
+      "historic": "yes",
+      "opening_hours": "Tu-Su,PH 10:00-16:00",
+      "tourism": "museum",
+      "wikidata": "Q56694168"
+    },
+    "wikidata": {
+      "id": "Q56694168",
+      "description": "museu em Blumenau, Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_de_H%C3%A1bitos_e_Costumes",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/456677411",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56694168",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-do-automovel-pomerode",
+    "kind": "attraction",
+    "name": "Museu do Automóvel Pomerode",
+    "osm": "node/6795472186",
+    "geo": {
+      "lat": -26.733782,
+      "lng": -49.173791
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "museudoautomovelpomerode",
+      "contact:phone": "+55 47 3387-0124",
+      "contact:website": "https://museupomerode.com.br",
+      "fee": "yes",
+      "opening_hours": "Mo-Fr 10:00-18:00; Sa-Su 09:00-18:00",
+      "start_date": "2019-06-29",
+      "tourism": "museum",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6795472186",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-do-brinquedo-pomerode",
+    "kind": "attraction",
+    "name": "Museu do Brinquedo Pomerode",
+    "osm": "node/6795403884",
+    "geo": {
+      "lat": -26.733501,
+      "lng": -49.173684
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "museubrinquedopomerode",
+      "contact:phone": "+55 47 3306-7122",
+      "contact:website": "https://museumundodosbrinquedos.com.br",
+      "fee": "yes",
+      "opening_hours": "10:00-18:00",
+      "start_date": "2019-09-06",
+      "tourism": "museum",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6795403884",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-do-cristal-de-blumenau",
+    "kind": "attraction",
+    "name": "Museu do Cristal de Blumenau",
+    "osm": "node/13021460095",
+    "geo": {
+      "lat": -26.888106,
+      "lng": -49.119396
+    },
+    "neighborhood": "salto-weissbach",
+    "region": "velha",
+    "tags": {
+      "contact:instagram": "mozartcrystal",
+      "contact:phone": "+55 47 3209 1813",
+      "contact:website": "https://ingressos.mozartcrystal.com",
+      "fee": "yes",
+      "opening_hours": "Mo-Fr 09:00-18:00; Sa,Su,PH 09:00-13:00",
+      "tourism": "museum",
+      "wikidata": "Q116874874",
+      "wikipedia": "pt:Museu do Cristal de Blumenau"
+    },
+    "wikidata": {
+      "id": "Q116874874",
+      "description": "Museu especializado",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_do_Cristal_de_Blumenau",
+      "image": {
+        "file": "MuseudoCristaldeBlumenau.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/MuseudoCristaldeBlumenau.jpg/1280px-MuseudoCristaldeBlumenau.jpg",
+        "width": 1280,
+        "height": 1707,
+        "page_url": "https://commons.wikimedia.org/wiki/File:MuseudoCristaldeBlumenau.jpg",
+        "author": "GCCVidigal",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13021460095",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q116874874",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-do-marceneiro",
+    "kind": "attraction",
+    "name": "Museu do Marceneiro",
+    "osm": "node/4824186543",
+    "geo": {
+      "lat": -26.7344,
+      "lng": -49.181847
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "525",
+      "addr:street": "Rua Alfredo Hoge",
+      "contact:phone": "+55 47 3387-2073",
+      "opening_hours": "Mo-Fr 09:00-12:00, 13:30-18:00; Sa-Su 09:30-13:00, 14:30-17:00",
+      "start_date": "2005",
+      "tourism": "museum",
+      "wikidata": "Q56694332"
+    },
+    "wikidata": {
+      "id": "Q56694332",
+      "description": "museu em Pomerode, Santa Catarina",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4824186543",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56694332",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-dos-clubes-de-caca-e-tiro",
+    "kind": "attraction",
+    "name": "Museu dos Clubes de Caça e Tiro",
+    "osm": "way/242990377",
+    "geo": {
+      "lat": -26.784319,
+      "lng": -49.085403
+    },
+    "neighborhood": "itoupava-central",
+    "region": "norte",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/242990377",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-haas",
+    "kind": "attraction",
+    "name": "Museu Haas",
+    "osm": "node/13785358456",
+    "geo": {
+      "lat": -26.890774,
+      "lng": -49.10607
+    },
+    "neighborhood": "escola-agricola",
+    "region": "velha",
+    "tags": {
+      "addr:housenumber": "751",
+      "addr:street": "Rua José Deeke",
+      "addr:suburb": "Escola Agrícola",
+      "contact:instagram": "museuhaas",
+      "contact:phone": "+55 47 3222-9918",
+      "contact:website": "https://haas.museum",
+      "opening_hours": "Mo-Fr 13:00-17:00; Sa 08:00-12:00; Su off",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13785358456",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-hering",
+    "kind": "attraction",
+    "name": "Museu Hering",
+    "osm": "way/360892176",
+    "geo": {
+      "lat": -26.925493,
+      "lng": -49.082324
+    },
+    "neighborhood": "bom-retiro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1740",
+      "addr:street": "Rua Hermann Hering",
+      "addr:suburb": "Bom Retiro",
+      "contact:phone": "+55 47 3321-3340",
+      "contact:website": "http://www.museuhering.com.br/",
+      "fee": "no",
+      "historic": "building",
+      "opening_hours": "Tu-Fr 09:00-18:00; Sa,Su,PH 10:00-16:00",
+      "tourism": "museum",
+      "wheelchair": "yes",
+      "wikidata": "Q56694478"
+    },
+    "wikidata": {
+      "id": "Q56694478",
+      "description": "museu em Blumenau, Santa Catarina",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360892176",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56694478",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-interativo-brasil-alemanha",
+    "kind": "attraction",
+    "name": "Museu Interativo Brasil Alemanha",
+    "osm": "node/8957247330",
+    "geo": {
+      "lat": -26.736912,
+      "lng": -49.175774
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "museubrasilalemanha",
+      "contact:phone": "+55 47 3380-9039",
+      "contact:website": "https://museubrasilalemanha.com.br",
+      "fee": "yes",
+      "opening_hours": "Mo-Fr 10:00-19:00; Sa-Su,PH 09:00-19:00",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8957247330",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-pomerano",
+    "kind": "attraction",
+    "name": "Museu Pomerano",
+    "osm": "node/12207053501",
+    "geo": {
+      "lat": -26.737937,
+      "lng": -49.174247
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "111",
+      "addr:street": "Rua Hermann Weege",
+      "addr:suburb": "Centro",
+      "charge": "6.00 BRL",
+      "contact:phone": "+55 47 3387-0408",
+      "contact:website": "https://visitepomerode.com.br/pomerode/museu-pomerano",
+      "fee": "yes",
+      "opening_hours": "closed",
+      "start_date": "2008-07-04",
+      "tourism": "museum",
+      "wheelchair": "yes",
+      "wikidata": "Q56694936",
+      "wikipedia": "pt:Museu Pomerano"
+    },
+    "wikidata": {
+      "id": "Q56694936",
+      "description": "museu em Pomerode, Santa Catarina",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Museu_Pomerano",
+      "image": {
+        "file": "Museupomerano.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Museupomerano.jpg/1280px-Museupomerano.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Museupomerano.jpg",
+        "author": "Andrevruas",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12207053501",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q56694936",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "o-pomerano",
+    "kind": "attraction",
+    "name": "O Pomerano",
+    "osm": "node/4543725224",
+    "geo": {
+      "lat": -26.743679,
+      "lng": -49.174537
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4543725224",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "olavo-bilac",
+    "kind": "attraction",
+    "name": "Olavo Bilac",
+    "osm": "node/5298442053",
+    "geo": {
+      "lat": -26.914676,
+      "lng": -49.068568
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial",
+      "start_date": "1947-9-7"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5298442053",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "osterbaum",
+    "kind": "attraction",
+    "name": "Osterbaum",
+    "osm": "node/5468423153",
+    "geo": {
+      "lat": -26.738595,
+      "lng": -49.174254
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "fee": "no",
+      "tourism": "attraction",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5468423153",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "padre-jose-maria-jacobs",
+    "kind": "attraction",
+    "name": "Padre José Maria Jacobs",
+    "osm": "node/5631517434",
+    "geo": {
+      "lat": -26.919782,
+      "lng": -49.0658
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5631517434",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "palacio-planetapeia",
+    "kind": "attraction",
+    "name": "Palácio Planetapéia",
+    "osm": "way/675073715",
+    "geo": {
+      "lat": -26.912665,
+      "lng": -49.067007
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "71",
+      "addr:street": "Rua das Missões",
+      "contact:website": "https://www.planetapeia.com.br/",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/675073715",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-dos-animais-doutora-lucia-sevegnani",
+    "kind": "attraction",
+    "name": "Parque dos Animais Doutora Lúcia Sevegnani",
+    "osm": "relation/5920823",
+    "geo": {
+      "lat": -26.924734,
+      "lng": -49.057588
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/5920823",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-linear-do-rio-do-testo",
+    "kind": "attraction",
+    "name": "Parque Linear do Rio do Testo",
+    "osm": "way/478184719",
+    "geo": {
+      "lat": -26.737161,
+      "lng": -49.175359
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/478184719",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-municipal-alcantaro-correa",
+    "kind": "attraction",
+    "name": "Parque Municipal Alcântaro Corrêa",
+    "osm": "way/385821014",
+    "geo": {
+      "lat": -26.860171,
+      "lng": -49.082002
+    },
+    "neighborhood": "fidelis",
+    "region": "norte",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes",
+      "opening_hours": "Mo-Su 05:00-22:00",
+      "start_date": "2021-04-12"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/385821014",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-natural-municipal-freymund-germer",
+    "kind": "attraction",
+    "name": "Parque Natural Municipal Freymund Germer",
+    "osm": "way/719532904",
+    "geo": {
+      "lat": -26.762893,
+      "lng": -49.208386
+    },
+    "neighborhood": "ribeirao-herdt",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park",
+      "opening_hours": "Mo-Su 08:00-18:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/719532904",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-prefeito-carlos-curt-zadrozny",
+    "kind": "attraction",
+    "name": "Parque Prefeito Carlos Curt Zadrozny",
+    "osm": "way/158693607",
+    "geo": {
+      "lat": -26.96304,
+      "lng": -49.077548
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "leisure": "park",
+      "opening_hours": "05:00-23:00",
+      "start_date": "2024-09-28"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/158693607",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-ramiro-ruediger",
+    "kind": "attraction",
+    "name": "Parque Ramiro Ruediger",
+    "osm": "relation/4662358",
+    "geo": {
+      "lat": -26.913452,
+      "lng": -49.086907
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park",
+      "lit": "yes",
+      "opening_hours": "Mo-Su 05:00-24:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/4662358",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-vila-germanica",
+    "kind": "attraction",
+    "name": "Parque Vila Germânica",
+    "osm": "relation/5380828",
+    "geo": {
+      "lat": -26.916033,
+      "lng": -49.085085
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "addr:housenumber": "199",
+      "addr:street": "Rua Alberto Stein",
+      "contact:instagram": "vilagermanicaoficial",
+      "contact:phone": "+55 47 3381-7700",
+      "wikidata": "Q10345395",
+      "wikipedia": "pt:Parque Vila Germânica"
+    },
+    "wikidata": {
+      "id": "Q10345395",
+      "description": "parque de exposições de feiras e eventos em Blumenau",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Parque_Vila_Germ%C3%A2nica",
+      "image": {
+        "file": "Blumenau sc - panoramio (18).jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Blumenau_sc_-_panoramio_%2818%29.jpg/1280px-Blumenau_sc_-_panoramio_%2818%29.jpg",
+        "width": 1280,
+        "height": 960,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Blumenau_sc_-_panoramio_(18).jpg",
+        "author": "Roberto de vasconcel…",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/5380828",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10345395",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pastor-edgar-liesenberg",
+    "kind": "attraction",
+    "name": "Pastor Edgar Liesenberg",
+    "osm": "node/4334916602",
+    "geo": {
+      "lat": -26.738561,
+      "lng": -49.17847
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4334916602",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pedra-maidridade",
+    "kind": "attraction",
+    "name": "Pedra Maidridade",
+    "osm": "node/9291278463",
+    "geo": {
+      "lat": -26.922438,
+      "lng": -49.059138
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial",
+      "start_date": "1880"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9291278463",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "placa-comemorativa-rua-copacabana",
+    "kind": "attraction",
+    "name": "Placa comemorativa Rua Copacabana",
+    "osm": "node/6553770752",
+    "geo": {
+      "lat": -26.892353,
+      "lng": -49.049877
+    },
+    "neighborhood": "nova-esperanca",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6553770752",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "placa-comemorativa-rua-david-manarim",
+    "kind": "attraction",
+    "name": "Placa comemorativa Rua David Manarim",
+    "osm": "node/6553770753",
+    "geo": {
+      "lat": -26.892476,
+      "lng": -49.049825
+    },
+    "neighborhood": "nova-esperanca",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6553770753",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "placa-comemorativa-rua-veneza",
+    "kind": "attraction",
+    "name": "Placa comemorativa rua Veneza",
+    "osm": "node/6553770754",
+    "geo": {
+      "lat": -26.89252,
+      "lng": -49.049306
+    },
+    "neighborhood": "nova-esperanca",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6553770754",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pomerode",
+    "kind": "attraction",
+    "name": "Pomerode",
+    "osm": "node/5441387864",
+    "geo": {
+      "lat": -26.747274,
+      "lng": -49.175898
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "tourism": "attraction",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5441387864",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pomerode-centro",
+    "kind": "attraction",
+    "name": "Pomerode",
+    "osm": "node/5441387865",
+    "geo": {
+      "lat": -26.743462,
+      "lng": -49.174428
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "tourism": "attraction",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5441387865",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ponte-aldo-pereira-de-andrade",
+    "kind": "attraction",
+    "name": "Ponte Aldo Pereira de Andrade",
+    "osm": "way/376590576",
+    "geo": {
+      "lat": -26.912972,
+      "lng": -49.067464
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/376590576",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ponte-de-ferro",
+    "kind": "attraction",
+    "name": "Ponte de Ferro",
+    "osm": "way/52241830",
+    "geo": {
+      "lat": -26.912953,
+      "lng": -49.067458
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "description": "Foi construída com material importado da Alemanha e inaugurada em 1931. Até meados de 1970, serviu de passagem para o trem que ia de Blumenau a Itajaí, transportando alimentos e produtos industrializados.",
+      "historic": "bridge",
+      "start_date": "1931",
+      "surface": "asphalt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/52241830",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ponte-de-granito-rosa",
+    "kind": "attraction",
+    "name": "Ponte de Granito Rosa",
+    "osm": "way/996921803",
+    "geo": {
+      "lat": -26.897439,
+      "lng": -49.077412
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "historic": "bridge",
+      "start_date": "1909-05-03"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/996921803",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ponto-de-ferro",
+    "kind": "attraction",
+    "name": "Ponto de Ferro",
+    "osm": "way/996921804",
+    "geo": {
+      "lat": -26.897467,
+      "lng": -49.077473
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "historic": "bridge"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/996921804",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "portal-da-vila-germanica",
+    "kind": "attraction",
+    "name": "Portal da Vila Germânica",
+    "osm": "way/361445261",
+    "geo": {
+      "lat": -26.914632,
+      "lng": -49.085028
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/361445261",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-adao-policarpo-coelho",
+    "kind": "attraction",
+    "name": "Praça Adão Policarpo Coelho",
+    "osm": "way/515083270",
+    "geo": {
+      "lat": -26.967952,
+      "lng": -49.069395
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083270",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-adir-schneider",
+    "kind": "attraction",
+    "name": "Praça Adir Schneider",
+    "osm": "way/515083281",
+    "geo": {
+      "lat": -26.901043,
+      "lng": -49.047168
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083281",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-agnelo-paulo-lanser",
+    "kind": "attraction",
+    "name": "Praça Agnelo Paulo Lanser",
+    "osm": "way/428830474",
+    "geo": {
+      "lat": -26.874772,
+      "lng": -49.055485
+    },
+    "neighborhood": "tribess",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/428830474",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-alberto-liesenberg",
+    "kind": "attraction",
+    "name": "Praça Alberto Liesenberg",
+    "osm": "way/590891813",
+    "geo": {
+      "lat": -26.8016,
+      "lng": -49.088927
+    },
+    "neighborhood": "itoupava-central",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590891813",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-amsterdam",
+    "kind": "attraction",
+    "name": "Praça Amsterdam",
+    "osm": "way/1116752509",
+    "geo": {
+      "lat": -26.856528,
+      "lng": -49.12783
+    },
+    "neighborhood": "itoupavazinha",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1116752509",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-antenor-carvalho",
+    "kind": "attraction",
+    "name": "Praça Antenor Carvalho",
+    "osm": "way/456382136",
+    "geo": {
+      "lat": -26.911933,
+      "lng": -49.11259
+    },
+    "neighborhood": "agua-verde",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/456382136",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-aprisio-sebastiao-de-souza",
+    "kind": "attraction",
+    "name": "Praça Aprísio Sebastião de Souza",
+    "osm": "way/498065928",
+    "geo": {
+      "lat": -26.890089,
+      "lng": -49.088092
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/498065928",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-arnaldo-machado-da-veiga",
+    "kind": "attraction",
+    "name": "Praça Arnaldo Machado da Veiga",
+    "osm": "way/357933251",
+    "geo": {
+      "lat": -26.892851,
+      "lng": -49.098689
+    },
+    "neighborhood": "escola-agricola",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357933251",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-arno-bernardes",
+    "kind": "attraction",
+    "name": "Praça Arno Bernardes",
+    "osm": "way/279473667",
+    "geo": {
+      "lat": -26.902581,
+      "lng": -49.089484
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/279473667",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-baden-powell",
+    "kind": "attraction",
+    "name": "Praça Baden-Powell",
+    "osm": "way/1457371593",
+    "geo": {
+      "lat": -26.926927,
+      "lng": -49.050955
+    },
+    "neighborhood": "ribeirao-fresco",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "start_date": "2025-05"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1457371593",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-bernardo-wolfgang-werner",
+    "kind": "attraction",
+    "name": "Praça Bernardo Wolfgang Werner",
+    "osm": "way/496537215",
+    "geo": {
+      "lat": -26.900375,
+      "lng": -49.079155
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/496537215",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-bertha-repsold-blumenau",
+    "kind": "attraction",
+    "name": "Praça Bertha Repsold Blumenau",
+    "osm": "way/360809336",
+    "geo": {
+      "lat": -26.922468,
+      "lng": -49.059078
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360809336",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-bruxelas",
+    "kind": "attraction",
+    "name": "Praça Bruxelas",
+    "osm": "way/349944507",
+    "geo": {
+      "lat": -26.884034,
+      "lng": -49.077825
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/349944507",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-champs-elisee-i",
+    "kind": "attraction",
+    "name": "Praça Champs Elisee I",
+    "osm": "way/515083260",
+    "geo": {
+      "lat": -26.9252,
+      "lng": -49.112247
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083260",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-cirillo-theiss",
+    "kind": "attraction",
+    "name": "Praça Cirillo Theiss",
+    "osm": "way/284278891",
+    "geo": {
+      "lat": -26.934499,
+      "lng": -49.130965
+    },
+    "neighborhood": "velha-central",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/284278891",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-civica",
+    "kind": "attraction",
+    "name": "Praça Cívica",
+    "osm": "relation/6966720",
+    "geo": {
+      "lat": -26.913785,
+      "lng": -49.069452
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6966720",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-claus-feldmann",
+    "kind": "attraction",
+    "name": "Praça Claus Feldmann",
+    "osm": "way/443124067",
+    "geo": {
+      "lat": -26.724561,
+      "lng": -49.067387
+    },
+    "neighborhood": "vila-itoupava",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/443124067",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-comendador-george-buatim",
+    "kind": "attraction",
+    "name": "Praça Comendador George Buatim",
+    "osm": "way/1154855821",
+    "geo": {
+      "lat": -26.906023,
+      "lng": -49.131816
+    },
+    "neighborhood": "agua-verde",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1154855821",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-curt-hering",
+    "kind": "attraction",
+    "name": "Praça Curt Hering",
+    "osm": "way/446383693",
+    "geo": {
+      "lat": -26.925499,
+      "lng": -49.069204
+    },
+    "neighborhood": "bom-retiro",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/446383693",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-curt-probst",
+    "kind": "attraction",
+    "name": "Praça Curt Probst",
+    "osm": "way/515083290",
+    "geo": {
+      "lat": -26.915587,
+      "lng": -49.064561
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083290",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-curt-schoenfelder",
+    "kind": "attraction",
+    "name": "Praça Curt Schoenfelder",
+    "osm": "way/468087984",
+    "geo": {
+      "lat": -26.887541,
+      "lng": -49.074878
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/468087984",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-leitura",
+    "kind": "attraction",
+    "name": "Praça da Leitura",
+    "osm": "way/521654415",
+    "geo": {
+      "lat": -26.894388,
+      "lng": -49.084424
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/521654415",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-de-greifswald",
+    "kind": "attraction",
+    "name": "Praça de Greifswald",
+    "osm": "way/506142870",
+    "geo": {
+      "lat": -26.741575,
+      "lng": -49.175335
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/506142870",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-denise-michel",
+    "kind": "attraction",
+    "name": "Praça Denise Michel",
+    "osm": "way/590886965",
+    "geo": {
+      "lat": -26.927995,
+      "lng": -49.124049
+    },
+    "neighborhood": "velha-central",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590886965",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-boticario",
+    "kind": "attraction",
+    "name": "Praça do Boticário",
+    "osm": "way/515083285",
+    "geo": {
+      "lat": -26.931298,
+      "lng": -49.063446
+    },
+    "neighborhood": "jardim-blumenau",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083285",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-do-rotary",
+    "kind": "attraction",
+    "name": "Praça do Rotary",
+    "osm": "relation/5887659",
+    "geo": {
+      "lat": -26.906402,
+      "lng": -49.08465
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "surface": "paving_stones"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/5887659",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-dom-pedro-ii",
+    "kind": "attraction",
+    "name": "Praça Dom Pedro II",
+    "osm": "way/491940517",
+    "geo": {
+      "lat": -26.925384,
+      "lng": -49.065473
+    },
+    "neighborhood": "bom-retiro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/491940517",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-dos-musicos-alfredo-hering",
+    "kind": "attraction",
+    "name": "Praça dos Músicos Alfredo Hering",
+    "osm": "way/229683589",
+    "geo": {
+      "lat": -26.889994,
+      "lng": -49.087234
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/229683589",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-doutor-alfredo-hoes",
+    "kind": "attraction",
+    "name": "Praça Doutor Alfredo Hoes",
+    "osm": "way/590891807",
+    "geo": {
+      "lat": -26.72906,
+      "lng": -49.067525
+    },
+    "neighborhood": "vila-itoupava",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590891807",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-doutor-blumenau",
+    "kind": "attraction",
+    "name": "Praça Doutor Blumenau",
+    "osm": "way/350701641",
+    "geo": {
+      "lat": -26.922094,
+      "lng": -49.06107
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/350701641",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-doutor-fritz-muller",
+    "kind": "attraction",
+    "name": "Praça Doutor Fritz Müller",
+    "osm": "way/350701642",
+    "geo": {
+      "lat": -26.908819,
+      "lng": -49.073157
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/350701642",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-duque-de-caxias",
+    "kind": "attraction",
+    "name": "Praça Duque de Caxias",
+    "osm": "way/390699093",
+    "geo": {
+      "lat": -26.94812,
+      "lng": -49.072209
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/390699093",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-egon-bahr",
+    "kind": "attraction",
+    "name": "Praça Egon Bahr",
+    "osm": "relation/7910714",
+    "geo": {
+      "lat": -26.805121,
+      "lng": -49.165115
+    },
+    "neighborhood": "testo-central",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park",
+      "start_date": "2000-12",
+      "surface": "grass"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7910714",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-elsa-achterberg-behling",
+    "kind": "attraction",
+    "name": "Praça Elsa Achterberg Behling",
+    "osm": "way/1483984502",
+    "geo": {
+      "lat": -26.677558,
+      "lng": -49.152012
+    },
+    "neighborhood": "rega",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1483984502",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-erwin-zastrow",
+    "kind": "attraction",
+    "name": "Praça Erwin Zastrow",
+    "osm": "way/642034679",
+    "geo": {
+      "lat": -26.707182,
+      "lng": -49.164507
+    },
+    "neighborhood": "testo-rega",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/642034679",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-eugen-pawlowsky",
+    "kind": "attraction",
+    "name": "Praça Eugen Pawlowsky",
+    "osm": "way/590886970",
+    "geo": {
+      "lat": -26.87559,
+      "lng": -49.08473
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590886970",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-felix-machado-da-luz",
+    "kind": "attraction",
+    "name": "Praça Félix Machado da Luz",
+    "osm": "way/357257696",
+    "geo": {
+      "lat": -26.911048,
+      "lng": -49.074862
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357257696",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-flavio-rosa",
+    "kind": "attraction",
+    "name": "Praça Flávio Rosa",
+    "osm": "way/1458411858",
+    "geo": {
+      "lat": -26.919602,
+      "lng": -49.094684
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1458411858",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-frederico-weiers",
+    "kind": "attraction",
+    "name": "Praça Frederico Weiers",
+    "osm": "way/491940501",
+    "geo": {
+      "lat": -26.900872,
+      "lng": -49.066635
+    },
+    "neighborhood": "boa-vista",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/491940501",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-frieda-zadrozny",
+    "kind": "attraction",
+    "name": "Praça Frieda Zadrozny",
+    "osm": "way/515083292",
+    "geo": {
+      "lat": -26.930198,
+      "lng": -49.065556
+    },
+    "neighborhood": "jardim-blumenau",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083292",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-fritz-fischer",
+    "kind": "attraction",
+    "name": "Praça Fritz Fischer",
+    "osm": "relation/7014197",
+    "geo": {
+      "lat": -26.762652,
+      "lng": -49.169975
+    },
+    "neighborhood": "ribeirao-herdt",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park",
+      "start_date": "2013-08",
+      "surface": "grass"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7014197",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-geraldo-pedrini",
+    "kind": "attraction",
+    "name": "Praça Geraldo Pedrini",
+    "osm": "way/450010925",
+    "geo": {
+      "lat": -26.755876,
+      "lng": -49.178062
+    },
+    "neighborhood": "ribeirao-clara",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park",
+      "start_date": "2008-05-25"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/450010925",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-governador-jorge-lacerda",
+    "kind": "attraction",
+    "name": "Praça Governador Jorge Lacerda",
+    "osm": "way/61136262",
+    "geo": {
+      "lat": -26.888251,
+      "lng": -49.082907
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/61136262",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-guilherme-krumenauer",
+    "kind": "attraction",
+    "name": "Praça Guilherme Krumenauer",
+    "osm": "way/515083280",
+    "geo": {
+      "lat": -26.913517,
+      "lng": -49.066346
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083280",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-hans-erns-schmidt",
+    "kind": "attraction",
+    "name": "Praça Hans Erns Schmidt",
+    "osm": "relation/7014217",
+    "geo": {
+      "lat": -26.731637,
+      "lng": -49.176974
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7014217",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-hellmuth-schoenau",
+    "kind": "attraction",
+    "name": "Praça Hellmuth Schoenau",
+    "osm": "relation/7814383",
+    "geo": {
+      "lat": -26.887105,
+      "lng": -49.083625
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/7814383",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-herbert-hermann-hornburg",
+    "kind": "attraction",
+    "name": "Praça Herbert Hermann Hornburg",
+    "osm": "way/522970917",
+    "geo": {
+      "lat": -26.691844,
+      "lng": -49.160645
+    },
+    "neighborhood": "rega",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/522970917",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-herbert-jacobsen",
+    "kind": "attraction",
+    "name": "Praça Herbert Jacobsen",
+    "osm": "way/498065929",
+    "geo": {
+      "lat": -26.881863,
+      "lng": -49.090518
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/498065929",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-hercilio-luz",
+    "kind": "attraction",
+    "name": "Praça Hercílio Luz",
+    "osm": "way/350701643",
+    "geo": {
+      "lat": -26.921731,
+      "lng": -49.058924
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes",
+      "tourism": "attraction",
+      "wikidata": "Q65970022"
+    },
+    "wikidata": {
+      "id": "Q65970022",
+      "description": "Bem tombado pela Fundação Catarinense de Cultura na cidade de Blumenau",
+      "wikipedia_url": null,
+      "image": {
+        "file": "Blumenau by Totonho Barreto and Kátia C. Oliveira 013.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Blumenau_by_Totonho_Barreto_and_K%C3%A1tia_C._Oliveira_013.jpg/1280px-Blumenau_by_Totonho_Barreto_and_K%C3%A1tia_C._Oliveira_013.jpg",
+        "width": 1280,
+        "height": 622,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Blumenau_by_Totonho_Barreto_and_K%C3%A1tia_C._Oliveira_013.jpg",
+        "author": "Ajmcbarreto",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/350701643",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q65970022",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-hermelino-borges-de-jesus",
+    "kind": "attraction",
+    "name": "Praça Hermelino Borges de Jesus",
+    "osm": "way/456849850",
+    "geo": {
+      "lat": -26.909528,
+      "lng": -49.12204
+    },
+    "neighborhood": "agua-verde",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/456849850",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-jacob-mueller",
+    "kind": "attraction",
+    "name": "Praça Jacob Mueller",
+    "osm": "way/515083273",
+    "geo": {
+      "lat": -26.997281,
+      "lng": -49.069348
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083273",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-joao-vieira",
+    "kind": "attraction",
+    "name": "Praça João Vieira",
+    "osm": "way/515083268",
+    "geo": {
+      "lat": -26.912701,
+      "lng": -49.050424
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083268",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-johan-peter-wagner",
+    "kind": "attraction",
+    "name": "Praça Johan Peter Wagner",
+    "osm": "way/572756427",
+    "geo": {
+      "lat": -26.907311,
+      "lng": -49.033425
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/572756427",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-jorge-lacerda",
+    "kind": "attraction",
+    "name": "Praça Jorge Lacerda",
+    "osm": "relation/6461986",
+    "geo": {
+      "lat": -26.743011,
+      "lng": -49.174902
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6461986",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-jose-manoel-do-nascimento",
+    "kind": "attraction",
+    "name": "Praça José Manoel do Nascimento",
+    "osm": "way/404495502",
+    "geo": {
+      "lat": -26.902495,
+      "lng": -49.067771
+    },
+    "neighborhood": "boa-vista",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/404495502",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-josil-sebastiao-olinger",
+    "kind": "attraction",
+    "name": "Praça Josil Sebastião Olinger",
+    "osm": "way/515083267",
+    "geo": {
+      "lat": -26.903489,
+      "lng": -49.03672
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083267",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-juscelino-kubitschek-de-oliveira",
+    "kind": "attraction",
+    "name": "Praça Juscelino Kubitschek de Oliveira",
+    "osm": "relation/6360510",
+    "geo": {
+      "lat": -26.92006,
+      "lng": -49.060945
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "description": "O apelido Prainha se origina da faixa de areia existente no local, até meados da década de 80 e utilizada como praia por parte da população.",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6360510",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-lauro-guenther",
+    "kind": "attraction",
+    "name": "Praça Lauro Guenther",
+    "osm": "relation/9239458",
+    "geo": {
+      "lat": -26.722989,
+      "lng": -49.203976
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park",
+      "surface": "grass"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/9239458",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-maestro-heinz-geyer",
+    "kind": "attraction",
+    "name": "Praça Maestro Heinz Geyer",
+    "osm": "way/515083291",
+    "geo": {
+      "lat": -26.931403,
+      "lng": -49.065072
+    },
+    "neighborhood": "jardim-blumenau",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083291",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-manoel-batista",
+    "kind": "attraction",
+    "name": "Praça Manoel Batista",
+    "osm": "way/755290843",
+    "geo": {
+      "lat": -26.879369,
+      "lng": -49.115208
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Manoel Batista",
+      "addr:suburb": "Itoupava Norte",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/755290843",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-marechal-mascarenhas-de-moraes",
+    "kind": "attraction",
+    "name": "Praça Marechal Mascarenhas de Moraes",
+    "osm": "way/352100598",
+    "geo": {
+      "lat": -26.926738,
+      "lng": -49.056614
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/352100598",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-maria-matilde-dos-santos",
+    "kind": "attraction",
+    "name": "Praça Maria Matilde dos Santos",
+    "osm": "way/590886964",
+    "geo": {
+      "lat": -26.918901,
+      "lng": -49.10921
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590886964",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-martinho-cardoso-da-veiga",
+    "kind": "attraction",
+    "name": "Praça Martinho Cardoso da Veiga",
+    "osm": "way/60786740",
+    "geo": {
+      "lat": -26.910249,
+      "lng": -49.082325
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/60786740",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-osni-amaro-de-souza",
+    "kind": "attraction",
+    "name": "Praça Osni Amaro de Souza",
+    "osm": "way/1423019149",
+    "geo": {
+      "lat": -26.925002,
+      "lng": -49.071836
+    },
+    "neighborhood": "bom-retiro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "start_date": "2025-08-16"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1423019149",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-otto-blaesing",
+    "kind": "attraction",
+    "name": "Praça Otto Blaesing",
+    "osm": "way/515083283",
+    "geo": {
+      "lat": -26.887692,
+      "lng": -49.106279
+    },
+    "neighborhood": "do-salto",
+    "region": "velha",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083283",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-papa-joao-paulo-i",
+    "kind": "attraction",
+    "name": "Praça Papa João Paulo I",
+    "osm": "way/352158345",
+    "geo": {
+      "lat": -26.939233,
+      "lng": -49.067551
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/352158345",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-presidente-getulio-vargas",
+    "kind": "attraction",
+    "name": "Praça Presidente Getúlio Vargas",
+    "osm": "way/352158325",
+    "geo": {
+      "lat": -26.961675,
+      "lng": -49.065881
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/352158325",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-professor-joao-mosimann",
+    "kind": "attraction",
+    "name": "Praça Professor João Mosimann",
+    "osm": "way/353961876",
+    "geo": {
+      "lat": -26.918781,
+      "lng": -49.066068
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park",
+      "lit": "yes",
+      "surface": "paving_stones"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/353961876",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-professor-jose-ferreira-da-silva",
+    "kind": "attraction",
+    "name": "Praça Professor José Ferreira da Silva",
+    "osm": "way/150775880",
+    "geo": {
+      "lat": -26.901053,
+      "lng": -49.046417
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/150775880",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-professor-max-kreibich",
+    "kind": "attraction",
+    "name": "Praça Professor Max Kreibich",
+    "osm": "way/515083264",
+    "geo": {
+      "lat": -26.900835,
+      "lng": -49.041084
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083264",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-ralf-fuhrmann",
+    "kind": "attraction",
+    "name": "Praça Ralf Fuhrmann",
+    "osm": "way/498065931",
+    "geo": {
+      "lat": -26.901678,
+      "lng": -49.0772
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/498065931",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-ralf-karsten",
+    "kind": "attraction",
+    "name": "Praça Ralf Karsten",
+    "osm": "way/1501076224",
+    "geo": {
+      "lat": -26.852806,
+      "lng": -49.153695
+    },
+    "neighborhood": "testo-salto",
+    "region": "norte",
+    "tags": {
+      "leisure": "park",
+      "start_date": "2026-04-16"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1501076224",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-raphael-luciani",
+    "kind": "attraction",
+    "name": "Praça Raphael Luciani",
+    "osm": "way/515083269",
+    "geo": {
+      "lat": -26.8759,
+      "lng": -49.058673
+    },
+    "neighborhood": "tribess",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083269",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-renato-luiz-maba",
+    "kind": "attraction",
+    "name": "Praça Renato Luiz Maba",
+    "osm": "way/967924474",
+    "geo": {
+      "lat": -26.848187,
+      "lng": -49.075545
+    },
+    "neighborhood": "fidelis",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/967924474",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-ronaldo-a-niemeyer",
+    "kind": "attraction",
+    "name": "Praça Ronaldo A. Niemeyer",
+    "osm": "way/515083282",
+    "geo": {
+      "lat": -26.914848,
+      "lng": -49.062331
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083282",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-theodor-julios-karl-darius",
+    "kind": "attraction",
+    "name": "Praça Theodor Julios Karl Darius",
+    "osm": "way/515083288",
+    "geo": {
+      "lat": -26.921176,
+      "lng": -49.057701
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083288",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-tio-duda",
+    "kind": "attraction",
+    "name": "Praça Tio Duda",
+    "osm": "way/383288281",
+    "geo": {
+      "lat": -26.86145,
+      "lng": -49.051288
+    },
+    "neighborhood": "fortaleza-alta",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/383288281",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-toca-da-onca",
+    "kind": "attraction",
+    "name": "Praça Toca da Onça",
+    "osm": "way/590886968",
+    "geo": {
+      "lat": -26.891068,
+      "lng": -49.055786
+    },
+    "neighborhood": "nova-esperanca",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/590886968",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-torgelow",
+    "kind": "attraction",
+    "name": "Praça Torgelow",
+    "osm": "way/1317247606",
+    "geo": {
+      "lat": -26.704663,
+      "lng": -49.162981
+    },
+    "neighborhood": "testo-rega",
+    "region": "pomerode",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1317247606",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-vereador-bruno-sell",
+    "kind": "attraction",
+    "name": "Praça Vereador Bruno Sell",
+    "osm": "way/1415868936",
+    "geo": {
+      "lat": -26.71817,
+      "lng": -49.20485
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "500",
+      "addr:street": "Rua Leopoldo Blaese",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1415868936",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-vereador-max-haufe",
+    "kind": "attraction",
+    "name": "Praça Vereador Max Haufe",
+    "osm": "way/515083259",
+    "geo": {
+      "lat": -26.724151,
+      "lng": -49.067537
+    },
+    "neighborhood": "vila-itoupava",
+    "region": "norte",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/515083259",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-victor-konder",
+    "kind": "attraction",
+    "name": "Praça Victor Konder",
+    "osm": "way/473845653",
+    "geo": {
+      "lat": -26.914195,
+      "lng": -49.068948
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/473845653",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-walmor-barbieri",
+    "kind": "attraction",
+    "name": "Praça Walmor Barbieri",
+    "osm": "way/487232119",
+    "geo": {
+      "lat": -26.912534,
+      "lng": -49.049843
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/487232119",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-washington-luiz",
+    "kind": "attraction",
+    "name": "Praça Washington Luiz",
+    "osm": "way/357186139",
+    "geo": {
+      "lat": -26.918727,
+      "lng": -49.089938
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357186139",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-wilheim-becker",
+    "kind": "attraction",
+    "name": "Praça Wilheim Becker",
+    "osm": "way/367317145",
+    "geo": {
+      "lat": -26.907804,
+      "lng": -49.067056
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/367317145",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "prefeitura-municipal-de-blumenau",
+    "kind": "attraction",
+    "name": "Prefeitura Municipal de Blumenau",
+    "osm": "way/96760975",
+    "geo": {
+      "lat": -26.913885,
+      "lng": -49.069119
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2",
+      "addr:street": "Praça Victor Konder",
+      "amenity": "townhall",
+      "contact:instagram": "prefeiturabnu",
+      "contact:phone": "+55 47 3381-6000",
+      "contact:website": "https://blumenau.sc.gov.br",
+      "description": "Horário de atendimento da Praça do Cidadão: 8h às 17h",
+      "historic": "architecture",
+      "opening_hours": "Mo-Fr 08:00-12:00,13:30-17:30; Sa,Su,PH off"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/96760975",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "spitzkopf",
+    "kind": "attraction",
+    "name": "Spitzkopf",
+    "osm": "node/1615014960",
+    "geo": {
+      "lat": -27.025566,
+      "lng": -49.132876
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {
+      "ele": "920",
+      "natural": "peak",
+      "wikidata": "Q10332421",
+      "wikipedia": "pt:Morro Spitzkopf"
+    },
+    "wikidata": {
+      "id": "Q10332421",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Morro_Spitzkopf",
+      "image": {
+        "file": "Morro Spitzkopf.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Morro_Spitzkopf.jpg/1280px-Morro_Spitzkopf.jpg",
+        "width": 1280,
+        "height": 957,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Morro_Spitzkopf.jpg",
+        "author": "Emerson Verissimo",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1615014960",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10332421",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "teatro-carlos-gomes",
+    "kind": "attraction",
+    "name": "Teatro Carlos Gomes",
+    "osm": "way/96949322",
+    "geo": {
+      "lat": -26.918521,
+      "lng": -49.068032
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1181",
+      "addr:street": "Rua XV de Novembro",
+      "addr:suburb": "Centro",
+      "amenity": "theatre",
+      "contact:instagram": "teatrocarlosgomesblumenau",
+      "contact:phone": "+55 47 3037-3400;+55 47 3144-7166",
+      "contact:website": "https://teatrocarlosgomes.com.br",
+      "wikidata": "Q65088532",
+      "wikipedia": "pt:Teatro Carlos Gomes (Blumenau)"
+    },
+    "wikidata": {
+      "id": "Q65088532",
+      "description": "teatro de Bumenau, Brasil",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Teatro_Carlos_Gomes_(Blumenau)",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/96949322",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q65088532",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "tour-nugali",
+    "kind": "attraction",
+    "name": "Tour Nugali",
+    "osm": "node/8971296846",
+    "geo": {
+      "lat": -26.677117,
+      "lng": -49.182481
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "4848",
+      "addr:street": "Rua Testo Alto",
+      "addr:suburb": "Testo Alto",
+      "contact:instagram": "nugalichocolates",
+      "contact:phone": "+55 47 3387-3468",
+      "contact:website": "https://nugali.com.br",
+      "fee": "yes",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 09:00-18:00",
+      "reservation": "no",
+      "tourism": "attraction",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8971296846",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-natureza-testo-alto",
+    "kind": "attraction",
+    "name": "Trilha da Natureza",
+    "osm": "way/1230992025",
+    "geo": {
+      "lat": -26.653879,
+      "lng": -49.190851
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "trilhadanaturezasc",
+      "contact:phone": "+55 47 99286-0173",
+      "fee": "yes",
+      "internet_access": "wlan",
+      "reservation": "recommended",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1230992025",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vapor-blumenau",
+    "kind": "attraction",
+    "name": "Vapor Blumenau",
+    "osm": "way/495013339",
+    "geo": {
+      "lat": -26.919859,
+      "lng": -49.060877
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "historic": "ship",
+      "reservation": "no",
+      "tourism": "attraction",
+      "wikidata": "Q10389188",
+      "wikipedia": "pt:Vapor Blumenau"
+    },
+    "wikidata": {
+      "id": "Q10389188",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Vapor_Blumenau",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/495013339",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10389188",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "victor-konder",
+    "kind": "attraction",
+    "name": "Victor Konder",
+    "osm": "node/5582892951",
+    "geo": {
+      "lat": -26.914851,
+      "lng": -49.06962
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5582892951",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "zugplast",
+    "kind": "attraction",
+    "name": "Zugplast",
+    "osm": "way/1044811154",
+    "geo": {
+      "lat": -26.913881,
+      "lng": -49.056513
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "access": "yes",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1044811154",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

@@ -1,0 +1,535 @@
+[
+  {
+    "id": "trilha-da-casa-do-mel",
+    "kind": "trail",
+    "name": "Trilha da Casa do Mel",
+    "osm": "way/778111303",
+    "geo": {
+      "lat": -27.11678,
+      "lng": -49.103782
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/778111303",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-chuva",
+    "kind": "trail",
+    "name": "Trilha da Chuva",
+    "osm": "way/777338882",
+    "geo": {
+      "lat": -27.055711,
+      "lng": -49.082697
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/777338882",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-garganta",
+    "kind": "trail",
+    "name": "Trilha da Garganta",
+    "osm": "way/778372589",
+    "geo": {
+      "lat": -27.048944,
+      "lng": -49.092343
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/778372589",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-natureza",
+    "kind": "trail",
+    "name": "Trilha da Natureza",
+    "osm": "way/1134173653",
+    "geo": {
+      "lat": -26.654094,
+      "lng": -49.195118
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "lit": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1134173653",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-navalha",
+    "kind": "trail",
+    "name": "Trilha da Navalha",
+    "osm": "way/547538106",
+    "geo": {
+      "lat": -26.989056,
+      "lng": -49.048179
+    },
+    "neighborhood": "da-gloria",
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/547538106",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-represa",
+    "kind": "trail",
+    "name": "Trilha da Represa",
+    "osm": "way/261316423",
+    "geo": {
+      "lat": -27.00818,
+      "lng": -49.11205
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/261316423",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-saude",
+    "kind": "trail",
+    "name": "Trilha da Saúde",
+    "osm": "way/474068060",
+    "geo": {
+      "lat": -26.746828,
+      "lng": -49.17869
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "opening_hours": "06:00-20:00",
+      "surface": "fine_gravel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/474068060",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/474068061",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/474068062",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/474068063",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/499997677",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1295515119",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-terceira-vargem",
+    "kind": "trail",
+    "name": "Trilha da Terceira Vargem",
+    "osm": "way/778578065",
+    "geo": {
+      "lat": -27.0621,
+      "lng": -49.104033
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {
+      "access": "permit"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/778578065",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-da-travessia-das-nascentes",
+    "kind": "trail",
+    "name": "Trilha da Travessia das Nascentes",
+    "osm": "way/784450010",
+    "geo": {
+      "lat": -27.042232,
+      "lng": -49.132458
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {
+      "access": "permit"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/784450010",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-das-lagoas",
+    "kind": "trail",
+    "name": "Trilha das Lagoas",
+    "osm": "way/777338884",
+    "geo": {
+      "lat": -27.058294,
+      "lng": -49.089049
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/777338884",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/777338885",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-caete",
+    "kind": "trail",
+    "name": "Trilha do Caeté",
+    "osm": "way/778900392",
+    "geo": {
+      "lat": -27.006499,
+      "lng": -49.114931
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/778900392",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-kom",
+    "kind": "trail",
+    "name": "Trilha do KOM",
+    "osm": "way/1234315832",
+    "geo": {
+      "lat": -26.827621,
+      "lng": -49.046892
+    },
+    "neighborhood": "fidelis",
+    "region": "norte",
+    "tags": {
+      "access": "no",
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1234315832",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-laguna",
+    "kind": "trail",
+    "name": "Trilha do Laguna",
+    "osm": "way/875111585",
+    "geo": {
+      "lat": -26.807827,
+      "lng": -49.047537
+    },
+    "neighborhood": "fidelis",
+    "region": "norte",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/875111585",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-mini-spitz",
+    "kind": "trail",
+    "name": "Trilha do Mini Spitz",
+    "osm": "way/547538107",
+    "geo": {
+      "lat": -26.995901,
+      "lng": -49.057127
+    },
+    "neighborhood": "progresso",
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/547538107",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-morro-azul",
+    "kind": "trail",
+    "name": "Trilha do Morro Azul",
+    "osm": "way/1003253652",
+    "geo": {
+      "lat": -26.755574,
+      "lng": -49.210785
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "surface": "unpaved"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1003253652",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-morro-do-sapo",
+    "kind": "trail",
+    "name": "Trilha do Morro do Sapo",
+    "osm": "way/777338886",
+    "geo": {
+      "lat": -27.064361,
+      "lng": -49.095881
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/777338886",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-mosquito",
+    "kind": "trail",
+    "name": "Trilha do Mosquito",
+    "osm": "way/775710896",
+    "geo": {
+      "lat": -26.919525,
+      "lng": -49.020877
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "surface": "dirt"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/775710896",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-palmito",
+    "kind": "trail",
+    "name": "Trilha do Palmito",
+    "osm": "way/608184227",
+    "geo": {
+      "lat": -26.729595,
+      "lng": -49.182203
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "surface": "unpaved",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/608184227",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/608184228",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/608184229",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-tatu",
+    "kind": "trail",
+    "name": "Trilha do Tatu",
+    "osm": "way/1064551701",
+    "geo": {
+      "lat": -26.92086,
+      "lng": -49.073854
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "access": "permissive",
+      "dog": "no",
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1064551701",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-do-tucano",
+    "kind": "trail",
+    "name": "Trilha do Tucano",
+    "osm": "way/1064551700",
+    "geo": {
+      "lat": -26.920912,
+      "lng": -49.07741
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "access": "permissive",
+      "dog": "no",
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1064551700",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-fazenda-siemsen",
+    "kind": "trail",
+    "name": "Trilha Fazenda Siemsen",
+    "osm": "way/781870271",
+    "geo": {
+      "lat": -27.115528,
+      "lng": -49.09775
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/781870271",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-morro-da-gueba",
+    "kind": "trail",
+    "name": "Trilha Morro da Gueba",
+    "osm": "way/777338889",
+    "geo": {
+      "lat": -27.106161,
+      "lng": -49.067137
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/777338889",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

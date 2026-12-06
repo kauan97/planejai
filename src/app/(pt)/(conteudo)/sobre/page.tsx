@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OG_IMAGE, ORGANIZATION, PERSON, publicRobots, SITE } from "@/app/site";
+import { OG_IMAGE, ORGANIZATION, PERSON, publicRobots, SITE, SOCIAL } from "@/app/site";
 import { GUIDES_PATH } from "@/content/pages";
 import s from "../../(app)/prototipo.module.css";
 
@@ -100,7 +100,7 @@ export default function AboutPage() {
           O roteiro avisa isso em “Antes de ir”.
         </p>
         <ul className={s.contentTips}>
-          <li>Os botões são os mesmos com ou sem parceiro, sempre na mesma ordem e no Resumo, depois dos dias; o parceiro só troca o link.</li>
+          <li>Os botões são os mesmos com ou sem parceiro, sempre na mesma ordem e no Resumo, depois dos dias; o parceiro só troca o link e o botão dele ganha uma ★.</li>
           <li>A comissão não muda o que recomendamos: o bairro, a chegada e os lugares saem das mesmas regras com ou sem parceiro.</li>
           <li>As buscas já vêm preenchidas com as datas, o grupo e o número de quartos e, quando o site parceiro permite, com o filtro de nota 7 ou mais; a reserva é feita no site do parceiro.</li>
           <li>Não há botão de parceiro no PDF, nos guias nem nas páginas de lugar.</li>
@@ -114,6 +114,18 @@ export default function AboutPage() {
         <p>
           Achou um erro, um lugar fechado ou uma informação desatualizada? Escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Corrigimos e atualizamos a data de
           revisão da página.
+        </p>
+        <p>
+          Também estamos no{" "}
+          {SOCIAL.map((n, i) => (
+            <span key={n.url}>
+              {i > 0 && " e no "}
+              <a href={n.url} target="_blank" rel="me noopener">
+                {n.name}
+              </a>
+            </span>
+          ))}
+          .
         </p>
       </section>
 

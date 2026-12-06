@@ -35,6 +35,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Uma hospedagem só e **uma região por dia**: praia de manhã e mirante no fim da tarde.",
+    "Base no Sul para sossego, na Lagoa para a noite ou em Santo Antônio para comer bem.",
+    "O vento escolhe o lado da praia, e cada dia tem um plano coberto para a chuva."
+  ],
+  "capa": "praia-da-joaquina",
   "blocos": [
     {
       "tipo": "texto",

@@ -4,351 +4,2306 @@
       "id": "p01-bc-amigos-lowcost",
       "perfil": "2 amigos de São Paulo, low cost, praia tranquila em BC",
       "historia": "Somos dois amigos de SP querendo 3 noites em Balneário Camboriú gastando o mínimo. Nada de balada: praia sossegada, uma caminhada, jantar e cama. Vamos de ônibus, avião não cabe no bolso.",
-      "params": { "destino": "balneario-camboriu", "de": "3550308", "dias": 4, "adultos": 2, "categoria": "economico", "lugares": ["beach_quiet"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "friends" },
-      "espera": { "maxTotal": 3000, "chegada": "bus", "semPraiaLotada": true, "semNoite": true, "maxPagosPorDia": 1, "notas": "Querem as praias agrestes (Estaleiro, Estaleirinho, Taquaras/Laranjeiras) e não a Central lotada; ficam bravos se aparecer bar, roda-gigante ou passeio caro todo dia." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "3550308",
+        "dias": 4,
+        "adultos": 2,
+        "categoria": "economico",
+        "lugares": [
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "maxTotal": 3000,
+        "chegada": "bus",
+        "semPraiaLotada": true,
+        "semNoite": true,
+        "maxPagosPorDia": 1,
+        "notas": "Querem as praias agrestes (Estaleiro, Estaleirinho, Taquaras/Laranjeiras) e não a Central lotada; ficam bravos se aparecer bar, roda-gigante ou passeio caro todo dia."
+      }
     },
     {
       "id": "p02-bc-6-amigos-carnaval",
       "perfil": "6 amigos de Curitiba no Carnaval de BC, festa",
       "historia": "Somos seis amigos de Curitiba, dois carros, e queremos o Carnaval inteiro em BC. Dormir pouco, praia cheia de gente de dia e balada à noite. Racha de uns R$ 10 mil no total.",
-      "params": { "destino": "balneario-camboriu", "de": "4106902", "dias": 5, "mes": 2, "inicio": "2027-02-06", "adultos": 6, "categoria": "economico", "orcamento": 10000, "chegada": "own_car", "lugares": ["beach_lively"], "ritmo": "intense", "noite": ["party", "live_music"], "ocasiao": "friends" },
-      "espera": { "maxTotal": 10000, "chegada": "own_car", "notas": "Esperam Praia Central, Barra Sul e baladas (Green Valley, Warung) com aviso de ingresso esgotado e preço de Carnaval; um roteiro de família ou de sossego seria um fracasso." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "4106902",
+        "dias": 5,
+        "mes": 2,
+        "inicio": "2027-02-06",
+        "adultos": 6,
+        "categoria": "economico",
+        "orcamento": 10000,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_lively"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "party",
+          "live_music"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "maxTotal": 10000,
+        "chegada": "own_car",
+        "notas": "Esperam Praia Central, Barra Sul e baladas (Green Valley, Warung) com aviso de ingresso esgotado e preço de Carnaval; um roteiro de família ou de sossego seria um fracasso."
+      }
     },
     {
       "id": "p03-bc-3-geracoes-julho",
       "perfil": "3 gerações de Caxias do Sul em BC nas férias de julho, Beto Carrero",
       "historia": "Vamos eu, meu marido, nossos filhos de 5 e 8 anos e meus pais, que passam dos 70. Sobe todo mundo numa van nossa de Caxias nas férias de julho. As crianças só falam do Beto Carrero; meus pais não andam muito.",
-      "params": { "destino": "balneario-camboriu", "de": "4305108", "dias": 5, "mes": 7, "adultos": 2, "criancas": [5, 8], "idosos": 2, "categoria": "conforto", "orcamento": 12000, "chegada": "own_car", "lugares": ["nature", "gastronomy"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["hard_trails", "queues"] },
-      "espera": { "maxTotal": 12000, "chegada": "own_car", "semTrilha": true, "semNoite": true, "notas": "Um dia inteiro no Beto Carrero (Penha) é obrigatório; o resto perto do hotel, com Unipraias/bondinho e calçadão. Mar de inverno não é programa." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "4305108",
+        "dias": 5,
+        "mes": 7,
+        "adultos": 2,
+        "criancas": [
+          5,
+          8
+        ],
+        "idosos": 2,
+        "categoria": "conforto",
+        "orcamento": 12000,
+        "chegada": "own_car",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "hard_trails",
+          "queues"
+        ]
+      },
+      "espera": {
+        "maxTotal": 12000,
+        "chegada": "own_car",
+        "semTrilha": true,
+        "semNoite": true,
+        "notas": "Um dia inteiro no Beto Carrero (Penha) é obrigatório; o resto perto do hotel, com Unipraias/bondinho e calçadão. Mar de inverno não é programa."
+      }
     },
     {
       "id": "p04-bc-casal-lgbt-noite",
       "perfil": "Casal gay de São Paulo, feriado de novembro, noite em BC",
       "historia": "Somos um casal de SP, 30 e poucos, querendo aproveitar o feriadão de 15 de novembro em BC. Praia movimentada de dia, bom restaurante e balada eletrônica à noite. Uns R$ 6 mil tá ótimo.",
-      "params": { "destino": "balneario-camboriu", "de": "3550308", "dias": 4, "mes": 11, "inicio": "2027-11-12", "adultos": 2, "categoria": "conforto", "orcamento": 6000, "chegada": "flight", "lugares": ["beach_lively", "gastronomy"], "ritmo": "balanced", "noite": ["party", "live_music"], "ocasiao": "none" },
-      "espera": { "maxTotal": 6000, "chegada": "flight", "notas": "Voo para Navegantes, hotel perto da Barra Sul e noites com balada de verdade; ficariam frustrados com 'noite tranquila' todos os dias." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "3550308",
+        "dias": 4,
+        "mes": 11,
+        "inicio": "2027-11-12",
+        "adultos": 2,
+        "categoria": "conforto",
+        "orcamento": 6000,
+        "chegada": "flight",
+        "lugares": [
+          "beach_lively",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "party",
+          "live_music"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 6000,
+        "chegada": "flight",
+        "notas": "Voo para Navegantes, hotel perto da Barra Sul e noites com balada de verdade; ficariam frustrados com 'noite tranquila' todos os dias."
+      }
     },
     {
       "id": "p05-bc-amigas-goiania",
       "perfil": "4 amigas de Goiânia em BC, praia e drinks",
       "historia": "Somos quatro amigas de Goiânia, todas trabalham, e vamos fazer uma viagem só nossa em março. Queremos praia bonita, restaurante bom, drink no fim de tarde e um barzinho com música. Até R$ 15 mil para as quatro.",
-      "params": { "destino": "balneario-camboriu", "de": "5208707", "dias": 5, "mes": 3, "adultos": 4, "categoria": "conforto", "orcamento": 15000, "chegada": "flight", "lugares": ["beach_lively", "gastronomy"], "ritmo": "balanced", "noite": ["sunset_drinks", "live_music"], "ocasiao": "friends" },
-      "espera": { "maxTotal": 15000, "chegada": "flight", "notas": "Gostariam de Laranjeiras, Praia do Estaleiro e Unipraias, pôr do sol com drink e lugares seguros para voltar à noite de Uber." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "5208707",
+        "dias": 5,
+        "mes": 3,
+        "adultos": 4,
+        "categoria": "conforto",
+        "orcamento": 15000,
+        "chegada": "flight",
+        "lugares": [
+          "beach_lively",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "sunset_drinks",
+          "live_music"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "maxTotal": 15000,
+        "chegada": "flight",
+        "notas": "Gostariam de Laranjeiras, Praia do Estaleiro e Unipraias, pôr do sol com drink e lugares seguros para voltar à noite de Uber."
+      }
     },
     {
       "id": "p06-bc-chapeco-feriado-familia",
       "perfil": "Família de Chapecó no feriado de 7 de setembro, crianças pequenas",
       "historia": "Somos de Chapecó, eu, minha esposa e os meninos de 3 e 7 anos. Vamos de carro no feriado de 7 de setembro, dá umas 6 horas. Queremos praia calma para os pequenos e gastar pouco, uns R$ 4 mil.",
-      "params": { "destino": "balneario-camboriu", "de": "4204202", "dias": 4, "mes": 9, "inicio": "2027-09-04", "adultos": 2, "criancas": [3, 7], "categoria": "economico", "orcamento": 4000, "chegada": "own_car", "lugares": ["beach_quiet", "nature"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["rough_sea"] },
-      "espera": { "maxTotal": 4000, "chegada": "own_car", "semMarAgitado": true, "semNoite": true, "semTrilha": true, "notas": "Setembro ainda é frio para banho; esperam programas de criança (parque, bondinho, calçadão) e não praia de tombo." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "4204202",
+        "dias": 4,
+        "mes": 9,
+        "inicio": "2027-09-04",
+        "adultos": 2,
+        "criancas": [
+          3,
+          7
+        ],
+        "categoria": "economico",
+        "orcamento": 4000,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "rough_sea"
+        ]
+      },
+      "espera": {
+        "maxTotal": 4000,
+        "chegada": "own_car",
+        "semMarAgitado": true,
+        "semNoite": true,
+        "semTrilha": true,
+        "notas": "Setembro ainda é frio para banho; esperam programas de criança (parque, bondinho, calçadão) e não praia de tombo."
+      }
     },
     {
       "id": "p07-bc-argentinos-cordoba-carro",
       "perfil": "Família argentina de Córdoba de carro em BC, janeiro",
       "historia": "Somos de Córdoba, mi esposa, yo y los chicos de 10 y 13. Como todo enero, bajamos en auto hasta Balneário Camboriú, diez días. Nos gusta la playa con movimiento, comer bien y alguna música en vivo.",
-      "params": { "destino": "balneario-camboriu", "de": "ext-cordoba", "dias": 10, "mes": 1, "adultos": 2, "criancas": [10, 13], "categoria": "conforto", "chegada": "own_car", "lugares": ["beach_lively", "gastronomy"], "ritmo": "balanced", "noite": ["live_music"], "ocasiao": "none" },
-      "espera": { "chegada": "own_car", "notas": "Esperam respeitar a escolha do carro, Beto Carrero num dia, praias variadas (não só a Central) e avisos de trânsito/fila da alta temporada." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "ext-cordoba",
+        "dias": 10,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          10,
+          13
+        ],
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "beach_lively",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "live_music"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "chegada": "own_car",
+        "notas": "Esperam respeitar a escolha do carro, Beto Carrero num dia, praias variadas (não só a Central) e avisos de trânsito/fila da alta temporada."
+      }
     },
     {
       "id": "p08-bc-mae-e-filho",
       "perfil": "Filho de 35 com a mãe de 68 anos, São Paulo, maio",
       "historia": "Vou levar minha mãe, de 68 anos, para conhecer BC em maio, fora da temporada. Ela anda devagar e dorme cedo. Quero calçadão, bondinho, boa comida e nada cansativo; uns R$ 5.500 para nós dois.",
-      "params": { "destino": "balneario-camboriu", "de": "3550308", "dias": 4, "mes": 5, "adultos": 1, "idosos": 1, "categoria": "conforto", "orcamento": 5500, "chegada": "flight", "lugares": ["culture", "gastronomy"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["hard_trails", "queues"] },
-      "espera": { "maxTotal": 5500, "chegada": "flight", "semTrilha": true, "semNoite": true, "notas": "Hotel na Avenida Atlântica, Cristo Luz, Unipraias e restaurantes com acesso fácil; trilha ou balada seria absurdo." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "3550308",
+        "dias": 4,
+        "mes": 5,
+        "adultos": 1,
+        "idosos": 1,
+        "categoria": "conforto",
+        "orcamento": 5500,
+        "chegada": "flight",
+        "lugares": [
+          "culture",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "hard_trails",
+          "queues"
+        ]
+      },
+      "espera": {
+        "maxTotal": 5500,
+        "chegada": "flight",
+        "semTrilha": true,
+        "semNoite": true,
+        "notas": "Hotel na Avenida Atlântica, Cristo Luz, Unipraias e restaurantes com acesso fácil; trilha ou balada seria absurdo."
+      }
     },
     {
       "id": "p09-bc-casal-luxo-aniversario",
       "perfil": "Casal de Brasília, aniversário de 40, luxo",
       "historia": "Vou fazer 40 anos e minha mulher quer me levar para BC no começo de dezembro. Hotel de frente para o mar, restaurante caro, pôr do sol com espumante. Dinheiro não é o problema.",
-      "params": { "destino": "balneario-camboriu", "de": "5300108", "dias": 4, "mes": 12, "adultos": 2, "categoria": "luxo", "chegada": "flight", "lugares": ["gastronomy", "beach_lively"], "ritmo": "balanced", "noite": ["sunset_drinks"], "ocasiao": "birthday" },
-      "espera": { "chegada": "flight", "notas": "Querem um jantar especial na noite do aniversário, beach club e passeio de barco; hostel ou lanchonete na sugestão seria constrangedor." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "5300108",
+        "dias": 4,
+        "mes": 12,
+        "adultos": 2,
+        "categoria": "luxo",
+        "chegada": "flight",
+        "lugares": [
+          "gastronomy",
+          "beach_lively"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "birthday"
+      },
+      "espera": {
+        "chegada": "flight",
+        "notas": "Querem um jantar especial na noite do aniversário, beach club e passeio de barco; hostel ou lanchonete na sugestão seria constrangedor."
+      }
     },
     {
       "id": "p10-bc-familia-pet",
       "perfil": "Família de Curitiba com cachorro, feriado em BC",
       "historia": "Vamos de carro de Curitiba, eu, meu marido, nossa filha de 6 e a Mel, nossa labradora. Só 3 dias em outubro. Precisamos de hospedagem que aceite cachorro e praia mais tranquila.",
-      "params": { "destino": "balneario-camboriu", "de": "4106902", "dias": 3, "mes": 10, "adultos": 2, "criancas": [6], "pet": true, "chegada": "own_car", "lugares": ["beach_quiet", "nature"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none" },
-      "espera": { "chegada": "own_car", "semNoite": true, "notas": "Hospedagem pet friendly e passeios ao ar livre; ficariam chateados com parque ou atração que proíbe cachorro sem aviso." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "4106902",
+        "dias": 3,
+        "mes": 10,
+        "adultos": 2,
+        "criancas": [
+          6
+        ],
+        "pet": true,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semNoite": true,
+        "notas": "Hospedagem pet friendly e passeios ao ar livre; ficariam chateados com parque ou atração que proíbe cachorro sem aviso."
+      }
     },
     {
       "id": "p11-bc-mochileiro-londrina",
       "perfil": "Jovem de Londrina sozinho, mochileiro, balada em BC",
       "historia": "Tenho 22 anos, sou de Londrina e juntei R$ 1.500 para 4 dias em BC. Vou de ônibus, fico em hostel e o dinheiro que sobrar vai para a balada. Ando a pé ou de busão.",
-      "params": { "destino": "balneario-camboriu", "de": "4113700", "dias": 4, "mes": 3, "adultos": 1, "categoria": "mochileiro", "orcamento": 1500, "chegada": "bus", "locomocao": "walk_bike", "lugares": ["beach_lively"], "ritmo": "intense", "noite": ["party"], "ocasiao": "none" },
-      "espera": { "maxTotal": 1500, "chegada": "bus", "maxPagosPorDia": 1, "notas": "Praia Central e programas grátis de dia; aceitaria uma balada paga, mas não Unipraias, barco e roda-gigante no mesmo roteiro." }
+      "params": {
+        "destino": "balneario-camboriu",
+        "de": "4113700",
+        "dias": 4,
+        "mes": 3,
+        "adultos": 1,
+        "categoria": "mochileiro",
+        "orcamento": 1500,
+        "chegada": "bus",
+        "locomocao": "walk_bike",
+        "lugares": [
+          "beach_lively"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "party"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 1500,
+        "chegada": "bus",
+        "maxPagosPorDia": 1,
+        "notas": "Praia Central e programas grátis de dia; aceitaria uma balada paga, mas não Unipraias, barco e roda-gigante no mesmo roteiro."
+      }
     },
     {
       "id": "p12-floripa-lua-de-mel-luxo",
       "perfil": "Lua de mel luxo em Floripa, casal do Rio",
       "historia": "Casamos em março e escolhemos Floripa para a lua de mel, uma semana. Queremos pousada de charme, praia sem multidão, jantar de frutos do mar e pôr do sol. Separamos R$ 25 mil.",
-      "params": { "destino": "florianopolis", "de": "3304557", "dias": 7, "mes": 3, "adultos": 2, "categoria": "luxo", "orcamento": 25000, "chegada": "flight", "lugares": ["beach_quiet", "gastronomy", "nature"], "ritmo": "relaxed", "noite": ["sunset_drinks"], "ocasiao": "honeymoon" },
-      "espera": { "maxTotal": 25000, "chegada": "flight", "semPraiaLotada": true, "notas": "Sonham com Santo Antônio de Lisboa no pôr do sol, Ribeirão da Ilha, praias tranquilas no sul ou leste; Jurerê/Canasvieiras lotadas seriam decepção." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "3304557",
+        "dias": 7,
+        "mes": 3,
+        "adultos": 2,
+        "categoria": "luxo",
+        "orcamento": 25000,
+        "chegada": "flight",
+        "lugares": [
+          "beach_quiet",
+          "gastronomy",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "honeymoon"
+      },
+      "espera": {
+        "maxTotal": 25000,
+        "chegada": "flight",
+        "semPraiaLotada": true,
+        "notas": "Sonham com Santo Antônio de Lisboa no pôr do sol, Ribeirão da Ilha, praias tranquilas no sul ou leste; Jurerê/Canasvieiras lotadas seriam decepção."
+      }
     },
     {
       "id": "p13-floripa-pedido-casamento",
       "perfil": "Pedido de casamento em Floripa, casal de Campinas",
       "historia": "Vou pedir minha namorada em casamento em Floripa em abril, ela não sabe. Preciso de um mirante bonito no pôr do sol e um jantar caprichado depois. Os outros dias, natureza e boa comida, uns R$ 8 mil.",
-      "params": { "destino": "florianopolis", "de": "3509502", "dias": 5, "mes": 4, "adultos": 2, "categoria": "conforto", "orcamento": 8000, "chegada": "flight", "lugares": ["nature", "gastronomy", "beach_quiet"], "ritmo": "balanced", "noite": ["sunset_drinks"], "ocasiao": "proposal" },
-      "espera": { "maxTotal": 8000, "chegada": "flight", "notas": "Um momento claro do pedido (mirante tipo Morro da Lagoa ou Santo Antônio no pôr do sol) com dica de reservar o jantar; ficaria tenso se o pedido caísse no dia de chegada." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "3509502",
+        "dias": 5,
+        "mes": 4,
+        "adultos": 2,
+        "categoria": "conforto",
+        "orcamento": 8000,
+        "chegada": "flight",
+        "lugares": [
+          "nature",
+          "gastronomy",
+          "beach_quiet"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "proposal"
+      },
+      "espera": {
+        "maxTotal": 8000,
+        "chegada": "flight",
+        "notas": "Um momento claro do pedido (mirante tipo Morro da Lagoa ou Santo Antônio no pôr do sol) com dica de reservar o jantar; ficaria tenso se o pedido caísse no dia de chegada."
+      }
     },
     {
       "id": "p14-floripa-casal-60",
       "perfil": "Casal 60+ de São José dos Campos, abril, sem pressa",
       "historia": "Eu tenho 66 e minha mulher 59, aposentados quase os dois. Queremos conhecer Floripa com calma em abril: a parte histórica, as ostras, uma praia para molhar o pé. Nada de acordar cedo nem trilha.",
-      "params": { "destino": "florianopolis", "de": "3549904", "dias": 5, "mes": 4, "adultos": 1, "idosos": 1, "categoria": "conforto", "chegada": "flight", "lugares": ["culture", "gastronomy", "beach_quiet"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["hard_trails", "early_wake_up", "queues"] },
-      "espera": { "chegada": "flight", "semTrilha": true, "semNoite": true, "notas": "Centro histórico, Santo Antônio de Lisboa, Ribeirão da Ilha, Lagoa da Conceição de barco; dias curtos e perto da base." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "3549904",
+        "dias": 5,
+        "mes": 4,
+        "adultos": 1,
+        "idosos": 1,
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "culture",
+          "gastronomy",
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "hard_trails",
+          "early_wake_up",
+          "queues"
+        ]
+      },
+      "espera": {
+        "chegada": "flight",
+        "semTrilha": true,
+        "semNoite": true,
+        "notas": "Centro histórico, Santo Antônio de Lisboa, Ribeirão da Ilha, Lagoa da Conceição de barco; dias curtos e perto da base."
+      }
     },
     {
       "id": "p15-floripa-casal-bebe",
       "perfil": "Casal de São Paulo com bebê de 8 meses, primeira viagem",
       "historia": "É a primeira viagem com o Theo, que tem 8 meses. Queremos uma praia calma, sem onda, perto da pousada, e voltar cedo para ele dormir. Vamos de avião porque 12 horas de carro com bebê não dá.",
-      "params": { "destino": "florianopolis", "de": "3550308", "dias": 5, "mes": 3, "adultos": 2, "criancas": [0], "categoria": "conforto", "chegada": "flight", "lugares": ["beach_quiet"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "first_trip_with_baby", "evitar": ["rough_sea", "hard_trails", "early_wake_up"] },
-      "espera": { "chegada": "flight", "semTrilha": true, "semMarAgitado": true, "semNoite": true, "notas": "Base no norte ou em praia de baía (Jurerê, Daniela, Santo Antônio), pouca estrada, pausa no meio do dia e farmácia/mercado perto; Joaquina ou Mole seria um erro." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "3550308",
+        "dias": 5,
+        "mes": 3,
+        "adultos": 2,
+        "criancas": [
+          0
+        ],
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "first_trip_with_baby",
+        "evitar": [
+          "rough_sea",
+          "hard_trails",
+          "early_wake_up"
+        ]
+      },
+      "espera": {
+        "chegada": "flight",
+        "semTrilha": true,
+        "semMarAgitado": true,
+        "semNoite": true,
+        "notas": "Base no norte ou em praia de baía (Jurerê, Daniela, Santo Antônio), pouca estrada, pausa no meio do dia e farmácia/mercado perto; Joaquina ou Mole seria um erro."
+      }
     },
     {
       "id": "p16-floripa-familia-4-9",
       "perfil": "Família de Porto Alegre com filhos de 4 e 9, janeiro, carro",
       "historia": "Descemos de carro de Porto Alegre em janeiro, eu, meu marido e as crianças de 4 e 9 anos. Queremos praia boa para criança, alguma natureza e não estourar os R$ 7 mil. À noite é jantar e cama.",
-      "params": { "destino": "florianopolis", "de": "4314902", "dias": 6, "mes": 1, "adultos": 2, "criancas": [4, 9], "categoria": "economico", "orcamento": 7000, "chegada": "own_car", "lugares": ["beach_quiet", "nature"], "ritmo": "balanced", "noite": ["early_night"], "ocasiao": "none", "evitar": ["rough_sea"] },
-      "espera": { "maxTotal": 7000, "chegada": "own_car", "semMarAgitado": true, "semNoite": true, "notas": "Praias de água calma, Lagoa do Peri, dunas da Joaquina para descer de prancha; avisos sobre trânsito da SC-401 e do sul da ilha no verão." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "4314902",
+        "dias": 6,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          4,
+          9
+        ],
+        "categoria": "economico",
+        "orcamento": 7000,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet",
+          "nature"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "rough_sea"
+        ]
+      },
+      "espera": {
+        "maxTotal": 7000,
+        "chegada": "own_car",
+        "semMarAgitado": true,
+        "semNoite": true,
+        "notas": "Praias de água calma, Lagoa do Peri, dunas da Joaquina para descer de prancha; avisos sobre trânsito da SC-401 e do sul da ilha no verão."
+      }
     },
     {
       "id": "p17-floripa-mae-solo-adolescente",
       "perfil": "Mãe solo de Brasília com filho de 15, férias de julho",
       "historia": "Sou mãe solo e vou com meu filho de 15 anos para Floripa nas férias de julho. Ele quer ver surfe e fazer trilha, eu quero conhecer a cidade e comer bem. Tenho R$ 5.500 no máximo.",
-      "params": { "destino": "florianopolis", "de": "5300108", "dias": 5, "mes": 7, "adultos": 1, "criancas": [15], "categoria": "economico", "orcamento": 5500, "chegada": "flight", "lugares": ["nature", "beach_lively", "culture"], "ritmo": "balanced", "noite": ["early_night"], "ocasiao": "none" },
-      "espera": { "maxTotal": 5500, "chegada": "flight", "notas": "Uma trilha moderada com vista, praia de surfe para olhar (Joaquina, Mole), centro histórico e tainha da temporada; sem carro, tudo de Uber ou ônibus." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "5300108",
+        "dias": 5,
+        "mes": 7,
+        "adultos": 1,
+        "criancas": [
+          15
+        ],
+        "categoria": "economico",
+        "orcamento": 5500,
+        "chegada": "flight",
+        "lugares": [
+          "nature",
+          "beach_lively",
+          "culture"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 5500,
+        "chegada": "flight",
+        "notas": "Uma trilha moderada com vista, praia de surfe para olhar (Joaquina, Mole), centro histórico e tainha da temporada; sem carro, tudo de Uber ou ônibus."
+      }
     },
     {
       "id": "p18-floripa-cadeirante",
       "perfil": "Família de Curitiba com um cadeirante, novembro",
       "historia": "Vamos eu, minha esposa e meu irmão, que é cadeirante, de carro desde Curitiba. Precisamos de lugares acessíveis: calçadão, restaurante sem degrau, mirante onde o carro chega. Nada de areia fofa longe do estacionamento.",
-      "params": { "destino": "florianopolis", "de": "4106902", "dias": 4, "mes": 11, "adultos": 3, "mobilidade": true, "categoria": "conforto", "chegada": "own_car", "lugares": ["gastronomy", "culture", "beach_quiet"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["hard_trails", "dirt_roads"] },
-      "espera": { "chegada": "own_car", "semTrilha": true, "notas": "Esperam só programas acessíveis (Beira-Mar, Centro, Santo Antônio, mirantes de carro) e aviso honesto quando não há informação de acessibilidade." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "4106902",
+        "dias": 4,
+        "mes": 11,
+        "adultos": 3,
+        "mobilidade": true,
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "gastronomy",
+          "culture",
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "hard_trails",
+          "dirt_roads"
+        ]
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semTrilha": true,
+        "notas": "Esperam só programas acessíveis (Beira-Mar, Centro, Santo Antônio, mirantes de carro) e aviso honesto quando não há informação de acessibilidade."
+      }
     },
     {
       "id": "p19-floripa-nomade-digital",
       "perfil": "Nômade digital de São Paulo, 10 dias em setembro",
       "historia": "Trabalho remoto e vou passar 10 dias em Floripa em setembro, trabalhando de manhã. Quero bairro com café e internet boa, trilha ou praia à tarde e bar com música alguns dias. Sem carro, uns R$ 6 mil.",
-      "params": { "destino": "florianopolis", "de": "3550308", "dias": 10, "mes": 9, "adultos": 1, "categoria": "economico", "orcamento": 6000, "chegada": "flight", "locomocao": "public_transit", "lugares": ["nature", "beach_quiet", "gastronomy"], "ritmo": "balanced", "noite": ["sunset_drinks", "live_music"], "ocasiao": "none" },
-      "espera": { "maxTotal": 6000, "chegada": "flight", "notas": "Base na Lagoa da Conceição ou Campeche, manhãs livres, programas variados ao longo dos 10 dias sem repetir; dias lotados das 8h às 22h não servem." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "3550308",
+        "dias": 10,
+        "mes": 9,
+        "adultos": 1,
+        "categoria": "economico",
+        "orcamento": 6000,
+        "chegada": "flight",
+        "locomocao": "public_transit",
+        "lugares": [
+          "nature",
+          "beach_quiet",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "sunset_drinks",
+          "live_music"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 6000,
+        "chegada": "flight",
+        "notas": "Base na Lagoa da Conceição ou Campeche, manhãs livres, programas variados ao longo dos 10 dias sem repetir; dias lotados das 8h às 22h não servem."
+      }
     },
     {
       "id": "p20-floripa-mulher-sozinha",
       "perfil": "Mulher sozinha de Belo Horizonte, maio",
       "historia": "Tenho 34 anos e vou sozinha para Floripa em maio, longe da multidão. Gosto de trilha leve, comida boa e da parte histórica. Quero lugares onde me sinta segura voltando à noite. Até R$ 5.500.",
-      "params": { "destino": "florianopolis", "de": "3106200", "dias": 5, "mes": 5, "adultos": 1, "categoria": "conforto", "orcamento": 5500, "chegada": "flight", "lugares": ["nature", "gastronomy", "culture"], "ritmo": "balanced", "noite": ["sunset_drinks"], "ocasiao": "none", "evitar": ["crowds"] },
-      "espera": { "maxTotal": 5500, "chegada": "flight", "notas": "Trilhas bem frequentadas (Lagoinha do Leste com cautela, Costa da Lagoa), Santo Antônio, Ribeirão; programa noturno curto e perto da hospedagem." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "3106200",
+        "dias": 5,
+        "mes": 5,
+        "adultos": 1,
+        "categoria": "conforto",
+        "orcamento": 5500,
+        "chegada": "flight",
+        "lugares": [
+          "nature",
+          "gastronomy",
+          "culture"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "crowds"
+        ]
+      },
+      "espera": {
+        "maxTotal": 5500,
+        "chegada": "flight",
+        "notas": "Trilhas bem frequentadas (Lagoinha do Leste com cautela, Costa da Lagoa), Santo Antônio, Ribeirão; programa noturno curto e perto da hospedagem."
+      }
     },
     {
       "id": "p21-floripa-argentinos-verao",
       "perfil": "Família de Buenos Aires de carro em Floripa, janeiro",
       "historia": "Somos porteños, vamos con los chicos de 8 y 12 en auto hasta Floripa, como cada verano. Diez días de playa, mariscos y algo de música a la noche. Preferimos el norte de la isla.",
-      "params": { "destino": "florianopolis", "de": "ext-buenos-aires", "dias": 10, "mes": 1, "adultos": 2, "criancas": [8, 12], "categoria": "conforto", "chegada": "own_car", "lugares": ["beach_lively", "gastronomy"], "ritmo": "balanced", "noite": ["live_music"], "ocasiao": "none" },
-      "espera": { "chegada": "own_car", "notas": "Base em Canasvieiras/Ingleses, praias do norte com água calma, passeio de escuna e frutos do mar; sem respeitar o carro deles, o roteiro perde o sentido." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "ext-buenos-aires",
+        "dias": 10,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          8,
+          12
+        ],
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "beach_lively",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "live_music"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "chegada": "own_car",
+        "notas": "Base em Canasvieiras/Ingleses, praias do norte com água calma, passeio de escuna e frutos do mar; sem respeitar o carro deles, o roteiro perde o sentido."
+      }
     },
     {
       "id": "p22-floripa-uruguaios-casal",
       "perfil": "Casal de Montevidéu em Floripa, fevereiro",
       "historia": "Somos una pareja de Montevideo, 40 y pico, y volamos a Floripa en febrero una semana. Buscamos playas tranquilas, buena comida y atardeceres; nada de boliche.",
-      "params": { "destino": "florianopolis", "de": "ext-montevideu", "dias": 7, "mes": 2, "adultos": 2, "categoria": "conforto", "chegada": "flight", "lugares": ["beach_quiet", "gastronomy", "nature"], "ritmo": "relaxed", "noite": ["sunset_drinks"], "ocasiao": "none", "evitar": ["crowds"] },
-      "espera": { "chegada": "flight", "semPraiaLotada": true, "notas": "Praias do sul e do leste mais vazias (Matadeiro, Solidão, Galheta), ostras no Ribeirão e pôr do sol em Santo Antônio." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "ext-montevideu",
+        "dias": 7,
+        "mes": 2,
+        "adultos": 2,
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "beach_quiet",
+          "gastronomy",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "crowds"
+        ]
+      },
+      "espera": {
+        "chegada": "flight",
+        "semPraiaLotada": true,
+        "notas": "Praias do sul e do leste mais vazias (Matadeiro, Solidão, Galheta), ostras no Ribeirão e pôr do sol em Santo Antônio."
+      }
     },
     {
       "id": "p23-floripa-2-casais-carnaval",
       "perfil": "Dois casais de São Paulo no Carnaval de Floripa",
       "historia": "Somos dois casais amigos de SP e vamos passar o Carnaval em Floripa. De dia praia animada, à noite bloco e balada. Juntos podemos gastar uns R$ 15 mil.",
-      "params": { "destino": "florianopolis", "de": "3550308", "dias": 5, "mes": 2, "inicio": "2027-02-05", "adultos": 4, "categoria": "conforto", "orcamento": 15000, "chegada": "flight", "lugares": ["beach_lively", "gastronomy"], "ritmo": "intense", "noite": ["party", "live_music"], "ocasiao": "friends" },
-      "espera": { "maxTotal": 15000, "chegada": "flight", "notas": "Esperam aviso de preço de pico, blocos no Centro/Lagoa, Jurerê e Mole; um roteiro que ignorasse o Carnaval seria inútil." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "3550308",
+        "dias": 5,
+        "mes": 2,
+        "inicio": "2027-02-05",
+        "adultos": 4,
+        "categoria": "conforto",
+        "orcamento": 15000,
+        "chegada": "flight",
+        "lugares": [
+          "beach_lively",
+          "gastronomy"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "party",
+          "live_music"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "maxTotal": 15000,
+        "chegada": "flight",
+        "notas": "Esperam aviso de preço de pico, blocos no Centro/Lagoa, Jurerê e Mole; um roteiro que ignorasse o Carnaval seria inútil."
+      }
     },
     {
       "id": "p24-floripa-joinville-corpus-christi",
       "perfil": "Casal de Joinville no feriado de Corpus Christi, gastronomia",
       "historia": "Somos de Joinville e vamos para Floripa no feriado de Corpus Christi, de carro, coisa de 2 horas. Queremos comer ostra, ver a parte açoriana e passear sem pressa. Gastar no máximo R$ 2.800.",
-      "params": { "destino": "florianopolis", "de": "4209102", "dias": 4, "mes": 5, "inicio": "2027-05-27", "adultos": 2, "categoria": "economico", "orcamento": 2800, "chegada": "own_car", "lugares": ["gastronomy", "culture"], "ritmo": "balanced", "noite": ["sunset_drinks"], "ocasiao": "none" },
-      "espera": { "maxTotal": 2800, "chegada": "own_car", "notas": "Ribeirão da Ilha, Santo Antônio de Lisboa, Centro histórico e Mercado Público; praia é bônus, não o centro do roteiro." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "4209102",
+        "dias": 4,
+        "mes": 5,
+        "inicio": "2027-05-27",
+        "adultos": 2,
+        "categoria": "economico",
+        "orcamento": 2800,
+        "chegada": "own_car",
+        "lugares": [
+          "gastronomy",
+          "culture"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 2800,
+        "chegada": "own_car",
+        "notas": "Ribeirão da Ilha, Santo Antônio de Lisboa, Centro histórico e Mercado Público; praia é bônus, não o centro do roteiro."
+      }
     },
     {
       "id": "p25-floripa-2-amigos-trilha",
       "perfil": "2 amigos de Curitiba, trilhas em Floripa, ônibus",
       "historia": "Somos dois amigos de Curitiba que curtem trilha. Vamos de ônibus em abril, 4 dias, e queremos Lagoinha do Leste, Naufragados, essas. Gastar pouco, uns R$ 2.400 para os dois.",
-      "params": { "destino": "florianopolis", "de": "4106902", "dias": 4, "mes": 4, "adultos": 2, "categoria": "economico", "orcamento": 2400, "chegada": "bus", "lugares": ["nature", "beach_quiet"], "ritmo": "intense", "noite": ["live_music"], "ocasiao": "friends" },
-      "espera": { "maxTotal": 2400, "chegada": "bus", "maxPagosPorDia": 2, "notas": "Uma trilha forte por dia, começando cedo, com ônibus urbano até o início; ficariam decepcionados com roteiro de shopping e museu." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "4106902",
+        "dias": 4,
+        "mes": 4,
+        "adultos": 2,
+        "categoria": "economico",
+        "orcamento": 2400,
+        "chegada": "bus",
+        "lugares": [
+          "nature",
+          "beach_quiet"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "live_music"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "maxTotal": 2400,
+        "chegada": "bus",
+        "maxPagosPorDia": 2,
+        "notas": "Uma trilha forte por dia, começando cedo, com ônibus urbano até o início; ficariam decepcionados com roteiro de shopping e museu."
+      }
     },
     {
       "id": "p26-floripa-casal-mochileiro",
       "perfil": "Casal jovem mochileiro de Porto Alegre, março",
       "historia": "Somos um casal de 24 anos de Porto Alegre, viajando de ônibus e ficando em hostel. Temos R$ 2.800 para 6 dias. Praia, trilha e um bar com música, tudo no busão.",
-      "params": { "destino": "florianopolis", "de": "4314902", "dias": 6, "mes": 3, "adultos": 2, "categoria": "mochileiro", "orcamento": 2800, "chegada": "bus", "locomocao": "public_transit", "lugares": ["beach_quiet", "nature"], "ritmo": "intense", "noite": ["live_music"], "ocasiao": "none" },
-      "espera": { "maxTotal": 2800, "chegada": "bus", "maxPagosPorDia": 1, "notas": "Hostel na Lagoa, programas grátis (praias, trilhas) e no máximo um gasto por dia; não querem passeio de barco caro nem restaurante de R$ 150." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "4314902",
+        "dias": 6,
+        "mes": 3,
+        "adultos": 2,
+        "categoria": "mochileiro",
+        "orcamento": 2800,
+        "chegada": "bus",
+        "locomocao": "public_transit",
+        "lugares": [
+          "beach_quiet",
+          "nature"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "live_music"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 2800,
+        "chegada": "bus",
+        "maxPagosPorDia": 1,
+        "notas": "Hostel na Lagoa, programas grátis (praias, trilhas) e no máximo um gasto por dia; não querem passeio de barco caro nem restaurante de R$ 150."
+      }
     },
     {
       "id": "p27-floripa-lages-familia",
       "perfil": "Família de Lages descendo para a praia em novembro",
       "historia": "Moramos em Lages e vamos com nossa filha de 10 anos passar um fim de semana prolongado em Floripa, de carro. Ela quer praia com gente e sorvete, a gente quer comer bem.",
-      "params": { "destino": "florianopolis", "de": "4209300", "dias": 3, "mes": 11, "adultos": 2, "criancas": [10], "categoria": "economico", "chegada": "own_car", "lugares": ["beach_lively", "gastronomy"], "ritmo": "balanced", "noite": ["early_night"], "ocasiao": "none" },
-      "espera": { "chegada": "own_car", "semNoite": true, "notas": "Três dias com cara de passeio: praia movimentada, Lagoa e um bom jantar; nada de deslocamentos longos entre norte e sul." }
+      "params": {
+        "destino": "florianopolis",
+        "de": "4209300",
+        "dias": 3,
+        "mes": 11,
+        "adultos": 2,
+        "criancas": [
+          10
+        ],
+        "categoria": "economico",
+        "chegada": "own_car",
+        "lugares": [
+          "beach_lively",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semNoite": true,
+        "notas": "Três dias com cara de passeio: praia movimentada, Lagoa e um bom jantar; nada de deslocamentos longos entre norte e sul."
+      }
     },
     {
       "id": "p28-urubici-inverno-casal-sp",
       "perfil": "Casal de São Paulo atrás de geada em Urubici, julho",
       "historia": "Queremos ver geada (e, com sorte, neve) em Urubici em julho. Voamos para Floripa e alugamos carro. Pousada com lareira, vinho, fondue e mirantes; uns R$ 7.500 para os dois.",
-      "params": { "destino": "urubici", "de": "3550308", "dias": 4, "mes": 7, "adultos": 2, "categoria": "conforto", "orcamento": 7500, "chegada": "flight", "locomocao": "rental_car", "lugares": ["nature", "gastronomy"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none" },
-      "espera": { "maxTotal": 7500, "chegada": "flight", "semNoite": true, "notas": "Morro da Igreja/Pedra Furada (com autorização), Serra do Corvo Branco, Cascata do Avencal e aviso de estrada com gelo; sem lareira e jantar quentinho, perde a graça." }
+      "params": {
+        "destino": "urubici",
+        "de": "3550308",
+        "dias": 4,
+        "mes": 7,
+        "adultos": 2,
+        "categoria": "conforto",
+        "orcamento": 7500,
+        "chegada": "flight",
+        "locomocao": "rental_car",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 7500,
+        "chegada": "flight",
+        "semNoite": true,
+        "notas": "Morro da Igreja/Pedra Furada (com autorização), Serra do Corvo Branco, Cascata do Avencal e aviso de estrada com gelo; sem lareira e jantar quentinho, perde a graça."
+      }
     },
     {
       "id": "p29-urubici-4-amigos-bike-trilha",
       "perfil": "4 amigos de Curitiba, bike e trilha em Urubici, maio",
       "historia": "Somos quatro amigos de Curitiba que pedalam e fazem trilha. Vamos de carro em maio, 5 dias, e queremos as trilhas e cachoeiras mais bonitas da serra. Dormimos cedo porque acordamos cedo. Uns R$ 5 mil no total.",
-      "params": { "destino": "urubici", "de": "4106902", "dias": 5, "mes": 5, "adultos": 4, "categoria": "economico", "orcamento": 5000, "chegada": "own_car", "lugares": ["nature"], "ritmo": "intense", "noite": ["early_night"], "ocasiao": "friends" },
-      "espera": { "maxTotal": 5000, "chegada": "own_car", "semNoite": true, "notas": "Morro do Campestre, Cachoeira do Rio dos Bugres, Corvo Branco, trilhas longas logo cedo; estrada de terra não é problema." }
+      "params": {
+        "destino": "urubici",
+        "de": "4106902",
+        "dias": 5,
+        "mes": 5,
+        "adultos": 4,
+        "categoria": "economico",
+        "orcamento": 5000,
+        "chegada": "own_car",
+        "lugares": [
+          "nature"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "maxTotal": 5000,
+        "chegada": "own_car",
+        "semNoite": true,
+        "notas": "Morro do Campestre, Cachoeira do Rio dos Bugres, Corvo Branco, trilhas longas logo cedo; estrada de terra não é problema."
+      }
     },
     {
       "id": "p30-urubici-familia-inverno-poa",
       "perfil": "Família de Porto Alegre com filhos de 6 e 10 na serra, julho",
       "historia": "Vamos de carro de Porto Alegre com as crianças de 6 e 10 nas férias de julho, para elas verem o frio da serra. Cachoeira bonita, mirante, chocolate quente. Nada de trilha difícil.",
-      "params": { "destino": "urubici", "de": "4314902", "dias": 4, "mes": 7, "adultos": 2, "criancas": [6, 10], "categoria": "conforto", "chegada": "own_car", "lugares": ["nature", "gastronomy"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["hard_trails"] },
-      "espera": { "chegada": "own_car", "semNoite": true, "notas": "Cachoeiras de acesso curto (Avencal, Véu de Noiva), Morro da Igreja de carro e roupas para frio; caminhada longa com criança de 6 não." }
+      "params": {
+        "destino": "urubici",
+        "de": "4314902",
+        "dias": 4,
+        "mes": 7,
+        "adultos": 2,
+        "criancas": [
+          6,
+          10
+        ],
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "hard_trails"
+        ]
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semNoite": true,
+        "notas": "Cachoeiras de acesso curto (Avencal, Véu de Noiva), Morro da Igreja de carro e roupas para frio; caminhada longa com criança de 6 não."
+      }
     },
     {
       "id": "p31-urubici-blumenau-fds",
       "perfil": "Casal de Blumenau, fim de semana prolongado na serra, agosto",
       "historia": "Somos de Blumenau e vamos subir a serra num fim de semana prolongado de agosto, de carro. Queremos frio, comida boa e uma ou outra cachoeira. Gastar até R$ 2 mil.",
-      "params": { "destino": "urubici", "de": "4202404", "dias": 3, "mes": 8, "adultos": 2, "categoria": "economico", "orcamento": 2000, "chegada": "own_car", "lugares": ["gastronomy", "nature"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none" },
-      "espera": { "maxTotal": 2000, "chegada": "own_car", "maxPagosPorDia": 2, "notas": "Pousada simples com café colonial, um mirante e uma cachoeira por dia; nada de rodar 200 km em 3 dias." }
+      "params": {
+        "destino": "urubici",
+        "de": "4202404",
+        "dias": 3,
+        "mes": 8,
+        "adultos": 2,
+        "categoria": "economico",
+        "orcamento": 2000,
+        "chegada": "own_car",
+        "lugares": [
+          "gastronomy",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 2000,
+        "chegada": "own_car",
+        "maxPagosPorDia": 2,
+        "notas": "Pousada simples com café colonial, um mirante e uma cachoeira por dia; nada de rodar 200 km em 3 dias."
+      }
     },
     {
       "id": "p32-urubici-luxo-aniversario-rio",
       "perfil": "Casal do Rio, aniversário em cabana de luxo, junho",
       "historia": "É o aniversário da minha mulher e quero fazer surpresa numa cabana com hidromassagem e vista em Urubici, em junho. Voamos do Rio e alugamos carro. Jantar especial e vinho da serra; uns R$ 12 mil.",
-      "params": { "destino": "urubici", "de": "3304557", "dias": 4, "mes": 6, "adultos": 2, "categoria": "luxo", "orcamento": 12000, "chegada": "flight", "locomocao": "rental_car", "lugares": ["nature", "gastronomy"], "ritmo": "relaxed", "noite": ["sunset_drinks"], "ocasiao": "birthday" },
-      "espera": { "maxTotal": 12000, "chegada": "flight", "notas": "Cabana de alto padrão, vinícola em São Joaquim, pôr do sol num mirante e jantar especial na data; hospedagem simples na cidade seria frustrante." }
+      "params": {
+        "destino": "urubici",
+        "de": "3304557",
+        "dias": 4,
+        "mes": 6,
+        "adultos": 2,
+        "categoria": "luxo",
+        "orcamento": 12000,
+        "chegada": "flight",
+        "locomocao": "rental_car",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "birthday"
+      },
+      "espera": {
+        "maxTotal": 12000,
+        "chegada": "flight",
+        "notas": "Cabana de alto padrão, vinícola em São Joaquim, pôr do sol num mirante e jantar especial na data; hospedagem simples na cidade seria frustrante."
+      }
     },
     {
       "id": "p33-urubici-fotografo-solo",
       "perfil": "Fotógrafo solo de Joinville, agosto, estradas de terra",
       "historia": "Sou fotógrafo amador de Joinville e vou sozinho para Urubici em agosto atrás de geada e nascer do sol. Tenho carro alto, estrada de terra não me assusta. Acordo de madrugada sem problema.",
-      "params": { "destino": "urubici", "de": "4209102", "dias": 3, "mes": 8, "adultos": 1, "categoria": "economico", "chegada": "own_car", "lugares": ["nature"], "ritmo": "intense", "noite": ["early_night"], "ocasiao": "none" },
-      "espera": { "chegada": "own_car", "semNoite": true, "notas": "Mirantes altos de madrugada (Morro da Igreja, Campestre, Corvo Branco), horário do nascer do sol e alerta de geada; programa de shopping ou bar não faz sentido." }
+      "params": {
+        "destino": "urubici",
+        "de": "4209102",
+        "dias": 3,
+        "mes": 8,
+        "adultos": 1,
+        "categoria": "economico",
+        "chegada": "own_car",
+        "lugares": [
+          "nature"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semNoite": true,
+        "notas": "Mirantes altos de madrugada (Morro da Igreja, Campestre, Corvo Branco), horário do nascer do sol e alerta de geada; programa de shopping ou bar não faz sentido."
+      }
     },
     {
       "id": "p34-urubici-amigas-floripa-outubro",
       "perfil": "3 amigas de Florianópolis na serra, outubro",
       "historia": "Somos três amigas de Floripa e vamos subir a serra num fim de semana de outubro, de carro. Queremos cachoeira, vinícola, café colonial e um vinho no fim de tarde.",
-      "params": { "destino": "urubici", "de": "4205407", "dias": 3, "mes": 10, "adultos": 3, "categoria": "conforto", "chegada": "own_car", "lugares": ["nature", "gastronomy"], "ritmo": "balanced", "noite": ["sunset_drinks"], "ocasiao": "friends" },
-      "espera": { "chegada": "own_car", "notas": "Cachoeiras, mirante no pôr do sol, café colonial e vinícola; trilha moderada tudo bem, trilha de dia inteiro não." }
+      "params": {
+        "destino": "urubici",
+        "de": "4205407",
+        "dias": 3,
+        "mes": 10,
+        "adultos": 3,
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "chegada": "own_car",
+        "notas": "Cachoeiras, mirante no pôr do sol, café colonial e vinícola; trilha moderada tudo bem, trilha de dia inteiro não."
+      }
     },
     {
       "id": "p35-urubici-familia-pet-criciuma",
       "perfil": "Família de Criciúma com filho de 12 e cachorro, setembro",
       "historia": "Somos de Criciúma, subimos pela Serra do Rio do Rastro com nosso filho de 12 anos e o Thor, nosso vira-lata. Queremos natureza, pousada que aceite cachorro e gastar pouco.",
-      "params": { "destino": "urubici", "de": "4204608", "dias": 4, "mes": 9, "adultos": 2, "criancas": [12], "pet": true, "categoria": "economico", "chegada": "own_car", "lugares": ["nature"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none" },
-      "espera": { "chegada": "own_car", "semNoite": true, "maxPagosPorDia": 2, "notas": "Pousada pet friendly, cachoeiras e mirantes ao ar livre onde cachorro pode ir; aviso se alguma atração não aceita animal." }
+      "params": {
+        "destino": "urubici",
+        "de": "4204608",
+        "dias": 4,
+        "mes": 9,
+        "adultos": 2,
+        "criancas": [
+          12
+        ],
+        "pet": true,
+        "categoria": "economico",
+        "chegada": "own_car",
+        "lugares": [
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semNoite": true,
+        "maxPagosPorDia": 2,
+        "notas": "Pousada pet friendly, cachoeiras e mirantes ao ar livre onde cachorro pode ir; aviso se alguma atração não aceita animal."
+      }
     },
     {
       "id": "p36-urubici-aposentado-sozinho",
       "perfil": "Aposentado de 70 anos sozinho, de ônibus a Urubici, junho",
       "historia": "Tenho 70 anos, moro em Florianópolis e sempre quis ver o frio de Urubici. Vou de ônibus, sozinho, sem pressa. Não ando muito, não dirijo mais e gosto de dormir cedo.",
-      "params": { "destino": "urubici", "de": "4205407", "dias": 4, "mes": 6, "adultos": 1, "categoria": "economico", "chegada": "bus", "lugares": ["gastronomy", "nature"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["hard_trails", "dirt_roads", "early_wake_up"] },
-      "espera": { "chegada": "bus", "semTrilha": true, "semNoite": true, "notas": "Hospedagem no centro, passeios com táxi ou guia local para os mirantes e honestidade de que sem carro a serra fica limitada; trilha seria inaceitável." }
+      "params": {
+        "destino": "urubici",
+        "de": "4205407",
+        "dias": 4,
+        "mes": 6,
+        "adultos": 1,
+        "categoria": "economico",
+        "chegada": "bus",
+        "lugares": [
+          "gastronomy",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "hard_trails",
+          "dirt_roads",
+          "early_wake_up"
+        ]
+      },
+      "espera": {
+        "chegada": "bus",
+        "semTrilha": true,
+        "semNoite": true,
+        "notas": "Hospedagem no centro, passeios com táxi ou guia local para os mirantes e honestidade de que sem carro a serra fica limitada; trilha seria inaceitável."
+      }
     },
     {
       "id": "p37-urubici-casal-brasilia-julho",
       "perfil": "Casal de Brasília sem orçamento definido, serra em julho",
       "historia": "Somos de Brasília e nunca vimos frio de verdade. Queremos ir para Urubici em julho, 5 dias. Não sabemos quanto custa nem que tipo de hospedagem escolher; confiamos na sugestão.",
-      "params": { "destino": "urubici", "de": "5300108", "dias": 5, "mes": 7, "adultos": 2, "chegada": "flight", "lugares": ["nature", "gastronomy"] },
-      "espera": { "chegada": "flight", "notas": "Explicação clara de que precisam alugar carro desde Floripa, roupa de frio e os principais mirantes; susto com estrada de serra sem aviso." }
+      "params": {
+        "destino": "urubici",
+        "de": "5300108",
+        "dias": 5,
+        "mes": 7,
+        "adultos": 2,
+        "chegada": "flight",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ]
+      },
+      "espera": {
+        "chegada": "flight",
+        "notas": "Explicação clara de que precisam alugar carro desde Floripa, roupa de frio e os principais mirantes; susto com estrada de serra sem aviso."
+      }
     },
     {
       "id": "p38-bombinhas-casal-bebe",
       "perfil": "Casal de Curitiba com bebê de 1 ano em Bombinhas, janeiro",
       "historia": "Nossa filha tem 1 aninho e vamos para Bombinhas em janeiro, de carro. Disseram que lá tem praia de água calminha. Queremos pousada perto da areia e tudo a poucos minutos.",
-      "params": { "destino": "bombinhas", "de": "4106902", "dias": 6, "mes": 1, "adultos": 2, "criancas": [1], "categoria": "conforto", "chegada": "own_car", "lugares": ["beach_quiet"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "first_trip_with_baby", "evitar": ["rough_sea", "crowds"] },
-      "espera": { "chegada": "own_car", "semTrilha": true, "semMarAgitado": true, "semNoite": true, "notas": "Praias de água calma (Bombas, Bombinhas, Canto Grande lado manso), sem Quatro Ilhas/Mariscal de mar aberto; aviso da taxa de preservação ambiental e do trânsito na entrada." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "4106902",
+        "dias": 6,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          1
+        ],
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "first_trip_with_baby",
+        "evitar": [
+          "rough_sea",
+          "crowds"
+        ]
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semTrilha": true,
+        "semMarAgitado": true,
+        "semNoite": true,
+        "notas": "Praias de água calma (Bombas, Bombinhas, Canto Grande lado manso), sem Quatro Ilhas/Mariscal de mar aberto; aviso da taxa de preservação ambiental e do trânsito na entrada."
+      }
     },
     {
       "id": "p39-bombinhas-argentinos-verao",
       "perfil": "Casal argentino de Buenos Aires com filho de 5, Bombinhas de carro",
       "historia": "Somos de Buenos Aires, vamos en auto con nuestro hijo de 5 a Bombinhas en enero, diez días. Playa, snorkel en aguas claras y comer bien sin gastar de más; unos R$ 12 mil en total.",
-      "params": { "destino": "bombinhas", "de": "ext-buenos-aires", "dias": 10, "mes": 1, "adultos": 2, "criancas": [5], "categoria": "economico", "orcamento": 12000, "chegada": "own_car", "lugares": ["beach_lively", "gastronomy", "nature"], "ritmo": "balanced", "noite": ["early_night"], "ocasiao": "none", "evitar": ["rough_sea"] },
-      "espera": { "maxTotal": 12000, "chegada": "own_car", "semMarAgitado": true, "notas": "Snorkel em Bombinhas/Retiro dos Padres com criança, praias calmas, sem repetir praia demais em 10 dias; estrada de carro desde BA respeitada." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "ext-buenos-aires",
+        "dias": 10,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          5
+        ],
+        "categoria": "economico",
+        "orcamento": 12000,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_lively",
+          "gastronomy",
+          "nature"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "rough_sea"
+        ]
+      },
+      "espera": {
+        "maxTotal": 12000,
+        "chegada": "own_car",
+        "semMarAgitado": true,
+        "notas": "Snorkel em Bombinhas/Retiro dos Padres com criança, praias calmas, sem repetir praia demais em 10 dias; estrada de carro desde BA respeitada."
+      }
     },
     {
       "id": "p40-bombinhas-mergulho-casal-sp",
       "perfil": "Casal de São Paulo, mergulho em Bombinhas, março",
       "historia": "Somos mergulhadores e queremos Bombinhas em março, que tem água clara e menos gente. Vamos de avião e transfer. Batismo ou mergulho na Reserva do Arvoredo, praia tranquila e frutos do mar; uns R$ 8 mil.",
-      "params": { "destino": "bombinhas", "de": "3550308", "dias": 5, "mes": 3, "adultos": 2, "categoria": "conforto", "orcamento": 8000, "chegada": "flight", "lugares": ["nature", "beach_quiet", "gastronomy"], "ritmo": "balanced", "noite": ["sunset_drinks"], "ocasiao": "none" },
-      "espera": { "maxTotal": 8000, "chegada": "flight", "semPraiaLotada": true, "notas": "Saída de mergulho (Arvoredo/Galé), trilha leve até praia escondida, pôr do sol e frutos do mar; base sem carro tem que ser viável." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "3550308",
+        "dias": 5,
+        "mes": 3,
+        "adultos": 2,
+        "categoria": "conforto",
+        "orcamento": 8000,
+        "chegada": "flight",
+        "lugares": [
+          "nature",
+          "beach_quiet",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 8000,
+        "chegada": "flight",
+        "semPraiaLotada": true,
+        "notas": "Saída de mergulho (Arvoredo/Galé), trilha leve até praia escondida, pôr do sol e frutos do mar; base sem carro tem que ser viável."
+      }
     },
     {
       "id": "p41-bombinhas-joinville-feriado-criancas",
       "perfil": "Família de Joinville com filhos de 2 e 5, feriado de novembro",
       "historia": "Somos de Joinville, vamos de carro no feriadão de 15 de novembro com as crianças de 2 e 5 anos. Praia calma, pousada simples e jantar cedo. Quanto menos tempo de carro dentro de Bombinhas, melhor.",
-      "params": { "destino": "bombinhas", "de": "4209102", "dias": 3, "mes": 11, "inicio": "2027-11-13", "adultos": 2, "criancas": [2, 5], "categoria": "economico", "chegada": "own_car", "lugares": ["beach_quiet"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["rough_sea"] },
-      "espera": { "chegada": "own_car", "semMarAgitado": true, "semNoite": true, "semTrilha": true, "notas": "Praia de baía perto da pousada, sorveteria e parquinho; trilha ou Mariscal de onda seria errado." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "4209102",
+        "dias": 3,
+        "mes": 11,
+        "inicio": "2027-11-13",
+        "adultos": 2,
+        "criancas": [
+          2,
+          5
+        ],
+        "categoria": "economico",
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "rough_sea"
+        ]
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semMarAgitado": true,
+        "semNoite": true,
+        "semTrilha": true,
+        "notas": "Praia de baía perto da pousada, sorveteria e parquinho; trilha ou Mariscal de onda seria errado."
+      }
     },
     {
       "id": "p42-bombinhas-carnaval-blumenau",
       "perfil": "5 amigos de Blumenau no Carnaval de Bombinhas",
       "historia": "Somos cinco amigos de Blumenau, vamos de carro passar o Carnaval em Bombinhas. Praia cheia, bloco, festa e pouco sono. Uns R$ 7.500 para o grupo todo.",
-      "params": { "destino": "bombinhas", "de": "4202404", "dias": 5, "mes": 2, "inicio": "2027-02-05", "adultos": 5, "categoria": "economico", "orcamento": 7500, "chegada": "own_car", "lugares": ["beach_lively"], "ritmo": "intense", "noite": ["party", "live_music"], "ocasiao": "friends" },
-      "espera": { "maxTotal": 7500, "chegada": "own_car", "notas": "Praias movimentadas, festa à noite e aviso da taxa de entrada e da fila de carro no Carnaval; roteiro de sossego seria fracasso." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "4202404",
+        "dias": 5,
+        "mes": 2,
+        "inicio": "2027-02-05",
+        "adultos": 5,
+        "categoria": "economico",
+        "orcamento": 7500,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_lively"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "party",
+          "live_music"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "maxTotal": 7500,
+        "chegada": "own_car",
+        "notas": "Praias movimentadas, festa à noite e aviso da taxa de entrada e da fila de carro no Carnaval; roteiro de sossego seria fracasso."
+      }
     },
     {
       "id": "p43-bombinhas-duas-familias-cascavel",
       "perfil": "Duas famílias amigas de Cascavel com 3 crianças, começo de dezembro",
       "historia": "Somos dois casais de Cascavel com três crianças (3, 6 e 8 anos) e vamos para Bombinhas no começo de dezembro, antes da muvuca. Dois carros, casa alugada, praia calma e janta cedo; até R$ 10 mil para todos.",
-      "params": { "destino": "bombinhas", "de": "4104808", "dias": 6, "mes": 12, "inicio": "2027-12-04", "adultos": 4, "criancas": [3, 6, 8], "categoria": "economico", "orcamento": 10000, "chegada": "own_car", "lugares": ["beach_quiet", "nature"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "friends", "evitar": ["rough_sea", "crowds"] },
-      "espera": { "maxTotal": 10000, "chegada": "own_car", "semMarAgitado": true, "semNoite": true, "notas": "Casa grande ou duas unidades, praias calmas com sombra, programas curtos; avisos para viagem longa de carro (cerca de 10 horas)." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "4104808",
+        "dias": 6,
+        "mes": 12,
+        "inicio": "2027-12-04",
+        "adultos": 4,
+        "criancas": [
+          3,
+          6,
+          8
+        ],
+        "categoria": "economico",
+        "orcamento": 10000,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "friends",
+        "evitar": [
+          "rough_sea",
+          "crowds"
+        ]
+      },
+      "espera": {
+        "maxTotal": 10000,
+        "chegada": "own_car",
+        "semMarAgitado": true,
+        "semNoite": true,
+        "notas": "Casa grande ou duas unidades, praias calmas com sombra, programas curtos; avisos para viagem longa de carro (cerca de 10 horas)."
+      }
     },
     {
       "id": "p44-bombinhas-amigas-mochileiras",
       "perfil": "2 amigas mochileiras de Porto Alegre, trilhas em Bombinhas, abril",
       "historia": "Somos duas amigas de 26 anos de Porto Alegre, vamos de ônibus e hostel para Bombinhas em abril. Queremos as trilhas e praias escondidas, tudo a pé ou de ônibus. Temos R$ 2.600 para as duas.",
-      "params": { "destino": "bombinhas", "de": "4314902", "dias": 5, "mes": 4, "adultos": 2, "categoria": "mochileiro", "orcamento": 2600, "chegada": "bus", "locomocao": "public_transit", "lugares": ["nature", "beach_quiet"], "ritmo": "intense", "noite": ["sunset_drinks"], "ocasiao": "friends" },
-      "espera": { "maxTotal": 2600, "chegada": "bus", "maxPagosPorDia": 1, "semPraiaLotada": true, "notas": "Trilhas (Praia do Cardoso, Tainha, Galheta, Sepultura), pôr do sol no Mirante, e logística honesta de ônibus Porto Alegre → Tijucas/Porto Belo → Bombinhas." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "4314902",
+        "dias": 5,
+        "mes": 4,
+        "adultos": 2,
+        "categoria": "mochileiro",
+        "orcamento": 2600,
+        "chegada": "bus",
+        "locomocao": "public_transit",
+        "lugares": [
+          "nature",
+          "beach_quiet"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "maxTotal": 2600,
+        "chegada": "bus",
+        "maxPagosPorDia": 1,
+        "semPraiaLotada": true,
+        "notas": "Trilhas (Praia do Cardoso, Tainha, Galheta, Sepultura), pôr do sol no Mirante, e logística honesta de ônibus Porto Alegre → Tijucas/Porto Belo → Bombinhas."
+      }
     },
     {
       "id": "p45-bombinhas-uruguaios-avo",
       "perfil": "Casal de Montevidéu com a avó de 72 anos, fevereiro",
       "historia": "Vamos de Montevideo en auto, mi marido, yo y mi madre de 72 años, una semana en Bombinhas en febrero. Queremos playa tranquila con poca caminata, buen pescado y nada de multitudes.",
-      "params": { "destino": "bombinhas", "de": "ext-montevideu", "dias": 7, "mes": 2, "adultos": 2, "idosos": 1, "categoria": "conforto", "chegada": "own_car", "lugares": ["beach_quiet", "gastronomy"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["crowds", "hard_trails"] },
-      "espera": { "chegada": "own_car", "semTrilha": true, "semNoite": true, "semPraiaLotada": true, "notas": "Praias com acesso plano e estacionamento perto, restaurante de peixe com acessibilidade; nada de praia que exija trilha." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "ext-montevideu",
+        "dias": 7,
+        "mes": 2,
+        "adultos": 2,
+        "idosos": 1,
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "crowds",
+          "hard_trails"
+        ]
+      },
+      "espera": {
+        "chegada": "own_car",
+        "semTrilha": true,
+        "semNoite": true,
+        "semPraiaLotada": true,
+        "notas": "Praias com acesso plano e estacionamento perto, restaurante de peixe com acessibilidade; nada de praia que exija trilha."
+      }
     },
     {
       "id": "p46-bombinhas-caxias-outubro",
       "perfil": "Casal de Caxias do Sul na baixa temporada, outubro",
       "historia": "Somos de Caxias e gostamos de praia vazia. Vamos de carro a Bombinhas em outubro, 4 dias, pousada simples, peixe fresco e pôr do sol. Até R$ 2.800.",
-      "params": { "destino": "bombinhas", "de": "4305108", "dias": 4, "mes": 10, "adultos": 2, "categoria": "economico", "orcamento": 2800, "chegada": "own_car", "lugares": ["beach_quiet", "gastronomy"], "ritmo": "relaxed", "noite": ["sunset_drinks"], "ocasiao": "none" },
-      "espera": { "maxTotal": 2800, "chegada": "own_car", "semPraiaLotada": true, "maxPagosPorDia": 1, "notas": "Aviso de que outubro é água fria e muita coisa fecha na baixa; praias vazias e restaurantes abertos de verdade." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "4305108",
+        "dias": 4,
+        "mes": 10,
+        "adultos": 2,
+        "categoria": "economico",
+        "orcamento": 2800,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 2800,
+        "chegada": "own_car",
+        "semPraiaLotada": true,
+        "maxPagosPorDia": 1,
+        "notas": "Aviso de que outubro é água fria e muita coisa fecha na baixa; praias vazias e restaurantes abertos de verdade."
+      }
     },
     {
       "id": "p47-bombinhas-reveillon-adolescentes",
       "perfil": "Família de Campinas com dois adolescentes, Réveillon em Bombinhas",
       "historia": "Vamos passar a virada do ano em Bombinhas, eu, meu marido e nossos filhos de 14 e 16. Voamos de Campinas para Navegantes. Os meninos querem praia com gente e música; a gente quer jantar bem.",
-      "params": { "destino": "bombinhas", "de": "3509502", "dias": 6, "mes": 12, "inicio": "2027-12-28", "adultos": 2, "criancas": [14, 16], "categoria": "conforto", "chegada": "flight", "lugares": ["beach_lively", "gastronomy"], "ritmo": "balanced", "noite": ["live_music"], "ocasiao": "none" },
-      "espera": { "chegada": "flight", "notas": "Aviso forte de pico (preço, reserva antecipada, fila de carro e taxa), onde ver a queima de fogos e programas para os adolescentes à noite." }
+      "params": {
+        "destino": "bombinhas",
+        "de": "3509502",
+        "dias": 6,
+        "mes": 12,
+        "inicio": "2027-12-28",
+        "adultos": 2,
+        "criancas": [
+          14,
+          16
+        ],
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "beach_lively",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "live_music"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "chegada": "flight",
+        "notas": "Aviso forte de pico (preço, reserva antecipada, fila de carro e taxa), onde ver a queima de fogos e programas para os adolescentes à noite."
+      }
     },
     {
       "id": "p48-auto-londrina-casal-junho",
       "perfil": "Casal de Londrina, 'me recomende', junho",
       "historia": "Somos de Londrina e temos 5 dias em junho, uns R$ 4 mil. Não sabemos se é melhor praia ou serra nessa época. Gostamos de natureza e de comer bem.",
-      "params": { "destino": "auto", "de": "4113700", "dias": 5, "mes": 6, "adultos": 2, "categoria": "economico", "orcamento": 4000, "lugares": ["nature", "gastronomy"], "ritmo": "balanced", "noite": ["early_night"], "ocasiao": "none" },
-      "espera": { "maxTotal": 4000, "notas": "Esperam uma explicação de por que a serra (frio, junho) ou Floripa (tainha, sem multidão) e não uma praia de verão fora de época." }
+      "params": {
+        "destino": "auto",
+        "de": "4113700",
+        "dias": 5,
+        "mes": 6,
+        "adultos": 2,
+        "categoria": "economico",
+        "orcamento": 4000,
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 4000,
+        "notas": "Esperam uma explicação de por que a serra (frio, junho) ou Floripa (tainha, sem multidão) e não uma praia de verão fora de época."
+      }
     },
     {
       "id": "p49-auto-rio-familia-janeiro",
       "perfil": "Família do Rio com filhos de 6 e 8, 'me recomende', janeiro",
       "historia": "Somos do Rio, com as crianças de 6 e 8, e queremos uma praia de água calma em SC em janeiro, sem tanta muvuca. Uma semana, até R$ 16 mil. Não sabemos qual cidade escolher.",
-      "params": { "destino": "auto", "de": "3304557", "dias": 7, "mes": 1, "adultos": 2, "criancas": [6, 8], "categoria": "conforto", "orcamento": 16000, "lugares": ["beach_quiet", "nature"], "ritmo": "relaxed", "noite": ["early_night"], "ocasiao": "none", "evitar": ["rough_sea", "crowds"] },
-      "espera": { "maxTotal": 16000, "chegada": "flight", "semMarAgitado": true, "semNoite": true, "notas": "Esperam Bombinhas ou o norte de Floripa com motivo claro (mar calmo); mandar para a serra em janeiro ou para BC lotado seria estranho." }
+      "params": {
+        "destino": "auto",
+        "de": "3304557",
+        "dias": 7,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          6,
+          8
+        ],
+        "categoria": "conforto",
+        "orcamento": 16000,
+        "lugares": [
+          "beach_quiet",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "evitar": [
+          "rough_sea",
+          "crowds"
+        ]
+      },
+      "espera": {
+        "maxTotal": 16000,
+        "chegada": "flight",
+        "semMarAgitado": true,
+        "semNoite": true,
+        "notas": "Esperam Bombinhas ou o norte de Floripa com motivo claro (mar calmo); mandar para a serra em janeiro ou para BC lotado seria estranho."
+      }
     },
     {
       "id": "p50-auto-maringa-mochileiro",
       "perfil": "Jovem de Maringá mochileiro, 'me recomende', setembro",
       "historia": "Tenho 23 anos, sou de Maringá e quero 4 dias em SC em setembro com R$ 1.800, de ônibus. Gosto de natureza, praia com gente e uma festa. Me diz para onde ir.",
-      "params": { "destino": "auto", "de": "4115200", "dias": 4, "mes": 9, "adultos": 1, "categoria": "mochileiro", "orcamento": 1800, "chegada": "bus", "lugares": ["nature", "beach_lively"], "ritmo": "intense", "noite": ["party"], "ocasiao": "none" },
-      "espera": { "maxTotal": 1800, "chegada": "bus", "maxPagosPorDia": 1, "notas": "Um destino com hostel e ônibus (Floripa ou BC), festa no fim de semana e trilhas grátis; mandar para Urubici sem carro seria inviável." }
+      "params": {
+        "destino": "auto",
+        "de": "4115200",
+        "dias": 4,
+        "mes": 9,
+        "adultos": 1,
+        "categoria": "mochileiro",
+        "orcamento": 1800,
+        "chegada": "bus",
+        "lugares": [
+          "nature",
+          "beach_lively"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "party"
+        ],
+        "ocasiao": "none"
+      },
+      "espera": {
+        "maxTotal": 1800,
+        "chegada": "bus",
+        "maxPagosPorDia": 1,
+        "notas": "Um destino com hostel e ônibus (Floripa ou BC), festa no fim de semana e trilhas grátis; mandar para Urubici sem carro seria inviável."
+      }
+    },
+    {
+      "id": "p51-blu-amigos-oktoberfest",
+      "perfil": "5 amigos de Curitiba na Oktoberfest, ônibus, festa",
+      "historia": "Somos cinco amigos de Curitiba indo pra Oktoberfest em outubro, de ônibus pra ninguém precisar dirigir. Queremos chope o dia inteiro, Vila Germânica à noite e conhecer umas cervejarias. Racha de uns R$ 6 mil no total.",
+      "params": {
+        "destino": "blumenau",
+        "de": "4106902",
+        "dias": 3,
+        "mes": 10,
+        "adultos": 5,
+        "categoria": "economico",
+        "orcamento": 6000,
+        "chegada": "bus",
+        "lugares": [
+          "gastronomy",
+          "culture"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "party",
+          "live_music"
+        ],
+        "ocasiao": "friends",
+        "comida": "local",
+        "locomocao": "ride_hailing"
+      },
+      "espera": {
+        "maxTotal": 6000,
+        "chegada": "bus",
+        "notas": "Esperam Vila Germânica toda noite (ingresso, fila e horário da festa), desfile na Rua XV, Rota da Cerveja (Eisenbahn, Bierland, Wunder Bier) e aviso de hospedagem esgotada e cara na Oktoberfest. Ficam bravos com roteiro de família, com carro alugado (vão beber) ou com programa cedo de manhã depois da festa."
+      }
+    },
+    {
+      "id": "p52-blu-familia-criancas-julho",
+      "perfil": "Família de SP com filhos de 6 e 9, voo, férias de julho",
+      "historia": "Vamos em quatro, eu, meu marido e as crianças de 6 e 9 anos, nas férias de julho. Vamos voar de São Paulo e alugar carro. Queremos coisa pra criança: zoológico, parque, castelinho, e comer bem nos cafés coloniais.",
+      "params": {
+        "destino": "blumenau",
+        "de": "3550308",
+        "dias": 4,
+        "mes": 7,
+        "adultos": 2,
+        "criancas": [
+          6,
+          9
+        ],
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "culture",
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "comida": "local",
+        "locomocao": "rental_car"
+      },
+      "espera": {
+        "maxTotal": 9000,
+        "chegada": "flight",
+        "semNoite": true,
+        "notas": "Esperam voo para Navegantes, Zoo Pomerode, Vila Germânica, Castelinho da Havan/Moellmann, Museu da Cerveja, Parque Ramiro Ruediger e um café colonial em Pomerode. Lembram que julho é frio e pode chover (precisam de plano coberto). Ficariam bravos com trilha pesada no Spitzkopf para a de 6 anos ou com cervejaria como programa principal."
+      }
+    },
+    {
+      "id": "p53-blu-idosos-cafe-colonial",
+      "perfil": "Casal de aposentados de Porto Alegre, carro, maio, cultura e cafés",
+      "historia": "Somos aposentados, eu com 72 e minha esposa com 68, e vamos de carro de Porto Alegre. Gostamos de museu, igreja, casa enxaimel e café colonial. Nada de trilha nem de acordar cedo, e queremos voltar cedo pro hotel.",
+      "params": {
+        "destino": "blumenau",
+        "de": "4314902",
+        "dias": 4,
+        "mes": 5,
+        "adultos": 0,
+        "idosos": 2,
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "culture",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "comida": "quiet",
+        "evitar": [
+          "hard_trails",
+          "early_wake_up",
+          "crowds"
+        ],
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 6000,
+        "chegada": "own_car",
+        "semNoite": true,
+        "semTrilha": true,
+        "maxPagosPorDia": 2,
+        "notas": "Esperam Rota do Enxaimel em Pomerode, Museu Pomerano, Catedral São Paulo Apóstolo, Museu Hering, Rua XV e café colonial demorado. Ficam bravos com Spitzkopf, programa antes das 9h, bar à noite ou trajetos longos no mesmo dia (já dirigem ~7 h de POA)."
+      }
+    },
+    {
+      "id": "p54-blu-lua-de-mel-luxo",
+      "perfil": "Casal em lua de mel do Rio, voo, abril, luxo e gastronomia",
+      "historia": "Acabamos de casar e queremos algo diferente da praia: frio leve, comida boa, cerveja artesanal e hotel charmoso. Voamos do Rio e alugamos carro. Dinheiro não é o problema, mas queremos sossego.",
+      "params": {
+        "destino": "blumenau",
+        "de": "3304557",
+        "dias": 5,
+        "mes": 4,
+        "adultos": 2,
+        "categoria": "luxo",
+        "chegada": "flight",
+        "lugares": [
+          "gastronomy",
+          "culture",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "honeymoon",
+        "comida": "fine_dining",
+        "evitar": [
+          "crowds"
+        ],
+        "locomocao": "rental_car"
+      },
+      "espera": {
+        "maxTotal": 18000,
+        "chegada": "flight",
+        "notas": "Esperam hotel ou pousada de charme em Pomerode/Blumenau, jantares bons, degustação em cervejaria, Osterfest de Pomerode se a data cair na Páscoa e passeio de dia no Vale. Ficam bravos com hostel, comida de buffet a quilo como jantar principal ou roteiro corrido."
+      }
+    },
+    {
+      "id": "p55-blu-mochileiro-cerveja",
+      "perfil": "Mochileiro sozinho de Londrina, ônibus, sem carro, cervejarias",
+      "historia": "Vou sozinho, de ônibus de Londrina, com pouco dinheiro, uns R$ 1.500. Quero conhecer as cervejarias e o centro a pé ou de ônibus urbano. Fico em hostel.",
+      "params": {
+        "destino": "blumenau",
+        "de": "4113700",
+        "dias": 3,
+        "mes": 3,
+        "adultos": 1,
+        "categoria": "mochileiro",
+        "orcamento": 1500,
+        "chegada": "bus",
+        "lugares": [
+          "gastronomy",
+          "culture"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "live_music"
+        ],
+        "ocasiao": "none",
+        "comida": "raiz",
+        "locomocao": "public_transit"
+      },
+      "espera": {
+        "maxTotal": 1500,
+        "chegada": "bus",
+        "maxPagosPorDia": 1,
+        "notas": "Espera hostel no centro, Rua XV, Museu da Cerveja, cervejarias acessíveis de ônibus e bar com música ao vivo. Fica bravo se o roteiro exigir carro (Pomerode só de ônibus intermunicipal, com horário a conferir) ou se tiver restaurante caro."
+      }
+    },
+    {
+      "id": "p56-blu-bebe-joinville-verao",
+      "perfil": "Casal de Joinville com bebê de 1 ano, carro, fim de semana em janeiro",
+      "historia": "Primeira viagem com nossa filha de 1 ano, só um fim de semana perto de casa. Vamos de carro, com carrinho. Queremos passeio leve, sombra e lugar pra trocar fralda.",
+      "params": {
+        "destino": "blumenau",
+        "de": "4209102",
+        "dias": 2,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          1
+        ],
+        "categoria": "economico",
+        "chegada": "own_car",
+        "lugares": [
+          "nature",
+          "culture"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "first_trip_with_baby",
+        "evitar": [
+          "hard_trails",
+          "crowds"
+        ],
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 2000,
+        "chegada": "own_car",
+        "semNoite": true,
+        "semTrilha": true,
+        "maxPagosPorDia": 1,
+        "notas": "Esperam Zoo Pomerode de manhã cedo, Parque Ramiro Ruediger, almoço tranquilo e tarde livre para soneca. Janeiro em Blumenau é muito quente (35 °C) e tem pancada de chuva à tarde. Ficam bravos com programa longe da base, trilha ou noite."
+      }
+    },
+    {
+      "id": "p57-blu-argentinos-natal",
+      "perfil": "Casal argentino de Buenos Aires, voo, Natal no Vale Europeu",
+      "historia": "Somos de Buenos Aires e queremos ver o Natal alemão do Brasil, que nos falaram que é muito bonito. Vamos voando e não queremos dirigir. Gostamos de cerveja e de passear pela cidade à noite.",
+      "params": {
+        "destino": "blumenau",
+        "de": "ext-buenos-aires",
+        "dias": 4,
+        "mes": 12,
+        "adultos": 2,
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "culture",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "live_music",
+          "sunset_drinks"
+        ],
+        "ocasiao": "none",
+        "comida": "local",
+        "locomocao": "ride_hailing"
+      },
+      "espera": {
+        "maxTotal": 8000,
+        "chegada": "flight",
+        "notas": "Esperam voo com conexão até Navegantes (ou Florianópolis), Magia de Natal/Sommerfest na Vila Germânica, Pomerode iluminada, decoração da Rua XV e cervejarias de Uber. Lembram que 24 e 25/12 muita coisa fecha. Ficam bravos se precisarem alugar carro ou se o roteiro ignorar o Natal."
+      }
+    },
+    {
+      "id": "p58-blu-cadeirante-bh",
+      "perfil": "Mãe cadeirante com filha adulta de BH, voo, setembro",
+      "historia": "Uso cadeira de rodas e vou com minha filha, saindo de Belo Horizonte de avião. Quero conhecer a parte alemã, museus e comer bem, mas preciso de lugares acessíveis, sem escada e sem chão de pedra solta.",
+      "params": {
+        "destino": "blumenau",
+        "de": "3106200",
+        "dias": 4,
+        "mes": 9,
+        "adultos": 2,
+        "mobilidade": 1,
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "culture",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "comida": "local",
+        "evitar": [
+          "hard_trails",
+          "dirt_roads"
+        ],
+        "locomocao": "rental_car"
+      },
+      "espera": {
+        "maxTotal": 8000,
+        "chegada": "flight",
+        "semTrilha": true,
+        "notas": "Esperam Vila Germânica, Museu da Cerveja, Catedral, Rua XV e shopping/restaurantes térreos, Pomerode pelo centro. Ficam bravas com Spitzkopf, cachoeira com escadaria, Rota do Enxaimel em estrada de terra sem aviso ou trajeto sem dizer se há acessibilidade."
+      }
+    },
+    {
+      "id": "p59-blu-pet-floripa-inverno",
+      "perfil": "Casal de Florianópolis com cachorro, carro, junho, natureza",
+      "historia": "Vamos levar nosso labrador, de carro saindo de Floripa. Queremos natureza, uma trilha leve com ele e restaurante que aceite cachorro. Pousada pet friendly é obrigatório.",
+      "params": {
+        "destino": "blumenau",
+        "de": "4205407",
+        "dias": 3,
+        "mes": 6,
+        "adultos": 2,
+        "pet": 1,
+        "categoria": "economico",
+        "chegada": "own_car",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "comida": "raiz",
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 3000,
+        "chegada": "own_car",
+        "semNoite": true,
+        "notas": "Esperam pousada que aceita pet, parques abertos e trilha leve (conferindo se aceitam cachorro), Rota do Enxaimel de carro e café colonial com área externa. Ficam bravos com Zoo Pomerode, museus ou Vila Germânica como programa principal (pet não entra) sem aviso."
+      }
+    },
+    {
+      "id": "p60-blu-pedido-pomerode",
+      "perfil": "Casal de Campinas, pedido de casamento em Pomerode, novembro",
+      "historia": "Vou pedir minha namorada em casamento e ela ama a estética alemã. Voamos de Campinas e alugamos carro. Quero um lugar bonito pro pedido e um jantar especial, sem multidão.",
+      "params": {
+        "destino": "blumenau",
+        "de": "3509502",
+        "dias": 3,
+        "mes": 11,
+        "adultos": 2,
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "culture",
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "proposal",
+        "comida": "fine_dining",
+        "evitar": [
+          "crowds"
+        ],
+        "locomocao": "rental_car"
+      },
+      "espera": {
+        "maxTotal": 7000,
+        "chegada": "flight",
+        "notas": "Espera um lugar cênico para o pedido (casas enxaimel em Testo Alto, jardim ou mirante do Spitzkopf se for trilha leve com tempo) e jantar com reserva sugerida. Fica bravo com pedido em lugar lotado ou num horário em que o parque já fechou."
+      }
+    },
+    {
+      "id": "p61-gar-surfistas-inverno",
+      "perfil": "3 surfistas de Porto Alegre, carro, junho, ondas de inverno",
+      "historia": "Somos três amigos surfistas de Porto Alegre, vamos de carro com as pranchas em junho, que é quando entra swell. Queremos surfar cedo todo dia, ficar barato e comer bem depois.",
+      "params": {
+        "destino": "garopaba",
+        "de": "4314902",
+        "dias": 5,
+        "mes": 6,
+        "adultos": 3,
+        "categoria": "mochileiro",
+        "orcamento": 3500,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_lively",
+          "nature"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "friends",
+        "comida": "raiz",
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 3500,
+        "chegada": "own_car",
+        "semNoite": true,
+        "notas": "Esperam Silveira, Ferrugem, Rosa, Ouvidor e a Praia da Vila em Imbituba (onda pesada), surfe ao amanhecer e aviso de água a ~15 °C (roupa de borracha). Ficam bravos com praia calma de família, programa de compras ou começar às 10h."
+      }
+    },
+    {
+      "id": "p62-gar-idosos-baleias-setembro",
+      "perfil": "Casal de idosos de SP, voo, setembro, observação de baleias",
+      "historia": "Sempre quisemos ver a baleia-franca. Vamos de avião de São Paulo em setembro e alugamos carro. Temos 70 e poucos anos, não fazemos trilha difícil.",
+      "params": {
+        "destino": "garopaba",
+        "de": "3550308",
+        "dias": 4,
+        "mes": 9,
+        "adultos": 0,
+        "idosos": 2,
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "nature",
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "comida": "local",
+        "evitar": [
+          "hard_trails",
+          "rough_sea"
+        ],
+        "locomocao": "rental_car"
+      },
+      "espera": {
+        "maxTotal": 8000,
+        "chegada": "flight",
+        "semTrilha": true,
+        "semNoite": true,
+        "notas": "Esperam observação por terra (Morro da Vigia, Praia da Ribanceira, Itapirubá, mirantes de Garopaba e Rosa), Centro de visitantes da baleia em Imbituba e dica de levar binóculo. Sabem que passeio de barco com baleia é proibido desde 2013; ficam bravos se aparecer barco de observação ou trilha longa até mirante."
+      }
+    },
+    {
+      "id": "p63-gar-familia-criancas-janeiro",
+      "perfil": "Família de Curitiba com filhos de 4 e 8, carro, janeiro, uma semana",
+      "historia": "Vamos de carro de Curitiba, nós dois e as crianças de 4 e 8 anos, passar uma semana em janeiro. Queremos praia de mar calmo pras crianças, nada de onda grande, e gastar pouco.",
+      "params": {
+        "destino": "garopaba",
+        "de": "4106902",
+        "dias": 7,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          4,
+          8
+        ],
+        "categoria": "economico",
+        "orcamento": 7000,
+        "chegada": "own_car",
+        "lugares": [
+          "beach_quiet",
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "comida": "raiz",
+        "evitar": [
+          "rough_sea",
+          "hard_trails"
+        ],
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 7000,
+        "chegada": "own_car",
+        "semMarAgitado": true,
+        "semNoite": true,
+        "notas": "Esperam Praia Central de Garopaba (canto do Siriú/Centro, mar mais calmo), Lagoa de Ibiraquera, Praia da Gamboa, dunas do Siriú para brincar e aviso de trânsito e lotação em janeiro. Ficam bravos com Silveira ou Vila (ondas fortes) para a de 4 anos."
+      }
+    },
+    {
+      "id": "p64-gar-lua-de-mel-rosa",
+      "perfil": "Casal em lua de mel do Rio, voo, março, luxo na Praia do Rosa",
+      "historia": "Lua de mel em março, depois do Carnaval, quando fica mais vazio. Voamos do Rio. Queremos pousada boa na Praia do Rosa, pôr do sol e jantar a dois.",
+      "params": {
+        "destino": "garopaba",
+        "de": "3304557",
+        "dias": 5,
+        "mes": 3,
+        "adultos": 2,
+        "categoria": "luxo",
+        "chegada": "flight",
+        "lugares": [
+          "beach_quiet",
+          "nature",
+          "gastronomy"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "honeymoon",
+        "comida": "fine_dining",
+        "evitar": [
+          "crowds"
+        ],
+        "locomocao": "rental_car"
+      },
+      "espera": {
+        "maxTotal": 20000,
+        "chegada": "flight",
+        "semPraiaLotada": true,
+        "notas": "Esperam pousada de charme no Rosa, pôr do sol na Lagoa de Ibiraquera ou no mirante do Rosa, Praia Vermelha/Luz por trilha curta e jantar bom no Rosa ou em Garopaba. Ficam bravos com Ferrugem lotada ou balada."
+      }
+    },
+    {
+      "id": "p65-gar-pedido-floripa",
+      "perfil": "Casal de Florianópolis, pedido de casamento num fim de semana de outubro",
+      "historia": "Quero pedir meu namorado em casamento num lugar bonito perto de casa. Vamos de carro de Floripa num fim de semana de outubro. Se der pra ver baleia, melhor ainda.",
+      "params": {
+        "destino": "garopaba",
+        "de": "4205407",
+        "dias": 2,
+        "mes": 10,
+        "adultos": 2,
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "nature",
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "sunset_drinks"
+        ],
+        "ocasiao": "proposal",
+        "comida": "fine_dining",
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 3000,
+        "chegada": "own_car",
+        "notas": "Espera pôr do sol num mirante (Rosa ou Ibiraquera) para o pedido, chance de baleia em outubro (fim da temporada) avisada como possibilidade, e jantar com reserva. Fica brava com pedido em praia lotada ou no meio de trilha difícil."
+      }
+    },
+    {
+      "id": "p66-gar-bebe-brasilia",
+      "perfil": "Casal de Brasília com bebê de 8 meses, voo e carro, fevereiro",
+      "historia": "É a primeira viagem com nosso bebê de 8 meses. Vamos voar de Brasília e alugar carro em Florianópolis. Queremos mar tranquilo, pouca gente e pousada com estrutura.",
+      "params": {
+        "destino": "garopaba",
+        "de": "5300108",
+        "dias": 5,
+        "mes": 2,
+        "adultos": 2,
+        "criancas": [
+          0
+        ],
+        "categoria": "conforto",
+        "chegada": "flight",
+        "lugares": [
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "first_trip_with_baby",
+        "evitar": [
+          "crowds",
+          "rough_sea",
+          "hard_trails"
+        ],
+        "locomocao": "rental_car"
+      },
+      "espera": {
+        "maxTotal": 10000,
+        "chegada": "flight",
+        "semMarAgitado": true,
+        "semTrilha": true,
+        "semNoite": true,
+        "semPraiaLotada": true,
+        "notas": "Esperam voo para Florianópolis (~1h30 de carro até Garopaba), cadeirinha no carro alugado, praia de manhã cedo e fim de tarde (sol forte), Lagoa de Ibiraquera e aviso sobre Carnaval se cair na data. Ficam bravos com trilha, Ferrugem cheia ou trajetos longos todo dia."
+      }
+    },
+    {
+      "id": "p67-gar-argentinos-carro-janeiro",
+      "perfil": "Família argentina de Buenos Aires de carro, janeiro, praia animada",
+      "historia": "Viemos de carro desde Buenos Aires como todo verão, eu, minha esposa e os filhos de 12 e 15. Queremos praia com gente, surfe pros meninos e jantar tarde. Orçamento médio.",
+      "params": {
+        "destino": "garopaba",
+        "de": "ext-buenos-aires",
+        "dias": 7,
+        "mes": 1,
+        "adultos": 2,
+        "criancas": [
+          12,
+          15
+        ],
+        "categoria": "economico",
+        "chegada": "own_car",
+        "lugares": [
+          "beach_lively",
+          "gastronomy"
+        ],
+        "ritmo": "balanced",
+        "noite": [
+          "live_music",
+          "sunset_drinks"
+        ],
+        "ocasiao": "none",
+        "comida": "local",
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 12000,
+        "chegada": "own_car",
+        "notas": "Esperam viagem longa de carro (~2.000 km, com parada) e aviso de documentos para dirigir no Brasil, Ferrugem e Rosa com aula de surfe para os filhos, Praia do Silveira, jantar tarde em Garopaba e preços em R$. Ficam bravos com roteiro de dormir cedo ou só praia vazia."
+      }
+    },
+    {
+      "id": "p68-gar-pet-trilhas-maio",
+      "perfil": "Casal de Criciúma com cachorro, carro, maio, trilhas costeiras",
+      "historia": "Vamos com nossa vira-lata, de carro saindo de Criciúma, num feriadinho em maio. Gostamos de trilha na costa e de praia vazia. Precisamos de pousada que aceite cachorro.",
+      "params": {
+        "destino": "garopaba",
+        "de": "4204608",
+        "dias": 3,
+        "mes": 5,
+        "adultos": 2,
+        "pet": 1,
+        "categoria": "economico",
+        "chegada": "own_car",
+        "lugares": [
+          "nature",
+          "beach_quiet"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "comida": "raiz",
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 2500,
+        "chegada": "own_car",
+        "semNoite": true,
+        "semPraiaLotada": true,
+        "notas": "Esperam trilhas costeiras (Ouvidor, Praia Vermelha/Luz no Rosa, Trilha do Siriú/dunas, Gamboa), pousada pet friendly e aviso de regra municipal de cachorro na praia. Água já fria em maio. Ficam bravos com programa fechado que não aceita pet sem aviso."
+      }
+    },
+    {
+      "id": "p69-gar-mobilidade-baleia-agosto",
+      "perfil": "Senhora de 74 com mobilidade reduzida e filho, de Caxias do Sul, agosto, baleias",
+      "historia": "Levo minha mãe de 74 anos, que anda com bengala e não aguenta subida, pra ver as baleias em agosto. Vamos de carro de Caxias. Ela quer ver o mar de algum lugar onde dê pra chegar de carro.",
+      "params": {
+        "destino": "garopaba",
+        "de": "4305108",
+        "dias": 3,
+        "mes": 8,
+        "adultos": 1,
+        "idosos": 1,
+        "mobilidade": 1,
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "nature",
+          "beach_quiet"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "ocasiao": "none",
+        "comida": "quiet",
+        "evitar": [
+          "hard_trails",
+          "dirt_roads",
+          "early_wake_up"
+        ],
+        "locomocao": "own_car"
+      },
+      "espera": {
+        "maxTotal": 4000,
+        "chegada": "own_car",
+        "semTrilha": true,
+        "semNoite": true,
+        "notas": "Esperam mirantes aonde se chega de carro (Morro da Vigia em Garopaba, orla de Garopaba, Itapirubá, Ribanceira) e restaurante térreo. Agosto é frio e venta muito. Ficam bravos com trilha até mirante, praia com acesso por escada/duna ou estrada de terra sem aviso."
+      }
+    },
+    {
+      "id": "p70-gar-amigos-ferrugem-sem-carro",
+      "perfil": "4 amigos de SP de ônibus, sem carro, janeiro, festa na Ferrugem",
+      "historia": "Somos quatro amigos de São Paulo indo de ônibus pra Garopaba em janeiro. Não temos carro, então vai ser Uber ou ônibus local. Queremos praia cheia de gente, festa na Ferrugem e gastar pouco.",
+      "params": {
+        "destino": "garopaba",
+        "de": "3550308",
+        "dias": 5,
+        "mes": 1,
+        "adultos": 4,
+        "categoria": "mochileiro",
+        "orcamento": 5000,
+        "chegada": "bus",
+        "lugares": [
+          "beach_lively"
+        ],
+        "ritmo": "intense",
+        "noite": [
+          "party",
+          "live_music"
+        ],
+        "ocasiao": "friends",
+        "comida": "raiz",
+        "locomocao": "ride_hailing"
+      },
+      "espera": {
+        "maxTotal": 5000,
+        "chegada": "bus",
+        "notas": "Esperam ônibus de SP (~12 h, conexão em Florianópolis), hostel perto da Ferrugem ou do centro, festas da Ferrugem no verão e aviso de que Uber é escasso e caro à noite (combinar volta). Ficam bravos com programa que exige carro sem alternativa ou com roteiro de dormir cedo."
+      }
     }
   ]
 }

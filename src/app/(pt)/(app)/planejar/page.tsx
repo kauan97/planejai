@@ -9,7 +9,7 @@ import { PlanejarClient } from "./PlanejarClient";
 // the query string points its canonical here, so only /planejar is indexed.
 export const metadata: Metadata = {
   title: { absolute: "Planejar viagem para Santa Catarina: roteiro grátis em 2 minutos | Roteiro SC" },
-  description: "Diga de onde sai, quem vai, quantos dias e quanto quer gastar: o Roteiro SC monta a viagem para Florianópolis, Bombinhas, Urubici ou Balneário Camboriú, dia a dia e com PDF.",
+  description: "Diga de onde sai, quem vai, quantos dias e quanto quer gastar: o Roteiro SC monta a viagem para Florianópolis, Bombinhas, Balneário Camboriú, Urubici, Blumenau ou Garopaba, dia a dia e com PDF.",
   alternates: { canonical: "/planejar" },
   robots: publicRobots,
 };

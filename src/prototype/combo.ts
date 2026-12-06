@@ -18,6 +18,8 @@ import { travelerCount } from "./trip";
 export { COMBO_PAIRS, comboMinDays, comboPair, combinableWith, noCarChosen } from "./combo-pairs";
 import { comboMinDays, comboPair, noCarChosen } from "./combo-pairs";
 const MIN_NIGHTS = 2;
+/** The mountains need 3 nights: the arrival and the moving day leave little time otherwise (travel-critic, 05/12/2026). */
+const minNightsOf = (id: DestinationId) => (DESTINATIONS[id].kind === "mountain" ? 3 : MIN_NIGHTS);
 
 /** Whether the trip is a valid combination right now (pair offered, enough days). */
 export function isCombo(t: TripParams): t is TripParams & { destino: DestinationId; com: DestinationId } {
@@ -39,15 +41,17 @@ const addDays = (iso: string, n: number) => {
  * last city is the one by that airport. Otherwise the last city is the one nearest home (shorter drive
  * back, tired, on the last day).
  */
+/** Middle of a destination's regions. */
+function center(id: DestinationId) {
+  const regions = Object.values(DESTINATIONS[id].regions) as { center: { lat: number; lng: number } }[];
+  return { lat: regions.reduce((s, r) => s + r.center.lat, 0) / regions.length, lng: regions.reduce((s, r) => s + r.center.lng, 0) / regions.length };
+}
+
 export function planCombo(t: TripParams, flying: boolean): ComboPlan | null {
   if (!isCombo(t)) return null;
   const a = t.destino;
   const b = t.com;
   const airportOf: DestinationId | null = flying ? (a === "florianopolis" || b === "florianopolis" ? "florianopolis" : a === "balneario-camboriu" || b === "balneario-camboriu" ? "balneario-camboriu" : a) : null;
-  const center = (id: DestinationId) => {
-    const regions = Object.values(DESTINATIONS[id].regions) as { center: { lat: number; lng: number } }[];
-    return { lat: regions.reduce((s, r) => s + r.center.lat, 0) / regions.length, lng: regions.reduce((s, r) => s + r.center.lng, 0) / regions.length };
-  };
   let last: DestinationId;
   if (airportOf) {
     const hub = DESTINATIONS[airportOf].hubs.airport.geo;
@@ -59,7 +63,7 @@ export function planCombo(t: TripParams, flying: boolean): ComboPlan | null {
   const first = last === a ? b : a;
   const nights = t.dias - 1;
   // The city picked first (destino) gets the extra night; never under 2 each.
-  const nightsA = Math.max(MIN_NIGHTS, Math.min(nights - MIN_NIGHTS, Math.ceil(nights / 2)));
+  const nightsA = Math.max(minNightsOf(a), Math.min(nights - minNightsOf(b), Math.ceil(nights / 2)));
   const nightsOf = (id: DestinationId) => (id === a ? nightsA : nights - nightsA);
   const n1 = nightsOf(first);
   const n2 = nightsOf(last);
@@ -85,7 +89,7 @@ export function planCombo(t: TripParams, flying: boolean): ComboPlan | null {
   return { legs: [leg1, leg2], airportOf };
 }
 
-export type Transfer = { from: string; to: string; fromCity: string; toCity: string; km: number; minutes: number; byCar: boolean; leaveAt: string; arriveAt: string; cost: number; heavyTraffic: boolean; busToBombinhas: boolean };
+export type Transfer = { from: string; to: string; fromCity: string; toCity: string; km: number; minutes: number; byCar: boolean; leaveAt: string; arriveAt: string; cost: number; heavyTraffic: boolean; busToBombinhas: boolean; mountain: boolean };
 
 const clock = (minutes: number) => `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(Math.round(minutes % 60)).padStart(2, "0")}`;
 const toMin = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
@@ -118,7 +122,8 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
     // The moving day's traffic decides how much of that day stays in the first city.
     const date = addDays(l1.trip.inicio ?? whole.dates[0]!, l1.days - 1);
     const month = Number(date.slice(5, 7));
-    const high = [l1.destino, l2.destino].some((id) => (DESTINATIONS[id].highSeason as readonly number[]).includes(month));
+    // The coast's high season jams the BR-101; the mountains' winter season does not (bug: Floripa–Urubici in June took 6h30).
+    const high = [l1.destino, l2.destino].some((id) => DESTINATIONS[id].kind !== "mountain" && (DESTINATIONS[id].highSeason as readonly number[]).includes(month));
     // Peak (26/12–05/01) and summer weekends jam the BR-101 even more.
     const mmdd = date.slice(5, 10);
     const peak = mmdd >= "12-26" || mmdd <= "01-05";
@@ -126,12 +131,18 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
     const traffic = !high ? 1 : peak ? 2 : weekday === 0 || weekday === 6 ? 1.8 : 1.6;
     // Heavy traffic: only the morning in the first city, leave right after it, lunch on the way (travel-critic).
     // `parte` trims the last day by the clock (the leg's own trip home is dropped, so it only shapes that day).
-    const leaveBy = traffic > 1 ? { parte: v1.arrival.mode === "flight" ? "16:00" : "14:00" } : {};
+    // Long drives (~3 h or more, Urubici and Blumenau with the far coast) also leave after the morning: never
+    // arriving after dark on a mountain road (05/12/2026).
+    const v2early = versionFor(l2);
+    const earlyKey = [`${l1.destino}:${v1.baseId}`, `${l2.destino}:${v2early.baseId}`].sort().join("|");
+    const earlyRoute = (comboRoutes.routes as Record<string, { km: number; minutes: number } | undefined>)[earlyKey];
+    const longDrive = (earlyRoute ? earlyRoute.minutes : haversineKm(center(l1.destino), center(l2.destino)) * 1.3) * traffic >= 170;
+    const leaveBy = traffic > 1 || longDrive ? { parte: v1.arrival.mode === "flight" ? "16:00" : "14:00" } : {};
     const pins1: Pins = pins.slice(0, l1.days);
     const it1 = buildItinerary({ ...l1.trip, ...leaveBy }, v1, { ...options, pins: pins1 });
     const lastDay1 = it1.days[it1.days.length - 1]!;
     const lastStop1 = lastDay1.stops[lastDay1.stops.length - 1];
-    const leaveAt = Math.max(toMin(lastStop1 ? lastStop1.end : "11:00") + 30, traffic > 1 ? 9 * 60 + 30 : 11 * 60);
+    let leaveAt = Math.max(toMin(lastStop1 ? lastStop1.end : "11:00") + 30, traffic > 1 || longDrive ? 9 * 60 + 30 : 11 * 60);
     // Moving day: the drive between the two lodging areas (straight line × road factor, slower in high season).
     // Leaving the island (bridges, Via Expressa) makes the road longer than the coast's factor (travel-critic).
     const island = l1.destino === "florianopolis" || l2.destino === "florianopolis";
@@ -143,7 +154,21 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
     const route = !t.hosp ? (comboRoutes.routes as Record<string, { km: number; minutes: number } | undefined>)[routeKey] : undefined;
     const km = route ? route.km : Math.round(haversineKm(it1.baseGeo, buildItinerary({ ...l2.trip, chega: "15:00" }, v2probe, { today: options.today }).baseGeo) * roadFactor);
     // OSRM is free flow: +15% for towns and lights, +10 min to load the car; then the season's traffic.
-    const minutes = route ? round5((route.minutes * 1.15 + 10) * traffic) : round5(((km / 55) * 60 + (island ? 25 : 15)) * traffic);
+    const byCar = v1.local === "own_car" || v1.local === "rental_car" || v1.arrival.mode === "own_car";
+    // By bus: +30 min from the bus station to the lodging (travel-critic, 05/12/2026).
+    const minutes = (route ? round5((route.minutes * 1.15 + 10) * traffic) : round5(((km / 55) * 60 + (island ? 25 : 15)) * traffic)) + (byCar ? 0 : 30);
+    // Up the mountains: arrive by 16h from April to September (fog, frost, early dark) and by 17h otherwise; the
+    // stops of the first city that no longer fit become free (travel-critic, 05/12/2026).
+    const mountain = DESTINATIONS[l1.destino].kind === "mountain" || DESTINATIONS[l2.destino].kind === "mountain";
+    if (DESTINATIONS[l2.destino].kind === "mountain") {
+      const arriveBy = month >= 4 && month <= 9 ? 16 * 60 : 17 * 60;
+      if (leaveAt + minutes > arriveBy) {
+        leaveAt = Math.max(8 * 60, arriveBy - minutes);
+        const late = lastDay1.stops.filter((st) => toMin(st.end) > leaveAt - 15);
+        lastDay1.stops = lastDay1.stops.filter((st) => !late.includes(st));
+        lastDay1.free = [...lastDay1.free, ...late.map((st) => st.slot).filter((slot) => !lastDay1.free.includes(slot))];
+      }
+    }
     const arriveAt = Math.max(leaveAt + minutes, 14 * 60);
     // One car for the whole trip: the second city moves the same way as the first (travel-critic).
     const carLocal = v1.local === "own_car" || v1.local === "rental_car" ? v1.local : null;
@@ -153,7 +178,6 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
     const moving = pins[l1.days - 1];
     const pins2: Pins = moving ? [{ stops: moving.stops.slice(lastDay1.slots.length), rain: null }, ...pins.slice(l1.days)] : pins.slice(l1.days);
     const it2 = buildItinerary(t2, v2, { ...options, pins: pins2 });
-    const byCar = v1.local === "own_car" || v1.local === "rental_car" || v1.arrival.mode === "own_car";
     const people = Math.max(1, travelerCount(t));
     const cost = byCar ? km * EXAMPLE_PRICES.carPerKm : km * EXAMPLE_PRICES.busPerPerson.perKm * people;
     const transfer: Transfer = {
@@ -168,6 +192,7 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
       arriveAt: clock(arriveAt),
       cost: Math.round(cost / 10) * 10,
       heavyTraffic: traffic > 1,
+      mountain,
       // Without a car, Bombinhas means an intercity bus to Porto Belo/Itajaí and a local one (travel-critic).
       busToBombinhas: !byCar && (l1.destino === "bombinhas" || l2.destino === "bombinhas"),
     };

@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "praia-barra-do-ibiraquera",
+    "kind": "beach",
+    "display_name": "Praia da Barra do Ibiraquera",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "kids": 0.5,
+      "crowd": 0.4,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Encontro da Lagoa de Ibiraquera com o mar, ao sul do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se a parte da lagoa tem água rasa e calma para crianças.",
+      "Lagoa usada para kitesurf e windsurf; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6044128",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Encontro lagoa-mar; sem restrição, mas lado do mar e kitesurf a confirmar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-d-agua",
+    "kind": "beach",
+    "display_name": "Praia d'Água",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.7,
+      "nature": 0.5,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de Imbituba, ao norte do porto."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pouco documentada: confirmar acesso e se é frequentada por turistas.",
+      "Confirmar balneabilidade (IMA)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955077",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia pequena, pouco documentada; mantida com afinidade baixa de multidão, balneabilidade a consultar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-da-barra",
+    "kind": "beach",
+    "display_name": "Praia da Barra",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.7,
+      "nature": 0.6,
+      "photogenic": 0.5,
+      "hidden_gem": 0.6,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia ao sul da Ferrugem, onde a lagoa encontra o mar."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se é o trecho conhecido como Barra da Ferrugem.",
+      "Sem dados de estrutura nem de acesso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6762815",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com as fontes; mesmo trecho da Barra da Ferrugem, que já está fora por ser bairro.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-da-barra-da-ferrugem",
+    "kind": "beach",
+    "display_name": "Praia da Barra da Ferrugem",
+    "skip": {
+      "reason": "No OSM é um bairro (place=neighbourhood), não a praia; a areia já está em Praia da Barra."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Confirmar que é o mesmo lugar de praia-da-barra."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6186731857",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: No OSM é um bairro (place=neighbourhood), não a praia; a areia já está em Praia da Barra.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-da-ferrugem",
+    "kind": "beach",
+    "display_name": "Praia da Ferrugem",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.8,
+      "nature": 0.5,
+      "photogenic": 0.6,
+      "crowd": 0.7,
+      "hidden_gem": 0.2,
+      "nightlife": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 8,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de surfe em Garopaba, entre morros, conhecida pelo movimento jovem no verão."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Mar de surfe: confirmar se o motor evita banho com criança pequena.",
+      "Confirmar se há salva-vidas na temporada (sem tag no OSM)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6445103",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352595",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Praia de surfe e mar forte sem restrição para criança: min_kid_age 8 (sem fonte de salva-vidas; conferir na temporada).",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-da-gamboa",
+    "kind": "beach",
+    "display_name": "Praia da Gamboa",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.8,
+      "nature": 0.6,
+      "photogenic": 0.5,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia tranquila no extremo norte de Garopaba, além do Siriú."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se o acesso é por estrada de terra.",
+      "Sem informação de estrutura (quiosques, salva-vidas)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6441870",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352605",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-da-ribanceira",
+    "kind": "beach",
+    "display_name": "Praia da Ribanceira",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.4,
+      "beach_quiet": 0.4,
+      "nature": 0.6,
+      "photogenic": 0.5,
+      "crowd": 0.4,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia longa de Imbituba, ao lado das Dunas da Ribanceira."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia de surfe: confirmar condições de banho para crianças."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955053",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Praia longa de surfe, mar aberto: min_kid_age 12.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-da-vigia",
+    "kind": "beach",
+    "display_name": "Praia da Vigia",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "nature": 0.4,
+      "photogenic": 0.5,
+      "kids": 0.4,
+      "hidden_gem": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia no canto da enseada de Garopaba, junto ao centro."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se a água é calma por ficar dentro da enseada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6915363",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-da-vila",
+    "kind": "beach",
+    "display_name": "Praia da Vila",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.6,
+      "nature": 0.4,
+      "photogenic": 0.5,
+      "crowd": 0.5,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": 8,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia urbana de Imbituba, perto do centro.",
+      "OSM marca acesso para cadeira de rodas."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand",
+      "wheelchair": "yes"
+    },
+    "review_notes": [
+      "Praia conhecida pelo surfe: confirmar condições de banho para crianças.",
+      "Tag wheelchair=yes no OSM; confirmar se há rampa ou esteira."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955073",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q18464702",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Praia conhecida pelo surfe, sem restrição para criança: min_kid_age 8.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-de-garopaba",
+    "kind": "beach",
+    "display_name": "Praia de Garopaba",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.6,
+      "beach_quiet": 0.3,
+      "kids": 0.6,
+      "culture": 0.3,
+      "heritage": 0.3,
+      "crowd": 0.6,
+      "hidden_gem": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia da enseada no centro de Garopaba, perto do Centro Histórico e dos barcos de pesca."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar que o nome usado pelos moradores é Praia Central.",
+      "Confirmar balneabilidade (IMA) no trecho urbano."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6895274",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "O nome 'Praia Central' não está nas fontes; usar o nome do OSM, Praia de Garopaba.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-de-itapiruba-norte",
+    "kind": "beach",
+    "display_name": "Praia de Itapirubá Norte",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.7,
+      "nature": 0.6,
+      "photogenic": 0.5,
+      "hidden_gem": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia no sul de Imbituba, ao lado do Morro de Itapirubá.",
+      "Na temporada das baleias-francas (jul–nov), a orla é um dos pontos de observação."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se a observação de baleias a partir da praia é comum (Centro de Visitantes da Baleia Franca fica perto)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955076",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q6094042",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-do-luz",
+    "kind": "beach",
+    "display_name": "Praia do Luz",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.8,
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.7,
+      "crowd": 0.2,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia pequena entre o Rosa e a Barra do Ibiraquera, ligada ao Rosa pela trilha do Caminho do Rei."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se há acesso de carro pelo lado do Ibiraquera ou só por trilha.",
+      "Praia pequena; sem dados de estrutura."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6044129",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22072133",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Aprovada; acesso (trilha do Rosa ou carro pelo Ibiraquera) segue a confirmar por morador.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-do-ouvidor",
+    "kind": "beach",
+    "display_name": "Praia do Ouvidor",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.7,
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "crowd": 0.3,
+      "effort": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia entre a Ferrugem e a Praia Vermelha, ligada às duas por trilhas costeiras."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se há acesso de carro ou só por trilha/descida.",
+      "Praia de surfe e costão: confirmar banho com criança."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6737259",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Surfe e costão, acesso por trilha ou descida a confirmar: min_kid_age 12. Acesso não marcado por falta de fonte.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-do-porto",
+    "kind": "beach",
+    "display_name": "Praia do Porto",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.5,
+      "culture": 0.2,
+      "crowd": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de Imbituba ao lado do porto e do Museu da Baleia Franca."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia junto ao porto: confirmar balneabilidade (IMA) antes de recomendar banho."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955069",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10353087",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Praia junto ao porto e ao museu; afinidade modesta, balneabilidade do IMA a consultar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-do-rosa",
+    "kind": "beach",
+    "display_name": "Praia do Rosa",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.6,
+      "nature": 0.7,
+      "photogenic": 0.8,
+      "romance": 0.5,
+      "crowd": 0.6,
+      "hidden_gem": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 210
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 8,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Enseada entre morros, a mais conhecida da região, com o Centrinho do Rosa no alto.",
+      "OSM marca a praia como ponto de surfe."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand",
+      "sport": "surfing"
+    },
+    "review_notes": [
+      "Descida do Centrinho até a areia: confirmar se é rampa/escadaria (carrinho de bebê).",
+      "Mar de surfe: confirmar banho com criança pequena."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6445104",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "node/4765684051",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Mar aberto de surfe (OSM sport=surfing) sem restrição para criança pequena: min_kid_age 8; banho com cuidado na beira.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-do-silveira",
+    "kind": "beach",
+    "display_name": "Praia do Silveira",
+    "skip": null,
+    "affinity": {
+      "beach_lively": 0.4,
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "crowd": 0.4,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia de mar aberto ao sul do centro de Garopaba, conhecida pelo surfe."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Ondas fortes: não indicar para banho com criança pequena.",
+      "Confirmar acesso (rua e estacionamento)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6449907",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Ondas fortes (nota do próprio rascunho) sem restrição: min_kid_age 12.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-do-siriu",
+    "kind": "beach",
+    "display_name": "Praia do Siriú",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.6,
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "kids": 0.3,
+      "crowd": 0.4,
+      "hidden_gem": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia longa no norte de Garopaba, com dunas ao fundo."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar condições de banho e trechos com corrente."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6441974",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10353114",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Praia longa de mar aberto, com trechos de corrente (nota do rascunho): min_kid_age 12 e kids 0,3.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-dos-amores",
+    "kind": "beach",
+    "display_name": "Praia dos Amores",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.7,
+      "nature": 0.5,
+      "romance": 0.3,
+      "hidden_gem": 0.7,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 120
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pequena praia de Imbituba, entre a Ribanceira e o porto."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Praia pouco documentada: confirmar acesso e frequência de turistas."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955054",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-vermelha",
+    "kind": "beach",
+    "display_name": "Praia Vermelha",
+    "skip": null,
+    "affinity": {
+      "beach_quiet": 0.8,
+      "nature": 0.8,
+      "photogenic": 0.7,
+      "hidden_gem": 0.7,
+      "crowd": 0.2,
+      "effort": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": 12,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praia entre o Rosa e o Ouvidor, alcançada por trilha costeira."
+    ],
+    "description": null,
+    "facts": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "review_notes": [
+      "Confirmar se o único acesso é pela trilha.",
+      "Sem estrutura conhecida: levar água."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6762816",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Acesso só por trilha (cerca de 1,3 km; fonte: viagensecaminhos) e mar aberto sem estrutura: min_kid_age 12.",
+      "at": "2026-12-05"
+    }
+  }
+]

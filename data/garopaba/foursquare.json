@@ -1,0 +1,3567 @@
+{
+  "release": "2026-11-17",
+  "sources": [
+    {
+      "type": "foursquare",
+      "ref": "foursquare/fsq-os-places release 2026-11-17 (Apache-2.0, © Foursquare Labs, Inc.)",
+      "fetched_at": "2026-11-17"
+    }
+  ],
+  "overture_confirmed": {
+    "444-resto-bar": "61b7a857a99c4f6c8105eea1",
+    "acaigo-garopaba": "6a4c2dcb3107bc017e57a958",
+    "adocika-gelateria-italiana-e-cafe": "4efb646f490124bf9cfe412d",
+    "alcateia-hamburgueria": "6a78c2800061a71ee62b532e",
+    "aloha-bar": "6919270ab5fec07f88b18c6b",
+    "aloha-beach-bar-riba": "5fe7e5a16a7b6d00dbeba44c",
+    "arte-da-tribo-hostel-e-camping": "62f04418f6cee957c83d258f",
+    "atlantix-bar-e-restaurante": "605131fbe1288b2faa311afd",
+    "bahamas-vila-pub": "6494d90734b9ac4da2303181",
+    "bangalo-house-pousada-praia-do-rosa": "620fd6362f584e71c2699285",
+    "bangalore-suites": "509d7fa0e4b083e9a4bd1a55",
+    "bar-do-zado": "4d16606c401db60c576be5a4",
+    "beleza-pura-cosmic-bar": "50e06806e4b0748c797c807b",
+    "beto-pizzaria": "9c1dd8c3c4594491a365cf46",
+    "bistro-da-varanda": "150b40c2b72645f46c2b3de2",
+    "bistro-e-cafe": "6a4c2f473107bc017e58afdd",
+    "bistro-pedra-da-vigia": "4ed1421a99114b488923f189",
+    "broto-bistro": "5688482938fa7274df4bd0e0",
+    "budega-bar": "4f263289e4b00087441b2e86",
+    "bukit": "5a39972dfd16bb67a0a05810",
+    "cabanas-alto-mar": "523e4f5b11d27033556060c7",
+    "cabanas-areias": "52bdb68c498ed044a224d3b3",
+    "cabanas-kanaloa": "61d65f65013a301c217bb017",
+    "cachacaria-garopaba": "6233bdd003a0be46d28666ec",
+    "cafecito-co": "63c150f8135374729002520a",
+    "cafezao-do-rosa": "6917d2358387cb458d5066d9",
+    "camping-garopaba": "4ef88d0061af4546ff311d9f",
+    "camping-lagoamar": "4d62e390a7f3721ef948d1ae",
+    "camping-pousada-padang-surfcamp": "50cb3d2e498ee21ac7210e30",
+    "canto-da-lagoa": "36acb4aa7bee4cb45c96607b",
+    "capricho-lanches": "5fed37e771cafb66e13fc4c9",
+    "casa-da-ro-b-e-b": "5c603223bf7dde002c36de88",
+    "casa-do-pastel": "53110ce411d25a8a1c7488a9",
+    "casas-da-marli": "d57829722c4843fb12af883a",
+    "casas-do-gerson": "5155f051e4b02a486f69d0a5",
+    "cervejaria-imbe-casa-imbe-brew-pub": "61586a9024baca016fb44f5a",
+    "chales-diffe": "5f75b4ee262e962a2c56eb6e",
+    "chales-e-bangalos-ibiraquera-suite-with-spa-bath": "56f57762498e1dd7c2ffdeab",
+    "chales-rosa-rota-sol": "6a497e613107bc017e1fe51e",
+    "chicao-vistadariba": "5be052a16dcf04002c5d3c1f",
+    "churrascaria-rota-do-sul": "51001271e4b0637868ceb3ae",
+    "conveniencia-e-tabacaria-martins": "6a4c2e2c3107bc017e57eba1",
+    "corais-coloridos-apartamentos": "6a46f5513107bc017ec3f4fc",
+    "coral-restaurante": "958a907ad0c146c156e28673",
+    "costeiro-bar": "65ef6bc64af5cf7d8161fa84",
+    "deck-resto-bar": "63ac6cc45d396c6c2a4e350a",
+    "divina-massa": "6a9caaa21842c057a162c73e",
+    "doceria-doce-suspiro": "4c13eae877cea59399bacf60",
+    "dog-mattos": "4e9de062d22d27d0e845b07a",
+    "doutor-panquecas": "54a5f84e498ec7c2c3940368",
+    "emporio-zimbeer": "5c243079c876c8002bd4433c",
+    "espaco-kumaras": "5e3e1bd857fcde0008954527",
+    "espaco-mais-saude-e-sabor": "52cac885498e2304e85b651a",
+    "estalagem-capitao-gancho": "4db71eb0781440d3387dad7b",
+    "flats-no-rosa": "67471f022cdaa90198ab0ed0",
+    "fuxicos-e-comidas": "4e91de83d3e3187fc3709a00",
+    "garagem-burger": "5a59471012f0a961eee12802",
+    "garomaki-temakeria": "52d07ba9498ed5c6a2874937",
+    "garopaba-grill": "5138ad7de4b03cf69b813c45",
+    "gauderio-lanches": "6a78bdce0061a71ee625d715",
+    "gelathos": "4f13970ce4b04b3f0584a995",
+    "gelomel": "571c222f498ead458cf33a4d",
+    "gelomel-restaurante-e-sorveteria": "4b68619ff964a52010752be3",
+    "guaiubay": "6084439b5b189d152da6bb5e",
+    "h2o-sushi-bar": "4d2507693574a143b5604ad1",
+    "haleakala-hostel-e-pousada": "60f9f3623dd19740bd7d074c",
+    "hop-grenade": "61ca30fa080fc2113ffedf04",
+    "hospedaria-corais-do-rosa": "50dd6da6e4b08c37a2f74843",
+    "hospedaria-ondas-do-rosa": "4f05a17ab8f7dcbb3fffe884",
+    "hostel-praia-do-rosa": "53dea02c498ec77445df1d0f",
+    "hotel-ferrugem-eco-village": "612cfb59ec7ab435688bee4c",
+    "hotel-pousada-laguna-rosa": "cf779e8c8b304bd49cb5ced1",
+    "hotel-praia-do-rosa": "5273fdb511d2dc41ad05024d",
+    "imvipa-padaria-restaurante-e-confeitaria": "4cdddcaef8a4a1437cfdd2bc",
+    "inshallah": "5c296ab87c891c002d572468",
+    "issho-restaurante-japones-na-praia-do-rosa": "65b47713c69d994d1af038f0",
+    "kiko-beiruth": "4cb6601655af224bf2b0997e",
+    "kumaras-garopaba": "50a90af9e4b0370ed1544dcf",
+    "la-catarina-pizzaria-e-restaurante": "61e4ae86743e6502bad8ec05",
+    "la-plage-residence": "56a4ef35498e5ef8e723491d",
+    "la-portenha": "4ef0ff319adf1487fea8c5c1",
+    "lanchonete-e-sorveteria-frutagel": "4f037709d3e364d5ffd1072d",
+    "lanchonete-maria-fumaca": "50e35126e4b0e3d2d71607aa",
+    "le-mucche": "63e7fb86d20edd53468dd751",
+    "malagueta-gastrobar": "5a8101494940bc4e601779c0",
+    "mana-kai": "61a623175a9b976f2e753859",
+    "maram-beach-garden": "621a57c51842953d026c6416",
+    "marca-toro-parrilla-e-loja-restaurante-em-garopaba": "63f154a3324dd040d867b138",
+    "mares-do-sul-pousada": "4ea1f27902d529c11669eb3e",
+    "massala-restaurante": "66784934b635c8519f8d80e9",
+    "mini-kalzone": "5b219cd9396de0002c796c1f",
+    "mirante-da-barra": "5063bfc2e889921fc8b2a0c0",
+    "mistica-pizza": "4e9a30ec9a52edbd653e4145",
+    "morada-da-praia-do-rosa": "52742bd011d268b81c996252",
+    "morada-do-pity": "5305377a11d23acf86078bfa",
+    "morada-dos-bougainvilles": "4ce0f24870bba1cd74fe6ec4",
+    "morada-martins": "4f5af408e4b05cd768e91f75",
+    "morada-prainha-hospedagem-e-conforto-na-silveira": "4f539b50e4b02cf6bf175c32",
+    "moradas-flor-de-isa": "53c33285498e1f4a4dde58f2",
+    "motel-della-rosa": "4f1b8abfe4b0f67a96ea1473",
+    "na-beira-pizza-bar": "5e2e1bf317ff6400089bba0c",
+    "na-lata-skate-food": "527eb0b111d269e8bfc47b46",
+    "na-pureza-imbituba": "69c4ab04b1101301b7d3dcef",
+    "norbertos-lanches": "6a49884f3107bc017e27e4db",
+    "o-marujo-choperia-e-petisqueria": "fab83d749a624e0911602a35",
+    "occa-marine-brunch-e-cafe-da-manha": "6a46b7777249ca6bcd95cf66",
+    "padaria-ambropan": "5869b1baa55db037370b7b91",
+    "padaria-brasil": "6a469d787249ca6bcd837bfb",
+    "padaria-dalva": "52a7607b498ed85f5e8266c5",
+    "padaria-ivan": "5e5667b155d91000087ec10b",
+    "padaria-palhocinha": "6a46b4fd7249ca6bcd93cb34",
+    "padaria-tai": "4f50b64fe4b049c0d787a3d8",
+    "paes-e-cucas-garopaba": "5b42a45cb3c961002cab63e1",
+    "parador-garopaba": "50e0d2cce4b05f2b06efc29d",
+    "paraiso-hostel": "5b677fa6175562002c8d9775",
+    "pausa-cabanas-riba-lux": "626935f74684dc16cf7d44ff",
+    "pico-santo": "5082f044e4b068d89c8a7034",
+    "pizza-del-mondo": "509465c8e4b0d8a7b2e290a3",
+    "pizzaria-dos-pampas": "5695ab07498e2ab968ff853d",
+    "pizzaria-margherita": "50e9f964e4b0dfcb1c6ee190",
+    "pizzaria-pedra-rosa": "54e28b76498e94443ceb344c",
+    "ponto-dos-hibiscos": "5a4f9698b0405618eacce924",
+    "posto-vila-nova": "52daa128498eef3e24dea4d7",
+    "pousada-aconchego-do-rosa": "50f9ff7be4b0fb4199eef69e",
+    "pousada-albergo-dei-fiori": "6a469fd47249ca6bcd855e99",
+    "pousada-alem-do-jardim": "4eebcaac8b81bbbf5b3784af",
+    "pousada-aloha-beach-house-suite-hawaii": "6a49864c3107bc017e2644e9",
+    "pousada-areia-nova": "5d38ec797bafec0008c748ba",
+    "pousada-areias-do-rosa": "4d52a49ac305b60c9d779c1e",
+    "pousada-arthemis": "4f08cb86e4b08f52492367aa",
+    "pousada-baleia-franca": "511474fce4b0e03770dcb339",
+    "pousada-bangalos-do-rosa": "4e756717e4cd3254374f84c2",
+    "pousada-barra": "6a45a3c47249ca6bcd731ab9",
+    "pousada-beija-flor": "5049de6de4b0f62439aef6e5",
+    "pousada-beira-mar": "4fa54884e4b04e76833cd04c",
+    "pousada-beleza-pura": "504b6b69e4b06b30214773b8",
+    "pousada-bem-te-vi": "5a554d2aa22db7164442eba5",
+    "pousada-boutique-villa-valley": "622d08455c53662c11ecfd0b",
+    "pousada-brisa-do-mar": "504b4336e4b09ab3b3519c2c",
+    "pousada-bronzatto": "4ee6631c93adf8e1a973df90",
+    "pousada-bungalow": "518715a5498e531792426b33",
+    "pousada-cacau": "63e5b4ea0981fc5d89fd837f",
+    "pousada-calmar": "6779834a0b0d12794a58a155",
+    "pousada-caminho-do-rei": "4d1529361356a093b587ce82",
+    "pousada-canoa-azul": "4f01cd2c6c25c5ce8309a1d4",
+    "pousada-cantinho-do-rosa": "5095176ce4b0c44156470062",
+    "pousada-capao": "510cfd4de4b04f29d3cdc98d",
+    "pousada-casa-do-ceo": "4d44d16c0349224b0d87fe4e",
+    "pousada-casarao": "530688f7498ec2eecde0fbb1",
+    "pousada-chaday": "4d7247ed3815f04dd4e78a67",
+    "pousada-chale-verde": "b8240f99158d4cc1ac291bac",
+    "pousada-charle-brown": "4f0c7691e4b0dfc4352fff0d",
+    "pousada-cheiro-de-mar": "53f88ec3498ec6032fd73ca7",
+    "pousada-costa-azul": "4d769da8ac39721e5041a413",
+    "pousada-da-encosta": "4ef8cf428231c111579dc109",
+    "pousada-da-ferrugem": "4f38417ee4b08533d327dfe4",
+    "pousada-da-lagoa": "4f3831cce4b08f009a4d14c4",
+    "pousada-da-praia": "4f0f41a5e4b00ae6bcff2953",
+    "pousada-da-praia-garopaba": "4f14b925e4b0fd2951b21298",
+    "pousada-do-aconchego": "89ad9fa4303743e9c3a1f18d",
+    "pousada-do-boto-garopaba": "4efc0a6eb6347e20d432b2ca",
+    "pousada-do-mica": "4d71be64ff6ba35d73dc638a",
+    "pousada-do-morro-praia-da-ferrugem-garopaba-santa-catarina": "4d494c38782f3704b00b6b37",
+    "pousada-do-paraiso": "4f9c26c3e4b020e60f865a2b",
+    "pousada-do-sol-garopaba": "525c787311d2c16d0d6067f8",
+    "pousada-do-veio": "50939422e4b00a7cdcd888fc",
+    "pousada-do-vento-tranquilo": "4db18e8da86e63d2116d7f37",
+    "pousada-don-antonio": "5890de93d98f3662f2d40cdd",
+    "pousada-dos-soles": "52866fe511d21a706f3dc079",
+    "pousada-e-pizzaria-barbatana": "58963ebe9c439d22b766711d",
+    "pousada-elementais-do-rosa": "6a4436017249ca6bcd613767",
+    "pousada-engenho-da-lagoa": "54fb5e49498ed85c97761e56",
+    "pousada-fazenda-verde-by-neco": "4dc53faed164eb9c9fe92782",
+    "pousada-flor-de-lotus": "4f7db7b0e4b0f10f3cd71e32",
+    "pousada-flor-do-sul": "588bec63bbd6d163371740f2",
+    "pousada-gopak": "4d4d313672eba14320334012",
+    "pousada-guardia-do-rosa": "52f0f0b6498ed4280c2e3b93",
+    "pousada-halliny-de-la-rose": "4f00223e6da1cd035926501f",
+    "pousada-hinano": "630a52bd5ddf18781ef814d2",
+    "pousada-ilha-do-batuta-imbituba": "91ead0b26cc94dd147725679",
+    "pousada-ilha-mar-garopaba": "52c6e466498ef0eb6145b792",
+    "pousada-kalua-praia": "4f14b50ae4b0fd2951adbef2",
+    "pousada-la-roca": "4228e143582544fc9b68424a",
+    "pousada-lagoa-do-rosa-ltda": "59f52b952f97ec64346646c9",
+    "pousada-lagoa-doce-e-camping": "568bc7cd498ed04449e0347f",
+    "pousada-lagoa-encantada": "4f1196cae4b01eefee49efa4",
+    "pousada-lua-rosa": "4e987bdff5b9dd852fdf57f2",
+    "pousada-makani": "d88ccfd5e6cc40a37f691ad6",
+    "pousada-mare-mar": "4d4fe61e4015b1f7108f60cf",
+    "pousada-maunaloa": "4cb1221ec5e6a1cde481dbf6",
+    "pousada-mello": "53164250498eb5b6865c7fc2",
+    "pousada-morada-madu": "611c3d399cf185231bc107ef",
+    "pousada-moradas-da-silveira": "55042f1b498e6083ce507b77",
+    "pousada-morro-das-palmeiras": "50780824e4b034705215ffa4",
+    "pousada-morro-do-rosa": "31e1974f5e984facee55576e",
+    "pousada-natural-park": "4d0ec1f376cc370460dc777c",
+    "pousada-ocean-beach": "4debbc99ae60e989237a3fad",
+    "pousada-palhocinha": "4d2f26d573e5a093d3e557cf",
+    "pousada-paradise-ferrugem": "51165545e4b0261ef692d889",
+    "pousada-paraiso-do-luz": "5c79a0c8a0215b002cdb256a",
+    "pousada-paraiso-gaia-family-suite": "6a4c33d93107bc017e5bd62a",
+    "pousada-pe-na-areia": "4ed827654901c8be1adafc83",
+    "pousada-poente-do-sol": "504b42cce4b0d1cf338d32b0",
+    "pousada-porto-dos-casais": "4f51f224e4b09f74b705791e",
+    "pousada-pouso-das-aguas": "504348e0e4b003e2b3ee85aa",
+    "pousada-praia-verde": "4f0de12ce4b045a5c39ff3d2",
+    "pousada-raia-1": "4cae550b562d224b096e0588",
+    "pousada-recanto-das-baleias": "4de1a06645dd180ae533e976",
+    "pousada-recanto-das-bromelias": "5362ca63498e1f49cadeebec",
+    "pousada-recanto-do-rosa": "4dab4d1f0437dccbd81a86ae",
+    "pousada-remora": "4e6a90837d8b143eb72afc70",
+    "pousada-reserva-brasileira": "6a4bdecf3107bc017e43749f",
+    "pousada-rosa": "4d4d561fa7f86ea88c6b35de",
+    "pousada-rosa-e-poesia": "646828962d9b314389bca56f",
+    "pousada-rosa-sul": "4dea573518386283a3e20bb5",
+    "pousada-rosa-sul-imbituba": "c7c356ab2edc41677855a836",
+    "pousada-rosa-tropicalia": "5ae8beff81635b002c49f709",
+    "pousada-santa-terezinha": "50df2a8fe4b019f63a20fc00",
+    "pousada-sol-e-sal": "54b70a8a498e013c720ebc05",
+    "pousada-solar-da-lagoa": "4efafc588231c11159980b93",
+    "pousada-solar-de-anita": "4ebe798593ad36d7a8713b16",
+    "pousada-sonho-do-vale": "5350a3bb498ec99bcb86d7a9",
+    "pousada-studios-do-barao": "5038bd87e4b0b35a25173cef",
+    "pousada-sunset": "4d738b485838a093527b1adb",
+    "pousada-the-rosebud": "4ebe7bc9b8f7963bcd172551",
+    "pousada-vale-da-praia": "53dd731a498e6dfaddd0be4d",
+    "pousada-vale-verde-bungalows": "52b0ba45498e9208382f7f24",
+    "pousada-varandas-da-lagoa": "4e052e7114959022c8882274",
+    "pousada-vida-sol-e-mar-ecoresort-e-beach-village": "4ce13bf694c3b60c9f7f75ea",
+    "pousada-vigia-das-mares": "4df36d3c483bdb5e13740ef3",
+    "pousada-vila-da-ferrugem": "4f3e47b6e4b0382fc0f76be0",
+    "pousada-vila-dos-coqueiros": "5155be54e4b03b3c9fbea9e9",
+    "pousada-vila-maria": "6a4c2d2d3107bc017e573c8a",
+    "pousada-villa-bella": "50ecd650e4b0f4fa6ed082e6",
+    "pousada-villa-chodon": "6a4c26923107bc017e52d40d",
+    "pousada-villa-coral": "4f3fe136e4b09425fd740804",
+    "pousada-villa-seychelles-chalet": "66ccb863883edc04a2b89b04",
+    "pousada-village-do-luz": "586acc846c682b3f104133d1",
+    "pousada-watu-kerere": "4fd26526e4b05f693d1cb145",
+    "praia-da-vila-bar": "5e2b483a54217400084ccf07",
+    "prana-guest-house": "63ac198d8c05423669135aed",
+    "pureza-paes": "6594596f0d88dd09b0c71447",
+    "quiosque-do-pescador-de-garopaba-sc": "4f81ac85e4b0c0cb049bf692",
+    "ragu-cucina": "6222b84cfa0ba3604768c7ca",
+    "recanto-do-paje": "69dbff13637e7330f5cfc56d",
+    "recanto-do-sossego": "61ad581f0d026663e48a9f9e",
+    "recanto-do-spinoza": "505b8f16e4b02d617c8d6377",
+    "recanto-lagoa": "6a46c9917249ca6bcd9dbbe6",
+    "recanto-zen": "54a08bf9498ecbbfdb92dd2d",
+    "refugio-do-pescador": "4d03f7e39d33a1434fedb778",
+    "refugio-do-rosa": "5440426a498ed92298a50bc6",
+    "renato-nascimento-alugueis": "62bb0183607df17f02daeb98",
+    "residencial-de-cesaro": "6004f148cf4c6c153155ffa3",
+    "residencial-recanto-do-badejo": "522b34bf11d2b45ffa3e293b",
+    "residencial-rosa-flor": "7548f119f1c34ce4f21d7116",
+    "residencial-solar-del-nieto-apartment": "51ed583b498e0bf8f956e695",
+    "restaurante-bifao": "4ef8ef6ff9ab2e6683442448",
+    "restaurante-caminho-de-compostela": "5445496b498e7e5e62c6f476",
+    "restaurante-e-pizzaria-marcao": "4d4d759d1a2d721e4672971d",
+    "restaurante-e-pizzaria-vitale": "4d507c4c4015b1f7e1bd66cf",
+    "restaurante-engenho-do-mar": "4f524796e4b0ddd8f6d8c7a4",
+    "restaurante-mirador": "62acc77f7271c44be228783a",
+    "restaurante-nova-brasilia": "4ecfa96729c223f927ee4a88",
+    "restaurante-oxente-menino": "620682bb267b550d27dc0166",
+    "restaurante-paraiso": "51e82420498e0bf4fb499197",
+    "restaurante-sapore-di-pasta": "4d7a69137451236a5861e1fe",
+    "restaurante-taberna-dos-gauleses": "4d67d10cc406f04d60eaf24c",
+    "restaurante-urucum": "5e192356222880000772b151",
+    "restaurante-zequinha": "4d1a27a5b15cb1f75e20c821",
+    "rosa-grill-rosa-sul": "52c9e0bf498e58f85f1c7ad7",
+    "rosatrip-surf-bungalows": "50a54b1be4b016b10a0cfb8b",
+    "route-cafe": "529729d411d21b0f898c2f45",
+    "sabor-do-rosa": "585e9919debdf61595bf9a4b",
+    "san-diego-bar-n-grill": "4d55bf249e508cfaa1fa039b",
+    "sape-guest": "6ffc1636dd524e39a8552e5c",
+    "shiva-boutique-hotel": "652d313775d6196f10ee7fdf",
+    "solar-de-garopaba": "50f470cbe4b04829688e66dd",
+    "subway": "566dd97a498e30e479614d6a",
+    "sudare-sushi-praia-do-rosa-sc": "65970de538dbf52d501beb64",
+    "sushi-e-poke-ibiraquera": "6a46c4d17249ca6bcd99d645",
+    "tai-ice": "6772f4c989f39f2b0e756bd2",
+    "takira-sushi-oishi": "62cb2b42f7a25b09b1bce267",
+    "tap-station-garopaba": "6730105080e2c512f75c3669",
+    "terra-verde-hospedaria": "4e57cf47c36b4592a189c074",
+    "the-shakers": "5bde4574fd16bb002c1ffdf1",
+    "tigre-maki-sushi": "589a5e6ce0adac5d4e568308",
+    "timoneiro": "4efc87a9a69dcb20b859cddd",
+    "top-churros-e-lanches": "6a46e5c73107bc017ebc920d",
+    "tortteria-541": "668442e11305b476cd7d5f44",
+    "varandas-bistro": "6a46d0d17249ca6bcda3aa56",
+    "vento-sul-casas-de-aluguel": "5055d8fae4b07ab78db0bafe",
+    "vila-tamu": "6018d10a026ba23d9dc97189",
+    "villa-gardena-suites-double-or-twin-room-with-partial-sea-view": "89b3bc16b5734c95009f8ab2",
+    "villa-maria-flor": "6359aaa536e5db6f676039b6",
+    "village-praia-do-rosa": "4c84cab2d92ea0938efd5f72",
+    "vivenda-do-rosa": "5d84eb196e7b1f0007578ef9",
+    "warth-beef-and-beer": "656becdf3802a518bd5ab8c6",
+    "warung-guest-house": "59c65b3e6f0aa23f35b945b0",
+    "wookies-cookies-fofinhos": "620d8602d04a4b03ec8a0564",
+    "xis-do-gaucho": "528f4f7411d24a1c620db8fe",
+    "ygarapaba-restaurante-garopaba": "513b603de4b0951660da5bf2",
+    "ygarashi-sushi-lounge": "52fadeeb11d202b9af26a096",
+    "z12-sushi": "5ca15bfafb8e59002c13084d",
+    "z12-sushi-garopaba": "6251fdd6eb31bd5db9c5b371",
+    "zen-bistro": "511423dc7ab4779201bc7e86",
+    "zimba-burguer": "58a8cba6e6160c635865e139",
+    "zolet-pizzas": "62ae6c93ab3bde25c2d566c8"
+  },
+  "closed": [
+    {
+      "id": "alenha-cervejaria",
+      "fsq_id": "58ea2c1c6d632559afbaee3b",
+      "date_closed": "2025-08-12"
+    },
+    {
+      "id": "coza-do-mar",
+      "fsq_id": "58b9b2e2cc05d13bd477de1f",
+      "date_closed": "2026-03-19"
+    },
+    {
+      "id": "mar-del-rosa",
+      "fsq_id": "4d1c25f17e10a35d1a27fd82",
+      "date_closed": "2020-11-24"
+    },
+    {
+      "id": "santorini",
+      "fsq_id": "4d45fd9e1928a35d6397c870",
+      "date_closed": "2025-10-15"
+    }
+  ],
+  "nightlife": [
+    {
+      "fsq_id": "4bb814fe7421a5937484c140",
+      "name": "Bali Hai",
+      "geo": {
+        "lat": -28.05645,
+        "lng": -48.65383
+      },
+      "category": "Arts and Entertainment > Night Club",
+      "locality": "Garopaba",
+      "website": "http://balihai.com.br"
+    },
+    {
+      "fsq_id": "4d1b815d2a52b60c480cf8ff",
+      "name": "Pico da Tribo",
+      "geo": {
+        "lat": -28.12631,
+        "lng": -48.65387
+      },
+      "category": "Arts and Entertainment > Night Club",
+      "locality": "Imbituba",
+      "website": "http://www.picodatribo.com.br"
+    },
+    {
+      "fsq_id": "55975db6498e20cc6519f67c",
+      "name": "Beleza Pura Bar",
+      "geo": {
+        "lat": -28.12125,
+        "lng": -48.65164
+      },
+      "category": "Arts and Entertainment > Night Club",
+      "locality": "Imbituba",
+      "website": null
+    },
+    {
+      "fsq_id": "5681f564498e0a65d3b2d4c7",
+      "name": "Quintal Butiá",
+      "geo": {
+        "lat": -28.12373,
+        "lng": -48.65557
+      },
+      "category": "Arts and Entertainment > Night Club",
+      "locality": "Imbituba",
+      "website": null
+    },
+    {
+      "fsq_id": "59422cb0840fc26b12f1a0df",
+      "name": "Quintal Butiá",
+      "geo": {
+        "lat": -28.12438,
+        "lng": -48.65612
+      },
+      "category": "Arts and Entertainment > Night Club",
+      "locality": "Imbituba",
+      "website": null
+    },
+    {
+      "fsq_id": "5c299b6718d43b002c078726",
+      "name": "Tantra",
+      "geo": {
+        "lat": -28.12104,
+        "lng": -48.65758
+      },
+      "category": "Arts and Entertainment > Night Club",
+      "locality": "Imbituba",
+      "website": null
+    }
+  ],
+  "search_only": [
+    {
+      "id": "muito-mais-pizza-delivery",
+      "fsq_id": "128159992b7fe48b4fee4140",
+      "name": "Muito Mais Pizza Delivery",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.11805,
+        "lng": -48.651
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "insano-burger",
+      "fsq_id": "17101006e75a4d379b729149",
+      "name": "Insano Burger",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03115,
+        "lng": -48.61821
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "bar-do-alemao",
+      "fsq_id": "1bf72e853f4f437e3ddd1bc3",
+      "name": "Bar do Alemao",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.21502,
+        "lng": -48.70203
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "lanchonete-bom-gosto",
+      "fsq_id": "2f7491a2df714445fd3b3c0a",
+      "name": "Lanchonete Bom Gosto",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.23735,
+        "lng": -48.66453
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "gaia-bistro-bar",
+      "fsq_id": "390e396d008f4f7781506c5c",
+      "name": "Gaia Bistro & Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12396,
+        "lng": -48.64598
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "pitstop-lanches-bar",
+      "fsq_id": "42bf9414dfa94e5d8634cd34",
+      "name": "Pitstop Lanches Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02939,
+        "lng": -48.62752
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "khajuraho-resto-bar-afrodisiaco",
+      "fsq_id": "450dee6d43ed4b8807cf45e5",
+      "name": "Khajuraho Resto Bar Afrodisiaco",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1324,
+        "lng": -48.65541
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "mormaii-surf-bar",
+      "fsq_id": "4b6f2fc7f964a520eae22ce3",
+      "name": "Mormaii Surf Bar",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.03302,
+        "lng": -48.62235
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "engenho-lanches",
+      "fsq_id": "4bdc320e2a3a0f479ac9b1b6",
+      "name": "Engenho Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07307,
+        "lng": -48.71412
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "restaurante-sabores-da-villa",
+      "fsq_id": "4cdf126faba88cfa5a8346d7",
+      "name": "Restaurante Sabores da Villa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02979,
+        "lng": -48.6195
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "panquecas-do-alemao",
+      "fsq_id": "4d17e893cc216ea811a372d3",
+      "name": "Panquecas Do Alemão",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02455,
+        "lng": -48.61992
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "setentaesete-restaurante",
+      "fsq_id": "4d1b5c716526a35de6ea0e16",
+      "name": "Setentaesete Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02342,
+        "lng": -48.61782
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "pico-da-tribo",
+      "fsq_id": "4d1b815d2a52b60c480cf8ff",
+      "name": "Pico da Tribo",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12631,
+        "lng": -48.65387
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "pit-stop-lanchonete-e-petisqueria",
+      "fsq_id": "4d208dd56e8c3704c26dfa9f",
+      "name": "Pit Stop Lanchonete e Petisqueria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02371,
+        "lng": -48.61986
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "pizzaria-graphite",
+      "fsq_id": "4d210ee46e8c37041c48ff9f",
+      "name": "Pizzaria Graphite",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02555,
+        "lng": -48.62031
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "pedra-ferro-pizza-lounge",
+      "fsq_id": "4d25134419ff3704dba40a70",
+      "name": "Pedra Ferro Pizza Lounge",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24282,
+        "lng": -48.66426
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "beto-pizzas",
+      "fsq_id": "4d321ff0eefa8cfae43d33b3",
+      "name": "Beto Pizzas",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.04718,
+        "lng": -48.62942
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "quinta-do-bucanero",
+      "fsq_id": "4d39fbfe34ee37049d89729b",
+      "name": "Quinta do Bucanero",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12852,
+        "lng": -48.6462
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-sorocaba",
+      "fsq_id": "4d3ede686b3d236a2d7f7664",
+      "name": "Restaurante Sorocaba",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.94099,
+        "lng": -48.66655
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "bar-do-caputera",
+      "fsq_id": "4d448936c3e5f04df08f9b20",
+      "name": "Bar do Caputera",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.3409,
+        "lng": -48.70696
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "panificadora-santa-terezinha",
+      "fsq_id": "4d496a1a48a06dcb960a6fa2",
+      "name": "Panificadora Santa Terezinha",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.96235,
+        "lng": -48.68229
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "sabores-do-mar",
+      "fsq_id": "4d496d4248a06dcbf9356fa2",
+      "name": "Sabores do Mar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02282,
+        "lng": -48.61938
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "lola",
+      "fsq_id": "4d55d35aa05c3704d1c0bd87",
+      "name": "Lola",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12606,
+        "lng": -48.64901
+      },
+      "category": "Dining and Drinking > Restaurant > Gastropub",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "zeca-lanches",
+      "fsq_id": "4d6056f31939a35d8f8c20ee",
+      "name": "Zeca Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.96809,
+        "lng": -48.68006
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "lanchonetche",
+      "fsq_id": "4d6171701939a35d54662dee",
+      "name": "LanchoneTchê",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02842,
+        "lng": -48.6207
+      },
+      "category": "Dining and Drinking > Restaurant > Fast Food Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "baleia-bar",
+      "fsq_id": "4d63f236625f6dcb2a51715e",
+      "name": "Baleia Bar",
+      "kind": "bar",
+      "geo": {
+        "lat": -27.9538,
+        "lng": -48.62526
+      },
+      "category": "Dining and Drinking > Bar > Beer Garden",
+      "locality": null
+    },
+    {
+      "id": "canoas-bar",
+      "fsq_id": "4d6535916d943704454a74bf",
+      "name": "Canoas Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95992,
+        "lng": -48.62604
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": null
+    },
+    {
+      "id": "bahamas-restaurante-e-pizza-bar",
+      "fsq_id": "4d766a43d6688cfac90c1d15",
+      "name": "Bahamas Restaurante e Pizza Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07502,
+        "lng": -48.62865
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "zoca-grill",
+      "fsq_id": "4d9dd79b7865a09395e8f07a",
+      "name": "Zoca Grill",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24146,
+        "lng": -48.67042
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-do-rosa",
+      "fsq_id": "4da1e67963b5a35d472ef219",
+      "name": "Restaurante Do Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13489,
+        "lng": -48.64292
+      },
+      "category": "Dining and Drinking > Restaurant > Fried Chicken Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "gelomel-praia-do-rosa",
+      "fsq_id": "4db0d9e9a86e63d21160d897",
+      "name": "GeloMel Praia Do Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12301,
+        "lng": -48.6491
+      },
+      "category": "Dining and Drinking > Dessert Shop",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-e-churrascaria-penha",
+      "fsq_id": "4dd3e19ab0fbf653b6471250",
+      "name": "Restaurante e Churrascaria Penha",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.06935,
+        "lng": -48.71381
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "bocao-lanches",
+      "fsq_id": "4de419f7fa7651589f26b841",
+      "name": "Bocão Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03098,
+        "lng": -48.62139
+      },
+      "category": "Dining and Drinking > Breakfast Spot",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "morschbacher-beach-club",
+      "fsq_id": "4e04c7f1a8095357d2d32488",
+      "name": "Morschbacher Beach Club",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.03487,
+        "lng": -48.62386
+      },
+      "category": "Dining and Drinking > Bar > Dive Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "penha-cafe",
+      "fsq_id": "4e307932ae60601d2d3f02ee",
+      "name": "Penha Café",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.06918,
+        "lng": -48.71376
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "parada-obrigatoria",
+      "fsq_id": "4e47fb2e14959d51c17746a4",
+      "name": "Parada Obrigatoria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12582,
+        "lng": -48.64726
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "o-botequim",
+      "fsq_id": "4e616de2d22d509a39309c52",
+      "name": "O Botequim",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.24429,
+        "lng": -48.66349
+      },
+      "category": "Dining and Drinking > Bar > Pub",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "creperia-da-ro",
+      "fsq_id": "4eadea3b8b8181aef84e5797",
+      "name": "Creperia Da Ro",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03299,
+        "lng": -48.62091
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "caldo-de-cana-kido",
+      "fsq_id": "4eb5a24d722e578a4f8ba36d",
+      "name": "Caldo de Cana Kido",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00369,
+        "lng": -48.69096
+      },
+      "category": "Dining and Drinking > Juice Bar",
+      "locality": "Paulo Lopes, SC"
+    },
+    {
+      "id": "liebeach-lounge",
+      "fsq_id": "4ec2de16003994856cbbcba1",
+      "name": "LIEBEACH Lounge",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.13504,
+        "lng": -48.64276
+      },
+      "category": "Dining and Drinking > Bar > Lounge",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "san-diego-bar-and-grill",
+      "fsq_id": "4ecfc3d129c223f92810b86a",
+      "name": "San Diego Bar and Grill",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13118,
+        "lng": -48.64295
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "barracao-beach-club",
+      "fsq_id": "4ed25b05490168f8d2227bd2",
+      "name": "Barracao Beach Club",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.0172,
+        "lng": -48.62646
+      },
+      "category": "Dining and Drinking > Bar > Lounge",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "sorveteria-tropitalia",
+      "fsq_id": "4efd16c2f790570bcf895d17",
+      "name": "Sorveteria Tropitalia",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02415,
+        "lng": -48.62006
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "churrascaria-vitoria-regia",
+      "fsq_id": "4efddb4db8f787cacf28a2e0",
+      "name": "Churrascaria Vitória Régia",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.21455,
+        "lng": -48.70048
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Churrascaria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "peixaria-do-sena",
+      "fsq_id": "4efdec3f9911b33a0f13fbe9",
+      "name": "Peixaria do Sena",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.11506,
+        "lng": -48.65153
+      },
+      "category": "Dining and Drinking > Restaurant > Fish and Chips Shop",
+      "locality": "Praia do Rosa"
+    },
+    {
+      "id": "barracuda-bar-praia-da-ferrugem",
+      "fsq_id": "4eff4e550cd658d3b2f43839",
+      "name": "Barracuda Bar Praia da Ferrugem",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.0775,
+        "lng": -48.63003
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "janeo-lanches",
+      "fsq_id": "4f00eb920e618ea767ae586e",
+      "name": "Jâneo Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.23893,
+        "lng": -48.66544
+      },
+      "category": "Dining and Drinking > Restaurant > Diner",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "koala-sorveteria",
+      "fsq_id": "4f04a442e4b0be17b7c386db",
+      "name": "Koala Sorveteria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07053,
+        "lng": -48.62603
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "coral-restobar",
+      "fsq_id": "4f09d21ce4b0ef60eef10bd2",
+      "name": "Coral \"Restobar\"",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13102,
+        "lng": -48.64297
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": null
+    },
+    {
+      "id": "bistro-da-varanda",
+      "fsq_id": "4f11b19ee4b0804e8a9849da",
+      "name": "Bistrô da Varanda",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12866,
+        "lng": -48.6463
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Praia do Rosa"
+    },
+    {
+      "id": "ski-dunas-point",
+      "fsq_id": "4f1301cce4b0297e57d287bd",
+      "name": "Ski Dunas Point",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.02335,
+        "lng": -48.64103
+      },
+      "category": "Dining and Drinking > Bar > Apres Ski Bar",
+      "locality": "Dunas do Siriu"
+    },
+    {
+      "id": "sorveteria-beira-mar",
+      "fsq_id": "4f14b8efe4b000502f56533c",
+      "name": "Sorveteria Beira Mar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.2439,
+        "lng": -48.66283
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "lili-sampedro",
+      "fsq_id": "4f19c166e4b00583e859a396",
+      "name": "Lili Sampedro",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03272,
+        "lng": -48.62345
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "lucas-sorveteria-e-lancheria",
+      "fsq_id": "4f4111b5e4b0e5bc12fe93f2",
+      "name": "Lucas Sorveteria e Lancheria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02371,
+        "lng": -48.61423
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "sushi-nakanoa-praia-do-rosa-sc",
+      "fsq_id": "4f42d213e4b011b006df950b",
+      "name": "Sushi Nakanoa Praia do Rosa SC",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12589,
+        "lng": -48.64794
+      },
+      "category": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "churrascaria-posto-rosso",
+      "fsq_id": "4fc245f4e4b0c59234c64ca7",
+      "name": "churrascaria posto rosso",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.33855,
+        "lng": -48.73333
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "tenda-tio-ique",
+      "fsq_id": "5016c146e4b0b96019338475",
+      "name": "Tenda Tio Ique",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12468,
+        "lng": -48.69257
+      },
+      "category": "Dining and Drinking > Restaurant > Diner",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "lelo-s-lanches",
+      "fsq_id": "501c5591e4b08947b4ce5234",
+      "name": "Lelo's Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24488,
+        "lng": -48.67593
+      },
+      "category": "Dining and Drinking > Restaurant > Diner",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "galvani-pizzaria",
+      "fsq_id": "504d3c0ee4b0b180058fcf18",
+      "name": "Galvani Pizzaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.26618,
+        "lng": -48.70589
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "delicia-do-trigo",
+      "fsq_id": "5054d0e5e4b0c99407d9817e",
+      "name": "Delicia do Trigo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.2399,
+        "lng": -48.66953
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "panificadora-e-confeitaria-delicias-do-trigo",
+      "fsq_id": "50577a15e4b0978a11044950",
+      "name": "Panificadora e Confeitaria Delícias do Trigo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.23978,
+        "lng": -48.66947
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "chale-dos-totemms",
+      "fsq_id": "508ca0b5e4b0bfcf99817efa",
+      "name": "Chale dos Totemms",
+      "kind": "bar",
+      "geo": {
+        "lat": -27.96073,
+        "lng": -48.6245
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "mao-na-massa",
+      "fsq_id": "50da4d53e4b0f535a4d14abf",
+      "name": "Mão Na Massa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1247,
+        "lng": -48.64944
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "sorveteria-italiana",
+      "fsq_id": "50e3250de4b075c2fcfb3657",
+      "name": "Sorveteria Italiana",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.23993,
+        "lng": -48.66672
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-e-lancheria-lagoamar",
+      "fsq_id": "50f03baee4b0b8f30d053cdb",
+      "name": "Restaurante e Lancheria Lagoamar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02084,
+        "lng": -48.62296
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "compostela-restaurante",
+      "fsq_id": "50fc8996e4b01725c05706d4",
+      "name": "Compostela Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12253,
+        "lng": -48.64671
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Praia Do Rosa"
+    },
+    {
+      "id": "siritipinica",
+      "fsq_id": "510acb9ae4b0030d69d3a7dc",
+      "name": "Siritipinica",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.08027,
+        "lng": -48.63261
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "caminhos-do-rosa",
+      "fsq_id": "510ef913e4b036b565b4f3e6",
+      "name": "Caminhos do Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12252,
+        "lng": -48.64671
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": null
+    },
+    {
+      "id": "bucanero-cafe-bistro",
+      "fsq_id": "5110f1c9e4b0cd9416d34e8a",
+      "name": "Bucanero Café Bistrô",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12834,
+        "lng": -48.64636
+      },
+      "category": "Dining and Drinking > Breakfast Spot",
+      "locality": null
+    },
+    {
+      "id": "terrazas-bar",
+      "fsq_id": "5117bd4ae4b09cd790b6ef57",
+      "name": "Terrazas Bar",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.24691,
+        "lng": -48.66719
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "caesars-pizza-express",
+      "fsq_id": "51b0d85e498e06b6362a3439",
+      "name": "Caesars Pizza Express",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02984,
+        "lng": -48.61942
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "padaria-imvipa",
+      "fsq_id": "51b79ac9498e00e0d8f9fbc8",
+      "name": "Padaria Imvipã",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.23944,
+        "lng": -48.66678
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": null
+    },
+    {
+      "id": "casa-de-praia-gastronomia-cinema",
+      "fsq_id": "51bde7eb498e82cecc37bf68",
+      "name": "Casa De Praia - Gastronomia & Cinema",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.11986,
+        "lng": -48.65103
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "drako-sushi",
+      "fsq_id": "51d0d57e498ea57f00afeabb",
+      "name": "Drako Sushi",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24146,
+        "lng": -48.6718
+      },
+      "category": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant > Sushi Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "chocolate-da-lili",
+      "fsq_id": "51d5c3c9498e8ee4e7b65213",
+      "name": "Chocolate Da Lili",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.23213,
+        "lng": -48.7036
+      },
+      "category": "Dining and Drinking > Dessert Shop",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "queijo-com-sotaque",
+      "fsq_id": "51e2b275498efea94b867437",
+      "name": "Queijo com Sotaque",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.99548,
+        "lng": -48.69009
+      },
+      "category": "Dining and Drinking > Restaurant > Deli",
+      "locality": null
+    },
+    {
+      "id": "churrascaria-recanto",
+      "fsq_id": "5212445211d22803a96d28c9",
+      "name": "Churrascaria Recanto",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.2637,
+        "lng": -48.70377
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": null
+    },
+    {
+      "id": "pizzaria-teahupoo",
+      "fsq_id": "522bebf211d27ece26432cc5",
+      "name": "Pizzaria Teahupoo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02796,
+        "lng": -48.62187
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "grelhado-das-gurias",
+      "fsq_id": "525188f9498edf021de8f9d7",
+      "name": "Grelhado das Gurias",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12544,
+        "lng": -48.64924
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Southern Brazilian Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-e-pizzaria-sabores",
+      "fsq_id": "52877e3c11d2e10617006d8e",
+      "name": "Restaurante e Pizzaria Sabores",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0298,
+        "lng": -48.6196
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "garopaba"
+    },
+    {
+      "id": "desenferruja-bar-e-restaurante",
+      "fsq_id": "52b231b5498ea99433792cf6",
+      "name": "Desenferruja Bar e Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07422,
+        "lng": -48.6277
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "guna-made-hamburgueria",
+      "fsq_id": "52b25668498e5956e6b1d5e9",
+      "name": "Guna Madê Hamburgueria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03292,
+        "lng": -48.62221
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "nakaza-sushi-bar",
+      "fsq_id": "52b6300f498e15ccdc597360",
+      "name": "Nakaza Sushi Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03598,
+        "lng": -48.62343
+      },
+      "category": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "nha-frida",
+      "fsq_id": "52bb6c67498e9b4fa510940c",
+      "name": "Nhá Frida",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12888,
+        "lng": -48.64715
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant",
+      "locality": "Praia do Rosa"
+    },
+    {
+      "id": "pizzaria-vicenza-pub",
+      "fsq_id": "52bf93c711d24ad040349cb4",
+      "name": "Pizzaria Vicenza Pub",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12582,
+        "lng": -48.64722
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-barbarus",
+      "fsq_id": "52c83b08498ec0824b956b6e",
+      "name": "Restaurante Barbarus",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02278,
+        "lng": -48.61955
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": null
+    },
+    {
+      "id": "sorveteria-dabarra",
+      "fsq_id": "52cb4e11498e003274be72aa",
+      "name": "Sorveteria Dabarra",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1554,
+        "lng": -48.65602
+      },
+      "category": "Dining and Drinking > Dessert Shop",
+      "locality": null
+    },
+    {
+      "id": "pastelaria-petisqueria-cabocla",
+      "fsq_id": "52f6f8da11d28d688625526c",
+      "name": "Pastelaria & Petisqueria Cabocla",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.02318,
+        "lng": -48.61969
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "tche-to-afim",
+      "fsq_id": "530554d7498ed0abfc620445",
+      "name": "Tchê! Tô Afim",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02318,
+        "lng": -48.61887
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "sabor-cia",
+      "fsq_id": "531ddb52498e862e3357a5e9",
+      "name": "Sabor & Cia",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.10442,
+        "lng": -48.67041
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Empada House",
+      "locality": null
+    },
+    {
+      "id": "restaurante-bertussi",
+      "fsq_id": "536fa6a1498e9ab8b4da2038",
+      "name": "Restaurante Bertussi",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.06683,
+        "lng": -48.66256
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": null
+    },
+    {
+      "id": "quiosque-do-kido-morro-agudo",
+      "fsq_id": "539d7dde498e62c5566936ea",
+      "name": "Quiosque do Kido - Morro Agudo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.00367,
+        "lng": -48.69087
+      },
+      "category": "Dining and Drinking > Restaurant > Sandwich Spot",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "bar-do-seu-maneca",
+      "fsq_id": "53b96fa0498e531e3fa9d1ea",
+      "name": "Bar do Seu Maneca",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.9949,
+        "lng": -48.68642
+      },
+      "category": "Dining and Drinking > Juice Bar",
+      "locality": null
+    },
+    {
+      "id": "restaurante-girassol",
+      "fsq_id": "54220666498e2920dbd25d48",
+      "name": "Restaurante Girassol",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.16589,
+        "lng": -48.69287
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "sila-s",
+      "fsq_id": "545567f8498e3279f60da8ad",
+      "name": "Sila`s",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12479,
+        "lng": -48.64937
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": null
+    },
+    {
+      "id": "cacau-show",
+      "fsq_id": "547091f2498e591c7c6f2e06",
+      "name": "Cacau Show",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0296,
+        "lng": -48.62097
+      },
+      "category": "Dining and Drinking > Dessert Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "restaurante-trem-bom-de-minas",
+      "fsq_id": "54831a9e498eb846eb51ea53",
+      "name": "Restaurante Trem Bom de Minas",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02711,
+        "lng": -48.62159
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Mineiro Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "subway",
+      "fsq_id": "54924a8f498e8912e754c10f",
+      "name": "Subway",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03086,
+        "lng": -48.62183
+      },
+      "category": "Dining and Drinking > Restaurant > Sandwich Spot",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "acai-no-container",
+      "fsq_id": "54a9876d498e23ff983c6e82",
+      "name": "Açai no Container",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12252,
+        "lng": -48.6457
+      },
+      "category": "Dining and Drinking > Bar > Beer Garden",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "pico-da-tribo-54af1f",
+      "fsq_id": "54af1f5b498ece4680de0de5",
+      "name": "Pico da Tribo",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12877,
+        "lng": -48.6534
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "cafe-cultura",
+      "fsq_id": "54bd7520498ee6c3dd84e318",
+      "name": "Café cultura",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12782,
+        "lng": -48.65444
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": null
+    },
+    {
+      "id": "woohoo-petiscos",
+      "fsq_id": "54e20955498e4e594cbd3961",
+      "name": "Woohoo Petiscos",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07295,
+        "lng": -48.62674
+      },
+      "category": "Dining and Drinking > Restaurant > Sandwich Spot",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "naponte-bistro",
+      "fsq_id": "54eca6a2498efc5bcb4ce242",
+      "name": "Naponte Bistro",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.98611,
+        "lng": -48.63407
+      },
+      "category": "Dining and Drinking > Restaurant > Bistro",
+      "locality": "Guaropaba"
+    },
+    {
+      "id": "lanchonete-maria-fumaca",
+      "fsq_id": "55076a49498ef8402363734b",
+      "name": "Lanchonete Maria Fumaça",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12568,
+        "lng": -48.64936
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "rosa-natural",
+      "fsq_id": "5522ce82498eb3ef9e8a042e",
+      "name": "Rosa Natural",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12621,
+        "lng": -48.64856
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "beer-point-garopaba",
+      "fsq_id": "555fa185498e56d81905c7a4",
+      "name": "Beer Point Garopaba",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.02769,
+        "lng": -48.6207
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "autentico-brasil",
+      "fsq_id": "56056602498eec066ebd58cb",
+      "name": "Autêntico Brasil",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03093,
+        "lng": -48.62064
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "pachamanca",
+      "fsq_id": "562bfc17498eccd0b75efbcd",
+      "name": "Pachamanca",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02567,
+        "lng": -48.62111
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Peruvian Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "studio-do-acai",
+      "fsq_id": "56479814498e83af8dc6697b",
+      "name": "Studio do Açaí",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12594,
+        "lng": -48.64924
+      },
+      "category": "Dining and Drinking > Restaurant > Vegan and Vegetarian Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "ana-luiza-restaurante",
+      "fsq_id": "564c9ea5498eec190f50d024",
+      "name": "Ana Luiza Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24066,
+        "lng": -48.66921
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "quintal-butia",
+      "fsq_id": "5681f564498e0a65d3b2d4c7",
+      "name": "Quintal Butiá",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12373,
+        "lng": -48.65557
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "bennati-pizzaria",
+      "fsq_id": "56830d47498ed21c098f592d",
+      "name": "Bennati Pizzaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03163,
+        "lng": -48.62254
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "olivias",
+      "fsq_id": "568732ab498e6916ff27f5d1",
+      "name": "Olivias",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02498,
+        "lng": -48.62
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "restaurante-parador-praia-do-rosa",
+      "fsq_id": "568fd587498ebeae8ef74f2c",
+      "name": "Restaurante Parador Praia do Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.11593,
+        "lng": -48.67929
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": null
+    },
+    {
+      "id": "casarao-pizzaria",
+      "fsq_id": "56998262498ebad99e54c039",
+      "name": "Casarão Pizzaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.963,
+        "lng": -48.68252
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "carmela-casa-de-cha-e-cafe",
+      "fsq_id": "569a5df1498e39f545189c13",
+      "name": "Carmela Casa de Chá e Café",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02666,
+        "lng": -48.62103
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "padaria-e-minimercado-tita",
+      "fsq_id": "586511ca0037eb3be784d3c7",
+      "name": "Padaria e Minimercado Tita",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03316,
+        "lng": -48.62817
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "guimeme-s",
+      "fsq_id": "586adc88f595727325a50b16",
+      "name": "Guiméme's",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03295,
+        "lng": -48.62204
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "espaco-gourmet",
+      "fsq_id": "58702ce752a051541b06cf1c",
+      "name": "Espaço Gourmet",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13311,
+        "lng": -48.65953
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": null
+    },
+    {
+      "id": "frankfurt-gourmet-dogs",
+      "fsq_id": "587eb7cd3ef0f6426e5bcb66",
+      "name": "Frankfurt Gourmet Dogs",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02418,
+        "lng": -48.61976
+      },
+      "category": "Dining and Drinking > Restaurant > Hot Dog Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "burger-chef",
+      "fsq_id": "5886943a4f218a091057ed27",
+      "name": "Burger Chef",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.23842,
+        "lng": -48.66681
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "sambura-restaurante",
+      "fsq_id": "5891fb35cc5b6a7ca789d914",
+      "name": "Sambura Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07634,
+        "lng": -48.63033
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "padaria-e-confeitaria-doce-sabor",
+      "fsq_id": "58970e186f20d114555dd9e2",
+      "name": "Padaria e Confeitaria Doce Sabor",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02434,
+        "lng": -48.61731
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "kiwi-crepes-e-tapioca",
+      "fsq_id": "58978fec727ba367b56aec51",
+      "name": "Kiwi Crepes e Tapioca",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12577,
+        "lng": -48.64709
+      },
+      "category": "Dining and Drinking > Creperie",
+      "locality": null
+    },
+    {
+      "id": "sorveteria-rosa-mel",
+      "fsq_id": "589797ed7a8f04484a6c4778",
+      "name": "Sorveteria Rosa Mel",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12566,
+        "lng": -48.64721
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": null
+    },
+    {
+      "id": "emporio-natural",
+      "fsq_id": "58d02c1061052854be5881af",
+      "name": "Empório Natural",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.08941,
+        "lng": -48.67223
+      },
+      "category": "Dining and Drinking > Restaurant > Deli",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "panificadora-k-sabor",
+      "fsq_id": "590879bb12f0a969a10b935a",
+      "name": "Panificadora K'sabor",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.96437,
+        "lng": -48.68281
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "sorveteria-gamboa",
+      "fsq_id": "591b9fb251950e0833bf03c3",
+      "name": "Sorveteria Gamboa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.96003,
+        "lng": -48.62645
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "pitaya-restaurant",
+      "fsq_id": "5a4519f29deb7d7430cebe0b",
+      "name": "Pitaya Restaurant",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07498,
+        "lng": -48.62863
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "diprodam-panificadora",
+      "fsq_id": "5a54ab1a1108ba023ba2f642",
+      "name": "Diprodam Panificadora",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.2163,
+        "lng": -48.67117
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restobar-pimenta-rosa",
+      "fsq_id": "5a8da191356b49404635c84a",
+      "name": "Restobar Pimenta Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13549,
+        "lng": -48.64288
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-quality-grill",
+      "fsq_id": "5aa565408194fc7e0dd35a9a",
+      "name": "Restaurante Quality Grill",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07289,
+        "lng": -48.71431
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "buena-onda-choperia-hamburgueria",
+      "fsq_id": "5b00b8a0b6eedb00394dc64f",
+      "name": "Buena Onda - Choperia Hamburgueria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07512,
+        "lng": -48.6287
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "z12-pub-bar",
+      "fsq_id": "5c325a39e0c0c9002c1bc530",
+      "name": "Z12 Pub Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02369,
+        "lng": -48.61737
+      },
+      "category": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant > Sushi Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "sunset-gastrobar",
+      "fsq_id": "5c369efcdab4b1002c9f758f",
+      "name": "Sunset Gastrobar",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12565,
+        "lng": -48.64904
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": null
+    },
+    {
+      "id": "o-tigrao-hamburgueria",
+      "fsq_id": "5c426d01e1f0aa002c098a71",
+      "name": "O Tigrao  Hamburgueria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03277,
+        "lng": -48.62216
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "bendita-sorveteria",
+      "fsq_id": "5cd9de9fc8b2fb002c4398ad",
+      "name": "Bendita Sorveteria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0237,
+        "lng": -48.61719
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "mini-kalzone-imbituba",
+      "fsq_id": "5d3b7575bb07af000877a7a0",
+      "name": "Mini Kalzone Imbituba",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24191,
+        "lng": -48.66472
+      },
+      "category": "Dining and Drinking > Restaurant > Fast Food Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "galleto-do-sul",
+      "fsq_id": "5d69abb49ece8f0008f14e8a",
+      "name": "Galleto Do Sul",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.04647,
+        "lng": -48.62732
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "bering-gelato",
+      "fsq_id": "5dbf294b377a380008515128",
+      "name": "Bering Gelato",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0309,
+        "lng": -48.62128
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": null
+    },
+    {
+      "id": "pizza-mango",
+      "fsq_id": "5dd0ae2f6a739e00072669e0",
+      "name": "Pizza Mango",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12549,
+        "lng": -48.64694
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "dirilis-pratos-e-petiscos",
+      "fsq_id": "5dd307f14c87d80008376127",
+      "name": "Dirilis Pratos E Petiscos",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12635,
+        "lng": -48.64868
+      },
+      "category": "Dining and Drinking > Bar > Beer Garden",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "grano-pizzeria-napolitana",
+      "fsq_id": "5deee544442f890008920bf4",
+      "name": "Grano Pizzeria Napolitana",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03263,
+        "lng": -48.62239
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "tio-bilia",
+      "fsq_id": "5e0cbcf0b17102000890d7f0",
+      "name": "Tio Bilia",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1809,
+        "lng": -48.69654
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "magnifico-cachorro-quente-diferente",
+      "fsq_id": "5e3b5f13d99757000819b978",
+      "name": "Magnífico Cachorro Quente Diferente",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.10246,
+        "lng": -48.67231
+      },
+      "category": "Dining and Drinking > Restaurant > Hot Dog Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "frutos-de-goias",
+      "fsq_id": "5e667a22b5428c00073a5e7a",
+      "name": "Frutos De Goiás",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.11521,
+        "lng": -48.65219
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": null
+    },
+    {
+      "id": "piggy-s",
+      "fsq_id": "5f6fb21e5912b85a838d750c",
+      "name": "Piggy’s",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03311,
+        "lng": -48.61956
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "becco-dos-sabores",
+      "fsq_id": "5f7f50694af5b00616fe11e8",
+      "name": "Becco Dos Sabores",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12663,
+        "lng": -48.64861
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "boa-vibe-acai-bar",
+      "fsq_id": "5f95f67fb748f901caf27026",
+      "name": "Boa Vibe - Açaí & Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12241,
+        "lng": -48.6457
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "mahout-sorvete-tailandes",
+      "fsq_id": "5fdbdc1c4e812642c7d079cf",
+      "name": "Mahout Sorvete Tailandês",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12662,
+        "lng": -48.64886
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "pastelaria-porcoes-deck-101",
+      "fsq_id": "5ff2408e4ad4ad1658c2223d",
+      "name": "Pastelaria Porções Deck 101",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.16022,
+        "lng": -48.69291
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Pastelaria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "rosticceria-italiana",
+      "fsq_id": "60901903170e876e149156a8",
+      "name": "Rosticceria Italiana",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.17256,
+        "lng": -48.693
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "na-fila-do-pao",
+      "fsq_id": "60b7931ff84c9735bb07fdb5",
+      "name": "Na Fila Do Pão",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24551,
+        "lng": -48.67545
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "beko-do-rosa",
+      "fsq_id": "614e27c01613bb674116178a",
+      "name": "Beko Do Rosa",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12692,
+        "lng": -48.64878
+      },
+      "category": "Dining and Drinking > Bar > Beer Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-caminho-da-praia",
+      "fsq_id": "6186c50a1d03e84e14f4acd9",
+      "name": "Restaurante Caminho Da Praia",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13048,
+        "lng": -48.69176
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "brasa-mar",
+      "fsq_id": "61c34145a8518c2f91ae2a2d",
+      "name": "Brasa Mar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95983,
+        "lng": -48.62624
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "flow-cafe",
+      "fsq_id": "61c9e9480f8b174052004949",
+      "name": "Flow Café",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.15373,
+        "lng": -48.65515
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": null
+    },
+    {
+      "id": "panificadora-pamella",
+      "fsq_id": "61ccacdb0f8b174052e7fde0",
+      "name": "Panificadora Pamella",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.21425,
+        "lng": -48.6739
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "gelomel-sorvetes",
+      "fsq_id": "61ff07a9bcf08826be61d7d5",
+      "name": "Gelomel Sorvetes",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02486,
+        "lng": -48.62012
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "rincao-bar-e-parrilla",
+      "fsq_id": "620fc2ad5a46ab0420677048",
+      "name": "Rincão Bar E Parrilla",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02773,
+        "lng": -48.62115
+      },
+      "category": "Dining and Drinking > Restaurant > Steakhouse",
+      "locality": null
+    },
+    {
+      "id": "acai-cultura",
+      "fsq_id": "6219301b2af5606d2adb97fd",
+      "name": "Açaí Cultura",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03303,
+        "lng": -48.62233
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Acai House",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "pico-santo-praia-do-rosa",
+      "fsq_id": "622fb27e07377c4791efa982",
+      "name": "Pico Santo Praia Do Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12697,
+        "lng": -48.64866
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "cafe-da-esquina",
+      "fsq_id": "6245fcf98e41d00204bffc4c",
+      "name": "Café da Esquina",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12897,
+        "lng": -48.64696
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": null
+    },
+    {
+      "id": "el-bigodon-comida-mexicana",
+      "fsq_id": "624b807c9d43d1757f856a62",
+      "name": "El Bigodon Comida Mexicana",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12608,
+        "lng": -48.64922
+      },
+      "category": "Dining and Drinking > Restaurant > Mexican Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "pub-da-smurfette",
+      "fsq_id": "6250ce89ae9e743ada93fb2f",
+      "name": "Pub Da Smurfette",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.15599,
+        "lng": -48.65586
+      },
+      "category": "Dining and Drinking > Bar > Pub",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "bravo-bar",
+      "fsq_id": "625a11224e47da7b5d64df16",
+      "name": "Bravo Bar",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.15544,
+        "lng": -48.65582
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "let-it-beer-tap-house",
+      "fsq_id": "62680686ddb2df06bbbb6e55",
+      "name": "Let it Beer - Tap House",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.02529,
+        "lng": -48.6273
+      },
+      "category": "Dining and Drinking > Bar > Beer Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "padaria-artesanal",
+      "fsq_id": "62ae3f9614dac05b52ee5f6f",
+      "name": "Padaria Artesanal",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03313,
+        "lng": -48.62389
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "espaco-guinza",
+      "fsq_id": "62ae43c4c2f8ac309facd258",
+      "name": "Espaço Guinza",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03603,
+        "lng": -48.62324
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "origem-cafe-e-hospedagem",
+      "fsq_id": "635acf0f7a5be00d11648cf5",
+      "name": "Origem Café e Hospedagem",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13309,
+        "lng": -48.65884
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "sushi-rosa",
+      "fsq_id": "63718838685cd90aed896353",
+      "name": "Sushi Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12887,
+        "lng": -48.64684
+      },
+      "category": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant > Sushi Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "das-aguas-beer-food",
+      "fsq_id": "63af4d2ac998026876dcaa56",
+      "name": "Das Aguas - Beer & Food",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.33959,
+        "lng": -48.7058
+      },
+      "category": "Dining and Drinking > Restaurant > Gastropub",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "trato-pizza-cafe",
+      "fsq_id": "63dd8c7f99d40b2a53f7835f",
+      "name": "Trato Pizza Café",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03084,
+        "lng": -48.62177
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "palm-tree-cafe",
+      "fsq_id": "6431d6e973ec0206eedec476",
+      "name": "Palm Tree Café",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03324,
+        "lng": -48.61837
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "elissorveteria",
+      "fsq_id": "652877b39c11c13824af75c2",
+      "name": "ElisSorveteria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24449,
+        "lng": -48.66386
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "kaffeine",
+      "fsq_id": "656396976dd0814f93b5dce8",
+      "name": "Kaffeine",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13504,
+        "lng": -48.64335
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "ensaladita",
+      "fsq_id": "65dd1c8f73a9d0019fc9c176",
+      "name": "Ensaladita",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12685,
+        "lng": -48.64855
+      },
+      "category": "Dining and Drinking > Restaurant > Salad Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "lolita-pizza-bar",
+      "fsq_id": "6664da1160ac8460b60459c4",
+      "name": "Lolita Pizza Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12574,
+        "lng": -48.64929
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "rock-coffee-cafeteria",
+      "fsq_id": "6678720728bad968dc6efdbb",
+      "name": "Rock Coffee Cafeteria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02373,
+        "lng": -48.61372
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "kitanda-da-gamboa",
+      "fsq_id": "66f2f44d4775306ff3a40dff",
+      "name": "Kitanda Da Gamboa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95964,
+        "lng": -48.62841
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "baixo-rosa",
+      "fsq_id": "670b0e652a8d475edf72a792",
+      "name": "Baixo Rosa",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12448,
+        "lng": -48.64596
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "the-house-grill-churrasco-texano",
+      "fsq_id": "6712532e266b880a3461aff2",
+      "name": "The House Grill / Churrasco Texano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12618,
+        "lng": -48.65107
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "choices",
+      "fsq_id": "6737c88233efb10e91135cb5",
+      "name": "Choices",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95995,
+        "lng": -48.62646
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "hashi",
+      "fsq_id": "6773325be5b6e539769d9c1c",
+      "name": "Hashi",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.08264,
+        "lng": -48.66403
+      },
+      "category": "Dining and Drinking > Restaurant > Asian Restaurant > Japanese Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "frutagel-sorvetes",
+      "fsq_id": "677588895fd1b17f1bcc653e",
+      "name": "Frutagel Sorvetes",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.24469,
+        "lng": -48.66399
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": null
+    },
+    {
+      "id": "mercado-e-padaria-fernandes",
+      "fsq_id": "677a7bc6e661af41774e7e61",
+      "name": "Mercado e Padaria Fernandes",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12887,
+        "lng": -48.65311
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "coracao-da-praia-restaurante",
+      "fsq_id": "677c08ef54c2fe761ea1ea24",
+      "name": "Coração Da Praia Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.96024,
+        "lng": -48.62625
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "tropical-panquecas",
+      "fsq_id": "677c625f056ef47d8972e008",
+      "name": "Tropical Panquecas",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12557,
+        "lng": -48.64918
+      },
+      "category": "Dining and Drinking > Creperie",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "cheirin-bao",
+      "fsq_id": "677d9a22f57c7e79866aa56e",
+      "name": "Cheirin Bão",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02604,
+        "lng": -48.62018
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "di-trevi",
+      "fsq_id": "677dc62a5ec5897ac7abd319",
+      "name": "Di Trevi",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1261,
+        "lng": -48.65089
+      },
+      "category": "Dining and Drinking > Restaurant > Italian Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "rota",
+      "fsq_id": "6781ae6dac58725b7b24c694",
+      "name": "Rota",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.96003,
+        "lng": -48.6264
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "garopaba"
+    },
+    {
+      "id": "grazie-mille",
+      "fsq_id": "67843aacb3be3c3382facb8c",
+      "name": "Grazie Mille",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02574,
+        "lng": -48.62098
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "antonia-bar-de-drinks",
+      "fsq_id": "678ed3184687867155bef744",
+      "name": "Antônia Bar De Drinks",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.03123,
+        "lng": -48.62153
+      },
+      "category": "Dining and Drinking > Bar > Cocktail Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "berola-doces-finos",
+      "fsq_id": "6795440ecf54b519d55c9fa5",
+      "name": "Berola Doces Finos",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02616,
+        "lng": -48.62048
+      },
+      "category": "Dining and Drinking > Dessert Shop > Pastry Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "hashi-67afc0",
+      "fsq_id": "67afc065e5b7ea178f47d41e",
+      "name": "Hashi",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.04145,
+        "lng": -48.62368
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "lorenza-gelateria",
+      "fsq_id": "67b2461f8014dd09301f657e",
+      "name": "Lorenza Gelateria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.10125,
+        "lng": -48.67578
+      },
+      "category": "Dining and Drinking > Dessert Shop > Gelato Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "pizza-da-onda",
+      "fsq_id": "67c23978f873627c96e54cd6",
+      "name": "Pizza Da Onda",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95994,
+        "lng": -48.6274
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "cherrie-french-waffle",
+      "fsq_id": "67c4de08b599fb24f695c845",
+      "name": "Cherrie French Waffle",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03106,
+        "lng": -48.62116
+      },
+      "category": "Dining and Drinking > Dessert Shop > Waffle Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "bull-dog",
+      "fsq_id": "67c7d4e2fbc11a7e8e2f2a3b",
+      "name": "Bull Dog",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12438,
+        "lng": -48.65584
+      },
+      "category": "Dining and Drinking > Restaurant > Hot Dog Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "teora-life-beach-club",
+      "fsq_id": "67cba4cbe2be247317300b4d",
+      "name": "Teora Life & Beach Club",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12558,
+        "lng": -48.64721
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "casa-sea",
+      "fsq_id": "67ccc3d0b415316b235830b8",
+      "name": "Casa Sea",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12841,
+        "lng": -48.65966
+      },
+      "category": "Dining and Drinking > Restaurant > Mediterranean Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "nomad",
+      "fsq_id": "67edcfa7d46fa87c670eea65",
+      "name": "Nomad",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12709,
+        "lng": -48.64852
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "ohana-drinks-house",
+      "fsq_id": "6802b1c4202a91540cfa4e11",
+      "name": "Ohana Drinks House",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95999,
+        "lng": -48.626
+      },
+      "category": "Dining and Drinking > Restaurant > Hawaiian Restaurant > Poke Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "ice-cream-roll-garopaba",
+      "fsq_id": "68041dd0d6a69f641600e08a",
+      "name": "Ice Cream Roll Garopaba",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03275,
+        "lng": -48.6222
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "brisa-rosa-gastrobar",
+      "fsq_id": "68290ed2b3a101504907bc37",
+      "name": "Brisa Rosa Gastrobar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12628,
+        "lng": -48.64866
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "nomade-lancheria",
+      "fsq_id": "68518b2626338a2f3c7ef97a",
+      "name": "Nômade Lancheria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1009,
+        "lng": -48.67466
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "cafeteria-e-padaria-smaniotto",
+      "fsq_id": "68b6ebc8686c53509621a653",
+      "name": "Cafeteria E Padaria Smaniotto",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.96431,
+        "lng": -48.68286
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "eco-9",
+      "fsq_id": "68e1a83f346a1e19654c6c58",
+      "name": "Eco 9",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02537,
+        "lng": -48.62029
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "mati-chamateria",
+      "fsq_id": "6917de7eb555dc70804fd33a",
+      "name": "Mati Chamateria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12634,
+        "lng": -48.6486
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Tea Room",
+      "locality": null
+    },
+    {
+      "id": "cf-beach-poke",
+      "fsq_id": "691902f6469f4a48b5de9e77",
+      "name": "Cf Beach Poke",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12243,
+        "lng": -48.64702
+      },
+      "category": "Dining and Drinking > Restaurant > Hawaiian Restaurant > Poke Restaurant",
+      "locality": null
+    },
+    {
+      "id": "pokeme-garopaba",
+      "fsq_id": "691b6fc954b8b87e86680870",
+      "name": "Pokeme Garopaba",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03109,
+        "lng": -48.62122
+      },
+      "category": "Dining and Drinking > Restaurant > Hawaiian Restaurant > Poke Restaurant",
+      "locality": null
+    },
+    {
+      "id": "espaco-vegano",
+      "fsq_id": "692090f5cb863575ffc50318",
+      "name": "Espaço Vegano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.04663,
+        "lng": -48.6328
+      },
+      "category": "Dining and Drinking > Restaurant > Vegan and Vegetarian Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "boer-bistro-praiano",
+      "fsq_id": "694198b9e11dec55ccd8ca39",
+      "name": "Bôer Bistrô Praiano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02513,
+        "lng": -48.62069
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "boer-bistro-praiano-6941a1",
+      "fsq_id": "6941a1171388c35af84570f4",
+      "name": "Boer Bistrô Praiano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02512,
+        "lng": -48.62066
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "big-burger",
+      "fsq_id": "6956f6b93dd49e03913ffd64",
+      "name": "Big Burger",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.33931,
+        "lng": -48.70564
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "roama",
+      "fsq_id": "695afd68449872224a09efc6",
+      "name": "Roama",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03086,
+        "lng": -48.62061
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "mini-bar",
+      "fsq_id": "695ef5449ecddc3bc41d174b",
+      "name": "Mini Bar",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12601,
+        "lng": -48.64785
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "rancho-33",
+      "fsq_id": "6960478a47ef846e0f97cd36",
+      "name": "Rancho 33",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1222,
+        "lng": -48.64833
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "bar-do-nillo",
+      "fsq_id": "6984ac2e60a1205d9dc88cd1",
+      "name": "Bar do Nillo",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.03625,
+        "lng": -48.60721
+      },
+      "category": "Dining and Drinking > Bar > Beach Bar",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "sorbetche-sorbet-organico-vegano",
+      "fsq_id": "69854b0c60a8300795d3fa84",
+      "name": "Sorbetchê Sorbet Orgânico Vegano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02809,
+        "lng": -48.62059
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "latitude-28-creperia",
+      "fsq_id": "69869cdebb0bb51596c79785",
+      "name": "Latitude 28 Creperia",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02698,
+        "lng": -48.62038
+      },
+      "category": "Dining and Drinking > Creperie",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "panificadora-da-sol",
+      "fsq_id": "6988750f3eb85e4cb5310c4b",
+      "name": "Panificadora da Sol",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.224,
+        "lng": -48.66721
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "gimme-grill-burgers",
+      "fsq_id": "699f7b5fc1e02231c15d51a9",
+      "name": "Gimme Grill Burgers",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03316,
+        "lng": -48.61847
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "padaria-belo-sabore-camboriu",
+      "fsq_id": "69a08047ee9f4e74c5887d9b",
+      "name": "Padaria Belo Sabore Camboriu",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02661,
+        "lng": -48.61664
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "padaria-bello-sabore-garopaba",
+      "fsq_id": "69a081873dcde5583a43d373",
+      "name": "Padaria Bello Sabore Garopaba",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02658,
+        "lng": -48.61662
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "casa-kimo",
+      "fsq_id": "69abf56ea1abdd3b10712009",
+      "name": "Casa Kimo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0332,
+        "lng": -48.61847
+      },
+      "category": "Dining and Drinking > Restaurant > Burger Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "sal-do-rosa",
+      "fsq_id": "69b9ab5178eccb5f15128a20",
+      "name": "Sal Do Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.13552,
+        "lng": -48.64282
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "flor-essencia-espaco-vegano",
+      "fsq_id": "69c07eeee38c116b5e7e24f1",
+      "name": "Flor Essência Espaço Vegano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02725,
+        "lng": -48.61895
+      },
+      "category": "Dining and Drinking > Restaurant > Vegan and Vegetarian Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "bo-arte-na-brasa",
+      "fsq_id": "69d1a43b883a0555d37bab67",
+      "name": "Bô - Arte Na Brasa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.07411,
+        "lng": -48.62774
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": null
+    },
+    {
+      "id": "burger-e-books",
+      "fsq_id": "69f0c9fc54e39179d8b34dfe",
+      "name": "Burger E Books",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.04634,
+        "lng": -48.62736
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "cafeteira-emporio-das-gerais",
+      "fsq_id": "6a2aeacdce5c8a7dbb793cf3",
+      "name": "Cafeteira Empório Das Gerais",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95974,
+        "lng": -48.62692
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Coffee Shop",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "ca-sa-do-goro",
+      "fsq_id": "6a36feacd4bcd658df13e407",
+      "name": "Ca'sa Do Goró",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.11779,
+        "lng": -48.65126
+      },
+      "category": "Dining and Drinking > Bar > Sports Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-e-lanchonete-4-you",
+      "fsq_id": "6a46af937249ca6bcd8f5f72",
+      "name": "Restaurante e Lanchonete 4 you",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.97361,
+        "lng": -48.63324
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "san-comida-oriental",
+      "fsq_id": "6a46b90a7249ca6bcd971b1f",
+      "name": "SAN comida oriental",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03063,
+        "lng": -48.62167
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "sushi-rosa-6a46e3",
+      "fsq_id": "6a46e3b93107bc017ebae137",
+      "name": "Sushi Rosa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.10571,
+        "lng": -48.6647
+      },
+      "category": "Dining and Drinking > Restaurant > Asian Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "restaurante-folsom-prisao-bar",
+      "fsq_id": "6a46ecb83107bc017ec24d0b",
+      "name": "Restaurante Folsom Prisão Bar",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.12472,
+        "lng": -48.64946
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "brabo-hot-dog",
+      "fsq_id": "6a46f7323107bc017ec58445",
+      "name": "Brabo Hot Dog",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03114,
+        "lng": -48.62152
+      },
+      "category": "Dining and Drinking > Restaurant > Hot Dog Joint",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "borjao-bar",
+      "fsq_id": "6a4986613107bc017e265629",
+      "name": "Borjão Bar",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.24101,
+        "lng": -48.66042
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "acai-concept-garopaba",
+      "fsq_id": "6a4bd86b3107bc017e3e780f",
+      "name": "Açai Concept Garopaba",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.03094,
+        "lng": -48.62163
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "epitacio-bar",
+      "fsq_id": "6a4bda7f3107bc017e401320",
+      "name": "EpitÁCio Bar",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.26278,
+        "lng": -48.68997
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "marmitaria-do-mano",
+      "fsq_id": "6a4c297d3107bc017e54bac7",
+      "name": "Marmitaria do Mano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.15118,
+        "lng": -48.68569
+      },
+      "category": "Dining and Drinking > Restaurant > Theme Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "zeca-restaurante-e-pizzaria",
+      "fsq_id": "6a4c2ee53107bc017e586c56",
+      "name": "Zeca Restaurante e Pizzaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.97546,
+        "lng": -48.68114
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "bar-do-percival",
+      "fsq_id": "6a4c31943107bc017e5a4469",
+      "name": "Bar do Percival",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.16597,
+        "lng": -48.66916
+      },
+      "category": "Dining and Drinking > Bar",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "spicy-pizza",
+      "fsq_id": "6a4c35ab3107bc017e5d1a43",
+      "name": "Spicy Pizza",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.33929,
+        "lng": -48.70578
+      },
+      "category": "Dining and Drinking > Restaurant > Middle Eastern Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "padaria-jubarte",
+      "fsq_id": "6a84c1d3090ef71f9965706f",
+      "name": "Padaria Jubarte",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95953,
+        "lng": -48.62847
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": null
+    },
+    {
+      "id": "casa-madre-pizzaria-de-fermentacao-natural",
+      "fsq_id": "6af10b9f951c7407e10f2d70",
+      "name": "Casa Madre Pizzaria de Fermentação Natural",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02503,
+        "lng": -48.61998
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "milky-moo",
+      "fsq_id": "6af11216c4c9dd02e3cdf88c",
+      "name": "Milky Moo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02696,
+        "lng": -48.61903
+      },
+      "category": "Dining and Drinking > Dessert Shop > Ice Cream Parlor",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "padaria-da-familia",
+      "fsq_id": "6af789403c8d923443f11b23",
+      "name": "Padaria da Família",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.23927,
+        "lng": -48.67008
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "parador-28",
+      "fsq_id": "6af87e9a17044602dce8ab49",
+      "name": "Parador 28",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.33871,
+        "lng": -48.70629
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-casa-de-barco",
+      "fsq_id": "7d1b3b9d044c4cbf3545a0e7",
+      "name": "Restaurante Casa de Barco",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02352,
+        "lng": -48.61763
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "kumaras-restaurante-lounge",
+      "fsq_id": "7d8a232892e04dc0a7a6d957",
+      "name": "Kumaras Restaurante & Lounge",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02381,
+        "lng": -48.61402
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "sunset-pub-grill",
+      "fsq_id": "8d202568cab945c55ec2dd4f",
+      "name": "Sunset Pub & Grill",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02269,
+        "lng": -48.61961
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "oka-acai",
+      "fsq_id": "90e67858b5d9409fe71ae201",
+      "name": "OKA Açaí",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.0329,
+        "lng": -48.62259
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "dobeck-restaurante",
+      "fsq_id": "93e8fb66a4424f7f670118a5",
+      "name": "Dobeck Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.26894,
+        "lng": -48.6876
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-penha",
+      "fsq_id": "9b5097953bfc4f19c0fdde55",
+      "name": "Restaurante Penha",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.06908,
+        "lng": -48.7138
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": "Paulo Lopes"
+    },
+    {
+      "id": "mamane-restobar",
+      "fsq_id": "a11a83211afa47ec78273757",
+      "name": "Mamane Restobar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95967,
+        "lng": -48.63233
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "rufus-massas-e-saladas",
+      "fsq_id": "b3194b9724ba43d940bc4ed8",
+      "name": "Rufus Massas e Saladas",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12577,
+        "lng": -48.64704
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "mao-na-massa-b7a1e1",
+      "fsq_id": "b7a1e17a9e4b4a1d0482086a",
+      "name": "Mao Na Massa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1324,
+        "lng": -48.65541
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "bells-beach-pizzaria",
+      "fsq_id": "babaded57b734556b3326a3b",
+      "name": "Bells Beach Pizzaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.1766,
+        "lng": -48.69393
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "restaurante-do-marcao",
+      "fsq_id": "bac42ef4f8e54834cce7dba6",
+      "name": "Restaurante do Marcão",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.14019,
+        "lng": -48.68727
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "bar-e-mini-mercado-popular",
+      "fsq_id": "cc249767248a476e585ca6ab",
+      "name": "Bar e Mini Mercado Popular",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.12332,
+        "lng": -48.64233
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Imbituba"
+    },
+    {
+      "id": "teiko-sushi",
+      "fsq_id": "d7902833839f404a784c667f",
+      "name": "Teiko Sushi",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.11364,
+        "lng": -48.68491
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    },
+    {
+      "id": "gelateria-bering",
+      "fsq_id": "ebaa4d846957478c9232a47a",
+      "name": "Gelateria Bering",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.02985,
+        "lng": -48.62117
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Garopaba"
+    }
+  ]
+}

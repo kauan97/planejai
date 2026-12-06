@@ -172,5 +172,81 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "license": "CC BY-SA 4.0",
       "page_url": "https://commons.wikimedia.org/wiki/File:Parque_Unipraias.jpg"
     }
+  ],
+  "blumenau": [
+    {
+      "name": "Casa do Imigrante Carl Weege",
+      "url": "/fotos/blumenau/casa-do-imigrante-carl-weege-f0b150f3-960.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Silvio Klotz",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Museu_Casa_do_Imigrante_Carl_Weege_2.jpg"
+    },
+    {
+      "name": "Cemitério dos Imigrantes",
+      "url": "/fotos/blumenau/cemiterio-dos-imigrantes-9ccaa1e7-960.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Silvio Klotz",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_dos_Imigrantes1.jpg"
+    },
+    {
+      "name": "Locomotiva Macuca",
+      "url": "/fotos/blumenau/locomotiva-macuca-5c21bff2-960.webp",
+      "width": 960,
+      "height": 641,
+      "author": "Renato Soares/ MTur Destinos",
+      "license": "Attribution",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Locomotiva_Macuca_Blumenau_SC_(26011111957).jpg"
+    },
+    {
+      "name": "Museu da Água",
+      "url": "/fotos/blumenau/museu-da-agua-61ed1866-960.webp",
+      "width": 960,
+      "height": 720,
+      "author": "Andrevruas",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Museudaaguablumenau.jpg"
+    },
+    {
+      "name": "Parque Vila Germânica",
+      "url": "/fotos/blumenau/parque-vila-germanica-bc7c43f6-960.webp",
+      "width": 960,
+      "height": 720,
+      "author": "DT.Stein",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Blumenau_vila_germanica.jpg"
+    }
+  ],
+  "garopaba": [
+    {
+      "name": "Praia da Barra",
+      "url": "/fotos/garopaba/praia-da-barra-306c5834-960.webp",
+      "width": 960,
+      "height": 540,
+      "author": "Ctseelig",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(01).jpg"
+    },
+    {
+      "name": "Praia do Silveira",
+      "url": "/fotos/garopaba/praia-do-silveira-007c2dbd-960.webp",
+      "width": 960,
+      "height": 640,
+      "author": "Ctseelig",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(13).jpg"
+    },
+    {
+      "name": "Trilha da Caranha",
+      "url": "/fotos/garopaba/trilha-da-caranha-306c5834-960.webp",
+      "width": 960,
+      "height": 540,
+      "author": "Ctseelig",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(01).jpg"
+    }
   ]
 };

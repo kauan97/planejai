@@ -50,6 +50,12 @@
       "consultadoEm": "2026-12-03"
     }
   ],
+  "resumo": [
+    "Mar quente e **auge da temporada**: praia cheia e trânsito na SC-401 e nas pontes.",
+    "É o mês com mais dias de chuva no histórico: deixe folga para trocar a ordem dos dias.",
+    "Com vento leste, as praias de baía do Norte, como Jurerê e Canasvieiras, ficam mais calmas."
+  ],
+  "capa": "praia-de-canasvieiras",
   "blocos": [
     {
       "tipo": "texto",

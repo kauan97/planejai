@@ -14,7 +14,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 ## Decisões do tech lead (03/12/2026)
 
 - **Pessoa física** nesta primeira fase, sem MEI. Os programas têm de aceitar CPF.
-- ~~Só aparece o que paga~~ → **revisto em 04/12/2026 (produto + UX, escolha do tech lead): mesmos botões com ou sem parceiro.** Hospedagem: Booking + Airbnb (Hostelworld no Mochileiro); ônibus: ClickBus + Buser (Quero Passagem quando aprovar); voo: Google Voos + Skyscanner. O programa aprovado só troca o link. Desde 04/12/2026 não há "★ parceiro" por botão: a identificação é a linha "Reserve pelos links do Roteiro SC…" em "Antes de ir", que traz atalhos para as reservas; o clique sem parceiro é medido como `-sem` para ver a canibalização.
+- ~~Só aparece o que paga~~ → **revisto em 04/12/2026 (produto + UX, escolha do tech lead): mesmos botões com ou sem parceiro.** Hospedagem: Booking + Airbnb (Hostelworld no Mochileiro); ônibus: ClickBus + Buser (Quero Passagem quando aprovar); voo: Google Voos + Skyscanner. O programa aprovado só troca o link. **Identificação vigente (desde 05/12/2026, ver CLAUDE.md):** ★ nos botões de reserva dos blocos que têm link de afiliado (com "parceiro do Roteiro SC" para leitor de tela; nunca nos links "Reservar no X") e a linha única "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis" em "Antes de ir", só se houver parceiro no roteiro. O clique sem parceiro é medido como `-sem` para ver a canibalização.
 - **A busca já vem filtrada:** quartos pelo grupo (`roomsFor`: casal ou família = 1 quarto; senão 1 a cada 2 adultos) e nota mínima 7 (`MIN_REVIEW_SCORE`, `nflt=review_score=70` na Booking).
 - **Aviso no tom de "apoie":** "Reservando por estes botões, você ajuda a manter o Roteiro SC grátis…", sempre dizendo que há comissão e que o preço não muda.
 - **Cadastros nos programas:** o tech lead faz depois (pendente).
@@ -23,13 +23,15 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 
 | Ordem | Categoria | Programa | Aceita CPF? | Comissão / cookie |
 |---|---|---|---|---|
-| 1 | Hospedagem | **Travelpayouts → Booking** (Agoda na mesma conta, para comparar) | sim, "qualquer pessoa com canal público" | 4–5%, só a sessão (Agoda 6%, 1 dia) |
-| 1 | Ônibus | **Quero Passagem (Awin)** | sim (PF listada) | 5%, 30 dias |
+| 1 | Hospedagem | **Travelpayouts → Booking: recusado em 05/12/2026** (tráfego insuficiente; Booking, Trip.com, Viator, Agoda e outros 16 bloqueados; reenvio após 3 meses de tráfego estável). Caminho agora: Awin (Booking/Expedia) ou Stay22 | sim, "qualquer pessoa com canal público" | 4–5%, só a sessão (Agoda 6%, 1 dia) |
+| 1 | Ônibus | ClickBus + Buser como links simples; **Quero Passagem (Awin): não usar** mesmo se aprovar (conversão de 0,01%) | sim (PF listada) | 5%, 30 dias |
 | 1 | Passeios | **Civitatis direto** (GetYourGuide pela Travelpayouts como segunda opção) | a confirmar por e-mail | 8–10%, 30 dias |
 | 2 | Ônibus | DeÔnibus (Awin) | sim | 5%, 1 dia |
 | 2 | Carro | **QEEQ (Travelpayouts), ligada em 04/12/2026**; Rentcars (Awin) como primeiro botão, simples até aprovar. Rentalcars saiu do catálogo da Travelpayouts | sim (mesma conta) | 5–10%, 30 dias |
 | — | Fora por exigir CNPJ | Decolar, Buser; Booking BR na Awin está fechado | não | — |
-| — | Voo | Nenhum programa para PF com comissão relevante | — | o bloco de voo fica vazio |
+| — | Voo | Nenhum programa para PF com comissão relevante | — | Google Voos + Skyscanner como links simples |
+| — | eSIM | **Airalo + Saily (Travelpayouts), ligados em 04/12/2026**, só para origem no exterior (`ext-*`), no card de chegada | sim | — |
+| plano B | Hospedagem | **Stay22**: sem tráfego mínimo; só o deep link no botão Booking, nunca o script "Allez" (conferir repasse, saque mínimo e PF) | a confirmar | — |
 
 - **Pagamento:** Travelpayouts por PayPal ou transferência, em USD; Awin em euro, com 5% de desconto do câmbio.
 - **Imposto:** renda do exterior vai para o carnê-leão. A retenção de INSS/ISS/IR na Awin para pessoa física está a confirmar com eles e com um contador.
@@ -49,6 +51,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 - **Pousadas parceiras:** 10 pousadas a ~R$ 49/mês dão ~R$ 490/mês, mais que os afiliados até uns 3 mil roteiros/mês.
   - Elas aparecem num bloco separado, "Pousadas parceiras em <bairro>", marcado "Parceiro", e nunca mudam a escolha do motor.
   - Só cobrar depois de mostrar dados da própria pousada: pelo menos 10 hóspedes que abriram o roteiro.
+  - **Como medir (06/12/2026):** o link curto (`short_links.hits`) e o `via` do funil (`npm run metrics`) já contam aberturas. Quando o `parceiro=` existir, ele precisa entrar no `shareQuery` (`src/prototype/share-query.ts`), para que cada pousada tenha seu próprio código e a contagem seja dela. Só números agregados, nunca cruzar nota do "Ajudou?" com clique de reserva por pessoa.
   - Formato mínimo: o parâmetro `parceiro=<slug>` põe o logo e o contato da pousada no PDF e usa a pousada como base. Nada de widget nem painel antes de 5 clientes.
 
 ## Regras (produto + SEO)
@@ -60,12 +63,13 @@ AdSense continua esperando o gatilho do CLAUDE.md.
 2. **Onde os links aparecem:** só em "Como chegar" e "Onde ficar", no Resumo, depois dos dias.
    - Nada nas sugestões, no quiz, no "Montando", no topo do roteiro ou nos cartões de parada.
    - Passeios da Civitatis só no menu ⋯ das paradas com produto correspondente (lista curada).
+   - **Nunca na faixa de fatos da página de lugar** ("Acesso livre", "~1h30 de visita", "Ver no mapa"): o fato não pode parecer venda (`revenue-strategist`, 06/12/2026). Candidato do mês 4–6, junto com os guias: um link de passeio abaixo do texto, só para atrações com produto Civitatis na lista curada.
 3. **Celular:** no máximo 2 botões por bloco.
-4. **PDF:** sem afiliado; só o link de volta ao site.
+4. **PDF:** sem afiliado; só o link de volta ao site. Desde 06/12/2026 o PDF tem QR e link curto (`/r/<código>`, `via=qr`): é canal de volta ao roteiro online, onde ficam as reservas. Se um dia quisermos monetizar o PDF, o caminho é "Reservar pelo roteiro online", não link de afiliado impresso.
 5. **Guias e páginas de lugar:** sem afiliado por enquanto. **O roteiro ganha os links já:** ele não é indexado, então o Google não o avalia (domínio novo + monetização é o pior cenário para a avaliação de qualidade do Google). Reavaliar em 4–6 semanas com o Search Console, começando por 3–5 guias fortes, com até 1 link por seção.
-6. **Aviso** (texto escolhido pelo tech lead em 03/12/2026, com o tom de "apoie"):
-   - a linha "Reservando por estes botões, você ajuda a manter o Roteiro SC grátis: ganhamos uma pequena comissão, o preço para você não muda e isso não interfere no que recomendamos." fica logo acima dos botões;
-   - ela aparece **só** quando o link é de parceiro, com a marca "parceiro" ao lado do botão;
+6. **Aviso** (revisto em 05/12/2026; o texto de 03/12 acima dos botões saiu):
+   - ★ nos botões de reserva dos blocos com link de afiliado, com "parceiro do Roteiro SC" para leitor de tela;
+   - em "Antes de ir", uma linha única "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis", que só aparece se houver parceiro no roteiro;
    - a parte da comissão e do preço não pode sair do texto (CONAR, CDC e termos dos programas);
    - a página `/sobre` ganha "Como ganhamos dinheiro".
 7. **Links de afiliado:**
@@ -108,7 +112,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
   - **Opções:**
     - (a) e-mail ao Open-Meteo, de graça;
     - (b) 1 mês do plano comercial, por ~US$ 99, a confirmar;
-    - (c) trocar a fonte. Para temperatura, chuva e vento: **NASA POWER**, uso comercial permitido. Para temperatura do mar: **NOAA OISST**, domínio público. A alternativa é o ERA5 do Copernicus.
+    - (c) trocar a fonte (06/12/2026: a temperatura do mar de Garopaba já vem da NOAA; chuva e vento históricos seguem no Open-Meteo e continuam pendentes antes do primeiro afiliado grande). Para temperatura, chuva e vento: **NASA POWER**, uso comercial permitido. Para temperatura do mar: **NOAA OISST**, domínio público. A alternativa é o ERA5 do Copernicus.
   - **Recomendação:** (a) + (c).
 - **MEI/CNPJ:** Travelpayouts, Civitatis e Awin (na entrada) aceitam pessoa física; receita do exterior vai para o carnê-leão. Buser, Decolar e as pousadas exigem CNPJ. Confirmar o CNAE com um contador e as regras novas de NFS-e para afiliados. Ter emprego CLT não impede ter MEI, salvo cláusula no contrato de trabalho.
 - **Domínio novo:** a Awin pode recusar. O plano B é Travelpayouts mais Stay22.
@@ -146,7 +150,6 @@ AdSense continua esperando o gatilho do CLAUDE.md.
   - **Seguro (Melhor Seguro em 1º, por ser comparador, e Allianz em 2º):** antes de propor o lugar, conferir se vendem para quem não mora no Brasil.
 - **Travelpayouts:**
   - ligados: QEEQ, Airalo e Saily;
-  - em análise: Booking;
-  - **a cadastrar depois:** Agoda e Trip.com, os dois bloqueados até a análise da conta;
+  - **premium recusado em 05/12/2026** (Booking, Trip.com, Viator, Agoda e outros, por falta de tráfego): reenviar depois de 3 meses de tráfego estável (no mínimo março de 2027);
   - o Hotellook foi encerrado em 10/2025.
 - **Civitatis:** cadastro em aprovação.

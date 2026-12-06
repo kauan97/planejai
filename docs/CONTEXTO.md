@@ -69,6 +69,193 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 06/12/2026 (8): revisão dos 7 agentes aplicada (local, sem deploy)
+- **Pedido do tech lead:** todos os agentes (ux, seo, produto, viagens, marketing, comercial, copywriter) revisaram a rodada (7). Ele aprovou as sugestões filtradas, com duas decisões próprias: **"ES" só onde há tradução** (saiu do cabeçalho das páginas de conteúdo; o tema continua em todas) e **"Resumo do guia"** no lugar de "Leitura resumida em 30 segundos". Guias em espanhol: adiados (seção 12).
+- **Motor e dados:**
+  - `placePrice`: mirante com `fee=yes` não é mais "Gratuito" (Mirante Eco 360). O OSM não marca a Passarela de Vidro de Urubici, mas ela fica dentro do Parque Altos do Corvo Branco (`fee=yes`); `INSIDE_PAID_PARK`, em `runtime.ts`, faz o mirante herdar a taxa do parque. O mirante da estrada do Corvo Branco segue grátis.
+  - Pôr do sol: um mirante com acesso por trilha ou barco no rascunho nunca entra nesse horário (`darkDescent`, em `engine.ts`). Antes, o guia de 3 dias de Floripa mandava subir a Pedra do Morro do Lampião ao entardecer. Usar `requires_daylight` derrubava quase todos os mirantes.
+  - Mirante da Serra do Rio do Rastro: de 420 para 60 min. A estrada já vem da matriz OSRM; antes, era contada duas vezes.
+- **Página de lugar:** a faixa diz "Acesso livre" (praia) ou "Entrada gratuita"; a fonte fica em "Fontes". A duração aparece como "~1h30 de visita", e praia de 3 a 5 h vira "Meio dia de praia". Em Bombinhas, a faixa acrescenta "· taxa por carro de 15/11 a 15/04" e o "Bom saber" traz o texto da TPA (`TRIP_RULES`, válido até `validUntil`).
+- **Guias e índice:**
+  - a introdução de `/destinos` usa as palavras da busca e os nomes das cidades;
+  - as linhas mostram a 1ª linha do resumo, sem markdown, no lugar da descrição que repetia o título;
+  - as miniaturas do Unsplash pedem 72/144/216 px (antes, 480+);
+  - `preconnect` para `images.unsplash.com` no layout de conteúdo. O hotlink fica: a API do Unsplash proíbe hospedar a foto em outro lugar (o seo-critic pedia hospedagem própria);
+  - `TouristDestination` do hub ganhou `description` e `image`;
+  - efeito ao rolar só em blocos (saiu das linhas de guia e dos cartões de dica);
+  - brilho da âncora em 1,2 s e desligado também no `.cityHead` com movimento reduzido;
+  - rodapé em 13 px;
+  - o ícone "Guias" volta no celular a partir de 375 px.
+- **Capas (copywriter):**
+  - Floripa `o-que-fazer` → Praia Mole;
+  - BC `3-dias` → Praia do Buraco (a orla);
+  - novas: `beto-carrero` (Armação do Itapocorói), `dicas` (Ingleses), `quando-ir` (Mirante da Boa Vista);
+  - Bombinhas `onde-ficar` ficou sem capa (não há foto do Centro);
+  - **pendência de fotos:** Urubici tem só 3 fotos, todas em uso, então 4 guias seguem sem capa. Os `saindo-de-*` não têm foto ligada ao assunto.
+- **Textos:**
+  - "Quem vai?" / "¿Quién va?";
+  - roteiro combinado diz "Florianópolis e Bombinhas" no carregamento;
+  - "Está demorando…" diz o que fazer;
+  - "Probar de nuevo" no espanhol;
+  - resumo do 5 dias de Floripa ("mar mais calmo para as crianças").
+- **Medição (produto):**
+  - o `roteiro` leva o tempo desde o formulário em faixas (`tempo-0-1|1-2|2-5|5-mais`, gravado em `clicks`);
+  - eventos `dia-leve` (mostrado) e `ritmo-normal` (desfeito);
+  - `npm run metrics` mostra os dois. **Limiar decidido:** se mais de 30% desfizerem o dia mais leve, ele passa a começar em 5 dias (hoje, 4).
+- **PDF e link curto:**
+  - o código do link curto é pedido quando o dedo toca "Baixar PDF", então a janela de impressão abre quase na hora;
+  - o fallback para o link longo (1,5 s) foi conferido;
+  - `/r/<código>` responde com `Vary: User-Agent`.
+- **Já existia:** "Montar o meu" para quem recebe o roteiro, planejador preenchido a partir do guia e `via=guia-<origem>`.
+- **Plano de monetização atualizado:** a regra da ★ vigente, o premium da Travelpayouts recusado, eSIM e Stay22, nada de afiliado na faixa de fatos, o PDF como canal de volta e como medir as pousadas (`parceiro` no `shareQuery`).
+- **Para depois (marketing):**
+  - imagem de prévia do `/r` com a foto da cidade: precisa de um JPG por cidade, porque não há certeza de que o WhatsApp mostra WebP;
+  - "Enviar este dia" (link com `#dia-N`);
+  - modo de gravação 9:16 para vídeo sem rosto.
+- **Não aplicado:**
+  - sprite nos ícones dos guias: o ganho depois do gzip é pequeno, e as páginas de conteúdo não carregam o sprite de propósito;
+  - unificar as pílulas de meta: fica para uma passada de design.
+- **Checagens:** 657/657 testes, typecheck, `data:validate`, `qa:layout` 275/275 (duas rodadas).
+
+### 06/12/2026 (7): vitrine de guias, links compartilhados padronizados e carregamento do roteiro (local, sem deploy)
+
+- **Índice /destinos** (revisto no mesmo dia pelo tech lead: a primeira versão, com faixas de foto por cidade e cards com foto grande, "parecia uma galeria de fotos"): container de até 1160 px, texto de abertura em 44rem, uma seção por cidade (H2 com link para o hub e a contagem) e os guias em linhas com miniatura de 72 px da capa, em 2 colunas no desktop. Linha: selo do tipo com ícone (`guideKind`), H3 com o H1 do guia como único link (esticado sobre a linha), description em 2 linhas. O hub usa as mesmas linhas.
+  - **Capa por guia:** campo opcional `capa` no schema, escolhido pelo `copywriter` (25 de 36; os outros mostram o ícone do tipo). A capa abre o artigo, logo abaixo do título (16:9, `fetchpriority=high`, crédito no "i"), e o lugar dela não repete a foto na lista. A foto da cidade (`CITY_COVERS`: Ponte Hercílio Luz, Praia Central, Morro do Macaco, Morro da Igreja) abre o hub. `content.test.ts` barra capa sem foto, repetida na cidade ou igual à da cidade, e guia sem tipo.
+  - **Ordem:** Floripa, BC, Bombinhas, Urubici e SC no fim (`SHOWCASE_ORDER`); guias por intenção (`byIntent`).
+  - **SEO:** title, H1, URL e âncoras `#guias-<cidade>` iguais (o id passou para a `<section>`); JSON-LD `CollectionPage` + `ItemList` com exatamente os guias da página.
+- **Guias (artigos):**
+  - **Tempo de leitura** com relógio, calculado do texto da página (`src/content/reading.ts`: texto editorial + 30 palavras por lugar + 12 por parada do roteiro, 200 palavras/min, mínimo 2), também em `timeRequired` no JSON-LD. Vale para todo guia novo, sem campo a preencher.
+  - **Resumo:** "Leitura resumida em 30 segundos", com ícone (o "Em 30 segundos" solto parecia "o roteiro em 30 segundos"); 3 linhas de até 120 caracteres (schema `.length(3)`).
+  - **Fontes** num acordeão fechado ("Fontes (13)"), também na página de lugar; a lista continua no HTML.
+  - **Breadcrumb** com o item atual (seo-critic): o tipo do guia ("Trilhas", "Roteiro de 3 dias"), sem link, com `aria-current="page"`, e o mesmo nome no `BreadcrumbList`. Na página de lugar, o nome do lugar; no hub e no índice, o item atual em destaque.
+  - **Âncoras:** "Nesta página", os chips e os chips de cidade deslizam até a seção e acendem o título por um instante (só CSS, `:target`). `data-scroll-behavior="smooth"` no `<html>` faz o Next desligar a rolagem suave na troca de página.
+  - **Abrir um guia** começa no topo (o Next rolava até o primeiro elemento do conteúdo e escondia o breadcrumb sob a barra).
+  - **Aparecer ao rolar:** cards, lugares, dicas, resumo e CTA entram com leve subida e fade, só com CSS (`animation-timeline: view()`): sem script, tudo no HTML, nada acima da dobra espera, a primeira foto nunca anima, e nada anima com `prefers-reduced-motion`.
+- **Ícones com significado** (pedido do tech lead, só ícones que já existiam, sempre com texto ao lado; nunca só o ícone):
+  - guias: lâmpada no título das dicas, relógio no tempo de leitura, livro no resumo, seta nos links de "Mais guias", ícone de link externo (com "(abre em nova aba)" para leitor de tela) nas fontes, ícone do período (manhã, almoço, pôr do sol, jantar, noite) no roteiro de exemplo;
+  - página de lugar: faixa de fatos com tipo · região, tempo típico no lugar (do rascunho), "Gratuito" só quando `placePrice` diz grátis com fonte, e "Ver no mapa";
+  - planejador: ícone no título de cada cartão (para onde, quem vai, quando, orçamento).
+- **Tema e idioma em todas as páginas:** o cabeçalho das páginas de conteúdo ganhou o botão de tema (`ThemeButton`, sem o dicionário do app) e o "ES", que leva à home em espanhol (não há guia em espanhol, então nada de par falso). No celular, abaixo de 440 px, o ícone "Guias" sai (o breadcrumb tem "Guias"); até 360 px, só a marca do logo.
+- **Guias em espanhol (seo-critic + marketing-strategist):** ainda não publicar. Primeiro preparar o código (rota `/es/destinos`, `lang` no schema, `LANG_PAIRS` derivado das páginas, cota de 3/semana **conjunta** pt + es, testes de SEO para es) e esperar o sinal da Argentina e do Uruguai no Search Console. Depois, uma coorte de 5 guias **escritos para o argentino**, não traduzidos (como chegar de carro desde Buenos Aires, playas de Florianópolis, qué hacer, cuánto cuesta, Bombinhas). Guias com roteiro ou preço dependem de E2 (rascunhos `.es`) e E3 (câmbio). **Decisão do tech lead (06/12/2026): fica para os planos futuros** (ver seção 12, "Ideias para próximas execuções").
+- **Links compartilhados padronizados** (`src/prototype/share-query.ts`, pedido do tech lead): `destino` sempre explícito, chaves na ordem de `DEFAULTS`, depois o estado (versao, fixo…), `ver=1` e `via` no fim. Usado no link longo, no link curto (cliente e `/api/link`). **Bug corrigido:** Floripa (destino padrão, fora da URL) era recusada pelo `/api/link` e nunca ganhava link curto.
+- **Carregamento do roteiro** (pedido do tech lead, desenho do ux-critic):
+  - `TripSkeleton` (`_ui/TripSkeleton.tsx`) no lugar dos 5 blocos cinza: o formato da tela real, com o que já sabemos da URL (card "compartilhado com você", "Bombinhas, 4 dias", "2 pessoas", Dia 1…N) e barras com shimmer onde não sabemos (versão, datas, preço, paradas). A coruja desdobra um mapa (só CSS). Aos 8 s: "Está demorando mais que o normal." com "Tentar de novo", e a animação para. Sem animação com `prefers-reduced-motion`.
+  - **Link curto direto para o roteiro:** `/r/<code>` manda pessoas para `/roteiro?...` (um salto a menos) e só os robôs de prévia (WhatsApp, Telegram, Facebook etc., `isPreviewBot`) para `/r`, que tem o título e a descrição da viagem.
+  - `/r` (link longo) mostra o mesmo skeleton, já começa a baixar os dados do destino (`preload`) e navega no cliente (`router.replace`); se não andar em 5 s, recarrega; aos 3 s aparece "Não abriu? Toque aqui".
+
+### 06/12/2026 (6): plano de aprovações aplicado (tech lead aprovou os 5 pontos; local, sem deploy)
+
+- **Bodas:** a opção do quiz virou "Lua de mel ou bodas" (es: "Luna de miel o aniversario de casados"); "bodas", "aniversário de casamento" e "10 anos de casados/juntos" no Conte sua viagem viram `honeymoon` com o selo "Bodas".
+- **Dia mais leve:** sem praia lotada na alta temporada (`crowded` ou `crowd` > 0,5 no rascunho; Floripa em janeiro foi para Morro das Pedras e Rio Tavares). Em Garopaba, de julho a novembro, o dia leve ancora num ponto de baleia (`seasonSpots` em `local-facts.ts`: Vigia, Rosa, Armação, mirantes, deck do Centro da Baleia Franca; fonte NSC Total).
+- **Curadoria com fonte:** Cachoeira da Neve e Cascata Mundo Novo marcadas com estrada de terra e acesso por trilha (Mochileiros/Worldpackers e Viagens e Caminhos), aviso de geada de junho a agosto nas três cachoeiras (Xaxim sem fonte de acesso: só o aviso), Mirante das Baleias Francas só na temporada (`season` 01/07–30/11), aviso de mar frio na Piscina Natural da Sepultura de maio a outubro.
+- **Guias no celular:** caixa "Em 30 segundos" (`resumo` no schema, 3 a 5 linhas, escrita pelo `copywriter`, mesmas regras de texto), dicas em cartões, chips de seção numa faixa rolável fixa sob a barra, lista de lugares mais compacta e mais respiro entre seções. Title, H1 e URL não mudaram.
+- **"Guias para a sua viagem":** no Resumo do roteiro, depois do guia da cidade, até 2 guias por regra (`tripGuides` em `roteiro/guides.ts`): Carnaval nas datas, criança, janeiro ou inverno, mês chuvoso (12+ dias de chuva ou dia com 50%+). Só guias que existem (`byTopic` em `guideLinks`).
+
+### 06/12/2026 (5): "Ajudou?", compartilhar curto, datas no "Entendi" e revisão (local, sem deploy)
+
+- **"Esse roteiro ajudou?"** (item 3 do desenho do D1): nota 1–5 em um toque (grupo de opções com a escala em texto), comentário opcional de 280, "pode mostrar sem meu nome" (só com texto), isca anti-robô (`inert`). Tabela `feedback` (migração `0005`) com `link_code` (decisão do tech lead: o código do link curto do roteiro avaliado) e `sinal`.
+  - **Só aparece depois de um sinal de uso** (product-critic): PDF, compartilhar ou o último dia na tela por 3 s; o sinal vai junto (`pdf`/`share`/`scroll`) para não ler só a nota de quem já decidiu.
+  - Também em `/avaliar?via=pdf&r=<código>` (pt e es, `noindex, follow`), linkado no rodapé do PDF; o servidor tira destino e dias do link curto.
+  - `npm run metrics` mostra média por destino e por sinal, quantas chegaram sem link e os comentários sem moderação; `npm run metrics -- --aprovar <id>` só aprova se a pessoa autorizou. Link ligado a uma avaliação não entra na limpeza de 12 meses (fica os 24 meses dela).
+  - Depoimentos na home ainda não existem (só com 5+ aprovados, nunca em dados estruturados).
+- **Compartilhar com link curto:** o código começa a ser pedido quando o dedo encosta no botão ou o menu abre; o toque espera no máximo 0,6 s (Safari perde a folha de compartilhar depois disso) e cai no link longo. `/r/<código>?via=wa|link` mantém o funil.
+- **"Baixar PDF"** mostra "Preparando PDF…" enquanto busca o código (até 1,5 s). **Risco a testar num iPhone real:** `window.print()` depois de `await`; se o Safari bloquear, imprimir na hora e deixar o QR cair no link longo.
+- **PDF:** QR e link curto em 8,5–9 pt, "mapa" em 8 pt, links no azul da marca, linha "Esse roteiro ajudou? Conte em roteirosc.com.br/avaliar" e "N itens com preço a confirmar" no orçamento.
+- **"Entendi assim" (entrevista):** com só o mês, "Só o mês de maio: escolho os dias com menos fila e chuva. Já tem as datas?" + botão "Informar as datas", que abre o formulário já em "Já tenho as datas" (`#datas` agora abre esse modo, também pelo "Escolher outras datas" do roteiro). A lista "só temos X" sai de `LISTED_IDS` (estava com 3 cidades).
+- **Conte sua viagem:** "sem balada"/"nada de festa" não vira Balada; "nada de bares" não vira barzinho; "aniversário de casamento", "bodas", "10 anos de casados/juntos" não viram Aniversário. Personas 184/184.
+- **Motor:** lugar de temporada com janela (`season` em `PLACE_RULES`): Feira de Verão/Cultural de Bombas só de 15/12 a 31/03 (regulamento da prefeitura); fora disso o motor não escolhe e o aviso aparece. Dia leve: respeita `best_slots` (nada de feira noturna de manhã) e sem criança não pega parque infantil. Dias leves conferidos nas 6 cidades (nenhum com barco, ilha ou trilha).
+- **Dados:** Garopaba ganhou a temperatura do mar (NOAA voltou): 60 de 60 meses.
+- **"Me recomende" (p48):** não é bug. Urubici em junho está certo; a 1ª versão passa 3,5% do orçamento (faixa `tight`, com aviso) e a 3ª cabe.
+- **Checagens:** 643+ testes, typecheck, `data:validate`, `qa:journey` 64/64 (passo novo do "Ajudou?"), `qa:layout` 275/275, personas 100%.
+- **Antes do próximo deploy:** `npx wrangler d1 migrations apply roteirosc --remote` (0003, 0004 e 0005).
+- **Para decisão:** ver [docs/plano-aprovacoes-2026-12-06.md](plano-aprovacoes-2026-12-06.md).
+
+### 06/12/2026 (4): gravação no D1, itens 1 e 2 (local, sem deploy)
+
+- **"Este lugar fechou?"** no ⋯ de cada parada: "Fechou" e "Informação errada" somam 1 por dia em `place_reports` (migração `0003`, `/api/reporte`, só o nosso domínio, sem robô, sem texto livre). `npm run metrics` lista lugares com 3+ reportes em 90 dias; quem tira o lugar é o tech lead (`closed-overrides.json`). A limpeza de 24 meses roda em ~1% das gravações.
+- **Link curto + QR no PDF:** "Baixar PDF" pede `/api/link` (até 1,5 s) e o rodapé do PDF ganha QR (`uqr`, MIT, só carregado no clique) e `roteirosc.com.br/r/<código>`. Sem rede, sem D1 ou com Ctrl+P, fica o link longo. Código: 7 caracteres base62 do SHA-256 de caminho + query, então o mesmo roteiro dá o mesmo código; `salva`, `via` e `utm_*` saem e entra `ver=1`. `GET /r/<código>` faz 302 para `/r?…&via=qr` (ou `/es/r`), com `X-Robots-Tag: noindex` e soma `hits`. Tabela `short_links` (migração `0004`), limpeza de 12 meses sem uso em ~1% das gravações (sem Cron Trigger).
+- **Maps no PDF:** "mapa" ao lado do nome de cada parada (coordenada). Endereço só quando houver fonte (ainda não está no runtime).
+- **Privacidade:** linhas do reporte e do link curto em `/privacidade` (atualizada em 06/12/2026).
+- **Decisão do tech lead (06/12/2026):** o feedback ("Ajudou?", item 3) grava o código do link curto do roteiro avaliado (`link_code`), para associar a nota ao que a pessoa viu. Link citado por um feedback não entra na limpeza de 12 meses.
+- **Antes do próximo deploy:** `npx wrangler d1 migrations apply roteirosc --remote` (0003 e 0004).
+- **Fica para depois:** o "Compartilhar" usar o link curto também; o QA headless não cobre o QR (o filtro de robôs barra o HeadlessChrome; conferido à mão com user-agent normal).
+
+### 06/12/2026 (3): decisões do feedback, fechados e dia mais leve (local, sem deploy)
+
+- **Decisões do tech lead:** ordem aprovada (fechados → PDF → dia leve → datas no "Entendi" → visual dos guias); dia leve para quase toda viagem, "dependendo do contexto", com a opção de pedir mais naquele dia; QR code com link curto no PDF; usar o D1 para o que fizer sentido. Desenho do D1 (link curto, "fechou?", "ajudou?") em `docs/desenho-d1-gravacao.md`, aguardando ok.
+- **Fechados:** `data/<destino>/closed-overrides.json` (schema `ClosedOverridesFile`: permanente ou reforma com `ate`, motivo, fonte, data) somado ao `closed` do Foursquare em `runtime.ts`; validado em `data:validate`. `quality.ts` tira `opening_hours=closed/off`. Pesquisa das atrações "a confirmar" do `travel-critic`: nenhuma está fechada (Space Adventure, Aventura Jurássica e Classic Car Show ativos em nov/2026 pelo Grupo Oceanic; Ratones, Museu da Escola e Museu Naval com sinais de atividade em 2026), então nenhum override foi gravado. Aviso `bombinhas-feiras-verao` (abr–nov: feira de temporada pode não estar montada). **Falta saber quais atrações fechadas o entrevistado viu.**
+- **Dia mais leve automático** (`lightDays` em `engine.ts`): a partir de 5 dias, ou 4 com criança pequena, idoso, mobilidade ou pet; ritmo intenso só com 7+ dias; 8+ dias têm dois; nunca o primeiro, o último ou o dia do pedido de casamento; ritmo tranquilo já é leve. O dia fica na região da hospedagem, com manhã + almoço + jantar, só lugares calmos a até 8 km (sem trilha, barco, acesso por trilha/barco nem bate-volta, inclusive os clássicos fixados como a Ilha do Campeche). Selo "Dia mais leve" no dia, com o motivo e "Prefiro o ritmo normal" (`folga=nao`) num toque; o Personalizar tem "Quero" / "Manter o ritmo" a partir de 4 dias. pt/es.
+- **Checagens:** 629 testes, typecheck, `data:validate`, `qa:layout` 275/275; eval 69/70 (p48, conhecido).
+
+### 06/12/2026 (2): deploy e feedback das entrevistas
+
+- **Deploy** (versão 64d5a116), depois de 628 testes, typecheck, `data:validate`, `qa:layout` (275/275) e `qa:journey` (63/63; as duas checagens do mapa no desktop esperavam tempo fixo e passaram a esperar os pins). Subiram: todos os pares de cidades, "Trocar" sempre ativo, ★ nos botões de afiliado, redes sociais no rodapé e no `/sobre`, `alternateName`/`sameAs`, regras de refeição e correções do `travel-critic`. Blumenau e Garopaba seguem escondidas. `seo:snapshot` rodado.
+- **Feedback de entrevistas (05/12/2026), analisado por produto, UX e viagens; aguarda decisão do tech lead:** (1) atrações fechadas aparecem: o ponto cego são atrações só do OSM (só o Foursquare `date_closed` e o Overture `permanently_closed` filtram); proposta de `closed-overrides.json` por destino, tirar OSM com `disused:*`/`was:*`, passada nas atrações "a confirmar" e botão de reporte depois; (2) PDF: link do Maps por coordenadas em cada parada, endereço só com fonte (hoje 0 no runtime; `addr:*` em ~1/4 do OSM; Overture tem, mas não importamos), link para o roteiro online; afiliado no PDF continua fora (alternativa: "Reservar pelo roteiro online"); (3) dia leve automático em viagem longa (o `folga` existe, mas só opcional) com selo "Dia mais leve" e motivo; (4) datas só com o mês no cartão "Entendi": linha "datas a escolher" com "Escolher datas"/"Deixe o roteiro escolher"; (5) guias "massivos": índice rolável/acordeão no celular, respiro entre seções, dicas em cartão; recomendação de guias por perfil só no Resumo do roteiro, por regras.
+
+### 06/12/2026: marca no INPI adiada, com vigilância mensal
+
+- O tech lead decidiu esperar para registrar "Roteiro SC" (classes 39 e 42) até um gatilho: marketing pago, receita relevante, sócio ou investidor, app nas lojas, ou pedido parecido no INPI. Como o nome é usado só desde 01/12/2026, não há direito de precedência (6 meses de uso) até junho de 2027: busca mensal no INPI por "roteiro" e "rota sc" e oposição em até 60 dias se aparecer um pedido parecido na RPI. Lembrete mensal agendado. Concorrente a vigiar: Rota SC (rotasc.com.br). Em 05/12/2026 o domínio estava vencido desde 17/11/2026 (`inactive` no RDAP do Registro.br, site sem DNS): provavelmente abandonado; o Google ainda mostra o resultado em cache.
+
+### 05/12/2026 (4): todos os pares combinam, "Trocar" sempre ativo, ★ nos botões de afiliado e lições por cidade (local, sem deploy)
+
+- **Combinações:** qualquer par de cidades listadas combina (pedido do tech lead). `COMBO_PAIRS` tem os 15 pares, com `minDays` pela estrada (OSRM): 5 até ~2 h; 6 para cidades muito próximas (BC + Bombinhas, BC + Blumenau), Floripa + Urubici e Blumenau + Garopaba; 7 para Urubici com as outras (~4 h). `needsCar` em Bombinhas, Urubici e onde não há ônibus direto frequente (há em Floripa–BC, Floripa–Blumenau, BC–Blumenau e Floripa–Garopaba; revisar com o `travel-critic`). `combinableWith` só oferece cidades listadas. `data/br/combo-routes.json` regenerado (134 rotas). **Trecho longo** (~3 h ou mais com o trânsito) sai depois da manhã (`longDrive` em `combo.ts`): Urubici → litoral sai 10h30 e chega até 15h30, em vez de chegar às 19h na serra. Teste novo monta os 15 pares.
+- **"Trocar" sempre ativo:** sem outra opção, o botão mostra um aviso no toast (`noSwapNote`, pt/es): "Por enquanto, X é a melhor opção por perto para esse horário…", com as saídas (＋ do dia, deixar livre no ⋯). Não é mensagem de erro.
+- **★ nos botões de afiliado:** só nos botões dos blocos de reserva (`OfferLink` com `star`), não nos links "Reservar no X" de "Antes de ir". Laranja escurecido (#b45309) para contraste; leitor de tela ouve "parceiro do Roteiro SC". Muda a decisão de 04/12 (sem "★ parceiro"); CLAUDE.md atualizado.
+- **Revisão do `travel-critic` nos 15 pares, aplicada:** Floripa–Garopaba passa a exigir carro (~4 ônibus/dia, só até a rodoviária da vila; Buson); Urubici com 3 noites no mínimo (`minNightsOf`), então Floripa + Urubici a partir de 7 dias e Urubici + BC/Bombinhas a partir de 8; subida da serra chega até 16h de abril a setembro e até 17h no resto do ano (paradas do 1º trecho que não cabem viram livres); +30 min no trecho de ônibus (rodoviária → hospedagem); aviso "estrada de serra, curvas e neblina" no trecho com Urubici (pt/es). **Bug achado na conferência:** a alta temporada de inverno de Urubici ligava o trânsito de verão da BR-101 (Floripa–Urubici em junho dava 6h30); agora só a temporada do litoral conta. **Pendentes do critic:** conferir se a rota OSRM Garopaba–Urubici passa pela Serra do Rio do Rastro (neblina; tempo subestimado); travar Urubici primeiro quando há voo; aviso de inverno (gelo no Corvo Branco, nada de serra depois das 16h); frequência real dos ônibus Floripa–BC, Floripa–Blumenau e BC–Blumenau. O critic sugeriu remover Bombinhas + Urubici; ficou, com 8 dias, porque o pedido do tech lead foi "qualquer par" (pergunta em aberto para ele).
+- **Pet:** o tech lead confirmou que os museus e o zoológico de Blumenau/Pomerode aceitam pet; os 19 rascunhos ganharam `pet: true` com nota de revisão.
+- **Lições por cidade:** `docs/licoes-por-cidade.md`, com os bugs e aprendizados desta rodada e onde conferir nas outras cidades; ligado ao checklist de cidade nova e ao CLAUDE.md.
+- **Ideias anotadas:** Stay22 e QR code em hotéis (seção 12).
+- **Marca no Google (05/12/2026):** "roteirosc" já traz a home e o `/sobre` entre os 3 primeiros e a resposta de IA cita o planejador; "roteiro sc" separado ainda não (busca genérica). JSON-LD ganhou `alternateName` ("roteirosc", "roteirosc.com.br") no `WebSite` e na `Organization`, e `sameAs` com YouTube (@RoteiroSC) e Instagram (roteiro_sc); TikTok entra quando existir. Os perfis também aparecem como ícones (44 px) nos dois rodapés (`SocialLinks.tsx`, `rel="me"`) e numa linha do `/sobre` (contato); a lista fica em `SOCIAL` (`site.ts`), que alimenta o `sameAs`. O `/sobre` passou a dizer que o botão do parceiro ganha uma ★. Concorrente de nome parecido aparece junto: **Rota SC** (rotasc.com.br), mesma proposta; reforça a prioridade do registro no INPI.
+
+### 05/12/2026 (3): respostas do tech lead, 20 perfis novos e regras de refeição (local, sem deploy)
+
+- **Decisões do tech lead:** (1) cervejarias, cafés e comida alemã entram em Blumenau; (2) aviso de baixa temporada em Garopaba; (3) o Museu da Baleia Franca reabriu (nota de revisão trocada no rascunho). **Padrão novo para toda cidade:** cafés, padarias e cervejarias na importação, 10 perfis novos e totalmente diferentes no `eval:trips`, e os agentes responsáveis chamados para sugerir melhorias, que são implementadas (registrado em `docs/checklist-nova-cidade.md`).
+- **Cozinha típica:** `LocalFacts.signatureCuisine` (frutos do mar no litoral, truta/fondue na serra, alemã em Blumenau) dá +5 à refeição, mesmo sem "comida da região". **Variedade:** -2 por refeição anterior da mesma família de cozinha (`cuisineFamily`), o que acaba com três pizzarias seguidas. **Orçamento apertado** (custo da versão acima de 90% do orçamento): o bônus típico não vale para cozinha mais cara que a média (`cuisineFactor > 1`).
+- **Pôr do sol com criança pequena:** no máximo 2, em dias alternados (`slotsFor`). Quem pede `sunset_drinks` ou pedido de casamento continua com ele. `barra-da-ferrugem` entrou em `noSunset` de Garopaba (mirante voltado para o mar a leste; revisar).
+- **Aviso `garopaba-baixa-temporada`** (`notices.ts`, abril a novembro): Maneca, Gamboa Mar, Cantinho da Dezinha, Bigodes, Siriú Norte, Bali Hai, Beleza Pura e Mar del Rosa, com "ligue ou veja as redes antes de ir".
+- **eval:trips com 70 perfis** (20 novos para Blumenau e Garopaba). A checagem de orçamento ficou honesta: passa se cabe, se a tela já avisa (`budgetPlan` com `tight` ou `over`) ou se estoura até 3% (margem das faixas). **69/70.** O que falta é o p48 ("Me recomende" escolhe um destino cuja versão recomendada, de R$ 4.320, não cabe nos R$ 4.000): resolver exige montar versões de todos os destinos no `recommend.ts`, e fica pendente junto com a etapa C.
+- **Travelpayouts:** recusou os programas premium por falta de tráfego (já em CLAUDE.md e `plano-monetizacao.md`).
+- **Lacunas de curadoria em Blumenau:** poucos restaurantes alemães perto da base Centro, a versão Vila Germânica com só o programa da manhã, dias vazios na versão Pomerode e o p52 sem zoológico nem parque. Café Bauernhof e Alte Backstube não estão em nenhuma fonte (sugestão: cadastrar no OSM); Das Bier (Gaspar) só aparece na busca.
+- **Revisão do `travel-critic` nos 20 perfis novos, aplicada:**
+  - **Spitzkopf:** em `noSunset` de Blumenau e aviso `spitzkopf-horario` (trilha até o cume em geral só sábado e domingo de manhã, ingresso, documento com foto; fonte NSC Total de 30/03/2023, `validUntil` 2027-06-30). O motor ainda não impede o Spitzkopf num dia útil: pendente se o horário se confirmar.
+  - **Garopaba `rough`:** Silveira e Ferrugem (fonte fraca, `review`), mais Ribanceira, Ouvidor, Vermelha e Siriú (coerentes com a idade mínima de 12 da nossa revisão). Praia Vermelha com acesso por trilha (~1,3 km, `review`), em pt e es.
+  - **Avisos novos:** `baleias-garopaba` (jul–nov, observação da terra, binóculo, possibilidade e não garantia) e `oktoberfest-blumenau` (outubro: hospedagem cara e esgotando, ingresso pago, trânsito; confira as datas no site oficial).
+  - **Bug do Centro:** a base "Centro" de outro município (Pomerode, Itapema, Penha, Imbituba) aparecia como "Centro de Blumenau/BC/Garopaba". `townOfCentro` em `engine.ts` lê o município pelo `osmRelation`.
+- **Pendências levantadas pelo `travel-critic`:** pet em museus e zoológico (rascunhos com `null`); preço de luxo em cafés e lanchonetes (teto em `prices.ts`); cadeirante com `null` vira "acessibilidade a confirmar"; raio sem carro em Garopaba; picos de surfe e surfe ao amanhecer; aviso de Natal em Blumenau; trânsito de janeiro e estrada de terra até o Rosa; Rosa é de Imbituba (conferir textos); "Restaurante Chinês" genérico repetindo; cervejarias fora da região da base; café colonial para idosos; Pomerode para pedido e lua de mel; `events.json` vazio; temperatura do mar. Gamboa e Barra como `rough` é palpite: pergunta para o tech lead.
+- **Respostas do tech lead (05/12/2026, noite):** Silveira e Ferrugem têm mar agitado (confirmado, sai o `review`); jantar na categoria Luxo só com restaurante que tem rascunho revisado (`draftFit` em `engine.ts`); pet é aceito nos museus e no zoológico de Pomerode (os lugares ficam no roteiro de quem leva pet; o `pet: true` nos rascunhos não foi gravado sem fonte).
+- **Prévia local das cidades novas:** `NEXT_PUBLIC_PREVIEW_CITIES=1` em `.env.development.local` (fora do git; `next build` não lê) lista Blumenau e Garopaba no `npm run dev`. O formulário (`Planner.tsx`) passou a filtrar os destinos por `LISTED_IDS` e ganhou Blumenau e Garopaba, com textos em pt e es. Em produção nada muda até `listed` sair.
+- **Checagens:** 627 testes, typecheck e `data:validate` ok; eval 69/70 (só o p48).
+
+### 05/12/2026 (2): Blumenau + Pomerode e Garopaba + Imbituba com dados completos (local, sem deploy, `listed: false`)
+
+- **Plano pré-aprovado pelo tech lead**, que vai decidir as pendências à noite. As duas cidades estão configuradas em `destinations.ts`, `archetypes.ts`, `local-facts.ts` e nos textos pt/es, todas com `listed: false`: o motor e os testes já usam esses dados, mas nada aparece para o viajante.
+- **Blumenau (`blumenau`, com Pomerode):** dados completos até o runtime.
+  - Fontes: OSM, Overture e Foursquare (325 lugares do Overture confirmados, 14 dos nossos fechados e 14 casas noturnas).
+  - Rascunhos por IA: 716 no total, 631 aprovados, 77 corrigidos e 8 rejeitados pelo `travel-critic`.
+  - Fotos: 18 de 237 lugares, pela regra "melhor sem foto que foto ruim".
+  - O runtime pesa 405 KB.
+- **Garopaba (`garopaba`, com Imbituba e Praia do Rosa):** dados completos até o runtime.
+  - Fontes: OSM, Overture e Foursquare (4.608 lugares do Foursquare na área; nenhum do Overture confirmado, 6 casas noturnas).
+  - **Temperatura do mar vazia:** o THREDDS da NOAA (OISST) seguiu em 503, então a importação rodou com `OISST_OPTIONAL=1` (novo em `climate.ts`) e `sea_temp_c` ficou `null` (o schema aceita). Sem ela, o motor não dá a dica "mar abaixo de 20°". **Pendente:** `npm run data:climate -- --dest=garopaba` quando a NOAA voltar.
+  - `AWAITING_IMPORT` em `destinations.ts` continua existindo, agora vazio (serve para a próxima cidade travada na importação).
+  - Rascunhos por IA: 152 (7 lotes), revisão do `travel-critic`: 127 aprovados, 24 corrigidos e 1 rejeitado (`caminho-das-praias`, parada de BR-101).
+  - Correções principais da revisão: idade mínima nas praias de surfe (8 anos: Ferrugem, Rosa, Vila; 12: Silveira, Ribanceira, Ouvidor, Vermelha, Siriú), 6 anos nas trilhas costeiras, Praia Vermelha só por trilha, `sunset` fora do Mirante da Barra da Ferrugem, Pico da Diva e Porto da Vila em `skip`.
+  - Fotos: 13 de 89 lugares. O runtime pesa 209 KB.
+- **Teste de fumaça (4 dias, família e casal):** os roteiros saem completos em Garopaba. Em Blumenau, a versão Vila Germânica tem um programa por dia e jantares quase só de pizzaria, e um dia de Pomerode em setembro ficou sem programa de manhã: falta de curadoria (cervejarias, cafés coloniais, comida alemã), não do motor.
+- **Para o tech lead decidir:**
+  - regiões, alta temporada, aviso das baleias (jul–nov), versões e bases, e perfil de locomoção;
+  - cervejarias (Eisenbahn, Das Bier, Bierland, Schornstein) e cafés coloniais: conferir no OSM antes de entrar;
+  - Pomerode sem carro: avisar ou filtrar?
+  - aviso da Vila Germânica fora das festas;
+  - Rivage e Vidigal "a confirmar";
+  - preço e horário do Bioparque (fontes conflitantes);
+  - bar da Eisenbahn (EisenHaus) e visitas da Wunder Bier;
+  - 159 restaurantes e 26 bares aprovados com dados rasos do OSM: cruzar com Foursquare/Overture;
+  - rodoviária de Garopaba sem nome no OSM;
+  - Spitzkopf, Museu Pomerano, Museu Haas, Cascata do Ouro, Ribeirão Saxônia, Castelinho da Havan e Rota do Enxaimel;
+  - Garopaba: Museu da Baleia Franca aberto?; acesso das praias do Luz e do Ouvidor; restaurantes, bares e baladas que fecham na baixa (Gamboa, Siriú, Bali Hai, Beleza Pura, Mar del Rosa), talvez como aviso em `notices.ts`; mirantes do OSM visitáveis de verdade; estrutura e guarda-vidas nas praias de surfe; sítios arqueológicos (Oficinas Líticas, Sambaqui do Capão) com visita livre?; Igreja São Joaquim, Museu das Conchas e galeria Santo Ofício.
+- **Checagens:** `data:validate` ok, typecheck ok e 627 testes passando.
+
 ### 05/12/2026: cidades combinadas (etapa A) e comércios só do Foursquare na busca (local, sem deploy)
 
 - **Cidades combinadas, etapa A** (desenho em `docs/desenho-cidades-combinadas.md`, decisões do tech lead: a pessoa pode combinar; ida e volta pelo mesmo aeroporto; só a etapa A agora):
@@ -1260,6 +1447,11 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 - Teste com 20 pessoas reais (nota ≥ 4,5). Antes: 5–8 pessoas no celular.
 - Reconferir `airport-routes.json`.
 - Lacuna de dados: em Urubici (base rural) os jantares ficam vazios (sem restaurante mapeado a até 8 km).
+
+**Ideias para próximas execuções (anotadas pelo tech lead):**
+- **Guias e artigos em espanhol (adiado em 06/12/2026):** nada agora. Quando retomar: preparar o código (rota `/es/destinos`, `lang` no schema, `LANG_PAIRS` derivado das páginas, cota de 3/semana conjunta pt + es, testes de SEO para es) e só publicar com sinal da Argentina/Uruguai no Search Console. Coorte inicial de 5 guias escritos para o argentino, não traduzidos ("Florianópolis en auto desde Buenos Aires", playas, qué hacer, cuánto cuesta, Bombinhas); guias com roteiro ou preço dependem da E2 e da E3. Parecer de `seo-critic` + `marketing-strategist` no histórico de 06/12/2026.
+- **Cadastrar no Stay22 (05/12/2026):** plano B para a comissão da Booking, sem tráfego mínimo. Antes de ligar, conferir no painel o repasse (fontes de terceiros falam em 30%, a Stay22 fala em 4–25%), o saque mínimo (US$ 100?) e se aceita pessoa física no Brasil. Usar só o deep link no botão Booking (regra "o afiliado só troca o link"), nunca o script "Allez", que reescreve links e pesa no Core Web Vitals. Airbnb segue sem comissão (sem programa desde 2021).
+- **QR code em hotéis (05/12/2026):** quando existir o QR para pôr em hotéis e pousadas, quem começa o roteiro pelo QR já está no hotel. O roteiro deve ignorar a ida e a volta para casa (sem chegada, sem "quando sair de casa", sem volta no último dia), usar o próprio hotel como base (como o `hosp` do "Já tenho reserva") e tirar transporte de chegada do orçamento. Desenho a propor: parâmetro na URL do QR (ex.: `hotel=<slug>`), estado "já estou no destino" e a contagem de dias começando hoje.
 
 ---
 

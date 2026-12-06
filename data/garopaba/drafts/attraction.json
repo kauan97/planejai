@@ -1,0 +1,3557 @@
+[
+  {
+    "id": "antigo-campo-do-imbituba-atletico-clube",
+    "kind": "attraction",
+    "display_name": "Antigo Campo do Imbituba Atlético Clube",
+    "skip": {
+      "reason": "Ruína de campo de futebol, sem interesse turístico evidente."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1508697698",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Ruína de campo de futebol, sem interesse turístico evidente.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "antigo-comercio-de-bernardo-guimaraes",
+    "kind": "attraction",
+    "display_name": "Antigo Comércio de Bernardo Guimarães",
+    "skip": {
+      "reason": "Fachada histórica vista de passagem; fica melhor como parte do passeio pela Armação Baleeira e Centro Histórico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113126016",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Fachada histórica vista de passagem; fica melhor como parte do passeio pela Armação Baleeira e Centro Histórico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "armacao-baleeira",
+    "kind": "attraction",
+    "display_name": "Armação Baleeira de Garopaba",
+    "skip": null,
+    "affinity": {
+      "culture": 0.5,
+      "heritage": 0.8,
+      "photogenic": 0.4,
+      "crowd": 0.2,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Construção histórica de 1790 ligada à pesca da baleia, no Centro Histórico de Garopaba."
+    ],
+    "description": "Criada em 1790, possuía quatro tanques de frigir.",
+    "facts": {
+      "historic": "building",
+      "start_date": "1790",
+      "description": "Criada em 1790, possuía 4 tanques de frigir"
+    },
+    "review_notes": [
+      "Confirmar se é visitável por dentro ou só a fachada.",
+      "Duração curta; agrupar com o Centro Histórico."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113128860",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "as-torres-gemeas",
+    "kind": "attraction",
+    "display_name": "As Torres Gêmeas",
+    "skip": {
+      "reason": "Prédio de antiga rádio (segundo estudo de patrimônio); sem visitação ou interesse turístico evidente."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995396",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Prédio de antiga rádio (segundo estudo de patrimônio); sem visitação ou interesse turístico evidente.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "as-torres-gemeas-centro",
+    "kind": "attraction",
+    "display_name": "As Torres Gêmeas",
+    "skip": {
+      "reason": "Duplicata de as-torres-gemeas, mesmo nome e tag."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995397",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Duplicata de as-torres-gemeas, mesmo nome e tag.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "barra-da-ferrugem",
+    "kind": "attraction",
+    "display_name": "Mirante da Barra da Ferrugem",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto de vista na barra da lagoa, ao sul da Ferrugem."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Confirmar o que se vê e se a vista para o oeste serve ao pôr do sol.",
+      "Pode ser o mesmo lugar da Praia da Barra."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4767488056",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Pôr do sol sem sustentação: a Ferrugem abre para leste e a vista da barra não está confirmada; tirei sunset.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "caixa-d-agua",
+    "kind": "attraction",
+    "display_name": "Caixa d'água",
+    "skip": {
+      "reason": "Reservatório de água, sem interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13768889301",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Reservatório de água, sem interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "caixa-d-agua-da-granja-henrique-lage",
+    "kind": "attraction",
+    "display_name": "Caixa d'água da Granja Henrique Lage",
+    "skip": {
+      "reason": "Ruína de reservatório, sem interesse turístico evidente."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13788690981",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Ruína de reservatório, sem interesse turístico evidente.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "capela-santa-cruz",
+    "kind": "attraction",
+    "display_name": "Capela Santa Cruz",
+    "skip": null,
+    "affinity": {
+      "culture": 0.3,
+      "heritage": 0.5,
+      "crowd": 0.1,
+      "hidden_gem": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Capela de 1906 na localidade de Araçatuba, em Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "church",
+      "amenity": "place_of_worship",
+      "start_date": "1906"
+    },
+    "review_notes": [
+      "Confirmar se fica aberta fora do horário de missa.",
+      "Parada curta; só faz sentido de passagem."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660943319",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "casa-de-cultura-e-biblioteca-municipal-de-garopaba",
+    "kind": "attraction",
+    "display_name": "Casa de Cultura de Garopaba",
+    "skip": null,
+    "affinity": {
+      "culture": 0.6,
+      "heritage": 0.6,
+      "kids": 0.3,
+      "crowd": 0.1,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Conta a história da ocupação de Garopaba e tem exposições temporárias.",
+      "Fica no Centro Histórico."
+    ],
+    "description": "Inaugurada em 2021, reúne espaço sobre a história de ocupação do município, exposição temporária e a biblioteca pública.",
+    "facts": {
+      "tourism": "museum",
+      "amenity": "library",
+      "opening_hours": "Mo-Fr 08:00-20:30; Sa 14:00-19:00",
+      "start_date": "2021-10-09",
+      "phone": "+55 48 3254 8150",
+      "addr:street": "Rua Manoel Álvaro de Araújo",
+      "addr:housenumber": "200"
+    },
+    "review_notes": [
+      "Horário do OSM; confirmar antes de publicar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113001116",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q137396884",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "centrinho-do-rosa",
+    "kind": "attraction",
+    "display_name": "Centrinho do Rosa",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "nightlife": 0.5,
+      "beach_lively": 0.3,
+      "romance": 0.5,
+      "photogenic": 0.4,
+      "crowd": 0.6,
+      "hidden_gem": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "afternoon",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Vila no alto da Praia do Rosa, onde ficam restaurantes, bares e lojas."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Movimento depende da temporada; fora do verão muitos lugares fecham.",
+      "Confirmar estacionamento no verão."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6181716172",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "chale-4",
+    "kind": "attraction",
+    "display_name": "Chalé 4",
+    "skip": {
+      "reason": "Prédio histórico isolado, sem visitação ou interesse turístico evidente."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995395",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Prédio histórico isolado, sem visitação ou interesse turístico evidente.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "dunas-da-ribanceira",
+    "kind": "attraction",
+    "display_name": "Dunas da Ribanceira",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "effort": 0.3,
+      "kids": 0.4,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Campo de dunas em Imbituba, ao lado da Praia da Ribanceira."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Confirmar se há prática de sandboard ou restrição de acesso (área de preservação)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6182049877",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "gruta-nossa-senhora-de-lourdes",
+    "kind": "attraction",
+    "display_name": "Gruta Nossa Senhora de Lourdes",
+    "skip": {
+      "reason": "Pequeno oratório, sem interesse turístico próprio."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8430512663",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Pequeno oratório, sem interesse turístico próprio.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "igreja-sant-ana-de-mirim",
+    "kind": "attraction",
+    "display_name": "Igreja Sant'Ana de Mirim",
+    "skip": null,
+    "affinity": {
+      "culture": 0.4,
+      "heritage": 0.6,
+      "photogenic": 0.4,
+      "crowd": 0.1,
+      "hidden_gem": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Igreja de 1844 em Mirim, Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "yes",
+      "amenity": "place_of_worship",
+      "start_date": "1844"
+    },
+    "review_notes": [
+      "Confirmar se fica aberta fora do horário de missa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2116643677",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "igreja-sant-ana-de-vila-nova",
+    "kind": "attraction",
+    "display_name": "Igreja Sant'Ana de Vila Nova",
+    "skip": null,
+    "affinity": {
+      "culture": 0.5,
+      "heritage": 0.8,
+      "photogenic": 0.5,
+      "crowd": 0.1,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": false,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Igreja de 1747 em Vila Nova, Imbituba, marcada no OSM como patrimônio."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "heritage",
+      "amenity": "place_of_worship",
+      "start_date": "1747"
+    },
+    "review_notes": [
+      "Confirmar se fica aberta fora do horário de missa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/472824716",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "igreja-sao-joaquim-da-garopaba",
+    "kind": "attraction",
+    "display_name": "Igreja São Joaquim de Garopaba",
+    "skip": null,
+    "affinity": {
+      "culture": 0.6,
+      "heritage": 0.7,
+      "photogenic": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Igreja no centro de Garopaba, marcada como patrimônio histórico no OpenStreetMap.",
+      "Fica ao lado da Praça 21 de Abril, no centro histórico."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "church",
+      "heritage": "4",
+      "start_date": "1937"
+    },
+    "review_notes": [
+      "OSM traz start_date 1937; confirmar se é a igreja matriz ou a capela antiga no alto do morro.",
+      "Confirmar se fica aberta para visita fora das missas."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/471118764",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente; identificar se é a matriz ou a capela do morro fica para morador.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "imbituba-hotel",
+    "kind": "attraction",
+    "display_name": "Imbituba Hotel",
+    "skip": {
+      "reason": "Prédio histórico sem visitação ou uso turístico confirmado nas fontes."
+    },
+    "affinity": {
+      "heritage": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Imbituba Hotel."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "building",
+      "start_date": "1920"
+    },
+    "review_notes": [
+      "Confirmar se o prédio funciona como hotel ou espaço visitável."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995394",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Prédio histórico sem visitação ou uso turístico confirmado nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "inscricoes-rupestres",
+    "kind": "attraction",
+    "display_name": "Inscrições Rupestres",
+    "skip": {
+      "reason": "Sítio arqueológico com acesso só com autorização (access=permit no OSM)."
+    },
+    "affinity": {
+      "heritage": 0.6,
+      "culture": 0.5,
+      "hidden_gem": 0.8
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Inscrições rupestres."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "archaeological_site",
+      "access": "permit"
+    },
+    "review_notes": [
+      "Confirmar se há visitação guiada aberta ao público."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6296226386",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Sítio arqueológico com acesso só com autorização (access=permit no OSM).",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mercado-do-produtor",
+    "kind": "attraction",
+    "display_name": "Mercado do Produtor de Imbituba",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "heritage": 0.3,
+      "hidden_gem": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mercado de produtores no centro de Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "marketplace"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar dias de funcionamento.",
+      "Confirmar o que é vendido (hortifrúti, artesanato, comida pronta)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13788690979",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente; horário e dias a confirmar, só manhã.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mirante-bento-pedro-felizardo-de-mello",
+    "kind": "attraction",
+    "display_name": "Mirante Bento Pedro Felizardo de Mello",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.6,
+      "nature": 0.5,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante em Guaiúba, no sul de Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Confirmar a direção da vista e o acesso (carro ou caminhada).",
+      "Confirmar se é o mirante conhecido como Mirante de Guaiúba."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8377276589",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mirante-da-praia-do-porto",
+    "kind": "attraction",
+    "display_name": "Mirante da Praia do Porto",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.6,
+      "nature": 0.4,
+      "heritage": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante sobre a Praia do Porto, em Imbituba.",
+      "Ao lado do monumento à Batalha Naval de Imbituba, ligada a Anita Garibaldi."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Confirmar acesso e estacionamento."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4673928041",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mirante-das-baleias-francas",
+    "kind": "attraction",
+    "display_name": "Mirante das Baleias Francas",
+    "skip": null,
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.7,
+      "hidden_gem": 0.4,
+      "crowd": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante em Imbituba dedicado à observação da baleia-franca.",
+      "Na temporada das baleias (julho a novembro), vale levar binóculo."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Confirmar se é o ponto de observação usado na temporada e o acesso.",
+      "Avistamento não é garantido; fora de jul–nov o interesse cai."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6181693452",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Mirante de Imbituba listado como aberto ao público; avistamento sazonal (jun/jul a nov) e não garantido, já dito no texto.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mirante-garopaba",
+    "kind": "attraction",
+    "display_name": "Mirante Garopaba",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.6,
+      "nature": 0.4,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante no Ferraz, sobre o centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Nome genérico; confirmar o nome local e o acesso.",
+      "Há outro nó de mirante a ~150 m (mirante-garopaba-ferraz), marcado como duplicata."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4787405471",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mirante-garopaba-ferraz",
+    "kind": "attraction",
+    "display_name": "Mirante Garopaba",
+    "skip": {
+      "reason": "Duplicata do Mirante Garopaba (mesmo nome, a cerca de 150 m)."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Mirante Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6187058554",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Duplicata do Mirante Garopaba (mesmo nome, a cerca de 150 m).",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "monumento-batalha-naval-de-imbituba-batismo-de-fogo-de-anita-garibaldi",
+    "kind": "attraction",
+    "display_name": "Monumento à Batalha Naval de Imbituba",
+    "skip": {
+      "reason": "Fica no mesmo ponto do Mirante da Praia do Porto; citado no motivo dele."
+    },
+    "affinity": {
+      "heritage": 0.5,
+      "culture": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Monumento \"Batalha Naval de Imbituba – Batismo de Fogo de Anita Garibaldi\"."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "monument"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13783775374",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Fica no mesmo ponto do Mirante da Praia do Porto; citado no motivo dele.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "monumento-dia-mundial-da-paz",
+    "kind": "attraction",
+    "display_name": "Monumento Dia Mundial da Paz",
+    "skip": {
+      "reason": "Monumento pequeno dentro da Praça Governador Ivo Silveira, sem interesse turístico próprio."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Monumento Dia Mundial da Paz."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "monument"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13391756900",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Monumento pequeno dentro da Praça Governador Ivo Silveira, sem interesse turístico próprio.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "museu-da-baleia-franca",
+    "kind": "attraction",
+    "display_name": "Museu da Baleia",
+    "skip": null,
+    "affinity": {
+      "culture": 0.7,
+      "heritage": 0.7,
+      "nature": 0.3,
+      "kids": 0.5,
+      "crowd": 0.2,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu sobre a baleia-franca e a caça à baleia em Imbituba, perto da Praia do Porto."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "museum",
+      "historic": "yes",
+      "opening_hours": "Mo-Fr 09:00-17:00; Sa,Su open \"by appointment\"",
+      "contact:website": "http://baleiafranca.org.br/sobre-nos/museu-da-baleia/",
+      "addr:street": "Rua Itagibá"
+    },
+    "review_notes": [
+      "OSM: fim de semana só com agendamento; confirmar horário.",
+      "Reaberto recentemente (tech lead, 05/12/2026)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/473231635",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Aprovado com ressalva: OSM dá seg-sex 9h-17h, mas uma listagem o aponta fechado ao público; confirmar antes de lançar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "museu-das-conchas-de-itapiruba",
+    "kind": "attraction",
+    "display_name": "Museu das Conchas de Itapirubá",
+    "skip": null,
+    "affinity": {
+      "culture": 0.6,
+      "kids": 0.6,
+      "nature": 0.4,
+      "hidden_gem": 0.6,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu de conchas em Itapirubá, no sul de Imbituba.",
+      "Programa coberto para dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "museum"
+    },
+    "review_notes": [
+      "Museu particular: confirmar dias e horário de abertura e se cobra entrada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6181684357",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "oficinas-liticas",
+    "kind": "attraction",
+    "display_name": "Oficinas Líticas",
+    "skip": null,
+    "affinity": {
+      "heritage": 0.5,
+      "culture": 0.4,
+      "hidden_gem": 0.5,
+      "nature": 0.4,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Sítio arqueológico com oficinas líticas (marcas de polimento de pedra) no Capão."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "archaeological_site",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Confirmar acesso, sinalização e se a visita é livre.",
+      "Confirmar em que praia/costão fica."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6190240975",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Visita livre e acesso não confirmados; hidden_gem 0,8 exagerado para sítio sem estrutura. Baixei afinidades.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "parque-de-exercicios-da-lagoa-do-meio",
+    "kind": "attraction",
+    "display_name": "Parque de Exercícios da Lagoa do Meio",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Parque de Exercícios da Lagoa do Meio."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/728720508",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "parque-municipal-jorge-adelino-zanini",
+    "kind": "attraction",
+    "display_name": "Parque Municipal Jorge Adelino Zanini",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Parque Municipal Jorge Adelino Zanini."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1509635367",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "pico-da-diva",
+    "kind": "attraction",
+    "display_name": "Pico da Diva",
+    "skip": {
+      "reason": "Sem acesso nem vista confirmados nas fontes; reativar se um morador confirmar o lugar."
+    },
+    "affinity": {
+      "nature": 0.5,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6,
+      "effort": 0.3,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto alto perto da Praia do Porto, em Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Confirmar o acesso (trilha ou rua) e se há vista.",
+      "Nome local pouco documentado; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13783775373",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Nome local sem acesso nem vista confirmados; manter fora até o tech lead confirmar o que é.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "porto-da-vila",
+    "kind": "attraction",
+    "display_name": "Porto da Vila",
+    "skip": {
+      "reason": "Porto histórico sem estrutura de visita nas fontes; reativar se houver o que ver."
+    },
+    "affinity": {
+      "heritage": 0.5,
+      "culture": 0.3,
+      "hidden_gem": 0.7,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Antigo porto histórico na região do Mirim, em Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "harbour",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Confirmar o que há para ver no local e o acesso.",
+      "Não confundir com o Porto de Imbituba (comercial)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4673928021",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só tag de porto histórico, sem nada para ver nem acesso confirmado; manter fora até conferir.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-21-de-abril",
+    "kind": "attraction",
+    "display_name": "Praça 21 de Abril",
+    "skip": {
+      "reason": "Praça junto à Igreja São Joaquim; citada no motivo da igreja."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça 21 de Abril."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/206664511",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça junto à Igreja São Joaquim; citada no motivo da igreja.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-da-divineia",
+    "kind": "attraction",
+    "display_name": "Praça da Divinéia",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça da Divinéia."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1508697697",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-da-lagoa-do-meio",
+    "kind": "attraction",
+    "display_name": "Praça da Lagoa do Meio",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça da Lagoa do Meio."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/728720507",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-da-nona",
+    "kind": "attraction",
+    "display_name": "Praça da Nona",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça da Nona."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/810255586",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-das-corujas",
+    "kind": "attraction",
+    "display_name": "Praça das Corujas",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça das Corujas."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/782530323",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-espaco-verde",
+    "kind": "attraction",
+    "display_name": "Praça Espaço Verde",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça Espaço Verde."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/845208590",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-governador-ivo-silveira",
+    "kind": "attraction",
+    "display_name": "Praça Governador Ivo Silveira",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça Governador Ivo Silveira."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [
+      "Confirmar se é a praça central de Garopaba (eventos, feirinha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/206287717",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-henrique-lage",
+    "kind": "attraction",
+    "display_name": "Praça Henrique Lage",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça Henrique Lage."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/320527923",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-olivar-francisco",
+    "kind": "attraction",
+    "display_name": "Praça Olivar Francisco",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça Olivar Francisco."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/557824837",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-osvaldo-manoel-raquel",
+    "kind": "attraction",
+    "display_name": "Praça Osvaldo Manoel Raquel",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça Osvaldo Manoel Raquel."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/828576846",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praca-sant-anna",
+    "kind": "attraction",
+    "display_name": "Praça Sant'Anna",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Praça Sant'Anna."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/472824713",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "pracinha-da-portelinha",
+    "kind": "attraction",
+    "display_name": "Pracinha da Portelinha",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Pracinha da Portelinha."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13783775372",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "pracinha-do-bosque-imbituba",
+    "kind": "attraction",
+    "display_name": "Pracinha do Bosque Imbituba",
+    "skip": {
+      "reason": "Praça ou parque de bairro, sem interesse turístico nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Pracinha do Bosque Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1135838370",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Praça ou parque de bairro, sem interesse turístico nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-da-ferrugem-capao",
+    "kind": "attraction",
+    "display_name": "Mirante da Praia da Ferrugem",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.7,
+      "nature": 0.5,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante com vista para a Praia da Ferrugem."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "No OSM o nó se chama só 'Praia da Ferrugem'; confirmar se é o mirante do morro.",
+      "Confirmar acesso e estacionamento."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4767488050",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "praia-do-luz-ibiraquera",
+    "kind": "attraction",
+    "display_name": "Mirante da Praia do Luz",
+    "skip": null,
+    "affinity": {
+      "photogenic": 0.7,
+      "nature": 0.6,
+      "hidden_gem": 0.5,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante com vista para a Praia do Luz, em Ibiraquera."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "No OSM o nó se chama só 'Praia do Luz'; confirmar se é um mirante.",
+      "Confirmar acesso (rua ou trilha)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765633627",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "projeto-baleia-franca",
+    "kind": "attraction",
+    "display_name": "Centro de Visitantes da Baleia Franca",
+    "skip": null,
+    "affinity": {
+      "culture": 0.5,
+      "nature": 0.6,
+      "kids": 0.5,
+      "crowd": 0.2,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Base do projeto de conservação da baleia-franca em Itapirubá, aberta à visitação.",
+      "Na temporada (jul–nov), combina com observação de baleias na costa."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "yes",
+      "opening_hours": "Tu-Su 09:00-17:00",
+      "contact:website": "http://www.baleiafranca.org.br/",
+      "addr:street": "Avenida Atlântica"
+    },
+    "review_notes": [
+      "Pesquisa indica Centro de Visitantes mantido pelo Instituto Australis; confirmar se aberto e o horário.",
+      "Não tem tag tourism no OSM; confirmar se é aberto a visitantes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/562602564",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Centro de Visitantes é outro espaço, em Itapirubá Norte (Av. Atlântica); não duplica o Museu da Baleia da Praia do Porto. Horário do OSM, a confirmar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "sambaqui",
+    "kind": "attraction",
+    "display_name": "Sambaqui",
+    "skip": null,
+    "affinity": {
+      "heritage": 0.5,
+      "culture": 0.4,
+      "hidden_gem": 0.5,
+      "crowd": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Sambaqui (sítio arqueológico de povos pré-coloniais) no Capão, em Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "archaeological_site",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Confirmar se há visitação livre e sinalização.",
+      "Confirmar o acesso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4636346279",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sambaqui costuma ser um morro de conchas pouco visível, sem estrutura nas fontes; baixei afinidade e duração.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "sambaqui-itapiruba",
+    "kind": "attraction",
+    "display_name": "Sambaqui",
+    "skip": {
+      "reason": "Sítio arqueológico sem marcação turística nem estrutura de visita nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Sambaqui."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "archaeological_site"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660760233",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Sítio arqueológico sem marcação turística nem estrutura de visita nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "santo-oficio",
+    "kind": "attraction",
+    "display_name": "Santo Ofício",
+    "skip": null,
+    "affinity": {
+      "culture": 0.6,
+      "hidden_gem": 0.5,
+      "refinement": 0.4,
+      "crowd": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Galeria no centro histórico de Garopaba.",
+      "Programa coberto para dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "gallery"
+    },
+    "review_notes": [
+      "Confirmar se a galeria segue aberta e os dias de funcionamento."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113004600",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "sede-da-armacao-baleeira",
+    "kind": "attraction",
+    "display_name": "Sede da Armação Baleeira",
+    "skip": {
+      "reason": "Prédio histórico vizinho à Armação Baleeira; fica melhor como parte da mesma visita."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 15,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mantido fora das sugestões pelo motivo registrado."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Se a Armação Baleeira não for visitável, considerar esta como o ponto principal."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113131623",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Prédio histórico vizinho à Armação Baleeira; fica melhor como parte da mesma visita.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "teatro-usina",
+    "kind": "attraction",
+    "display_name": "Teatro Usina",
+    "skip": {
+      "reason": "Teatro que só abre em dia de espetáculo; sem visitação regular nas fontes."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Teatro Usina."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "Pode entrar como evento se houver agenda com fonte."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3270618871",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Teatro que só abre em dia de espetáculo; sem visitação regular nas fontes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "terminal-rodoviario-benjamin-lino-da-silva",
+    "kind": "attraction",
+    "display_name": "Terminal Rodoviário Benjamin Lino da Silva",
+    "skip": {
+      "reason": "Terminal rodoviário marcado como memorial; não é atração."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registro do OpenStreetMap: Terminal Rodoviário Benjamin Lino da Silva."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "memorial"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12614218655",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Terminal rodoviário marcado como memorial; não é atração.",
+      "at": "2026-12-05"
+    }
+  }
+]

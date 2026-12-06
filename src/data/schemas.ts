@@ -694,6 +694,28 @@ export const FoursquareFile = z
 export type FoursquareFile = z.infer<typeof FoursquareFile>;
 export const FOURSQUARE_FILE = "foursquare.json";
 
+/**
+ * Places closed for good or for works, checked by hand with a source (interview feedback, 05/12/2026: closed
+ * attractions still showed up). OSM-only attractions have no Foursquare twin, so nothing else catches them.
+ * `reforma` comes back on its own after `ate`.
+ */
+export const ClosedOverridesFile = z
+  .array(
+    z
+      .object({
+        id: Slug,
+        tipo: z.enum(["permanente", "reforma"]),
+        motivo: z.string().min(5).max(200),
+        fonte: z.object({ url: z.string().url(), label: z.string().min(2) }).strict(),
+        verificadoEm: IsoDate,
+        ate: IsoDate.optional(),
+      })
+      .strict()
+      .refine((c) => c.tipo === "permanente" || c.ate !== undefined, { message: "reforma precisa de `ate`" }),
+  );
+export type ClosedOverridesFile = z.infer<typeof ClosedOverridesFile>;
+export const CLOSED_OVERRIDES_FILE = "closed-overrides.json";
+
 /** Road km and free-flow minutes between the lodging bases of combined-trip cities (OSRM, offline import). */
 export const ComboRoutesFile = z
   .object({

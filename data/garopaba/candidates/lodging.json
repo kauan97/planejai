@@ -1,0 +1,1560 @@
+[
+  {
+    "id": "abacate-e-music-bio-hostel",
+    "kind": "lodging",
+    "name": "Abacate&Music Bio Hostel",
+    "osm": "node/4678353676",
+    "geo": {
+      "lat": -28.133841,
+      "lng": -48.672416
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "beds": "9",
+      "contact:phone": "+55 51 99818-3105",
+      "contact:website": "http://www.abacatemusicbiohostel.com/",
+      "internet_access": "wlan",
+      "reservation": "yes",
+      "rooms": "2",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4678353676",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "albergue-explorer-hostel-paradise",
+    "kind": "lodging",
+    "name": "Albergue Explorer Hostel Paradise",
+    "osm": "node/4182355792",
+    "geo": {
+      "lat": -28.134703,
+      "lng": -48.648438
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4182355792",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "alecrim-pousada",
+    "kind": "lodging",
+    "name": "Alecrim Pousada",
+    "osm": "node/10671869849",
+    "geo": {
+      "lat": -28.104484,
+      "lng": -48.668466
+    },
+    "neighborhood": "campo-d-una",
+    "region": "rosa",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10671869849",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "boto-mar",
+    "kind": "lodging",
+    "name": "Boto Mar",
+    "osm": "node/7040907985",
+    "geo": {
+      "lat": -28.076129,
+      "lng": -48.629026
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7040907985",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cabanas-latino-america",
+    "kind": "lodging",
+    "name": "Cabanas Latino America",
+    "osm": "node/13696599880",
+    "geo": {
+      "lat": -28.122049,
+      "lng": -48.658334
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "phone": "+55 51 99107 9040",
+      "rooms": "4 cabanas",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13696599880",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "candeias-basfak-praia",
+    "kind": "lodging",
+    "name": "Candeias Basfak Praia",
+    "osm": "way/205500212",
+    "geo": {
+      "lat": -28.027769,
+      "lng": -48.61871
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel",
+      "website": "https://www.clubecandeias.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/205500212",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "carvalho",
+    "kind": "lodging",
+    "name": "Carvalho",
+    "osm": "node/5364390358",
+    "geo": {
+      "lat": -28.236293,
+      "lng": -48.662472
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364390358",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-munay",
+    "kind": "lodging",
+    "name": "Casa Munay",
+    "osm": "node/11153259105",
+    "geo": {
+      "lat": -28.129082,
+      "lng": -48.659227
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Hortelã do Campo",
+      "addr:suburb": "Ibiraquera",
+      "contact:instagram": "casamunaypdr",
+      "internet_access": "wlan",
+      "phone": "+55 48 99612 4504",
+      "reservation": "required",
+      "tourism": "guest_house",
+      "website": "https://airbnb.com/h/casamunaypdr"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11153259105",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casablanca-pousada",
+    "kind": "lodging",
+    "name": "Casablanca Pousada",
+    "osm": "node/6126562539",
+    "geo": {
+      "lat": -28.128451,
+      "lng": -48.650326
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Jatobá",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6126562539",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casaflorhospedagens",
+    "kind": "lodging",
+    "name": "CasaFlorHospedagens",
+    "osm": "node/12388281867",
+    "geo": {
+      "lat": -28.119578,
+      "lng": -48.652779
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:suburb": "Praia do Rosa",
+      "contact:instagram": "casaflorhospedagens",
+      "internet_access": "yes",
+      "rooms": "4",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12388281867",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chales-da-barra",
+    "kind": "lodging",
+    "name": "Chalés da Barra",
+    "osm": "node/5364328197",
+    "geo": {
+      "lat": -28.156869,
+      "lng": -48.658047
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Jovino Tomé Marques",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364328197",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cores-do-poente",
+    "kind": "lodging",
+    "name": "Cores do Poente",
+    "osm": "node/13427127935",
+    "geo": {
+      "lat": -28.044356,
+      "lng": -48.619193
+    },
+    "neighborhood": "palhocinha",
+    "region": "centro",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13427127935",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "dodo-guest-house",
+    "kind": "lodging",
+    "name": "Dodo Guest House",
+    "osm": "way/655781927",
+    "geo": {
+      "lat": -28.108415,
+      "lng": -48.667042
+    },
+    "neighborhood": "campo-d-una",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Adão José Damásio",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/655781927",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "fazenda-do-rosa",
+    "kind": "lodging",
+    "name": "Fazenda do Rosa",
+    "osm": "node/8701063421",
+    "geo": {
+      "lat": -28.131164,
+      "lng": -48.644754
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua da Fazenda",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8701063421",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "garopaba-mar-hotel",
+    "kind": "lodging",
+    "name": "Garopaba Mar Hotel",
+    "osm": "way/660841165",
+    "geo": {
+      "lat": -28.023572,
+      "lng": -48.631586
+    },
+    "neighborhood": "ferraz",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660841165",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hospedaria-surya-inn",
+    "kind": "lodging",
+    "name": "Hospedaria SuryA Inn",
+    "osm": "node/9196359791",
+    "geo": {
+      "lat": -28.137619,
+      "lng": -48.650664
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "contact:instagram": "https://www.instagram.com/suryapraiadorosa/?hl=en",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9196359791",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-garopaba",
+    "kind": "lodging",
+    "name": "Hotel Garopaba",
+    "osm": "node/8427236933",
+    "geo": {
+      "lat": -28.024323,
+      "lng": -48.614171
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8427236933",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-garopaba-centro",
+    "kind": "lodging",
+    "name": "Hotel Garopaba",
+    "osm": "node/8427236934",
+    "geo": {
+      "lat": -28.02477,
+      "lng": -48.614171
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8427236934",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-humberto",
+    "kind": "lodging",
+    "name": "Hotel Humberto",
+    "osm": "node/10158212419",
+    "geo": {
+      "lat": -28.266072,
+      "lng": -48.705657
+    },
+    "neighborhood": "porto-da-vila",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10158212419",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-lobo",
+    "kind": "lodging",
+    "name": "Hotel Lobo",
+    "osm": "way/660805591",
+    "geo": {
+      "lat": -28.024443,
+      "lng": -48.616957
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660805591",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-recanto",
+    "kind": "lodging",
+    "name": "Hotel Recanto",
+    "osm": "node/3470603982",
+    "geo": {
+      "lat": -28.264207,
+      "lng": -48.704019
+    },
+    "neighborhood": "porto-da-vila",
+    "region": "imbituba",
+    "tags": {
+      "addr:street": "Rodovia Governador Mário Covas",
+      "phone": "+55 48 3255 5798",
+      "tourism": "hotel",
+      "website": "http://www.postorecanto.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3470603982",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "la-roca-house",
+    "kind": "lodging",
+    "name": "La Roca House",
+    "osm": "node/14352733160",
+    "geo": {
+      "lat": -28.132294,
+      "lng": -48.647794
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua 41804",
+      "phone": "+55 48 99117-4137",
+      "tourism": "chalet",
+      "website": "http://larocahouse.com"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14352733160",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "lagoa-dos-ventos",
+    "kind": "lodging",
+    "name": "Lagoa dos Ventos",
+    "osm": "node/5364367766",
+    "geo": {
+      "lat": -28.157979,
+      "lng": -48.659323
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364367766",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "loft-praia-dos-amores",
+    "kind": "lodging",
+    "name": "Loft Praia dos Amores",
+    "osm": "way/1051945612",
+    "geo": {
+      "lat": -28.193799,
+      "lng": -48.666136
+    },
+    "neighborhood": "vila-esperanca",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1051945612",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "margarida-pousada",
+    "kind": "lodging",
+    "name": "Margarida Pousada",
+    "osm": "node/7021805361",
+    "geo": {
+      "lat": -28.069958,
+      "lng": -48.625299
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua dos Eucaliptos",
+      "internet_access": "yes",
+      "phone": "+55 48 99993 0075",
+      "rooms": "10",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7021805361",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "maui-pousada",
+    "kind": "lodging",
+    "name": "Maui Pousada",
+    "osm": "way/968839709",
+    "geo": {
+      "lat": -28.132185,
+      "lng": -48.658412
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:housenumber": "14",
+      "addr:street": "Rua Manjericão",
+      "internet_access": "wlan",
+      "rooms": "3",
+      "start_date": "2021-05-05",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/968839709",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mevlana-garden",
+    "kind": "lodging",
+    "name": "Mevlana Garden",
+    "osm": "way/675246048",
+    "geo": {
+      "lat": -28.15291,
+      "lng": -48.657443
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/675246048",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morada-do-sol-apart-hotel",
+    "kind": "lodging",
+    "name": "Morada do Sol Apart Hotel",
+    "osm": "node/3987034580",
+    "geo": {
+      "lat": -28.025253,
+      "lng": -48.619776
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "341",
+      "addr:street": "Rua Nereu Ramos",
+      "addr:suburb": "Centro",
+      "phone": "+55 48 32543317",
+      "tourism": "apartment",
+      "website": "https://moradadosol.tur.br/",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3987034580",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parador-praia-do-rosa",
+    "kind": "lodging",
+    "name": "Parador Praia do Rosa",
+    "osm": "way/483819721",
+    "geo": {
+      "lat": -28.13185,
+      "lng": -48.67939
+    },
+    "neighborhood": "aracatuba",
+    "region": "rosa",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483819721",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-azul-oceano",
+    "kind": "lodging",
+    "name": "Pousada Azul Oceano",
+    "osm": "node/13305413760",
+    "geo": {
+      "lat": -28.128585,
+      "lng": -48.650317
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:housenumber": "2",
+      "addr:street": "R. dos Poncianos, 2 - Ibiraquera, Imbituba - SC, 88780-000",
+      "phone": "+55 48 99160 0844",
+      "tourism": "guest_house",
+      "website": "https://pousadaazuloceano.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13305413760",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-barra-mar",
+    "kind": "lodging",
+    "name": "Pousada Barra Mar",
+    "osm": "way/708129995",
+    "geo": {
+      "lat": -28.155403,
+      "lng": -48.654916
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:housenumber": "2400",
+      "addr:street": "Avenida Sul",
+      "contact:phone": "+55 48 3355-0007",
+      "contact:website": "https://www.pousadabarramar.com.br/",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/708129995",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-canto-do-rosa",
+    "kind": "lodging",
+    "name": "Pousada Canto do Rosa",
+    "osm": "node/4715693989",
+    "geo": {
+      "lat": -28.132718,
+      "lng": -48.664137
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4715693989",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-costao-do-siriu",
+    "kind": "lodging",
+    "name": "Pousada Costão do Siriú",
+    "osm": "node/6983486732",
+    "geo": {
+      "lat": -27.973238,
+      "lng": -48.629419
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983486732",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-descanso-do-rei",
+    "kind": "lodging",
+    "name": "Pousada Descanso do Rei",
+    "osm": "node/6631648351",
+    "geo": {
+      "lat": -28.127075,
+      "lng": -48.646076
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Mané Chico",
+      "addr:suburb": "Praia do Rosa",
+      "fee": "yes",
+      "opening_hours": "Mo-Su 09:00-21:00",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6631648351",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-descanso-do-rei-ibiraquera",
+    "kind": "lodging",
+    "name": "Pousada descanso do Rei",
+    "osm": "node/13502516240",
+    "geo": {
+      "lat": -28.127131,
+      "lng": -48.64603
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Mané Chico",
+      "addr:suburb": "Praia do Rosa",
+      "phone": "+554833557124",
+      "tourism": "hotel",
+      "website": "https://praiadorosadescansodorei.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13502516240",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-boto",
+    "kind": "lodging",
+    "name": "Pousada do Boto",
+    "osm": "node/2905018951",
+    "geo": {
+      "lat": -28.074385,
+      "lng": -48.63041
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "3660",
+      "addr:street": "Estrada Geral da Ferrugem",
+      "addr:suburb": "Ferrugem",
+      "description": "Ótima pousada,com amplo espaço,piscina,estacionamento privativo,exelente atendimento dos proprietarios faz-nos sentir em casa.",
+      "internet_access": "yes",
+      "rooms": "51",
+      "tourism": "guest_house",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2905018951",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-luz",
+    "kind": "lodging",
+    "name": "Pousada do Luz",
+    "osm": "way/483819732",
+    "geo": {
+      "lat": -28.146216,
+      "lng": -48.647283
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483819732",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-mirante",
+    "kind": "lodging",
+    "name": "Pousada do Mirante",
+    "osm": "node/5404332087",
+    "geo": {
+      "lat": -28.243003,
+      "lng": -48.664016
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5404332087",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-taxo",
+    "kind": "lodging",
+    "name": "Pousada do Taxo",
+    "osm": "node/6983486731",
+    "geo": {
+      "lat": -27.972732,
+      "lng": -48.634803
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983486731",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-franca-surf",
+    "kind": "lodging",
+    "name": "Pousada Franca Surf",
+    "osm": "way/840328068",
+    "geo": {
+      "lat": -28.124782,
+      "lng": -48.656448
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "internet_access": "yes",
+      "phone": "+55 48 99134-8975",
+      "tourism": "guest_house",
+      "website": "https://www.francasurfpraiadorosa.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/840328068",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-gamboa",
+    "kind": "lodging",
+    "name": "Pousada Gamboa",
+    "osm": "node/12558644114",
+    "geo": {
+      "lat": -27.96012,
+      "lng": -48.626119
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rua Gamboa",
+      "tourism": "hostel",
+      "website": "https://www.pousadagamboa.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12558644114",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-henrique-lage",
+    "kind": "lodging",
+    "name": "Pousada Henrique Lage",
+    "osm": "node/5404332071",
+    "geo": {
+      "lat": -28.240607,
+      "lng": -48.663345
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5404332071",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-kahuma",
+    "kind": "lodging",
+    "name": "Pousada Kahuma",
+    "osm": "node/13788667865",
+    "geo": {
+      "lat": -28.162893,
+      "lng": -48.657558
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "tourism": "guest_house",
+      "website": "https://linktr.ee/pousadakahuma"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13788667865",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-lagoa-mar",
+    "kind": "lodging",
+    "name": "Pousada Lagoa Mar",
+    "osm": "node/5364328208",
+    "geo": {
+      "lat": -28.154588,
+      "lng": -48.655299
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Jovino Tomé Marques",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364328208",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-las-ondas",
+    "kind": "lodging",
+    "name": "Pousada Las Ondas",
+    "osm": "node/3666232104",
+    "geo": {
+      "lat": -28.074983,
+      "lng": -48.630141
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3666232104",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-marina-da-praia",
+    "kind": "lodging",
+    "name": "Pousada Marina da Praia",
+    "osm": "node/5588338621",
+    "geo": {
+      "lat": -28.024788,
+      "lng": -48.619023
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "207",
+      "addr:street": "Rua Lauro Severiano Müller",
+      "phone": "+55 48 3254 3192",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5588338621",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-recanto-do-siriu",
+    "kind": "lodging",
+    "name": "Pousada Recanto do Siriú",
+    "osm": "node/6983486733",
+    "geo": {
+      "lat": -27.974197,
+      "lng": -48.629253
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983486733",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-residencial-marina-da-praia",
+    "kind": "lodging",
+    "name": "Pousada Residencial Marina da Praia",
+    "osm": "node/6983496993",
+    "geo": {
+      "lat": -27.97382,
+      "lng": -48.633208
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983496993",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-rosa-e-canela",
+    "kind": "lodging",
+    "name": "Pousada Rosa e Canela",
+    "osm": "node/5363449010",
+    "geo": {
+      "lat": -28.128542,
+      "lng": -48.652798
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Avenida Central da Praia do Rosa",
+      "addr:suburb": "Praia do Rosa",
+      "internet_access": "wlan",
+      "rooms": "12",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5363449010",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-rosa-verde",
+    "kind": "lodging",
+    "name": "Pousada Rosa Verde",
+    "osm": "way/467627460",
+    "geo": {
+      "lat": -28.134371,
+      "lng": -48.66109
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:housenumber": "1501",
+      "addr:street": "Avenida Central da Praia do Rosa",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467627460",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-saint-germain",
+    "kind": "lodging",
+    "name": "Pousada Saint Germain",
+    "osm": "node/2632430409",
+    "geo": {
+      "lat": -28.0354,
+      "lng": -48.618084
+    },
+    "neighborhood": "pinguirito",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Estrada Geral da Praia do Silveira",
+      "contact:phone": "+55 48 3354-1517",
+      "contact:website": "http://www.pousadasaintgermain.com.br",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2632430409",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-verde-mar",
+    "kind": "lodging",
+    "name": "Pousada Verde Mar",
+    "osm": "node/5320426681",
+    "geo": {
+      "lat": -27.973989,
+      "lng": -48.630258
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house",
+      "website": "www.pousadaverdemar.com"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5320426681",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-village-garopaba",
+    "kind": "lodging",
+    "name": "Pousada Village Garopaba",
+    "osm": "node/4643049721",
+    "geo": {
+      "lat": -28.025969,
+      "lng": -48.626301
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "663",
+      "addr:street": "Rua Francisco Pacheco de Souza",
+      "contact:phone": "+55 48 3254-4079",
+      "contact:website": "http://www.villagegaropaba.com/",
+      "internet_access": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4643049721",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-hotel-imbituba",
+    "kind": "lodging",
+    "name": "Praia Hotel Imbituba",
+    "osm": "way/557801570",
+    "geo": {
+      "lat": -28.246473,
+      "lng": -48.667262
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/557801570",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "recanto-da-lagoa",
+    "kind": "lodging",
+    "name": "Recanto da lagoa",
+    "osm": "node/5436209123",
+    "geo": {
+      "lat": -28.117811,
+      "lng": -48.658857
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "phone": "+55 48 99932 2834",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5436209123",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "residencial-siriu",
+    "kind": "lodging",
+    "name": "Residencial Siriú",
+    "osm": "node/6983486735",
+    "geo": {
+      "lat": -27.974542,
+      "lng": -48.631618
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983486735",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "residencial-village-siriu",
+    "kind": "lodging",
+    "name": "Residencial Village Siriú",
+    "osm": "node/6983486734",
+    "geo": {
+      "lat": -27.974342,
+      "lng": -48.632157
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983486734",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "rosa-flat-pousada",
+    "kind": "lodging",
+    "name": "Rosa Flat Pousada",
+    "osm": "node/5329038096",
+    "geo": {
+      "lat": -28.105924,
+      "lng": -48.663174
+    },
+    "neighborhood": "limpa",
+    "region": "rosa",
+    "tags": {
+      "addr:housenumber": "1205",
+      "addr:street": "Rodovia Vereador Laudelino Antônio Teixeira",
+      "addr:suburb": "Limpa",
+      "internet_access": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5329038096",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sheeps-family-loft-praia-do-rosa",
+    "kind": "lodging",
+    "name": "Sheeps Family Loft Praia do Rosa",
+    "osm": "node/7966165517",
+    "geo": {
+      "lat": -28.1239,
+      "lng": -48.657543
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Toca das Corujas",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7966165517",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "silvestre-praia-hotel",
+    "kind": "lodging",
+    "name": "Silvestre Praia Hotel",
+    "osm": "node/5404334049",
+    "geo": {
+      "lat": -28.243281,
+      "lng": -48.664471
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5404334049",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sky",
+    "kind": "lodging",
+    "name": "Sky",
+    "osm": "node/5364390357",
+    "geo": {
+      "lat": -28.235551,
+      "lng": -48.663083
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "addr:street": "Rua Manoel Florentino Machado",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364390357",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-do-rosa",
+    "kind": "lodging",
+    "name": "Vila do Rosa",
+    "osm": "way/1492287927",
+    "geo": {
+      "lat": -28.125209,
+      "lng": -48.654726
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Dente de Leão",
+      "internet_access": "wlan",
+      "rooms": "19",
+      "tourism": "guest_house",
+      "website": "https://viladorosa.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1492287927",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "villa-rosa-butia",
+    "kind": "lodging",
+    "name": "Villa Rosa Butiá",
+    "osm": "node/9047812974",
+    "geo": {
+      "lat": -28.119591,
+      "lng": -48.657388
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "internet_access": "yes",
+      "rooms": "3",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9047812974",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

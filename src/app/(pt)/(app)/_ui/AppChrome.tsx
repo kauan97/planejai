@@ -32,8 +32,16 @@ const THEME_COLOR: Record<Theme, string> = { light: "#f4f7f9", dark: "#0b1419" }
 
 /** Light is the default; dark is an explicit choice, remembered on this device. */
 export function ThemeToggle({ sun, moon }: { sun: ReactNode; moon: ReactNode }) {
-  const [theme, setTheme] = useState<Theme | null>(null);
   const { t } = useI18n();
+  return <ThemeButton sun={sun} moon={moon} labels={{ toLight: t.chrome.themeLight, toDark: t.chrome.themeDark, lightTitle: t.chrome.themeLightTitle, darkTitle: t.chrome.themeDarkTitle }} />;
+}
+
+/**
+ * The toggle itself, with its words as props: the content pages (guides, /destinos) use it without the
+ * i18n provider, so they do not ship the app's dictionary (06/12/2026: theme on every page).
+ */
+export function ThemeButton({ sun, moon, labels }: { sun: ReactNode; moon: ReactNode; labels: { toLight: string; toDark: string; lightTitle: string; darkTitle: string } }) {
+  const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
@@ -58,8 +66,8 @@ export function ThemeToggle({ sun, moon }: { sun: ReactNode; moon: ReactNode }) 
       type="button"
       className={s.iconBtn}
       onClick={toggle}
-      aria-label={dark ? t.chrome.themeLight : t.chrome.themeDark}
-      title={dark ? t.chrome.themeLightTitle : t.chrome.themeDarkTitle}
+      aria-label={dark ? labels.toLight : labels.toDark}
+      title={dark ? labels.lightTitle : labels.darkTitle}
       // The saved theme is only known after hydration; avoid showing the wrong icon first.
       style={{ visibility: theme ? "visible" : "hidden" }}
     >

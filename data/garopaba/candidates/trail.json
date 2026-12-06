@@ -1,0 +1,311 @@
+[
+  {
+    "id": "trilha-da-caranha",
+    "kind": "trail",
+    "name": "Trilha da Caranha",
+    "osm": "way/467747512",
+    "geo": {
+      "lat": -28.098715,
+      "lng": -48.63445
+    },
+    "neighborhood": "grama",
+    "region": "rosa",
+    "tags": {
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467747512",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/471121979",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-morro-de-itapiruba",
+    "kind": "trail",
+    "name": "Trilha Morro de Itapirubá",
+    "osm": "way/660244184",
+    "geo": {
+      "lat": -28.337627,
+      "lng": -48.701213
+    },
+    "neighborhood": "itapiruba",
+    "region": "itapiruba",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660244184",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-para-moradores",
+    "kind": "trail",
+    "name": "Trilha para moradores",
+    "osm": "way/660248509",
+    "geo": {
+      "lat": -28.120218,
+      "lng": -48.635457
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660248509",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-da-ferrugem",
+    "kind": "trail",
+    "name": "Trilha Praia da Ferrugem",
+    "osm": "way/483999718",
+    "geo": {
+      "lat": -28.07453,
+      "lng": -48.622708
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483999718",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-do-luz-caminho-do-rei",
+    "kind": "trail",
+    "name": "Trilha Praia do Luz - Caminho do Rei",
+    "osm": "way/467535312",
+    "geo": {
+      "lat": -28.141351,
+      "lng": -48.647546
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467535312",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/843131337",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/945453842",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-do-ouvidor-praia-da-ferrugem",
+    "kind": "trail",
+    "name": "Trilha Praia do Ouvidor - Praia da Ferrugem",
+    "osm": "way/790248740",
+    "geo": {
+      "lat": -28.080226,
+      "lng": -48.62847
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/790248740",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/790248741",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-do-rosa",
+    "kind": "trail",
+    "name": "Trilha Praia do Rosa",
+    "osm": "way/483819715",
+    "geo": {
+      "lat": -28.128168,
+      "lng": -48.643282
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483819715",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-do-rosa-praia-do-luz",
+    "kind": "trail",
+    "name": "Trilha Praia do Rosa - Praia do Luz",
+    "osm": "way/467535318",
+    "geo": {
+      "lat": -28.140323,
+      "lng": -48.640442
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467535318",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/467747524",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/467747531",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/843131334",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-do-rosa-praia-vermelha",
+    "kind": "trail",
+    "name": "Trilha Praia do Rosa - Praia Vermelha",
+    "osm": "way/467747523",
+    "geo": {
+      "lat": -28.12783,
+      "lng": -48.637022
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467747523",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-do-rosa-praia-vermelha-grama",
+    "kind": "trail",
+    "name": "Trilha Praia do Rosa - Praia Vermelha",
+    "osm": "way/843169605",
+    "geo": {
+      "lat": -28.111841,
+      "lng": -48.633595
+    },
+    "neighborhood": "grama",
+    "region": "rosa",
+    "tags": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "trail_visibility": "excellent",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/843169605",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1489819027",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-praia-vermelha-praia-do-ouvidor",
+    "kind": "trail",
+    "name": "Trilha Praia Vermelha - Praia do Ouvidor",
+    "osm": "way/467747522",
+    "geo": {
+      "lat": -28.10985,
+      "lng": -48.633256
+    },
+    "neighborhood": "grama",
+    "region": "rosa",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/467747522",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "trilha-siriu-gamboa",
+    "kind": "trail",
+    "name": "Trilha Siriú-Gamboa",
+    "osm": "way/568797824",
+    "geo": {
+      "lat": -27.965291,
+      "lng": -48.629484
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {},
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/568797824",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

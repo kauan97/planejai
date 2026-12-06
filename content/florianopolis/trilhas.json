@@ -15,6 +15,12 @@
     { "nome": "IMA: balneabilidade das praias de Santa Catarina", "url": "https://balneabilidade.ima.sc.gov.br/", "consultadoEm": "2026-12-02" },
     { "nome": "Komoot: trilha da Lagoinha do Leste (distância e tempo pelos dois acessos)", "url": "https://www.komoot.com/pt-br/highlight/524262", "consultadoEm": "2026-12-01" }
   ],
+  "resumo": [
+    "Fáceis: **Trilha das Piscinas**, na Barra da Lagoa, e a da Lagoa Pequena.",
+    "Lagoinha do Leste pelo Pântano do Sul: de uma hora a uma hora e meia só de ida.",
+    "No verão, comece cedo e volte com luz do dia: nenhuma trilha é iluminada."
+  ],
+  "capa": "trilha-de-naufragados",
   "blocos": [
     {
       "tipo": "texto",

@@ -35,6 +35,11 @@
       "consultadoEm": "2026-12-01"
     }
   ],
+  "resumo": [
+    "**Centro** para primeira viagem e crianças: restaurantes e cachoeiras perto.",
+    "Pousada rural no sudoeste ou na serra leste para silêncio, com jantar na própria pousada.",
+    "No campo, pergunte antes sobre estrada de terra, jantar e aquecimento do quarto."
+  ],
   "blocos": [
     {
       "tipo": "texto",

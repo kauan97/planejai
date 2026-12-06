@@ -7,6 +7,7 @@ import { BackButton, LanguageHint, LanguageLink, ThemeToggle, TripsLink } from "
 import { Icon, IconSprite } from "./Icon";
 import { LogoMark } from "./Logo";
 import s from "../prototipo.module.css";
+import { SocialLinks } from "./SocialLinks";
 
 /** The app's frame in both languages: app bar, screen transitions and the credits the licenses require. */
 export function PrototypeShell({ lang, children }: { lang: Lang; children: ReactNode }) {
@@ -53,6 +54,7 @@ export function PrototypeShell({ lang, children }: { lang: Lang; children: React
         {" "}
         · <Link href={GUIDES_PATH}>{t.footer.guides}</Link> · <Link href="/sobre">{t.footer.about}</Link> · <Link href="/privacidade">{t.footer.privacy}</Link> ·{" "}
         <Link href="/termos">{t.footer.terms}</Link>
+        <SocialLinks label={t.footer.social} />
         {/* The guides are in Portuguese only. */}
         {lang === "pt" && (
           <span className={s.footerAreas}>

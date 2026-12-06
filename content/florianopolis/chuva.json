@@ -40,6 +40,12 @@
       "consultadoEm": "2026-12-03"
     }
   ],
+  "resumo": [
+    "Vá ao **Centro**: Mercado Público, Alfândega, museus e Catedral a poucos quarteirões.",
+    "Longe do Centro: Museu do Naufrágio, nos Ingleses, ou o Ecomuseu do Ribeirão da Ilha.",
+    "Nem todo museu recebe visitantes todo dia: confira no site oficial antes de sair."
+  ],
+  "capa": "mercado-publico-aldirio-simoes",
   "blocos": [
     {
       "tipo": "texto",

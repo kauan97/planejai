@@ -28,14 +28,24 @@ export const REVIEWED = { planejar: "2026-12-04", home: "2026-12-02", sobre: "20
  */
 export const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Roteiro SC: diz quem vai e quanto quer gastar, a gente monta o roteiro" }];
 
+/** Official profiles: JSON-LD `sameAs` and the footer icons (SocialLinks). */
+export const SOCIAL = [
+  { name: "YouTube", url: "https://www.youtube.com/@RoteiroSC" },
+  { name: "Instagram", url: "https://www.instagram.com/roteiro_sc/" },
+] as const;
+
 /** The publisher of every page (JSON-LD), defined once and referenced by @id. */
 export const ORGANIZATION = {
   "@type": "Organization",
   "@id": `${SITE.url}/#organizacao`,
   name: "Roteiro SC",
+  // How people type the brand ("roteirosc"): helps Google tie the query to the name (05/12/2026).
+  alternateName: ["roteirosc", "roteirosc.com.br"],
   url: `${SITE.url}/`,
   logo: `${SITE.url}/icon.svg`,
   email: SITE.email,
+  // Official profiles (tech lead, 05/12/2026): ties the brand to one entity. Add TikTok when it exists.
+  sameAs: SOCIAL.map((p) => p.url),
 } as const;
 
 /** The person who reviews and signs the guides (their byline links to /sobre#quem-faz). */

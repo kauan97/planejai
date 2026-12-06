@@ -25,6 +25,12 @@
       "consultadoEm": "2026-12-03"
     }
   ],
+  "resumo": [
+    "Fáceis no Centro: **Sepultura**, Quatro Ilhas e Retiro dos Padres cabem numa manhã.",
+    "Morro do Macaco é a mais puxada, só a partir de 10 anos; a costeira de Zimbros, a mais longa.",
+    "Tênis com sola firme, água e volta antes de escurecer: nenhuma trilha tem iluminação."
+  ],
+  "capa": "trilha-da-sepultura",
   "blocos": [
     {
       "tipo": "texto",

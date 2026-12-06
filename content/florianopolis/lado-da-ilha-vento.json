@@ -40,6 +40,12 @@
       "consultadoEm": "2026-12-01"
     }
   ],
+  "resumo": [
+    "**Vento sul**: Jurerê, Canasvieiras, Daniela e Praia do Forte, na baía do Norte.",
+    "Vento norte ou nordeste: Campeche, Armação, Matadeiro e Pântano do Sul, no Sul.",
+    "Com leste forte, evite Ingleses, Brava e Barra da Lagoa, que pegam o vento de frente."
+  ],
+  "capa": "praia-do-campeche",
   "blocos": [
     {
       "tipo": "texto",

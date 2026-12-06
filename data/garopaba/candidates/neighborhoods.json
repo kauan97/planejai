@@ -1,0 +1,981 @@
+[
+  {
+    "id": "alto-arroio",
+    "name": "Alto Arroio",
+    "osm": "relation/8062248",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.1551,
+      "lng": -48.68379
+    },
+    "area_km2": 4.32,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062248",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ambrosio",
+    "name": "Ambrósio",
+    "osm": "relation/10588086",
+    "region": "centro",
+    "geo": {
+      "lat": -28.03588,
+      "lng": -48.64438
+    },
+    "area_km2": 7.71,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/10588086",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "aracatuba",
+    "name": "Araçatuba",
+    "osm": "relation/8062192",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.12732,
+      "lng": -48.68271
+    },
+    "area_km2": 8.57,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062192",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "areias-de-macacu",
+    "name": "Areias de Macacu",
+    "osm": "relation/10613401",
+    "region": "norte",
+    "geo": {
+      "lat": -28.0089,
+      "lng": -48.64039
+    },
+    "area_km2": 4.23,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/10613401",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "areias-de-palhocinha",
+    "name": "Areias de Palhocinha",
+    "osm": "relation/10441233",
+    "region": "centro",
+    "geo": {
+      "lat": -28.05377,
+      "lng": -48.65096
+    },
+    "area_km2": 5.88,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/10441233",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "arroio",
+    "name": "Arroio",
+    "osm": "relation/8062590",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.18097,
+      "lng": -48.68233
+    },
+    "area_km2": 8.18,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062590",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "arroio-do-rosa",
+    "name": "Arroio do Rosa",
+    "osm": "relation/8062324",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.17238,
+      "lng": -48.68368
+    },
+    "area_km2": 1.29,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062324",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "barra-do-ibiraquera",
+    "name": "Barra do Ibiraquera",
+    "osm": "relation/8062608",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.16117,
+      "lng": -48.66022
+    },
+    "area_km2": 1.94,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062608",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "boa-vista",
+    "name": "Boa Vista",
+    "osm": "relation/8065445",
+    "region": "itapiruba",
+    "geo": {
+      "lat": -28.32467,
+      "lng": -48.74029
+    },
+    "area_km2": 1.4,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065445",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "campestre",
+    "name": "Campestre",
+    "osm": "relation/8065330",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.22137,
+      "lng": -48.7128
+    },
+    "area_km2": 0.97,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065330",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "campo-d-aviacao",
+    "name": "Campo d'Aviação",
+    "osm": "relation/8064482",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.27736,
+      "lng": -48.69745
+    },
+    "area_km2": 1.22,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8064482",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "campo-d-una",
+    "name": "Campo d'Una",
+    "osm": "relation/13192968",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.09793,
+      "lng": -48.67122
+    },
+    "area_km2": 2.89,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13192968",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "campo-d-una-imbituba",
+    "name": "Campo d'Una",
+    "osm": "relation/8062112",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.11201,
+      "lng": -48.67792
+    },
+    "area_km2": 2.04,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062112",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "canto-da-penha",
+    "name": "Canto da Penha",
+    "osm": "relation/13193021",
+    "region": "norte",
+    "geo": {
+      "lat": -28.04172,
+      "lng": -48.71102
+    },
+    "area_km2": 9.12,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13193021",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "capao",
+    "name": "Capão",
+    "osm": "relation/13100903",
+    "region": "centro",
+    "geo": {
+      "lat": -28.06831,
+      "lng": -48.61967
+    },
+    "area_km2": 4.59,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13100903",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "centro",
+    "name": "Centro",
+    "osm": "relation/13100906",
+    "region": "centro",
+    "geo": {
+      "lat": -28.02423,
+      "lng": -48.61311
+    },
+    "area_km2": 2.74,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13100906",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "centro-imbituba",
+    "name": "Centro",
+    "osm": "relation/8062708",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.23308,
+      "lng": -48.65568
+    },
+    "area_km2": 3.61,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062708",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "costa-do-macacu",
+    "name": "Costa do Macacu",
+    "osm": "relation/13177021",
+    "region": "norte",
+    "geo": {
+      "lat": -27.99759,
+      "lng": -48.65131
+    },
+    "area_km2": 3.46,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13177021",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cova-triste",
+    "name": "Cova Triste",
+    "osm": "relation/13193020",
+    "region": "norte",
+    "geo": {
+      "lat": -28.02457,
+      "lng": -48.68828
+    },
+    "area_km2": 7.1,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13193020",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "encantada",
+    "name": "Encantada",
+    "osm": "relation/10443879",
+    "region": "centro",
+    "geo": {
+      "lat": -28.06905,
+      "lng": -48.65191
+    },
+    "area_km2": 19.45,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/10443879",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ferraz",
+    "name": "Ferraz",
+    "osm": "relation/10588562",
+    "region": "centro",
+    "geo": {
+      "lat": -28.02082,
+      "lng": -48.62852
+    },
+    "area_km2": 1.62,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/10588562",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "gamboa",
+    "name": "Gamboa",
+    "osm": "relation/13176873",
+    "region": "norte",
+    "geo": {
+      "lat": -27.95619,
+      "lng": -48.62663
+    },
+    "area_km2": 2.48,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13176873",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "grama",
+    "name": "Grama",
+    "osm": "relation/13192989",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.10732,
+      "lng": -48.65103
+    },
+    "area_km2": 4.73,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13192989",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "guaiuba",
+    "name": "Guaiúba",
+    "osm": "relation/8065426",
+    "region": "itapiruba",
+    "geo": {
+      "lat": -28.29184,
+      "lng": -48.71838
+    },
+    "area_km2": 3.74,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065426",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ibiraquera",
+    "name": "Ibiraquera",
+    "osm": "relation/8062204",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.13211,
+      "lng": -48.65469
+    },
+    "area_km2": 10.98,
+    "wikidata": {
+      "id": "Q10315764",
+      "description": "povoado no município brasileiro de Imbituba",
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062204",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10315764",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "itapiruba",
+    "name": "Itapirubá",
+    "osm": "relation/8065442",
+    "region": "itapiruba",
+    "geo": {
+      "lat": -28.33772,
+      "lng": -48.70267
+    },
+    "area_km2": 4.05,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065442",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "limpa",
+    "name": "Limpa",
+    "osm": "relation/13192988",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.10328,
+      "lng": -48.66034
+    },
+    "area_km2": 4.73,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13192988",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "macacu",
+    "name": "Macacu",
+    "osm": "relation/13184515",
+    "region": "norte",
+    "geo": {
+      "lat": -28.00881,
+      "lng": -48.65529
+    },
+    "area_km2": 5.28,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13184515",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirim",
+    "name": "Mirim",
+    "osm": "relation/8065294",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.22766,
+      "lng": -48.71743
+    },
+    "area_km2": 6.56,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065294",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "morro-do-mirim",
+    "name": "Morro do Mirim",
+    "osm": "relation/8064554",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.24912,
+      "lng": -48.70378
+    },
+    "area_km2": 2.13,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8064554",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "nova-brasilia",
+    "name": "Nova Brasília",
+    "osm": "relation/8065373",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.20949,
+      "lng": -48.71991
+    },
+    "area_km2": 10.98,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065373",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "paes-leme",
+    "name": "Paes Leme",
+    "osm": "relation/8064221",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.24679,
+      "lng": -48.67618
+    },
+    "area_km2": 3.39,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8064221",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "palhocinha",
+    "name": "Palhocinha",
+    "osm": "relation/13100905",
+    "region": "centro",
+    "geo": {
+      "lat": -28.04786,
+      "lng": -48.62001
+    },
+    "area_km2": 2.81,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13100905",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "penha",
+    "name": "Penha",
+    "osm": "relation/8062222",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.11693,
+      "lng": -48.7336
+    },
+    "area_km2": 30.66,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062222",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pinguirito",
+    "name": "Pinguirito",
+    "osm": "relation/13100904",
+    "region": "centro",
+    "geo": {
+      "lat": -28.03631,
+      "lng": -48.62231
+    },
+    "area_km2": 1.32,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13100904",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "porto-da-vila",
+    "name": "Porto da Vila",
+    "osm": "relation/8064491",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.26825,
+      "lng": -48.70604
+    },
+    "area_km2": 1.08,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8064491",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "prainha-do-silveira",
+    "name": "Prainha do Silveira",
+    "osm": "relation/13184741",
+    "region": "centro",
+    "geo": {
+      "lat": -28.04032,
+      "lng": -48.60922
+    },
+    "area_km2": 3.25,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13184741",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "quilombo-morro-do-fortunato",
+    "name": "Quilombo Morro do Fortunato",
+    "osm": "relation/13184581",
+    "region": "norte",
+    "geo": {
+      "lat": -28.02955,
+      "lng": -48.66725
+    },
+    "area_km2": 2.61,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13184581",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ressacada",
+    "name": "Ressacada",
+    "osm": "relation/13192941",
+    "region": "rosa",
+    "geo": {
+      "lat": -28.08481,
+      "lng": -48.70095
+    },
+    "area_km2": 11.68,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13192941",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ribanceira",
+    "name": "Ribanceira",
+    "osm": "relation/8065383",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.21779,
+      "lng": -48.67998
+    },
+    "area_km2": 3.82,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065383",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "roca-grande",
+    "name": "Roça Grande",
+    "osm": "relation/8065439",
+    "region": "itapiruba",
+    "geo": {
+      "lat": -28.31512,
+      "lng": -48.72481
+    },
+    "area_km2": 4.87,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065439",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sagrada-familia",
+    "name": "Sagrada Família",
+    "osm": "relation/8064436",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.26955,
+      "lng": -48.6967
+    },
+    "area_km2": 0.57,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8064436",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sambaqui",
+    "name": "Sambaqui",
+    "osm": "relation/8065378",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.17818,
+      "lng": -48.72397
+    },
+    "area_km2": 19.52,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065378",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sao-tomas",
+    "name": "São Tomás",
+    "osm": "relation/8065408",
+    "region": "itapiruba",
+    "geo": {
+      "lat": -28.28351,
+      "lng": -48.70592
+    },
+    "area_km2": 1.59,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8065408",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "siriu",
+    "name": "Siriú",
+    "osm": "relation/13176874",
+    "region": "norte",
+    "geo": {
+      "lat": -27.97814,
+      "lng": -48.63853
+    },
+    "area_km2": 7.01,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/13176874",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-alvorada",
+    "name": "Vila Alvorada",
+    "osm": "relation/8062677",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.22087,
+      "lng": -48.66335
+    },
+    "area_km2": 1.65,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062677",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-esperanca",
+    "name": "Vila Esperança",
+    "osm": "relation/8062647",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.19744,
+      "lng": -48.66436
+    },
+    "area_km2": 5.54,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062647",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-nova",
+    "name": "Vila Nova",
+    "osm": "relation/8064464",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.26376,
+      "lng": -48.69216
+    },
+    "area_km2": 2.85,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8064464",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-nova-alvorada",
+    "name": "Vila Nova Alvorada",
+    "osm": "relation/8062663",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.21331,
+      "lng": -48.67615
+    },
+    "area_km2": 1.78,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062663",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vila-santo-antonio",
+    "name": "Vila Santo Antônio",
+    "osm": "relation/8064283",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.26307,
+      "lng": -48.69628
+    },
+    "area_km2": 1.6,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8064283",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "village",
+    "name": "Village",
+    "osm": "relation/8062679",
+    "region": "imbituba",
+    "geo": {
+      "lat": -28.23047,
+      "lng": -48.67359
+    },
+    "area_km2": 0.45,
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/8062679",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

@@ -4,6 +4,8 @@ import { DESTINATIONS } from "@/data/destinations";
 import type { Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
 import { decodeTrip } from "@/prototype/trip";
+import { RUNTIME_ASSETS } from "@/prototype/runtime/manifest";
+import { skeletonTripOf, TripSkeleton } from "../_ui/TripSkeleton";
 import { OpenItinerary } from "./OpenItinerary";
 
 /**
@@ -30,8 +32,26 @@ export async function sharedMetadata(lang: Lang, searchParams: Search): Promise<
   };
 }
 
+/**
+ * What a person sees on /r (a long shared link; the short link goes straight to /roteiro, see /r/[code]):
+ * the same skeleton as /roteiro, with the city and days already written, while the itinerary opens. The
+ * destination file starts downloading here (preload), before the hop.
+ */
 export async function SharedLinkPage({ lang, searchParams }: { lang: Lang; searchParams: Search }) {
   const query = new URLSearchParams(flat(await searchParams)).toString();
   const t = uiOf(lang);
-  return <OpenItinerary href={`${lang === "es" ? "/es" : ""}/roteiro?${query}`} opening={t.meta.opening} openNow={t.meta.openNow} />;
+  const trip = skeletonTripOf(query);
+  const destino = decodeTrip(flat(await searchParams)).destino;
+  const data = destino === "auto" ? null : (RUNTIME_ASSETS as Record<string, string>)[destino];
+  return (
+    <>
+      {data && <link rel="preload" as="fetch" href={data} crossOrigin="anonymous" />}
+      <TripSkeleton
+        t={t}
+        trip={trip}
+        status={trip?.place ? t.loading.openingIn(trip.places) : t.meta.opening}
+        after={<OpenItinerary href={`${lang === "es" ? "/es" : ""}/roteiro?${query}`} stuck={t.loading.stuck} />}
+      />
+    </>
+  );
 }

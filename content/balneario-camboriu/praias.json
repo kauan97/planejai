@@ -78,6 +78,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Com criança: **Laranjeiras** e a Praia Central de Itapema; Taquaras é calma, mas funda.",
+    "Na Praia Central, areia larga e calçadão; banho perto do guarda-vidas e nunca com bandeira vermelha.",
+    "Buraco, Amores, Estaleiro, Estaleirinho e Praia Grossa têm onda forte: surfe ou só olhar."
+  ],
+  "capa": "praia-de-taquarinhas",
   "blocos": [
     {
       "tipo": "texto",

@@ -5,7 +5,7 @@ import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
 const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
-const UPDATED = "4 de dezembro de 2026";
+const UPDATED = "6 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -60,6 +60,19 @@ export default function PrivacyPage() {
           Para saber se o site ajuda, contamos por dia quantas vezes cada etapa acontece: abrir o formulário, ver um roteiro, baixar o PDF, compartilhar e abrir um link de
           reserva. Cada contagem guarda só a data, a etapa, o destino e de onde a visita veio (por exemplo, um link de vídeo, do PDF ou de uma busca). Não guardamos IP,
           navegador, cookie nem nada que identifique você; não dá para saber quem fez o quê.
+        </p>
+        <p>
+          <strong>&ldquo;Este lugar fechou?&rdquo;:</strong> quando você avisa que um lugar fechou ou está com informação errada, guardamos só a data, o destino, o lugar e o
+          tipo do aviso, somados por dia, por até 24 meses. Nada sai do roteiro sozinho: conferimos antes.
+        </p>
+        <p>
+          <strong>Link curto do PDF:</strong> ao baixar o PDF ou compartilhar, guardamos o endereço do roteiro (destino, dias, origem, idades das crianças, orçamento, as escolhas e o nome do hotel, se você informou) para o
+          QR code e o link curto funcionarem. Ele não tem nome, e-mail nem dado de reserva, e é apagado depois de 12 meses sem uso (se estiver ligado a uma avaliação, fica o mesmo prazo dela, até 24 meses).
+        </p>
+        <p>
+          <strong>&ldquo;Esse roteiro ajudou?&rdquo;:</strong> guardamos a nota, o comentário (se você escrever), a data, o destino, os dias e o link curto do roteiro avaliado,
+          para entender o que funcionou. Não pedimos nome nem e-mail. O comentário só aparece no site se você marcar que pode, sempre sem nome e depois de revisado por nós.
+          Tudo é apagado em até 24 meses; para apagar antes, escreva para o e-mail de contato com a data e o texto.
         </p>
       </section>
 

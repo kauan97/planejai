@@ -34,7 +34,9 @@ const VIA_SCRIPT = `try{var q=new URLSearchParams(location.search),v=q.get("via"
 export function RootDocument({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     // The theme script changes data-theme before hydration.
-    <html lang={HTML_LANG[lang]} className={inter.variable} suppressHydrationWarning>
+    // data-scroll-behavior: Next turns the content pages' smooth scroll off while it changes route (opening
+    // a guide lands at the top at once; only in-page anchors glide).
+    <html lang={HTML_LANG[lang]} className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + VIA_SCRIPT }} />
         {children}

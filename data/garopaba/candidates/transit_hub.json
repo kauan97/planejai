@@ -1,0 +1,48 @@
+[
+  {
+    "id": "rodoviaria-de-imbituba",
+    "kind": "transit_hub",
+    "name": "Rodoviária de Imbituba",
+    "osm": "way/465537302",
+    "geo": {
+      "lat": -28.237424,
+      "lng": -48.672733
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/465537302",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-urbano-de-imbituba",
+    "kind": "transit_hub",
+    "name": "Terminal Urbano de Imbituba",
+    "osm": "node/3270618869",
+    "geo": {
+      "lat": -28.241044,
+      "lng": -48.666957
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3270618869",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

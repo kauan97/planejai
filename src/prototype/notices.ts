@@ -48,10 +48,25 @@ type PlaceRule = {
   pet?: boolean;
   /** Months (1-12) when the extra sentence applies. */
   months?: number[];
+  /**
+   * Season of a place that only runs part of the year (a summer fair), as "MM-DD" inclusive, crossing the new
+   * year when `from` > `to`. Outside it the engine does not pick the place on its own and the sentence shows;
+   * chosen or asked for by the person, it stays, with the sentence.
+   */
+  season?: { from: string; to: string };
   text: Bilingual;
   source: NoticeSource;
   validUntil?: string;
 };
+
+const BOMBINHAS_FEIRA: NoticeSource = {
+  url: "https://bombinhas.sc.gov.br/uploads/sites/369/2024/10/01-ANEXO-VIII-REGULAMENTO-DA-FEIRA-CULTURAL-DE-BOMBAS.pdf",
+  checked: "2026-12-06",
+  label: "Regulamento da Feira Cultural de Bombas (Prefeitura de Bombinhas)",
+};
+
+const NSC_BALEIAS: NoticeSource = { url: "https://www.nsctotal.com.br/?p=7180209", checked: "2026-12-06", label: "NSC Total, quando e onde ver as baleias-francas" };
+const UAI_GEADA: NoticeSource = { url: "https://www.uai.com.br/?p=129916", checked: "2026-12-06", label: "UAI, inverno na serra catarinense" };
 
 const PORTAL_TELA_TPA: NoticeSource = {
   url: "https://www.portaltela.com/brasil/2026/11/15/bombinhas-sc-comeca-a-cobrar-taxa-ambiental-de-turistas-veja-valores/",
@@ -64,6 +79,8 @@ const NSC_REVEILLON_BC: NoticeSource = {
   label: "NSC Total",
 };
 const LOCAL_CURATION: NoticeSource = { url: "", checked: "2026-12-04", label: "Roteiro SC", local: true };
+
+const NSC_SPITZKOPF: NoticeSource = { url: "https://www.nsctotal.com.br/?p=6806198", checked: "2026-12-05", label: "NSC Total, 30/03/2023" };
 
 export const TRIP_RULES: TripRule[] = [
   {
@@ -118,6 +135,26 @@ export const TRIP_RULES: TripRule[] = [
     },
     source: LOCAL_CURATION,
   },
+  {
+    id: "baleias-garopaba",
+    destinations: ["garopaba"],
+    window: { from: "07-01", to: "11-30" },
+    text: {
+      pt: "Temporada da baleia-franca (julho a novembro, mais comum de agosto a outubro): a observação é da terra, nos mirantes e na Praia da Vigia. Leve binóculo. Ver baleia é uma possibilidade, não uma garantia.",
+      es: "Temporada de la ballena franca (julio a noviembre, más común de agosto a octubre): se observa desde la costa, en los miradores y en la Praia da Vigia. Llevá binoculares. Ver ballenas es una posibilidad, no una garantía.",
+    },
+    source: NSC_BALEIAS,
+  },
+  {
+    id: "oktoberfest-blumenau",
+    destinations: ["blumenau"],
+    window: { from: "10-01", to: "10-31" },
+    text: {
+      pt: "Outubro é mês de Oktoberfest no Parque Vila Germânica: a hospedagem fica mais cara e esgota cedo, o ingresso é pago na maioria dos dias e há trânsito perto da Vila. Confira as datas da edição no site oficial antes de reservar.",
+      es: "Octubre es mes de Oktoberfest en el Parque Vila Germânica: el alojamiento sube y se agota temprano, la entrada se paga casi todos los días y hay tránsito cerca de la Vila. Confirmá las fechas de la edición en el sitio oficial antes de reservar.",
+    },
+    source: LOCAL_CURATION,
+  },
 ];
 
 export const PLACE_RULES: PlaceRule[] = [
@@ -147,6 +184,74 @@ export const PLACE_RULES: PlaceRule[] = [
     text: {
       pt: "No frio, a pista pode ter gelo de manhã: suba depois que o sol esquentar.",
       es: "Con frío, la ruta puede tener hielo a la mañana: subí cuando el sol ya calentó.",
+    },
+    source: LOCAL_CURATION,
+  },
+  // Garopaba (tech lead, 05/12/2026): beach restaurants and bars that work in summer and close or cut hours outside it.
+  {
+    id: "bombinhas-feiras-verao",
+    places: ["feira-de-verao", "feira-cultural-de-bombinhas"],
+    // Regulation 2024/25: every day 19h–midnight, 15/12 to 31/03 (other years "until Easter"): confirm each season.
+    season: { from: "12-15", to: "03-31" },
+    text: {
+      pt: "Feira de temporada (à noite, de meados de dezembro ao fim do verão): fora dessa época ela pode não estar montada. Confirme no calendário da prefeitura.",
+      es: "Feria de temporada (de noche, de mediados de diciembre al fin del verano): fuera de esa época puede no estar armada. Confirmalo en el calendario de la municipalidad.",
+    },
+    source: BOMBINHAS_FEIRA,
+    validUntil: "2027-12-15",
+  },
+  {
+    // Whales are the reason for this viewpoint: outside the season the engine does not pick it (travel-critic, 06/12/2026).
+    id: "mirante-baleias-temporada",
+    places: ["mirante-das-baleias-francas"],
+    season: { from: "07-01", to: "11-30" },
+    text: {
+      pt: "As baleias-francas aparecem de julho a novembro; fora disso, o mirante vale só pela vista.",
+      es: "Las ballenas francas aparecen de julio a noviembre; fuera de esa época, el mirador vale solo por la vista.",
+    },
+    source: NSC_BALEIAS,
+  },
+  {
+    // Frost on mountain dirt roads and wet trails (June to August).
+    id: "urubici-geada-cachoeiras",
+    places: ["cachoeira-da-neve", "cascata-mundo-novo", "cachoeira-do-xaxim"],
+    months: [6, 7, 8],
+    text: {
+      pt: "Inverno com geada: a estrada de terra e a trilha ficam escorregadias de manhã cedo. Vá depois das 9h, com calçado firme.",
+      es: "Invierno con heladas: el camino de tierra y el sendero quedan resbaladizos temprano. Andá después de las 9 h, con calzado firme.",
+    },
+    source: UAI_GEADA,
+  },
+  {
+    id: "sepultura-mar-frio",
+    places: ["piscina-natural-da-sepultura"],
+    months: [5, 6, 7, 8, 9, 10],
+    text: {
+      pt: "Mar frio nesta época: vale pela caminhada curta pelas pedras (calçado que não escorregue), não pelo banho.",
+      es: "Mar frío en esta época: vale por la caminata corta por las piedras (calzado que no resbale), no por el baño.",
+    },
+    source: LOCAL_CURATION,
+  },
+  {
+    id: "spitzkopf-horario",
+    places: ["spitzkopf"],
+    text: {
+      pt: "A trilha até o cume costuma abrir só aos sábados e domingos, de manhã, com ingresso e documento com foto (menor só com responsável). Confirme dias e horário no site do parque antes de ir.",
+      es: "El sendero a la cumbre suele abrir solo sábados y domingos, de mañana, con entrada y documento con foto (menores solo con un responsable). Confirmá días y horario en el sitio del parque antes de ir.",
+    },
+    source: NSC_SPITZKOPF,
+    validUntil: "2027-06-30",
+  },
+  {
+    id: "garopaba-baixa-temporada",
+    places: [
+      "restaurante-do-maneca", "restaurante-gamboa-mar", "cantinho-da-dezinha", "bigodes-bar-e-restaurante",
+      "restaurante-siriu-norte-bar", "bali-hai-garopaba", "beleza-pura", "mar-del-rosa",
+    ],
+    months: [4, 5, 6, 7, 8, 9, 10, 11],
+    text: {
+      pt: "Fora do verão, este lugar costuma fechar ou abrir só em alguns dias. Ligue ou veja as redes antes de ir.",
+      es: "Fuera del verano, este lugar suele cerrar o abrir solo algunos días. Llamá o mirá sus redes antes de ir.",
     },
     source: LOCAL_CURATION,
   },
@@ -217,7 +322,18 @@ export function tripNotices(ctx: TripNoticeContext, lang: Lang): TripNotice[] {
 /** Notes for one stop (joined in order: the road, then the winter sentence). */
 export function placeNotes(placeId: string, opts: { month: number; pet: boolean; start: string }, lang: Lang): string[] {
   const rules = PLACE_RULES.filter(
-    (r) => r.places.includes(placeId) && (!r.pet || opts.pet) && (!r.months || r.months.includes(opts.month)) && (!r.validUntil || opts.start <= r.validUntil),
+    (r) => r.places.includes(placeId) && (!r.pet || opts.pet) && (!r.months || r.months.includes(opts.month)) && (!r.season || !inSeason(r.season, opts.start)) && (!r.validUntil || opts.start <= r.validUntil),
   );
   return rules.length ? [rules.map((r) => r.text[lang]).join(" ")] : [];
+}
+
+/** Places the engine leaves out on its own on this date (outside PlaceRule.season), still valid when chosen. */
+export function offSeasonIds(date: string, today = new Date().toISOString().slice(0, 10)): Set<string> {
+  return new Set(PLACE_RULES.filter((r) => r.season && !inSeason(r.season, date) && (!r.validUntil || r.validUntil >= today)).flatMap((r) => r.places));
+}
+
+/** "2027-01-10" inside { from: "12-15", to: "03-31" } (a window may cross the new year). */
+export function inSeason(season: { from: string; to: string }, date: string): boolean {
+  const md = date.slice(5, 10);
+  return season.from <= season.to ? md >= season.from && md <= season.to : md >= season.from || md <= season.to;
 }

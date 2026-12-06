@@ -1,0 +1,1399 @@
+[
+  {
+    "id": "antigo-campo-do-imbituba-atletico-clube",
+    "kind": "attraction",
+    "name": "Antigo Campo do Imbituba Atlético Clube",
+    "osm": "way/1508697698",
+    "geo": {
+      "lat": -28.230929,
+      "lng": -48.670175
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "historic": "ruins"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1508697698",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "antigo-comercio-de-bernardo-guimaraes",
+    "kind": "attraction",
+    "name": "Antigo Comércio de Bernardo Guimarães",
+    "osm": "way/1113126016",
+    "geo": {
+      "lat": -28.023597,
+      "lng": -48.614283
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Prédio histórico luso-brasileiro construido provavelmente com borra de óleo de baleia.",
+      "historic": "building",
+      "start_date": "1925"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113126016",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "armacao-baleeira",
+    "kind": "attraction",
+    "name": "Armação Baleeira",
+    "osm": "way/1113128860",
+    "geo": {
+      "lat": -28.023445,
+      "lng": -48.613706
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Criada em 1790, possuía 4 tanques de frigir",
+      "historic": "building",
+      "start_date": "1790"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113128860",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "as-torres-gemeas",
+    "kind": "attraction",
+    "name": "As Torres Gêmeas",
+    "osm": "way/1507995396",
+    "geo": {
+      "lat": -28.240257,
+      "lng": -48.665386
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995396",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "as-torres-gemeas-centro",
+    "kind": "attraction",
+    "name": "As Torres Gêmeas",
+    "osm": "way/1507995397",
+    "geo": {
+      "lat": -28.23989,
+      "lng": -48.664802
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995397",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "barra-da-ferrugem",
+    "kind": "attraction",
+    "name": "Barra da Ferrugem",
+    "osm": "node/4767488056",
+    "geo": {
+      "lat": -28.082745,
+      "lng": -48.628503
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4767488056",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "caixa-d-agua",
+    "kind": "attraction",
+    "name": "Caixa d'água",
+    "osm": "node/13768889301",
+    "geo": {
+      "lat": -28.242676,
+      "lng": -48.68453
+    },
+    "neighborhood": "paes-leme",
+    "region": "imbituba",
+    "tags": {
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13768889301",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "caixa-d-agua-da-granja-henrique-lage",
+    "kind": "attraction",
+    "name": "Caixa d'água da Granja Henrique Lage",
+    "osm": "node/13788690981",
+    "geo": {
+      "lat": -28.236743,
+      "lng": -48.671648
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "historic": "ruins"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13788690981",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "capela-santa-cruz",
+    "kind": "attraction",
+    "name": "Capela Santa Cruz",
+    "osm": "way/660943319",
+    "geo": {
+      "lat": -28.125392,
+      "lng": -48.691833
+    },
+    "neighborhood": "aracatuba",
+    "region": "rosa",
+    "tags": {
+      "amenity": "place_of_worship",
+      "historic": "church",
+      "start_date": "1906"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660943319",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-de-cultura-e-biblioteca-municipal-de-garopaba",
+    "kind": "attraction",
+    "name": "Casa de Cultura e Biblioteca Municipal de Garopaba",
+    "osm": "way/1113001116",
+    "geo": {
+      "lat": -28.023612,
+      "lng": -48.616314
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "access": "yes",
+      "addr:housenumber": "200",
+      "addr:street": "Rua Manoel Álvaro de Araújo",
+      "addr:suburb": "Centro Histórico",
+      "amenity": "library",
+      "description": "Inaugurada em 09 de Outubro de 2021 a primeira Casa de Cultura de Garopaba abriga em um só local espaço contando a história de ocupação do município, exposição temporária, biblioteca pública municipal, sede administrativa da diretoria de cultura e atendim",
+      "opening_hours": "Mo-Fr 08:00-20:30; Sa 14:00-19:00",
+      "phone": "+55 48 3254 8150",
+      "start_date": "2021-10-09",
+      "tourism": "museum",
+      "wikidata": "Q137396884"
+    },
+    "wikidata": {
+      "id": "Q137396884",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113001116",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q137396884",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "centrinho-do-rosa",
+    "kind": "attraction",
+    "name": "Centrinho do Rosa",
+    "osm": "node/6181716172",
+    "geo": {
+      "lat": -28.125804,
+      "lng": -48.648896
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6181716172",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chale-4",
+    "kind": "attraction",
+    "name": "Chalé 4",
+    "osm": "way/1507995395",
+    "geo": {
+      "lat": -28.239572,
+      "lng": -48.661849
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "historic": "building",
+      "start_date": "1912"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995395",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "dunas-da-ribanceira",
+    "kind": "attraction",
+    "name": "Dunas da Ribanceira",
+    "osm": "node/6182049877",
+    "geo": {
+      "lat": -28.18448,
+      "lng": -48.665646
+    },
+    "neighborhood": "vila-esperanca",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6182049877",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "gruta-nossa-senhora-de-lourdes",
+    "kind": "attraction",
+    "name": "Gruta Nossa Senhora de Lourdes",
+    "osm": "node/8430512663",
+    "geo": {
+      "lat": -28.02137,
+      "lng": -48.612351
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "historic": "wayside_shrine"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8430512663",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "igreja-sant-ana-de-mirim",
+    "kind": "attraction",
+    "name": "Igreja Sant’Ana de Mirim",
+    "osm": "node/2116643677",
+    "geo": {
+      "lat": -28.231721,
+      "lng": -48.703813
+    },
+    "neighborhood": "mirim",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "place_of_worship",
+      "historic": "yes",
+      "start_date": "1844",
+      "tourism": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2116643677",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "igreja-sant-ana-de-vila-nova",
+    "kind": "attraction",
+    "name": "Igreja Sant’Ana de Vila Nova",
+    "osm": "way/472824716",
+    "geo": {
+      "lat": -28.25993,
+      "lng": -48.685458
+    },
+    "neighborhood": "vila-nova",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "place_of_worship",
+      "historic": "heritage",
+      "start_date": "1747",
+      "tourism": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/472824716",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "igreja-sao-joaquim-da-garopaba",
+    "kind": "attraction",
+    "name": "Igreja São Joaquim da Garopaba",
+    "osm": "way/471118764",
+    "geo": {
+      "lat": -28.023743,
+      "lng": -48.613284
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "place_of_worship",
+      "heritage": "4",
+      "historic": "church",
+      "start_date": "1937",
+      "tourism": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/471118764",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "imbituba-hotel",
+    "kind": "attraction",
+    "name": "Imbituba Hotel",
+    "osm": "way/1507995394",
+    "geo": {
+      "lat": -28.239868,
+      "lng": -48.662425
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "historic": "building",
+      "start_date": "1920"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995394",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "inscricoes-rupestres",
+    "kind": "attraction",
+    "name": "Inscrições rupestres",
+    "osm": "node/6296226386",
+    "geo": {
+      "lat": -28.030161,
+      "lng": -48.598189
+    },
+    "neighborhood": "prainha-do-silveira",
+    "region": "centro",
+    "tags": {
+      "access": "permit",
+      "historic": "archaeological_site"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6296226386",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mercado-do-produtor",
+    "kind": "attraction",
+    "name": "Mercado do Produtor",
+    "osm": "node/13788690979",
+    "geo": {
+      "lat": -28.237616,
+      "lng": -48.673348
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "addr:housenumber": "955",
+      "addr:street": "Avenida Nicolau Bartolomeu da Rosa Matos",
+      "addr:suburb": "Centro",
+      "amenity": "marketplace"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13788690979",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante",
+    "kind": "attraction",
+    "name": "Mirante",
+    "osm": "node/6184106446",
+    "geo": {
+      "lat": -27.960287,
+      "lng": -48.623706
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6184106446",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-bento-pedro-felizardo-de-mello",
+    "kind": "attraction",
+    "name": "Mirante Bento Pedro Felizardo de Mello",
+    "osm": "node/8377276589",
+    "geo": {
+      "lat": -28.288314,
+      "lng": -48.715914
+    },
+    "neighborhood": "guaiuba",
+    "region": "itapiruba",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8377276589",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-praia-do-porto",
+    "kind": "attraction",
+    "name": "Mirante da Praia do Porto",
+    "osm": "node/4673928041",
+    "geo": {
+      "lat": -28.215822,
+      "lng": -48.668288
+    },
+    "neighborhood": "vila-alvorada",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4673928041",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-das-baleias-francas",
+    "kind": "attraction",
+    "name": "Mirante das Baleias Francas",
+    "osm": "node/6181693452",
+    "geo": {
+      "lat": -28.192818,
+      "lng": -48.65977
+    },
+    "neighborhood": "vila-esperanca",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6181693452",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-garopaba",
+    "kind": "attraction",
+    "name": "Mirante Garopaba",
+    "osm": "node/4787405471",
+    "geo": {
+      "lat": -28.019396,
+      "lng": -48.635682
+    },
+    "neighborhood": "ferraz",
+    "region": "centro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4787405471",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-garopaba-ferraz",
+    "kind": "attraction",
+    "name": "Mirante Garopaba",
+    "osm": "node/6187058554",
+    "geo": {
+      "lat": -28.01814,
+      "lng": -48.634753
+    },
+    "neighborhood": "ferraz",
+    "region": "centro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6187058554",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mirante-quilombo-morro-do-fortunato",
+    "kind": "attraction",
+    "name": "Mirante",
+    "osm": "node/6187059263",
+    "geo": {
+      "lat": -28.035742,
+      "lng": -48.666631
+    },
+    "neighborhood": "quilombo-morro-do-fortunato",
+    "region": "norte",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6187059263",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "monumento-batalha-naval-de-imbituba-batismo-de-fogo-de-anita-garibaldi",
+    "kind": "attraction",
+    "name": "Monumento \"Batalha Naval de Imbituba – Batismo de Fogo de Anita Garibaldi\"",
+    "osm": "node/13783775374",
+    "geo": {
+      "lat": -28.21588,
+      "lng": -48.668462
+    },
+    "neighborhood": "vila-alvorada",
+    "region": "imbituba",
+    "tags": {
+      "historic": "monument"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13783775374",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "monumento-dia-mundial-da-paz",
+    "kind": "attraction",
+    "name": "Monumento Dia Mundial da Paz",
+    "osm": "node/13391756900",
+    "geo": {
+      "lat": -28.026712,
+      "lng": -48.619015
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "access": "yes",
+      "historic": "monument"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13391756900",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-da-baleia-franca",
+    "kind": "attraction",
+    "name": "Museu da Baleia Franca",
+    "osm": "way/473231635",
+    "geo": {
+      "lat": -28.226757,
+      "lng": -48.664981
+    },
+    "neighborhood": "vila-alvorada",
+    "region": "imbituba",
+    "tags": {
+      "addr:street": "Rua Itagibá",
+      "contact:phone": "+55 48 3255-2922;+55 48 3255-2374;+55 48 3255-8377;+55 48 3255-0268",
+      "contact:website": "http://baleiafranca.org.br/sobre-nos/museu-da-baleia/",
+      "historic": "yes",
+      "opening_hours": "Mo-Fr 09:00-17:00; Sa,Su open \"by appointment\"",
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/473231635",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "museu-das-conchas-de-itapiruba",
+    "kind": "attraction",
+    "name": "Museu das Conchas de Itapirubá",
+    "osm": "node/6181684357",
+    "geo": {
+      "lat": -28.328765,
+      "lng": -48.710284
+    },
+    "neighborhood": "itapiruba",
+    "region": "itapiruba",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6181684357",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "oficinas-liticas",
+    "kind": "attraction",
+    "name": "Oficinas Liticas",
+    "osm": "node/6190240975",
+    "geo": {
+      "lat": -28.081961,
+      "lng": -48.62852
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "historic": "archaeological_site",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6190240975",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-de-exercicios-da-lagoa-do-meio",
+    "kind": "attraction",
+    "name": "Parque de Exercícios da Lagoa do Meio",
+    "osm": "way/728720508",
+    "geo": {
+      "lat": -28.141903,
+      "lng": -48.687915
+    },
+    "neighborhood": "aracatuba",
+    "region": "rosa",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/728720508",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parque-municipal-jorge-adelino-zanini",
+    "kind": "attraction",
+    "name": "Parque Municipal Jorge Adelino Zanini",
+    "osm": "way/1509635367",
+    "geo": {
+      "lat": -28.238403,
+      "lng": -48.673282
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1509635367",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pico-da-diva",
+    "kind": "attraction",
+    "name": "Pico da Diva",
+    "osm": "node/13783775373",
+    "geo": {
+      "lat": -28.211069,
+      "lng": -48.664231
+    },
+    "neighborhood": "vila-alvorada",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13783775373",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "porto-da-vila",
+    "kind": "attraction",
+    "name": "Porto da Vila",
+    "osm": "node/4673928021",
+    "geo": {
+      "lat": -28.233458,
+      "lng": -48.706558
+    },
+    "neighborhood": "mirim",
+    "region": "imbituba",
+    "tags": {
+      "historic": "harbour",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4673928021",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-21-de-abril",
+    "kind": "attraction",
+    "name": "Praça 21 de Abril",
+    "osm": "way/206664511",
+    "geo": {
+      "lat": -28.023829,
+      "lng": -48.613976
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/206664511",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-divineia",
+    "kind": "attraction",
+    "name": "Praça da Divinéia",
+    "osm": "way/1508697697",
+    "geo": {
+      "lat": -28.216439,
+      "lng": -48.670986
+    },
+    "neighborhood": "vila-nova-alvorada",
+    "region": "imbituba",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1508697697",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-lagoa-do-meio",
+    "kind": "attraction",
+    "name": "Praça da Lagoa do Meio",
+    "osm": "way/728720507",
+    "geo": {
+      "lat": -28.141026,
+      "lng": -48.687873
+    },
+    "neighborhood": "aracatuba",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua das Rosas",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/728720507",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-nona",
+    "kind": "attraction",
+    "name": "Praça da Nona",
+    "osm": "way/810255586",
+    "geo": {
+      "lat": -28.027174,
+      "lng": -48.626834
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "surface": "grass"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/810255586",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-das-corujas",
+    "kind": "attraction",
+    "name": "Praça das Corujas",
+    "osm": "way/782530323",
+    "geo": {
+      "lat": -28.030105,
+      "lng": -48.617327
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/782530323",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-espaco-verde",
+    "kind": "attraction",
+    "name": "Praça Espaço Verde",
+    "osm": "way/845208590",
+    "geo": {
+      "lat": -28.032237,
+      "lng": -48.635402
+    },
+    "neighborhood": "ambrosio",
+    "region": "centro",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/845208590",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-governador-ivo-silveira",
+    "kind": "attraction",
+    "name": "Praça Governador Ivo Silveira",
+    "osm": "way/206287717",
+    "geo": {
+      "lat": -28.026514,
+      "lng": -48.619003
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "leisure": "park",
+      "lit": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/206287717",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-henrique-lage",
+    "kind": "attraction",
+    "name": "Praça Henrique Lage",
+    "osm": "way/320527923",
+    "geo": {
+      "lat": -28.240516,
+      "lng": -48.664324
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/320527923",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-olivar-francisco",
+    "kind": "attraction",
+    "name": "Praça Olivar Francisco",
+    "osm": "way/557824837",
+    "geo": {
+      "lat": -28.240563,
+      "lng": -48.672123
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/557824837",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-osvaldo-manoel-raquel",
+    "kind": "attraction",
+    "name": "Praça Osvaldo Manoel Raquel",
+    "osm": "way/828576846",
+    "geo": {
+      "lat": -28.10062,
+      "lng": -48.674012
+    },
+    "neighborhood": "campo-d-una",
+    "region": "rosa",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/828576846",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praca-sant-anna",
+    "kind": "attraction",
+    "name": "Praça Sant'Anna",
+    "osm": "way/472824713",
+    "geo": {
+      "lat": -28.26051,
+      "lng": -48.685238
+    },
+    "neighborhood": "vila-nova",
+    "region": "imbituba",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/472824713",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pracinha-da-portelinha",
+    "kind": "attraction",
+    "name": "Pracinha da Portelinha",
+    "osm": "node/13783775372",
+    "geo": {
+      "lat": -28.210485,
+      "lng": -48.670816
+    },
+    "neighborhood": "vila-esperanca",
+    "region": "imbituba",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13783775372",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pracinha-do-bosque-imbituba",
+    "kind": "attraction",
+    "name": "Pracinha do Bosque Imbituba",
+    "osm": "way/1135838370",
+    "geo": {
+      "lat": -28.183855,
+      "lng": -48.711451
+    },
+    "neighborhood": "sambaqui",
+    "region": "imbituba",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1135838370",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-ferrugem-capao",
+    "kind": "attraction",
+    "name": "Praia da Ferrugem",
+    "osm": "node/4767488050",
+    "geo": {
+      "lat": -28.07466,
+      "lng": -48.623575
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4767488050",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-luz-ibiraquera",
+    "kind": "attraction",
+    "name": "Praia do Luz",
+    "osm": "node/4765633627",
+    "geo": {
+      "lat": -28.149829,
+      "lng": -48.647288
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765633627",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "projeto-baleia-franca",
+    "kind": "attraction",
+    "name": "Projeto Baleia Franca",
+    "osm": "way/562602564",
+    "geo": {
+      "lat": -28.331423,
+      "lng": -48.710142
+    },
+    "neighborhood": "itapiruba",
+    "region": "itapiruba",
+    "tags": {
+      "addr:street": "Avenida Atlântica",
+      "contact:phone": "+55 48 3255-2922;+55 48 3255-2374;+55 48 3255-8377;+55 48 3255-0268",
+      "contact:website": "http://www.baleiafranca.org.br/",
+      "historic": "yes",
+      "opening_hours": "Tu-Su 09:00-17:00"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/562602564",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sambaqui",
+    "kind": "attraction",
+    "name": "Sambaqui",
+    "osm": "node/4636346279",
+    "geo": {
+      "lat": -28.082619,
+      "lng": -48.628687
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "historic": "archaeological_site",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4636346279",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sambaqui-itapiruba",
+    "kind": "attraction",
+    "name": "Sambaqui",
+    "osm": "way/660760233",
+    "geo": {
+      "lat": -28.336559,
+      "lng": -48.709239
+    },
+    "neighborhood": "itapiruba",
+    "region": "itapiruba",
+    "tags": {
+      "historic": "archaeological_site"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660760233",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "santo-oficio",
+    "kind": "attraction",
+    "name": "Santo Ofício",
+    "osm": "way/1113004600",
+    "geo": {
+      "lat": -28.023761,
+      "lng": -48.616757
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "100",
+      "addr:street": "Rua Manoel Álvaro de Araújo",
+      "addr:suburb": "Centro Histórico",
+      "tourism": "gallery"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113004600",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "sede-da-armacao-baleeira",
+    "kind": "attraction",
+    "name": "Sede da Armação Baleeira",
+    "osm": "way/1113131623",
+    "geo": {
+      "lat": -28.023476,
+      "lng": -48.613215
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "description": "Residência do Administrador da Armação Baleeira -  1812, primeiro Cartório - 1876, primeira Intendência - 1890 e primeira Delegacia - 1893.",
+      "historic": "building"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1113131623",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "teatro-usina",
+    "kind": "attraction",
+    "name": "Teatro Usina",
+    "osm": "node/3270618871",
+    "geo": {
+      "lat": -28.243732,
+      "lng": -48.669302
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3270618871",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-rodoviario-benjamin-lino-da-silva",
+    "kind": "attraction",
+    "name": "Terminal Rodoviário Benjamin Lino da Silva",
+    "osm": "node/12614218655",
+    "geo": {
+      "lat": -28.027377,
+      "lng": -48.628199
+    },
+    "neighborhood": "ferraz",
+    "region": "centro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12614218655",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

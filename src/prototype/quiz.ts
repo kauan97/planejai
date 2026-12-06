@@ -150,7 +150,7 @@ export const QUIZ: QuizScreen[] = [
     key: "ocasiao",
     title: "É uma ocasião especial?",
     options: [
-      { value: "honeymoon", label: "Lua de mel", emoji: "🥂" },
+      { value: "honeymoon", label: "Lua de mel ou bodas", emoji: "🥂" },
       { value: "proposal", label: "Pedido de casamento", emoji: "💍" },
       { value: "birthday", label: "Aniversário", emoji: "🎂" },
       { value: "friends", label: "Viagem de amigos", emoji: "🍻" },
@@ -224,7 +224,7 @@ const WORDS: Record<Lang, QuizWords> = {
       },
       ocasiao: {
         title: "¿Es una ocasión especial?",
-        options: { honeymoon: "Luna de miel", proposal: "Propuesta de casamiento", birthday: "Cumpleaños", friends: "Viaje con amigos", first_trip_with_baby: "Primer viaje con el bebé", none: "Ninguna" },
+        options: { honeymoon: "Luna de miel o aniversario de casados", proposal: "Propuesta de casamiento", birthday: "Cumpleaños", friends: "Viaje con amigos", first_trip_with_baby: "Primer viaje con el bebé", none: "Ninguna" },
       },
       evitar: {
         title: "Nada de esto, por favor",
@@ -329,14 +329,14 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     trilha: { key: "trilha", title: "Trilhas", options: [{ value: "leve", label: "Leves", emoji: "🚶" }, { value: "media", label: "Médias", emoji: "🥾" }, { value: "pesada", label: "Puxadas", emoji: "⛰️" }] },
     dirigir: { key: "dirigir", title: "Dirigir à noite", options: [{ value: "sem_noite", label: "Prefiro evitar", emoji: "🌙" }] },
     soneca: { key: "soneca", title: "Soneca das crianças", options: [{ value: "sim", label: "Pausa depois do almoço", emoji: "😴" }] },
-    folga: { key: "folga", title: "Ritmo da viagem", options: [{ value: "sim", label: "Um dia mais leve no meio", emoji: "🛋️" }] },
+    folga: { key: "folga", title: "Dia mais leve no meio", options: [{ value: "sim", label: "Quero", emoji: "🛋️" }, { value: "nao", label: "Manter o ritmo", emoji: "🏃" }] },
   },
   es: {
     gratis: { key: "gratis", title: "Programas pagos", options: [{ value: "free", label: "Prefiero los gratis", emoji: "🆓" }] },
     trilha: { key: "trilha", title: "Senderos", options: [{ value: "leve", label: "Livianos", emoji: "🚶" }, { value: "media", label: "Medios", emoji: "🥾" }, { value: "pesada", label: "Exigentes", emoji: "⛰️" }] },
     dirigir: { key: "dirigir", title: "Manejar de noche", options: [{ value: "sem_noite", label: "Prefiero evitarlo", emoji: "🌙" }] },
     soneca: { key: "soneca", title: "Siesta de los chicos", options: [{ value: "sim", label: "Pausa después del almuerzo", emoji: "😴" }] },
-    folga: { key: "folga", title: "Ritmo del viaje", options: [{ value: "sim", label: "Un día más tranquilo en el medio", emoji: "🛋️" }] },
+    folga: { key: "folga", title: "Día más tranquilo en el medio", options: [{ value: "sim", label: "Quiero", emoji: "🛋️" }, { value: "nao", label: "Mantener el ritmo", emoji: "🏃" }] },
   },
 };
 
@@ -360,6 +360,6 @@ export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?
     ...(destino !== "auto" ? [X.trilha] : []),
     ...(byCar ? [X.dirigir] : []),
     ...(ctx.criancas.some((a) => a <= NAP_MAX_AGE) ? [X.soneca] : []),
-    ...(ctx.dias >= 5 ? [X.folga] : []),
+    ...(ctx.dias >= 4 ? [X.folga] : []),
   ];
 }

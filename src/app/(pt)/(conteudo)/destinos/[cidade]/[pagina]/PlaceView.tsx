@@ -1,12 +1,14 @@
 import Link from "next/link";
+import { InlineIcon, type IconName } from "../../../../(app)/_ui/Icon";
 import { ORGANIZATION, PERSON, SITE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { areaName, contentPath, guidesCiting, GUIDES_PATH, hasHub, hasPlacePage, hubPath, placePagePath } from "@/content/pages";
 import { Markdown } from "@/content/markdown";
 import type { PlacePage } from "@/content/schema";
 import { haversineKm } from "@/prototype/cities";
-import { photoOf, placeById, regionLabelOf } from "@/prototype/engine";
+import { photoOf, placeById, placePrice, regionLabelOf } from "@/prototype/engine";
 import { localFactsOf } from "@/prototype/local-facts";
+import { TRIP_RULES } from "@/prototype/notices";
 import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { destinationData } from "@/prototype/registry";
@@ -17,6 +19,22 @@ const SHOWN_KINDS = ["beach", "trail", "attraction"] as const;
 const NEAR_KM = 3;
 const WIND: Record<string, string> = { N: "norte", NE: "nordeste", E: "leste", SE: "sudeste", S: "sul", SW: "sudoeste", W: "oeste", NW: "noroeste" };
 const KIND_LABEL: Record<string, string> = { beach: "Praia", trail: "Trilha", attraction: "Atração" };
+const KIND_ICON: Record<string, IconName> = { beach: "waves", trail: "mountain", attraction: "landmark" };
+/**
+ * The draft's typical time, said the way people say it (copywriter + travel-critic, 06/12/2026): "~45 min de
+ * visita", "~1h30 de visita"; a beach of 3 to 5 hours is just "Meio dia de praia" (most beaches carry the
+ * same 4 h default, so a number would only look precise).
+ */
+export function durationLabel(min: number, kind: string): string {
+  if (kind === "beach" && min >= 180 && min <= 300) return "Meio dia de praia";
+  if (min < 60) return `~${Math.round(min / 5) * 5} min de visita`;
+  const half = Math.round(min / 30) * 30;
+  const h = Math.floor(half / 60);
+  return `~${h}h${half % 60 ? "30" : ""} de visita`;
+}
+
+/** The free fact in two words; the source stays in "Fontes" (copywriter: "(OpenStreetMap)" read as jargon). */
+const freeLabel = (kind: string) => (kind === "beach" ? "Acesso livre" : "Entrada gratuita");
 
 const longDate = (iso: string) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
@@ -35,11 +53,19 @@ export function PlaceView({ page }: { page: PlacePage }) {
   const city = DESTINATIONS[destino].name;
   const region = place.region ? regionLabelOf(destino, place.region) : areaName(destino);
   const url = `${SITE.url}${placePagePath(page)}`;
+  // Only the "free" fact (public beach, viewpoint, OSM fee=no): never an example range on a public page.
+  const price = placePrice(place, "conforto");
+
+  // A per-car fee of the town (Bombinhas' TPA, travel-critic 06/12/2026): the beach is free, the car is not.
+  // A static page has no trip date, so the season window is said in words, while the rule is still valid.
+  const carRule = TRIP_RULES.find((r) => r.needsCar && r.window && r.destinations.includes(destino) && (!r.validUntil || r.validUntil >= new Date().toISOString().slice(0, 10)));
+  const carFee = carRule?.window ? `taxa por carro de ${carRule.window.from.split("-").reverse().join("/")} a ${carRule.window.to.split("-").reverse().join("/")}` : null;
 
   // "Bom saber": the local rules the engine applies to this place, said once in plain words.
   const notes: string[] = [];
   const access = facts.beachAccess[page.id];
   if (access) notes.push(access.note);
+  if (carRule) notes.push(carRule.text.pt);
   if (facts.naturism.has(page.id)) notes.push("Praia de naturismo: o planejador nunca a sugere sozinho, só quando você pede.");
   if (facts.rough.has(page.id)) notes.push("Mar agitado: com criança ou quem não nada bem, fiquem na areia.");
   if (facts.crowded.has(page.id)) notes.push("Lota na alta temporada: chegue cedo.");
@@ -88,15 +114,39 @@ export function PlaceView({ page }: { page: PlacePage }) {
     <article className={`${s.guideNarrow} ${s.contentPage}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <nav aria-label="Você está em" className={`${s.small} ${s.muted} ${s.crumbs}`}>
-        <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › {hasHub(destino) ? <Link href={hubPath(destino)}>{city}</Link> : <span>{city}</span>}
+        <Link href="/">Início</Link> › <Link href={GUIDES_PATH}>Guias</Link> › {hasHub(destino) ? <Link href={hubPath(destino)}>{city}</Link> : <span>{city}</span>} ›{" "}
+        <span aria-current="page" className={s.crumbCurrent}>
+          {place.name}
+        </span>
       </nav>
       <h1 className={s.contentH1}>{page.h1}</h1>
-      <p className={`${s.small} ${s.muted}`}>
-        {KIND_LABEL[place.kind] ?? "Lugar"} · {region}, {city} ·{" "}
-        <a href={osm} target="_blank" rel="noopener noreferrer">
-          Ver no mapa
-        </a>
-      </p>
+      {/* Facts at a glance (06/12/2026, ux-critic): only what our data knows; each icon sits next to its words. */}
+      <ul className={s.placeFacts}>
+        <li>
+          <InlineIcon name={KIND_ICON[place.kind] ?? "mapPin"} size={16} strokeWidth={2} />
+          {KIND_LABEL[place.kind] ?? "Lugar"} · {region}, {city}
+        </li>
+        {draft?.duration_minutes && (
+          <li>
+            <InlineIcon name="clock" size={16} strokeWidth={2} />
+            {durationLabel(draft.duration_minutes.typical, place.kind)}
+          </li>
+        )}
+        {price.kind === "free" && (
+          <li>
+            <InlineIcon name="wallet" size={16} strokeWidth={2} />
+            {freeLabel(place.kind)}
+            {carFee && ` · ${carFee}`}
+          </li>
+        )}
+        <li>
+          <a href={osm} target="_blank" rel="noopener noreferrer">
+            <InlineIcon name="map" size={16} strokeWidth={2} />
+            Ver no mapa
+            <span className={s.srOnly}> (abre em nova aba)</span>
+          </a>
+        </li>
+      </ul>
       {photo && (
         <figure className={s.photoFigure}>
           <img
@@ -201,19 +251,26 @@ export function PlaceView({ page }: { page: PlacePage }) {
       <p className={`${s.small} ${s.muted}`}>
         Conteúdo revisado por {page.revisor.nome === PERSON.name ? <Link href="/sobre#quem-faz">{page.revisor.nome}</Link> : page.revisor.nome}, {page.revisor.sobre}, em {longDate(page.revisadoEm)}.
       </p>
-      <section className={s.contentSources}>
-        <h2 className={s.h3}>Fontes</h2>
+      {/* Closed by default (tech lead, 06/12/2026): the list stays in the HTML, one tap to open. */}
+      <details className={`${s.details} ${s.contentSources}`}>
+        <summary>
+          <h2 className={s.h3} style={{ margin: 0 }}>
+            Fontes <span className={s.muted}>({page.fontes.length})</span>
+          </h2>
+        </summary>
         <ul>
           {page.fontes.map((f) => (
             <li key={f.url}>
-              <a href={f.url} target="_blank" rel="noopener">
+              <a href={f.url} target="_blank" rel="noopener" className={s.extLink}>
                 {f.nome}
+                <InlineIcon name="externalLink" size={13} strokeWidth={2} />
+                <span className={s.srOnly}> (abre em nova aba)</span>
               </a>
               , consultado em {longDate(f.consultadoEm)}
             </li>
           ))}
         </ul>
-      </section>
+      </details>
     </article>
   );
 }

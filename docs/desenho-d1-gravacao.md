@@ -1,0 +1,72 @@
+# Desenho: gravar dados no D1 (link curto, "fechou?", "ajudou?")
+
+Proposta de 06/12/2026, depois de o tech lead pedir QR code com link curto no PDF e de perguntar se vale usar o D1 para tudo o que fizer sentido. **Aprovado em 06/12/2026.** Itens 1 ("fechou?") e 2 (link curto + QR + Maps no PDF) feitos em 06/12/2026; o item 3 é o próximo.
+
+## Princípios
+
+- **D1 grátis** (5 GB, 100 mil gravações por dia), no mesmo banco `roteirosc` do funil. Sem serviço novo e sem custo.
+- **Nada de dado pessoal.** Não há nome, e-mail, IP nem identificador do aparelho. O que a pessoa digitou no "Conte sua viagem" e os dados de reserva ("Já tenho reserva") nunca vão para o servidor.
+- **Cada tabela tem prazo de validade** e uma linha na página de privacidade.
+- **O site nunca quebra por causa do D1.** Se a gravação falhar, a tela segue com o que já tem (link longo, sem confirmação).
+- **Rotas de API** no padrão de `/api/evento`: aceitam só o nosso domínio, têm limite por origem e usam Zod no servidor.
+
+## 1. Link curto do roteiro (`/r/<código>`)
+
+- **Uso:** QR code no PDF e o botão "Compartilhar". Antes de imprimir ou compartilhar, a tela pede um código curto.
+- **Tabela `short_links`:**
+  - `code`: 7 caracteres base62, aleatório;
+  - `query`: a query do roteiro, a mesma do link longo (`destino`, `dias`, `fixo`…), até 2 KB;
+  - `created_at`;
+  - `last_used_at`;
+  - `hits`.
+- **Rotas:**
+  - `POST /api/link` recebe a query, valida com o schema da viagem (`parseTrip`) e devolve o código. A mesma query devolve o mesmo código (hash como chave), o que evita duplicar.
+  - `GET /r/<código>` faz 302 para `/roteiro?<query>&via=qr` e soma 1 em `hits`.
+- **Prazo:** apagar o que não foi usado há 12 meses (Cron Trigger mensal, grátis).
+- **SEO:** `/r/*` fica fora do sitemap e redireciona com `noindex`. Nenhuma página indexável aponta para ele.
+- **LGPD:** a query tem origem (município), idades das crianças, orçamento e mês, mas nada que identifique a pessoa. Mesmo assim, entra na página de privacidade: "guardamos o link do roteiro compartilhado por 12 meses".
+- **PDF:**
+  - o QR é gerado no navegador por um gerador próprio pequeno ou por uma biblioteca de ~5 KB, carregada só ao clicar em "Baixar PDF";
+  - ao lado do QR, o texto `roteirosc.com.br/r/abc1234`;
+  - sem rede, o PDF sai com o link longo clicável e sem QR.
+
+## 2. "Este lugar fechou?" (reporte anônimo)
+
+- **Uso:** item no menu ⋯ de cada parada, "Este lugar fechou ou está errado?". Abre duas opções de um toque: "Fechou" e "Informação errada".
+- **Tabela `place_reports`:**
+  - `day`, `destino`, `place_id`, `kind` (`closed` ou `wrong`), `count`;
+  - é um upsert por dia, igual ao funil, sem texto livre.
+- **Uso interno:**
+  - `npm run metrics -- --reports` lista os lugares com 3 ou mais reportes;
+  - quem decide é o tech lead, que grava em `closed-overrides.json` com a fonte;
+  - nada sai do roteiro sozinho.
+- **Prazo:** 24 meses.
+
+## 3. "Esse roteiro ajudou?" (nota + depoimento opcional)
+
+- **Uso:** no fim do roteiro e por um link no PDF (`/avaliar?via=pdf`). A pessoa dá uma nota de 1 a 5 e pode escrever um texto curto opcional, de até 280 caracteres.
+- **Tabela `feedback`:**
+  - `id`, `created_at`, `destino`, `dias`, `nota`;
+  - `texto` (nulo se a pessoa não escrever);
+  - `publicavel` (caixa marcada pela pessoa: "pode mostrar meu comentário, sem meu nome");
+  - `aprovado` (moderação manual);
+  - `link_code`: o código do link curto do roteiro avaliado (pedido do tech lead em 06/12/2026, para associar o feedback ao que a pessoa viu). Ao enviar a nota, a tela pede o código em `/api/link` (o mesmo do PDF; quem chega por `/avaliar?via=pdf&r=<código>` já traz o código do QR). Link citado por um feedback não é apagado pela limpeza de 12 meses: segue o prazo do feedback (24 meses).
+- **Depoimentos na home:** só os textos com `publicavel` e `aprovado`, com cidade e dias da viagem, sem nome.
+  - Nunca entram nos dados estruturados de avaliação (`Review`/`AggregateRating`), porque o Google não aceita avaliação que o site faz de si mesmo.
+  - Só entram depois de haver 5 ou mais depoimentos aprovados.
+- **Proteção:** limite por origem e um campo invisível contra robôs.
+- **Prazo:** 24 meses. O texto pode ser apagado a pedido pelo e-mail de contato.
+
+## Ordem sugerida
+
+1. **"Fechou?"**: o menor esforço, e fecha o ciclo do feedback sobre atrações fechadas.
+2. **Link curto + QR no PDF**, junto com o link do Maps em cada parada.
+3. **"Ajudou?"**, com a página de privacidade atualizada antes de ir ao ar.
+
+## Arquivos
+
+- `migrations/0003_short_links.sql`, `0004_place_reports.sql`, `0005_feedback.sql`.
+- `src/app/api/link/route.ts`, `src/app/r/[code]/route.ts`, `src/app/api/reporte/route.ts`, `src/app/api/avaliacao/route.ts`, cada um com a lógica pura num arquivo `.ts` testável, como em `event.ts`.
+- `ItineraryView.tsx`: no menu ⋯, o item "fechou?"; no fim do roteiro, o "ajudou?"; e o QR no layout do PDF.
+- `privacidade/page.tsx`: as três linhas.
+- `scripts/metrics`: reportes e notas.

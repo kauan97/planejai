@@ -324,8 +324,11 @@ export function understand(input: string, today: string = new Date().toISOString
   else if (has(paceText, /\b(intens\w*|aproveitar (ao )?maximo|ver tudo|conhecer tudo|correria|tudo que der)\b/)) [(trip.ritmo = "intense"), answered.add("ritmo"), chips.push("Ritmo intenso")];
 
   // ---- Evenings.
-  if (has(text, /\b(balada|festas?|sair a noite|vida noturna|noite (e |eh )?braba|night)\b/)) [(trip.noite = ["party"]), answered.add("noite"), chips.push("Balada")];
-  else if (has(text, /\b(musica ao vivo|barzinhos?|bares|bar)\b/) && !has(text, /\bbar com vista\b/)) [(trip.noite = ["live_music"]), answered.add("noite"), chips.push("Barzinho e música")];
+  // "sem balada", "nada de festa": not a party night (interview, 06/12/2026); the quiz asks the evening instead.
+  const noParty = avoids(text, "(baladas?|festas?|vida noturna|noitadas?|night)");
+  const noBars = avoids(text, "(barzinhos?|bares|bar)");
+  if (!noParty && has(text, /\b(balada|festas?|sair a noite|vida noturna|noite (e |eh )?braba|night)\b/)) [(trip.noite = ["party"]), answered.add("noite"), chips.push("Balada")];
+  else if (!noBars && has(text, /\b(musica ao vivo|barzinhos?|bares|bar)\b/) && !has(text, /\bbar com vista\b/)) [(trip.noite = ["live_music"]), answered.add("noite"), chips.push("Barzinho e música")];
   else if (has(text, /\b(por do sol|entardecer)\b/)) [(trip.noite = ["sunset_drinks"]), answered.add("noite"), chips.push("Pôr do sol")];
   else if (has(text, /\b(dormir cedo|dormem cedo|dormem (as )?\d+h?|jantar cedo|noite cedo)\b/)) [(trip.noite = ["early_night"]), answered.add("noite"), chips.push("Noites cedo")];
 
@@ -334,7 +337,10 @@ export function understand(input: string, today: string = new Date().toISOString
   const occasion: [RegExp | boolean, TripParams["ocasiao"], string][] = [
     [/\b(pedido de casamento|pedir (?:\w+ ){0,3}em casamento)\b/, "proposal", "Pedido de casamento"],
     [/\blua de mel\b/, "honeymoon", "Lua de mel"],
-    [/\b(aniversario|niver|(vai )?faz(er)? \d{1,2}( anos)?|faz (sessenta|setenta|oitenta|trinta|quarenta|cinquenta) anos)\b/, "birthday", "Aniversário"],
+    // Wedding anniversary (tech lead, 06/12/2026): same romantic trip as a honeymoon, but the person reads "Bodas".
+    [/\b(bodas|aniversario de (casamento|casados|namoro)|\d{1,2} anos (de )?(casados|casamento|juntos|namoro))\b/, "honeymoon", "Bodas"],
+    // A wedding anniversary ("bodas", "10 anos de casados") is not the traveler's birthday (no option for it yet: the quiz asks).
+    [/\b(aniversario|niver)\b(?! de (casamento|namoro|casados))|\b((vai )?faz(er)? \d{1,2}(?!\d)(?!( anos)? (de )?(casados|casamento|namoro|juntos|relacionamento))( anos)?|faz (sessenta|setenta|oitenta|trinta|quarenta|cinquenta) anos)\b/, "birthday", "Aniversário"],
     [/\b(primeira viagem com (o |a )?(bebe|nenem)|nunca viaj\w* com (o |a )?\w+)\b/.test(text) && youngest <= 2, "first_trip_with_baby", "Primeira viagem com bebê"],
     [/\b(amig[oa]s|galera|turma|parcas|brothers)\b/.test(text) && !/\bcasal (de )?amig[oa]s\b/.test(text), "friends", "Viagem de amigos"],
   ];

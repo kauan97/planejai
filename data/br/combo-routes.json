@@ -2,9 +2,21 @@
   "source": {
     "type": "osm",
     "ref": "https://router.project-osrm.org table/v1/driving (OSRM, dados © colaboradores do OpenStreetMap, ODbL)",
-    "fetched_at": "2026-12-05"
+    "fetched_at": "2026-12-06"
   },
   "routes": {
+    "balneario-camboriu:centro|blumenau:centro": {
+      "km": 75,
+      "minutes": 64
+    },
+    "balneario-camboriu:centro|blumenau:centro-pomerode": {
+      "km": 91,
+      "minutes": 86
+    },
+    "balneario-camboriu:centro|blumenau:garcia": {
+      "km": 74,
+      "minutes": 71
+    },
     "balneario-camboriu:centro|bombinhas:bombas": {
       "km": 31,
       "minutes": 40
@@ -32,6 +44,38 @@
     "balneario-camboriu:centro|florianopolis:santo-antonio-de-lisboa": {
       "km": 98,
       "minutes": 84
+    },
+    "balneario-camboriu:centro|garopaba:centro": {
+      "km": 137,
+      "minutes": 118
+    },
+    "balneario-camboriu:centro|garopaba:prainha-do-silveira": {
+      "km": 139,
+      "minutes": 121
+    },
+    "balneario-camboriu:centro|garopaba:region:rosa": {
+      "km": 147,
+      "minutes": 123
+    },
+    "balneario-camboriu:centro|urubici:centro": {
+      "km": 236,
+      "minutes": 243
+    },
+    "balneario-camboriu:centro|urubici:region:sudoeste": {
+      "km": 254,
+      "minutes": 269
+    },
+    "balneario-camboriu:pioneiros|blumenau:centro": {
+      "km": 75,
+      "minutes": 65
+    },
+    "balneario-camboriu:pioneiros|blumenau:centro-pomerode": {
+      "km": 91,
+      "minutes": 87
+    },
+    "balneario-camboriu:pioneiros|blumenau:garcia": {
+      "km": 73,
+      "minutes": 73
     },
     "balneario-camboriu:pioneiros|bombinhas:bombas": {
       "km": 33,
@@ -61,6 +105,38 @@
       "km": 101,
       "minutes": 88
     },
+    "balneario-camboriu:pioneiros|garopaba:centro": {
+      "km": 139,
+      "minutes": 122
+    },
+    "balneario-camboriu:pioneiros|garopaba:prainha-do-silveira": {
+      "km": 141,
+      "minutes": 125
+    },
+    "balneario-camboriu:pioneiros|garopaba:region:rosa": {
+      "km": 149,
+      "minutes": 127
+    },
+    "balneario-camboriu:pioneiros|urubici:centro": {
+      "km": 238,
+      "minutes": 247
+    },
+    "balneario-camboriu:pioneiros|urubici:region:sudoeste": {
+      "km": 256,
+      "minutes": 273
+    },
+    "balneario-camboriu:taquaras|blumenau:centro": {
+      "km": 82,
+      "minutes": 73
+    },
+    "balneario-camboriu:taquaras|blumenau:centro-pomerode": {
+      "km": 97,
+      "minutes": 95
+    },
+    "balneario-camboriu:taquaras|blumenau:garcia": {
+      "km": 80,
+      "minutes": 80
+    },
     "balneario-camboriu:taquaras|bombinhas:bombas": {
       "km": 29,
       "minutes": 40
@@ -89,6 +165,170 @@
       "km": 96,
       "minutes": 87
     },
+    "balneario-camboriu:taquaras|garopaba:centro": {
+      "km": 135,
+      "minutes": 118
+    },
+    "balneario-camboriu:taquaras|garopaba:prainha-do-silveira": {
+      "km": 137,
+      "minutes": 122
+    },
+    "balneario-camboriu:taquaras|garopaba:region:rosa": {
+      "km": 145,
+      "minutes": 123
+    },
+    "balneario-camboriu:taquaras|urubici:centro": {
+      "km": 233,
+      "minutes": 243
+    },
+    "balneario-camboriu:taquaras|urubici:region:sudoeste": {
+      "km": 252,
+      "minutes": 269
+    },
+    "blumenau:centro-pomerode|bombinhas:bombas": {
+      "km": 121,
+      "minutes": 116
+    },
+    "blumenau:centro-pomerode|bombinhas:centro": {
+      "km": 124,
+      "minutes": 121
+    },
+    "blumenau:centro-pomerode|bombinhas:zimbros": {
+      "km": 123,
+      "minutes": 123
+    },
+    "blumenau:centro-pomerode|florianopolis:campeche": {
+      "km": 179,
+      "minutes": 155
+    },
+    "blumenau:centro-pomerode|florianopolis:jurere": {
+      "km": 192,
+      "minutes": 168
+    },
+    "blumenau:centro-pomerode|florianopolis:lagoa-da-conceicao": {
+      "km": 182,
+      "minutes": 161
+    },
+    "blumenau:centro-pomerode|florianopolis:santo-antonio-de-lisboa": {
+      "km": 186,
+      "minutes": 163
+    },
+    "blumenau:centro-pomerode|garopaba:centro": {
+      "km": 224,
+      "minutes": 196
+    },
+    "blumenau:centro-pomerode|garopaba:prainha-do-silveira": {
+      "km": 226,
+      "minutes": 199
+    },
+    "blumenau:centro-pomerode|garopaba:region:rosa": {
+      "km": 234,
+      "minutes": 201
+    },
+    "blumenau:centro-pomerode|urubici:centro": {
+      "km": 220,
+      "minutes": 256
+    },
+    "blumenau:centro-pomerode|urubici:region:sudoeste": {
+      "km": 239,
+      "minutes": 282
+    },
+    "blumenau:centro|bombinhas:bombas": {
+      "km": 105,
+      "minutes": 94
+    },
+    "blumenau:centro|bombinhas:centro": {
+      "km": 108,
+      "minutes": 99
+    },
+    "blumenau:centro|bombinhas:zimbros": {
+      "km": 108,
+      "minutes": 101
+    },
+    "blumenau:centro|florianopolis:campeche": {
+      "km": 163,
+      "minutes": 134
+    },
+    "blumenau:centro|florianopolis:jurere": {
+      "km": 176,
+      "minutes": 146
+    },
+    "blumenau:centro|florianopolis:lagoa-da-conceicao": {
+      "km": 167,
+      "minutes": 140
+    },
+    "blumenau:centro|florianopolis:santo-antonio-de-lisboa": {
+      "km": 170,
+      "minutes": 141
+    },
+    "blumenau:centro|garopaba:centro": {
+      "km": 208,
+      "minutes": 174
+    },
+    "blumenau:centro|garopaba:prainha-do-silveira": {
+      "km": 210,
+      "minutes": 177
+    },
+    "blumenau:centro|garopaba:region:rosa": {
+      "km": 218,
+      "minutes": 178
+    },
+    "blumenau:centro|urubici:centro": {
+      "km": 220,
+      "minutes": 249
+    },
+    "blumenau:centro|urubici:region:sudoeste": {
+      "km": 238,
+      "minutes": 276
+    },
+    "blumenau:garcia|bombinhas:bombas": {
+      "km": 103,
+      "minutes": 101
+    },
+    "blumenau:garcia|bombinhas:centro": {
+      "km": 107,
+      "minutes": 106
+    },
+    "blumenau:garcia|bombinhas:zimbros": {
+      "km": 106,
+      "minutes": 109
+    },
+    "blumenau:garcia|florianopolis:campeche": {
+      "km": 162,
+      "minutes": 141
+    },
+    "blumenau:garcia|florianopolis:jurere": {
+      "km": 175,
+      "minutes": 154
+    },
+    "blumenau:garcia|florianopolis:lagoa-da-conceicao": {
+      "km": 165,
+      "minutes": 147
+    },
+    "blumenau:garcia|florianopolis:santo-antonio-de-lisboa": {
+      "km": 168,
+      "minutes": 148
+    },
+    "blumenau:garcia|garopaba:centro": {
+      "km": 206,
+      "minutes": 179
+    },
+    "blumenau:garcia|garopaba:prainha-do-silveira": {
+      "km": 208,
+      "minutes": 182
+    },
+    "blumenau:garcia|garopaba:region:rosa": {
+      "km": 215,
+      "minutes": 184
+    },
+    "blumenau:garcia|urubici:centro": {
+      "km": 225,
+      "minutes": 257
+    },
+    "blumenau:garcia|urubici:region:sudoeste": {
+      "km": 243,
+      "minutes": 283
+    },
     "bombinhas:bombas|florianopolis:campeche": {
       "km": 81,
       "minutes": 77
@@ -104,6 +344,26 @@
     "bombinhas:bombas|florianopolis:santo-antonio-de-lisboa": {
       "km": 87,
       "minutes": 84
+    },
+    "bombinhas:bombas|garopaba:centro": {
+      "km": 126,
+      "minutes": 116
+    },
+    "bombinhas:bombas|garopaba:prainha-do-silveira": {
+      "km": 128,
+      "minutes": 120
+    },
+    "bombinhas:bombas|garopaba:region:rosa": {
+      "km": 136,
+      "minutes": 121
+    },
+    "bombinhas:bombas|urubici:centro": {
+      "km": 224,
+      "minutes": 241
+    },
+    "bombinhas:bombas|urubici:region:sudoeste": {
+      "km": 243,
+      "minutes": 267
     },
     "bombinhas:centro|florianopolis:campeche": {
       "km": 84,
@@ -121,6 +381,26 @@
       "km": 90,
       "minutes": 89
     },
+    "bombinhas:centro|garopaba:centro": {
+      "km": 129,
+      "minutes": 121
+    },
+    "bombinhas:centro|garopaba:prainha-do-silveira": {
+      "km": 131,
+      "minutes": 125
+    },
+    "bombinhas:centro|garopaba:region:rosa": {
+      "km": 139,
+      "minutes": 126
+    },
+    "bombinhas:centro|urubici:centro": {
+      "km": 227,
+      "minutes": 246
+    },
+    "bombinhas:centro|urubici:region:sudoeste": {
+      "km": 246,
+      "minutes": 272
+    },
     "bombinhas:zimbros|florianopolis:campeche": {
       "km": 83,
       "minutes": 83
@@ -136,6 +416,130 @@
     "bombinhas:zimbros|florianopolis:santo-antonio-de-lisboa": {
       "km": 90,
       "minutes": 90
+    },
+    "bombinhas:zimbros|garopaba:centro": {
+      "km": 129,
+      "minutes": 124
+    },
+    "bombinhas:zimbros|garopaba:prainha-do-silveira": {
+      "km": 131,
+      "minutes": 127
+    },
+    "bombinhas:zimbros|garopaba:region:rosa": {
+      "km": 138,
+      "minutes": 129
+    },
+    "bombinhas:zimbros|urubici:centro": {
+      "km": 227,
+      "minutes": 248
+    },
+    "bombinhas:zimbros|urubici:region:sudoeste": {
+      "km": 245,
+      "minutes": 274
+    },
+    "florianopolis:campeche|garopaba:centro": {
+      "km": 84,
+      "minutes": 78
+    },
+    "florianopolis:campeche|garopaba:prainha-do-silveira": {
+      "km": 86,
+      "minutes": 81
+    },
+    "florianopolis:campeche|garopaba:region:rosa": {
+      "km": 94,
+      "minutes": 83
+    },
+    "florianopolis:campeche|urubici:centro": {
+      "km": 179,
+      "minutes": 202
+    },
+    "florianopolis:campeche|urubici:region:sudoeste": {
+      "km": 198,
+      "minutes": 228
+    },
+    "florianopolis:jurere|garopaba:centro": {
+      "km": 97,
+      "minutes": 91
+    },
+    "florianopolis:jurere|garopaba:prainha-do-silveira": {
+      "km": 99,
+      "minutes": 94
+    },
+    "florianopolis:jurere|garopaba:region:rosa": {
+      "km": 106,
+      "minutes": 95
+    },
+    "florianopolis:jurere|urubici:centro": {
+      "km": 192,
+      "minutes": 215
+    },
+    "florianopolis:jurere|urubici:region:sudoeste": {
+      "km": 211,
+      "minutes": 241
+    },
+    "florianopolis:lagoa-da-conceicao|garopaba:centro": {
+      "km": 87,
+      "minutes": 84
+    },
+    "florianopolis:lagoa-da-conceicao|garopaba:prainha-do-silveira": {
+      "km": 89,
+      "minutes": 87
+    },
+    "florianopolis:lagoa-da-conceicao|garopaba:region:rosa": {
+      "km": 97,
+      "minutes": 89
+    },
+    "florianopolis:lagoa-da-conceicao|urubici:centro": {
+      "km": 183,
+      "minutes": 208
+    },
+    "florianopolis:lagoa-da-conceicao|urubici:region:sudoeste": {
+      "km": 201,
+      "minutes": 234
+    },
+    "florianopolis:santo-antonio-de-lisboa|garopaba:centro": {
+      "km": 90,
+      "minutes": 85
+    },
+    "florianopolis:santo-antonio-de-lisboa|garopaba:prainha-do-silveira": {
+      "km": 92,
+      "minutes": 88
+    },
+    "florianopolis:santo-antonio-de-lisboa|garopaba:region:rosa": {
+      "km": 100,
+      "minutes": 90
+    },
+    "florianopolis:santo-antonio-de-lisboa|urubici:centro": {
+      "km": 186,
+      "minutes": 209
+    },
+    "florianopolis:santo-antonio-de-lisboa|urubici:region:sudoeste": {
+      "km": 204,
+      "minutes": 235
+    },
+    "garopaba:centro|urubici:centro": {
+      "km": 201,
+      "minutes": 218
+    },
+    "garopaba:centro|urubici:region:sudoeste": {
+      "km": 237,
+      "minutes": 231
+    },
+    "garopaba:prainha-do-silveira|urubici:centro": {
+      "km": 203,
+      "minutes": 221
+    },
+    "garopaba:prainha-do-silveira|urubici:region:sudoeste": {
+      "km": 238,
+      "minutes": 232
+    },
+    "garopaba:region:rosa|urubici:centro": {
+      "km": 236,
+      "minutes": 219
+    },
+    "garopaba:region:rosa|urubici:region:sudoeste": {
+      "km": 227,
+      "minutes": 220
     }
   }
 }

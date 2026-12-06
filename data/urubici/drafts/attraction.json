@@ -292,8 +292,8 @@
       "min_kid_age": null,
       "requires_daylight": true,
       "requires_car": true,
-      "dirt_road": null,
-      "access": null
+      "dirt_road": true,
+      "access": "trail"
     },
     "weather": {
       "rain_ok": false,
@@ -308,7 +308,8 @@
       "waterway": "waterfall"
     },
     "review_notes": [
-      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança)."
+      "OSM não diz como é o acesso (trilha, propriedade particular, cobrança).",
+      "Acesso: ~1,5 km de estrada de terra e trilha leve de ~30 min (Mochileiros e Worldpackers, lidos em 06/12/2026)."
     ],
     "verification": "ai_extracted",
     "sources": [
@@ -316,6 +317,11 @@
         "type": "osm",
         "ref": "node/4864931347",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.mochileiros.com/topic/67431-o-que-fazer-em-urubici-%E2%80%93-a-terra-das-cachoeiras/",
+        "fetched_at": "2026-12-06"
       }
     ],
     "updated_at": "2026-11-09",
@@ -1691,8 +1697,8 @@
       "min_kid_age": null,
       "requires_daylight": true,
       "requires_car": true,
-      "dirt_road": null,
-      "access": null
+      "dirt_road": true,
+      "access": "trail"
     },
     "weather": {
       "rain_ok": false,
@@ -1708,7 +1714,8 @@
     },
     "review_notes": [
       "OSM não diz como é o acesso (trilha, propriedade particular, cobrança).",
-      "Nome cita Mundo Novo, mas a região calculada é o centro; confirmar."
+      "Nome cita Mundo Novo, mas a região calculada é o centro; confirmar.",
+      "Acesso: 1,5 km de estrada de terra e trilha curta pela mata de xaxins, no Parque Mundo Novo (Viagens e Caminhos, lido em 06/12/2026)."
     ],
     "verification": "ai_extracted",
     "sources": [
@@ -1716,6 +1723,11 @@
         "type": "osm",
         "ref": "node/8752978847",
         "fetched_at": "2026-11-09"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viagensecaminhos.com/cascata-do-avencal-urubici/",
+        "fetched_at": "2026-12-06"
       }
     ],
     "updated_at": "2026-11-09",
@@ -4793,8 +4805,8 @@
       "romance": 0.5
     },
     "duration_minutes": {
-      "min": 240,
-      "typical": 420
+      "min": 30,
+      "typical": 60
     },
     "best_slots": [
       "morning"

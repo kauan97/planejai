@@ -1,0 +1,547 @@
+[
+  {
+    "id": "praia-barra-do-ibiraquera",
+    "kind": "beach",
+    "name": "Praia Barra do Ibiraquera",
+    "osm": "relation/6044128",
+    "geo": {
+      "lat": -28.172424,
+      "lng": -48.65787
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6044128",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-d-agua",
+    "kind": "beach",
+    "name": "Praia d'Água",
+    "osm": "relation/6955077",
+    "geo": {
+      "lat": -28.205232,
+      "lng": -48.665281
+    },
+    "neighborhood": "vila-esperanca",
+    "region": "imbituba",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955077",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-barra",
+    "kind": "beach",
+    "name": "Praia da Barra",
+    "osm": "relation/6762815",
+    "geo": {
+      "lat": -28.086264,
+      "lng": -48.631036
+    },
+    "neighborhood": "encantada",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6762815",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-barra-da-ferrugem",
+    "kind": "beach",
+    "name": "Praia da Barra da Ferrugem",
+    "osm": "node/6186731857",
+    "geo": {
+      "lat": -28.08493,
+      "lng": -48.633605
+    },
+    "neighborhood": "encantada",
+    "region": "centro",
+    "tags": {
+      "place": "neighbourhood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6186731857",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-ferrugem",
+    "kind": "beach",
+    "name": "Praia da Ferrugem",
+    "osm": "relation/6445103",
+    "geo": {
+      "lat": -28.078289,
+      "lng": -48.628443
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q10352595",
+      "wikipedia": "pt:Praia da Ferrugem"
+    },
+    "wikidata": {
+      "id": "Q10352595",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_da_Ferrugem",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6445103",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352595",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-gamboa",
+    "kind": "beach",
+    "name": "Praia da Gamboa",
+    "osm": "relation/6441870",
+    "geo": {
+      "lat": -27.953143,
+      "lng": -48.624063
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q10352605",
+      "wikipedia": "pt:Praia da Gamboa"
+    },
+    "wikidata": {
+      "id": "Q10352605",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6441870",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10352605",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-ribanceira",
+    "kind": "beach",
+    "name": "Praia da Ribanceira",
+    "osm": "relation/6955053",
+    "geo": {
+      "lat": -28.191647,
+      "lng": -48.66168
+    },
+    "neighborhood": "vila-esperanca",
+    "region": "imbituba",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955053",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-vigia",
+    "kind": "beach",
+    "name": "Praia da Vigia",
+    "osm": "relation/6915363",
+    "geo": {
+      "lat": -28.01918,
+      "lng": -48.610174
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6915363",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-da-vila",
+    "kind": "beach",
+    "name": "Praia da Vila",
+    "osm": "relation/6955073",
+    "geo": {
+      "lat": -28.281033,
+      "lng": -48.681507
+    },
+    "neighborhood": "campo-d-aviacao",
+    "region": "imbituba",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wheelchair": "yes",
+      "wikidata": "Q18464702",
+      "wikipedia": "pt:Praia da Vila"
+    },
+    "wikidata": {
+      "id": "Q18464702",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_da_Vila",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955073",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q18464702",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-garopaba",
+    "kind": "beach",
+    "name": "Praia de Garopaba",
+    "osm": "relation/6895274",
+    "geo": {
+      "lat": -28.017783,
+      "lng": -48.621317
+    },
+    "neighborhood": "ferraz",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6895274",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-de-itapiruba-norte",
+    "kind": "beach",
+    "name": "Praia de Itapirubá Norte",
+    "osm": "relation/6955076",
+    "geo": {
+      "lat": -28.330821,
+      "lng": -48.706604
+    },
+    "neighborhood": "itapiruba",
+    "region": "itapiruba",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q6094042",
+      "wikipedia": "pt:Itapirubá"
+    },
+    "wikidata": {
+      "id": "Q6094042",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_de_Itapirub%C3%A1",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955076",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q6094042",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-luz",
+    "kind": "beach",
+    "name": "Praia do Luz",
+    "osm": "relation/6044129",
+    "geo": {
+      "lat": -28.148478,
+      "lng": -48.649333
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q22072133"
+    },
+    "wikidata": {
+      "id": "Q22072133",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6044129",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q22072133",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-ouvidor",
+    "kind": "beach",
+    "name": "Praia do Ouvidor",
+    "osm": "relation/6737259",
+    "geo": {
+      "lat": -28.104926,
+      "lng": -48.636174
+    },
+    "neighborhood": "grama",
+    "region": "rosa",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6737259",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-porto",
+    "kind": "beach",
+    "name": "Praia do Porto",
+    "osm": "relation/6955069",
+    "geo": {
+      "lat": -28.220865,
+      "lng": -48.661375
+    },
+    "neighborhood": "vila-alvorada",
+    "region": "imbituba",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q10353087",
+      "wikipedia": "pt:Praia do Porto (Imbituba)"
+    },
+    "wikidata": {
+      "id": "Q10353087",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Porto_(Imbituba)",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955069",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10353087",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-rosa",
+    "kind": "beach",
+    "name": "Praia do Rosa",
+    "osm": "relation/6445104",
+    "geo": {
+      "lat": -28.129306,
+      "lng": -48.64019
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "natural": "beach",
+      "sport": "surfing",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6445104",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "node/4765684051",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-silveira",
+    "kind": "beach",
+    "name": "Praia do Silveira",
+    "osm": "relation/6449907",
+    "geo": {
+      "lat": -28.039586,
+      "lng": -48.606499
+    },
+    "neighborhood": "prainha-do-silveira",
+    "region": "centro",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6449907",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-do-siriu",
+    "kind": "beach",
+    "name": "Praia do Siriú",
+    "osm": "relation/6441974",
+    "geo": {
+      "lat": -27.992223,
+      "lng": -48.630197
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand",
+      "wikidata": "Q10353114",
+      "wikipedia": "pt:Praia do Siriú"
+    },
+    "wikidata": {
+      "id": "Q10353114",
+      "description": null,
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Praia_do_Siri%C3%BA",
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6441974",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q10353114",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-dos-amores",
+    "kind": "beach",
+    "name": "Praia dos Amores",
+    "osm": "relation/6955054",
+    "geo": {
+      "lat": -28.193509,
+      "lng": -48.658399
+    },
+    "neighborhood": "vila-esperanca",
+    "region": "imbituba",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6955054",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "praia-vermelha",
+    "kind": "beach",
+    "name": "Praia Vermelha",
+    "osm": "relation/6762816",
+    "geo": {
+      "lat": -28.116966,
+      "lng": -48.635101
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "natural": "beach",
+      "surface": "sand"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "relation/6762816",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

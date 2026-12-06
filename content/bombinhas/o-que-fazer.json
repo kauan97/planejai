@@ -51,6 +51,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Snorkel na **piscina natural da Sepultura** com mar calmo; mergulho na Ilha do Arvoredo, com operadora.",
+    "Mirantes do Morro do Macaco, com trilha puxada, ou paradas curtas como o Belvedere.",
+    "Com chuva, os três museus pequenos; à noite, a Feira Cultural, em Bombas."
+  ],
+  "capa": "mirante-de-mariscal",
   "blocos": [
     {
       "tipo": "texto",

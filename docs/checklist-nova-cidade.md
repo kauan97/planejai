@@ -2,6 +2,8 @@
 
 Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em `src/data/destinations.ts`. O Claude lembra este checklist sempre que uma cidade nova entrar.
 
+**Junto com este checklist, percorra [licoes-por-cidade.md](licoes-por-cidade.md)** (bugs e aprendizados das outras cidades, desde 05/12/2026). Também: a cidade entra em `COMBO_PAIRS` (`src/prototype/combo-pairs.ts`) com todas as outras, seguido de `npm run data:combo-routes`, e na lista de destinos do formulário (`Planner.tsx`, com dicas em pt e es).
+
 ## 1. Desenho e configuração (desenho aprovado antes)
 - [ ] Entrada em `destinations.ts`:
   - [ ] regiões com vizinhas e centro;
@@ -24,6 +26,7 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
 - [ ] Fotos: `npm run data:photos -- --dest=<id>`, conferindo à mão as dos pontos dos guias.
 - [ ] Conhecimento local: `local-facts.ts` e avisos de época em `src/prototype/notices.ts` (taxas, Réveillon, Carnaval, estradas), com fonte e `validUntil`.
 - [ ] Pela curadoria, só o que tiver fonte: casas noturnas, passeios de barco e praias com estrutura.
+- [ ] **Comércio que dá sabor ao roteiro (padrão desde 05/12/2026):** cafés, padarias e confeitarias, cafés coloniais, cervejarias e choperias, sorveterias e a cozinha típica da cidade (alemã no Vale, frutos do mar no litoral, truta e fondue na serra). Conferir no OSM, no Overture e no Foursquare os mais conhecidos da cidade; o que existir entra em rascunho e revisão, e o que não existir em nenhuma fonte vira pendência (corrigir no OSM), nunca invenção. Conferir no teste de fumaça que almoço e jantar trazem a cozinha típica, não só pizzaria.
 - [ ] `npm run data:runtime` e `npm run data:validate`.
 
 ## 3. Reservas e afiliados
@@ -49,7 +52,8 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
 
 ## 6. Validação
 - [ ] `npm test`, `npm run typecheck` e `npm run data:validate`.
-- [ ] `npm run eval:trips` com perfis da cidade nova.
+- [ ] **10 perfis novos por cidade (padrão desde 05/12/2026):** totalmente diferentes entre si (família com bebê, idosos, casal, amigos, orçamento curto, sem carro, pet, mobilidade, estrangeiro, épocas diferentes), escritos por um agente que não vê as regras do motor, em `src/prototype/__fixtures__/trip-personas.json`; rodar `npm run eval:trips`.
+- [ ] Com o resultado, chamar já os agentes responsáveis (`travel-critic` sempre; `product-critic` e `ux-critic` quando a falha for de jornada ou tela) para sugerir melhorias, e implementar as que forem claras sem esperar pedido; o que depender de decisão vira pergunta.
 - [ ] `npm run qa:layout` e `npm run qa:journey`.
 - [ ] Revisores: `travel-critic` (roteiros), `ux-critic` (prints) e `seo-critic` (guias).
 - [ ] Atualizar `docs/CONTEXTO.md` e o escopo no `CLAUDE.md`.

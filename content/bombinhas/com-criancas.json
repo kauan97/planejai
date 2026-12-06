@@ -45,6 +45,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Base em **Bombas**: praia de baía, mar calmo, areia larga e restaurantes no bairro.",
+    "Mariscal, Quatro Ilhas e o Mar de Fora têm onda e correnteza: com os pequenos, só da areia.",
+    "Snorkel na Sepultura só com mar calmo e colete; com chuva, os três museus pequenos."
+  ],
+  "capa": "praia-de-bombas",
   "blocos": [
     {
       "tipo": "texto",

@@ -41,12 +41,28 @@ export const es: DomainText = {
       "meia-praia": "Meia Praia (Itapema)",
       penha: "Penha (Beto Carrero y Armação)",
     },
+    blumenau: {
+      centro: "Centro y Vila Germânica",
+      garcia: "Garcia (Spitzkopf y Nova Rússia)",
+      velha: "Velha y Água Verde",
+      norte: "Norte (Itoupavas y Vila Itoupava)",
+      pomerode: "Pomerode",
+    },
+    garopaba: {
+      centro: "Centro de Garopaba y Silveira",
+      norte: "Norte de Garopaba (Siriú y Gamboa)",
+      rosa: "Ferrugem, Praia do Rosa y Ibiraquera",
+      imbituba: "Imbituba (Centro y Praia da Vila)",
+      itapiruba: "Sur de Imbituba (Itapirubá)",
+    },
   },
   hubs: {
     florianopolis: { airport: "aeropuerto de Florianópolis (FLN)", bus: "terminal de micros Rita Maria (rodoviária)" },
     urubici: { bus: "centro de Urubici" },
     bombinhas: { airport: "aeropuerto de Navegantes (NVT)", bus: "centro de Bombinhas" },
     "balneario-camboriu": { airport: "aeropuerto de Navegantes (NVT)", bus: "terminal de micros de Balneário Camboriú" },
+    blumenau: { airport: "aeropuerto de Navegantes (NVT)", bus: "terminal de micros de Blumenau" },
+    garopaba: { airport: "aeropuerto de Florianópolis (FLN)", bus: "terminal de micros de Garopaba" },
   },
   and: " y ",
   join: (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).join(", ")} y ${items.at(-1)}` : (items[0] ?? "")),
@@ -281,6 +297,9 @@ export const es: DomainText = {
       "praia-da-estrela": "Acceso por sendero (sendero ecológico de Penha)",
       "praia-da-paciencia": "Acceso por sendero (sendero ecológico de Penha)",
     },
+    garopaba: {
+      "praia-vermelha": "Acceso por sendero (unos 1,3 km)",
+    },
   },
   archetypes: {
     florianopolis: {
@@ -303,6 +322,16 @@ export const es: DomainText = {
       agito: { title: "Movida en la Avenida Atlântica", pitch: "Barra Sul, la rueda gigante, el teleférico de Unipraias y noche animada, casi todo a pie" },
       familia: { title: "En familia en Pioneiros", pitch: "Punta norte de la costanera, más tranquila, cerca de Praia dos Amores y con salida fácil a Penha" },
       sossego: { title: "Tranquilidad en la Interpraias", pitch: "Playas agrestes de Taquaras y Estaleiro, mar azul y posadas tranquilas, a 15 minutos del Centro de BC" },
+    },
+    blumenau: {
+      germanica: { title: "Centro y Vila Germânica", pitch: "Rua XV, casas de entramado, cervecerías y la Vila Germânica, casi todo cerca" },
+      pomerode: { title: "Pomerode, la ciudad más alemana", pitch: "Ritmo de pueblo, ruta del entramado, café colonial y el zoológico, a 30 minutos de Blumenau" },
+      natureza: { title: "Naturaleza en el Garcia", pitch: "Base cerca del Parque das Nascentes y del Spitzkopf, con cascadas y senderos de Mata Atlántica" },
+    },
+    garopaba: {
+      rosa: { title: "Praia do Rosa", pitch: "Posadas en el morro, senderos hasta la playa, restaurantes cuidados y la Laguna de Ibiraquera" },
+      familia: { title: "En familia en el Centro de Garopaba", pitch: "Ensenada de mar más calmo, centro con todo a pie y salida a las otras playas" },
+      silveira: { title: "Surf y senderos en Silveira", pitch: "Olas de Silveira, sendero a Praia da Gamboa y Ferrugem cerca para la noche" },
     },
   },
 };

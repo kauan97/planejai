@@ -368,17 +368,118 @@ export const DESTINATIONS = {
     fullDay: [{ place: "beto-carrero-world" }],
     review: "Regiões (Barra Sul junto do Centro), Uber bom e ônibus limitado, Penha como dia de parque: conferir pelo tech lead.",
   },
+  // Onda 2 (05/12/2026, plano pré-aprovado pelo tech lead): Blumenau + Pomerode, no Vale Europeu. Listed since 06/12/2026 (tech lead).
+  blumenau: {
+    id: "blumenau",
+    name: "Blumenau",
+    shortName: "Blumenau",
+    aliases: ["pomerode", "vale europeu", "vila germanica", "oktoberfest", "rua xv"],
+    searchBox: [-49.25, -27.15, -48.99, -26.6],
+    searchTowns: ["Blumenau", "Pomerode"],
+    kind: "countryside",
+    dataDir: "data/blumenau",
+    // Pomerode (~30 km north of the Centro by SC-418) is one region, like Penha in the BC trip.
+    osmRelation: [
+      { id: 296522, town: "Blumenau" },
+      { id: 4271672, town: "Pomerode" },
+    ],
+    neighborhoodAdminLevel: 10,
+    bounds: { minLat: -27.15, maxLat: -26.6, minLng: -49.25, maxLng: -48.99 },
+    seaPoint: null,
+    timezone: "America/Sao_Paulo",
+    ibge: ["4202404", "4213203"],
+    climate: { from: "2016-01-01", to: "2025-12-31" },
+    regions: {
+      centro: { label: "Centro e Vila Germânica", center: { lat: -26.918, lng: -49.066 }, neighbors: ["garcia", "velha", "norte"] },
+      garcia: { label: "Garcia (Spitzkopf e Nova Rússia)", center: { lat: -26.955, lng: -49.065 }, neighbors: ["centro"] },
+      velha: { label: "Velha e Água Verde", center: { lat: -26.925, lng: -49.12 }, neighbors: ["centro"] },
+      norte: { label: "Norte (Itoupavas e Vila Itoupava)", center: { lat: -26.86, lng: -49.08 }, neighbors: ["centro", "pomerode"] },
+      pomerode: { label: "Pomerode", center: { lat: -26.7367, lng: -49.1682 }, neighbors: ["norte"] },
+    },
+    hubs: {
+      airport: {
+        name: "Aeroporto Internacional de Navegantes",
+        short: "aeroporto de Navegantes (NVT)",
+        iata: "NVT",
+        geo: { lat: -26.87826, lng: -48.65028 },
+        osm: "relation/6632617",
+      },
+      bus: { name: "Terminal Rodoviário Prefeito Hercílio Deeke", short: "rodoviária de Blumenau", geo: { lat: -26.89524, lng: -49.07176 }, osm: "way/99012920" },
+    },
+    // Rua XV and the Centro on foot; Garcia, Vila Itoupava and Pomerode by car or app ride.
+    transport: { car: "recommended", rideHailing: "good", transit: "limited", walkableRegions: ["centro"] },
+    // Oktoberfest (October) and the Christmas season (December).
+    highSeason: [10, 12],
+    roadFactor: 1.35,
+    windSides: null,
+    extraSelectors: {
+      attraction: ['nwr["waterway"="waterfall"]["name"]', 'node["natural"="peak"]["name"]'],
+    },
+    // Tagged in ways the selectors miss (05/12/2026): Parque Vila Germânica (landuse=recreation_ground), Bioparque
+    // Zoo Pomerode (tourism=zoo), Teatro Carlos Gomes and the Catedral São Paulo Apóstolo.
+    extraOsm: { attraction: ["relation(5380828)", "relation(10555261)", "way(96949322)", "way(96949320)"] },
+    review: "Regiões (Pomerode como uma só), alta temporada em outubro e dezembro, Uber bom e ônibus limitado: a confirmar pelo tech lead.",
+  },
+  // Onda 1 (05/12/2026): Garopaba + Praia do Rosa (Imbituba). Listed since 06/12/2026 (tech lead).
+  garopaba: {
+    id: "garopaba",
+    name: "Garopaba",
+    shortName: "Garopaba",
+    aliases: ["praia do rosa", "rosa", "imbituba", "ibiraquera", "ferrugem", "silveira", "garopaba e praia do rosa"],
+    searchBox: [-48.78, -28.36, -48.58, -27.93],
+    searchTowns: ["Garopaba", "Imbituba"],
+    kind: "beach",
+    dataDir: "data/garopaba",
+    osmRelation: [
+      { id: 296684, town: "Garopaba" },
+      { id: 296691, town: "Imbituba" },
+    ],
+    neighborhoodAdminLevel: 10,
+    bounds: { minLat: -28.36, maxLat: -27.93, minLng: -48.78, maxLng: -48.58 },
+    seaPoint: { lat: -28.08, lng: -48.55 },
+    timezone: "America/Sao_Paulo",
+    ibge: ["4205704", "4207304"],
+    climate: { from: "2016-01-01", to: "2025-12-31" },
+    regions: {
+      centro: { label: "Centro de Garopaba e Silveira", center: { lat: -28.025, lng: -48.615 }, neighbors: ["norte", "rosa"] },
+      norte: { label: "Norte de Garopaba (Siriú e Gamboa)", center: { lat: -27.99, lng: -48.64 }, neighbors: ["centro"] },
+      rosa: { label: "Ferrugem, Praia do Rosa e Ibiraquera", center: { lat: -28.12, lng: -48.65 }, neighbors: ["centro", "imbituba"] },
+      imbituba: { label: "Imbituba (Centro e Praia da Vila)", center: { lat: -28.235, lng: -48.67 }, neighbors: ["rosa", "itapiruba"] },
+      itapiruba: { label: "Sul de Imbituba (Itapirubá)", center: { lat: -28.31, lng: -48.71 }, neighbors: ["imbituba"] },
+    },
+    hubs: {
+      airport: FLN_AIRPORT,
+      // Unnamed bus station way in OSM, by the SC-434 entrance to Garopaba.
+      bus: { name: "Rodoviária de Garopaba", short: "rodoviária de Garopaba", geo: { lat: -28.02738, lng: -48.62827 }, osm: "way/1362428668" },
+    },
+    // Beaches 5–15 km apart, little bus between them: car recommended; on foot only in the Centro of Garopaba.
+    transport: { car: "recommended", rideHailing: "weak", transit: "limited", walkableRegions: ["centro"] },
+    highSeason: [12, 1, 2],
+    roadFactor: 1.3,
+    windSides: null,
+    review: "Regiões (Ferrugem e Rosa juntas, Imbituba à parte), Uber fraco, rodoviária sem nome no OSM e temporada das baleias (jul–nov) fora da alta: a confirmar pelo tech lead.",
+  },
 } as const satisfies Record<string, Destination>;
 
 export type DestinationId = keyof typeof DESTINATIONS;
-export const DESTINATION_IDS = Object.keys(DESTINATIONS) as DestinationId[];
+/**
+ * Configured destinations whose first import (`data:import`) hasn't finished yet: left out of the runtime,
+ * the app and the tests until their data exists (used for Garopaba on 05/12/2026 while NOAA was down).
+ */
+export const AWAITING_IMPORT: ReadonlySet<string> = new Set<string>([]);
+export const DESTINATION_IDS = (Object.keys(DESTINATIONS) as DestinationId[]).filter((id) => !AWAITING_IMPORT.has(id));
 /** Destinations offered to travelers (the others are still being curated; see `listed`). */
 /** Every full-day place (theme parks) of every destination: their price is "see the official site". */
 /** Whole-day places (parks and day trips): never in the ordinary pools, only on their own day. */
 export const FULL_DAY_IDS: ReadonlySet<string> = new Set(
   DESTINATION_IDS.flatMap((id) => [...((DESTINATIONS[id] as Destination).fullDay ?? []).map((f) => f.place), ...((DESTINATIONS[id] as Destination).dayTrips ?? []).map((d) => d.place)]),
 );
-export const LISTED_IDS = DESTINATION_IDS.filter((id) => (DESTINATIONS[id] as Destination).listed !== false);
+/**
+ * `NEXT_PUBLIC_PREVIEW_CITIES=1` (only in `.env.development.local`, which `next build` never reads) lists the
+ * cities still under curation in `npm run dev`, for the tech lead to test locally.
+ */
+const PREVIEW_CITIES = process.env.NEXT_PUBLIC_PREVIEW_CITIES === "1" && process.env.NODE_ENV === "development";
+export const LISTED_IDS = DESTINATION_IDS.filter((id) => PREVIEW_CITIES || (DESTINATIONS[id] as Destination).listed !== false);
 
 export const isDestinationId = (value: string): value is DestinationId => value in DESTINATIONS;
 

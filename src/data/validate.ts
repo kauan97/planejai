@@ -28,12 +28,14 @@ import {
   OriginOverrides,
   OVERTURE_FILE,
   FOURSQUARE_FILE,
+  CLOSED_OVERRIDES_FILE,
+  ClosedOverridesFile,
   FoursquareFile,
   OVERTURE_IDS_FILE,
   OvertureFile,
   OvertureIds,
 } from "./schemas";
-import { DESTINATIONS, destinationByDir, type Destination } from "./destinations";
+import { AWAITING_IMPORT, DESTINATIONS, destinationByDir, type Destination } from "./destinations";
 
 type Issue = { file: string; message: string };
 
@@ -155,6 +157,7 @@ export function validate(dir: string): Issue[] {
   validateDrafts(dir, candidateIds, issues);
   validateOverture(dir, candidateIds, destination, issues);
   validateFoursquare(dir, candidateIds, issues);
+  validateClosedOverrides(dir, candidateIds, issues);
   const renames = loaded["slug-renames.json"] as SlugRenames | null | undefined;
   const ids = loaded["ids.json"] as IdMap | null | undefined;
   if (renames && ids) {
@@ -250,6 +253,16 @@ function validateFoursquare(dir: string, candidateIds: Set<string> | null, issue
   for (const c of file.closed) if (!overture.has(c.id) && candidateIds && !candidateIds.has(c.id)) issues.push({ file: FOURSQUARE_FILE, message: `${c.id}: lugar fechado que não existe nos dados` });
 }
 
+/** closed-overrides.json: schema, and every id exists in our data. */
+function validateClosedOverrides(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
+  const path = join(dir, CLOSED_OVERRIDES_FILE);
+  if (!existsSync(path)) return;
+  const file = check(CLOSED_OVERRIDES_FILE, ClosedOverridesFile, readJson(path), issues);
+  if (!file) return;
+  const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
+  for (const c of file) if (!overture.has(c.id) && candidateIds && !candidateIds.has(c.id)) issues.push({ file: CLOSED_OVERRIDES_FILE, message: `${c.id}: lugar fechado que não existe nos dados` });
+}
+
 function validateDrafts(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
   const draftsDir = join(dir, DRAFTS_DIR);
   if (!existsSync(draftsDir)) return;
@@ -328,7 +341,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const dirs = process.argv.slice(2);
   let failed = 0;
   // No arguments: every destination in destinations.ts plus the origins (data/br).
-  for (const dir of dirs.length ? dirs : [...Object.values(DESTINATIONS).map((d) => d.dataDir), "data/br"]) {
+  for (const dir of dirs.length ? dirs : [...Object.values(DESTINATIONS).filter((d) => !AWAITING_IMPORT.has(d.id)).map((d) => d.dataDir), "data/br"]) {
     const issues = validate(dir);
     if (issues.length === 0) {
       console.log(`OK: ${dir} válido.`);

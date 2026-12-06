@@ -27,6 +27,12 @@
       "consultadoEm": "2026-12-01"
     }
   ],
+  "resumo": [
+    "Norte: praias de baía e o casario açoriano de **Santo Antônio de Lisboa**.",
+    "Leste e Lagoa: dunas, surfe e mirantes; Sul: Campeche e a trilha da Lagoinha do Leste.",
+    "Centro: Ponte Hercílio Luz, Mercado Público e museus, o plano B do dia de chuva."
+  ],
+  "capa": "praia-mole",
   "blocos": [
     {
       "tipo": "texto",

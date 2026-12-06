@@ -18,3 +18,57 @@ for (const [week, e] of byWeek) {
 console.log("\nÚltimos 28 dias, por origem (via):");
 for (const r of run(`SELECT via, SUM(CASE WHEN event='inicio' THEN n END) AS inicio, SUM(CASE WHEN event='roteiro' THEN n END) AS roteiro, SUM(CASE WHEN event IN ('pdf','compartilhar') THEN n END) AS pdf_compart FROM events WHERE day >= date('now','-28 day') GROUP BY via ORDER BY roteiro DESC`))
   console.log(`${r.via.padEnd(24)} início ${r.inicio ?? 0}  roteiro ${r.roteiro ?? 0}  PDF/compart. ${r.pdf_compart ?? 0}`);
+
+// Time from the form to the first itinerary (promise: under 2 minutes) and the lighter day undone (06/12/2026:
+// above 30%, the lighter day starts at 5 days instead of 4).
+const tempo = run(`SELECT detail, SUM(n) AS n FROM clicks WHERE detail LIKE 'tempo-%' AND day >= date('now','-28 day') GROUP BY detail`);
+const totalTempo = tempo.reduce((a, r) => a + r.n, 0);
+console.log("\nTempo do formulário ao roteiro (28 dias):");
+if (!totalTempo) console.log("  sem dados");
+for (const k of ["tempo-0-1", "tempo-1-2", "tempo-2-5", "tempo-5-mais"]) {
+  const n = tempo.find((r) => r.detail === k)?.n ?? 0;
+  if (totalTempo) console.log(`  ${k.replace("tempo-", "").replace("-mais", "+").padEnd(6)} min  ${String(n).padStart(5)}  ${Math.round((100 * n) / totalTempo)}%`);
+}
+const [leve] = run(`SELECT SUM(CASE WHEN event='dia-leve' THEN n END) AS shown, SUM(CASE WHEN event='ritmo-normal' THEN n END) AS undone FROM events WHERE day >= date('now','-28 day')`);
+console.log(`\nDia mais leve (28 dias): mostrado ${leve?.shown ?? 0}, desfeito ${leve?.undone ?? 0}${leve?.shown ? ` (${Math.round((100 * (leve.undone ?? 0)) / leve.shown)}%; acima de 30%: começar em 5 dias)` : ""}`);
+
+// "Este lugar fechou ou está errado?" (place_reports): places with 3+ reports in 90 days. Decide by hand
+// and record in data/<destino>/closed-overrides.json with a source; nothing leaves an itinerary on its own.
+try {
+  const reports = run(`SELECT destino, place_id, kind, SUM(n) AS n FROM place_reports WHERE day >= date('now','-90 day') GROUP BY destino, place_id, kind HAVING SUM(n) >= 3 ORDER BY n DESC`);
+  console.log("\nReportes de lugar (90 dias, 3 ou mais):");
+  if (!reports.length) console.log("  nenhum");
+  for (const r of reports) console.log(`  ${r.destino.padEnd(20)} ${r.place_id.padEnd(40)} ${r.kind === "closed" ? "fechou" : "errado"}  ${r.n}`);
+} catch {
+  console.log("\n(place_reports ainda não existe neste banco: rode as migrations)");
+}
+
+// "Esse roteiro ajudou?" (feedback): average per destination in 90 days and texts waiting for moderation.
+// Approve a text to show on the site: npm run metrics -- --aprovar <id> (only texts the person allowed: publicavel = 1).
+// See what was rated: https://roteirosc.com.br/r/<link_code>
+const approveAt = process.argv.indexOf("--aprovar");
+if (approveAt > 0) {
+  const id = Number(process.argv[approveAt + 1]);
+  if (!Number.isInteger(id) || id < 1) throw new Error("Uso: npm run metrics -- --aprovar <id>");
+  const [row] = run(`SELECT id, publicavel, texto FROM feedback WHERE id = ${id}`);
+  if (!row) throw new Error(`Avaliação #${id} não existe.`);
+  if (row.publicavel !== 1 || !row.texto) throw new Error(`#${id}: a pessoa não autorizou publicar (ou não há texto). Nada mudou.`);
+  run(`UPDATE feedback SET aprovado = 1 WHERE id = ${id} AND publicavel = 1`);
+  console.log(`#${id} aprovado: "${row.texto}"`);
+  process.exit(0);
+}
+try {
+  const notes = run(`SELECT destino, COUNT(*) AS n, ROUND(AVG(nota), 2) AS media, SUM(link_code IS NULL) AS sem_link FROM feedback WHERE created_at >= date('now','-90 day') GROUP BY destino ORDER BY n DESC`);
+  console.log("\nAvaliações (90 dias):");
+  if (!notes.length) console.log("  nenhuma");
+  for (const r of notes) console.log(`  ${r.destino.padEnd(20)} ${String(r.n).padStart(4)} avaliações  média ${r.media}  sem link do roteiro ${r.sem_link}`);
+  // Who rated: after the PDF, a share, or reading to the last day (the box only shows after one of these).
+  for (const r of run(`SELECT COALESCE(sinal, via) AS sinal, COUNT(*) AS n, ROUND(AVG(nota), 2) AS media FROM feedback WHERE created_at >= date('now','-90 day') GROUP BY 1 ORDER BY n DESC`))
+    console.log(`  por sinal: ${String(r.sinal).padEnd(8)} ${r.n} avaliações  média ${r.media}`);
+  const texts = run(`SELECT id, created_at, destino, dias, nota, publicavel, link_code, texto FROM feedback WHERE texto IS NOT NULL AND aprovado = 0 ORDER BY id DESC LIMIT 30`);
+  if (texts.length) console.log("\nComentários sem moderação (P = pode publicar):");
+  for (const r of texts)
+    console.log(`  #${r.id} ${r.created_at} ${r.destino} ${r.dias ?? "?"}d nota ${r.nota}${r.publicavel ? " P" : ""}${r.link_code ? ` /r/${r.link_code}` : ""}\n     ${r.texto}`);
+} catch {
+  console.log("\n(feedback ainda não existe neste banco: rode as migrations)");
+}

@@ -1,0 +1,3199 @@
+[
+  {
+    "id": "aluma-haus-pomerode",
+    "kind": "lodging",
+    "name": "Aluma Haus Pomerode",
+    "osm": "way/679108174",
+    "geo": {
+      "lat": -26.689742,
+      "lng": -49.157065
+    },
+    "neighborhood": "rega",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "840A",
+      "addr:street": "Rua Vitória",
+      "addr:suburb": "Testo Rega",
+      "contact:instagram": "alumahauspomerode",
+      "internet_access": "yes",
+      "phone": "+55 47 99118-8688",
+      "reservation": "yes",
+      "rooms": "6",
+      "start_date": "2019-11-01",
+      "tourism": "apartment",
+      "website": "https://linktr.ee/alumahaus",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/679108174",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ananai-chales",
+    "kind": "lodging",
+    "name": "Ananaí Chalés",
+    "osm": "way/1431064014",
+    "geo": {
+      "lat": -26.775772,
+      "lng": -49.190824
+    },
+    "neighborhood": "ribeirao-herdt",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "2051",
+      "addr:street": "Rua Ribeirão Herdt",
+      "addr:suburb": "Ribeirão Herdt",
+      "contact:instagram": "ananaichales",
+      "contact:phone": "+55 47 99982-8512",
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1431064014",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bei-mot",
+    "kind": "lodging",
+    "name": "Bei Mot",
+    "osm": "node/13568453518",
+    "geo": {
+      "lat": -26.782239,
+      "lng": -49.164603
+    },
+    "neighborhood": "testo-central",
+    "region": "pomerode",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13568453518",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bella-pousada",
+    "kind": "lodging",
+    "name": "Bella Pousada",
+    "osm": "way/480091614",
+    "geo": {
+      "lat": -26.75156,
+      "lng": -49.175744
+    },
+    "neighborhood": "ribeirao-clara",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "61",
+      "addr:street": "Rua Albrecht Guenther",
+      "contact:instagram": "bella_pousadapomerode",
+      "contact:phone": "+55 47 98829-8047;+55 47 98818-5749",
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/480091614",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "blu-terrace-hotel",
+    "kind": "lodging",
+    "name": "Blu Terrace Hotel",
+    "osm": "way/457493154",
+    "geo": {
+      "lat": -26.91434,
+      "lng": -49.083617
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "addr:housenumber": "230",
+      "addr:street": "Rua Mariana Bronnemann",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/457493154",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "blumenau-tourist-hotel",
+    "kind": "lodging",
+    "name": "Blumenau Tourist Hotel",
+    "osm": "way/464238871",
+    "geo": {
+      "lat": -26.895537,
+      "lng": -49.070466
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "67",
+      "addr:street": "Rua Francisco Margarida",
+      "contact:phone": "+55 47 3035-6663",
+      "contact:website": "http://www.blumenautouristhotel.com.br",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/464238871",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-251-e-containers",
+    "kind": "lodging",
+    "name": "Casa 251 & Containers",
+    "osm": "node/7214842339",
+    "geo": {
+      "lat": -26.743677,
+      "lng": -49.177339
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7214842339",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-amarela",
+    "kind": "lodging",
+    "name": "Casa Amarela",
+    "osm": "way/588526710",
+    "geo": {
+      "lat": -26.928022,
+      "lng": -49.064922
+    },
+    "neighborhood": "jardim-blumenau",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "255",
+      "addr:street": "Rua Frederico Guilherme Busch",
+      "contact:instagram": "casaamarelablumenau",
+      "reservation": "only",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/588526710",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-branca-pousada",
+    "kind": "lodging",
+    "name": "Casa Branca Pousada",
+    "osm": "way/429226494",
+    "geo": {
+      "lat": -26.760423,
+      "lng": -49.175047
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "4200",
+      "addr:street": "Avenida 21 de Janeiro",
+      "addr:suburb": "Centro",
+      "contact:instagram": "casabrancapousada",
+      "contact:phone": "+55 47 3242-7999",
+      "contact:website": "https://casabrancapousada.com.br",
+      "internet_access": "wlan",
+      "rooms": "10",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/429226494",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-charme-enxaimel",
+    "kind": "lodging",
+    "name": "Casa Charme Enxaimel",
+    "osm": "node/14052284404",
+    "geo": {
+      "lat": -26.672985,
+      "lng": -49.184863
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "casacharmenxaimel",
+      "contact:phone": "+55 11 94469 1376",
+      "contact:website": "https://www.airbnb.com/h/casacharmenxaimel",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14052284404",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-da-maga",
+    "kind": "lodging",
+    "name": "Casa da Maga",
+    "osm": "node/7099881653",
+    "geo": {
+      "lat": -26.899868,
+      "lng": -49.03461
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1993",
+      "addr:street": "Rua Silvano Cândido da Silva Sênior",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7099881653",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-de-temporada-zibell",
+    "kind": "lodging",
+    "name": "Casa de Temporada Zibell",
+    "osm": "way/477195490",
+    "geo": {
+      "lat": -26.725527,
+      "lng": -49.179105
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "307",
+      "addr:street": "Avenida 21 de Janeiro",
+      "addr:suburb": "Centro",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/477195490",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-jardinada",
+    "kind": "lodging",
+    "name": "Casa Jardinada",
+    "osm": "node/13874745141",
+    "geo": {
+      "lat": -26.716135,
+      "lng": -49.170073
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99141 8548",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13874745141",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-oma-loni",
+    "kind": "lodging",
+    "name": "Casa Oma Loni",
+    "osm": "node/14051744114",
+    "geo": {
+      "lat": -26.691992,
+      "lng": -49.176851
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99278 6903",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14051744114",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chacara-aloha",
+    "kind": "lodging",
+    "name": "Chácara Aloha",
+    "osm": "node/4291204423",
+    "geo": {
+      "lat": -26.755811,
+      "lng": -49.164937
+    },
+    "neighborhood": "testo-central-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "3131",
+      "addr:street": "Rua dos Atiradores",
+      "contact:phone": "+55 47 3387-1522",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4291204423",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chacara-dois-coracoes",
+    "kind": "lodging",
+    "name": "Chácara Dois Corações",
+    "osm": "way/1314080565",
+    "geo": {
+      "lat": -26.684083,
+      "lng": -49.159891
+    },
+    "neighborhood": "rega",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "578",
+      "addr:street": "Rua Ricardo Krueger",
+      "addr:suburb": "Rega",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1314080565",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chale-canto-verde",
+    "kind": "lodging",
+    "name": "Chalé Canto Verde",
+    "osm": "node/11523828603",
+    "geo": {
+      "lat": -26.740348,
+      "lng": -49.164921
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:website": "https://www.airbnb.com.br/rooms/808538289744325495",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11523828603",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chale-do-flamboyant",
+    "kind": "lodging",
+    "name": "Chalé do Flamboyant",
+    "osm": "node/11491224116",
+    "geo": {
+      "lat": -26.853425,
+      "lng": -49.130222
+    },
+    "neighborhood": "itoupavazinha",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "4734",
+      "addr:street": "Rua Frederico Jansen",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11491224116",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chale-do-vale",
+    "kind": "lodging",
+    "name": "Chalé do Vale",
+    "osm": "node/11985894372",
+    "geo": {
+      "lat": -26.777403,
+      "lng": -49.143916
+    },
+    "neighborhood": "vale-do-selke-pequeno",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "980",
+      "addr:street": "Rua Friedrich Scheiwe",
+      "contact:instagram": "chaledovalepomerodeoficial",
+      "contact:phone": "+55 47 99171-8302; +55 47 99240-8187",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11985894372",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chales-pomerode",
+    "kind": "lodging",
+    "name": "Chalés Pomerode",
+    "osm": "way/669441241",
+    "geo": {
+      "lat": -26.817117,
+      "lng": -49.166801
+    },
+    "neighborhood": "testo-central",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "267",
+      "addr:street": "Rua Gustav Koch",
+      "contact:phone": "+55 47 98406-9626",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/669441241",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chales-pomertraum",
+    "kind": "lodging",
+    "name": "Chalés Pomertraum",
+    "osm": "node/12064141590",
+    "geo": {
+      "lat": -26.739595,
+      "lng": -49.16576
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99793-4945",
+      "tourism": "chalet"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12064141590",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "encantos-do-enxaimel",
+    "kind": "lodging",
+    "name": "Encantos do Enxaimel",
+    "osm": "node/12110085180",
+    "geo": {
+      "lat": -26.67322,
+      "lng": -49.189093
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99177-8247",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12110085180",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "fruhling-haus-studios-e-lofts",
+    "kind": "lodging",
+    "name": "Frühling Haus Studios & Lofts",
+    "osm": "node/14176061760",
+    "geo": {
+      "lat": -26.742358,
+      "lng": -49.176206
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99714 4737",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14176061760",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "garten-chales",
+    "kind": "lodging",
+    "name": "Garten Chalés",
+    "osm": "node/8291952208",
+    "geo": {
+      "lat": -26.753198,
+      "lng": -49.174608
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "123",
+      "addr:street": "Rua Hermann Guenther",
+      "addr:suburb": "Centro",
+      "contact:instagram": "gartenchales",
+      "contact:phone": "+55 47 99926-2996",
+      "opening_hours": "Mo-Su 08:00-22:00",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8291952208",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "grunes-haus",
+    "kind": "lodging",
+    "name": "Grünes Haus",
+    "osm": "node/14233047881",
+    "geo": {
+      "lat": -26.724875,
+      "lng": -49.168302
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99244 3080",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14233047881",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "himmelblau-palace-hotel",
+    "kind": "lodging",
+    "name": "Himmelblau Palace Hotel",
+    "osm": "way/358989567",
+    "geo": {
+      "lat": -26.918997,
+      "lng": -49.070165
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1415",
+      "addr:street": "Rua 7 de Setembro",
+      "contact:phone": "+55 47 3036-5800",
+      "contact:website": "http://www.himmelblau.com.br/",
+      "internet_access": "wlan",
+      "start_date": "1975",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/358989567",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hospedagem-aconchego",
+    "kind": "lodging",
+    "name": "Hospedagem Aconchego",
+    "osm": "node/13061036986",
+    "geo": {
+      "lat": -26.826026,
+      "lng": -49.153244
+    },
+    "neighborhood": "testo-central",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "11500",
+      "addr:street": "Rua dos Atiradores",
+      "contact:instagram": "hospedagemaconchego",
+      "contact:phone": "+55 47 99698-3969",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13061036986",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hospedagem-dona-ester",
+    "kind": "lodging",
+    "name": "Hospedagem Dona Ester",
+    "osm": "node/11934017957",
+    "geo": {
+      "lat": -26.745011,
+      "lng": -49.174173
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "hospedagemdonaester",
+      "contact:phone": "+55 47 99214 7577",
+      "tourism": "guest_house",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11934017957",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hospedagem-tia-nena",
+    "kind": "lodging",
+    "name": "Hospedagem Tia Nena",
+    "osm": "way/617899308",
+    "geo": {
+      "lat": -26.691672,
+      "lng": -49.176999
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "2665",
+      "addr:street": "Rua Progresso",
+      "addr:suburb": "Testo Alto",
+      "contact:phone": "+55 47 99278 6903",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/617899308",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hostel-dina",
+    "kind": "lodging",
+    "name": "Hostel Dina",
+    "osm": "way/512713121",
+    "geo": {
+      "lat": -26.732148,
+      "lng": -49.171085
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "255",
+      "addr:street": "Rua Natal",
+      "contact:phone": "+55 47 3387-3409;+55 47 98480-1164",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/512713121",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hostel-granbalaio",
+    "kind": "lodging",
+    "name": "Hostel Granbalaio",
+    "osm": "node/12229699858",
+    "geo": {
+      "lat": -26.915231,
+      "lng": -49.083252
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12229699858",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hostel-kolonial",
+    "kind": "lodging",
+    "name": "Hostel Kolonial",
+    "osm": "node/11180362137",
+    "geo": {
+      "lat": -26.708702,
+      "lng": -49.160812
+    },
+    "neighborhood": "testo-rega",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99209-9161",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11180362137",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hostel-lumaria",
+    "kind": "lodging",
+    "name": "Hostel Lumaria",
+    "osm": "node/6754693766",
+    "geo": {
+      "lat": -26.908142,
+      "lng": -49.067806
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6754693766",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hostel-paradies",
+    "kind": "lodging",
+    "name": "Hostel Paradies",
+    "osm": "way/431455331",
+    "geo": {
+      "lat": -26.731998,
+      "lng": -49.174882
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "181",
+      "addr:street": "Rua Jorge Jung",
+      "addr:suburb": "Centro",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/431455331",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hostel-republica-tia-fa",
+    "kind": "lodging",
+    "name": "Hostel República Tia Fa",
+    "osm": "way/545051481",
+    "geo": {
+      "lat": -26.899611,
+      "lng": -49.084409
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "408",
+      "addr:street": "Rua Fides Deeke",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/545051481",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hostel-vento-minuano",
+    "kind": "lodging",
+    "name": "Hostel Vento Minuano",
+    "osm": "node/2999089776",
+    "geo": {
+      "lat": -26.943601,
+      "lng": -49.068671
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "addr:housenumber": "271",
+      "addr:street": "Rua Lydia Zwicker",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2999089776",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hostel-villa-pomerania",
+    "kind": "lodging",
+    "name": "Hostel Villa Pomerânia",
+    "osm": "node/6701041328",
+    "geo": {
+      "lat": -26.735049,
+      "lng": -49.174143
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 3306-6605",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6701041328",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-10",
+    "kind": "lodging",
+    "name": "Hotel 10",
+    "osm": "way/607524222",
+    "geo": {
+      "lat": -26.861758,
+      "lng": -49.094093
+    },
+    "neighborhood": "itoupavazinha",
+    "region": "norte",
+    "tags": {
+      "addr:street": "Rodovia BR-470",
+      "contact:phone": "+55 47 3702-1010",
+      "contact:website": "https://hotel10.com.br",
+      "internet_access": "wlan",
+      "tourism": "hotel",
+      "wikidata": "Q111414675"
+    },
+    "wikidata": {
+      "id": "Q111414675",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/607524222",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q111414675",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-bergblick",
+    "kind": "lodging",
+    "name": "Hotel Bergblick",
+    "osm": "way/438182440",
+    "geo": {
+      "lat": -26.756741,
+      "lng": -49.17721
+    },
+    "neighborhood": "ribeirao-clara",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "120",
+      "addr:street": "Rua Georg Zeplin",
+      "addr:suburb": "Jardim Pomerânia",
+      "contact:instagram": "hotelbergblick",
+      "contact:phone": "+55 47 3387-0952;+55 47 99136-0952",
+      "contact:website": "https://bergblick.com.br",
+      "internet_access": "wlan",
+      "tourism": "hotel",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/438182440",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-blumenhof",
+    "kind": "lodging",
+    "name": "Hotel Blumenhof",
+    "osm": "way/613961171",
+    "geo": {
+      "lat": -26.912228,
+      "lng": -49.067111
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "103",
+      "addr:street": "Rua das Missões",
+      "contact:phone": "+55 47 3326-4868",
+      "contact:website": "http://www.hotelblumenhof.com.br",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/613961171",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-caiua",
+    "kind": "lodging",
+    "name": "Hotel Caiuá",
+    "osm": "way/1011102381",
+    "geo": {
+      "lat": -26.917215,
+      "lng": -49.071545
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1685",
+      "addr:street": "Rua 7 de Setembro",
+      "contact:phone": "+55 47 3516-0001",
+      "contact:website": "https://www.hotelcaiua.com.br",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1011102381",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-cha-mime",
+    "kind": "lodging",
+    "name": "Hotel Cha Mime",
+    "osm": "node/12964266412",
+    "geo": {
+      "lat": -26.877945,
+      "lng": -49.129768
+    },
+    "neighborhood": "badenfurt",
+    "region": "norte",
+    "tags": {
+      "contact:instagram": "hoteischa",
+      "contact:phone": "+55 47 3144-8989;+55 47 99121-7186",
+      "contact:website": "https://chahoteis.com.br",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12964266412",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-de-transito-23-bi",
+    "kind": "lodging",
+    "name": "Hotel de Trânsito 23 BI",
+    "osm": "node/3509490977",
+    "geo": {
+      "lat": -26.949023,
+      "lng": -49.071594
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "access": "private",
+      "addr:housenumber": "3461",
+      "addr:street": "Rua Amazonas",
+      "contact:phone": "+55 47 3336 2731",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3509490977",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-domhof",
+    "kind": "lodging",
+    "name": "Hotel Domhof",
+    "osm": "way/369187749",
+    "geo": {
+      "lat": -26.916922,
+      "lng": -49.064268
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "266",
+      "addr:street": "Rua Uruguai",
+      "addr:suburb": "Ponta Aguda",
+      "contact:phone": "+55 47 3326-2222;+55 47 99230-1079",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/369187749",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-europa",
+    "kind": "lodging",
+    "name": "Hotel Europa",
+    "osm": "way/360808689",
+    "geo": {
+      "lat": -26.920176,
+      "lng": -49.065737
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "45",
+      "addr:street": "Rua Padre Jacobs",
+      "contact:instagram": "hoteleuropablumenau",
+      "contact:phone": "+55 47 3326-8888",
+      "contact:website": "https://hoteleuropa.com.br",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360808689",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-fazenda-pommernland",
+    "kind": "lodging",
+    "name": "Hotel Fazenda Pommernland",
+    "osm": "way/606154421",
+    "geo": {
+      "lat": -26.662931,
+      "lng": -49.157186
+    },
+    "neighborhood": "rega",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "1965",
+      "addr:street": "Rua Rega II",
+      "addr:suburb": "Rega II",
+      "contact:instagram": "hotelfazendapommernland",
+      "contact:phone": "+55 47 3382-8477",
+      "contact:website": "https://hotelfazendapommernland.com.br",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/606154421",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-gloria-blumenau",
+    "kind": "lodging",
+    "name": "Hotel Glória Blumenau",
+    "osm": "way/347315271",
+    "geo": {
+      "lat": -26.921549,
+      "lng": -49.065946
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "954",
+      "addr:street": "Rua 7 de Setembro",
+      "contact:instagram": "hotelgloriablumenau/",
+      "contact:phone": "+55 47 3326-1988",
+      "contact:website": "https://hotelgloria.com.br",
+      "opening_hours": "24/7",
+      "tourism": "hotel",
+      "wikidata": "Q111414682"
+    },
+    "wikidata": {
+      "id": "Q111414682",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/347315271",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q111414682",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-hermann",
+    "kind": "lodging",
+    "name": "Hotel Hermann",
+    "osm": "way/358933779",
+    "geo": {
+      "lat": -26.923402,
+      "lng": -49.063779
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "213",
+      "addr:street": "Rua Floriano Peixoto",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/358933779",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-kloppel",
+    "kind": "lodging",
+    "name": "Hotel Klöppel",
+    "osm": "node/13113361041",
+    "geo": {
+      "lat": -26.904228,
+      "lng": -49.045938
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "2655",
+      "addr:street": "Rua República Argentina",
+      "contact:phone": "+55 47 99946-0934",
+      "contact:website": "https://hotelkloppel.com.br",
+      "tourism": "hotel",
+      "wikidata": "Q112020210"
+    },
+    "wikidata": {
+      "id": "Q112020210",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13113361041",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q112020210",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-norteblu",
+    "kind": "lodging",
+    "name": "Hotel NorteBlu",
+    "osm": "way/483510234",
+    "geo": {
+      "lat": -26.859789,
+      "lng": -49.091089
+    },
+    "neighborhood": "itoupavazinha",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "35",
+      "addr:street": "Rua Victor Voigt",
+      "contact:phone": "+55 47 3209-8639;+55 47 99964-9664;+55 47 99972-0448",
+      "contact:website": "https://hotelnorteblu.com.br/",
+      "internet_access": "yes",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483510234",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-oasis-chartouni",
+    "kind": "lodging",
+    "name": "Hotel Oásis Chartouni",
+    "osm": "way/456604022",
+    "geo": {
+      "lat": -26.927503,
+      "lng": -49.056384
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "addr:housenumber": "61",
+      "addr:street": "Rua Max Wehmuth",
+      "contact:phone": "+55 47 3326-5951;+55 47 3326-3101",
+      "contact:website": "http://www.oasischartounihotel.com.br/",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/456604022",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-pousada-xv",
+    "kind": "lodging",
+    "name": "Hotel Pousada XV",
+    "osm": "node/3664810128",
+    "geo": {
+      "lat": -26.916907,
+      "lng": -49.067852
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "contact:instagram": "hotelpousadaxv",
+      "contact:phone": "+55 47 3340-0444",
+      "contact:website": "https://www.hotelpousadaxv.com.br",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3664810128",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-presto",
+    "kind": "lodging",
+    "name": "Hotel Presto",
+    "osm": "node/3537041736",
+    "geo": {
+      "lat": -26.789135,
+      "lng": -49.0859
+    },
+    "neighborhood": "itoupava-central",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "9798",
+      "addr:street": "Rua Doutor Pedro Zimmermann",
+      "contact:instagram": "prestohotel",
+      "contact:phone": "+55 47 3337-1001",
+      "contact:website": "https://prestohotel.com.br",
+      "internet_access": "wlan",
+      "rooms": "25",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3537041736",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-salto-do-norte",
+    "kind": "lodging",
+    "name": "Hotel Salto do Norte",
+    "osm": "way/507128939",
+    "geo": {
+      "lat": -26.875059,
+      "lng": -49.108323
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1839",
+      "addr:street": "Rua Engenheiro Udo Deeke",
+      "contact:phone": "+55 47 3334-0443",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/507128939",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-schroeder",
+    "kind": "lodging",
+    "name": "Hotel Schroeder",
+    "osm": "way/455428922",
+    "geo": {
+      "lat": -26.741569,
+      "lng": -49.176202
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "514",
+      "addr:street": "Rua XV de Novembro",
+      "contact:instagram": "hotelschroeder",
+      "contact:phone": "+55 47 3387 0933",
+      "contact:website": "https://hotelschroeder.com.br",
+      "internet_access": "wlan",
+      "reservation": "recommended",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/455428922",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-sesc-blumenau",
+    "kind": "lodging",
+    "name": "Hotel SESC Blumenau",
+    "osm": "node/2854397719",
+    "geo": {
+      "lat": -26.870837,
+      "lng": -49.103823
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "contact:website": "https://sesc-sc.com.br/hotelsescblumenau",
+      "phone": "+55 47 3334-8100",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2854397719",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-st-john",
+    "kind": "lodging",
+    "name": "Hotel St. John",
+    "osm": "way/508422549",
+    "geo": {
+      "lat": -26.892126,
+      "lng": -49.084662
+    },
+    "neighborhood": "itoupava-seca",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "3191",
+      "addr:street": "Rua São Paulo",
+      "contact:phone": "+55 47 3323-4944",
+      "contact:website": "https://hotelstjohn.com.br",
+      "internet_access": "wlan",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/508422549",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-steinhausen",
+    "kind": "lodging",
+    "name": "Hotel Steinhausen",
+    "osm": "way/367247168",
+    "geo": {
+      "lat": -26.91478,
+      "lng": -49.08106
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "53",
+      "addr:street": "Rua Minas Gerais",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 47 3329-2437",
+      "contact:website": "https://hotelsteinhausen.com.br",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/367247168",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-steinhausen-colonial",
+    "kind": "lodging",
+    "name": "Hotel Steinhausen Colonial",
+    "osm": "way/367177716",
+    "geo": {
+      "lat": -26.906302,
+      "lng": -49.067371
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "275",
+      "addr:street": "Rua Buenos Aires",
+      "contact:phone": "+55 47 3041-5276",
+      "contact:website": "https://hotelsteinhausen.com.br",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/367177716",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-villa-do-vale",
+    "kind": "lodging",
+    "name": "Hotel Villa do Vale",
+    "osm": "way/533283140",
+    "geo": {
+      "lat": -26.918265,
+      "lng": -49.075882
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "342",
+      "addr:street": "Rua Petrópolis",
+      "contact:phone": "+55 47 3234-4941",
+      "contact:website": "https://www.villadovalehotel.com.br",
+      "reservation": "yes",
+      "rooms": "17",
+      "start_date": "2018-06",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/533283140",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hotel-zandona",
+    "kind": "lodging",
+    "name": "Hotel Zandoná",
+    "osm": "way/1056109375",
+    "geo": {
+      "lat": -26.851244,
+      "lng": -49.086885
+    },
+    "neighborhood": "itoupavazinha",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "50",
+      "addr:street": "Rua Guilherme Scharf",
+      "addr:suburb": "Itoupava Central",
+      "contact:phone": "+55 47 3308-7030",
+      "contact:website": "https://redezandona.com.br/hotelblumenau",
+      "internet_access": "wlan",
+      "rooms": "54",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1056109375",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ibis",
+    "kind": "lodging",
+    "name": "Ibis",
+    "osm": "way/360808688",
+    "geo": {
+      "lat": -26.920986,
+      "lng": -49.064993
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "67",
+      "addr:street": "Rua Paul Hering",
+      "contact:phone": "+55 47 3221-4700",
+      "contact:website": "https://all.accor.com/hotel/5468/index.pt-br.shtml",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "rooms": "110",
+      "tourism": "hotel",
+      "wheelchair": "yes",
+      "wikidata": "Q111414681",
+      "wikipedia": "pt:Hotel Ibis"
+    },
+    "wikidata": {
+      "id": "Q111414681",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360808688",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q111414681",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ibis-budget-blumenau",
+    "kind": "lodging",
+    "name": "Ibis Budget Blumenau",
+    "osm": "way/383270080",
+    "geo": {
+      "lat": -26.915246,
+      "lng": -49.071572
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "142",
+      "addr:street": "Rua Paulo Zimmermann",
+      "contact:phone": "+55 47 3308-1040",
+      "contact:website": "https://ibis.accor.com",
+      "internet_access": "wlan",
+      "rooms": "138",
+      "tourism": "hotel",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/383270080",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "infinity-gasthaus",
+    "kind": "lodging",
+    "name": "Infinity Gasthaus",
+    "osm": "node/12646742896",
+    "geo": {
+      "lat": -26.749191,
+      "lng": -49.177436
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "pousada_infinity_gasthaus",
+      "contact:phone": "+55 47 99933-3711",
+      "contact:website": "https://www.pousadainfinitygasthaus.com.br",
+      "internet_access": "wlan",
+      "tourism": "guest_house",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12646742896",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "kaki-haus",
+    "kind": "lodging",
+    "name": "Kaki Haus",
+    "osm": "node/11375890739",
+    "geo": {
+      "lat": -26.753141,
+      "lng": -49.173111
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "pousadakaki",
+      "contact:phone": "+55 47 99676 3534;+55 47 99120 0441",
+      "internet_access": "wlan",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11375890739",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "kitnets-schmitt",
+    "kind": "lodging",
+    "name": "Kitnets Schmitt",
+    "osm": "node/12840370061",
+    "geo": {
+      "lat": -26.859428,
+      "lng": -49.047725
+    },
+    "neighborhood": "fortaleza-alta",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "4015",
+      "addr:street": "Rua Francisco Vahldieck",
+      "addr:suburb": "Fortaleza Alta",
+      "internet_access": "no",
+      "phone": "+55 47 98857 0808",
+      "rooms": "1",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12840370061",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "le-petite-cherie",
+    "kind": "lodging",
+    "name": "Le Petite Chérie",
+    "osm": "way/665683296",
+    "geo": {
+      "lat": -26.878484,
+      "lng": -49.126031
+    },
+    "neighborhood": "badenfurt",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "266",
+      "addr:street": "Rua Walter Erich Obenaus",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/665683296",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "loft-bamberg",
+    "kind": "lodging",
+    "name": "Loft Bamberg",
+    "osm": "node/13035526227",
+    "geo": {
+      "lat": -26.750513,
+      "lng": -49.174557
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99675-2221",
+      "reservation": "yes",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13035526227",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "loft-garden-pomerode",
+    "kind": "lodging",
+    "name": "Loft Garden Pomerode",
+    "osm": "node/13158804061",
+    "geo": {
+      "lat": -26.73114,
+      "lng": -49.176129
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "loftgardenpomerode",
+      "contact:phone": "+55 47 99118-8901",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13158804061",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mendes-hotel",
+    "kind": "lodging",
+    "name": "Mendes Hotel",
+    "osm": "way/572756415",
+    "geo": {
+      "lat": -26.911735,
+      "lng": -49.04677
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "1890",
+      "addr:street": "Rua Itajaí",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/572756415",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "paraiso-enxaimel-mundo-antigo",
+    "kind": "lodging",
+    "name": "Paraíso Enxaimel Mundo Antigo",
+    "osm": "way/429226500",
+    "geo": {
+      "lat": -26.772798,
+      "lng": -49.191408
+    },
+    "neighborhood": "ribeirao-herdt",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "1830",
+      "addr:street": "Rua Ribeirão Herdt",
+      "addr:suburb": "Ribeirão Herdt",
+      "contact:instagram": "mundo_antigo",
+      "contact:phone": "+55 47 3387-3143",
+      "contact:website": "https://mundoantigo.com.br",
+      "internet_access": "wlan",
+      "opening_hours": "Mo-Su 08:00-16:30",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/429226500",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pensao-da-dona-chica",
+    "kind": "lodging",
+    "name": "Pensão da Dona Chica",
+    "osm": "node/12254028288",
+    "geo": {
+      "lat": -26.738303,
+      "lng": -49.176218
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "123",
+      "addr:street": "Rua XV de Novembro",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 47 99253-6735",
+      "tourism": "hostel",
+      "wheelchair": "no"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12254028288",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "plaza-blumenau-hotel",
+    "kind": "lodging",
+    "name": "Plaza Blumenau Hotel",
+    "osm": "way/389753365",
+    "geo": {
+      "lat": -26.921875,
+      "lng": -49.064797
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "818",
+      "addr:street": "Rua 7 de Setembro",
+      "contact:instagram": "plazahoteis",
+      "contact:website": "https://plazahoteis.com.br",
+      "tourism": "hotel",
+      "wikidata": "Q111414684"
+    },
+    "wikidata": {
+      "id": "Q111414684",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/389753365",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q111414684",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-agradavel",
+    "kind": "lodging",
+    "name": "Pousada Agradável",
+    "osm": "node/5880242673",
+    "geo": {
+      "lat": -26.711459,
+      "lng": -49.163942
+    },
+    "neighborhood": "testo-rega",
+    "region": "pomerode",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5880242673",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-bela-vista",
+    "kind": "lodging",
+    "name": "Pousada Bela Vista",
+    "osm": "node/11634506094",
+    "geo": {
+      "lat": -26.744758,
+      "lng": -49.176195
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99271-9834",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11634506094",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-berliner",
+    "kind": "lodging",
+    "name": "Pousada Berliner",
+    "osm": "node/13125785960",
+    "geo": {
+      "lat": -26.7468,
+      "lng": -49.175676
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "151",
+      "addr:street": "Rua Juergen Weege",
+      "addr:suburb": "Centro",
+      "contact:instagram": "pousadaberliner",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13125785960",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-blumenau",
+    "kind": "lodging",
+    "name": "Pousada Blumenau",
+    "osm": "node/5745409359",
+    "geo": {
+      "lat": -26.914296,
+      "lng": -49.079114
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "contact:instagram": "blumenaupousada",
+      "contact:phone": "+55 47 98804 2121",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5745409359",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-brigite-hostel",
+    "kind": "lodging",
+    "name": "Pousada Brigite Hostel",
+    "osm": "node/2999078224",
+    "geo": {
+      "lat": -26.9129,
+      "lng": -49.064471
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "355",
+      "addr:street": "Rua Venezuela",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2999078224",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-casa-da-pedra",
+    "kind": "lodging",
+    "name": "Pousada Casa da Pedra",
+    "osm": "way/361182180",
+    "geo": {
+      "lat": -26.901051,
+      "lng": -49.084984
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "280",
+      "addr:street": "Rua Professor João Boss",
+      "contact:phone": "+55 47 3488-6460",
+      "contact:website": "http://pousadacasadapedra.com.br/",
+      "internet_access": "wlan",
+      "rooms": "15",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/361182180",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-casa-wachholz",
+    "kind": "lodging",
+    "name": "Pousada Casa Wachholz",
+    "osm": "way/387003598",
+    "geo": {
+      "lat": -26.694266,
+      "lng": -49.175058
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "2320",
+      "addr:street": "Rua Progresso",
+      "addr:suburb": "Testo Alto",
+      "beds": "5",
+      "contact:phone": "+55 47 3387-3493",
+      "contact:website": "https://www.pousadacasawachholz.com.br/",
+      "internet_access": "yes",
+      "opening_hours": "Mo-Fr 07:30-17:30; Sa,Su 07:40-16:00",
+      "rooms": "5",
+      "stars": "5",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/387003598",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-casarao-gastehaus",
+    "kind": "lodging",
+    "name": "Pousada Casarão Gästehaus",
+    "osm": "way/491013764",
+    "geo": {
+      "lat": -26.802294,
+      "lng": -49.166027
+    },
+    "neighborhood": "testo-central",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "7440",
+      "addr:street": "Rua XV de Novembro",
+      "contact:instagram": "casaraogastehaus",
+      "contact:phone": "+55 47 3380-1717",
+      "contact:website": "https://casaraogastehaus.com.br",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/491013764",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-casarao-schmidt",
+    "kind": "lodging",
+    "name": "Pousada Casarão Schmidt",
+    "osm": "way/458595734",
+    "geo": {
+      "lat": -26.730423,
+      "lng": -49.179764
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "840",
+      "addr:street": "Avenida 21 de Janeiro",
+      "contact:instagram": "casaraoschmidt",
+      "contact:phone": "+55 47 3380-1717",
+      "contact:website": "https://www.casaraoschmidt.com.br",
+      "internet_access": "wlan",
+      "rooms": "18",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/458595734",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-dein-haus",
+    "kind": "lodging",
+    "name": "Pousada Dein Haus",
+    "osm": "way/429226495",
+    "geo": {
+      "lat": -26.731809,
+      "lng": -49.176531
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "69",
+      "addr:street": "Rua Victor Konder",
+      "beds": "20",
+      "contact:instagram": "pousadadeinhaus",
+      "contact:phone": "+55 47 3387-5954",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/429226495",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-do-imigrante",
+    "kind": "lodging",
+    "name": "Pousada do Imigrante",
+    "osm": "way/611855165",
+    "geo": {
+      "lat": -26.722142,
+      "lng": -49.213457
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "390",
+      "addr:street": "Rua Heinrich Kanies",
+      "contact:phone": "+55 47 3387-2053",
+      "contact:website": "https://www.pousadadoimigrante.com.br",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/611855165",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-edelweiss",
+    "kind": "lodging",
+    "name": "Pousada Edelweiss",
+    "osm": "way/491226362",
+    "geo": {
+      "lat": -26.824033,
+      "lng": -49.159231
+    },
+    "neighborhood": "testo-central",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "10533",
+      "addr:street": "Rua XV de Novembro",
+      "addr:suburb": "Testo Central",
+      "contact:instagram": "pousadaedelweissc",
+      "contact:phone": "+55 47 3387-2738;+55 47 99122-2738",
+      "contact:website": "https://edelweisspomerode.com.br",
+      "internet_access": "wlan",
+      "tourism": "guest_house",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/491226362",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-encanto-da-vila",
+    "kind": "lodging",
+    "name": "Pousada Encanto da Vila",
+    "osm": "node/12754171276",
+    "geo": {
+      "lat": -26.915955,
+      "lng": -49.086542
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12754171276",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-familia-pein",
+    "kind": "lodging",
+    "name": "Pousada Família Pein",
+    "osm": "node/14052381760",
+    "geo": {
+      "lat": -26.686981,
+      "lng": -49.17603
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "3459",
+      "addr:street": "Rua Testo Alto",
+      "addr:suburb": "Testo Alto",
+      "contact:phone": "+55 47 99240 1702",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14052381760",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-familien-haus",
+    "kind": "lodging",
+    "name": "Pousada Familien Haus",
+    "osm": "way/436161882",
+    "geo": {
+      "lat": -26.751231,
+      "lng": -49.174112
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "1602",
+      "addr:street": "Rua XV de Novembro",
+      "contact:phone": "+55 47 3387-0401;+55 47 99237-3439",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/436161882",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-harmonia-pomerana",
+    "kind": "lodging",
+    "name": "Pousada Harmonia Pomerana",
+    "osm": "way/448741991",
+    "geo": {
+      "lat": -26.748804,
+      "lng": -49.175005
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 3306-6097",
+      "opening_hours": "Mo-Su 08:00-21:00",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/448741991",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-hetterich",
+    "kind": "lodging",
+    "name": "Pousada Hetterich",
+    "osm": "node/14051749445",
+    "geo": {
+      "lat": -26.697024,
+      "lng": -49.175797
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "contact:instagram": "pousadahetterich",
+      "contact:phone": "+55 47 3395 1707;+55 47 99953 3499",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14051749445",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-hoff-haus",
+    "kind": "lodging",
+    "name": "Pousada Hoff Haus",
+    "osm": "node/6960312663",
+    "geo": {
+      "lat": -26.730679,
+      "lng": -49.212759
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "1373",
+      "addr:street": "Rua Vidal Ferreira",
+      "contact:instagram": "pousadahoffhaus",
+      "contact:phone": "+55 47 99143-2369",
+      "contact:website": "https://pousadahoffhaus.com.br",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6960312663",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-jardim-alameda",
+    "kind": "lodging",
+    "name": "Pousada Jardim Alameda",
+    "osm": "way/357257697",
+    "geo": {
+      "lat": -26.909803,
+      "lng": -49.07255
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "688",
+      "addr:street": "Rua São Paulo",
+      "contact:phone": "+55 47 3304-4559",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357257697",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-lena-rosa",
+    "kind": "lodging",
+    "name": "Pousada Lena Rosa",
+    "osm": "way/448742579",
+    "geo": {
+      "lat": -26.739994,
+      "lng": -49.178964
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "277",
+      "addr:street": "Rua Heinrich Passold",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 47 3387-2300;+55 47 99112-2809",
+      "contact:website": "https://lenarosa.com.br",
+      "internet_access": "wlan",
+      "tourism": "hotel",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/448742579",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-liebe-pomerode",
+    "kind": "lodging",
+    "name": "Pousada Liebe Pomerode",
+    "osm": "node/4675662060",
+    "geo": {
+      "lat": -26.743574,
+      "lng": -49.176369
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 3387-3141;+55 47 99121-5811",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4675662060",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-luiza",
+    "kind": "lodging",
+    "name": "Pousada Luíza",
+    "osm": "way/429226497",
+    "geo": {
+      "lat": -26.722277,
+      "lng": -49.170426
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "66",
+      "addr:street": "Rua Indaial",
+      "contact:phone": "+55 47 3387-2724",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/429226497",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-max",
+    "kind": "lodging",
+    "name": "Pousada Max",
+    "osm": "way/429226498",
+    "geo": {
+      "lat": -26.739265,
+      "lng": -49.176167
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "257",
+      "addr:street": "Rua XV de Novembro",
+      "addr:suburb": "Centro",
+      "contact:instagram": "pousada_max_pomerode",
+      "contact:phone": "+55 47 3387-3070;+55 47 3387-0598;+55 47 3387-0356",
+      "contact:website": "https://pousadamax.com.br",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "rooms": "16",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/429226498",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-morada-do-vale",
+    "kind": "lodging",
+    "name": "Pousada Morada do Vale",
+    "osm": "way/1376878840",
+    "geo": {
+      "lat": -26.723776,
+      "lng": -49.221294
+    },
+    "neighborhood": "pomerode-fundos",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "1200",
+      "addr:street": "Rua Heinrich Kanies",
+      "contact:instagram": "moradadovalepomerode",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1376878840",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-nova-blauberg",
+    "kind": "lodging",
+    "name": "Pousada Nova Blauberg",
+    "osm": "way/409359287",
+    "geo": {
+      "lat": -26.752525,
+      "lng": -49.175243
+    },
+    "neighborhood": "ribeirao-clara",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "3250",
+      "addr:street": "Avenida 21 de Janeiro",
+      "addr:suburb": "Centro",
+      "contact:instagram": "pousadablauberg",
+      "contact:phone": "+55 47 3387-5064",
+      "internet_access": "wlan",
+      "tourism": "guest_house",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/409359287",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-oma-helga",
+    "kind": "lodging",
+    "name": "Pousada Oma Helga",
+    "osm": "way/459659435",
+    "geo": {
+      "lat": -26.729115,
+      "lng": -49.175866
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "945",
+      "addr:street": "Rua Luiz Abry",
+      "addr:suburb": "Centro",
+      "contact:instagram": "pousadaomahelga",
+      "contact:phone": "+55 47 3387-2256",
+      "internet_access": "wlan",
+      "tourism": "guest_house",
+      "website": "https://pousadaoma.com"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/459659435",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-pomerode",
+    "kind": "lodging",
+    "name": "Pousada Pomerode",
+    "osm": "way/429226499",
+    "geo": {
+      "lat": -26.71549,
+      "lng": -49.171275
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "100",
+      "addr:street": "Rua Ricardo Eischtaedt",
+      "contact:instagram": "pousadapomerode",
+      "contact:phone": "+55 47 3387-1307;+55 47 99143-3344",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/429226499",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-rio-da-prata-eco",
+    "kind": "lodging",
+    "name": "Pousada Rio da Prata Eco",
+    "osm": "way/428999218",
+    "geo": {
+      "lat": -27.029062,
+      "lng": -49.094046
+    },
+    "neighborhood": null,
+    "region": "garcia",
+    "tags": {
+      "addr:housenumber": "170",
+      "addr:street": "Rua Minas da Prata",
+      "contact:phone": "+55 47 3336-1348",
+      "contact:website": "http://www.pousadariodaprataeco.com.br/",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/428999218",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-vila-germanica",
+    "kind": "lodging",
+    "name": "Pousada Vila Germânica",
+    "osm": "way/581736480",
+    "geo": {
+      "lat": -26.917666,
+      "lng": -49.085023
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "addr:housenumber": "1171",
+      "addr:street": "Rua João Pessoa",
+      "internet_access": "wlan",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/581736480",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pousada-villa-dom-carlos",
+    "kind": "lodging",
+    "name": "Pousada Villa Dom Carlos",
+    "osm": "node/4538697510",
+    "geo": {
+      "lat": -26.91297,
+      "lng": -49.085207
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4538697510",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pouse-bem",
+    "kind": "lodging",
+    "name": "Pouse Bem",
+    "osm": "node/12530032144",
+    "geo": {
+      "lat": -26.919823,
+      "lng": -49.088116
+    },
+    "neighborhood": "velha",
+    "region": "velha",
+    "tags": {
+      "addr:housenumber": "173",
+      "addr:street": "Rua Bruno Hering",
+      "addr:suburb": "Velha",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12530032144",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "quality-hotel",
+    "kind": "lodging",
+    "name": "Quality Hotel",
+    "osm": "way/352100643",
+    "geo": {
+      "lat": -26.935119,
+      "lng": -49.067514
+    },
+    "neighborhood": "vila-formosa",
+    "region": "garcia",
+    "tags": {
+      "addr:housenumber": "670",
+      "addr:street": "Rua Hermann Huscher",
+      "addr:suburb": "Vila Formosa",
+      "contact:instagram": "qualityhotelblumenau",
+      "contact:phone": "+55 47 3514-3587",
+      "contact:website": "https://letsatlantica.com.br/hotel/quality-hotel-blumenau",
+      "tourism": "hotel",
+      "wikidata": "Q111884696"
+    },
+    "wikidata": {
+      "id": "Q111884696",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/352100643",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q111884696",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "recanto-pomerano",
+    "kind": "lodging",
+    "name": "Recanto Pomerano",
+    "osm": "node/10538433986",
+    "geo": {
+      "lat": -26.799681,
+      "lng": -49.157899
+    },
+    "neighborhood": "testo-central",
+    "region": "pomerode",
+    "tags": {
+      "contact:phone": "+55 47 99279-3618",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10538433986",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "residence-duna-apart-hotel",
+    "kind": "lodging",
+    "name": "Residence Duna Apart-Hotel",
+    "osm": "way/486779394",
+    "geo": {
+      "lat": -26.906075,
+      "lng": -49.086676
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "577",
+      "addr:street": "Rua Theodoro Holtrup",
+      "contact:phone": "+55 47 3323-3003; +55 47 3323-3940",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/486779394",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "slaviero-essential",
+    "kind": "lodging",
+    "name": "Slaviero Essential",
+    "osm": "way/240641018",
+    "geo": {
+      "lat": -26.922899,
+      "lng": -49.063136
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "640",
+      "addr:street": "Rua 7 de Setembro",
+      "contact:phone": "+55 47 3326-5877",
+      "contact:website": "https://slavierohoteis.com.br/hoteis/slaviero-blumenau",
+      "internet_access": "wlan",
+      "rooms": "120",
+      "tourism": "hotel",
+      "wikidata": "Q111884694"
+    },
+    "wikidata": {
+      "id": "Q111884694",
+      "description": null,
+      "wikipedia_url": null,
+      "image": null
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/240641018",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q111884694",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "steinhausen-apart-hotel",
+    "kind": "lodging",
+    "name": "Steinhausen Apart Hotel",
+    "osm": "way/367177719",
+    "geo": {
+      "lat": -26.905203,
+      "lng": -49.066406
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "471",
+      "addr:street": "Rua Buenos Aires",
+      "contact:phone": "+55 47 3322-5276",
+      "contact:website": "https://hotelsteinhausen.com.br",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/367177719",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "stettin-suites",
+    "kind": "lodging",
+    "name": "Stettin Suítes",
+    "osm": "way/429222108",
+    "geo": {
+      "lat": -26.747752,
+      "lng": -49.173405
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "1269",
+      "addr:street": "Rua XV de Novembro",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 47 3387 0404;+55 47 99631 1313",
+      "contact:website": "https://hostelstettin.com.br",
+      "internet_access": "wlan",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/429222108",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "studios-422",
+    "kind": "lodging",
+    "name": "Studios 422",
+    "osm": "node/11635184355",
+    "geo": {
+      "lat": -26.733633,
+      "lng": -49.176678
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "internet_access": "wlan",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11635184355",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "suites-da-rota",
+    "kind": "lodging",
+    "name": "Suítes da Rota",
+    "osm": "node/14044927677",
+    "geo": {
+      "lat": -26.689629,
+      "lng": -49.176903
+    },
+    "neighborhood": "testo-alto",
+    "region": "pomerode",
+    "tags": {
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14044927677",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "the-town-house",
+    "kind": "lodging",
+    "name": "The Town House",
+    "osm": "way/361648616",
+    "geo": {
+      "lat": -26.921486,
+      "lng": -49.064092
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "80",
+      "addr:street": "Rua Curt Hering",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/361648616",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "unser-haus-suites",
+    "kind": "lodging",
+    "name": "Unser Haus Suítes",
+    "osm": "node/11985946746",
+    "geo": {
+      "lat": -26.741189,
+      "lng": -49.16348
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "218",
+      "addr:street": "Rua Bruno Ninow",
+      "addr:suburb": "Centro",
+      "contact:instagram": "unserhaussuite",
+      "contact:phone": "+55 47 99242-4579",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11985946746",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "village-du-lac",
+    "kind": "lodging",
+    "name": "Village du Lac",
+    "osm": "way/436178112",
+    "geo": {
+      "lat": -26.761344,
+      "lng": -49.177336
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "4222",
+      "addr:street": "Avenida 21 de Janeiro",
+      "addr:suburb": "Centro",
+      "contact:instagram": "villagedulachotel",
+      "contact:phone": "+55 47 3387-3401",
+      "contact:website": "https://villagedulachotel.com.br",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/436178112",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ville-d-lyon-apart-hotel",
+    "kind": "lodging",
+    "name": "Ville d'Lyon Apart Hotel",
+    "osm": "way/385350321",
+    "geo": {
+      "lat": -26.90788,
+      "lng": -49.083621
+    },
+    "neighborhood": "vila-nova",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "128",
+      "addr:street": "Rua Cruzeiro",
+      "contact:phone": "+55 47 3326-4827",
+      "contact:website": "http://villedlyon.com.br/",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/385350321",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

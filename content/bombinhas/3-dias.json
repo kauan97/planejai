@@ -45,6 +45,12 @@
       "consultadoEm": "2026-12-03"
     }
   ],
+  "resumo": [
+    "Base no **Centro e Quatro Ilhas**, a única região a pé, e um bairro da península por dia.",
+    "Vento sul pede Bombas e o Centro; nordeste, Zimbros ou o Mar de Dentro do Canto Grande.",
+    "Snorkel, mergulho e barco no dia de mar mais calmo; com chuva, junte dois museus pequenos."
+  ],
+  "capa": "mirante-jose-estevao-filho",
   "blocos": [
     {
       "tipo": "texto",

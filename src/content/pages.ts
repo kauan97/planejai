@@ -115,7 +115,13 @@ export const GUIDES_PATH = "/destinos";
  * bundles the guides' text). `city`: the hub, or the only guide of a city without one. `byKind`: the guide
  * about one kind of place, linked from that place's "⋯" menu.
  */
-export type GuideLinks = Record<string, { city: { href: string; label: string }; byKind: Partial<Record<string, { href: string; label: string }>> }>;
+/** Guides that answer a trait of the trip (06/12/2026): picked by rule in the itinerary summary (tripGuides). */
+export const TRIP_TOPICS = { kids: "com-criancas", rain: "chuva", january: "janeiro", carnival: "carnaval", winter: "inverno" } as const;
+export type TripTopic = keyof typeof TRIP_TOPICS;
+export type GuideLinks = Record<
+  string,
+  { city: { href: string; label: string }; byKind: Partial<Record<string, { href: string; label: string }>>; byTopic: Partial<Record<TripTopic, { href: string; label: string }>> }
+>;
 
 const KIND_GUIDES: Record<string, { pagina: string; label: (city: string) => string }> = { trail: { pagina: "trilhas", label: (city) => `Guia de trilhas de ${city}` } };
 
@@ -130,7 +136,12 @@ export function guideLinks(): GuideLinks {
       const p = c.pages.find((x) => x.pagina === g.pagina);
       if (p) byKind[kind] = { href: contentPath(p), label: g.label(areaName(c.destino, true)) };
     }
-    out[c.destino] = { city, byKind };
+    const byTopic: GuideLinks[string]["byTopic"] = {};
+    for (const [topic, pagina] of Object.entries(TRIP_TOPICS) as [TripTopic, string][]) {
+      const p = c.pages.find((x) => x.pagina === pagina);
+      if (p) byTopic[topic] = { href: contentPath(p), label: p.h1 };
+    }
+    out[c.destino] = { city, byKind, byTopic };
   }
   return out;
 }
@@ -179,3 +190,51 @@ export const hasPlacePage = (destino: string, id: string) => Boolean(findPlacePa
 /** Guides that show this place in a "lugares" block (the place page links back to them). */
 export const guidesCiting = (destino: string, id: string) =>
   CONTENT_PAGES.filter((p) => p.blocos.some((b) => b.tipo === "lugares" && (b.destino ?? p.destino) === destino && b.ids.includes(id)));
+
+/**
+ * /destinos showcase (06/12/2026, ux-critic + seo-critic, approved by the tech lead): what kind of guide a
+ * page is (a badge with words people search, never a code), and the order of a city's guides by intent.
+ */
+export type GuideKindIcon = "compass" | "calendar" | "house" | "users" | "waves" | "mountain" | "ticket" | "cloudRain" | "bus" | "wind" | "sun" | "thermometer" | "route" | "lightbulb" | "bookOpen";
+export type GuideKind = { label: string; icon: GuideKindIcon; order: number };
+
+const FROM_CITY: Record<string, string> = { curitiba: "Curitiba", "porto-alegre": "Porto Alegre", "sao-paulo": "São Paulo" };
+const SEASONS: Record<string, string> = { janeiro: "Janeiro", carnaval: "Carnaval", inverno: "Inverno", "quando-ir": "Quando ir", "verao-com-criancas": "Verão com crianças" };
+
+export function guideKind(p: Pick<ContentPage, "pagina">): GuideKind {
+  const s = p.pagina;
+  const days = /^(\d+)-dias$/.exec(s);
+  if (s === "o-que-fazer") return { label: "O que fazer", icon: "compass", order: 0 };
+  if (days) return { label: `Roteiro de ${days[1]} dias`, icon: "calendar", order: 1 };
+  if (s === "fim-de-semana") return { label: "Fim de semana", icon: "calendar", order: 1 };
+  if (s === "onde-ficar") return { label: "Onde ficar", icon: "house", order: 2 };
+  if (s === "com-criancas") return { label: "Com crianças", icon: "users", order: 3 };
+  if (s === "praias") return { label: "Praias", icon: "waves", order: 4 };
+  if (s === "trilhas" || s === "cachoeiras") return { label: s === "trilhas" ? "Trilhas" : "Cachoeiras", icon: "mountain", order: 4 };
+  if (s === "beto-carrero") return { label: "Parque temático", icon: "ticket", order: 4 };
+  if (s in SEASONS) return { label: SEASONS[s]!, icon: s === "inverno" ? "thermometer" : s === "quando-ir" || s === "carnaval" ? "calendar" : "sun", order: 5 };
+  if (s.startsWith("feriados")) return { label: "Feriados", icon: "calendar", order: 5 };
+  if (s === "chuva") return { label: "Dia de chuva", icon: "cloudRain", order: 6 };
+  if (s === "sem-carro") return { label: "Sem carro", icon: "bus", order: 6 };
+  if (s === "lado-da-ilha-vento") return { label: "Vento e praia", icon: "wind", order: 6 };
+  if (s.startsWith("saindo-de-")) return { label: `Saindo de ${FROM_CITY[s.slice(10)] ?? s.slice(10)}`, icon: "route", order: 7 };
+  if (s === "dicas") return { label: "Dicas", icon: "lightbulb", order: 8 };
+  return { label: "Guia", icon: "bookOpen", order: 9 };
+}
+
+/** A city's guides in the order people look for them (what to do, N days, where to stay, kids, then the rest). */
+export const byIntent = (pages: ContentPage[]) => [...pages].sort((a, b) => guideKind(a).order - guideKind(b).order || a.h1.localeCompare(b.h1, "pt"));
+
+/**
+ * The city's photo on /destinos (a low band over the city's guides): an iconic place with a reviewed photo,
+ * never reused as a guide's `capa` in the same city (content.test.ts).
+ */
+export const CITY_COVERS: Partial<Record<ContentPage["destino"], string>> = {
+  florianopolis: "ponte-hercilio-luz",
+  "balneario-camboriu": "praia-central-centro",
+  bombinhas: "mirante-do-morro-do-macaco",
+  urubici: "morro-da-igreja",
+};
+
+/** Order of the cities on /destinos: the most searched first, the state-wide guides last. */
+export const SHOWCASE_ORDER: ContentPage["destino"][] = ["florianopolis", "balneario-camboriu", "bombinhas", "urubici"];

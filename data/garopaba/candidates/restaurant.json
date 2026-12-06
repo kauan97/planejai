@@ -1,0 +1,1364 @@
+[
+  {
+    "id": "al-andaluz",
+    "kind": "restaurant",
+    "name": "Al Andaluz",
+    "osm": "node/11375423667",
+    "geo": {
+      "lat": -28.022894,
+      "lng": -48.619038
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11375423667",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "al-garve",
+    "kind": "restaurant",
+    "name": "Al Garve",
+    "osm": "node/2632431180",
+    "geo": {
+      "lat": -28.02412,
+      "lng": -48.620251
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2632431180",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "benedito-pittigliani",
+    "kind": "restaurant",
+    "name": "Benedito Pittigliani",
+    "osm": "node/6362698892",
+    "geo": {
+      "lat": -28.265334,
+      "lng": -48.687282
+    },
+    "neighborhood": "vila-nova",
+    "region": "imbituba",
+    "tags": {
+      "addr:housenumber": "385",
+      "addr:street": "Avenida Estrela",
+      "addr:suburb": "Vila Nova",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6362698892",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bigodes-bar-e-restaurante",
+    "kind": "restaurant",
+    "name": "Bigodes Bar e Restaurante",
+    "osm": "way/660514410",
+    "geo": {
+      "lat": -27.959772,
+      "lng": -48.626324
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514410",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cabocla-bistro",
+    "kind": "restaurant",
+    "name": "Cabocla Bistrô",
+    "osm": "node/9609312572",
+    "geo": {
+      "lat": -28.023555,
+      "lng": -48.613645
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9609312572",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-bar",
+    "kind": "restaurant",
+    "name": "Cachoeira Bar",
+    "osm": "node/6983513871",
+    "geo": {
+      "lat": -27.976464,
+      "lng": -48.643324
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983513871",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "caminho-das-praias",
+    "kind": "restaurant",
+    "name": "Caminho das Praias",
+    "osm": "way/518891920",
+    "geo": {
+      "lat": -28.130122,
+      "lng": -48.691888
+    },
+    "neighborhood": "aracatuba",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/518891920",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cantina-do-doce",
+    "kind": "restaurant",
+    "name": "Cantina do Doce",
+    "osm": "node/6181693470",
+    "geo": {
+      "lat": -28.155321,
+      "lng": -48.654503
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6181693470",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cantinho-da-dezinha",
+    "kind": "restaurant",
+    "name": "Cantinho da Dezinha",
+    "osm": "way/660514380",
+    "geo": {
+      "lat": -27.960167,
+      "lng": -48.625674
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514380",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "canto-da-praia-restaurante",
+    "kind": "restaurant",
+    "name": "Canto da Praia Restaurante",
+    "osm": "node/6983451884",
+    "geo": {
+      "lat": -27.974038,
+      "lng": -48.628756
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983451884",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-da-praia",
+    "kind": "restaurant",
+    "name": "Casa da Praia",
+    "osm": "node/10958237548",
+    "geo": {
+      "lat": -28.115283,
+      "lng": -48.651524
+    },
+    "neighborhood": "grama",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10958237548",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-de-carnes-assados-do-sul",
+    "kind": "restaurant",
+    "name": "Casa de Carnes Assados do Sul",
+    "osm": "node/10704294457",
+    "geo": {
+      "lat": -28.097582,
+      "lng": -48.671881
+    },
+    "neighborhood": "campo-d-una",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "phone": "+55 48 99111-4331"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10704294457",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "casa-do-padre",
+    "kind": "restaurant",
+    "name": "Casa do Padre",
+    "osm": "way/660290547",
+    "geo": {
+      "lat": -28.023959,
+      "lng": -48.613392
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660290547",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "chocolate-artesanal-garopaba",
+    "kind": "restaurant",
+    "name": "Chocolate Artesanal Garopaba",
+    "osm": "node/4643126272",
+    "geo": {
+      "lat": -28.003605,
+      "lng": -48.640709
+    },
+    "neighborhood": "areias-de-macacu",
+    "region": "norte",
+    "tags": {
+      "amenity": "cafe",
+      "cuisine": "coffee_shop"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4643126272",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-lanchonete-e-pizzaria-nova-brasilia",
+    "kind": "restaurant",
+    "name": "Churrascaria, Lanchonete e Pizzaria Nova Brasília",
+    "osm": "node/5714304221",
+    "geo": {
+      "lat": -28.215927,
+      "lng": -48.700886
+    },
+    "neighborhood": "nova-brasilia",
+    "region": "imbituba",
+    "tags": {
+      "addr:street": "Rua Cônego Itamar Luiz da Costa",
+      "addr:suburb": "Nova Brasília",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5714304221",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "coza-do-mar",
+    "kind": "restaurant",
+    "name": "Coza do Mar",
+    "osm": "node/5364328210",
+    "geo": {
+      "lat": -28.155306,
+      "lng": -48.654583
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364328210",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "cozinha-da-mamma",
+    "kind": "restaurant",
+    "name": "Cozinha da Mamma",
+    "osm": "way/660805587",
+    "geo": {
+      "lat": -28.023603,
+      "lng": -48.617675
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660805587",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "d-aquarius",
+    "kind": "restaurant",
+    "name": "d'Aquarius",
+    "osm": "node/4765632602",
+    "geo": {
+      "lat": -28.12492,
+      "lng": -48.650014
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "fish"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765632602",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "da-barra",
+    "kind": "restaurant",
+    "name": "Da Barra",
+    "osm": "node/5364328203",
+    "geo": {
+      "lat": -28.154825,
+      "lng": -48.655592
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rua Jovino Tomé Marques",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364328203",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "dedas-bar",
+    "kind": "restaurant",
+    "name": "Dédas Bar",
+    "osm": "node/6983466187",
+    "geo": {
+      "lat": -27.973568,
+      "lng": -48.637989
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983466187",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "delicia-de-cafe",
+    "kind": "restaurant",
+    "name": "Delícia de Café",
+    "osm": "node/10958237560",
+    "geo": {
+      "lat": -28.111333,
+      "lng": -48.655615
+    },
+    "neighborhood": "grama",
+    "region": "rosa",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10958237560",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ferrujao",
+    "kind": "restaurant",
+    "name": "Ferrujão",
+    "osm": "node/2632431003",
+    "geo": {
+      "lat": -28.075187,
+      "lng": -48.627163
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "contact:phone": "+55 48 3254-0050"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2632431003",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "garden-bistro",
+    "kind": "restaurant",
+    "name": "Garden Bistrô",
+    "osm": "node/13381232429",
+    "geo": {
+      "lat": -28.135427,
+      "lng": -48.669382
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13381232429",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "goen-temaki-lounge",
+    "kind": "restaurant",
+    "name": "Goen Temaki Lounge",
+    "osm": "node/4622306810",
+    "geo": {
+      "lat": -28.126679,
+      "lng": -48.648587
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Avenida Porto Novo",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4622306810",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "lanchone-tche",
+    "kind": "restaurant",
+    "name": "Lanchone Tche",
+    "osm": "node/13547599101",
+    "geo": {
+      "lat": -28.028401,
+      "lng": -48.620584
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "brazilian;burger;hot_dog;pasta;steak_house",
+      "diet:vegetarian": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13547599101",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "lua-marinha",
+    "kind": "restaurant",
+    "name": "Lua Marinha",
+    "osm": "way/483819717",
+    "geo": {
+      "lat": -28.116925,
+      "lng": -48.658186
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483819717",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "magia-do-trigo",
+    "kind": "restaurant",
+    "name": "Magia do Trigo",
+    "osm": "node/4622306811",
+    "geo": {
+      "lat": -28.121795,
+      "lng": -48.649689
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Estrada Geral da Praia do Rosa",
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4622306811",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mambembe-culinaria-etnica",
+    "kind": "restaurant",
+    "name": "Mambembe Culinária Étnica",
+    "osm": "node/3666232094",
+    "geo": {
+      "lat": -28.073507,
+      "lng": -48.627458
+    },
+    "neighborhood": "capao",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3666232094",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "manias-do-sul",
+    "kind": "restaurant",
+    "name": "Manias do Sul",
+    "osm": "node/13547601801",
+    "geo": {
+      "lat": -28.028286,
+      "lng": -48.620893
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13547601801",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "na-pureza",
+    "kind": "restaurant",
+    "name": "Na Pureza",
+    "osm": "node/4622306812",
+    "geo": {
+      "lat": -28.135144,
+      "lng": -48.64329
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4622306812",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "natural-arte-coffee-bar",
+    "kind": "restaurant",
+    "name": "Natural Arte Coffee Bar",
+    "osm": "node/6184106545",
+    "geo": {
+      "lat": -27.959809,
+      "lng": -48.626843
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6184106545",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "o-jangadeiro",
+    "kind": "restaurant",
+    "name": "O Jangadeiro",
+    "osm": "node/5404330674",
+    "geo": {
+      "lat": -28.24201,
+      "lng": -48.659922
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "restaurant",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5404330674",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "o-pastelao",
+    "kind": "restaurant",
+    "name": "O Pastelão",
+    "osm": "node/6182048438",
+    "geo": {
+      "lat": -28.02312,
+      "lng": -48.613185
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6182048438",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "parada-275",
+    "kind": "restaurant",
+    "name": "Parada 275",
+    "osm": "node/6827178556",
+    "geo": {
+      "lat": -28.140332,
+      "lng": -48.691391
+    },
+    "neighborhood": "aracatuba",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6827178556",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pizzaria-a-portenha",
+    "kind": "restaurant",
+    "name": "Pizzaria A Portenha",
+    "osm": "node/2632430231",
+    "geo": {
+      "lat": -28.025217,
+      "lng": -48.620041
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "308",
+      "addr:street": "Rua Prefeito João Orestes de Araújo",
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2632430231",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "pizzaria-galvani",
+    "kind": "restaurant",
+    "name": "Pizzaria Galvani",
+    "osm": "node/10158212421",
+    "geo": {
+      "lat": -28.26635,
+      "lng": -48.705867
+    },
+    "neighborhood": "porto-da-vila",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10158212421",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-cachoeira-do-macacu",
+    "kind": "restaurant",
+    "name": "Restaurante Cachoeira do Macacu",
+    "osm": "node/8997104816",
+    "geo": {
+      "lat": -28.018625,
+      "lng": -48.657448
+    },
+    "neighborhood": "macacu",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "phone": "+554899844-9078",
+      "website": "https://www.facebook.com/cachoeiradomacacugaropaba"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8997104816",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-casarao",
+    "kind": "restaurant",
+    "name": "Restaurante Casarão",
+    "osm": "way/485973814",
+    "geo": {
+      "lat": -28.135559,
+      "lng": -48.64284
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "fish"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/485973814",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-da-helena",
+    "kind": "restaurant",
+    "name": "Restaurante da Helena",
+    "osm": "node/10958237555",
+    "geo": {
+      "lat": -28.113192,
+      "lng": -48.653946
+    },
+    "neighborhood": "grama",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10958237555",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-do-maneca",
+    "kind": "restaurant",
+    "name": "Restaurante do Maneca",
+    "osm": "way/660514408",
+    "geo": {
+      "lat": -27.960227,
+      "lng": -48.626304
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514408",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-churrascaria-boi-preto",
+    "kind": "restaurant",
+    "name": "Restaurante e Churrascaria Boi Preto",
+    "osm": "node/10158213302",
+    "geo": {
+      "lat": -28.263707,
+      "lng": -48.703822
+    },
+    "neighborhood": "porto-da-vila",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10158213302",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-gamboa-mar",
+    "kind": "restaurant",
+    "name": "Restaurante Gamboa Mar",
+    "osm": "way/660514379",
+    "geo": {
+      "lat": -27.960091,
+      "lng": -48.626511
+    },
+    "neighborhood": "gamboa",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514379",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-graal-baleia-franca",
+    "kind": "restaurant",
+    "name": "Restaurante Graal Baleia Franca",
+    "osm": "way/416467189",
+    "geo": {
+      "lat": -28.103662,
+      "lng": -48.70263
+    },
+    "neighborhood": "penha",
+    "region": "rosa",
+    "tags": {
+      "addr:street": "Rodovia Governador Mário Covas",
+      "addr:suburb": "Penha",
+      "amenity": "restaurant",
+      "contact:website": "http://redegraal.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/416467189",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-humberto",
+    "kind": "restaurant",
+    "name": "Restaurante Humberto",
+    "osm": "node/10158212420",
+    "geo": {
+      "lat": -28.266116,
+      "lng": -48.705638
+    },
+    "neighborhood": "porto-da-vila",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10158212420",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-setenta-e-sete",
+    "kind": "restaurant",
+    "name": "Restaurante Setenta e Sete",
+    "osm": "way/660805585",
+    "geo": {
+      "lat": -28.023492,
+      "lng": -48.617863
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660805585",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-siriu-norte-bar",
+    "kind": "restaurant",
+    "name": "Restaurante Siriú Norte Bar",
+    "osm": "node/6983466185",
+    "geo": {
+      "lat": -27.973837,
+      "lng": -48.62877
+    },
+    "neighborhood": "siriu",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983466185",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "santorini",
+    "kind": "restaurant",
+    "name": "Santorini",
+    "osm": "node/4643167817",
+    "geo": {
+      "lat": -28.026297,
+      "lng": -48.623805
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:street": "Rua Francisco Pacheco de Souza",
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4643167817",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "shirahama-sushi",
+    "kind": "restaurant",
+    "name": "Shirahama Sushi",
+    "osm": "node/4787393172",
+    "geo": {
+      "lat": -28.023968,
+      "lng": -48.613729
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "japanese"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4787393172",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "ski-dunas-bar",
+    "kind": "restaurant",
+    "name": "Ski Dunas Bar",
+    "osm": "way/660514381",
+    "geo": {
+      "lat": -28.010495,
+      "lng": -48.638728
+    },
+    "neighborhood": "areias-de-macacu",
+    "region": "norte",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514381",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "taberna-do-pirata-burguer-house",
+    "kind": "restaurant",
+    "name": "Taberna do Pirata Burguer House",
+    "osm": "node/10604862322",
+    "geo": {
+      "lat": -28.097107,
+      "lng": -48.672155
+    },
+    "neighborhood": "campo-d-una",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10604862322",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "tartaruga",
+    "kind": "restaurant",
+    "name": "Tartaruga",
+    "osm": "way/660245553",
+    "geo": {
+      "lat": -28.15413,
+      "lng": -48.655109
+    },
+    "neighborhood": "barra-do-ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "seafood",
+      "internet_access": "yes",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660245553",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "tasca-dos-acores",
+    "kind": "restaurant",
+    "name": "Tasca dos Açores",
+    "osm": "way/1112998872",
+    "geo": {
+      "lat": -28.023558,
+      "lng": -48.616716
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "portuguese;regional;fish;seafood",
+      "outdoor_seating": "yes",
+      "phone": "+55 48 99108-3322"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1112998872",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "tigre-asiatico",
+    "kind": "restaurant",
+    "name": "Tigre Asiático",
+    "osm": "node/4765633642",
+    "geo": {
+      "lat": -28.12516,
+      "lng": -48.64946
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "asian"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765633642",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "urucum-lounge",
+    "kind": "restaurant",
+    "name": "Urucum Lounge",
+    "osm": "node/4765682064",
+    "geo": {
+      "lat": -28.121047,
+      "lng": -48.65738
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765682064",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "vere-pizza",
+    "kind": "restaurant",
+    "name": "Vere Pizza",
+    "osm": "node/4643158087",
+    "geo": {
+      "lat": -28.034355,
+      "lng": -48.623494
+    },
+    "neighborhood": "pinguirito",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4643158087",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "z12-pub-sushi",
+    "kind": "restaurant",
+    "name": "Z12 Pub Sushi",
+    "osm": "way/660805586",
+    "geo": {
+      "lat": -28.023743,
+      "lng": -48.617347
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660805586",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "zanoni",
+    "kind": "restaurant",
+    "name": "Zanoni",
+    "osm": "way/661212112",
+    "geo": {
+      "lat": -28.04609,
+      "lng": -48.626543
+    },
+    "neighborhood": "palhocinha",
+    "region": "centro",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue;seafood;sushi"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661212112",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

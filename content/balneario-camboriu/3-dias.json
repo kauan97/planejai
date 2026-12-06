@@ -55,6 +55,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Base em **Pioneiros**, na ponta norte da orla, o lado mais perto de Penha.",
+    "Praia no 1º dia, Beto Carrero inteiro no 2º e orla leve no 3º, antes da volta.",
+    "Com chuva, aquário e museu de carros na Barra Sul; com bebê, troque o parque por bondinho e praia."
+  ],
+  "capa": "praia-do-buraco",
   "blocos": [
     {
       "tipo": "texto",

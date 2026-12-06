@@ -1,0 +1,173 @@
+[
+  {
+    "id": "citycar",
+    "kind": "car_rental",
+    "name": "Citycar",
+    "osm": "way/593401085",
+    "geo": {
+      "lat": -26.913366,
+      "lng": -49.056956
+    },
+    "neighborhood": "vorstadt",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "869",
+      "addr:street": "Rua Itajaí",
+      "amenity": "car_rental",
+      "contact:phone": "+55 47 3331-3870",
+      "contact:website": "https://citycaraluguel.com.br"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/593401085",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "fast",
+    "kind": "car_rental",
+    "name": "Fast",
+    "osm": "node/10822338210",
+    "geo": {
+      "lat": -26.910374,
+      "lng": -49.07221
+    },
+    "neighborhood": "victor-konder",
+    "region": "centro",
+    "tags": {
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10822338210",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "locarx",
+    "kind": "car_rental",
+    "name": "Locarx",
+    "osm": "node/13785846278",
+    "geo": {
+      "lat": -26.918492,
+      "lng": -49.069451
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "car_rental",
+      "contact:phone": "+55 47 3092-0000",
+      "description": "Aluguel de Carros"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13785846278",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "movami",
+    "kind": "car_rental",
+    "name": "Movami",
+    "osm": "node/6032273089",
+    "geo": {
+      "lat": -26.884199,
+      "lng": -49.145367
+    },
+    "neighborhood": "badenfurt",
+    "region": "norte",
+    "tags": {
+      "amenity": "car_rental",
+      "contact:phone": "0800 642 8461"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6032273089",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "movida-rent-a-car",
+    "kind": "car_rental",
+    "name": "movida rent a car",
+    "osm": "way/416788887",
+    "geo": {
+      "lat": -26.916969,
+      "lng": -49.063337
+    },
+    "neighborhood": "ponta-aguda",
+    "region": "centro",
+    "tags": {
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/416788887",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "the-best",
+    "kind": "car_rental",
+    "name": "The Best",
+    "osm": "way/457720299",
+    "geo": {
+      "lat": -26.924023,
+      "lng": -49.059828
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "addr:housenumber": "255",
+      "addr:street": "Rua 7 de Setembro",
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/457720299",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "unidas",
+    "kind": "car_rental",
+    "name": "Unidas",
+    "osm": "node/9328367780",
+    "geo": {
+      "lat": -26.918689,
+      "lng": -49.07005
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "car_rental",
+      "contact:website": "http://www.unidas.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9328367780",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

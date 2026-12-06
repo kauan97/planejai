@@ -40,6 +40,11 @@
       "consultadoEm": "2026-12-03"
     }
   ],
+  "resumo": [
+    "O mais rápido é o **avião**, com voo direto de Guarulhos, Congonhas e Viracopos.",
+    "De carro, cerca de 700 km: um dia inteiro em cada sentido, com dez pedágios.",
+    "Ônibus noturno do Tietê à Rita Maria poupa uma diária, mas o 1º dia rende pouco."
+  ],
   "blocos": [
     {
       "tipo": "texto",

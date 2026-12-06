@@ -40,6 +40,12 @@
       "consultadoEm": "2026-11-09"
     }
   ],
+  "resumo": [
+    "Fique no **Centro**, na Lagoa da Conceição ou em Canasvieiras, perto de um terminal.",
+    "Ônibus não aceita dinheiro: use cartão, que integra, o app Floripa no Ponto ou Pix.",
+    "Um passeio longe por dia; no Sul, a espera pelo aplicativo pode ser longa."
+  ],
+  "capa": "catedral-metropolitana",
   "blocos": [
     {
       "tipo": "texto",

@@ -67,20 +67,66 @@ const BC_ROUGH = new Set(["praia-do-buraco", "praia-de-taquarinhas", "praia-do-e
  */
 /** `rough`: strong surf or dangerous for swimming (kept from children and from "mar agitado, não"). */
 /** `noSunset`: never a sunset stop (controlled access with visiting hours; the way back is a mountain road in the dark). */
-export type LocalFacts = { beachAccess: Record<string, BeachAccess>; naturism: Set<string>; crowded: Set<string>; rough: Set<string>; noSunset: Set<string> };
+/**
+ * `signatureCuisine`: the food the place is known for (OSM `cuisine` values). Meals with it get a bonus even when the
+ * traveler did not ask for "comida da região": three pizzerias in a row in Blumenau read as a generic trip (05/12/2026).
+ */
+export type LocalFacts = {
+  beachAccess: Record<string, BeachAccess>;
+  naturism: Set<string>;
+  crowded: Set<string>;
+  rough: Set<string>;
+  noSunset: Set<string>;
+  signatureCuisine?: RegExp;
+  /** Places that are the point of the season ("MM-DD" window): a lighter day in it anchors there (whales in Garopaba). */
+  seasonSpots?: { ids: Set<string>; from: string; to: string };
+};
 const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set(), rough: new Set(), noSunset: new Set() };
+const SEAFOOD = /seafood|fish|oyster/;
 
 /**
  * Morro da Igreja: access controlled by the ICMBio (Parque Nacional de São Joaquim), with booking and visiting
  * hours (a guide says 8h–17h, to be confirmed) and ~35 min of mountain road back (travel-critic, 03/12/2026).
  */
 const URUBICI_NO_SUNSET = new Set(["morro-da-igreja"]);
+/**
+ * Spitzkopf: 4–5 h trail with weekend morning hours (summit 8h–12h30, NSC Total 30/03/2023, to be confirmed),
+ * never a sunset stop (travel-critic, 05/12/2026).
+ */
+const BLUMENAU_NO_SUNSET = new Set(["spitzkopf"]);
+
+/**
+ * Garopaba + Imbituba (travel-critic, 05/12/2026). Rough: Silveira and Ferrugem (surf, "mar agitado", confirmed
+ * by the tech lead on 05/12/2026), plus the beaches our own draft review already closed to children under 12 (Ribanceira,
+ * Ouvidor, Vermelha, Siriú). Praia Vermelha: ~1,3 km trail, no road (blogs; review).
+ * Barra da Ferrugem viewpoint (noSunset) faces the sea to the east: the sun sets behind the hills (review).
+ */
+const GAROPABA_ROUGH = new Set(["praia-do-silveira", "praia-da-ferrugem", "praia-da-ribanceira", "praia-do-ouvidor", "praia-vermelha", "praia-do-siriu"]);
+const GAROPABA_BEACH_ACCESS: Record<string, BeachAccess> = {
+  "praia-vermelha": { access: "trail", note: "Acesso por trilha (cerca de 1,3 km)", review: true },
+};
 
 export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
-  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: new Set() },
-  urubici: { ...NONE, noSunset: URUBICI_NO_SUNSET },
-  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH },
-  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set() },
+  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD },
+  urubici: { ...NONE, noSunset: URUBICI_NO_SUNSET, signatureCuisine: /trout|fondue|regional/ },
+  bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, signatureCuisine: SEAFOOD },
+  "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD },
+  // 05/12/2026: no curated access, naturism or rough-sea list yet (to fill during curation).
+  blumenau: { ...NONE, noSunset: BLUMENAU_NO_SUNSET, signatureCuisine: /german/ },
+  garopaba: {
+    ...NONE,
+    beachAccess: GAROPABA_BEACH_ACCESS,
+    rough: GAROPABA_ROUGH,
+    noSunset: new Set(["barra-da-ferrugem"]),
+    signatureCuisine: SEAFOOD,
+    // Right whale season, seen from land, July to November, peak in September (NSC Total, nsctotal.com.br/?p=7180209, read
+    // 06/12/2026; it names Praia do Rosa and the deck of the Centro Nacional de Conservação da Baleia Franca).
+    seasonSpots: {
+      ids: new Set(["praia-da-vigia", "praia-do-rosa", "armacao-baleeira", "mirante-garopaba", "mirante-das-baleias-francas", "projeto-baleia-franca"]),
+      from: "07-01",
+      to: "11-30",
+    },
+  },
 };
 
 export const localFactsOf = (id: DestinationId): LocalFacts => LOCAL_FACTS[id] ?? NONE;

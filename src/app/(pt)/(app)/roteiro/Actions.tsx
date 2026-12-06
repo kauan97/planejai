@@ -4,6 +4,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
 import { track } from "../_ui/track";
+import { signalEngaged } from "./FeedbackBox";
+import { prepareShortLink, requestShortCode, shortShareUrl } from "./short-link";
+import { shareQuery } from "@/prototype/share-query";
 
 /**
  * The link others get: "só para ver" (ver=1), without this device's saved-trip id, through /r so the
@@ -12,14 +15,11 @@ import { track } from "../_ui/track";
 export function viewLink(via: "wa" | "link" | "pdf"): string {
   const url = new URL(window.location.href);
   url.pathname = url.pathname.replace(/\/roteiro$/, "/r");
-  url.searchParams.delete("salva");
-  url.searchParams.delete("via");
-  url.searchParams.set("ver", "1");
-  url.searchParams.set("via", via);
+  url.search = shareQuery(url.searchParams, via);
   return url.toString();
 }
 
-const destinoNow = () => new URLSearchParams(window.location.search).get("destino") ?? undefined;
+const destinoNow = () => new URLSearchParams(window.location.search).get("destino") ?? "florianopolis";
 
 /**
  * Two actions only: "Baixar PDF" and "Compartilhar". On phones the native share sheet already has
@@ -28,6 +28,8 @@ const destinoNow = () => new URLSearchParams(window.location.search).get("destin
 export function Actions({ title, icons }: { title: string; icons: { download: ReactNode; share: ReactNode; check: ReactNode; whatsapp: ReactNode } }) {
   const [copied, setCopied] = useState(false);
   const [menu, setMenu] = useState(false);
+  const [preparing, setPreparing] = useState(false);
+  const [waUrl, setWaUrl] = useState<string | null>(null);
   const A = useI18n().t.actions;
   // "Baixar PDF" is the print dialog: counted on beforeprint, so Ctrl+P / the browser menu count too.
   useEffect(() => {
@@ -36,17 +38,40 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
     return () => window.removeEventListener("beforeprint", onPrint);
   }, []);
 
+  // Short link + QR code first (max ~1.5 s), then the print dialog once the layout has painted.
+  const printPdf = async () => {
+    if (preparing) return;
+    setPreparing(true);
+    signalEngaged("pdf");
+    await prepareShortLink();
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    setPreparing(false);
+    window.print();
+  };
+
+  // Short link (/r/<code>) when it is ready in time: the request starts when the finger touches the button or
+  // the menu opens, and the tap never waits more than ~0.6 s (Safari drops the share sheet after a long wait).
   const share = async () => {
     if (navigator.share) {
       track("compartilhar", destinoNow());
-      await navigator.share({ title, url: viewLink("link") }).catch(() => {});
+      signalEngaged("share");
+      const url = (await shortShareUrl("link")) ?? viewLink("link");
+      await navigator.share({ title, url }).catch(() => {});
       return;
+    }
+    if (!menu) {
+      setWaUrl(null);
+      requestShortCode();
+      // Fills the WhatsApp link ahead, since the anchor's href has to be ready when it is clicked.
+      void shortShareUrl("wa", 1500).then((url) => setWaUrl(url));
     }
     setMenu((open) => !open);
   };
   const copy = async () => {
     track("compartilhar", destinoNow());
-    await navigator.clipboard.writeText(viewLink("link")).catch(() => {});
+    signalEngaged("share");
+    const url = (await shortShareUrl("link")) ?? viewLink("link");
+    await navigator.clipboard.writeText(url).catch(() => {});
     setCopied(true);
     setTimeout(() => {
       setCopied(false);
@@ -56,12 +81,22 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
 
   return (
     <div className={s.actions}>
-      <button type="button" className={s.btn} onClick={() => window.print()} title={A.pdfTitle}>
+      {/* The code request starts when the finger touches the button (product-critic, 06/12/2026): by the click it is
+          usually there, so the print dialog opens almost at once (Safari is touchy about a late print()). */}
+      <button type="button" className={s.btn} onClick={printPdf} onPointerDown={() => void requestShortCode()} onFocus={() => void requestShortCode()} title={A.pdfTitle} aria-disabled={preparing}>
         {icons.download}
-        {A.pdf}
+        {preparing ? A.pdfPreparing : A.pdf}
       </button>
       <div className={s.shareWrap}>
-        <button type="button" className={`${s.btnSoft} ${s.fill}`} onClick={share} aria-expanded={menu} aria-haspopup="menu">
+        <button
+          type="button"
+          className={`${s.btnSoft} ${s.fill}`}
+          onPointerDown={() => void requestShortCode()}
+          onFocus={() => void requestShortCode()}
+          onClick={share}
+          aria-expanded={menu}
+          aria-haspopup="menu"
+        >
           {icons.share}
           {A.share}
         </button>
@@ -78,8 +113,9 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
               rel="noopener noreferrer"
               onClick={(e) => {
                 // Built on click: the link carries the current state of the trip.
-                e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${title}\n${viewLink("wa")}`)}`;
+                e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${title}\n${waUrl ?? viewLink("wa")}`)}`;
                 track("compartilhar", destinoNow());
+                signalEngaged("share");
                 setMenu(false);
               }}
             >

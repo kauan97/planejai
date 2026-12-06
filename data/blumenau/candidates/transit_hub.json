@@ -1,0 +1,296 @@
+[
+  {
+    "id": "aeroporto-regional-de-blumenau",
+    "kind": "transit_hub",
+    "name": "Aeroporto Regional de Blumenau",
+    "osm": "way/293802297",
+    "geo": {
+      "lat": -26.831882,
+      "lng": -49.093562
+    },
+    "neighborhood": "itoupava-central",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "4505",
+      "addr:street": "Rua Doutor Pedro Zimmermann",
+      "aeroway": "aerodrome",
+      "iata": "BNU",
+      "wikidata": "Q9585722",
+      "wikipedia": "pt:Aeroporto de Blumenau"
+    },
+    "wikidata": {
+      "id": "Q9585722",
+      "description": "Aeroporto regional brasileiro",
+      "wikipedia_url": "https://pt.wikipedia.org/wiki/Aeroporto_de_Blumenau",
+      "image": {
+        "file": "Aeroporto de Blumenau.jpg",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Aeroporto_de_Blumenau.jpg/1280px-Aeroporto_de_Blumenau.jpg",
+        "width": 1280,
+        "height": 720,
+        "page_url": "https://commons.wikimedia.org/wiki/File:Aeroporto_de_Blumenau.jpg",
+        "author": "Filipe Rosenbrock",
+        "license": "Attribution",
+        "license_url": null
+      }
+    },
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/293802297",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "wikidata",
+        "ref": "https://www.wikidata.org/wiki/Q9585722",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-aterro",
+    "kind": "transit_hub",
+    "name": "Terminal Aterro",
+    "osm": "way/335168598",
+    "geo": {
+      "lat": -26.870504,
+      "lng": -49.09549
+    },
+    "neighborhood": "salto-do-norte",
+    "region": "norte",
+    "tags": {
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/335168598",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-da-fortaleza",
+    "kind": "transit_hub",
+    "name": "Terminal da Fortaleza",
+    "osm": "way/133189074",
+    "geo": {
+      "lat": -26.880159,
+      "lng": -49.067798
+    },
+    "neighborhood": "fortaleza",
+    "region": "norte",
+    "tags": {
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/133189074",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-da-itoupava-ricardo-hertel",
+    "kind": "transit_hub",
+    "name": "Terminal da Itoupava Ricardo Hertel",
+    "osm": "way/529783433",
+    "geo": {
+      "lat": -26.798226,
+      "lng": -49.084866
+    },
+    "neighborhood": "itoupava-central",
+    "region": "norte",
+    "tags": {
+      "amenity": "bus_station",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/529783433",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-da-velha",
+    "kind": "transit_hub",
+    "name": "Terminal da Velha",
+    "osm": "way/284281539",
+    "geo": {
+      "lat": -26.934556,
+      "lng": -49.130112
+    },
+    "neighborhood": "velha-central",
+    "region": "velha",
+    "tags": {
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/284281539",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-do-agua-verde",
+    "kind": "transit_hub",
+    "name": "Terminal do Água Verde",
+    "osm": "way/529782310",
+    "geo": {
+      "lat": -26.906055,
+      "lng": -49.132242
+    },
+    "neighborhood": "agua-verde",
+    "region": "velha",
+    "tags": {
+      "addr:street": "Rua General Osório",
+      "amenity": "bus_station",
+      "internet_access": "wlan",
+      "start_date": "2023-04-02",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/529782310",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-fonte",
+    "kind": "transit_hub",
+    "name": "Terminal Fonte",
+    "osm": "way/133189072",
+    "geo": {
+      "lat": -26.92859,
+      "lng": -49.057497
+    },
+    "neighborhood": "garcia",
+    "region": "garcia",
+    "tags": {
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/133189072",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-garcia",
+    "kind": "transit_hub",
+    "name": "Terminal Garcia",
+    "osm": "way/335168599",
+    "geo": {
+      "lat": -26.962363,
+      "lng": -49.065285
+    },
+    "neighborhood": "da-gloria",
+    "region": "garcia",
+    "tags": {
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/335168599",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-proeb",
+    "kind": "transit_hub",
+    "name": "Terminal Proeb",
+    "osm": "way/96766979",
+    "geo": {
+      "lat": -26.911731,
+      "lng": -49.080731
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bus_station",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/96766979",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-rodoviario-de-passageiros-prefeito-hercilio-deeke",
+    "kind": "transit_hub",
+    "name": "Terminal Rodoviário de Passageiros Prefeito Hercílio Deeke",
+    "osm": "way/99012920",
+    "geo": {
+      "lat": -26.895241,
+      "lng": -49.071759
+    },
+    "neighborhood": "itoupava-norte",
+    "region": "norte",
+    "tags": {
+      "addr:housenumber": "1222",
+      "addr:street": "Rua 2 de Setembro",
+      "amenity": "bus_station",
+      "contact:phone": "+55 47 3323-2155",
+      "internet_access": "wlan"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/99012920",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "terminal-rodoviario-reimundo-volkmann",
+    "kind": "transit_hub",
+    "name": "Terminal Rodoviário Reimundo Volkmann",
+    "osm": "way/538621443",
+    "geo": {
+      "lat": -26.739252,
+      "lng": -49.17361
+    },
+    "neighborhood": "centro-pomerode",
+    "region": "pomerode",
+    "tags": {
+      "addr:housenumber": "100",
+      "addr:street": "Rua dos Atiradores",
+      "addr:suburb": "Centro",
+      "amenity": "bus_station",
+      "contact:phone": "+55 47 3394-1484",
+      "opening_hours": "Mo-Fr 07:15-11:30, 12:45-19:00; Sa-Su 07:30-19:00",
+      "start_date": "2004-06-27",
+      "wheelchair": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/538621443",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

@@ -50,6 +50,11 @@
       "consultadoEm": "2026-12-03"
     }
   ],
+  "resumo": [
+    "De carro, cerca de **300 km**: quase quatro horas pela BR-376 e pela BR-101.",
+    "Ônibus até a Rita Maria, no Centro, serve a quem fica no Centro ou na Lagoa.",
+    "Avião quase nunca compensa: os aeroportos ficam a menos de 300 km em linha reta."
+  ],
   "blocos": [
     {
       "tipo": "texto",

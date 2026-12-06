@@ -261,6 +261,9 @@ export const pt = {
       "praia-da-estrela": "Acesso por trilha (trilha ecológica de Penha)",
       "praia-da-paciencia": "Acesso por trilha (trilha ecológica de Penha)",
     },
+    garopaba: {
+      "praia-vermelha": "Acesso por trilha (cerca de 1,3 km)",
+    },
   } as Record<string, Record<string, string>>,
   /** Title and pitch of each version (archetypes.ts), by destination and id. */
   archetypes: {
@@ -284,6 +287,16 @@ export const pt = {
       agito: { title: "Agito na Avenida Atlântica", pitch: "Barra Sul, roda-gigante, bondinho do Unipraias e noite animada, quase tudo a pé" },
       familia: { title: "Família em Pioneiros", pitch: "Ponta norte da orla, mais calma, perto da Praia dos Amores e com saída fácil para Penha" },
       sossego: { title: "Sossego na Interpraias", pitch: "Praias agrestes de Taquaras e Estaleiro, mar azul e pousadas tranquilas, a 15 minutos do Centro de BC" },
+    },
+    blumenau: {
+      germanica: { title: "Centro e Vila Germânica", pitch: "Rua XV, casas enxaimel, cervejarias e a Vila Germânica, quase tudo perto" },
+      pomerode: { title: "Pomerode, a cidade mais alemã", pitch: "Ritmo de interior, rota do enxaimel, café colonial e o zoológico, a 30 minutos de Blumenau" },
+      natureza: { title: "Natureza no Garcia", pitch: "Base perto do Parque das Nascentes e do Spitzkopf, com cachoeiras e trilhas de Mata Atlântica" },
+    },
+    garopaba: {
+      rosa: { title: "Praia do Rosa", pitch: "Pousadas no morro, trilhas até a praia, restaurantes caprichados e a Lagoa de Ibiraquera" },
+      familia: { title: "Família no Centro de Garopaba", pitch: "Enseada de mar mais calmo, centrinho com tudo a pé e saída para as outras praias" },
+      silveira: { title: "Surfe e trilhas no Silveira", pitch: "Ondas do Silveira, trilha da Praia da Gamboa e a Ferrugem perto para a noite" },
     },
   } as Record<DestinationId, Record<string, { title: string; pitch: string }>>,
 };

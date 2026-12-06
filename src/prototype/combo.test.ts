@@ -4,17 +4,26 @@ import { loadDestination } from "./data";
 import { buildItinerary, buildVersions, itineraryCosts } from "./engine";
 import type { TripParams } from "./params";
 import { DEFAULTS } from "./query";
+import { DESTINATION_IDS } from "../data/destinations";
+import { COMBO_PAIRS } from "./combo-pairs";
 
-for (const id of ["florianopolis", "bombinhas", "balneario-camboriu"] as const) loadDestination(id);
+for (const id of DESTINATION_IDS) loadDestination(id);
 const trip = (patch: Partial<TripParams>): TripParams => ({ ...DEFAULTS, destino: "florianopolis", com: "bombinhas", dias: 7, mes: 3, inicio: "2027-03-08", ...patch }) as TripParams;
 
 describe("combined trips, stage A (05/12/2026)", () => {
-  it("only the coast pairs, only with enough days for 2 nights each", () => {
+  it("any pair of listed cities, only with enough days for 2 nights each", () => {
     expect(isCombo(trip({}))).toBe(true);
     expect(isCombo(trip({ dias: 4 }))).toBe(false);
-    expect(isCombo(trip({ com: "urubici" }))).toBe(false);
+    expect(isCombo(trip({ com: "urubici", dias: 5 }))).toBe(false);
     expect(isCombo(trip({ com: "florianopolis" }))).toBe(false);
-    expect(combinableWith("bombinhas").sort()).toEqual(["balneario-camboriu", "florianopolis"]);
+    // Every listed city combines (tech lead, 05/12/2026; Blumenau and Garopaba listed on 06/12/2026).
+    expect(combinableWith("bombinhas").sort()).toEqual(["balneario-camboriu", "blumenau", "florianopolis", "garopaba", "urubici"]);
+    // Urubici: by car and 3 nights; from 7 days with Floripa and 8 with BC or Bombinhas (~4h30 of road; travel-critic).
+    expect(isCombo(trip({ com: "urubici", dias: 6 }))).toBe(false);
+    expect(isCombo(trip({ com: "urubici", dias: 7 }))).toBe(true);
+    expect(isCombo(trip({ com: "urubici", dias: 7, locomocao: "public_transit" }))).toBe(false);
+    expect(isCombo(trip({ destino: "balneario-camboriu", com: "urubici", dias: 7 }))).toBe(false);
+    expect(isCombo(trip({ destino: "balneario-camboriu", com: "urubici", dias: 8 }))).toBe(true);
     // Summer high season or a child under 6: one more day; BC + Bombinhas from 6 days (travel-critic, 05/12/2026).
     expect(isCombo(trip({ dias: 5, mes: 3, inicio: "2027-03-08" }))).toBe(true);
     expect(isCombo(trip({ dias: 5, mes: 1, inicio: "2027-01-11" }))).toBe(false);
@@ -94,6 +103,23 @@ describe("Conte sua viagem: two cities joined by 'e' are a combined trip, 'ou' s
     expect(understand("7 dias, floripa e bombinhas, casal saindo de curitiba").trip).toMatchObject({ destino: "florianopolis", com: "bombinhas" });
     expect(understand("queremos juntar balneario camboriu com bombinhas em 6 dias").trip).toMatchObject({ destino: "balneario-camboriu", com: "bombinhas" });
     expect(understand("bombinhas ou floripa, nao sei qual").trip.destino).toBe("auto");
-    expect(understand("urubici e floripa 7 dias").trip.com).toBeUndefined();
+    // Every pair combines since 05/12/2026: Urubici + Floripa in 7 days is a combined trip, in text order.
+    expect(understand("urubici e floripa 7 dias").trip).toMatchObject({ destino: "urubici", com: "florianopolis" });
+  });
+});
+
+describe("every pair combines (05/12/2026)", () => {
+  it("builds each pair with 2+ nights per city, a drive and every day filled", () => {
+    for (const { cities: [a, b], minDays } of COMBO_PAIRS) {
+      const it0 = buildCombo(trip({ destino: a, com: b, dias: Math.max(minDays, 7), chegada: "own_car", de: "4205407" }), null, { today: "2026-11-09" });
+      expect(it0, `${a} + ${b}`).not.toBeNull();
+      const { legs, transfer } = it0!.combo;
+      expect(legs.every((l) => l.nights >= (l.destino === "urubici" ? 3 : 2)), `${a} + ${b}`).toBe(true);
+      // Up the mountains: arrive by 17h (16h from April to September).
+      if (legs[1]!.destino === "urubici") expect(transfer.arriveAt <= "17:00", `${a} + ${b}: chega ${transfer.arriveAt}`).toBe(true);
+      expect(transfer.km, `${a} + ${b}`).toBeGreaterThan(20);
+      expect(transfer.minutes, `${a} + ${b}`).toBeLessThan(6 * 60);
+      expect(it0!.days.filter((d) => d.stops.length === 0), `${a} + ${b}: dia vazio`).toEqual([]);
+    }
   });
 });

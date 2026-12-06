@@ -1,0 +1,1319 @@
+[
+  {
+    "id": "trilha-da-casa-do-mel",
+    "kind": "trail",
+    "display_name": "Trilha da Casa do Mel",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/778111303",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-da-chuva",
+    "kind": "trail",
+    "display_name": "Trilha da Chuva",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Fica na área de Nova Rússia; pode estar dentro do Parque Nacional da Serra do Itajaí."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/777338882",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-da-garganta",
+    "kind": "trail",
+    "display_name": "Trilha da Garganta",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Fica na área de Nova Rússia; pode estar dentro do Parque Nacional da Serra do Itajaí."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/778372589",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-da-natureza",
+    "kind": "trail",
+    "display_name": "Trilha da Natureza",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Pomerode; fora do roteiro."
+    ],
+    "description": null,
+    "facts": {
+      "lit": "no"
+    },
+    "review_notes": [
+      "Testo Alto (Pomerode): conferir se pertence a algum empreendimento turístico."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1134173653",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-da-navalha",
+    "kind": "trail",
+    "display_name": "Trilha da Navalha",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/547538106",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-da-represa",
+    "kind": "trail",
+    "display_name": "Trilha da Represa",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/261316423",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-da-saude",
+    "kind": "trail",
+    "display_name": "Trilha da Saúde",
+    "skip": null,
+    "affinity": {
+      "nature": 0.4,
+      "effort": 0.2,
+      "kids": 0.4,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha curta no centro de Pomerode, com piso de cascalho fino (OSM).",
+      "Caminhada leve para encaixar entre os museus de Pomerode."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "fine_gravel"
+    },
+    "review_notes": [
+      "OSM traz horário de funcionamento: confirmar onde fica a entrada e se é dentro de algum parque.",
+      "Extensão não informada; duração estimada pelo tipo."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/474068060",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/474068061",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/474068062",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/474068063",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/499997677",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/1295515119",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha leve em Pomerode, sem restrição relevante; coerente.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-da-terceira-vargem",
+    "kind": "trail",
+    "display_name": "Trilha da Terceira Vargem",
+    "skip": {
+      "reason": "OSM marca access=permit: exige autorização prévia; fora até haver como orientar o pedido."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {
+      "access": "permit"
+    },
+    "review_notes": [
+      "Provável trilha do Parque Nacional da Serra do Itajaí; ver regras de uso público do ICMBio."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/778578065",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "OSM marca access=permit; skip correto até haver regra de acesso.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-da-travessia-das-nascentes",
+    "kind": "trail",
+    "display_name": "Trilha da Travessia das Nascentes",
+    "skip": {
+      "reason": "OSM marca access=permit e o nome indica travessia longa; fora até confirmar autorização e logística."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {
+      "access": "permit"
+    },
+    "review_notes": [
+      "Provável travessia no Parque Nacional da Serra do Itajaí; ver regras do ICMBio."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/784450010",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "access=permit e travessia longa; skip correto.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-das-lagoas",
+    "kind": "trail",
+    "display_name": "Trilha das Lagoas",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/777338884",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/777338885",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-caete",
+    "kind": "trail",
+    "display_name": "Trilha do Caeté",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/778900392",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-laguna",
+    "kind": "trail",
+    "display_name": "Trilha do Laguna",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Norte (Itoupavas e Vila Itoupava); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/875111585",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-mini-spitz",
+    "kind": "trail",
+    "display_name": "Trilha do Mini Spitz",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [
+      "Nome sugere morro vizinho ao Spitzkopf; se for trilha aberta, pode virar alternativa curta."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/547538107",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip mantido por falta de acesso e extensão nas fontes; a conferir (trilha conhecida no Progresso).",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-morro-azul",
+    "kind": "trail",
+    "display_name": "Trilha do Morro Azul",
+    "skip": {
+      "reason": "Caminho até o Mirante Morro Azul; manter só o mirante (mirante-morro-azul)."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Pomerode; fora do roteiro."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "unpaved"
+    },
+    "review_notes": [
+      "Confirmar se a trilha e o mirante são o mesmo morro (cerca de 1 km entre os pontos)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1003253652",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Caminho até o Mirante Morro Azul; manter só o mirante (mirante-morro-azul).",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-morro-do-sapo",
+    "kind": "trail",
+    "display_name": "Trilha do Morro do Sapo",
+    "skip": {
+      "reason": "Caminho até o Mirante Morro do Sapo; manter só o mirante (mirante-morro-do-sapo)."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/777338886",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Caminho até o Mirante Morro do Sapo; manter só o mirante (mirante-morro-do-sapo).",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-mosquito",
+    "kind": "trail",
+    "display_name": "Trilha do Mosquito",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Centro e Vila Germânica; fora do roteiro."
+    ],
+    "description": null,
+    "facts": {
+      "surface": "dirt"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/775710896",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-palmito",
+    "kind": "trail",
+    "display_name": "Trilha do Palmito",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Pomerode; fora do roteiro."
+    ],
+    "description": null,
+    "facts": {
+      "wheelchair": "no",
+      "surface": "unpaved"
+    },
+    "review_notes": [
+      "Centro de Pomerode, piso sem pavimento; conferir se é trilha interna de algum parque."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/608184227",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/608184228",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "osm",
+        "ref": "way/608184229",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-tatu",
+    "kind": "trail",
+    "display_name": "Trilha do Tatu",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "effort": 0.4,
+      "hidden_gem": 0.5,
+      "photogenic": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": false,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Trilha de mata a poucos minutos do centro de Blumenau, com boa sinalização segundo o OSM.",
+      "Classificada como caminhada de montanha no OSM: pede tênis e alguma disposição."
+    ],
+    "description": null,
+    "facts": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "access": "permissive",
+      "dog": "no",
+      "trail_visibility": "excellent"
+    },
+    "review_notes": [
+      "Provavelmente no Parque Natural Municipal São Francisco de Assis; confirmar entrada e horário.",
+      "OSM marca dog=no: cães não permitidos."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1064551701",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Trilha curta perto do centro, sem cães (dog=no) e com aviso de tênis; coerente.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-do-tucano",
+    "kind": "trail",
+    "display_name": "Trilha do Tucano",
+    "skip": {
+      "reason": "Outra trilha da mesma mata da Trilha do Tatu, a cerca de 350 m; manter uma só (trilha-do-tatu)."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Centro e Vila Germânica; fora do roteiro."
+    ],
+    "description": null,
+    "facts": {
+      "sac_scale": "mountain_hiking",
+      "surface": "ground",
+      "access": "permissive",
+      "dog": "no",
+      "trail_visibility": "excellent"
+    },
+    "review_notes": [
+      "Se forem circuitos complementares, pode virar opção dentro do mesmo item."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1064551700",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: variante da mesma mata da Trilha do Tatu, que fica como opção.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-fazenda-siemsen",
+    "kind": "trail",
+    "display_name": "Trilha Fazenda Siemsen",
+    "skip": {
+      "reason": "Nome indica fazenda particular; sem confirmação de visita pública."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/781870271",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Nome indica fazenda particular; sem confirmação de visita pública.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trilha-morro-da-gueba",
+    "kind": "trail",
+    "display_name": "Trilha Morro da Gueba",
+    "skip": {
+      "reason": "Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Registrado no OSM em Garcia (Spitzkopf e Nova Rússia); fora do roteiro."
+    ],
+    "description": null,
+    "facts": {},
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/777338889",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Trilha sem destino, extensão nem acesso nas fontes; fora até confirmar se é aberta à visitação.",
+      "at": "2026-12-05"
+    }
+  }
+]

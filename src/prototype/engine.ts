@@ -18,7 +18,7 @@ import { hasKids, hasSmallKids, travelerCount, type Category } from "./trip";
 import { localFactsOf } from "./local-facts";
 import { EXAMPLE_ITEM_PRICES, EXAMPLE_PRICES } from "./prices";
 import { pickDates, type DateChoice } from "./dates";
-import { placeNotes, tripNotices, type TripNotice } from "./notices";
+import { inSeason, offSeasonIds, placeNotes, tripNotices, type TripNotice } from "./notices";
 import { describeOpeningHours, isOpenAt, parseOpeningHours, type WeekHours } from "./hours";
 import { sunsetLocal } from "./sun";
 import { draftBlocks, draftBonus, draftDuration, profileOf } from "./affinity";
@@ -403,7 +403,18 @@ function baseOf(a: Archetype): { id: string; name: string; region: string; geo: 
     return { id: a.base, name: regionLabel(id), region: id, geo: region.center };
   }
   const n = D.neighborhoods.find((x) => x.id === a.base)!;
-  return { id: n.id, name: n.name === "Centro" ? X.version.centerOf(D.destination.shortName) : n.name, region: n.region!, geo: n.geo };
+  return { id: n.id, name: n.name === "Centro" ? X.version.centerOf(townOfCentro(n.id)) : n.name, region: n.region!, geo: n.geo };
+}
+
+/**
+ * Town of a "Centro" neighborhood: the import qualifies the repeated name with the town ("centro-pomerode",
+ * "centro-itapema"), so the base reads "Centro de Pomerode", not "Centro de Blumenau" (travel-critic, 05/12/2026).
+ */
+function townOfCentro(id: string): string {
+  const relations = D.destination.osmRelation;
+  if (id === "centro" || typeof relations === "number") return D.destination.shortName;
+  const slug = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, "-");
+  return relations.find((r) => id === `centro-${slug(r.town)}`)?.town ?? D.destination.shortName;
 }
 
 /** One category down for the cheaper take (Mochileiro stays). */
@@ -620,6 +631,8 @@ export type Day = {
   rainChance: number | null;
   sunset: string;
   tips: string[];
+  /** "Dia mais leve" (lightDays): shown as a tag on the day, with the reason behind a tap. */
+  light?: boolean;
 };
 
 export type Itinerary = {
@@ -863,7 +876,7 @@ const CUISINE_FOR: Record<string, RegExp> = {
   quiet: /./,
 };
 
-function restaurantScore(t: TripParams, p: Candidate, slot: Slot): number | null {
+function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false): number | null {
   const cuisine = p.tags.cuisine ?? "";
   // Cafés are not a main meal.
   if ((slot === "lunch" || slot === "dinner") && isCafe(p)) return null;
@@ -874,7 +887,17 @@ function restaurantScore(t: TripParams, p: Candidate, slot: Slot): number | null
     s += veg ? 4 : 0;
   }
   if (hasKids(t) && /pizza/.test(cuisine)) s += 1;
+  // Tight budget: the signature bonus never pulls the default meal to a pricier kind of place (seafood, 05/12/2026).
+  const signature = localFactsOf(D.destination.id as DestinationId).signatureCuisine?.test(cuisine);
+  if (signature && !(tight && cuisineFactor(cuisine, false) > 1)) s += 5;
   return s;
+}
+
+/** Cuisine family for variety (sushi and japanese are the same meal; so are pasta;pizza and pizza). */
+const CUISINE_ALIAS: Record<string, string> = { sushi: "japanese", pasta: "pizza", burger: "burger", hamburger: "burger" };
+export function cuisineFamily(cuisine: string | undefined): string | null {
+  const first = (cuisine ?? "").split(";")[0]?.trim();
+  return first ? (CUISINE_ALIAS[first] ?? first) : null;
 }
 
 type Pick = { place: Candidate; score: number };
@@ -1114,6 +1137,25 @@ function dayRegions(t: TripParams, base: RegionId, windFrom: string | null): Reg
  */
 export const proposalDay = (total: number) => (total <= 2 ? 0 : Math.floor((total - 1) / 2));
 
+/**
+ * "Dia mais leve" (interview feedback + tech lead, 06/12/2026): almost every trip gets a calmer day in the middle,
+ * on the first build, not only when asked. One program in the morning near the lodging, lunch and dinner.
+ *   - from 5 days; from 4 with small kids, older travelers, reduced mobility or a pet;
+ *   - an intense pace keeps its rhythm unless the trip has 7+ days and nobody needs it (two adults, no kids, no pet);
+ *   - 8+ days: two lighter days, spaced; never the first or the last day, nor the proposal day;
+ *   - "relaxed" days are already light; "folga=nao" keeps the pace; "folga=sim" forces it from 4 days.
+ */
+export function lightDays(t: TripParams, total: number): Set<number> {
+  if (t.folga === "nao" || t.ritmo === "relaxed") return new Set();
+  const needsRest = hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.pet;
+  const min = t.folga === "sim" || needsRest ? 4 : t.ritmo === "intense" ? 7 : 5;
+  if (total < min) return new Set();
+  const avoid = t.ocasiao === "proposal" ? proposalDay(total) : -1;
+  const pick = (at: number) => (at === avoid ? (at + 1 < total - 1 ? at + 1 : at - 1) : at);
+  const days = total >= 8 ? [Math.floor(total / 3), Math.floor((2 * total) / 3)] : [Math.floor(total / 2)];
+  return new Set(days.map(pick).filter((i) => i > 0 && i < total - 1));
+}
+
 function slotsFor(t: TripParams, index: number, total: number, arrival: Arrival): Slot[] {
   const late = t.horario === "late" || t.evitar.includes("early_wake_up");
   const nightOut = t.noite.includes("live_music") || t.noite.includes("party");
@@ -1126,14 +1168,17 @@ function slotsFor(t: TripParams, index: number, total: number, arrival: Arrival)
           : ["morning", "lunch", "dinner"]
         : ["morning", "lunch", "sunset", "dinner"];
   if (t.noite.includes("sunset_drinks") && !slots.includes("sunset")) slots.splice(slots.indexOf("dinner"), 0, "sunset");
+  // Small kids: a sunset every evening means late bedtimes and tired kids; at most two, on alternate days
+  // (50-profile eval pending item, 05/12/2026). Asked sunsets (sunset_drinks, proposal) stay.
+  if (hasSmallKids(t) && !t.noite.includes("sunset_drinks") && (index % 2 === 0 || index > 3)) slots = slots.filter((s) => s !== "sunset");
   // A bar after dinner only fits an intense pace; a balanced day ends at dinner (back to the
   // lodging, shower, rest). Balanced night owls get the bar as an optional tip instead.
   if (nightOut && t.ritmo === "intense") slots.push("night");
   // Known arrival/departure times (the traveler's tickets) filter by the clock later, in buildItinerary.
   if (index === 0 && arrival.hours > 3 && !t.chega) slots = slots.filter((s) => s !== "morning" && s !== "lunch");
   if (index === total - 1 && total > 1 && !t.parte) slots = slots.filter((s) => s === "morning" || s === "lunch");
-  // "Um dia mais leve" (Personalizar, 5+ days): the middle day keeps one morning program, lunch and dinner.
-  if (t.folga === "sim" && total >= 5 && index === Math.floor(total / 2)) slots = slots.filter((s) => s === "morning" || s === "lunch" || s === "dinner");
+  // "Dia mais leve": one morning program near the lodging, lunch and dinner (lightDays).
+  if (lightDays(t, total).has(index)) slots = slots.filter((s) => s === "morning" || s === "lunch" || s === "dinner");
   // The proposal: a viewpoint at sunset, then dinner, on its day.
   if (t.ocasiao === "proposal" && index === proposalDay(total)) {
     if (!slots.includes("dinner")) slots.push("dinner");
@@ -1142,7 +1187,7 @@ function slotsFor(t: TripParams, index: number, total: number, arrival: Arrival)
   return slots.length ? slots : ["lunch"];
 }
 
-type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean };
+type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean; light?: boolean };
 
 export type BuildOptions = {
   /** Places the traveler rejected ("Trocar"): never suggested again. */
@@ -1174,10 +1219,17 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const climate = D.climate.find((c) => c.region === baseRegion && c.month === month) ?? D.climate.find((c) => c.region === version.region && c.month === month) ?? null;
   const windFrom = climate?.wind_from ?? null;
   const used = new Set(skip);
+  const cuisineUses = new Map<string, number>();
+  const tightBudget = t.orcamento != null && version.costs.total > t.orcamento * 0.9;
   const pinned = new Set(pins.flatMap((d) => [...d.stops, d.rain]).filter((id): id is string => id !== null));
   /** Pinned places are reserved for their own slot, so no other slot takes them first. */
   const taken = (id: string) => used.has(id) || pinned.has(id) || anchored.has(id);
+  // Out of season (a summer fair in July): never picked by the engine; a pin or a request still places it.
+  for (const id of offSeasonIds(dates[0]!)) if (!pinned.has(id) && !t.quero.includes(id)) used.add(id);
   const regions = [...dayRegions(t, baseRegion, windFrom)];
+  const lightSet = lightDays(t, regions.length);
+  // A lighter day stays in the lodging's own region (little driving, back to rest early).
+  for (const i of lightDays(t, regions.length)) if (i < regions.length) regions[i] = baseRegion;
   const warnings: string[] = [];
   /** Places in the version's own neighborhood carry its identity (oysters and sunset in Santo Antônio). */
   const profile = profileOf(t);
@@ -1189,7 +1241,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     let fit = fitCache.get(key);
     if (fit === undefined) {
       const draft = D.drafts.get(p.id);
-      fit = !draft ? 0 : draftBlocks(t, draft, fitCtx) ? null : draftBonus(profile, draft, slot);
+      // Luxo dinner only from reviewed drafts: an unreviewed OSM restaurant may be a snack bar (tech lead, 05/12/2026).
+      fit = !draft ? (version.category === "luxo" && slot === "dinner" ? null : 0) : draftBlocks(t, draft, fitCtx) ? null : draftBonus(profile, draft, slot);
       fitCache.set(key, fit);
     }
     return fit;
@@ -1215,8 +1268,45 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   type Spec = { pool: Candidate[]; regions: RegionId[]; score: (p: Candidate) => number | null; maxKm: number; kmWeight: number; near: LatLng | null };
 
   /** Candidate pool and scoring for a role; `near` is where the traveler is coming from. */
+  /** Not a calm morning: trails, boat tours, places reached by trail or boat, day trips (Ilha do Campeche on the "leve" day). */
+  const notCalm = (p: Candidate) => {
+    const access = D.drafts.get(p.id)?.constraints?.access;
+    return p.kind === "trail" || access === "trail" || access === "boat" || p.id in localFactsOf(D.destination.id as DestinationId).beachAccess || dayTripOf(p.id) !== undefined;
+  };
+  /** "Dia mais leve": calm places only, within 8 km of the lodging. */
   const specFor = (role: Role, slot: Slot, ctx: DayCtx, near: LatLng | null): Spec[] => {
+    const specs = specForRaw(role, slot, ctx, near);
+    if (!ctx.light) return specs;
+    if (role === "trail") return [];
+    // A lighter day has one program, so it must fit the hour: no night fair in the morning (travel-critic, 06/12/2026).
+    const offHour = (p: Candidate) => {
+      if (p.kind !== "attraction") return false;
+      const slots = D.drafts.get(p.id)?.best_slots;
+      return Boolean(slots?.length) && !slots!.includes(slot);
+    };
+    // Without kids, the one calm program is not a children's park (dinosaur park for two seniors, travel-critic).
+    const noKids = !(t.criancas ?? []).length;
+    const kidsPlace = (p: Candidate) => noKids && p.kind === "attraction" && (D.drafts.get(p.id)?.affinity?.kids ?? 0) >= 0.7 && (D.drafts.get(p.id)?.affinity?.culture ?? 0) < 0.5;
+    // High season at the beach: a packed beach is not a calm morning (Campeche, Mole in January; tech lead, 06/12/2026).
+    const facts = localFactsOf(D.destination.id as DestinationId);
+    const packed = (p: Candidate) =>
+      p.kind === "beach" && D.destination.kind === "beach" && isHighSeason(month) && (facts.crowded.has(p.id) || (D.drafts.get(p.id)?.affinity?.crowd ?? 0) > 0.5);
+    // In its season, the season's own spot anchors the calm day (whales from land in Garopaba, July to November).
+    const spots = facts.seasonSpots && inSeason(facts.seasonSpots, dates[0]!) ? facts.seasonSpots.ids : null;
+    const score = (sp: Spec) => (p: Candidate) => {
+      if (notCalm(p) || offHour(p) || kidsPlace(p) || packed(p)) return null;
+      const v = sp.score(p);
+      return v !== null && spots?.has(p.id) ? v + 4 : v;
+    };
+    return specs.map((sp) => ({ ...sp, score: score(sp), maxKm: Math.min(sp.maxKm, 8), near: base.geo }));
+  };
+  const specForRaw = (role: Role, slot: Slot, ctx: DayCtx, near: LatLng | null): Spec[] => {
     const open = (p: Candidate) => !knownClosed(p, ctx.weekday, anchorOf(t, slot, ctx.sunsetMin));
+    // Reached by a trail or a boat (not `requires_daylight`: the drafts set it on almost every viewpoint).
+    const darkDescent = (p: Candidate) => {
+      const access = D.drafts.get(p.id)?.constraints?.access;
+      return access === "trail" || access === "boat";
+    };
     switch (role) {
       case "trail":
         return [{ pool: D.places.trail, regions: ctx.nearby, score: (p) => withBase(slot, p, trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort) === null ? null : completeness(p) + crowdBias(t, p, month) + trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort)!), maxKm: 25, kmWeight: 0.4, near }];
@@ -1227,8 +1317,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       case "sunset":
         // Mountains (travel-critic, 03/12/2026): the drive back after the sunset is in the dark, on curves and
         // often in fog or frost, so the sunset is always close to the lodging; places with controlled access
-        // and visiting hours (Morro da Igreja, ICMBio) are never a sunset stop.
-        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isViewpoint(p) || p.tags.natural === "peak") && p.tags.waterway !== "waterfall" && p.region && !localFactsOf(D.destination.id as DestinationId).noSunset.has(p.id) ? completeness(p) + 1 : null), maxKm: noNightDrive ? 8 : mountain ? (ctx.first ? 8 : 12) : 20, kmWeight: 0.4, near: mountain || noNightDrive ? base.geo : near }];
+        // and visiting hours (Morro da Igreja, ICMBio) are never a sunset stop. Nor a viewpoint reached by a
+        // trail or a boat (Pedra do Morro do Lampião, Pico da Coroa): the way down would be in the
+        // dark (travel-critic, 06/12/2026).
+        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isViewpoint(p) || p.tags.natural === "peak") && p.tags.waterway !== "waterfall" && p.region && !localFactsOf(D.destination.id as DestinationId).noSunset.has(p.id) && !darkDescent(p) ? completeness(p) + 1 : null), maxKm: noNightDrive ? 8 : mountain ? (ctx.first ? 8 : 12) : 20, kmWeight: 0.4, near: mountain || noNightDrive ? base.geo : near }];
       case "night":
         return [{ pool: D.places.bar, regions: ctx.nearby, score: (p) => withBase(slot, p, open(p) ? completeness(p) : null), maxKm: 6, kmWeight: 1.2, near: near ?? base.geo }];
       case "meal": {
@@ -1236,7 +1328,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const from = near ?? base.geo;
         const nearBase = slot === "dinner" && (mountain || noNightDrive || haversineKm(from, base.geo) <= 8);
         const mealRegions = nearBase ? [base.region!, ...neighborsOf(base.region!)] : ctx.nearby;
-        const score = (p: Candidate) => withBase(slot, p, open(p) ? restaurantScore(t, p, slot) : null);
+        // Variety: each earlier meal of the same cuisine costs 2 points (three pizzerias in a row, Blumenau, 05/12/2026).
+        const repeat = (p: Candidate) => 2 * (cuisineUses.get(cuisineFamily(p.tags.cuisine) ?? "") ?? 0);
+        const score = (p: Candidate) => {
+          const s = open(p) ? restaurantScore(t, p, slot, tightBudget) : null;
+          return withBase(slot, p, s === null ? null : s - repeat(p));
+        };
         // Mountain nights: frost and fog on curvy roads, so dinner stays within a few km of the lodging.
         if (mountain && slot === "dinner") {
           return [
@@ -1426,7 +1523,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       });
     const plan = planAnchors(anchorPlaces, anchorDays, {
       neighbors: (r) => neighborsOf(r),
-      isOpen: (id, day, slot) => !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
+      // The lighter day takes no boat trip, trail or day trip, even a curated classic (Ilha do Campeche).
+      isOpen: (id, day, slot) => !(lightSet.has(day) && notCalm(byId.get(id)!)) && !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
       fixed: (day, slot) => {
         if (day === parkDay && slot === "morning") return true;
         const dayPins = pins[day];
@@ -1456,7 +1554,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const region = regions[index]!;
     const weekdayIndex = new Date(`${date}T12:00:00Z`).getUTCDay();
     const sunset = sunsetLocal(date, base.geo.lat, base.geo.lng);
-    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0 };
+    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, light: lightSet.has(index) };
     ctxs.push(ctx);
     // Tickets: day 1 starts after landing, the transfer and check-in; the last day ends in time to leave.
     const slots = daySlots(index, toMinutes(sunset));
@@ -1470,6 +1568,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const add = (slot: Slot, role: Role, place: Candidate | null, notes: string[] = [], pinned = false) => {
       if (!place) return;
       used.add(place.id);
+      const family = slot === "lunch" || slot === "dinner" ? cuisineFamily(place.tags.cuisine) : null;
+      if (family) cuisineUses.set(family, (cuisineUses.get(family) ?? 0) + 1);
       // A stroll shows as "Passeio por <bairro>" in the trip's language.
       if (isStroll(place)) place = { ...place, name: strollName(L, place.name, D.destination.shortName) };
       const from = last ?? base.geo;
@@ -1647,6 +1747,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       rainChance: dayClimate?.rain_chance_by_day[Number(date.slice(8, 10)) - 1] ?? null,
       sunset,
       tips,
+      ...(lightDays(t, dates.length).has(index) && index !== parkDay ? { light: true } : {}),
     };
   });
 
@@ -1844,7 +1945,8 @@ export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"):
   if (FULL_DAY_IDS.has(p.id)) return { kind: "check", label: P.park };
   if (p.tags.fee === "no") return { kind: "free", label: P.freeOsm };
   if (p.kind === "beach") return { kind: "free", label: P.freeBeach };
-  if (isViewpoint(p)) return { kind: "free", label: P.free };
+  // A viewpoint with a ticket (Mirante Eco 360, OSM fee=yes) is not free (travel-critic, 06/12/2026).
+  if (isViewpoint(p)) return p.tags.fee === "yes" ? range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson) : { kind: "free", label: P.free };
   if (p.kind === "trail") return { kind: "check", label: P.trail };
   if (p.kind === "restaurant") {
     const [min, max] = EXAMPLE_ITEM_PRICES.meal[category];

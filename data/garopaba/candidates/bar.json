@@ -1,0 +1,211 @@
+[
+  {
+    "id": "agua-na-boca",
+    "kind": "bar",
+    "name": "Água na Boca",
+    "osm": "way/1044381532",
+    "geo": {
+      "lat": -28.023565,
+      "lng": -48.617009
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1044381532",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "arena-praia",
+    "kind": "bar",
+    "name": "Arena Praia",
+    "osm": "node/13809664234",
+    "geo": {
+      "lat": -28.244902,
+      "lng": -48.664585
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13809664234",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bali-hai-garopaba",
+    "kind": "bar",
+    "name": "Bali Hai Garopaba",
+    "osm": "node/4660390094",
+    "geo": {
+      "lat": -28.056498,
+      "lng": -48.653782
+    },
+    "neighborhood": "areias-de-palhocinha",
+    "region": "centro",
+    "tags": {
+      "amenity": "nightclub",
+      "website": "https://balihai.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4660390094",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-dreno",
+    "kind": "bar",
+    "name": "Bar do Dreno",
+    "osm": "node/10781728827",
+    "geo": {
+      "lat": -28.09127,
+      "lng": -48.667408
+    },
+    "neighborhood": "campo-d-una",
+    "region": "rosa",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10781728827",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-errado",
+    "kind": "bar",
+    "name": "Bar do Errado",
+    "osm": "node/13809664236",
+    "geo": {
+      "lat": -28.240895,
+      "lng": -48.658357
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13809664236",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "bar-do-vila-nova-atletico-clube",
+    "kind": "bar",
+    "name": "Bar do Vila Nova Atlético Clube",
+    "osm": "way/1507995392",
+    "geo": {
+      "lat": -28.261455,
+      "lng": -48.686449
+    },
+    "neighborhood": "vila-nova",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1507995392",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "beleza-pura",
+    "kind": "bar",
+    "name": "Beleza Pura",
+    "osm": "node/4765682100",
+    "geo": {
+      "lat": -28.125777,
+      "lng": -48.647818
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "nightclub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765682100",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "kinka-s-bar-e-petisqueria",
+    "kind": "bar",
+    "name": "Kinka's Bar & Petisqueria",
+    "osm": "node/5404458889",
+    "geo": {
+      "lat": -28.243511,
+      "lng": -48.663847
+    },
+    "neighborhood": "centro-imbituba",
+    "region": "imbituba",
+    "tags": {
+      "amenity": "bar"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5404458889",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "mar-del-rosa",
+    "kind": "bar",
+    "name": "Mar del Rosa",
+    "osm": "node/4765682065",
+    "geo": {
+      "lat": -28.120775,
+      "lng": -48.657371
+    },
+    "neighborhood": "ibiraquera",
+    "region": "rosa",
+    "tags": {
+      "amenity": "nightclub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765682065",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  }
+]

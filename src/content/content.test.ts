@@ -7,11 +7,11 @@ import { join } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { DESTINATION_IDS, DESTINATIONS, type DestinationId } from "../data/destinations";
 import { loadDestination, loadOrigins } from "../prototype/data";
-import { buildItinerary, buildVersions, placeById, regionLabelOf } from "../prototype/engine";
+import { buildItinerary, buildVersions, photoOf, placeById, regionLabelOf } from "../prototype/engine";
 import { DEFAULTS } from "../prototype/query";
 import { destinationData } from "../prototype/registry";
 import { plainText } from "./markdown";
-import { areaName, ALL_CONTENT_PAGES as CONTENT_PAGES } from "./pages";
+import { areaName, ALL_CONTENT_PAGES as CONTENT_PAGES, CITY_COVERS, guideKind } from "./pages";
 import { ContentPage, STATE_ID } from "./schema";
 
 const MIN_WORDS = 350;
@@ -28,7 +28,7 @@ const words = (p: ContentPage) =>
     .join(" ")
     .split(/\s+/)
     .filter(Boolean);
-const text = (p: ContentPage) => [p.title, p.description, p.h1, ...words(p)].join(" ");
+const text = (p: ContentPage) => [p.title, p.description, p.h1, ...(p.resumo ?? []), ...words(p)].join(" ");
 const trigrams = (s: string) => {
   const w = s.toLowerCase().split(/\W+/).filter(Boolean);
   return new Set(w.slice(2).map((_, i) => `${w[i]} ${w[i + 1]} ${w[i + 2]}`));
@@ -46,6 +46,40 @@ beforeAll(async () => {
 });
 
 describe("content pages: quality gate", () => {
+  it("the 'Em 30 segundos' summary is its own: not the description, not a line swapped between cities (seo-critic, 06/12/2026)", () => {
+    const seen = new Map<string, string>();
+    for (const p of CONTENT_PAGES) {
+      for (const line of p.resumo ?? []) {
+        expect(line).not.toBe(p.description);
+        const key = line.toLowerCase().replaceAll(areaName(p.destino).toLowerCase(), "<cidade>");
+        const other = seen.get(key);
+        if (other && other !== p.destino) throw new Error(`Resumo repetido entre ${other} e ${p.destino}: "${line}"`);
+        seen.set(key, p.destino);
+      }
+    }
+  });
+
+  it("covers of the /destinos showcase: a place with a photo, never twice in a city nor the city's own cover", async () => {
+    const seen = new Map<string, string>();
+    for (const [destino, id] of Object.entries(CITY_COVERS)) {
+      await loadDestination(destino as DestinationId);
+      expect(photoOf(destino as DestinationId, id!), `capa da cidade ${destino}: ${id}`).toBeTruthy();
+      seen.set(`${destino}/${id}`, "capa da cidade");
+    }
+    for (const p of CONTENT_PAGES) {
+      if (!p.capa) continue;
+      expect(p.destino, `${p.pagina}: guia de SC sem cidade para a capa`).not.toBe(STATE_ID);
+      const d = p.destino as DestinationId;
+      await loadDestination(d);
+      expect(photoOf(d, p.capa), `${p.destino}/${p.pagina}: capa ${p.capa} sem foto`).toBeTruthy();
+      const key = `${d}/${p.capa}`;
+      expect(seen.get(key), `${p.destino}/${p.pagina}: capa ${p.capa} repetida`).toBeUndefined();
+      seen.set(key, p.pagina);
+    }
+    // Every guide gets a real badge (a guide falling to the generic "Guia" needs its kind in guideKind).
+    for (const p of CONTENT_PAGES) expect(guideKind(p).label, p.pagina).not.toBe("Guia");
+  });
+
   it("every file in content/ is published through pages.ts and matches its path", () => {
     // content/hubs holds the hub texts (CityHubContent), checked below.
     const files = readdirSync("content").filter((dir) => dir !== "hubs" && dir !== "lugares").flatMap((dir) => readdirSync(join("content", dir)).map((f) => join("content", dir, f)));

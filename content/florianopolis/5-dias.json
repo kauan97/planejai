@@ -40,6 +40,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Base no **Norte da Ilha**, perto das praias de baía, de mar mais calmo para as crianças.",
+    "Passeios curtos em volta da base, sem praia de surfe nem praia só por trilha para os pequenos.",
+    "Cinco dias dão folga para um dia de chuva e outro mais parado, com plano coberto perto."
+  ],
+  "capa": "praia-de-canajure",
   "blocos": [
     {
       "tipo": "texto",

@@ -12,17 +12,29 @@ const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternal
 /** Booking clicks by type and program ("hospedagem-booking"): which offers people use. */
 export const CLICK_UPSERT = "INSERT INTO clicks (day, detail, destino, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, detail, destino) DO UPDATE SET n = n + 1";
 
-export function readEvent(body: unknown, headers: Headers, siteHost: string): { event: TrackEvent; destino: string; via: string; detail: string | null } | null {
+/** Same-site request from a person (not a bot): shared by every write route (evento, reporte, link, avaliacao). */
+export function fromThisSite(headers: Headers, siteHost: string): boolean {
   const origin = headers.get("origin");
   const sameSite = headers.get("sec-fetch-site");
-  if (origin ? new URL(origin).host !== siteHost : sameSite !== null && sameSite !== "same-origin") return null;
-  if (BOT.test(headers.get("user-agent") ?? "")) return null;
+  if (origin ? new URL(origin).host !== siteHost : sameSite !== null && sameSite !== "same-origin") return false;
+  return !BOT.test(headers.get("user-agent") ?? "");
+}
+
+export function readEvent(body: unknown, headers: Headers, siteHost: string): { event: TrackEvent; destino: string; via: string; detail: string | null } | null {
+  if (!fromThisSite(headers, siteHost)) return null;
   if (!body || typeof body !== "object") return null;
   const { e, destino, via, d } = body as Record<string, unknown>;
   if (!EVENTS.includes(e as TrackEvent)) return null;
   const dest = typeof destino === "string" && (DESTINATION_IDS as readonly string[]).includes(destino) ? destino : destino === "auto" ? "auto" : "-";
   const v = typeof via === "string" && /^[a-z0-9._-]{1,40}$/.test(via) ? via : "direto";
-  const detail = e === "reserva" && typeof d === "string" && /^(hospedagem|voo|onibus|passeio|carro|esim)-[a-z0-9-]{2,30}$/.test(d) ? d : null;
+  const detail =
+    typeof d !== "string"
+      ? null
+      : e === "reserva" && /^(hospedagem|voo|onibus|passeio|carro|esim)-[a-z0-9-]{2,30}$/.test(d)
+        ? d
+        : e === "roteiro" && /^tempo-(0-1|1-2|2-5|5-mais)$/.test(d)
+          ? d
+          : null;
   return { event: e as TrackEvent, destino: dest, via: v, detail };
 }
 

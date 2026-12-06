@@ -1,0 +1,3872 @@
+[
+  {
+    "region": "centro",
+    "month": 1,
+    "temp_max_c": 27.4,
+    "temp_min_c": 21,
+    "precipitation_mm": 333,
+    "rainy_days": 23.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.63,
+      0.66,
+      0.64,
+      0.66,
+      0.7,
+      0.69,
+      0.73,
+      0.77,
+      0.76,
+      0.77,
+      0.77,
+      0.79,
+      0.83,
+      0.8,
+      0.79,
+      0.8,
+      0.79,
+      0.77,
+      0.73,
+      0.71,
+      0.7,
+      0.67,
+      0.67,
+      0.71,
+      0.74,
+      0.79,
+      0.81,
+      0.83,
+      0.87,
+      0.86,
+      0.84
+    ],
+    "sea_temp_c": 24.9,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 2,
+    "temp_max_c": 27.4,
+    "temp_min_c": 21,
+    "precipitation_mm": 163,
+    "rainy_days": 18.6,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.83,
+      0.77,
+      0.73,
+      0.69,
+      0.6,
+      0.59,
+      0.57,
+      0.54,
+      0.56,
+      0.56,
+      0.61,
+      0.67,
+      0.69,
+      0.7,
+      0.71,
+      0.73,
+      0.71,
+      0.67,
+      0.64,
+      0.63,
+      0.61,
+      0.61,
+      0.63,
+      0.64,
+      0.66,
+      0.68,
+      0.7,
+      0.71,
+      0.71
+    ],
+    "sea_temp_c": 25,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 3,
+    "temp_max_c": 26.6,
+    "temp_min_c": 20.3,
+    "precipitation_mm": 169,
+    "rainy_days": 20.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.7,
+      0.68,
+      0.68,
+      0.69,
+      0.69,
+      0.69,
+      0.69,
+      0.67,
+      0.69,
+      0.66,
+      0.64,
+      0.64,
+      0.64,
+      0.63,
+      0.63,
+      0.64,
+      0.67,
+      0.7,
+      0.7,
+      0.67,
+      0.69,
+      0.71,
+      0.71,
+      0.67,
+      0.61,
+      0.61,
+      0.6,
+      0.57,
+      0.56,
+      0.56,
+      0.59
+    ],
+    "sea_temp_c": 24.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 4,
+    "temp_max_c": 24.6,
+    "temp_min_c": 18.1,
+    "precipitation_mm": 151,
+    "rainy_days": 15.5,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.61,
+      0.61,
+      0.61,
+      0.63,
+      0.64,
+      0.63,
+      0.63,
+      0.63,
+      0.61,
+      0.64,
+      0.66,
+      0.63,
+      0.63,
+      0.6,
+      0.56,
+      0.51,
+      0.44,
+      0.4,
+      0.37,
+      0.37,
+      0.37,
+      0.4,
+      0.43,
+      0.46,
+      0.47,
+      0.44,
+      0.39,
+      0.4,
+      0.37,
+      0.34
+    ],
+    "sea_temp_c": 23.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 5,
+    "temp_max_c": 21.7,
+    "temp_min_c": 15.1,
+    "precipitation_mm": 173,
+    "rainy_days": 13.7,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.36,
+      0.39,
+      0.46,
+      0.49,
+      0.44,
+      0.47,
+      0.51,
+      0.49,
+      0.46,
+      0.43,
+      0.41,
+      0.46,
+      0.47,
+      0.43,
+      0.46,
+      0.46,
+      0.43,
+      0.46,
+      0.46,
+      0.41,
+      0.44,
+      0.41,
+      0.37,
+      0.4,
+      0.43,
+      0.44,
+      0.44,
+      0.41,
+      0.44,
+      0.47,
+      0.44
+    ],
+    "sea_temp_c": 21.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 6,
+    "temp_max_c": 20,
+    "temp_min_c": 12.9,
+    "precipitation_mm": 141,
+    "rainy_days": 10.9,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.4,
+      0.39,
+      0.4,
+      0.41,
+      0.43,
+      0.44,
+      0.44,
+      0.43,
+      0.39,
+      0.36,
+      0.34,
+      0.29,
+      0.24,
+      0.24,
+      0.23,
+      0.26,
+      0.27,
+      0.27,
+      0.33,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.4,
+      0.4,
+      0.37,
+      0.37,
+      0.33,
+      0.31,
+      0.29
+    ],
+    "sea_temp_c": 19.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 7,
+    "temp_max_c": 19.5,
+    "temp_min_c": 11.9,
+    "precipitation_mm": 103,
+    "rainy_days": 9,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.3,
+      0.29,
+      0.29,
+      0.27,
+      0.3,
+      0.3,
+      0.31,
+      0.31,
+      0.34,
+      0.34,
+      0.34,
+      0.37,
+      0.41,
+      0.46,
+      0.44,
+      0.4,
+      0.36,
+      0.3,
+      0.23,
+      0.16,
+      0.1,
+      0.11,
+      0.16,
+      0.21,
+      0.27,
+      0.3,
+      0.33,
+      0.33,
+      0.3,
+      0.31,
+      0.3
+    ],
+    "sea_temp_c": 17.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 8,
+    "temp_max_c": 19.9,
+    "temp_min_c": 12.4,
+    "precipitation_mm": 98,
+    "rainy_days": 11,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 27,
+    "rain_chance_by_day": [
+      0.29,
+      0.29,
+      0.29,
+      0.33,
+      0.4,
+      0.37,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.39,
+      0.36,
+      0.36,
+      0.34,
+      0.36,
+      0.37,
+      0.43,
+      0.43,
+      0.41,
+      0.44,
+      0.46,
+      0.41,
+      0.37,
+      0.29,
+      0.27,
+      0.26,
+      0.23,
+      0.26,
+      0.29,
+      0.33,
+      0.4
+    ],
+    "sea_temp_c": 17.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 9,
+    "temp_max_c": 21.7,
+    "temp_min_c": 14.5,
+    "precipitation_mm": 139,
+    "rainy_days": 15,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.46,
+      0.51,
+      0.56,
+      0.56,
+      0.56,
+      0.56,
+      0.53,
+      0.49,
+      0.5,
+      0.5,
+      0.47,
+      0.49,
+      0.5,
+      0.53,
+      0.56,
+      0.53,
+      0.51,
+      0.54,
+      0.51,
+      0.46,
+      0.44,
+      0.44,
+      0.43,
+      0.43,
+      0.43,
+      0.44,
+      0.5,
+      0.5,
+      0.51,
+      0.56
+    ],
+    "sea_temp_c": 18.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 10,
+    "temp_max_c": 22.4,
+    "temp_min_c": 16,
+    "precipitation_mm": 220,
+    "rainy_days": 18.7,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.59,
+      0.57,
+      0.63,
+      0.66,
+      0.67,
+      0.69,
+      0.67,
+      0.64,
+      0.66,
+      0.64,
+      0.61,
+      0.61,
+      0.6,
+      0.63,
+      0.64,
+      0.57,
+      0.51,
+      0.51,
+      0.5,
+      0.5,
+      0.47,
+      0.47,
+      0.53,
+      0.6,
+      0.59,
+      0.6,
+      0.63,
+      0.64,
+      0.66,
+      0.67,
+      0.64
+    ],
+    "sea_temp_c": 20,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 11,
+    "temp_max_c": 24.1,
+    "temp_min_c": 17.1,
+    "precipitation_mm": 186,
+    "rainy_days": 16.5,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.64,
+      0.61,
+      0.59,
+      0.59,
+      0.6,
+      0.6,
+      0.59,
+      0.57,
+      0.57,
+      0.56,
+      0.51,
+      0.46,
+      0.47,
+      0.49,
+      0.54,
+      0.53,
+      0.49,
+      0.49,
+      0.54,
+      0.51,
+      0.47,
+      0.39,
+      0.43,
+      0.51,
+      0.57,
+      0.56,
+      0.59,
+      0.66,
+      0.73,
+      0.74
+    ],
+    "sea_temp_c": 21.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "centro",
+    "month": 12,
+    "temp_max_c": 26.5,
+    "temp_min_c": 19.2,
+    "precipitation_mm": 210,
+    "rainy_days": 21,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 26,
+    "rain_chance_by_day": [
+      0.71,
+      0.7,
+      0.69,
+      0.66,
+      0.6,
+      0.6,
+      0.59,
+      0.6,
+      0.6,
+      0.59,
+      0.61,
+      0.66,
+      0.67,
+      0.71,
+      0.71,
+      0.71,
+      0.76,
+      0.79,
+      0.79,
+      0.76,
+      0.74,
+      0.74,
+      0.73,
+      0.7,
+      0.66,
+      0.64,
+      0.66,
+      0.64,
+      0.61,
+      0.61,
+      0.63
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.61734&latitude=-28.04829&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 1,
+    "temp_max_c": 26.5,
+    "temp_min_c": 20.1,
+    "precipitation_mm": 333,
+    "rainy_days": 23.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.63,
+      0.66,
+      0.64,
+      0.66,
+      0.7,
+      0.69,
+      0.73,
+      0.77,
+      0.76,
+      0.77,
+      0.77,
+      0.79,
+      0.83,
+      0.8,
+      0.79,
+      0.8,
+      0.79,
+      0.77,
+      0.73,
+      0.71,
+      0.7,
+      0.67,
+      0.67,
+      0.71,
+      0.74,
+      0.79,
+      0.81,
+      0.83,
+      0.87,
+      0.86,
+      0.84
+    ],
+    "sea_temp_c": 24.9,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 2,
+    "temp_max_c": 26.5,
+    "temp_min_c": 20.1,
+    "precipitation_mm": 163,
+    "rainy_days": 18.6,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.83,
+      0.77,
+      0.73,
+      0.69,
+      0.6,
+      0.59,
+      0.57,
+      0.54,
+      0.56,
+      0.56,
+      0.61,
+      0.67,
+      0.69,
+      0.7,
+      0.71,
+      0.73,
+      0.71,
+      0.67,
+      0.64,
+      0.63,
+      0.61,
+      0.61,
+      0.63,
+      0.64,
+      0.66,
+      0.68,
+      0.7,
+      0.71,
+      0.71
+    ],
+    "sea_temp_c": 25,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 3,
+    "temp_max_c": 25.7,
+    "temp_min_c": 19.4,
+    "precipitation_mm": 169,
+    "rainy_days": 20.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.7,
+      0.68,
+      0.68,
+      0.69,
+      0.69,
+      0.69,
+      0.69,
+      0.67,
+      0.69,
+      0.66,
+      0.64,
+      0.64,
+      0.64,
+      0.63,
+      0.63,
+      0.64,
+      0.67,
+      0.7,
+      0.7,
+      0.67,
+      0.69,
+      0.71,
+      0.71,
+      0.67,
+      0.61,
+      0.61,
+      0.6,
+      0.57,
+      0.56,
+      0.56,
+      0.59
+    ],
+    "sea_temp_c": 24.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 4,
+    "temp_max_c": 23.7,
+    "temp_min_c": 17.2,
+    "precipitation_mm": 151,
+    "rainy_days": 15.5,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.61,
+      0.61,
+      0.61,
+      0.63,
+      0.64,
+      0.63,
+      0.63,
+      0.63,
+      0.61,
+      0.64,
+      0.66,
+      0.63,
+      0.63,
+      0.6,
+      0.56,
+      0.51,
+      0.44,
+      0.4,
+      0.37,
+      0.37,
+      0.37,
+      0.4,
+      0.43,
+      0.46,
+      0.47,
+      0.44,
+      0.39,
+      0.4,
+      0.37,
+      0.34
+    ],
+    "sea_temp_c": 23.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 5,
+    "temp_max_c": 20.8,
+    "temp_min_c": 14.2,
+    "precipitation_mm": 173,
+    "rainy_days": 13.7,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.36,
+      0.39,
+      0.46,
+      0.49,
+      0.44,
+      0.47,
+      0.51,
+      0.49,
+      0.46,
+      0.43,
+      0.41,
+      0.46,
+      0.47,
+      0.43,
+      0.46,
+      0.46,
+      0.43,
+      0.46,
+      0.46,
+      0.41,
+      0.44,
+      0.41,
+      0.37,
+      0.4,
+      0.43,
+      0.44,
+      0.44,
+      0.41,
+      0.44,
+      0.47,
+      0.44
+    ],
+    "sea_temp_c": 21.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 6,
+    "temp_max_c": 19.1,
+    "temp_min_c": 12,
+    "precipitation_mm": 141,
+    "rainy_days": 10.9,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.4,
+      0.39,
+      0.4,
+      0.41,
+      0.43,
+      0.44,
+      0.44,
+      0.43,
+      0.39,
+      0.36,
+      0.34,
+      0.29,
+      0.24,
+      0.24,
+      0.23,
+      0.26,
+      0.27,
+      0.27,
+      0.33,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.4,
+      0.4,
+      0.37,
+      0.37,
+      0.33,
+      0.31,
+      0.29
+    ],
+    "sea_temp_c": 19.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 7,
+    "temp_max_c": 18.6,
+    "temp_min_c": 11,
+    "precipitation_mm": 103,
+    "rainy_days": 9,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.3,
+      0.29,
+      0.29,
+      0.27,
+      0.3,
+      0.3,
+      0.31,
+      0.31,
+      0.34,
+      0.34,
+      0.34,
+      0.37,
+      0.41,
+      0.46,
+      0.44,
+      0.4,
+      0.36,
+      0.3,
+      0.23,
+      0.16,
+      0.1,
+      0.11,
+      0.16,
+      0.21,
+      0.27,
+      0.3,
+      0.33,
+      0.33,
+      0.3,
+      0.31,
+      0.3
+    ],
+    "sea_temp_c": 17.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 8,
+    "temp_max_c": 19,
+    "temp_min_c": 11.5,
+    "precipitation_mm": 98,
+    "rainy_days": 11,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 27,
+    "rain_chance_by_day": [
+      0.29,
+      0.29,
+      0.29,
+      0.33,
+      0.4,
+      0.37,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.39,
+      0.36,
+      0.36,
+      0.34,
+      0.36,
+      0.37,
+      0.43,
+      0.43,
+      0.41,
+      0.44,
+      0.46,
+      0.41,
+      0.37,
+      0.29,
+      0.27,
+      0.26,
+      0.23,
+      0.26,
+      0.29,
+      0.33,
+      0.4
+    ],
+    "sea_temp_c": 17.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 9,
+    "temp_max_c": 20.8,
+    "temp_min_c": 13.6,
+    "precipitation_mm": 139,
+    "rainy_days": 15,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.46,
+      0.51,
+      0.56,
+      0.56,
+      0.56,
+      0.56,
+      0.53,
+      0.49,
+      0.5,
+      0.5,
+      0.47,
+      0.49,
+      0.5,
+      0.53,
+      0.56,
+      0.53,
+      0.51,
+      0.54,
+      0.51,
+      0.46,
+      0.44,
+      0.44,
+      0.43,
+      0.43,
+      0.43,
+      0.44,
+      0.5,
+      0.5,
+      0.51,
+      0.56
+    ],
+    "sea_temp_c": 18.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 10,
+    "temp_max_c": 21.5,
+    "temp_min_c": 15.1,
+    "precipitation_mm": 220,
+    "rainy_days": 18.7,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.59,
+      0.57,
+      0.63,
+      0.66,
+      0.67,
+      0.69,
+      0.67,
+      0.64,
+      0.66,
+      0.64,
+      0.61,
+      0.61,
+      0.6,
+      0.63,
+      0.64,
+      0.57,
+      0.51,
+      0.51,
+      0.5,
+      0.5,
+      0.47,
+      0.47,
+      0.53,
+      0.6,
+      0.59,
+      0.6,
+      0.63,
+      0.64,
+      0.66,
+      0.67,
+      0.64
+    ],
+    "sea_temp_c": 20,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 11,
+    "temp_max_c": 23.2,
+    "temp_min_c": 16.2,
+    "precipitation_mm": 186,
+    "rainy_days": 16.5,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.64,
+      0.61,
+      0.59,
+      0.59,
+      0.6,
+      0.6,
+      0.59,
+      0.57,
+      0.57,
+      0.56,
+      0.51,
+      0.46,
+      0.47,
+      0.49,
+      0.54,
+      0.53,
+      0.49,
+      0.49,
+      0.54,
+      0.51,
+      0.47,
+      0.39,
+      0.43,
+      0.51,
+      0.57,
+      0.56,
+      0.59,
+      0.66,
+      0.73,
+      0.74
+    ],
+    "sea_temp_c": 21.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "norte",
+    "month": 12,
+    "temp_max_c": 25.6,
+    "temp_min_c": 18.3,
+    "precipitation_mm": 210,
+    "rainy_days": 21,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 26,
+    "rain_chance_by_day": [
+      0.71,
+      0.7,
+      0.69,
+      0.66,
+      0.6,
+      0.6,
+      0.59,
+      0.6,
+      0.6,
+      0.59,
+      0.61,
+      0.66,
+      0.67,
+      0.71,
+      0.71,
+      0.71,
+      0.76,
+      0.79,
+      0.79,
+      0.76,
+      0.74,
+      0.74,
+      0.73,
+      0.7,
+      0.66,
+      0.64,
+      0.66,
+      0.64,
+      0.61,
+      0.61,
+      0.63
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67219&latitude=-28.006&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      },
+      {
+        "type": "srtm",
+        "ref": "https://api.opentopodata.org/v1/srtm90m?locations=-28.006,-48.67219",
+        "fetched_at": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 1,
+    "temp_max_c": 27.4,
+    "temp_min_c": 21,
+    "precipitation_mm": 333,
+    "rainy_days": 23.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.63,
+      0.66,
+      0.64,
+      0.66,
+      0.7,
+      0.69,
+      0.73,
+      0.77,
+      0.76,
+      0.77,
+      0.77,
+      0.79,
+      0.83,
+      0.8,
+      0.79,
+      0.8,
+      0.79,
+      0.77,
+      0.73,
+      0.71,
+      0.7,
+      0.67,
+      0.67,
+      0.71,
+      0.74,
+      0.79,
+      0.81,
+      0.83,
+      0.87,
+      0.86,
+      0.84
+    ],
+    "sea_temp_c": 24.9,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 2,
+    "temp_max_c": 27.4,
+    "temp_min_c": 21,
+    "precipitation_mm": 163,
+    "rainy_days": 18.6,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.83,
+      0.77,
+      0.73,
+      0.69,
+      0.6,
+      0.59,
+      0.57,
+      0.54,
+      0.56,
+      0.56,
+      0.61,
+      0.67,
+      0.69,
+      0.7,
+      0.71,
+      0.73,
+      0.71,
+      0.67,
+      0.64,
+      0.63,
+      0.61,
+      0.61,
+      0.63,
+      0.64,
+      0.66,
+      0.68,
+      0.7,
+      0.71,
+      0.71
+    ],
+    "sea_temp_c": 25,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 3,
+    "temp_max_c": 26.6,
+    "temp_min_c": 20.3,
+    "precipitation_mm": 169,
+    "rainy_days": 20.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.7,
+      0.68,
+      0.68,
+      0.69,
+      0.69,
+      0.69,
+      0.69,
+      0.67,
+      0.69,
+      0.66,
+      0.64,
+      0.64,
+      0.64,
+      0.63,
+      0.63,
+      0.64,
+      0.67,
+      0.7,
+      0.7,
+      0.67,
+      0.69,
+      0.71,
+      0.71,
+      0.67,
+      0.61,
+      0.61,
+      0.6,
+      0.57,
+      0.56,
+      0.56,
+      0.59
+    ],
+    "sea_temp_c": 24.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 4,
+    "temp_max_c": 24.6,
+    "temp_min_c": 18.1,
+    "precipitation_mm": 151,
+    "rainy_days": 15.5,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.61,
+      0.61,
+      0.61,
+      0.63,
+      0.64,
+      0.63,
+      0.63,
+      0.63,
+      0.61,
+      0.64,
+      0.66,
+      0.63,
+      0.63,
+      0.6,
+      0.56,
+      0.51,
+      0.44,
+      0.4,
+      0.37,
+      0.37,
+      0.37,
+      0.4,
+      0.43,
+      0.46,
+      0.47,
+      0.44,
+      0.39,
+      0.4,
+      0.37,
+      0.34
+    ],
+    "sea_temp_c": 23.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 5,
+    "temp_max_c": 21.7,
+    "temp_min_c": 15.1,
+    "precipitation_mm": 173,
+    "rainy_days": 13.7,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.36,
+      0.39,
+      0.46,
+      0.49,
+      0.44,
+      0.47,
+      0.51,
+      0.49,
+      0.46,
+      0.43,
+      0.41,
+      0.46,
+      0.47,
+      0.43,
+      0.46,
+      0.46,
+      0.43,
+      0.46,
+      0.46,
+      0.41,
+      0.44,
+      0.41,
+      0.37,
+      0.4,
+      0.43,
+      0.44,
+      0.44,
+      0.41,
+      0.44,
+      0.47,
+      0.44
+    ],
+    "sea_temp_c": 21.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 6,
+    "temp_max_c": 20,
+    "temp_min_c": 12.9,
+    "precipitation_mm": 141,
+    "rainy_days": 10.9,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.4,
+      0.39,
+      0.4,
+      0.41,
+      0.43,
+      0.44,
+      0.44,
+      0.43,
+      0.39,
+      0.36,
+      0.34,
+      0.29,
+      0.24,
+      0.24,
+      0.23,
+      0.26,
+      0.27,
+      0.27,
+      0.33,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.4,
+      0.4,
+      0.37,
+      0.37,
+      0.33,
+      0.31,
+      0.29
+    ],
+    "sea_temp_c": 19.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 7,
+    "temp_max_c": 19.5,
+    "temp_min_c": 11.9,
+    "precipitation_mm": 103,
+    "rainy_days": 9,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.3,
+      0.29,
+      0.29,
+      0.27,
+      0.3,
+      0.3,
+      0.31,
+      0.31,
+      0.34,
+      0.34,
+      0.34,
+      0.37,
+      0.41,
+      0.46,
+      0.44,
+      0.4,
+      0.36,
+      0.3,
+      0.23,
+      0.16,
+      0.1,
+      0.11,
+      0.16,
+      0.21,
+      0.27,
+      0.3,
+      0.33,
+      0.33,
+      0.3,
+      0.31,
+      0.3
+    ],
+    "sea_temp_c": 17.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 8,
+    "temp_max_c": 19.9,
+    "temp_min_c": 12.4,
+    "precipitation_mm": 98,
+    "rainy_days": 11,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 27,
+    "rain_chance_by_day": [
+      0.29,
+      0.29,
+      0.29,
+      0.33,
+      0.4,
+      0.37,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.39,
+      0.36,
+      0.36,
+      0.34,
+      0.36,
+      0.37,
+      0.43,
+      0.43,
+      0.41,
+      0.44,
+      0.46,
+      0.41,
+      0.37,
+      0.29,
+      0.27,
+      0.26,
+      0.23,
+      0.26,
+      0.29,
+      0.33,
+      0.4
+    ],
+    "sea_temp_c": 17.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 9,
+    "temp_max_c": 21.7,
+    "temp_min_c": 14.5,
+    "precipitation_mm": 139,
+    "rainy_days": 15,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.46,
+      0.51,
+      0.56,
+      0.56,
+      0.56,
+      0.56,
+      0.53,
+      0.49,
+      0.5,
+      0.5,
+      0.47,
+      0.49,
+      0.5,
+      0.53,
+      0.56,
+      0.53,
+      0.51,
+      0.54,
+      0.51,
+      0.46,
+      0.44,
+      0.44,
+      0.43,
+      0.43,
+      0.43,
+      0.44,
+      0.5,
+      0.5,
+      0.51,
+      0.56
+    ],
+    "sea_temp_c": 18.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 10,
+    "temp_max_c": 22.4,
+    "temp_min_c": 16,
+    "precipitation_mm": 220,
+    "rainy_days": 18.7,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.59,
+      0.57,
+      0.63,
+      0.66,
+      0.67,
+      0.69,
+      0.67,
+      0.64,
+      0.66,
+      0.64,
+      0.61,
+      0.61,
+      0.6,
+      0.63,
+      0.64,
+      0.57,
+      0.51,
+      0.51,
+      0.5,
+      0.5,
+      0.47,
+      0.47,
+      0.53,
+      0.6,
+      0.59,
+      0.6,
+      0.63,
+      0.64,
+      0.66,
+      0.67,
+      0.64
+    ],
+    "sea_temp_c": 20,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 11,
+    "temp_max_c": 24.1,
+    "temp_min_c": 17.1,
+    "precipitation_mm": 186,
+    "rainy_days": 16.5,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.64,
+      0.61,
+      0.59,
+      0.59,
+      0.6,
+      0.6,
+      0.59,
+      0.57,
+      0.57,
+      0.56,
+      0.51,
+      0.46,
+      0.47,
+      0.49,
+      0.54,
+      0.53,
+      0.49,
+      0.49,
+      0.54,
+      0.51,
+      0.47,
+      0.39,
+      0.43,
+      0.51,
+      0.57,
+      0.56,
+      0.59,
+      0.66,
+      0.73,
+      0.74
+    ],
+    "sea_temp_c": 21.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "rosa",
+    "month": 12,
+    "temp_max_c": 26.5,
+    "temp_min_c": 19.2,
+    "precipitation_mm": 210,
+    "rainy_days": 21,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 26,
+    "rain_chance_by_day": [
+      0.71,
+      0.7,
+      0.69,
+      0.66,
+      0.6,
+      0.6,
+      0.59,
+      0.6,
+      0.6,
+      0.59,
+      0.61,
+      0.66,
+      0.67,
+      0.71,
+      0.71,
+      0.71,
+      0.76,
+      0.79,
+      0.79,
+      0.76,
+      0.74,
+      0.74,
+      0.73,
+      0.7,
+      0.66,
+      0.64,
+      0.66,
+      0.64,
+      0.61,
+      0.61,
+      0.63
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.67335&latitude=-28.13721&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 1,
+    "temp_max_c": 27.4,
+    "temp_min_c": 21,
+    "precipitation_mm": 333,
+    "rainy_days": 23.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.63,
+      0.66,
+      0.64,
+      0.66,
+      0.7,
+      0.69,
+      0.73,
+      0.77,
+      0.76,
+      0.77,
+      0.77,
+      0.79,
+      0.83,
+      0.8,
+      0.79,
+      0.8,
+      0.79,
+      0.77,
+      0.73,
+      0.71,
+      0.7,
+      0.67,
+      0.67,
+      0.71,
+      0.74,
+      0.79,
+      0.81,
+      0.83,
+      0.87,
+      0.86,
+      0.84
+    ],
+    "sea_temp_c": 24.9,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 2,
+    "temp_max_c": 27.4,
+    "temp_min_c": 21,
+    "precipitation_mm": 163,
+    "rainy_days": 18.6,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 23,
+    "rain_chance_by_day": [
+      0.83,
+      0.77,
+      0.73,
+      0.69,
+      0.6,
+      0.59,
+      0.57,
+      0.54,
+      0.56,
+      0.56,
+      0.61,
+      0.67,
+      0.69,
+      0.7,
+      0.71,
+      0.73,
+      0.71,
+      0.67,
+      0.64,
+      0.63,
+      0.61,
+      0.61,
+      0.63,
+      0.64,
+      0.66,
+      0.68,
+      0.7,
+      0.71,
+      0.71
+    ],
+    "sea_temp_c": 25,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 3,
+    "temp_max_c": 26.6,
+    "temp_min_c": 20.3,
+    "precipitation_mm": 169,
+    "rainy_days": 20.2,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.7,
+      0.68,
+      0.68,
+      0.69,
+      0.69,
+      0.69,
+      0.69,
+      0.67,
+      0.69,
+      0.66,
+      0.64,
+      0.64,
+      0.64,
+      0.63,
+      0.63,
+      0.64,
+      0.67,
+      0.7,
+      0.7,
+      0.67,
+      0.69,
+      0.71,
+      0.71,
+      0.67,
+      0.61,
+      0.61,
+      0.6,
+      0.57,
+      0.56,
+      0.56,
+      0.59
+    ],
+    "sea_temp_c": 24.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 4,
+    "temp_max_c": 24.6,
+    "temp_min_c": 18.1,
+    "precipitation_mm": 151,
+    "rainy_days": 15.5,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.61,
+      0.61,
+      0.61,
+      0.63,
+      0.64,
+      0.63,
+      0.63,
+      0.63,
+      0.61,
+      0.64,
+      0.66,
+      0.63,
+      0.63,
+      0.6,
+      0.56,
+      0.51,
+      0.44,
+      0.4,
+      0.37,
+      0.37,
+      0.37,
+      0.4,
+      0.43,
+      0.46,
+      0.47,
+      0.44,
+      0.39,
+      0.4,
+      0.37,
+      0.34
+    ],
+    "sea_temp_c": 23.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 5,
+    "temp_max_c": 21.7,
+    "temp_min_c": 15.1,
+    "precipitation_mm": 173,
+    "rainy_days": 13.7,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.36,
+      0.39,
+      0.46,
+      0.49,
+      0.44,
+      0.47,
+      0.51,
+      0.49,
+      0.46,
+      0.43,
+      0.41,
+      0.46,
+      0.47,
+      0.43,
+      0.46,
+      0.46,
+      0.43,
+      0.46,
+      0.46,
+      0.41,
+      0.44,
+      0.41,
+      0.37,
+      0.4,
+      0.43,
+      0.44,
+      0.44,
+      0.41,
+      0.44,
+      0.47,
+      0.44
+    ],
+    "sea_temp_c": 21.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 6,
+    "temp_max_c": 20,
+    "temp_min_c": 12.9,
+    "precipitation_mm": 141,
+    "rainy_days": 10.9,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.4,
+      0.39,
+      0.4,
+      0.41,
+      0.43,
+      0.44,
+      0.44,
+      0.43,
+      0.39,
+      0.36,
+      0.34,
+      0.29,
+      0.24,
+      0.24,
+      0.23,
+      0.26,
+      0.27,
+      0.27,
+      0.33,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.4,
+      0.4,
+      0.37,
+      0.37,
+      0.33,
+      0.31,
+      0.29
+    ],
+    "sea_temp_c": 19.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 7,
+    "temp_max_c": 19.5,
+    "temp_min_c": 11.9,
+    "precipitation_mm": 103,
+    "rainy_days": 9,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 24,
+    "rain_chance_by_day": [
+      0.3,
+      0.29,
+      0.29,
+      0.27,
+      0.3,
+      0.3,
+      0.31,
+      0.31,
+      0.34,
+      0.34,
+      0.34,
+      0.37,
+      0.41,
+      0.46,
+      0.44,
+      0.4,
+      0.36,
+      0.3,
+      0.23,
+      0.16,
+      0.1,
+      0.11,
+      0.16,
+      0.21,
+      0.27,
+      0.3,
+      0.33,
+      0.33,
+      0.3,
+      0.31,
+      0.3
+    ],
+    "sea_temp_c": 17.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 8,
+    "temp_max_c": 19.9,
+    "temp_min_c": 12.4,
+    "precipitation_mm": 98,
+    "rainy_days": 11,
+    "wind_from": "NW",
+    "wind_speed_max_kmh": 27,
+    "rain_chance_by_day": [
+      0.29,
+      0.29,
+      0.29,
+      0.33,
+      0.4,
+      0.37,
+      0.37,
+      0.39,
+      0.41,
+      0.41,
+      0.39,
+      0.36,
+      0.36,
+      0.34,
+      0.36,
+      0.37,
+      0.43,
+      0.43,
+      0.41,
+      0.44,
+      0.46,
+      0.41,
+      0.37,
+      0.29,
+      0.27,
+      0.26,
+      0.23,
+      0.26,
+      0.29,
+      0.33,
+      0.4
+    ],
+    "sea_temp_c": 17.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 9,
+    "temp_max_c": 21.7,
+    "temp_min_c": 14.5,
+    "precipitation_mm": 139,
+    "rainy_days": 15,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.46,
+      0.51,
+      0.56,
+      0.56,
+      0.56,
+      0.56,
+      0.53,
+      0.49,
+      0.5,
+      0.5,
+      0.47,
+      0.49,
+      0.5,
+      0.53,
+      0.56,
+      0.53,
+      0.51,
+      0.54,
+      0.51,
+      0.46,
+      0.44,
+      0.44,
+      0.43,
+      0.43,
+      0.43,
+      0.44,
+      0.5,
+      0.5,
+      0.51,
+      0.56
+    ],
+    "sea_temp_c": 18.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 10,
+    "temp_max_c": 22.4,
+    "temp_min_c": 16,
+    "precipitation_mm": 220,
+    "rainy_days": 18.7,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.59,
+      0.57,
+      0.63,
+      0.66,
+      0.67,
+      0.69,
+      0.67,
+      0.64,
+      0.66,
+      0.64,
+      0.61,
+      0.61,
+      0.6,
+      0.63,
+      0.64,
+      0.57,
+      0.51,
+      0.51,
+      0.5,
+      0.5,
+      0.47,
+      0.47,
+      0.53,
+      0.6,
+      0.59,
+      0.6,
+      0.63,
+      0.64,
+      0.66,
+      0.67,
+      0.64
+    ],
+    "sea_temp_c": 20,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 11,
+    "temp_max_c": 24.1,
+    "temp_min_c": 17.1,
+    "precipitation_mm": 186,
+    "rainy_days": 16.5,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 29,
+    "rain_chance_by_day": [
+      0.64,
+      0.61,
+      0.59,
+      0.59,
+      0.6,
+      0.6,
+      0.59,
+      0.57,
+      0.57,
+      0.56,
+      0.51,
+      0.46,
+      0.47,
+      0.49,
+      0.54,
+      0.53,
+      0.49,
+      0.49,
+      0.54,
+      0.51,
+      0.47,
+      0.39,
+      0.43,
+      0.51,
+      0.57,
+      0.56,
+      0.59,
+      0.66,
+      0.73,
+      0.74
+    ],
+    "sea_temp_c": 21.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "imbituba",
+    "month": 12,
+    "temp_max_c": 26.5,
+    "temp_min_c": 19.2,
+    "precipitation_mm": 210,
+    "rainy_days": 21,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 26,
+    "rain_chance_by_day": [
+      0.71,
+      0.7,
+      0.69,
+      0.66,
+      0.6,
+      0.6,
+      0.59,
+      0.6,
+      0.6,
+      0.59,
+      0.61,
+      0.66,
+      0.67,
+      0.71,
+      0.71,
+      0.71,
+      0.76,
+      0.79,
+      0.79,
+      0.76,
+      0.74,
+      0.74,
+      0.73,
+      0.7,
+      0.66,
+      0.64,
+      0.66,
+      0.64,
+      0.61,
+      0.61,
+      0.63
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.70035&latitude=-28.23255&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 1,
+    "temp_max_c": 27.3,
+    "temp_min_c": 23.5,
+    "precipitation_mm": 173,
+    "rainy_days": 20.9,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 27,
+    "rain_chance_by_day": [
+      0.54,
+      0.56,
+      0.54,
+      0.57,
+      0.59,
+      0.59,
+      0.61,
+      0.67,
+      0.67,
+      0.67,
+      0.64,
+      0.67,
+      0.69,
+      0.69,
+      0.67,
+      0.7,
+      0.7,
+      0.69,
+      0.66,
+      0.66,
+      0.64,
+      0.63,
+      0.63,
+      0.66,
+      0.71,
+      0.74,
+      0.77,
+      0.8,
+      0.79,
+      0.79,
+      0.8
+    ],
+    "sea_temp_c": 24.9,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 2,
+    "temp_max_c": 27.4,
+    "temp_min_c": 23.7,
+    "precipitation_mm": 110,
+    "rainy_days": 16.7,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 26,
+    "rain_chance_by_day": [
+      0.79,
+      0.74,
+      0.7,
+      0.61,
+      0.56,
+      0.53,
+      0.5,
+      0.46,
+      0.47,
+      0.49,
+      0.53,
+      0.59,
+      0.61,
+      0.64,
+      0.67,
+      0.69,
+      0.66,
+      0.63,
+      0.59,
+      0.56,
+      0.53,
+      0.53,
+      0.54,
+      0.56,
+      0.59,
+      0.63,
+      0.65,
+      0.67,
+      0.65
+    ],
+    "sea_temp_c": 25,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 3,
+    "temp_max_c": 26.6,
+    "temp_min_c": 23,
+    "precipitation_mm": 118,
+    "rainy_days": 17.3,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 27,
+    "rain_chance_by_day": [
+      0.62,
+      0.62,
+      0.6,
+      0.57,
+      0.57,
+      0.59,
+      0.59,
+      0.59,
+      0.59,
+      0.59,
+      0.61,
+      0.6,
+      0.56,
+      0.54,
+      0.53,
+      0.51,
+      0.53,
+      0.53,
+      0.54,
+      0.56,
+      0.57,
+      0.59,
+      0.57,
+      0.54,
+      0.51,
+      0.51,
+      0.5,
+      0.5,
+      0.5,
+      0.53,
+      0.56
+    ],
+    "sea_temp_c": 24.8,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 4,
+    "temp_max_c": 25,
+    "temp_min_c": 21.2,
+    "precipitation_mm": 94,
+    "rainy_days": 13.8,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 28,
+    "rain_chance_by_day": [
+      0.57,
+      0.56,
+      0.57,
+      0.57,
+      0.6,
+      0.56,
+      0.54,
+      0.54,
+      0.56,
+      0.57,
+      0.59,
+      0.53,
+      0.56,
+      0.56,
+      0.53,
+      0.47,
+      0.39,
+      0.34,
+      0.34,
+      0.31,
+      0.29,
+      0.31,
+      0.36,
+      0.4,
+      0.41,
+      0.39,
+      0.37,
+      0.39,
+      0.36,
+      0.34
+    ],
+    "sea_temp_c": 23.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 5,
+    "temp_max_c": 22.1,
+    "temp_min_c": 18.3,
+    "precipitation_mm": 144,
+    "rainy_days": 12.8,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 28,
+    "rain_chance_by_day": [
+      0.36,
+      0.37,
+      0.44,
+      0.49,
+      0.49,
+      0.47,
+      0.47,
+      0.47,
+      0.44,
+      0.41,
+      0.39,
+      0.4,
+      0.41,
+      0.39,
+      0.39,
+      0.39,
+      0.34,
+      0.37,
+      0.37,
+      0.39,
+      0.41,
+      0.39,
+      0.36,
+      0.4,
+      0.41,
+      0.41,
+      0.41,
+      0.4,
+      0.43,
+      0.46,
+      0.43
+    ],
+    "sea_temp_c": 21.3,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 6,
+    "temp_max_c": 20.1,
+    "temp_min_c": 15.8,
+    "precipitation_mm": 130,
+    "rainy_days": 10.1,
+    "wind_from": "N",
+    "wind_speed_max_kmh": 27,
+    "rain_chance_by_day": [
+      0.37,
+      0.37,
+      0.37,
+      0.39,
+      0.39,
+      0.39,
+      0.39,
+      0.4,
+      0.36,
+      0.33,
+      0.31,
+      0.29,
+      0.24,
+      0.24,
+      0.23,
+      0.26,
+      0.26,
+      0.26,
+      0.29,
+      0.33,
+      0.34,
+      0.37,
+      0.36,
+      0.36,
+      0.36,
+      0.34,
+      0.36,
+      0.31,
+      0.3,
+      0.29
+    ],
+    "sea_temp_c": 19.1,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 7,
+    "temp_max_c": 19.1,
+    "temp_min_c": 14.7,
+    "precipitation_mm": 100,
+    "rainy_days": 8.4,
+    "wind_from": "N",
+    "wind_speed_max_kmh": 27,
+    "rain_chance_by_day": [
+      0.29,
+      0.29,
+      0.29,
+      0.27,
+      0.31,
+      0.31,
+      0.34,
+      0.37,
+      0.39,
+      0.37,
+      0.39,
+      0.4,
+      0.43,
+      0.46,
+      0.43,
+      0.39,
+      0.34,
+      0.27,
+      0.2,
+      0.13,
+      0.07,
+      0.07,
+      0.11,
+      0.19,
+      0.24,
+      0.27,
+      0.27,
+      0.24,
+      0.21,
+      0.19,
+      0.17
+    ],
+    "sea_temp_c": 17.6,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 8,
+    "temp_max_c": 19.6,
+    "temp_min_c": 15,
+    "precipitation_mm": 83,
+    "rainy_days": 8.8,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 30,
+    "rain_chance_by_day": [
+      0.16,
+      0.14,
+      0.17,
+      0.24,
+      0.33,
+      0.34,
+      0.34,
+      0.34,
+      0.37,
+      0.39,
+      0.34,
+      0.29,
+      0.26,
+      0.23,
+      0.26,
+      0.26,
+      0.29,
+      0.3,
+      0.3,
+      0.34,
+      0.39,
+      0.36,
+      0.34,
+      0.29,
+      0.27,
+      0.24,
+      0.21,
+      0.21,
+      0.23,
+      0.26,
+      0.31
+    ],
+    "sea_temp_c": 17.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 9,
+    "temp_max_c": 21,
+    "temp_min_c": 16.8,
+    "precipitation_mm": 113,
+    "rainy_days": 12.8,
+    "wind_from": "NE",
+    "wind_speed_max_kmh": 32,
+    "rain_chance_by_day": [
+      0.37,
+      0.46,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.47,
+      0.41,
+      0.4,
+      0.4,
+      0.39,
+      0.4,
+      0.41,
+      0.44,
+      0.47,
+      0.47,
+      0.47,
+      0.46,
+      0.43,
+      0.4,
+      0.39,
+      0.37,
+      0.34,
+      0.33,
+      0.37,
+      0.36,
+      0.4,
+      0.41,
+      0.43,
+      0.49
+    ],
+    "sea_temp_c": 18.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 10,
+    "temp_max_c": 22.1,
+    "temp_min_c": 18.3,
+    "precipitation_mm": 169,
+    "rainy_days": 14.8,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 32,
+    "rain_chance_by_day": [
+      0.51,
+      0.47,
+      0.54,
+      0.54,
+      0.56,
+      0.59,
+      0.54,
+      0.53,
+      0.57,
+      0.56,
+      0.51,
+      0.5,
+      0.49,
+      0.51,
+      0.53,
+      0.46,
+      0.39,
+      0.4,
+      0.37,
+      0.36,
+      0.3,
+      0.29,
+      0.31,
+      0.39,
+      0.4,
+      0.43,
+      0.46,
+      0.53,
+      0.53,
+      0.54,
+      0.56
+    ],
+    "sea_temp_c": 20,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 11,
+    "temp_max_c": 23.6,
+    "temp_min_c": 19.6,
+    "precipitation_mm": 136,
+    "rainy_days": 13.4,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 32,
+    "rain_chance_by_day": [
+      0.56,
+      0.53,
+      0.5,
+      0.49,
+      0.47,
+      0.51,
+      0.46,
+      0.44,
+      0.44,
+      0.43,
+      0.4,
+      0.39,
+      0.36,
+      0.39,
+      0.43,
+      0.43,
+      0.41,
+      0.4,
+      0.44,
+      0.44,
+      0.4,
+      0.33,
+      0.36,
+      0.43,
+      0.5,
+      0.49,
+      0.47,
+      0.53,
+      0.59,
+      0.59
+    ],
+    "sea_temp_c": 21.7,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "region": "itapiruba",
+    "month": 12,
+    "temp_max_c": 25.8,
+    "temp_min_c": 21.6,
+    "precipitation_mm": 138,
+    "rainy_days": 17.4,
+    "wind_from": "E",
+    "wind_speed_max_kmh": 30,
+    "rain_chance_by_day": [
+      0.54,
+      0.53,
+      0.54,
+      0.56,
+      0.54,
+      0.53,
+      0.53,
+      0.54,
+      0.51,
+      0.5,
+      0.51,
+      0.53,
+      0.56,
+      0.59,
+      0.57,
+      0.59,
+      0.61,
+      0.63,
+      0.64,
+      0.63,
+      0.6,
+      0.63,
+      0.6,
+      0.59,
+      0.56,
+      0.51,
+      0.51,
+      0.53,
+      0.51,
+      0.54,
+      0.54
+    ],
+    "sea_temp_c": 23.4,
+    "period": {
+      "from": "2016-01-01",
+      "to": "2025-12-31"
+    },
+    "sea_period": {
+      "from": "1991-01-01",
+      "to": "2020-12-31"
+    },
+    "sources": [
+      {
+        "type": "nasa_power",
+        "ref": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MAX%2CT2M_MIN%2CPRECTOTCORR%2CWD10M%2CWS10M_MAX&community=RE&longitude=-48.7194&latitude=-28.31075&start=20160101&end=20251231&format=JSON&time-standard=LST",
+        "fetched_at": "2026-12-05"
+      },
+      {
+        "type": "noaa",
+        "ref": "https://psl.noaa.gov/thredds/dodsC/Datasets/noaa.oisst.v2.highres/sst.mon.ltm.1991-2020.nc.ascii?sst%5B0:11%5D%5B247%5D%5B1245%5D",
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  }
+]

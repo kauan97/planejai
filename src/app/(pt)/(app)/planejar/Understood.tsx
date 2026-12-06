@@ -2,14 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { DESTINATIONS, LISTED_IDS } from "@/data/destinations";
 import { readTell, type TellSummary } from "../_ui/tell-store";
+import { DATES_ANCHOR } from "./Planner";
 import s from "../prototipo.module.css";
 
 /**
  * "Entendi": what the free text gave. Above the form, or above the first question when the text had
  * everything the form asks (then "Corrigir" opens the form with it all filled in).
  */
-export function Understood({ fixHref }: { fixHref: string | null }) {
+const MONTHS_PT = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+
+/**
+ * `onlyMonth`: the trip has a month but no dates. When the text had everything, the form (and its dates
+ * card) is skipped, so a traveler never saw where to give exact dates (interview, 06/12/2026): say the
+ * engine picks the days and offer the dates in one tap.
+ */
+export function Understood({ fixHref, onlyMonth }: { fixHref: string | null; onlyMonth: number | null }) {
   const [tell, setTell] = useState<TellSummary | null>(null);
   useEffect(() => setTell(readTell()), []);
   if (!tell) return null;
@@ -29,8 +38,8 @@ export function Understood({ fixHref }: { fixHref: string | null }) {
       )}
       {tell.outside.length > 0 && (
         <p className={`${s.small} ${s.warnText}`} style={{ margin: 0 }}>
-          Ainda não temos {listPt(shortOutside(tell.outside))}. Por enquanto, só Florianópolis, Bombinhas e Urubici, com dados conferidos: deixei “Me recomende” marcado, e você
-          pode escolher um deles abaixo.
+          Ainda não temos {listPt(shortOutside(tell.outside))}. Por enquanto, só {listPt(LISTED_IDS.map((id) => DESTINATIONS[id].name))}, com dados conferidos: deixei “Me
+          recomende” marcado, e você pode escolher um deles abaixo.
         </p>
       )}
       {tell.originAsked && !tell.originFound && (
@@ -43,10 +52,23 @@ export function Understood({ fixHref }: { fixHref: string | null }) {
           Faltou a idade de {tell.kidsWithoutAge === 1 ? "uma criança" : `${tell.kidsWithoutAge} crianças`}: ela muda praia, trilha e horários. Informe abaixo.
         </p>
       )}
+      {onlyMonth !== null && (
+        <div className={s.stackSm}>
+          <p className={s.small} style={{ margin: 0 }}>
+            Só o mês de {MONTHS_PT[onlyMonth - 1]}: escolho os dias com menos fila e chuva. Já tem as datas?
+            {!fixHref && " Informe em “Quando e por quanto tempo?”, abaixo."}
+          </p>
+          {fixHref && (
+            <Link className={`${s.btnSoft} ${s.understoodDates}`} href={`${fixHref}#${DATES_ANCHOR}`} transitionTypes={["back"]}>
+              Informar as datas
+            </Link>
+          )}
+        </div>
+      )}
       {fixHref ? (
         <span className={`${s.small} ${s.muted}`}>
           Agora só o que ficou faltando.{" "}
-          <Link className={s.link} href={fixHref} transitionTypes={["back"]}>
+          <Link className={`${s.link} ${s.linkInline}`} href={fixHref} transitionTypes={["back"]}>
             Corrigir algo
           </Link>
         </span>

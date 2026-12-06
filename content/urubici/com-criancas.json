@@ -45,6 +45,12 @@
       "consultadoEm": "2026-12-01"
     }
   ],
+  "resumo": [
+    "Base no centro e passeios curtos: Mirante de Urubici, Inscrições Rupestres e Avencal.",
+    "Roupa em camadas, troca no carro e volta com luz do dia, longe da neblina na serra.",
+    "Com chuva, o **Museu Brunken**; as trilhas longas da serra leste ficam para depois."
+  ],
+  "capa": "cascata-do-avencal",
   "blocos": [
     {
       "tipo": "texto",

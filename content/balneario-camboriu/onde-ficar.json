@@ -67,6 +67,12 @@
       "validoAte": "2027-03-31"
     }
   ],
+  "resumo": [
+    "**Centro e Barra Sul** para fazer tudo a pé e chegar de ônibus; é o trecho mais cheio no verão.",
+    "Pioneiros para família; Barra para silêncio; Interpraias para mata e praia agreste, de carro.",
+    "Meia Praia, em Itapema, dá orla longa, mas fica a cerca de 15 km do Centro de BC."
+  ],
+  "capa": "complexo-turistico-cristo-luz",
   "blocos": [
     {
       "tipo": "texto",

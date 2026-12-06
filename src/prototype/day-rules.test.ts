@@ -135,3 +135,19 @@ describe("living Personalizar options change the itinerary (04/12/2026)", () => 
     expect(ids({ ...hikers, trilha: "leve" } as TripParams)).not.toBe(ids({ ...hikers, trilha: "pesada" } as TripParams));
   });
 });
+
+describe("Dia mais leve (06/12/2026)", () => {
+  it("almost every longer trip gets a calmer middle day; the traveler can keep the pace", async () => {
+    const { lightDays } = await import("./engine");
+    const t = (patch: Partial<TripParams>) => ({ ...DEFAULTS, ...patch }) as TripParams;
+    expect([...lightDays(t({ dias: 5 }), 5)]).toEqual([2]);
+    expect([...lightDays(t({ dias: 4 }), 4)]).toEqual([]);
+    expect([...lightDays(t({ dias: 4, criancas: [4] }), 4)]).toEqual([2]);
+    expect([...lightDays(t({ dias: 8 }), 8)]).toEqual([2, 5]);
+    expect([...lightDays(t({ dias: 6, ritmo: "intense" }), 6)]).toEqual([]);
+    expect([...lightDays(t({ dias: 6, folga: "nao" }), 6)]).toEqual([]);
+    expect([...lightDays(t({ dias: 4, folga: "sim" }), 4)]).toEqual([2]);
+    // Never the proposal day.
+    expect([...lightDays(t({ dias: 5, ocasiao: "proposal" }), 5)]).toEqual([3]);
+  });
+});

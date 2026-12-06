@@ -66,6 +66,12 @@
       "consultadoEm": "2026-12-02"
     }
   ],
+  "resumo": [
+    "Para nadar com os pequenos, **Laranjeiras** e a Praia Central de Itapema têm água mais calma.",
+    "Bondinho, aquário e roda-gigante ficam na orla; o aquário é coberto e salva a chuva.",
+    "Buraco, Amores, Taquarinhas e Praia Grossa têm onda forte: só para olhar da areia."
+  ],
+  "capa": "praia-de-laranjeiras",
   "blocos": [
     {
       "tipo": "texto",

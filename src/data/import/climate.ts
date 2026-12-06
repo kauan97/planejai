@@ -217,9 +217,15 @@ export async function fetchClimate(fetcher: Fetcher, r: ClimateRequest): Promise
   const elevation = await fetchJson<ElevationResponse>(fetcher, elevationUrl(r.at));
   const siteM = elevation.data.results[0]?.elevation ?? null;
   const shift = lapseCorrection(air.data.geometry?.coordinates[2] ?? null, siteM);
-  const sea = r.sea ? await fetcher(oisstUrl(r.sea)) : null;
+  // OISST_OPTIONAL=1: when NOAA's THREDDS is down (503 for hours on 05/12/2026), import without the sea
+  // temperature (null, never a guess) and fill it later with `data:climate -- --dest=<id>`.
+  const sea = r.sea ? await fetcher(oisstUrl(r.sea)).catch((e: unknown) => {
+    if (process.env.OISST_OPTIONAL !== "1") throw e;
+    console.warn(`  ⚠ OISST indisponível para ${r.region}: temperatura do mar fica vazia`);
+    return null;
+  }) : null;
   const seaByMonth = sea ? parseOisstAscii(sea.body) : new Map<number, number>();
-  if (r.sea && seaByMonth.size !== 12) throw new Error(`OISST sem 12 meses para ${r.region} (célula em terra? ajuste seaPoint)`);
+  if (r.sea && sea && seaByMonth.size !== 12) throw new Error(`OISST sem 12 meses para ${r.region} (célula em terra? ajuste seaPoint)`);
   const airSource = { type: "nasa_power" as const, ref: powerUrl(r), fetched_at: air.fetchedAt };
   const seaSource = r.sea && sea ? { type: "noaa" as const, ref: oisstUrl(r.sea), fetched_at: sea.fetchedAt } : null;
 

@@ -1,0 +1,6047 @@
+[
+  {
+    "id": "ahoy-tavern-club",
+    "kind": "bar",
+    "display_name": "Ahoy Tavern Club",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro de Blumenau que aceita reserva."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "reservation": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/592116289",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "alek-bar",
+    "kind": "bar",
+    "display_name": "Alek Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no bairro da Velha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10832955341",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "alive-music-club",
+    "kind": "bar",
+    "display_name": "Alive Music Club",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.8,
+      "live_music": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.7
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna na região norte de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [
+      "Casa noturna: confirmar idade mínima, dias abertos e se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6814208896",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Casa noturna/balada para adultos: min_kid_age 17 (máximo do schema; público de 18+). Funcionamento a confirmar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "almirantes-bar-altas-horas",
+    "kind": "bar",
+    "display_name": "Almirantes Bar Altas Horas",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5595475826",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "baader-kaffee-bar",
+    "kind": "bar",
+    "display_name": "Baader Kaffee Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "heritage": 0.2,
+      "nightlife": 0.2,
+      "refinement": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café e bar no Centro de Blumenau com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes",
+      "internet_access": "wlan"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4168433434",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem fonte de que a vista dê para o oeste: tirei o slot sunset; fica como jantar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "baka-s-bier",
+    "kind": "bar",
+    "display_name": "Baka's Bier",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "heritage": 0.3,
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de cerveja no Centro de Blumenau com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4331576659",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "balburdia-cervejeira-bar",
+    "kind": "bar",
+    "display_name": "Balbúrdia Cervejeira Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "heritage": 0.3,
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar cervejeiro no Centro de Blumenau com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13399139621",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-da-deja",
+    "kind": "bar",
+    "display_name": "Bar da Deja",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13787810219",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-da-marli",
+    "kind": "bar",
+    "display_name": "Bar da Marli",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5643760037",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-da-morena",
+    "kind": "bar",
+    "display_name": "Bar da Morena",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12136668452",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-da-tere",
+    "kind": "bar",
+    "display_name": "Bar da Tere",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6874515402",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-barba",
+    "kind": "bar",
+    "display_name": "Bar do Barba",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6032273088",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-braz",
+    "kind": "bar",
+    "display_name": "Bar do Braz",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/585534533",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-machado",
+    "kind": "bar",
+    "display_name": "Bar do Machado",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7055406338",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-nei",
+    "kind": "bar",
+    "display_name": "Bar do Nei",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13315557683",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-paulista",
+    "kind": "bar",
+    "display_name": "Bar do Paulista",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/466204642",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-do-ribeiro",
+    "kind": "bar",
+    "display_name": "Bar do Ribeiro",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9797498512",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-cancha-berg-lan",
+    "kind": "bar",
+    "display_name": "Bar e Cancha Berg Lan",
+    "skip": {
+      "reason": "Bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5646031973",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar de bairro com cancha (bocha/bolão), voltado ao público local.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-cancha-do-osni-just",
+    "kind": "bar",
+    "display_name": "Bar e Cancha do Osni Just",
+    "skip": {
+      "reason": "Bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6440996639",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar de bairro com cancha (bocha/bolão), voltado ao público local.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-cancha-garcia",
+    "kind": "bar",
+    "display_name": "Bar e Cancha Garcia",
+    "skip": {
+      "reason": "Bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7105871597",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar de bairro com cancha (bocha/bolão), voltado ao público local.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-cancha-maiquinho",
+    "kind": "bar",
+    "display_name": "Bar e Cancha Maiquinho",
+    "skip": {
+      "reason": "Bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13093224964",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar de bairro com cancha (bocha/bolão), voltado ao público local.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-cervejaria-schornstein",
+    "kind": "bar",
+    "display_name": "Bar e Cervejaria Schornstein",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "heritage": 0.4,
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar da cervejaria Schornstein no Centro de Blumenau, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Fica no Shopping H, segundo o Instagram; confirmar se é unidade oficial da cervejaria de Pomerode."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13740219802",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-lanchonete-beira-rio",
+    "kind": "bar",
+    "display_name": "Bar e Lanchonete Beira Rio",
+    "skip": {
+      "reason": "Bar e lanchonete de bairro, sem interesse turístico próprio."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar e lanchonete de bairro, sem interesse turístico próprio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "wheelchair": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5180844742",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar e lanchonete de bairro, sem interesse turístico próprio.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-lanchonete-do-edson",
+    "kind": "bar",
+    "display_name": "Bar e Lanchonete do Edson",
+    "skip": {
+      "reason": "Bar e lanchonete de bairro, sem interesse turístico próprio."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar e lanchonete de bairro, sem interesse turístico próprio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9316535779",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar e lanchonete de bairro, sem interesse turístico próprio.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-lanchonete-do-paulista",
+    "kind": "bar",
+    "display_name": "Bar e Lanchonete do Paulista",
+    "skip": {
+      "reason": "Bar e lanchonete de bairro, sem interesse turístico próprio."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar e lanchonete de bairro, sem interesse turístico próprio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6053755027",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar e lanchonete de bairro, sem interesse turístico próprio.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-lanchonete-kankam",
+    "kind": "bar",
+    "display_name": "Bar e Lanchonete Kankam",
+    "skip": {
+      "reason": "Bar e lanchonete de bairro, sem interesse turístico próprio."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar e lanchonete de bairro, sem interesse turístico próprio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8280230048",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar e lanchonete de bairro, sem interesse turístico próprio.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-lanchonete-vinhais",
+    "kind": "bar",
+    "display_name": "Bar e Lanchonete Vinhais",
+    "skip": {
+      "reason": "Bar e lanchonete de bairro, sem interesse turístico próprio."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar e lanchonete de bairro, sem interesse turístico próprio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5576335009",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar e lanchonete de bairro, sem interesse turístico próprio.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-e-mercearia-gilmar",
+    "kind": "bar",
+    "display_name": "Bar e Mercearia Gilmar",
+    "skip": {
+      "reason": "Bar e mercearia de bairro, sem interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar e mercearia de bairro, sem interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5811053477",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar e mercearia de bairro, sem interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-guaricanas",
+    "kind": "bar",
+    "display_name": "Bar Guaricanas",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/7055406363",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bar-sao-roque",
+    "kind": "bar",
+    "display_name": "Bar São Roque",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6852884276",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "beer-ball-soccer",
+    "kind": "bar",
+    "display_name": "Beer Ball Soccer",
+    "skip": {
+      "reason": "Bar ligado a quadra de futebol society, voltado ao público local."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar ligado a quadra de futebol society, voltado ao público local."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/944427846",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar ligado a quadra de futebol society, voltado ao público local.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "biergarten-pomerania",
+    "kind": "bar",
+    "display_name": "Biergarten Pomerânia",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "heritage": 0.7,
+      "nightlife": 0.3,
+      "refinement": 0.3,
+      "kids": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Biergarten de cozinha alemã em Pomerode, com mesas ao ar livre.",
+      "Combina com a herança pomerana da cidade."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "biergarten",
+      "cuisine": "german",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4476067325",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem fonte de que a vista dê para o oeste: tirei o slot sunset; fica como jantar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bierstelle",
+    "kind": "bar",
+    "display_name": "Bierstelle",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "heritage": 0.3,
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de cerveja com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5355555587",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bistro-bazza",
+    "kind": "bar",
+    "display_name": "Bistrô Bazza",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "nightlife": 0.3,
+      "refinement": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bistrô e bar com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9502927390",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "black-nightclub",
+    "kind": "bar",
+    "display_name": "Black Nightclub",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.8,
+      "refinement": 0.2,
+      "crowd": 0.7
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 240
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [
+      "Casa noturna: confirmar idade mínima, dias abertos e se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/549812340",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Casa noturna/balada para adultos: min_kid_age 17 (máximo do schema; público de 18+). Funcionamento a confirmar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bons-amigos-bar-e-cancha",
+    "kind": "bar",
+    "display_name": "Bons Amigos Bar e Cancha",
+    "skip": {
+      "reason": "Bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: bar de bairro com cancha (bocha/bolão), voltado ao público local."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13012409171",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Bar de bairro com cancha (bocha/bolão), voltado ao público local.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "boteco-25",
+    "kind": "bar",
+    "display_name": "Boteco 25",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6943966679",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "boteco-da-noila",
+    "kind": "bar",
+    "display_name": "Boteco da Noila",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12078507588",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "boteco-sao-jorge",
+    "kind": "bar",
+    "display_name": "Boteco São Jorge",
+    "skip": {
+      "reason": "Boteco de bairro sem informação de interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: boteco de bairro sem informação de interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "description": "Anexo à floricultura"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3930285922",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Boteco de bairro sem informação de interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "casa-21-wine-bar",
+    "kind": "bar",
+    "display_name": "Casa 21 Wine Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.5,
+      "romance": 0.4,
+      "nightlife": 0.3,
+      "crowd": 0.2
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Wine bar em Pomerode, para uma noite a dois."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11873033757",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "clube-da-sinuca",
+    "kind": "bar",
+    "display_name": "Clube da Sinuca",
+    "skip": {
+      "reason": "Salão de sinuca, sem interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: salão de sinuca, sem interesse turístico."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4187471816",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Salão de sinuca, sem interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "corner",
+    "kind": "bar",
+    "display_name": "Corner",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14406885810",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "curt-wine-e-bar",
+    "kind": "bar",
+    "display_name": "Curt Wine e Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.5,
+      "romance": 0.4,
+      "nightlife": 0.3,
+      "crowd": 0.2
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Wine bar com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4369869012",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "debora-lanchonete",
+    "kind": "bar",
+    "display_name": "Débora Lanchonete",
+    "skip": {
+      "reason": "Lanchonete de bairro, sem interesse turístico próprio."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: lanchonete de bairro, sem interesse turístico próprio."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4484824797",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Lanchonete de bairro, sem interesse turístico próprio.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "don-pub",
+    "kind": "bar",
+    "display_name": "Don Pub",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Sem informação sobre a proposta da casa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9977521221",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "duvidoso-bar",
+    "kind": "bar",
+    "display_name": "Duvidoso Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Vila Nova."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14190636877",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "eisenbahn",
+    "kind": "bar",
+    "display_name": "Eisenbahn",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4,
+      "gastronomy": 0.4,
+      "heritage": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de cerveja na Velha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Confirmar se é o bar da Cervejaria Eisenbahn (nascida em Blumenau) e se segue aberto."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12229699852",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar na Velha, compatível com o bar da Eisenbahn (reaberto em out/2026 segundo matéria de 21/10/2026); mantive afinidade moderada até confirmar que é o mesmo local.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "eisenhaus",
+    "kind": "bar",
+    "display_name": "EisenHaus",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no bairro da Velha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Sem informação sobre a proposta da casa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3709781443",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "estacao-choperia-centro",
+    "kind": "bar",
+    "display_name": "Estação Choperia Centro",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Choperia no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5633013391",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "factory",
+    "kind": "bar",
+    "display_name": "Factory",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro de Blumenau com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4510519747",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "ferrari-bar-e-restaurante",
+    "kind": "bar",
+    "display_name": "Ferrari Bar e Restaurante",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e restaurante na Itoupava Norte."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13021969089",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "floriano-gastrobar",
+    "kind": "bar",
+    "display_name": "Floriano Gastrobar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.4,
+      "crowd": 0.4,
+      "gastronomy": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Gastrobar no Centro com mesas na calçada."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "street"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3536743569",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "galeria-garden-wine-bar",
+    "kind": "bar",
+    "display_name": "Galeria Garden Wine Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.6,
+      "crowd": 0.4,
+      "romance": 0.5,
+      "gastronomy": 0.4
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Wine bar na Ponta Aguda, bom para um programa a dois."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6341957846",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "galinho-snooker-bar",
+    "kind": "bar",
+    "display_name": "Galinho Snooker Bar",
+    "skip": {
+      "reason": "Bar de sinuca de bairro em Pomerode, sem interesse turístico."
+    },
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Ribeirão Areia, em Pomerode."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12349577815",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "gasthof-zum-bierpark",
+    "kind": "bar",
+    "display_name": "Gasthof Zum Bierpark",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "heritage": 0.4,
+      "nightlife": 0.3,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar com mesas ao ar livre no bairro da Velha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/369435936",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem fonte de que a vista dê para o oeste: tirei o slot sunset; fica como jantar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "grappa-wine-bar",
+    "kind": "bar",
+    "display_name": "Grappa Wine Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.5,
+      "crowd": 0.4,
+      "romance": 0.4,
+      "gastronomy": 0.3
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Wine bar na Itoupava Norte, bom para um programa a dois."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11004565018",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "hofbrauhaus-blumenau",
+    "kind": "bar",
+    "display_name": "Hofbräuhaus Blumenau",
+    "skip": {
+      "reason": "Duplicata do Hofbräuhaus Blumenau da Rua XV de Novembro (mesmo ponto)."
+    },
+    "affinity": {},
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fora das recomendações: duplicata do Hofbräuhaus Blumenau da Rua XV de Novembro (mesmo ponto)."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "biergarten",
+      "start_date": "2026-10-03"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14254857794",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Duplicata do Hofbräuhaus Blumenau da Rua XV de Novembro (mesmo ponto).",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "hofbrauhaus-blumenau-centro",
+    "kind": "bar",
+    "display_name": "Hofbräuhaus Blumenau",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "heritage": 0.6,
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cervejaria de estilo alemão no Centro de Blumenau que aceita reserva."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "reservation": "yes"
+    },
+    "review_notes": [
+      "O outro ponto do OSM tem start_date 2026-10-03; confirmar se é inauguração recente."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357810178",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "hookah-beer",
+    "kind": "bar",
+    "display_name": "Hookah Beer",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de narguilé e cerveja no Victor Konder."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Narguilé: proibido para menores; min_kid_age 17."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483144972",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "ill-gatto-nero",
+    "kind": "bar",
+    "display_name": "Ill Gatto Nero",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6143228648",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "imperio-s-choperia",
+    "kind": "bar",
+    "display_name": "Império's Choperia",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Choperia na Itoupava Norte com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/492896624",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "jaco-s-bar-e-lanchonete",
+    "kind": "bar",
+    "display_name": "Jacó's Bar e Lanchonete",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.1,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e lanchonete simples na Velha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8898826881",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "japa-haus",
+    "kind": "bar",
+    "display_name": "Japa Haus",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "nightlife": 0.3,
+      "refinement": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de cozinha japonesa no bairro da Velha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "cuisine": "japanese",
+      "internet_access": "wlan"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5251355501",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Casa de comida asiática sem diferencial local, mas útil para variar o jantar; dados coerentes.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "jn",
+    "kind": "bar",
+    "display_name": "JN",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de bairro na Água Verde."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Nome opaco; pode não ter interesse turístico."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4527216844",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "lanchonete-pomerana",
+    "kind": "bar",
+    "display_name": "Lanchonete Pomerana",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.1,
+      "crowd": 0.4,
+      "heritage": 0.2
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Lanchonete e bar simples no Centro de Pomerode."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Marcado como pub no OSM, mas o nome indica lanchonete."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5307160711",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mad-dwarf-biergarten",
+    "kind": "bar",
+    "display_name": "Mad Dwarf Biergarten",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "heritage": 0.4,
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Biergarten com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "biergarten",
+      "outdoor_seating": "yes",
+      "takeaway": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/367177944",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem fonte de que a vista dê para o oeste: tirei o slot sunset; fica como jantar/noite.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "manga-rock-bar",
+    "kind": "bar",
+    "display_name": "Manga Rock Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4,
+      "live_music": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de rock no Testo Central, em Pomerode."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Música ao vivo só pelo nome; confirmar.",
+      "Fora do centro urbano; requires_car pelo bairro rural."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12101698714",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "minimercado-e-bar-do-schliba",
+    "kind": "bar",
+    "display_name": "Minimercado e Bar do Schliba",
+    "skip": {
+      "reason": "Minimercado com bar no interior de Pomerode, sem interesse turístico."
+    },
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar no Ribeirão Clara, em Pomerode."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11709452297",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "my-beer-factory-e-pub",
+    "kind": "bar",
+    "display_name": "My Beer Factory & Pub",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "heritage": 0.3,
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub cervejeiro com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes",
+      "takeaway": "yes"
+    },
+    "review_notes": [
+      "Nome sugere fabricação própria; confirmar se é brewpub."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/586112020",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "no-jardim-resto-bar",
+    "kind": "bar",
+    "display_name": "No Jardim Restô Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "nightlife": 0.3,
+      "refinement": 0.3,
+      "romance": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restô-bar em Pomerode, para o fim de tarde ou o jantar."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10949187959",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem fonte de que a vista dê para o oeste: tirei o slot sunset; fica como jantar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "norden-bar-e-biergarten",
+    "kind": "bar",
+    "display_name": "Norden Bar & Biergarten",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "heritage": 0.4,
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e biergarten com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "biergarten",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/993321886",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem fonte de que a vista dê para o oeste: tirei o slot sunset; fica como jantar/noite.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "okto-s-bar",
+    "kind": "bar",
+    "display_name": "Okto's Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3735362965",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "omas-hauss",
+    "kind": "bar",
+    "display_name": "Omas Haus",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "heritage": 0.5,
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Brewpub no Centro de Blumenau, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "OSM escreve \"Omas Hauss\"; o site usa \"Omas Haus Brewpub\". Confirmar grafia."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9161385561",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "oz-bar-e-disco",
+    "kind": "bar",
+    "display_name": "OZ Bar e Disco",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.7,
+      "live_music": 0.3,
+      "refinement": 0.2,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e balada no Centro de Blumenau, para a noite."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Casa noturna: confirmar idade mínima e dias de funcionamento."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2405490118",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Casa noturna/balada para adultos: min_kid_age 17 (máximo do schema; público de 18+). Funcionamento a confirmar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "patagonia",
+    "kind": "bar",
+    "display_name": "Patagônia",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar só com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "only"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9527825953",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só mesas ao ar livre (outdoor_seating=only): não serve de plano B de chuva.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "pepper-jack",
+    "kind": "bar",
+    "display_name": "Pepper Jack",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/357003553",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "place-611",
+    "kind": "bar",
+    "display_name": "Place 611",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Rua João Pessoa com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/586447778",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "quiosque-chopp-bhrama",
+    "kind": "bar",
+    "display_name": "Quiosque Chopp Brahma",
+    "skip": {
+      "reason": "Quiosque de chope de marca industrial, sem interesse turístico."
+    },
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Itoupava Norte."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4890135801",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "rivage",
+    "kind": "bar",
+    "display_name": "Rivage",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.7,
+      "refinement": 0.3,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna na Itoupava Norte."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [
+      "Confirmar se segue funcionando como casa noturna."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/349939915",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Guia de baladas de Blumenau a lista como casa noturna (sexta e sábado, à noite); guia sem data, confirmar antes de ir.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "rosa-mexicano",
+    "kind": "bar",
+    "display_name": "Rosa Mexicano",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de cozinha mexicana no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "cuisine": "mexican"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/331751744",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "schornstein-kneipe",
+    "kind": "bar",
+    "display_name": "Schornstein Kneipe",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "heritage": 0.6,
+      "nightlife": 0.3,
+      "refinement": 0.3,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar da cervejaria Schornstein em Pomerode, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes",
+      "internet_access": "wlan"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356937685",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Sem fonte de que a vista dê para o oeste: tirei o slot sunset; fica como jantar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "sociedade-palmeiras",
+    "kind": "bar",
+    "display_name": "Sociedade Palmeiras",
+    "skip": {
+      "reason": "Sociedade recreativa de bairro, com eventos para sócios e não uma casa noturna aberta."
+    },
+    "affinity": {
+      "nightlife": 0.7,
+      "refinement": 0.3,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna na Itoupavazinha."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/180990594",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "sociedade-salto-do-norte",
+    "kind": "bar",
+    "display_name": "Sociedade Salto do Norte",
+    "skip": {
+      "reason": "Sociedade recreativa de bairro, com eventos para sócios e não uma casa noturna aberta."
+    },
+    "affinity": {
+      "nightlife": 0.7,
+      "refinement": 0.3,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna no Salto do Norte."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/180990593",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "spaco",
+    "kind": "bar",
+    "display_name": "Spaçô!",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar com mesas ao ar livre no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1533145338",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "stannis-pub",
+    "kind": "bar",
+    "display_name": "Stannis Pub",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Sem informação sobre a proposta da casa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3658058969",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "sub",
+    "kind": "bar",
+    "display_name": "Sub",
+    "skip": {
+      "reason": "Casa noturna no Garcia sem nenhuma evidência de funcionamento em 2025/26 nas buscas; evitar indicar balada que pode ter fechado."
+    },
+    "affinity": {
+      "nightlife": 0.7,
+      "refinement": 0.3,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna no Garcia."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [
+      "Confirmar se segue funcionando."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/352100639",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Casa noturna no Garcia sem nenhuma evidência de funcionamento em 2025/26 nas buscas; evitar indicar balada que pode ter fechado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "the-basement-english-pub",
+    "kind": "bar",
+    "display_name": "The Basement English Pub",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.6,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub de estilo inglês no Centro de Blumenau que aceita reserva."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "reservation": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2417264210",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "tio-ari",
+    "kind": "bar",
+    "display_name": "Tio Ari",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Velha com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5762346698",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "to-no-trabalho",
+    "kind": "bar",
+    "display_name": "Tô no Trabalho",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.1,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Boteco no Tribess, ao norte da cidade."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5742381439",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "trezze-rooftop",
+    "kind": "bar",
+    "display_name": "Trezze Rooftop",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.5,
+      "romance": 0.4,
+      "sunset": 0.2,
+      "photogenic": 0.4,
+      "crowd": 0.4
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar em rooftop no Centro de Blumenau, com vista do alto."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Confirmar se a vista dá para o oeste (pôr do sol)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10784084105",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Vista para o oeste não confirmada: tirei o slot sunset e baixei a afinidade; fica como rooftop de jantar/noite.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "tunga",
+    "kind": "bar",
+    "display_name": "Tunga",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.2,
+      "crowd": 0.3
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro de Blumenau."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [
+      "Sem informação sobre a proposta da casa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/360912134",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "veiga-s-484",
+    "kind": "bar",
+    "display_name": "Veiga's 484",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Itoupava Seca com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3735362964",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "velharia",
+    "kind": "bar",
+    "display_name": "Velharia",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Itoupava Seca."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11950776083",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "verdant-music-bar",
+    "kind": "bar",
+    "display_name": "Verdant Music Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4,
+      "live_music": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar de música no Salto do Norte."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [
+      "Música ao vivo só pelo nome; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9318711665",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Música ao vivo só pelo nome: baixei live_music para 0,3.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "vidigal-concept",
+    "kind": "bar",
+    "display_name": "Vidigal Concept",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.7,
+      "refinement": 0.3,
+      "crowd": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 120,
+      "typical": 180
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": 17,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa noturna na Itoupava Seca."
+    ],
+    "description": "Casa noturna na Itoupava Seca, só para maiores de 18 anos; confirme se segue funcionando antes de ir.",
+    "facts": {
+      "amenity": "nightclub"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/583388875",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Só aparece em guia sem data; funcionamento a confirmar, então avisei na descrição.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "vila-s-bar",
+    "kind": "bar",
+    "display_name": "Vila's Bar",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar na Água Verde com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "pub",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6226137509",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade moderada, sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "winchester-pub",
+    "kind": "bar",
+    "display_name": "Winchester Pub",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.5,
+      "refinement": 0.3,
+      "crowd": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pub no Centro de Blumenau; reserva recomendada."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar",
+      "reservation": "recommended"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/358985405",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "wine-bar-decanter",
+    "kind": "bar",
+    "display_name": "Wine Bar Decanter",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.5,
+      "romance": 0.4,
+      "nightlife": 0.3,
+      "crowd": 0.2
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "dinner",
+      "night"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Wine bar no Centro de Blumenau, para uma noite a dois."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "bar"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9184189483",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Bar coerente: slots de jantar/noite, afinidade de noite moderada e sem fato inventado.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "wunder-bier",
+    "kind": "bar",
+    "display_name": "Wunder Bier",
+    "skip": null,
+    "affinity": {
+      "nightlife": 0.4,
+      "refinement": 0.3,
+      "crowd": 0.4,
+      "gastronomy": 0.4,
+      "heritage": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 90,
+      "typical": 120
+    },
+    "best_slots": [
+      "afternoon",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cervejaria com biergarten na Fortaleza."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "biergarten"
+    },
+    "review_notes": [
+      "OSM marca biergarten; confirmar visitação e horários."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6577888897",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cervejaria com bar anexo na Fortaleza; fontes divergem sobre visitação (2017 diz que não há tour), então sem aumentar afinidade.",
+      "at": "2026-12-05"
+    }
+  }
+]

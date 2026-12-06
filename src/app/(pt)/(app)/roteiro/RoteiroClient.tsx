@@ -8,7 +8,9 @@ import { FREE_SLOT, parsePins } from "@/prototype/engine";
 import { loadExtrasClient } from "@/prototype/load-client";
 import { extrasLoaded, knowsPlace } from "@/prototype/registry";
 import { destinoOf } from "@/prototype/recommend";
-import { DestinationFailed, DestinationLoading, useDestinationReady } from "../_ui/useDestination";
+import { DestinationFailed, useDestinationReady } from "../_ui/useDestination";
+import { skeletonTripOf, TripSkeleton } from "../_ui/TripSkeleton";
+import s from "../prototipo.module.css";
 import { itineraryTitle, ItineraryView } from "./ItineraryView";
 import { ReplaceContext } from "./replace";
 import { GuidesContext } from "./guides";
@@ -66,7 +68,7 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
   }, []);
 
   if (state === "failed") return <DestinationFailed />;
-  if (state === "loading") return <RoteiroLoading />;
+  if (state === "loading") return <RoteiroLoading query={query} />;
   return (
     <ReplaceContext value={replace}>
       <GuidesContext value={guides}>
@@ -76,7 +78,35 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
   );
 }
 
-export function RoteiroLoading() {
+/** Slow download: the skeleton stops moving and says so (ux-critic, 06/12/2026). */
+const SLOW_MS = 8000;
+
+/**
+ * The itinerary's shape while the destination data downloads (TripSkeleton). `query`: null in the static
+ * shell (Suspense fallback, the server does not know the query), then the real one in the browser.
+ */
+export function RoteiroLoading({ query = null }: { query?: string | null }) {
   const { t } = useI18n();
-  return <DestinationLoading text={t.loading.itinerary} shape="itinerary" />;
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), SLOW_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  const trip = skeletonTripOf(query);
+  const status = slow ? t.loading.slowShort : trip?.shared && trip.place ? t.loading.openingIn(trip.places) : t.loading.itinerary;
+  return (
+    <TripSkeleton
+      t={t}
+      trip={trip}
+      status={status}
+      slow={slow}
+      after={
+        slow ? (
+          <button type="button" className={`${s.btnSoft} ${s.tapTarget}`} onClick={() => window.location.reload()}>
+            {t.common.retry}
+          </button>
+        ) : null
+      }
+    />
+  );
 }

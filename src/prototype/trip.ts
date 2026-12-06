@@ -24,6 +24,8 @@ export const FREE_FIRST = ["free"] as const;
 export const TRAIL_LEVELS = ["leve", "media", "pesada"] as const;
 export const NIGHT_DRIVE = ["sem_noite"] as const;
 export const YES = ["sim"] as const;
+/** "Dia mais leve": automatic by default (any); "sim" forces it from 4 days, "nao" keeps the pace (06/12/2026). */
+export const LIGHT_DAY = ["sim", "nao"] as const;
 export const CATEGORIES = ["mochileiro", "economico", "conforto", "luxo"] as const;
 export const ARRIVAL = ["flight", "bus", "own_car"] as const;
 
@@ -104,7 +106,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     trilha: choice(flat.trilha, TRAIL_LEVELS),
     dirigir: choice(flat.dirigir, NIGHT_DRIVE),
     soneca: choice(flat.soneca, YES),
-    folga: choice(flat.folga, YES),
+    folga: choice(flat.folga, LIGHT_DAY),
     conhece: choice(flat.conhece, KNOWS),
     ocasiao: choice(flat.ocasiao, OCCASIONS),
     evitar: list(flat.evitar, DEALBREAKERS, 6),

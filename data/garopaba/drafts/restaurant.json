@@ -1,0 +1,3518 @@
+[
+  {
+    "id": "al-andaluz",
+    "kind": "restaurant",
+    "display_name": "Al Andaluz",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nas fontes; o nome sugere cozinha espanhola, não confirmado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11375423667",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "al-garve",
+    "kind": "restaurant",
+    "display_name": "Al Garve",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nas fontes; o nome sugere cozinha portuguesa, não confirmado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2632431180",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "benedito-pittigliani",
+    "kind": "restaurant",
+    "display_name": "Benedito Pittigliani",
+    "skip": {
+      "reason": "Nome de pessoa, sem cozinha nem outra fonte; não dá para confirmar que é restaurante aberto ao público."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto registrado como restaurante em Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "385",
+      "addr:street": "Avenida Estrela",
+      "addr:suburb": "Vila Nova",
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6362698892",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Nome de pessoa, sem cozinha nem outra fonte; não dá para confirmar que é restaurante aberto ao público.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "bigodes-bar-e-restaurante",
+    "kind": "restaurant",
+    "display_name": "Bigodes Bar e Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bar e restaurante na Praia da Gamboa, ao norte de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514410",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "cabocla-bistro",
+    "kind": "restaurant",
+    "display_name": "Cabocla Bistrô",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.5,
+      "romance": 0.3
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bistrô no Centro de Garopaba, perto da orla."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9609312572",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "cachoeira-bar",
+    "kind": "restaurant",
+    "display_name": "Cachoeira Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "beach_quiet": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar no Siriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [
+      "Nome de bar, tag de restaurante; confirmar se serve almoço."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983513871",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "caminho-das-praias",
+    "kind": "restaurant",
+    "display_name": "Caminho das Praias",
+    "skip": {
+      "reason": "Restaurante genérico de Araçatuba, provável parada de beira da BR-101, sem fonte de interesse turístico; há opções melhores."
+    },
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Araçatuba, Imbituba, no caminho para as praias."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Pode ser restaurante de beira de estrada (BR-101); confirmar se serve como programa."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/518891920",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "reject",
+      "reason": "Restaurante genérico de Araçatuba, provável parada de beira da BR-101, sem fonte de interesse turístico; há opções melhores.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "cantina-do-doce",
+    "kind": "restaurant",
+    "display_name": "Cantina do Doce",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café na Barra de Ibiraquera."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6181693470",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "cantinho-da-dezinha",
+    "kind": "restaurant",
+    "display_name": "Cantinho da Dezinha",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "heritage": 0.3,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar na Gamboa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [
+      "Pode abrir só na temporada; confirmar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514380",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "canto-da-praia-restaurante",
+    "kind": "restaurant",
+    "display_name": "Canto da Praia Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "beach_quiet": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar no Siriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [
+      "Confirmar se fica de frente para a praia e se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983451884",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "casa-da-praia",
+    "kind": "restaurant",
+    "display_name": "Casa da Praia",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Grama, perto da Praia do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10958237548",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "casa-de-carnes-assados-do-sul",
+    "kind": "restaurant",
+    "display_name": "Casa de Carnes Assados do Sul",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Casa de carnes e assados em Campo d'Una."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house",
+      "phone": "+55 48 99111-4331"
+    },
+    "review_notes": [
+      "Pode ser açougue com assados para levar; confirmar se serve no local."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10704294457",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "casa-do-padre",
+    "kind": "restaurant",
+    "display_name": "Casa do Padre",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "heritage": 0.3,
+      "romance": 0.3
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Garopaba, perto da orla, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Sem cozinha nas fontes; confirmar perfil e preço."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660290547",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "chocolate-artesanal-garopaba",
+    "kind": "restaurant",
+    "display_name": "Chocolate Artesanal Garopaba",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "kids": 0.4,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café e chocolate artesanal em Areias de Macacu."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe",
+      "cuisine": "coffee_shop"
+    },
+    "review_notes": [
+      "Café/loja: sugerir para lanche, não refeição.",
+      "Confirmar se tem mesas."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4643126272",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "churrascaria-lanchonete-e-pizzaria-nova-brasilia",
+    "kind": "restaurant",
+    "display_name": "Churrascaria, Lanchonete e Pizzaria Nova Brasília",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria e pizzaria no bairro Nova Brasília, em Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rua Cônego Itamar Luiz da Costa",
+      "addr:suburb": "Nova Brasília",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Bairro residencial, longe das praias; confirmar interesse para turista."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5714304221",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "coza-do-mar",
+    "kind": "restaurant",
+    "display_name": "Coza do Mar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Barra de Ibiraquera."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nas fontes; o nome sugere frutos do mar, não confirmado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364328210",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "cozinha-da-mamma",
+    "kind": "restaurant",
+    "display_name": "Cozinha da Mamma",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nas fontes; o nome sugere comida italiana caseira, não confirmado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660805587",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "da-barra",
+    "kind": "restaurant",
+    "display_name": "Da Barra",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Barra de Ibiraquera."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rua Jovino Tomé Marques",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5364328203",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "dedas-bar",
+    "kind": "restaurant",
+    "display_name": "Dédas Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cozinha regional no Siriú."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "review_notes": [
+      "Nome de bar, tag de restaurante; confirmar horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983466187",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "delicia-de-cafe",
+    "kind": "restaurant",
+    "display_name": "Delícia de Café",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café na Grama, perto da Praia do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10958237560",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "ferrujao",
+    "kind": "restaurant",
+    "display_name": "Ferrujão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Garopaba, no caminho da Ferrugem."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "contact:phone": "+55 48 3254-0050"
+    },
+    "review_notes": [
+      "Região do OSM (Centro) e o bairro Capão; confirmar se fica na Ferrugem."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2632431003",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "garden-bistro",
+    "kind": "restaurant",
+    "display_name": "Garden Bistrô",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.5,
+      "romance": 0.3
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bistrô em Ibiraquera, perto da Praia do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13381232429",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "goen-temaki-lounge",
+    "kind": "restaurant",
+    "display_name": "Goen Temaki Lounge",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.4
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Ibiraquera, perto do Rosa; o nome indica comida japonesa."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Avenida Porto Novo",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Cozinha japonesa deduzida do nome; não está nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4622306810",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Cozinha japonesa deduzida do nome, sem tag; texto honesto.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "lanchone-tche",
+    "kind": "restaurant",
+    "display_name": "Lanchone Tche",
+    "skip": {
+      "reason": "Lanchonete de cardápio genérico (lanches e cachorro-quente), sem interesse turístico."
+    },
+    "affinity": {},
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Lanchonete no centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "brazilian;burger;hot_dog;pasta;steak_house",
+      "diet:vegetarian": "yes"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13547599101",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Lanchonete de cardápio genérico (lanches e cachorro-quente), sem interesse turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "lua-marinha",
+    "kind": "restaurant",
+    "display_name": "Lua Marinha",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar em Ibiraquera, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood",
+      "outdoor_seating": "yes"
+    },
+    "review_notes": [
+      "Confirmar faixa de preço e horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/483819717",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "magia-do-trigo",
+    "kind": "restaurant",
+    "display_name": "Magia do Trigo",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na estrada da Praia do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Estrada Geral da Praia do Rosa",
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Nome sugere padaria ou massas; confirmar o tipo e se serve refeição."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4622306811",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "mambembe-culinaria-etnica",
+    "kind": "restaurant",
+    "display_name": "Mambembe Culinária Étnica",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "hidden_gem": 0.4
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Culinária étnica em Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3666232094",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "manias-do-sul",
+    "kind": "restaurant",
+    "display_name": "Manias do Sul",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13547601801",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "na-pureza",
+    "kind": "restaurant",
+    "display_name": "Na Pureza",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Ibiraquera, perto da Praia do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Nome sugere comida natural; não está nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4622306812",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "natural-arte-coffee-bar",
+    "kind": "restaurant",
+    "display_name": "Natural Arte Coffee Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café na Gamboa, ao norte de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [
+      "Café em praia pequena; confirmar se abre fora do verão."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6184106545",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "o-jangadeiro",
+    "kind": "restaurant",
+    "display_name": "O Jangadeiro",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "tourism": "guest_house"
+    },
+    "review_notes": [
+      "O mesmo ponto tem tag de pousada (guest_house); confirmar se o restaurante atende quem não está hospedado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5404330674",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "o-pastelao",
+    "kind": "restaurant",
+    "display_name": "O Pastelão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Garopaba para uma refeição rápida."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Tipo deduzido do nome; não está nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6182048438",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "'Pastelaria' foi deduzido do nome, sem tag de cozinha; texto neutro.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "parada-275",
+    "kind": "restaurant",
+    "display_name": "Parada 275",
+    "skip": {
+      "reason": "Nome indica parada de beira de estrada (km 275 da BR-101), sem interesse como programa da viagem."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante de estrada."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6827178556",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Nome indica parada de beira de estrada (km 275 da BR-101), sem interesse como programa da viagem.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "pizzaria-a-portenha",
+    "kind": "restaurant",
+    "display_name": "Pizzaria A Portenha",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [
+      "Confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2632430231",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "pizzaria-galvani",
+    "kind": "restaurant",
+    "display_name": "Pizzaria Galvani",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria na região do Porto da Vila, em Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [
+      "Confirmar horário."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10158212421",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-cachoeira-do-macacu",
+    "kind": "restaurant",
+    "display_name": "Restaurante Cachoeira do Macacu",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "nature": 0.3,
+      "rural": 0.4,
+      "kids": 0.4,
+      "hidden_gem": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Macacu, no interior norte de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "phone": "+554899844-9078",
+      "website": "https://www.facebook.com/cachoeiradomacacugaropaba"
+    },
+    "review_notes": [
+      "Nome sugere cachoeira no local; confirmar.",
+      "Sem tipo de cozinha nem horário; confirmar.",
+      "Confirmar acesso (pode ser estrada de terra)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8997104816",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Interior norte de Garopaba, sem ônibus nem a pé: requires_car; estrada de terra a confirmar.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-casarao",
+    "kind": "restaurant",
+    "display_name": "Restaurante Casarão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Peixes em Ibiraquera."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "fish"
+    },
+    "review_notes": [
+      "Confirmar horário e se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/485973814",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-da-helena",
+    "kind": "restaurant",
+    "display_name": "Restaurante da Helena",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante na Grama, perto da Praia do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10958237555",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-do-maneca",
+    "kind": "restaurant",
+    "display_name": "Restaurante do Maneca",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar na Praia da Gamboa, ao norte de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [
+      "Gamboa é praia pequena; confirmar se abre fora do verão."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514408",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-e-churrascaria-boi-preto",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Churrascaria Boi Preto",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria no Porto da Vila, em Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10158213302",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-gamboa-mar",
+    "kind": "restaurant",
+    "display_name": "Restaurante Gamboa Mar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar na Praia da Gamboa, ao norte de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514379",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-graal-baleia-franca",
+    "kind": "restaurant",
+    "display_name": "Restaurante Graal Baleia Franca",
+    "skip": {
+      "reason": "Restaurante de parada da rede Graal na BR-101: parada de estrada, não programa turístico."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante de rodovia."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rodovia Governador Mário Covas",
+      "addr:suburb": "Penha",
+      "amenity": "restaurant",
+      "contact:website": "http://redegraal.com.br"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/416467189",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: Restaurante de parada da rede Graal na BR-101: parada de estrada, não programa turístico.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-humberto",
+    "kind": "restaurant",
+    "display_name": "Restaurante Humberto",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Porto da Vila, em Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10158212420",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-setenta-e-sete",
+    "kind": "restaurant",
+    "display_name": "Restaurante Setenta e Sete",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Sem cozinha nem horário nas fontes."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660805585",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "restaurante-siriu-norte-bar",
+    "kind": "restaurant",
+    "display_name": "Restaurante Siriú Norte Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar no Siriú, ao norte de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6983466185",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "santorini",
+    "kind": "restaurant",
+    "display_name": "Santorini",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rua Francisco Pacheco de Souza",
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4643167817",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "shirahama-sushi",
+    "kind": "restaurant",
+    "display_name": "Shirahama Sushi",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Culinária japonesa no Centro de Garopaba, perto da orla."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "japanese"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4787393172",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "ski-dunas-bar",
+    "kind": "restaurant",
+    "display_name": "Ski Dunas Bar",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar perto das dunas entre o Siriú e o Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood"
+    },
+    "review_notes": [
+      "Nome sugere ligação com o sandboard das dunas do Siriú; confirmar se é restaurante de refeição ou só quiosque."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660514381",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "taberna-do-pirata-burguer-house",
+    "kind": "restaurant",
+    "display_name": "Taberna do Pirata Burguer House",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Hamburgueria em Campo d'Una, Imbituba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10604862322",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "tartaruga",
+    "kind": "restaurant",
+    "display_name": "Tartaruga",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "heritage": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": true,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Frutos do mar na Barra de Ibiraquera, com mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "seafood",
+      "internet_access": "yes",
+      "outdoor_seating": "yes",
+      "wheelchair": "yes"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660245553",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "tasca-dos-acores",
+    "kind": "restaurant",
+    "display_name": "Tasca dos Açores",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "heritage": 0.5,
+      "refinement": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cozinha portuguesa e regional, com peixes e frutos do mar, no centro de Garopaba.",
+      "Mesas ao ar livre."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "portuguese;regional;fish;seafood",
+      "outdoor_seating": "yes",
+      "phone": "+55 48 99108-3322"
+    },
+    "review_notes": [
+      "Confirmar horário e faixa de preço."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1112998872",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente; tags de cozinha e mesas ao ar livre sustentam o texto.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "tigre-asiatico",
+    "kind": "restaurant",
+    "display_name": "Tigre Asiático",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4
+    },
+    "categories": [
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Culinária asiática em Ibiraquera, perto da Praia do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "asian"
+    },
+    "review_notes": [
+      "Sem horário nas fontes; confirmar se abre fora da temporada."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765633642",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "urucum-lounge",
+    "kind": "restaurant",
+    "display_name": "Urucum Lounge",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "heritage": 0.3
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cozinha regional em Ibiraquera, perto da Praia do Rosa."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "regional"
+    },
+    "review_notes": [
+      "\"Lounge\" no nome: confirmar se é restaurante ou bar."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4765682064",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "vere-pizza",
+    "kind": "restaurant",
+    "display_name": "Vere Pizza",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.3,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria em Garopaba, perto do Centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4643158087",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "z12-pub-sushi",
+    "kind": "restaurant",
+    "display_name": "Z12 Pub Sushi",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.4,
+      "nightlife": 0.3
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Sushi e bar no Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [
+      "Tipo deduzido do nome; não está nas tags."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/660805586",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  },
+  {
+    "id": "zanoni",
+    "kind": "restaurant",
+    "display_name": "Zanoni",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": "direct"
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrasco, frutos do mar e sushi na Palhocinha, ao sul do Centro de Garopaba."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue;seafood;sushi"
+    },
+    "review_notes": [
+      "Cardápio amplo pelo OSM; confirmar se ainda funciona."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/661212112",
+        "fetched_at": "2026-12-05"
+      }
+    ],
+    "updated_at": "2026-12-05",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Coerente com o tipo e com as fontes; sem ajuste necessário.",
+      "at": "2026-12-05"
+    }
+  }
+]

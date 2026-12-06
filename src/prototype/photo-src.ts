@@ -27,3 +27,12 @@ export function photoSrcSet(p: SizedPhoto): string {
   if (p.local) return localWidthsOf(p.width).map((w) => `${p.local}-${w}.webp ${w}w`).join(", ");
   return COMMONS_WIDTHS.filter((w) => w <= Math.max(p.width, 500)).map((w) => `${p.url.replace(/\/\d+px-/, `/${w}px-`)} ${w}w`).join(", ");
 }
+
+/**
+ * A small thumbnail (guide rows, 72 px on screen): Unsplash resizes to any width, so ask for 1x/2x/3x of
+ * the box instead of the 480 px floor of the full srcset (seo-critic 06/12/2026); other sources keep theirs.
+ */
+export function photoThumb(p: SizedPhoto, px: number): { src: string; srcSet: string } {
+  if (p.source !== "unsplash") return { src: photoSrc(p, 500), srcSet: photoSrcSet(p) };
+  return { src: photoSrc(p, px * 2), srcSet: [1, 2, 3].map((x) => `${photoSrc(p, px * x)} ${px * x}w`).join(", ") };
+}

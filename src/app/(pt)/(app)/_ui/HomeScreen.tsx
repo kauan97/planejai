@@ -49,7 +49,7 @@ export function HomeScreen({ lang }: { lang: Lang }) {
   });
   // The site and its publisher (structured data only where it is real: no SearchAction, no ratings).
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#site`, name: "Roteiro SC", url: `${SITE.url}/`, inLanguage: lang === "es" ? "es" : "pt-BR", publisher: { "@id": ORGANIZATION["@id"] } },
+    { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#site`, name: "Roteiro SC", alternateName: ["roteirosc", "roteirosc.com.br"], url: `${SITE.url}/`, inLanguage: lang === "es" ? "es" : "pt-BR", publisher: { "@id": ORGANIZATION["@id"] } },
     { "@context": "https://schema.org", ...ORGANIZATION },
   ];
   return (

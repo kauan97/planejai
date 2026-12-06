@@ -52,6 +52,12 @@
       "consultadoEm": "2026-12-03"
     }
   ],
+  "resumo": [
+    "A folia fica no Centro Histórico e em **arenas nos bairros**; confira as de 2027 na prefeitura.",
+    "Família: Daniela e Praia do Forte, de baía calma e sem arena oficial por perto em 2026.",
+    "Chegue antes da sexta à tarde e volte depois da Quarta de Cinzas para fugir do pico."
+  ],
+  "capa": "praca-xv-de-novembro",
   "blocos": [
     {
       "tipo": "texto",

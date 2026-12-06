@@ -61,6 +61,16 @@ export const ContentPage = z.object({
   apoioIA: z.boolean(),
   /** Sources behind the facts in the text, with the date they were checked. */
   fontes: z.array(Fonte).min(1),
+  /**
+   * "Em 30 segundos" (06/12/2026, interview: guides felt massive on the phone): 3 to 5 short lines on top with
+   * the answer, written by the copywriter. Same rules as the text (no price, hours or phone); never repeats the H1.
+   */
+  resumo: z.array(z.string().min(20).max(120)).length(3).optional(),
+  /**
+   * Cover of the guide's card on /destinos and the hub (06/12/2026): the id of a place in our data with a
+   * reviewed photo, picked by hand (the first place's photo repeated across guides). No cover: an icon card.
+   */
+  capa: z.string().min(2).optional(),
   blocos: z.array(ContentBlock).min(3),
 });
 export type ContentPage = z.infer<typeof ContentPage>;
