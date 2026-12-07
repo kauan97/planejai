@@ -205,9 +205,12 @@ export function understand(input: string, today: string = new Date().toISOString
         .map((m) => (/aninho|ano\b/.test(m[2] ?? "") || /^\d+$/.test(m[1]!) || NUMBER_WORDS[m[1]!] ? toNumber(m[1]!) : NaN))
         .filter((a) => Number.isFinite(a) && a <= 17)
     : [];
-  if (kidsGroup || oneKid || namedAges.length || (kidContext && toldAges.length)) {
-    const count = kidsGroup ? toNumber(kidsGroup[1]!) : Math.max(namedAges.length, toldAges.length, oneKid ? 1 : 0);
-    const groupAges = kidsGroup ? [...(kidsGroup[3] ?? "").matchAll(/\d{1,2}/g)].map((m) => Number(m[0])) : [];
+  // Without a count, the ages say how many: "as crianças de 5 e 8 anos", "meus filhos de 3, 6 e 10" (video take, 06/12/2026).
+  const agesOnly = kidsGroup ? null : new RegExp(`\\b${KID_NOUN} (?:de|com) (\\d{1,2}(?:(?:, | e )\\d{1,2})+)(?: anos)?\\b`).exec(text);
+  const agesOnlyList = agesOnly ? [...agesOnly[2]!.matchAll(/\d{1,2}/g)].map((m) => Number(m[0])).filter((a) => a <= 17) : [];
+  if (kidsGroup || oneKid || namedAges.length || agesOnlyList.length || (kidContext && toldAges.length)) {
+    const count = kidsGroup ? toNumber(kidsGroup[1]!) : Math.max(namedAges.length, toldAges.length, agesOnlyList.length, oneKid ? 1 : 0);
+    const groupAges = kidsGroup ? [...(kidsGroup[3] ?? "").matchAll(/\d{1,2}/g)].map((m) => Number(m[0])) : agesOnlyList;
     const oneAge = oneKid?.[2] ? [oneKid[3] === "meses" ? 0 : Number(oneKid[2])] : oneKid?.[1] === "bebe" ? [0] : [];
     const ages = (groupAges.length ? groupAges : namedAges.length ? namedAges : toldAges.length ? toldAges : oneAge).filter((a) => a <= 17).slice(0, count);
     trip.criancas = ages;

@@ -77,11 +77,9 @@
   top: 0;
   z-index: 20;
   padding-top: env(safe-area-inset-top);
-  background: var(--bg); /* fallback: browsers without color-mix (iOS < 16.2) */
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(1.6) blur(14px);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  /* Solid (tech lead, 07/12/2026): a translucent bar with content passing behind it looked like a bug. */
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 
 .appBarInner {
@@ -669,11 +667,9 @@
   z-index: 15;
   margin: 8px -16px -48px;
   padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-  background: var(--bg); /* fallback: browsers without color-mix (iOS < 16.2) */
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: saturate(1.6) blur(14px);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  /* Solid, like the header (07/12/2026). */
+  background: var(--bg);
+  border-top: 1px solid var(--line);
   display: grid;
   gap: 8px;
 }
@@ -1183,10 +1179,8 @@
   overflow-x: auto;
   margin: 0 -16px;
   padding: 8px 16px;
-  background: var(--bg); /* fallback: browsers without color-mix (iOS < 16.2) */
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  /* Solid, like the header (07/12/2026). */
+  background: var(--bg);
   /* Thin, not hidden: with a mouse there is no swipe, and phones draw overlay scrollbars anyway. */
   scrollbar-width: thin;
   /* Fade on the right edge: tells there are more days to scroll to. */
@@ -3108,24 +3102,47 @@
   margin: -4px 0 0;
 }
 
-/* Phones: a name column beside the buttons is too narrow (one word per line). The kind shares the
-   first row with the buttons and the name takes the full width below them. */
-@media (max-width: 599px) {
-  .stopBody > .stopKind {
-    align-self: center;
+/* Phones (tech lead, 07/12/2026): the first row holds the time, the number, the kind and the buttons; the name,
+   reasons, price and "Por que aqui?" drop below at the full width of the card, aligned left, instead of a narrow
+   column after the time. The kind wraps in its own cell, never under the buttons (it was cut on a 390 px phone). */
+@media screen and (max-width: 599px) {
+  .stop {
+    grid-template-columns: auto 20px minmax(0, 1fr) auto;
+    column-gap: 8px;
+    row-gap: 6px;
+    align-items: start;
+    padding-bottom: 22px;
   }
 
-  .stopBody > .stopName {
-    grid-column: 1 / -1;
+  .stopBody {
+    display: contents;
   }
 
-  .stopBody > .stopActions {
+  .stopTime {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 44px;
+    text-align: left;
+  }
+
+  .stopRail {
+    grid-column: 2;
     grid-row: 1;
   }
 
-  /* The kind ("Fim de tarde · Restaurante ♥ Pedido") wraps instead of running under the buttons: Safari's
-     wider system font pushed it past its column on an iPhone 12 (02/12/2026). */
+  /* The text runs under the number now: no rail line through it (the numbered dots keep the order). */
+  .stopRail::before {
+    display: none;
+  }
+
+  .stopBody > * {
+    grid-column: 1 / -1;
+  }
+
   .stopBody > .stopKind {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -3133,9 +3150,58 @@
     min-width: 0;
   }
 
+  /* Two lines like the time beside it ("Jantar" / "Restaurante"), without the "·". */
+  .stopBody .kindText {
+    flex-direction: column;
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  .stopBody .kindText > span {
+    padding-left: 0;
+  }
+
+  .stopBody .kindText > span + span::before {
+    display: none;
+  }
+
+  .stopBody > .stopName {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 2px;
+  }
+
+  .stopBody > .stopActions {
+    grid-column: 4;
+    grid-row: 1;
+    margin: -4px 0 0;
+  }
 
   .stopBody .requestedBadge {
     margin-left: 0;
+  }
+}
+
+/* Small phones (320–379 px): beside the buttons the kind had ~30 px ("Pô…"). It takes its own line above the
+   name, in one row ("Pôr do sol · Atrativo"), and the first row keeps the time, the number and the buttons. */
+@media screen and (max-width: 379px) {
+  .stopBody > .stopKind {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .stopBody .kindText {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-left: -1em;
+  }
+
+  .stopBody .kindText > span {
+    padding-left: 1em;
+  }
+
+  .stopBody .kindText > span + span::before {
+    display: block;
   }
 }
 

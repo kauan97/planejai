@@ -22,6 +22,11 @@ describe("Conte sua viagem (free text → trip parameters, by rules)", () => {
     expect(u.answered).toEqual(expect.arrayContaining(["ritmo"]));
   });
 
+  it("counts the kids by their ages when there is no number ('as crianças de 5 e 8 anos')", () => {
+    expect(understand("4 dias em Floripa, eu, meu marido e as crianças de 5 e 8 anos, saindo de Curitiba").trip).toMatchObject({ adultos: 2, criancas: [5, 8] });
+    expect(understand("vamos eu e meus filhos de 3, 6 e 10 para Bombinhas").trip.criancas).toEqual([3, 6, 10]);
+  });
+
   it("reads budgets, nights and per-person amounts", () => {
     expect(understand("5 noites em Floripa, orçamento de 4.500 reais").trip).toMatchObject({ destino: "florianopolis", dias: 6, orcamento: 4500 });
     expect(understand("eu e meu marido, uma semana, R$ 2 mil por pessoa").trip).toMatchObject({ adultos: 2, dias: 7, orcamento: 4000 });
