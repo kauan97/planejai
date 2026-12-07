@@ -80,11 +80,11 @@ Pedido do tech lead: rever o logo (primeira inspiração: GTA VI, letras preench
 - `Logo` em `src/app/(pt)/(app)/_ui/Logo.tsx`: header (26 px, sem a rota), footer e capa do PDF (com a rota); a rota e a borda do pin usam `--surface`, então funcionam no tema escuro.
 - Favicon e `apple-icon.png`: só o pin no quadrado azul (o mapa vira mancha a 16 px). `public/og.png` refeito (fundo claro, logo, mesmo texto). Foto de perfil das redes: `docs/marca/perfil-1080.png`.
 - `node scripts/brand-assets.mjs` regera essas imagens a partir do `Logo.tsx`.
-- Checagens: 675 testes, typecheck e `qa:layout` 275/275. Não publicado; sem commit.
+- Checagens: 675 testes, typecheck e `qa:layout` 275/275. Commit `0390964` (branch `feat/espanhol-imprescindiveis-previa`), publicado na versão `eec6f9c9` do Worker, `seo:snapshot` rodado.
 
 ### 06/12/2026 (13): menu da parada, rodapé, botões dos guias, ilha no mapa e fotos da prévia
 
-Pedidos do tech lead na noite de 06/12/2026. Publicado na versão `ced40d78` do Worker, com a migração `0006` aplicada no D1 remoto e `seo:snapshot` rodado. Sem commit.
+Pedidos do tech lead na noite de 06/12/2026. Publicado na versão `ced40d78` do Worker, com a migração `0006` aplicada no D1 remoto e `seo:snapshot` rodado; commit `0390964`.
 
 - **Menu "Editar" da parada** (`StopMenu` em `ItineraryView.tsx`, aprovado com as 3 recomendações):
   - virou `<dialog>` modal na camada de cima: folha que sobe de baixo no celular (< 720 px) e menu ao lado do botão no desktop, abrindo para cima quando falta espaço; fecha com Esc, ✕, clique fora ou rolagem;
