@@ -129,7 +129,7 @@ Pedido do tech lead: ligar baladas, vinícolas e cafés; tirar o par Bombinhas +
   - **Bairro → região de Floripa:** nenhum erro claro.
   - **Próximo passo possível:** checar as rotas por trimestre com a ANAC (VRA/HOTRAN), no lugar de agregador.
 - **Deploy:** commit `6f4cb9c`, versão `b845c3a7`, `seo:snapshot` rodado.
-- **Segundo deploy (07/12/2026):**
+- **Segundo deploy (07/12/2026):** commit `69dc953`, versão `b06a9b17`, `seo:snapshot` rodado sem mudança no registro.
   - **Bug achado na gravação do vídeo:** o "Conte sua viagem" não contava "as crianças de 5 e 8 anos" (idades sem número na frente). Corrigido em `understand.ts`, com teste; as personas seguem em 184 de 184.
   - **Parada no celular:** a barra de ações não cobre mais o texto, que agora fica alinhado. O cabeçalho do app e as barras fixas são sólidos, não translúcidos.
   - **Checagens:** 681 testes, typecheck, `data:validate` e `qa:layout` (275 de 275, sem nenhum problema).
