@@ -212,6 +212,7 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await b.go(ITINERARY);
   const day2 = `document.querySelectorAll("section[id^=dia-]")[1]`;
   const names = () => b.ev(`[...${day2}.querySelectorAll("[class*=stopName]")].map((e) => e.textContent).join(" | ")`);
+  await b.until(`document.querySelectorAll("section[id^=dia-]").length === 4`, 30000);
   await check(b, "Roteiro carregou (dias e paradas)", async () => ({ ok: (await b.ev(`document.querySelectorAll("section[id^=dia-]").length`)) === 4, detail: await names() }));
   const beforeSwap = await names();
   await b.until(`!!${day2}?.querySelector("a[title^=Trocar]")`, 15000);
@@ -221,16 +222,37 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const note = await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`);
     return { ok: (await names()) !== beforeSwap && /trocad/.test(note), detail: note };
   });
-  await b.ev(`(() => { const a = [...${day2}.querySelectorAll("a")].find((x) => x.textContent.trim() === "Deixar horário livre"); a?.click(); })()`);
+  // The stop menu (06/12/2026) is a <dialog>: its content exists only while it is open.
+  const openMenu = async (n = 0) => {
+    await b.ev(`(() => { const btns = [...${day2}.querySelectorAll("button[aria-haspopup=dialog]")]; btns[${n}]?.click(); })()`);
+    await b.until(`!!document.querySelector("dialog[open]")`);
+  };
+  await openMenu();
+  await b.ev(`(() => { const a = [...document.querySelectorAll("dialog[open] a")].find((x) => x.textContent.trim() === "Deixar horário livre"); a?.click(); })()`);
   await b.until(`${day2}.querySelectorAll("[class*=freeSlot]").length > 0`);
   await check(b, "Deixar horário livre: vira Tempo livre", async () => ({ ok: (await b.ev(`${day2}.querySelectorAll("[class*=freeSlot]").length`)) > 0, detail: await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`) }));
-  await b.ev(`${day2}.querySelector("[class*=moveMenu] a")?.click()`);
+  await openMenu();
+  await b.ev(`[...document.querySelectorAll("dialog[open] button")].find((x) => x.textContent.includes("Mover"))?.click()`);
+  await b.until(`!!document.querySelector("dialog[open] [data-panel] [role=group] a")`);
+  await b.ev(`document.querySelector("dialog[open] [data-panel] [role=group] a")?.click()`);
   await b.until(`/foi para o dia/.test(document.querySelector("[class*=swapNote]")?.textContent ?? "")`);
   await check(b, "Mover para outro dia", async () => {
     const note = await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`);
     return { ok: /foi para o dia/.test(note), detail: note };
   });
-  await b.ev(`(() => { const a = [...${day2}.querySelectorAll("a")].find((x) => x.textContent.includes("Guardar nas ideias")); a?.click(); })()`);
+  await openMenu();
+  await b.ev(`[...document.querySelectorAll("dialog[open] button")].find((x) => x.textContent.includes("Avisar um problema"))?.click()`);
+  await b.until(`!!document.querySelector("dialog[open] input[type=radio]")`);
+  await b.ev(`(() => { document.querySelector("dialog[open] input[value=closed]")?.click(); document.querySelector("dialog[open] button[type=submit]")?.click(); })()`);
+  await b.until(`/Obrigado/.test(document.querySelector("dialog[open] [role=status]")?.textContent ?? "")`);
+  await check(b, "Avisar um problema: motivo, envio e agradecimento", async () => ({
+    ok: /Obrigado/.test(await b.ev(`document.querySelector("dialog[open] [role=status]")?.textContent ?? ""`)),
+    detail: await b.ev(`document.querySelector("dialog[open] [role=status]")?.textContent ?? ""`),
+  }));
+  await b.shot("menu-avisar");
+  await b.ev(`document.querySelector("dialog[open] button[aria-label=Fechar]")?.click()`);
+  await openMenu();
+  await b.ev(`(() => { const a = [...document.querySelectorAll("dialog[open] a")].find((x) => x.textContent.includes("Guardar nas ideias")); a?.click(); })()`);
   await b.until(`document.querySelectorAll("#ideias li").length > 0`);
   await check(b, "Guardar nas ideias", async () => ({ ok: (await b.ev(`document.querySelectorAll("#ideias li").length`)) > 0, detail: await b.ev(`document.querySelector("#ideias li strong")?.textContent ?? ""`) }));
   await b.ev(`(() => { const b2 = [...${day2}.querySelectorAll("button")].find((x) => x.textContent.includes("Adicionar um lugar")); b2?.click(); })()`);
@@ -281,6 +303,7 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: pressed.includes("Dia 2") && dim > 0, detail: `chip ativo "${pressed.trim()}", ${dim} pins apagados` };
   });
   await b.go("/viagens", 6000);
+  await b.until(`document.querySelectorAll("[class*=tripList] li").length > 0`, 20000);
   await check(b, "Minhas viagens lista a viagem salva", async () => ({ ok: (await b.ev(`document.querySelectorAll("[class*=tripList] li").length`)) > 0 }));
   await b.go(`${ITINERARY}&ver=1`);
   await check(b, "Link só para ver: sem controles de edição", async () => ({
@@ -395,13 +418,14 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   const overflow = `document.documentElement.scrollWidth - document.documentElement.clientWidth`;
   // 01/12: guides left the footer: a section on the home, "Guias" in the app bar and the /destinos index.
   await b.go("/");
-  await check(b, "Home: guias por cidade abaixo do planejador e Guias no cabeçalho, sem rolagem lateral", async () => {
-    const cards = await b.ev(`document.querySelectorAll("#guias ~ div a[href^='/destinos/']").length`);
+  await check(b, "Home: guias abaixo do planejador e Guias no cabeçalho, sem rolagem lateral nem roteiro pronto", async () => {
+    const cards = await b.ev(`document.querySelectorAll("section[aria-labelledby='guias'] h3 a[href^='/destinos/']").length`);
     const nav = await b.ev(`!!document.querySelector("header a[href='/destinos']")`);
     const pill = await b.ev(`/Protótipo/.test(document.querySelector("header").innerText)`);
     await b.ev(`document.getElementById("guias")?.scrollIntoView()`);
     await wait(300);
-    return { ok: cards >= 2 && nav && !pill && (await b.ev(overflow)) <= 0, detail: `${cards} cartões de guia na home · Guias no cabeçalho ${nav} · pill ${pill}` };
+    const ready = await b.ev(`!!document.getElementById("exemplos")`);
+    return { ok: cards >= 2 && nav && !pill && !ready && (await b.ev(overflow)) <= 0, detail: `${cards} cartões de guia na home · Guias no cabeçalho ${nav} · pill ${pill}` };
   });
   // 01/12: Sobre, Privacidade e Termos (pedido do tech lead e itens da pesquisa legal).
   for (const [path, needle] of [["/sobre", "Quem faz"], ["/privacidade", "no seu aparelho"], ["/termos", "guarda-vidas"]]) {
@@ -412,6 +436,16 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
       return { ok: text.includes(needle) && mail && (await b.ev(overflow)) <= 0, detail: `${needle} ${text.includes(needle)}` };
     });
   }
+  await b.go("/");
+  await check(b, "Home: guias em cards com foto, atalhos das cidades e Ver todos", async () => {
+    const cards = await b.ev(`document.querySelectorAll("section[aria-labelledby='guias'] li h3 a[href^='/destinos/']").length`);
+    const photos = await b.ev(`document.querySelectorAll("section[aria-labelledby='guias'] li img").length`);
+    const chips = await b.ev(`document.querySelectorAll("nav[aria-label='Guias por cidade'] a").length`);
+    const all = await b.ev(`!!document.querySelector("section[aria-labelledby='guias'] a[href='/destinos']")`);
+    await b.ev(`document.getElementById("guias")?.scrollIntoView({ block: "start" })`);
+    await wait(400);
+    return { ok: cards >= 6 && photos >= 4 && chips >= 4 && all && (await b.ev(overflow)) <= 0, detail: `${cards} cards · ${photos} fotos · ${chips} cidades` };
+  });
   await b.go("/destinos");
   await check(b, "Conteúdo: /destinos lista as cidades e todos os guias", async () => {
     const guides = await b.ev(`document.querySelectorAll("h3 a[href^='/destinos/']").length`);
@@ -423,15 +457,17 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await check(b, "Conteúdo: /destinos com atalhos por cidade e rodapé com os hubs", async () => {
     const chips = await b.ev(`document.querySelectorAll("nav[aria-label='Cidades'] a[href^='#guias-']").length`);
     const footer = await b.ev(`[...document.querySelectorAll("footer a")].filter((a) => /^\\/destinos\\/[a-z-]+$/.test(a.getAttribute("href"))).length`);
-    return { ok: chips >= 4 && footer >= 3, detail: `${chips} atalhos · ${footer} hubs no rodapé` };
+    const all = await b.ev(`!!document.querySelector("#guias-florianopolis a[href='/destinos/florianopolis#todos-os-guias']")`);
+    return { ok: chips >= 4 && footer >= 3 && all, detail: `${chips} atalhos · ${footer} hubs no rodapé · Ver todos → hub ${all}` };
   });
   await b.go("/destinos/bombinhas/com-criancas");
-  await check(b, "Conteúdo: fim do guia com Mais guias da cidade e outras cidades (no máximo 7)", async () => {
-    const links = await b.ev(`document.querySelectorAll("nav[aria-labelledby='veja-tambem'] li a").length`);
+  await check(b, "Conteúdo: fim do guia com cards de Mais guias da cidade e outras cidades (no máximo 8) e o hub", async () => {
+    const links = await b.ev(`document.querySelectorAll("nav[aria-labelledby='veja-tambem'] li h3 a").length`);
     const title = await b.ev(`document.getElementById("veja-tambem")?.textContent ?? ""`);
     await b.ev(`document.getElementById("veja-tambem")?.scrollIntoView({ block: "start" })`);
     await wait(300);
-    return { ok: links >= 3 && links <= 7 && /Mais guias de Bombinhas/.test(title), detail: `${links} links · "${title}"` };
+    const hub = await b.ev(`!!document.querySelector("nav[aria-labelledby='veja-tambem'] a[href='/destinos/bombinhas']")`);
+    return { ok: hub && links >= 3 && links <= 8 && /Mais guias de Bombinhas/.test(title), detail: `${links} links · "${title}"` };
   });
   await b.go("/roteiro?destino=urubici&de=4106902&dias=4&mes=5&adultos=2&lugares=nature&categoria=conforto", 12000);
   await b.until(`!!document.getElementById("bate-volta-titulo")`, 20000);
@@ -465,11 +501,9 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await wait(300);
     return { ok: a === "_blank", detail: `target ${a}` };
   });
-  await check(b, "Roteiro: Esse roteiro ajudou? só depois de um sinal de uso, e abre o comentário depois da nota", async () => {
-    const before = await b.ev(`!!document.querySelector("[aria-labelledby=avaliar-titulo]")`);
-    await b.ev(`window.dispatchEvent(new CustomEvent("roteirosc:engaged", { detail: "share" }))`);
-    await b.until(`!!document.querySelector("[aria-labelledby=avaliar-titulo]")`, 5000);
-    if (before) return { ok: false, detail: "a caixa apareceu antes de qualquer sinal" };
+  await check(b, "Roteiro: Esse roteiro ajudou? sempre no fim, e abre o comentário depois da nota", async () => {
+    const shown = await b.until(`!!document.querySelector("[aria-labelledby=avaliar-titulo]")`, 5000);
+    if (!shown) return { ok: false, detail: "a caixa de avaliação não está no fim do roteiro" };
     await b.ev(`(() => { const s = document.querySelector("[aria-labelledby=avaliar-titulo]"); s?.scrollIntoView({ block: "center" }); s?.querySelector("button[aria-label='Nota 4 de 5']")?.click(); })()`);
     const ok = await b.until(`!!document.querySelector("[aria-labelledby=avaliar-titulo] textarea")`, 5000);
     await b.shot("roteiro-avaliar");
@@ -488,7 +522,7 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
       const extra = await b.ev(overflow);
       // 01/12: the byline says "Conteúdo revisado por…" and never mentions AI or open data.
       const byline = await b.ev(`[...document.querySelectorAll("p")].find((p) => /revisado por/.test(p.textContent))?.textContent ?? ""`);
-      const bylineOk = /^Conteúdo revisado por/.test(byline) && !/\bIA\b|dados abertos/.test(byline);
+      const bylineOk = /Conteúdo revisado por/.test(byline) && !/\bIA\b|dados abertos/.test(byline);
       return { ok: /BreadcrumbList/.test(ld) && /Article/.test(ld) && invite && extra <= 0 && bylineOk, detail: `${ld} · convite ${invite} · sobra ${extra}px · assinatura ${bylineOk}` };
     });
   }

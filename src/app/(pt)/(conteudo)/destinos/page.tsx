@@ -5,7 +5,7 @@ import { areaName, byIntent, contentPath, guideCities, GUIDES_PATH, hubPath, SHO
 import { STATE_ID } from "@/content/schema";
 import type { DestinationId } from "@/data/destinations";
 import { loadDestination } from "@/prototype/data";
-import { GuideCards } from "./GuideCards";
+import { ALL_GUIDES_ID, GuideSlider } from "./GuideSlider";
 import s from "../../(app)/prototipo.module.css";
 
 /**
@@ -89,20 +89,24 @@ export default async function GuidesIndex() {
         const name = areaName(c.destino);
         const count = `${c.pages.length} ${c.pages.length === 1 ? "guia" : "guias"}`;
         return (
-          <section key={c.destino} id={`guias-${c.destino}`} className={s.showcaseCity} aria-labelledby={`guias-${c.destino}-titulo`}>
-            <header className={s.cityHead}>
-              <h2 id={`guias-${c.destino}-titulo`} className={s.contentH2}>
-                {c.hub ? <Link href={hubPath(c.destino)}>{name}</Link> : name}
-              </h2>
-              <span className={`${s.small} ${s.muted}`}>{count}</span>
-            </header>
-            <GuideCards pages={c.pages} eager={ci === 0 ? 4 : 0} />
-          </section>
+          // A slider per city (06/12/2026, tech lead): every guide stays in the HTML; "Ver todos" opens the hub
+          // at its full list. The #guias-<cidade> anchors of the chips are unchanged.
+          <GuideSlider
+            key={c.destino}
+            anchor={`guias-${c.destino}`}
+            id={`guias-${c.destino}-titulo`}
+            title={name}
+            pages={c.pages}
+            eager={ci === 0 ? 3 : 0}
+            more={c.hub ? { href: `${hubPath(c.destino)}#${ALL_GUIDES_ID}`, label: `Ver todos os ${count} de ${name}` } : undefined}
+          />
         );
       })}
-      <aside className={`${s.contentCta} ${s.showcaseIntro}`}>
-        <h2 className={s.contentH2}>Seu roteiro pronto</h2>
-        <p>Diga quem vai, quantos dias e quanto quer gastar. A gente monta a viagem inteira saindo da sua cidade.</p>
+      <aside className={`${s.contentCta} ${s.showcaseCta}`}>
+        <div>
+          <h2 className={s.contentH2}>Seu roteiro pronto</h2>
+          <p>Diga quem vai, quantos dias e quanto quer gastar. A gente monta a viagem inteira saindo da sua cidade.</p>
+        </div>
         <Link className={s.btn} href="/planejar">
           Montar minha viagem
         </Link>

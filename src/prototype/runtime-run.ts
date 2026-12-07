@@ -1,3 +1,4 @@
+import { PREVIEW_PHOTO_OVERRIDES } from "./preview-photos";
 /**
  * Writes, for every destination (see runtime.ts):
  * - src/prototype/runtime/<id>.json, read by the server loader and the tests;
@@ -9,7 +10,7 @@
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DESTINATION_IDS, DESTINATIONS } from "../data/destinations";
-import { assetName, buildExtras, extrasPath, serializeExtras, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, destinationPreview, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
+import { assetName, buildExtras, extrasPath, serializeExtras, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, destinationPreview, PREVIEW_PICKS, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
 
 mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
 const assets: Record<string, string> = {};
@@ -20,7 +21,7 @@ for (const id of DESTINATION_IDS) {
   const data = buildRuntime(DESTINATIONS[id]);
   const text = serializeRuntime(data);
   counts[id] = placeCount(data);
-  previews[id] = destinationPreview(data);
+  previews[id] = destinationPreview(data, PREVIEW_PICKS[id], PREVIEW_PHOTO_OVERRIDES[id]);
   writeFileSync(runtimePath(id), text);
   const name = assetName(id, text);
   const extrasText = serializeExtras(buildExtras(DESTINATIONS[id]));

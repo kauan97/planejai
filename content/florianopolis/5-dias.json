@@ -7,7 +7,7 @@
   "h1": "Roteiro de 5 dias em Florianópolis com crianças",
   "queryAlvo": "roteiro 5 dias florianópolis",
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-06",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -53,7 +53,7 @@
     },
     {
       "tipo": "roteiro",
-      "titulo": "Roteiro de 5 dias em Florianópolis com crianças, dia a dia",
+      "titulo": "Roteiro de 5 dias em Florianópolis: dia a dia com crianças",
       "intro": "Cada dia mostra a região, as paradas por período e o motivo de cada uma. Restaurantes e atrações são sugestões perto do programa do dia: confira no site oficial se abrem na data da sua viagem.",
       "dias": 5,
       "mes": 3,

@@ -15,6 +15,7 @@
  *      bars, open menus and pop-overs);
  *   3. no control cut by the screen edge (outside horizontal scrollers);
  *   4. no text spilling out of a nowrap button, chip or badge;
+ *   4c. no controls covering each other over the same photo or card, and no icon alone on a line;
  *   5. (warning) touch targets under 32 px on phones.
  * Output: .cache/qa/layout/<timestamp>/report.md and an annotated full-page screenshot per failure.
  * Exit code 1 on any failure. WebKit needs two system libraries on Linux (see the warning it prints).
@@ -71,11 +72,13 @@ const SCREENS = [
     ready: "[id^=parada-]",
     timeout: 30000,
     act: async (p) => {
+      // The stop menu is a <dialog> (06/12/2026): a bottom sheet on the phone, a dropdown on wider screens.
       await p.evaluate(() => {
-        const d = document.querySelector("[id^=parada-] details");
-        d?.scrollIntoView({ block: "center" });
-        if (d) d.open = true;
+        const button = document.querySelector("[id^=parada-] button[aria-haspopup=dialog]");
+        button?.scrollIntoView({ block: "center" });
+        button?.click();
       });
+      await p.waitForTimeout(400);
     },
   },
   {
@@ -179,6 +182,63 @@ function inspect(isPhone) {
     }
   }
 
+  // 2b. Controls laid over the same box (a photo's "i" over the slide dots, 06/12/2026): absolute controls
+  // that share a positioned parent must not cover each other either. Fixed and sticky bars stay out.
+  const pinned = (el) => {
+    for (let e = el; e && e !== document.body; e = e.parentElement) {
+      const p = getComputedStyle(e).position;
+      if (p === "fixed" || p === "sticky") return true;
+    }
+    return false;
+  };
+  const overlays = controls.filter((el) => layered(el) && !pinned(el) && /^(A|BUTTON|SUMMARY)$/.test(el.tagName));
+  for (let i = 0; i < overlays.length; i++)
+    for (let j = i + 1; j < overlays.length; j++) {
+      const a = overlays[i];
+      const b = overlays[j];
+      if (a.contains(b) || b.contains(a) || a.offsetParent !== b.offsetParent) continue;
+      if (a.closest("details[open] > :not(summary), dialog[open]") || b.closest("details[open] > :not(summary), dialog[open]")) continue; // an open pop-over
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      const ix = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+      const iy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+      if (ix > 2 && iy > 2) problems.push({ kind: "sobreposição (camada)", detail: `${label(a)} × ${label(b)} (${Math.round(ix)}×${Math.round(iy)}px)`, boxes: [box(a), box(b)] });
+    }
+
+  // 2c. An icon alone on a line (06/12/2026, tech lead: "fazer quebrar o texto e não os ícones"): an inline
+  // icon must sit on the first line of the text that follows it, or on the last line of the text before it.
+  const lineRects = (n) => {
+    if (n.nodeType === 3) {
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      return [...r.getClientRects()].filter((x) => x.width > 0.5);
+    }
+    return n.nodeType === 1 ? [...n.getClientRects()].filter((x) => x.width > 0.5) : [];
+  };
+  const textOf = (n) => (n && (n.nodeType === 3 || n.nodeType === 1) ? n.textContent.trim() : "");
+  for (const svg of document.querySelectorAll("svg")) {
+    const parent = svg.parentElement;
+    if (!parent || !visible(svg)) continue;
+    const ir = svg.getBoundingClientRect();
+    if (ir.width > 28 || ir.height > 28) continue; // an illustration, not an inline icon
+    const ps = getComputedStyle(parent);
+    const row = (ps.display.includes("flex") && !ps.flexDirection.startsWith("column")) || /^(inline|block|inline-block)$/.test(ps.display);
+    if (!row) continue;
+    let next = svg.nextSibling;
+    while (next && !textOf(next)) next = next.nextSibling;
+    let prev = svg.previousSibling;
+    while (prev && !textOf(prev)) prev = prev.previousSibling;
+    const cy = (ir.top + ir.bottom) / 2;
+    const onLine = (r) => r && cy >= r.top - 3 && cy <= r.bottom + 3;
+    const after = next ? lineRects(next) : [];
+    const before = prev ? lineRects(prev) : [];
+    if (after.length && !onLine(after[0]) && !(before.length && onLine(before.at(-1)))) {
+      problems.push({ kind: "ícone separado do texto", detail: label(parent), boxes: [box(parent)] });
+    } else if (!after.length && before.length && !onLine(before.at(-1))) {
+      problems.push({ kind: "ícone separado do texto", detail: label(parent), boxes: [box(parent)] });
+    }
+  }
+
   // 3. Cut by the screen edge (pop-overs included: an open menu must fit the screen too).
   for (const el of controls) {
     if (inScroller(el)) continue;
@@ -200,11 +260,13 @@ function inspect(isPhone) {
   // (the long weekends on the form were cut on desktop). Phones are fine: swiping is expected there.
   // Not in Firefox: Playwright's headless Firefox hides every scrollbar (computed scrollbar-width is always
   // "none"), so the check would flag rows whose bar is visible in a real browser.
+  // A slider with visible arrows (aria-controls pointing at it, GuideSlider) is the mouse's way through.
+  const hasArrows = (el) => Boolean(el.id) && [...document.querySelectorAll(`[aria-controls="${el.id}"]`)].some((b) => visible(b));
   if (matchMedia("(hover: hover) and (pointer: fine)").matches && !/Firefox\//.test(navigator.userAgent)) {
     for (const el of document.querySelectorAll("body *")) {
       const s = getComputedStyle(el);
       // A visible scrollbar is a fine affordance; only a hidden one hides content.
-      if ((s.overflowX === "auto" || s.overflowX === "scroll") && s.scrollbarWidth === "none" && el.scrollWidth > el.clientWidth + 2 && visible(el) && !el.closest("[data-scroll-ok]")) {
+      if ((s.overflowX === "auto" || s.overflowX === "scroll") && s.scrollbarWidth === "none" && el.scrollWidth > el.clientWidth + 2 && visible(el) && !el.closest("[data-scroll-ok]") && !hasArrows(el)) {
         problems.push({ kind: "conteúdo escondido na rolagem lateral (desktop)", detail: `${label(el)} (${el.scrollWidth} > ${el.clientWidth}px)`, boxes: [box(el)] });
       }
     }

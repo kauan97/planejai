@@ -9,14 +9,18 @@ import { haversineKm } from "@/prototype/cities";
 import { photoOf, placeById, placePrice, regionLabelOf } from "@/prototype/engine";
 import { localFactsOf } from "@/prototype/local-facts";
 import { TRIP_RULES } from "@/prototype/notices";
-import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
+import { absoluteUrl, photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { destinationData } from "@/prototype/registry";
+import { CardSlider, GuideSlider } from "../../GuideSlider";
+import { GuideActions } from "../../GuideActions";
 import s from "../../../../(app)/prototipo.module.css";
 
 /** Kinds that get a place page and can appear in "Perto daqui". */
 const SHOWN_KINDS = ["beach", "trail", "attraction"] as const;
 const NEAR_KM = 3;
+/** The editorial "Perto daqui" section merges into the nearby slider. */
+const NEAR_TITLE = /^perto daqui/i;
 const WIND: Record<string, string> = { N: "norte", NE: "nordeste", E: "leste", SE: "sudeste", S: "sul", SW: "sudoeste", W: "oeste", NW: "noroeste" };
 const KIND_LABEL: Record<string, string> = { beach: "Praia", trail: "Trilha", attraction: "Atração" };
 const KIND_ICON: Record<string, IconName> = { beach: "waves", trail: "mountain", attraction: "landmark" };
@@ -82,6 +86,7 @@ export function PlaceView({ page }: { page: PlacePage }) {
     .sort((a, b) => Number(b.hasPage) - Number(a.hasPage) || Number(Boolean(photoOf(destino, b.p.id))) - Number(Boolean(photoOf(destino, a.p.id))) || a.km - b.km)
     .slice(0, 5);
   const guides = guidesCiting(destino, page.id);
+  const near = nearby.length > 0 ? page.secoes.find((x) => NEAR_TITLE.test(x.titulo)) : undefined;
   // The planner with this place asked for ("Não quero perder"): it goes in the itinerary as the traveler's request.
   const planner = `/planejar?${tripQuery({ ...DEFAULTS, destino, quero: [page.id] })}`;
   const osm = `https://www.openstreetmap.org/?mlat=${place.geo.lat}&mlon=${place.geo.lng}#map=15/${place.geo.lat}/${place.geo.lng}`;
@@ -105,8 +110,8 @@ export function PlaceView({ page }: { page: PlacePage }) {
       url,
       geo: { "@type": "GeoCoordinates", latitude: place.geo.lat, longitude: place.geo.lng },
       containedInPlace: { "@type": "City", name: city, containedInPlace: { "@type": "State", name: "Santa Catarina" } },
-      ...(photo ? { image: photoSrc(photo, 1200) } : {}),
-      subjectOf: { "@type": "Article", headline: page.h1, dateModified: page.revisadoEm, author: page.revisor.nome === PERSON.name ? PERSON : { "@type": "Person", name: page.revisor.nome }, publisher: ORGANIZATION },
+      ...(photo ? { image: absoluteUrl(photoSrc(photo, 1200), SITE.url) } : {}),
+      subjectOf: { "@type": "Article", headline: page.h1, mainEntityOfPage: url, ...(photo ? { image: absoluteUrl(photoSrc(photo, 1200), SITE.url) } : {}), dateModified: page.revisadoEm, author: page.revisor.nome === PERSON.name ? PERSON : { "@type": "Person", name: page.revisor.nome }, publisher: ORGANIZATION },
     },
   ];
 
@@ -202,51 +207,44 @@ export function PlaceView({ page }: { page: PlacePage }) {
         </section>
       )}
 
-      {page.secoes.map((x, i) => (
+      {page.secoes.map((x, i) => (x === near ? null : (
         <section key={x.titulo} className={s.contentText} aria-labelledby={`secao-${i + 1}`}>
           <h2 id={`secao-${i + 1}`} className={s.contentH2}>
             {x.titulo}
           </h2>
           <Markdown md={x.md} />
         </section>
-      ))}
+      )))}
 
       <p className={s.contentInvite}>
         <Link href={planner}>Montar um roteiro com {place.name}</Link>, grátis e sem cadastro: ele entra como um pedido seu, no dia que fizer mais sentido.
       </p>
 
-      {nearby.length > 0 && (
-        <section className={s.contentText} aria-labelledby="perto">
-          <h2 id="perto" className={s.contentH2}>
-            Perto daqui
-          </h2>
-          <ul className={s.contentTips}>
-            {nearby.map(({ p, km, hasPage }) => (
-              <li key={p.id}>
-                {hasPage ? <Link href={placePagePath({ destino, id: p.id })}>{p.name}</Link> : p.name}{" "}
-                <span className={s.muted}>
-                  · {KIND_LABEL[p.kind] ?? "Lugar"}, ~{km < 1 ? `${Math.max(100, Math.round((km * 1000) / 100) * 100)} m` : `${String(Math.round(km * 10) / 10).replace(".", ",")} km`} em linha reta
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* Cards in a slider (06/12/2026, tech lead): the same component as the end of the guides. */}
+      {/* One "Perto daqui" (tech lead, 06/12/2026: no duplicated sections): the editorial section of that name,
+          when there is one, gives the slider its title and intro. */}
+      <CardSlider
+        id="perto"
+        title={near?.titulo ?? "Perto daqui"}
+        items={nearby.map(({ p, km, hasPage }) => ({
+          key: p.id,
+          title: p.name,
+          href: hasPage ? placePagePath({ destino, id: p.id }) : undefined,
+          photo: photoOf(destino, p.id),
+          badge: { icon: KIND_ICON[p.kind] ?? "mapPin", label: KIND_LABEL[p.kind] ?? "Lugar" },
+          meta: <span>~{km < 1 ? `${Math.max(100, Math.round((km * 1000) / 100) * 100)} m` : `${String(Math.round(km * 10) / 10).replace(".", ",")} km`} em linha reta</span>,
+        }))}
+      >
+        {near && (
+          <div className={s.sliderIntro}>
+            <Markdown md={near.md} />
+          </div>
+        )}
+      </CardSlider>
 
-      {guides.length > 0 && (
-        <nav className={s.contentText} aria-labelledby="nos-guias">
-          <h2 id="nos-guias" className={s.contentH2}>
-            Nos nossos guias
-          </h2>
-          <ul className={s.contentTips}>
-            {guides.map((g) => (
-              <li key={contentPath(g)}>
-                <Link href={contentPath(g)}>{g.h1}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+      <GuideActions path={placePagePath(page)} title={page.h1} icons={{ like: <InlineIcon name="thumbsUp" size={20} />, dislike: <InlineIcon name="thumbsDown" size={20} />, save: <InlineIcon name="bookmark" size={20} />, share: <InlineIcon name="share" size={20} />, link: <InlineIcon name="link" size={18} />, whatsapp: <InlineIcon name="message" size={18} /> }} />
+
+      <GuideSlider as="nav" id="nos-guias" title="Nos nossos guias" pages={guides} more={hasHub(destino) ? { href: hubPath(destino), label: "Ver todos", hidden: `os guias de ${areaName(destino)}` } : undefined} />
 
       <p className={`${s.small} ${s.muted}`}>
         Conteúdo revisado por {page.revisor.nome === PERSON.name ? <Link href="/sobre#quem-faz">{page.revisor.nome}</Link> : page.revisor.nome}, {page.revisor.sobre}, em {longDate(page.revisadoEm)}.

@@ -78,8 +78,9 @@ import type { Destination, DestinationId } from "@/data/destinations";
 import { buildCombo, comboCosts, comboMinDays, comboPair, noCarChosen, type ComboItinerary } from "@/prototype/combo";
 import { DAY_COLORS, TripMap, type TripMapDay } from "./TripMap";
 import { Actions, viewLink } from "./Actions";
+import { Logo } from "../_ui/Logo";
 import { ENGAGED_EVENT, FeedbackBox, type FeedbackSignal } from "./FeedbackBox";
-import { currentShortLink, SHORT_LINK_EVENT, type ShortLink } from "./short-link";
+import { currentShortLink, loadQr, qrSvg, SHORT_LINK_EVENT, type ShortLink } from "./short-link";
 import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip, usePersonalizeUsed } from "./PersonalizeTip";
 import { track, reportPlace, timeToItinerary } from "../_ui/track";
@@ -178,20 +179,22 @@ function Price({ tag }: { tag: PriceTag }) {
     return (
       <span className={s.priceTag} data-kind="free">
         <Icon name="circleCheck" size={14} />
-        {tag.label}
+        <span>{tag.label}</span>
       </span>
     );
   if (tag.kind === "check")
     return (
       <span className={s.priceTag} data-kind="check">
         <Icon name="info" size={14} />
-        {tag.label}
+        <span>{tag.label}</span>
       </span>
     );
   return (
     <span className={s.priceTag} data-kind="range">
       <Icon name="wallet" size={14} />
-      {tag.min === 0 ? T.price.upTo(fmt(tag.max)) : rangeLabel([tag.min, tag.max])} {tag.unit}
+      <span>
+        {tag.min === 0 ? T.price.upTo(fmt(tag.max)) : rangeLabel([tag.min, tag.max])} {tag.unit}
+      </span>
     </span>
   );
 }
@@ -239,8 +242,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const salva = one("salva") ?? undefined;
   /** A link someone shared "só para ver": no edit controls; "Editar uma cópia" drops the flag. */
   const viewOnly = one("ver") === "1";
-  // "Esse roteiro ajudou?" only after a sign of use (product-critic, 06/12/2026): PDF, share, or the last
-  // day on screen for 3 s. Asking everyone at the end skews the ratings to those who already decided.
+  // "Esse roteiro ajudou?" is always at the end of the itinerary (tech lead, 06/12/2026, overruling the
+  // product-critic's "only after a sign of use"). The sign (PDF, share, last day on screen for 3 s) is still
+  // recorded with the rating, so ratings given before any use can be told apart.
   const [engaged, setEngaged] = useState<FeedbackSignal | null>(null);
   const lastDayNumber = itinerary.days.length;
   useEffect(() => {
@@ -340,20 +344,6 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     const t = setTimeout(() => setSwapNote(""), 6000);
     return () => clearTimeout(t);
   }, [swapNote]);
-  // The "⋯" menus are <details>: close the open one on a tap outside it (and on Esc).
-  useEffect(() => {
-    const close = (e: Event) => {
-      for (const d of document.querySelectorAll<HTMLDetailsElement>(`details.${s.more}[open]`)) {
-        if (e.type === "keydown" ? (e as KeyboardEvent).key === "Escape" : !d.contains(e.target as Node)) d.open = false;
-      }
-    };
-    document.addEventListener("pointerdown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, []);
   const modeHref = (periods: boolean) =>
     `${ROTEIRO}?${tripQuery(trip, { versao: version.id, horarios: periods ? "periodos" : undefined, pular: skipped.join(",") || undefined, fixo: pinsRaw, salva, ideias: base.ideias })}`;
   /** The whole state of the trip (what "Minhas viagens" stores), without the saved-trip id. */
@@ -880,8 +870,10 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                               const there = itinerary.days[to.day]!;
                               const occupant = there.stops.find((x) => x.slot === to.slot);
                               return {
+                                day: there.number,
+                                slot: T.slot[to.slot],
+                                swapWith: occupant ? occupant.place.name : null,
                                 note: I.moveNote(stop.place.name, there.number, T.slot[to.slot]),
-                                label: I.moveLabel(there.number, T.slot[to.slot], occupant ? occupant.place.name : null, there.free.includes(to.slot)),
                                 href: editHref(movePins(itinerary, { day: dayIndex, slot: stop.slot }, to)),
                               };
                             })}
@@ -913,7 +905,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   </button>
                 )}
                 {day.stops.length > 0 && (
-                  <a className={`${s.linkBtn} ${s.tapTarget}`} href={dayRouteUrl(itinerary.baseGeo, day.stops.map((x) => x.place.geo))!} {...EXT}>
+                  <a className={`${s.linkBtn} ${s.tapTarget}`} href={dayRouteUrl(dayIndex === 0 && itinerary.arrivalLegs.length ? null : itinerary.baseGeo, day.stops.map((x) => x.place.geo), version.local)!} {...EXT}>
                     <Icon name="route" size={16} /> {I.dayRoute}
                     <NewTab />
                   </a>
@@ -936,7 +928,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 {dayIndex === lastDay && itinerary.departure && (
                   <div className={s.departure}>
                     <div className={s.between}>
-                      <strong className={s.row} style={{ gap: 8 }}>
+                      <strong className={s.iconLine}>
                         <Icon name="flagReturn" size={18} />
                         {I.goingHome}
                       </strong>
@@ -1416,7 +1408,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             </ul>
           </section>
 
-          {!viewOnly && engaged && <FeedbackBox destino={destination.id} dias={trip.dias} via="tela" sinal={engaged} />}
+          {!viewOnly && <FeedbackBox destino={destination.id} dias={trip.dias} via="tela" sinal={engaged ?? undefined} />}
 
           <div className={`${s.between} ${s.noPrint}`}>
             <Link className={s.linkBtn} href={`${path("/planejar/sugestoes")}?${tripQuery(trip)}`} transitionTypes={["back"]}>
@@ -1452,7 +1444,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
         </div>
         <Actions
           title={I.shareTitle(destination.shortName, version.title)}
-          icons={{ download: <Icon name="download" size={18} />, share: <Icon name="share" size={18} />, check: <Icon name="check" size={18} />, whatsapp: <Icon name="message" size={16} /> }}
+          icons={{ download: <Icon name="download" size={18} />, share: <Icon name="share" size={18} />, check: <Icon name="check" size={18} />, whatsapp: <Icon name="message" size={16} />, loader: <Icon name="loader" size={18} /> }}
         />
       </div>
 
@@ -1523,15 +1515,22 @@ function PrintView({
   const [onlineUrl, setOnlineUrl] = useState<string | null>(null);
   // Short link + QR code (short-link.ts), prepared by "Baixar PDF"; Ctrl+P keeps the long link.
   const [shortLink, setShortLink] = useState<ShortLink | null>(null);
+  const [qrTick, setQrTick] = useState(0);
   const [today, setToday] = useState("");
   useEffect(() => {
     // Shared "só para ver" link (via /r, counted as via=pdf), so whoever gets the PDF opens the current
     // version without edit controls. Rebuilt before printing: swaps change the URL after mount.
     const update = () => setOnlineUrl(viewLink("pdf"));
-    const onShort = () => setShortLink(currentShortLink());
+    const onShort = () => {
+      setShortLink(currentShortLink());
+      setQrTick((n) => n + 1); // the QR renderer is loaded now: draw the day maps' codes even without a short link
+    };
     update();
     window.addEventListener("beforeprint", update);
     window.addEventListener(SHORT_LINK_EVENT, onShort);
+    // The day maps' QR codes also for Ctrl+P / the browser's Print (iPhone): the renderer loads when idle.
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+    idle(() => void loadQr().then((ok) => ok && setQrTick((n) => n + 1)));
     setToday(new Date().toLocaleDateString(locale));
     return () => {
       window.removeEventListener("beforeprint", update);
@@ -1545,13 +1544,14 @@ function PrintView({
   const feedbackLabel = `roteirosc.com.br${feedbackPath}`;
   const V = t.itinerary.vehicle;
   const vehicle = (mode: Version["arrival"]["mode"]) => (mode === "flight" ? V.flight : mode === "bus" ? V.bus : V.other);
+  const dayUrls = itinerary.days.map((d, i) => dayRouteUrl(i === 0 && itinerary.arrivalLegs.length ? null : itinerary.baseGeo, d.stops.map((x) => x.place.geo), version.local));
+  // Our own SVG from uqr (coordinates only), drawn once "Baixar PDF" loaded it (shortLink changes then).
+  const dayQrs = qrTick ? dayUrls.map((u) => (u ? qrSvg(u) : null)) : [];
   return (
     <div className={s.printOnly} aria-hidden>
       <header className={s.pCover}>
         <div className={s.pBrand}>
-          <span>
-            Roteiro <b>SC</b>
-          </span>
+          <Logo route className={s.pLogo} />
           <span>{today && P.madeOn(today)}</span>
         </div>
         <p className={s.pOverline}>{version.title}</p>
@@ -1660,6 +1660,17 @@ function PrintView({
               </div>
             </div>
             {meta.length > 0 && <p className={s.pMeta}>{meta.join(" · ")}</p>}
+            {dayUrls[dayIndex] && (
+              // The day's route: a link (PDF viewers that keep links) and a QR code (paper, and iPhone PDFs,
+              // whose print engine drops links). 06/12/2026, tech lead: "não tem link para mapa do dia".
+              <div className={s.pDayMap}>
+                {dayQrs[dayIndex] && <span className={s.pDayQr} dangerouslySetInnerHTML={{ __html: dayQrs[dayIndex]! }} />}
+                <span>
+                  <strong>{P.dayMap}</strong> <a href={dayUrls[dayIndex]!}>{P.dayMapLink}</a>
+                  {dayQrs[dayIndex] && ` ${P.dayMapQr}`}
+                </span>
+              </div>
+            )}
             {pCombo && dayIndex === pCombo.movingDay && (
               <p className={s.pMeta}>
                 {t.itinerary.transferTitle(pCombo.transfer.fromCity, pCombo.transfer.toCity)}: {t.itinerary.transferLine(pCombo.transfer.leaveAt, minutesLabel(pCombo.transfer.minutes), pCombo.transfer.km, pCombo.transfer.to)}
@@ -1848,7 +1859,7 @@ function StopView({
   freeNote: string;
   ideaHref: string;
   ideaNote: string;
-  moves: { label: string; note: string; href: string }[];
+  moves: Move[];
   photo: Photo | null;
   city: string;
   destino: string;
@@ -1882,7 +1893,7 @@ function StopView({
             <span>{X.until(stop.end)}</span>
           </>
         ) : (
-          <strong>{T.slot[stop.slot]}</strong>
+          <strong className={s.stopPeriod}>{T.slot[stop.slot]}</strong>
         )}
       </div>
       <div className={s.stopRail}>
@@ -1892,9 +1903,10 @@ function StopView({
       </div>
       <div className={s.stopBody}>
         <span className={s.stopKind}>
+          {/* Each part stays whole; when they wrap, the "·" of the part that starts a line is hidden. */}
           <span className={s.kindText}>
-            {detailed ? `${T.slot[stop.slot]} · ` : ""}
-            {isStroll(place) ? t.add.stroll : T.kind[place.kind]}
+            {detailed && <span>{T.slot[stop.slot]}</span>}
+            <span>{isStroll(place) ? t.add.stroll : T.kind[place.kind]}</span>
           </span>
           {stop.requested && (
             <span className={s.requestedBadge}>
@@ -2028,103 +2040,305 @@ function StopView({
               <Icon name="shuffle" size={18} />
             </button>
           )}
-          <details className={s.more}>
-            <summary aria-label={X.moreAria(place.name)}>
-              <Icon name="ellipsis" size={18} />
-              {editable ? t.common.edit : X.more}
-            </summary>
-            <div className={s.moreMenu}>
-              {stop.description && <p className={s.moreDesc}>{stripSource(stop.description)}</p>}
-              {hasReviews && (
-                <a href={reviewsUrl(place, city)} {...EXT}>
-                  <Icon name="star" size={16} />
-                  {X.reviews}
+          <StopMenu
+            placeName={place.name}
+            buttonLabel={editable ? t.common.edit : X.more}
+            description={stop.description ? stripSource(stop.description) : null}
+            links={
+              <>
+                {hasReviews && (
+                  <a href={reviewsUrl(place, city)} {...EXT}>
+                    <Icon name="star" size={18} />
+                    <span>{X.reviews}</span>
+                    <NewTab />
+                  </a>
+                )}
+                {site && (
+                  <a href={site} {...EXT_NOFOLLOW}>
+                    <Icon name="globe" size={18} />
+                    <span>{X.site}</span>
+                    <NewTab />
+                  </a>
+                )}
+                {/* "Avaliações" already opens the place on Google Maps: one link, not two (04/12/2026). */}
+                {!hasReviews && (
+                  <a href={mapsUrl(place)} {...EXT}>
+                    <Icon name="map" size={18} />
+                    <span>{X.googleMaps}</span>
+                    <NewTab />
+                  </a>
+                )}
+                <a href={wazeUrl(place.geo)} {...EXT}>
+                  <Icon name="navigation" size={18} />
+                  <span>{X.waze}</span>
                   <NewTab />
                 </a>
-              )}
-              {site && (
-                <a href={site} {...EXT_NOFOLLOW}>
-                  <Icon name="globe" size={16} />
-                  {X.site}
-                  <NewTab />
-                </a>
-              )}
-              {/* "Avaliações" already opens the place on Google Maps: one link, not two (04/12/2026). */}
-              {!hasReviews && (
-                <a href={mapsUrl(place)} {...EXT}>
-                  <Icon name="map" size={16} />
-                  {X.googleMaps}
-                  <NewTab />
-                </a>
-              )}
-              <a href={wazeUrl(place.geo)} {...EXT}>
-                <Icon name="navigation" size={16} />
-                {X.waze}
-                <NewTab />
-              </a>
-              {kindGuide && (
-                <a href={kindGuide.href} target="_blank" rel="noopener">
-                  <Icon name="bookOpen" size={16} />
-                  {kindGuide.label}
-                  <NewTab />
-                </a>
-              )}
-              {editable && (
-                <StateLink href={freeHref} onClickCapture={() => noteEdit(freeNote)}>
-                  <Icon name="hourglass" size={16} />
-                  {X.leaveFree}
-                </StateLink>
-              )}
-              {editable && (
-                <StateLink href={ideaHref} onClickCapture={() => noteEdit(ideaNote)}>
-                  <Icon name="bookmark" size={16} />
-                  {X.keepIdea}
-                </StateLink>
-              )}
-              {editable && moves.length > 0 && (
-                <details className={s.moveMenu}>
-                  <summary>
-                    <Icon name="calendar" size={16} />
-                    {X.moveTo}
-                  </summary>
-                  <ul>
-                    {moves.map((m) => (
-                      <li key={m.href}>
-                        <StateLink href={m.href} onClickCapture={() => noteEdit(m.note)}>
-                          {m.label}
-                        </StateLink>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              )}
-              {/* Anonymous report (06/12/2026): counted per day, reviewed by hand before anything changes. */}
-              <details className={s.moveMenu}>
-                <summary>
-                  <Icon name="alert" size={16} />
-                  {X.reportTitle}
-                </summary>
-                <ul>
-                  {(["closed", "wrong"] as const).map((kind) => (
-                    <li key={kind}>
-                      <button
-                        type="button"
-                        className={s.linkBtn}
-                        onClick={() => {
-                          reportPlace(destino, place.id, kind);
-                          noteEdit(X.reportThanks);
-                        }}
-                      >
-                        {kind === "closed" ? X.reportClosed : X.reportWrong}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </details>
-            </div>
-          </details>
+                {kindGuide && (
+                  <a href={kindGuide.href} target="_blank" rel="noopener">
+                    <Icon name="bookOpen" size={18} />
+                    <span>{kindGuide.label}</span>
+                    <NewTab />
+                  </a>
+                )}
+              </>
+            }
+            edit={editable ? { freeHref, freeNote, ideaHref, ideaNote, moves } : null}
+            swap={swapHref && !stop.requested ? { href: swapHref, onSwap } : null}
+            report={(kind) => reportPlace(destino, place.id, kind)}
+          />
         </div>
       </div>
+    </div>
+  );
+}
+
+type ReportKind = "closed" | "hours" | "location" | "wrong";
+type Move = { day: number; slot: string; swapWith: string | null; note: string; href: string };
+
+/**
+ * The stop's "Editar" menu (06/12/2026, redesign approved by the tech lead): one menu with panels that slide
+ * inside it instead of submenus opening below the list. Phone (< 720 px): a bottom sheet (modal <dialog>:
+ * backdrop, focus kept inside, Esc). Wider: a dropdown next to the button (non-modal <dialog>, closes on Esc
+ * and on a click outside). Panels: main (see and go / change in the itinerary / report), "Mover" (targets
+ * grouped by day) and "Avisar um problema" (4 reasons, anonymous; then a thank-you that offers the swap when
+ * the place is closed). Focus returns to the button on close.
+ */
+function StopMenu({
+  placeName,
+  buttonLabel,
+  description,
+  links,
+  edit,
+  swap,
+  report,
+}: {
+  placeName: string;
+  buttonLabel: string;
+  description: string | null;
+  links: ReactNode;
+  edit: { freeHref: string; freeNote: string; ideaHref: string; ideaNote: string; moves: Move[] } | null;
+  swap: { href: string; onSwap: () => void } | null;
+  report: (kind: ReportKind) => void;
+}) {
+  const { t } = useI18n();
+  const X = t.stop;
+  const [open, setOpen] = useState(false);
+  const [sheet, setSheet] = useState(false);
+  const [panel, setPanel] = useState<"main" | "move" | "report">("main");
+  const [kind, setKind] = useState<ReportKind | null>(null);
+  const [sent, setSent] = useState<ReportKind | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useRef(`menu-${Math.random().toString(36).slice(2, 9)}`).current;
+
+  const close = useCallback((restoreFocus = true) => {
+    const d = dialog.current;
+    if (d?.open) d.close();
+    setOpen(false);
+    setPanel("main");
+    setKind(null);
+    setSent(null);
+    if (restoreFocus) button.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (!open || !d || d.open) return;
+    // Both are modal: the top layer, above every card, sticky bar and map (tech lead, 06/12/2026). The dropdown
+    // is placed next to the button (below it, or above when there is no room), right edges aligned.
+    d.showModal();
+    if (!sheet) place();
+    d.querySelector<HTMLElement>("a, button:not([disabled]), input")?.focus();
+  }, [open, sheet]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Dropdown: the page scrolling or resizing under it closes it (it would float away from its button).
+  useEffect(() => {
+    if (!open || sheet) return;
+    const away = () => close(false);
+    window.addEventListener("resize", away);
+    window.addEventListener("scroll", away, { passive: true });
+    return () => {
+      window.removeEventListener("resize", away);
+      window.removeEventListener("scroll", away);
+    };
+  }, [open, sheet, close]);
+
+  // A new panel: focus its first control, so keyboard and screen readers land in it.
+  useEffect(() => {
+    if (!open) return;
+    requestAnimationFrame(() => dialog.current?.querySelector<HTMLElement>("[data-panel] a, [data-panel] button:not([disabled]), [data-panel] input")?.focus());
+  }, [panel, sent, open]);
+
+  /** Dropdown position from the button, kept inside the window. */
+  const place = () => {
+    const d = dialog.current;
+    const b = button.current?.getBoundingClientRect();
+    if (!d || !b) return;
+    const w = d.offsetWidth;
+    const h = d.offsetHeight;
+    const left = Math.max(8, Math.min(b.right - w, window.innerWidth - w - 8));
+    const below = b.bottom + 6;
+    const top = below + h <= window.innerHeight - 8 ? below : Math.max(8, b.top - 6 - h);
+    d.style.left = `${left}px`;
+    d.style.top = `${top}px`;
+  };
+  const toggle = () => {
+    if (open) return close();
+    setSheet(window.matchMedia("(max-width: 719px)").matches);
+    setOpen(true);
+  };
+  /** An edit link: note the toast, close, and let the link change the itinerary. */
+  const done = (note?: string) => () => {
+    if (note) noteEdit(note);
+    close(false);
+  };
+  const byDay = (edit?.moves ?? []).reduce<[number, Move[]][]>((acc, m) => {
+    const last = acc[acc.length - 1];
+    if (last && last[0] === m.day) last[1].push(m);
+    else acc.push([m.day, [m]]);
+    return acc;
+  }, []);
+  const header = (title: string, back: boolean) => (
+    <div className={s.menuHead}>
+      {back ? (
+        <button type="button" className={s.menuIconBtn} onClick={() => (setPanel("main"), setSent(null), setKind(null))} aria-label={X.back}>
+          <Icon name="chevronLeft" size={20} />
+        </button>
+      ) : null}
+      <strong>{title}</strong>
+      <button type="button" className={s.menuIconBtn} onClick={() => close()} aria-label={X.close}>
+        <Icon name="x" size={20} />
+      </button>
+    </div>
+  );
+
+  return (
+    <div className={s.more}>
+      <button ref={button} type="button" className={s.moreBtn} aria-label={X.moreAria(placeName)} aria-haspopup="dialog" aria-expanded={open} aria-controls={id} onClick={toggle}>
+        <Icon name="ellipsis" size={18} />
+        {buttonLabel}
+      </button>
+      <dialog
+        ref={dialog}
+        id={id}
+        className={`${s.stopMenu} ${sheet ? s.stopMenuSheet : s.stopMenuDrop}`}
+        aria-label={placeName}
+        onClose={() => open && close()}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") {
+            e.preventDefault();
+            close();
+          }
+        }}
+        onClick={(e) => {
+          // A click on the backdrop (outside the box) closes it.
+          if (e.target === e.currentTarget) close();
+        }}
+      >
+        {open && panel === "main" && (
+          <div data-panel className={s.menuPanel} key="main">
+            {header(placeName, false)}
+            {description && <p className={s.moreDesc}>{description}</p>}
+            <p className={s.menuGroup}>{X.groupGo}</p>
+            <div className={s.menuList}>{links}</div>
+            {edit && (
+              <>
+                <p className={s.menuGroup}>{X.groupEdit}</p>
+                <div className={s.menuList}>
+                  {edit.moves.length > 0 && (
+                    <button type="button" onClick={() => setPanel("move")}>
+                      <Icon name="calendar" size={18} />
+                      <span>{X.moveTo}</span>
+                      <Icon name="chevronRight" size={18} className={s.menuChevron} />
+                    </button>
+                  )}
+                  <StateLink href={edit.freeHref} onClickCapture={done(edit.freeNote)}>
+                    <Icon name="hourglass" size={18} />
+                    <span>{X.leaveFree}</span>
+                  </StateLink>
+                  <StateLink href={edit.ideaHref} onClickCapture={done(edit.ideaNote)}>
+                    <Icon name="bookmark" size={18} />
+                    <span>{X.keepIdea}</span>
+                  </StateLink>
+                </div>
+              </>
+            )}
+            <div className={`${s.menuList} ${s.menuFoot}`}>
+              <button type="button" onClick={() => setPanel("report")}>
+                <Icon name="alert" size={18} />
+                <span>{X.reportTitle}</span>
+                <Icon name="chevronRight" size={18} className={s.menuChevron} />
+              </button>
+            </div>
+          </div>
+        )}
+        {open && panel === "move" && edit && (
+          <div data-panel className={`${s.menuPanel} ${s.menuPanelIn}`} key="move">
+            {header(X.moveTitle(placeName), true)}
+            {byDay.map(([day, moves]) => (
+              <div key={day} role="group" aria-label={X.day(day)}>
+                <p className={s.menuGroup}>{X.day(day)}</p>
+                <div className={s.menuList}>
+                  {moves.map((m) => (
+                    <StateLink key={m.href} href={m.href} onClickCapture={done(m.note)}>
+                      <span className={s.menuMove}>
+                        <b>{m.slot}</b>
+                        <small>{m.swapWith ? X.moveSwap(m.swapWith) : X.moveFree}</small>
+                      </span>
+                    </StateLink>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {open && panel === "report" && (
+          <div data-panel className={`${s.menuPanel} ${s.menuPanelIn}`} key={sent ? "sent" : "report"}>
+            {header(sent ? X.reportTitle : X.reportQuestion, !sent)}
+            {sent ? (
+              <div className={s.menuDone} role="status">
+                <p>
+                  <Icon name="circleCheck" size={22} />
+                  {X.reportThanks}
+                </p>
+                {swap && (sent === "closed" || sent === "hours") && (
+                  <StateLink className={s.btn} href={swap.href} onClickCapture={() => (swap.onSwap(), close(false))}>
+                    <Icon name="shuffle" size={18} />
+                    {X.reportSwap}
+                  </StateLink>
+                )}
+                <button type="button" className={`${s.btn} ${s.btnGhost}`} onClick={() => close()}>
+                  {X.close}
+                </button>
+              </div>
+            ) : (
+              <form
+                className={s.menuForm}
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!kind) return;
+                  report(kind);
+                  setSent(kind);
+                }}
+              >
+                <fieldset>
+                  <legend className={s.srOnly}>{X.reportQuestion}</legend>
+                  {(["closed", "hours", "location", "wrong"] as const).map((k) => (
+                    <label key={k} className={s.menuRadio}>
+                      <input type="radio" name={`${id}-motivo`} value={k} checked={kind === k} onChange={() => setKind(k)} />
+                      <span>{X.reportKinds[k]}</span>
+                    </label>
+                  ))}
+                </fieldset>
+                <button type="submit" className={s.btn} disabled={!kind}>
+                  {X.reportSend}
+                </button>
+                <p className={s.menuNote}>{X.reportPrivacy}</p>
+              </form>
+            )}
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }

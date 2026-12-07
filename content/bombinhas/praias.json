@@ -7,7 +7,7 @@
   "h1": "Praias de Bombinhas: qual escolher por região e tipo de mar",
   "queryAlvo": "praias de bombinhas",
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-06",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -128,7 +128,7 @@
     {
       "tipo": "texto",
       "titulo": "Outros guias de Bombinhas",
-      "md": "Para montar os dias além da praia, veja [o que fazer em Bombinhas](/destinos/bombinhas/o-que-fazer). Com crianças, as praias de baía e os cuidados estão em [Bombinhas com crianças](/destinos/bombinhas/com-criancas). A escolha do bairro, que define a praia que você vai usar todo dia, está em [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
+      "md": "A escolha do bairro define a praia que você vai usar todo dia: veja [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
     },
     {
       "tipo": "cta",

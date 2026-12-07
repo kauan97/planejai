@@ -1731,7 +1731,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const tips: string[] = [];
     // SC-401 is the road to the north of the island (spec: ~60k vehicles/day, up to 90k in season).
     // Said once, on the first day it applies: repeated every day it pushed each day's stops down.
-    if (!roadTipShown && D.destination.id === "florianopolis" && isHighSeason(month) && stops.some((st) => st.place.region === "norte")) {
+    // Only on a day out (a beach or a tour in the north): an arrival with dinner only is not a beach rush hour.
+    if (!roadTipShown && outdoorDay && D.destination.id === "florianopolis" && isHighSeason(month) && stops.some((st) => st.place.region === "norte" && st.role !== "meal" && st.role !== "night")) {
       tips.push(X.tips.sc401);
       roadTipShown = true;
     }
@@ -1955,11 +1956,16 @@ type LatLng = { lat: number; lng: number };
 export const directionsUrl = (from: LatLng, to: LatLng) =>
   `https://www.google.com/maps/dir/?api=1&origin=${from.lat},${from.lng}&destination=${to.lat},${to.lng}`;
 /** The whole day in Google Maps: lodging → stops in order (the URL API takes up to 9 waypoints). */
-export const dayRouteUrl = (base: LatLng, stops: LatLng[]) => {
+export const dayRouteUrl = (base: LatLng | null, stops: LatLng[], local?: Version["local"]) => {
   if (!stops.length) return null;
+  // 5 decimals (~1 m): a shorter URL, so the PDF's QR code of the day stays small and easy to scan.
+  const ll = (p: LatLng) => `${+p.lat.toFixed(5)},${+p.lng.toFixed(5)}`;
   const last = stops[stops.length - 1]!;
-  const waypoints = stops.slice(0, -1).slice(0, 9).map((p) => `${p.lat},${p.lng}`).join("|");
-  return `https://www.google.com/maps/dir/?api=1&origin=${base.lat},${base.lng}&destination=${last.lat},${last.lng}${waypoints ? `&waypoints=${encodeURIComponent(waypoints)}` : ""}`;
+  const waypoints = stops.slice(0, -1).slice(0, 9).map(ll).join("|");
+  // No origin (arrival day: the traveler may not be at the lodging yet): Maps starts where the phone is.
+  // On foot, the walking route (travel-critic, 06/12/2026); transit takes no waypoints in Maps, so the other
+  // ways keep Maps' default and the traveler switches there.
+  return `https://www.google.com/maps/dir/?api=1${base ? `&origin=${ll(base)}` : ""}&destination=${ll(last)}${waypoints ? `&waypoints=${encodeURIComponent(waypoints)}` : ""}${local === "walk_bike" ? "&travelmode=walking" : ""}`;
 };
 /** Waze opens straight into navigation to the place (app or site). */
 export const wazeUrl = (to: LatLng) => `https://waze.com/ul?ll=${to.lat},${to.lng}&navigate=yes`;

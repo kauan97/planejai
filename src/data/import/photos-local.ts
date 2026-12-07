@@ -5,8 +5,8 @@
  *
  *   npm run data:photos:local            # every destination; then npm run data:runtime
  *
- * For each Commons photo the runtime shows, it downloads the 500/960/1280 px Commons thumbnails (never
- * above the original width), re-encodes them as WebP and writes public/fotos/<dir>/<id>-<hash>-<w>.webp.
+ * For each Commons photo the runtime shows, it writes the LOCAL_PHOTO_WIDTHS, never above the original
+ * width (Commons thumbnails at 500/960/1280, the others resized from the next one), re-encodes them as WebP and writes public/fotos/<dir>/<id>-<hash>-<w>.webp.
  * Files no photo uses any more are removed. Credits do not change: author, license and the Commons page.
  */
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -15,6 +15,7 @@ import sharp from "sharp";
 import { DESTINATIONS, DESTINATION_IDS } from "../destinations";
 import { buildRuntime, LOCAL_PHOTO_DIR, localPhotoBase, localWidths } from "../../prototype/runtime";
 
+const COMMONS_SERVED = [500, 960, 1280] as const;
 const UA = { "User-Agent": "RoteiroSC/1.0 (+https://roteirosc.com.br)" };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -44,8 +45,13 @@ async function main() {
         keep.add(file);
         const path = join(dir, file);
         if (existsSync(path)) continue;
-        const source = await download(photo.url.replace(/\/\d+px-/, `/${w}px-`));
-        writeFileSync(path, await sharp(source).webp({ quality: 72, effort: 6 }).toBuffer());
+        // Commons serves only 500/960/1280: other widths are resized from the next one it serves.
+        // A Commons thumbnail is never larger than the original: then the original file itself.
+        const fetchWidth = COMMONS_SERVED.find((c) => c >= w) ?? 1280;
+        const url = fetchWidth <= photo.width ? photo.url.replace(/\/\d+px-/, `/${fetchWidth}px-`) : photo.url.replace(/\/thumb(\/.+?)\/[^/]+$/, "$1");
+        const source = await download(url);
+        const image = fetchWidth === w ? sharp(source) : sharp(source).resize({ width: w });
+        writeFileSync(path, await image.webp({ quality: 72, effort: 6 }).toBuffer());
         written++;
         await sleep(150);
       }

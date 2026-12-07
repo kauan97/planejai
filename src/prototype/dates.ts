@@ -163,7 +163,7 @@ export type LongWeekend = {
 /**
  * The next long weekends ("feriadões") from tomorrow on, for one-tap dates in the form. A holiday on
  * Friday or Monday makes 3 days; on Thursday or Tuesday, 4 days by taking the Friday or Monday off.
- * Carnival is Saturday to Tuesday; Christmas starts on the 24th. Mid-week and weekend holidays are left
+ * Carnival is Saturday to Tuesday; Christmas starts on the 24th (none when the 25th is on a weekend). Mid-week and weekend holidays are left
  * out (no long weekend without 2 days off). Only national holidays: state ones are not in the law list.
  */
 export function longWeekends(today: string, count = 4, lang: Lang = "pt"): LongWeekend[] {
@@ -179,6 +179,8 @@ export function longWeekends(today: string, count = 4, lang: Lang = "pt"): LongW
       if (w !== 1) continue; // the Tuesday is the same long weekend as the Monday
       [start, days] = [addDays(h.date, -2), 4];
     } else if (h.date.endsWith("-12-25")) {
+      // On a Saturday or Sunday there is no extra day off (2027: travel-critic, 06/12/2026): no long weekend.
+      if (w === 6 || w === 0) continue;
       [start, days] = [`${h.date.slice(0, 4)}-12-24`, 4];
       bridge = [1, 2, 3, 4, 5].includes(weekdayOf(`${h.date.slice(0, 4)}-12-24`)) ? 1 : 0;
     } else if (w === 5) [start, days] = [h.date, 3];

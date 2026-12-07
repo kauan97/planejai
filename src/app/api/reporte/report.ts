@@ -2,7 +2,8 @@ import { DESTINATION_IDS } from "@/data/destinations";
 import { fromThisSite } from "../evento/event";
 
 /** "Este lugar fechou ou está errado?" (docs/desenho-d1-gravacao.md): a daily count per place, nothing about the person. */
-export const REPORT_KINDS = ["closed", "wrong"] as const;
+/** "wrong" = any other wrong information; hours and location since 06/12/2026 (migration 0006). */
+export const REPORT_KINDS = ["closed", "hours", "location", "wrong"] as const;
 export type ReportKind = (typeof REPORT_KINDS)[number];
 
 export const REPORT_UPSERT =

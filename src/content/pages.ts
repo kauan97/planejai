@@ -150,26 +150,27 @@ export function guideLinks(): GuideLinks {
  * Footer line of every page (pt): one link per area, to its hub, or to its section of /destinos when it
  * has none. Hubs only, never single guides: few sitewide links, so each keeps its weight (SEO, 02/12/2026).
  */
-export function footerAreas(): { href: string; label: string }[] {
+export function footerAreas(short = true): { href: string; label: string }[] {
   return guideCities()
     .filter((c) => c.destino !== STATE_ID)
-    .map((c) => ({ href: c.hub ? hubPath(c.destino) : `${GUIDES_PATH}#guias-${c.destino}`, label: areaName(c.destino, true) }));
+    .map((c) => ({ href: c.hub ? hubPath(c.destino) : `${GUIDES_PATH}#guias-${c.destino}`, label: areaName(c.destino, short) }));
 }
 
 /** "4-dias" → 4; any other slug → null. */
 const daysOf = (pagina: string) => (/^(\d+)-dias$/.exec(pagina) ? Number(pagina.split("-")[0]) : null);
 
 /**
- * "Veja também" at the end of a guide: up to 5 guides of the same area (a "N dias" page lists the other
- * durations first), then up to 2 on the same topic in other cities (e.g. Bombinhas → Urubici "com
- * crianças"). Never the whole catalog: a long list dilutes each link and reads as a sitemap.
+ * "Mais guias" at the end of a guide (a card slider since 06/12/2026, seo-critic: 6 + 2): up to 6 guides of
+ * the same area (a "N dias" page lists the other durations first), then up to 2 on the same topic in other
+ * cities (e.g. Bombinhas → Urubici "com crianças"). Never the whole catalog: a long list dilutes each link.
  */
+export const RELATED_SAME = 6;
 export function relatedPages(page: ContentPage): { same: ContentPage[]; other: ContentPage[] } {
   const isDays = daysOf(page.pagina) !== null;
   const same = CONTENT_PAGES.filter((p) => p !== page && p.destino === page.destino)
     .map((p, i) => ({ p, rank: (isDays && daysOf(p.pagina) !== null ? 0 : 1) * 100 + i }))
     .sort((a, b) => a.rank - b.rank)
-    .slice(0, 5)
+    .slice(0, RELATED_SAME)
     .map((x) => x.p);
   const other = CONTENT_PAGES.filter((p) => p.destino !== page.destino && !isStatePage(p) && (p.pagina === page.pagina || (isDays && daysOf(p.pagina) !== null))).slice(0, 2);
   return { same, other };
@@ -235,6 +236,23 @@ export const CITY_COVERS: Partial<Record<ContentPage["destino"], string>> = {
   bombinhas: "mirante-do-morro-do-macaco",
   urubici: "morro-da-igreja",
 };
+
+/**
+ * Guides on the home (06/12/2026, ux-critic + seo-critic, list approved by the tech lead): fixed by search
+ * intent (never "newest", which would change the home's links by itself), one or more per city. Revisit
+ * with the Search Console impressions per guide.
+ */
+export const HOME_GUIDES: [ContentPage["destino"], string][] = [
+  ["florianopolis", "3-dias"],
+  ["florianopolis", "onde-ficar"],
+  ["florianopolis", "com-criancas"],
+  ["balneario-camboriu", "beto-carrero"],
+  ["bombinhas", "praias"],
+  ["urubici", "cachoeiras"],
+  ["florianopolis", "trilhas"],
+  ["santa-catarina", "feriados-2027"],
+];
+export const homeGuides = () => HOME_GUIDES.map(([d, p]) => findContent(d, p)).filter((p): p is ContentPage => Boolean(p));
 
 /** Order of the cities on /destinos: the most searched first, the state-wide guides last. */
 export const SHOWCASE_ORDER: ContentPage["destino"][] = ["florianopolis", "balneario-camboriu", "bombinhas", "urubici"];

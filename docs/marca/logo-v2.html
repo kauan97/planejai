@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Roteiro SC: logo v2 (sóbria, descartada: ainda lúdica)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&family=Plus+Jakarta+Sans:wght@800&family=Fraunces:opsz,wght@144,600&family=Inter:wght@500;800&display=block" rel="stylesheet" />
+<style>
+  :root { --ink:#13212b; --muted:#5b6b78; --line:#dde5ec; --surface:#fff; --bg:#f3f6f9; --brand:#0b6fa4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 500 15px/1.5 Inter, system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 28px; max-width: 72ch; }
+  .variant { background: var(--surface); border:1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 28px; }
+  .variant h2 { margin: 0 0 2px; font-size: 20px; }
+  .variant > p { margin: 0 0 18px; color: var(--muted); max-width: 90ch; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .cell { border:1px solid var(--line); border-radius: 14px; padding: 14px; background: #fafcfd; }
+  .cell h3 { margin:0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .big { display:flex; gap: 18px; flex-wrap: wrap; }
+  .big > div { padding: 20px 24px; border-radius: 12px; background:#fff; border:1px solid var(--line); }
+  .big > div.dark { background:#0f1a22; border-color:#24333e; }
+  .bar { display:flex; align-items:center; gap:8px; height:56px; padding: 0 14px; border-radius: 10px; background:#fff; border:1px solid var(--line); margin-bottom: 8px; }
+  .bar.dark { background:#0f1a22; border-color:#24333e; color:#eef3f7; }
+  .bar .txt { font: 800 20px Manrope, sans-serif; letter-spacing: -0.02em; }
+  .foot { padding: 18px; border-radius: 10px; background:#fff; border:1px solid var(--line); margin-bottom: 8px; }
+  .foot.dark { background:#0f1a22; border-color:#24333e; }
+  .foot p { margin: 8px 0 0; font-size: 13px; color: var(--muted); max-width: 34ch; }
+  .foot.dark p { color:#9fb0bd; }
+  .pdfs { display:flex; gap:12px; }
+  .pdf { width: 170px; aspect-ratio: 210/297; background:#fff; border:1px solid var(--line); border-radius: 4px; padding: 14px 12px; box-shadow: 0 4px 14px rgb(0 0 0 / .08); }
+  .pdf.gray { filter: grayscale(1); }
+  .pdf .t { margin-top: 12px; font: 800 13px Inter; }
+  .pdf .l { height: 6px; border-radius: 3px; background: #e7edf2; margin-top: 7px; }
+  .pdf .l.s { width: 60%; }
+  .avatars { display:flex; align-items:end; gap: 18px; }
+  .avatars figure { margin:0; text-align:center; font-size: 12px; color: var(--muted); }
+  .circle { border-radius: 50%; overflow: hidden; display:block; }
+  .feed { display:flex; align-items:center; gap:8px; font-size: 13px; text-align:left; }
+  svg { display:block; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Roteiro SC: logo v2 (sóbria, descartada)</h1>
+  <p class="lead">Mais marca, menos desenho: sem contorno grosso, sem sol de bolinha nem ondinha, paleta fechada (ocre, verde-sálvia escuro, mar em degradê) e fontes geométricas ou serifadas. A paisagem vira só uma linha de horizonte com o morro. Prévia local; a v1 (desenho) está em <code>logo-v1-desenho.html</code>. Na versão final as letras viram desenho (SVG), sem fonte nova no site.</p>
+  <div id="variants"></div>
+</main>
+<script>
+const INK = "#13212b", INK_DARK = "#eef3f7";
+/** Adult palette: ochre sky, deep sage hill, sea in two blues. */
+const P = { sky1: "#d99a3e", sky2: "#ecc27a", hill: "#3b6a51", sea1: "#1d7fb4", sea2: "#0a4c73" };
+
+const VARIANTS = [
+  {
+    id: "D", name: "D · Horizonte", font: "Manrope", weight: 800, spacing: -2,
+    note: "Manrope 800, geométrica. \"Roteiro\" sólido e o \"SC\" cortado por uma linha de horizonte: céu ocre em cima, o morro verde atravessando e o mar embaixo. Sem contorno. É a evolução da C, só que sóbria.",
+    parts: [{ t: "Roteiro", solid: true }, { t: "SC" }],
+    avatar: { bg: "#0f2533", style: "horizon" },
+  },
+  {
+    id: "E", name: "E · Palavra inteira em degradê", font: "Plus Jakarta Sans", weight: 800, spacing: -3,
+    note: "Plus Jakarta Sans 800. A palavra toda com a paisagem em degradê suave (fim de tarde → morro → mar), sem contorno e sem bordas desenhadas. A referência mais próxima da sua ideia original, mas com cara de marca de viagem, não de jogo.",
+    parts: [{ t: "Roteiro SC" }],
+    avatar: { bg: "scene", style: "white" },
+  },
+  {
+    id: "F", name: "F · Editorial", font: "Fraunces", weight: 600, spacing: -1, serif: true,
+    note: "Fraunces 600, serifada (como revista de viagem). \"Roteiro\" sólido e o \"SC\" com horizonte. Mais elegante e premium; a mais distante de qualquer referência de jogo.",
+    parts: [{ t: "Roteiro", solid: true }, { t: "SC" }],
+    avatar: { bg: "#f4ede1", style: "horizon" },
+  },
+  {
+    id: "G", name: "G · Selo e palavra", font: "Manrope", weight: 800, spacing: -2, seal: true,
+    note: "Manrope 800 só na cor do texto, com um selo ao lado: quadrado arredondado com o horizonte (céu ocre, morro, mar) em faixas retas, sem letras dentro. A paisagem vive no selo, a palavra fica limpa. Funciona em qualquer tamanho e vira o ícone do app.",
+    parts: [{ t: "Roteiro SC", solid: true }],
+    avatar: { bg: "seal" },
+  },
+];
+
+let uid = 0;
+/** Horizon scene: ochre sky gradient, one sage hill, sea gradient. No sun, no waves. */
+function scene(x, y, w, h, soft = false) {
+  const id = `s${uid++}`;
+  const horizon = y + h * 0.6;
+  const sky = `<linearGradient id="${id}k" x1="0" y1="${y}" x2="0" y2="${horizon}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.sky1}"/><stop offset="1" stop-color="${P.sky2}"/></linearGradient>`;
+  const sea = `<linearGradient id="${id}m" x1="0" y1="${horizon}" x2="0" y2="${y + h}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${P.sea1}"/><stop offset="1" stop-color="${P.sea2}"/></linearGradient>`;
+  let s = `<defs>${sky}${sea}</defs>`;
+  s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}k)"/>`;
+  s += `<path d="M${x - 1} ${horizon + 0.5} L${x - 1} ${y + h * 0.5} C${x + w * 0.18} ${y + h * 0.3}, ${x + w * 0.3} ${y + h * 0.28}, ${x + w * 0.44} ${y + h * 0.42} S${x + w * 0.7} ${horizon - h * 0.02}, ${x + w * 0.78} ${horizon + 0.5} Z" fill="${P.hill}" ${soft ? 'opacity=".92"' : ""}/>`;
+  s += `<rect x="${x}" y="${horizon}" width="${w}" height="${h - (horizon - y)}" fill="url(#${id}m)"/>`;
+  return s;
+}
+
+const pending = [];
+/** Wordmark: solid parts in ink, the others filled with the horizon scene. */
+function mark(v, { height, dark = false }) {
+  const id = `w${uid++}`;
+  const size = 100;
+  const font = `font-family="${v.font}" font-weight="${v.weight}" font-size="${size}" letter-spacing="${v.spacing}"`;
+  const parts = v.parts.map((p, i) => p.solid
+    ? `<text ${font} class="p${i}" y="${size}" fill="${dark ? INK_DARK : INK}">${p.t}</text>`
+    : `<clipPath id="${id}c${i}"><text ${font} class="p${i} clip" y="${size}">${p.t}</text></clipPath><g class="land" data-i="${i}" clip-path="url(#${id}c${i})"></g>`).join("");
+  const seal = v.seal ? `<g class="seal">${sealSvg(0, 8, 100)}</g>` : "";
+  pending.push({ id, v });
+  return `<svg id="${id}" height="${height}">${seal}${parts}</svg>`;
+}
+
+function sealSvg(x, y, s) {
+  const id = `g${uid++}`;
+  return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s * 0.24}"/></clipPath><g clip-path="url(#${id})">${scene(x, y, s, s)}</g>`;
+}
+
+function avatar(v, size) {
+  const id = `a${uid++}`;
+  const a = v.avatar;
+  let inner;
+  if (a.bg === "seal") {
+    inner = scene(0, 0, 150, 150);
+  } else if (a.bg === "scene") {
+    inner = scene(0, 0, 150, 150) + `<text x="75" y="98" text-anchor="middle" font-family="${v.font}" font-weight="${v.weight}" font-size="70" letter-spacing="-2" fill="#fff" style="filter: drop-shadow(0 2px 3px rgb(0 0 0 / .25))">SC</text>`;
+  } else {
+    const cid = `${id}t`;
+    const fs = v.serif ? 82 : 76;
+    inner = `<rect width="150" height="150" fill="${a.bg}"/><clipPath id="${cid}"><text x="75" y="${v.serif ? 102 : 101}" text-anchor="middle" font-family="${v.font}" font-weight="${v.weight}" font-size="${fs}" letter-spacing="${v.spacing}">SC</text></clipPath><g clip-path="url(#${cid})">${scene(20, 42, 110, 62)}</g>`;
+  }
+  return `<svg class="circle" width="${size}" height="${size}" viewBox="0 0 150 150"><clipPath id="${id}"><circle cx="75" cy="75" r="75"/></clipPath><g clip-path="url(#${id})">${inner}</g></svg>`;
+}
+
+function render() {
+  document.getElementById("variants").innerHTML = VARIANTS.map((v) => `<section class="variant"><h2>${v.name}</h2><p>${v.note}</p>
+    <div class="cell" style="margin-bottom:18px"><h3>Grande (capa do PDF, posts, imagem de compartilhamento)</h3><div class="big"><div>${mark(v, { height: 110 })}</div><div class="dark">${mark(v, { height: 110, dark: true })}</div></div></div>
+    <div class="grid">
+      <div class="cell"><h3>Header (claro e escuro)</h3><div class="bar">${mark(v, { height: 30 })}</div><div class="bar dark">${mark(v, { height: 30, dark: true })}</div></div>
+      <div class="cell"><h3>Footer</h3><div class="foot">${mark(v, { height: 42 })}<p>Roteiro personalizado por Santa Catarina.</p></div><div class="foot dark">${mark(v, { height: 42, dark: true })}<p>Roteiro personalizado por Santa Catarina.</p></div></div>
+      <div class="cell"><h3>Capa do PDF (cor e P&amp;B)</h3><div class="pdfs">${[false, true].map((g) => `<div class="pdf ${g ? "gray" : ""}">${mark(v, { height: 26 })}<div class="t">Florianópolis, 4 dias</div><div class="l"></div><div class="l s"></div><div class="l"></div><div class="l s"></div></div>`).join("")}</div></div>
+      <div class="cell"><h3>Perfil nas redes</h3><div class="avatars"><figure>${avatar(v, 110)}<figcaption>perfil, 110 px</figcaption></figure><figure><div class="feed">${avatar(v, 40)}<span><b>roteirosc</b><br/>no feed, 40 px</span></div></figure></div></div>
+    </div></section>`).join("");
+}
+
+function layout() {
+  for (const { id, v } of pending) {
+    const svg = document.getElementById(id);
+    let x = v.seal ? 100 + 26 : 0;
+    v.parts.forEach((p, i) => {
+      const els = svg.querySelectorAll(`.p${i}`);
+      els.forEach((el) => el.setAttribute("x", x));
+      const box = els[0].getBBox();
+      if (!p.solid) svg.querySelector(`.land[data-i="${i}"]`).innerHTML = scene(box.x, box.y, box.width, box.height, true);
+      x += box.width + (v.serif ? 22 : 26);
+    });
+    const all = svg.getBBox();
+    const pad = 4;
+    svg.setAttribute("viewBox", `${all.x - pad} ${all.y - pad} ${all.width + pad * 2} ${all.height + pad * 2}`);
+    svg.setAttribute("width", (svg.getAttribute("height") * (all.width + pad * 2)) / (all.height + pad * 2));
+  }
+  document.body.dataset.ready = "1";
+}
+
+render();
+document.fonts.ready.then(() => Promise.all(VARIANTS.map((v) => document.fonts.load(`${v.weight} 100px "${v.font}"`)))).then(layout);
+</script>
+</body>
+</html>

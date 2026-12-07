@@ -8,7 +8,7 @@
   "queryAlvo": "dicas de viagem para florianópolis",
   "capa": "praia-dos-ingleses",
   "publicadoEm": "2026-12-01",
-  "revisadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-06",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -80,7 +80,7 @@
     },
     {
       "tipo": "cta",
-      "titulo": "Monte a viagem com essas regras aplicadas",
+      "titulo": "Monte a viagem com o vento e a idade das crianças",
       "texto": "O roteiro sai dia a dia saindo da sua cidade, com o lado da ilha certo para o vento do mês, praias para a idade das crianças e o que custa.",
       "dias": 5
     }

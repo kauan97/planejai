@@ -20,8 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/sobre`, lastModified: REVIEWED.sobre, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE.url}/privacidade`, lastModified: REVIEWED.privacidade, changeFrequency: "yearly", priority: 0.1 },
     { url: `${SITE.url}/termos`, lastModified: REVIEWED.termos, changeFrequency: "yearly", priority: 0.1 },
-    { url: `${SITE.url}/creditos`, lastModified: REVIEWED.creditos, changeFrequency: "yearly", priority: 0.2, alternates: alt("creditos") },
-    { url: `${SITE.url}/es/creditos`, lastModified: REVIEWED.creditos, changeFrequency: "yearly", priority: 0.1, alternates: alt("creditos") },
   ];
 }
 

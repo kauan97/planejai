@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
 import { track } from "../_ui/track";
@@ -25,8 +25,10 @@ const destinoNow = () => new URLSearchParams(window.location.search).get("destin
  * Two actions only: "Baixar PDF" and "Compartilhar". On phones the native share sheet already has
  * WhatsApp; where there is none (most desktops), a small menu offers "Copiar link" and WhatsApp.
  */
-export function Actions({ title, icons }: { title: string; icons: { download: ReactNode; share: ReactNode; check: ReactNode; whatsapp: ReactNode } }) {
+export function Actions({ title, icons }: { title: string; icons: { download: ReactNode; share: ReactNode; check: ReactNode; whatsapp: ReactNode; loader: ReactNode } }) {
   const [copied, setCopied] = useState(false);
+  const [copying, setCopying] = useState(false);
+  const shareBtn = useRef<HTMLButtonElement>(null);
   const [menu, setMenu] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [waUrl, setWaUrl] = useState<string | null>(null);
@@ -67,15 +69,21 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
     }
     setMenu((open) => !open);
   };
+  // "Copiar link" waits for the short link (up to ~1.5 s): a spinner says so (tech lead, 06/12/2026). Closing
+  // the menu gives focus back to "Compartilhar" without scrolling, so the page never jumps.
   const copy = async () => {
+    if (copying || copied) return;
+    setCopying(true);
     track("compartilhar", destinoNow());
     signalEngaged("share");
-    const url = (await shortShareUrl("link")) ?? viewLink("link");
+    const url = (await shortShareUrl("link", 1500)) ?? viewLink("link");
     await navigator.clipboard.writeText(url).catch(() => {});
+    setCopying(false);
     setCopied(true);
     setTimeout(() => {
       setCopied(false);
       setMenu(false);
+      shareBtn.current?.focus({ preventScroll: true });
     }, 1500);
   };
 
@@ -89,6 +97,7 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
       </button>
       <div className={s.shareWrap}>
         <button
+          ref={shareBtn}
           type="button"
           className={`${s.btnSoft} ${s.fill}`}
           onPointerDown={() => void requestShortCode()}
@@ -102,9 +111,11 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
         </button>
         {menu && (
           <div className={s.shareMenu} role="menu">
-            <button type="button" role="menuitem" onClick={copy} aria-live="polite">
-              {copied ? icons.check : icons.share}
-              {copied ? A.copied : A.copy}
+            <button type="button" role="menuitem" onClick={copy} aria-live="polite" aria-busy={copying}>
+              <span className={copying ? s.spinIcon : undefined} aria-hidden>
+                {copied ? icons.check : copying ? icons.loader : icons.share}
+              </span>
+              {copied ? A.copied : copying ? A.copying : A.copy}
             </button>
             <a
               role="menuitem"

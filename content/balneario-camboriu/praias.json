@@ -7,7 +7,7 @@
   "h1": "Praias de Balneário Camboriú: qual escolher por tipo de mar e região",
   "queryAlvo": "praias de balneário camboriú",
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-06",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -101,7 +101,7 @@
     },
     {
       "tipo": "lugares",
-      "titulo": "Praias agrestes da Interpraias, de Laranjeiras ao Estaleirinho",
+      "titulo": "Praias agrestes da Interpraias: de Laranjeiras ao Estaleirinho",
       "intro": "**Laranjeiras** é uma baía pequena, de água calma, e a mais movimentada da Interpraias: tem bares na areia, trapiche e calçadão, e se chega de carro, de barco pirata ou pelo bondinho do Unipraias. **Taquarinhas** não tem estrutura nenhuma, e o mar agitado atrai mais pescador do que banhista; vale a parada no mirante. **Taquaras** tem água calma e clara, mas funda perto da areia: serve para quem nada bem ou com um adulto dentro da água. Tem colônia de pescadores e restaurantes. No **Estaleiro**, o mar quebra forte; com criança, fiquem na areia. No **Estaleirinho**, o mar muda de um dia para o outro e muitas vezes tem onda forte: a mesma cautela vale. Estaleiro, Estaleirinho e Taquaras têm o selo Bandeira Azul na temporada 2026/2027.",
       "ids": [
         "praia-de-laranjeiras",
@@ -158,7 +158,7 @@
     {
       "tipo": "texto",
       "titulo": "Outros guias de Balneário Camboriú",
-      "md": "Para encaixar as praias no resto da viagem, veja [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer). A base que deixa a praia escolhida mais perto está em [onde ficar em Balneário Camboriú](/destinos/balneario-camboriu/onde-ficar). Com filhos, as praias calmas e os cuidados com o sol estão em [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas)."
+      "md": "A base que deixa a praia escolhida mais perto está em [onde ficar em Balneário Camboriú](/destinos/balneario-camboriu/onde-ficar)."
     },
     {
       "tipo": "cta",

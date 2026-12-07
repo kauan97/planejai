@@ -7,7 +7,7 @@
   "h1": "Onde ficar em Balneário Camboriú: bairros-base comparados por perfil",
   "queryAlvo": "onde ficar em balneário camboriú",
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-06",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -146,12 +146,12 @@
     },
     {
       "tipo": "texto",
-      "titulo": "Depois de escolher a base",
-      "md": "As praias de cada região estão em [praias de Balneário Camboriú](/destinos/balneario-camboriu/praias). Para montar os dias a partir da base, veja [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer) e o [roteiro de 3 dias em Balneário Camboriú](/destinos/balneario-camboriu/3-dias). Com filhos, a comparação continua em [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas)."
+      "titulo": "Outros guias de Balneário Camboriú",
+      "md": "Com a base escolhida, a praia de cada região está em [praias de Balneário Camboriú](/destinos/balneario-camboriu/praias)."
     },
     {
       "tipo": "cta",
-      "titulo": "Descubra a melhor base em Balneário Camboriú para o seu grupo",
+      "titulo": "Compare Centro, Pioneiros e Meia Praia para o seu grupo",
       "texto": "Diga quem vai, quantos dias e quanto quer gastar: o planejador compara Centro, Pioneiros e Meia Praia e monta o roteiro a partir da base escolhida."
     }
   ]

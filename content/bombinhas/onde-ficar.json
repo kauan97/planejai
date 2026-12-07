@@ -7,7 +7,7 @@
   "h1": "Onde ficar em Bombinhas: os quatro bairros-base comparados",
   "queryAlvo": "onde ficar em bombinhas",
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-06",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -100,12 +100,12 @@
     },
     {
       "tipo": "texto",
-      "titulo": "Depois de escolher o bairro",
-      "md": "A praia de cada base está em [praias de Bombinhas](/destinos/bombinhas/praias). Com crianças, a comparação entre Bombas e as outras regiões continua em [Bombinhas com crianças](/destinos/bombinhas/com-criancas). Para encaixar trilhas e passeios a partir da base, veja [trilhas em Bombinhas](/destinos/bombinhas/trilhas) e [o que fazer em Bombinhas](/destinos/bombinhas/o-que-fazer)."
+      "titulo": "Outros guias de Bombinhas",
+      "md": "A praia que você vai usar todo dia depende da base: compare em [praias de Bombinhas](/destinos/bombinhas/praias)."
     },
     {
       "tipo": "cta",
-      "titulo": "Descubra a melhor base em Bombinhas para o seu grupo",
+      "titulo": "Compare Centro, Bombas e Zimbros para o seu grupo",
       "texto": "Diga quem vai, quantos dias e quanto quer gastar: o planejador compara Centro, Bombas e Zimbros e monta o roteiro a partir da base escolhida.",
       "dias": 5
     }

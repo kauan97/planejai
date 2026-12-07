@@ -1,0 +1,99 @@
+import Link from "next/link";
+import { localePath, type Lang } from "@/i18n/lang";
+import { uiOf } from "@/i18n/server";
+import { footerAreas, GUIDES_PATH } from "@/content/pages";
+import { Logo } from "./Logo";
+import { SocialLinks } from "./SocialLinks";
+import s from "../prototipo.module.css";
+
+/**
+ * The site footer (06/12/2026, tech lead asked for a redesign of the two loose lines): brand + promise + social,
+ * then link groups (guides by city with full names, planning, the fixed pages), and a bottom line with the OSM
+ * credit the ODbL asks for. Server component, shared by the app and the content pages; the guides are in
+ * Portuguese only, so the Spanish footer says so in the group title.
+ */
+export function SiteFooter({ lang }: { lang: Lang }) {
+  const t = uiOf(lang).footer;
+  const areas = footerAreas(false);
+  return (
+    <footer className={s.siteFooter}>
+      <div className={s.siteFooterInner}>
+        <div className={s.footerBrand}>
+          <Link href={localePath(lang, "/")} className={s.logo} aria-label={uiOf(lang).chrome.home}>
+            <Logo route className={s.logoSvg} />
+          </Link>
+          <p>{t.tagline}</p>
+          <SocialLinks label={t.social} />
+        </div>
+        <nav className={s.footerCols} aria-label={t.navLabel}>
+          <div>
+            <h2 className={s.footerTitle}>{t.byCity}</h2>
+            <ul>
+              {areas.map((a) => (
+                <li key={a.href}>
+                  <Link href={a.href} prefetch={false}>
+                    {a.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href={GUIDES_PATH} prefetch={false}>
+                  {t.allGuides}
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className={s.footerTitle}>{t.plan}</h2>
+            <ul>
+              <li>
+                <Link href={localePath(lang, "/planejar")} prefetch={false}>
+                  {t.buildTrip}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(lang, "/")} prefetch={false}>
+                  {t.tellTrip}
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h2 className={s.footerTitle}>Roteiro SC</h2>
+            <ul>
+              <li>
+                <Link href="/sobre" prefetch={false}>
+                  {t.about}
+                </Link>
+              </li>
+              <li>
+                <Link href={localePath(lang, "/creditos")} prefetch={false}>
+                  {t.sources}
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacidade" prefetch={false}>
+                  {t.privacy}
+                </Link>
+              </li>
+              <li>
+                <Link href="/termos" prefetch={false}>
+                  {t.terms}
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <p className={s.footerBottom}>
+        <span>
+          {t.data}{" "}
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+            {t.osm}
+          </a>
+        </span>
+        <span>© {new Date().getFullYear()} Roteiro SC</span>
+      </p>
+    </footer>
+  );
+}

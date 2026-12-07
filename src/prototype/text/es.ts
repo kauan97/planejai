@@ -199,7 +199,7 @@ export const es: DomainText = {
   tips: {
     cafeNearby: (name: string, meters: number) => `Para un café cerca del alojamiento: ${name}, a ~${meters} m`,
     colonialLight: "El café colonial es abundante: cená liviano, o cambiá la cena por algo chico",
-    sweets: (name: string, meters: number, _beach: string) => `Helado cerca: ${name}, a ~${meters} m de la playa`,
+    sweets: (name: string, meters: number, _beach: string) => `Helado cerca: ${name}, a ${meters >= 1000 ? `~${(meters / 1000).toFixed(1).replace(".", ",")} km` : `~${meters} m`} de la playa`,
     sc401: "Temporada: la SC-401, que lleva al Norte de la Isla, se traba en los horarios de playa; salí antes de las 8",
     sunset: (time: string) => `Atardecer alrededor de las ${time}`,
     proposal: (time: string, dinner: string | null) =>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { listTrips } from "@/prototype/saved-trips";
+import { listSavedGuides } from "@/prototype/saved-guides";
 import { useI18n } from "@/i18n/context";
 import { localePath, stripLocale } from "@/i18n/lang";
 import { useEffect, useState, type ReactNode } from "react";
@@ -78,11 +79,21 @@ export function ThemeButton({ sun, moon, labels }: { sun: ReactNode; moon: React
 
 /** "Minhas viagens" in the header, only once something is saved on this device. */
 export function TripsLink({ icon }: { icon: ReactNode }) {
+  const { t, path } = useI18n();
+  return <SavedLink icon={icon} href={path("/viagens")} title={t.chrome.tripsTitle} label={t.chrome.trips(0).replace("0", "{n}")} />;
+}
+
+/**
+ * "Minhas viagens" in the header: saved trips and saved guides on this device (06/12/2026, tech lead: also on
+ * the home and the guides, and a saved guide counts). Hidden while nothing is saved and on /viagens itself.
+ * No i18n provider needed (the content pages have none): the labels come as props; `label` has "{n}" for the count
+ * (a string, so a server layout can pass it).
+ */
+export function SavedLink({ icon, href, title, label }: { icon: ReactNode; href: string; title: string; label: string }) {
   const [count, setCount] = useState(0);
   const pathname = usePathname();
-  const { t, path } = useI18n();
   useEffect(() => {
-    const read = () => setCount(listTrips().length);
+    const read = () => setCount(listTrips().length + listSavedGuides().length);
     read();
     window.addEventListener("storage", read);
     window.addEventListener("planejai:viagens", read);
@@ -93,7 +104,7 @@ export function TripsLink({ icon }: { icon: ReactNode }) {
   }, []);
   if (!count || stripLocale(pathname) === "/viagens") return null;
   return (
-    <Link href={path("/viagens")} className={s.iconBtn} aria-label={t.chrome.trips(count)} title={t.chrome.tripsTitle}>
+    <Link href={href} className={s.iconBtn} aria-label={label.replace("{n}", String(count))} title={title}>
       {icon}
     </Link>
   );

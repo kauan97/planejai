@@ -1,16 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { preconnect } from "react-dom";
-import { LogoMark } from "../(app)/_ui/Logo";
-import { footerAreas, GUIDES_PATH } from "@/content/pages";
+import { Logo } from "../(app)/_ui/Logo";
+import { GUIDES_PATH } from "@/content/pages";
 import s from "../(app)/prototipo.module.css";
-import { SocialLinks } from "../(app)/_ui/SocialLinks";
-import { ThemeButton } from "../(app)/_ui/AppChrome";
+import { SiteFooter } from "../(app)/_ui/SiteFooter";
+import { SavedLink, ThemeButton } from "../(app)/_ui/AppChrome";
 import { InlineIcon } from "../(app)/_ui/Icon";
+import { HashGlide } from "./HashGlide";
 
 /**
- * Content pages: server-rendered and light (no app chrome, no client islands). Same look as the app:
- * logo home, a link to the planner, and the one-line credits footer.
+ * Content pages: server-rendered and light (no app chrome; small islands only: theme, slider arrows,
+ * HashGlide). Same look as the app:
+ * logo home, a link to the planner, and the site footer.
  */
 export default function ContentLayout({ children }: { children: ReactNode }) {
   // Covers and city photos from Unsplash are hotlinked (its API terms forbid re-hosting): open the
@@ -22,10 +24,7 @@ export default function ContentLayout({ children }: { children: ReactNode }) {
       <header className={`${s.appBar} ${s.contentBar}`}>
         <div className={s.appBarInner}>
           <Link href="/" className={s.logo} aria-label="Roteiro SC, início">
-            <LogoMark className={s.logoMark} />
-            <span>
-              Roteiro <b>SC</b>
-            </span>
+            <Logo className={s.logoSvg} />
           </Link>
           <span className={s.spacer} />
           <Link href={GUIDES_PATH} className={s.navLink} aria-label="Guias de viagem de SC">
@@ -38,38 +37,20 @@ export default function ContentLayout({ children }: { children: ReactNode }) {
           </Link>
           {/* No "ES" here: no content page has a Spanish version yet (tech lead, 06/12/2026: the language
               button only where a translation exists; the theme button everywhere). */}
+          <SavedLink icon={<InlineIcon name="bookmark" size={20} />} href="/viagens" title="Minhas viagens" label="Minhas viagens ({n})" />
           <ThemeButton
             sun={<InlineIcon name="sun" size={20} />}
             moon={<InlineIcon name="moon" size={20} />}
             labels={{ toLight: "Usar tema claro", toDark: "Usar tema escuro", lightTitle: "Tema claro", darkTitle: "Tema escuro" }}
           />
-          <Link href="/planejar" className={`${s.btnSoft} ${s.contentNavCta}`}>
+          <Link href="/planejar" className={`${s.btn} ${s.contentNavCta}`}>
             Montar roteiro
           </Link>
         </div>
       </header>
+      <HashGlide />
       <main className={s.main}>{children}</main>
-      <footer className={s.footer}>
-        Dados{" "}
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
-          © OpenStreetMap
-        </a>{" "}
-        · <Link href="/creditos">Fontes e créditos</Link>
-        {" "}
-        · <Link href={GUIDES_PATH}>Guias</Link> · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link>
-        <SocialLinks label={(n) => `Roteiro SC no ${n}`} />
-        <span className={s.footerAreas}>
-          Guias:{" "}
-          {footerAreas().map((a, i) => (
-            <span key={a.href}>
-              {i > 0 && " · "}
-              <Link href={a.href} prefetch={false}>
-                {a.label}
-              </Link>
-            </span>
-          ))}
-        </span>
-      </footer>
+      <SiteFooter lang="pt" />
     </div>
   );
 }

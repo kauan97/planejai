@@ -9,6 +9,7 @@
  * travel-critic), the tags the code reads, the drafts' editorial fields and the reviewed photos.
  * A test fails when a runtime file is older than the data it comes from.
  */
+import { type PreviewPhotoOverride } from "./preview-photos";
 import { z } from "zod";
 import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
@@ -103,7 +104,12 @@ const byId = <T extends { id: string }>(list: T[]) => [...list].sort((a, b) => (
  * Commons URL, so a new photo for a place gets a new file name (cached forever under /fotos).
  */
 export const LOCAL_PHOTO_DIR = "fotos";
-export const LOCAL_PHOTO_WIDTHS = [500, 960, 1280] as const;
+/**
+ * 640 and 760 (06/12/2026, Lighthouse "properly size images"): a 412 px phone at 1.75x needs ~720 px for a
+ * full-width photo and ~520 px for a slider card; with only 500/960 it fetched 960. Commons does not serve
+ * those widths, so photos-local.ts resizes them from the next Commons width.
+ */
+export const LOCAL_PHOTO_WIDTHS = [500, 640, 760, 960, 1280] as const;
 export const localPhotoBase = (dataDir: string, id: string, url: string) =>
   `/${LOCAL_PHOTO_DIR}/${basename(dataDir)}/${id}-${createHash("sha1").update(url).digest("hex").slice(0, 8)}`;
 /** Widths a photo is stored at: never above the original (Commons refuses to upscale), at least the smallest. */
@@ -431,23 +437,57 @@ const thumb960 = (p: RuntimePhoto) =>
   p.source === "unsplash" ? `${p.url}&w=960&q=75&auto=format&fit=max` : p.local ? `${p.local}-${p.width >= 960 ? 960 : 500}.webp` : p.url.replace(/\/1280px-/, "/960px-");
 
 /**
- * Up to PREVIEW_PHOTOS landscape photos, alternating viewpoints and beaches/trails (a viewpoint first:
- * it shows the place, not a stretch of sand), in a stable order so the generated file only changes with the data.
+ * Postcards per destination, in order (06/12/2026, tech lead: "cartões postais, ordenados pelos pontos
+ * turísticos principais"): the photo a visitor pictures first, well framed in the 16:10 slide. Hand-picked by
+ * looking at every photo; a city without a list falls back to the automatic pick below. Never a cemetery, a
+ * museum facade or a fort as the face of a city.
  */
-export function destinationPreview(data: RuntimeData): PreviewPhoto[] {
+export const PREVIEW_PICKS: Record<string, readonly string[]> = {
+  florianopolis: ["ponte-hercilio-luz", "praia-da-lagoinha-do-leste", "mirante-da-lagoa-da-conceicao", "praia-mole", "praia-de-canasvieiras"],
+  urubici: ["morro-da-igreja", "cascata-do-avencal", "cascata-veu-de-noiva"],
+  bombinhas: ["praia-de-bombas", "mirante-de-mariscal", "trilha-da-sepultura", "praia-retiro-dos-padres", "mirante-do-morro-do-macaco"],
+  "balneario-camboriu": ["praia-central-centro", "complexo-turistico-cristo-luz", "fg-big-wheel", "parque-unipraias", "praia-de-laranjeiras"],
+  blumenau: ["parque-vila-germanica", "ponte-de-ferro", "teatro-carlos-gomes", "casa-do-imigrante-carl-weege", "spitzkopf"],
+  garopaba: ["praia-do-rosa", "praia-do-silveira", "praia-da-barra"],
+};
+
+/**
+ * Up to PREVIEW_PHOTOS landscape photos: the destination's postcards (`picks`) in order or, without a list,
+ * alternating viewpoints and beaches/trails in a stable order. The same picture never shows twice (two places
+ * can share one Commons file).
+ */
+export function destinationPreview(data: RuntimeData, picks?: readonly string[], overrides: Record<string, PreviewPhotoOverride> = {}): PreviewPhoto[] {
   const names = new Map<string, { name: string; kind: string }>();
   for (const [kind, list] of Object.entries(data.places)) for (const p of list ?? []) names.set(p.id, { name: p.name, kind });
   const all = Object.entries(data.photos)
     .filter(([id, p]) => names.has(id) && p.width >= p.height * 1.2)
     .sort(([a], [b]) => (a < b ? -1 : 1));
-  const views = all.filter(([id]) => names.get(id)!.kind === "attraction");
-  const rest = all.filter(([id]) => names.get(id)!.kind !== "attraction");
-  const picked: typeof all = [];
-  for (let i = 0; picked.length < PREVIEW_PHOTOS && (i < views.length || i < rest.length); i++) {
-    if (views[i]) picked.push(views[i]!);
-    if (rest[i] && picked.length < PREVIEW_PHOTOS) picked.push(rest[i]!);
+  let order: typeof all;
+  if (picks?.length) {
+    const byId = new Map(all);
+    order = picks.flatMap((id) => (byId.has(id) ? [[id, byId.get(id)!] as (typeof all)[number]] : []));
+  } else {
+    const views = all.filter(([id]) => names.get(id)!.kind === "attraction");
+    const rest = all.filter(([id]) => names.get(id)!.kind !== "attraction");
+    order = [];
+    for (let i = 0; i < views.length || i < rest.length; i++) {
+      if (views[i]) order.push(views[i]!);
+      if (rest[i]) order.push(rest[i]!);
+    }
   }
-  return picked.map(([id, p]) => ({ name: names.get(id)!.name, url: thumb960(p), width: 960, height: Math.round((960 * p.height) / p.width), author: p.author, license: p.license, page_url: p.page_url }));
+  const seen = new Set<string>();
+  // A preview-only photo (preview-photos.ts) replaces the place's own, portrait allowed.
+  if (picks?.length) {
+    const ids = new Set(order.map(([id]) => id));
+    for (const id of picks) if (overrides[id] && names.has(id) && !ids.has(id)) order.splice(picks.indexOf(id), 0, [id, data.photos[id] ?? ({} as RuntimePhoto)]);
+  }
+  const page = (id: string, p: RuntimePhoto) => overrides[id]?.page_url ?? p.page_url;
+  const picked = order.filter(([id, p]) => !seen.has(page(id, p)) && Boolean(seen.add(page(id, p)))).slice(0, PREVIEW_PHOTOS);
+  return picked.map(([id, p]) => {
+    const o = overrides[id];
+    if (o) return { name: names.get(id)!.name, ...o };
+    return { name: names.get(id)!.name, url: thumb960(p), width: 960, height: Math.round((960 * p.height) / p.width), author: p.author, license: p.license, page_url: p.page_url };
+  });
 }
 
 export const previewSource = (previews: Record<string, PreviewPhoto[]>) =>

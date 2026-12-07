@@ -1,8 +1,9 @@
+import { PREVIEW_PHOTO_OVERRIDES } from "./preview-photos";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DESTINATION_IDS, DESTINATIONS, LISTED_IDS, type DestinationId } from "../data/destinations";
-import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, destinationPreview, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
+import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, destinationPreview, PREVIEW_PICKS, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
 
 const fresh = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeRuntime(buildRuntime(DESTINATIONS[id]))]));
 const freshExtras = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeExtras(buildExtras(DESTINATIONS[id]))]));
@@ -33,8 +34,8 @@ describe("runtime files (run npm run data:runtime when these fail)", () => {
     }
   });
 
-  it("destination preview photos are up to date (landscape, 960 px thumbnails, with credit)", () => {
-    const previews = Object.fromEntries(DESTINATION_IDS.map((id) => [id, destinationPreview(JSON.parse(fresh[id]!) as RuntimeData)]));
+  it("destination preview photos are up to date (landscape unless a preview-only override, 960 px, with credit)", () => {
+    const previews = Object.fromEntries(DESTINATION_IDS.map((id) => [id, destinationPreview(JSON.parse(fresh[id]!) as RuntimeData, PREVIEW_PICKS[id], PREVIEW_PHOTO_OVERRIDES[id])]));
     expect(readFileSync(PREVIEW_PATH, "utf8")).toBe(previewSource(previews));
     for (const [id, list] of Object.entries(previews)) {
       // A city still being curated (listed: false) may not have its photos yet.
@@ -42,8 +43,19 @@ describe("runtime files (run npm run data:runtime when these fail)", () => {
       for (const p of list) {
         expect(p.url).toMatch(/\/960px-|[?&]w=960\b|-960\.webp$/); // Commons thumbnail or Unsplash sized URL
         expect(p.author.length).toBeGreaterThan(0);
-        expect(p.width).toBeGreaterThan(p.height);
+        const override = Object.values(PREVIEW_PHOTO_OVERRIDES[id] ?? {}).some((o) => o.url === p.url);
+        if (!override) expect(p.width).toBeGreaterThan(p.height);
+        else expect(existsSync(join("public", p.url))).toBe(true);
       }
+      // Never the same picture twice (two places can share a Commons file).
+      expect(new Set(list.map((p) => p.page_url)).size).toBe(list.length);
+    }
+  });
+
+  it("every hand-picked postcard still has a landscape photo (a pick that vanishes is caught, not skipped)", () => {
+    for (const [id, picks] of Object.entries(PREVIEW_PICKS)) {
+      const names = destinationPreview(JSON.parse(fresh[id]!) as RuntimeData, picks).length;
+      expect(names, id).toBe(Math.min(picks.length, 5));
     }
   });
 

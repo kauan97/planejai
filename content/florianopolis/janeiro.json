@@ -7,7 +7,7 @@
   "h1": "Florianópolis em janeiro: clima, mar, vento e lotação",
   "queryAlvo": "florianópolis em janeiro",
   "publicadoEm": "2026-12-03",
-  "revisadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-06",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -79,7 +79,7 @@
     },
     {
       "tipo": "lugares",
-      "titulo": "Praias de baía do Norte da Ilha para os dias de vento leste ou sul",
+      "titulo": "Praias de baía do Norte da Ilha: para vento leste ou sul",
       "intro": "Ficam viradas para a baía norte, de costas para o mar aberto: com vento leste ou sul, a água costuma estar mais parada do que em Ingleses ou na Barra da Lagoa. Com nordeste, prefira a Daniela e a Praia do Forte. Em janeiro, é alta temporada: chegue cedo para achar lugar na areia e para estacionar. A Praia do Forte fica ao lado da [Fortaleza de São José da Ponta Grossa](/destinos/florianopolis/fortaleza-de-sao-jose-da-ponta-grossa), obra iniciada em 1740, e junta banho e história no mesmo passeio.",
       "ids": [
         "praia-da-daniela",

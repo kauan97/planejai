@@ -74,7 +74,12 @@ describe("long weekends (one-tap dates in the form)", () => {
     // 2027: Tiradentes is a Wednesday (skipped), Corpus Christi a Thursday (Thu–Sun, Friday off).
     const corpus = longWeekends("2027-04-01", 8).find((l) => l.name === "Corpus Christi")!;
     expect([corpus.start, corpus.days, corpus.bridge]).toEqual(["2027-05-27", 4, 1]);
-    expect(longWeekends("2027-04-01", 8).some((l) => l.name === "Tiradentes")).toBe(false);
+    expect(longWeekends("2027-04-01", 8).some((l) => l.name === "Tiradentes" && l.start.startsWith("2027"))).toBe(false);
+  });
+
+  it("has no Christmas long weekend when the 25th is on a weekend (2027: a Saturday)", () => {
+    expect(longWeekends("2027-11-01", 6).some((l) => l.name === "Natal" && l.start.startsWith("2027"))).toBe(false);
+    expect(longWeekends("2026-11-01", 6).find((l) => l.name === "Natal")?.start).toBe("2026-12-24"); // a Friday
   });
 
   it("names peaks for any range and none outside them", () => {

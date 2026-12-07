@@ -5,52 +5,61 @@ export type PreviewPhoto = { name: string; url: string; width: number; height: n
 export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
   "florianopolis": [
     {
-      "name": "Fortaleza de São José da Ponta Grossa",
-      "url": "/fotos/floripa/fortaleza-de-sao-jose-da-ponta-grossa-2b8b8d8d-960.webp",
+      "name": "Ponte Hercílio Luz",
+      "url": "/fotos/previa/ponte-hercilio-luz-floripa21-33-960.webp",
       "width": 960,
-      "height": 540,
-      "author": "Rodrigo de Oliveira Santos",
+      "height": 1200,
+      "author": "Yuripires95",
       "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Forte_S.Jose_da_Ponta_Grossa.jpg"
+      "page_url": "https://commons.wikimedia.org/wiki/File:Floripa21-33.jpg"
     },
     {
-      "name": "Praia Brava",
-      "url": "/fotos/floripa/praia-brava-a71f25c0-960.webp",
+      "name": "Praia da Lagoinha do Leste",
+      "url": "/fotos/floripa/praia-da-lagoinha-do-leste-986837e1-960.webp",
       "width": 960,
-      "height": 640,
-      "author": "Rodrigo Alexandre Geyer Kaspary",
-      "license": "CC BY-SA 3.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Praia_Brava_Florian%C3%B3polis.jpg"
+      "height": 636,
+      "author": "Papa Pic from Eldorado, Argentina",
+      "license": "CC0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Ca_si_ma_(24643023722).jpg"
     },
     {
-      "name": "Mercado Público de Florianópolis",
-      "url": "/fotos/floripa/mercado-publico-aldirio-simoes-2fef7feb-960.webp",
+      "name": "Mirante da Lagoa da Conceição",
+      "url": "https://images.unsplash.com/photo-1559779324-a8eee9fe2317?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8TGFnb2ElMjBkYSUyMENvbmNlaWNhb3xlbnwxfDB8fHwxNzk2MTY2OTYyfDA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
       "width": 960,
       "height": 720,
-      "author": "Luluhgomes",
-      "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Mercado_P%C3%BAblico_tem_muita_hist%C3%B3ria_para_contar.jpg"
+      "author": "Gustavo Provasi",
+      "license": "Unsplash",
+      "page_url": "https://unsplash.com/photos/white-row-boat-Gk8tlO8EvIo?utm_source=roteiro_sc&utm_medium=referral"
     },
     {
-      "name": "Praia da Armação",
-      "url": "/fotos/floripa/praia-da-armacao-6244552a-960.webp",
+      "name": "Praia Mole",
+      "url": "/fotos/floripa/praia-mole-06668e41-960.webp",
       "width": 960,
-      "height": 542,
-      "author": "Andreia Reis from São Paulo, Brasil",
-      "license": "CC BY 2.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Floripa_aos_olhos_de_uma_Paulistana_(8409129403).jpg"
+      "height": 636,
+      "author": "Papa Pic from Eldorado, Argentina",
+      "license": "CC0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Molequivocacion_(17063480667).jpg"
     },
     {
-      "name": "Mirante da Barra da Lagoa (lado sul)",
-      "url": "/fotos/floripa/mirante-da-barra-da-lagoa-sul-18f89d6d-960.webp",
+      "name": "Praia de Canasvieiras",
+      "url": "/fotos/floripa/praia-de-canasvieiras-630b7270-960.webp",
       "width": 960,
-      "height": 540,
-      "author": "Maikon Almeida",
+      "height": 657,
+      "author": "Amanda Likes",
       "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Praias_e_Dunas_de_Florian%C3%B3pilis_17.jpg"
+      "page_url": "https://commons.wikimedia.org/wiki/File:Escunas_em_Canasvieiras,_Florianopolis,_SC.jpg"
     }
   ],
   "urubici": [
+    {
+      "name": "Morro da Igreja",
+      "url": "/fotos/urubici/morro-da-igreja-71d72db4-960.webp",
+      "width": 960,
+      "height": 640,
+      "author": "AlexandreMachado",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Morro_da_Igreja_-_Pedra_Furada_-_Zoom_-_1.jpg"
+    },
     {
       "name": "Cascata do Avencal",
       "url": "https://images.unsplash.com/photo-1574877495507-dd907df6d918?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8M3x8VXJ1YmljaXxlbnwxfDB8fHwxNzk2MTY2MTAyfDA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
@@ -68,45 +77,9 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "author": "Raphael Ribeiro Silva",
       "license": "CC BY-SA 3.0",
       "page_url": "https://commons.wikimedia.org/wiki/File:Cascade_Bridal_Veil_(Cascata_V%C3%A9u_de_Noiva).jpg"
-    },
-    {
-      "name": "Morro da Igreja",
-      "url": "/fotos/urubici/morro-da-igreja-71d72db4-960.webp",
-      "width": 960,
-      "height": 640,
-      "author": "AlexandreMachado",
-      "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Morro_da_Igreja_-_Pedra_Furada_-_Zoom_-_1.jpg"
     }
   ],
   "bombinhas": [
-    {
-      "name": "Mirante de Mariscal",
-      "url": "/fotos/bombinhas/mirante-de-mariscal-78318306-960.webp",
-      "width": 960,
-      "height": 720,
-      "author": "W.Feistler",
-      "license": "CC BY-SA 3.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:MARISCAL_-_panoramio_(2).jpg"
-    },
-    {
-      "name": "Praia da Tainha",
-      "url": "/fotos/bombinhas/praia-da-tainha-8f613e53-960.webp",
-      "width": 960,
-      "height": 719,
-      "author": "MTur Destinos",
-      "license": "Public domain",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_da_Tainha_Bombinhas_SC_(40919247342).jpg"
-    },
-    {
-      "name": "Mirante do Morro do Macaco",
-      "url": "/fotos/bombinhas/mirante-do-morro-do-macaco-bed386d6-960.webp",
-      "width": 960,
-      "height": 719,
-      "author": "MTur Destinos",
-      "license": "Public domain",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_(40252069964).jpg"
-    },
     {
       "name": "Praia de Bombas",
       "url": "/fotos/bombinhas/praia-de-bombas-dc1db5e9-960.webp",
@@ -117,16 +90,52 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_de_Bombas_Bombinhas_SC_(40252057674).jpg"
     },
     {
-      "name": "Mirante José Estêvão Filho",
-      "url": "/fotos/bombinhas/mirante-jose-estevao-filho-23e91e09-960.webp",
+      "name": "Mirante de Mariscal",
+      "url": "/fotos/bombinhas/mirante-de-mariscal-78318306-960.webp",
       "width": 960,
-      "height": 636,
-      "author": "Arterra",
+      "height": 720,
+      "author": "W.Feistler",
       "license": "CC BY-SA 3.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Mar_de_Bombinhas.jpg"
+      "page_url": "https://commons.wikimedia.org/wiki/File:MARISCAL_-_panoramio_(2).jpg"
+    },
+    {
+      "name": "Trilha da Sepultura",
+      "url": "/fotos/bombinhas/trilha-da-sepultura-c63639ce-960.webp",
+      "width": 960,
+      "height": 540,
+      "author": "Vinícios Gaston da Silva",
+      "license": "CC BY-SA 3.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Praia_da_Sepultura_-_Bombinhas,_Santa_Catarina,_Brasil.jpg"
+    },
+    {
+      "name": "Praia do Retiro dos Padres",
+      "url": "/fotos/bombinhas/praia-retiro-dos-padres-5eb6da30-960.webp",
+      "width": 960,
+      "height": 719,
+      "author": "MTur Destinos",
+      "license": "Public domain",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Praia_Retiro_dos_Padres_Bombinhas_SC_(27090294528).jpg"
+    },
+    {
+      "name": "Mirante do Morro do Macaco",
+      "url": "/fotos/bombinhas/mirante-do-morro-do-macaco-bed386d6-960.webp",
+      "width": 960,
+      "height": 719,
+      "author": "MTur Destinos",
+      "license": "Public domain",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Morro_do_Macaco_com_Canto_Grande_mar_de_Fora_Bombinhas_SC_(40252069964).jpg"
     }
   ],
   "balneario-camboriu": [
+    {
+      "name": "Praia Central",
+      "url": "https://images.unsplash.com/photo-1672778511584-b72389fbe41f?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmFsbmVhcmlvJTIwQ2FtYm9yaXV8ZW58MXwwfHx8MTc5NjE4MDUwOHww&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
+      "width": 960,
+      "height": 640,
+      "author": "Alex Caceres",
+      "license": "Unsplash",
+      "page_url": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-tall-buildings-f7h1TYbY9t4?utm_source=roteiro_sc&utm_medium=referral"
+    },
     {
       "name": "Cristo Luz",
       "url": "/fotos/balneario-camboriu/complexo-turistico-cristo-luz-ab8b2d16-960.webp",
@@ -135,15 +144,6 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "author": "MTur Destinos",
       "license": "Public domain",
       "page_url": "https://commons.wikimedia.org/wiki/File:DanielVianna_VistadoMiranteCristoLuz_BalnearioCamboriu_SC_(40332964954).jpg"
-    },
-    {
-      "name": "Meia Praia",
-      "url": "/fotos/balneario-camboriu/meia-praia-10a7bd83-960.webp",
-      "width": 960,
-      "height": 640,
-      "author": "MTur Destinos",
-      "license": "Public domain",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Renato_Soares_Meia_Praia_vista_da_Ponte_do_Suspiro_Itapema_SC_(41146577171).jpg"
     },
     {
       "name": "FG Big Wheel",
@@ -155,15 +155,6 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://unsplash.com/photos/an-aerial-view-of-a-ferris-wheel-in-a-city-gC-z41dNrso?utm_source=roteiro_sc&utm_medium=referral"
     },
     {
-      "name": "Praia Central",
-      "url": "https://images.unsplash.com/photo-1672778511584-b72389fbe41f?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8QmFsbmVhcmlvJTIwQ2FtYm9yaXV8ZW58MXwwfHx8MTc5NjE4MDUwOHww&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
-      "width": 960,
-      "height": 640,
-      "author": "Alex Caceres",
-      "license": "Unsplash",
-      "page_url": "https://unsplash.com/photos/a-large-body-of-water-surrounded-by-tall-buildings-f7h1TYbY9t4?utm_source=roteiro_sc&utm_medium=referral"
-    },
-    {
       "name": "Parque Unipraias",
       "url": "/fotos/balneario-camboriu/parque-unipraias-54269953-960.webp",
       "width": 960,
@@ -171,9 +162,45 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "author": "Guilherme Frederico Gratsch",
       "license": "CC BY-SA 4.0",
       "page_url": "https://commons.wikimedia.org/wiki/File:Parque_Unipraias.jpg"
+    },
+    {
+      "name": "Praia de Laranjeiras",
+      "url": "/fotos/balneario-camboriu/praia-de-laranjeiras-f1f71f78-960.webp",
+      "width": 960,
+      "height": 720,
+      "author": "Raku90",
+      "license": "CC BY-SA 3.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Floresta_e_mar.JPG"
     }
   ],
   "blumenau": [
+    {
+      "name": "Parque Vila Germânica",
+      "url": "/fotos/blumenau/parque-vila-germanica-bc7c43f6-960.webp",
+      "width": 960,
+      "height": 720,
+      "author": "DT.Stein",
+      "license": "CC BY-SA 4.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Blumenau_vila_germanica.jpg"
+    },
+    {
+      "name": "Ponte de Ferro",
+      "url": "/fotos/blumenau/ponte-de-ferro-6ef024dd-960.webp",
+      "width": 960,
+      "height": 720,
+      "author": "W.Feistler",
+      "license": "CC BY-SA 3.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Ponte_de_Ferro_-_panoramio.jpg"
+    },
+    {
+      "name": "Teatro Carlos Gomes",
+      "url": "/fotos/blumenau/teatro-carlos-gomes-09f67c8a-960.webp",
+      "width": 960,
+      "height": 720,
+      "author": "W.Feistler",
+      "license": "CC BY-SA 3.0",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Teatro_Carlos_Gomes_de_Blumenau_-_SC_-_panoramio_(1).jpg"
+    },
     {
       "name": "Casa do Imigrante Carl Weege",
       "url": "/fotos/blumenau/casa-do-imigrante-carl-weege-f0b150f3-960.webp",
@@ -184,51 +211,24 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://commons.wikimedia.org/wiki/File:Museu_Casa_do_Imigrante_Carl_Weege_2.jpg"
     },
     {
-      "name": "Cemitério dos Imigrantes",
-      "url": "/fotos/blumenau/cemiterio-dos-imigrantes-9ccaa1e7-960.webp",
+      "name": "Morro Spitzkopf",
+      "url": "/fotos/blumenau/spitzkopf-8970d6a8-960.webp",
       "width": 960,
-      "height": 640,
-      "author": "Silvio Klotz",
+      "height": 718,
+      "author": "Emerson Verissimo",
       "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Cemit%C3%A9rio_dos_Imigrantes1.jpg"
-    },
-    {
-      "name": "Locomotiva Macuca",
-      "url": "/fotos/blumenau/locomotiva-macuca-5c21bff2-960.webp",
-      "width": 960,
-      "height": 641,
-      "author": "Renato Soares/ MTur Destinos",
-      "license": "Attribution",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Locomotiva_Macuca_Blumenau_SC_(26011111957).jpg"
-    },
-    {
-      "name": "Museu da Água",
-      "url": "/fotos/blumenau/museu-da-agua-61ed1866-960.webp",
-      "width": 960,
-      "height": 720,
-      "author": "Andrevruas",
-      "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Museudaaguablumenau.jpg"
-    },
-    {
-      "name": "Parque Vila Germânica",
-      "url": "/fotos/blumenau/parque-vila-germanica-bc7c43f6-960.webp",
-      "width": 960,
-      "height": 720,
-      "author": "DT.Stein",
-      "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:Blumenau_vila_germanica.jpg"
+      "page_url": "https://commons.wikimedia.org/wiki/File:Morro_Spitzkopf.jpg"
     }
   ],
   "garopaba": [
     {
-      "name": "Praia da Barra",
-      "url": "/fotos/garopaba/praia-da-barra-306c5834-960.webp",
+      "name": "Praia do Rosa",
+      "url": "/fotos/garopaba/praia-do-rosa-a683dc91-960.webp",
       "width": 960,
-      "height": 540,
-      "author": "Ctseelig",
+      "height": 720,
+      "author": "Thikosovski",
       "license": "CC BY-SA 4.0",
-      "page_url": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(01).jpg"
+      "page_url": "https://commons.wikimedia.org/wiki/File:Foto_da_praia_do_rosa,_localizado_na_%C3%A1rea_de_prote%C3%A7%C3%A3o_ambiental_da_baleia_franca.jpg"
     },
     {
       "name": "Praia do Silveira",
@@ -240,8 +240,8 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(13).jpg"
     },
     {
-      "name": "Trilha da Caranha",
-      "url": "/fotos/garopaba/trilha-da-caranha-306c5834-960.webp",
+      "name": "Praia da Barra",
+      "url": "/fotos/garopaba/praia-da-barra-306c5834-960.webp",
       "width": 960,
       "height": 540,
       "author": "Ctseelig",

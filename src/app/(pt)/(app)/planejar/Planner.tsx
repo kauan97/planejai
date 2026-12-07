@@ -53,6 +53,9 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
   const update = (patch: Partial<TripParams>) => setTrip((t) => ({ ...t, ...patch }));
 
   const QUIZ = pendingQuiz(trip.destino, answered, lang, trip);
+  // Load "Montando" ahead (its code and static shell), so the step after the last answer never shows a blank page.
+  const buildingPath = path("/planejar/montando");
+  useEffect(() => router.prefetch(buildingPath), [router, buildingPath]);
   const ja = answered.length ? answered.join(",") : undefined;
   const go = (next: TripParams, nextStep: number) => {
     const forward = { transitionTypes: ["forward"] };
@@ -638,6 +641,14 @@ function ScrollHint({ icon, label }: { icon: ReactNode; label: string }) {
     const below = document.documentElement.scrollHeight - window.innerHeight > 240;
     // Opened at a section ("Escolher outras datas" → #datas): the page is already going there, no hint.
     if (!phone || !below || window.scrollY > 80 || window.location.hash) return;
+    // Once per device (ux-critic, 06/12/2026): whoever saw it already knows the form goes on below.
+    const SEEN = "planejai:dica-rolar";
+    try {
+      if (localStorage.getItem(SEEN)) return;
+      localStorage.setItem(SEEN, "1");
+    } catch {
+      // private mode: show it, nothing to remember
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     const timers: number[] = [];

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONTENT_PAGES, findContent, footerAreas, guideCities, guideLinks, HUB_MIN_PAGES, relatedPages } from "./pages";
+import { CONTENT_PAGES, findContent, footerAreas, guideCities, guideLinks, HOME_GUIDES, homeGuides, HUB_MIN_PAGES, PLACE_PAGES, RELATED_SAME, relatedPages } from "./pages";
 
 describe("guide links", () => {
   it("every city with a guide is in the index; only cities with enough guides have a hub", () => {
@@ -28,10 +28,25 @@ describe("guide links", () => {
     expect(areas.some((a) => a.href.includes("santa-catarina"))).toBe(false);
   });
 
-  it("'Veja também': at most 5 guides of the same city and 2 elsewhere; N dias pages link each other first", () => {
+  it("no duplicated sections: an editorial title never repeats a slider's ('Mais guias de X', 'Perto daqui' once)", () => {
+    for (const page of CONTENT_PAGES) {
+      const titles = page.blocos.flatMap((b) => ("titulo" in b && b.titulo ? [b.titulo] : []));
+      expect(titles.filter((t) => /^(mais guias de |veja também$|nos nossos guias)/i.test(t)), `${page.destino}/${page.pagina}`).toEqual([]);
+    }
+    for (const place of PLACE_PAGES) {
+      expect(place.secoes.filter((x) => /^perto daqui/i.test(x.titulo)).length, `${place.destino}/${place.id}`).toBeLessThanOrEqual(1);
+      expect(place.secoes.filter((x) => /^(nos nossos guias|mais guias)/i.test(x.titulo)), `${place.destino}/${place.id}`).toEqual([]);
+    }
+  });
+
+  it("home guides: every slug exists (a renamed guide must not vanish from the home)", () => {
+    expect(homeGuides()).toHaveLength(HOME_GUIDES.length);
+  });
+
+  it("'Mais guias': at most 6 guides of the same city and 2 elsewhere; N dias pages link each other first", () => {
     for (const page of CONTENT_PAGES) {
       const { same, other } = relatedPages(page);
-      expect(same.length).toBeLessThanOrEqual(5);
+      expect(same.length).toBeLessThanOrEqual(RELATED_SAME);
       expect(other.length).toBeLessThanOrEqual(2);
       expect(same.every((p) => p.destino === page.destino && p !== page)).toBe(true);
       expect(other.every((p) => p.destino !== page.destino)).toBe(true);

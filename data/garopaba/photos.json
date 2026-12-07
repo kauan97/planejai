@@ -15,7 +15,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Casa_de_Cultura_e_Biblioteca_P%C3%BAblica_Municipal_de_Garopaba_-_17.12.2025_01.jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -35,7 +35,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(01).jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -55,7 +55,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Nascer_na_Praia_da_Ferrugem.JPG",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -75,7 +75,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Nascer_na_Praia_da_Ferrugem.JPG",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -95,7 +95,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Casa_de_Cultura_e_Biblioteca_P%C3%BAblica_Municipal_de_Garopaba_-_17.12.2025_01.jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -115,7 +115,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_do_Luz_Ibiraquera_-_panoramio.jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -135,7 +135,27 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_do_Luz_Ibiraquera_-_panoramio.jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
+      }
+    ]
+  },
+  "praia-do-rosa": {
+    "file": "Foto da praia do rosa, localizado na área de proteção ambiental da baleia franca.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Foto_da_praia_do_rosa%2C_localizado_na_%C3%A1rea_de_prote%C3%A7%C3%A3o_ambiental_da_baleia_franca.jpg/1280px-Foto_da_praia_do_rosa%2C_localizado_na_%C3%A1rea_de_prote%C3%A7%C3%A3o_ambiental_da_baleia_franca.jpg",
+    "width": 1280,
+    "height": 960,
+    "page_url": "https://commons.wikimedia.org/wiki/File:Foto_da_praia_do_rosa,_localizado_na_%C3%A1rea_de_prote%C3%A7%C3%A3o_ambiental_da_baleia_franca.jpg",
+    "author": "Thikosovski",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "quality": null,
+    "score": 80,
+    "reviewed": true,
+    "sources": [
+      {
+        "type": "commons",
+        "ref": "https://commons.wikimedia.org/wiki/File:Foto_da_praia_do_rosa,_localizado_na_%C3%A1rea_de_prote%C3%A7%C3%A3o_ambiental_da_baleia_franca.jpg",
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -155,7 +175,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(13).jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -175,7 +195,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Praia_Vermelha,_Garopaba,_mar%C3%A7o_de_2023_(1).jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -195,7 +215,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(01).jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -215,7 +235,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:Trilha_entre_Praia_do_Ouvidor,_Praia_Vermelha_e_Praia_do_Rosa_25.jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -235,7 +255,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(07).jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   },
@@ -255,7 +275,7 @@
       {
         "type": "commons",
         "ref": "https://commons.wikimedia.org/wiki/File:%C3%81rea_de_Prote%C3%A7%C3%A3o_Ambiental_da_Baleia_Franca_Claudio_Seelig_(07).jpg",
-        "fetched_at": "2026-12-05"
+        "fetched_at": "2026-12-06"
       }
     ]
   }

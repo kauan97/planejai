@@ -32,6 +32,8 @@ describe("launch: indexing and sitemap", () => {
     expect(new Set(urls).size).toBe(urls.length);
     for (const e of entries) expect(e.url.startsWith(SITE.url)).toBe(true);
     expect(urls.filter((u) => TOOL.test(u) || u.includes("?"))).toEqual([]);
+    // /creditos is noindex since 06/12/2026 (no search of its own).
+    expect(urls.filter((u) => /\/creditos$/.test(u))).toEqual([]);
   });
 
   it("every guide, hub and place page is in the sitemap, with a real date (YYYY-MM-DD, not in the future)", () => {

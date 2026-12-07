@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { langAlternates, publicRobots } from "@/app/site";
+import { toolRobots } from "@/app/site";
 import { CreditsPage } from "./CreditsPage";
 
-export const metadata: Metadata = { title: "Fontes e créditos", alternates: { canonical: "/creditos", languages: langAlternates("creditos") }, robots: publicRobots };
+// noindex, follow (06/12/2026, tech lead): no search of its own and a description like the home's; out of the sitemap.
+export const metadata: Metadata = { title: "Fontes e créditos", alternates: { canonical: "/creditos" }, robots: toolRobots };
 
 export default function Creditos() {
   return <CreditsPage lang="pt" />;

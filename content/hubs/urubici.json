@@ -2,9 +2,9 @@
   "destino": "urubici",
   "title": "Urubici: o que fazer, onde ficar e quando ir à serra",
   "description": "Guia de Urubici na Serra Catarinense: mirantes e cachoeiras por região, pousada no centro ou no campo, inverno com geada e viagem com crianças.",
-  "intro": "Urubici é uma cidade pequena da Serra Catarinense, vizinha do Parque Nacional de São Joaquim, para quem busca frio, campo e estrada de serra, não praia. O inverno concentra a procura: em julho, a mínima média dos nossos dados fica perto de 7 °C, a geada é comum nas manhãs de junho a agosto e a neve só aparece em alguns anos. No verão as tardes chegam a 25 °C, mas dezembro e janeiro têm mais de 20 dias com chuva no mês. Casal costuma escolher **pousada rural**, com lareira e céu escuro; família rende mais com **base no centro** e passeios curtos. A cidade não tem aeroporto: no nosso planejador, quem vem de avião desce em Florianópolis e sobe a serra de carro. Os ônibus intermunicipais param no centro, mas mirantes e cachoeiras pedem carro.",
+  "intro": "Urubici é uma cidade pequena da Serra Catarinense, vizinha do Parque Nacional de São Joaquim, para quem busca frio, campo e estrada de serra, não praia. O inverno concentra a procura: em julho, a mínima média fica perto de 7 °C, a geada é comum nas manhãs de junho a agosto e a neve só aparece em alguns anos. No verão as tardes chegam a 25 °C, mas dezembro e janeiro têm mais de 20 dias com chuva no mês. Casal costuma escolher **pousada rural**, com lareira e céu escuro; família rende mais com **base no centro** e passeios curtos. A cidade não tem aeroporto: quem vem de avião costuma descer em Florianópolis e subir a serra de carro. Os ônibus intermunicipais param no centro, mas mirantes e cachoeiras pedem carro.",
   "comecar": ["o-que-fazer", "onde-ficar", "inverno"],
-  "revisadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-06",
   "fontes": [
     {
       "nome": "NASA POWER (NASA Langley), histórico 2016–2025, temperatura ajustada à altitude de cada região (relevo SRTM): temperatura e dias com chuva por mês em Urubici",

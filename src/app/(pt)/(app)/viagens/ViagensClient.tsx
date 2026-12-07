@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { DESTINATIONS } from "@/data/destinations";
 import { deleteTrip, duplicateTrip, listTrips, renameTrip, sortTrips, type SavedTrip } from "@/prototype/saved-trips";
+import { listSavedGuides, removeSavedGuide, type SavedGuide } from "@/prototype/saved-guides";
 import { useI18n } from "@/i18n/context";
 import { Mascot } from "../_ui/Mascot";
 import s from "../prototipo.module.css";
@@ -18,7 +19,11 @@ export function ViagensClient({ icons }: { icons: { open: ReactNode; device: Rea
   const [renaming, setRenaming] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
   const today = new Date().toISOString().slice(0, 10);
-  const refresh = () => setTrips(sortTrips(listTrips(), today));
+  const [guides, setGuides] = useState<SavedGuide[]>([]);
+  const refresh = () => {
+    setTrips(sortTrips(listTrips(), today));
+    setGuides(listSavedGuides());
+  };
 
   useEffect(() => {
     refresh();
@@ -120,6 +125,38 @@ export function ViagensClient({ icons }: { icons: { open: ReactNode; device: Rea
             );
           })}
         </ul>
+      )}
+      {/* Guides saved with "Salvar" at the end of a guide (06/12/2026): only on this device. */}
+      {guides.length > 0 && (
+        <section className={s.stackSm} aria-labelledby="guias-salvos">
+          <h2 id="guias-salvos" className={s.h3}>
+            {V.guidesTitle}
+          </h2>
+          <p className={`${s.small} ${s.muted}`}>{V.guidesNote}</p>
+          <ul className={s.tripList}>
+            {guides.map((g) => (
+              <li key={g.path} className={`${s.card} ${s.stackSm}`}>
+                <Link href={g.path} className={s.tripCardLink}>
+                  <strong>{g.title}</strong>
+                  {icons.open}
+                </Link>
+                <div className={s.tripActions}>
+                  <span className={`${s.tiny} ${s.muted}`}>{dateBr(g.savedAt)}</span>
+                  <button
+                    type="button"
+                    className={`${s.linkBtn} ${s.small}`}
+                    onClick={() => {
+                      removeSavedGuide(g.path);
+                      refresh();
+                    }}
+                  >
+                    {V.removeGuide}
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );

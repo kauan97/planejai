@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Roteiro SC: logo v4 (opções 4 a 6)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@700;800&family=Source+Serif+4:opsz,wght@60,600&family=Inter:wght@500;700;800&family=Plus+Jakarta+Sans:wght@700&family=Inter+Tight:wght@700&display=block" rel="stylesheet" />
+<style>
+  :root { --ink:#0f2a3a; --brand:#0b6fa4; --dot:#f08a1c; --muted:#5b6b78; --line:#dde5ec; --bg:#f3f6f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 500 15px/1.5 Inter, system-ui, sans-serif; color:#13212b; background:var(--bg); }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 12px; max-width: 80ch; }
+  .rules { margin: 0 0 28px; padding-left: 18px; color: var(--muted); max-width: 80ch; }
+  .variant { background:#fff; border:1px solid var(--line); border-radius: 18px; padding: 22px; margin-bottom: 28px; }
+  .variant h2 { margin: 0 0 2px; font-size: 20px; }
+  .variant > p { margin: 0 0 4px; color: var(--muted); max-width: 90ch; }
+  .variant > p.risk { margin-bottom: 18px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .cell { border:1px solid var(--line); border-radius: 14px; padding: 14px; background: #fafcfd; }
+  .cell h3 { margin:0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .big { display:flex; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+  .big > div { padding: 28px 32px; border-radius: 12px; background:#fff; border:1px solid var(--line); display:flex; align-items:center; }
+  .big > div.dark { background:#0f1a22; border-color:#24333e; }
+  .bar { display:flex; align-items:center; height:56px; padding: 0 14px; border-radius: 10px; background:#fff; border:1px solid var(--line); margin-bottom: 8px; }
+  .bar.dark, .foot.dark { background:#0f1a22; border-color:#24333e; }
+  .foot { padding: 18px; border-radius: 10px; background:#fff; border:1px solid var(--line); margin-bottom: 8px; }
+  .foot p { margin: 10px 0 0; font-size: 13px; color: var(--muted); max-width: 34ch; }
+  .foot.dark p { color:#9fb0bd; }
+  .pdfs { display:flex; gap:12px; }
+  .pdf { width: 170px; aspect-ratio: 210/297; background:#fff; border:1px solid var(--line); border-radius: 4px; padding: 14px 12px; box-shadow: 0 4px 14px rgb(0 0 0 / .08); }
+  .pdf.gray { filter: grayscale(1) contrast(1.1); }
+  .pdf .t { margin-top: 14px; font: 800 13px Inter; }
+  .pdf .l { height: 6px; border-radius: 3px; background: #e7edf2; margin-top: 7px; }
+  .pdf .l.s { width: 60%; }
+  .row { display:flex; align-items:end; gap: 18px; flex-wrap: wrap; }
+  figure { margin:0; text-align:center; font-size: 12px; color: var(--muted); }
+  .feed { display:flex; align-items:center; gap:8px; font-size: 13px; text-align:left; }
+  .tab { display:flex; align-items:center; gap:6px; padding: 6px 10px; background:#e8edf1; border-radius: 8px 8px 0 0; font-size: 12px; color:#333; width: 170px; }
+  svg { display:block; }
+
+  /* Wordmarks */
+  .wm { display:inline-flex; align-items:center; white-space:nowrap; color: var(--ink); }
+  .dark .wm { color: #eef3f7; }
+  .wm .sc { color: var(--brand); }
+  .dark .wm .sc { color: #5cb6e6; }
+
+  .fio { font-family: Sora; font-weight: 600; letter-spacing: -0.02em; gap: .38em; }
+  .fio .sc { font-weight: 700; }
+
+  .ponto { font-family: Manrope; font-weight: 800; letter-spacing: -0.035em; }
+  .ponto .i { position: relative; }
+  .ponto .i::after { content:""; position:absolute; left: 50%; top: .2em; width: .19em; height: .19em; margin-left: -.095em; border-radius: 50%; background: var(--dot); }
+  .ponto .sc { margin-left: .26em; }
+
+  .guia { font-family: "Source Serif 4"; font-weight: 600; letter-spacing: -0.015em; gap: .34em; }
+  .guia .tag { font: 700 .42em/1 Inter, sans-serif; letter-spacing: .12em; color:#fff; background: var(--brand); padding: .38em .5em .34em; border-radius: .22em; transform: translateY(-.12em); }
+
+  .iti { position: relative; display:inline-block; font-family: "Plus Jakarta Sans"; font-weight: 700; letter-spacing: -0.025em; padding-bottom: .34em; }
+  .iti .u { position:absolute; left: 0; bottom: 0; width: 100%; height: .2em; overflow: visible; }
+  .iti .end { position:absolute; right: -.02em; bottom: -.02em; width: .24em; height: .24em; border-radius: 50%; background: var(--dot); }
+  .dia { font-family: "Inter Tight"; font-weight: 700; letter-spacing: -0.02em; gap: .4em; }
+  .rumo { font-family: Manrope; font-weight: 700; letter-spacing: -0.02em; gap: .38em; }
+  .rumo .sc { font-weight: 800; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Roteiro SC: logo v4 (opções 4 a 6)</h1>
+  <p class="lead">Regras que saíram da revisão das v1 e v2 (<code>logo-v1-desenho.html</code> e <code>logo-v2.html</code>, descartadas):</p>
+  <ul class="rules">
+    <li>uma forma, no máximo duas cores (azul-mar e um ponto laranja), uma tipografia calma;</li>
+    <li>nada de ilustração: sem sol, onda, morro desenhado, paisagem dentro de letra, contorno grosso ou degradê;</li>
+    <li>o símbolo tem que funcionar como silhueta de uma cor a 16 px e em preto e branco;</li>
+    <li>longe do GTA e longe do governo de SC e da Santur (brasão, bandeira, mapa do estado).</li>
+  </ul>
+  <div id="variants"></div>
+</main>
+<script>
+const BRAND = "#0b6fa4", INK = "#0f2a3a", DOT = "#f08a1c";
+
+/** Fio: one even line from an open ring (where you leave) to a solid dot (where you arrive). */
+function fioSymbol(size, { bg = null, line = BRAND, ring = BRAND, dot = DOT, inner = "#fff", stroke = 8 } = {}) {
+  const back = bg ? `<rect width="100" height="100" rx="${bg.r ?? 22}" fill="${bg.c}"/>` : "";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">${back}
+    <path d="M27 74 C27 50, 73 58, 73 34" fill="none" stroke="${line}" stroke-width="${stroke}" stroke-linecap="round"/>
+    <circle cx="27" cy="76" r="8" fill="${inner}" stroke="${ring}" stroke-width="${stroke * 0.6}"/>
+    <circle cx="73" cy="27" r="11" fill="${dot}"/></svg>`;
+}
+
+/** Rumo: an R drawn with one stroke weight, whose leg runs out like a route; orange destination dot. */
+function rumoSymbol(size, { bg = BRAND, fg = "#fff", dot = DOT, r = 7, circle = false } = {}) {
+  const back = circle ? `<circle cx="16" cy="16" r="16" fill="${bg}"/>` : `<rect width="32" height="32" rx="${r}" fill="${bg}"/>`;
+  const t = circle ? 'transform="translate(2.4 2.4) scale(.85)"' : "";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 32 32">${back}<g ${t}>
+    <path d="M11 24 V8 H16.5 A4 4 0 0 1 16.5 16 H11 M15.5 16 L21.5 24" fill="none" stroke="${fg}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23" cy="9" r="2.1" fill="${dot}"/></g></svg>`;
+}
+
+/** Dia a dia: three rounded bars (morning, afternoon, night) and the orange dot on the last one. */
+function diaInner(c) {
+  return `<rect x="8" y="16" width="70" height="14" rx="7" fill="${c}"/><rect x="8" y="43" width="52" height="14" rx="7" fill="${c}"/><rect x="8" y="70" width="34" height="14" rx="7" fill="${c}"/><circle cx="62" cy="77" r="10" fill="${DOT}"/>`;
+}
+function diaSymbol(size, dark) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">${diaInner(dark ? "#5cb6e6" : BRAND)}</svg>`;
+}
+
+/** Monogram for the circle avatar of the wordmark-only directions. */
+function letterAvatar(size, { letter, font, weight, bg, fg, dot = null, style = "" }) {
+  const d = dot ? `<circle cx="${dot[0]}" cy="${dot[1]}" r="${dot[2]}" fill="${DOT}"/>` : "";
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="border-radius:50%"><circle cx="50" cy="50" r="50" fill="${bg}"/>
+    <text x="${dot ? 45 : 50}" y="${style === "serif" ? 70 : 68}" text-anchor="middle" font-family="'${font}'" font-weight="${weight}" font-size="${style === "serif" ? 62 : 58}" fill="${fg}" letter-spacing="-2">${letter}</text>${d}</svg>`;
+}
+
+const VARIANTS = [
+  {
+    name: "4 · Rumo (UX, plano B de continuidade)",
+    idea: "Mantém o quadrado azul de hoje, mas troca o \"SC\" desenhado por um R de traço único cuja perna sai como uma rota, com o ponto laranja de destino. Manrope 700. É a evolução mais segura do logo atual.",
+    risk: "Risco: fica perto do atual e de muitos ícones de app com letra; é a menos marcante.",
+    wm: (px) => `<span class="wm rumo" style="font-size:${px}px">${rumoSymbol(px * 1.25)}<span>Roteiro <span class="sc">SC</span></span></span>`,
+    avatar: (s) => rumoSymbol(s, { circle: true }),
+    fav: (s) => rumoSymbol(s),
+  },
+  {
+    name: "5 · Itinerário",
+    idea: "Só tipografia (Plus Jakarta Sans 700) com uma linha fina sob o nome, que sai de \"Roteiro\" e termina no ponto laranja sob o \"SC\": o trajeto vira assinatura, sem desenho. Lembra marca de serviço (banco digital, app de mobilidade), não de turismo.",
+    risk: "Risco: em tamanho muito pequeno a linha some (no header ela fica com 1,5 px); o perfil usa o \"SC\" com a mesma linha.",
+    wm: (px, dark) => `<span class="wm iti" style="font-size:${px}px"><span class="w">Roteiro <span class="sc">SC</span></span><svg class="u" viewBox="0 0 200 10" preserveAspectRatio="none"><line x1="1" y1="5" x2="186" y2="5" stroke="${dark ? "#5cb6e6" : BRAND}" stroke-width="${px < 24 ? 3 : 2}" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="end"></i></span>`,
+    avatar: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" style="border-radius:50%"><circle cx="50" cy="50" r="50" fill="${INK}"/><text x="50" y="58" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="40" fill="#fff" letter-spacing="-1">SC</text><line x1="26" y1="70" x2="66" y2="70" stroke="#5cb6e6" stroke-width="4" stroke-linecap="round"/><circle cx="74" cy="70" r="5" fill="${DOT}"/></svg>`,
+    fav: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="${INK}"/><text x="50" y="60" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="700" font-size="48" fill="#fff">SC</text><line x1="20" y1="76" x2="66" y2="76" stroke="#5cb6e6" stroke-width="8" stroke-linecap="round"/><circle cx="78" cy="76" r="8" fill="${DOT}"/></svg>`,
+  },
+  {
+    name: "6 · Dia a dia",
+    idea: "Símbolo de três barras arredondadas de tamanhos diferentes, como as linhas de um roteiro (manhã, tarde, noite), com o ponto laranja na última: o que o produto entrega, um plano organizado. Visual de produto digital (como Notion e Linear), Inter Tight 700 no nome.",
+    risk: "Risco: lembra ícone de lista ou de menu; precisa do nome ao lado para dizer \"viagem\".",
+    wm: (px, dark) => `<span class="wm dia" style="font-size:${px}px">${diaSymbol(px * 1.25, dark)}<span>Roteiro <span class="sc">SC</span></span></span>`,
+    avatar: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100" style="border-radius:50%"><circle cx="50" cy="50" r="50" fill="${BRAND}"/><g transform="translate(22 22) scale(.56)">${diaInner("#fff")}</g></svg>`,
+    fav: (s) => `<svg width="${s}" height="${s}" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="${BRAND}"/><g transform="translate(14 14) scale(.72)">${diaInner("#fff")}</g></svg>`,
+  },
+];
+
+document.getElementById("variants").innerHTML = VARIANTS.map((v) => `<section class="variant"><h2>${v.name}</h2><p>${v.idea}</p><p class="risk">${v.risk}</p>
+  <div class="big"><div>${v.wm(56, false)}</div><div class="dark">${v.wm(56, true)}</div></div>
+  <div class="grid">
+    <div class="cell"><h3>Header (claro e escuro)</h3><div class="bar">${v.wm(20, false)}</div><div class="bar dark">${v.wm(20, true)}</div></div>
+    <div class="cell"><h3>Footer</h3><div class="foot">${v.wm(26, false)}<p>Roteiro personalizado por Santa Catarina.</p></div><div class="foot dark">${v.wm(26, true)}<p>Roteiro personalizado por Santa Catarina.</p></div></div>
+    <div class="cell"><h3>Capa do PDF (cor e P&amp;B)</h3><div class="pdfs">${[false, true].map((g) => `<div class="pdf ${g ? "gray" : ""}">${v.wm(17, false)}<div class="t">Florianópolis, 4 dias</div><div class="l"></div><div class="l s"></div><div class="l"></div><div class="l s"></div></div>`).join("")}</div></div>
+    <div class="cell"><h3>Perfil nas redes e favicon</h3><div class="row">
+      <figure>${v.avatar(110)}<figcaption>perfil, 110 px</figcaption></figure>
+      <figure><div class="feed">${v.avatar(40)}<span><b>roteirosc</b><br/>feed, 40 px</span></div></figure>
+      <figure><div class="tab">${v.fav(16)}<span>Roteiro SC</span></div><figcaption>aba, 16 px</figcaption></figure>
+      <figure style="filter:grayscale(1)">${v.fav(32)}<figcaption>P&amp;B</figcaption></figure>
+    </div></div>
+  </div></section>`).join("");
+document.fonts.ready.then(() => (document.body.dataset.ready = "1"));
+</script>
+</body>
+</html>

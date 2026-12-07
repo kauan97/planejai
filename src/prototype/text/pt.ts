@@ -163,7 +163,7 @@ export const pt = {
   tips: {
     cafeNearby: (name: string, meters: number) => `Para um café perto da hospedagem: ${name}, a ~${meters} m`,
     colonialLight: "O café colonial é farto: deixe o jantar leve, ou troque por um lanche",
-    sweets: (name: string, meters: number, _beach: string) => `Sorvete por perto: ${name}, a ~${meters} m da praia`,
+    sweets: (name: string, meters: number, _beach: string) => `Sorvete por perto: ${name}, a ${meters >= 1000 ? `~${(meters / 1000).toFixed(1).replace(".", ",")} km` : `~${meters} m`} da praia`,
     sc401: "Temporada: a SC-401, que leva ao Norte da Ilha, trava nos horários de praia; saia até as 8h",
     sunset: (time: string) => `Pôr do sol por volta das ${time}`,
     proposal: (time: string, dinner: string | null) =>

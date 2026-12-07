@@ -2,15 +2,19 @@
  * Sized photo URLs for <img src/srcset>, by source:
  * - Unsplash (hotlinked, as its API asks): the CDN resizes with &w=, any width;
  * - Wikimedia Commons: only standard thumbnail widths are served (500, 960, 1280; 640 is refused);
- * - local copies of Commons photos (`local`, npm run data:photos:local): the same widths, as WebP from
- *   our domain, never above the original width.
+ * - local copies of Commons photos (`local`, npm run data:photos:local): 500/640/760/960/1280, as WebP
+ *   from our domain, never above the original width.
  */
 type SizedPhoto = { url: string; width: number; source?: "unsplash"; local?: string };
 
 const COMMONS_WIDTHS = [500, 960, 1280] as const;
-/** Same rule as localWidths in runtime.ts (kept here: this file is bundled for the browser, runtime.ts is not). */
-const localWidthsOf = (originalWidth: number) => COMMONS_WIDTHS.filter((w, i) => i === 0 || w <= originalWidth);
-const UNSPLASH_WIDTHS = [480, 800, 1200, 1600] as const;
+/** Same as LOCAL_PHOTO_WIDTHS/localWidths in runtime.ts (kept here: this file is bundled for the browser, runtime.ts is not). */
+const LOCAL_WIDTHS = [500, 640, 760, 960, 1280] as const;
+const localWidthsOf = (originalWidth: number) => LOCAL_WIDTHS.filter((w, i) => i === 0 || w <= originalWidth);
+const UNSPLASH_WIDTHS = [480, 640, 800, 1200, 1600] as const;
+
+/** An absolute URL (structured data needs one; our own photos are served from /fotos). */
+export const absoluteUrl = (src: string, origin: string) => (src.startsWith("/") ? `${origin}${src}` : src);
 
 export function photoSrc(p: SizedPhoto, width: number): string {
   if (p.source === "unsplash") return `${p.url}&w=${width}&q=75&auto=format&fit=max`;

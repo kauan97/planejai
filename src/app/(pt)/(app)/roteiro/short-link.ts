@@ -17,20 +17,53 @@ let current: ShortLink | null = null;
 /** The short link prepared for the PDF of the itinerary on screen, if any (read by the print layout). */
 export const currentShortLink = () => current;
 
-function viewQuery(): { key: string; body: { path: "/r" | "/es/r"; query: string } } {
+/** QR renderer, loaded by "Baixar PDF" (the day maps' codes in the PDF); null before that (Ctrl+P: links only). */
+let renderQr: ((text: string) => string) | null = null;
+export const qrSvg = (text: string) => renderQr?.(text) ?? null;
+
+/** Loads the QR renderer (small chunk); the print layout calls it when idle, so Ctrl+P also gets the codes. */
+export function loadQr(): Promise<boolean> {
+  if (renderQr) return Promise.resolve(true);
+  return import("uqr")
+    .then(({ renderSVG }) => {
+      renderQr = (text) => renderSVG(text, { border: 1, ecc: "L" });
+      return true;
+    })
+    .catch(() => false);
+}
+
+function viewQuery(): {
+  key: string;
+  body: { path: "/r" | "/es/r"; query: string };
+} {
   const url = new URL(window.location.href);
-  const body = { path: url.pathname.startsWith("/es/") ? ("/es/r" as const) : ("/r" as const), query: shareQuery(url.searchParams) };
+  const body = {
+    path: url.pathname.startsWith("/es/")
+      ? ("/es/r" as const)
+      : ("/r" as const),
+    query: shareQuery(url.searchParams),
+  };
   return { key: `${body.path}?${body.query}`, body };
 }
 
-async function fetchCode(body: { path: string; query: string }): Promise<string | null> {
+async function fetchCode(body: {
+  path: string;
+  query: string;
+}): Promise<string | null> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch("/api/link", { method: "POST", body: JSON.stringify(body), signal: controller.signal, headers: { "content-type": "text/plain" } });
+    const res = await fetch("/api/link", {
+      method: "POST",
+      body: JSON.stringify(body),
+      signal: controller.signal,
+      headers: { "content-type": "text/plain" },
+    });
     if (!res.ok) return null;
     const { code } = (await res.json()) as { code: unknown };
-    return typeof code === "string" && /^[0-9A-Za-z]{7,9}$/.test(code) ? code : null;
+    return typeof code === "string" && /^[0-9A-Za-z]{7,9}$/.test(code)
+      ? code
+      : null;
   } catch {
     return null;
   } finally {
@@ -52,26 +85,37 @@ export function requestShortCode(): Promise<string | null> {
   return pending;
 }
 
-const shortUrl = (code: string, via: ShortVia) => `${window.location.origin}/r/${code}${via === "qr" ? "" : `?via=${via}`}`;
+const shortUrl = (code: string, via: ShortVia) =>
+  `${window.location.origin}/r/${code}${via === "qr" ? "" : `?via=${via}`}`;
 
 /**
  * Short link for sharing, or null if it is not ready within `waitMs`. Kept short on purpose: the share sheet
  * and the clipboard need the tap to be recent (Safari), so the caller falls back to the long link.
  */
-export async function shortShareUrl(via: Exclude<ShortVia, "qr">, waitMs = 600): Promise<string | null> {
-  const code = await Promise.race([requestShortCode(), new Promise<null>((done) => setTimeout(() => done(null), waitMs))]);
+export async function shortShareUrl(
+  via: Exclude<ShortVia, "qr">,
+  waitMs = 600,
+): Promise<string | null> {
+  const code = await Promise.race([
+    requestShortCode(),
+    new Promise<null>((done) => setTimeout(() => done(null), waitMs)),
+  ]);
   return code ? shortUrl(code, via) : null;
 }
 
 /** Prepares the PDF's short link and QR code; resolves null (long link stays) on any failure. */
 export async function prepareShortLink(): Promise<ShortLink | null> {
-  const code = await requestShortCode();
+  const [code] = await Promise.all([requestShortCode(), loadQr()]);
   let link: ShortLink | null = null;
   if (code) {
     try {
       const { renderSVG } = await import("uqr");
       const url = shortUrl(code, "qr");
-      link = { url, label: `${window.location.host}/r/${code}`, qrSvg: renderSVG(url, { border: 1, ecc: "M" }) };
+      link = {
+        url,
+        label: `${window.location.host}/r/${code}`,
+        qrSvg: renderSVG(url, { border: 1, ecc: "M" }),
+      };
     } catch {
       link = null;
     }

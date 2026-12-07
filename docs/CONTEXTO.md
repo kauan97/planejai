@@ -69,6 +69,132 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 06/12/2026 (14): logo novo
+
+Pedido do tech lead: rever o logo (primeira inspiração: GTA VI, letras preenchidas com paisagem). Cinco rodadas, todas guardadas em `docs/marca/`:
+- v1 (desenho, contorno grosso, sol e onda) e v2 (horizonte ocre dentro das letras, selo de paisagem): descartadas por parecerem infantis e amadoras;
+- v3 e v4: 6 direções sóbrias de UX e marketing (Fio, Ponto de chegada, Guia local, Rumo, Itinerário, Dia a dia);
+- v5: mapa de SC (7 a 7f, com pin ou avião). O avião foi desaconselhado: o produto promete que ônibus e carro valem tanto quanto voo.
+
+**Escolhida: 7d, com a rota tracejada** (pedido do tech lead). Mapa de SC (contorno do IBGE simplificado por Douglas-Peucker, de 374 para 191 pontos, cantos arredondados) em azul-mar, ilha à parte, rota tracejada do oeste a Florianópolis e pin laranja próprio sobre a rota; "Roteiro" em Sora 600 e "SC" em Sora 700, desenhadas como path (sem fonte nova no site).
+- `Logo` em `src/app/(pt)/(app)/_ui/Logo.tsx`: header (26 px, sem a rota), footer e capa do PDF (com a rota); a rota e a borda do pin usam `--surface`, então funcionam no tema escuro.
+- Favicon e `apple-icon.png`: só o pin no quadrado azul (o mapa vira mancha a 16 px). `public/og.png` refeito (fundo claro, logo, mesmo texto). Foto de perfil das redes: `docs/marca/perfil-1080.png`.
+- `node scripts/brand-assets.mjs` regera essas imagens a partir do `Logo.tsx`.
+- Checagens: 675 testes, typecheck e `qa:layout` 275/275. Não publicado; sem commit.
+
+### 06/12/2026 (13): menu da parada, rodapé, botões dos guias, ilha no mapa e fotos da prévia
+
+Pedidos do tech lead na noite de 06/12/2026. Publicado na versão `ced40d78` do Worker, com a migração `0006` aplicada no D1 remoto e `seo:snapshot` rodado. Sem commit.
+
+- **Menu "Editar" da parada** (`StopMenu` em `ItineraryView.tsx`, aprovado com as 3 recomendações):
+  - virou `<dialog>` modal na camada de cima: folha que sobe de baixo no celular (< 720 px) e menu ao lado do botão no desktop, abrindo para cima quando falta espaço; fecha com Esc, ✕, clique fora ou rolagem;
+  - painéis: principal ("Ver e ir", "Mudar no roteiro", "Avisar um problema"), "Mover" (destinos agrupados por dia, "troca com X" ou "horário livre") e "Avisar um problema" (4 motivos: fechou de vez, fechado no horário, endereço ou mapa, outra informação; sem texto livre), com "Obrigado" visível e "Trocar por outra opção" quando fechou;
+  - antes, o aviso era enviado mas o agradecimento nunca aparecia, e os submenus herdavam o estilo de pílula do botão;
+  - `place_reports` aceita `hours` e `location` (migração `0006`, que recria a tabela com as mesmas linhas); `npm run metrics` mostra os 4 motivos.
+- **Rodapé novo** (`SiteFooter`, igual no app e nos guias): marca, frase ("Roteiro personalizado…"; sem "pronto" e sem "feito em Florianópolis", pedido do tech lead), redes, "Guias por cidade" com nomes completos, "Planeje" e "Roteiro SC"; linha de baixo com o crédito do OSM e o ©. O espanhol tinha um texto de licença colado no "© OpenStreetMap" (corrigido).
+- **Sliders no desktop:** só cards inteiros (4 por vez em `/destinos` e na home, 2 no guia, por container query) e a seta avança uma página; no toque continua a ponta do próximo card. Cards dizem só "5 min" (o resto para leitor de tela).
+- **"Este guia ajudou?"** no fim dos guias e das páginas de lugar (`GuideActions`): gostei / não gostei (um dos dois, guardado no aparelho e mostrado de novo na volta), salvar (só no aparelho; lista em "Minhas viagens", seção "Guias salvos") e compartilhar (copiar link ou WhatsApp). Contagem anônima por página e dia em `guide_votes` (D1, `/api/guia`, 24 meses); salvar nunca sai do aparelho.
+- **Botão "Minhas viagens" no cabeçalho** também nos guias e na home, contando viagens e guias salvos (`SavedLink`).
+- **Mapa de SC da prévia:** a malha do IBGE fundia a Ilha de Santa Catarina com o continente; a ilha foi recortada e desenhada à parte (`ISLAND_PATH`), e o pin de Floripa vai para ela (`PIN_AT`).
+- **Prévia do `/planejar`:** não é mais fixa na tela (batia no rodapé); fica ao lado do card "Para onde?", com o mesmo topo e a mesma altura.
+- **Fotos da prévia:** Ponte Hercílio Luz com foto vertical própria da prévia (`preview-photos.ts`, Commons CC BY-SA 4.0, em `/fotos/previa`, creditada em `/creditos`); Garopaba abre com a Praia do Rosa (nova foto do lugar, `data/garopaba/photo-overrides.json`), depois Silveira e Barra.
+- **Período no roteiro:** "Manhã", "Almoço", "Atardecer" nunca quebram no meio (coluna de 64 px, 13 px).
+- **"Montando" sem piscar:** a página tinha `<Suspense>` sem fallback (o `useSearchParams` só lê a URL no cliente), então por ~1 s apareciam só o cabeçalho e o rodapé. Agora o fallback é `BuildingFallback` (cena 9:5, frase da coruja, barra e 5 passos em cinza, mesmos tamanhos) e o `Planner` faz `router.prefetch` de `/planejar/montando`.
+- **Avaliação sempre no fim do roteiro** (tech lead, contra a regra do `product-critic` de só mostrar depois de um sinal de uso): o sinal (`pdf`, `share`, `scroll`) continua indo junto com a nota, e sem sinal vai `null`, o que separa as notas dadas antes de usar o roteiro.
+- **"Copiar link":** ícone girando e "Criando o link…" enquanto o link curto é criado (espera até 1,5 s); ao fechar, o foco volta para "Compartilhar" com `preventScroll`. O pulo vinha da caixa de avaliação, que só aparecia no clique (`signalEngaged`) acima da barra; como agora ela sempre está na tela, a posição fica parada (medido: 1800 px antes e depois).
+- **Pendente:** o tech lead viu uma foto com rosto no slide de Floripa do `/planejar`, mas as 5 fotos atuais (ponte, Lagoinha do Leste, Mirante da Lagoa, Mole, Canasvieiras) não mostram rosto; perguntar qual era.
+- **Logo (só opinião do `ux-critic`, nada feito):** a ideia de letras com paisagem dentro funciona como assinatura grande (hero, OG, redes, vídeos), não na barra nem no favicon; manter o monograma SC; vetor em 3 faixas chapadas (céu, morro verde, mar), sem foto; evitar a paleta roxo-laranja, palmeiras e o desenho de letra do GTA. Perguntas ao tech lead: onde o logo grande aparece; aceita morro e mar no lugar de coqueiro.
+
+### 06/12/2026 (12): bugs do celular e do PDF, revisão de todas as páginas pelos 7 agentes e pelo Lighthouse
+
+Pedido do tech lead: conferir uma lista de bugs anotados antes da repaginada, corrigir os que ainda aconteciam, depois pedir a todos os agentes e ao Lighthouse uma revisão de todas as páginas, aplicar o que trouxessem e publicar.
+
+**Bugs da lista:**
+- **PDF sem mapa do dia, e "mapa" que não abre (ainda acontecia):** os links existem no PDF do Chrome, mas o "Salvar como PDF" do iPhone perde os links. Cada dia do PDF agora tem "Mapa do dia: abrir a rota no Google Maps" e um **QR code da rota** (uqr, só coordenadas, carregado quando o navegador está ocioso, de modo que Ctrl+P também traz os QR). `dayRouteUrl` tem coordenadas com 5 casas (QR menor). No dia da chegada a rota parte de onde o celular está, não da hospedagem. A pé, `travelmode=walking`; transporte público não aceita paradas intermediárias no Maps, então os outros modos ficam no padrão.
+- **Ícone sozinho numa linha quando o texto quebra (acontecia):** preço "Gratuito…", dicas do dia, deslocamento, título das ofertas, "Volta para casa", fatos da página de lugar, "Ver todos ›" dos sliders. Regra: o texto quebra embaixo de si e o ícone fica na 1ª linha (caixa de 1 linha, `height: 1lh`, `.iconLine`). "Almoço · Restaurante": as partes quebram inteiras, e o "·" de quem começa linha some (`.kindText`).
+- **Campo sem as bordas laterais no Chrome do iPhone 12:** não reproduzi no WebKit do Playwright, mas a borda (`--line`, ~1,2:1) era fraca demais. Os campos ganharam `--field-line` (3:1, WCAG 1.4.11), `appearance: none` (o `select` ganhou seta própria), placeholder em `--muted` e anel de foco.
+- **Fundo branco no fim dos artigos (acontecia no iOS):** o `html` não tinha cor e o iOS mostrava o canvas branco no "quique" da rolagem. `html` agora tem a cor do fundo (claro e escuro).
+- **Fotos da prévia do destino no formulário:** `PREVIEW_PICKS` em `src/prototype/runtime.ts`, com cartões-postais escolhidos olhando cada foto, na ordem dos pontos principais (revista pelo `travel-critic`), sem repetir a mesma foto (Garopaba tinha a mesma foto em dois lugares). Saíram cemitério, forte, museu e fachadas. Teste: toda escolha existe com foto e nenhuma foto se repete.
+- **"i" do crédito sobre as bolinhas do slide:** foi para o canto inferior direito. O `qa:layout` ganhou duas checagens: controles sobrepostos dentro da mesma camada (foto, card) e ícone separado do texto.
+
+**Revisores (UX, SEO, produto, viagem, marketing, receita, copywriter) e o que entrou:**
+- SEO: `/planejar` (indexável) ganhou H1 e texto no HTML do servidor, em vez de casca vazia; imagens do JSON-LD com URL absoluta (`absoluteUrl`), e o Article das páginas de lugar com `image` e `mainEntityOfPage`.
+- Viagem: Natal num sábado ou domingo não gera feriadão (2027 dizia "4 dias a partir de 24/12"); a dica da SC-401 só em dia de passeio no Norte, não na chegada à noite; "Corpus Christi cai entre maio e junho".
+- UX: sem barra de rolagem grossa nos chips de dia no toque; "Como funciona" com título numa linha e explicação embaixo; "Ver no mapa" da página de lugar na cor da marca com 44 px; créditos de 11 para 12 px com fundo mais escuro; chips de 44 px; "Algum lugar imperdível" com borda de 3:1; foco visível no "Ver todos"; o gesto da mão no formulário aparece uma vez por aparelho (`planejai:dica-rolar`); "Montar roteiro" do cabeçalho dos guias como botão primário; distâncias acima de 1 km em km ("~1,2 km da praia").
+- Copywriter (só `content/`): 6 títulos de bloco que o chip cortava; blocos que só repetiam o slider viraram introdução dele; links de "Perto daqui" que repetiam "Nos nossos guias" saíram; títulos de CTA iguais entre cidades; "nos nossos dados" nos hubs. `revisadoEm` desses 28 arquivos foi para 06/12/2026. Nenhum title, H1, description ou URL mudou.
+- Texto da interface: botão do CTA "Montar meu roteiro" (o longo quebrava em 2 linhas), "Ver todos" nos sliders com o resto do rótulo para leitor de tela, e "com essas regras aplicadas" saiu.
+- Marketing: data visível, CTA nas páginas de lugar e no /sobre já existiam.
+- Receita: nada novo aplicável sem mudar regra.
+
+- Lighthouse (build de produção, 66 páginas, celular): acessibilidade, boas práticas e SEO 100 em todas as páginas indexáveis. Performance 79–90 nas públicas, medida sem disputa de CPU. O LCP observado é igual ao FCP (~0,3 s); o simulado (3–4,5 s) vem do JS do React + Next, já aceito em 02/12/2026. CLS 0 em todas: o roteiro tinha 0,065 (o rodapé pulava quando o roteiro chegava) e o esqueleto agora ocupa uma tela.
+
+**Deploy:** feito em 06/12/2026 (Worker `roteirosc`, versão 1b16367a), com `seo:snapshot` rodado em seguida. **Sem commit**: as mudanças das entradas (11) e (12) estão só na árvore de trabalho.
+
+**Decisões do tech lead (noite de 06/12/2026), publicadas no mesmo dia:**
+- `/creditos` e `/es/creditos` com `noindex, follow` (`toolRobots`), fora do sitemap e sem par de hreflang (`LANG_PAIRS` só tem a home); as duas URLs saíram de `seo-published.json` de propósito. Continuam linkadas no rodapé e no PDF (crédito ODbL);
+- titles: `/planejar` passou a "Planejar viagem para Santa Catarina: roteiro grátis | Roteiro SC" (64 caracteres) e `/es` a "Itinerario de viaje gratis por Santa Catarina | Roteiro SC" (58);
+- itens de UX do celular (acordeão "Dicas do dia", ES fora da barra, botão "Começar"): não fazer.
+- performance (Lighthouse "imagens no tamanho certo"): fotos locais ganharam as larguras 640 e 760 (`LOCAL_PHOTO_WIDTHS`; o Commons não serve essas, `photos-local.ts` reduz a partir da próxima), Unsplash ganhou 640. A foto principal de um guia num celular de 412 px cai de ~51 KB (960) para ~31 KB (760); 118 arquivos novos em `public/fotos` (24 MB no total). O "JS legado" do Lighthouse é o polyfill fixo do Next (1,4 KB): o Next 16 já compila para navegadores modernos, nada a configurar.
+
+**Ficou para decisão do tech lead:**
+- ~~`/creditos` com `noindex`~~ e ~~titles longos~~: decididos na noite de 06/12/2026 (ver abaixo);
+- copiar para `/fotos` as fotos do Unsplash usadas nos cards (hoje hotlink, permitido pela licença);
+- dicas do dia (sol, criança no mar, sorvete) num acordeão "Dicas do dia" fechado, e PDF ou ES saindo da barra do celular (`ux-critic`);
+- ~~home: botão "Começar" e menos itens de confiança no celular~~: recusado pelo tech lead (06/12/2026); o botão continua "Montar minha viagem". O acordeão de dicas e o ES fora da barra também ficam como estão;
+- mapa do dia no último dia terminando no aeroporto ou na rodoviária; dividir dias com mais de 10 paradas (`travel-critic`);
+- prévia do destino: faltam fotos boas de Praia do Rosa, Quatro Ilhas, Rua XV/cervejarias de Blumenau, Corvo Branco e Rio do Rastro (curadoria);
+- WhatsApp no fim dos guias e CTA no meio do guia (`marketing-strategist`); passeios com Civitatis em link simples para medir (`revenue-strategist`).
+
+### 06/12/2026 (11): cards em slider no lugar das listas de links crus, e home com os guias à vista (local, sem deploy)
+
+Pedido do tech lead: trocar as listas de links crus por cards em slider e dar destaque aos guias na home. Desenho avaliado com `ux-critic` e `seo-critic` antes de construir.
+
+**Escolhas do tech lead:**
+- confiança compacta e visível;
+- vitrine da home com a minha lista;
+- setas no desktop;
+- depois, tempo de leitura com relógio nos cards e o slider "em todos os lugares que fizer sentido".
+
+**Componente:** `CardSlider` e `GuideSlider`, em `src/app/(pt)/(conteudo)/destinos/GuideSlider.tsx`.
+- HTML do servidor com `scroll-snap` em CSS, sem biblioteca, e todos os links no HTML.
+- Setas numa ilha cliente de ~1 KB (`SliderArrows.tsx`). Aparecem só com mouse (`hover:hover and pointer:fine`) e só quando a lista rola, com `prefers-reduced-motion` respeitado.
+- Contêiner rolável com `role="region"`, `aria-label` e `tabIndex=0`.
+- Card:
+  - foto 16:10 com o selo do tipo por cima;
+  - o H1 (ou o nome do lugar) como único link, esticado sobre o card;
+  - cidade e "N min de leitura" com relógio.
+- Sem capa, entra o ícone do tipo, nunca foto genérica. Com 1 ou 2 cards, vira grade.
+
+**Tempo de leitura:** `guideMinutes()` em `src/content/guide-minutes.ts` dá o mesmo número da página do guia. O `exampleTrip` saiu de `page.tsx` para esse arquivo, que carrega a cidade sozinho.
+
+**Onde entrou:**
+- **Fim do guia:** "Mais guias de X" com 6 guias da cidade (antes 5, `RELATED_SAME`) e mais até 2 de outras cidades no mesmo slider. "Todos os guias de X" (o hub) vira o link do cabeçalho; sem hub, aponta para "Todos os guias" (`/destinos`). Saiu o H3 "Em outras cidades".
+- **Página de lugar:** "Perto daqui" e "Nos nossos guias".
+- **Hub da cidade:** "Para começar". O grid "Todos os guias" continua.
+- **Rolagem suave em toda âncora:** dentro da página já era CSS. Entre páginas ("Ver todos" → hub), quem faz é a ilha `HashGlide` no layout de conteúdo: depois de uma navegação interna com `#`, a página nova começa no topo e desliza até a seção. Link aberto de fora e `prefers-reduced-motion` mantêm o pulo direto. O brilho de chegada vale também para "Todos os guias" do hub e para os sliders da `/destinos`.
+- **`/destinos`, ajustes pedidos pelo tech lead:** um card sozinho (Feriados 2027) tem a largura dos outros, em vez de meia tela. O convite "Seu roteiro pronto" ocupa a largura toda, com texto e botão lado a lado a partir de 760 px.
+- **`/destinos`:** um slider por cidade, com todos os guias dela no HTML. "Ver todos os N guias de X" leva ao hub em `#todos-os-guias` (`ALL_GUIDES_ID`), com a margem da barra do topo. Os atalhos `#guias-<cidade>` não mudaram. As 3 primeiras fotos da primeira cidade carregam de imediato.
+- **Home:**
+  - **"Ou abra um roteiro pronto" saiu** (decisão do tech lead): pulava o diferencial (quem vai, origem, orçamento) e entregava um roteiro genérico. Os guias fazem o papel de inspiração. Sem efeito de SEO, porque os links iam para telas `noindex`;
+  - os guias sobem para logo depois do planejador;
+  - entram 8 guias fixos por intenção de busca (`HOME_GUIDES` em `pages.ts`; um teste garante que todos existem);
+  - atalhos com o nome completo de cada cidade, apontando para os hubs;
+  - "Ver todos os guias" no cabeçalho.
+  - "Como funciona" e "Por que dá para confiar" viram uma faixa só, com 3 itens. O 4º ("grátis, sem cadastro") já estava no selo do topo, e "nenhum lugar paga para aparecer" foi juntado ao item de preço, em pt e es.
+
+**Sem seções duplicadas (pedido do tech lead):** o texto editorial que repetia um slider vira a introdução dele, sem segundo H2.
+- **Página de lugar:** a seção "Perto daqui…" (14 páginas) passa a dar título e introdução ao slider de lugares próximos.
+- **Guia:** blocos "Outros guias de X" ou "…nos guias de X" (BC e Bombinhas: o que fazer e praias) viram a introdução de "Mais guias" e saem do "Nesta página". O texto e os links continuam na página.
+- A fusão só acontece quando o slider tem cards.
+- `guides.test.ts` barra título editorial igual ao de um slider.
+- `qa:layout` aceita rolagem lateral no desktop só quando há setas visíveis apontando para a lista (`aria-controls`).
+
+**SEO:** nenhuma URL, title, H1 ou `noindex` mudou. Ficaram as mesmas âncoras (H1). Sem `ItemList`. Fotos com `loading=lazy`, dimensões e `aspect-ratio` fixos.
+
+**Pendente:**
+- revisar a lista `HOME_GUIDES` com as impressões por guia no Search Console;
+- (resolvido no mesmo dia: o `qa:journey` voltou a 65/65 depois do ajuste das checagens.)
+
 ### 06/12/2026 (10): cervejarias e cafés coloniais em todas as cidades (local, sem deploy)
 
 Pedido do tech lead: cervejarias e cafés nas cidades atuais e futuras. Desenho escolhido: **café colonial como parada no fim da tarde** e **cervejaria com visita de dia + bar à noite**.

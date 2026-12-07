@@ -38,7 +38,7 @@ try {
   const reports = run(`SELECT destino, place_id, kind, SUM(n) AS n FROM place_reports WHERE day >= date('now','-90 day') GROUP BY destino, place_id, kind HAVING SUM(n) >= 3 ORDER BY n DESC`);
   console.log("\nReportes de lugar (90 dias, 3 ou mais):");
   if (!reports.length) console.log("  nenhum");
-  for (const r of reports) console.log(`  ${r.destino.padEnd(20)} ${r.place_id.padEnd(40)} ${r.kind === "closed" ? "fechou" : "errado"}  ${r.n}`);
+  for (const r of reports) console.log(`  ${r.destino.padEnd(20)} ${r.place_id.padEnd(40)} ${({ closed: "fechou", hours: "horário", location: "endereço", wrong: "errado" })[r.kind] ?? r.kind}  ${r.n}`);
 } catch {
   console.log("\n(place_reports ainda não existe neste banco: rode as migrations)");
 }

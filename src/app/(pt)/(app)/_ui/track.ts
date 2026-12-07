@@ -62,7 +62,7 @@ export function timeToItinerary(): string | null {
 }
 
 /** "Este lugar fechou ou está errado?" (06/12/2026): one anonymous count per tap, reviewed by hand. */
-export function reportPlace(destino: string, place: string, kind: "closed" | "wrong"): void {
+export function reportPlace(destino: string, place: string, kind: "closed" | "hours" | "location" | "wrong"): void {
   if (typeof window === "undefined" || !navigator.sendBeacon) return;
   const key = `report:${place}:${kind}`;
   if (sent.has(key)) return;

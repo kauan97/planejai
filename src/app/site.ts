@@ -11,7 +11,7 @@ export const SITE = { url: "https://roteirosc.com.br", indexable: true, email: "
  * Pages that exist in both languages (hreflang). Guides are Portuguese only and never get alternates:
  * an hreflang must point to a real translation of the same page.
  */
-export const LANG_PAIRS = { home: { pt: "/", es: "/es" }, creditos: { pt: "/creditos", es: "/es/creditos" } } as const;
+export const LANG_PAIRS = { home: { pt: "/", es: "/es" } } as const;
 
 /** hreflang alternates of a page in both languages (x-default is the Portuguese one). */
 export const langAlternates = (pair: keyof typeof LANG_PAIRS) => ({ "pt-BR": LANG_PAIRS[pair].pt, es: LANG_PAIRS[pair].es, "x-default": LANG_PAIRS[pair].pt });

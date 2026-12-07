@@ -3,6 +3,7 @@ import type { Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
 import { loadDestination } from "@/prototype/data";
 import { placeById } from "@/prototype/engine";
+import { PREVIEW_PHOTO_OVERRIDES } from "@/prototype/preview-photos";
 import s from "../prototipo.module.css";
 
 /**
@@ -15,8 +16,8 @@ export async function CreditsPage({ lang }: { lang: Lang }) {
   const groups = await Promise.all(
     LISTED_IDS.map(async (id) => {
       const data = await loadDestination(id);
-      const photos = Object.entries(data.photos)
-        .map(([placeId, photo]) => ({ placeId, name: placeById(id, placeId)?.name ?? placeId, photo }))
+      const photos = [...Object.entries(data.photos), ...Object.entries(PREVIEW_PHOTO_OVERRIDES[id] ?? {}).map(([placeId, photo]) => [`${placeId}-previa`, photo, placeId] as const)]
+        .map(([key, photo, placeId = key]) => ({ placeId: key, name: placeById(id, placeId)?.name ?? placeId, photo }))
         .sort((a, b) => a.name.localeCompare(b.name, "pt"));
       return { id, name: DESTINATIONS[id].name, photos };
     }),

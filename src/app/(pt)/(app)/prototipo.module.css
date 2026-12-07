@@ -10,6 +10,8 @@
   --ink: #0e1c26;
   --muted: #566872;
   --line: #dfe6ea;
+  /* Form fields: 3:1 against the card (WCAG 1.4.11); --line vanished on the sides on an iPhone (06/12/2026). */
+  --field-line: #8a9ba5;
   --brand: #0b6fa4;
   --brand-strong: #085681;
   --brand-ink: #ffffff;
@@ -48,6 +50,7 @@
   --ink: #e6eef2;
   --muted: #93a7b2;
   --line: #223340;
+  --field-line: #5a7181;
   --brand: #5bb6e0;
   --brand-strong: #8fd0ee;
   --brand-ink: #04202c;
@@ -105,13 +108,16 @@
   white-space: nowrap; /* "Roteiro SC" wrapped in two lines at 390 px and the bar covered the page */
 }
 
-.logo b {
-  color: var(--brand);
+/* The logo (06/12/2026): one SVG, symbol + words drawn as paths; the height sets the size. */
+.logoSvg {
+  display: block;
+  height: 26px;
+  width: auto;
+  flex: none;
 }
 
-.logoMark {
-  flex: none;
-  display: block;
+.footerBrand .logoSvg {
+  height: 34px;
 }
 
 .spacer {
@@ -239,36 +245,120 @@
   padding: 16px 16px 48px;
 }
 
-.footer {
+/*
+ * Site footer (06/12/2026, redesign asked by the tech lead): a full-width band under the page; brand, promise
+ * and social on the left, three link groups, and a bottom line with the ODbL credit. Phone: brand on top,
+ * groups in two columns, every link a 44 px tap target.
+ */
+.siteFooter {
+  /* Above the fixed destination preview of /planejar: the preview slides under the footer (06/12/2026). */
+  position: relative;
+  z-index: 2;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.siteFooterInner {
   max-width: var(--page-w);
   margin: 0 auto;
-  padding: 20px 16px calc(32px + env(safe-area-inset-bottom));
+  padding: 28px 16px 8px;
+  display: grid;
+  gap: 20px;
+}
+
+.footerBrand {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 6px;
+  max-width: 22rem;
+}
+
+.footerBrand .logo {
+  margin-left: -6px;
+  font-size: 18px;
+}
+
+.footerBrand p {
+  margin: 0;
   color: var(--muted);
-  font-size: 13px; /* 12 px was below the readable floor (ux-critic, 06/12/2026) */
-  line-height: 1.6;
 }
 
-.footer a {
-  color: inherit;
+.footerCols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 20px;
 }
 
-.footer summary {
-  cursor: pointer;
+.footerCols ul {
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
-.footer summary::-webkit-details-marker {
-  display: none;
+.footerCols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.footer p {
-  margin: 6px 0 0;
+.footerCols a:hover {
+  color: var(--brand-strong, var(--brand));
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Second footer line: one link per guide area (hubs only). */
-.footerAreas {
-  display: block;
-  margin-top: 4px;
+.footerTitle {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.footerBottom {
+  max-width: var(--page-w);
+  margin: 0 auto;
+  padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.footerBottom a {
+  color: inherit;
+}
+
+@media (pointer: coarse) {
+  .footerCols a {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 900px) {
+  .siteFooterInner {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr);
+    gap: 40px;
+    padding: 40px 32px 16px;
+  }
+
+  .footerCols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footerBottom {
+    padding-inline: 32px;
+  }
 }
 
 .stack {
@@ -297,6 +387,29 @@
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+/*
+ * Icon + text that may wrap (06/12/2026, tech lead: "fazer quebrar o texto e não os ícones"): the text wraps
+ * under itself and the icon stays on its first line. The icon's box is one line tall (1lh) and the symbol is
+ * centered in it, so it lines up with the first line whatever the font size.
+ */
+.iconLine {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.iconLine > svg,
+.metaRow > span > svg,
+.connector > span:nth-child(3) > svg,
+.offerTitle > svg,
+.priceTag > svg,
+.placeFacts li > svg,
+.placeFacts a > svg {
+  flex: none;
+  height: 1lh;
 }
 
 .between {
@@ -645,11 +758,28 @@
   min-height: 52px;
   padding: 0 14px;
   border-radius: var(--r-md);
-  border: 1px solid var(--line);
+  border: 1px solid var(--field-line);
+  -webkit-appearance: none;
+  appearance: none;
+  background-clip: padding-box;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* appearance: none drops the native arrow: our own chevron (same gray in both themes). */
+.select {
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8f99' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+/* Placeholders in the muted ink (the browser's light gray was ~2.8:1). */
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
 }
 
 .select:focus,
@@ -657,6 +787,13 @@
   border-color: var(--brand);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, transparent);
   outline: none;
+}
+
+/* High contrast modes drop box-shadow: an outline too. */
+.select:focus-visible,
+.input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
 }
 
 .stepper {
@@ -1033,7 +1170,7 @@
 
 .metaRow > span {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
 }
 
@@ -1055,6 +1192,17 @@
   /* Fade on the right edge: tells there are more days to scroll to. */
   mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+/* Touch: swiping is the affordance (and the faded edge); no thick scrollbar under the day chips. */
+@media (pointer: coarse) {
+  .dayNav {
+    scrollbar-width: none;
+  }
+
+  .dayNav::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .dayNav a {
@@ -1110,7 +1258,7 @@
 
 .stop {
   display: grid;
-  grid-template-columns: 48px 20px minmax(0, 1fr);
+  grid-template-columns: var(--stop-time-w, 64px) 20px minmax(0, 1fr);
   column-gap: 8px;
 }
 
@@ -1126,6 +1274,15 @@
   display: block;
   color: var(--ink);
   font-size: 14px;
+}
+
+/* "Manhã", "Almoço", "Atardecer": a one-word period never splits in two lines (tech lead, 06/12/2026); only
+   "Pôr do sol" wraps, between words. The column (64 px) fits the longest word in both languages at 13 px. */
+.stopPeriod {
+  font-size: 13px !important;
+  letter-spacing: -0.01em;
+  overflow-wrap: normal;
+  hyphens: manual;
 }
 
 .stopRail {
@@ -1250,7 +1407,7 @@
 /* Travel or free time between two stops, drawn on the rail. */
 .connector {
   display: grid;
-  grid-template-columns: 48px 20px minmax(0, 1fr);
+  grid-template-columns: var(--stop-time-w, 64px) 20px minmax(0, 1fr);
   column-gap: 8px;
   margin: -12px 0 8px;
   font-size: 13px;
@@ -1274,7 +1431,7 @@
 
 .connector > span:nth-child(3) {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
   padding: 4px 0;
 }
@@ -1473,17 +1630,19 @@
 }
 
 /* Price tag next to each item: facts (free) in green, example ranges flagged as estimates. */
+/* Icon + text: the text wraps under itself, the icon stays on the first line (never alone on a line above). */
 .priceTag {
   display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 6px;
+  align-items: flex-start;
+  gap: 6px;
+  line-height: 18px;
   width: fit-content;
   font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
+
 
 .priceTag[data-kind="free"] {
   color: var(--ok);
@@ -1791,58 +1950,320 @@
   position: relative;
 }
 
-.more summary {
+.moreBtn {
   display: flex;
   align-items: center;
   gap: 6px;
   min-width: 44px;
   height: 44px;
   padding: 0 14px 0 12px;
+  border: 0;
   border-radius: 999px;
+  font: inherit;
   font-size: 14px;
   font-weight: 600;
   background: var(--surface-2);
   color: var(--ink);
   cursor: pointer;
-  list-style: none;
 }
 
-.more summary::-webkit-details-marker {
-  display: none;
-}
-
-.more[open] summary {
+.moreBtn[aria-expanded="true"] {
   background: color-mix(in srgb, var(--brand) 14%, var(--surface-2));
 }
 
-.moreMenu {
-  position: absolute;
-  z-index: 12;
-  top: calc(100% + 6px);
-  right: 0;
-  min-width: 210px;
-  max-width: calc(100vw - 32px); /* never past the screen edge on a 320 px phone */
-  display: grid;
-  padding: 6px;
-  border-radius: var(--r-md);
-  background: var(--surface);
+.moreBtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/*
+ * The stop menu (06/12/2026): a <dialog>. Dropdown next to the button on wider screens; bottom sheet on the
+ * phone. Panels slide in from the right (move, report); reduced motion: no slide.
+ */
+.stopMenu {
+  padding: 0;
   border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
   box-shadow: 0 16px 36px -16px rgb(16 24 32 / 0.35);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.stopMenuDrop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(330px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  border-radius: var(--r-md);
   animation: pop 0.16s var(--ease);
   transform-origin: top right;
 }
 
-.moreMenu a {
+.stopMenuDrop::backdrop {
+  background: transparent;
+}
+
+.stopMenu .moreDesc {
+  max-width: none;
+  padding: 10px 12px 4px;
+  border-bottom: 0;
+}
+
+.stopMenuSheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: min(85dvh, 640px);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 20px 20px 0 0;
+  border-bottom: 0;
+  animation: sheetUp 0.24s var(--ease);
+}
+
+.stopMenuSheet::backdrop {
+  background: rgb(8 20 28 / 0.45);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes sheetUp {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+.menuPanel {
+  display: grid;
+  padding: 4px 6px 10px;
+}
+
+.menuPanelIn {
+  animation: panelIn 0.2s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stopMenuDrop,
+  .stopMenuSheet,
+  .stopMenuSheet::backdrop,
+  .menuPanelIn {
+    animation: none;
+  }
+}
+
+.menuHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--r-sm);
+  gap: 4px;
+  min-height: 52px;
+  margin: 0 -6px;
+  padding: 4px 6px 4px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.menuHead:has(> button:first-child) {
+  padding-left: 4px;
+}
+
+.menuHead strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 15.5px;
+  line-height: 1.3;
+}
+
+.menuIconBtn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
   color: var(--ink);
+  cursor: pointer;
+}
+
+.menuIconBtn:hover {
+  background: var(--surface-2);
+}
+
+.menuIconBtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.menuGroup {
+  margin: 10px 12px 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.menuList {
+  display: grid;
+}
+
+.menuList > a,
+.menuList > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: none;
+  color: var(--ink);
+  font: inherit;
   font-size: 15px;
   font-weight: 550;
+  line-height: 1.3;
+  text-align: left;
   text-decoration: none;
+  cursor: pointer;
+}
+
+.menuList > a > svg,
+.menuList > button > svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.menuList > a > span,
+.menuList > button > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.menuList > a:hover,
+.menuList > button:hover {
+  background: var(--surface-2);
+}
+
+.menuList > a:focus-visible,
+.menuList > button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.menuList > a > svg.menuChevron,
+.menuList > button > svg.menuChevron {
+  margin-left: auto;
+}
+
+.menuFoot {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.menuMove {
+  display: grid;
+  gap: 1px;
+}
+
+.menuMove b {
+  font-weight: 650;
+}
+
+.menuMove small {
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.menuForm {
+  display: grid;
+  gap: 10px;
+  padding: 8px 6px 4px;
+}
+
+.menuForm fieldset {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.menuRadio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  font-size: 15px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.menuRadio:hover {
+  background: var(--surface-2);
+}
+
+.menuRadio input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.menuRadio:has(input:checked) {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
+.menuNote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.menuDone {
+  display: grid;
+  gap: 10px;
+  padding: 14px 8px 6px;
+}
+
+.menuDone p {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.menuDone p svg {
+  flex: none;
+  color: var(--ok, #1f8a4c);
 }
 
 .moreDesc {
@@ -1853,10 +2274,6 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.45;
-}
-
-.moreMenu a:hover {
-  background: var(--surface-2);
 }
 
 /* Single "example prices" notice at the top of the itinerary. */
@@ -1948,8 +2365,35 @@
 }
 
 /* A requested stop ("Não quero perder") and the on-page confirmation before swapping it. */
-.kindText {
+/*
+ * "Manhã · Praia": parts joined by "·" that wrap whole ("Almoço ·" over "Restaurante" read broken on an
+ * iPhone, 06/12/2026). Each part after the first carries its dot on the left, inside a 1em strip that the
+ * container pulls out of view: the part that starts a new line shows no dot.
+ */
+/* A label that ends with an icon ("Ver todos ›"): the last word and the icon never part. */
+.keepEnd {
   white-space: nowrap;
+}
+
+.kindText {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-left: -1em;
+  overflow: hidden;
+}
+
+.kindText > span {
+  position: relative;
+  padding-left: 1em;
+  white-space: nowrap;
+}
+
+.kindText > span + span::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  width: 1em;
+  text-align: center;
 }
 
 .requestedBadge {
@@ -1992,7 +2436,7 @@
   width: 100%;
   min-height: 56px;
   padding: 10px 16px;
-  border: 1.5px dashed var(--line);
+  border: 1.5px dashed var(--field-line);
   border-radius: var(--r-lg);
   background: color-mix(in srgb, var(--surface) 70%, transparent);
   color: var(--ink);
@@ -2119,9 +2563,9 @@
 }
 
 /*
- * Desktop: the preview has the itinerary map's width (up to 480 px) and fills the screen's height below
- * the first card, centered in the space between the form (640 px, centered) and the right edge. Aligned
- * with the top of the first card, it stays in place while the form scrolls. The form does not move.
+ * Desktop: the preview has the itinerary map's width (up to 480 px), centered in the space between the form
+ * (640 px, centered) and the right edge, beside the first card with the same top and height. It scrolls with
+ * the page (06/12/2026: fixed on screen, it ran into the footer). The form does not move.
  */
 @media (min-width: 1280px) {
   .formAside {
@@ -2135,16 +2579,10 @@
     width: var(--w);
   }
 
-  /* --aside-top: the first card's top on the page (measured in DestinationPreview.tsx). */
-  /* Fixed (not sticky): sticky is bound by the form's height and climbed over the header at the end. Left stays the aside's. */
-  /* Same height as before; only the position changed (02/12/2026): centered between the app bar and the
-     bottom of the screen, so the gap above and below is the same. */
+  /* Beside the first card, same top and height (--aside-h, measured in DestinationPreview.tsx); scrolls with the page. */
   .formAsideStick {
-    --h: max(420px, calc(100dvh - var(--aside-top, calc(var(--appbar-h, 56px) + 24px)) - 24px));
-    position: fixed;
     width: var(--w);
-    height: var(--h);
-    top: calc(var(--appbar-h, 56px) + (100dvh - var(--appbar-h, 56px) - var(--h)) / 2);
+    height: var(--aside-h, 560px);
   }
 }
 
@@ -2245,7 +2683,7 @@
 }
 
 .destStripCredit {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
@@ -2280,7 +2718,7 @@
 }
 
 .destPreviewTall .destCaption {
-  right: 14px;
+  right: 52px;
 }
 
 .destPreviewTall .destMap {
@@ -2502,8 +2940,8 @@
   max-width: calc(100% - 20px);
   padding: 1px 8px;
   border-radius: 999px;
-  background: rgb(0 0 0 / 0.5);
-  font-size: 11px;
+  background: rgb(0 0 0 / 0.65);
+  font-size: 12px;
   color: #fff;
   text-decoration: none;
   white-space: nowrap;
@@ -2695,9 +3133,6 @@
     min-width: 0;
   }
 
-  .stopBody .kindText {
-    white-space: normal;
-  }
 
   .stopBody .requestedBadge {
     margin-left: 0;
@@ -2717,12 +3152,6 @@
   .backdrop::after {
     background: var(--bg);
     opacity: 0.55;
-  }
-}
-
-@media (min-width: 900px) {
-  .footer {
-    padding-inline: 32px;
   }
 }
 
@@ -3681,7 +4110,7 @@
 
 .offerTitle {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
 }
 
@@ -4186,6 +4615,16 @@
   cursor: pointer;
 }
 
+/* "Copiar link" while the short link is created (06/12/2026). */
+.spinIcon {
+  display: inline-grid;
+  place-items: center;
+}
+.spinIcon svg {
+  animation: spin 0.9s linear infinite;
+  color: var(--brand);
+}
+
 .shareMenu > button:hover,
 .shareMenu > a:hover {
   background: var(--surface-2);
@@ -4206,7 +4645,7 @@
 
   .tripLayout,
   .bottomBar,
-  .footer {
+  .siteFooter {
     display: none !important;
   }
 
@@ -4247,15 +4686,15 @@
     color: #5b6670;
   }
 
-  .pBrand > span:first-child {
-    font-size: 13pt;
-    font-weight: 800;
-    color: #111;
-    letter-spacing: -0.01em;
+  .pBrand {
+    align-items: center;
   }
 
-  .pBrand b {
-    color: #0b6e74;
+  .pLogo {
+    display: block;
+    height: 20pt;
+    width: auto;
+    color: #111;
   }
 
   .pOverline {
@@ -4345,6 +4784,32 @@
   .pMeta {
     font-size: 8.5pt;
     color: #5b6670;
+  }
+
+  .pDayMap {
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+    margin: 2pt 0 4pt;
+    font-size: 8.5pt;
+    color: #5b6670;
+    break-inside: avoid;
+  }
+
+  .pDayMap a {
+    color: #0b6fa4;
+  }
+
+  .pDayQr {
+    flex: none;
+    width: 40pt;
+    height: 40pt;
+  }
+
+  .pDayQr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .pWarn {
@@ -4826,9 +5291,13 @@
   top: 12px;
 }
 
-/* Tall card: the dots sit on top and the caption at the bottom, so the "i" goes just under the dots. */
+/*
+ * Tall card: the dots sit on the top right, so the "i" goes to the bottom right corner, beside the caption
+ * (which leaves it room): never on top of the dots' tap area (06/12/2026, tech lead).
+ */
 .destPreviewTall .destPhotoInfo {
-  top: 30px;
+  top: auto;
+  bottom: 16px;
 }
 
 @media print {
@@ -4875,7 +5344,7 @@
 
 /* ------------------------------------------------------------------ Content pages (/destinos/...) */
 .contentNavCta {
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   font-size: 14px;
 }
@@ -5105,7 +5574,7 @@
 .contentToc a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--line);
@@ -5280,6 +5749,11 @@
   line-height: 1.5;
 }
 
+/* Step title on its own line, the explanation under it (they read as one broken sentence side by side). */
+.howTitle {
+  display: block;
+}
+
 .howNumber {
   display: grid;
   place-items: center;
@@ -5400,6 +5874,10 @@
     font-size: 17px;
   }
 
+  .logoSvg {
+    height: 23px;
+  }
+
   .iconBtn {
     width: 40px;
   }
@@ -5452,6 +5930,15 @@
 
 .dayTripActions > * {
   min-height: 44px;
+}
+
+/* "Montando" before the client reads the URL (06/12/2026): grey lines with the step text's height. */
+.buildSkeleton {
+  display: block;
+  width: min(100%, 260px);
+  height: 1em;
+  border-radius: 6px;
+  background: var(--surface-2);
 }
 
 /* "Montando": the owl's line under the scene (02/12/2026). */
@@ -5666,6 +6153,7 @@
   margin: 4px 0 0 -13px; /* the icon lines up with the text; the tap area grows around it */
 }
 .footerSocial a {
+  color: var(--muted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5674,7 +6162,7 @@
   border-radius: 10px;
 }
 .footerSocial a:hover {
-  color: var(--text, inherit);
+  color: var(--brand-strong, var(--brand));
 }
 
 /* "Dia mais leve" tag on the day header (06/12/2026): text + icon, the reason behind a tap. */
@@ -6128,11 +6616,15 @@
  * know them, shimmer only on the bars (a bit darker than before: the old blocks vanished on the page).
  * The owl unfolds a map: three panels opening from a fold, 600 ms, then a pause. Still when slow.
  */
+/* At least a screen tall: the itinerary is always longer, so the footer never jumps when it arrives (CLS 0,065
+   on /roteiro in Lighthouse, 06/12/2026). */
 .tripSkel {
   display: grid;
+  align-content: start;
   gap: 14px;
   width: 100%;
   max-width: 44rem;
+  min-height: 100dvh;
   margin-inline: auto;
   min-width: 0;
 }
@@ -6262,7 +6754,9 @@
 }
 
 .contentPage h2[id]:target,
-.contentPage section[id]:target .cityHead {
+.contentPage section[id]:target .cityHead,
+.contentPage section[id]:target > h2,
+.contentPage .slider[id]:target .sliderTitle {
   border-radius: 10px;
   animation: anchorGlow 1.2s ease-out;
 }
@@ -6285,7 +6779,9 @@
   }
 
   .contentPage h2[id]:target,
-  .contentPage section[id]:target .cityHead {
+  .contentPage section[id]:target .cityHead,
+  .contentPage section[id]:target > h2,
+  .contentPage .slider[id]:target .sliderTitle {
     animation: none;
   }
 }
@@ -6448,8 +6944,23 @@
 .placeFacts li,
 .placeFacts a {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 6px;
+}
+
+/* "Ver no mapa": the brand's link, not the browser's default blue; a 44 px tap area on phones. */
+.placeFacts a {
+  color: var(--brand-strong);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .placeFacts a {
+    align-items: center;
+    min-height: 44px;
+    margin-block: -12px;
+  }
 }
 
 .placeFacts svg {
@@ -6467,4 +6978,513 @@
 .labelIcon svg {
   flex: none;
   color: var(--brand);
+}
+
+/*
+ * Guide slider (GuideSlider, 06/12/2026, ux-critic + seo-critic): end of every guide and the home. CSS
+ * scroll-snap; a slice of the next card shows there is more. Cards on --surface with a border (a shadow alone
+ * vanishes in the dark theme). Arrows only on fine pointers, from a tiny island.
+ */
+.slider {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin-top: 8px;
+}
+
+.sliderHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.sliderTitle {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Inline text, so a long "Ver todos os N guias de X" wraps like a sentence with the chevron on its last word. */
+.sliderMore {
+  display: inline-block;
+  padding-block: 12px;
+  line-height: 20px;
+  color: var(--brand-strong, var(--brand));
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sliderMore svg {
+  margin-left: 2px;
+  vertical-align: -3px;
+}
+
+.sliderMore:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.sliderMore:hover {
+  text-decoration: underline;
+}
+
+.sliderArrows {
+  display: none;
+  gap: 8px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sliderArrows {
+    display: inline-flex;
+  }
+}
+
+.sliderArrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sliderArrow:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.sliderArrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sliderArrowPrev {
+  display: grid;
+  transform: rotate(180deg);
+}
+
+.sliderViewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+  /* Room for the cards' focus ring and hover shadow, inside the scroll box. */
+  padding: 4px 2px 8px;
+  margin: -4px -2px -8px;
+  border-radius: var(--r-md);
+}
+
+.sliderViewport::-webkit-scrollbar {
+  display: none;
+}
+
+.sliderViewport:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.sliderList,
+.sliderGrid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sliderList {
+  display: flex;
+  gap: 12px;
+}
+
+.sliderList > .slideCard {
+  flex: 0 0 clamp(14rem, 72vw, 17rem);
+  scroll-snap-align: start;
+}
+
+/* 1–2 cards: the same card width as in a slider (a lone card never stretches across the page). */
+.sliderGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sliderGrid > .slideCard {
+  flex: 0 1 clamp(14rem, 72vw, 17rem);
+}
+
+@media (min-width: 1100px) {
+  .sliderWide .sliderGrid > .slideCard {
+    flex-basis: calc((100% - 3 * 16px) / 4);
+  }
+}
+
+/*
+ * Mouse and trackpad (06/12/2026, tech lead: a card cut at the edge looked broken on the desktop): only whole
+ * cards, as many as fit at ~15rem+, and the arrows page by a full view. Touch keeps the peek of the next card,
+ * which is what says "swipe" on a phone. The viewport is the size container, so it works in the guide's
+ * text column (2 per view), on /destinos and the home (4).
+ */
+@media (hover: hover) and (pointer: fine) {
+  .sliderViewport {
+    container-type: inline-size;
+    scroll-snap-type: x mandatory;
+  }
+
+  .sliderViewport .sliderList {
+    --slide-gap: 16px;
+    gap: var(--slide-gap);
+  }
+
+  .sliderViewport .sliderList > .slideCard {
+    flex-basis: calc((100cqi - var(--slide-gap)) / 2);
+  }
+
+  @container (min-width: 760px) {
+    .sliderViewport .sliderList > .slideCard {
+      flex-basis: calc((100cqi - 2 * var(--slide-gap)) / 3);
+    }
+  }
+
+  @container (min-width: 1000px) {
+    .sliderViewport .sliderList > .slideCard {
+      flex-basis: calc((100cqi - 3 * var(--slide-gap)) / 4);
+    }
+  }
+
+  @container (max-width: 479px) {
+    .sliderViewport .sliderList > .slideCard {
+      flex-basis: 100cqi;
+    }
+  }
+}
+
+.slideCard {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.slideCard:hover {
+  box-shadow: 0 8px 22px rgb(10 40 60 / 0.12);
+  transform: translateY(-2px);
+}
+
+.slideCard:focus-within {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.slideMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--brand-soft);
+}
+
+.slideMedia img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slideIcon {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--brand);
+}
+
+/* The kind, on the photo: a solid chip behind the words keeps the contrast whatever the photo. */
+.slideKind {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 20px);
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slideKind svg {
+  flex: none;
+  color: var(--brand);
+}
+
+.slideBody {
+  display: grid;
+  align-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 14px;
+}
+
+.slideTitle {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.slideTitle a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.slideTitle a:focus-visible {
+  outline: none;
+}
+
+/* The card's one link is the H3's (stretched). */
+.slideTitle a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.slideCard:hover .slideTitle a {
+  text-decoration: underline;
+}
+
+.slideMeta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideCard {
+    transition: none;
+  }
+
+  .slideCard:hover {
+    transform: none;
+  }
+}
+
+/* Home: "Como funciona" and the trust list in one band. */
+.howBand {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.howBand h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+@media (min-width: 900px) {
+  .howBand .trustList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.slideMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+
+.slideTime {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* Editorial text that introduces a slider (an "Outros guias" or "Perto daqui" section merged into it). */
+.sliderIntro {
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.sliderIntro > :first-child {
+  margin-top: 0;
+}
+
+.sliderIntro > :last-child {
+  margin-bottom: 0;
+}
+
+/* An in-page anchor lands below the sticky app bar (/destinos "Ver todos" → hub#todos-os-guias). */
+.anchorTarget {
+  scroll-margin-top: calc(var(--appbar-h, 56px) + 16px);
+}
+
+/* /destinos chips jump to a city's slider: land below the sticky app bar. */
+.slider[id] {
+  scroll-margin-top: calc(var(--appbar-h, 56px) + 12px);
+}
+
+.sliderArrows[hidden] {
+  display: none;
+}
+
+/* /destinos closing invitation: the page's full width; text and button side by side on wider screens. */
+.showcaseCta {
+  margin-top: 8px;
+}
+
+.showcaseCta h2 {
+  margin: 0 0 4px;
+}
+
+@media (min-width: 760px) {
+  .showcaseCta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+  }
+}
+
+/* "Este guia ajudou?" (06/12/2026): round outlined buttons; pressed = filled icon in the brand color. */
+.guideActions {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 28px 0 8px;
+  padding: 18px 12px 6px;
+  border-top: 1px solid var(--line);
+}
+
+.guideActionsTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.guideActionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.guideAction {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--field-line, var(--line));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.guideAction:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.guideAction:active {
+  transform: scale(0.94);
+}
+
+.guideAction:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.guideAction[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+  color: var(--brand-strong, var(--brand));
+}
+
+.guideAction[aria-pressed="true"] svg {
+  fill: currentColor;
+  fill-opacity: 0.18;
+}
+
+.guideShare {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  animation: pop 0.16s var(--ease);
+}
+
+.guideShareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--field-line, var(--line));
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.guideShareBtn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.guideShareBtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.guideActionsNote {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guideAction {
+    transition: none;
+  }
+}
+
+@media print {
+  .guideActions {
+    display: none;
+  }
 }

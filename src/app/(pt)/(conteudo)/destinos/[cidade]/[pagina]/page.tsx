@@ -8,6 +8,9 @@ import { ORGANIZATION, PERSON, publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { areaName, CONTENT_PAGES, contentPath, findContent, findPlacePage, hasHub, hasPlacePage, hubPath, GUIDES_PATH, isStatePage, PLACE_PAGES, placePagePath, relatedPages, guideKind } from "@/content/pages";
 import { PlaceView } from "./PlaceView";
+import { GuideSlider } from "../../GuideSlider";
+import { GuideActions } from "../../GuideActions";
+import { exampleTrip, type ExampleTrip } from "@/content/guide-minutes";
 import { Markdown, inline } from "@/content/markdown";
 import { guideReason } from "@/content/reason";
 import type { ContentBlock } from "@/content/schema";
@@ -16,7 +19,7 @@ import { destinationData } from "@/prototype/registry";
 import { buildItinerary, buildVersions, photoOf, placeById, regionLabelOf } from "@/prototype/engine";
 import { longWeekends, nationalHolidays } from "@/prototype/dates";
 import type { TripParams } from "@/prototype/params";
-import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
+import { absoluteUrl, photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { localFactsOf } from "@/prototype/local-facts";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import s from "../../../../(app)/prototipo.module.css";
@@ -69,6 +72,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
   // A city page, or a state-wide page (destino "santa-catarina") whose places come from several cities.
   const destino: DestinationId | null = isStatePage(page) ? null : (page.destino as DestinationId);
   const needed = new Set<DestinationId>([...(destino ? [destino] : []), ...page.blocos.flatMap((b) => (b.tipo === "lugares" && b.destino ? [b.destino] : []))]);
+  const related = relatedPages(page);
   for (const d of needed) await loadDestination(d);
   if (page.blocos.some((b) => b.tipo === "roteiro")) await loadOrigins();
   const city = areaName(page.destino);
@@ -76,7 +80,11 @@ export default async function ContentPageView({ params }: { params: Params }) {
   const ctaBlock = page.blocos.find((b) => b.tipo === "cta");
   const cta = ctaBlock && ctaBlock.tipo === "cta" ? plannerHref(destino ?? "auto", ctaBlock.dias, ctaBlock.mes) : null;
   // Sections with a title: chips on the phone, the side summary on the desktop.
-  const sections = page.blocos.flatMap((b, i) => (b.tipo === "lugares" || (b.tipo === "texto" && b.titulo) || b.tipo === "dicas" || b.tipo === "clima" || b.tipo === "roteiro" || b.tipo === "feriados" ? [{ id: `secao-${i + 1}`, title: (b.tipo === "texto" ? b.titulo! : b.titulo).split(":")[0]! }] : []));
+  // A text block pointing to the city's other guides ("Outros guias de X") would repeat the "Mais guias" slider
+  // below: its text becomes the slider's intro instead (tech lead, 06/12/2026: no duplicated sections).
+  const intoRelated = (b: ContentBlock) => related.same.length + related.other.length > 0 && b.tipo === "texto" && Boolean(b.titulo && RELATED_TITLE.test(b.titulo));
+  const relatedIntro = page.blocos.flatMap((b) => (b.tipo === "texto" && intoRelated(b) ? [b.md] : []));
+  const sections = page.blocos.flatMap((b, i) => (intoRelated(b) ? [] : b.tipo === "lugares" || (b.tipo === "texto" && b.titulo) || b.tipo === "dicas" || b.tipo === "clima" || b.tipo === "roteiro" || b.tipo === "feriados" ? [{ id: `secao-${i + 1}`, title: (b.tipo === "texto" ? b.titulo! : b.titulo).split(":")[0]! }] : []));
   const placeRefs = page.blocos.flatMap((b) => (b.tipo === "lugares" ? b.ids.map((id) => ({ d: (b.destino ?? destino)!, id })) : []));
   const places = placeRefs.map((r) => ({ d: r.d, p: placeById(r.d, r.id) })).filter((x): x is { d: DestinationId; p: NonNullable<typeof x.p> } => Boolean(x.p));
   // "N dias": the example itinerary, built once here for the page and its structured data.
@@ -89,8 +97,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
   const cover = page.capa && destino ? photoOf(destino, page.capa) : null;
   const coverPlace = cover && destino ? placeById(destino, page.capa!) : null;
   const firstPhotoOf = [cover,...places.map((x) => photoOf(x.d, x.p.id)), ...(destino ? trips.flatMap((t) => t.itinerary.days.flatMap((d) => d.stops.map((st) => photoOf(destino, st.place.id)))) : [])].find(Boolean) ?? null;
-  const firstPhoto = firstPhotoOf ? photoSrc(firstPhotoOf, 1200) : null;
-  const related = relatedPages(page);
+  const firstPhoto = firstPhotoOf ? absoluteUrl(photoSrc(firstPhotoOf, 1200), SITE.url) : null;
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -212,10 +219,10 @@ export default async function ContentPageView({ params }: { params: Params }) {
       )}
       {cta && (
         <p className={`${s.contentInvite} ${s.guideInline}`}>
-          Sem tempo de ler tudo? <Link href={cta}>Monte o roteiro de {city} em 2 minutos</Link>, grátis e sem cadastro, com essas regras aplicadas.
+          Sem tempo de ler tudo? <Link href={cta}>Monte o roteiro de {city} em 2 minutos</Link>, grátis e sem cadastro.
         </p>
       )}
-      {page.blocos.map((block, i) => (
+      {page.blocos.map((block, i) => intoRelated(block) ? null : (
         <Block
           key={i}
           id={`secao-${i + 1}`}
@@ -227,43 +234,24 @@ export default async function ContentPageView({ params }: { params: Params }) {
           cover={cover ? page.capa : undefined}
         />
       ))}
-      {related.same.length + related.other.length > 0 && (
-        <nav aria-labelledby="veja-tambem" className={s.contentText}>
-          <h2 id="veja-tambem" className={s.contentH2}>
-            {related.same.length > 0 ? `Mais guias de ${areaName(page.destino)}` : "Veja também"}
-          </h2>
-          <ul className={s.contentLinkList}>
-            {related.same.map((p) => (
-              <li key={contentPath(p)}>
-                <Link href={contentPath(p)}>
-                  <InlineIcon name="chevronRight" size={16} strokeWidth={2} />
-                  {p.h1}
-                </Link>
-              </li>
+      <GuideActions path={contentPath(page)} title={page.h1} icons={{ like: <InlineIcon name="thumbsUp" size={20} />, dislike: <InlineIcon name="thumbsDown" size={20} />, save: <InlineIcon name="bookmark" size={20} />, share: <InlineIcon name="share" size={20} />, link: <InlineIcon name="link" size={18} />, whatsapp: <InlineIcon name="message" size={18} /> }} />
+      {/* One slider: the city's guides, then the same topic elsewhere (the card says the city); the hub as the
+          header link (seo-critic + ux-critic, 06/12/2026). Same links as before, all in the server HTML. */}
+      <GuideSlider
+        as="nav"
+        id="veja-tambem"
+        title={related.same.length > 0 ? `Mais guias de ${areaName(page.destino)}` : "Veja também"}
+        pages={[...related.same, ...related.other]}
+        more={!isStatePage(page) && hasHub(page.destino) ? { href: hubPath(page.destino), label: "Ver todos", hidden: `os guias de ${areaName(page.destino)}` } : { href: GUIDES_PATH, label: "Ver todos", hidden: "os guias" }}
+      >
+        {relatedIntro.length > 0 && (
+          <div className={s.sliderIntro}>
+            {relatedIntro.map((md) => (
+              <Markdown key={md} md={md} />
             ))}
-          </ul>
-          {related.other.length > 0 && (
-            <>
-              <h3 className={s.contentH3}>Em outras cidades</h3>
-              <ul className={s.contentLinkList}>
-                {related.other.map((p) => (
-                  <li key={contentPath(p)}>
-                    <Link href={contentPath(p)}>
-                  <InlineIcon name="chevronRight" size={16} strokeWidth={2} />
-                  {p.h1}
-                </Link>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          {!isStatePage(page) && hasHub(page.destino) && (
-            <p className={s.small}>
-              <Link href={hubPath(page.destino)}>Todos os guias de {areaName(page.destino)}</Link> · <Link href={GUIDES_PATH}>Guias de outras cidades</Link>
-            </p>
-          )}
-        </nav>
-      )}
+          </div>
+        )}
+      </GuideSlider>
       {/* Closed by default (tech lead, 06/12/2026): the list stays in the HTML, one tap to open. */}
       <details className={`${s.details} ${s.contentSources}`}>
         <summary>
@@ -303,7 +291,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
       {cta && (
         <div className={s.guideAsideCta}>
           <strong>Seu roteiro de {city}, grátis</strong>
-          <p>Diga quem vai, quantos dias e quanto quer gastar. Sem cadastro: a gente monta a viagem com essas regras aplicadas.</p>
+          <p>Diga quem vai, quantos dias e quanto quer gastar. O roteiro sai dia a dia, sem cadastro.</p>
           <Link className={s.btn} href={cta}>
             Montar meu roteiro
           </Link>
@@ -319,7 +307,6 @@ const plannerHref = (destino: DestinationId | "auto", dias?: number, mes?: numbe
 
 const MONTHS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
 
-type ExampleTrip = ReturnType<typeof exampleTrip>;
 
 const PROFILE_LABEL = { casal: "casal", familia: "família com duas crianças", amigos: "grupo de quatro amigos" } as const;
 /** The part of the day at a glance (06/12/2026, ux-critic): the label stays, the icon only reinforces it. */
@@ -330,12 +317,8 @@ const SLOT_LABEL: Record<string, string> = { morning: "Manhã", lunch: "Almoço"
  * The engine's itinerary for a "N dias" page: fixed group and month, the destination itself as origin (no
  * travel legs: those depend on where each reader leaves from), first version. Deterministic for a given year.
  */
-function exampleTrip(destino: DestinationId, b: Extract<ContentBlock, { tipo: "roteiro" }>) {
-  const group = b.perfil === "familia" ? { adultos: 2, criancas: [6, 9] } : b.perfil === "amigos" ? { adultos: 4, criancas: [] } : { adultos: 2, criancas: [] };
-  const trip: TripParams = { ...DEFAULTS, destino, de: DESTINATIONS[destino].ibge[0]!, dias: b.dias, mes: b.mes, ...group };
-  const version = buildVersions(trip)[0]!;
-  return { perfil: b.perfil, trip, version, itinerary: buildItinerary(trip, version) };
-}
+/** Titles of text blocks that only point to other guides of the city (merged into "Mais guias"). */
+const RELATED_TITLE = /^outros guias de |\bnos guias de /i;
 
 function Block({ id, block, destino, city, first, trip, cover }: { id: string; block: ContentBlock; destino: DestinationId | null; city: string; first: boolean; trip?: ExampleTrip; cover?: string }) {
   if (block.tipo === "texto")
@@ -413,7 +396,8 @@ function Block({ id, block, destino, city, first, trip, cover }: { id: string; b
         <h2 className={s.contentH2}>{block.titulo}</h2>
         <p>{block.texto}</p>
         <Link className={s.btn} href={plannerHref(destino ?? "auto", block.dias, block.mes)}>
-          {destino ? `Montar minha viagem para ${city}` : "Montar minha viagem por SC"}
+          {/* Short: the city is in the card's title, and the long label broke in two lines on the phone. */}
+          Montar meu roteiro
         </Link>
       </aside>
     );

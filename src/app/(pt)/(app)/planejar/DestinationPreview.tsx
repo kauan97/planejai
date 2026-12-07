@@ -3,7 +3,7 @@
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { DESTINATIONS, LISTED_IDS, type DestinationId } from "@/data/destinations";
 import { DESTINATION_PREVIEW, type PreviewPhoto } from "@/prototype/runtime/previews";
-import { projectSC, SC_PATH, SC_VIEWBOX } from "@/prototype/sc-map";
+import { ISLAND_PATH, PIN_AT, projectSC, SC_PATH, SC_VIEWBOX } from "@/prototype/sc-map";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
 
@@ -16,6 +16,7 @@ type Choice = DestinationId | "auto" | null;
 
 /** Center of the destination's search box: where its pin goes on the state map. */
 const centerOf = (id: DestinationId) => {
+  if (PIN_AT[id]) return PIN_AT[id];
   const [w, sth, e, n] = DESTINATIONS[id].searchBox;
   return projectSC({ lat: (sth + n) / 2, lng: (w + e) / 2 });
 };
@@ -38,6 +39,7 @@ function StateMap({ pins, label, className, pinScale = 1.6 }: { pins: Destinatio
   return (
     <svg className={className} viewBox={`0 0 ${SC_VIEWBOX.width} ${SC_VIEWBOX.height}`} role="img" aria-label={label}>
       <path d={SC_PATH} className={s.destMapLand} />
+      <path d={ISLAND_PATH} className={s.destMapLand} />
       {IDS.filter((id) => !pins.includes(id)).map((id) => {
         const c = centerOf(id);
         return <circle key={id} cx={c.x} cy={c.y} r={7} className={s.destMapDot} />;
@@ -152,15 +154,19 @@ function Slides({ destino, photos, tall = false }: { destino: DestinationId; pho
  * destination; "Me recomende", the three pins and no city photo (a photo would pick for the traveler).
  */
 /**
- * Where the aside starts on the page (the top of the first card): the preview stays there while the form
- * scrolls and its height is what is left of the screen below it, so it is never cut at the bottom.
+ * The preview sits beside the first card ("Para onde?", under "Sua viagem"), top and bottom aligned with it
+ * (tech lead, 06/12/2026: no longer fixed on screen; it looked odd reaching the footer). Its height follows
+ * the card's (a second city row makes it taller).
  */
 function pinToCardTop(aside: HTMLElement | null) {
   if (!aside) return;
-  const place = () => aside.style.setProperty("--aside-top", `${Math.round(aside.getBoundingClientRect().top + window.scrollY)}px`);
-  place();
-  window.addEventListener("resize", place);
-  return () => window.removeEventListener("resize", place);
+  const card = aside.nextElementSibling as HTMLElement | null;
+  if (!card) return;
+  const size = () => aside.style.setProperty("--aside-h", `${Math.max(420, Math.round(card.getBoundingClientRect().height))}px`);
+  size();
+  const ro = new ResizeObserver(size);
+  ro.observe(card);
+  return () => ro.disconnect();
 }
 
 export function DestinationAside({ destino }: { destino: Choice }) {

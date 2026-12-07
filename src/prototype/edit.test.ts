@@ -81,9 +81,11 @@ describe("open the day elsewhere", () => {
     const { dayRouteUrl, wazeUrl } = await import("./engine");
     const day = before.days[1]!;
     const url = new URL(dayRouteUrl(before.baseGeo, day.stops.map((s) => s.place.geo))!);
-    expect(url.searchParams.get("origin")).toBe(`${before.baseGeo.lat},${before.baseGeo.lng}`);
+    // 5 decimals (~1 m): the PDF's QR code of the day stays small.
+    const ll = (p: { lat: number; lng: number }) => `${+p.lat.toFixed(5)},${+p.lng.toFixed(5)}`;
+    expect(url.searchParams.get("origin")).toBe(ll(before.baseGeo));
     const last = day.stops.at(-1)!.place.geo;
-    expect(url.searchParams.get("destination")).toBe(`${last.lat},${last.lng}`);
+    expect(url.searchParams.get("destination")).toBe(ll(last));
     expect(url.searchParams.get("waypoints")?.split("|")).toHaveLength(day.stops.length - 1);
     expect(dayRouteUrl(before.baseGeo, [])).toBeNull();
     expect(wazeUrl({ lat: -27.5, lng: -48.5 })).toBe("https://waze.com/ul?ll=-27.5,-48.5&navigate=yes");

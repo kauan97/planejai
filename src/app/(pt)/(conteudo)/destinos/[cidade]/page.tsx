@@ -5,12 +5,13 @@ import { publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { byIntent, CITY_COVERS, contentPath, GUIDES_PATH, hubCities, hubContentOf, hubPath, PLACE_PAGES, placePagePath } from "@/content/pages";
 import { photoOf, placeById } from "@/prototype/engine";
-import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
+import { absoluteUrl, photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { Markdown } from "@/content/markdown";
 import { regionLabelOf } from "@/prototype/engine";
 import { loadDestination } from "@/prototype/data";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { GuideCards } from "../GuideCards";
+import { ALL_GUIDES_ID, GuideSlider } from "../GuideSlider";
 import { PhotoCredit } from "../PhotoCredit";
 import s from "../../../(app)/prototipo.module.css";
 
@@ -65,7 +66,7 @@ export default async function CityHub({ params }: { params: Params }) {
       name: d.name,
       url,
       ...(text?.description ? { description: text.description } : {}),
-      ...(cityCover ? { image: photoSrc(cityCover, 1200) } : {}),
+      ...(cityCover ? { image: absoluteUrl(photoSrc(cityCover, 1200), SITE.url) } : {}),
       containedInPlace: { "@type": "State", name: "Santa Catarina" },
       touristType: ["famílias", "casais", "amigos"],
     },
@@ -101,22 +102,11 @@ export default async function CityHub({ params }: { params: Params }) {
       ) : (
         <p>Os guias abaixo usam as mesmas regras locais que o planejador usa para montar roteiros: o vento, o trânsito, a temporada e quem vai na viagem.</p>
       )}
-      {start.length > 0 && (
-        <nav aria-labelledby="para-comecar" className={s.contentText}>
-          <h2 id="para-comecar" className={s.contentH2}>
-            Para começar
-          </h2>
-          <ul className={s.contentTips}>
-            {start.map((p) => (
-              <li key={p.pagina}>
-                <Link href={contentPath(p)}>{p.h1}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-      <section className={s.contentText}>
-        <h2 className={s.contentH2}>Todos os guias de {d.name}</h2>
+      <GuideSlider as="nav" id="para-comecar" title="Para começar" pages={start} />
+      <section id={ALL_GUIDES_ID} className={`${s.contentText} ${s.anchorTarget}`} aria-labelledby={`${ALL_GUIDES_ID}-titulo`}>
+        <h2 id={`${ALL_GUIDES_ID}-titulo`} className={s.contentH2}>
+          Todos os guias de {d.name}
+        </h2>
         {/* Same cards as /destinos (06/12/2026), in the order people look for them. */}
         <GuideCards pages={byIntent(hub.pages)} />
       </section>
@@ -151,7 +141,7 @@ export default async function CityHub({ params }: { params: Params }) {
         <h2 className={s.contentH2}>Seu roteiro de {d.shortName}</h2>
         <p>Diga quem vai, quantos dias e quanto quer gastar. A gente monta a viagem inteira saindo da sua cidade.</p>
         <Link className={s.btn} href={`/planejar?${tripQuery({ ...DEFAULTS, destino })}`}>
-          Montar minha viagem para {d.name}
+          Montar meu roteiro
         </Link>
       </aside>
     </article>
