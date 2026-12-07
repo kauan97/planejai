@@ -51,11 +51,15 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                   {t.buildTrip}
                 </Link>
               </li>
-              <li>
-                <Link href={localePath(lang, "/")} prefetch={false}>
-                  {t.tellTrip}
-                </Link>
-              </li>
+              {/* "Conte sua viagem" goes straight to the free-text box on the home (07/12/2026: it pointed at "/", which did
+                  nothing on the home). Spanish has no free text yet (stage E4), so no item there. */}
+              {lang === "pt" && (
+                <li>
+                  <Link href="/#conte" prefetch={false}>
+                    {t.tellTrip}
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
           <div>

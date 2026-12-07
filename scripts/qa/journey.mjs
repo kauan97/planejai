@@ -165,15 +165,27 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: strip && !aside && opened, detail: `faixa ${strip}, lateral ${aside}, slide ${opened}` };
   });
 
-  // "Quando e por quanto tempo?": the days count is the first thing in the card; a long weekend fills the dates.
-  await check(b, "Quando: dias em destaque e feriadão em um toque", async () => {
+  // "Quando você pode ir?" (07/12/2026): month window + "Só em feriadão" gives long-weekend suggestions as radio cards.
+  await check(b, "Quando: janela de meses e Só em feriadão sugere feriadões", async () => {
     const card = `document.querySelector("[aria-labelledby=quando]")`;
-    const days = await b.until(`/\\d+ dias/.test(${card}?.querySelector("[class*=whenDays]")?.textContent ?? "")`);
-    await b.ev(`${card}.querySelector("[class*=weekendChip]")?.click()`);
-    const filled = await b.until(`!!${card}.querySelector("input[type=date]")?.value && /\\(/.test(${card}.querySelector("[class*=whenSummary]")?.textContent ?? "")`);
+    await b.until(`!!${card}`);
+    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Só em feriadão")?.click()`);
+    const cards = await b.until(`${card}.querySelectorAll("[role=radiogroup] [role=radio]").length > 0`);
+    const checked = await b.until(`!!${card}.querySelector("[role=radio][aria-checked=true]")`);
     await b.ev(`${card}.scrollIntoView({ block: "start" })`);
     await b.shot("formulario-quando-feriadao");
-    return { ok: days && filled, detail: await b.ev(`${card}.querySelector("[class*=whenSummary]")?.innerText.replace(/\\n/g, " ") ?? ""`) };
+    return { ok: cards && checked, detail: await b.ev(`[...${card}.querySelectorAll("[role=radio]")].map((x) => x.innerText.split("\\n")[0]).join(" | ")`) };
+  });
+
+  // Interview text (07/12/2026): semester, long weekend, pregnant, "a city in SC" → recommend; what we cannot use is said.
+  await b.go("/");
+  await b.ev(setField("textarea", "Ano que vem, quero ir pra uma cidade de sc que tenha as melhores praias. planejo ir com minha namorada gravida no primeiro semestre do ano que vem. precisa ser em feriado prolongado e de preferencia dias ensolarados."));
+  await wait(300);
+  await b.ev(`document.querySelector("form button[type=submit]").click()`);
+  await b.until(`/Gestante/.test(document.querySelector("[role=status]")?.innerText ?? "")`, 20000);
+  await check(b, "Texto da entrevista: Gestante, feriadão, menos chuva e o que não deu para usar", async () => {
+    const card = await b.ev(`document.querySelector("[role=status]")?.innerText ?? ""`);
+    return { ok: /Gestante/.test(card) && /feriad/i.test(card) && /chuva/i.test(card) && /Não consegui usar/.test(card), detail: card.replace(/\n+/g, " | ").slice(0, 220) };
   });
 
   // "Não quero perder": search in the form, pick a place and a neighborhood; they become chips and go in the URL.
@@ -196,6 +208,14 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: /Hercílio/.test(chips) && /Jurerê/.test(chips), detail: chips };
   });
   await b.go(`${ITINERARY}&quero=bairro-jurere,ponte-hercilio-luz`);
+  // First itinerary on this device: the 3-card tour opens by itself; "Pular" closes it and it does not come back.
+  await check(b, "Tour do roteiro: abre na primeira vez e Pular fecha", async () => {
+    const opened = await b.until(`/Passo 1 de 3/.test(document.querySelector("dialog[open]")?.innerText ?? "")`, 20000);
+    await b.shot("roteiro-tour");
+    await b.ev(`[...document.querySelectorAll("dialog[open] button")].find((x) => x.textContent.trim() === "Pular")?.click()`);
+    const closed = await b.until(`!document.querySelector("dialog[open]")`);
+    return { ok: opened && closed && (await b.ev(`localStorage.getItem("planejai:tour-roteiro") === "1"`)) };
+  });
   await check(b, "Não quero perder: o roteiro traz os pedidos com o selo", async () => {
     await b.until(`document.querySelectorAll("[class*=requestedBadge]").length >= 2`);
     const names = await b.ev(`[...document.querySelectorAll("[class*=requestedBadge]")].map((x) => x.closest("[class*=stopBody]")?.querySelector("[class*=stopName]")?.textContent).join(" | ")`);
@@ -214,6 +234,19 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   const names = () => b.ev(`[...${day2}.querySelectorAll("[class*=stopName]")].map((e) => e.textContent).join(" | ")`);
   await b.until(`document.querySelectorAll("section[id^=dia-]").length === 4`, 30000);
   await check(b, "Roteiro carregou (dias e paradas)", async () => ({ ok: (await b.ev(`document.querySelectorAll("section[id^=dia-]").length`)) === 4, detail: await names() }));
+  // Phones (07/12/2026): days 2+ start as a preview; "Dia 3" in the day bar opens the day before the jump.
+  await check(b, "Celular: dias 2+ recolhidos com prévia, Dia 3 na barra abre o dia", async () => {
+    const previews = await b.ev(`document.querySelectorAll("section[id^=dia-] [class*=dayPreview]").length`);
+    await b.ev(`document.querySelector("a[href='#dia-3']")?.click()`);
+    const opened = await b.until(`!document.querySelector("#dia-3")?.className.includes("dayCollapsed")`);
+    await wait(800);
+    await b.shot("roteiro-dia-3-aberto");
+    return { ok: previews >= 2 && opened, detail: `${previews} prévias` };
+  });
+  await check(b, "Celular: Resumo e Orçamento fechados com uma linha", async () => ({
+    ok: (await b.ev(`document.querySelector("#resumo")?.className.includes("sectionCollapsed") && document.querySelector("#orcamento")?.className.includes("sectionCollapsed")`)) === true,
+    detail: await b.ev(`document.querySelector("#orcamento [class*=sectionPeek]")?.innerText.replace(/\n/g, " ") ?? ""`),
+  }));
   const beforeSwap = await names();
   await b.until(`!!${day2}?.querySelector("a[title^=Trocar]")`, 15000);
   await b.ev(`${day2}.querySelector("a[title^=Trocar]").click()`);
@@ -251,9 +284,13 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   }));
   await b.shot("menu-avisar");
   await b.ev(`document.querySelector("dialog[open] button[aria-label=Fechar]")?.click()`);
-  await openMenu();
-  await b.ev(`(() => { const a = [...document.querySelectorAll("dialog[open] a")].find((x) => x.textContent.includes("Guardar nas ideias")); a?.click(); })()`);
-  await b.until(`document.querySelectorAll("#ideias li").length > 0`);
+  // The report dialog must be gone before the menu opens again, or the click lands on the old one (flaky, 07/12/2026).
+  await b.until(`!document.querySelector("dialog[open]")`);
+  for (let tries = 0; tries < 3 && !(await b.ev(`document.querySelectorAll("#ideias li").length > 0`)); tries++) {
+    await openMenu();
+    await b.ev(`(() => { const a = [...document.querySelectorAll("dialog[open] a")].find((x) => x.textContent.includes("Guardar nas ideias")); a?.click(); })()`);
+    await b.until(`document.querySelectorAll("#ideias li").length > 0`);
+  }
   await check(b, "Guardar nas ideias", async () => ({ ok: (await b.ev(`document.querySelectorAll("#ideias li").length`)) > 0, detail: await b.ev(`document.querySelector("#ideias li strong")?.textContent ?? ""`) }));
   await b.ev(`(() => { const b2 = [...${day2}.querySelectorAll("button")].find((x) => x.textContent.includes("Adicionar um lugar")); b2?.click(); })()`);
   await wait(300);
@@ -318,6 +355,9 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const booking = await b.ev(`[...document.querySelectorAll("[class*=offerBtn]")].find((a) => a.textContent.includes("Booking"))?.href ?? ""`);
     return { ok: /Booking/.test(labels) && /Google Voos/.test(labels) && booking.includes("checkin="), detail: labels };
   });
+  // The Resumo starts closed on phones (07/12/2026): open it, as the traveler would, before "Informar".
+  await b.ev(`document.querySelector("#resumo [class*=sectionPeek][aria-expanded=false]")?.click()`);
+  await wait(300);
   await b.ev(click("Informar"));
   await wait(400);
   await b.ev(`document.querySelector("form details")?.setAttribute("open", "")`);
@@ -398,6 +438,26 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await b.until(`[...document.querySelectorAll("a")].some((x) => x.textContent.trim() === "Desfazer alterações")`, 10000);
     const link = await b.ev(`[...document.querySelectorAll("a")].find((x) => x.textContent.trim() === "Desfazer alterações")?.getAttribute("href") ?? ""`);
     return { ok: link.length > 0, detail: link.slice(0, 80) };
+  });
+  // 07/12: "Desfazer" asks first (interview); "Manter" keeps the edit.
+  await check(b, "Desfazer pede confirmação e Manter não desfaz", async () => {
+    const before = await b.ev("location.search");
+    await b.ev(`[...document.querySelectorAll("a")].find((x) => x.textContent.trim() === "Desfazer alterações")?.click()`);
+    const asked = await b.until(`/Desfazer suas mudanças/.test(document.querySelector("dialog[open]")?.innerText ?? "")`);
+    await b.shot("roteiro-desfazer-confirmar");
+    await b.ev(`[...document.querySelectorAll("dialog[open] button")].find((x) => x.textContent.trim() === "Manter")?.click()`);
+    const kept = (await b.until(`!document.querySelector("dialog[open]")`)) && (await b.ev("location.search")) === before;
+    return { ok: asked && kept };
+  });
+  // 07/12: Personalizar has "Quanto gastar" with a live verdict.
+  await check(b, "Personalizar: orçamento com veredito na hora", async () => {
+    if (!(await b.ev(`!!document.querySelector("#personalizar-orcamento")`))) await b.ev(`[...document.querySelectorAll("button")].find((x) => /Personalizar/.test(x.textContent))?.click()`);
+    await b.until(`!!document.querySelector("#personalizar-orcamento")`);
+    await b.ev(setField("#personalizar-orcamento", "1000"));
+    const verdict = await b.until(`/Não fecha|apertado|Cabe/.test(document.querySelector("#personalizar-orcamento")?.closest("[class*=tuneGroup]")?.innerText ?? "")`);
+    await b.ev(`document.querySelector("#personalizar-orcamento")?.scrollIntoView({ block: "center" })`);
+    await b.shot("personalizar-orcamento");
+    return { ok: verdict, detail: await b.ev(`document.querySelector("#personalizar-orcamento")?.closest("[class*=tuneGroup]")?.querySelector("[role=status]")?.textContent ?? ""`) };
   });
   // 05/12: combined trip (stage A): one title for both cities, the drive on the moving day, a lodging per city.
   await b.go("/roteiro?destino=florianopolis&com=bombinhas&dias=7&de=4106902&chegada=own_car&mes=3", 12000);
@@ -521,7 +581,7 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
       const invite = await b.ev(`!!document.querySelector("a[href^='/planejar?']")`);
       const extra = await b.ev(overflow);
       // 01/12: the byline says "Conteúdo revisado por…" and never mentions AI or open data.
-      const byline = await b.ev(`[...document.querySelectorAll("p")].find((p) => /revisado por/.test(p.textContent))?.textContent ?? ""`);
+      const byline = await b.ev(`[...document.querySelectorAll("p, li")].find((p) => /revisado por/.test(p.textContent))?.textContent ?? ""`);
       const bylineOk = /Conteúdo revisado por/.test(byline) && !/\bIA\b|dados abertos/.test(byline);
       return { ok: /BreadcrumbList/.test(ld) && /Article/.test(ld) && invite && extra <= 0 && bylineOk, detail: `${ld} · convite ${invite} · sobra ${extra}px · assinatura ${bylineOk}` };
     });

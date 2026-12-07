@@ -1,6 +1,6 @@
 # Roteiro SC: contexto do projeto
 
-O Claude Code carrega este arquivo sozinho em toda sessão aberta nesta pasta. Atualizado em 08/11/2026.
+O Claude Code carrega este arquivo sozinho em toda sessão aberta nesta pasta. Atualizado em 07/12/2026.
 
 **Fonte de verdade:** [especificacao-planejador-viagens.md](especificacao-planejador-viagens.md). Este arquivo resume a especificação e registra o que mudou depois dela. Se um pedido contradisser a especificação, aponte a contradição antes de seguir.
 
@@ -26,6 +26,12 @@ Vem do [prompt-mestre.md](prompt-mestre.md).
 - **Ajuste fino pelo uso (06/12/2026):** com o feedback e os reportes de erro no ar, as lacunas de dados e curadoria são resolvidas pelo Claude e depois ajustadas pelo que os usuários reportarem, sem esperar revisão do tech lead.
 - **Dia mais leve (06/12/2026):** quase toda viagem longa ganha um dia mais calmo no meio já na primeira montagem (`lightDays` em `engine.ts`), com selo e "Prefiro o ritmo normal" num toque.
 - **D1 (06/12/2026):** o tech lead liberou usar o D1 para o que fizer sentido (link curto, reportes, avaliações), sem dado pessoal e com prazo de validade; desenho em `docs/desenho-d1-gravacao.md`.
+- **Entrevista de 07/12/2026 (plano aplicado; ver `docs/CONTEXTO.md`):**
+  - **Estado novo na URL:** `meses` (janela de meses), `feriado`, `sol`, `gest` e `inclui`.
+  - **Gestante (`gest=1`):** é dado sensível. Nunca vai para o D1, `/api/evento` ou link curto. No motor, segue as regras de criança pequena, sem trilha nem degustação.
+  - **Caixa de datas:** "janela + feriadão", com `candidatePeriods` em `dates.ts` e o clima mensal em `RUNTIME_CLIMATE`.
+  - **"Incluir" no Personalizar:** só tipos com pelo menos 1 item curado em `experiences.json`.
+  - **Feito também:** o orçamento no Personalizar, os dias 2+ recolhidos no celular (só CSS, o PDF sai completo), o tour de 1º acesso (`RoteiroTour.tsx`) e o checklist "Reservar sua viagem" (status no `localStorage`).
 - **Simplicidade (30/11/2026):** o app tem que ser intuitivo para uma família no celular. Função nova entra escondida no toque (⋯, "Por que aqui?", acordeão), não como mais um bloco fixo na tela; o 1º dia do roteiro aparece na primeira tela do celular.
   - Quando usar: ao desenhar uma jornada ou um componente novo e depois de uma entrega visual relevante.
   - Quando não usar: em mudança pequena, porque cada revisão consome a cota do Claude Pro.

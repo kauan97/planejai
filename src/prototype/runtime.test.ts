@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DESTINATION_IDS, DESTINATIONS, LISTED_IDS, type DestinationId } from "../data/destinations";
-import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, destinationPreview, PREVIEW_PICKS, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
+import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, climateSummary, destinationPreview, PREVIEW_PICKS, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
 
 const fresh = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeRuntime(buildRuntime(DESTINATIONS[id]))]));
 const freshExtras = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeExtras(buildExtras(DESTINATIONS[id]))]));
@@ -26,7 +26,8 @@ describe("runtime files (run npm run data:runtime when these fail)", () => {
   it("publishes the same bytes as a hashed static asset, listed in the manifest", () => {
     const assets = Object.fromEntries(DESTINATION_IDS.map((id) => [id, assetName(id, fresh[id]!)]));
     const counts = Object.fromEntries(DESTINATION_IDS.map((id) => [id, placeCount(JSON.parse(fresh[id]!) as RuntimeData)]));
-    expect(readFileSync("src/prototype/runtime/manifest.ts", "utf8")).toBe(manifestSource(assets, counts, originAssets, extrasAssets));
+    const climate = Object.fromEntries(DESTINATION_IDS.map((id) => [id, climateSummary(JSON.parse(fresh[id]!) as RuntimeData)]));
+    expect(readFileSync("src/prototype/runtime/manifest.ts", "utf8")).toBe(manifestSource(assets, counts, originAssets, extrasAssets, climate));
     for (const [id, name] of Object.entries(assets)) {
       const path = join(PUBLIC_DATA_DIR, name);
       expect(existsSync(path)).toBe(true);

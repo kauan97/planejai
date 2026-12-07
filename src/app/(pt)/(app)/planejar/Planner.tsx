@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { longWeekends, peaksOf, tripEnd } from "@/prototype/dates";
+import { candidatePeriods, peaksOf, tripEnd, type Period } from "@/prototype/dates";
+import { RUNTIME_CLIMATE } from "@/prototype/runtime/manifest";
 import type { TripParams } from "@/prototype/params";
 import { tripQuery } from "@/prototype/query";
 import { pendingQuiz, SKIP_FROM, toggleOption } from "@/prototype/quiz";
@@ -191,26 +192,71 @@ const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T
 /** Hash that opens the form scrolled to the dates (link "Escolher outras datas" in the itinerary). */
 export const DATES_ANCHOR = "datas";
 
+/** Monthly rain and sea for the form (manifest): the destination's, or the mean of the listed cities for "Me recomende". */
+function climateOf(destino: TripParams["destino"]) {
+  const ids = destino === "auto" ? (LISTED_IDS as readonly DestinationId[]) : [destino as DestinationId];
+  const rows = ids.map((id) => RUNTIME_CLIMATE[id]).filter(Boolean);
+  const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+  return {
+    rainOf: (m: number) => mean(rows.map((r) => r.rain[m - 1]!)),
+    seaOf: (m: number) => {
+      const seas = rows.flatMap((r) => (r.sea[m - 1] == null ? [] : [r.sea[m - 1]!]));
+      // "Me recomende": the beach cities' sea (inland ones have none).
+      return seas.length ? mean(seas) : null;
+    },
+  };
+}
+
+/**
+ * "Quando você pode ir?" (07/12/2026, interview: the old card mixed a "Feriadão = 4 days" preset, one month only,
+ * exact dates and a row of long weekends). One model: a window of months (multi-select, with shortcuts), "Só em
+ * feriadão" and "menos chuva"; below, up to 3 suggestions, best first, the first one applied. Exact dates stay one
+ * tap away. Without a holiday, a suggestion is a month: the engine picks the days in it and says why.
+ */
 function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: Partial<TripParams>) => void; icons: PlannerIcons }) {
   const { t, T, lang, locale } = useI18n();
   const L = t.planner;
-  const [mode, setMode] = useState<"month" | "dates">(trip.inicio ? "dates" : "month");
   const today = todayIso();
   const tomorrow = tripEnd(today, 2);
-  const weekends = useMemo(() => longWeekends(today, 4, lang), [today, lang]);
   const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale, { timeZone: "UTC", ...opts }).format(new Date(`${iso}T12:00:00Z`)).replace(/\./g, "");
   const range = (start: string, last: string) => {
     const sameMonth = start.slice(0, 7) === last.slice(0, 7);
     return `${L.summaryRange(fmt(start, sameMonth ? { day: "numeric" } : { day: "numeric", month: "short" }), fmt(last, { day: "numeric", month: "short" }))} (${fmt(start, { weekday: "short" })}–${fmt(last, { weekday: "short" })})`;
   };
+  const monthName = (m: number) => fmt(`2026-${String(m).padStart(2, "0")}-15`, { month: "long" });
+  const picked = trip.meses.length ? trip.meses : [trip.mes];
+  const climate = useMemo(() => climateOf(trip.destino), [trip.destino]);
+  const days = trip.dias;
+  const periods = useMemo(
+    () => candidatePeriods({ months: picked, days, holiday: trip.feriado, sunny: trip.sol, gest: trip.gest, today, rainOf: climate.rainOf, seaOf: climate.seaOf, lang }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [picked.join(","), days, trip.feriado, trip.sol, trip.gest, today, climate, lang],
+  );
+  const matches = (p: Period) => (trip.feriado ? trip.inicio === p.start : !trip.inicio && trip.mes === Number(p.start.slice(5, 7)));
+  const [exact, setExact] = useState(() => Boolean(trip.inicio) && !trip.feriado);
   const end = trip.inicio ? tripEnd(trip.inicio, trip.dias) : null;
   const peaks = trip.inicio ? peaksOf(trip.inicio, trip.dias, lang) : [];
   const setDays = (n: number) => update({ dias: Math.min(MAX_DAYS, Math.max(1, n)) });
-  const switchMode = (next: "month" | "dates") => {
-    setMode(next);
-    if (next === "month" && trip.inicio) update({ inicio: undefined });
+  const apply = (p: Period, extra = 0) =>
+    update(trip.feriado ? { inicio: p.start, dias: p.days + extra, mes: Number(p.start.slice(5, 7)) } : { inicio: undefined, mes: Number(p.start.slice(5, 7)) });
+  // The first suggestion is applied by itself (the traveler only taps to change it): a picked that no longer holds
+  // the chosen period moves to its best one. Exact dates are left alone.
+  const holidayExtra = trip.feriado && trip.inicio ? Math.max(0, trip.dias - (periods.find((p) => p.start === trip.inicio)?.days ?? trip.dias)) : 0;
+  useEffect(() => {
+    if (exact || !periods.length || periods.some(matches)) return;
+    if (!trip.feriado && picked.length === 1 && !trip.inicio) return; // one month: the engine picks the days
+    apply(periods[0]!);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [periods, exact]);
+  const setWindow = (months: number[]) => {
+    const sorted = [...new Set(months)].sort((a, b) => a - b);
+    // `mes` follows the picked (the engine and the summary read it); an empty picked keeps the last month.
+    if (!sorted.length) return;
+    update({ meses: sorted.length > 1 ? sorted : [], mes: sorted.includes(trip.mes) ? trip.mes : sorted[0]!, inicio: trip.feriado ? trip.inicio : undefined });
   };
-  const monthName = fmt(`2026-${String(trip.mes).padStart(2, "0")}-15`, { month: "long" });
+  const toggleMonth = (m: number) => setWindow(picked.includes(m) ? picked.filter((x) => x !== m) : [...picked, m]);
+  const shortcut = L.shortcuts.find((sc) => sc.months.length === picked.length && sc.months.every((m) => picked.includes(m)));
+  const pct = (v: number | null) => (v === null ? null : Math.round(v * 100));
 
   // "Escolher outras datas" in the itinerary links here with #datas: after the screen transition, glide to
   // this card and light it for a moment (an id the router does not know, so it does not jump there first).
@@ -219,7 +265,7 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
   useEffect(() => {
     if (location.hash !== `#${DATES_ANCHOR}`) return;
     // Came to give dates ("Já tem as datas?", "Escolher outras datas"): open the departure/return pane.
-    setMode("dates");
+    setExact(true);
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = setTimeout(() => {
       card.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
@@ -228,6 +274,8 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
     }, reduced ? 0 : 350);
     return () => clearTimeout(timer);
   }, []);
+
+  const summary = trip.inicio && end ? range(trip.inicio, end) : L.summaryMonth(monthName(trip.mes));
 
   return (
     <div
@@ -240,44 +288,17 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
     >
       <span id="quando" className={`${s.label} ${s.labelIcon}`}>
         {icons.when}
-        {L.when}
+        {L.windowLabel}
       </span>
       <p className={s.whenSummary} aria-live="polite">
         <strong key={trip.dias} className={s.whenDays}>
           {L.daysCount(trip.dias)}
         </strong>
-        <span>{trip.inicio && end ? range(trip.inicio, end) : L.summaryMonth(monthName)}</span>
+        <span>{summary}</span>
       </p>
 
-      <div className={s.chips} role="group" aria-label={L.durationAria}>
-        {L.presets.map((p) => (
-          <button key={p.days} type="button" className={s.chip} aria-pressed={trip.dias === p.days} onClick={() => setDays(p.days)}>
-            {p.label}
-            <span className={s.chipCount}>{p.days}</span>
-          </button>
-        ))}
-      </div>
-      <Stepper icons={icons} label={L.adjustDays} value={trip.dias} min={1} max={MAX_DAYS} onChange={setDays} />
-
-      <div className={s.segmented} role="group" aria-label={L.modeAria}>
-        <button type="button" aria-pressed={mode === "month"} onClick={() => switchMode("month")}>
-          {L.modeMonth}
-        </button>
-        <button type="button" aria-pressed={mode === "dates"} onClick={() => switchMode("dates")}>
-          {L.modeDates}
-        </button>
-      </div>
-
-      <div key={mode} className={`${s.whenPane} ${mode === "dates" ? s.whenPaneDates : ""}`}>
-        {mode === "month" ? (
-          <div className={s.chips} role="group" aria-label={L.monthAria}>
-            {L.months.map((m, i) => (
-              <button key={m} type="button" className={s.chip} aria-pressed={trip.mes === i + 1} onClick={() => update({ mes: i + 1, inicio: undefined })}>
-                {m}
-              </button>
-            ))}
-          </div>
-        ) : (
+      {exact ? (
+        <div className={s.stackSm}>
           <div className={s.whenDates}>
             <label className={s.whenDate}>
               <span className={`${s.small} ${s.muted}`}>{L.departure}</span>
@@ -286,7 +307,7 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
                 className={s.input}
                 min={tomorrow}
                 value={trip.inicio ?? ""}
-                onChange={(e) => update(e.target.value ? { inicio: e.target.value, mes: Number(e.target.value.slice(5, 7)) } : { inicio: undefined })}
+                onChange={(e) => update(e.target.value ? { inicio: e.target.value, mes: Number(e.target.value.slice(5, 7)), meses: [], feriado: false } : { inicio: undefined })}
               />
             </label>
             <label className={s.whenDate}>
@@ -304,31 +325,109 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
               />
             </label>
           </div>
-        )}
-      </div>
-
-      {weekends.length > 0 && (
-        <div className={s.stackSm}>
-          <span className={`${s.small} ${s.muted}`}>{L.longWeekends}</span>
-          <div className={s.weekendRow} role="group" aria-label={L.longWeekends}>
-            {weekends.map((w) => (
-              <button
-                key={w.start}
-                type="button"
-                className={s.weekendChip}
-                aria-pressed={trip.inicio === w.start && trip.dias === w.days}
-                onClick={() => {
-                  setMode("dates");
-                  update({ inicio: w.start, dias: w.days, mes: Number(w.start.slice(5, 7)) });
-                }}
-              >
-                <strong>{w.name}</strong>
-                <span>{range(w.start, tripEnd(w.start, w.days))}</span>
-                <span>{L.longWeekendDays(w.days, w.bridge)}</span>
-              </button>
-            ))}
-          </div>
+          <button
+            type="button"
+            className={`${s.linkBtn} ${s.tapTarget}`}
+            onClick={() => {
+              setExact(false);
+              update({ inicio: undefined });
+            }}
+          >
+            {L.backToWindow}
+          </button>
         </div>
+      ) : (
+        <>
+          <div className={s.stackSm}>
+            <span className={`${s.small} ${s.muted}`}>{L.windowHint}</span>
+            <div className={s.chips} role="group" aria-label={L.monthAria}>
+              {L.months.map((m, i) => (
+                <button key={m} type="button" className={s.chip} aria-pressed={picked.includes(i + 1)} onClick={() => toggleMonth(i + 1)}>
+                  {m}
+                </button>
+              ))}
+            </div>
+            <div className={s.chips} role="group" aria-label={L.shortcutsAria}>
+              {L.shortcuts.map((sc) => (
+                <button key={sc.label} type="button" className={`${s.chip} ${s.chipQuiet}`} aria-pressed={shortcut === sc} onClick={() => setWindow(sc.months)}>
+                  {sc.label}
+                </button>
+              ))}
+            </div>
+            {shortcut?.note && <p className={`${s.small} ${s.muted}`}>{shortcut.note}</p>}
+          </div>
+
+          <div className={s.chips}>
+            <button type="button" className={s.chip} aria-pressed={trip.feriado} onClick={() => update({ feriado: !trip.feriado, inicio: undefined })}>
+              {L.onlyHolidays}
+            </button>
+            <button type="button" className={s.chip} aria-pressed={trip.sol} onClick={() => update({ sol: !trip.sol })} title={L.sunnyHint}>
+              {L.sunny}
+            </button>
+          </div>
+
+          {!trip.feriado && (
+            <div className={s.stackSm}>
+              <span className={`${s.small} ${s.muted}`}>{L.howManyDays}</span>
+              <div className={s.chips} role="group" aria-label={L.durationAria}>
+                {L.presets.map((p) => (
+                  <button key={p.days} type="button" className={s.chip} aria-pressed={trip.dias === p.days} onClick={() => setDays(p.days)}>
+                    {p.label}
+                    <span className={s.chipCount}>{p.days}</span>
+                  </button>
+                ))}
+              </div>
+              <Stepper icons={icons} label={L.adjustDays} value={trip.dias} min={1} max={MAX_DAYS} onChange={setDays} />
+            </div>
+          )}
+
+          {(trip.feriado || picked.length > 1) && (
+            <div className={s.stackSm}>
+              <span className={`${s.small} ${s.muted}`}>
+                <strong>{L.suggestions}</strong> · {trip.feriado ? L.suggestionsHolidays : L.suggestionsMonths}
+              </span>
+              {periods.length === 0 ? (
+                <p className={`${s.small} ${s.noteText}`} role="status">
+                  {L.noHolidays}
+                </p>
+              ) : (
+                <div className={s.periodList} role="radiogroup" aria-label={L.suggestions}>
+                  {periods.map((p) => {
+                    const on = matches(p);
+                    const rain = pct(p.rain);
+                    const facts = [rain === null ? null : L.rainLine(rain), p.sea === null ? null : L.seaLine(Math.round(p.sea)), p.peaks.length ? L.peakTag(p.peaks.join(T.and)) : null].filter(Boolean);
+                    return (
+                      <button key={p.start} type="button" role="radio" aria-checked={on} className={s.periodCard} onClick={() => apply(p)}>
+                        <strong>{p.holiday ? `${p.holiday} · ${range(p.start, tripEnd(p.start, p.days))}` : monthName(Number(p.start.slice(5, 7)))}</strong>
+                        {p.holiday && <span>{L.longWeekendDays(p.days, p.bridge)}{p.optional ? ` · ${L.optionalDayOff}` : ""}</span>}
+                        <span className={p.peaks.length ? s.periodPeak : s.muted}>{facts.join(" · ")}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {trip.feriado && trip.inicio && periods.some(matches) && (
+                <div className={s.chips}>
+                  <button
+                    type="button"
+                    className={s.chip}
+                    aria-pressed={holidayExtra > 0}
+                    onClick={() => {
+                      const p = periods.find(matches)!;
+                      apply(p, holidayExtra > 0 ? 0 : 1);
+                    }}
+                  >
+                    {L.extraDay}
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          <button type="button" className={`${s.linkBtn} ${s.tapTarget}`} style={{ justifySelf: "start" }} onClick={() => setExact(true)}>
+            {L.exactDates}
+          </button>
+        </>
       )}
 
       {peaks.length > 0 && (
@@ -501,6 +600,10 @@ function TripForm({
           </button>
           <button type="button" className={s.chip} aria-pressed={trip.mobilidade} onClick={() => update({ mobilidade: !trip.mobilidade })}>
             {L.mobility}
+          </button>
+          {/* Pregnancy (07/12/2026): read from the text or ticked here, and removed in one tap. */}
+          <button type="button" className={s.chip} aria-pressed={trip.gest} onClick={() => update({ gest: !trip.gest })}>
+            {L.pregnant}
           </button>
         </div>
       </div>

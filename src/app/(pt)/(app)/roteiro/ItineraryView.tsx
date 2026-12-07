@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { flushSync } from "react-dom";
+import { RoteiroTour, useFirstTour } from "./RoteiroTour";
 import { Fragment, useCallback, useContext, useEffect, useRef, useState, ViewTransition, type AnchorHTMLAttributes, type ReactNode } from "react";
 import type { RuntimePhoto as Photo, RuntimePlace as Candidate } from "@/prototype/runtime";
 import {
@@ -44,6 +46,7 @@ import {
   type Slot,
   type Stop,
   itineraryCosts,
+  includeOptions,
 } from "@/prototype/engine";
 import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { stripSource } from "@/content/reason";
@@ -56,7 +59,7 @@ import { useI18n } from "@/i18n/context";
 import type { Lang } from "@/i18n/lang";
 import type { UiText } from "@/i18n/ui/pt";
 import { tripQuery } from "@/prototype/query";
-import { toggleOption, tuneQuiz } from "@/prototype/quiz";
+import { toggleOption, tuneQuiz, type QuizScreen } from "@/prototype/quiz";
 import type { TripParams } from "@/prototype/params";
 import { destinoOf } from "@/prototype/recommend";
 import { Icon, type IconName } from "../_ui/Icon";
@@ -79,6 +82,7 @@ import { buildCombo, comboCosts, comboMinDays, comboPair, noCarChosen, type Comb
 import { DAY_COLORS, TripMap, type TripMapDay } from "./TripMap";
 import { Actions, viewLink } from "./Actions";
 import { Logo } from "../_ui/Logo";
+import { ConfirmDialog } from "../_ui/ConfirmDialog";
 import { ENGAGED_EVENT, FeedbackBox, type FeedbackSignal } from "./FeedbackBox";
 import { currentShortLink, loadQr, qrSvg, SHORT_LINK_EVENT, type ShortLink } from "./short-link";
 import { nextInRing, swapRing } from "./swap-ring";
@@ -121,6 +125,111 @@ export const noteEdit = (text: string, anchor: string | null = null) => {
   pendingEditAnchor = anchor;
 };
 
+const ALL_DAYS_KEY = "planejai:dias-abertos";
+
+type BookItem = { text: string; links: BookingLink[]; kind: OfferKind; booked: boolean };
+/** Booking status per trip on this device (never in the URL nor on the server). */
+const BOOKED_KEY = "planejai:reservado:v1";
+const readBooked = (key: string): string[] => {
+  try {
+    const all = JSON.parse(localStorage.getItem(BOOKED_KEY) ?? "{}") as Record<string, string[]>;
+    return Array.isArray(all[key]) ? all[key] : [];
+  } catch {
+    return [];
+  }
+};
+const writeBooked = (key: string, kinds: string[]) => {
+  try {
+    const all = JSON.parse(localStorage.getItem(BOOKED_KEY) ?? "{}") as Record<string, string[]>;
+    if (kinds.length) all[key] = kinds;
+    else delete all[key];
+    localStorage.setItem(BOOKED_KEY, JSON.stringify(all));
+  } catch {}
+};
+
+/**
+ * "Reservar sua viagem" (interview, 07/12/2026; product, UX and revenue reviews): not a shop, a checklist. Each item
+ * says "Falta reservar" or "Já tenho"; while it is missing, the same buttons as its block (at most 2, fixed order,
+ * ★ only on a partner link). The "Reserve pelos links…" disclosure only when a partner is in the list.
+ */
+function BookChecklist({ items, storageKey, anyPartner }: { items: BookItem[]; storageKey: string; anyPartner: boolean }) {
+  const { t } = useI18n();
+  const B = t.itinerary.book;
+  const [marked, setMarked] = useState<string[]>([]);
+  useEffect(() => setMarked(readBooked(storageKey)), [storageKey]);
+  const toggle = (kind: string) => {
+    const next = marked.includes(kind) ? marked.filter((k) => k !== kind) : [...marked, kind];
+    setMarked(next);
+    writeBooked(storageKey, next);
+  };
+  const done = items.filter((x) => x.booked || marked.includes(`${x.kind}:${x.text}`)).length;
+  return (
+    <section className={`${s.card} ${s.stack} ${s.noPrint}`} aria-labelledby="reservar-titulo">
+      <div className={s.between}>
+        <h2 id="reservar-titulo" className={s.h3}>
+          {B.title}
+        </h2>
+        <span className={`${s.small} ${s.muted}`}>{B.progress(done, items.length)}</span>
+      </div>
+      {anyPartner && (
+        <p className={`${s.small} ${s.reserveHere}`} style={{ margin: 0 }}>
+          <Icon name="heart" size={16} />
+          <span>{t.offers.reserveHere}</span>
+        </p>
+      )}
+      <ul className={s.bookList}>
+        {items.map((item) => {
+          const id = `${item.kind}:${item.text}`;
+          const isDone = item.booked || marked.includes(id);
+          return (
+            <li key={id} className={isDone ? s.bookDone : undefined}>
+              <div className={s.bookHead}>
+                <Icon name={isDone ? "check" : OFFER_ICON[item.kind]} size={18} />
+                <span>
+                  {item.text}
+                  {!isDone && <span className={`${s.tiny} ${s.bookMissing}`}>{B.missing}</span>}
+                </span>
+              </div>
+              <div className={s.bookActions}>
+                {!isDone &&
+                  item.links.slice(0, 2).map((l) => <OfferLink key={l.id} link={l} kind={item.kind} className={s.offerBtn} star where="lista" />)}
+                {item.booked ? (
+                  <span className={`${s.small} ${s.muted}`}>{B.fromBooking}</span>
+                ) : (
+                  <button type="button" className={`${s.chip} ${s.bookStatus}`} aria-pressed={isDone} onClick={() => toggle(id)}>
+                    {isDone ? B.have : B.markHave}
+                  </button>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+/** Sections that start closed on phones (07/12/2026). */
+const COLLAPSIBLE = ["resumo", "orcamento"];
+
+/** Phones only (CSS): the one-line peek of a closed section and the tap that opens it. */
+function SectionPeek({ open, onToggle, text }: { open: boolean; onToggle: () => void; text: string }) {
+  const { t } = useI18n();
+  return (
+    <button type="button" className={`${s.sectionPeek} ${s.noPrint}`} aria-expanded={open} onClick={onToggle}>
+      <span>{text}</span>
+      <span className={s.dayPreviewOpen}>
+        {open ? t.itinerary.closeSection : t.itinerary.openSection}
+        <Icon name="chevronDown" size={16} />
+      </span>
+    </button>
+  );
+}
+/** "dia-3" or "parada-3-lunch" → 3. */
+const dayOfAnchor = (anchor: string): number | null => {
+  const m = /^(?:dia|parada)-(\d+)/.exec(anchor);
+  return m ? Number(m[1]) : null;
+};
+
 function StateLink({ href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   const replace = useContext(ReplaceContext);
   return (
@@ -137,6 +246,29 @@ function StateLink({ href, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & 
   );
 }
 
+
+/**
+ * "Desfazer alterações" with a question first (07/12/2026, interview): one tap used to drop every swap and
+ * adjustment. Still a real link (open in a new tab keeps working); a plain click opens the one ConfirmDialog of
+ * the page (kept outside the toast, which leaves after a few seconds).
+ */
+function UndoLink({ href, className, onAsk }: { href: string; className?: string; onAsk: () => void }) {
+  const { t } = useI18n();
+  return (
+    <a
+      href={href}
+      className={className}
+      aria-haspopup="dialog"
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        onAsk();
+      }}
+    >
+      {t.itinerary.undo}
+    </a>
+  );
+}
 
 /** External links open in a new tab so the itinerary stays where the reader left it. */
 const EXT = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -304,6 +436,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const unplacedIds = itinerary.unplaced.map((u) => u.id);
   const ideaPlaces = [...new Set([...ideias, ...unplacedIds])].map((id) => catalog.find((c) => c.id === id)).filter((c) => c !== undefined);
   const [swapNote, setSwapNote] = useState("");
+  const [undoAsk, setUndoAsk] = useState(false);
+  const replaceUrl = useContext(ReplaceContext);
   const [noteAnchor, setNoteAnchor] = useState<string | null>(null);
   useEffect(() => {
     if (pendingEdit) {
@@ -331,10 +465,21 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   }, [flash]);
   /** "Personalizar" turns the days over like a flash card: preferences on the back. */
   const [tuneOpen, setTuneOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useFirstTour(!viewOnly);
+  /** "Alterar orçamento" (Orçamento block) opens the back on the budget field instead of the title. */
+  const tuneFocus = useRef<"title" | "budget">("title");
   const onTuneTurned = useCallback((face: "front" | "back") => {
-    // Focus follows the turn: the back's title, or the toggle when coming back.
-    document.getElementById(face === "back" ? "personalizar-titulo" : "personalizar-botao")?.focus({ preventScroll: true });
+    // Focus follows the turn: the back's title (or the budget field), or the toggle when coming back.
+    const id = face === "front" ? "personalizar-botao" : tuneFocus.current === "budget" ? "personalizar-orcamento" : "personalizar-titulo";
+    tuneFocus.current = "title";
+    document.getElementById(id)?.focus({ preventScroll: true });
   }, []);
+  const editBudget = () => {
+    openSection("orcamento");
+    tuneFocus.current = "budget";
+    document.getElementById("personalizar-botao")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTuneOpen(true);
+  };
   useEffect(() => {
     if (!swapped) setSwapNote("");
   }, [swapped]);
@@ -435,6 +580,50 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     })),
   }));
   /**
+   * Days 2+ collapsed on phones (interview, 07/12/2026: "muita informação"): a preview with the first stops, one tap
+   * opens the day. Day 1 always open; "Abrir todos os dias" is remembered for the visit (sessionStorage). Only a CSS
+   * class: below 760 px it hides the body; wider screens and print always show everything (the PDF is complete).
+   */
+  const [openDays, setOpenDays] = useState<ReadonlySet<number>>(() => new Set([1]));
+  const [allDaysOpen, setAllDaysOpen] = useState(false);
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem(ALL_DAYS_KEY) === "1") setAllDaysOpen(true);
+    } catch {}
+  }, []);
+  /** Resumo and Orçamento start closed on phones too (one line of peek); the same links and print open them. */
+  const [openSections, setOpenSections] = useState<ReadonlySet<string>>(() => new Set());
+  const openSection = useCallback((id: string) => setOpenSections((prev) => (prev.has(id) ? prev : new Set([...prev, id]))), []);
+  const toggleSection = (id: string) => setOpenSections((prev) => (prev.has(id) ? new Set([...prev].filter((x) => x !== id)) : new Set([...prev, id])));
+  const openDay = useCallback((n: number) => setOpenDays((prev) => (prev.has(n) ? prev : new Set([...prev, n]))), []);
+  const isDayOpen = (n: number) => allDaysOpen || openDays.has(n);
+  const toggleAllDays = () => {
+    const next = !allDaysOpen;
+    setAllDaysOpen(next);
+    if (!next) setOpenDays(new Set([1]));
+    try {
+      if (next) sessionStorage.setItem(ALL_DAYS_KEY, "1");
+      else sessionStorage.removeItem(ALL_DAYS_KEY);
+    } catch {}
+  };
+  // Any in-page link to a day or a stop (DayNav, "Ver no roteiro", a shared #parada-… link) opens it before the jump.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.("a[href^='#']");
+      const id = a?.getAttribute("href")!.slice(1) ?? "";
+      const n = dayOfAnchor(id);
+      if (n !== null) flushSync(() => openDay(n));
+      if (COLLAPSIBLE.includes(id)) flushSync(() => openSection(id));
+    };
+    document.addEventListener("click", onClick, true);
+    const fromHash = dayOfAnchor(decodeURIComponent(window.location.hash.slice(1)));
+    if (fromHash !== null) {
+      openDay(fromHash);
+      requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" }));
+    }
+    return () => document.removeEventListener("click", onClick, true);
+  }, [openDay, openSection]);
+  /**
    * The stop picked on the map or in the list (04/12/2026): the list glides to it, a highlight fades out on it
    * and its popup stays open on the map until the traveler scrolls the itinerary.
    */
@@ -447,6 +636,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const settledAt = useRef<number | null>(null);
   const highlightTimer = useRef<number | undefined>(undefined);
   const showInList = (anchor: string) => {
+    // A collapsed day (phone) opens first, so the scroll lands on the stop and not on the preview.
+    const n = dayOfAnchor(anchor);
+    if (n !== null) flushSync(() => openDay(n));
     setView("list");
     setSelectedStop(anchor);
     setHighlightStop(null);
@@ -522,13 +714,24 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   /** "Antes de ir": the same list on screen and in the PDF. */
   // On screen each booking item carries the same buttons as its block (a quick shortcut); the PDF gets the
   // text only (no affiliate links in the PDF).
+  // "Reservar sua viagem" (07/12/2026): what to book, in order of how early it sells out. "Já tenho" comes from
+  // "Já tenho reserva" (hosp, chega) or from a tap remembered on this device; the buttons are the blocks' own.
+  const bookItems: BookItem[] = [
+    ...(legs
+      ? legStays.map(({ leg, offers }) => ({ text: I.checkLodging(`${leg.version.baseName} (${leg.name})`), links: offers, kind: "hospedagem" as const, booked: false }))
+      : [{ text: I.checkLodging(version.baseName), links: stayOffers, kind: "hospedagem" as const, booked: Boolean(itinerary.ownLodging) }]),
+    ...(version.arrival.mode === "flight" ? [{ text: I.checkFlight(hubName(lang, destino, "airport")), links: arrivalOffers, kind: "voo" as const, booked: Boolean(trip.chega) }] : []),
+    ...(version.arrival.mode === "bus" ? [{ text: I.checkBus(hubName(lang, destino, "bus")), links: arrivalOffers, kind: "onibus" as const, booked: Boolean(trip.chega) }] : []),
+    ...(version.local === "rental_car" ? [{ text: I.checkCar, links: carOffers, kind: "carro" as const, booked: false }] : []),
+    ...(esimOffers.length > 0 ? [{ text: I.checkEsim, links: esimOffers, kind: "esim" as const, booked: false }] : []),
+  ];
   const checklistItems = [
-    ...(legs ? legStays.map(({ leg, offers }) => ({ text: I.checkLodging(`${leg.version.baseName} (${leg.name})`), links: offers, kind: "hospedagem" as const })) : [itinerary.ownLodging ? null : { text: I.checkLodging(version.baseName), links: stayOffers, kind: "hospedagem" as const }]),
-    version.arrival.mode === "flight" && !trip.chega ? { text: I.checkFlight(hubName(lang, destino, "airport")), links: arrivalOffers, kind: "voo" as const } : null,
-    version.arrival.mode === "bus" && !trip.chega ? { text: I.checkBus(hubName(lang, destino, "bus")), links: arrivalOffers, kind: "onibus" as const } : null,
-    version.local === "rental_car" ? { text: I.checkCar, links: carOffers, kind: "carro" as const } : null,
-    esimOffers.length > 0 ? { text: I.checkEsim, links: esimOffers, kind: "esim" as const } : null,
+    ...bookItems.filter((x) => !x.booked),
     hasSmallKids(trip) && (version.local === "rental_car" || version.arrival.mode === "own_car") ? { text: version.local === "rental_car" ? I.checkSeatRental : I.checkSeatOwn, links: [], kind: null } : null,
+    // Pregnancy (07/12/2026): one line, no medical claim.
+    trip.gest ? { text: I.checkPregnant, links: [], kind: null } : null,
+    // A long drive with a pregnant traveler: stops on the road (travel-critic, 07/12/2026), no medical claim.
+    trip.gest && (version.arrival.mode === "own_car" || version.local === "rental_car") ? { text: I.checkPregnantRoad, links: [], kind: null } : null,
     { text: I.checkHours, links: [], kind: null },
   ].filter((x) => x !== null);
   const checklist = checklistItems.map((x) => x.text);
@@ -539,7 +742,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     <div className={s.stackLg}>
       <div className={`${s.tripLayout} ${wide ? s.tripLayoutMap : ""}`}>
         <aside className={s.tripAside}>
-          <div className={s.exampleBanner} role="note">
+          <div className={`${s.exampleBanner} ${s.exampleBannerWide}`} role="note">
             <Icon name="info" size={16} />
             <span>{I.examples}</span>
           </div>
@@ -585,6 +788,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 {rangeLabel(perPersonRange)} {t.common.perPerson}
               </span>
             </div>
+            {/* Phones: the "valores de exemplo" notice lives under the price instead of a banner on top (ux-critic, 07/12/2026). */}
+            <span className={`${s.tiny} ${s.muted} ${s.examplesInline}`}>{I.examples}</span>
             {itinerary.dateChoice && first && last && (
               <details className={`${s.details} ${s.small}`}>
                 <summary>{I.whyDates}</summary>
@@ -659,6 +864,10 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               <span className={s.tuneAnchor}>
                 <PersonalizeTip open={tuneOpen} destino={destino} />
                 <TuneToggle trip={trip} open={tuneOpen} onToggle={() => setTuneOpen((o) => !o)} icon={<Icon name="sliders" size={16} />} />
+                <button type="button" className={`${s.linkBtn} ${s.tourReopen}`} onClick={() => setTourOpen(true)}>
+                  <Icon name="info" size={16} />
+                  {t.tour.reopen}
+                </button>
               </span>
             )}
           </div>
@@ -666,9 +875,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           {changed && !viewOnly && !swapNote && !(!wide && view === "map") && (
             <p className={`${s.small} ${s.muted} ${s.noPrint}`} style={{ margin: 0 }}>
               {I.changed} ·{" "}
-              <StateLink className={`${s.linkBtn} ${s.tapTarget}`} href={undoHref}>
-                {I.undo}
-              </StateLink>
+              <UndoLink className={`${s.linkBtn} ${s.tapTarget}`} href={undoHref} onAsk={() => setUndoAsk(true)} />
             </p>
           )}
 
@@ -682,6 +889,14 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             </p>
           )}
 
+          {/* Phones: days 2+ start as a preview; one switch opens them all (remembered for the visit). */}
+          {itinerary.days.length > 1 && view === "list" && !tuneOpen && (
+            <button type="button" className={`${s.linkBtn} ${s.daysToggle} ${s.noPrint}`} aria-pressed={allDaysOpen} onClick={toggleAllDays}>
+              <Icon name="chevronDown" size={16} />
+              {allDaysOpen ? I.allDaysClose : I.allDaysOpen}
+            </button>
+          )}
+
           {/* Days (or, on phones, the map view) */}
           {!wide && view === "map" ? <div className={s.tripMapFull}>{tripMap}</div> : (
           <FlipCard
@@ -690,6 +905,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             back={
               <TuneFace
                 trip={trip}
+                total={costs.total}
                 extra={{ versao: version.id, horarios: detailed ? undefined : "periodos", salva, ideias: base.ideias }}
                 swapped={swapped}
                 onDone={() => setTuneOpen(false)}
@@ -699,7 +915,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             front={itinerary.days.map((day, dayIndex) => {
             const f = forecast?.days.get(day.date);
             return (
-              <section key={day.number} id={`dia-${day.number}`} className={`${s.card} ${s.day} ${dayIndex < 2 ? s.enter : ""}`} style={{ ["--i" as string]: dayIndex + 1 }}>
+              <section key={day.number} id={`dia-${day.number}`} className={`${s.card} ${s.day} ${dayIndex < 2 ? s.enter : ""} ${isDayOpen(day.number) ? "" : s.dayCollapsed}`} style={{ ["--i" as string]: dayIndex + 1 }}>
                 <div className={s.dayHead}>
                   <div className={s.row}>
                     <span className={s.dayNumber} style={{ background: DAY_COLORS[dayIndex % DAY_COLORS.length], color: "#fff" }}>
@@ -768,6 +984,20 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   </div>
                 </div>
 
+                {!isDayOpen(day.number) && (
+                  <button type="button" className={`${s.dayPreview} ${s.noPrint}`} aria-expanded={false} onClick={() => openDay(day.number)}>
+                    <span className={s.dayPreviewStops}>
+                      {day.stops.slice(0, 3).map((x) => (
+                        <span key={x.slot}>{x.place.name}</span>
+                      ))}
+                      {day.stops.length > 3 && <span className={s.muted}>{I.morePreview(day.stops.length - 3)}</span>}
+                    </span>
+                    <span className={s.dayPreviewOpen}>
+                      {I.openDay}
+                      <Icon name="chevronDown" size={16} />
+                    </span>
+                  </button>
+                )}
                 <div className={s.timeline}>
                   {combo && dayIndex === combo.combo.movingDay && (
                     // The drive between the cities, between the first city's morning and the second's afternoon.
@@ -1054,10 +1284,11 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           )}
 
           {/* Summary: weather, arrival and where to stay */}
-          <section id="resumo" className={`${s.stack} ${s.day}`} aria-labelledby="resumo-titulo">
+          <section id="resumo" className={`${s.stack} ${s.day} ${openSections.has("resumo") ? "" : s.sectionCollapsed}`} aria-labelledby="resumo-titulo">
             <h2 id="resumo-titulo" className={s.h3}>
               {I.summary}
             </h2>
+            <SectionPeek open={openSections.has("resumo")} onToggle={() => toggleSection("resumo")} text={I.summaryPeek} />
             {!viewOnly && (
               <DayTripCard
                 offer={combo ? null : dayTripOffer(trip, version, itinerary)}
@@ -1326,8 +1557,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           </section>
 
           {/* Budget */}
-          <section id="orcamento" className={`${s.card} ${s.stack} ${s.day}`}>
+          <section id="orcamento" className={`${s.card} ${s.stack} ${s.day} ${openSections.has("orcamento") ? "" : s.sectionCollapsed}`}>
             <h2 className={s.h3}>{I.howWeSplit(trip.orcamento ? fmt(trip.orcamento) : null)}</h2>
+            <SectionPeek open={openSections.has("orcamento")} onToggle={() => toggleSection("orcamento")} text={`${I.total}: ${rangeLabel(totalRange)}${costs.gap !== null && costs.gap > 0 ? ` · ${I.overShort}` : ""}`} />
             <details className={s.details}>
               <summary>{I.splitDetail}</summary>
               <div className={s.stack} style={{ paddingBottom: 8 }}>
@@ -1370,6 +1602,14 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                     <Link className={s.link} href={`${path("/planejar/sugestoes")}?${tripQuery(trip)}`} transitionTypes={["back"]}>
                       {I.makeFit}
                     </Link>
+                    {!viewOnly && (
+                      <>
+                        {" · "}
+                        <button type="button" className={`${s.linkBtn} ${s.noPrint}`} onClick={editBudget}>
+                          {t.tune.budget.edit}
+                        </button>
+                      </>
+                    )}
                   </span>
                 </div>
               ) : (
@@ -1380,17 +1620,14 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               ))}
           </section>
 
+          {/* Booking checklist (07/12/2026): one item per thing to book, with its status and the same buttons. */}
+          {!viewOnly && bookItems.length > 0 && <BookChecklist items={bookItems} storageKey={`${destino}|${trip.inicio ?? trip.mes}|${trip.dias}`} anyPartner={anyPartner} />}
+
           {/* Checklist */}
           <section className={`${s.card} ${s.stack}`}>
             <h2 className={s.h3}>{I.beforeYouGo}</h2>
-            {anyPartner && !viewOnly && (
-              <p className={`${s.small} ${s.reserveHere} ${s.noPrint}`} style={{ margin: 0 }}>
-                <Icon name="heart" size={16} />
-                <span>{t.offers.reserveHere}</span>
-              </p>
-            )}
             <ul className={s.checklist}>
-              {checklistItems.map((item) => (
+              {checklistItems.filter((item) => viewOnly || !item.kind).map((item) => (
                 <li key={item.text}>
                   <Icon name="check" size={16} />
                   <span>
@@ -1415,16 +1652,24 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               <Icon name="arrowLeft" size={16} />
               {I.otherVersions}
             </Link>
-            {changed && !viewOnly && (
-              <StateLink className={s.linkBtn} href={undoHref}>
-                {I.undo}
-              </StateLink>
-            )}
           </div>
         </div>
         {wide && <aside className={`${s.tripMapSide} ${s.noPrint}`}>{tripMap}</aside>}
       </div>
 
+      {!viewOnly && <RoteiroTour open={tourOpen} onClose={() => setTourOpen(false)} />}
+      <ConfirmDialog
+        open={undoAsk}
+        title={I.undoTitle}
+        body={I.undoBody}
+        confirmLabel={I.undoYes}
+        cancelLabel={I.undoNo}
+        onCancel={() => setUndoAsk(false)}
+        onConfirm={() => {
+          setUndoAsk(false);
+          replaceUrl(undoHref);
+        }}
+      />
       <div className={`${s.bottomBar} ${s.noPrint}`}>
         {/* Always in the DOM, so screen readers announce each swap. */}
         <div className={s.swapNote} role="status" aria-live="polite">
@@ -1436,9 +1681,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   {I.seeIt}
                 </button>
               )}
-              <StateLink className={s.linkBtn} href={undoHref}>
-                {I.undo}
-              </StateLink>
+              <UndoLink className={s.linkBtn} href={undoHref} onAsk={() => setUndoAsk(true)} />
             </>
           )}
         </div>
@@ -2371,7 +2614,7 @@ function useForecast(destino: string, at: { lat: number; lng: number }, dates: s
 /** The toolbar button that turns the itinerary over to its preferences (and back). */
 function TuneToggle({ trip, open, onToggle, icon }: { trip: TripParams; open: boolean; onToggle: () => void; icon: ReactNode }) {
   const { t } = useI18n();
-  const screens = tuneQuiz(trip.destino, trip.lang, trip);
+  const screens = tuneQuiz(trip.destino, trip.lang, { ...trip, includes: includeOptions(trip) });
   const used = usePersonalizeUsed(open);
   const answered = screens.filter((q) => {
     const v = trip[q.key];
@@ -2395,10 +2638,74 @@ function TuneToggle({ trip, open, onToggle, icon }: { trip: TripParams; open: bo
   );
 }
 
+/**
+ * "Quanto gastar" in Personalizar (interview, 07/12/2026): change the budget without going back to the form. The
+ * verdict is live and honest: this itinerary's total (the one on screen, same version) against the typed value.
+ */
+const BUDGET_STEP = 500;
+function BudgetTune({ trip, total, hrefFor }: { trip: TripParams; total: number; hrefFor: (value: number | undefined) => string }) {
+  const { t } = useI18n();
+  const B = t.tune.budget;
+  const replace = useContext(ReplaceContext);
+  const [draft, setDraft] = useState<number | null>(trip.orcamento ?? null);
+  useEffect(() => setDraft(trip.orcamento ?? null), [trip.orcamento]);
+  const valid = draft !== null && draft >= 100 && draft <= 1_000_000;
+  const start = () => Math.ceil(total / BUDGET_STEP) * BUDGET_STEP;
+  const step = (delta: number) => setDraft((v) => Math.min(1_000_000, Math.max(BUDGET_STEP, (v ?? start()) + delta)));
+  const verdict = !valid ? null : total <= draft ? { cls: s.okText, text: B.fits(fmt(draft - total)) } : total <= draft * 1.15 ? { cls: s.warnText, text: B.tight(fmt(total - draft)) } : { cls: s.warnText, text: B.over(fmt(total - draft)) };
+  const dirty = (draft ?? undefined) !== trip.orcamento && (valid || draft === null);
+  return (
+    <div className={`${s.tuneGroup} ${s.budgetTune}`}>
+      <label htmlFor="personalizar-orcamento" className={s.tuneQuestion}>
+        {B.label}
+      </label>
+      <div className={s.budgetRow}>
+        <button type="button" className={s.stepBtn} aria-label={B.minus} onClick={() => step(-BUDGET_STEP)} disabled={draft !== null && draft <= BUDGET_STEP}>
+          −
+        </button>
+        <div className={s.moneyField}>
+          <span aria-hidden>R$</span>
+          <input
+            id="personalizar-orcamento"
+            className={s.input}
+            inputMode="numeric"
+            autoComplete="off"
+            placeholder={B.placeholder}
+            value={draft === null ? "" : fmt(draft)}
+            onChange={(e) => {
+              const digits = e.target.value.replace(/\D/g, "").slice(0, 7);
+              setDraft(digits ? Number(digits) : null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && dirty) replace(hrefFor(valid ? draft! : undefined));
+            }}
+          />
+        </div>
+        <button type="button" className={s.stepBtn} aria-label={B.plus} onClick={() => step(BUDGET_STEP)}>
+          +
+        </button>
+      </div>
+      <p className={`${s.small} ${verdict ? verdict.cls : s.muted}`} role="status" style={{ margin: 0 }}>
+        {verdict ? verdict.text : draft !== null && !valid ? B.min : B.none(fmt(total))}
+      </p>
+      <div className={s.row}>
+        <button type="button" className={`${s.btn} ${s.btnSoft}`} disabled={!dirty} onClick={() => replace(hrefFor(valid ? draft! : undefined))}>
+          {B.apply}
+        </button>
+        {trip.orcamento !== undefined && (
+          <button type="button" className={s.linkBtn} onClick={() => replace(hrefFor(undefined))}>
+            {B.clear}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** The back of the card: each preference in its own block, chips with room to breathe. */
-function TuneFace({ trip, extra, swapped, onDone, icon }: { trip: TripParams; extra: Record<string, string | undefined>; swapped: boolean; onDone: () => void; icon: ReactNode }) {
+function TuneFace({ trip, total, extra, swapped, onDone, icon }: { trip: TripParams; total: number; extra: Record<string, string | undefined>; swapped: boolean; onDone: () => void; icon: ReactNode }) {
   const { t, path } = useI18n();
-  const screens = tuneQuiz(trip.destino, trip.lang, trip);
+  const screens = tuneQuiz(trip.destino, trip.lang, { ...trip, includes: includeOptions(trip) });
   const hrefFor = (key: keyof TripParams, next: unknown) => `${path("/roteiro")}?${tripQuery({ ...trip, [key]: next } as TripParams, extra)}`;
   // Each tap rebuilds the itinerary behind the card: say so once, quietly.
   const key = tripQuery(trip, extra);
@@ -2416,6 +2723,34 @@ function TuneFace({ trip, extra, swapped, onDone, icon }: { trip: TripParams; ex
         </div>
       </header>
       {swapped && <p className={`${s.small} ${s.warnText} ${s.tuneWarn}`}>{t.tune.resetWarning}</p>}
+      <section className={s.tuneSection} aria-labelledby="tune-h-budget">
+        <h3 id="tune-h-budget" className={s.tuneSectionTitle}>
+          {t.tune.sections.budget}
+        </h3>
+        <BudgetTune trip={trip} total={total} hrefFor={(v) => hrefFor("orcamento", v)} />
+      </section>
+      <TuneBlock id="taste" title={t.tune.sections.taste} screens={screens.filter((q) => q.key !== "inclui")} trip={trip} hrefFor={hrefFor} />
+      <TuneBlock id="include" title={t.tune.sections.include} screens={screens.filter((q) => q.key === "inclui")} trip={trip} hrefFor={hrefFor} />
+      <footer className={s.tuneFoot}>
+        <p className={`${s.small} ${s.muted}`} role="status">
+          {changed ? t.tune.updated : ""}
+        </p>
+        <button type="button" className={s.btn} onClick={onDone}>
+          {t.tune.done}
+        </button>
+      </footer>
+    </section>
+  );
+}
+
+/** One titled block of Personalizar chips ("Ritmo e gosto", "Incluir"); nothing when it has no question. */
+function TuneBlock({ id, title, screens, trip, hrefFor }: { id: string; title: string; screens: QuizScreen[]; trip: TripParams; hrefFor: (key: keyof TripParams, next: unknown) => string }) {
+  if (!screens.length) return null;
+  return (
+    <section className={s.tuneSection} aria-labelledby={`tune-h-${id}`}>
+      <h3 id={`tune-h-${id}`} className={s.tuneSectionTitle}>
+        {title}
+      </h3>
       <div className={s.tuneGroups}>
         {screens.map((q) => {
           const value = trip[q.key];
@@ -2425,6 +2760,7 @@ function TuneFace({ trip, extra, swapped, onDone, icon }: { trip: TripParams; ex
               <span id={`tune-${q.key}`} className={s.tuneQuestion}>
                 {q.title}
               </span>
+              {q.subtitle && <span className={`${s.small} ${s.muted}`}>{q.subtitle}</span>}
               <div className={s.tuneChips}>
                 {q.options.map((o) => {
                   const on = list ? list.includes(o.value) : value === o.value;
@@ -2440,14 +2776,6 @@ function TuneFace({ trip, extra, swapped, onDone, icon }: { trip: TripParams; ex
           );
         })}
       </div>
-      <footer className={s.tuneFoot}>
-        <p className={`${s.small} ${s.muted}`} role="status">
-          {changed ? t.tune.updated : ""}
-        </p>
-        <button type="button" className={s.btn} onClick={onDone}>
-          {t.tune.done}
-        </button>
-      </footer>
     </section>
   );
 }
@@ -2485,7 +2813,7 @@ function Offers({ title, hint, links, kind }: { title: string; hint?: string; li
  * `star`: reservation buttons mark a partner link with ★ (tech lead, 05/12/2026); the plain "Reservar no X" links
  * in "Antes de ir" do not.
  */
-function OfferLink({ link: l, kind, className, text, star }: { link: BookingLink; kind: OfferKind; className: string | undefined; text?: (label: string) => string; star?: boolean }) {
+function OfferLink({ link: l, kind, className, text, star, where }: { link: BookingLink; kind: OfferKind; className: string | undefined; text?: (label: string) => string; star?: boolean; where?: "lista" }) {
   const { t } = useI18n();
   const partner = star && l.affiliate;
   return (
@@ -2494,7 +2822,7 @@ function OfferLink({ link: l, kind, className, text, star }: { link: BookingLink
       href={l.url}
       target="_blank"
       rel={l.affiliate ? "sponsored nofollow noopener" : "nofollow noopener noreferrer"}
-      onClick={() => track("reserva", new URLSearchParams(window.location.search).get("destino") ?? undefined, undefined, `${kind}-${l.id}${l.affiliate ? "" : "-sem"}`)}
+      onClick={() => track("reserva", new URLSearchParams(window.location.search).get("destino") ?? undefined, undefined, `${kind}-${l.id}${l.affiliate ? "" : "-sem"}${where ? `-${where}` : ""}`)}
     >
       {partner && (
         <span className={s.offerStar} aria-hidden="true" title={t.offers.partner}>

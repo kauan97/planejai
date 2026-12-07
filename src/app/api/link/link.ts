@@ -14,6 +14,8 @@ export function readLink(body: unknown, headers: Headers, siteHost: string): Lin
   const { path, query } = body as Record<string, unknown>;
   if (path !== "/r" && path !== "/es/r") return null;
   if (typeof query !== "string" || query.length > MAX_QUERY || !/^[\w.~%+=&,:|*-]*$/.test(query)) return null;
+  // Pregnancy (gest=1) is sensitive data (LGPD): it never goes into the D1 (07/12/2026).
+  if (new URLSearchParams(query).get("gest") === "1") return null;
   // One shape for every link (share-query.ts): Floripa's query has no `destino` (it is the default) and
   // used to be refused here, so Floripa never got a short link.
   return { path, query: shareQuery(query) };

@@ -10,17 +10,19 @@ import { PREVIEW_PHOTO_OVERRIDES } from "./preview-photos";
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DESTINATION_IDS, DESTINATIONS } from "../data/destinations";
-import { assetName, buildExtras, extrasPath, serializeExtras, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, destinationPreview, PREVIEW_PICKS, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
+import { assetName, buildExtras, extrasPath, serializeExtras, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, climateSummary, destinationPreview, PREVIEW_PICKS, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
 
 mkdirSync(PUBLIC_DATA_DIR, { recursive: true });
 const assets: Record<string, string> = {};
 const counts: Record<string, number> = {};
+const climate: Record<string, ReturnType<typeof climateSummary>> = {};
 const extras: Record<string, string> = {};
 const previews: Record<string, ReturnType<typeof destinationPreview>> = {};
 for (const id of DESTINATION_IDS) {
   const data = buildRuntime(DESTINATIONS[id]);
   const text = serializeRuntime(data);
   counts[id] = placeCount(data);
+  climate[id] = climateSummary(data);
   previews[id] = destinationPreview(data, PREVIEW_PICKS[id], PREVIEW_PHOTO_OVERRIDES[id]);
   writeFileSync(runtimePath(id), text);
   const name = assetName(id, text);
@@ -51,5 +53,5 @@ for (const [key, shard] of Object.entries(shardOrigins(full))) {
   writeFileSync(join(shardDir, shardNames[key]), text);
 }
 console.log(`Origens: índice de ${(indexText.length / 1024).toFixed(0)} KB em /dados/${indexName} e ${Object.keys(shardNames).length} arquivos por estado em /dados/${ORIGIN_SHARDS_DIR}/`);
-writeFileSync("src/prototype/runtime/manifest.ts", manifestSource(assets, counts, { index: indexName, shards: shardNames }, extras));
+writeFileSync("src/prototype/runtime/manifest.ts", manifestSource(assets, counts, { index: indexName, shards: shardNames }, extras, climate));
 writeFileSync(PREVIEW_PATH, previewSource(previews));

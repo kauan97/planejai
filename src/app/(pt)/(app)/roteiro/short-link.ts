@@ -74,6 +74,8 @@ async function fetchCode(body: {
 /** Starts (or reuses) the request for the current itinerary's code; failures are forgotten so a retry can work. */
 export function requestShortCode(): Promise<string | null> {
   const { key, body } = viewQuery();
+  // A pregnant traveler (gest=1) is sensitive data: never stored in the D1, so no short link; the long link works.
+  if (new URLSearchParams(body.query).get("gest") === "1") return Promise.resolve(null);
   let pending = codes.get(key);
   if (!pending) {
     pending = fetchCode(body).then((code) => {

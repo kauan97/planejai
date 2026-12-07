@@ -58,6 +58,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
+/** "2 dez. 2026": the byline's short date (the full one stays in the <time> attribute). */
+const metaDate = (iso: string) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`)).replace(/ de /g, " ");
 const longDate = (iso: string) => new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 
 export default async function ContentPageView({ params }: { params: Params }) {
@@ -166,14 +168,27 @@ export default async function ContentPageView({ params }: { params: Params }) {
         </span>
       </nav>
       <h1 className={s.contentH1}>{page.h1}</h1>
-      <p className={`${s.small} ${s.muted}`}>
-        <span className={s.readingTime}>
+      {/* Byline as three items with icons (07/12/2026, tech lead: the one paragraph read as a jumble on phones).
+          Same words and date in the HTML as before: only the layout changed. */}
+      <ul className={s.guideMeta}>
+        <li className={s.readingTime}>
           <InlineIcon name="clock" size={15} strokeWidth={2} />
           {minutes} min de leitura
-        </span>{" "}
-        · Conteúdo revisado por {page.revisor.nome === PERSON.name ? <Link href="/sobre#quem-faz">{page.revisor.nome}</Link> : page.revisor.nome}, {page.revisor.sobre}, em{" "}
-        {longDate(page.revisadoEm)}.
-      </p>
+        </li>
+        <li>
+          <InlineIcon name="calendar" size={15} strokeWidth={2} />
+          <span>
+            <span className={s.srOnly}>Revisado em </span>
+            <time dateTime={page.revisadoEm}>{metaDate(page.revisadoEm)}</time>
+          </span>
+        </li>
+        <li className={s.guideMetaWho}>
+          <InlineIcon name="user-check" size={15} strokeWidth={2} />
+          <span>
+            Conteúdo revisado por {page.revisor.nome === PERSON.name ? <Link href="/sobre#quem-faz">{page.revisor.nome}</Link> : page.revisor.nome}, {page.revisor.sobre}
+          </span>
+        </li>
+      </ul>
       {cover && coverPlace && (
         // The guide's cover (capa, picked by hand), right under the title (06/12/2026): the page's LCP.
         <figure className={`${s.photoFigure} ${s.guideCover}`}>

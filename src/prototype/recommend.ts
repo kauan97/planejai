@@ -18,7 +18,8 @@ export function recommendDestination(t: TripParams): DestinationPick {
   if (winter && !wantsBeach) {
     return { id: "urubici", reason: R.winter };
   }
-  if (hasSmallKids(t) || t.evitar.includes("rough_sea") || t.lugares.includes("beach_quiet")) {
+  // A pregnant traveler (07/12/2026): sheltered coves, calm water, short distances.
+  if (hasSmallKids(t) || t.gest || t.evitar.includes("rough_sea") || t.lugares.includes("beach_quiet")) {
     return { id: "bombinhas", reason: R.calm };
   }
   return { id: "florianopolis", reason: R.variety };

@@ -42,6 +42,11 @@ export function Understood({ fixHref, onlyMonth }: { fixHref: string | null; onl
           recomende” marcado, e você pode escolher um deles abaixo.
         </p>
       )}
+      {tell.unused && tell.unused.length > 0 && (
+        <p className={`${s.small} ${s.muted}`} style={{ margin: 0 }}>
+          Não consegui usar: {tell.unused.join("; ")}.
+        </p>
+      )}
       {tell.originAsked && !tell.originFound && (
         <p className={`${s.small} ${s.warnText}`} style={{ margin: 0 }}>
           Não achei a cidade “{tell.originAsked}”. Confira o campo “Saindo de”.

@@ -108,6 +108,13 @@ const SCREENS = [
   { name: "guia-feriados", path: "/destinos/santa-catarina/feriados-2027" },
   { name: "guia-onde-ficar", path: "/destinos/urubici/onde-ficar" },
   { name: "lugar-praia", path: "/destinos/florianopolis/praia-da-joaquina" },
+  // The same screens with a trip saved on the device (the bar gains "Minhas viagens").
+  { name: "salvo-home", path: "/", saved: true },
+  { name: "salvo-formulario", path: `/planejar?${TRIP}`, ready: "[aria-labelledby=quando]", saved: true },
+  { name: "salvo-roteiro", path: `/roteiro?${TRIP}`, ready: "[id^=parada-]", timeout: 30000, saved: true },
+  { name: "salvo-guia", path: "/destinos/florianopolis/onde-ficar", saved: true },
+  { name: "salvo-hub", path: "/destinos/florianopolis", saved: true },
+  { name: "salvo-es", path: "/es", saved: true },
   { name: "lugar-atracao", path: "/destinos/balneario-camboriu/parque-unipraias" },
   { name: "sobre", path: "/sobre" },
   { name: "termos", path: "/termos" },
@@ -329,14 +336,30 @@ async function runDevice(entry) {
   const { defaultBrowserType: _ignored, ...options } = entry.device;
   if (engine === "firefox") delete options.isMobile;
   const context = await browser.newContext({ ...options, reducedMotion: "reduce" });
+  // The first-visit tour of the itinerary (07/12/2026) would cover the screens being measured: mark it as seen.
+  await context.addInitScript(() => {
+    try {
+      localStorage.setItem("planejai:tour-roteiro", "1");
+    } catch {}
+  });
   const isPhone = (options.viewport?.width ?? 1280) < 600;
   for (const screen of SCREENS) {
     if (ONLY && !screen.name.includes(ONLY)) continue;
     const page = await context.newPage();
     const tag = `${screen.name} · ${entry.name} (${engine})`;
     try {
+      if (screen.saved)
+        // Something saved on the device: "Minhas viagens" joins the top bar (07/12/2026, the "Montar roteiro" button was
+        // cut off on an iPhone only in that state, which an empty storage never showed).
+        await page.addInitScript(() => {
+          const now = new Date().toISOString();
+          const trip = { id: "qa", name: "Floripa", query: "destino=florianopolis&dias=4", destino: "florianopolis", dias: 4, mes: 1, inicio: null, people: 2, createdAt: now, updatedAt: now };
+          localStorage.setItem("planejai:viagens:v1", JSON.stringify([trip]));
+        });
       await page.goto(`${BASE}${screen.path}`, { waitUntil: "domcontentloaded", timeout: 45000 });
       if (screen.ready) await page.waitForSelector(screen.ready, { timeout: screen.timeout ?? 15000 });
+      // "Minhas viagens" only shows after hydration reads the storage: measure once it is there.
+      if (screen.saved) await page.waitForSelector('a[href$="/viagens"]', { timeout: 20000 });
       await page.waitForTimeout(600);
       if (screen.act) {
         await screen.act(page);

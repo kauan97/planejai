@@ -59,3 +59,14 @@ describe("living Personalizar options (04/12/2026)", () => {
     expect(keys({ ...base, dias: 4 })).toContain("folga");
   });
 });
+
+describe("Personalizar → Incluir (07/12/2026)", () => {
+  it("shows only the kinds the destination has, and none without them", async () => {
+    const { tuneQuiz } = await import("./quiz");
+    const ctx = { adultos: 2, criancas: [], dias: 4 };
+    const inc = (includes?: ("brewery" | "colonial_cafe" | "winery")[]) => tuneQuiz("blumenau", "pt", { ...ctx, includes }).find((q) => q.key === "inclui");
+    expect(inc(["winery"])?.options.map((o) => o.value)).toEqual(["winery"]);
+    expect(inc([])).toBeUndefined();
+    expect(inc()).toBeUndefined();
+  });
+});

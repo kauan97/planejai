@@ -28,6 +28,9 @@ export const YES = ["sim"] as const;
 export const LIGHT_DAY = ["sim", "nao"] as const;
 export const CATEGORIES = ["mochileiro", "economico", "conforto", "luxo"] as const;
 export const ARRIVAL = ["flight", "bus", "own_car"] as const;
+/** "Personalizar → Incluir" (07/12/2026): curated experiences (experiences.json) the traveler wants in the trip. */
+export const INCLUDES = ["brewery", "colonial_cafe", "winery"] as const;
+export type Include = (typeof INCLUDES)[number];
 
 export type Category = (typeof CATEGORIES)[number];
 
@@ -73,6 +76,8 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     const v = Array.isArray(value) ? value[0] : value;
     if (v !== undefined) flat[key] = v;
   }
+  const months = flat.meses ? flat.meses.split(",").filter(Boolean) : [];
+  const monthList = months.map(Number);
   const kids = flat.criancas ? flat.criancas.split(",").filter(Boolean) : [];
   const kidAges = kids.map(Number);
   const budget = flat.orcamento === undefined ? undefined : Number(flat.orcamento);
@@ -87,6 +92,10 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     mobilidade: flat.mobilidade === "1",
     dias: int(flat.dias, 1, 15, 4),
     mes: int(flat.mes, 1, 12, 1),
+    meses: months.length <= 12 && monthList.every((m) => Number.isInteger(m) && m >= 1 && m <= 12) ? monthList : [],
+    feriado: flat.feriado === "1",
+    sol: flat.sol === "1",
+    gest: flat.gest === "1",
     inicio: flat.inicio !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(flat.inicio) ? flat.inicio : undefined,
     hosp: flat.hosp !== undefined && /^[a-z0-9-]+$/.test(flat.hosp) ? flat.hosp : undefined,
     chega: flat.chega !== undefined && /^([01]\d|2[0-3]):[0-5]\d$/.test(flat.chega) ? flat.chega : undefined,
@@ -110,6 +119,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     conhece: choice(flat.conhece, KNOWS),
     ocasiao: choice(flat.ocasiao, OCCASIONS),
     evitar: list(flat.evitar, DEALBREAKERS, 6),
+    inclui: list(flat.inclui, INCLUDES, 3),
     quero: slugs(flat.quero, MAX_REQUESTS),
     lang: oneOf(flat.lang, LANGS, "pt"),
   };

@@ -15,6 +15,10 @@ export const DEFAULTS: TripParams = {
   mobilidade: false,
   dias: 4,
   mes: 1,
+  meses: [],
+  feriado: false,
+  sol: false,
+  gest: false,
   inicio: undefined,
   hosp: undefined,
   chega: undefined,
@@ -38,6 +42,7 @@ export const DEFAULTS: TripParams = {
   dirigir: "any",
   soneca: "any",
   folga: "any",
+  inclui: [],
   quero: [],
   lang: "pt",
 };

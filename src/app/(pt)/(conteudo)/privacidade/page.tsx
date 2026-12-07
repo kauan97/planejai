@@ -36,7 +36,7 @@ export default function PrivacyPage() {
         <ul className={s.contentTips}>
           <li>
             <strong>A viagem que você monta</strong> (origem, datas, quantas pessoas, idades das crianças, preferências) vai no endereço da página, para você poder voltar
-            e compartilhar. Idade de criança é só o número, nunca nome.
+            e compartilhar. Idade de criança é só o número, nunca nome. Se você marcar “Gestante”, essa marca fica só no endereço e neste aparelho: não entra na contagem de uso nem no link curto.
           </li>
           <li>
             <strong>Minhas viagens</strong> e reservas que você informar (nome do hotel, número do voo) ficam guardadas só neste navegador. Números de voo e o nome
@@ -67,7 +67,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong>Link curto do PDF:</strong> ao baixar o PDF ou compartilhar, guardamos o endereço do roteiro (destino, dias, origem, idades das crianças, orçamento, as escolhas e o nome do hotel, se você informou) para o
-          QR code e o link curto funcionarem. Ele não tem nome, e-mail nem dado de reserva, e é apagado depois de 12 meses sem uso (se estiver ligado a uma avaliação, fica o mesmo prazo dela, até 24 meses).
+          QR code e o link curto funcionarem. Ele não tem nome, e-mail, dado de reserva nem a marca “Gestante” (com ela, o PDF usa o endereço completo), e é apagado depois de 12 meses sem uso (se estiver ligado a uma avaliação, fica o mesmo prazo dela, até 24 meses).
         </p>
         <p>
           <strong>&ldquo;Esse roteiro ajudou?&rdquo;:</strong> guardamos a nota, o comentário (se você escrever), a data, o destino, os dias e o link curto do roteiro avaliado,

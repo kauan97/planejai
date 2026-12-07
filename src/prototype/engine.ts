@@ -14,7 +14,7 @@ import { ARCHETYPES, type Archetype } from "./archetypes";
 import { destinoOf } from "./recommend";
 import type { DestinationId, Hub } from "../data/destinations";
 import type { TripParams } from "./params";
-import { hasKids, hasSmallKids, travelerCount, type Category } from "./trip";
+import { hasKids, hasSmallKids, INCLUDES, travelerCount, type Category, type Include } from "./trip";
 import { localFactsOf } from "./local-facts";
 import { EXAMPLE_ITEM_PRICES, EXAMPLE_PRICES } from "./prices";
 import { pickDates, type DateChoice } from "./dates";
@@ -675,7 +675,10 @@ export function tripDatesOf(t: TripParams, today: string): { dates: string[]; ch
 }
 
 function tripDates(t: TripParams, today: string): { dates: string[]; choice: DateChoice | null } {
-  const choice = t.inicio ? null : pickDates(t.mes, t.dias, D.climate, today, t.lang);
+  // A window of months (07/12/2026) normally arrives with `inicio` (the form applies its first suggestion); a
+  // link without it falls back to the window's first month when `mes` is outside it.
+  const month = t.meses.length && !t.meses.includes(t.mes) ? t.meses[0]! : t.mes;
+  const choice = t.inicio ? null : pickDates(month, t.dias, D.climate, today, t.lang, t.sol);
   const start = t.inicio ?? choice!.start;
   const [y, m, d] = start.split("-").map(Number) as [number, number, number];
   return { dates: Array.from({ length: t.dias }, (_, i) => new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10)), choice };
@@ -849,15 +852,16 @@ const isViewpoint = (p: Candidate) => p.tags.tourism === "viewpoint";
 const isCafe = (p: Candidate) => p.tags.amenity === "cafe" || p.tags.cuisine === "coffee_shop";
 
 /** Groups that should not get beaches reachable only by trail or boat. */
-const needsEasyAccess = (t: TripParams) => hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.evitar.includes("hard_trails");
+const needsEasyAccess = (t: TripParams) => hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.gest || t.evitar.includes("hard_trails");
 
 function beachScore(t: TripParams, p: Candidate, month: number): number | null {
-  const smallKids = hasSmallKids(t);
+  // A pregnant traveler (gest, 07/12/2026) gets the same calm sea as small children.
+  const smallKids = hasSmallKids(t) || t.gest;
   if ((t.evitar.includes("rough_sea") || smallKids) && isSurf(p)) return smallKids ? null : -5;
   const F = localFactsOf(D.destination.id as DestinationId);
   // Known rough sea (local facts): never with children or older travelers, last resort for "mar agitado, não".
   if (F.rough.has(p.id)) {
-    if (t.criancas.some((age) => age < 12) || t.idosos > 0) return null;
+    if (t.criancas.some((age) => age < 12) || t.idosos > 0 || t.gest) return null;
     if (t.evitar.includes("rough_sea")) return -5;
   }
   if (F.beachAccess[p.id] && needsEasyAccess(t)) return null;
@@ -884,7 +888,7 @@ function trailLevelFit(t: TripParams, effort: number | undefined): number | null
 
 function trailAllowed(t: TripParams): boolean {
   if (t.evitar.includes("hard_trails") && t.ritmo === "relaxed") return false;
-  if (hasSmallKids(t) || t.idosos > 0 || t.mobilidade) return false;
+  if (hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.gest) return false;
   return has(t.lugares, "nature") || t.conhece === "knows_well" || t.badalado === "hidden";
 }
 
@@ -1143,7 +1147,7 @@ function dayRegions(t: TripParams, base: RegionId, windFrom: string | null): Reg
   // Filler days: neighbors of the base first, so nobody crosses the destination without a reason.
   wish.push(...neighborsOf(base), ...regionIds);
   // Small kids, seniors or a slow pace: stay around the base instead of crossing the destination every day.
-  const stayClose = hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.ritmo === "relaxed";
+  const stayClose = hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.gest || t.ritmo === "relaxed";
   const allowed = stayClose ? new Set<RegionId>([base, ...neighborsOf(base)]) : null;
   // A region with almost nothing to do (Rio do Rastro: only the day trip) never gets a day of its own (eval: "dia livre").
   const programs = (r: RegionId) => [...D.places.beach, ...D.places.attraction, ...D.places.trail].filter((p) => p.region === r).length;
@@ -1175,7 +1179,7 @@ export function partyNight(t: TripParams, total: number): number {
 
 export function lightDays(t: TripParams, total: number): Set<number> {
   if (t.folga === "nao" || t.ritmo === "relaxed") return new Set();
-  const needsRest = hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.pet;
+  const needsRest = hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.gest || t.pet;
   const min = t.folga === "sim" || needsRest ? 4 : t.ritmo === "intense" ? 7 : 5;
   if (total < min) return new Set();
   const avoid = t.ocasiao === "proposal" ? proposalDay(total) : -1;
@@ -1539,18 +1543,25 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       [...(D.places.restaurant ?? []), ...(D.places.bar ?? []), ...(D.places.attraction ?? [])]
         .filter((p) => p.tags["roteirosc:experience"] === tag && inMonths(p, month) && !requestedIds.has(p.id) && !pinned.has(p.id) && !options.skip?.has(p.id))
         .sort((a, b) => haversineKm(a.geo, base.geo) - haversineKm(b.geo, base.geo))[0];
-    const cafe = D.destination.kind !== "beach" ? nearest("colonial_cafe") : undefined;
+    // "Incluir" (Personalizar, 07/12/2026): the kinds the traveler ticked come in even where the engine would not offer
+    // them (a colonial café on the coast, a winery outside the mountains, a 2-day trip); a tasting still never with
+    // children or a pregnant traveler.
+    const adultsOnly = t.criancas.length === 0 && !t.gest;
+    const cafe = D.destination.kind !== "beach" || t.inclui.includes("colonial_cafe") ? nearest("colonial_cafe") : undefined;
     if (cafe) experienceIds.add(cafe.id);
+    const asked = adultsOnly ? t.inclui.filter((k) => k !== "colonial_cafe").map((k) => nearest(INCLUDE_TAG[k])) : [];
+    for (const p of asked) if (p) experienceIds.add(p.id);
     // One tasting per trip for adults: a winery first in the mountains and on a romantic trip, else a brewery.
     const wineFirst = D.destination.kind === "mountain" || t.ocasiao === "honeymoon" || t.ocasiao === "proposal";
-    const tasting = t.criancas.length === 0 && dates.length >= 3 ? (wineFirst ? (nearest("winery_visit") ?? nearest("brewery_visit")) : (nearest("brewery_visit") ?? nearest("winery_visit"))) : undefined;
+    // Never an automatic tasting nor a club for a pregnant traveler (gest, 07/12/2026): asked by name, still a request.
+    const tasting = adultsOnly && !asked.length && dates.length >= 3 ? (wineFirst ? (nearest("winery_visit") ?? nearest("brewery_visit")) : (nearest("brewery_visit") ?? nearest("winery_visit"))) : undefined;
     if (tasting) experienceIds.add(tasting.id);
     // "Balada": the nightclub nearest the lodging (up to 30 km), on the night out (partyNight or every night of an intense pace).
     // In season, the summer clubs (experiences.json `months`, Jurerê, Green Valley) are what people come for: they lead.
     const seasonal = t.noite.includes("party")
       ? (D.places.bar ?? []).filter((p) => p.tags["roteirosc:experience"] === "nightclub" && p.tags["roteirosc:months"] && inMonths(p, month) && haversineKm(p.geo, base.geo) <= 30).sort((a, b) => haversineKm(a.geo, base.geo) - haversineKm(b.geo, base.geo))[0]
       : undefined;
-    const club = t.noite.includes("party") ? (seasonal ?? nearest("nightclub")) : undefined;
+    const club = t.noite.includes("party") && !t.gest ? (seasonal ?? nearest("nightclub")) : undefined;
     if (club && haversineKm(club.geo, base.geo) <= 30) experienceIds.add(club.id);
   }
   for (const id of experienceIds) highlightIds.add(id);
@@ -1735,7 +1746,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     let leaveAt: string | null = null;
     for (const stop of stops) {
       // Summer trails start early: strong sun from mid-morning, and the trail is emptier.
-      const summerKids = stop.role === "beach" && hasSmallKids(t) && strongSun(month) && D.destination.kind === "beach";
+      const summerKids = stop.role === "beach" && (hasSmallKids(t) || t.gest) && strongSun(month) && D.destination.kind === "beach";
       // Mountain winter: fog and frost on the heights in the morning (views from ~10h); restaurants close early, dinner ~19h.
       const mountainWinter = D.destination.kind === "mountain" && [6, 7, 8].includes(month);
       const heights = stop.slot === "morning" && (isViewpoint(stop.place) || stop.place.tags.natural === "peak");
@@ -1799,7 +1810,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       tips.push(X.tips.parkDay);
       if (version.local !== "rental_car" && version.local !== "own_car") tips.push(X.tips.parkNoCar);
     }
-    if (strongSun(month) && D.destination.kind === "beach" && hasSmallKids(t) && stops.some((s) => s.role === "beach")) {
+    // The sun break also for a pregnant traveler (travel-critic, 07/12/2026).
+    if (strongSun(month) && D.destination.kind === "beach" && (hasSmallKids(t) || t.gest) && stops.some((s) => s.role === "beach")) {
       tips.push(X.tips.kidsSun);
     }
     if (!seaTipShown && t.criancas.length > 0 && stops.some((s) => s.place.kind === "beach")) {
@@ -2108,6 +2120,22 @@ export type DayTripOffer = { place: string; name: string; town: string; driveMin
  * a car, enough days, no child under the trip's minimum age, not a relaxed pace, and interests that match (or
  * none chosen). Never when it is already in the itinerary or was asked for.
  */
+/** experiences.json tag of each "Incluir" chip (Personalizar, 07/12/2026). */
+const INCLUDE_TAG: Record<Include, string> = { brewery: "brewery_visit", colonial_cafe: "colonial_cafe", winery: "winery_visit" };
+
+/**
+ * "Incluir" chips this trip can offer: only kinds with a curated place in the destination (experiences.json), never
+ * a tasting with children or a pregnant traveler. The chip only makes the engine put one in; it never invents a place.
+ */
+export function includeOptions(t: TripParams): Include[] {
+  use(t);
+  const places = [...(D.places.restaurant ?? []), ...(D.places.bar ?? []), ...(D.places.attraction ?? [])];
+  return INCLUDES.filter((kind) => {
+    if (kind !== "colonial_cafe" && (t.criancas.length > 0 || t.gest)) return false;
+    return places.some((p) => p.tags["roteirosc:experience"] === INCLUDE_TAG[kind]);
+  });
+}
+
 export function dayTripOffer(t: TripParams, version: Version, itinerary: Itinerary): DayTripOffer | null {
   use(t);
   const hasCar = version.local === "rental_car" || version.local === "own_car";

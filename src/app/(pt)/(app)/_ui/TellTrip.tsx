@@ -84,6 +84,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
       chips: [...(found ? [...u.chips, `Saindo de ${found.name}, ${found.region}`] : u.chips), ...(wanted.length ? [`Não quero perder: ${wanted.join(", ")}`] : [])],
       outside: u.outside,
       kidsWithoutAge: u.kidsWithoutAge,
+      unused: u.unused,
       originAsked: u.originName,
       originFound: found ? found.id : null,
     });
@@ -96,13 +97,16 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
     // (or with nothing left to ask, so the traveler still sees what was understood), the form.
     const who = u.trip.adultos !== undefined || (u.trip.criancas?.length ?? 0) > 0;
     const complete = Boolean(de) && u.trip.dias !== undefined && who && u.kidsWithoutAge === 0;
-    const skipForm = complete && pendingQuiz(trip.destino, u.answered).length > 0;
+    // A window of months or "só em feriadão": the form lists the periods to pick from, so it is never skipped.
+    const choosesDates = (u.trip.meses?.length ?? 0) > 1 || u.trip.feriado === true;
+    const skipForm = complete && !choosesDates && pendingQuiz(trip.destino, u.answered).length > 0;
     // via=texto: only a form opened from a text shows the "Entendi" card (an old summary never leaks into a new trip).
     router.push(`/planejar?${tripQuery(trip, skipForm ? { passo: "1", ja, via: "texto" } : { ja, via: "texto" })}`, { transitionTypes: ["forward"] });
   };
 
   return (
     <form
+      id="conte"
       className={s.tell}
       onSubmit={(e) => {
         e.preventDefault();

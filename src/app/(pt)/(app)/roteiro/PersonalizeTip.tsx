@@ -5,6 +5,7 @@ import { useI18n } from "@/i18n/context";
 import { Mascot } from "../_ui/Mascot";
 import { track } from "../_ui/track";
 import s from "../prototipo.module.css";
+import { TOUR_KEY } from "./RoteiroTour";
 
 /** Seen once per device; the dot on the button stays until the panel is first opened. */
 const SEEN_KEY = "planejai:dica-personalizar";
@@ -53,7 +54,8 @@ export function PersonalizeTip({ open, destino }: { open: boolean; destino: stri
     if (anchor) setSide(anchor.right < 320 ? "left" : "right");
   }, [show]);
   useEffect(() => {
-    if (read(SEEN_KEY) !== null) return;
+    // The first-visit tour (RoteiroTour) explains Personalizar: the balloon waits until the tour was seen.
+    if (read(SEEN_KEY) !== null || read(TOUR_KEY) === null) return;
     write(SEEN_KEY);
     setShow(true);
     track("dica", destino, "personalizar");

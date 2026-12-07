@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { destinationData } from "./data";
 
 const CLIMATE = destinationData("florianopolis").climate;
-import { easter, longWeekends, nationalHolidays, peaksOf, pickDates, tripEnd, weekdayOf } from "./dates";
+import { candidatePeriods, easter, longWeekends, nationalHolidays, peaksOf, pickDates, tripEnd, weekdayOf } from "./dates";
 
 describe("holidays", () => {
   it("computes Easter and the movable dates", () => {
@@ -87,5 +87,50 @@ describe("long weekends (one-tap dates in the form)", () => {
     expect(peaksOf("2027-03-10", 4)).toEqual([]);
     expect(peaksOf("2027-07-15", 3, "es")).toHaveLength(1);
     expect(tripEnd("2026-12-30", 4)).toBe("2027-01-02");
+  });
+});
+
+describe("candidatePeriods: a window of months, long weekends only, sun preferred (interview, 07/12/2026)", () => {
+  // Rain chance per month (Florianópolis averages, rounded): drier in the cold months.
+  const rain = [0.67, 0.6, 0.55, 0.43, 0.38, 0.35, 0.27, 0.33, 0.42, 0.56, 0.5, 0.59];
+  const rainOf = (m: number) => rain[m - 1]!;
+  const firstHalf = [1, 2, 3, 4, 5, 6];
+
+  it("the long weekends of the first half of 2027, as the calendar has them", () => {
+    const all = longWeekends("2026-12-07", 12).map((w) => [w.name, w.start, w.days, w.bridge]);
+    expect(all).toContainEqual(["Carnaval", "2027-02-06", 4, 0]);
+    expect(all).toContainEqual(["Sexta-feira Santa", "2027-03-26", 3, 0]);
+    expect(all).toContainEqual(["Corpus Christi", "2027-05-27", 4, 1]);
+    // Tiradentes on a Wednesday and May 1st on a Saturday make no long weekend.
+    expect(all.some(([name, start]) => name === "Tiradentes" && String(start).startsWith("2027"))).toBe(false);
+  });
+
+  it("only long weekends inside the window, peaks labelled and ranked lower, never hidden", () => {
+    const got = candidatePeriods({ months: firstHalf, days: 4, holiday: true, sunny: true, today: "2026-12-07", rainOf });
+    expect(got.map((p) => p.holiday)).toEqual(["Corpus Christi", "Sexta-feira Santa", "Carnaval"]);
+    expect(got.every((p) => Number(p.start.slice(5, 7)) <= 6)).toBe(true);
+    expect(got[1]!.peaks).toEqual(["Semana Santa"]);
+    expect(got[0]!.days).toBe(4);
+  });
+
+  it("without the holiday: the best stretch of each month, the drier months first when sun is asked", () => {
+    const got = candidatePeriods({ months: [1, 5], days: 4, holiday: false, sunny: true, today: "2026-12-07", rainOf });
+    expect(got.map((p) => p.start.slice(5, 7))).toEqual(["05", "01"]);
+    expect(got.every((p) => p.days === 4 && p.holiday === null)).toBe(true);
+  });
+
+  it("an empty window means any month of the next year", () => {
+    expect(candidatePeriods({ months: [], days: 3, holiday: true, sunny: false, today: "2026-12-07" }).length).toBe(3);
+  });
+});
+
+describe("candidatePeriods with a pregnant traveler (travel-critic, 07/12/2026)", () => {
+  it("puts the crowded peaks (Carnaval) last and flags the optional days off", () => {
+    const opts = { months: [1, 2, 3, 4, 5, 6], days: 4, holiday: true, sunny: true, today: "2026-12-07", rainOf: () => 0.3 };
+    const gest = candidatePeriods({ ...opts, gest: true });
+    expect(gest[0]!.holiday).toBe("Corpus Christi");
+    expect(gest[0]!.optional).toBe(true);
+    expect(gest.slice(1).every((p) => p.peaks.length > 0)).toBe(true);
+    expect(candidatePeriods({ ...opts, count: 8 }).find((p) => p.holiday === "Sexta-feira Santa")?.optional).toBe(false);
   });
 });

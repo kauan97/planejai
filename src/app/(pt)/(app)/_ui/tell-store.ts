@@ -3,7 +3,7 @@
  * form, and the text being written (02/12/2026: going back home keeps it). Both stay in this browser tab:
  * nothing is sent anywhere, and closing the tab forgets them.
  */
-export type TellSummary = { chips: string[]; outside: string[]; kidsWithoutAge: number; originAsked: string | null; originFound: string | null };
+export type TellSummary = { chips: string[]; outside: string[]; kidsWithoutAge: number; originAsked: string | null; originFound: string | null; unused?: string[] };
 
 const KEY = "planejai:entendi";
 

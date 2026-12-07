@@ -23,7 +23,21 @@ export type Understood = {
   originName: string | null;
   /** Kids mentioned without every age: the form must ask. */
   kidsWithoutAge: number;
+  /** Things asked that the rules recognise but cannot use (the card says so instead of ignoring them). */
+  unused: string[];
 };
+
+/**
+ * Asked, recognised, but not something we can honour (07/12/2026, interview: the card stayed silent about half
+ * of the text). Each one says why, in a few words.
+ */
+const UNUSED: [RegExp, string][] = [
+  [/\b(as )?melhores praias\b|\bpraias? mais bonitas?\b/, "“as melhores praias”: não ranqueamos praias; o quiz pergunta o tipo de praia"],
+  [/\b(?<!(primeiro|segundo|terceiro|quarto|1o|2o|3o|4o|1º|2º|3º|4º) )trimestre\b/, "“trimestre”: escolha os meses no formulário"],
+  [/\bcruzeiro\b/, "cruzeiro"],
+  [/\ball inclusive\b/, "“all inclusive”"],
+  [/\b(ver neve|com neve)\b/, "neve: não dá para prever com antecedência"],
+];
 
 const MONTHS = ["janeiro", "fevereiro", "marco", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 const MONTH_LABEL = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -61,7 +75,7 @@ const DESTINATION_WORDS = (LISTED_IDS.map((id) => DESTINATIONS[id]) as { name: s
 /** "Vamos de avião até Florianópolis": the airport, not the destination (Urubici, Bombinhas). */
 const FLIGHT_TO = /\b(aviao|voo|voar|voando|aeroporto)\b[^.,;]{0,25}\b(florianopolis|floripa|navegantes)\b/;
 /** "Me ajude a escolher": the engine recommends (destino=auto). */
-const ASKS_TO_PICK = /\b(me recomend\w*|recomenda\w*|nao sei (para |pra )?onde|nao sei qual|qual (e |eh )?(o )?melhor|me ajuda a decidir|me ajude a decidir|tanto faz|praia ou serra|serra ou praia|qualquer lugar)\b/;
+const ASKS_TO_PICK = /\b(me recomend\w*|recomenda\w*|nao sei (para |pra )?onde|nao sei qual|qual (e |eh )?(o )?melhor|me ajuda a decidir|me ajude a decidir|tanto faz|praia ou serra|serra ou praia|qualquer lugar|algum lugar|qual cidade|qualquer cidade|alguma cidade|uma cidade (?:de|em|do|no) (?:sc|santa catarina|litoral))\b/;
 
 /** Popular places we do not cover yet: said honestly, never planned with made-up data. */
 const OUTSIDE: [RegExp, string][] = [
@@ -192,6 +206,25 @@ export function understand(input: string, today: string = new Date().toISOString
   } else if (month >= 0) {
     trip.mes = month + 1;
     chips.push(`Em ${MONTH_LABEL[month]}`);
+  } else {
+    // A window instead of a month (07/12/2026): "primeiro semestre", "2º trimestre", "no verão". "Ano que vem" needs
+    // nothing: a month without a year is always the next one ahead.
+    const period = PERIODS.find(([re]) => re.test(text));
+    if (period) {
+      trip.meses = period[1];
+      trip.mes = period[1][0]!;
+      chips.push(period[2]);
+    }
+  }
+  // "Feriado prolongado", "feriadão": only long weekends (the form lists them inside the window).
+  if (!exact && has(text, /\b(feriado prolongado|feriados prolongados|feriadao|feriadoes|algum feriado|num feriado|em um feriado|emendar (um |o )?feriado)\b/)) {
+    trip.feriado = true;
+    chips.push("Em feriadão");
+  }
+  // "De preferência dias ensolarados": the historical rain weighs more in the dates. Never a promise of sun.
+  if (has(text, /\b(ensolarad\w*|dias? de sol|com sol|sem chuva|pouca chuva|menos chuva|tempo bom|sol garantido)\b/)) {
+    trip.sol = true;
+    chips.push("Menos chuva (pelo histórico)");
   }
 
   // ---- Kids: "2 filhos de 4 e 9", "2 filhos (5 e 2)", "Davi (5 anos)", "ela tem um aninho", "os 2 pequenos".
@@ -249,6 +282,8 @@ export function understand(input: string, today: string = new Date().toISOString
     chips.push(`${trip.adultos} adulto${trip.adultos > 1 ? "s" : ""}`);
   }
   if (has(text, /\b(cachorr\w*|cao|pet|gat[oa]|golden|labrador|vira-lata|dog)\b/)) [(trip.pet = true), chips.push("Com pet")];
+  // Pregnancy (07/12/2026): a calmer trip; sensitive data, kept only in the URL of this device.
+  if (has(text, /\b(gravida|gestante|gravidez|gestacao|esperando (um |uma )?(bebe|nenem|filh[oa])|barriga de \d+ meses)\b/)) [(trip.gest = true), chips.push("Gestante")];
   if (has(text, /\b(cadeira de rodas|mobilidade reduzida|cadeirante|andador|bengala|dificuldade (de|pra|para) (andar|caminhar)|nao pode (caminhar|andar)|anda com dificuldade)\b/)) [(trip.mobilidade = true), chips.push("Mobilidade reduzida")];
 
   // ---- Budget, after the group (per person and per couple multiply).
@@ -312,7 +347,7 @@ export function understand(input: string, today: string = new Date().toISOString
     // "Praia" without a kind: the quiz still asks (agitada or deserta), with the rest already ticked.
     if (!genericBeach) answered.add("lugares");
     chips.push(trip.lugares.map((l) => LUGAR_LABEL[l]).join(", "));
-  }
+  } else if (genericBeach) chips.push("Praia (o quiz pergunta qual)");
   if (has(text, /\b(comidas?|culinaria|pratos?) (locais|local|tipic\w*|da regiao|regional|regionais)\b/)) trip.comida = ["local"];
   const restricoes: NonNullable<TripParams["restricoes"]> = [];
   if (has(text, /\bvegan\w*\b/)) restricoes.push("vegan");
@@ -350,7 +385,8 @@ export function understand(input: string, today: string = new Date().toISOString
   const occ = occasion.find(([test]) => (typeof test === "boolean" ? test : test.test(text)));
   if (occ) [(trip.ocasiao = occ[1]), answered.add("ocasiao"), chips.push(occ[2])];
 
-  return { trip, answered: [...answered], chips, outside, originName, kidsWithoutAge };
+  const unused = UNUSED.filter(([re]) => re.test(text)).map(([, label]) => label);
+  return { trip, answered: [...answered], chips, outside, originName, kidsWithoutAge, unused };
 }
 
 const LUGAR_LABEL: Record<NonNullable<TripParams["lugares"]>[number], string> = {
@@ -370,6 +406,18 @@ const AVOID_LABEL: Record<NonNullable<TripParams["evitar"]>[number], string> = {
   early_wake_up: "acordar cedo",
 };
 
+/** Windows of months people say instead of one month. */
+const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const PERIODS: [RegExp, number[], string][] = [
+  [/\b(primeiro|1o|1º|1) semestre\b/, range(1, 6), "No 1º semestre"],
+  [/\b(segundo|2o|2º|2) semestre\b/, range(7, 12), "No 2º semestre"],
+  [/\b(primeiro|1o|1º|1) trimestre\b/, range(1, 3), "No 1º trimestre"],
+  [/\b(segundo|2o|2º|2) trimestre\b/, range(4, 6), "No 2º trimestre"],
+  [/\b(terceiro|3o|3º|3) trimestre\b/, range(7, 9), "No 3º trimestre"],
+  [/\b(quarto|4o|4º|4) trimestre\b/, range(10, 12), "No 4º trimestre"],
+  [/\b(no|neste|nesse|proximo|durante o) verao\b|\bverao que vem\b/, [12, 1, 2, 3], "No verão"],
+  [/\b(no|neste|nesse|proximo|durante o) inverno\b|\binverno que vem\b/, [6, 7, 8], "No inverno"],
+];
 const MONTH_RE = MONTHS.join("|");
 const addDaysIso = (iso: string, n: number) => {
   const [y, m, d] = iso.split("-").map(Number) as [number, number, number];

@@ -19,7 +19,7 @@ const UNKNOWN = "unknown";
 const withChoice = <T extends readonly [string, ...string[]]>(values: T) =>
   z.enum([...values, ANY, UNKNOWN] as [string, ...string[]]).catch(ANY) as unknown as z.ZodType<T[number] | typeof ANY | typeof UNKNOWN>;
 
-import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, DEALBREAKERS, DIETARY, FOOD_STYLES, FREE_FIRST, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHT_DRIVE, NIGHTS, OCCASIONS, PACES, TRAIL_LEVELS, YES, LIGHT_DAY } from "./trip";
+import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, DEALBREAKERS, DIETARY, FOOD_STYLES, FREE_FIRST, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHT_DRIVE, NIGHTS, OCCASIONS, PACES, INCLUDES, TRAIL_LEVELS, YES, LIGHT_DAY } from "./trip";
 
 // Constants and helpers live in trip.ts (no zod, safe for the browser); re-exported for server code.
 export * from "./trip";
@@ -41,6 +41,20 @@ export const TripParams = z.object({
   dias: int(1, 15, 4),
   /** Travel month (1-12). Fixed dates set it too. */
   mes: int(1, 12, 1),
+  /**
+   * When the traveler can go (07/12/2026): a window of months ("1º semestre" = 1..6). Empty = only `mes`. Without
+   * `inicio`, the engine picks the period inside the window (dates.ts candidatePeriods) and `mes` follows it.
+   */
+  meses: csv(z.coerce.number().int().min(1).max(12), 12).catch([]),
+  /** Only on a long weekend ("feriado prolongado"). */
+  feriado: z.enum(["1", "0"]).catch("0").transform((v) => v === "1"),
+  /** "De preferência dias ensolarados": the historical rain weighs more when picking the dates (never a promise). */
+  sol: z.enum(["1", "0"]).catch("0").transform((v) => v === "1"),
+  /**
+   * Pregnant traveler (07/12/2026, tech lead): a calmer trip, no long trail, boat, dirt road or automatic tasting.
+   * Sensitive data (LGPD): it lives only in the URL and the device, never in /api/evento, the D1 or short links.
+   */
+  gest: z.enum(["1", "0"]).catch("0").transform((v) => v === "1"),
   /** Optional fixed start date (YYYY-MM-DD). */
   inicio: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().catch(undefined),
   /** "Já tenho reserva": the traveler's own lodging (an OSM lodging id of the destination). It becomes the base. */
@@ -70,6 +84,8 @@ export const TripParams = z.object({
   dirigir: withChoice(NIGHT_DRIVE),
   soneca: withChoice(YES),
   folga: withChoice(LIGHT_DAY),
+  /** "Personalizar → Incluir" (07/12/2026): experiences to fit in (brewery, colonial café, winery), when the city has them. */
+  inclui: csv(z.enum(INCLUDES), 3).catch([]),
   /** "Não quero perder": places (or `bairro-<id>` strolls) the itinerary is built around. */
   quero: csv(z.string().regex(/^[a-z0-9-]+$/), 8).catch([]),
   /**

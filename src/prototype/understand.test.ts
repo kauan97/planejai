@@ -67,3 +67,35 @@ describe("negations and look-alike occasions (interview, 06/12/2026)", () => {
     expect(understand("meu pai vai fazer 70 anos").trip.ocasiao).toBe("birthday");
   });
 });
+
+describe("interview of 07/12/2026: window of months, long weekend, sun, pregnancy, and what we cannot use", () => {
+  const TEXT =
+    "Ano que vem, quero ir pra uma cidade de sc que tenha as melhores praias. planejo ir com minha namorada gravida no primeiro semestre do ano que vem. precisa ser em feriado prolongado e de preferencia dias ensolarados.";
+
+  it("reads the whole request instead of only the couple", () => {
+    const u = understand(TEXT, "2026-12-07");
+    expect(u.trip).toMatchObject({ destino: "auto", meses: [1, 2, 3, 4, 5, 6], mes: 1, feriado: true, sol: true, adultos: 2, gest: true });
+    expect(u.chips).toEqual(expect.arrayContaining(["Gestante", "Em feriadão", "No 1º semestre"]));
+    // "As melhores praias" is said, not silently dropped: we have no beach ranking.
+    expect(u.unused.join(" ")).toMatch(/melhores praias/);
+  });
+
+  it("semesters, quarters and seasons become a window; a lone 'trimestre' is asked", () => {
+    expect(understand("no segundo semestre").trip.meses).toEqual([7, 8, 9, 10, 11, 12]);
+    expect(understand("no 2º trimestre").trip.meses).toEqual([4, 5, 6]);
+    expect(understand("no verão").trip.meses).toEqual([12, 1, 2, 3]);
+    // A named month wins over the window.
+    expect(understand("em março, no primeiro semestre").trip).toMatchObject({ mes: 3 });
+    expect(understand("em março, no primeiro semestre").trip.meses).toBeUndefined();
+    expect(understand("algum dia no trimestre").unused.join(" ")).toMatch(/trimestre/);
+    expect(understand("no primeiro trimestre").unused).toEqual([]);
+  });
+
+  it("pregnancy, long weekend and sun only when said", () => {
+    expect(understand("eu e minha esposa gestante").trip.gest).toBe(true);
+    expect(understand("eu e minha esposa").trip.gest).toBeUndefined();
+    expect(understand("num feriadão de abril").trip.feriado).toBe(true);
+    expect(understand("4 dias em abril").trip.feriado).toBeUndefined();
+    expect(understand("quero dias de sol").trip.sol).toBe(true);
+  });
+});

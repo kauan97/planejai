@@ -61,7 +61,7 @@ export function BookedChip({ trip, update, icons }: { trip: TripParams; update: 
   return (
     <section id={`${id}-panel`} className={`${s.card} ${s.stack}`} aria-labelledby={`${id}-title`}>
       <div className={s.between}>
-        <strong id={`${id}-title`} className={s.row} style={{ gap: 8 }}>
+        <strong id={`${id}-title`} className={s.row} style={{ gap: 8, flexWrap: "nowrap" }}>
           {icons.ticket} {L.title}
         </strong>
         <button

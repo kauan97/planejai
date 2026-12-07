@@ -1862,7 +1862,7 @@
   }
 
   /* Actions sit under the sidebar instead of spanning the whole page. */
-  .tripLayout + .bottomBar {
+  .tripLayout ~ .bottomBar {
     width: 360px;
     margin: 0;
     padding: 12px 0 20px;
@@ -1874,7 +1874,7 @@
 
   /* Desktop: the bar under the sidebar has no background, so the edit note becomes its own card,
      and the sidebar shrinks to leave room for it instead of sliding under it. */
-  .tripLayout + .bottomBar .swapNote:not(:empty) {
+  .tripLayout ~ .bottomBar .swapNote:not(:empty) {
     padding: 10px 14px;
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -1882,7 +1882,7 @@
     box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
   }
 
-  .tripLayout:has(+ .bottomBar .swapNote:not(:empty)) .tripAside {
+  .tripLayout:has(~ .bottomBar .swapNote:not(:empty)) .tripAside {
     max-height: calc(100dvh - var(--appbar-h) - 260px);
   }
 
@@ -2021,6 +2021,62 @@
 .stopMenuSheet::backdrop {
   background: rgb(8 20 28 / 0.45);
   animation: fadeIn 0.2s ease;
+}
+
+/* ConfirmDialog (07/12/2026): a bottom sheet on the phone, a small centred box on wider screens. */
+.confirmDialog {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 16px 36px -16px rgb(16 24 32 / 0.35);
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-radius: 20px 20px 0 0;
+  border-bottom: 0;
+  animation: sheetUp 0.24s var(--ease);
+}
+.confirmDialog::backdrop {
+  background: rgb(8 20 28 / 0.45);
+  animation: fadeIn 0.2s ease;
+}
+@media (min-width: 720px) {
+  .confirmDialog {
+    inset: 0;
+    margin: auto;
+    width: min(400px, calc(100vw - 32px));
+    height: fit-content;
+    border-radius: var(--r-md);
+    border-bottom: 1px solid var(--line);
+    animation: pop 0.16s var(--ease);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confirmDialog,
+  .confirmDialog::backdrop {
+    animation: none;
+  }
+}
+.confirmBox {
+  display: grid;
+  gap: 10px;
+  padding: 20px 20px 16px;
+}
+.confirmTitle {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
 }
 
 @keyframes sheetUp {
@@ -3706,7 +3762,7 @@
   }
 
   /* The actions follow the narrower sidebar; at 360px "Compartilhar" ran over the days column. */
-  .tripLayout.tripLayoutMap + .bottomBar {
+  .tripLayout.tripLayoutMap ~ .bottomBar {
     width: 320px;
   }
 }
@@ -3911,6 +3967,12 @@
   cursor: pointer;
 }
 
+/* Popups above every pin (07/12/2026): the house keeps z-index 1 to sit over the stop pins, and its popup
+   neighbours opened underneath it. */
+.tripMapWrap :global(.maplibregl-popup) {
+  z-index: 5;
+}
+
 /* MapLibre's popup box follows the app theme. */
 .tripMapWrap :global(.maplibregl-popup-content) {
   background: var(--surface);
@@ -3951,6 +4013,8 @@
   display: grid;
   gap: 8px;
   max-width: 560px;
+  /* Reached from the footer link (/#conte): stops below the sticky bar. */
+  scroll-margin-top: 96px;
 }
 
 .tellInput {
@@ -5241,6 +5305,44 @@
   box-shadow: 0 0 0 1px var(--brand);
 }
 
+/* "Quando você pode ir?" (07/12/2026): suggestions as radio cards, best first; the shortcut chips quieter. */
+.periodList {
+  display: grid;
+  gap: 8px;
+}
+.periodCard {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.periodCard span {
+  font-size: 13px;
+}
+.periodCard[aria-checked="true"] {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+  box-shadow: 0 0 0 1px var(--brand);
+}
+.periodPeak {
+  color: #8a5a00;
+}
+:global(html[data-theme="dark"]) .periodPeak {
+  color: #f2c879;
+}
+.chipQuiet {
+  border-style: dashed;
+}
+
 .whenPeak {
   margin: 0;
   animation: when-pane-in-right 0.3s var(--ease) both;
@@ -5413,6 +5515,10 @@
   min-height: 44px;
   padding: 0 14px;
   font-size: 14px;
+  flex-shrink: 0;
+}
+.ctaShort {
+  display: none;
 }
 
 /* Guides: one readable text column (44rem ≈ 70 characters at 17 px); on the desktop a sticky side column. */
@@ -6799,6 +6905,40 @@
   }
 }
 
+/* Guide byline (07/12/2026): reading time · date on one line, the reviewer on its own line on phones. */
+.guideMeta {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.guideMeta > li {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.guideMeta > li > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--brand);
+}
+.guideMeta a {
+  color: var(--brand);
+}
+.guideMeta time {
+  white-space: nowrap;
+}
+@media (max-width: 759px) {
+  .guideMetaWho {
+    flex-basis: 100%;
+  }
+}
+
 /* "6 min de leitura" on the guides (06/12/2026): first on the byline line, never wraps in the middle. */
 .readingTime {
   display: inline-flex;
@@ -6874,6 +7014,12 @@
     white-space: nowrap;
     padding: 0 12px;
     font-size: 13.5px;
+  }
+  .contentBar .ctaLong {
+    display: none;
+  }
+  .contentBar .ctaShort {
+    display: inline;
   }
 }
 
@@ -7552,5 +7698,281 @@
 @media print {
   .guideActions {
     display: none;
+  }
+}
+
+/* ---- Personalizar in three blocks (07/12/2026): "Quanto gastar", "Ritmo e gosto", "Incluir" ---- */
+.tuneSection {
+  display: grid;
+  gap: 10px;
+}
+
+.tuneSectionTitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.budgetRow {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  max-width: 22rem;
+}
+
+.budgetRow .input {
+  padding-left: 40px;
+}
+
+.okText {
+  color: var(--ok, #1f7a4d);
+}
+
+/* ---- Days 2+ collapsed on phones (07/12/2026): preview button; desktop and print always show everything ---- */
+.dayPreview,
+.daysToggle {
+  display: none;
+}
+
+@media screen and (max-width: 759px) {
+  .dayCollapsed > :not(.dayHead):not(.dayPreview),
+  .dayCollapsed .metaRow {
+    display: none;
+  }
+
+  .dayCollapsed {
+    padding-bottom: 14px;
+  }
+
+  .dayPreview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md, 12px);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .dayPreviewStops {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    min-width: 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .dayPreviewStops > span:not(:last-child)::after {
+    content: "·";
+    margin-left: 6px;
+    color: var(--muted);
+  }
+
+  .dayPreviewOpen {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--brand);
+  }
+
+  .daysToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    align-self: flex-start;
+  }
+
+  .daysToggle[aria-pressed="true"] svg {
+    transform: rotate(180deg);
+  }
+}
+
+/* Resumo and Orçamento: closed on phones with a one-line peek (07/12/2026); open on wider screens and in print. */
+.sectionPeek {
+  display: none;
+}
+
+@media screen and (max-width: 759px) {
+  .sectionPeek {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md, 12px);
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .sectionPeek[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+
+  .sectionCollapsed > :not(h2):not(.sectionPeek) {
+    display: none;
+  }
+}
+
+/* ---- First-visit tour of the itinerary (07/12/2026) ---- */
+.tourDialog .confirmBox {
+  animation: tourIn 0.22s var(--ease, ease) both;
+}
+
+@keyframes tourIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tourDialog .confirmBox {
+    animation: none;
+  }
+}
+
+.tourDots {
+  display: flex;
+  gap: 6px;
+}
+
+.tourDots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.tourDots span[data-on] {
+  width: 20px;
+  background: var(--brand);
+}
+
+.tourReopen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+
+/* ---- "Reservar sua viagem" checklist (07/12/2026) ---- */
+.bookList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bookList > li {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.bookHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bookHead svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--brand);
+}
+
+.bookActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.bookStatus {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.bookDone {
+  background: var(--surface-2) !important;
+}
+
+.bookDone .bookHead {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.bookDone .bookHead svg {
+  color: var(--ok);
+}
+
+.bookMissing {
+  display: block;
+  margin-top: 2px;
+  color: var(--accent-strong, #b45309);
+  font-weight: 600;
+}
+
+/* "Valores de exemplo": a banner on wide screens, one small line under the price on phones (07/12/2026). */
+.examplesInline {
+  display: none;
+}
+
+@media screen and (max-width: 759px) {
+  .exampleBannerWide {
+    display: none;
+  }
+
+  .examplesInline {
+    display: block;
+    margin-top: -4px;
+  }
+
+  /* Day preview and section peek: at most 2 lines (ux-critic, 07/12/2026). */
+  .dayPreviewStops {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  .dayPreviewStops > span {
+    display: inline;
+  }
+
+  .dayPreviewStops > span:not(:last-child)::after {
+    content: " · ";
+    margin-left: 0;
   }
 }

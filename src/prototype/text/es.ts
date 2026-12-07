@@ -190,6 +190,7 @@ export const es: DomainText = {
     access: (by: "trail" | "boat") => `acceso por ${by === "trail" ? "sendero" : "barco"}`,
     car: "hace falta auto",
     dirt: "camino de tierra",
+    strenuous: "paseo exigente",
     category: "fuera de la categoría del viaje",
   },
   notes: {

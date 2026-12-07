@@ -90,7 +90,9 @@ export function draftBlocks(t: TripParams, draft: RuntimeDraft, ctx: FitContext)
   if (c.wheelchair === false && t.mobilidade) return B.wheelchair;
   if ((c.access === "trail" || c.access === "boat") && ctx.needsEasyAccess) return B.access(c.access);
   if (c.requires_car === true && !ctx.hasCar) return B.car;
-  if (c.dirt_road === true && t.evitar.includes("dirt_roads")) return B.dirt;
+  if (c.dirt_road === true && (t.evitar.includes("dirt_roads") || t.gest)) return B.dirt;
+  // Pregnancy (07/12/2026): nothing strenuous (the draft's effort), a calm trip without a medical claim.
+  if (t.gest && (draft.affinity.effort ?? 0) > 0.6) return B.strenuous;
   // Backpackers fit wherever the economy trips do.
   const category = ctx.category === "mochileiro" ? "economico" : ctx.category;
   if (!draft.categories.includes(category)) return B.category;

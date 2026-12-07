@@ -154,6 +154,7 @@ export const pt = {
     access: (by: "trail" | "boat") => `acesso por ${by === "trail" ? "trilha" : "barco"}`,
     car: "precisa de carro",
     dirt: "estrada de terra",
+    strenuous: "passeio puxado",
     category: "fora da categoria da viagem",
   },
   notes: {

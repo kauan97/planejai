@@ -27,8 +27,31 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
 - [ ] Conhecimento local: `local-facts.ts` e avisos de época em `src/prototype/notices.ts` (taxas, Réveillon, Carnaval, estradas), com fonte e `validUntil`.
 - [ ] Pela curadoria, só o que tiver fonte: casas noturnas, passeios de barco e praias com estrutura.
 - [ ] **Comércio que dá sabor ao roteiro (padrão desde 05/12/2026):** cafés, padarias e confeitarias, cafés coloniais, cervejarias e choperias, sorveterias e a cozinha típica da cidade (alemã no Vale, frutos do mar no litoral, truta e fondue na serra). Conferir no OSM, no Overture e no Foursquare os mais conhecidos da cidade; o que existir entra em rascunho e revisão, e o que não existir em nenhuma fonte vira pendência (corrigir no OSM), nunca invenção. Conferir no teste de fumaça que almoço e jantar trazem a cozinha típica, não só pizzaria.
+  - **Como cada tipo entra (conferido no código em 07/12/2026):**
+    - **Cafés:**
+      - vêm do OSM (`amenity=cafe`, junto com os restaurantes em `overpass.ts`, pelo `data:import`) e do Overture (`cafe` e `coffee_shop`);
+      - o Overture só vale com confiança de 0,8 ou mais e se o `data:foursquare` confirmar;
+      - o motor usa café como lanche (`isCafe`) e nunca como almoço ou jantar.
+    - **Padarias, confeitarias e docerias:**
+      - o OSM não importa `shop=bakery`;
+      - no Overture e no Foursquare, o filtro `SWEETS` (`overture.ts`) as deixa só na busca ("＋ Adicionar", marca "· Foursquare"), para nunca virarem refeição (lição do "Mio Sorvete" no jantar);
+      - **para o motor recomendar uma padaria, ela precisa de curadoria**. Hoje não existe um `type` para isso em `experiences.json`: criar o tipo, o schema e a regra no motor antes.
+    - **Sorveterias e açaí:**
+      - Overture confirmado pelo Foursquare (`SWEET_SHOP` em `runtime.ts`);
+      - viram a dica "sorvete por perto" nos dias de praia de novembro a março, a até 1,2 km.
+    - **Cervejarias, cafés coloniais, vinícolas e baladas:** só por `experiences.json`, como descrito abaixo.
+      - **"Incluir" (07/12/2026):** o chip de cada tipo só aparece no Personalizar se a cidade tiver pelo menos 1 item curado do tipo (`includeOptions`). Cervejaria precisa de `visit: true`.
+      - Cidade sem curadoria fica sem o chip, e o motor nunca inventa.
+    - **Conferir no fim:**
+      - `grep -o '"roteirosc:experience":"[a-z_]*"' src/prototype/runtime/<id>.json | sort | uniq -c`;
+      - contar os cafés no runtime;
+      - abrir um roteiro de 4 dias para ver se a tarde de café ou degustação aparece.
   - **Cafés coloniais e cervejarias (06/12/2026):** gravar `data/<dir>/experiences.json` (schema `ExperiencesFile`): cada item com `id` do candidato ou do Overture, `type` (`colonial_cafe` ou `brewery`), `visit` (`true` se há visita guiada ou degustação com fonte, `false` se é só bar, `null` se não confirmado; sempre `null` em café colonial) e a fonte. Sem nenhum na cidade, `{"none": "<motivo>"}`. O `experiences.test.ts` falha se o arquivo faltar. Depois, `npm run data:runtime`.
   - **Baladas e vinícolas (06/12/2026):** no mesmo arquivo, `type` `nightclub` (casa aberta no ano, com página lida; `months` quando só abre na temporada; `fsq_id` se ela só existe na lista `nightlife` do Foursquare) e `winery` (`visit: true` só com degustação ou visita com fonte; loja de vinho não entra). Nunca afirmar idade mínima sem fonte. Conferir se alguma casa citada nos guias fechou.
+- [ ] **Clima mensal (07/12/2026):** o `data:runtime` grava em `RUNTIME_CLIMATE` (manifesto) a chuva, o mar e a máxima de cada mês. Isso alimenta as sugestões da caixa de datas ("Prefiro menos chuva", "mar a X °C") e o "Me recomende".
+  - Conferir que a cidade tem `climate.json` completo.
+  - Mar `null` só fora do litoral.
+- [ ] **Gestante e "Me recomende":** conferir se a cidade nova entra em `recommend.ts`. Hoje, gestante, criança pequena ou mar calmo levam a Bombinhas. Se a cidade tiver enseadas calmas melhores, discutir com o `travel-critic`.
 - [ ] `npm run data:runtime` e `npm run data:validate`.
 
 ## 3. Reservas e afiliados

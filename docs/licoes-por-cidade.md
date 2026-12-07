@@ -42,3 +42,5 @@ Legenda das cidades conferidas: FLN Florianópolis, URU Urubici, BOM Bombinhas, 
 | URU, 04/12/2026 | Mesmo ponto famoso em quase todo roteiro (Corvo Branco). | Frequência por lugar no `eval:trips`. | Variedade no motor ou aviso (estrada de terra, gelo). | URU (aberto) |
 | BLU, 05/12/2026 | Nome genérico repetindo ("Restaurante Chinês"). | Nomes sem marca no runtime. | `quality.ts` ou `skip` no rascunho. | BLU (aberto) |
 | URU/BLU | Destino que depende de carro escolhido sem carro (Urubici de ônibus, Pomerode). | Perfis sem carro no `eval:trips`. | Aviso ou filtro; `needsCar` nos combos. | aberto |
+| todas, 07/12/2026 | O "Incluir" (café colonial, cervejaria, vinícola) quase não aparece: as degustações são poucas (Urubici sem café colonial, Bombinhas e BC sem cervejaria com visita). | Contar `roteirosc:experience` por tipo no runtime. | Curar `experiences.json` (`visit: true` só com fonte). | todas (aberto) |
+| todas, 07/12/2026 | Padaria e confeitaria nunca entram no roteiro (o filtro `SWEETS` as deixa só na busca). | Padarias famosas da cidade × runtime. | Precisa de um `type` novo em `experiences.json` antes de virar chip. | todas (aberto) |

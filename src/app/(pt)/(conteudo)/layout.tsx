@@ -43,8 +43,13 @@ export default function ContentLayout({ children }: { children: ReactNode }) {
             moon={<InlineIcon name="moon" size={20} />}
             labels={{ toLight: "Usar tema claro", toDark: "Usar tema escuro", lightTitle: "Tema claro", darkTitle: "Tema escuro" }}
           />
-          <Link href="/planejar" className={`${s.btn} ${s.contentNavCta}`}>
-            Montar roteiro
+          {/* Below 440 px the label shortens to "Montar": with "Minhas viagens" (only shown once something is saved)
+              the full label was cut off on an iPhone (07/12/2026). The link keeps the full name. */}
+          <Link href="/planejar" className={`${s.btn} ${s.contentNavCta}`} aria-label="Montar roteiro">
+            <span className={s.ctaLong}>Montar roteiro</span>
+            <span className={s.ctaShort} aria-hidden>
+              Montar
+            </span>
           </Link>
         </div>
       </header>

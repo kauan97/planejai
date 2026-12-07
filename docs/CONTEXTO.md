@@ -1,7 +1,7 @@
 # Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **01/12/2026**.
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **07/12/2026**.
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -68,6 +68,141 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 07/12/2026 (2): correções da entrevista com usuário novo (local, sem deploy)
+
+**Plano aprovado:** `~/.claude/plans/consultes-os-meus-agentes-logical-planet-of-44bb4c25-47d0-40e2-85ca-b2e778427842.md` (fora do repo; o resumo das etapas está abaixo). Foi feito com `product-critic`, `ux-critic`, `travel-critic` e `revenue-strategist`.
+
+**A entrevista:**
+- **O texto da home:** "Ano que vem, quero ir pra uma cidade de sc que tenha as melhores praias. planejo ir com minha namorada gravida no primeiro semestre do ano que vem. precisa ser em feriado prolongado e de preferencia dias ensolarados."
+- **O que o sistema entendeu:** só "namorada", que virou 2 adultos.
+- **Outras queixas:** caixa de datas confusa, roteiro com informação demais, "Desfazer" sem confirmação, Personalizar sem orçamento e sem café ou vinícola, popup do mapa atrás da casinha e o botão "Montar roteiro" cortado no iPhone.
+
+**Decisões do tech lead (07/12/2026):**
+- **Gestante:** vira a flag `gest=1` na URL, com chip removível.
+  - É dado sensível pela LGPD: nunca vai para o D1, para `/api/evento` nem para o link curto. Com ela, o PDF usa o link longo.
+- **Datas:** modelo "janela + feriadão".
+- **Desfazer:** pede confirmação num popup.
+- **Dias 2+ recolhidos:** só no celular.
+- **Reservas:** o "Antes de ir" vira um checklist "Reservar sua viagem".
+  - A seção fixa de compras foi recusada pelos três revisores: hoje quase nenhum link paga comissão, e ela piora a queixa de "informação demais".
+  - Reabrir quando a Awin ou a Booking aprovarem.
+
+**Feito (etapas 0 a 7 e parte da 8):**
+- **0. Polimento:**
+  - "Montar roteiro" vira "Montar" abaixo de 439 px, com o `aria-label` completo. O corte vinha do `SavedLink`, que só aparece com algo salvo.
+  - O `qa:layout` ganhou telas `salvo-*` com uma viagem gravada no `localStorage` (66 de 66). Antes, o bug aparecia em 3 aparelhos.
+  - O metadado dos guias virou uma lista com ícones: relógio, calendário com `<time>` e user-check para "revisado por". O ícone `user-check` entrou no sprite.
+  - O link "Conte sua viagem" do rodapé leva a `/#conte`, só em pt.
+- **1. Mapa:**
+  - O popup ganhou `z-index:5`, acima dos pins.
+  - No desktop (`followScroll`), os chips de dia do mapa saíram; fica só "Ver todos os dias", porque a lista de dias já está à esquerda.
+- **2. Desfazer:** novo componente `_ui/ConfirmDialog.tsx`, com `<dialog>` nativo. É uma folha de baixo no celular e uma caixa no centro a partir de 720 px. O foco começa em "Manter".
+  - O "Desfazer" do fim dos dias saiu; ficam o da barra e o do aviso.
+  - O diálogo fica no nível do `ItineraryView` para não sumir com o aviso.
+- **3. "Conte sua viagem"** (`understand.ts`):
+  - **Período:** semestre, trimestre, verão e inverno viram `meses`. "Trimestre" sozinho fica em "Não consegui usar".
+  - **Pedido de recomendação:** "uma cidade de SC", "qualquer cidade" e "algum lugar" levam a `destino=auto`.
+  - **Feriadão:** vira `feriado`.
+  - **Sol:** "ensolarado" vira `sol`.
+  - **Gravidez:** "grávida" e "gestante" viram `gest`.
+  - **Praia genérica:** "melhores praias" vira só praia, com o chip "o quiz pergunta qual".
+  - **O que não usamos:** o cartão "Entendi" ganhou a linha "Não consegui usar: …" (`unused`) para "melhores praias", trimestre, cruzeiro, all inclusive e neve.
+  - **Persona:** o texto do entrevistado virou a persona `casal-gestante` (estilo `entrevista`) no fixture. `eval:personas` dá 190 de 190.
+- **4. Estado:** `meses` (lista), `feriado`, `sol`, `gest` e `inclui`, em `params.ts`, `trip.ts` e `query.ts`, com os testes de paridade.
+- **5. Datas** (`dates.ts`):
+  - `candidatePeriods` devolve até 3 períodos.
+  - Com feriadão, entram os feriadões dentro da janela, nos próximos 400 dias.
+  - Sem feriadão, entra o melhor trecho de cada mês.
+  - **Sol:** `sol` dobra o peso da chuva histórica, e o texto diz que é histórico, não previsão.
+  - **Clima:** o resumo mensal de chuva, mar e máxima de cada destino foi para o manifesto (`RUNTIME_CLIMATE`, gerado por `data:runtime`).
+  - **2027 conferido:** Carnaval 06/02 (4 dias), Sexta-feira Santa 26/03 (3) e Corpus Christi 27/05 (4, com 1 dia de ponte). Não há feriadão de Tiradentes.
+- **6. Caixa de datas** (`Planner.tsx` `WhenCard`):
+  - chips de mês com escolha múltipla e os atalhos 1º/2º semestre, verão e inverno;
+  - "Só em feriadão" e "Prefiro menos chuva";
+  - sugestões em cartões de rádio, com chuva, mar e o selo de pico. A primeira já vem aplicada;
+  - "+1 dia de folga";
+  - "Escolher datas exatas" (`#datas`);
+  - o chip "🤰 Gestante".
+- **7. Gestante no motor:**
+  - usa as mesmas regras de criança pequena para praia e acesso;
+  - sem trilha, sem estrada de terra, nada com esforço acima de 0,6 ("passeio puxado") e com pausa no sol forte;
+  - sem degustação automática e sem balada;
+  - "Me recomende" leva a Bombinhas;
+  - uma linha no checklist ("confirme com seu médico"), sem nenhuma alegação médica;
+  - a página `/privacidade` ganhou a frase sobre a marca "Gestante".
+  - Os testes ficam em `experiences.test.ts`.
+- **8. Personalizar → "Incluir":**
+  - os chips Café colonial, Cervejaria e Vinícola entram em `tuneQuiz`, com o contexto `includes` vindo de `includeOptions(t)` em `engine.ts`;
+  - o chip marcado põe um do tipo numa tarde, inclusive onde o motor não ofereceria sozinho (café no litoral, vinícola fora da serra);
+  - degustação nunca entra com criança ou gestante.
+  - **Mudança no critério aprovado:** o plano dizia "só com 3 ou mais curados". Contando, quase nada passaria: cervejaria com visita existe em Floripa (5), Blumenau (3) e Garopaba (1), café colonial em BC, Blumenau e Floripa (1–2) e vinícola em Blumenau e Urubici (1). Como o chip põe só um por viagem, o critério ficou "pelo menos 1 curado". **Confirmar com o tech lead.**
+
+**Feito em seguida, na mesma sessão (etapas 8 a 10):**
+- **8. "Quanto gastar" no Personalizar:**
+  - campo R$ com −/+ 500 e "Aplicar orçamento" (mantém a versão);
+  - veredito na hora, com o total do roteiro na tela contra o valor digitado: cabe, apertado até 15% ou "não fecha: faltam R$ X";
+  - "Tirar o orçamento";
+  - no aviso de "acima do orçamento" do bloco Orçamento, "Alterar orçamento" abre o painel já no campo;
+  - o painel ficou em 3 blocos com `h3`: "Quanto gastar", "Ritmo e gosto" e "Incluir" (`TuneBlock`). O título da pergunta virou "Uma tarde com…", para não repetir "Incluir".
+- **9. Roteiro mais leve no celular (abaixo de 760 px; desktop e impressão sem mudança):**
+  - **Dias:** os dias 2 em diante começam com uma prévia ("Ver o dia", com as 3 primeiras paradas). "Abrir todos os dias" fica guardado no `sessionStorage` (`planejai:dias-abertos`).
+    - Qualquer link `#dia-N` ou `#parada-N-…` (barra de dias, "Ver no roteiro" do mapa, hash ao abrir) abre o dia antes de rolar (`flushSync`).
+    - É só uma classe de CSS (`dayCollapsed`, em `@media screen`), então o PDF sai completo.
+  - **Resumo e Orçamento:** começam fechados, com uma linha de síntese (`SectionPeek`), e o link da barra os abre.
+  - **Tour:** `roteiro/RoteiroTour.tsx`, com 3 cartões, "Pular" e "Passo N de 3".
+    - Abre 1,5 s depois do roteiro, só no primeiro do aparelho e só se a pessoa ainda não rolou.
+    - Grava `planejai:tour-roteiro` e marca o balão da coruja como visto. O balão agora espera o tour.
+    - Reabre por "Como usar esta tela", ao lado de Personalizar.
+    - O `qa:layout` marca o tour como visto.
+  - **Aceite que não passou:** "Dia 1 com 2 paradas na primeira tela de 390×844". O `ux-critic` propôs um corte (abaixo), que depende de decisão.
+  - **Plano B de chuva:** não virou acordeão, porque já é uma linha por dia.
+- **10. "Reservar sua viagem"** (`BookChecklist`):
+  - um item por coisa a reservar: hospedagem, passagem, carro e eSIM;
+  - "Falta reservar" ou "Já tenho". O status fica no `localStorage` (`planejai:reservado:v1`, por destino, data e dias), nunca na URL;
+  - "Já tenho reserva" (`hosp`, `chega`) aparece como "Você informou a reserva";
+  - até 2 botões, os mesmos dos blocos, com ★ no parceiro;
+  - a linha "Reserve pelos links…" só aparece com parceiro;
+  - no evento `reserva`, o detalhe ganha o sufixo `-lista` (ex.: `hospedagem-booking-sem-lista`), já aceito pelo regex de `/api/evento`;
+  - "Antes de ir" ficou só com os lembretes; o PDF não muda.
+- **Testes e QA:**
+  - fechamento: 696 testes, typecheck, `data:validate`, `eval:personas` com 190 de 190 e `qa:journey` com 72 de 72;
+  - `quiz.test.ts` cobre o "Incluir";
+  - `journey.mjs` ganhou passos: caixa de datas com feriadão, texto da entrevista, tour, dias recolhidos e Dia 3 pela barra, Resumo e Orçamento fechados, Desfazer com confirmação e orçamento no Personalizar.
+
+**Revisão do `ux-critic` (07/12/2026):**
+- **Aplicado:**
+  - no celular, "Valores de exemplo" virou uma linha pequena sob o preço, no lugar da faixa do topo (desktop e PDF sem mudança);
+  - a prévia do dia recolhido ficou em no máximo 2 linhas;
+  - o "Incluir" repetido já tinha sido resolvido;
+  - o balão da coruja espera o tour.
+- **Bug achado na QA:** o `ConfirmDialog` (etapa 2), posto entre `.tripLayout` e `.bottomBar`, quebrou o seletor `.tripLayout + .bottomBar`, e a barra de PDF ocupava a largura toda no desktop. Os seletores viraram `~`.
+- **Para decidir (o aceite "Dia 1 com 2 paradas na primeira tela de 390×844" depende disso):**
+  1. O cartão do topo, de ~440 px, cai para ~160 px: "Salvar" vira ícone de 44 px no canto do título, a meta fica em 1 linha (sem "Conforto"), preço e "por pessoa" ficam na mesma linha, e "Por que essas datas?" vira um ⓘ.
+  2. "Com horários / Por período" vai para dentro do Personalizar, junto com "Como usar esta tela", e o h2 "Dia a dia" fica `sr-only` no celular. Os controles ficam numa linha só: `[Lista|Mapa] … [Personalizar]`.
+  3. A barra fixa cai para ~64 px: "Compartilhar" vira ícone, e a dica "Para o PDF: escolha Salvar como PDF" só aparece depois do toque.
+  4. Outros pontos menores:
+     - "Rota do dia" e "Adicionar" juntos numa linha de 2 botões;
+     - "Se chover" fechado em 1 linha;
+     - DayNav com chips de 1 linha;
+     - desligar o indicador do Next nos prints da QA.
+
+**Revisão do `travel-critic` (gestante e datas):**
+- **Aplicado:**
+  - a pausa no sol forte (praia às 8h e às 15h30, com a dica das 10h às 15h) agora vale também para gestante. Era um bug: só olhava criança pequena;
+  - com gestante, o pico (Carnaval, Semana Santa, Réveillon) pesa o dobro nas sugestões de feriadão;
+  - Carnaval e Corpus Christi mostram "ponto facultativo: confira a folga no trabalho";
+  - com gestante e carro, o checklist pede uma parada a cada 2 h na estrada.
+- **Pendente (decisão ou curadoria):**
+  1. Aviso de verão para gestante (calor, hidratação, repelente para dengue e zika), com fonte do Ministério da Saúde: entra em `notices.ts` ou no motor?
+  2. A base alterna entre Mariscal e Zimbros num roteiro de 4 dias em Bombinhas. Com gestante, preferir uma região só (`allowed` em `engine.ts`).
+  3. Conferir `access` e `effort` dos mirantes de Bombinhas (Eco 360, José Estêvão Filho) para gestante.
+  4. Linha com o pronto atendimento mais próximo (CNES ou prefeitura), só com fonte.
+  5. Dica "praia para caminhar" a partir de 22 °C para gestante e criança (hoje, abaixo de 20 °C).
+
+**Marketing:**
+- prompts para testar os vídeos no NotebookLM em `docs/marketing/notebooklm-videos.md`: o vídeo fixado, com voz feminina, e o anúncio para Instagram e YouTube;
+- o vídeo 01 narrado está em `.cache/video/out/video-01.mp4`.
 
 ### 06/12/2026 (15): baladas, vinícolas e pendências de dados (local, sem deploy)
 
@@ -1637,6 +1772,12 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 - **Roteiro:** `versao`, `horarios=periodos`, `pular`, `fixo` (gramática acima), `ideias` (slugs), `salva` (id da viagem salva neste aparelho), `ver=1` (só ver).
 - **Reservas:** `hosp` (id da hospedagem do OSM que a pessoa reservou; vira a base), `chega` e `parte` (HH:MM do voo ou ônibus). Dados pessoais (nº do voo, nome digitado) nunca vão na URL.
 - **Jornada:** `passo` (quiz), `ja` (perguntas já respondidas pelo texto), `via=texto`.
+- **Datas e perfil (07/12/2026):**
+  - `meses` (janela, lista de 1 a 12; o `mes` antigo continua valendo);
+  - `feriado=1` (só feriadão);
+  - `sol=1` (menos chuva pelo histórico);
+  - `gest=1` (gestante: sensível, nunca no D1, no evento nem no link curto);
+  - `inclui` (`brewery`, `colonial_cafe`, `winery`).
 
 ---
 
@@ -1662,6 +1803,12 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 - Open-Meteo comercial ou troca de fonte; domínio e INPI.
 - Teste com 20 pessoas reais (nota ≥ 4,5). Antes: 5–8 pessoas no celular.
 - Reconferir `airport-routes.json` com fonte oficial (ANAC VRA/HOTRAN); a passada de 06/12/2026 usou agregador.
+
+**Da entrevista de 07/12/2026 (fora do plano, dependem de curadoria):**
+- Shopping e padaria no "Incluir". A padaria hoje entra só na busca (Overture e Foursquare, regra `SWEETS`) e nunca como refeição. Para virar chip, precisa de uma lista curada por cidade em `experiences.json`, com `type` novo.
+- Hospital ou banheiro perto, para gestante: não temos dado curado.
+- "Sol" como previsão: só vale na janela de 16 dias, que já existe.
+- Urubici sem café colonial confirmado, e as degustações estão finas em todas as cidades (o "Incluir" mostra pouco). Curar mais cervejarias com visita, vinícolas de São Joaquim e cafés coloniais da serra e do Vale.
 
 **Ideias para próximas execuções (anotadas pelo tech lead):**
 - **Guias e artigos em espanhol (adiado em 06/12/2026):** nada agora. Quando retomar: preparar o código (rota `/es/destinos`, `lang` no schema, `LANG_PAIRS` derivado das páginas, cota de 3/semana conjunta pt + es, testes de SEO para es) e só publicar com sinal da Argentina/Uruguai no Search Console. Coorte inicial de 5 guias escritos para o argentino, não traduzidos ("Florianópolis en auto desde Buenos Aires", playas, qué hacer, cuánto cuesta, Bombinhas); guias com roteiro ou preço dependem da E2 e da E3. Parecer de `seo-critic` + `marketing-strategist` no histórico de 06/12/2026.

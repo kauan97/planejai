@@ -444,6 +444,33 @@
      }
     }
    ]
+  },
+  {
+   "id": "casal-gestante",
+   "nome": "Entrevistado de 07/12/2026",
+   "perfil": "Usuário novo entrevistado pelo tech lead: vai com a namorada grávida, quer praia boa em SC num feriado prolongado do primeiro semestre e prefere dias de sol. Não sabe qual cidade.",
+   "textos": [
+    {
+     "estilo": "entrevista",
+     "texto": "Ano que vem, quero ir pra uma cidade de sc que tenha as melhores praias. planejo ir com minha namorada gravida no primeiro semestre do ano que vem. precisa ser em feriado prolongado e de preferencia dias ensolarados.",
+     "esperado": {
+      "destino": "auto",
+      "meses": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "feriado": true,
+      "sol": true,
+      "adultos": 2,
+      "gest": true,
+      "nota": "Texto real da entrevista. 'Melhores praias' não vira ranking: o card diz que não usamos, e o quiz pergunta o tipo de praia."
+     }
+    }
+   ]
   }
  ]
 }

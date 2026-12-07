@@ -91,3 +91,57 @@ describe("nightclubs, wineries and curation fixes", () => {
           if (d.stops.some((s) => s.place.id === "spitzkopf")) expect([0, 6]).toContain(new Date(`${d.date}T12:00:00Z`).getUTCDay());
   });
 });
+
+/** Pregnant traveler (gest=1, interview of 07/12/2026): the same filters as small children, no tastings, no clubs. */
+describe("pregnant traveler (gest)", () => {
+  const T = (patch: Partial<TripParams>): TripParams => ({ ...DEFAULTS, adultos: 2, criancas: [], gest: true, ...patch }) as TripParams;
+  const stopsOf = (t: TripParams) => buildVersions(t).flatMap((v) => buildItinerary(t, v, { today: "2026-12-07" }).days.flatMap((d) => d.stops));
+
+  it("no trail in any version (boat tours are not engine stops yet)", () => {
+    for (const destino of ["florianopolis", "bombinhas", "urubici"] as const) {
+      const stops = stopsOf(T({ destino, dias: 5, mes: 5, lugares: ["nature", "beach_quiet"] }));
+      expect(stops.some((s) => s.role === "trail"), destino).toBe(false);
+    }
+  });
+
+  it("never an automatic winery or brewery tasting, nor a nightclub", () => {
+    expect(stopsOf(T({ destino: "urubici", dias: 4, mes: 7, ocasiao: "honeymoon" })).some((s) => s.role === "winery")).toBe(false);
+    expect(stopsOf(T({ destino: "blumenau", dias: 4, mes: 3 })).some((s) => s.role === "brewery")).toBe(false);
+    expect(stopsOf(T({ destino: "florianopolis", dias: 5, mes: 1, noite: ["party"] })).some((s) => s.place.tags["roteirosc:experience"] === "nightclub")).toBe(false);
+  });
+
+  it("Me recomende with a pregnant traveler goes to the calm coves (Bombinhas)", async () => {
+    const { recommendDestination } = await import("./recommend");
+    expect(recommendDestination(T({ destino: "auto", mes: 5, lugares: ["beach_quiet"] })).id).toBe("bombinhas");
+    expect(recommendDestination(T({ destino: "auto", mes: 3 })).id).toBe("bombinhas");
+  });
+});
+
+/** "Personalizar → Incluir" (07/12/2026): only kinds with a curated place, never a tasting with kids or gest. */
+describe("Incluir (colonial café, brewery, winery)", () => {
+  const T = (patch: Partial<TripParams>): TripParams => ({ ...DEFAULTS, adultos: 2, criancas: [], ...patch }) as TripParams;
+  const roles = (t: TripParams) => buildItinerary(t, buildVersions(t)[0]!, { today: "2026-12-07" }).days.flatMap((d) => d.stops.map((s) => s.role));
+
+  it("offers only what the destination has curated", async () => {
+    const { includeOptions } = await import("./engine");
+    expect(includeOptions(T({ destino: "blumenau" })).sort()).toEqual(["brewery", "colonial_cafe", "winery"]);
+    expect(includeOptions(T({ destino: "bombinhas" }))).toEqual([]);
+    expect(includeOptions(T({ destino: "blumenau", criancas: [6] }))).toEqual(["colonial_cafe"]);
+    expect(includeOptions(T({ destino: "blumenau", gest: true }))).toEqual(["colonial_cafe"]);
+  });
+
+  it("a ticked kind comes in where the engine would not offer it by itself", () => {
+    expect(roles(T({ destino: "florianopolis", dias: 4, mes: 3 })).includes("teatime")).toBe(false);
+    expect(roles(T({ destino: "florianopolis", dias: 4, mes: 3, inclui: ["colonial_cafe"] })).includes("teatime")).toBe(true);
+    expect(roles(T({ destino: "blumenau", dias: 4, mes: 3, inclui: ["winery"] })).includes("winery")).toBe(true);
+    expect(roles(T({ destino: "blumenau", dias: 4, mes: 3, criancas: [6], inclui: ["brewery"] })).includes("brewery")).toBe(false);
+  });
+});
+
+describe("pregnant traveler: the summer sun break (travel-critic, 07/12/2026)", () => {
+  it("beach days in January get the 10h–15h break, as with small children", () => {
+    const t = { ...DEFAULTS, destino: "bombinhas", adultos: 2, criancas: [], gest: true, dias: 4, mes: 1 } as TripParams;
+    const tips = buildItinerary(t, buildVersions(t)[0]!, { today: "2026-12-07" }).days.flatMap((d) => d.tips).join(" ");
+    expect(tips).toMatch(/Sol forte das 10h às 15h/);
+  });
+});
