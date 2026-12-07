@@ -11,11 +11,13 @@ import { LISTED_IDS, type DestinationId } from "../data/destinations";
  *   - minDays: 5 up to ~2 h of road (OSRM, free flow, 05/12/2026); 6 when the cities are so close that a day trip beats moving (BC + Bombinhas,
  *     BC + Blumenau), when the road passes ~3 h (Blumenau + Garopaba) or with Urubici from Floripa (2+ nights in
  *     the mountains, ~3h30 on the BR-282); 7 for Urubici with any other city (~4 h or more).
- *     Urubici gets 3 nights (combo.ts), so Floripa + Urubici is 7; Urubici with BC or Bombinhas (~4h30 of road) is 8
- *     (travel-critic, 05/12/2026).
+ *     Urubici gets 3 nights (combo.ts), so Floripa + Urubici is 7; Urubici with BC (~4h30 of road) is 8
+ *     (travel-critic, 05/12/2026). Bombinhas + Urubici left on 06/12/2026 (travel-critic, tech lead): two
+ *     car-only places ~4h30 apart, the move eats a whole day for little gain.
  *   - needsCar: Bombinhas (no frequent bus, almost no Uber), Urubici (mountain, dirt roads) and Garopaba (few buses,
- *     beaches without transit) always; and pairs with no direct, frequent intercity bus. Direct buses: Floripa–BC,
- *     Floripa–Blumenau, BC–Blumenau (BR-101 / BR-470), frequency to be confirmed.
+ *     beaches without transit) always; and pairs with no direct, frequent intercity bus. Direct buses (aggregators,
+ *     travel-critic 06/12/2026, to be confirmed with the companies): Floripa–BC ~21–28/day, Floripa–Blumenau ~16/day,
+ *     BC–Blumenau ~13–17/day; Floripa–Garopaba ~3/day (Santo Anjo); Bombinhas only with a change in Itapema.
  */
 export const COMBO_PAIRS: readonly { cities: readonly [DestinationId, DestinationId]; minDays: number; needsCar: boolean }[] = [
   { cities: ["florianopolis", "bombinhas"], minDays: 5, needsCar: true },
@@ -24,9 +26,8 @@ export const COMBO_PAIRS: readonly { cities: readonly [DestinationId, Destinatio
   { cities: ["balneario-camboriu", "bombinhas"], minDays: 6, needsCar: true },
   { cities: ["florianopolis", "urubici"], minDays: 7, needsCar: true },
   { cities: ["florianopolis", "blumenau"], minDays: 5, needsCar: false },
-  // ~4 buses a day, only to the village bus station; Rosa and Silveira without useful transit (travel-critic, Buson, 05/12/2026).
+  // ~3 buses a day (Santo Anjo), only to the village bus station; Rosa and Silveira without useful transit (travel-critic, Buson, 05/12/2026).
   { cities: ["florianopolis", "garopaba"], minDays: 5, needsCar: true },
-  { cities: ["bombinhas", "urubici"], minDays: 8, needsCar: true },
   { cities: ["bombinhas", "blumenau"], minDays: 5, needsCar: true },
   { cities: ["bombinhas", "garopaba"], minDays: 5, needsCar: true },
   { cities: ["balneario-camboriu", "urubici"], minDays: 8, needsCar: true },

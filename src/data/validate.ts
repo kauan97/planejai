@@ -273,12 +273,18 @@ function validateExperiences(dir: string, candidateIds: Set<string> | null, issu
   const file = check(EXPERIENCES_FILE, ExperiencesFile, readJson(path), issues);
   if (!file) return;
   const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
-  const closed = existsSync(join(dir, FOURSQUARE_FILE)) ? new Set((readJson(join(dir, FOURSQUARE_FILE)) as { closed: { id: string }[] }).closed.map((c) => c.id)) : new Set<string>();
+  const fsq = existsSync(join(dir, FOURSQUARE_FILE)) ? (readJson(join(dir, FOURSQUARE_FILE)) as { closed: { id: string }[]; nightlife?: { fsq_id: string }[]; search_only?: { fsq_id: string }[] }) : null;
+  const searchOnly = new Set((fsq?.search_only ?? []).map((n) => n.fsq_id));
+  const closed = new Set((fsq?.closed ?? []).map((c) => c.id));
+  const nightlife = new Set((fsq?.nightlife ?? []).map((n) => n.fsq_id));
   for (const id of duplicates(file.items.map((e) => e.id))) issues.push({ file: EXPERIENCES_FILE, message: `id duplicado: ${id}` });
   for (const e of file.items) {
-    if (!overture.has(e.id) && candidateIds && !candidateIds.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: não existe nos dados (OSM ou Overture)` });
+    if (e.fsq_id !== undefined) {
+      if (e.type === "nightclub" ? !nightlife.has(e.fsq_id) : e.type === "winery" ? !searchOnly.has(e.fsq_id) : true)
+        issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: fsq_id ${e.fsq_id} não está no Foursquare (vida noturna para balada, busca para vinícola)` });
+    } else if (!overture.has(e.id) && candidateIds && !candidateIds.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: não existe nos dados (OSM ou Overture)` });
     if (closed.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: o Foursquare diz que fechou` });
-    if (e.type === "colonial_cafe" && e.visit !== null) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: \`visit\` só vale para cervejaria (use null)` });
+    if ((e.type === "colonial_cafe" || e.type === "nightclub") && e.visit !== null) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: \`visit\` só vale para cervejaria e vinícola (use null)` });
   }
 }
 

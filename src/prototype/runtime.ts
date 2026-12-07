@@ -22,12 +22,13 @@ import { haversine } from "../data/import/origins";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
 /** OSM tags read by engine.ts and the screens. Add a key here when new code reads it. */
-/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" (experiences.json). */
+/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" | "nightclub" | "winery_visit" (experiences.json). */
 export const RUNTIME_TAGS = [
   "amenity",
   "contact:instagram",
   "contact:website",
   "roteirosc:experience",
+  "roteirosc:months",
   "cuisine",
   "diet:vegan",
   "diet:vegetarian",
@@ -187,14 +188,36 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   if (existsSync(expPath)) {
     const overture = existsSync(join(dir, OVERTURE_FILE)) ? OvertureFile.parse(readJson(join(dir, OVERTURE_FILE))).places : [];
     for (const e of ExperiencesFile.parse(readJson(expPath)).items) {
-      const tag = e.type === "colonial_cafe" ? "colonial_cafe" : e.visit ? "brewery_visit" : "brewery";
+      const tag = experienceTag(e);
+      if (!tag) continue; // a winery without a visit is a shop: nothing to do there
+      const months = e.months ? { "roteirosc:months": e.months.join(",") } : {};
       const kindNow = Object.keys(places).find((k) => places[k]!.some((p) => p.id === e.id));
       if (kindNow) {
-        places[kindNow] = places[kindNow]!.map((p) => (p.id === e.id ? { ...p, name: e.name, tags: { ...p.tags, "roteirosc:experience": tag } } : p));
+        places[kindNow] = places[kindNow]!.map((p) => (p.id === e.id ? { ...p, name: e.name, tags: { ...p.tags, "roteirosc:experience": tag, ...months } } : p));
         continue;
       }
-      const kind = e.type === "colonial_cafe" ? "restaurant" : "bar";
-      const amenity = e.type === "colonial_cafe" ? "cafe" : "bar";
+      const kind = e.type === "colonial_cafe" ? "restaurant" : e.type === "winery" ? "attraction" : "bar";
+      const amenity = e.type === "colonial_cafe" ? "cafe" : e.type === "nightclub" ? "nightclub" : e.type === "winery" ? "winery" : "bar";
+      // A nightclub only in Foursquare's nightlife list (hand-checked on the web): region from the nearest neighborhood.
+      const fsqFile = e.fsq_id ? foursquareOf(dir) : null;
+      const club = fsqFile ? [...fsqFile.nightlife, ...fsqFile.search_only].find((n) => n.fsq_id === e.fsq_id) : undefined;
+      if (club) {
+        const near = neighborhoods.filter((n) => n.region).map((n) => ({ n, km: haversine(n.geo, club.geo) })).sort((a, b) => a.km - b.km)[0];
+        const place: RuntimePlace = {
+          id: e.id,
+          kind: e.type === "winery" ? "attraction" : "bar",
+          name: e.name,
+          geo: club.geo,
+          neighborhood: near && near.km <= NEIGHBORHOOD_KM ? near.n.id : null,
+          region: near?.n.region ?? null,
+          tags: { amenity, "roteirosc:experience": tag, ...("website" in club && club.website ? { website: club.website } : {}), ...months },
+          wikidata: null,
+          source: "foursquare",
+        };
+        shownIds.add(place.id);
+        places[place.kind] = byId([...(places[place.kind] ?? []), place]);
+        continue;
+      }
       const c = allCandidates.get(e.id);
       const o = c ? null : overture.find((p) => p.id === e.id);
       if (!c && !o) continue; // validate.ts reports it
@@ -206,7 +229,7 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
             geo: c.geo,
             neighborhood: c.neighborhood,
             region: c.region,
-            tags: { ...Object.fromEntries(RUNTIME_TAGS.flatMap((k) => (c.tags[k] !== undefined ? [[k, c.tags[k]]] : []))), "roteirosc:experience": tag },
+            tags: { ...Object.fromEntries(RUNTIME_TAGS.flatMap((k) => (c.tags[k] !== undefined ? [[k, c.tags[k]]] : []))), "roteirosc:experience": tag, ...months },
             wikidata: c.wikidata ? { id: c.wikidata.id, has_image: c.wikidata.image !== null } : null,
           }
         : {
@@ -216,7 +239,7 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
             geo: o!.geo,
             neighborhood: nearestNeighborhood(neighborhoods, o!.region, o!.geo),
             region: o!.region,
-            tags: { amenity, "roteirosc:experience": tag, ...(o!.website ? { website: o!.website } : {}) },
+            tags: { amenity, "roteirosc:experience": tag, ...(o!.website ? { website: o!.website } : {}), ...months },
             wikidata: null,
             source: "overture",
           };
@@ -227,6 +250,9 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   // Places Foursquare lists as closed (and nowhere open) leave the runtime.
   const closed = closedIds(dir);
   if (closed.size) for (const kind of Object.keys(places)) places[kind] = places[kind]!.filter((p) => !closed.has(p.id));
+  // Hours we checked on the web when OSM has none (the engine's open() then keeps the place off the wrong days).
+  const hours = HOURS_OVERRIDES[dir.split("/").pop() ?? ""] ?? {};
+  for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (hours[p.id] ? { ...p, tags: { ...p.tags, opening_hours: hours[p.id]! } } : p));
   const photosPath = join(dir, "photos.json");
   const allPhotos = existsSync(photosPath) ? z.record(z.string(), Photo).parse(readJson(photosPath)) : {};
   // Only photos a person reviewed, or with a Commons quality mark: automatic picks showed streets and strangers.
@@ -306,6 +332,18 @@ function overtureLodging(dir: string, neighborhoods: { id: string; region: strin
   });
 }
 
+/**
+ * Opening hours checked on the web, by data dir, for places OSM leaves without them.
+ *   - Spitzkopf: the trail to the summit opens on weekend mornings (NSC Total 30/03/2023, read 05/12/2026;
+ *     notices.ts "spitzkopf-horario" tells to confirm). Before, the engine put it on weekdays.
+ */
+const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
+  blumenau: { spitzkopf: "Sa,Su 08:00-12:30" },
+};
+
+/** The engine's tag for a curated experience; null for a winery without a visit (a shop). */
+export const experienceTag = (e: { type: string; visit: boolean | null }) =>
+  e.type === "colonial_cafe" ? "colonial_cafe" : e.type === "nightclub" ? "nightclub" : e.type === "winery" ? (e.visit ? "winery_visit" : null) : e.visit ? "brewery_visit" : "brewery";
 const foursquareOf = (dir: string): FoursquareFile | null => (existsSync(join(dir, FOURSQUARE_FILE)) ? FoursquareFile.parse(readJson(join(dir, FOURSQUARE_FILE))) : null);
 /** Closed: Foursquare's closures plus the hand-checked overrides (works only until `ate`). */
 const closedIds = (dir: string) => {
@@ -383,7 +421,10 @@ export function buildExtras(dest: Destination): RuntimeExtras {
   const known = existsSync(idsFile) ? Object.values((JSON.parse(readFileSync(idsFile, "utf8")) as { places: Record<string, string> }).places) : [];
   // Every id already taken: OSM (ids.json) and every Overture place, promoted or search-only.
   const used = new Set([...file.places.map((p) => p.id), ...known]);
-  const foursquare: RuntimeExtras["places"] = (fsq?.search_only ?? []).map((p) => {
+  // A search-only place curated in experiences.json (a winery by fsq_id) is a real place now: not twice.
+  const expPath = join(dest.dataDir, EXPERIENCES_FILE);
+  const curated = new Set(existsSync(expPath) ? ExperiencesFile.parse(readJson(expPath)).items.flatMap((e) => (e.fsq_id ? [e.fsq_id] : [])) : []);
+  const foursquare: RuntimeExtras["places"] = (fsq?.search_only ?? []).filter((p) => !curated.has(p.fsq_id)).map((p) => {
     const id = used.has(p.id) ? `${p.id}-${p.fsq_id.slice(0, 6).toLowerCase()}` : p.id;
     used.add(id);
     return [id, p.name, p.kind, Math.round(p.geo.lat * 1e4) / 1e4, Math.round(p.geo.lng * 1e4) / 1e4, regionOf(dest, p.geo), p.locality, "f"];

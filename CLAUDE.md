@@ -22,6 +22,8 @@ Vem do [prompt-mestre.md](prompt-mestre.md).
 - **Copywriter (01/12/2026):** `copywriter` escreve e revisa os guias (SEO, tráfego orgânico, cidades de SC). É o único agente que edita, e só `content/**/*.json`; fato alterado por ele passa pelo `travel-critic`. Usar em guia novo e revisão de títulos e textos.
 - **Cidade nova (04/12/2026):** sempre que uma cidade entrar (ou o tech lead falar em escalar), lembre e siga [docs/checklist-nova-cidade.md](docs/checklist-nova-cidade.md): configuração, dados, aluguel de carro (QEEQ/Rentcars por aeroporto), guias, espanhol e validação.
 - **Lições por cidade (05/12/2026):** todo bug ou aprendizado achado numa cidade vira linha em [docs/licoes-por-cidade.md](docs/licoes-por-cidade.md) e é conferido nas outras cidades e em toda cidade nova.
+- **Baladas e vinícolas (06/12/2026):** curadas em `experiences.json` (`nightclub`, `winery`, `months` para casa de temporada, `fsq_id` para casa só no Foursquare). Balada só para quem pediu "Balada", uma por viagem, à noite; vinícola é a degustação da viagem para adultos na serra e em viagem romântica. Nota de balada nunca afirma idade mínima sem fonte.
+- **Ajuste fino pelo uso (06/12/2026):** com o feedback e os reportes de erro no ar, as lacunas de dados e curadoria são resolvidas pelo Claude e depois ajustadas pelo que os usuários reportarem, sem esperar revisão do tech lead.
 - **Dia mais leve (06/12/2026):** quase toda viagem longa ganha um dia mais calmo no meio já na primeira montagem (`lightDays` em `engine.ts`), com selo e "Prefiro o ritmo normal" num toque.
 - **D1 (06/12/2026):** o tech lead liberou usar o D1 para o que fizer sentido (link curto, reportes, avaliações), sem dado pessoal e com prazo de validade; desenho em `docs/desenho-d1-gravacao.md`.
 - **Simplicidade (30/11/2026):** o app tem que ser intuitivo para uma família no celular. Função nova entra escondida no toque (⋯, "Por que aqui?", acordeão), não como mais um bloco fixo na tela; o 1º dia do roteiro aparece na primeira tela do celular.
@@ -455,8 +457,8 @@ Use só as contas pessoais abaixo. Nunca use as contas do trabalho nem mencione 
   - **troca automática do dia por chuva** (usar a previsão MET Norway para levar praia/trilha ao dia seco e cair no plano B), junto com o pedido de "previsão mudando o roteiro";
   - **pet com regra de praia por município** (só como aviso até haver fonte da legislação municipal).
 - **Avaliação de 50 perfis (04/12/2026, `npm run eval:trips`, relatório em `.cache/eval/trip-personas.md`), o que falta e depende de curadoria:**
-  - **noite de verdade:** catálogo sem baladas/clubes (Green Valley, Warung) nem blocos de Carnaval; quem pede `party` recebe bar de jantar;
-  - **serra:** vinícolas (São Joaquim), cafés coloniais, hospedagem com lareira/hidromassagem/pet, Avencal e Véu de Noiva mais visíveis; Corvo Branco aparece em quase todo roteiro de Urubici (variar e avisar estrada de terra/gelo); Urubici sem carro (idoso de ônibus) não funciona: avisar ou filtrar;
+  - **noite de verdade:** baladas curadas desde 06/12/2026 (o Warung fechou em 06/2026); faltam blocos de Carnaval;
+  - **serra:** vinícolas (São Joaquim), cafés coloniais, hospedagem com lareira/hidromassagem/pet, Avencal e Véu de Noiva mais visíveis; Corvo Branco aparece em quase todo roteiro de Urubici (variar e avisar estrada de terra/gelo); Urubici sem carro ganhou aviso (06/12/2026);
   - **avisos de época:** Réveillon, Carnaval, feriados, TPA de Bombinhas, fila de carro, água fria fora do verão, restaurantes fechados na baixa;
   - **acessibilidade e pet:** praia com calçadão/acesso para cadeirante; Beto Carrero não aceita cães (avisar);
   - **passeios pagos de conforto/luxo:** barco, mergulho (Bombinhas), vinícola;

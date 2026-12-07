@@ -14,6 +14,27 @@
           "fetched_at": "2026-12-06"
         }
       ]
+    },
+    {
+      "id": "pico-da-tribo",
+      "fsq_id": "4d1b815d2a52b60c480cf8ff",
+      "type": "nightclub",
+      "name": "Pico da Tribo",
+      "visit": null,
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "note": "Balada histórica da Praia do Rosa (desde 1996, DJs e bandas), em Imbituba. O site não traz dias nem idade; a agenda é externa. Movimento forte só no verão, a confirmar. Idade mínima a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "http://www.picodatribo.com.br",
+          "fetched_at": "2026-12-06"
+        }
+      ]
     }
   ]
 }

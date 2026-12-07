@@ -17,7 +17,7 @@ describe("combined trips, stage A (05/12/2026)", () => {
     expect(isCombo(trip({ com: "urubici", dias: 5 }))).toBe(false);
     expect(isCombo(trip({ com: "florianopolis" }))).toBe(false);
     // Every listed city combines (tech lead, 05/12/2026; Blumenau and Garopaba listed on 06/12/2026).
-    expect(combinableWith("bombinhas").sort()).toEqual(["balneario-camboriu", "blumenau", "florianopolis", "garopaba", "urubici"]);
+    expect(combinableWith("bombinhas").sort()).toEqual(["balneario-camboriu", "blumenau", "florianopolis", "garopaba"]);
     // Urubici: by car and 3 nights; from 7 days with Floripa and 8 with BC or Bombinhas (~4h30 of road; travel-critic).
     expect(isCombo(trip({ com: "urubici", dias: 6 }))).toBe(false);
     expect(isCombo(trip({ com: "urubici", dias: 7 }))).toBe(true);

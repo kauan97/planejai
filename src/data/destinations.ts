@@ -264,10 +264,11 @@ export const DESTINATIONS = {
         interests: ["nature"],
         minKidAge: 6,
         tip: {
-          pt: "Saia cedo: a neblina costuma subir à tarde e, sem vista, o dia não compensa. Volte com luz e confira a situação da SC-390 no dia.",
-          es: "Salí temprano: la niebla suele subir a la tarde y, sin vista, el día no vale la pena. Volvé con luz y consultá el estado de la SC-390 ese día.",
+          pt: "Chegue ao mirante entre 9h e 14h: a neblina do litoral costuma fechar a vista no fim da tarde, e sem vista o dia não compensa. No inverno, gelo e neve podem fechar a SC-390; confira a Polícia Militar Rodoviária no dia e volte com luz.",
+          es: "Llegá al mirador entre las 9 y las 14: la niebla del litoral suele tapar la vista al final de la tarde, y sin vista el día no vale la pena. En invierno, el hielo y la nieve pueden cerrar la SC-390; consultá a la Policía Militar Rodoviária ese día y volvé con luz.",
         },
-        source: { name: "travel-critic, pesquisa de 02/12/2026 (NSC Total, Diário do Comércio); tempo de carro a confirmar", url: "https://www.nsctotal.com.br/?p=7726977", fetched_at: "2026-12-02" },
+        // 83 km / 83 min on the public OSRM (travel-critic, 06/12/2026); 95 keeps the slow curves of the SC-438/SC-390.
+        source: { name: "travel-critic, pesquisa de 02/12 e 06/12/2026 (NSC Total, Diário do Comércio, OSRM)", url: "https://www.nsctotal.com.br/?p=7729529", fetched_at: "2026-12-06" },
       },
     ],
     review: "Divisão em regiões, perfil de transporte (Uber inexistente) e alta temporada no inverno: a confirmar com quem mora lá.",

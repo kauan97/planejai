@@ -4412,7 +4412,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Mirante com vista para Pomerode, segundo o OSM, no Morro da Turquia (586 m).",
+      "Mirante com vista para Pomerode, no Morro da Turquia (586 m).",
       "Confirme como chegar (trilha ou carro) antes de ir."
     ],
     "description": null,
@@ -5361,7 +5361,7 @@
       "tourism": "museum"
     },
     "review_notes": [
-      "Horário noturno só com agendamento por e-mail, segundo o OSM.",
+      "Horário noturno só com agendamento por e-mail (a confirmar).",
       "Pet aceito: informado pelo tech lead em 05/12/2026."
     ],
     "verification": "ai_extracted",
@@ -5854,7 +5854,7 @@
     },
     "why_templates": [
       "Museu sobre como areia e fogo viram cristal, tema ligado à indústria do vale.",
-      "Programa coberto para dia de chuva; entrada paga segundo o OSM."
+      "Programa coberto para dia de chuva; entrada paga (a confirmar)."
     ],
     "description": "Museu do Cristal, que conta como areia e fogo viram cristal e os processos do material (Glas Park).",
     "facts": {
@@ -5863,7 +5863,7 @@
     },
     "review_notes": [
       "Glas Park (batch-002) descreve o mesmo Museu do Cristal a ~500 m: confirmar se é o mesmo complexo.",
-      "Entrada paga segundo o OSM (fee=yes).",
+      "Entrada paga (a confirmar) (fee=yes).",
       "Pet aceito: informado pelo tech lead em 05/12/2026."
     ],
     "verification": "ai_extracted",
@@ -6135,7 +6135,7 @@
     "why_templates": [
       "Museu da Hering, marca têxtil nascida em Blumenau, no Bom Retiro; entrada gratuita (OSM).",
       "Conta a história industrial da imigração alemã no vale.",
-      "Acessível para cadeira de rodas segundo o OSM."
+      "Acessível para cadeira de rodas (a confirmar)."
     ],
     "description": "Museu da Hering em Blumenau, Santa Catarina.",
     "facts": {
@@ -6973,7 +6973,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Parque urbano iluminado na Velha, aberto até a meia-noite segundo o OSM.",
+      "Parque urbano iluminado na Velha, aberto até a meia-noite (a confirmar).",
       "Espaço aberto para as crianças gastarem energia entre um programa e outro."
     ],
     "description": null,
@@ -7599,7 +7599,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Ponte de 1931 feita com material importado da Alemanha, segundo o OSM.",
+      "Ponte de 1931 feita com material importado da Alemanha (a confirmar).",
       "Até os anos 1970 levava o trem de Blumenau a Itajaí."
     ],
     "description": "Ponte construída com material importado da Alemanha e inaugurada em 1931; serviu ao trem Blumenau–Itajaí até meados dos anos 1970.",

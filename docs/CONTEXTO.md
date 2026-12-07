@@ -69,6 +69,66 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 06/12/2026 (15): baladas, vinícolas e pendências de dados (local, sem deploy)
+
+Pedido do tech lead: ligar baladas, vinícolas e cafés; tirar o par Bombinhas + Urubici; cor nova no PDF; e resolver sozinho as pendências de dados e curadoria. Daqui em diante, o que faltar é ajustado pelo que chegar do feedback e dos reportes de erro dos usuários.
+
+**Decisões do tech lead:**
+- Foto com rosto no slide de Floripa: era cache, ignorar.
+- O par Bombinhas + Urubici saiu de `combo-pairs.ts`: são dois lugares só de carro a ~4h30 um do outro, e a mudança come um dia inteiro. Pomerode não precisa de par, porque já faz parte da viagem de Blumenau (região própria).
+- Atração fechada da entrevista: não foi anotada, então a pendência foi encerrada.
+
+**Baladas e vinícolas** (`experiences.json`, schema `Experience` com `type` `nightclub` e `winery`, `fsq_id` e `months`):
+- **Curadoria do `travel-critic`, com páginas lidas em 06/12/2026:**
+  - Floripa: P12, Posh, Safari Beach e Terraza (Jurerê, só no verão, por `months`) e Jivago (Centro, o ano todo);
+  - BC: Green Valley (dez a fev);
+  - Garopaba: Pico da Tribo (verão);
+  - Blumenau: Rivage, Ahoy!, Factory e Obs Bar, mais a Vinícola Casa Pavesi (visita no fim de semana, com reserva);
+  - Urubici: Vinícola Thera (Bom Retiro, ~18 km).
+- **Fora da lista:**
+  - o Warung fechou em 06/06/2026;
+  - as "wineries" do Overture em Floripa e em Urubici são lojas;
+  - Bora Bora (Bombinhas) e Shed (BC) têm fonte fraca;
+  - Urubici segue sem café colonial confirmado.
+- **Motor (`engine.ts`):**
+  - **Balada:** só para quem marcou "Balada". Entra uma por viagem, à noite, na véspera do último dia em qualquer ritmo (`partyNight`), ou numa das noites do ritmo intenso. Na temporada, a casa de temporada vem primeiro, até 30 km da hospedagem. O preço é "Entrada: confira valor e agenda" (conta em "a confirmar"). Sem "Balada", nenhuma casa noturna aparece, nem no "Trocar".
+  - **Vinícola:** papel `winery`, à tarde. Faz parte de uma degustação por viagem para grupo só de adultos: a vinícola vem primeiro na serra e em lua de mel ou pedido de casamento, e a cervejaria vem primeiro no resto.
+  - **Idade mínima:** a nota não afirma 18+ sem fonte; diz para conferir idade, agenda e ingresso.
+  - **Casas só no Foursquare:** entram no runtime pelo `fsq_id` (`runtime.ts`), com a região do bairro mais perto; a vinícola sai da lista "só busca".
+
+**Pendências de dados e curadoria resolvidas:**
+- **Urubici com base rural:** os jantares vazios ganharam um terceiro raio, de 15 km (o centro fica a ~12 km).
+- **Urubici sem carro:** o roteiro abre com um aviso de como funciona (ficar no centro, agência ou motorista local) (`warnings.noCar`, pt e es).
+- **Spitzkopf:** horário de fim de semana (`HOURS_OVERRIDES` em `runtime.ts`, NSC); o motor não o põe mais em dia útil.
+- **"Segundo o OSM":** saiu das 109 frases dos rascunhos. Fato de horário ou acesso virou "(a confirmar)".
+- **Foto do Rio do Rastro:** Unsplash (Mateus Campos Felipe).
+- **Fotos que seguem sem foto:** Quatro Ilhas (resultados genéricos) e Corvo Branco (a foto não mostra o corte com certeza).
+- **Temperatura do mar de Garopaba:** já estava completa (60/60 meses).
+- **Corvo Branco:** é clássico de propósito (uma vez por viagem, de manhã) e já tem os avisos de estrada e de gelo.
+- **"Me recomende" (p48):** estoura 3,5% e cai em "apertado", com a saída mais barata. Corrigir de verdade exigiria baixar os dados de todos os destinos no celular, então fica aceito.
+- **PDF:** a cor antiga `#0b6e74` virou o azul-mar `#0b6fa4`.
+- **Testes:** `experiences.test.ts` ganhou baladas, vinícolas, base rural, aviso sem carro e Spitzkopf. 680 testes passando.
+- **Logística, conferida pelo `travel-critic` em 06/12/2026** (FlightConnections, OSRM e agregadores de ônibus; falta a fonte oficial):
+  - **`airport-routes.json`:** rota sem fonte atual vira conexão a confirmar (decisão: nunca prometer voo direto sem fonte).
+    - Perderam o direto: CGB, MGF, LDB, IGU, PET, PFB, RIA, URG e GYN.
+    - Recife: a rota de 2025/26 não está confirmada para 2026/27 (`low`).
+    - Curitiba: só no verão (`low`).
+    - EZE: sazonal.
+    - COR e ROS: `medium`.
+    - CNF: só para FLN.
+    - LAJ e JOI: diretos para FLN (o motor ignora, por distância).
+  - **Rio do Rastro:** o OSRM dá 83 min (mantidos 95). A dica agora diz para chegar entre 9h e 14h e avisa de gelo no inverno.
+  - **Combo Garopaba–Urubici:** continua pela BR-282. A SC-390 só faria sentido como opção de paisagem; fica para o feedback.
+  - **Ônibus:**
+    - Floripa–BC: ~21–28 por dia;
+    - Floripa–Blumenau: ~16;
+    - BC–Blumenau: ~13–17;
+    - Floripa–Garopaba: ~3;
+    - Bombinhas: só com baldeação em Itapema.
+    - Nenhum `needsCar` mudou.
+  - **Bairro → região de Floripa:** nenhum erro claro.
+  - **Próximo passo possível:** checar as rotas por trimestre com a ANAC (VRA/HOTRAN), no lugar de agregador.
+
 ### 06/12/2026 (14): logo novo
 
 Pedido do tech lead: rever o logo (primeira inspiração: GTA VI, letras preenchidas com paisagem). Cinco rodadas, todas guardadas em `docs/marca/`:
@@ -1595,8 +1655,7 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 - Revisão de moradores (local-facts, tabela bairro → região, Urubici e Bombinhas).
 - Open-Meteo comercial ou troca de fonte; domínio e INPI.
 - Teste com 20 pessoas reais (nota ≥ 4,5). Antes: 5–8 pessoas no celular.
-- Reconferir `airport-routes.json`.
-- Lacuna de dados: em Urubici (base rural) os jantares ficam vazios (sem restaurante mapeado a até 8 km).
+- Reconferir `airport-routes.json` com fonte oficial (ANAC VRA/HOTRAN); a passada de 06/12/2026 usou agregador.
 
 **Ideias para próximas execuções (anotadas pelo tech lead):**
 - **Guias e artigos em espanhol (adiado em 06/12/2026):** nada agora. Quando retomar: preparar o código (rota `/es/destinos`, `lang` no schema, `LANG_PAIRS` derivado das páginas, cota de 3/semana conjunta pt + es, testes de SEO para es) e só publicar com sinal da Argentina/Uruguai no Search Console. Coorte inicial de 5 guias escritos para o argentino, não traduzidos ("Florianópolis en auto desde Buenos Aires", playas, qué hacer, cuánto cuesta, Bombinhas); guias com roteiro ou preço dependem da E2 e da E3. Parecer de `seo-critic` + `marketing-strategist` no histórico de 06/12/2026.

@@ -5602,7 +5602,7 @@
     },
     "why_templates": [
       "Rodízio de pizza em Coqueiros, bom para família com crianças.",
-      "Acessível para cadeira de rodas, segundo o OSM."
+      "Acessível para cadeira de rodas (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -10566,7 +10566,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Pizzaria no Centro, acessível para cadeira de rodas segundo o OSM."
+      "Pizzaria no Centro, acessível para cadeira de rodas (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -11244,7 +11244,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Tapas e bodega em Santa Mônica, aberto à noite segundo o OSM."
+      "Tapas e bodega em Santa Mônica, aberto à noite (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -12101,7 +12101,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Restaurante no Pantanal, aberto de segunda a sexta segundo o OSM.",
+      "Restaurante no Pantanal, aberto de segunda a sexta (a confirmar).",
       "Mesas ao ar livre e acesso para cadeira de rodas."
     ],
     "description": null,
@@ -13022,7 +13022,7 @@
       "diet:vegetarian": "yes"
     },
     "review_notes": [
-      "Fecha às 21h segundo o OSM; não sugerir para jantar tarde."
+      "Fecha às 21h (a confirmar); não sugerir para jantar tarde."
     ],
     "verification": "ai_extracted",
     "sources": [

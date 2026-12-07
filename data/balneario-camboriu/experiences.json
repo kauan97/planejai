@@ -56,6 +56,31 @@
           "fetched_at": "2026-12-06"
         }
       ]
+    },
+    {
+      "id": "green-valley",
+      "fsq_id": "4c832ccad4e23704cd1d6f88",
+      "type": "nightclub",
+      "name": "Green Valley",
+      "visit": null,
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "note": "Balada eletrônica open air em Camboriú (fora de BC), 18+. Verão 2026/27: 26/12 (Charlotte de Witte), 28 e 29/12, 02, 06 e 09/01 e Carnaval 06 a 08/02, sempre às 22h. Só em noites de evento: confira a data antes de ir.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/entretenimento/numero-1-do-techno-charlotte-de-witte-e-a-mais-nova-atracao-confirmada-na-agenda-de-verao-do-greenvalley",
+          "fetched_at": "2026-12-06"
+        },
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=7736158",
+          "fetched_at": "2026-12-06"
+        }
+      ]
     }
   ]
 }

@@ -482,7 +482,7 @@
     },
     "why_templates": [
       "Restaurante e café colonial no Victor Konder, perto do Centro.",
-      "Almoço e, a partir das 16h, café colonial, segundo o OSM."
+      "Almoço e, a partir das 16h, café colonial (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -2021,7 +2021,7 @@
       "amenity": "restaurant"
     },
     "review_notes": [
-      "Abre só sábado, domingo e feriado, segundo o OSM."
+      "Abre só sábado, domingo e feriado (a confirmar)."
     ],
     "verification": "ai_extracted",
     "sources": [
@@ -3678,7 +3678,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Café no Victor Konder, com acesso para cadeira de rodas segundo o OSM."
+      "Café no Victor Konder, com acesso para cadeira de rodas (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -5812,7 +5812,7 @@
     },
     "why_templates": [
       "Comida alemã no Testo Alto, em Pomerode.",
-      "Almoço e jantar curto na maioria dos dias, segundo o OSM."
+      "Almoço e jantar curto na maioria dos dias (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -6005,7 +6005,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Café e confeitaria no Garcia, com acesso para cadeira de rodas segundo o OSM."
+      "Café e confeitaria no Garcia, com acesso para cadeira de rodas (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -6247,7 +6247,7 @@
     },
     "why_templates": [
       "Comida regional no centro de Pomerode, só no almoço.",
-      "Mesas ao ar livre e acesso para cadeira de rodas, segundo o OSM."
+      "Mesas ao ar livre e acesso para cadeira de rodas (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -7812,7 +7812,7 @@
       "cuisine": "steak_house;pizza"
     },
     "review_notes": [
-      "Jantar só sexta e sábado, segundo o OSM."
+      "Jantar só sexta e sábado (a confirmar)."
     ],
     "verification": "ai_extracted",
     "sources": [
@@ -8605,7 +8605,7 @@
     },
     "why_templates": [
       "Café rural no Testo Central, em Pomerode, com mesas ao ar livre.",
-      "Abre de segunda a sábado, das 8h às 18h, segundo o OSM."
+      "Abre de segunda a sábado, das 8h às 18h (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -8852,7 +8852,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Comida oriental no Centro de Pomerode, com acesso para cadeira de rodas segundo o OSM."
+      "Comida oriental no Centro de Pomerode, com acesso para cadeira de rodas (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -10138,7 +10138,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Fondue na Vila Itoupava, só com reserva segundo o OSM.",
+      "Fondue na Vila Itoupava, só com reserva (a confirmar).",
       "Jantar de quarta a domingo, bom para noite fria a dois."
     ],
     "description": null,
@@ -10807,7 +10807,7 @@
     },
     "why_templates": [
       "Café colonial no Testo Alto, em Pomerode.",
-      "Abre de quinta a segunda, das 11h às 18h, segundo o OSM."
+      "Abre de quinta a segunda, das 11h às 18h (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -12019,7 +12019,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Cozinha mexicana na Vila Nova, aberta à noite todos os dias, segundo o OSM.",
+      "Cozinha mexicana na Vila Nova, aberta à noite todos os dias (a confirmar).",
       "Opção diferente para variar do cardápio alemão do Vale."
     ],
     "description": null,
@@ -14481,7 +14481,7 @@
     },
     "why_templates": [
       "Restaurante no Garcia, aberto para o almoço de quinta a domingo.",
-      "Funciona com reserva, segundo o OSM."
+      "Funciona com reserva (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -15345,7 +15345,7 @@
     },
     "why_templates": [
       "Café no Centro com mesas ao ar livre, aberto até a noite.",
-      "No fim de semana às vezes tem almoço com samba, segundo o OSM."
+      "No fim de semana às vezes tem almoço com samba (a confirmar)."
     ],
     "description": "Café que, aos sábados e domingos, eventualmente tem almoço e samba a partir das 12h.",
     "facts": {
@@ -16224,7 +16224,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Cozinha alemã na Vila Itoupava, só com reserva segundo o OSM.",
+      "Cozinha alemã na Vila Itoupava, só com reserva (a confirmar).",
       "Combina com um dia pela área rural de colonização alemã ao norte."
     ],
     "description": null,
@@ -17095,7 +17095,7 @@
     },
     "why_templates": [
       "Cozinha alemã em pousada rural no Ribeirão Herdt, em Pomerode.",
-      "Abre só para o almoço de sábado, domingo e feriado, segundo o OSM."
+      "Abre só para o almoço de sábado, domingo e feriado (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -18904,7 +18904,7 @@
     },
     "why_templates": [
       "Restaurante de comida típica alemã no centro de Pomerode.",
-      "Abre para o almoço de terça a domingo, segundo o OSM."
+      "Abre para o almoço de terça a domingo (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -19529,7 +19529,7 @@
     },
     "why_templates": [
       "Peixe no centro de Pomerode, com reserva recomendada.",
-      "Almoço, fechado às quintas, segundo o OSM."
+      "Almoço, fechado às quintas (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -20634,7 +20634,7 @@
     },
     "why_templates": [
       "Casa da cervejaria Eisenbahn na Velha, com chapa de linguiças e bratwurst.",
-      "Buffet típico alemão no almoço de fim de semana e música ao vivo à noite, segundo o OSM."
+      "Buffet típico alemão no almoço de fim de semana e música ao vivo à noite (a confirmar)."
     ],
     "description": "Chapa de linguiças e salsichas, buffet típico alemão no almoço de fim de semana e à la carte com música ao vivo à noite.",
     "facts": {
@@ -20643,7 +20643,7 @@
       "start_date": "2015-09-02"
     },
     "review_notes": [
-      "Confirmar se ainda funciona (aberto desde 2015, segundo o OSM)."
+      "Confirmar se ainda funciona (aberto desde 2015, a confirmar)."
     ],
     "verification": "ai_extracted",
     "sources": [
@@ -21255,7 +21255,7 @@
       "cuisine": "japanese"
     },
     "review_notes": [
-      "Jantar só até as 21h em dias úteis, segundo o OSM."
+      "Jantar só até as 21h em dias úteis (a confirmar)."
     ],
     "verification": "ai_extracted",
     "sources": [
@@ -22426,7 +22426,7 @@
     },
     "why_templates": [
       "Massas e pizzas no Centro, aberto do almoço à noite.",
-      "Prático para família, com horário amplo segundo o OSM."
+      "Prático para família, com horário amplo (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -22492,7 +22492,7 @@
     },
     "why_templates": [
       "Café de tortas alemãs no centro de Pomerode, com mesas ao ar livre.",
-      "Abre cedo e serve café da manhã, segundo o OSM."
+      "Abre cedo e serve café da manhã (a confirmar)."
     ],
     "description": null,
     "facts": {

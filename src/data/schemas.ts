@@ -721,13 +721,18 @@ export const CLOSED_OVERRIDES_FILE = "closed-overrides.json";
  * list per destination, each place already in our sources (OSM candidate or Overture), with a web page read
  * on a date. `visit`: the brewery has a tour or tasting (an afternoon program); otherwise it is a bar at night.
  * No item is ever invented: a city without any keeps the file with `items: []` and `none` saying why.
+ * Nightclubs and wineries (tech lead, 06/12/2026): a nightclub only for travelers who asked for "Balada"; a winery
+ * `visit` is a tasting or tour (an afternoon program). A nightclub only in Foursquare (the nightlife list) or a winery
+ * only in its search-only list points to it by `fsq_id`. `months`: the place only works then (Jurerê clubs in summer).
  */
 export const Experience = z
   .object({
     id: Slug,
-    type: z.enum(["brewery", "colonial_cafe"]),
+    type: z.enum(["brewery", "colonial_cafe", "nightclub", "winery"]),
     name: z.string().min(2),
     visit: z.boolean().nullable(),
+    fsq_id: z.string().min(10).optional(),
+    months: z.array(z.number().int().min(1).max(12)).min(1).optional(),
     note: z.string().max(300).optional(),
     sources: z.array(Source).min(1),
   })

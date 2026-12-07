@@ -4675,7 +4675,7 @@
     gap: 10pt;
     padding-bottom: 12pt;
     margin-bottom: 14pt;
-    border-bottom: 1.5pt solid #0b6e74;
+    border-bottom: 1.5pt solid #0b6fa4;
   }
 
   .pBrand {
@@ -4702,7 +4702,7 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #0b6e74;
+    color: #0b6fa4;
   }
 
   .pTitle {
@@ -4836,7 +4836,7 @@
     align-items: center;
     gap: 9pt;
     padding: 5pt 0 4pt;
-    border-top: 2.5pt solid var(--day, #0b6e74);
+    border-top: 2.5pt solid var(--day, #0b6fa4);
     break-after: avoid;
   }
 
@@ -4844,7 +4844,7 @@
     flex: none;
     padding: 2pt 7pt;
     border-radius: 999px;
-    background: var(--day, #0b6e74);
+    background: var(--day, #0b6fa4);
     color: #fff;
     font-size: 8.5pt;
     font-weight: 750;
@@ -4979,7 +4979,7 @@
 
   .pCheck li::before {
     content: "☐  ";
-    color: #0b6e74;
+    color: #0b6fa4;
   }
 
   .pFooter {

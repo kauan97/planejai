@@ -416,7 +416,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Cervejaria perto da Barra Sul, aberta todo dia até as 22h segundo o OSM."
+      "Cervejaria perto da Barra Sul, aberta todo dia até as 22h (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -484,7 +484,7 @@
     },
     "why_templates": [
       "Pub na Avenida Atlântica, de frente para a orla central.",
-      "Aberto todo dia até a madrugada segundo o OSM, com mesas ao ar livre."
+      "Aberto todo dia até a madrugada (a confirmar), com mesas ao ar livre."
     ],
     "description": null,
     "facts": {
@@ -873,7 +873,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Cervejaria em Penha, aberta de quinta a domingo durante o dia segundo o OSM.",
+      "Cervejaria em Penha, aberta de quinta a domingo durante o dia (a confirmar).",
       "Boa parada na tarde, longe da agitação da orla."
     ],
     "description": null,
@@ -888,7 +888,7 @@
     },
     "review_notes": [
       "Fica na rodovia; provavelmente só de carro.",
-      "Fecha às 18h segundo o OSM; não sugerir à noite."
+      "Fecha às 18h (a confirmar); não sugerir à noite."
     ],
     "verification": "ai_extracted",
     "sources": [

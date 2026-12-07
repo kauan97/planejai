@@ -112,6 +112,78 @@
           "fetched_at": "2026-12-06"
         }
       ]
+    },
+    {
+      "id": "rivage",
+      "type": "nightclub",
+      "name": "Rivage",
+      "visit": null,
+      "note": "Casa tradicional com duas pistas: quinta 23h às 4h, sexta e sábado 23h às 5h; entrada ~R$ 10 a 50 conforme o evento. Itoupava Norte (R. 25 de Julho, 907). Idade mínima a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.queroviajarmais.com/baladas-em-blumenau/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "ahoy-tavern-club-blumenau",
+      "type": "nightclub",
+      "name": "Ahoy! Tavern Club",
+      "visit": null,
+      "note": "Casa de rock (600 pessoas, climatizada, com deck): sexta e sábado das 22h às 4h; entrada ~R$ 10 a 60 conforme o evento; tem estacionamento. R. São Paulo, 2083 (Itoupava Seca). Agenda e idade mínima a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.queroviajarmais.com/baladas-em-blumenau/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "factory-antonio-da-veiga",
+      "fsq_id": "56c8b8cacd1040365f686489",
+      "type": "nightclub",
+      "name": "Factory",
+      "visit": null,
+      "note": "Balada jovem/alternativa com festas temáticas: quarta 21h às 2h, sexta e sábado 23h às 4h30; entrada ~R$ 10 a 20. Rua Antônio da Veiga, 69; sem estacionamento próprio. Idade mínima a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.queroviajarmais.com/baladas-em-blumenau/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "obs-bar",
+      "fsq_id": "4dab790e4df01c19b1a12a0c",
+      "type": "nightclub",
+      "name": "Obs Bar",
+      "visit": null,
+      "note": "Casa grande de sertanejo (1.050 m², camarotes): de quarta a domingo a partir das 16h, sexta e sábado até 5h30; entrada de grátis a ~R$ 60. Rua Antônio da Veiga, 171. Idade mínima a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.queroviajarmais.com/baladas-em-blumenau/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "vinicola-casa-pavesi",
+      "type": "winery",
+      "name": "Vinícola Casa Pavesi",
+      "visit": true,
+      "note": "Vinícola artesanal na Nova Rússia (R. Minas da Prata, 170): visita aos sábados e domingos, com degustação no restaurante da adega; reserva por WhatsApp. Produção pequena. Fonte de 2022/2024: confirmar horários.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=2415551",
+          "fetched_at": "2026-12-06"
+        }
+      ]
     }
   ]
 }

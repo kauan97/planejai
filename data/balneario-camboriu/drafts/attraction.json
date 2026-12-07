@@ -2774,7 +2774,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Praça no Centro com feira de artesanato em tendas e apresentações de bandas locais, segundo o OSM.",
+      "Praça no Centro com feira de artesanato em tendas e apresentações de bandas locais (a confirmar).",
       "Bom lugar para comprar suvenires numa caminhada pelo Centro."
     ],
     "description": "Praça no Centro com feira de artesanato em tendas, bandas locais, academia ao ar livre e suvenires.",
@@ -3317,7 +3317,7 @@
     },
     "why_templates": [
       "Praça na Armação do Itapocorói, em Penha, marcada como histórica no OSM.",
-      "Aceita cachorro e é iluminada à noite, segundo o OSM."
+      "Aceita cachorro e é iluminada à noite (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -3343,7 +3343,7 @@
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
-      "reason": "Praça histórica e com cachorro segundo o OSM; sunset aceitável na enseada da Armação, a confirmar.",
+      "reason": "Praça histórica e com cachorro (a confirmar); sunset aceitável na enseada da Armação, a confirmar.",
       "at": "2026-12-01"
     }
   },

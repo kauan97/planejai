@@ -98,6 +98,117 @@
           "fetched_at": "2026-12-06"
         }
       ]
+    },
+    {
+      "id": "p12-jurere",
+      "fsq_id": "4b55b97bf964a5204ded27e3",
+      "type": "nightclub",
+      "name": "P12 Jurerê",
+      "visit": null,
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "note": "Beach club de Jurerê Internacional, só no verão (2025/26: 27/12 a 14/03). 2026/27: shows sertanejos de 26/12 a 08/01 e Réveillon; demais datas, idade mínima e preço a confirmar na agenda do site. Compre ingresso antes.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://prensamercosur.org/2026/11/19/sertanejo-no-p12-jurere-2026-2027-datas-e-atracoes-confirmadas/",
+          "fetched_at": "2026-12-06"
+        },
+        {
+          "type": "manual",
+          "ref": "https://acontecendoaqui.com.br/?p=229119",
+          "fetched_at": "2026-12-06"
+        },
+        {
+          "type": "manual",
+          "ref": "http://www.parador12.com.br",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "posh-club",
+      "type": "nightclub",
+      "name": "Posh Club",
+      "visit": null,
+      "months": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "note": "Balada eletrônica de luxo em Jurerê, só no verão: 20 noites por ano, até 800 convidados. Temporada 2025/26 abriu em 25/12 e foi até abril; 2026/27 a confirmar. Idade mínima a confirmar. Reserve a lista com antecedência.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.portalin.com.br/?p=720154",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "safari-beach-jurere",
+      "fsq_id": "65920f3f0102114d0f9904ea",
+      "type": "nightclub",
+      "name": "Safari Beach Jurerê",
+      "visit": null,
+      "months": [
+        12,
+        1
+      ],
+      "note": "Day club de Jurerê (house e afro house), só no verão: temporada 2025/26 de 26/12 a fim de janeiro, com sunset de abertura. Ingresso pela Blueticket. 2026/27 e idade mínima a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://rollingstone.com.br/musica/safari-beach-jurere-anuncia-anotr-guy-gerber-e-antdot-nesta-temporada-de-verao/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "terraza-music-park",
+      "fsq_id": "50e55614e4b0e73cf5fd32a3",
+      "type": "nightclub",
+      "name": "Terraza Music Park",
+      "visit": null,
+      "months": [
+        12,
+        1,
+        2
+      ],
+      "note": "Casa eletrônica do complexo Music Park, em Jurerê, em noites de evento no verão (o site lista Terraza em 27/12 e 29/12/2026). Fora de temporada, a confirmar. Idade mínima a confirmar; compre ingresso antes.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "http://www.musicpark.com.br",
+          "fetched_at": "2026-12-06"
+        },
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/noticias/quais-sao-as-principais-baladas-em-florianopolis",
+          "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "jivago-social-club",
+      "fsq_id": "4bc4fd290969a5939d51636e",
+      "type": "nightclub",
+      "name": "Jivago Social Club",
+      "visit": null,
+      "note": "Clube LGBTQIA+ no Centro (Rua Dep. Leoberto Leal, 116), sexta e sábado à noite segundo listagens (madrugada, até ~6h); não é só de verão. Idade mínima e preço a confirmar; as fontes são agregadores, sem site lido.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.thegayagenda.fyi/florianopolis/businesses/jivago-social-club/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
     }
   ]
 }

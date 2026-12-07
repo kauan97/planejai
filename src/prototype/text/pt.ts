@@ -116,6 +116,10 @@ export const pt = {
     breweryVisit: "Cervejaria da região com visita ou degustação",
     breweryKids: "Degustação só para maiores de 18; confira no site se a visita aceita crianças",
     brewery: "Cervejaria da região",
+    winery: "Vinícola da região com visita ou degustação",
+    wineryKids: "Degustação só para maiores de 18; confira no site se a visita aceita crianças",
+    nightclub: "Balada que vocês pediram, a mais perto da hospedagem",
+    nightclubAge: "A agenda muda por temporada: confira a festa da noite, o ingresso e a idade mínima no site ou no Instagram, e leve documento com foto",
     parkDay: "Dia inteiro no parque: chegada sugerida perto da abertura e almoço lá dentro",
     dayTrip: (town: string, minutes: number) => `Bate-volta a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de carro de cada lado (estimativa), dia inteiro`,
     requested: (region: string) => `Você pediu: o resto do dia foi montado por perto (${region})`,
@@ -179,6 +183,7 @@ export const pt = {
   },
   day: { arrival: (region: string) => `Chegada · ${region}` },
   warnings: {
+    noCar: (city: string) => `Em ${city} quase não há ônibus nem Uber: as cachoeiras, os mirantes e as pousadas ficam em estrada de terra, longe do centro. Sem carro, fique no centro e contrate passeios com agência local (ou um motorista da cidade) para os mirantes.`,
     vegetarian: "Ainda temos poucos restaurantes com opção vegetariana confirmada no mapa. Confira o cardápio antes de ir.",
     noLodging: (category: string, base: string) => `Não temos exemplos de hospedagem ${category.toLowerCase()} mapeados perto de ${base}: use a busca abaixo, que já vem com as datas e o grupo.`,
   },
@@ -193,6 +198,8 @@ export const pt = {
   },
   price: {
     breweryVisit: "Visita: confira valor e horários no site",
+    wineryVisit: "Degustação: confira valor, dias e se precisa agendar",
+    nightclub: "Entrada: confira valor e agenda no site",
     park: "Ingresso: confira no site oficial",
     stroll: "Passeio a pé em área pública, sem ingresso",
     freeOsm: "Gratuito (OpenStreetMap)",

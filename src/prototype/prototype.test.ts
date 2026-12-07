@@ -79,11 +79,14 @@ describe("origin and arrival", () => {
 
   it("flies nonstop only where a good source confirms it, seasonal ones in summer", () => {
     expect(arrivalFor(trip({ de: "4204202", chegada: "flight" }), false).flight).toMatchObject({ from: { iata: "XAP" }, connection: null }); // Chapecó
-    const recife = (mes: number) => arrivalFor(trip({ de: "2611606", chegada: "flight", mes }), false).flight;
-    expect(recife(1)?.connection).toBeNull();
-    expect(recife(7)?.connection).toEqual({ via: "VCP" });
+    // Asunción: Gol in Jan–Feb 2027 (medium, seasonal): nonstop in summer, a connection in July.
+    const asuncion = (mes: number) => arrivalFor(trip({ de: "ext-assuncao", chegada: "flight", mes }), false).flight;
+    expect(asuncion(1)?.connection).toBeNull();
+    expect(asuncion(7)?.connection).not.toBeNull();
+    // Recife: the 2025/26 summer route is not confirmed for 2026/27 (low): always a connection (06/12/2026).
+    expect(arrivalFor(trip({ de: "2611606", chegada: "flight", mes: 1 }), false).flight?.connection).toEqual({ via: "VCP" });
     const t = trip({ de: "2611606", chegada: "flight", mes: 7 });
-    expect(buildItinerary(t, buildVersions(t)[0]!).arrivalLegs.map((l) => l.label)).toContainEqual(expect.stringMatching(/^Voo Recife \(REC\) → .*, com conexão em VCP$/));
+    expect(buildItinerary(t, buildVersions(t)[0]!).arrivalLegs.map((l) => l.label)).toContainEqual(expect.stringMatching(/^Voo Recife \(REC\) → .*, com conexão em VCP \(a confirmar\)$/));
   });
 
   it("assumes a likely connection, to be confirmed, from a large airport out of the table (Porto Velho)", () => {

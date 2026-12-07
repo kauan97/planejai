@@ -153,6 +153,10 @@ export const es: DomainText = {
     breweryVisit: "Cervecería de la zona con visita o degustación",
     breweryKids: "Degustación solo para mayores de 18; fijate en el sitio si la visita acepta chicos",
     brewery: "Cervecería de la zona",
+    winery: "Bodega de la zona con visita o degustación",
+    wineryKids: "Degustación solo para mayores de 18; fijate en el sitio si la visita acepta chicos",
+    nightclub: "El boliche que pidieron, el más cerca del alojamiento",
+    nightclubAge: "La agenda cambia según la temporada: fijate la fiesta de la noche, la entrada y la edad mínima en el sitio o en Instagram, y llevá documento con foto",
     parkDay: "Día entero en el parque: llegada sugerida cerca de la apertura y almuerzo adentro",
     dayTrip: (town: string, minutes: number) => `Excursión de un día a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de auto por trayecto (estimación), día entero`,
     requested: (region: string) => `Lo pediste: el resto del día se armó cerca (${region})`,
@@ -215,6 +219,7 @@ export const es: DomainText = {
   },
   day: { arrival: (region: string) => `Llegada · ${region}` },
   warnings: {
+    noCar: (city: string) => `En ${city} casi no hay colectivos ni Uber: las cascadas, los miradores y las posadas están en caminos de tierra, lejos del centro. Sin auto, quedate en el centro y contratá paseos con una agencia local (o un chofer de la ciudad) para los miradores.`,
     vegetarian: "Todavía tenemos pocos restaurantes con opción vegetariana confirmada en el mapa. Revisá la carta antes de ir.",
     noLodging: (category: string, base: string) => `No tenemos ejemplos de alojamiento de categoría ${category.toLowerCase()} mapeados cerca de ${base}: usá la búsqueda de abajo, que ya viene con las fechas y el grupo.`,
   },
@@ -229,6 +234,8 @@ export const es: DomainText = {
   },
   price: {
     breweryVisit: "Visita: revisá valor y horarios en el sitio",
+    wineryVisit: "Degustación: revisá valor, días y si hay que reservar",
+    nightclub: "Entrada: revisá valor y agenda en el sitio",
     park: "Entrada: revisá el sitio oficial",
     stroll: "Paseo a pie por la calle, sin entrada",
     freeOsm: "Gratis (OpenStreetMap)",

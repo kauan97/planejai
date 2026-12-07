@@ -37,7 +37,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Pub no Centro, aberto de terça a sábado à noite segundo o OSM.",
+      "Pub no Centro, aberto de terça a sábado à noite (a confirmar).",
       "Tem mesas ao ar livre."
     ],
     "description": null,
@@ -300,7 +300,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Café e bar no Centro, aberto das 8h às 23h30 segundo o OSM, com mesas ao ar livre."
+      "Café e bar no Centro, aberto das 8h às 23h30 (a confirmar), com mesas ao ar livre."
     ],
     "description": null,
     "facts": {
@@ -495,7 +495,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Boteco em Coqueiros com hambúrguer e churrasco, aberto o dia todo segundo o OSM."
+      "Boteco em Coqueiros com hambúrguer e churrasco, aberto o dia todo (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -565,7 +565,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar no Centro aberto de dia segundo o OSM.",
+      "Bar no Centro aberto de dia (a confirmar).",
       "Perto do Mercado Público, bom para uma pausa no passeio pelo Centro."
     ],
     "description": null,
@@ -1147,7 +1147,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar de frutos do mar no Centro, aberto de dia segundo o OSM."
+      "Bar de frutos do mar no Centro, aberto de dia (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -1660,7 +1660,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Pub no Centro, aberto todos os dias das 10h à meia-noite segundo o OSM, com mesas ao ar livre."
+      "Pub no Centro, aberto todos os dias das 10h à meia-noite (a confirmar), com mesas ao ar livre."
     ],
     "description": null,
     "facts": {
@@ -1729,7 +1729,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar de cervejas no Centro, aberto de dia segundo o OSM."
+      "Bar de cervejas no Centro, aberto de dia (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -1792,7 +1792,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar noturno no Centro, aberto de terça e de sexta a domingo até a madrugada segundo o OSM."
+      "Bar noturno no Centro, aberto de terça e de sexta a domingo até a madrugada (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -1927,7 +1927,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Boteco no Centro aberto de dia segundo o OSM."
+      "Boteco no Centro aberto de dia (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -2186,7 +2186,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar no Centro aberto de dia, fechado aos domingos segundo o OSM."
+      "Bar no Centro aberto de dia, fechado aos domingos (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -2312,7 +2312,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar na Carvoeira, aberto de quarta a sexta até as 3h segundo o OSM."
+      "Bar na Carvoeira, aberto de quarta a sexta até as 3h (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -2514,7 +2514,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Pub na Carvoeira, aberto no almoço e à noite de segunda a sábado segundo o OSM."
+      "Pub na Carvoeira, aberto no almoço e à noite de segunda a sábado (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -2713,7 +2713,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Choperia no Córrego Grande, aberta de terça a domingo até as 2h segundo o OSM."
+      "Choperia no Córrego Grande, aberta de terça a domingo até as 2h (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -2782,7 +2782,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Choperia no Mercado Público, aberta de dia segundo o OSM."
+      "Choperia no Mercado Público, aberta de dia (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -2977,7 +2977,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Pub na Carvoeira, aberto todas as noites segundo o OSM."
+      "Pub na Carvoeira, aberto todas as noites (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -3239,7 +3239,7 @@
     },
     "why_templates": [
       "Charutaria e bar de drinks anexo ao Majestic Palace Hotel, na Beira-Mar Norte.",
-      "Acessível para cadeira de rodas, segundo o OSM."
+      "Acessível para cadeira de rodas (a confirmar)."
     ],
     "description": "Espaço para apreciadores de charutos e drinks, anexo ao Majestic Palace Hotel.",
     "facts": {
@@ -3311,7 +3311,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar na Carvoeira, aberto de segunda a sábado segundo o OSM, com mesas ao ar livre."
+      "Bar na Carvoeira, aberto de segunda a sábado (a confirmar), com mesas ao ar livre."
     ],
     "description": null,
     "facts": {
@@ -3451,7 +3451,7 @@
     },
     "why_templates": [
       "Casa noturna na Avenida das Rendeiras, na Lagoa da Conceição.",
-      "Abre só sexta e sábado, das 22h às 4h, segundo o OSM."
+      "Abre só sexta e sábado, das 22h às 4h (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -3585,7 +3585,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Lounge no João Paulo, aberto do pôr ao nascer do sol segundo o OSM."
+      "Lounge no João Paulo, aberto do pôr ao nascer do sol (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -3718,7 +3718,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Pub no centrinho da Lagoa da Conceição, aberto de terça a sábado à noite segundo o OSM."
+      "Pub no centrinho da Lagoa da Conceição, aberto de terça a sábado à noite (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -3784,7 +3784,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Cerveja e hambúrguer em Santa Mônica, aberto à noite de terça a domingo segundo o OSM."
+      "Cerveja e hambúrguer em Santa Mônica, aberto à noite de terça a domingo (a confirmar)."
     ],
     "description": "Cerveja e hambúrguer.",
     "facts": {
@@ -3918,7 +3918,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Cervejaria em Santa Mônica, aberta de terça a sábado à noite segundo o OSM, com mesas ao ar livre."
+      "Cervejaria em Santa Mônica, aberta de terça a sábado à noite (a confirmar), com mesas ao ar livre."
     ],
     "description": null,
     "facts": {
@@ -3984,7 +3984,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Loja e bar de cervejas em Santa Mônica, aberto à noite segundo o OSM."
+      "Loja e bar de cervejas em Santa Mônica, aberto à noite (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -4049,7 +4049,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar e mercearia no Abraão, no Continente, aberto todos os dias segundo o OSM."
+      "Bar e mercearia no Abraão, no Continente, aberto todos os dias (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -4118,7 +4118,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Boteco em Santa Mônica com pastel e almôndega no cardápio, segundo o OSM."
+      "Boteco em Santa Mônica com pastel e almôndega no cardápio (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -4187,7 +4187,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar no Centro aberto de dia segundo o OSM, com nome que remete à herança açoriana."
+      "Bar no Centro aberto de dia (a confirmar), com nome que remete à herança açoriana."
     ],
     "description": null,
     "facts": {
@@ -4251,7 +4251,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Quiosque de chope no Centro, aberto de dia segundo o OSM."
+      "Quiosque de chope no Centro, aberto de dia (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -4315,7 +4315,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Pub em Santa Mônica, aberto à noite segundo o OSM."
+      "Pub em Santa Mônica, aberto à noite (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -4445,7 +4445,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Bar de frutos do mar no Centro, aberto de dia segundo o OSM."
+      "Bar de frutos do mar no Centro, aberto de dia (a confirmar)."
     ],
     "description": null,
     "facts": {
@@ -4512,7 +4512,7 @@
       "bad_wind_from": []
     },
     "why_templates": [
-      "Gastrobar no Carianos, perto do aeroporto, com almoço e jantar nos dias úteis segundo o OSM."
+      "Gastrobar no Carianos, perto do aeroporto, com almoço e jantar nos dias úteis (a confirmar)."
     ],
     "description": null,
     "facts": {

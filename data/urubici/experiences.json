@@ -14,6 +14,31 @@
           "fetched_at": "2026-12-06"
         }
       ]
+    },
+    {
+      "id": "vinicola-thera",
+      "fsq_id": "ab1ad7de150c455375c879e7",
+      "type": "winery",
+      "name": "Vinícola Thera (Bom Retiro)",
+      "visit": true,
+      "note": "Fica em Bom Retiro, ~18 km em linha reta de Urubici (estrada a confirmar). Visita à adega e ao vinhedo com degustação, quase sempre com reserva; preço e horários atuais a confirmar.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=7727247",
+          "fetched_at": "2026-12-06"
+        },
+        {
+          "type": "manual",
+          "ref": "https://jovempan.com.br/entretenimento/lifestyle/roteiro-pelas-vinicolas-de-altitude-em-sao-joaquim-e-urubici.html",
+          "fetched_at": "2026-12-06"
+        },
+        {
+          "type": "manual",
+          "ref": "https://quantocustaviajar.com/blog/vinicolas-da-serra-catarinense/",
+          "fetched_at": "2026-12-06"
+        }
+      ]
     }
   ]
 }
