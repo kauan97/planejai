@@ -715,6 +715,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     drop?: string,
   ) =>
     `${ROTEIRO}?${tripQuery(tripWithout(drop), { ...base, pular: skipped.join(",") || undefined, fixo: encodePins(swapPins(itinerary, day, target, replacement)) })}`;
+  /** Places already in the itinerary: "Trocar" skips them (the engine never repeats a place). */
+  const placedIds = new Set(itinerary.days.flatMap((d) => d.stops.map((st) => st.place.id)));
   const swapped = Boolean(pinsRaw) || skipped.length > 0;
   /** The trip without its edits: the swap lists stay the same while the traveler swaps (swap-ring.ts). */
   const ringKey = tripQuery(trip, { versao: version.id });
@@ -2065,7 +2067,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                                     stop.place.id,
                                     stop.alternatives,
                                   );
-                                  const next = nextInRing(ring, stop.place.id);
+                                  const next = nextInRing(ring, stop.place.id, placedIds);
                                   return next
                                     ? swapHref(
                                         dayIndex,
@@ -3008,7 +3010,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             {costs.gap !== null &&
               (costs.gap > 0 ? (
                 <div className={s.warn}>
-                  <Mascot mood="thinking" size={34} />
+                  <Mascot mood="worried" size={34} />
                   <span>
                     {I.overBudget[0]}
                     <strong>R$ {fmt(costs.gap)}</strong>

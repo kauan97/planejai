@@ -31,5 +31,15 @@ export function swapRing(key: string, current: string, alternatives: string[]): 
   return ring;
 }
 
-/** The next option after the one showing (wraps around to the first). */
-export const nextInRing = (ring: string[], current: string): string | null => (ring.length > 1 ? ring[(ring.indexOf(current) + 1) % ring.length]! : null);
+/**
+ * The next option after the one showing (wraps around to the first). Options already elsewhere in the
+ * itinerary (`taken`) are skipped: the engine never repeats a place, so pinning one did nothing on "Trocar".
+ */
+export const nextInRing = (ring: string[], current: string, taken: ReadonlySet<string> = new Set()): string | null => {
+  const at = ring.indexOf(current);
+  for (let step = 1; step < ring.length; step++) {
+    const id = ring[(at + step) % ring.length]!;
+    if (id !== current && !taken.has(id)) return id;
+  }
+  return null;
+};

@@ -45,13 +45,13 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   return (
     <div className={s.stackLg}>
       {over && plan ? (
-        <Mascot mood="happy">
+        <Mascot mood="worried">
           {plan.firm
             ? S.firm(fmt(plan.budget), t.common.people(people), trip.dias, dest.shortName, origin.name, fmt(plan.floor.total))
             : S.tightOwl(fmt(plan.floor.total), fmt(plan.budget))}
         </Mascot>
       ) : (
-        <Mascot>
+        <Mascot mood="wave">
           {recommended ? (
             <>
               {S.picked[0]}

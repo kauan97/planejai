@@ -1,6 +1,6 @@
 # Roteiro SC: contexto do projeto
 
-O Claude Code carrega este arquivo sozinho em toda sessão aberta nesta pasta. Atualizado em 07/12/2026.
+O Claude Code carrega este arquivo sozinho em toda sessão aberta nesta pasta. Atualizado em 08/12/2026.
 
 **Fonte de verdade:** [especificacao-planejador-viagens.md](especificacao-planejador-viagens.md). Este arquivo resume a especificação e registra o que mudou depois dela. Se um pedido contradisser a especificação, aponte a contradição antes de seguir.
 
@@ -341,7 +341,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
     - formulário e quiz em coluna estreita;
   - ícones em [src/app/(pt)/prototipo/_ui/Icon.tsx](src/app/(pt)/prototipo/_ui/Icon.tsx): SVG renderizado no servidor, traçados do Lucide (ISC), sem dependência. Componentes de cliente recebem os ícones prontos por props.
 - **Mascote (regra de 09/11/2026, revista em 30/11/2026):** fala só nos momentos-chave (escolha do destino, sugestões, orçamento que não fecha; no roteiro saiu do topo para dar lugar ao Dia 1) e anda pela barra do quiz puxando a mala ([src/app/(pt)/prototipo/_ui/PackingTrack.tsx](src/app/(pt)/prototipo/_ui/PackingTrack.tsx)); nas perguntas, a dica vira texto. Ícones sempre ligados ao contexto (nada de brilho genérico).
-- **Mascote:** a coruja-buraqueira das dunas da Joaquina e do Campeche ([src/app/(pt)/prototipo/_ui/Mascot.tsx](src/app/(pt)/prototipo/_ui/Mascot.tsx)). Diz uma frase útil por tela e tem 3 humores (feliz, pensando, comemorando). É só SVG + CSS. Nome e desenho final dependem da identidade visual.
+- **Mascote:** a coruja-buraqueira das dunas da Joaquina e do Campeche ([src/app/(pt)/prototipo/_ui/Mascot.tsx](src/app/(pt)/prototipo/_ui/Mascot.tsx)). Diz uma frase útil por tela. É só SVG + CSS. **08/12/2026:** o redesenho "Duninha" (`docs/marca/duninha-v1.html`) foi recusado pelo tech lead. O desenho continua o mesmo, com os humores novos `happy`, `talk`, `thinking`, `celebrate`, `worried`, `point` e `wave` (no máximo uma animação de evento por tela; poses mantidas aparecem paradas com reduced motion).
 - **Conhecimento local manual:** em [src/prototype/local-facts.ts](src/prototype/local-facts.ts) (praias só com acesso por trilha ou barco, naturismo). **Precisa da sua revisão**; os itens com `review: true` são os duvidosos.
 - **Termos do Open-Meteo:** a API gratuita é só para uso não comercial. A previsão já saiu dele (01/12/2026: MET Norway + alertas do INMET por `/api/tempo`); falta o histórico climático antes de monetizar.
 - **Quiz por destino** (`quizFor` em [src/prototype/quiz.ts](src/prototype/quiz.ts)): as mesmas 10 telas, sem praia nem "mar agitado" na serra, sem Uber ou ônibus onde não existem, e com o nome do destino nos títulos.

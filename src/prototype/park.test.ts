@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildItinerary, buildVersions, placeById, placePrice, type Itinerary } from "./engine";
+import { buildItinerary, buildVersions, encodePins, parsePins, placeById, placePrice, swapPins, type Itinerary } from "./engine";
 import type { TripParams } from "./params";
 import { DEFAULTS } from "./query";
 
@@ -22,6 +22,28 @@ describe("park day (destinations.ts fullDay: Beto Carrero in the BC trip)", () =
     expect(d.tips.some((tip) => /site oficial/.test(tip))).toBe(true);
     expect(s.why[0]).toMatch(/Dia inteiro no parque/);
     expect(d.tips.some((tip) => /nem sempre abre/.test(tip))).toBe(true);
+  });
+
+  it("stays the park day when another stop is swapped (all stops pinned): only the swapped stop changes", () => {
+    for (const trip of [
+      { ...BC, criancas: [8] },
+      { ...DEFAULTS, destino: "urubici", dias: 4, mes: 5, quero: ["vista-da-serra-do-rio-do-rastro"] } as TripParams,
+    ]) {
+      const it0 = build(trip);
+      const park = parkStops(it0)[0]!;
+      expect(park).toBeDefined();
+      const names = (it: Itinerary) => it.days.flatMap((d, i) => d.stops.map((s) => `${i}|${s.slot}|${s.place.id}`));
+      for (const [day, stop] of [[0, it0.days[0]!.stops[0]!], [it0.days.length - 1, it0.days.at(-1)!.stops[0]!]] as const) {
+        const other = stop.alternatives.find((a) => a !== stop.place.id);
+        if (!other) continue;
+        const it1 = buildItinerary(trip, buildVersions(trip)[0]!, { today: "2026-11-09", pins: parsePins(encodePins(swapPins(it0, day, { slot: stop.slot }, other))) });
+        expect(parkStops(it1).map((p) => [p.i, p.s.place.id])).toEqual([[park.i, park.s.place.id]]);
+        // Every other stop stays (an empty slot may get filled near the new stop).
+        const lost = names(it0).filter((x) => !names(it1).includes(x));
+        expect(lost).toEqual([`${day}|${stop.slot}|${stop.place.id}`]);
+        expect(names(it1)).toContain(`${day}|${stop.slot}|${other}`);
+      }
+    }
   });
 
   it("is not offered to a couple, but goes in when they ask for it", () => {

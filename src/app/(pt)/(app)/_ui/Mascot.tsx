@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 import s from "./Mascot.module.css";
 
-export type MascotMood = "happy" | "thinking" | "celebrate";
+/**
+ * Moods (08/12/2026, animations from the Duninha study in docs/marca/duninha-v1.html, same drawing):
+ * happy = idle (blinks and bobs its head like a burrowing owl), talk, thinking, celebrate (once),
+ * worried (budget that does not fit), point (tour), wave (hello). One event animation per screen.
+ */
+export type MascotMood = "happy" | "talk" | "thinking" | "celebrate" | "worried" | "point" | "wave";
 
 /**
  * The guide: a burrowing owl (coruja-buraqueira), which lives in the dunes of Joaquina and Campeche.
@@ -11,7 +16,7 @@ export type MascotMood = "happy" | "thinking" | "celebrate";
 /** `live`: announce the line to screen readers (only where it changes in place, like the quiz). */
 export function Mascot({ mood = "happy", children, size = 52, live = false }: { mood?: MascotMood; children?: ReactNode; size?: number; live?: boolean }) {
   return (
-    <div className={s.wrap} data-mood={mood}>
+    <div className={s.wrap} data-mood={mood} key={mood}>
       <svg className={s.mascot} width={size} height={size * 1.15} viewBox="0 0 48 55" aria-hidden focusable="false">
         <ellipse className={s.shadow} cx="24" cy="53" rx="12" ry="1.8" />
         <g className={s.body}>
@@ -33,7 +38,8 @@ export function Mascot({ mood = "happy", children, size = 52, live = false }: { 
           {/* head */}
           <g className={s.head}>
             <circle cx="24" cy="17" r="13" className={s.feathers} />
-            <path className={s.brow} d="M12.5 13.5c3-3.5 7.5-3.8 10.5-.8M35.5 13.5c-3-3.5-7.5-3.8-10.5-.8" />
+            <path className={`${s.brow} ${s.browL}`} d="M12.5 13.5c3-3.5 7.5-3.8 10.5-.8" />
+            <path className={`${s.brow} ${s.browR}`} d="M35.5 13.5c-3-3.5-7.5-3.8-10.5-.8" />
             <circle cx="18.2" cy="18" r="5" className={s.eyeWhite} />
             <circle cx="29.8" cy="18" r="5" className={s.eyeWhite} />
             <g className={s.eyes}>

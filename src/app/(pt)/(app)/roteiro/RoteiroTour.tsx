@@ -591,7 +591,7 @@ export function RoteiroTour({
       >
         <div className={s.tourOwl} aria-hidden>
           <Mascot
-            mood={final ? "celebrate" : index === 0 ? "happy" : "thinking"}
+            mood={final ? "celebrate" : index === 0 ? "wave" : "point"}
             size={58}
           />
         </div>

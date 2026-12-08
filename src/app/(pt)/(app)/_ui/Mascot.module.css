@@ -87,7 +87,69 @@
 }
 
 .wrap[data-mood="happy"] .body {
-  animation: hello 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, bob 3.2s 0.6s ease-in-out infinite;
+  animation: hello 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* The burrowing owl's own gesture: two quick head bobs, then a pause (with the blink). */
+.wrap[data-mood="happy"] .head,
+.wrap[data-mood="wave"] .head {
+  animation: headBob 4.5s 0.8s ease-in-out 3;
+}
+
+.browL {
+  transform-origin: 23px 13px;
+}
+
+.browR {
+  transform-origin: 25px 13px;
+}
+
+.beak {
+  transform-origin: 24px 22.5px;
+}
+
+/* talk: squash and stretch, beak opens, brows go up (twice, then rests). */
+.wrap[data-mood="talk"] .body {
+  animation: hello 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, talk 0.5s 0.6s ease-in-out 2;
+}
+
+.wrap[data-mood="talk"] .beak {
+  animation: beak 0.25s 0.6s ease-in-out 4 alternate;
+}
+
+.wrap[data-mood="talk"] .brow {
+  animation: browUp 0.5s 0.6s ease-in-out 2;
+}
+
+.wrap[data-mood="talk"] .head {
+  animation: headBob 4.5s 2s ease-in-out 3;
+}
+
+/* worried: brows in a V of worry, sinks a little with one shiver; holds. */
+.wrap[data-mood="worried"] .browL {
+  animation: worryL 0.3s 0.5s ease-out both;
+}
+
+.wrap[data-mood="worried"] .browR {
+  animation: worryR 0.3s 0.5s ease-out both;
+}
+
+.wrap[data-mood="worried"] .body {
+  animation: hello 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, shrink 0.45s 0.6s ease-out forwards;
+}
+
+/* point: the right wing points out, the eyes follow; holds. */
+.wrap[data-mood="point"] .wingR {
+  animation: point 0.35s 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.wrap[data-mood="point"] .eyes {
+  animation: lookSide 0.35s 0.4s ease-out both, blink 5s 1s infinite;
+}
+
+/* wave: the wing goes up and waves twice, then rests. */
+.wrap[data-mood="wave"] .wingR {
+  animation: wave 1.2s 0.5s ease-in-out both;
 }
 
 .wrap[data-mood="thinking"] .eyes {
@@ -105,6 +167,10 @@
 
 .wrap[data-mood="celebrate"] .wingR {
   animation: flapR 0.45s ease-in-out 0.2s 4 alternate;
+}
+
+.wrap[data-mood="celebrate"] .beak {
+  animation: beak 0.45s 0.2s ease-in-out 2 alternate;
 }
 
 .wrap[data-mood="thinking"] .body {
@@ -228,13 +294,111 @@
 
 @keyframes flapL {
   to {
-    transform: rotate(28deg);
+    transform: rotate(55deg);
   }
 }
 
 @keyframes flapR {
   to {
-    transform: rotate(-28deg);
+    transform: rotate(-55deg);
+  }
+}
+
+@keyframes headBob {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  6%,
+  18% {
+    transform: translateY(1.4px);
+  }
+  12%,
+  24% {
+    transform: translateY(-0.6px);
+  }
+}
+
+@keyframes talk {
+  25% {
+    transform: scale(1.04, 0.95);
+  }
+  60% {
+    transform: scale(0.98, 1.03);
+  }
+}
+
+@keyframes beak {
+  to {
+    transform: scaleY(1.5);
+  }
+}
+
+@keyframes browUp {
+  40% {
+    transform: translateY(-1.2px);
+  }
+}
+
+@keyframes worryL {
+  to {
+    transform: rotate(-14deg) translateY(0.6px);
+  }
+}
+
+@keyframes worryR {
+  to {
+    transform: rotate(14deg) translateY(0.6px);
+  }
+}
+
+@keyframes shrink {
+  40% {
+    transform: translate(-0.8px, 1px) scale(1.02, 0.97);
+  }
+  60% {
+    transform: translate(0.8px, 1px) scale(1.02, 0.97);
+  }
+  100% {
+    transform: translateY(1px) scale(1.02, 0.97);
+  }
+}
+
+@keyframes point {
+  from {
+    transform: none;
+  }
+  to {
+    transform: rotate(-65deg);
+  }
+}
+
+@keyframes lookSide {
+  to {
+    transform: translateX(1.2px);
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(-140deg);
+  }
+  35% {
+    transform: rotate(-110deg);
+  }
+  50% {
+    transform: rotate(-140deg);
+  }
+  65% {
+    transform: rotate(-110deg);
+  }
+  80% {
+    transform: rotate(-120deg);
   }
 }
 
@@ -258,10 +422,13 @@
   }
 }
 
+/* Reduced motion: no movement, but held poses (worried, point) show at once in their final state. */
 @media (prefers-reduced-motion: reduce) {
   .wrap *,
   .wrap *::before {
-    animation: none !important;
+    animation-duration: 0.001s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 

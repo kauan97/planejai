@@ -69,6 +69,23 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 08/12/2026 (2): bug crítico da troca no dia de parque e coruja com animações novas (publicado em 08/12, ver "Deploy" abaixo)
+
+- **Bug crítico (reportado pelo tech lead): trocar uma atração mudava o dia inteiro.** Reproduzido em BC com criança (dia do Beto Carrero) e em Urubici com o bate-volta do Rio do Rastro. Todo "Trocar/Mover/Deixar livre" trava as outras paradas (`fixo`). O motor só montava o dia de parque quando o parque **não** estava travado, então o dia virava dia comum e as paradas travadas caíam nas posições erradas. A troca seguinte desfazia o problema, e o dia ficava alternando. Correção em `engine.ts` (`pinnedParkDay`): o dia com o parque travado na 1ª posição continua dia de parque, e o ramo do parque vem antes do ramo da parada travada. Teste em `park.test.ts` (falha sem a correção). Conferido no navegador: 40+ trocas em Floripa, Bombinhas, Urubici e BC (desktop e celular), e em todas só a parada escolhida muda.
+- **"Trocar" que não fazia nada:** a próxima opção da lista podia já estar em outra parada (o motor não repete lugar e ignorava a fixação). `nextInRing` (`swap-ring.ts`) pula o que já está no roteiro; teste em `swap-ring.test.ts`.
+- Os dois entraram em [licoes-por-cidade.md](licoes-por-cidade.md).
+- **Coruja: a "Duninha" (redesenho) foi recusada.** O tech lead não gostou do desenho novo (pílula areia com asa azul; estudo guardado em `docs/marca/duninha-v1.html`). Gostou só das animações, então a coruja continua com o desenho de sempre (`Mascot.tsx`) e ganhou os humores novos:
+  - `happy`: pisca e faz o balanço de cabeça da buraqueira, 3 vezes;
+  - `talk`, `thinking`;
+  - `celebrate`: asas a 55° e bico abrindo;
+  - `worried`: sobrancelhas em V, afunda e treme, mantém a pose;
+  - `point`: a asa aponta e os olhos seguem, mantém a pose;
+  - `wave`: acena 2 vezes;
+  - `key={mood}` reinicia a animação ao mudar de humor. Com reduced motion, nada se move, e as poses mantidas aparecem já no estado final.
+  - **Onde aparecem:** sugestões (`wave`; `worried` quando o orçamento não fecha), aviso de orçamento no roteiro (`worried`), tour (`wave` no 1º passo, `point` nos do meio, `celebrate` no último) e "Montando" (`thinking`).
+  - O nome "Duninha" não foi adotado.
+  - `ux-critic` revisou os prints: a asa a -65° em vez de -80°, o balanço de cabeça não fica em loop infinito e o `key` por humor foram aplicados.
+
 ### 08/12/2026: ida e volta por período, custo que acompanha o roteiro e polimento do roteiro (publicado em 08/12, versão a2656720, commit 44e4eb8)
 
 Pedidos do tech lead numa rodada longa; revisores sobre o resultado (prints). Publicado, commitado e levado à main com autorização do tech lead (tudo até 11h30 de 08/12).

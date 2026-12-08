@@ -68,7 +68,7 @@ export function MontandoClient() {
         )}
         head={
           <div className={s.buildHead}>
-            <Mascot size={34} />
+            <Mascot mood="thinking" size={34} />
             <h1 className={s.buildTitle}>{B.title(names)}</h1>
           </div>
         }

@@ -1648,9 +1648,22 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // is on its site, and the tip says to confirm it before buying).
   // A day trip (destinations.ts `dayTrips`, e.g. the Rio do Rastro from Urubici) takes the same whole middle day,
   // but only when the traveler accepted it ("Pôr no roteiro" puts it in "quero"): never offered by itself here.
+  // Already placed by an earlier build and pinned ("fixo": any Trocar/Mover pins the whole itinerary) as the
+  // first stop of a day: that day stays the park day. Without this, one swap elsewhere turned the park day into
+  // a regular day and its pins fell into the wrong slots (the whole day changed; bug of 08/12/2026).
+  const wholeDayIds = new Set([...(D.destination.dayTrips ?? []).map((d) => d.place), ...(D.destination.fullDay ?? []).map((f) => f.place)]);
+  const pinnedParkDay = dates.length >= 3 ? pins.findIndex((d, index) => index > 0 && index < dates.length - 1 && d.stops.length > 0 && wholeDayIds.has(d.stops[0] ?? "") && byId.has(d.stops[0]!)) : -1;
+  if (pinnedParkDay >= 0) {
+    const id = pins[pinnedParkDay]!.stops[0]!;
+    parkDay = pinnedParkDay;
+    const region = byId.get(id)!.region;
+    if (region) regions[parkDay] = region;
+    requestedIds.delete(id);
+    anchoredPark = id;
+  }
   const tripId = (D.destination.dayTrips ?? []).map((d) => d.place).find((id) => requestedIds.has(id) && byId.has(id) && !pinned.has(id));
   const parkId = tripId ?? (D.destination.fullDay ?? []).map((f) => f.place).find((id) => byId.has(id) && !pinned.has(id));
-  if (parkId && dates.length >= 3) {
+  if (parkDay < 0 && parkId && dates.length >= 3) {
     const draft = D.drafts.get(parkId);
     const fits = !(draft && draftBlocks(t, draft, fitCtx));
     // A baby (under 3) never gets the park by default: a whole day of lines and sun, no nap (travel-critic, 02/12/2026).
@@ -1765,8 +1778,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (pinnedId === FREE_SLOT) return void free.push(slot);
       const pinnedPlace = pinnedId ? byId.get(pinnedId) : undefined;
       const pinnedRole = pinnedPlace ? roleFor(slot, pinnedPlace) : null;
-      if (pinnedPlace && pinnedRole && !used.has(pinnedPlace.id)) return add(slot, pinnedRole, pinnedPlace, pinnedNotes(slot, pinnedRole, pinnedPlace, ctx, last), true);
-      if (index === parkDay && slot === "morning" && anchoredPark && !used.has(anchoredPark)) {
+      const parkHere = index === parkDay && slot === "morning" && anchoredPark !== null && !used.has(anchoredPark) && (!pinnedId || pinnedId === anchoredPark);
+      if (!parkHere && pinnedPlace && pinnedRole && !used.has(pinnedPlace.id)) return add(slot, pinnedRole, pinnedPlace, pinnedNotes(slot, pinnedRole, pinnedPlace, ctx, last), true);
+      if (parkHere && anchoredPark) {
         const park = byId.get(anchoredPark)!;
         add(slot, "culture", park);
         const stop = stops[stops.length - 1]!;
