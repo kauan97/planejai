@@ -69,9 +69,9 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 08/12/2026: ida e volta por período, custo que acompanha o roteiro e polimento do roteiro (publicado em 08/12, versão 6e729464, sem commit)
+### 08/12/2026: ida e volta por período, custo que acompanha o roteiro e polimento do roteiro (publicado em 08/12, versão a2656720, commit 44e4eb8)
 
-Pedidos do tech lead numa rodada longa; revisores sobre o resultado (prints). Publicado com autorização do tech lead; ainda sem commit.
+Pedidos do tech lead numa rodada longa; revisores sobre o resultado (prints). Publicado, commitado e levado à main com autorização do tech lead (tudo até 11h30 de 08/12).
 
 - **Ida e volta** (desenho com `product-critic`, `ux-critic` e `travel-critic`): horário por período, nunca hora (quem ainda não comprou não sabe), no Personalizar (bloco "Ida e volta") e no "Conte sua viagem" ("saio sexta à noite", "voltamos domingo à tarde"; "gostamos de sair à noite" não conta). O motor (`travelTimes`) transforma em `chega`/`parte` estimados e reusa o corte de horários; chegada depois da meia-noite deixa o dia 1 só com a chegada. "Me recomende": de carro, sair 5h30 (≥ 4 h) ou 7h e voltar às 14h; de ônibus/voo, 7h e 15h, com o motivo ("costuma", nunca fato). Dicas: chegada cedo (check-in à tarde) e serra à noite. Atalho "Mudar horário de ida e volta" na Chegada e na volta. No formulário, "Não sei" do transporte virou "Me recomende".
 - **"Dias de folga" fora do app:** os motivos de datas não falam mais em dia útil nem folga (vale só para CLT). O guia `feriados-2027` mantém, porque o assunto é feriado.
