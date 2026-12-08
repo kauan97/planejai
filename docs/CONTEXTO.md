@@ -69,11 +69,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 08/12/2026 (2): bug crítico da troca no dia de parque e coruja com animações novas (publicado em 08/12, ver "Deploy" abaixo)
+### 08/12/2026 (2): bug crítico da troca no dia de parque e coruja com animações novas (publicado em 08/12, versão 68d5f0e3, commit 9349785, na main)
 
 - **Bug crítico (reportado pelo tech lead): trocar uma atração mudava o dia inteiro.** Reproduzido em BC com criança (dia do Beto Carrero) e em Urubici com o bate-volta do Rio do Rastro. Todo "Trocar/Mover/Deixar livre" trava as outras paradas (`fixo`). O motor só montava o dia de parque quando o parque **não** estava travado, então o dia virava dia comum e as paradas travadas caíam nas posições erradas. A troca seguinte desfazia o problema, e o dia ficava alternando. Correção em `engine.ts` (`pinnedParkDay`): o dia com o parque travado na 1ª posição continua dia de parque, e o ramo do parque vem antes do ramo da parada travada. Teste em `park.test.ts` (falha sem a correção). Conferido no navegador: 40+ trocas em Floripa, Bombinhas, Urubici e BC (desktop e celular), e em todas só a parada escolhida muda.
 - **"Trocar" que não fazia nada:** a próxima opção da lista podia já estar em outra parada (o motor não repete lugar e ignorava a fixação). `nextInRing` (`swap-ring.ts`) pula o que já está no roteiro; teste em `swap-ring.test.ts`.
 - Os dois entraram em [licoes-por-cidade.md](licoes-por-cidade.md).
+- **Verificação antes do deploy:** vitest 728/728, typecheck, data:validate, qa:journey 74/74 (uma 1ª rodada deu 71/74 por lentidão do dev; o Personalizar conferido à parte e a 2ª rodada passou inteira), qa:layout 341/341. Depois do deploy: 200 nas rotas principais, troca no roteiro do Beto Carrero conferida em produção e `seo:snapshot` sem mudança.
+- **Para a próxima sessão:** branch `feat/espanhol-imprescindiveis-previa` = `main` = produção. As pendências dos revisores do "Montando" (frase "de avião" com rota de confiança baixa) e as perguntas do `travel-critic` (tempo de aeroporto, diária na chegada depois da meia-noite, ônibus noturno) continuam abertas, na entrada anterior.
 - **Coruja: a "Duninha" (redesenho) foi recusada.** O tech lead não gostou do desenho novo (pílula areia com asa azul; estudo guardado em `docs/marca/duninha-v1.html`). Gostou só das animações, então a coruja continua com o desenho de sempre (`Mascot.tsx`) e ganhou os humores novos:
   - `happy`: pisca e faz o balanço de cabeça da buraqueira, 3 vezes;
   - `talk`, `thinking`;
