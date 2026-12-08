@@ -14,7 +14,17 @@ type Face = "front" | "back";
  * itinerary turns like a card and not like a tower. Transforms exist only during the turn (a transform
  * would break `position: sticky` inside the days). With reduced motion, the faces just swap.
  */
-export function FlipCard({ flipped, front, back, onTurned }: { flipped: boolean; front: ReactNode; back: ReactNode; onTurned?: (face: Face) => void }) {
+export function FlipCard({
+  flipped,
+  front,
+  back,
+  onTurned,
+}: {
+  flipped: boolean;
+  front: ReactNode;
+  back: ReactNode;
+  onTurned?: (face: Face) => void;
+}) {
   const target: Face = flipped ? "back" : "front";
   const ref = useRef<HTMLDivElement>(null);
   const backRef = useRef<HTMLDivElement>(null);
@@ -33,7 +43,8 @@ export function FlipCard({ flipped, front, back, onTurned }: { flipped: boolean;
     }
     // The card's top must be on screen for the turn to be seen: bring it up first (no animation).
     const top = el.getBoundingClientRect().top;
-    if (top < 64 || top > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + top - 88, behavior: "instant" });
+    if (top < 64 || top > window.innerHeight * 0.6)
+      window.scrollTo({ top: window.scrollY + top - 88, behavior: "instant" });
     setTurning(target);
   }, [target, shown, turning, onTurned]);
 
@@ -58,7 +69,11 @@ export function FlipCard({ flipped, front, back, onTurned }: { flipped: boolean;
   const showFront = turning !== null || shown === "front";
   const showBack = turning !== null || shown === "back";
   return (
-    <div ref={ref} className={`${s.flip} ${turning ? s.flipTurning : ""}`} style={height ? { height } : undefined}>
+    <div
+      ref={ref}
+      className={`${s.flip} ${turning ? s.flipTurning : ""}`}
+      style={height ? { height } : undefined}
+    >
       <div
         className={`${s.flipInner} ${turning === "back" ? s.flipToBack : turning === "front" ? s.flipToFront : ""}`}
         onAnimationEnd={(e) => e.target === e.currentTarget && settle()}

@@ -63,7 +63,7 @@ const SCREENS = [
   },
   { name: "quiz", path: `/planejar?${TRIP}&passo=1`, ready: "main" },
   { name: "quiz-ultima", path: `/planejar?${TRIP}&passo=4`, ready: "main" },
-  { name: "montando", path: `/planejar/montando?${TRIP}`, ready: "[data-scene]" },
+  { name: "montando", path: `/planejar/montando?${TRIP}`, ready: "h1[class*=buildTitle]" },
   { name: "sugestoes", path: `/planejar/sugestoes?${TRIP}`, ready: "a[href*='/roteiro']", timeout: 25000 },
   { name: "roteiro", path: `/roteiro?${TRIP}`, ready: "[id^=parada-]", timeout: 30000 },
   {

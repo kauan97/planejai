@@ -1,0 +1,145 @@
+/* "Montando sua viagem" map (RouteMap.tsx). Colours follow the app tokens, so the dark theme comes for free. */
+.wrap {
+  aspect-ratio: 550 / 448;
+  width: 100%;
+  max-height: 260px;
+  margin: 0 auto;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.land {
+  fill: color-mix(in srgb, var(--brand) 13%, transparent);
+  stroke: color-mix(in srgb, var(--brand) 30%, transparent);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+:global(html[data-theme="dark"]) .land {
+  fill: color-mix(in srgb, var(--brand) 22%, transparent);
+}
+
+.route {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 14 12;
+}
+
+.reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.origin {
+  fill: var(--brand);
+  stroke: var(--surface);
+  stroke-width: 4;
+}
+
+.stop {
+  fill: var(--surface);
+  stroke: var(--brand);
+  stroke-width: 4;
+  transition: fill 0.3s;
+}
+
+.stop[data-on] {
+  fill: var(--brand);
+}
+
+.label {
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.labelDest {
+  fill: var(--ink);
+  opacity: 0;
+  transition: opacity 0.3s 0.15s;
+}
+
+.labelDest[data-on] {
+  opacity: 1;
+}
+
+/* The pin: waits above, drops in with a small bounce; already there (local trip), it pulses. */
+.pin {
+  opacity: 0;
+  transform: translateY(-40px);
+  transform-box: view-box;
+}
+
+.pin[data-drop] {
+  animation: pin-drop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+}
+
+.pin[data-local] {
+  animation:
+    pin-drop 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) forwards,
+    pin-pulse 1.2s ease-in-out 0.5s 3;
+}
+
+.pinBody {
+  fill: #f08a1c;
+  stroke: var(--surface);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+
+.pinDot {
+  fill: var(--surface);
+}
+
+.pinShadow {
+  fill: rgba(8, 20, 28, 0.18);
+}
+
+@keyframes pin-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pin-pulse {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+  }
+  .pin,
+  .pin[data-drop],
+  .pin[data-local] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .labelDest {
+    transition: none;
+  }
+}

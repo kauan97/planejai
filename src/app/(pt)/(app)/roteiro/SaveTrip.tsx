@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useContext, useEffect, useState, type ReactNode } from "react";
-import { getTrip, saveTrip, updateTrip, type TripFacts } from "@/prototype/saved-trips";
+import {
+  getTrip,
+  saveTrip,
+  updateTrip,
+  type TripFacts,
+} from "@/prototype/saved-trips";
 import s from "../prototipo.module.css";
 import { ReplaceContext } from "./replace";
 import { useI18n } from "@/i18n/context";
@@ -11,7 +16,17 @@ import { useI18n } from "@/i18n/context";
  * "Salvar em Minhas viagens": keeps the trip on this device (no account). Once saved, the URL carries
  * `salva=<id>` and every swap or edit updates the saved copy ("Salva agora"), with no Save button.
  */
-export function SaveTrip({ savedId, facts, defaultName, icon }: { savedId: string | null; facts: TripFacts; defaultName: string; icon: ReactNode }) {
+export function SaveTrip({
+  savedId,
+  facts,
+  defaultName,
+  icon,
+}: {
+  savedId: string | null;
+  facts: TripFacts;
+  defaultName: string;
+  icon: ReactNode;
+}) {
   const replace = useContext(ReplaceContext);
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -21,8 +36,25 @@ export function SaveTrip({ savedId, facts, defaultName, icon }: { savedId: strin
   // Keep the saved copy in step with the screen. A link with someone else's `salva` id is just a link.
   useEffect(() => {
     if (!savedId || !getTrip(savedId)) return setSaved(false);
-    setSaved(updateTrip(savedId, { query: facts.query, destino: facts.destino, dias: facts.dias, mes: facts.mes, inicio: facts.inicio, people: facts.people }));
-  }, [savedId, facts.query, facts.destino, facts.dias, facts.mes, facts.inicio, facts.people]);
+    setSaved(
+      updateTrip(savedId, {
+        query: facts.query,
+        destino: facts.destino,
+        dias: facts.dias,
+        mes: facts.mes,
+        inicio: facts.inicio,
+        people: facts.people,
+      }),
+    );
+  }, [
+    savedId,
+    facts.query,
+    facts.destino,
+    facts.dias,
+    facts.mes,
+    facts.inicio,
+    facts.people,
+  ]);
 
   const save = () => {
     const trip = saveTrip(facts, defaultName);
@@ -47,7 +79,12 @@ export function SaveTrip({ savedId, facts, defaultName, icon }: { savedId: strin
   // One compact button; the "no account, this device only" explanation is its tooltip, not a paragraph.
   return (
     <div className={`${s.stackSm} ${s.noPrint}`}>
-      <button type="button" className={`${s.btnSoft} ${s.tapTarget}`} onClick={save} title={S.title}>
+      <button
+        type="button"
+        className={`${s.btnSoft} ${s.tapTarget}`}
+        onClick={save}
+        title={S.title}
+      >
         {icon} {S.button}
       </button>
       {failed && (

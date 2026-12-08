@@ -20,6 +20,8 @@ export function isPresentable(p: Candidate): boolean {
   if (GENERIC.has(name.toLocaleLowerCase("pt-BR"))) return false;
   if (INSTITUTIONAL.test(name)) return false;
   if ((p.kind === "restaurant" || p.kind === "bar") && INSTITUTIONAL_OPERATOR.test(p.tags.operator ?? "")) return false;
+  // Delivery-only kitchens: no table to sit at (PDF review, 07/12/2026: "Top Burguer Urubici Delivery" as dinner).
+  if ((p.kind === "restaurant" || p.kind === "bar") && (/\bdelivery\b/i.test(name) || p.tags.delivery === "only")) return false;
   if (p.tags.access === "private" || p.tags.access === "no") return false;
   if (p.tags.opening_hours === "closed" || p.tags.opening_hours === "off") return false; // OSM says it does not open
 

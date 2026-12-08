@@ -28,6 +28,12 @@ export const YES = ["sim"] as const;
 export const LIGHT_DAY = ["sim", "nao"] as const;
 export const CATEGORIES = ["mochileiro", "economico", "conforto", "luxo"] as const;
 export const ARRIVAL = ["flight", "bus", "own_car"] as const;
+/**
+ * "Ida e volta" in Personalizar (08/12/2026): when the traveler leaves home and leaves the destination, as a period
+ * (nobody knows the hour before buying). "unknown" = "Me recomende"; a ticket time (`chega`/`parte`) always wins.
+ */
+export const OUTBOUND_TIMES = ["madrugada", "manha", "tarde", "noite"] as const;
+export const RETURN_TIMES = ["manha", "tarde", "noite"] as const;
 /** "Personalizar → Incluir" (07/12/2026): curated experiences (experiences.json) the traveler wants in the trip. */
 export const INCLUDES = ["brewery", "colonial_cafe", "winery"] as const;
 export type Include = (typeof INCLUDES)[number];
@@ -103,6 +109,8 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     orcamento: budget !== undefined && Number.isInteger(budget) && budget >= 100 && budget <= 1_000_000 ? budget : undefined,
     categoria: choice(flat.categoria, CATEGORIES),
     chegada: choice(flat.chegada, ARRIVAL),
+    ida: choice(flat.ida, OUTBOUND_TIMES),
+    volta: choice(flat.volta, RETURN_TIMES),
     lugares: list(flat.lugares, INTERESTS, 3),
     ritmo: choice(flat.ritmo, PACES),
     horario: choice(flat.horario, CHRONOTYPES),

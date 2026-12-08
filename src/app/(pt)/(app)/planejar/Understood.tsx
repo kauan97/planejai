@@ -57,7 +57,15 @@ export function Understood({ fixHref, onlyMonth }: { fixHref: string | null; onl
           Faltou a idade de {tell.kidsWithoutAge === 1 ? "uma criança" : `${tell.kidsWithoutAge} crianças`}: ela muda praia, trilha e horários. Informe abaixo.
         </p>
       )}
-      {onlyMonth !== null && (
+      {tell.noDates ? (
+        // Nothing about when in the text (tech lead, 08/12/2026): never name a month they did not say; dates in one tap.
+        <div className={s.stackSm}>
+          <p className={s.small} style={{ margin: 0 }}>
+            Você não disse quando: indico o melhor período, com menos fila e chuva. Já tem as datas?
+          </p>
+          <DatesButton fixHref={fixHref} />
+        </div>
+      ) : onlyMonth !== null && (
         <div className={s.stackSm}>
           <p className={s.small} style={{ margin: 0 }}>
             Só o mês de {MONTHS_PT[onlyMonth - 1]}: escolho os dias com menos fila e chuva. Já tem as datas?
@@ -81,6 +89,29 @@ export function Understood({ fixHref, onlyMonth }: { fixHref: string | null; onl
         <span className={`${s.small} ${s.muted}`}>Confira e ajuste abaixo. Depois eu só pergunto o que ficou faltando.</span>
       )}
     </div>
+  );
+}
+
+/**
+ * "Informar as datas": back to the form on its dates card when the form was skipped; with the form below, the
+ * same #datas glide in place (the dates card listens to the hash).
+ */
+function DatesButton({ fixHref }: { fixHref: string | null }) {
+  return fixHref ? (
+    <Link className={`${s.btnSoft} ${s.understoodDates}`} href={`${fixHref}#${DATES_ANCHOR}`} transitionTypes={["back"]}>
+      Informar as datas
+    </Link>
+  ) : (
+    <button
+      type="button"
+      className={`${s.btnSoft} ${s.understoodDates}`}
+      onClick={() => {
+        history.replaceState(null, "", `${location.pathname}${location.search}#${DATES_ANCHOR}`);
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      }}
+    >
+      Informar as datas
+    </button>
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import s from "../prototipo.module.css";
 import { useI18n } from "@/i18n/context";
 
@@ -21,9 +21,14 @@ export type TripMapStop = {
   /** id of the stop in the list (`parada-<day>-<slot>`). */
   anchor: string;
 };
+/** The tour's map step (RoteiroTour): true makes the first pin pulse as an invitation to tap it, false stops it. */
+export const TOUR_PIN_EVENT = "planejai:tour-pin";
+
 export type TripMapDay = {
   number: number;
   label: string;
+  /** "Dia 1": beside the list (desktop) the chips stay on one row; the full label goes to the tooltip. */
+  short: string;
   color: string;
   sectionId: string;
   km: number;
@@ -128,6 +133,32 @@ export function TripMap({
   const { t } = useI18n();
   const M = t.map;
   const chipBar = useRef<HTMLDivElement>(null);
+  const chipBarId = useId();
+  // Which ends of the chip row are hidden: an arrow shows on that side.
+  const [edges, setEdges] = useState({ left: false, right: false });
+  const measureEdges = () => {
+    const el = chipBar.current;
+    if (!el) return;
+    const left = el.scrollLeft > 4;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setEdges((e) =>
+      e.left === left && e.right === right ? e : { left, right },
+    );
+  };
+  useEffect(() => {
+    const el = chipBar.current;
+    if (!el) return;
+    measureEdges();
+    const ro = new ResizeObserver(measureEdges);
+    ro.observe(el);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [days.length]);
+  const slide = (dir: -1 | 1) =>
+    chipBar.current?.scrollBy({
+      left: dir * chipBar.current.clientWidth * 0.7,
+      behavior: reducedMotion() ? "auto" : "smooth",
+    });
   const map = useRef<{
     map: MapInstance;
     lib: Lib;
@@ -221,6 +252,9 @@ export function TripMap({
           popup.on("open", () =>
             content.querySelector<HTMLElement>("button, a")?.focus(),
           );
+          // The pin whose card is open pulses, so the eye finds it (tech lead, 07/12/2026).
+          popup.on("open", () => el.classList.add(s.tripPinOpen!));
+          popup.on("close", () => el.classList.remove(s.tripPinOpen!));
           content.addEventListener("keydown", (e) => {
             if (e.key !== "Escape") return;
             popup.remove();
@@ -293,7 +327,10 @@ export function TripMap({
             el.addEventListener("click", () => {
               // Picked on the map itself: the pin is in view and MapLibre opens its popup, so nothing moves.
               pickedOnMap.current = stop.anchor;
-              if (follow.current) showList.current(stop.anchor);
+              el.classList.remove(s.tripPinInvite!);
+              // During the tour the page stays put: only the popup opens.
+              if (follow.current && !document.documentElement.dataset.tourStep)
+                showList.current(stop.anchor);
             });
             addPin(el, [stop.lng, stop.lat], card, d.number, stop.anchor);
           });
@@ -353,6 +390,18 @@ export function TripMap({
     // `key` covers `days` and `base` (new objects on every render).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, followScroll, dark]);
+
+  // The tour's invitation: the first stop's pin pulses until it is tapped or the step ends.
+  useEffect(() => {
+    const onInvite = (e: Event) => {
+      const markers = map.current?.markers ?? [];
+      for (const x of markers) x.el.classList.remove(s.tripPinInvite!);
+      if ((e as CustomEvent<boolean>).detail)
+        markers.find((x) => x.day !== 0)?.el.classList.add(s.tripPinInvite!);
+    };
+    window.addEventListener(TOUR_PIN_EVENT, onInvite);
+    return () => window.removeEventListener(TOUR_PIN_EVENT, onInvite);
+  }, []);
 
   // Wide screens: the day section crossing the upper part of the screen is the one in view.
   useEffect(() => {
@@ -482,24 +531,47 @@ export function TripMap({
     <div
       className={`${s.tripMapWrap} ${highlighted === null ? s.tripMapAll : ""}`}
     >
-      {/* Next to the list (desktop), the days are already in the left column (DayNav), which also frames the map:
-          one "Ver todos os dias" here instead of a second row of day chips (07/12/2026, interview + UX review). */}
-      <div
-        ref={chipBar}
-        className={s.tripMapChips}
-        role="group"
-        aria-label={followScroll ? M.goToDay : M.showOnMap}
-      >
-        <button
-          type="button"
-          className={s.chip}
-          aria-pressed={highlighted === null}
-          onClick={() => pick(null)}
+      {/* The day chips live here on every screen; next to the list (desktop) a chip scrolls to its day and the
+          day in view lights up (07/12/2026, tech lead: no day bar in the left column any more). */}
+      {/* One row, never wrapped (tech lead, 07/12/2026): arrows slide it when the days do not fit. */}
+      <div className={s.tripMapChipsWrap}>
+        {edges.left && (
+          <button
+            type="button"
+            className={`${s.chipArrow} ${s.chipArrowLeft}`}
+            aria-controls={chipBarId}
+            aria-label={M.prevDays}
+            onClick={() => slide(-1)}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+              <path
+                d="m15 18-6-6 6-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        )}
+        <div
+          ref={chipBar}
+          id={chipBarId}
+          className={s.tripMapChips}
+          role="group"
+          aria-label={followScroll ? M.goToDay : M.showOnMap}
+          onScroll={measureEdges}
         >
-          {followScroll ? M.allDays : M.all}
-        </button>
-        {!followScroll &&
-          days
+          <button
+            type="button"
+            className={s.chip}
+            aria-pressed={highlighted === null}
+            onClick={() => pick(null)}
+          >
+            {M.all}
+          </button>
+          {days
             .filter((d) => d.stops.length)
             .map((d) => (
               <button
@@ -507,13 +579,35 @@ export function TripMap({
                 type="button"
                 className={`${s.chip} ${s.dayChip}`}
                 aria-pressed={highlighted === d.number}
+                title={d.label}
                 style={{ ["--day-color" as string]: d.color }}
                 onClick={() => pick(d.number)}
               >
                 <span className={s.dayDot} aria-hidden />
-                {d.label}
+                {d.short}
               </button>
             ))}
+        </div>
+        {edges.right && (
+          <button
+            type="button"
+            className={`${s.chipArrow} ${s.chipArrowRight}`}
+            aria-controls={chipBarId}
+            aria-label={M.nextDays}
+            onClick={() => slide(1)}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+              <path
+                d="m9 18 6-6-6-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </button>
+        )}
       </div>
       {failed ? (
         <p className={`${s.small} ${s.muted}`} style={{ padding: 16 }}>
@@ -542,7 +636,9 @@ export function TripMap({
             )}
           </span>
         )}
-        <span className={s.muted}>{M.legend}</span>
+        <span className={s.muted}>
+          {M.legend(days.some((d) => d.stops.some((x) => x.sunset)))}
+        </span>
       </p>
     </div>
   );

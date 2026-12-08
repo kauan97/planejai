@@ -69,6 +69,170 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 08/12/2026: ida e volta por período, custo que acompanha o roteiro e polimento do roteiro (publicado em 08/12, versão 6e729464, sem commit)
+
+Pedidos do tech lead numa rodada longa; revisores sobre o resultado (prints). Publicado com autorização do tech lead; ainda sem commit.
+
+- **Ida e volta** (desenho com `product-critic`, `ux-critic` e `travel-critic`): horário por período, nunca hora (quem ainda não comprou não sabe), no Personalizar (bloco "Ida e volta") e no "Conte sua viagem" ("saio sexta à noite", "voltamos domingo à tarde"; "gostamos de sair à noite" não conta). O motor (`travelTimes`) transforma em `chega`/`parte` estimados e reusa o corte de horários; chegada depois da meia-noite deixa o dia 1 só com a chegada. "Me recomende": de carro, sair 5h30 (≥ 4 h) ou 7h e voltar às 14h; de ônibus/voo, 7h e 15h, com o motivo ("costuma", nunca fato). Dicas: chegada cedo (check-in à tarde) e serra à noite. Atalho "Mudar horário de ida e volta" na Chegada e na volta. No formulário, "Não sei" do transporte virou "Me recomende".
+- **"Dias de folga" fora do app:** os motivos de datas não falam mais em dia útil nem folga (vale só para CLT). O guia `feriados-2027` mantém, porque o assunto é feriado.
+- **Custo:** a linha "Passeios" mostra quantas paradas estão a confirmar ("R$ X + N a confirmar"), então trocar, tirar ou pôr parada muda a linha sem inventar preço. "Ver como distribuímos o custo" abre a divisão por item. O valor nunca quebra linha.
+- **Orçamento no Personalizar:** sem mensagem quando cabe; quando não cabe, atalhos "Para baratear" (1 dia a menos, priorizar grátis, categoria abaixo).
+- **Carregando:** `useTransition` no `RoteiroClient` expõe `PendingContext`; todo `StateLink` mostra spinner até o roteiro refeito aparecer, há uma barra fina sob a barra do app, e o "Desfazer" do diálogo espera com spinner.
+- **Roteiro:** cartão da viagem com etiquetas (pessoas, chegada, locomoção, categoria, pet/mobilidade/gestante); coluna esquerda de 372 px a partir de 1400 px, sem rolagem; Personalizar/Desfazer/Ajuda alinhados com os chips do mapa e "Dia a dia" abaixo; "Desfazer" virou botão curto na barra; bolinha do Personalizar sempre que o cartão não tem respostas; brilho com salto no "Reservar sua viagem" ao carregar e ao fim do tour; legenda do mapa explica a bolinha laranja (pôr do sol); estrelas do "Ajudou?" sem legenda até a nota; textos novos ("Escolher datas flexíveis", "Também gostaria de visitar", subtítulo curto do Personalizar sugerido pelo `ux-critic`).
+- **Tour:** rolagem travada enquanto aberto (o menu fixo se soltava do botão); no passo "Trocar ou editar" a luz é uma aba sobre o menu (SVG), sem o texto da parada no canto.
+- **Personalizar sem travar:** os chips e o orçamento editam um rascunho (`tuneDraft` em `ItineraryView`, com um `ReplaceContext` próprio em volta do verso do cartão); o motor roda uma vez só, quando o cartão volta para os dias ("Ver roteiro" no pé ou o botão da barra), depois da animação. Qualquer mudança real da viagem (Desfazer) descarta o rascunho. O contador do botão e os chips já mostram o rascunho; com escolha pendente, os dois botões viram "Aplicar e ver roteiro" e o pé diz "Escolhas ainda não aplicadas." (`ux-critic`); o "Desfazer" some da barra enquanto o cartão está aberto.
+- **Reservar sua viagem:** linha do parceiro curta no pé do cartão ("★ Parceiro: você paga igual e o app segue grátis.", uma linha a partir de 360 px; em 320 px quebra para não cortar a identificação do CDC/CONAR); "Já tenho" com ícone de caixa vazia/marcada (`square`/`squareCheck`); brilho com salto também a cada 1 min e depois de cada "Aplicar" do Personalizar, **só enquanto falta reservar algo** (fora com a aba em segundo plano e com `prefers-reduced-motion`).
+- **Sugestões:** "Ver roteiro dia a dia" mostra spinner no botão tocado até o roteiro abrir.
+- **Depois do deploy (08/12, local):**
+  - **Texto sem datas:** o "Entendi" não inventa mais "Só o mês de janeiro". Quando o texto não fala de quando (`noDates` no resumo da aba), ele diz "Você não disse quando: indico o melhor período…" e sempre mostra "Informar as datas". Com o formulário pulado, volta ao formulário em `#datas`; com o formulário na tela, rola até o cartão e abre ida e volta (o cartão ouve `hashchange`).
+  - **Nova tela "Montando sua viagem"** (o tech lead achou a cena da coruja voando "tosca"; conceitos do `ux-critic`, direção do `product-critic`, escolha do tech lead: a rota do logo, coruja pequena como assinatura):
+    - o mapa de SC do logo (`STATE`, `ISLAND` e `PIN` exportados de `Logo.tsx`) com a rota tracejada se desenhando da origem até o destino e o pin laranja caindo no fim (`montando/RouteMap.tsx`);
+    - posições reais por `project()` em `montando/route-geometry.ts` (equirretangular calibrada pela caixa do contorno). O pin sempre cai em terra (a ilha para Floripa). Origem fora de SC entra pela borda (topo, base ou esquerda), na direção real, com "de X". Viagem local: sem rota, o pin pulsa 3 vezes. Combinadas: parada intermediária rotulada;
+    - 3 linhas com dados que o motor usa: chegada (modo e km), dias e grupo, e depois orçamento ("Considerando seus R$ X…"), pedidos, gostos ("Priorizando natureza") ou o clima do mês. O pôr do sol, os "N lugares do mapa" e o vento saíram, e o "10 anos de clima em cada região" também (não vale para toda cidade);
+    - ~2,1 s (550 ms por linha + 420 ms do pin), ~1,4 s com o destino em cache, e nunca sai antes de os dados baixarem (`Building.tsx`). Um status sr-only anuncia a linha atual; o cartão fica centrado na tela, sem rodapé visível;
+    - `TripArt.tsx` e a cena saíram. O fallback do servidor tem as mesmas caixas, com o mapa vazio;
+    - **pendente dos revisores, para decidir:** a linha 1 afirma "de avião" mesmo quando a rota aérea é de confiança baixa (o roteiro diz "conexão a confirmar"), e para Urubici o km é até a cidade, embora o voo vá até Floripa. Vale usar a confiança da rota na frase.
+  - **/planejar sem "travada" no 1º acesso:** o `PlanFallback` ganhou skeleton com a forma dos cartões (H1 e texto ficam, pelo SEO). A home pré-carrega `/planejar` em idle e o índice de origens no foco do texto. O botão mostra spinner ("Lendo…"/"Abrindo…"), e o link em espanhol usa `LinkPending` (`useLinkStatus`).
+  - **Tour no celular:** no passo "Trocar ou editar", o menu da parada (camada acima do escurecido) passava por cima da coruja. Agora o tour mede e limita a altura do menu até a cabeça da coruja (o menu rola por dentro), e devolve o `max-height` ao fechar.
+- **Revisores sobre o resultado:** `ux-critic` (aplicado: dica do Personalizar abaixo do botão, atalhos de baratear como chips com ícone de alerta, chance de chuva escondida no dia só de chegada, nota "Horário estimado, não é passagem."; recusado: menos etiquetas e sem brilho, que foram pedidos do tech lead). `travel-critic` (aplicado: voo/ônibus "Me recomende" com saída entre 5h e 8h conforme o porta a porta, serra à noite pelo pôr do sol e geada só de junho a agosto, texto de trânsito só em data movimentada: temporada, feriado, saída sex/sáb, volta no domingo). **Perguntas em aberto para o tech lead:** o porta a porta do voo inclui o tempo de aeroporto?; chegada depois da meia-noite deveria somar uma diária?; oferecer ônibus noturno como opção?
+
+### 07/12/2026 (4): tour em spotlight com a coruja e coluna esquerda com reservas (local, sem deploy)
+
+- **Pedido do tech lead:** o tour de 3 cartões ficou "muito ruim". Ele virou um spotlight: a página escurece e uma luz passa por cada parte, enquanto a coruja fala num balão. A ordem foi fixada pelo tech lead:
+  1. Personalizar;
+  2. cartão-resumo da viagem (o da coluna esquerda; no celular, o do topo), não a seção "Resumo" do fim;
+  3. mapa;
+  4. 1ª parada do Dia 1;
+  5. Trocar;
+  6. Editar, com o menu aberto;
+  7. "Reservar sua viagem", com anel laranja, selo "Etapa final" e CTA laranja "Ver o que reservar".
+- **Como funciona:** `RoteiroTour.tsx` marca os alvos com `data-tour` e abre o menu da parada pelo evento `planejai:tour-menu`. O botão "? Ajuda", ao lado de Personalizar, reabre o tour. O tour conta como visto assim que abre. O texto do passo final cita só o que o roteiro tem a reservar (`bookBody`), e a linha do parceiro só aparece com parceiro.
+- **Desktop ≥ 1280 px (pedido do tech lead):**
+  - a coluna esquerda tem só o cartão da viagem e o checklist "Reservar sua viagem";
+  - a barra de dias e os atalhos Resumo e Orçamento saíram dela;
+  - os chips de dia voltaram para cima do mapa, no formato curto "Dia N", com a data no `title`.
+  - Abaixo de 1280 px nada mudou: a barra de dias continua, e o "Reservar" fica na coluna do roteiro.
+- **Bugs achados nos prints do tour, que valiam fora dele também:**
+  - `.enter` com `animation-fill-mode: both` deixava um `transform` residual no cartão do dia, e o `perspective` fixo no `.flip` criava um bloco de contenção. Os dois prendiam o menu "Editar" (`position: fixed`), que abria deslocado e, no desktop, por baixo do mapa. Agora é `backwards`, e o `perspective` só vale durante a virada.
+  - O menu que não cabe nem abaixo nem acima abre do lado com mais espaço, com altura limitada, e nunca cobre o próprio botão.
+- **Revisão do resultado (nova regra, ver CLAUDE.md):** o `ux-critic` e o `product-critic` revisaram os prints dos 7 passos em 390, 1280 e 1440 px. O que foi aplicado:
+  - CTA laranja (a especificidade perdia para o botão primário);
+  - coruja sobre o balão no celular (antes era cortada);
+  - balão à direita dos alvos da coluna esquerda;
+  - textos mais curtos e honestos ("a confirmar" explicado, trocas manuais somem ao personalizar);
+  - "Baixar PDF" sem quebra de linha.
+- **Segunda rodada (mesmo dia, pedidos do tech lead):**
+  - **Tour:** 5 passos no celular e 6 no desktop (ele aprovou as duas sugestões dos revisores).
+    - Trocar e Editar viraram um passo só, "Trocar ou editar", e o mapa saiu no celular.
+    - No passo do mapa, o 1º pin pisca em laranja (`TOUR_PIN_EVENT`) e pode ser clicado dentro da luz, porque o bloqueio tem um recorte com `clip-path`.
+    - O passo da parada tem 30 px a mais de luz embaixo, e o balão do menu fica à esquerda.
+    - Ao terminar, a tela volta ao topo. O CTA final no celular é "Entendi, vamos lá".
+  - **Desktop:** o cartão da viagem ganhou o link "Ver como distribuímos o custo" (âncora `#orcamento`).
+  - **Reservar sua viagem:** compacto e destacado (fundo e borda laranja-claros, barra laranja). "Falta reservar" ficou só para leitor de tela, e o cartão cabe na coluna esquerda sem rolagem.
+  - **"Por período" saiu:** o roteiro tem sempre horários; links antigos com `horarios=periodos` abrem com horários. Personalizar ficou à esquerda e Ajuda à direita.
+  - **Bolinha do Personalizar:** fica até o 1º toque, mesmo quando o quiz já respondeu algo.
+  - **Personalizar:**
+    - o orçamento cabe numa linha ([−][R$][+][Aplicar]) e já vinha preenchido com o `orcamento` do formulário;
+    - o subtítulo diz que tudo é opcional;
+    - "Boteco e frutos do mar raiz" virou "Boteco e frutos do mar".
+  - **Chips do mapa:** uma linha só, menores (34 px), com setas ‹ › quando não cabem. Saiu a quebra de linha no mouse.
+  - **Bug: "Deixar livre", "Guardar nas ideias" e "Mover" recarregavam a página.**
+    - Causa: o menu fechava no `onClickCapture`. O React aplica essa atualização antes da fase de bolha, o link saía do DOM antes do `preventDefault` do `StateLink`, e o navegador seguia o link.
+    - Correção: agora fecha no `onClick`, e as paradas afetadas fazem fade (`vt-edit`).
+  - **Pin e "Se chover":** o pin com popup aberto pisca (`tripPinOpen`). Trocar o "Se chover" faz a linha piscar e apagar devagar (`.rainFlash`).
+- **Revisão do `ux-critic` na 2ª rodada (aplicada):**
+  - **Passo da parada:** a luz vai até a linha de tempo seguinte, sem entrar na próxima parada, e o balão fica à direita, sobre o mapa.
+  - **Linha entre paradas:** dividida em partes (`.leg`), com "·" só entre elas e espaço inquebrável em "min" e "km".
+  - **Chips do mapa:** "Todos" selecionado fica azul; o rótulo é sempre curto ("Dia N"), com a data no `title`; as setas têm `aria-controls`.
+  - **Textos:** "0 de 1 pronto" no singular.
+  - **Botões de reserva:** 44 px no celular.
+  - **Orçamento no iPhone SE:** "Aplicar" vai para baixo do campo.
+- **Verificação:** 711 testes, `qa:journey` 72/72 e `qa:layout` 341/341.
+- **Pendências:** nenhuma desta rodada.
+- **Tema escuro:** conferido nos prints (`.cache/tour/dark-*`).
+
+### 07/12/2026 (3): revisão do PDF por agentes e 11 personas (nada implementado ainda)
+
+- **Material:** 11 PDFs gerados do site em produção com "Baixar PDF" (10 personas de `eval:trips`, mais o caso da entrevista), em `.cache/pdf-review/` com `casos.json`. Revisaram o `ux-critic`, o `product-critic`, o `travel-critic` e um agente que fez as 11 personas avaliarem o próprio PDF (de 0 a 10).
+- **Nota das personas:** média 4,0/10 (de 2 a 5). As notas mais baixas foram a do cadeirante (p18) e a do aposentado sem carro (p36).
+- **O que agradou:**
+  - "saia de casa até HH:MM" com o tempo porta a porta;
+  - avisos locais específicos: SC-401, TPA, gelo no Corvo Branco, mar frio, sol forte com bebê;
+  - checklist por perfil: gestante, cadeirinha, eSIM;
+  - veredito honesto quando o orçamento estoura.
+- **Problemas que se repetem:**
+  1. **O pedido central some sem aviso (9 de 11):** mergulho, Unipraias e calçadão, Morro da Igreja e geada, acessibilidade, norte da ilha e música, e o motivo do destino e das datas no "Me recomende" e no feriadão.
+  2. **Orçamento:**
+     - o veredito "cabe" usa o ponto central e ignora o teto da faixa (p03: total de 10.280 a 13.430 com orçamento de 12.000, e o PDF diz "cabe");
+     - item "a confirmar" entra como R$ 0 em Passeios (Beto Carrero, mergulho).
+  3. **Perfil sem carro recebe carro alugado (p36, p48):** no orçamento, no checklist e no trecho de volta. Há também vinícola seguida de jantar a 18–35 km, de carro.
+  4. **Acessibilidade:**
+     - `affinity.ts` só barra `wheelchair === false`, e a Praia do Moçambique entrou para o cadeirante;
+     - o PDF não diz nada sobre acesso.
+  5. **Plano B de chuva:**
+     - fica longe da base (museu no Centro para um dia em Jurerê);
+     - há "coberto" que é ao ar livre (Museu Arqueológico do Costão).
+  6. **Problemas do PDF:**
+     - bloco cinza vazio no fim da última página;
+     - quebras de página ruins (cabeçalho do dia sozinho, "Se chover" separado do dia);
+     - um QR por dia, sempre com a mesma frase;
+     - dica de estação repetida em todo dia, e aviso do Corvo Branco duplicado na mesma parada;
+     - o caso p00 saiu sem QR no fim.
+  7. **Títulos de dia e qualidade:**
+     - título de dia com nome de restaurante;
+     - "do passeio da manhã" em dia sem manhã;
+     - jantar no "Top Burguer… Delivery";
+     - "assento de elevação" para bebê de 8 meses;
+     - Saquinho (Costa da Lagoa) com "~15 min", sem dizer que só se chega de barco ou trilha;
+     - horário checado só no início do slot.
+  8. **Época:**
+     - feriadão que não aparece no PDF (Corpus Christi, Tiradentes, 15/11);
+     - "pediu sol" em mês chuvoso sem aviso;
+     - geada com saída às 09:15;
+     - volta de 20 h saindo às 14:45.
+- **Ordem do PDF proposta pelo UX:** capa, "Antes de ir" com os avisos de época, chegada e reserva, dias, orçamento, telefones úteis, rodapé com o QR. O produto pede, na capa, uma linha por dia, a origem e um QR.
+- **Decisão do tech lead (07/12/2026, "sim, pode seguir"):**
+  - pedido que o catálogo não tem: dizer com honestidade no PDF (trocar de versão automaticamente fica para depois);
+  - preço sem fonte: "Cabe se o que está a confirmar (X) ficar abaixo de R$ N";
+  - fazer bugs, acabamento e capa numa entrega só, medir com as mesmas personas e só depois a curadoria.
+- **Feito (local, sem deploy):**
+  - **Orçamento:**
+    - `budgetFit` (engine) decide pelo teto da faixa (`fits`, `maybe` com "no cenário mais caro passa R$ X", `over`), na tela, no PDF e no orçamento do Personalizar;
+    - `itineraryCosts.unpriced` lista pelo nome o que ficou fora da soma, e "Passeios" a R$ 0 com itens sem preço vira "a confirmar";
+    - o checklist ganhou "Ver ingresso… de: Beto Carrero…".
+  - **Motor:**
+    - título do dia nunca é restaurante ou bar;
+    - "do passeio da manhã" só depois de uma manhã ("da hospedagem" quando é a 1ª parada);
+    - dica repetida igual em vários dias aparece só no primeiro;
+    - notas curadas da mesma parada viram uma linha só, e a nota antiga da mesma estrada sai;
+    - parada termina no horário de fechamento (ou é marcada como fechada se sobra menos de 45 min);
+    - nota de travessia em praia só de barco ou trilha;
+    - "quem dirige não bebe" em degustação com carro;
+    - cadeira de rodas: sem praia de surfe nem `rough`, com o aviso `mobility` no topo;
+    - ônibus para cidade só de carro sem resposta de locomoção: aviso `busNeedsCar`;
+    - `quality.ts` barra cozinha só de entrega.
+  - **PDF (`PrintView`):**
+    - capa com "Sua viagem" (`brief.ts`: por que o destino, feriado no período, pedido de sol), "O que você pediu" (✓ dias / ✗ não entrou, música ao vivo dita com honestidade), "Dia a dia" e QR do app;
+    - depois, "Antes de ir" com avisos e checklist;
+    - QR pequeno da rota ao lado do título do dia;
+    - sem chance histórica de chuva por dia e sem repetir a saída de casa;
+    - motivo genérico impresso uma vez;
+    - dia sem quebra no meio;
+    - número de página (`@page @bottom-right`);
+    - QR no rodapé sempre (link longo se não houver curto).
+  - **Bloco cinza:** era o fundo do `<html>` aparecendo depois do conteúdo, mais a transição de cor do `.shell`. Agora fica branco na impressão.
+  - **Cadeirinha pela idade:** bebê-conforto, cadeirinha ou assento de elevação. "Parada a cada 2 h" para gestante só com trecho de estrada de 2 h ou mais.
+  - **Testes:** `src/prototype/pdf-review.test.ts` (15). PDFs novos em `.cache/pdf-review/v2/`.
+- **Próxima etapa (curadoria):**
+  - mergulho e barco em Bombinhas;
+  - âncoras de BC (Unipraias, Cristo Luz, calçadão);
+  - Morro da Igreja/Avencal e saída cedo para geada;
+  - acessibilidade das praias principais;
+  - plano B coberto de verdade e perto da base;
+  - avisos de feriadão e de mês chuvoso;
+  - checklist de documentos para quem vem de carro do exterior;
+  - "Me recomende" e versões que cubram o pedido.
+
 ### 07/12/2026 (2): correções da entrevista com usuário novo (local, sem deploy)
 
 **Plano aprovado:** `~/.claude/plans/consultes-os-meus-agentes-logical-planet-of-44bb4c25-47d0-40e2-85ca-b2e778427842.md` (fora do repo; o resumo das etapas está abaixo). Foi feito com `product-critic`, `ux-critic`, `travel-critic` e `revenue-strategist`.
@@ -1778,6 +1942,7 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
   - `sol=1` (menos chuva pelo histórico);
   - `gest=1` (gestante: sensível, nunca no D1, no evento nem no link curto);
   - `inclui` (`brewery`, `colonial_cafe`, `winery`).
+- **Ida e volta (08/12/2026):** `ida` (`madrugada|manha|tarde|noite|unknown` = Me recomende) e `volta` (`manha|tarde|noite|unknown`). Viram `chega`/`parte` estimados no motor (`travelTimes`); `chega`/`parte` de reserva sempre ganham.
 
 ---
 

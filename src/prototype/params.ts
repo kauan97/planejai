@@ -19,7 +19,7 @@ const UNKNOWN = "unknown";
 const withChoice = <T extends readonly [string, ...string[]]>(values: T) =>
   z.enum([...values, ANY, UNKNOWN] as [string, ...string[]]).catch(ANY) as unknown as z.ZodType<T[number] | typeof ANY | typeof UNKNOWN>;
 
-import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, DEALBREAKERS, DIETARY, FOOD_STYLES, FREE_FIRST, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHT_DRIVE, NIGHTS, OCCASIONS, PACES, INCLUDES, TRAIL_LEVELS, YES, LIGHT_DAY } from "./trip";
+import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, DEALBREAKERS, DIETARY, FOOD_STYLES, FREE_FIRST, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHT_DRIVE, NIGHTS, OCCASIONS, PACES, INCLUDES, TRAIL_LEVELS, YES, LIGHT_DAY, OUTBOUND_TIMES, RETURN_TIMES } from "./trip";
 
 // Constants and helpers live in trip.ts (no zod, safe for the browser); re-exported for server code.
 export * from "./trip";
@@ -66,6 +66,9 @@ export const TripParams = z.object({
   orcamento: z.coerce.number().int().min(100).max(1_000_000).optional().catch(undefined),
   categoria: withChoice(CATEGORIES),
   chegada: withChoice(ARRIVAL),
+  /** "Ida e volta" (08/12/2026): leave home / leave the destination by period; `chega`/`parte` win over them. */
+  ida: withChoice(OUTBOUND_TIMES),
+  volta: withChoice(RETURN_TIMES),
   // Quiz
   lugares: csv(z.enum(INTERESTS), 3).catch([]),
   ritmo: withChoice(PACES),

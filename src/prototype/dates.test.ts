@@ -22,7 +22,8 @@ describe("pickDates", () => {
     const workdays = dates.filter((d) => weekdayOf(d) % 6 !== 0 && !d.endsWith("12-25")).length;
     expect(workdays).toBeLessThanOrEqual(2);
     expect(choice.start.slice(0, 7)).toBe("2026-12");
-    expect(choice.reasons.join(" ")).toMatch(/dia(s)? út/);
+    // 08/12/2026 (tech lead): no "folga" / "dias úteis" talk; not everyone is an employee.
+    expect(choice.reasons.join(" ")).not.toMatch(/folga|dias? út/);
     expect(choice.reasons.join(" ")).toMatch(/chuva/);
   });
 
@@ -35,7 +36,7 @@ describe("pickDates", () => {
     // Nov 20, 2026 is a Friday: Fri–Sun costs no workday.
     const choice = pickDates(11, 3, CLIMATE, "2026-11-06");
     expect(choice.reasons.join(" ")).toMatch(/Aproveita (Consciência Negra|Proclamação)/);
-    expect(choice.reasons.join(" ")).toContain("Não gasta nenhum dia útil");
+    expect(choice.reasons.join(" ")).not.toMatch(/folga|dias? út/);
   });
 
   it("never starts in the past and rolls over to next year", () => {

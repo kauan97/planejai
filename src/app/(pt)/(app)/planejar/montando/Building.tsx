@@ -3,53 +3,87 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import type { DestinationId } from "@/data/destinations";
-import { prefetchDestination } from "@/prototype/load-client";
+import { loadDestinationClient } from "@/prototype/load-client";
+import { loadedData } from "@/prototype/registry";
 import s from "../../prototipo.module.css";
 
 export type BuildStep = { icon: ReactNode; text: string };
 
-/** The waiting moment. Each step names something the engine actually does with real data. */
-export function Building({ steps, next, guide, done, spinner, destino, labels }: { steps: BuildStep[]; next: string; guide: ReactNode; done: ReactNode; spinner: ReactNode; destino: DestinationId; labels: { done: string; active: string } }) {
+/** One line of the list per stretch of the route; then the pin drops and the screen moves on. */
+const STEP_MS = 550;
+const STEP_CACHED_MS = 340;
+const PIN_MS = 420;
+
+/**
+ * The waiting moment (08/12/2026, new screen chosen by the tech lead): the route map on top, a short title, and at
+ * most three lines with real data of this trip. Each line lights up with a stretch of the route. It lasts ~2 s,
+ * ~1.3 s when the destination is already in this browser, and never leaves before the destination data is here (the
+ * itinerary computes in the browser). One live status line for screen readers.
+ */
+export function Building({
+  steps,
+  next,
+  destinos,
+  map,
+  head,
+  done,
+  spinner,
+}: {
+  steps: BuildStep[];
+  next: string;
+  destinos: DestinationId[];
+  map: (stage: number, total: number) => ReactNode;
+  head: ReactNode;
+  done: ReactNode;
+  spinner: ReactNode;
+}) {
   const router = useRouter();
   const [active, setActive] = useState(0);
+  const [ready, setReady] = useState(false);
+  const [cached] = useState(() => destinos.every((id) => Boolean(loadedData(id))));
 
   useEffect(() => {
     router.prefetch(next);
-    // The itinerary computes the trip in the browser: download the destination data while the
-    // animation runs, so the itinerary opens with everything already here.
-    prefetchDestination(destino);
-  }, [next, router, destino]);
+    let live = true;
+    Promise.all(destinos.map((id) => loadDestinationClient(id)))
+      .catch(() => {}) // the itinerary shows the failure and the retry
+      .finally(() => live && setReady(true));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [next, router, destinos.join(",")]);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = setTimeout(
-      () => (active >= steps.length ? router.replace(next, { transitionTypes: ["forward"] }) : setActive(active + 1)),
-      reduced ? 200 : 620,
-    );
+    if (active < steps.length) {
+      const timer = setTimeout(() => setActive(active + 1), reduced ? 200 : cached ? STEP_CACHED_MS : STEP_MS);
+      return () => clearTimeout(timer);
+    }
+    if (!ready) return;
+    const timer = setTimeout(() => router.replace(next, { transitionTypes: ["forward"] }), reduced ? 150 : PIN_MS);
     return () => clearTimeout(timer);
-  }, [active, next, router, steps.length]);
+  }, [active, ready, cached, next, router, steps.length]);
 
+  const current = steps[Math.min(active, steps.length - 1)]!;
   return (
-    <div className={s.building}>
-      {guide}
-      <div className={s.buildBar} aria-hidden>
-        <span style={{ width: `${(Math.min(active, steps.length) / steps.length) * 100}%` }} />
-      </div>
-      {/* Progress said per step (the icon is decorative); the owl's line is the one live status. */}
-      <ol className={s.stack} style={{ listStyle: "none", margin: 0, padding: 0 }}>
+    <div className={`${s.card} ${s.building}`}>
+      {map(active, steps.length)}
+      {head}
+      <ol className={s.buildList} aria-hidden>
         {steps.map((step, i) => {
           const state = i < active ? "done" : i === active ? "active" : "todo";
           return (
             <li key={i} className={s.buildStep} data-state={state}>
-              <span className={s.buildIcon} aria-hidden>
-                {state === "done" ? done : state === "active" ? spinner : step.icon}
-              </span>
+              <span className={s.buildIcon}>{state === "done" ? done : state === "active" ? spinner : step.icon}</span>
               <span>{step.text}</span>
-              {state !== "todo" && <span className={s.srOnly}>{state === "done" ? labels.done : labels.active}</span>}
             </li>
           );
         })}
       </ol>
+      <p className={s.srOnly} role="status" aria-live="polite">
+        {current.text}
+      </p>
     </div>
   );
 }

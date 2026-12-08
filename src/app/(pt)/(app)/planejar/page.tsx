@@ -27,6 +27,15 @@ function PlanFallback() {
         Diga de onde você sai, quem vai, quantos dias tem e quanto quer gastar. O Roteiro SC monta a viagem dia a dia para Florianópolis, Bombinhas, Balneário Camboriú, Urubici,
         Blumenau ou Garopaba, com chegada, hospedagem, passeios, orçamento e PDF para levar.
       </p>
+      {/* The form's shape while its code arrives (tech lead, 08/12/2026: the first visit looked stuck). */}
+      <div className={s.stack} aria-hidden>
+        {[56, 112, 148].map((h, i) => (
+          <div key={i} className={`${s.card} ${s.planSkeleton}`} style={{ height: h + 40 }}>
+            <span className={s.buildSkeleton} style={{ width: 120 }} />
+            <span className={s.planSkeletonField} style={{ height: h - 12 }} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

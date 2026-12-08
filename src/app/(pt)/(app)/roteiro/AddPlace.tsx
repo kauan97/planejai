@@ -96,7 +96,11 @@ export function AddPlace({
               {inTrip.has(chosen.id) ? A.inTrip : ""}
             </span>
           </span>
-          <button type="button" className={`${s.linkBtn} ${s.small}`} onClick={backToSearch}>
+          <button
+            type="button"
+            className={`${s.linkBtn} ${s.small}`}
+            onClick={backToSearch}
+          >
             {A.change}
           </button>
         </div>
@@ -109,22 +113,34 @@ export function AddPlace({
               key={x.slot}
               className={s.addWhenBtn}
               href={hrefFor(x.slot, chosen.id)}
-              onClick={(ev) => go(ev, hrefFor(x.slot, chosen.id), () => onAdd(chosen.name))}
+              onClick={(ev) =>
+                go(ev, hrefFor(x.slot, chosen.id), () => onAdd(chosen.name))
+              }
             >
               <strong>{x.label}</strong>
-              {x.occupant && <span className={`${s.small} ${s.muted}`}>{A.instead(x.occupant)}</span>}
+              {x.occupant && (
+                <span className={`${s.small} ${s.muted}`}>
+                  {A.instead(x.occupant)}
+                </span>
+              )}
             </a>
           ))}
           <a
             className={`${s.addWhenBtn} ${s.addWhenGhost}`}
             href={ideaHrefFor(chosen.id)}
-            onClick={(ev) => go(ev, ideaHrefFor(chosen.id), () => onIdea(chosen.name))}
+            onClick={(ev) =>
+              go(ev, ideaHrefFor(chosen.id), () => onIdea(chosen.name))
+            }
           >
             <strong>{A.later}</strong>
             <span className={`${s.small} ${s.muted}`}>{A.laterHint}</span>
           </a>
         </div>
-        <button type="button" className={`${s.linkBtn} ${s.small}`} onClick={close}>
+        <button
+          type="button"
+          className={`${s.linkBtn} ${s.small}`}
+          onClick={close}
+        >
           {t.common.close}
         </button>
       </div>
@@ -144,7 +160,11 @@ export function AddPlace({
         inputRef={inputRef}
         autoFocus
       />
-      <button type="button" className={`${s.linkBtn} ${s.small}`} onClick={close}>
+      <button
+        type="button"
+        className={`${s.linkBtn} ${s.small}`}
+        onClick={close}
+      >
         {t.common.close}
       </button>
     </div>

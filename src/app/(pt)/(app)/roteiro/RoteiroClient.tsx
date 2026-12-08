@@ -1,7 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { addTransitionType, startTransition, useCallback, useEffect, useMemo, useState } from "react";
+import {
+  addTransitionType,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useTransition,
+} from "react";
 import { decodeTrip as parseTrip } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { FREE_SLOT, parsePins } from "@/prototype/engine";
@@ -12,7 +19,7 @@ import { DestinationFailed, useDestinationReady } from "../_ui/useDestination";
 import { skeletonTripOf, TripSkeleton } from "../_ui/TripSkeleton";
 import s from "../prototipo.module.css";
 import { itineraryTitle, ItineraryView } from "./ItineraryView";
-import { ReplaceContext } from "./replace";
+import { PendingContext, ReplaceContext } from "./replace";
 import { GuidesContext } from "./guides";
 import type { GuideLinks } from "@/content/pages";
 
@@ -29,7 +36,10 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
   // Navigations from outside (back/forward, a link from another screen) bring a new query.
   useEffect(() => setQuery(params.toString()), [params]);
 
-  const raw = useMemo(() => Object.fromEntries(new URLSearchParams(query)), [query]);
+  const raw = useMemo(
+    () => Object.fromEntries(new URLSearchParams(query)),
+    [query],
+  );
   const trip = parseTrip(raw);
   const destino = destinoOf(trip);
   const first = useDestinationReady(destino, trip.de);
@@ -38,11 +48,16 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
   const base = first !== "ready" ? first : second;
   // A link may point to a search-only place (added restaurant, booked hotel, idea): fetch those first.
   const referenced = [
-    ...(raw.fixo ? parsePins(String(raw.fixo)).flatMap((d) => [...d.stops, d.rain]) : []),
+    ...(raw.fixo
+      ? parsePins(String(raw.fixo)).flatMap((d) => [...d.stops, d.rain])
+      : []),
     trip.hosp ?? null,
     ...String(raw.ideias ?? "").split(","),
   ].filter((id): id is string => Boolean(id) && id !== FREE_SLOT && id !== "_");
-  const needsExtras = base === "ready" && !extrasLoaded(destino) && referenced.some((id) => !knowsPlace(destino, id));
+  const needsExtras =
+    base === "ready" &&
+    !extrasLoaded(destino) &&
+    referenced.some((id) => !knowsPlace(destino, id));
   const [extras, setExtras] = useState<"idle" | "loading" | "failed">("idle");
   useEffect(() => {
     if (!needsExtras) return;
@@ -51,12 +66,21 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
       .then(() => setExtras("idle"))
       .catch(() => setExtras("failed"));
   }, [needsExtras, destino]);
-  const state = base !== "ready" ? base : extras === "failed" ? "failed" : needsExtras ? "loading" : "ready";
+  const state =
+    base !== "ready"
+      ? base
+      : extras === "failed"
+        ? "failed"
+        : needsExtras
+          ? "loading"
+          : "ready";
 
   useEffect(() => {
     document.title = `${itineraryTitle(raw, t)} | Roteiro SC`;
   }, [raw, t]);
 
+  // Pending while the engine rebuilds the itinerary (tech lead, 08/12/2026: undo, swaps and edits show a spinner).
+  const [pending, startTransition] = useTransition();
   const replace = useCallback((href: string) => {
     const url = new URL(href, window.location.href);
     // Only the swapped stop animates (ViewTransition "swap" in ItineraryView); the page stays still.
@@ -65,15 +89,18 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
       setQuery(url.search.slice(1));
     });
     window.history.replaceState(null, "", `${url.pathname}${url.search}`);
-  }, []);
+  }, [startTransition]);
 
   if (state === "failed") return <DestinationFailed />;
   if (state === "loading") return <RoteiroLoading query={query} />;
   return (
     <ReplaceContext value={replace}>
-      <GuidesContext value={guides}>
-        <ItineraryView raw={raw} />
-      </GuidesContext>
+      <PendingContext value={pending}>
+        <GuidesContext value={guides}>
+          {pending && <div className={s.pendingBar} role="progressbar" aria-label={t.itinerary.updating} />}
+          <ItineraryView raw={raw} />
+        </GuidesContext>
+      </PendingContext>
     </ReplaceContext>
   );
 }
@@ -93,7 +120,11 @@ export function RoteiroLoading({ query = null }: { query?: string | null }) {
     return () => clearTimeout(timer);
   }, []);
   const trip = skeletonTripOf(query);
-  const status = slow ? t.loading.slowShort : trip?.shared && trip.place ? t.loading.openingIn(trip.places) : t.loading.itinerary;
+  const status = slow
+    ? t.loading.slowShort
+    : trip?.shared && trip.place
+      ? t.loading.openingIn(trip.places)
+      : t.loading.itinerary;
   return (
     <TripSkeleton
       t={t}
@@ -102,7 +133,11 @@ export function RoteiroLoading({ query = null }: { query?: string | null }) {
       slow={slow}
       after={
         slow ? (
-          <button type="button" className={`${s.btnSoft} ${s.tapTarget}`} onClick={() => window.location.reload()}>
+          <button
+            type="button"
+            className={`${s.btnSoft} ${s.tapTarget}`}
+            onClick={() => window.location.reload()}
+          >
             {t.common.retry}
           </button>
         ) : null

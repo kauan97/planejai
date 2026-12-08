@@ -150,7 +150,6 @@ export function pickDates(month: number, days: number, climate: ClimateMonth[], 
   const names = [...new Set(inTrip.map((h) => W.holidays[h.name] ?? h.name))];
   if (names.length && !best.peaks.length) reasons.push(W.holiday(and(names), inTrip.some((h) => h.optional)));
   if (names.length && best.peaks.length) reasons.push(W.holidayPeak(and(names)));
-  reasons.push(W.workdays(best.workdays));
   const monthRain = options.reduce((sum, o) => sum + o.rain, 0) / options.length;
   if (best.rain > 0) reasons.push(best.rain < monthRain - 0.02 ? W.rainLow(pct(best.rain), pct(monthRain)) : W.rainFlat(pct(best.rain)));
   const monthPeaks = new Set(options.flatMap((o) => o.peaks));

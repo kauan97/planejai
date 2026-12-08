@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LinkPending } from "./LinkPending";
 import { DEFAULT_ORIGIN_OF, localePath, type Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
@@ -51,7 +52,9 @@ export function HomeScreen({ lang }: { lang: Lang }) {
           ) : (
             <Link href={`${localePath(lang, "/planejar")}?${tripQuery({ ...DEFAULTS, de: DEFAULT_ORIGIN_OF[lang] })}`} className={`${s.btn} ${s.btnBlock}`} transitionTypes={["forward"]}>
               {t.start}
-              <Icon name="chevronRight" size={18} className={s.nudge} />
+              <LinkPending>
+                <Icon name="chevronRight" size={18} className={s.nudge} />
+              </LinkPending>
             </Link>
           )}
         </div>

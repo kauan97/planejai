@@ -5,14 +5,13 @@ import { arrivalFor, originOf } from "@/prototype/engine";
 import { decodeTrip, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
-import { RUNTIME_PLACE_COUNTS } from "@/prototype/runtime/manifest";
 import { tripQuery } from "@/prototype/query";
 import { destinoOf } from "@/prototype/recommend";
 import { Icon } from "../../_ui/Icon";
 import { useOriginReady } from "../../_ui/useDestination";
 import { Building, type BuildStep } from "./Building";
-import { TripArt } from "./TripArt";
-import { sunsetLocal } from "@/prototype/sun";
+import { RouteMap } from "./RouteMap";
+import { Mascot } from "../../_ui/Mascot";
 import { fmt } from "@/prototype/engine";
 import s from "../../prototipo.module.css";
 
@@ -28,51 +27,54 @@ export function MontandoClient() {
   const origin = originReady ? originOf(trip) : null;
   const arrival = originReady ? arrivalFor(trip, false) : null;
   const destination = DESTINATIONS[destino];
-  const places = (RUNTIME_PLACE_COUNTS as Partial<Record<DestinationId, number>>)[destino] ?? 0;
   const icon = (name: Parameters<typeof Icon>[0]["name"]) => <Icon name={name} size={16} />;
 
-  // Each step says something about this trip (02/12/2026): who goes, from where, the month, what they like.
+  // At most three lines, each a fact the engine uses (08/12/2026, product critic): how they get there, who goes
+  // for how long, then the budget (or the places they asked for, or what they like, or the month's climate).
   const kids = trip.criancas;
-  const firstRegion = Object.values(destination.regions)[0]!;
-  const day = trip.inicio ?? `2027-${String(month).padStart(2, "0")}-15`;
   const interest = trip.lugares.map((i) => B.interestNames[i]).filter(Boolean).slice(0, 2).join(lang === "es" ? " y " : " e ");
+  const stops = (trip.com && trip.com !== destino ? [destino, trip.com] : [destino]) as DestinationId[];
+  const names = stops.map((id) => DESTINATIONS[id].shortName).join(lang === "es" ? " y " : " e ");
   const steps: BuildStep[] = [
     {
-      icon: icon("route"),
+      icon: icon(arrival?.mode === "flight" ? "plane" : arrival?.mode === "bus" ? "bus" : arrival?.mode === "own_car" ? "car" : "route"),
       text: !arrival || !origin ? B.going(destination.shortName) : arrival.mode === "local" ? B.local(destination.shortName) : B.fromMode(origin.name, arrival.mode, destination.name, arrival.km),
     },
     { icon: icon("users"), text: B.group(trip.dias, B.who(trip.adultos, kids, trip.idosos)) },
-    { icon: icon("sunset"), text: B.sunsetAt(T.months[month - 1]!, sunsetLocal(day, firstRegion.center.lat, firstRegion.center.lng)) },
-    interest
-      ? { icon: icon("map"), text: B.interests(places, interest) }
-      : { icon: icon("map"), text: B.places(places, destination.kind === "mountain") },
     trip.orcamento
-      ? { icon: icon("wallet"), text: B.budget(`R$ ${fmt(trip.orcamento)}`) }
+      ? { icon: icon("wallet"), text: B.budget(`R$ ${fmt(trip.orcamento)}`) }
       : trip.quero.length
         ? { icon: icon("star"), text: B.requests(trip.quero.length) }
-        : destination.windSides
-          ? { icon: icon("wind"), text: B.wind }
-          : { icon: icon("thermometer"), text: B.climate(T.months[month - 1]!, destination.shortName) },
+        : interest
+          ? { icon: icon("heart"), text: B.priorities(interest) }
+          : { icon: icon("thermometer"), text: B.climate(T.months[month - 1]!, names) },
   ];
 
   return (
-    <div className={s.narrow}>
-    <Building
-      destino={destino}
-      steps={steps}
-      next={`${path("/planejar/sugestoes")}?${tripQuery(trip)}`}
-      guide={
-        <>
-          <TripArt destino={destino} />
-          <p className={s.buildOwl} role="status">
-            {B.owl}
-          </p>
-        </>
-      }
-      done={<Icon name="check" size={16} strokeWidth={2.6} />}
-      spinner={<Icon name="loader" size={16} />}
-      labels={{ done: B.stepDone, active: B.stepActive }}
-    />
+    <div className={`${s.narrow} ${s.buildScreen}`}>
+      <Building
+        destinos={stops}
+        steps={steps}
+        next={`${path("/planejar/sugestoes")}?${tripQuery(trip)}`}
+        map={(stage, total) => (
+          <RouteMap
+            origin={origin ? { name: origin.name, lat: origin.lat, lng: origin.lng } : null}
+            local={arrival?.mode === "local"}
+            stops={stops}
+            stage={stage}
+            total={total}
+            fromLabel={B.mapFrom}
+          />
+        )}
+        head={
+          <div className={s.buildHead}>
+            <Mascot size={34} />
+            <h1 className={s.buildTitle}>{B.title(names)}</h1>
+          </div>
+        }
+        done={<Icon name="check" size={16} strokeWidth={2.6} />}
+        spinner={<Icon name="loader" size={16} />}
+      />
     </div>
   );
 }

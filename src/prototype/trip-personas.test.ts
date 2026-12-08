@@ -16,5 +16,5 @@ describe("50 trip profiles (npm run eval:trips)", () => {
     mkdirSync(".cache/eval", { recursive: true });
     writeFileSync(".cache/eval/trip-personas.md", report(results));
     if (process.env.EVAL_STRICT === "1") expect(results.flatMap((r) => r.checks.filter((x) => !x.ok).map((x) => `${r.c.id}: ${x.name} ${x.detail}`))).toEqual([]);
-  });
+  }, 20_000); // 50 full itineraries: ~3 s alone, more when the machine is busy (qa:layout in parallel)
 });

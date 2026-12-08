@@ -308,6 +308,26 @@ export function understand(input: string, today: string = new Date().toISOString
   if (arrival === "aviao") [(trip.chegada = "flight"), chips.push("Indo de avião")];
   else if (arrival === "carro") [(trip.chegada = "own_car"), chips.push("Indo de carro")];
   else if (arrival === "onibus") [(trip.chegada = "bus"), chips.push("Indo de ônibus")];
+  // ---- "Ida e volta" (08/12/2026): when they leave home and when they head back, as a period. Only conjugated
+  // verbs ("saio sexta à noite", "voltamos domingo cedo"): "gostamos de sair à noite" is about the nights out.
+  const backWhen = (w: string) => (/madrugada|cedo|manha/.test(w) ? "manha" : /tarde|almoco/.test(w) ? "tarde" : "noite");
+  const outWhen = (w: string) => (/madrugada|cedinho|bem cedo/.test(w) ? "madrugada" : backWhen(w));
+  // The whole text: "saio de madrugada" was taken out above as an origin candidate ("saio de <cidade>").
+  const full = fold(input);
+  const PERIOD = String.raw`(de madrugada|cedinho|bem cedo|cedo|de manha|pela manha|a tarde|de tarde|pela tarde|depois do almoco|a noite|de noite|pela noite|depois do (?:trabalho|expediente|servico))`;
+  const DAYS = String.raw`(?:(?:na |no )?(?:segunda|terca|quarta|quinta|sexta|sabado|domingo)(?:-feira)? )?`;
+  const outbound = new RegExp(String.raw`\b(?:saio|saimos|sairemos|vou sair|vamos sair|partimos|pegamos a estrada|pego a estrada) (?:de casa )?${DAYS}${PERIOD}\b(?! (?:pra|para) (?:balada|curtir|beber|jantar|dancar))`).exec(full);
+  const back = new RegExp(String.raw`\b(?:volto|voltamos|voltaremos|vou voltar|vamos voltar|retornamos|regressamos|voltando) (?:pra casa |para casa )?${DAYS}${PERIOD}\b`).exec(text);
+  if (outbound) {
+    const v = outWhen(outbound[1]!);
+    trip.ida = v;
+    chips.push(`Saída ${v === "madrugada" ? "de madrugada" : v === "manha" ? "de manhã" : v === "tarde" ? "à tarde" : "à noite"}`);
+  }
+  if (back) {
+    const v = backWhen(back[1]!);
+    trip.volta = v;
+    chips.push(`Volta ${v === "manha" ? "de manhã" : v === "tarde" ? "à tarde" : "à noite"}`);
+  }
   if (has(text, /\b(alugar (um )?carro|aluga (um )?carro|carro alugado|locar (um )?carro)\b/)) [(trip.locomocao = "rental_car"), chips.push("Carro alugado")];
   else if (has(text, /\b(uber|99|aplicativo)\b/)) [(trip.locomocao = "ride_hailing"), chips.push("Uber/99")];
 

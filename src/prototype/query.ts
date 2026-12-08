@@ -26,6 +26,8 @@ export const DEFAULTS: TripParams = {
   orcamento: undefined,
   categoria: "any",
   chegada: "any",
+  ida: "any",
+  volta: "any",
   lugares: [],
   ritmo: "any",
   horario: "any",

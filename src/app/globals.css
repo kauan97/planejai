@@ -48,6 +48,13 @@ body {
 ::view-transition-new(.vt-back) {
   animation: 260ms ease-out 40ms both vt-fade-in, 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-from-left;
 }
+/* Menu edits ("Deixar livre", "Guardar nas ideias", "Mover", "Adicionar"): the changed stop fades out, the new one in. */
+::view-transition-old(.vt-edit) {
+  animation: 280ms ease-in both vt-fade-out;
+}
+::view-transition-new(.vt-edit) {
+  animation: 360ms ease-out 140ms both vt-fade-in;
+}
 ::view-transition-old(.vt-fade) {
   animation: 160ms ease-in both vt-fade-out;
 }

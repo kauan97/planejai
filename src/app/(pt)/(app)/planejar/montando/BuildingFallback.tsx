@@ -1,27 +1,33 @@
 import type { Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
-import a from "./TripArt.module.css";
+import { ISLAND, STATE } from "../../_ui/Logo";
+import { FRAME } from "./route-geometry";
+import m from "./RouteMap.module.css";
 import s from "../../prototipo.module.css";
 
 /**
- * What "Montando" shows before the client reads the URL (06/12/2026: the tech lead saw only the header and
- * the footer for ~1 s). Same box sizes as the real screen (scene 9:5, owl line, bar, five steps), so nothing
- * jumps when the steps arrive. Server markup, no JS.
+ * What "Montando" shows before the client reads the URL: the same card (the state's map, the title line and three
+ * lines) with grey bars where the trip's text goes, so nothing jumps when it arrives. Server markup, no JS.
  */
 export function BuildingFallback({ lang }: { lang: Lang }) {
   const B = uiOf(lang).building;
   return (
-    <div className={s.narrow}>
-      <div className={s.building}>
-        <div className={a.art} aria-hidden />
-        <p className={s.buildOwl} role="status">
-          {B.owl}
-        </p>
-        <div className={s.buildBar} aria-hidden>
-          <span style={{ width: 0 }} />
+    <div className={`${s.narrow} ${s.buildScreen}`}>
+      <div className={`${s.card} ${s.building}`}>
+        <div className={m.wrap} aria-hidden>
+          <svg viewBox={`${FRAME.x} ${FRAME.y} ${FRAME.w} ${FRAME.h}`} className={m.svg}>
+            <path d={STATE} className={m.land} />
+            <path d={ISLAND} className={m.land} />
+          </svg>
         </div>
-        <ol className={s.stack} style={{ listStyle: "none", margin: 0, padding: 0 }} aria-hidden>
-          {[0, 1, 2, 3, 4].map((i) => (
+        <div className={s.buildHead}>
+          <span className={s.buildOwlSlot} aria-hidden />
+          <p className={s.buildTitle} role="status">
+            {B.title("…").replace(/ …$/, "…").replace(/ (para|a)…$/, "…")}
+          </p>
+        </div>
+        <ol className={s.buildList} aria-hidden>
+          {[0, 1, 2].map((i) => (
             <li key={i} className={s.buildStep} data-state="todo">
               <span className={s.buildIcon} />
               <span className={s.buildSkeleton} />

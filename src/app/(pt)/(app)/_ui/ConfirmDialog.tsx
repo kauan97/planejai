@@ -17,9 +17,11 @@ export type ConfirmDialogProps = {
   cancelLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
+  /** The confirmed action is running: a spinner on the confirm button, both buttons wait. */
+  busy?: boolean;
 };
 
-export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, onConfirm, onCancel }: ConfirmDialogProps) {
+export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, onConfirm, onCancel, busy = false }: ConfirmDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -48,10 +50,10 @@ export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, on
       onCancel={(e) => {
         // Esc: let React close it, so the state and the focus return stay in one place.
         e.preventDefault();
-        onCancel();
+        if (!busy) onCancel();
       }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onCancel();
+        if (e.target === e.currentTarget && !busy) onCancel();
       }}
     >
       <div className={s.confirmBox}>
@@ -62,10 +64,15 @@ export function ConfirmDialog({ open, title, body, confirmLabel, cancelLabel, on
           {body}
         </div>
         <div className={s.confirmActions}>
-          <button ref={cancel} type="button" className={`${s.btn} ${s.btnGhost}`} onClick={onCancel}>
+          <button ref={cancel} type="button" className={`${s.btn} ${s.btnGhost}`} onClick={onCancel} disabled={busy}>
             {cancelLabel}
           </button>
-          <button type="button" className={s.btn} onClick={onConfirm}>
+          <button
+            type="button"
+            className={`${s.btn} ${busy ? s.btnBusy : ""}`}
+            onClick={() => !busy && onConfirm()}
+            aria-busy={busy || undefined}
+          >
             {confirmLabel}
           </button>
         </div>

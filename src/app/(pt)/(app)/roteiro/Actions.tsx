@@ -5,7 +5,11 @@ import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
 import { track } from "../_ui/track";
 import { signalEngaged } from "./FeedbackBox";
-import { prepareShortLink, requestShortCode, shortShareUrl } from "./short-link";
+import {
+  prepareShortLink,
+  requestShortCode,
+  shortShareUrl,
+} from "./short-link";
 import { shareQuery } from "@/prototype/share-query";
 
 /**
@@ -19,13 +23,26 @@ export function viewLink(via: "wa" | "link" | "pdf"): string {
   return url.toString();
 }
 
-const destinoNow = () => new URLSearchParams(window.location.search).get("destino") ?? "florianopolis";
+const destinoNow = () =>
+  new URLSearchParams(window.location.search).get("destino") ?? "florianopolis";
 
 /**
  * Two actions only: "Baixar PDF" and "Compartilhar". On phones the native share sheet already has
  * WhatsApp; where there is none (most desktops), a small menu offers "Copiar link" and WhatsApp.
  */
-export function Actions({ title, icons }: { title: string; icons: { download: ReactNode; share: ReactNode; check: ReactNode; whatsapp: ReactNode; loader: ReactNode } }) {
+export function Actions({
+  title,
+  icons,
+}: {
+  title: string;
+  icons: {
+    download: ReactNode;
+    share: ReactNode;
+    check: ReactNode;
+    whatsapp: ReactNode;
+    loader: ReactNode;
+  };
+}) {
   const [copied, setCopied] = useState(false);
   const [copying, setCopying] = useState(false);
   const shareBtn = useRef<HTMLButtonElement>(null);
@@ -46,7 +63,9 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
     setPreparing(true);
     signalEngaged("pdf");
     await prepareShortLink();
-    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    await new Promise((done) =>
+      requestAnimationFrame(() => requestAnimationFrame(done)),
+    );
     setPreparing(false);
     window.print();
   };
@@ -91,7 +110,15 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
     <div className={s.actions}>
       {/* The code request starts when the finger touches the button (product-critic, 06/12/2026): by the click it is
           usually there, so the print dialog opens almost at once (Safari is touchy about a late print()). */}
-      <button type="button" className={s.btn} onClick={printPdf} onPointerDown={() => void requestShortCode()} onFocus={() => void requestShortCode()} title={A.pdfTitle} aria-disabled={preparing}>
+      <button
+        type="button"
+        className={s.btn}
+        onClick={printPdf}
+        onPointerDown={() => void requestShortCode()}
+        onFocus={() => void requestShortCode()}
+        title={A.pdfTitle}
+        aria-disabled={preparing}
+      >
         {icons.download}
         {preparing ? A.pdfPreparing : A.pdf}
       </button>
@@ -111,7 +138,13 @@ export function Actions({ title, icons }: { title: string; icons: { download: Re
         </button>
         {menu && (
           <div className={s.shareMenu} role="menu">
-            <button type="button" role="menuitem" onClick={copy} aria-live="polite" aria-busy={copying}>
+            <button
+              type="button"
+              role="menuitem"
+              onClick={copy}
+              aria-live="polite"
+              aria-busy={copying}
+            >
               <span className={copying ? s.spinIcon : undefined} aria-hidden>
                 {copied ? icons.check : copying ? icons.loader : icons.share}
               </span>

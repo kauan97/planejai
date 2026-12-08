@@ -99,7 +99,7 @@ export const QUIZ: QuizScreen[] = [
     subtitle: "Pode escolher mais de um",
     multi: { max: 4 },
     options: [
-      { value: "raiz", label: "Boteco e frutos do mar raiz", emoji: "🍤" },
+      { value: "raiz", label: "Boteco e frutos do mar", emoji: "🍤" },
       { value: "quiet", label: "Restaurante tranquilo", emoji: "🍝" },
       { value: "fine_dining", label: "Alta gastronomia", emoji: "🍷" },
       { value: "local", label: "Comida típica da região", emoji: "🦪" },
@@ -326,18 +326,41 @@ export type TuneContext = Party &
   Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias">> & {
     /** "Incluir" kinds this destination has curated places for (engine `includeOptions`); none → no "Incluir". */
     includes?: readonly Include[];
+    /** The traveler lives at the destination: no way there or back to time. */
+    local?: boolean;
   };
 
-const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir: QuizScreen; soneca: QuizScreen; folga: QuizScreen; inclui: QuizScreen }> = {
+const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir: QuizScreen; soneca: QuizScreen; folga: QuizScreen; inclui: QuizScreen; ida: QuizScreen; volta: QuizScreen }> = {
   pt: {
     gratis: { key: "gratis", title: "Programas pagos", options: [{ value: "free", label: "Prefiro os grátis", emoji: "🆓" }] },
     trilha: { key: "trilha", title: "Trilhas", options: [{ value: "leve", label: "Leves", emoji: "🚶" }, { value: "media", label: "Médias", emoji: "🥾" }, { value: "pesada", label: "Puxadas", emoji: "⛰️" }] },
     dirigir: { key: "dirigir", title: "Dirigir à noite", options: [{ value: "sem_noite", label: "Prefiro evitar", emoji: "🌙" }] },
     soneca: { key: "soneca", title: "Soneca das crianças", options: [{ value: "sim", label: "Pausa depois do almoço", emoji: "😴" }] },
     folga: { key: "folga", title: "Dia mais leve no meio", options: [{ value: "sim", label: "Quero", emoji: "🛋️" }, { value: "nao", label: "Manter o ritmo", emoji: "🏃" }] },
+    ida: {
+      key: "ida",
+      title: "Saída de casa",
+      options: [
+        { value: "madrugada", label: "Madrugada", emoji: "🌄" },
+        { value: "manha", label: "Manhã", emoji: "☀️" },
+        { value: "tarde", label: "Tarde", emoji: "🌤️" },
+        { value: "noite", label: "Noite", emoji: "🌙" },
+        { value: "unknown", label: "Me recomende", emoji: "🧭" },
+      ],
+    },
+    volta: {
+      key: "volta",
+      title: "Volta para casa",
+      options: [
+        { value: "manha", label: "Manhã", emoji: "☀️" },
+        { value: "tarde", label: "Tarde", emoji: "🌤️" },
+        { value: "noite", label: "Noite", emoji: "🌙" },
+        { value: "unknown", label: "Me recomende", emoji: "🧭" },
+      ],
+    },
     inclui: {
       key: "inclui",
-      title: "Uma tarde com…",
+      title: "Também gostaria de visitar",
       subtitle: "Um de cada, numa tarde, entre os lugares que conferimos.",
       multi: { max: 3 },
       options: [
@@ -353,9 +376,30 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     dirigir: { key: "dirigir", title: "Manejar de noche", options: [{ value: "sem_noite", label: "Prefiero evitarlo", emoji: "🌙" }] },
     soneca: { key: "soneca", title: "Siesta de los chicos", options: [{ value: "sim", label: "Pausa después del almuerzo", emoji: "😴" }] },
     folga: { key: "folga", title: "Día más tranquilo en el medio", options: [{ value: "sim", label: "Quiero", emoji: "🛋️" }, { value: "nao", label: "Mantener el ritmo", emoji: "🏃" }] },
+    ida: {
+      key: "ida",
+      title: "Salida de casa",
+      options: [
+        { value: "madrugada", label: "Madrugada", emoji: "🌄" },
+        { value: "manha", label: "Mañana", emoji: "☀️" },
+        { value: "tarde", label: "Tarde", emoji: "🌤️" },
+        { value: "noite", label: "Noche", emoji: "🌙" },
+        { value: "unknown", label: "Recomendame", emoji: "🧭" },
+      ],
+    },
+    volta: {
+      key: "volta",
+      title: "Vuelta a casa",
+      options: [
+        { value: "manha", label: "Mañana", emoji: "☀️" },
+        { value: "tarde", label: "Tarde", emoji: "🌤️" },
+        { value: "noite", label: "Noche", emoji: "🌙" },
+        { value: "unknown", label: "Recomendame", emoji: "🧭" },
+      ],
+    },
     inclui: {
       key: "inclui",
-      title: "Una tarde con…",
+      title: "También me gustaría visitar",
       subtitle: "Uno de cada, en una tarde, entre los lugares que revisamos.",
       multi: { max: 3 },
       options: [
@@ -388,6 +432,8 @@ export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?
     ...(byCar ? [X.dirigir] : []),
     ...(ctx.criancas.some((a) => a <= NAP_MAX_AGE) ? [X.soneca] : []),
     ...(ctx.dias >= 4 ? [X.folga] : []),
+    // "Ida e volta" (08/12/2026): only when there is a trip to make (a local traveler has no leg to time).
+    ...(ctx.dias >= 2 && !ctx.local ? [X.ida, X.volta] : []),
     ...(ctx.includes?.length ? [{ ...X.inclui, options: X.inclui.options.filter((o) => ctx.includes!.includes(o.value as Include)) }] : []),
   ];
 }

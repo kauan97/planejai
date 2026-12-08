@@ -167,7 +167,7 @@ describe("Spanish interface text", () => {
     const ptStrings = new Set(allStrings(pt).filter((s) => s.length > 12));
     const same = allStrings(es).filter((s) => ptStrings.has(s) && !/^[^a-záéíóú]*$/i.test(s));
     // Same words in both languages, checked by hand.
-    const sameInBoth = ["© OpenStreetMap", " · Foursquare", "Usar tema claro", "São Paulo, SP", "Reserva para imprevistos (10%)", "Total estimado", "Destino recomendado"];
+    const sameInBoth = ["© OpenStreetMap", " · Foursquare", "Usar tema claro", "São Paulo, SP", "Reserva para imprevistos (10%)", "Total estimado", "Destino recomendado", "a confirmar"];
     expect(same.filter((s) => !s.startsWith("Florianópolis ·") && !s.startsWith("Clima típico de") && !sameInBoth.includes(s))).toEqual([]);
   });
 

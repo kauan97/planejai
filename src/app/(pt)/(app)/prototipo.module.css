@@ -1038,36 +1038,70 @@
 
 .building {
   display: grid;
-  gap: 22px;
-  padding-top: clamp(12px, 4vh, 40px);
+  gap: 16px;
+  margin-top: clamp(8px, 3vh, 32px);
+  padding: 18px 18px 22px;
 }
 
-.buildBar {
-  height: 4px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  overflow: hidden;
+@media (min-width: 760px) {
+  .building {
+    padding: 24px 32px 28px;
+  }
 }
 
-.buildBar > span {
-  display: block;
-  height: 100%;
-  background: var(--brand);
-  border-radius: inherit;
-  transition: width 0.6s var(--ease);
+/* The waiting card centred in the screen: the footer only after a scroll (ux-critic, 08/12/2026). */
+.buildScreen {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - var(--appbar-h, 56px) - 48px);
+}
+
+/* The owl as a small signature beside the title (tech lead, 08/12/2026: no scene, no flight). */
+.buildHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+}
+
+.buildOwlSlot {
+  width: 34px;
+  height: 39px;
+  flex: none;
+}
+
+.buildTitle {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+/* Three lines, their room kept from the first paint (no jump when the text arrives). */
+.buildList {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .buildStep {
   display: flex;
   gap: 12px;
   align-items: center;
-  opacity: 0.4;
+  /* Waiting lines stay readable (ux-critic, 08/12/2026): muted text, told apart by their icon. */
+  color: var(--muted);
+  opacity: 0.85;
   transform: translateY(4px);
   transition: opacity 0.35s ease, transform 0.35s var(--ease);
 }
 
 .buildStep[data-state="done"],
 .buildStep[data-state="active"] {
+  color: var(--ink);
   opacity: 1;
   transform: none;
 }
@@ -1425,9 +1459,27 @@
 
 .connector > span:nth-child(3) {
   display: inline-flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2px 6px;
+  padding: 4px 0;
+}
+
+/* One part of the line between stops (free time, the drive): never split; "·" only between parts. */
+.leg {
+  display: inline-flex;
   align-items: flex-start;
   gap: 6px;
-  padding: 4px 0;
+  min-width: 0;
+}
+
+.leg > svg {
+  flex: none;
+  height: 1lh;
+}
+
+.leg + .leg::before {
+  content: "·";
 }
 
 .photo {
@@ -1466,6 +1518,12 @@
   gap: 12px;
   padding: 4px 0;
   font-variant-numeric: tabular-nums;
+}
+
+/* The value never breaks ("a confirmar", "R$ 1.200 – 1.800"): the label wraps instead (tech lead, 08/12/2026). */
+.costRow > :last-child {
+  flex: none;
+  white-space: nowrap;
 }
 
 .barTrack {
@@ -1549,8 +1607,9 @@
 /* ------------------------------------------------------------------ Motion */
 
 /* Staggered entrance for lists of cards. Set style={{ "--i": index }}. */
+/* "backwards", not "both": a filled transform would stay on the card and trap every position:fixed menu inside it. */
 .enter {
-  animation: rise 0.45s var(--ease) both;
+  animation: rise 0.45s var(--ease) backwards;
   animation-delay: calc(var(--i, 0) * 50ms);
 }
 
@@ -1855,8 +1914,8 @@
   .tripAside {
     position: sticky;
     top: calc(var(--appbar-h) + 24px);
-    /* Room for the PDF / share / WhatsApp bar under the sidebar. */
-    max-height: calc(100dvh - var(--appbar-h) - 190px);
+    /* Room for the PDF / share bar under the sidebar (24px top + 12px + 44px + 20px, and a gap). */
+    max-height: calc(100dvh - var(--appbar-h) - 128px);
     overflow-y: auto;
     scrollbar-width: thin;
   }
@@ -1870,6 +1929,11 @@
     border: 0;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+  }
+
+  /* "Baixar PDF" broke in two lines in the narrow column (ux-critic, 07/12/2026). */
+  .tripLayout ~ .bottomBar :is(a, button) {
+    white-space: nowrap;
   }
 
   /* Desktop: the bar under the sidebar has no background, so the edit note becomes its own card,
@@ -3767,6 +3831,24 @@
   }
 }
 
+/* Wider screens: a wider sidebar, so the trip card and "Reservar sua viagem" wrap less and fit without scroll. */
+@media (min-width: 1400px) {
+  .tripLayout.tripLayoutMap {
+    grid-template-columns: 372px minmax(0, 1fr) minmax(0, 0.85fr);
+  }
+
+  .tripLayout.tripLayoutMap ~ .bottomBar {
+    width: 372px;
+  }
+}
+
+/* The Personalizar / Ajuda row lines up with the map's day chips (8px + 34px chip + 8px). */
+@media (min-width: 1280px) {
+  .tripLayoutMap .tripToolbar {
+    min-height: 50px;
+  }
+}
+
 .tripMapSide {
   position: sticky;
   top: calc(var(--appbar-h) + 24px);
@@ -3822,19 +3904,56 @@
   scrollbar-width: none;
   scroll-snap-type: x proximity;
   border-bottom: 1px solid var(--line);
-  /* Fade on the right: there are more days to scroll to. */
-  mask-image: linear-gradient(90deg, #000 88%, transparent);
 }
 
 .tripMapChips .chip {
   flex: none;
-  min-height: 40px;
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: 14px;
   scroll-snap-align: center;
+}
+
+.tripMapChipsWrap {
+  position: relative;
+  flex: none;
+}
+
+/* Slide arrows over the chip row's ends, on a fade of the card's color. */
+.chipArrow {
+  position: absolute;
+  top: 0;
+  bottom: 1px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chipArrowLeft {
+  left: 0;
+  background: linear-gradient(90deg, var(--surface) 60%, transparent);
+}
+
+.chipArrowRight {
+  right: 0;
+  background: linear-gradient(270deg, var(--surface) 60%, transparent);
 }
 
 .tripMapChips .chip[aria-pressed="false"] {
   background: var(--surface);
   color: var(--ink);
+}
+
+/* "Todos" selected: the brand blue, like an active day (it was the generic dark chip; ux-critic, 07/12/2026). */
+.tripMapChips .chip:not(.dayChip)[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
 }
 
 /* The active day chip takes its day's color: it ties the chip to the pins without a legend. */
@@ -3870,6 +3989,52 @@
   height: 10px;
   margin-right: 6px;
   border-radius: 999px;
+}
+
+/* The tour's map step: a pulsing orange ring says "tap me" (stops when tapped; none with reduced motion). */
+.tripPin.tripPinOpen {
+  z-index: 3;
+  animation: pin-invite 1.2s ease-out infinite;
+}
+
+.tripPin.tripPinInvite {
+  z-index: 3;
+  outline: 3px solid #f08a24;
+  outline-offset: 2px;
+  animation: pin-invite 1.2s ease-out infinite;
+}
+
+@keyframes pin-invite {
+  50% {
+    outline-color: rgb(240 138 36 / 0.25);
+  }
+  0% {
+    box-shadow:
+      0 0 0 0 rgb(240 138 36 / 0.9),
+      0 2px 6px rgb(0 0 0 / 0.35);
+  }
+  70% {
+    box-shadow:
+      0 0 0 14px rgb(240 138 36 / 0),
+      0 2px 6px rgb(0 0 0 / 0.35);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgb(240 138 36 / 0),
+      0 2px 6px rgb(0 0 0 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tripPin.tripPinInvite,
+  .tripPin.tripPinOpen {
+    animation: none;
+  }
+
+  .tripPin.tripPinOpen {
+    outline: 3px solid #f08a24;
+    outline-offset: 2px;
+  }
 }
 
 .tripPin {
@@ -4330,6 +4495,11 @@
   margin-right: auto;
 }
 
+/* Personalizar on the left, Ajuda on the right (07/12/2026, tech lead). */
+.tripToolbar > .helpBtn {
+  margin-left: auto;
+}
+
 .tuneToggle {
   display: inline-flex;
   align-items: center;
@@ -4356,7 +4526,8 @@
 .tuneTip {
   position: absolute;
   right: 0;
-  bottom: calc(100% + 10px);
+  /* Below the button: above it, the tip slid under the app bar once the toolbar moved up (ux-critic, 08/12/2026). */
+  top: calc(100% + 10px);
   z-index: 5;
   display: flex;
   align-items: center;
@@ -4387,9 +4558,9 @@
   content: "";
   position: absolute;
   right: 28px;
-  top: 100%;
+  bottom: 100%;
   border: 7px solid transparent;
-  border-top-color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
 .tuneTipClose {
@@ -4414,7 +4585,7 @@
 @keyframes tune-tip-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(-6px);
   }
 }
 
@@ -4431,12 +4602,14 @@
 }
 
 /* ---- Flash card: the days on the front, the preferences on the back ---- */
+/* perspective only while turning: it makes a containing block, and a fixed "Editar" menu inside would be placed
+   against the card instead of the window (and drawn under the map). */
 .flip {
   position: relative;
-  perspective: 1800px;
 }
 
 .flipTurning {
+  perspective: 1800px;
   overflow: clip;
   overflow-clip-margin: 24px;
 }
@@ -4771,6 +4944,13 @@
   @page {
     size: A4;
     margin: 14mm 13mm 16mm;
+
+    /* Page numbers (PDF review, 07/12/2026); Chrome 131+ draws margin boxes, older engines just skip them. */
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font: 8pt system-ui, sans-serif;
+      color: #5b6670;
+    }
   }
 
   .tripLayout,
@@ -4782,6 +4962,20 @@
   .main {
     padding: 0 !important;
     max-width: none !important;
+  }
+
+  /* The app background (and the dark theme's) kept painting the rest of the last page gray (PDF review, 07/12/2026):
+     the root's color shows wherever the content ends. */
+  :global(html),
+  :global(body),
+  .shell,
+  .shell::before,
+  .shell::after {
+    background: #fff !important;
+    background-image: none !important;
+    min-height: 0 !important;
+    /* The theme's 0.25 s background transition was caught mid-way by the print snapshot (gray last page). */
+    transition: none !important;
   }
 
   .printOnly {
@@ -4803,9 +4997,7 @@
   .pCover {
     display: grid;
     gap: 10pt;
-    padding-bottom: 12pt;
     margin-bottom: 14pt;
-    border-bottom: 1.5pt solid #0b6fa4;
   }
 
   .pBrand {
@@ -4916,24 +5108,87 @@
     color: #5b6670;
   }
 
-  .pDayMap {
-    display: flex;
-    align-items: center;
-    gap: 8pt;
-    margin: 2pt 0 4pt;
-    font-size: 8.5pt;
-    color: #5b6670;
-    break-inside: avoid;
-  }
-
-  .pDayMap a {
+  /* The day's route beside its title: a small QR and a short link, instead of a block and a sentence per day. */
+  .pDayRoute {
+    margin-left: auto;
+    display: grid;
+    justify-items: center;
+    gap: 1pt;
+    font-size: 7pt;
     color: #0b6fa4;
+    text-decoration: none;
   }
 
   .pDayQr {
     flex: none;
-    width: 40pt;
-    height: 40pt;
+    width: 34pt;
+    height: 34pt;
+  }
+
+  /* Cover brief: why here and now, the asks, the day list; the app's QR on the right. */
+  .pBrief {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12pt;
+    padding: 8pt 10pt;
+    border-radius: 6pt;
+    background: #f4f8fb;
+    font-size: 9pt;
+  }
+
+  .pBrief section {
+    display: grid;
+    align-content: start;
+    gap: 3pt;
+  }
+
+  .pBrief h2 {
+    margin-top: 3pt;
+    font-size: 9pt;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0b6fa4;
+  }
+
+  .pAsks,
+  .pDayList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.5pt;
+  }
+
+  .pAskMissing {
+    color: #8a4b00;
+  }
+
+  .pCoverQr {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 3pt;
+    width: 74pt;
+    font-size: 7pt;
+    text-align: center;
+  }
+
+  .pCoverQr a {
+    color: #0b6fa4;
+    overflow-wrap: anywhere;
+  }
+
+  /* "Antes de ir" right after the cover: it is read before leaving (PDF review, 07/12/2026). */
+  .pBefore {
+    display: grid;
+    gap: 4pt;
+    break-inside: avoid;
+  }
+
+  .pBefore h2 {
+    font-size: 10pt;
+    font-weight: 750;
   }
 
   .pDayQr svg {
@@ -4956,9 +5211,11 @@
     font-size: 8.5pt;
   }
 
-  /* A day: colored number, title, one meta line, then a table that never splits a row. */
+  /* A day: colored number, title, one meta line, then a table that never splits a row. A day fits a page, so it
+     never starts with its header alone at the foot of one (PDF review, 07/12/2026). */
   .pDay {
     margin-bottom: 14pt;
+    break-inside: avoid;
   }
 
   .pDayHead {
@@ -5027,13 +5284,13 @@
   }
 
   .pTime span {
-    font-size: 7.5pt;
-    color: #5b6670;
+    font-size: 8pt;
+    color: #4b5560;
   }
 
   .pKind {
-    font-size: 7.5pt;
-    color: #5b6670;
+    font-size: 8pt;
+    color: #4b5560;
   }
 
   .pPlace {
@@ -5060,6 +5317,7 @@
     background: #f1f4f6;
     font-size: 8.5pt;
     break-inside: avoid;
+    break-before: avoid;
   }
 
   .pBlock {
@@ -5112,7 +5370,9 @@
     color: #0b6fa4;
   }
 
+  /* Never alone on the last page (persona eval, 07/12/2026: a page with just the QR): it goes with the budget. */
   .pFooter {
+    break-before: avoid;
     display: grid;
     gap: 4pt;
     padding-top: 8pt;
@@ -6113,26 +6373,17 @@
   background: var(--surface-2);
 }
 
-/* "Montando": the owl's line under the scene (02/12/2026). */
-.buildOwl {
-  margin: 0;
-  text-align: center;
-  font-weight: 650;
-  color: var(--ink);
-}
 
 /*
  * Mouse and trackpad (no swipe): rows that scroll sideways must not hide days past the edge
  * (qa:layout, 02/12/2026). The map's day chips wrap; the days bar shows a thin scrollbar.
  */
 @media (hover: hover) and (pointer: fine) {
+  /* No wrap any more (07/12/2026): the arrows reach the hidden days. */
   .tripMapChips {
-    flex-wrap: wrap;
-    overflow-x: visible;
     mask-image: none;
     -webkit-mask-image: none;
   }
-
 }
 
 /* Map ↔ list (02/12/2026): the stop picked on the map or in the list stays outlined. */
@@ -7718,10 +7969,31 @@
 
 .budgetRow {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px auto;
   align-items: center;
   gap: 8px;
-  max-width: 22rem;
+  max-width: 30rem;
+}
+
+.budgetTune {
+  gap: 8px;
+}
+
+/* Narrow phones: "Aplicar" goes under the field instead of squeezing it (qa:layout, iPhone SE). */
+@media (max-width: 400px) {
+  .budgetRow {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+  }
+
+  .budgetApply {
+    grid-column: 1 / -1;
+  }
+}
+
+.budgetApply {
+  min-height: 44px;
+  padding-inline: 16px;
+  white-space: nowrap;
 }
 
 .budgetRow .input {
@@ -7837,9 +8109,158 @@
   }
 }
 
-/* ---- First-visit tour of the itinerary (07/12/2026) ---- */
-.tourDialog .confirmBox {
-  animation: tourIn 0.22s var(--ease, ease) both;
+/* ---- First-visit tour: spotlight + the owl's balloon (07/12/2026, redone the same day; ux-critic) ---- */
+.tourLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Swallows every tap on the page (the lit target too): only the balloon answers. */
+.tourBlock {
+  position: fixed;
+  inset: 0;
+  pointer-events: auto;
+}
+
+/* The light: a box with a huge shadow darkens everything else; a white ring with a soft halo frames it. */
+.tourHole {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 14px;
+  opacity: 0;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 7px rgba(255, 255, 255, 0.22),
+    0 0 28px 10px rgba(255, 255, 255, 0.18),
+    0 0 0 200vmax rgba(8, 20, 28, 0.72);
+  transition:
+    top 0.25s ease-out,
+    left 0.25s ease-out,
+    width 0.25s ease-out,
+    height 0.25s ease-out,
+    opacity 0.2s ease-out;
+}
+
+.tourHole[data-ready] {
+  opacity: 1;
+}
+
+/* "Reservar sua viagem": the orange ring, pulsing twice. */
+.tourHole[data-final] {
+  box-shadow:
+    0 0 0 2px #f08a24,
+    0 0 0 8px rgba(240, 138, 36, 0.3),
+    0 0 32px 12px rgba(240, 138, 36, 0.22),
+    0 0 0 200vmax rgba(8, 20, 28, 0.72);
+  animation: tourPulse 1.2s ease-out 0.3s 2;
+}
+
+@keyframes tourPulse {
+  50% {
+    box-shadow:
+      0 0 0 2px #f08a24,
+      0 0 0 14px rgba(240, 138, 36, 0.12),
+      0 0 44px 18px rgba(240, 138, 36, 0.3),
+      0 0 0 200vmax rgba(8, 20, 28, 0.72);
+  }
+}
+
+/* The owl and its balloon. */
+.tourCard {
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  width: min(400px, calc(100vw - 24px));
+  pointer-events: auto;
+  color: var(--ink);
+  transition:
+    top 0.25s ease-out,
+    left 0.25s ease-out;
+}
+
+.tourCard[data-side="sheet-bottom"],
+.tourCard[data-side="sheet-top"] {
+  left: 12px;
+  right: 12px;
+  width: auto;
+}
+
+.tourCard[data-side="sheet-bottom"] {
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.tourCard[data-side="sheet-top"] {
+  top: calc(12px + env(safe-area-inset-top));
+}
+
+/* Phones: the owl sits on top of the balloon (beside it, it was cut by the screen edge and the action bar). */
+.tourCard[data-side^="sheet"] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.tourCard[data-side^="sheet"] .tourOwl {
+  margin: 0 0 -12px 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.tourCard[data-side^="sheet"] .tourBubble {
+  align-self: stretch;
+}
+
+.tourCard[data-side^="sheet"] .tourBubble::before {
+  left: 76px;
+  top: -7px;
+  bottom: auto;
+}
+
+.tourOwl {
+  flex: none;
+  margin-bottom: -4px;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  animation: tourOwlIn 0.35s var(--ease, ease) both;
+}
+
+@keyframes tourOwlIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+}
+
+.tourBubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  animation: tourIn 0.2s var(--ease, ease) both;
+}
+
+/* The balloon's tail, toward the owl. */
+.tourBubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: 18px;
+  width: 16px;
+  height: 16px;
+  background: var(--surface);
+  border-radius: 3px;
+  transform: rotate(45deg);
 }
 
 @keyframes tourIn {
@@ -7849,40 +8270,190 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tourDialog .confirmBox {
-    animation: none;
-  }
+.tourTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tourProgress {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tourBadge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f08a24;
+  color: #1a1a1a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tourTitle {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  outline: none;
+}
+
+.tourCard[data-final] .tourTitle {
+  color: #b85c00;
+}
+
+:global(html[data-theme="dark"]) .tourCard[data-final] .tourTitle {
+  color: #f5b55c;
+}
+
+.tourBody {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.tourBody p {
+  margin: 0;
+}
+
+.tourPartner {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.tourFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .tourDots {
   display: flex;
-  gap: 6px;
+  gap: 5px;
 }
 
 .tourDots span {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
   background: var(--line);
+  transition: width 0.2s ease-out;
+}
+
+.tourDots span[data-done] {
+  background: color-mix(in srgb, var(--brand) 45%, var(--line));
 }
 
 .tourDots span[data-on] {
-  width: 20px;
+  width: 18px;
   background: var(--brand);
 }
 
-.tourReopen {
+.tourActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.tourSkip {
+  min-height: 44px;
+  padding: 0 6px;
+}
+
+.tourBtn {
+  min-height: 44px;
+  padding-inline: 14px;
+}
+
+/* Beats the primary button's own colors (ux-critic: it was rendering navy). */
+.tourCard .tourCta,
+.tourCard .tourCta:hover {
+  background: #f08a24;
+  border-color: #f08a24;
+  color: #1a1a1a;
+}
+
+.tourCard .tourCta:hover {
+  background: #e07a14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tourHole,
+  .tourCard,
+  .tourDots span {
+    transition: none;
+  }
+
+  .tourHole[data-final],
+  .tourOwl,
+  .tourBubble {
+    animation: none;
+  }
+}
+
+@media print {
+  .tourLayer {
+    display: none;
+  }
+}
+
+/* "Ajuda" beside Personalizar: a "?" with its word (ux-critic, 07/12/2026). */
+.helpBtn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-/* ---- "Reservar sua viagem" checklist (07/12/2026) ---- */
-.bookList {
+.helpBtn:hover {
+  border-color: var(--brand);
+  color: var(--brand-strong);
+}
+
+/* The tour's stop menu: a plain dropdown above the darkened page. */
+.stopMenu[data-tour-menu] {
+  z-index: 101;
+}
+
+/* On a phone the owl's balloon takes the bottom: the menu stops above it (it scrolls inside). */
+@media (max-width: 759px) {
+  .stopMenu[data-tour-menu] {
+    max-height: calc(100dvh - 400px);
+  }
+}
+
+/* ---- "Reservar sua viagem" checklist (07/12/2026) ----
+   Compact and highlighted (tech lead): a warm card, items split by a line instead of boxes in a box, small
+   buttons on one row, so the whole list fits the desktop's left column without scrolling. */
+.bookCard {
   display: grid;
   gap: 10px;
+  padding: 14px 16px;
+  border-color: color-mix(in srgb, #f08a24 55%, var(--line));
+  background: color-mix(in srgb, #f08a24 7%, var(--surface));
+  box-shadow:
+    inset 4px 0 0 #f08a24,
+    var(--shadow-md);
+}
+
+.bookList {
+  display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -7890,19 +8461,37 @@
 
 .bookList > li {
   display: grid;
-  gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  background: var(--surface);
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, #f08a24 25%, var(--line));
+}
+
+.bookList > li:last-child {
+  padding-bottom: 0;
 }
 
 .bookHead {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
+}
+
+.bookList .offerBtn,
+.bookList .bookStatus {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+@media (max-width: 759px) {
+  .bookList .offerBtn,
+  .bookList .bookStatus {
+    min-height: 44px;
+  }
 }
 
 .bookHead svg {
@@ -7915,7 +8504,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .bookStatus {
@@ -7923,8 +8512,8 @@
   font-size: 14px;
 }
 
-.bookDone {
-  background: var(--surface-2) !important;
+.bookDone .bookActions {
+  opacity: 0.8;
 }
 
 .bookDone .bookHead {
@@ -7975,4 +8564,313 @@
     content: " · ";
     margin-left: 0;
   }
+}
+
+/* "Se chover" swapped: a quick bright flash that fades out slowly (tech lead, 07/12/2026). Box shadows only,
+   so the callout keeps its own background. */
+.rainFlash {
+  animation: rain-flash 2s ease-out;
+}
+
+@keyframes rain-flash {
+  0% {
+    box-shadow: inset 0 0 0 999px transparent, 0 0 0 0 transparent;
+  }
+  8% {
+    box-shadow:
+      inset 0 0 0 999px color-mix(in srgb, var(--brand) 22%, transparent),
+      0 0 0 3px color-mix(in srgb, var(--brand) 60%, transparent);
+  }
+  18% {
+    box-shadow:
+      inset 0 0 0 999px color-mix(in srgb, var(--brand) 6%, transparent),
+      0 0 0 3px color-mix(in srgb, var(--brand) 25%, transparent);
+  }
+  28% {
+    box-shadow:
+      inset 0 0 0 999px color-mix(in srgb, var(--brand) 20%, transparent),
+      0 0 0 3px color-mix(in srgb, var(--brand) 55%, transparent);
+  }
+  100% {
+    box-shadow: inset 0 0 0 999px transparent, 0 0 0 3px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainFlash {
+    animation: none;
+  }
+}
+
+/* "Trocar" (stop and "Se chover"): a spinner in place of the icon until the new place is on screen. */
+.linkBusy {
+  cursor: progress;
+}
+
+.linkBusy > svg {
+  display: none;
+}
+
+.linkBusy::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linkBusy::before {
+    animation-duration: 1.6s;
+  }
+}
+
+/* Menu step: the light as a tab on the menu (RoteiroTour tabShape), drawn in SVG; the box hole hides meanwhile. */
+.tourShape {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  animation: tourShapeIn 0.2s ease-out;
+}
+
+.tourShapeDim {
+  fill: rgba(8, 20, 28, 0.72);
+}
+
+.tourShapeHalo,
+.tourShapeRing {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.tourShapeHalo {
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 12px;
+}
+
+.tourShapeRing {
+  stroke: #fff;
+  stroke-width: 2px;
+}
+
+@keyframes tourShapeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tourShape {
+    animation: none;
+  }
+}
+
+/* "Reservar sua viagem" winks (tech lead, 08/12/2026): a small hop and a shine crossing the card, like a waxed car. */
+.bookCard {
+  position: relative;
+  overflow: hidden;
+}
+
+.bookShine {
+  /* No fill: a transform left on the card would trap its fixed children (lesson of 07/12/2026). */
+  animation: book-hop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.bookShine::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 80%,
+    transparent 100%
+  );
+  transform: translateX(-130%) skewX(-12deg);
+  animation: book-shine 1.1s ease-in-out 0.15s both;
+}
+
+:global(html[data-theme="dark"]) .bookShine::after {
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(255, 220, 180, 0) 20%,
+    rgba(255, 220, 180, 0.22) 50%,
+    rgba(255, 220, 180, 0) 80%,
+    transparent 100%
+  );
+}
+
+@keyframes book-hop {
+  35% {
+    transform: translateY(-5px);
+  }
+  70% {
+    transform: translateY(1px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes book-shine {
+  to {
+    transform: translateX(330%) skewX(-12deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookShine,
+  .bookShine::after {
+    animation: none;
+  }
+  .bookShine::after {
+    content: none;
+  }
+}
+
+/* "Para baratear:" under an over-budget verdict in Personalizar: chips, 44px to tap (ux-critic, 08/12/2026). */
+.budgetCheaper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+/* The partner line at the foot of "Reservar sua viagem". */
+.bookPartnerNote {
+  margin: 0;
+  /* One line (tech lead, 08/12/2026); on the narrowest phones it may still wrap rather than be cut. */
+  white-space: nowrap;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, #f08a24 25%, var(--line));
+}
+
+/* A button whose action is running ("Desfazer" in the confirm dialog): a spinner before the label. */
+.btnBusy {
+  cursor: progress;
+}
+
+.btnBusy::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* While the itinerary is being rebuilt (any edit): a thin bar sliding at the top, under the app bar. */
+.pendingBar {
+  position: fixed;
+  top: var(--appbar-h);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+.pendingBar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 35%;
+  background: var(--brand);
+  animation: pending-slide 0.9s ease-in-out infinite;
+}
+
+@keyframes pending-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btnBusy::before,
+  .pendingBar::after {
+    animation-duration: 2s;
+  }
+}
+
+/* Trip card: what this trip uses (people, arrival, getting around, category), as the suggestion cards show. */
+.tripTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* "Desfazer alterações" in the toolbar, next to Personalizar (Ajuda keeps the right edge). */
+.tripToolbar > .undoBtn {
+  margin-left: 0;
+  color: var(--brand-strong);
+  text-decoration: none;
+  padding: 0 14px;
+}
+
+@media (max-width: 359px) {
+  .bookPartnerNote {
+    white-space: normal;
+  }
+}
+
+/* /planejar before the form hydrates (08/12/2026): the cards' shape, a slow shimmer. */
+.planSkeleton {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 18px;
+}
+
+.planSkeletonField {
+  display: block;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.planSkeleton .buildSkeleton,
+.planSkeletonField {
+  background: linear-gradient(90deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface-2) 55%, var(--surface)) 50%, var(--surface-2) 100%) 0 0 / 200% 100%;
+  animation: plan-shimmer 1.4s linear infinite;
+}
+
+@keyframes plan-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planSkeleton .buildSkeleton,
+  .planSkeletonField {
+    animation: none;
+  }
+}
+
+/* A link's icon while its page loads (LinkPending). */
+.linkSpinner {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
 }

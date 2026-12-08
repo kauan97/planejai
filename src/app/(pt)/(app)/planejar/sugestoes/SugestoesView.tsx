@@ -1,6 +1,7 @@
 "use client";
 
 import { rememberOriginal } from "../../roteiro/original-trip";
+import { useState } from "react";
 import Link from "next/link";
 import { budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel } from "@/prototype/engine";
 import { buildCombo, comboCosts } from "@/prototype/combo";
@@ -17,6 +18,8 @@ const ARRIVAL_ICON: Record<string, IconName> = { flight: "plane", bus: "bus", ow
 
 /** The 3 versions and the budget check, computed in the browser (destination data already loaded). */
 export function SugestoesView({ raw }: { raw: RawSearchParams }) {
+  /** The version whose "Ver roteiro dia a dia" was tapped: its button spins until the itinerary opens. */
+  const [opening, setOpening] = useState<string | null>(null);
   const { lang, t, T, path } = useI18n();
   const S = t.suggestions;
   const trip = withLang(decodeTrip(raw), lang);
@@ -227,10 +230,15 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
             </ul>
 
             <Link
-              className={!over && i === 0 ? `${s.btn} ${s.btnBlock}` : `${s.btnGhost} ${s.btnBlock}`}
+              className={`${!over && i === 0 ? s.btn : s.btnGhost} ${s.btnBlock} ${opening === v.id ? s.linkBusy : ""}`}
               href={`${path("/roteiro")}?${tripQuery(trip, { versao: v.id })}`}
-              // The recommended itinerary: what "Desfazer alterações" goes back to.
-              onClick={() => rememberOriginal(tripQuery(trip, { versao: v.id }))}
+              aria-busy={opening === v.id || undefined}
+              onClick={(e) => {
+                // The recommended itinerary: what "Desfazer alterações" goes back to.
+                rememberOriginal(tripQuery(trip, { versao: v.id }));
+                // The itinerary page takes a moment: a spinner on the tapped button until it opens (08/12/2026).
+                if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) setOpening(v.id);
+              }}
               transitionTypes={["forward"]}
             >
               {over ? S.seeAnyway : S.see}

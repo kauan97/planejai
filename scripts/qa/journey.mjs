@@ -140,6 +140,21 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: !card && !(await b.ev(`location.search.includes("de=4106902")`)), detail: `cartão ${card} · ${await b.ev("location.search")}` };
   });
 
+  // 08/12: nothing about dates in the text: the "Entendi" never names a month and always offers the dates.
+  await b.go("/");
+  await b.ev(setField("textarea", "Vamos em 4 pessoas para Bombinhas"));
+  await wait(300);
+  await b.ev(`document.querySelector("form button[type=submit]").click()`);
+  await b.until(`/Entendi assim/.test(document.body.innerText)`, 20000);
+  await wait(800);
+  await check(b, "Texto sem datas: Entendi oferece Informar as datas e abre as datas exatas", async () => {
+    const text = await b.ev(`[...document.querySelectorAll("[role=status]")].find((x) => /Entendi assim/.test(x.textContent))?.innerText ?? ""`);
+    await b.ev(click("Informar as datas"));
+    const opened = await b.until(`location.hash === "#datas" && document.querySelectorAll("[class*=whenCard] input[type=date]").length === 2`, 8000);
+    await b.shot("texto-sem-datas");
+    return { ok: /não disse quando/.test(text) && !/Só o mês/.test(text) && opened, detail: text.split("\n").find((l) => /quando|mês/.test(l)) ?? "" };
+  });
+
   // 01/12: "Já tenho passagem ou hospedagem" in the form: closed chip, opens the panel; times go in the URL.
   await b.go("/planejar?de=4106902&dias=4&destino=florianopolis");
   await b.until(`[...document.querySelectorAll("button")].some((x) => /Já tenho passagem/.test(x.textContent))`, 20000);
@@ -208,13 +223,36 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: /Hercílio/.test(chips) && /Jurerê/.test(chips), detail: chips };
   });
   await b.go(`${ITINERARY}&quero=bairro-jurere,ponte-hercilio-luz`);
-  // First itinerary on this device: the 3-card tour opens by itself; "Pular" closes it and it does not come back.
-  await check(b, "Tour do roteiro: abre na primeira vez e Pular fecha", async () => {
-    const opened = await b.until(`/Passo 1 de 3/.test(document.querySelector("dialog[open]")?.innerText ?? "")`, 20000);
-    await b.shot("roteiro-tour");
-    await b.ev(`[...document.querySelectorAll("dialog[open] button")].find((x) => x.textContent.trim() === "Pular")?.click()`);
-    const closed = await b.until(`!document.querySelector("dialog[open]")`);
-    return { ok: opened && closed && (await b.ev(`localStorage.getItem("planejai:tour-roteiro") === "1"`)) };
+  // First itinerary on this device: the spotlight tour (7 steps, the owl in a balloon) opens by itself; the light
+  // moves over each part, step 6 opens the "Editar" menu, "Pular" closes it and it does not come back; "Ajuda" reopens it.
+  const card = `document.querySelector("[class*=tourCard]")`;
+  const next = `[...${card}.querySelectorAll("button")].pop().click()`;
+  await check(b, "Tour do roteiro: spotlight (5 passos no celular, 6 no desktop), menu aberto em Trocar ou editar, Pular fecha, volta ao topo e Ajuda reabre", async () => {
+    const opened = await b.until(`/Passo 1 de [56]/.test(${card}?.innerText ?? "")`, 20000);
+    await wait(1200);
+    await b.shot("roteiro-tour-1");
+    const lit = await b.ev(`(() => { const h = document.querySelector("[class*=tourHole]").getBoundingClientRect(); const t = document.getElementById("personalizar-botao").getBoundingClientRect(); return h.left <= t.left && h.right >= t.right && h.top <= t.top && h.bottom >= t.bottom; })()`);
+    for (let i = 0; i < 6 && !(await b.ev(`/Trocar ou editar/.test(${card}.innerText)`)); i++) {
+      await b.ev(next);
+      await wait(1400);
+    }
+    const menu = await b.until(`/Trocar ou editar/.test(${card}.innerText) && !!document.querySelector("[data-tour-menu][open]")`);
+    await b.shot("roteiro-tour-menu");
+    await b.ev(next);
+    const final = await b.until(`/Passo (\\d) de \\1/.test(${card}.innerText) && !!document.querySelector("[class*=tourHole][data-final]")`);
+    await wait(1200);
+    await b.shot("roteiro-tour-reservar");
+    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Voltar")?.click()`);
+    await wait(600);
+    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Pular")?.click()`);
+    const closed = await b.until(`!document.querySelector("[class*=tourCard]") && !document.querySelector("[data-tour-menu][open]")`);
+    const top = await b.until(`window.scrollY < 4`, 3000);
+    const seen = await b.ev(`localStorage.getItem("planejai:tour-roteiro") === "1"`);
+    await b.ev(`[...document.querySelectorAll("button")].find((x) => /^Ajuda$/.test(x.textContent.trim()))?.click()`);
+    const reopened = await b.until(`/Passo 1 de [56]/.test(${card}?.innerText ?? "")`);
+    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Pular")?.click()`);
+    await b.until(`!document.querySelector("[class*=tourCard]")`);
+    return { ok: opened && lit && menu && final && closed && top && seen && reopened, detail: JSON.stringify({ opened, lit, menu, final, closed, top, seen, reopened }) };
   });
   await check(b, "Não quero perder: o roteiro traz os pedidos com o selo", async () => {
     await b.until(`document.querySelectorAll("[class*=requestedBadge]").length >= 2`);
@@ -390,6 +428,8 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await b.shot("formulario-desktop-lateral");
     return { ok: ok && side, detail: `fotos ${ok}, à direita do formulário ${side}` };
   });
+  // The tour is checked on the phone; here it would cover the page (and a pin tapped during it only opens its popup).
+  await b.ev(`localStorage.setItem("planejai:tour-roteiro", "1")`);
   await b.go(ITINERARY, 12000);
   // MapLibre loads its chunk and tiles after the list: wait for the pins instead of a fixed delay (06/12/2026).
   await b.until(`!!document.querySelector("[class*=tripMapSide] canvas") && document.querySelectorAll("[class*=tripPin]").length > 3`, 20000);
@@ -430,19 +470,24 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   const before = await b.ev("location.search");
   await b.ev(`[...document.querySelectorAll("button")].find((x) => /Personalizar/.test(x.textContent))?.click()`);
   await wait(900);
-  await b.ev(`(() => { const chips = [...document.querySelectorAll("[aria-pressed=false]")].filter((x) => x.closest("[class*=tune], [class*=Tune], [class*=flip]")); chips[0]?.click(); })()`);
+  await b.ev(`(() => { const chips = [...document.querySelectorAll("#personalizar [aria-pressed=false]")]; chips[0]?.click(); })()`);
+  // 08/12: Personalizar edits a draft; the itinerary is rebuilt only when the card turns back ("Ver roteiro").
+  await wait(300);
+  const draftOnly = await b.ev(`location.search === ${JSON.stringify(before)}`);
+  await b.ev(`document.querySelector("#personalizar-botao")?.click()`);
   await b.until(`location.search !== ${JSON.stringify(before)}`, 8000);
+  await check(b, "Personalizar: tocar num chip não refaz o roteiro; Ver roteiro aplica", async () => ({ ok: draftOnly && (await b.ev(`location.search !== ${JSON.stringify(before)}`)), detail: `URL igual com o cartão aberto: ${draftOnly}` }));
   await wait(800);
   await check(b, "Desfazer aparece depois de mudar uma preferência e volta ao roteiro recomendado", async () => {
     // Wait for the link itself: the first rebuild redraws the desktop map, slow in headless Chrome (software WebGL).
-    await b.until(`[...document.querySelectorAll("a")].some((x) => x.textContent.trim() === "Desfazer alterações")`, 10000);
-    const link = await b.ev(`[...document.querySelectorAll("a")].find((x) => x.textContent.trim() === "Desfazer alterações")?.getAttribute("href") ?? ""`);
+    await b.until(`[...document.querySelectorAll("a")].some((x) => (x.textContent.trim() === "Desfazer alterações" || x.getAttribute("aria-label") === "Desfazer alterações"))`, 10000);
+    const link = await b.ev(`[...document.querySelectorAll("a")].find((x) => (x.textContent.trim() === "Desfazer alterações" || x.getAttribute("aria-label") === "Desfazer alterações"))?.getAttribute("href") ?? ""`);
     return { ok: link.length > 0, detail: link.slice(0, 80) };
   });
   // 07/12: "Desfazer" asks first (interview); "Manter" keeps the edit.
   await check(b, "Desfazer pede confirmação e Manter não desfaz", async () => {
     const before = await b.ev("location.search");
-    await b.ev(`[...document.querySelectorAll("a")].find((x) => x.textContent.trim() === "Desfazer alterações")?.click()`);
+    await b.ev(`[...document.querySelectorAll("a")].find((x) => (x.textContent.trim() === "Desfazer alterações" || x.getAttribute("aria-label") === "Desfazer alterações"))?.click()`);
     const asked = await b.until(`/Desfazer suas mudanças/.test(document.querySelector("dialog[open]")?.innerText ?? "")`);
     await b.shot("roteiro-desfazer-confirmar");
     await b.ev(`[...document.querySelectorAll("dialog[open] button")].find((x) => x.textContent.trim() === "Manter")?.click()`);

@@ -263,16 +263,27 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
   const card = useRef<HTMLDivElement>(null);
   const [arrived, setArrived] = useState(false);
   useEffect(() => {
-    if (location.hash !== `#${DATES_ANCHOR}`) return;
-    // Came to give dates ("Já tem as datas?", "Escolher outras datas"): open the departure/return pane.
-    setExact(true);
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = setTimeout(() => {
-      card.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-      card.current?.focus({ preventScroll: true });
-      setArrived(true);
-    }, reduced ? 0 : 350);
-    return () => clearTimeout(timer);
+    let timer = 0;
+    const go = () => {
+      if (location.hash !== `#${DATES_ANCHOR}`) return;
+      // Came to give dates ("Já tem as datas?", "Escolher outras datas"): open the departure/return pane.
+      setExact(true);
+      setArrived(false);
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        card.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        card.current?.focus({ preventScroll: true });
+        setArrived(true);
+      }, reduced ? 0 : 350);
+    };
+    go();
+    // "Informar as datas" in the "Entendi" card above the form sets the hash without leaving the page.
+    window.addEventListener("hashchange", go);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", go);
+    };
   }, []);
 
   const summary = trip.inicio && end ? range(trip.inicio, end) : L.summaryMonth(monthName(trip.mes));
@@ -659,7 +670,7 @@ function TripForm({
               ["flight", L.arrivalOptions.flight],
               ["bus", L.arrivalOptions.bus],
               ["own_car", L.arrivalOptions.own_car],
-              ["unknown", L.unknown],
+              ["unknown", L.arrivalOptions.unknown],
             ]}
           />
         </div>

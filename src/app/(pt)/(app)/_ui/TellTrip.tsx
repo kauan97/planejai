@@ -38,6 +38,20 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
   useEffect(() => {
     if (restored) saveTellDraft(text);
   }, [text, restored]);
+  // The next screen, ready before the tap (tech lead, 08/12/2026: /planejar took a moment on the first visit).
+  useEffect(() => {
+    const go = () => router.prefetch("/planejar");
+    if ("requestIdleCallback" in window) {
+      const handle = requestIdleCallback(go, { timeout: 2500 });
+      return () => cancelIdleCallback(handle);
+    }
+    const timer = setTimeout(go, 1200);
+    return () => clearTimeout(timer);
+  }, [router]);
+  /** Writing: the city index the text needs ("saindo de Curitiba") starts coming now, not on the tap. */
+  const warmUp = () => {
+    loadOriginIndexClient().catch(() => {});
+  };
   const voice = useDictation((said) => setText((t) => (t.trim() ? `${t.trim()} ${said}` : said)));
   const DICTATION_ERROR = {
     denied: "Sem permissão para o microfone. Libere nas configurações do navegador ou digite.",
@@ -51,6 +65,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
     // Nothing written: the same button goes to the form, field by field — with nothing from an earlier text.
     if (!text.trim()) {
       clearTell();
+      setBusy(true);
       router.push("/planejar", { transitionTypes: ["forward"] });
       return;
     }
@@ -87,6 +102,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
       unused: u.unused,
       originAsked: u.originName,
       originFound: found ? found.id : null,
+      noDates: u.trip.mes === undefined && !u.trip.meses?.length && !u.trip.inicio && !u.trip.feriado,
     });
     // Asked for somewhere we do not cover and no SC destination: "Me recomende" picks among ours.
     const destino = u.trip.destino ?? (u.outside.length ? "auto" : DEFAULTS.destino);
@@ -125,6 +141,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
           placeholder={EXAMPLE}
           value={voice.interim ? `${text}${text ? " " : ""}${voice.interim}` : text}
           onChange={(e) => setText(e.target.value)}
+          onFocus={warmUp}
           readOnly={voice.listening}
           maxLength={1500}
         />
@@ -165,9 +182,9 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
             ? DICTATION_ERROR[voice.error]
             : ""}
       </span>
-      <button type="submit" className={`${s.btn} ${s.btnHero}`} disabled={busy}>
-        {busy ? "Lendo…" : "Montar minha viagem"}
-        {nextIcon}
+      <button type="submit" className={`${s.btn} ${s.btnHero} ${busy ? s.btnBusy : ""}`} disabled={busy} aria-busy={busy || undefined}>
+        {busy ? (text.trim() ? "Lendo…" : "Abrindo…") : "Montar minha viagem"}
+        {!busy && nextIcon}
       </button>
     </form>
   );

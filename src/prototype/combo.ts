@@ -239,5 +239,5 @@ export function comboCosts(t: TripParams, it: ComboItinerary): ItineraryCosts {
   const reserve = Math.round((subtotal * 0.1) / 10) * 10;
   const total = subtotal + reserve;
   const people = Math.max(1, travelerCount(t));
-  return { lines, reserve, total, perPerson: Math.round(total / people), gap: t.orcamento ? total - t.orcamento : null, toConfirm: ca.toConfirm + cb.toConfirm };
+  return { lines, reserve, total, perPerson: Math.round(total / people), gap: t.orcamento ? total - t.orcamento : null, toConfirm: ca.toConfirm + cb.toConfirm, unpriced: [...new Set([...ca.unpriced, ...cb.unpriced])] };
 }
