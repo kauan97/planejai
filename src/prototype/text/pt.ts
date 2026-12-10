@@ -22,6 +22,8 @@ export const pt = {
     mexican: "mexicana", portuguese: "portuguesa", coffee_shop: "café", vegetarian: "vegetariana", vegan: "vegana",
     arab: "árabe", chinese: "chinesa", french: "francesa", international: "internacional", oysters: "ostras", ice_cream: "sorvete",
   } as Record<string, string>,
+  /** The kinds of food in "O que vocês gostam de comer" (09/12/2026), as they read in a sentence. */
+  cuisinePref: { japanese: "japonês", pizza_pasta: "pizza e massas", steak_house: "churrascaria", burger: "hambúrguer", seafood: "frutos do mar" },
   wind: { N: "norte", NE: "nordeste", E: "leste", SE: "sudeste", S: "sul", SW: "sudoeste", W: "oeste", NW: "noroeste" } as Record<string, string>,
   /** Region and hub names that change by language; Portuguese uses destinations.ts as is. */
   regions: {} as Partial<Record<DestinationId, Record<string, string>>>,
@@ -157,6 +159,7 @@ export const pt = {
     naturism: "Praia oficial de naturismo",
     cuisine: (list: string) => `Cozinha: ${list}`,
     food: "Combina com o jeito que vocês gostam de comer",
+    cuisineAsked: (kind: string) => `Vocês pediram ${kind}`,
     nearLodging: "Perto da sua hospedagem, para jantar sem pegar estrada de novo",
     kmFrom: (value: number, lunch: boolean) => `A ${km(value)} km ${lunch ? "do passeio da manhã" : "do programa anterior"}`,
     kmFromLodging: (value: number) => `A ${km(value)} km da hospedagem`,
@@ -183,8 +186,10 @@ export const pt = {
     hop: (minutes: number) => `~${minutes} min do programa anterior`,
     accessCrossing: "Só de barco ou por trilha: o tempo acima vai até o ponto de saída; a travessia não está incluída (confira o horário do barco)",
     driver: "Degustação com carro: quem dirige não bebe (Lei Seca, tolerância zero). Combine o motorista ou vá de táxi",
+    noCuisineNear: (kind: string) => `Não temos nenhum lugar de ${kind} confirmado perto daqui: escolhemos o melhor por perto`,
   },
   tips: {
+    checkMenu: "Confira o cardápio: nem todo restaurante informa o que serve, então não dá para garantir que fique de fora",
     cafeNearby: (name: string, meters: number) => `Para um café perto da hospedagem: ${name}, a ~${meters} m`,
     colonialLight: "O café colonial é farto: deixe o jantar leve, ou troque por um lanche",
     sweets: (name: string, meters: number, _beach: string) => `Sorvete por perto: ${name}, a ${meters >= 1000 ? `~${(meters / 1000).toFixed(1).replace(".", ",")} km` : `~${meters} m`} da praia`,

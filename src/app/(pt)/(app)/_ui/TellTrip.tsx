@@ -12,6 +12,7 @@ import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { pendingQuiz } from "@/prototype/quiz";
 import { understand } from "@/prototype/understand";
 import { clearTell, readTellDraft, saveTell, saveTellDraft } from "./tell-store";
+import { glideToTell, TELL_ID } from "./tell-glide";
 import { useDictation } from "./useDictation";
 import s from "../prototipo.module.css";
 
@@ -26,6 +27,15 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
   const id = useId();
   const [text, setText] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // Arriving on /#conte (the footer, from another page) or the hash changing on the home: glide up and focus.
+  useEffect(() => {
+    const go = () => {
+      if (location.hash === `#${TELL_ID}`) requestAnimationFrame(() => glideToTell());
+    };
+    go();
+    addEventListener("hashchange", go);
+    return () => removeEventListener("hashchange", go);
+  }, []);
   const [busy, setBusy] = useState(false);
   // Back on the home page, the text is still there (this tab only); emptied, it is forgotten.
   const [restored, setRestored] = useState(false);
@@ -122,7 +132,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
 
   return (
     <form
-      id="conte"
+      id={TELL_ID}
       className={s.tell}
       onSubmit={(e) => {
         e.preventDefault();

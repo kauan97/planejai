@@ -28,6 +28,7 @@ Vem do [prompt-mestre.md](prompt-mestre.md).
 - **D1 (06/12/2026):** o tech lead liberou usar o D1 para o que fizer sentido (link curto, reportes, avaliações), sem dado pessoal e com prazo de validade; desenho em `docs/desenho-d1-gravacao.md`.
 - **Entrevista de 07/12/2026 (plano aplicado; ver `docs/CONTEXTO.md`):**
   - **Estado novo na URL:** `meses` (janela de meses), `feriado`, `sol`, `gest` e `inclui`; desde 08/12/2026 também `ida` e `volta` (período de saída e volta, "unknown" = Me recomende; `chega`/`parte` da reserva sempre ganham).
+  - **Culinária (10/12/2026):** `cozinha` e `semcozinha` na URL, perguntadas no Personalizar (só cozinhas com 3+ lugares) e lidas no "Conte sua viagem"; no motor, um jantar por dia no máximo e metade das noites; o evitar sempre com "confira o cardápio" (a tag `cuisine` cobre 8–21% dos restaurantes, então nunca é garantia).
   - **Gestante (`gest=1`):** é dado sensível. Nunca vai para o D1, `/api/evento` ou link curto. No motor, segue as regras de criança pequena, sem trilha nem degustação.
   - **Caixa de datas:** "janela + feriadão", com `candidatePeriods` em `dates.ts` e o clima mensal em `RUNTIME_CLIMATE`.
   - **"Incluir" no Personalizar:** só tipos com pelo menos 1 item curado em `experiences.json`.
@@ -411,7 +412,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 - `npm run preview`: build com OpenNext e roda local no runtime do Workers.
 - `npm run deploy`: build e deploy no Workers. Exige `wrangler login` na conta pessoal da Cloudflare.
 - `npm test`, `npm run typecheck`, `npm run data:validate`: rode os três antes de considerar uma entrega pronta.
-- `npm run qa:layout`: as duas jornadas (roteiro e artigos) em WebKit, Chromium e Firefox, de 320 a 1440 px (iPhone SE/12/Pro Max, iPad, Androids, desktop), procurando rolagem lateral, sobreposição, controle cortado e texto vazando. Obrigatório em toda mudança visual, com zero problemas (02/12/2026). O WebKit no Linux precisa, uma vez, de `sudo apt-get install -y libevent-2.1-7t64 libavif16`; o script limpa as variáveis do VS Code em snap, que quebravam o WebKit.
+- `npm run qa:layout`: as duas jornadas (roteiro e artigos) em WebKit, Chromium e Firefox, de 320 a 1440 px (iPhone SE/12/Pro Max, iPad, Androids, desktop, iPhone 375×660), procurando rolagem lateral, sobreposição, controle cortado, texto vazando e, desde 10/12/2026, controle sozinho na linha, rótulo curto quebrado, conector entre paradas fora do meio e focável escondido na prévia. Inclui estados (depois de uma troca, dia recolhido e aberto) e o tema escuro; `QA_ONLY` e `QA_DEVICE` filtram. Obrigatório em toda mudança visual, com zero problemas (02/12/2026). O WebKit no Linux precisa, uma vez, de `sudo apt-get install -y libevent-2.1-7t64 libavif16`; o script limpa as variáveis do VS Code em snap, que quebravam o WebKit.
 - `npm run qa:journey`: percorre a jornada no Chrome headless (precisa do `npm run dev` rodando) e grava relatório e prints em `.cache/qa/<data>/`.
 - `npm run -s eval:personas`: mede o "Conte sua viagem" contra os textos das 5 personas.
 - `npm run data:overture -- --dest=<id>`: importa lugares do Overture Maps (depois, `npm run data:runtime`).

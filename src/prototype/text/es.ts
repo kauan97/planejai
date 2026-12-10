@@ -22,6 +22,7 @@ export const es: DomainText = {
     mexican: "mexicana", portuguese: "portuguesa", coffee_shop: "café", vegetarian: "vegetariana", vegan: "vegana",
     arab: "árabe", chinese: "china", french: "francesa", international: "internacional", oysters: "ostras", ice_cream: "helado",
   },
+  cuisinePref: { japanese: "comida japonesa", pizza_pasta: "pizza y pastas", steak_house: "parrilla", burger: "hamburguesas", seafood: "mariscos" },
   wind: { N: "norte", NE: "noreste", E: "este", SE: "sudeste", S: "sur", SW: "sudoeste", W: "oeste", NW: "noroeste" },
   regions: {
     florianopolis: { norte: "Norte de la Isla", leste: "Este de la Isla", lagoa: "Lagoa da Conceição", sul: "Sur de la Isla", centro: "Centro", continente: "Continente" },
@@ -193,6 +194,7 @@ export const es: DomainText = {
     naturism: "Playa nudista oficial",
     cuisine: (list: string) => `Cocina: ${list}`,
     food: "Va con la forma en que les gusta comer",
+    cuisineAsked: (kind: string) => `Pidieron ${kind}`,
     nearLodging: "Cerca de tu alojamiento, para cenar sin manejar de noche",
     kmFrom: (value: number, lunch: boolean) => `A ${km(value)} km ${lunch ? "del paseo de la mañana" : "de la actividad anterior"}`,
     kmFromLodging: (value: number) => `A ${km(value)} km del alojamiento`,
@@ -218,8 +220,10 @@ export const es: DomainText = {
     hop: (minutes: number) => `~${minutes} min de la actividad anterior`,
     accessCrossing: "Solo en barco o por sendero: el tiempo de arriba llega hasta el punto de salida; el cruce no está incluido (revisá el horario del barco)",
     driver: "Degustación con auto: quien maneja no toma (en Brasil la tolerancia es cero). Acuerden quién maneja o vayan en taxi",
+    noCuisineNear: (kind: string) => `No tenemos ningún lugar de ${kind} confirmado cerca de acá: elegimos lo mejor que hay cerca`,
   },
   tips: {
+    checkMenu: "Revisá la carta: no todos los restaurantes informan lo que sirven, así que no podemos garantizar que quede afuera",
     cafeNearby: (name: string, meters: number) => `Para un café cerca del alojamiento: ${name}, a ~${meters} m`,
     colonialLight: "El café colonial es abundante: cená liviano, o cambiá la cena por algo chico",
     sweets: (name: string, meters: number, _beach: string) => `Helado cerca: ${name}, a ${meters >= 1000 ? `~${(meters / 1000).toFixed(1).replace(".", ",")} km` : `~${meters} m`} de la playa`,

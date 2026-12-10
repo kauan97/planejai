@@ -274,12 +274,18 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await check(b, "Roteiro carregou (dias e paradas)", async () => ({ ok: (await b.ev(`document.querySelectorAll("section[id^=dia-]").length`)) === 4, detail: await names() }));
   // Phones (07/12/2026): days 2+ start as a preview; "Dia 3" in the day bar opens the day before the jump.
   await check(b, "Celular: dias 2+ recolhidos com prévia, Dia 3 na barra abre o dia", async () => {
-    const previews = await b.ev(`document.querySelectorAll("section[id^=dia-] [class*=dayPreview]").length`);
+    // The preview (09/12/2026): the first stop shows faded, its controls are inert, "Ver dia completo" opens it.
+    const previews = await b.ev(`[...document.querySelectorAll("section[id^=dia-] [class*=dayPreview]")].filter((x) => /Ver dia completo/.test(x.textContent) && x.closest("section").querySelector("[class*=timeline][inert] [id^=parada-]")).length`);
     await b.ev(`document.querySelector("a[href='#dia-3']")?.click()`);
     const opened = await b.until(`!document.querySelector("#dia-3")?.className.includes("dayCollapsed")`);
     await wait(800);
     await b.shot("roteiro-dia-3-aberto");
     return { ok: previews >= 2 && opened, detail: `${previews} prévias` };
+  });
+  await check(b, "Celular: \"Ver dia completo\" abre o Dia 2 e tira o inert", async () => {
+    await b.ev(`document.querySelector("#dia-2 [class*=dayPreview]")?.click()`);
+    const opened = await b.until(`!document.querySelector("#dia-2")?.className.includes("dayCollapsed") && !document.querySelector("#dia-2 [inert]")`);
+    return { ok: opened, detail: opened ? "aberto" : "continua recolhido" };
   });
   await check(b, "Celular: Resumo e Orçamento fechados com uma linha", async () => ({
     ok: (await b.ev(`document.querySelector("#resumo")?.className.includes("sectionCollapsed") && document.querySelector("#orcamento")?.className.includes("sectionCollapsed")`)) === true,
@@ -613,6 +619,29 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const ok = await b.until(`!!document.querySelector("[aria-labelledby=avaliar-titulo] textarea")`, 5000);
     await b.shot("roteiro-avaliar");
     return { ok, detail: ok ? "nota 4, comentário aberto" : "sem o campo de comentário" };
+  });
+  // The footer links (09/12/2026, tech lead): "Montar meu roteiro" opens a clean form at the top with "Me recomende";
+  // "Conte sua viagem" glides to the text box and focuses it, from a guide and from the home itself.
+  const footerLink = (name) => `(() => { scrollTo(0, document.body.scrollHeight); [...document.querySelectorAll("footer a")].find((a) => a.textContent.trim() === "${name}")?.click(); })()`;
+  await b.go("/destinos/florianopolis/o-que-fazer");
+  await b.ev(footerLink("Montar meu roteiro"));
+  await b.until(`location.pathname === "/planejar"`, 10000);
+  await check(b, "Rodapé: Montar meu roteiro abre o formulário no topo, com Me recomende", async () => {
+    const ok = await b.until(`scrollY === 0 && [...document.querySelectorAll("[aria-pressed=true]")].some((x) => /Me recomende/.test(x.textContent))`, 10000);
+    return { ok, detail: await b.ev(`location.search + " · scrollY " + scrollY`) };
+  });
+  await b.go("/destinos/florianopolis/o-que-fazer");
+  await b.ev(footerLink("Conte sua viagem"));
+  await b.until(`location.pathname === "/"`, 10000);
+  await check(b, "Rodapé: Conte sua viagem (de um guia) foca a caixa de texto", async () => {
+    const ok = await b.until(`document.activeElement?.tagName === "TEXTAREA"`, 8000);
+    return { ok, detail: await b.ev(`document.activeElement?.tagName`) };
+  });
+  await b.ev(`document.activeElement?.blur(); scrollTo(0, 0)`);
+  await b.ev(footerLink("Conte sua viagem"));
+  await check(b, "Rodapé: Conte sua viagem (na home) rola e foca a caixa de texto", async () => {
+    const ok = await b.until(`document.activeElement?.tagName === "TEXTAREA" && (() => { const top = document.getElementById("conte").getBoundingClientRect().top; return top >= 0 && top < 200; })()`, 8000);
+    return { ok, detail: await b.ev(`document.activeElement?.tagName + " · topo " + Math.round(document.getElementById("conte").getBoundingClientRect().top)`) };
   });
   await b.go("/destinos/florianopolis");
   await check(b, "Conteúdo: hub de Floripa lista os guias, sem rolagem lateral", async () => {

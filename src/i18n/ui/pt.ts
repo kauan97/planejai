@@ -458,7 +458,7 @@ export const ui = {
     ideasTitle: "Ideias para encaixar",
     unplaced: (names: string, n: number) => `Não coube no roteiro: ${names}. ${n === 1 ? "Ficou" : "Ficaram"} em Ideias, para pôr num dia quando quiser.`,
     seeIdeas: "Ver Ideias",
-    openDay: "Ver o dia",
+    openDay: "Ver dia completo",
     book: {
       title: "Reservar sua viagem",
       progress: (done: number, total: number) => `${done} de ${total} ${total === 1 ? "pronto" : "prontos"}`,
@@ -471,7 +471,6 @@ export const ui = {
     openSection: "Abrir",
     summaryPeek: "Clima, chegada, onde ficar e como se locomover",
     overShort: "acima do orçamento",
-    morePreview: (n: number) => `+${n}`,
     allDaysOpen: "Abrir todos os dias",
     allDaysClose: "Recolher os dias",
     unplacedTag: " · não coube",

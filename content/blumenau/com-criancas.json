@@ -3,7 +3,7 @@
   "pagina": "com-criancas",
   "tipo": "o-que-fazer",
   "title": "Blumenau com crianças: passeios, museus, parques e Pomerode",
-  "description": "Blumenau com crianças: Locomotiva Macuca, Museu da Água, Parque Ramiro Ruediger, zoológico de Pomerode, programa de chuva e a Oktoberfest com os pequenos.",
+  "description": "Blumenau com crianças: Locomotiva Macuca, Museu Fritz Müller, Parque Ramiro Ruediger, zoológico de Pomerode, programa de chuva e a Oktoberfest.",
   "h1": "Blumenau com crianças: passeios, museus e Pomerode",
   "queryAlvo": "blumenau com crianças",
   "publicadoEm": "2026-12-25",
@@ -35,11 +35,6 @@
       "consultadoEm": "2026-12-09"
     },
     {
-      "nome": "Which Museum: Museu da Água de Blumenau, na primeira estação de tratamento de água da cidade",
-      "url": "https://whichmuseum.com/museum/museu-da-agua-blumenau-23319",
-      "consultadoEm": "2026-12-09"
-    },
-    {
       "nome": "NSC Total, 02/09/2024: Parque Ramiro Ruediger completa 30 anos (lago, parquinho, pista)",
       "url": "https://www.nsctotal.com.br/?p=7269894",
       "consultadoEm": "2026-12-09"
@@ -50,13 +45,8 @@
       "consultadoEm": "2026-12-09"
     },
     {
-      "nome": "NSC Total: Oktoberfest Blumenau para crianças (regras, Espaço Família, pulseira de identificação)",
+      "nome": "NSC Total, 17/08/2026: Oktoberfest 2026 com crianças (regras da Vara da Infância, entrada até 12 anos, pulseira, Espaço Família, desfile gratuito na Rua XV)",
       "url": "https://www.nsctotal.com.br/?p=8005974",
-      "consultadoEm": "2026-12-09"
-    },
-    {
-      "nome": "NSC Total: museus em Blumenau (Museu Hering com jardim de Burle Marx no telhado, Museu da Família Colonial)",
-      "url": "https://www.nsctotal.com.br/?p=7886261",
       "consultadoEm": "2026-12-09"
     },
     {
@@ -69,10 +59,30 @@
       "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
       "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 28/04/2026: museus de Blumenau (Museu Hering com entrada gratuita, Hering Experience com agendamento, jardim de Burle Marx; Museu da Cerveja na Praça Hercílio Luz, com fim de visita de frente para o Rio Itajaí-Açu)",
+      "url": "https://www.nsctotal.com.br/?p=7886261",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 23/06/2026: Casa Fritz Müller reabre em 25/06, fechada desde 2022, com o Museu de Ecologia entre os três espaços",
+      "url": "https://www.nsctotal.com.br/?p=7952570",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 01/09/2026: Rio Itajaí-Açu chega a 7,48 m em Blumenau, alta de 4,52 m em 24 horas, segundo o AlertaBlu",
+      "url": "https://www.nsctotal.com.br/?p=8026370",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Ministério da Integração e do Desenvolvimento Regional, boas práticas (fev/2022): AlertaBlu, aplicativo de monitoramento e alerta da Defesa Civil de Blumenau",
+      "url": "https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/boas-praticas/001_boaspraticas_monitoramentoalerta_aplicativo_alertablu_blumenau_sc_fev2022.pdf",
+      "consultadoEm": "2026-12-09"
     }
   ],
   "resumo": [
-    "Base no **Centro**: Macuca, Museu da Água e Vapor Blumenau ficam a poucos passos um do outro.",
+    "Base no **Centro**: Macuca, Vapor Blumenau e o Museu Fritz Müller ficam perto um do outro.",
     "Pomerode rende um dia inteiro: zoológico de manhã, Museu do Brinquedo e chocolate à tarde.",
     "Chove muito no verão do Vale: deixe os museus de reserva e a Oktoberfest para ir de dia."
   ],
@@ -85,10 +95,9 @@
     {
       "tipo": "lugares",
       "titulo": "Passeios no Centro de Blumenau com crianças",
-      "intro": "A **Locomotiva Macuca**, a mais famosa da cidade, foi restaurada e hoje fica na Estação Unifique, uma réplica em enxaimel da primeira estação de trem da cidade, com parquinho, relógio de flores e espaço pet ao lado. A poucos minutos dali, morro acima no Boa Vista, o **Museu da Água** ocupa a primeira estação de tratamento de água da cidade, tem entrada gratuita e um mirante sobre o Centro e o Rio Itajaí-Açu; um diretório listou o museu como fechado, então confirme antes de subir. Na beira-rio da Ponta Aguda, o **Vapor Blumenau**, um barco a vapor antigo, é parada de dez minutos. Para criança curiosa com bicho, o **Museu de Ecologia Fritz Müller** guarda insetos, animais taxidermizados, fósseis e minerais, com entrada gratuita.",
+      "intro": "A **Locomotiva Macuca**, a mais famosa da cidade, foi restaurada e, desde a inauguração em 2023, fica na Estação Unifique, uma réplica em enxaimel da primeira estação de trem da cidade, com parquinho, relógio de flores e espaço pet ao lado; confirme os horários antes de ir. Na beira-rio da Ponta Aguda, o **Vapor Blumenau**, um barco a vapor antigo, é parada rápida para foto. Para criança curiosa com bicho, o **Museu de Ecologia Fritz Müller**, reaberto em junho de 2026, guarda insetos, animais taxidermizados, fósseis e minerais, com entrada gratuita, segundo o OpenStreetMap.",
       "ids": [
         "locomotiva-macuca",
-        "museu-da-agua",
         "vapor-blumenau",
         "casa-fritz-muller",
         "museu-hering"
@@ -126,17 +135,17 @@
     {
       "tipo": "texto",
       "titulo": "Programa de chuva com crianças em Blumenau",
-      "md": "Dia de chuva tem saída coberta perto do Centro. O **Museu Hering**, no Bom Retiro, tem entrada gratuita, recursos de acessibilidade e um jardim de Burle Marx no telhado. O **Museu da Família Colonial** reúne três casas tombadas, com acervo das famílias que colonizaram a cidade. Os pavilhões do **Parque Vila Germânica** são cobertos, mas só valem quando há evento: confira a agenda. Em Pomerode, Museu do Brinquedo, Museu do Automóvel e o Museu Interativo Brasil Alemanha resolvem uma tarde inteira sem sair da área central.\n\nOs museus e o zoológico aceitam animal de estimação; confirme na entrada as regras de guia e o que vale para cada espaço. Dias e horários dos museus mudam: confira no site oficial antes de sair."
+      "md": "Dia de chuva tem saída coberta perto do Centro. O **Museu Hering**, no Bom Retiro, tem entrada gratuita, recursos de acessibilidade e um jardim de Burle Marx no telhado; o Hering Experience pede agendamento prévio no site da Fundação Hermann Hering. O **Museu da Família Colonial** reúne três casas tombadas, com acervo das famílias que colonizaram a cidade. Os pavilhões do **Parque Vila Germânica** são cobertos, mas só valem quando há evento: confira a agenda. Em Pomerode, Museu do Brinquedo, Museu do Automóvel e o Museu Interativo Brasil Alemanha resolvem uma tarde inteira sem sair da área central.\n\nCom pet, pergunte antes em cada museu e no zoológico: a regra muda de lugar para lugar. Dias e horários dos museus mudam: confira no site oficial antes de sair.\n\nDepois de chuva forte, o Itajaí-Açu sobe rápido: em 1º de setembro de 2026, o rio passou de 7 m em Blumenau, com alta de 4,5 m em 24 horas. Nesses dias, troque passeio ao ar livre por museu e acompanhe o AlertaBlu, da Defesa Civil de Blumenau."
     },
     {
       "tipo": "dicas",
       "titulo": "Oktoberfest com crianças",
       "itens": [
-        "A festa ocupa o Parque Vila Germânica em outubro; menores de 16 anos só entram com um familiar responsável, segundo a Vara da Infância de Blumenau.",
-        "Com criança pequena, vá de dia e em dia de semana: à noite e nos sábados os pavilhões lotam, e o trânsito perto da Vila trava.",
+        "A festa ocupa o Parque Vila Germânica em outubro. Nas regras de 2026, menores de 16 anos só entravam com um familiar responsável, segundo a Vara da Infância de Blumenau, e crianças de até 12 anos acompanhadas de adulto não pagavam entrada. As regras podem mudar em 2027: confira no site oficial.",
+        "Com criança pequena, prefira ir de dia e, se der, em dia de semana.",
         "Ao chegar, leve a criança à equipe de voluntários para a pulseira com o contato do responsável; o serviço é gratuito.",
-        "Carrinho de bebê, comida e mamadeira entram sem restrição específica, e o parque tem fraldários e um Espaço Família para amamentar.",
-        "Se o barulho dos pavilhões for demais, o desfile na Rua XV de Novembro é a alternativa ao ar livre.",
+        "Em 2026, carrinho de bebê, comida e mamadeira entravam sem restrição específica, e o parque tinha fraldários e um Espaço Família para amamentar.",
+        "Se o barulho dos pavilhões for demais, o desfile na Rua XV de Novembro, de acesso gratuito, mostra a festa às crianças ao ar livre.",
         "A hospedagem esgota cedo em outubro: reserve antes e veja os bairros em [onde ficar em Blumenau](/destinos/blumenau/onde-ficar)."
       ]
     },
@@ -146,7 +155,7 @@
       "itens": [
         "Até 10 anos ou 1,45 m, a criança vai no banco de trás, em cadeirinha ou assento de elevação (Código de Trânsito, art. 64): se alugar carro, reserve o item junto.",
         "Pomerode fica a cerca de 30 km do Centro: saia cedo para pegar o zoológico na parte mais fresca do dia.",
-        "O Spitzkopf, no Garcia, é trilha longa até o cume, com visita só em algumas manhãs de fim de semana: o planejador só sugere a partir de 8 anos.",
+        "O Spitzkopf, no sul da cidade, é trilha longa até o cume; em 2023 a visita era só nas manhãs de fim de semana (confirme antes). O planejador só sugere a trilha a partir de 8 anos.",
         "A cervejaria Schornstein não recebe menores na fábrica; o roteiro cervejeiro está no guia de [cervejarias em Blumenau](/destinos/blumenau/cervejarias).",
         "Para encaixar o resto da viagem, veja [o que fazer em Blumenau](/destinos/blumenau/o-que-fazer); se for seguir para o litoral, o guia do [Beto Carrero World](/destinos/balneario-camboriu/beto-carrero) ajuda a planejar o parque."
       ]

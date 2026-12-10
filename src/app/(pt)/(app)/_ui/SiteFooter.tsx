@@ -4,6 +4,7 @@ import { uiOf } from "@/i18n/server";
 import { footerAreas, GUIDES_PATH } from "@/content/pages";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
+import { TellTripLink } from "./TellTripLink";
 import s from "../prototipo.module.css";
 
 /**
@@ -47,7 +48,8 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             <h2 className={s.footerTitle}>{t.plan}</h2>
             <ul>
               <li>
-                <Link href={localePath(lang, "/planejar")} prefetch={false}>
+                {/* A clean form with "Me recomende" (09/12/2026): bare /planejar fell on the default destination, Floripa. */}
+                <Link href={`${localePath(lang, "/planejar")}?destino=auto`} prefetch={false}>
                   {t.buildTrip}
                 </Link>
               </li>
@@ -55,9 +57,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                   nothing on the home). Spanish has no free text yet (stage E4), so no item there. */}
               {lang === "pt" && (
                 <li>
-                  <Link href="/#conte" prefetch={false}>
-                    {t.tellTrip}
-                  </Link>
+                  <TellTripLink>{t.tellTrip}</TellTripLink>
                 </li>
               )}
             </ul>

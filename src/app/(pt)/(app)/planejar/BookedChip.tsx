@@ -66,7 +66,7 @@ export function BookedChip({ trip, update, icons }: { trip: TripParams; update: 
         </strong>
         <button
           type="button"
-          className={`${s.linkBtn} ${s.small} ${s.tapTarget}`}
+          className={`${s.linkBtn} ${s.small} ${s.tapTarget} ${s.nowrap}`}
           onClick={() => {
             setOpen(false);
             setNote(null);

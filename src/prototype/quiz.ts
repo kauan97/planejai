@@ -6,7 +6,7 @@
  */
 import { DESTINATIONS } from "../data/destinations";
 import type { TripParams } from "./params";
-import type { Include } from "./trip";
+import type { Cuisine, Include } from "./trip";
 import type { Lang } from "../i18n/lang";
 
 export type QuizOption = {
@@ -323,15 +323,43 @@ export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt", part
 /** The other 6 questions: the itinerary's "Ajustar o roteiro" panel. */
 /** What the living "Personalizar" options look at (the trip itself): who goes, how they move, how long, how much. */
 export type TuneContext = Party &
-  Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias">> & {
+  Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias" | "cozinha" | "semcozinha">> & {
     /** "Incluir" kinds this destination has curated places for (engine `includeOptions`); none → no "Incluir". */
     includes?: readonly Include[];
+    /** Kinds of food with 3+ places here (engine `cuisineOptions`); none → no food questions. */
+    cuisines?: readonly Cuisine[];
     /** The traveler lives at the destination: no way there or back to time. */
     local?: boolean;
   };
 
-const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir: QuizScreen; soneca: QuizScreen; folga: QuizScreen; inclui: QuizScreen; ida: QuizScreen; volta: QuizScreen }> = {
+const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir: QuizScreen; soneca: QuizScreen; folga: QuizScreen; inclui: QuizScreen; ida: QuizScreen; volta: QuizScreen; cozinha: QuizScreen; semcozinha: QuizScreen }> = {
   pt: {
+    cozinha: {
+      key: "cozinha",
+      title: "O que vocês gostam de comer",
+      subtitle: "Até 3. Entram em alguns jantares, quando houver um perto.",
+      multi: { max: 3 },
+      options: [
+        { value: "japanese", label: "Japonês", emoji: "🍣" },
+        { value: "pizza_pasta", label: "Pizza e massas", emoji: "🍕" },
+        { value: "steak_house", label: "Churrascaria", emoji: "🥩" },
+        { value: "burger", label: "Hambúrguer", emoji: "🍔" },
+        { value: "seafood", label: "Frutos do mar", emoji: "🦐" },
+      ],
+    },
+    semcozinha: {
+      key: "semcozinha",
+      title: "Preferem evitar",
+      subtitle: "Nem todo restaurante informa o que serve: confira o cardápio.",
+      multi: { max: 2 },
+      options: [
+        { value: "japanese", label: "Japonês", emoji: "🍣" },
+        { value: "pizza_pasta", label: "Pizza e massas", emoji: "🍕" },
+        { value: "steak_house", label: "Churrascaria", emoji: "🥩" },
+        { value: "burger", label: "Hambúrguer", emoji: "🍔" },
+        { value: "seafood", label: "Frutos do mar", emoji: "🦐" },
+      ],
+    },
     gratis: { key: "gratis", title: "Programas pagos", options: [{ value: "free", label: "Prefiro os grátis", emoji: "🆓" }] },
     trilha: { key: "trilha", title: "Trilhas", options: [{ value: "leve", label: "Leves", emoji: "🚶" }, { value: "media", label: "Médias", emoji: "🥾" }, { value: "pesada", label: "Puxadas", emoji: "⛰️" }] },
     dirigir: { key: "dirigir", title: "Dirigir à noite", options: [{ value: "sem_noite", label: "Prefiro evitar", emoji: "🌙" }] },
@@ -371,6 +399,32 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     },
   },
   es: {
+    cozinha: {
+      key: "cozinha",
+      title: "Qué les gusta comer",
+      subtitle: "Hasta 3. Entran en algunas cenas, si hay una cerca.",
+      multi: { max: 3 },
+      options: [
+        { value: "japanese", label: "Japonesa", emoji: "🍣" },
+        { value: "pizza_pasta", label: "Pizza y pastas", emoji: "🍕" },
+        { value: "steak_house", label: "Parrilla", emoji: "🥩" },
+        { value: "burger", label: "Hamburguesas", emoji: "🍔" },
+        { value: "seafood", label: "Mariscos", emoji: "🦐" },
+      ],
+    },
+    semcozinha: {
+      key: "semcozinha",
+      title: "Prefieren evitar",
+      subtitle: "No todos los restaurantes informan lo que sirven: revisá la carta.",
+      multi: { max: 2 },
+      options: [
+        { value: "japanese", label: "Japonesa", emoji: "🍣" },
+        { value: "pizza_pasta", label: "Pizza y pastas", emoji: "🍕" },
+        { value: "steak_house", label: "Parrilla", emoji: "🥩" },
+        { value: "burger", label: "Hamburguesas", emoji: "🍔" },
+        { value: "seafood", label: "Mariscos", emoji: "🦐" },
+      ],
+    },
     gratis: { key: "gratis", title: "Programas pagos", options: [{ value: "free", label: "Prefiero los gratis", emoji: "🆓" }] },
     trilha: { key: "trilha", title: "Senderos", options: [{ value: "leve", label: "Livianos", emoji: "🚶" }, { value: "media", label: "Medios", emoji: "🥾" }, { value: "pesada", label: "Exigentes", emoji: "⛰️" }] },
     dirigir: { key: "dirigir", title: "Manejar de noche", options: [{ value: "sem_noite", label: "Prefiero evitarlo", emoji: "🌙" }] },
@@ -435,5 +489,13 @@ export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?
     // "Ida e volta" (08/12/2026): only when there is a trip to make (a local traveler has no leg to time).
     ...(ctx.dias >= 2 && !ctx.local ? [X.ida, X.volta] : []),
     ...(ctx.includes?.length ? [{ ...X.inclui, options: X.inclui.options.filter((o) => ctx.includes!.includes(o.value as Include)) }] : []),
+    // Food (09/12/2026): only the kinds this destination has 3+ places of.
+    ...(ctx.cuisines?.length
+      ? [X.cozinha, X.semcozinha].map((q) => {
+          // A kind marked in one list never shows in the other (liked and skipped at once makes no sense).
+          const other = (q.key === "cozinha" ? ctx.semcozinha : ctx.cozinha) ?? [];
+          return { ...q, options: q.options.filter((o) => ctx.cuisines!.includes(o.value as Cuisine) && !other.includes(o.value as Cuisine)) };
+        })
+      : []),
   ];
 }

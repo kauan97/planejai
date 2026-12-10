@@ -8,6 +8,7 @@
  *   npm run qa:layout                     # against http://localhost:3000 (npm run dev, or QA_URL)
  *   QA_URL=http://localhost:8787 npm run qa:layout      # the production build (npm run preview)
  *   QA_ONLY=roteiro npm run qa:layout     # screens whose name contains "roteiro"
+ *   QA_DEVICE=iPhone npm run qa:layout    # devices whose name contains "iPhone"
  *
  * Checks on each screen × device:
  *   1. no sideways scroll;
@@ -16,7 +17,15 @@
  *   3. no control cut by the screen edge (outside horizontal scrollers);
  *   4. no text spilling out of a nowrap button, chip or badge;
  *   4c. no controls covering each other over the same photo or card, and no icon alone on a line;
+ *   6. no control left alone on the last line of a wrapping row of 2–4 controls ("Ajuda" under
+ *      "Personalizar" and "Desfazer", 09/12/2026); a row may opt out with data-qa-wrap="ok";
+ *   7. no short button label (≤ 24 characters) broken over two lines;
+ *   8. a connector between two cards (data-qa-link) sits halfway between them (±6 px) and its rail
+ *      (data-qa-rail) lines up with the cards' markers (data-qa-dot, ±3 px);
+ *   9. a collapsed preview (data-qa-preview) keeps nothing focusable in its hidden part (inert);
  *   5. (warning) touch targets under 32 px on phones.
+ * States (09/12/2026): also after a swap (Desfazer on the bar), with day 2 collapsed and opened, in the
+ * dark theme, and on a 375×660 phone (Safari with its bars showing).
  * Output: .cache/qa/layout/<timestamp>/report.md and an annotated full-page screenshot per failure.
  * Exit code 1 on any failure. WebKit needs two system libraries on Linux (see the warning it prints).
  */
@@ -26,11 +35,14 @@ import { chromium, devices, firefox, webkit } from "playwright";
 
 const BASE = (process.env.QA_URL ?? "http://localhost:3000").replace(/\/$/, "");
 const ONLY = process.env.QA_ONLY ?? "";
+const DEVICE = process.env.QA_DEVICE ?? ""; // devices whose name contains it, e.g. QA_DEVICE=iPhone
 const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 const OUT = join(".cache", "qa", "layout", stamp);
 mkdirSync(OUT, { recursive: true });
 
 const TRIP = "destino=florianopolis&de=4106902&dias=4&mes=1&adultos=2&criancas=5,9&categoria=conforto";
+// Many Personalizar answers: the badge reaches two digits, the widest bar (09/12/2026).
+const TUNED = `${TRIP}&ritmo=calm&comida=raiz,local&noite=quiet&ocasiao=family&lugares=beach,nature&manha=early&transp=rental_car&conhece=first`;
 const URUBICI = "destino=urubici&de=4106902&dias=4&mes=5&adultos=2&lugares=nature&categoria=conforto";
 
 /** Devices: Playwright's descriptors (viewport, DPR, touch, user agent), each on its real engine. */
@@ -46,6 +58,8 @@ const MATRIX = [
   { name: "Desktop 1440", engine: "chromium", device: { viewport: { width: 1440, height: 900 } } },
   { name: "Firefox 1440", engine: "firefox", device: { viewport: { width: 1440, height: 900 } } },
   { name: "Firefox celular", engine: "firefox", device: { viewport: { width: 390, height: 844 } } },
+  // Safari with its address and tab bars showing (09/12/2026): the screen the tech lead actually sees.
+  { name: "iPhone barras 375x660", engine: "webkit", device: { ...devices["iPhone 12"], viewport: { width: 375, height: 660 } } },
 ];
 
 /** Screens of both journeys; `ready` waits for client-rendered content, `act` opens menus and panels. */
@@ -99,6 +113,55 @@ const SCREENS = [
     act: async (p) => p.evaluate(() => document.getElementById("resumo")?.scrollIntoView({ block: "start" })),
   },
   { name: "roteiro-urubici", path: `/roteiro?${URUBICI}`, ready: "[id^=parada-]", timeout: 30000 },
+  // States the tech lead hit on an iPhone (09/12/2026): the bar after an edit, day 2 collapsed and opened.
+  {
+    name: "roteiro-trocado",
+    path: `/roteiro?${TUNED}`,
+    ready: "[id^=parada-]",
+    timeout: 30000,
+    act: async (p) => {
+      await p.evaluate(() => {
+        document.querySelector("[aria-label^='Trocar ']")?.click();
+      });
+      await p.waitForTimeout(600);
+      // A swap that edits a pinned stop asks first: confirm it.
+      await p.evaluate(() => [...document.querySelectorAll("[id^=confirmar-] button")].find((x) => /Trocar/.test(x.textContent || ""))?.click());
+      await p.waitForTimeout(800);
+      await p.evaluate(() => document.querySelector("[class*=tripToolbar]")?.scrollIntoView({ block: "center" }));
+    },
+  },
+  {
+    name: "roteiro-dia2",
+    path: `/roteiro?${TRIP}`,
+    ready: "[id^=parada-]",
+    timeout: 30000,
+    act: async (p) => p.evaluate(() => document.getElementById("dia-2")?.scrollIntoView({ block: "start" })),
+  },
+  {
+    name: "roteiro-dia2-aberto",
+    path: `/roteiro?${TRIP}`,
+    ready: "[id^=parada-]",
+    timeout: 30000,
+    act: async (p) => {
+      await p.evaluate(() => {
+        const day = document.getElementById("dia-2");
+        day?.querySelector("button[aria-expanded=false]")?.click();
+        day?.scrollIntoView({ block: "start" });
+      });
+      await p.waitForTimeout(400);
+    },
+  },
+  { name: "escuro-roteiro", path: `/roteiro?${TRIP}`, ready: "[id^=parada-]", timeout: 30000, dark: true },
+  {
+    name: "escuro-roteiro-dia2",
+    path: `/roteiro?${TRIP}`,
+    ready: "[id^=parada-]",
+    timeout: 30000,
+    dark: true,
+    act: async (p) => p.evaluate(() => document.getElementById("dia-2")?.scrollIntoView({ block: "start" })),
+  },
+  { name: "escuro-home", path: "/", dark: true },
+  { name: "escuro-guia", path: "/destinos/florianopolis/o-que-fazer", dark: true },
   { name: "viagens", path: "/viagens", ready: "main" },
   { name: "destinos", path: "/destinos" },
   { name: "hub-floripa", path: "/destinos/florianopolis" },
@@ -139,10 +202,13 @@ function inspect(isPhone) {
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) return false;
+    // Inert content is out of reach on purpose (a collapsed day's preview, cut off below its fade).
+    if (el.closest("[inert]")) return false;
     for (let e = el; e && e !== document.body; e = e.parentElement) {
       const s = getComputedStyle(e);
       if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false;
-      if (e.tagName === "DETAILS" && !e.open && e !== el && !el.closest("summary")) return false;
+      // A closed <details> hides all but its own summary (a summary nested deeper inside it is hidden too).
+      if (e.tagName === "DETAILS" && !e.open && e !== el && el.closest("summary")?.parentElement !== e) return false;
     }
     return true;
   };
@@ -286,6 +352,133 @@ function inspect(isPhone) {
     if (Math.abs(r.width - r.height) > 1) problems.push({ kind: "marcador ovalado", detail: `${label(el)} (${Math.round(r.width)}×${Math.round(r.height)}px)`, boxes: [box(el)] });
   }
 
+  // 6. A control alone on the last line of a short wrapping row (09/12/2026: "Ajuda" dropped under
+  // "Personalizar" and "Desfazer" on an iPhone). Rows of 2–4 controls only: a long chip list may wrap freely.
+  // Button-like only (a border or a fill): a wrapping row of plain text links reads as a list.
+  const buttonLike = (el) => {
+    const t = el.matches("a, button, summary, [role=button]") ? el : el.querySelector(":scope > a, :scope > button, :scope > summary, :scope > [role=button]");
+    if (!t) return false;
+    const st = getComputedStyle(t);
+    return parseFloat(st.borderTopWidth) > 0 || !/rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor);
+  };
+  const isCtl = buttonLike;
+  for (const row of document.querySelectorAll("body *")) {
+    if (row.closest("[data-qa-wrap=ok]")) continue;
+    const rs = getComputedStyle(row);
+    if (!rs.display.includes("flex") || rs.flexWrap !== "wrap" || rs.flexDirection.startsWith("column")) continue;
+    const items = [...row.children].filter((c) => visible(c) && isCtl(c) && !["absolute", "fixed"].includes(getComputedStyle(c).position));
+    if (items.length < 2 || items.length > 4) continue;
+    const lines = [];
+    for (const it of items) {
+      const top = Math.round(it.getBoundingClientRect().top);
+      const line = lines.find((l) => Math.abs(l.top - top) <= 4);
+      if (line) line.items.push(it);
+      else lines.push({ top, items: [it] });
+    }
+    if (lines.length < 2) continue;
+    lines.sort((a, b) => a.top - b.top);
+    const last = lines.at(-1);
+    // A lone item stretched across the row is a deliberate full-width button, not a leftover.
+    const stretched = last.items[0].getBoundingClientRect().width >= row.getBoundingClientRect().width * 0.85;
+    if (last.items.length === 1 && lines.at(-2).items.length >= 2 && !stretched)
+      problems.push({ kind: "controle sozinho na linha", detail: `${label(last.items[0])} em ${label(row)}`, boxes: [box(row)] });
+  }
+
+  // 7. A short button label broken over two lines ("Ver o dia", "Ajuda"): count the text's line boxes.
+  for (const el of document.querySelectorAll("button, summary, [role=button], a[class*=btn], a[class*=Btn], a[class*=chip], a[class*=Chip]")) {
+    if (!visible(el) || el.closest("[data-qa-wrap=ok]")) continue;
+    const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+    // Cards (a quiz option with its emoji on top, 64 px+) wrap a long label by design.
+    if (!text || text.length > 24 || el.getBoundingClientRect().height >= 64) continue;
+    // Per piece of text: an emoji stacked over its label on purpose (quiz cards) is two pieces, not a broken label.
+    let lineCount = 0;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.textContent.trim() || !visible(n.parentElement)) continue;
+      const r = document.createRange();
+      r.selectNodeContents(n);
+      const tops = [...r.getClientRects()].filter((x) => x.width > 1).map((x) => x.top).sort((x, y) => x - y);
+      // A new line starts more than half a line below.
+      const half = parseFloat(getComputedStyle(n.parentElement).fontSize) * 0.6;
+      lineCount = Math.max(lineCount, tops.reduce((c, top, i) => (i && top - tops[i - 1] > half ? c + 1 : c), tops.length ? 1 : 0));
+    }
+    if (lineCount > 1) problems.push({ kind: "rótulo quebrado", detail: label(el), boxes: [box(el)] });
+  }
+
+  // 8. A connector between two cards belongs to neither (09/12/2026: "~3 h livres" read as part of the stop
+  // below): halfway between the card above and the card below, and its rail on the cards' markers.
+  // A card's visible extent: its painted content, not its bottom padding (the stop keeps its spacing there).
+  const extent = (el) => {
+    let top = Infinity;
+    let bottom = -Infinity;
+    let who = "";
+    const take = (r, what) => {
+      if (r.width < 1 || r.height < 1) return;
+      top = Math.min(top, r.top);
+      if (r.bottom > bottom) who = what;
+      bottom = Math.max(bottom, r.bottom);
+    };
+    // What is painted, not tap areas: a 44 px summary is taller than its text.
+    const clipped = (node, r) => {
+      for (let e = node.parentElement; e && e !== el.parentElement; e = e.parentElement) {
+        const s = getComputedStyle(e);
+        if (s.overflow === "visible" && s.overflowY === "visible") continue;
+        const c = e.getBoundingClientRect();
+        if (r.bottom <= c.top + 1 || r.top >= c.bottom - 1) return true;
+      }
+      return false;
+    };
+    for (const d of el.querySelectorAll("svg, img")) {
+      if (!visible(d) || ["absolute", "fixed"].includes(getComputedStyle(d).position)) continue;
+      const r = d.getBoundingClientRect();
+      if (!clipped(d, r)) take(r, label(d.parentElement));
+    }
+    // Text sits in line boxes taller than its icons: measure the text itself too.
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.textContent.trim() || !visible(n.parentElement)) continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) if (!clipped(n.parentElement, r)) take(r, label(n.parentElement));
+    }
+    return { top, bottom, who };
+  };
+  const cards = [...document.querySelectorAll("[data-qa-card]")].filter(visible).map(extent).filter((r) => r.bottom > r.top);
+  const dots = [...document.querySelectorAll("[data-qa-dot]")].filter(visible).map((el) => el.getBoundingClientRect());
+  for (const link of document.querySelectorAll("[data-qa-link]")) {
+    if (!visible(link)) continue;
+    const r = link.getBoundingClientRect();
+    const above = cards.filter((c) => c.bottom <= r.top + 1).sort((a, b) => b.bottom - a.bottom)[0];
+    const below = cards.filter((c) => c.top >= r.bottom - 1).sort((a, b) => a.top - b.top)[0];
+    // Only the stops right next to it (a hidden or collapsed stop leaves the nearest visible one far away).
+    if (above && below && r.top - above.bottom < 80 && below.top - r.bottom < 80) {
+      const up = r.top - above.bottom;
+      const down = below.top - r.bottom;
+      if (Math.abs(up - down) > 6) problems.push({ kind: "conector fora do meio", detail: `${Math.round(up)}px acima × ${Math.round(down)}px abaixo (acima: ${above.who})`, boxes: [box(link)] });
+    }
+    const rail = link.querySelector("[data-qa-rail]");
+    if (rail && dots.length) {
+      const rr = rail.getBoundingClientRect();
+      const cx = (rr.left + rr.right) / 2;
+      const near = dots.reduce((best, d) => (Math.abs(d.top - r.top) < Math.abs(best.top - r.top) ? d : best));
+      const dx = Math.abs(cx - (near.left + near.right) / 2);
+      if (dx > 3) problems.push({ kind: "trilho desalinhado", detail: `${Math.round(dx)}px do marcador`, boxes: [box(link)] });
+    }
+  }
+
+  // 9. A collapsed preview hides its tail from the keyboard and screen readers too (inert).
+  for (const prev of document.querySelectorAll("[data-qa-preview]")) {
+    if (!visible(prev)) continue;
+    const pr = prev.getBoundingClientRect();
+    for (const f of prev.querySelectorAll("a, button, summary, input, [tabindex]")) {
+      const fr = f.getBoundingClientRect();
+      if (fr.top >= pr.bottom - 1 && fr.height > 0 && !f.closest("[inert]")) {
+        problems.push({ kind: "focável escondido na prévia", detail: label(f), boxes: [box(prev)] });
+        break;
+      }
+    }
+  }
+
   // 5. Small touch targets (warning only).
   const warnings = [];
   if (isPhone) {
@@ -348,6 +541,12 @@ async function runDevice(entry) {
     const page = await context.newPage();
     const tag = `${screen.name} · ${entry.name} (${engine})`;
     try {
+      if (screen.dark)
+        await page.addInitScript(() => {
+          try {
+            localStorage.setItem("planejai-theme", "dark");
+          } catch {}
+        });
       if (screen.saved)
         // Something saved on the device: "Minhas viagens" joins the top bar (07/12/2026, the "Montar roteiro" button was
         // cut off on an iPhone only in that state, which an empty storage never showed).
@@ -384,7 +583,7 @@ async function runDevice(entry) {
 }
 
 // Three devices at a time: fast enough, and the dev server keeps up.
-const queue = [...MATRIX];
+const queue = MATRIX.filter((d) => !DEVICE || d.name.includes(DEVICE));
 await Promise.all(
   Array.from({ length: 3 }, async () => {
     while (queue.length) await runDevice(queue.shift());

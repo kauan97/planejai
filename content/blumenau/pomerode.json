@@ -15,9 +15,9 @@
   "apoioIA": true,
   "fontes": [
     {
-      "nome": "OpenStreetMap (casas históricas do Testo Alto e do Testo Rega, museus, parques, trilhas e mirantes de Pomerode)",
+      "nome": "OpenStreetMap (casas históricas do Testo Alto e do Testo Rega, museus, cafés, parques, trilhas e mirantes de Pomerode)",
       "url": "https://www.openstreetmap.org/copyright",
-      "consultadoEm": "2026-11-09"
+      "consultadoEm": "2026-12-09"
     },
     {
       "nome": "ONU Turismo, Best Tourism Villages: Testo Alto (Rota do Enxaimel de 16 km, cerca de 50 casas enxaimel protegidas, patrimônio reconhecido pelo Iphan; 2021)",
@@ -30,7 +30,7 @@
       "consultadoEm": "2026-12-09"
     },
     {
-      "nome": "Melhores Destinos: Pomerode (apelido de cidade mais alemã do Brasil, sem definição oficial; distância de Blumenau; ônibus; Torten Paradies)",
+      "nome": "Melhores Destinos: Pomerode (apelido de cidade mais alemã do Brasil, sem definição oficial; distância de Blumenau; ônibus)",
       "url": "https://www.melhoresdestinos.com.br/pomerode.html",
       "consultadoEm": "2026-12-09"
     },
@@ -42,6 +42,16 @@
     {
       "nome": "Gazeta do Povo: como visitar a Osterfest 2026 em Pomerode (festa de fevereiro até a Páscoa)",
       "url": "https://www.gazetadopovo.com.br/santa-catarina/como-visitar-a-osterfest-2026-em-pomerode/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 18/12/2025: café colonial Mahlzeit, em casa de 1910 na Rota do Enxaimel, com abertura prevista para 2026",
+      "url": "https://www.nsctotal.com.br/?p=7760071",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Ministério da Integração e do Desenvolvimento Regional, boas práticas (fev/2022): AlertaBlu, aplicativo de monitoramento e alerta da Defesa Civil de Blumenau",
+      "url": "https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/boas-praticas/001_boaspraticas_monitoramentoalerta_aplicativo_alertablu_blumenau_sc_fev2022.pdf",
       "consultadoEm": "2026-12-09"
     }
   ],
@@ -72,7 +82,7 @@
     {
       "tipo": "lugares",
       "titulo": "Zoológico e museus no centro de Pomerode",
-      "intro": "O **Bioparque Zoo Pomerode** é o programa de meio dia com criança, com entrada paga (valores no site oficial). Perto dele, os museus são pequenos e se somam numa tarde: o **Museu do Automóvel** e o **Museu do Brinquedo**, ambos acessíveis para cadeira de rodas segundo o OpenStreetMap, o **Museu Interativo Brasil Alemanha**, a casa-museu de esculturas em madeira **Ervin Curt Teichmann** e o **Museu do Marceneiro**. Com pet, a regra muda de lugar para lugar: pergunte antes de levar o animal.",
+      "intro": "O **Bioparque Zoo Pomerode** é o programa de meio dia com criança, com entrada paga (valores no site oficial). Perto dele, os museus são pequenos e se somam numa tarde: o **Museu do Automóvel** e o **Museu do Brinquedo**, ambos acessíveis para cadeira de rodas segundo o OpenStreetMap, o **Museu Interativo Brasil Alemanha**, a casa-museu de esculturas em madeira **Ervin Curt Teichmann** e o **Museu do Marceneiro**. Com pet, pergunte antes em cada lugar, inclusive no zoológico: a regra muda de um para outro.",
       "ids": [
         "bioparque-zoo-pomerode",
         "museu-do-automovel-pomerode",
@@ -107,7 +117,7 @@
     {
       "tipo": "texto",
       "titulo": "Café colonial em Pomerode",
-      "md": "Café colonial é a refeição longa da tarde, com cucas, tortas, pães e frios da cozinha dos imigrantes. A **Torten Paradies** é um dos cafés coloniais conhecidos da cidade; no Testo Alto, o **Mahlzeit** serve café colonial numa casa histórica. Formato, dias e reserva mudam: confira no site oficial de cada um antes de ir e deixe o almoço leve nesse dia."
+      "md": "Café colonial é a refeição longa da tarde, com cucas, tortas, pães e frios da cozinha dos imigrantes. A **Torten Paradies**, no centro, é café de cozinha alemã, segundo o OpenStreetMap. No Testo Alto, o **Mahlzeit** serve café colonial numa casa histórica de 1910 e abriria em 2026, segundo a imprensa de dezembro de 2025: confirme se já está aberto. Formato, dias e reserva mudam: confira no site oficial de cada um antes de ir e deixe o almoço leve nesse dia."
     },
     {
       "tipo": "texto",
@@ -122,7 +132,8 @@
         "Com criança, comece pelo zoológico e guarde os museus para a hora do calor ou da chuva.",
         "Pergunte antes quais casas da Rota do Enxaimel abrem por dentro: muitas são moradia.",
         "Em janeiro acontece a Festa Pomerana; a Osterfest costuma ocupar de fevereiro até a Páscoa. Veja as datas do ano no site oficial.",
-        "Se for provar cerveja ou ficar para o jantar, combine quem dirige de volta para Blumenau."
+        "Se for provar cerveja ou ficar para o jantar, combine quem dirige de volta para Blumenau.",
+        "Em temporada de chuva forte, consulte o AlertaBlu, da Defesa Civil de Blumenau, antes de sair."
       ]
     },
     {

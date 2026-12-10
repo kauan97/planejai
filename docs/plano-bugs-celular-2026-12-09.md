@@ -1,5 +1,7 @@
 # Bugs do celular (09/12/2026), culinária e QA de layout que barra quebras
 
+> **Executado em 10/12/2026** (ver `docs/CONTEXTO.md`, entrada de 10/12). Fica para depois: preencher a tag `cuisine` (derivar pelo nome ou nos rascunhos) e os pontos que os revisores deixaram em aberto.
+
 ## Como retomar em outra sessão
 Abra o Claude Code na pasta do projeto e diga: "Leia docs/plano-bugs-celular-2026-12-09.md e execute o plano".
 

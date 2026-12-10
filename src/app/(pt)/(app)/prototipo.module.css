@@ -839,6 +839,13 @@
   gap: 8px;
 }
 
+/* Form chips fill their line, so the last one never sits alone in a corner (09/12/2026). */
+.chips > .chip {
+  flex: 1 1 auto;
+  justify-content: center;
+  white-space: nowrap;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;
@@ -1362,6 +1369,13 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
 }
 
+.reasonsText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .stopBody {
   display: grid;
   gap: 6px;
@@ -1433,11 +1447,14 @@
 }
 
 /* Travel or free time between two stops, drawn on the rail. */
+/* Between two stops, belonging to neither (09/12/2026: it sat pulled into the stop above and read as part of the
+   stop below): the same space above (the stop's own bottom padding) and below, the rail on the stops' dots,
+   free time and the drive as two small pills on that rail. */
 .connector {
   display: grid;
   grid-template-columns: var(--stop-time-w, 64px) 20px minmax(0, 1fr);
   column-gap: 8px;
-  margin: -12px 0 8px;
+  margin: 0 0 32px; /* the stop above ends with ~32 px of its own space (padding and line gap): the same below */
   font-size: 13px;
   color: var(--muted);
 }
@@ -1452,7 +1469,7 @@
   content: "";
   position: absolute;
   top: 0;
-  bottom: 0;
+  bottom: -32px;
   width: 2px;
   background: repeating-linear-gradient(to bottom, var(--line) 0 4px, transparent 4px 8px);
 }
@@ -1460,9 +1477,8 @@
 .connector > span:nth-child(3) {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 2px 6px;
-  padding: 4px 0;
+  align-items: center;
+  gap: 6px;
 }
 
 /* One part of the line between stops (free time, the drive): never split; "·" only between parts. */
@@ -1478,8 +1494,23 @@
   height: 1lh;
 }
 
-.leg + .leg::before {
-  content: "·";
+.connector .leg {
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 13px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  line-height: 18px;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.connector .leg > svg {
+  height: 14px;
+  color: var(--muted);
 }
 
 .photo {
@@ -3238,12 +3269,18 @@
     display: contents;
   }
 
+  /* One width for the time column in the stop and in the connector, so the rail meets the dots. */
+  .timeline {
+    --stop-time-w: 56px;
+  }
+
   .stopTime {
     grid-column: 1;
     grid-row: 1;
-    min-width: 44px;
+    width: var(--stop-time-w);
     text-align: left;
   }
+
 
   .stopRail {
     grid-column: 2;
@@ -4484,11 +4521,50 @@
 /* ------------------------------------------------------------------ Lean itinerary (30/11/2026) */
 
 /* "Dia a dia" toolbar: time format, "Desfazer" and "Ajustar" in one row; the panel opens below, full width. */
+/* One line, always (09/12/2026: "Ajuda" dropped alone under Personalizar and Desfazer on an iPhone). */
 .tripToolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px 12px;
+  min-width: 0;
+}
+
+.tripToolbar > * {
+  flex-shrink: 0;
+}
+
+/* Phones: Ajuda is the rarest action, so it keeps only its icon (the aria-label says "Como usar esta tela"). */
+@media (max-width: 479px) {
+  .tripToolbar {
+    gap: 8px;
+  }
+
+  .tripToolbar .helpLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tripToolbar > .helpBtn {
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+/* The narrowest phones (320 px): Personalizar with a two-digit count, Desfazer and Ajuda still fit. */
+@media (max-width: 359px) {
+  .tripToolbar {
+    gap: 6px;
+  }
+
+  .tripToolbar .tuneToggle,
+  .tripToolbar > a.undoBtn {
+    padding: 0 8px;
+  }
 }
 
 .tripToolbar > .segmented {
@@ -4757,6 +4833,22 @@
   min-height: 40px;
   padding: 0 14px;
   font-size: 14px;
+}
+
+/* Chips and booking buttons fill their line, so the last one never sits alone in a corner (09/12/2026). */
+.bookActions > *,
+.tuneChips .chip {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+/* A chip's label stays whole: the chip moves to the next line instead. */
+.tuneChips .chip {
+  white-space: nowrap;
+}
+
+.saveBtn {
+  white-space: nowrap;
 }
 
 .tuneFoot {
@@ -8010,8 +8102,17 @@
   display: none;
 }
 
+.dayBody {
+  position: relative;
+  min-width: 0;
+}
+
+.previewHit {
+  display: none;
+}
+
 @media screen and (max-width: 759px) {
-  .dayCollapsed > :not(.dayHead):not(.dayPreview),
+  .dayCollapsed > :not(.dayHead):not(.dayPreview):not(.dayBody),
   .dayCollapsed .metaRow {
     display: none;
   }
@@ -8020,21 +8121,37 @@
     padding-bottom: 14px;
   }
 
+  /* The preview (09/12/2026): the first stop and the start of the next, fading out (a mask, so it follows the
+     theme with no color of its own). Print shows the whole day (screen only). */
+  .dayCollapsed .timeline {
+    max-height: 230px;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  .previewHit {
+    display: block;
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+  }
+
   .dayPreview {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    justify-content: center;
+    gap: 6px;
     width: 100%;
     min-height: 44px;
-    margin-top: 10px;
+    margin-top: 4px;
     padding: 10px 12px;
     border: 1px solid var(--line);
-    border-radius: var(--r-md, 12px);
-    background: var(--surface-2);
-    color: var(--ink);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--brand-strong);
     font: inherit;
-    text-align: left;
+    font-size: 15px;
+    font-weight: 650;
     cursor: pointer;
   }
 

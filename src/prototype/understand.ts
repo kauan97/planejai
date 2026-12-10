@@ -10,6 +10,7 @@
 import { DESTINATIONS, LISTED_IDS, type DestinationId } from "../data/destinations";
 import { comboPair } from "./combo-pairs";
 import type { TripParams } from "./params";
+import { CUISINES, type Cuisine } from "./trip";
 
 export type Understood = {
   trip: Partial<TripParams>;
@@ -375,6 +376,21 @@ export function understand(input: string, today: string = new Date().toISOString
   if (has(text, /\b(sem gluten|celiac\w*|nao pode comer gluten|intolerante a gluten)\b/)) restricoes.push("gluten_free");
   if (has(text, /\b(sem lactose|intolerante a lactose|nao tolera lactose|intolerancia a lactose)\b/)) restricoes.push("lactose_free");
   if (restricoes.length) [(trip.restricoes = restricoes), chips.push(restricoes.map((r) => DIET_LABEL[r]).join(", "))];
+  // Kinds of food (09/12/2026): "amamos sushi" favors one dinner a day; "sem frutos do mar" / "alergia a camarão"
+  // asks to skip it. A negation counts only within the same clause (no comma or period in between).
+  const foodLiked: Cuisine[] = [];
+  const avoided: Cuisine[] = [];
+  for (const kind of CUISINES) {
+    for (const m of text.matchAll(new RegExp(FOOD_WORDS[kind].source, "g"))) {
+      const before = text.slice(Math.max(0, (m.index ?? 0) - 40), m.index);
+      const list = /\b(sem|nao|nada de|alergi\w*|alergic\w*|evit\w*|odei\w*|menos|tirando)\b[^.,;!?]*$/.test(before) ? avoided : foodLiked;
+      if (!list.includes(kind)) list.push(kind);
+    }
+  }
+  const likedOnly = foodLiked.filter((k) => !avoided.includes(k)).slice(0, 3);
+  if (likedOnly.length) [(trip.cozinha = likedOnly), chips.push(`Gostam de ${likedOnly.map((k) => FOOD_LABEL[k]).join(", ")}`)];
+  const skip = avoided.slice(0, 2);
+  if (skip.length) [(trip.semcozinha = skip), chips.push(`Evitar ${skip.map((k) => FOOD_LABEL[k]).join(", ")}`)];
 
   // ---- Pace (the beach mood words were cut above).
   const paceText = liked.replace(new RegExp(quietBeach.source, "g"), " ");
@@ -416,6 +432,15 @@ const LUGAR_LABEL: Record<NonNullable<TripParams["lugares"]>[number], string> = 
   culture: "história e cultura",
   gastronomy: "gastronomia",
 };
+/** The words for each kind of food ("massa" alone is slang for "great": only the plural counts). */
+const FOOD_WORDS: Record<Cuisine, RegExp> = {
+  japanese: /\b(sushis?|japones\w*|comida japonesa|temakis?|sashimis?)\b/,
+  pizza_pasta: /\b(pizzas?|pizzaria\w*|massas|macarrao|lasanhas?|comida italiana|cantina italiana)\b/,
+  steak_house: /\b(churrasc\w*|rodizio de carnes?|picanha|costela|parrilla)\b/,
+  burger: /\b(hamburguer\w*|burgers?|hamburgueria\w*)\b/,
+  seafood: /\b(frutos do mar|camar\w*|ostras?|peixes?|sequencia de camarao)\b/,
+};
+const FOOD_LABEL: Record<Cuisine, string> = { japanese: "japonês", pizza_pasta: "pizza e massas", steak_house: "churrascaria", burger: "hambúrguer", seafood: "frutos do mar" };
 const DIET_LABEL: Record<NonNullable<TripParams["restricoes"]>[number], string> = { vegetarian: "vegetariano", vegan: "vegano", gluten_free: "sem glúten", lactose_free: "sem lactose" };
 const AVOID_LABEL: Record<NonNullable<TripParams["evitar"]>[number], string> = {
   queues: "filas",

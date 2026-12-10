@@ -35,6 +35,13 @@ export const ARRIVAL = ["flight", "bus", "own_car"] as const;
 export const OUTBOUND_TIMES = ["madrugada", "manha", "tarde", "noite"] as const;
 export const RETURN_TIMES = ["manha", "tarde", "noite"] as const;
 /** "Personalizar → Incluir" (07/12/2026): curated experiences (experiences.json) the traveler wants in the trip. */
+/**
+ * Kinds of food (09/12/2026, tech lead: "senti falta de informar minha preferência culinária"): what the traveler
+ * likes (`cozinha`, up to 3) or would rather skip (`semcozinha`, up to 2). Read from the OSM/Overture `cuisine`
+ * tag, which most restaurants lack, so it is a preference, never a promise.
+ */
+export const CUISINES = ["japanese", "pizza_pasta", "steak_house", "burger", "seafood"] as const;
+export type Cuisine = (typeof CUISINES)[number];
 export const INCLUDES = ["brewery", "colonial_cafe", "winery"] as const;
 export type Include = (typeof INCLUDES)[number];
 
@@ -116,6 +123,8 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     horario: choice(flat.horario, CHRONOTYPES),
     comida: list(flat.comida, FOOD_STYLES, 4),
     restricoes: list(flat.restricoes, DIETARY, 4),
+    cozinha: list(flat.cozinha, CUISINES, 3),
+    semcozinha: list(flat.semcozinha, CUISINES, 2),
     noite: list(flat.noite, NIGHTS, 3),
     locomocao: choice(flat.locomocao, LOCAL_TRANSPORT),
     badalado: choice(flat.badalado, CROWD),

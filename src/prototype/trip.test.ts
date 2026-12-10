@@ -31,6 +31,8 @@ const VALUES: Record<string, string[]> = {
   horario: ["early", "depends", "never"],
   comida: ["raiz,local", "local", "x", ""],
   restricoes: ["vegan", "vegan,gluten_free", "meat"],
+  cozinha: ["japanese", "japanese,burger,seafood,pizza_pasta", "thai", "pizza_pasta,thai"],
+  semcozinha: ["seafood", "seafood,japanese,burger", "x"],
   noite: ["party", "x"],
   locomocao: ["own_car", "walk_bike", "plane"],
   badalado: ["hidden", "x"],

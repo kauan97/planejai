@@ -61,7 +61,7 @@ import {
   type Slot,
   type Stop,
   itineraryCosts,
-  includeOptions,
+  includeOptions, cuisineOptions,
 } from "@/prototype/engine";
 import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
 import { stripSource } from "@/content/reason";
@@ -93,6 +93,7 @@ import { destinoOf } from "@/prototype/recommend";
 import { tripBrief } from "@/prototype/brief";
 import { Icon, type IconName } from "../_ui/Icon";
 import { Mascot } from "../_ui/Mascot";
+import { joinSentences } from "./join-sentences";
 import s from "../prototipo.module.css";
 import { FlipCard } from "./FlipCard";
 import { isStroll } from "@/prototype/registry";
@@ -995,6 +996,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   ];
   // Map: next to the list on wide screens; "Lista | Mapa" on phones. View state only (not in the URL).
   const wide = useMediaQuery("(min-width: 1280px)");
+  /** Below 760 px days 2+ show a preview; there the cut-off stops are inert (keyboard and screen readers skip them). */
+  const phone = useMediaQuery("(max-width: 759px)");
   const [view, setView] = useState<"list" | "map">("list");
   const [mapDay, setMapDay] = useState<number | null>(null);
   const mapDays: TripMapDay[] = itinerary.days.map((d, i) => ({
@@ -1651,7 +1654,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 title={t.tour.reopen}
               >
                 <Icon name="help" size={18} />
-                {t.tour.help}
+                <span className={s.helpLabel}>{t.tour.help}</span>
               </button>
             )}
           </div>
@@ -1831,30 +1834,17 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                       </div>
                     </div>
 
-                    {!isDayOpen(day.number) && (
-                      <button
-                        type="button"
-                        className={`${s.dayPreview} ${s.noPrint}`}
-                        aria-expanded={false}
-                        onClick={() => openDay(day.number)}
-                      >
-                        <span className={s.dayPreviewStops}>
-                          {day.stops.slice(0, 3).map((x) => (
-                            <span key={x.slot}>{x.place.name}</span>
-                          ))}
-                          {day.stops.length > 3 && (
-                            <span className={s.muted}>
-                              {I.morePreview(day.stops.length - 3)}
-                            </span>
-                          )}
-                        </span>
-                        <span className={s.dayPreviewOpen}>
-                          {I.openDay}
-                          <Icon name="chevronDown" size={16} />
-                        </span>
-                      </button>
-                    )}
-                    <div className={s.timeline}>
+                    {/* Collapsed on a phone (09/12/2026, tech lead): the day's first stop shows, faded out, with
+                        "Ver dia completo" under it; tapping the faded part opens the day too. */}
+                    <div
+                      className={s.dayBody}
+                      id={`dia-${day.number}-corpo`}
+                      data-qa-preview={phone && !isDayOpen(day.number) ? "" : undefined}
+                    >
+                    <div
+                      className={s.timeline}
+                      inert={phone && !isDayOpen(day.number) ? true : undefined}
+                    >
                       {combo && dayIndex === combo.combo.movingDay && (
                         // The drive between the cities, between the first city's morning and the second's afternoon.
                         <div
@@ -1990,20 +1980,23 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                               <div
                                 className={s.connector}
                                 aria-hidden={!stop.travel}
+                                data-qa-link
                               >
                                 <span />
-                                <span />
+                                <span data-qa-rail />
                                 <span>
                                   {/* Each part stays whole and the "·" goes between parts (ux-critic, 07/12/2026). */}
                                   {free >= 90 ? (
                                     <span className={s.leg}>
                                       <Icon name="hourglass" size={14} />
-                                      {I.idle(
-                                        minutesLabel(
-                                          Math.floor(free / 30) * 30,
-                                        ),
-                                        stop.slot === "dinner",
-                                      )}
+                                      <span>
+                                        {I.idle(
+                                          minutesLabel(
+                                            Math.floor(free / 30) * 30,
+                                          ),
+                                          stop.slot === "dinner",
+                                        )}
+                                      </span>
                                     </span>
                                   ) : null}
                                   {stop.travel && (
@@ -2016,11 +2009,19 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                                         }
                                         size={14}
                                       />
-                                      ~{stop.travel.minutes}
-                                      {"\u00a0min "}
-                                      {i === 0 ? I.fromLodging : ""} ·{" "}
-                                      {stop.travel.km.toLocaleString(locale)}
-                                      {"\u00a0km"}
+                                      <span>
+                                        ~{stop.travel.minutes}
+                                        {"\u00a0min"}
+                                        {i === 0 ? ` ${I.fromLodging}` : ""}
+                                        {/* Next door (0 km after rounding): no "· 0 km". */}
+                                        {stop.travel.km >= 0.1 && (
+                                          <span className={s.nowrap}>
+                                            {" · "}
+                                            {stop.travel.km.toLocaleString(locale)}
+                                            {"\u00a0km"}
+                                          </span>
+                                        )}
+                                      </span>
                                     </span>
                                   )}
                                 </span>
@@ -2169,6 +2170,26 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                         </p>
                       )}
                     </div>
+                    {!isDayOpen(day.number) && (
+                      <span
+                        className={s.previewHit}
+                        aria-hidden
+                        onClick={() => openDay(day.number)}
+                      />
+                    )}
+                    </div>
+                    {!isDayOpen(day.number) && (
+                      <button
+                        type="button"
+                        className={`${s.dayPreview} ${s.noPrint}`}
+                        aria-expanded={false}
+                        aria-controls={`dia-${day.number}-corpo`}
+                        onClick={() => openDay(day.number)}
+                      >
+                        {I.openDay}
+                        <Icon name="chevronDown" size={16} />
+                      </button>
+                    )}
                     <div className={`${s.dayTools} ${s.noPrint}`}>
                       {day.stops.length > 0 && (
                         <button
@@ -3858,7 +3879,7 @@ function StopView({
   const quietHours = Boolean(stop.hoursNote) && !warnHours;
   const tourMark = (name: string) => (tour ? { "data-tour": name } : {});
   return (
-    <div className={s.stop} {...tourMark("stop")}>
+    <div className={s.stop} {...tourMark("stop")} data-qa-card>
       <div className={s.stopTime}>
         {detailed ? (
           <>
@@ -3872,6 +3893,7 @@ function StopView({
       <div className={s.stopRail}>
         <span
           className={s.stopDot}
+          data-qa-dot
           style={{ background: pin.color }}
           role="img"
           aria-label={t.map.pinShort(pin.number)}
@@ -3929,12 +3951,10 @@ function StopView({
               {moreWhy.length > 0 || quietHours ? X.whyHere : X.photo}
             </summary>
             {(moreWhy.length > 0 || quietHours) && (
-              <ul className={s.reasons}>
-                {moreWhy.map((w) => (
-                  <li key={w}>{w}</li>
-                ))}
-                {quietHours && <li>{stop.hoursNote}</li>}
-              </ul>
+              // One running paragraph (09/12/2026, tech lead: a line per short reason wasted the phone's width).
+              <p className={s.reasonsText}>
+                {joinSentences([...moreWhy, ...(quietHours && stop.hoursNote ? [stop.hoursNote] : [])])}
+              </p>
             )}
             {image && (
               <figure className={s.photoFigure}>
@@ -4519,6 +4539,7 @@ function TuneToggle({
   const screens = tuneQuiz(trip.destino, trip.lang, {
     ...trip,
     includes: includeOptions(trip),
+    cuisines: cuisineOptions(trip),
   });
   const answered = screens.filter((q) => {
     const v = trip[q.key];
@@ -4721,6 +4742,7 @@ function TuneFace({
   const screens = tuneQuiz(trip.destino, trip.lang, {
     ...trip,
     includes: includeOptions(trip),
+    cuisines: cuisineOptions(trip),
   });
   const hrefFor = (key: keyof TripParams, next: unknown) =>
     `${path("/roteiro")}?${tripQuery({ ...trip, [key]: next } as TripParams, extra)}`;

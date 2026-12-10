@@ -33,6 +33,8 @@ export const DEFAULTS: TripParams = {
   horario: "any",
   comida: [],
   restricoes: [],
+  cozinha: [],
+  semcozinha: [],
   noite: [],
   locomocao: "any",
   badalado: "any",

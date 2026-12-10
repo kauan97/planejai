@@ -34,11 +34,21 @@
       "nome": "Wikivoyage: Parque Nacional da Serra do Itajaí (Nova Rússia: acesso de carro, transporte público muito limitado)",
       "url": "https://en.wikivoyage.org/wiki/Serra_do_Itaja%C3%AD_National_Park",
       "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 01/09/2026: Rio Itajaí-Açu chega a 7,48 m em Blumenau, alta de 4,52 m em 24 horas, segundo o AlertaBlu",
+      "url": "https://www.nsctotal.com.br/?p=8026370",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Ministério da Integração e do Desenvolvimento Regional, boas práticas (fev/2022): AlertaBlu, aplicativo de monitoramento e alerta da Defesa Civil de Blumenau",
+      "url": "https://www.gov.br/mdr/pt-br/assuntos/protecao-e-defesa-civil/boas-praticas/001_boaspraticas_monitoramentoalerta_aplicativo_alertablu_blumenau_sc_fev2022.pdf",
+      "consultadoEm": "2026-12-09"
     }
   ],
   "resumo": [
     "**Centro** para quem chega sem carro: Rua XV, museus e Ponte de Ferro a pé.",
-    "Perto da Vila Germânica na Oktoberfest, para voltar da festa sem depender do trânsito.",
+    "Perto da Vila Germânica na Oktoberfest, para ir à festa a pé ou numa corrida curta.",
     "Pomerode para família com criança e casal sem pressa; o Garcia para quem vem pela trilha."
   ],
   "capa": "ponte-de-ferro",
@@ -61,7 +71,7 @@
     {
       "tipo": "lugares",
       "titulo": "Perto da Vila Germânica: Oktoberfest e eventos",
-      "intro": "**A favor:** em outubro, dormir perto do Parque Vila Germânica permite ir e voltar da Oktoberfest a pé ou com uma corrida curta, sem enfrentar o trânsito que se forma em volta da Vila. O Parque Ramiro Ruediger, na mesma região da Velha, é a área verde para a criança gastar energia. **Contra:** é a região que mais encarece e esgota no mês da festa; fora de outubro, o movimento depende da agenda do parque. Reserve com muita antecedência e confira as datas da edição no site oficial.",
+      "intro": "**A favor:** em outubro, dormir perto do Parque Vila Germânica permite ir e voltar da Oktoberfest a pé ou com uma corrida curta. O Parque Ramiro Ruediger, na mesma região da Velha, é a área verde para a criança gastar energia. **Contra:** é a região que mais encarece e esgota no mês da festa; fora de outubro, o movimento depende da agenda do parque. Reserve com muita antecedência e confira as datas da edição no site oficial.",
       "ids": [
         "parque-vila-germanica",
         "portal-da-vila-germanica",
@@ -72,7 +82,7 @@
     {
       "tipo": "lugares",
       "titulo": "Garcia e Nova Rússia: trilha e mata",
-      "intro": "**A favor:** sai de perto do Spitzkopf, da Nova Rússia e do Parque das Nascentes, e as manhãs de trilha começam sem atravessar a cidade. **Contra:** transporte público quase não chega à Nova Rússia e a noite do Centro fica longe. Em 2023 a subida ao Spitzkopf foi reaberta só aos sábados e domingos, pela manhã, e o acesso já foi fechado antes: confirme com o parque antes de reservar por causa dela. Boa escolha para casal ou amigos que vêm pela natureza, sempre de carro.",
+      "intro": "**A favor:** sai de perto do Spitzkopf, da Nova Rússia e do Parque das Nascentes, e as manhãs de trilha começam sem atravessar a cidade. **Contra:** transporte público quase não chega à Nova Rússia e a noite do Centro fica longe. Em 2023 a subida ao Spitzkopf abria aos fins de semana, pela manhã, e o acesso já foi fechado antes: confirme com o parque antes de reservar por causa dela. Boa escolha para casal ou amigos que vêm pela natureza, sempre de carro.",
       "ids": [
         "spitzkopf",
         "igreja-do-espirito-santo",
@@ -82,7 +92,7 @@
     {
       "tipo": "lugares",
       "titulo": "Pomerode: família, casal e ritmo de interior",
-      "intro": "**A favor:** o Bioparque Zoo Pomerode, o Museu do Brinquedo e o Parque Linear do Rio do Testo ficam no centro da cidade, perto um do outro, e o Testo Alto, com a Rota do Enxaimel e os cafés coloniais, fica a uma curta distância de carro. O Centro de Blumenau fica a cerca de 25 a 30 km, de 40 minutos a 1 hora por estrada. Ritmo de cidade pequena à noite. **Contra:** a Rua XV, as cervejarias e a Vila Germânica viram passeio de carro na estrada, e a volta à noite pede motorista que não bebeu. Boa escolha para família com criança, idosos e casal que quer sossego; detalhes em [Pomerode: o que fazer](/destinos/blumenau/pomerode).",
+      "intro": "**A favor:** o Bioparque Zoo Pomerode, o Museu do Brinquedo e o Parque Linear do Rio do Testo ficam no centro da cidade, perto um do outro, e o Testo Alto, com a Rota do Enxaimel e os cafés coloniais, fica a uma curta distância de carro. O Centro de Blumenau fica a cerca de 25 a 30 km, de 40 minutos a 1 hora por estrada. Ritmo de cidade pequena à noite. **Contra:** a Rua XV, as cervejarias e a Vila Germânica viram passeio de carro na estrada, e a volta à noite pede motorista que não bebeu. Boa escolha para família com criança, idosos e casal que quer sossego.",
       "ids": [
         "bioparque-zoo-pomerode",
         "museu-do-brinquedo-pomerode",
@@ -106,7 +116,7 @@
         "Casal em viagem tranquila: Pomerode, com café colonial e a Rota do Enxaimel no Testo Alto.",
         "Viagem de dois dias: fique no Centro e faça Pomerode num bate-volta.",
         "Com pet, a regra muda de lugar para lugar: pergunte antes de levar o animal, na hospedagem e em cada passeio.",
-        "Em dia de chuva forte, evite trilhas e a estrada da Nova Rússia; acompanhe os alertas da Defesa Civil.",
+        "Depois de chuva forte, o Itajaí-Açu sobe rápido: em 1º de setembro de 2026 o rio passou de 7 m em Blumenau, com alta de 4,5 m em 24 horas. Nesses dias, evite trilhas e a estrada da Nova Rússia e acompanhe o AlertaBlu, da Defesa Civil de Blumenau.",
         "Escolhida a base, veja [o que fazer em Blumenau](/destinos/blumenau/o-que-fazer) região por região."
       ]
     },

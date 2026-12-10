@@ -37,7 +37,7 @@ export function ViagensClient({ icons }: { icons: { open: ReactNode; device: Rea
     <div className={`${s.narrow} ${s.stack}`}>
       <div className={s.between}>
         <h1 className={s.h2}>{V.title}</h1>
-        <Link href={path("/")} className={`${s.btnSoft} ${s.tapTarget}`}>
+        <Link href={path("/")} className={`${s.btnSoft} ${s.tapTarget} ${s.nowrap}`}>
           {icons.plus} {V.new}
         </Link>
       </div>

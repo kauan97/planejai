@@ -19,7 +19,7 @@ const UNKNOWN = "unknown";
 const withChoice = <T extends readonly [string, ...string[]]>(values: T) =>
   z.enum([...values, ANY, UNKNOWN] as [string, ...string[]]).catch(ANY) as unknown as z.ZodType<T[number] | typeof ANY | typeof UNKNOWN>;
 
-import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, DEALBREAKERS, DIETARY, FOOD_STYLES, FREE_FIRST, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHT_DRIVE, NIGHTS, OCCASIONS, PACES, INCLUDES, TRAIL_LEVELS, YES, LIGHT_DAY, OUTBOUND_TIMES, RETURN_TIMES } from "./trip";
+import { ARRIVAL, CATEGORIES, CHRONOTYPES, CROWD, CUISINES, DEALBREAKERS, DIETARY, FOOD_STYLES, FREE_FIRST, INTERESTS, KNOWS, LOCAL_TRANSPORT, NIGHT_DRIVE, NIGHTS, OCCASIONS, PACES, INCLUDES, TRAIL_LEVELS, YES, LIGHT_DAY, OUTBOUND_TIMES, RETURN_TIMES } from "./trip";
 
 // Constants and helpers live in trip.ts (no zod, safe for the browser); re-exported for server code.
 export * from "./trip";
@@ -75,6 +75,9 @@ export const TripParams = z.object({
   horario: withChoice(CHRONOTYPES),
   comida: csv(z.enum(FOOD_STYLES), 4).catch([]),
   restricoes: csv(z.enum(DIETARY), 4).catch([]),
+  /** "Personalizar → O que vocês gostam de comer" (09/12/2026): kinds of food to favor at dinner, and to skip. */
+  cozinha: csv(z.enum(CUISINES), 3).catch([]),
+  semcozinha: csv(z.enum(CUISINES), 2).catch([]),
   noite: csv(z.enum(NIGHTS), 3).catch([]),
   locomocao: withChoice(LOCAL_TRANSPORT),
   badalado: withChoice(CROWD),

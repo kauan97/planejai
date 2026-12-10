@@ -14,7 +14,7 @@ import { ARCHETYPES, type Archetype } from "./archetypes";
 import { destinoOf } from "./recommend";
 import type { DestinationId, Hub } from "../data/destinations";
 import type { TripParams } from "./params";
-import { hasKids, hasSmallKids, INCLUDES, travelerCount, type Category, type Include, type OUTBOUND_TIMES, type RETURN_TIMES } from "./trip";
+import { CUISINES, hasKids, hasSmallKids, INCLUDES, travelerCount, type Category, type Cuisine, type Include, type OUTBOUND_TIMES, type RETURN_TIMES } from "./trip";
 import { localFactsOf } from "./local-facts";
 import { EXAMPLE_ITEM_PRICES, EXAMPLE_PRICES } from "./prices";
 import { pickDates, type DateChoice } from "./dates";
@@ -918,7 +918,28 @@ const CUISINE_FOR: Record<string, RegExp> = {
   quiet: /./,
 };
 
-function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false): number | null {
+/** The OSM/Overture `cuisine` values behind each kind of food the traveler can like or skip (09/12/2026). */
+export const CUISINE_MATCH: Record<Cuisine, RegExp> = {
+  japanese: /japanese|sushi/,
+  pizza_pasta: /pizza|pasta|italian/,
+  steak_house: /steak_house|barbecue|barbeque|churrasc/,
+  burger: /burger/,
+  seafood: /seafood|fish|oyster/,
+};
+export const cuisineIs = (p: Candidate, kind: Cuisine) => CUISINE_MATCH[kind].test(p.tags.cuisine ?? "");
+
+/** Kinds of food with enough places in the loaded destination (3+) to be worth offering in "Personalizar". */
+export function cuisineOptions(t: TripParams): Cuisine[] {
+  use(t);
+  const places = D.places.restaurant ?? [];
+  return CUISINES.filter((kind) => places.filter((p) => cuisineIs(p, kind)).length >= 3);
+}
+
+/**
+ * `liked`: this meal may follow the traveler's taste (the engine decides which: one dinner a day, at most half of
+ * the nights). A liked kind is worth more than the city's signature dish; a skipped kind costs more than any bonus.
+ */
+function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false, liked = false): number | null {
   const cuisine = p.tags.cuisine ?? "";
   // Cafés are not a main meal.
   if ((slot === "lunch" || slot === "dinner") && isCafe(p)) return null;
@@ -928,7 +949,10 @@ function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false)
     const veg = p.tags["diet:vegetarian"] === "yes" || p.tags["diet:vegetarian"] === "only" || p.tags["diet:vegan"] === "yes" || /vegetarian|vegan/.test(cuisine);
     s += veg ? 4 : 0;
   }
-  if (hasKids(t) && /pizza/.test(cuisine)) s += 1;
+  if (hasKids(t) && /pizza/.test(cuisine) && !t.cozinha.length) s += 1;
+  // With small kids it weighs less (the kids may not eat it), and on a tight budget it never pulls a pricier kind.
+  if (liked && t.cozinha.some((kind) => cuisineIs(p, kind)) && !(tight && cuisineFactor(cuisine, false) > 1)) s += hasSmallKids(t) ? 4 : 8;
+  if (t.semcozinha.some((kind) => cuisineIs(p, kind))) s -= 12;
   // Tight budget: the signature bonus never pulls the default meal to a pricier kind of place (seafood, 05/12/2026).
   const signature = localFactsOf(D.destination.id as DestinationId).signatureCuisine?.test(cuisine);
   if (signature && !(tight && cuisineFactor(cuisine, false) > 1)) s += 5;
@@ -1328,6 +1352,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const windFrom = climate?.wind_from ?? null;
   const used = new Set(skip);
   const cuisineUses = new Map<string, number>();
+  // "O que vocês gostam de comer" (09/12/2026): one dinner a day follows the taste, on at most half of the nights,
+  // so a family that loves sushi does not get sushi every night. `dayNow` is the day being built.
+  const likedDays = new Set<number>();
+  const likedCap = Math.ceil(dates.length / 2);
+  let dayNow = 0;
+  const likedOpen = (slot: Slot) => slot === "dinner" && t.cozinha.length > 0 && !likedDays.has(dayNow) && likedDays.size < likedCap;
+  let cuisineMissNoted = false;
   const tightBudget = t.orcamento != null && version.costs.total > t.orcamento * 0.9;
   const pinned = new Set(pins.flatMap((d) => [...d.stops, d.rain]).filter((id): id is string => id !== null));
   /** Pinned places are reserved for their own slot, so no other slot takes them first. */
@@ -1461,7 +1492,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         // Variety: each earlier meal of the same cuisine costs 2 points (three pizzerias in a row, Blumenau, 05/12/2026).
         const repeat = (p: Candidate) => 2 * (cuisineUses.get(cuisineFamily(p.tags.cuisine) ?? "") ?? 0);
         const score = (p: Candidate) => {
-          const s = open(p) ? restaurantScore(t, p, slot, tightBudget) : null;
+          const s = open(p) ? restaurantScore(t, p, slot, tightBudget, likedOpen(slot)) : null;
           return withBase(slot, p, s === null ? null : s - repeat(p));
         };
         // Mountain nights: frost and fog on curvy roads, so dinner stays within a few km of the lodging.
@@ -1737,6 +1768,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   /** Beach slots so far: with a cold sea (< 20 °C) one is enough, the rest go to sights (travel-critic, 02/12/2026). */
   let beachStops = 0;
   const days: Day[] = dates.map((date, index) => {
+    dayNow = index;
     const region = regions[index]!;
     const weekdayIndex = new Date(`${date}T12:00:00Z`).getUTCDay();
     const sunset = sunsetLocal(date, base.geo.lat, base.geo.lng);
@@ -1756,6 +1788,17 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       used.add(place.id);
       const family = slot === "lunch" || slot === "dinner" ? cuisineFamily(place.tags.cuisine) : null;
       if (family) cuisineUses.set(family, (cuisineUses.get(family) ?? 0) + 1);
+      // The taste the traveler gave: say it on the dinner that follows it, or once that none is near.
+      let liked: Cuisine | undefined;
+      if (role === "meal" && likedOpen(slot) && !pinned) {
+        liked = t.cozinha.find((kind) => cuisineIs(place!, kind));
+        const anyNear = () => (D.places.restaurant ?? []).some((r) => t.cozinha.some((kind) => cuisineIs(r, kind)) && haversineKm(r.geo, place!.geo) <= 6);
+        if (liked) likedDays.add(index);
+        else if (!cuisineMissNoted && !anyNear()) {
+          notes = [...notes, X.notes.noCuisineNear(X.cuisinePref[t.cozinha[0]!])];
+          cuisineMissNoted = true;
+        }
+      }
       // A stroll shows as "Passeio por <bairro>" in the trip's language.
       if (isStroll(place)) place = { ...place, name: strollName(L, place.name, D.destination.shortName) };
       const from = last ?? base.geo;
@@ -1770,6 +1813,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         start: "", end: "", hoursNote: "", closedAtStart: false, alternatives: [], swapTo: null, notes,
         ...(isRequest(place.id) ? { requested: true, why: [W.requested(regionLabel(place.region ?? region)), ...withDraftWhy(place, whyFor(role, slot, place, ctx, last, stops.at(-1)?.slot ?? null))].slice(0, 4) } : {}),
       });
+      if (liked) {
+        const added = stops.at(-1)!;
+        // "Vocês pediram japonês" says it; "Cozinha: japonesa" would repeat it.
+        const kindPrefix = X.why.cuisine("");
+        added.why = [X.why.cuisineAsked(X.cuisinePref[liked]), ...added.why.filter((w) => !w.startsWith(kindPrefix))].slice(0, 4);
+      }
       last = place.geo;
     };
 
@@ -1892,6 +1941,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     if (rainPlan) used.add(rainPlan.id);
     lastRain = rainPlan?.id ?? null;
     const tips: string[] = [];
+    // "Evitar" a kind of food: the tag is missing on most restaurants, so said once and never as a promise.
+    if (index === 0 && t.semcozinha.length) tips.push(X.tips.checkMenu);
     // SC-401 is the road to the north of the island (spec: ~60k vehicles/day, up to 90k in season).
     // Said once, on the first day it applies: repeated every day it pushed each day's stops down.
     // Only on a day out (a beach or a tour in the north): an arrival with dinner only is not a beach rush hour.

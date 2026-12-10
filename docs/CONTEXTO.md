@@ -69,7 +69,50 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 09/12/2026 (2): bugs do celular, culinária e trava de conta (planejado; só a trava foi feita)
+### 10/12/2026: bugs do celular, culinária e QA que barra quebras (publicado em 10/12)
+
+- **Barra do roteiro:**
+  - não quebra mais (`nowrap`);
+  - abaixo de 480 px, o "Ajuda" vira só ícone, com `aria-label`;
+  - em 320 px, padding e espaço menores.
+- **Conector entre paradas:**
+  - espaço igual acima e abaixo (32 px), sem a margem negativa;
+  - trilho alinhado às bolinhas também no celular (coluna de horário de 56 px nas duas grades);
+  - tempo livre e trajeto em duas pílulas;
+  - "· 0 km" some quando a distância arredonda para zero.
+- **"Por que aqui?"** em parágrafo corrido (`join-sentences.ts`, com teste).
+- **Dias 2+ no celular:**
+  - prévia da timeline cortada em 230 px, com máscara em degradê (segue o tema) e `inert` na parte escondida;
+  - um toque no degradê abre o dia, e o botão "Ver dia completo" também.
+- **Rodapé:**
+  - "Montar meu roteiro" vai para `/planejar?destino=auto`, no topo;
+  - "Conte sua viagem" rola suave e foca a caixa (`tell-glide.ts`, `TellTripLink.tsx`).
+- **Culinária:**
+  - parâmetros `cozinha` (até 3) e `semcozinha` (até 2), com os valores japanese, pizza_pasta, steak_house, burger e seafood;
+  - no motor, a cozinha pedida vale só no jantar: no máximo 1 por dia e em metade das noites, +8 (+4 com criança pequena), sem furar o orçamento apertado, e ganha da cozinha típica;
+  - a cozinha evitada vale −12 em qualquer refeição;
+  - o motivo aparece como "Vocês pediram japonês";
+  - sem nenhum lugar com a tag a até 6 km, uma nota única "Não temos nenhum lugar de X confirmado perto daqui";
+  - com "evitar", o dia 1 traz a dica "Confira o cardápio";
+  - no Personalizar, só aparecem cozinhas com 3 lugares ou mais (`cuisineOptions`), e uma cozinha marcada numa lista some da outra;
+  - "Conte sua viagem" entende "amamos sushi, sem frutos do mar" (negação só na mesma oração; "massa" sozinho não conta);
+  - testes em `cuisine.test.ts`.
+- **Cobertura da tag `cuisine`:**
+  - FLN 14%, BC 8%, BOM 9%, URU 13%, GAR 17%, BLU 21%;
+  - próximo passo: derivar pelo nome no `data:runtime` (sushi, pizzaria, churrascaria, burger) e/ou preencher nos rascunhos, com desenho antes.
+- **QA de layout** (`scripts/qa/layout.mjs`):
+  - checagens novas: controle sozinho na linha, rótulo curto quebrado, conector fora do meio ou com trilho desalinhado, e focável escondido na prévia;
+  - estados novos: depois de uma troca (com Personalizar de 2 dígitos), dia 2 recolhido e aberto, tema escuro e iPhone de 375×660;
+  - `QA_DEVICE` filtra os aparelhos;
+  - a função `visible()` agora ignora o que está `inert` e o `summary` dentro de outro `details` fechado;
+  - as checagens novas falharam no código antigo antes da correção.
+- **Chips do formulário e do Personalizar, e botões de reserva:** crescem para preencher a linha.
+- **Jornada** (`qa:journey`): checa os links do rodapé e o "Ver dia completo".
+- **Revisores:**
+  - `ux-critic` e `product-critic` revisaram os prints e o que estava claro foi aplicado;
+  - ficaram para depois: a barra fixa de baixo grande no iPhone SE (aviso de troca e dica do PDF), "Preferem evitar" atrás de um toque e o jantar das 20h com criança pequena, que é horário padrão do motor.
+
+### 09/12/2026 (2): bugs do celular, culinária e trava de conta (planejado; executado em 10/12, acima)
 
 - **Plano completo para retomar:** [docs/plano-bugs-celular-2026-12-09.md](plano-bugs-celular-2026-12-09.md). O plano das correções de Blumenau pelo copywriter está em [docs/plano-copywriter-blumenau-2026-12-09.md](plano-copywriter-blumenau-2026-12-09.md).
 - **Bugs do celular** (tech lead, iPhone em modo escuro), revistos por `ux-critic` e `product-critic`, que concordaram com todos:

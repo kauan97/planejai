@@ -81,7 +81,7 @@ export function SaveTrip({
     <div className={`${s.stackSm} ${s.noPrint}`}>
       <button
         type="button"
-        className={`${s.btnSoft} ${s.tapTarget}`}
+        className={`${s.btnSoft} ${s.tapTarget} ${s.saveBtn}`}
         onClick={save}
         title={S.title}
       >

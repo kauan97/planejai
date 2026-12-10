@@ -31,6 +31,9 @@ export function PlanejarClient() {
   useEffect(() => {
     markStart();
     track("inicio", raw.destino, "form");
+    // Opened from the bottom of another page (the footer): start at the top, not where that page was scrolled.
+    // A hash (#datas, "Escolher outras datas") still glides to its card.
+    if (!location.hash) window.scrollTo(0, 0);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const passo = Number(raw.passo);
   const answered = parseAnswered(raw.ja);
@@ -39,7 +42,8 @@ export function PlanejarClient() {
   const G = t.guide;
   const hint = step === 0 ? "" : (G.questions[QUIZ[step - 1]!.key] ?? G.fallback);
   // The Spanish home links here with only the default origin: that is not "what I understood".
-  const filled = Object.keys(raw).some((k) => k !== "passo" && !(k === "de" && raw.de === DEFAULT_ORIGIN_OF[lang]));
+  // Nor is "Me recomende" alone (the footer's link).
+  const filled = Object.keys(raw).some((k) => k !== "passo" && !(k === "de" && raw.de === DEFAULT_ORIGIN_OF[lang]) && !(k === "destino" && raw.destino === "auto"));
   const line = step === 0 ? (filled ? G.formFilled : G.form) : step === QUIZ.length ? G.last(hint) : hint;
   return (
     // key: each step is a fresh component, seeded from the URL (the URL is the state).

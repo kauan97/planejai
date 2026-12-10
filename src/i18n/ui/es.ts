@@ -456,7 +456,7 @@ export const ui: UiText = {
     ideasTitle: "Ideas para sumar",
     unplaced: (names: string, n: number) => `No entró en el itinerario: ${names}. ${n === 1 ? "Quedó" : "Quedaron"} en Ideas, para ponerlo en un día cuando quieras.`,
     seeIdeas: "Ver Ideas",
-    openDay: "Ver el día",
+    openDay: "Ver el día completo",
     book: {
       title: "Reservar tu viaje",
       progress: (done: number, total: number) => `${done} de ${total} ${total === 1 ? "listo" : "listos"}`,
@@ -469,7 +469,6 @@ export const ui: UiText = {
     openSection: "Abrir",
     summaryPeek: "Clima, llegada, dónde alojarse y cómo moverse",
     overShort: "por encima del presupuesto",
-    morePreview: (n: number) => `+${n}`,
     allDaysOpen: "Abrir todos los días",
     allDaysClose: "Plegar los días",
     unplacedTag: " · no entró",
