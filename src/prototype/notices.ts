@@ -81,6 +81,7 @@ const NSC_REVEILLON_BC: NoticeSource = {
 const LOCAL_CURATION: NoticeSource = { url: "", checked: "2026-12-04", label: "Roteiro SC", local: true };
 
 const NSC_SPITZKOPF: NoticeSource = { url: "https://www.nsctotal.com.br/?p=6806198", checked: "2026-12-05", label: "NSC Total, 30/03/2023" };
+const WIKI_MUSEU_AGUA: NoticeSource = { url: "https://pt.wikipedia.org/wiki/Museu_da_%C3%81gua_(Blumenau)", checked: "2026-12-09", label: "Wikipédia, Museu da Água (Blumenau)" };
 
 export const TRIP_RULES: TripRule[] = [
   {
@@ -140,8 +141,8 @@ export const TRIP_RULES: TripRule[] = [
     destinations: ["garopaba"],
     window: { from: "07-01", to: "11-30" },
     text: {
-      pt: "Temporada da baleia-franca (julho a novembro, mais comum de agosto a outubro): a observação é da terra, nos mirantes e na Praia da Vigia. Leve binóculo. Ver baleia é uma possibilidade, não uma garantia.",
-      es: "Temporada de la ballena franca (julio a noviembre, más común de agosto a octubre): se observa desde la costa, en los miradores y en la Praia da Vigia. Llevá binoculares. Ver ballenas es una posibilidad, no una garantía.",
+      pt: "Temporada da baleia-franca (julho a novembro, com mais chance em agosto e setembro): a observação é da terra, nos mirantes e em praias como o Rosa. Leve binóculo. Ver baleia é uma possibilidade, não uma garantia.",
+      es: "Temporada de la ballena franca (julio a noviembre, con más chances en agosto y septiembre): se observa desde la costa, en los miradores y en playas como la de Rosa. Llevá binoculares. Ver ballenas es una posibilidad, no una garantía.",
     },
     source: NSC_BALEIAS,
   },
@@ -233,14 +234,26 @@ export const PLACE_RULES: PlaceRule[] = [
     source: LOCAL_CURATION,
   },
   {
+    // A directory lists it as closed and no official 2025–26 source confirms either way (travel-critic, 09/12/2026).
+    id: "museu-da-agua-confirmar",
+    places: ["museu-da-agua"],
+    text: {
+      pt: "Não achamos confirmação recente de que o Museu da Água está aberto: confirme com o SAMAE antes de ir.",
+      es: "No encontramos confirmación reciente de que el Museu da Água esté abierto: confirmá con el SAMAE antes de ir.",
+    },
+    source: WIKI_MUSEU_AGUA,
+    validUntil: "2027-03-31",
+  },
+  {
     id: "spitzkopf-horario",
     places: ["spitzkopf"],
     text: {
-      pt: "A trilha até o cume costuma abrir só aos sábados e domingos, de manhã, com ingresso e documento com foto (menor só com responsável). Confirme dias e horário no site do parque antes de ir.",
-      es: "El sendero a la cumbre suele abrir solo sábados y domingos, de mañana, con entrada y documento con foto (menores solo con un responsable). Confirmá días y horario en el sitio del parque antes de ir.",
+      pt: "Em 2023 a subida ao cume foi reaberta só aos sábados e domingos, de manhã, com documento com foto, e o acesso já foi fechado antes. É trilha de montanha: confirme no site do parque se está aberta antes de ir.",
+      es: "En 2023 la subida a la cumbre se reabrió solo sábados y domingos, de mañana, con documento con foto, y el acceso ya estuvo cerrado antes. Es un sendero de montaña: confirmá en el sitio del parque si está abierto antes de ir.",
     },
     source: NSC_SPITZKOPF,
-    validUntil: "2027-06-30",
+    // Source from 2023 with no 2026 confirmation (travel-critic, 09/12/2026): recheck sooner.
+    validUntil: "2027-03-31",
   },
   {
     id: "garopaba-baixa-temporada",

@@ -1,0 +1,147 @@
+{
+  "destino": "garopaba",
+  "pagina": "praias",
+  "tipo": "o-que-fazer",
+  "title": "Praias de Garopaba e da Praia do Rosa: mar calmo ou de surfe",
+  "description": "Praias de Garopaba e do Rosa por região: enseada calma no Centro, surfe no Silveira e na Ferrugem, dunas no Siriú, trilhas até a Vermelha e Imbituba.",
+  "h1": "Praias de Garopaba e da Praia do Rosa: onde nadar e onde surfar",
+  "queryAlvo": "praias de garopaba",
+  "publicadoEm": "2026-12-10",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, trilhas, mirantes e localização em Garopaba e Imbituba)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "Viagens e Caminhos: praias de Garopaba (Praia Central de mar calmo; Silveira de surfe, a 2,5 km da cidade, com os últimos 600 m de terra; Ferrugem a 7 km do centro; dunas do Siriú; Praia do Rosa pertence a Imbituba), atualizado em 25/03/2026",
+      "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Correio Braziliense: Praia do Rosa, distrito de Imbituba (Rosa Norte com onda mais forte, Rosa Sul mais suave; Lagoa de Ibiraquera de água calma), 21/03/2026",
+      "url": "https://www.correiobraziliense.com.br/cbradar/unica-praia-brasileira-entre-as-baias-mais-belas-do-mundo-essa-joia-exibe-baleias-a-poucos-metros-da-areia/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total: quando e onde ver as baleias-francas (julho a novembro, observação da terra)",
+      "url": "https://www.nsctotal.com.br/?p=7180209",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: temperatura e chuva por mês em Garopaba",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total: temporada da baleia-franca de 2026 começou mais cedo (filhote avistado em 16/06/2026 em Itapirubá Norte); temporada em geral de julho a novembro, com observação da terra",
+      "url": "https://www.nsctotal.com.br/?p=7946321",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "Para nadar com criança, a **Praia Central** de Garopaba: enseada de mar calmo, com o centro atrás.",
+    "Silveira, Ferrugem, Siriú, Ouvidor e Ribanceira têm onda forte: são praias de surfe e de caminhada.",
+    "Praia do Rosa e Ibiraquera ficam em Imbituba, a 15 a 17 km do centro de Garopaba pela SC-434."
+  ],
+  "capa": "praia-do-silveira",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Para tomar banho de mar com tranquilidade em Garopaba, vá à **Praia Central** (a Praia de Garopaba), uma enseada de mar calmo bem no centro. Quase todo o resto do litoral, do Siriú à Ribanceira, é mar aberto com onda forte: ótimo para surfe e caminhada, ruim para criança pequena entrar sozinha.\n\nUm ponto que confunde muita gente: a **Praia do Rosa**, a Praia do Luz e Ibiraquera ficam no município vizinho, **Imbituba**. A Ferrugem, o Silveira e o Siriú são de Garopaba. Como as duas cidades dividem o mesmo pedaço de costa, este guia trata as duas juntas, de norte a sul, nas quatro áreas que o nosso planejador usa. Entre uma praia e outra quase sempre há morro, estrada estreita ou trecho de terra, então conte com carro para trocar de área."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro de Garopaba e Silveira: enseada calma e a praia do surfe",
+      "intro": "A **Praia de Garopaba** é a do centro: enseada protegida, perto dos barcos de pesca e do Centro Histórico, com a Armação Baleeira e a Igreja São Joaquim, a poucas quadras. É a praia de família da região. No canto da enseada fica a **Praia da Vigia**, bem curta. Do outro lado do morro está o **Silveira**, mar aberto conhecido pelo surfe, a uns 2,5 km da cidade, com o fim do acesso em estrada de terra. O Silveira é mar aberto com onda forte: com criança, fique na Praia Central. Veja o aviso e a bandeira do dia; nem todas as praias têm guarda-vidas o ano todo. Para ver a enseada de cima, suba ao Mirante Garopaba, no Ferraz.",
+      "ids": [
+        "praia-de-garopaba",
+        "praia-da-vigia",
+        "praia-do-silveira",
+        "mirante-garopaba",
+        "armacao-baleeira"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Norte de Garopaba: dunas do Siriú e a Gamboa mais vazia",
+      "intro": "O **Siriú** é uma praia longa com dunas grandes atrás, onde se pratica sandboard. O mar é aberto e forte; para criança, a graça ali é a areia, não a água. Seguindo para o norte, a **Gamboa** costuma ter bem menos gente, e uma trilha costeira liga as duas praias. O caminho até a Gamboa passa por morro e dunas, então vá com tempo e de dia.",
+      "ids": [
+        "praia-do-siriu",
+        "praia-da-gamboa",
+        "trilha-siriu-gamboa"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Ferrugem, Praia do Rosa e Ibiraquera: surfe, trilhas e lagoa",
+      "intro": "A **Ferrugem**, a cerca de 7 km do centro de Garopaba, é praia de surfe entre morros e o ponto mais movimentado do verão para quem é jovem. Ao sul vem a **Praia da Barra**, onde a lagoa encontra o mar. Daí em diante a costa vira trilha: o **Ouvidor** e a **Praia Vermelha** (só se chega a pé, por cerca de 1,3 km de trilha, segundo blogs de viagem) ligam a Ferrugem ao Rosa. A **Praia do Rosa**, já em Imbituba, é uma baía entre morros com o Centrinho do Rosa no alto; a onda muda de um canto para o outro conforme o dia, então confira o mar e a bandeira antes de entrar. Pelo Caminho do Rei se chega à **Praia do Luz**. No fim, a **Barra do Ibiraquera** junta a lagoa e o mar; a Lagoa de Ibiraquera, de água calma, é o lugar do stand-up e do kitesurfe. De maio a julho, na pesca da tainha, praia e lagoa podem ter trechos interditados; confirme antes.",
+      "ids": [
+        "praia-da-ferrugem",
+        "praia-da-barra",
+        "praia-do-ouvidor",
+        "praia-vermelha",
+        "praia-do-rosa",
+        "praia-do-luz",
+        "praia-barra-do-ibiraquera",
+        "trilha-praia-vermelha-praia-do-ouvidor",
+        "trilha-praia-do-luz-caminho-do-rei"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias de Imbituba: Praia da Vila, Porto, Ribanceira e Itapirubá",
+      "intro": "Mais ao sul, as praias de Imbituba têm a cidade em volta. A **Praia da Vila** é urbana, perto do centro, e o mapa colaborativo OpenStreetMap marca um acesso para cadeira de rodas nela; confirme com a prefeitura antes de ir. A **Praia do Porto** fica ao lado do porto e do Museu da Baleia. Entre as duas estão prainhas pequenas, como a dos Amores e a d'Água. A **Ribanceira** é longa, de mar forte, com as dunas ao lado. No extremo sul de Imbituba, **Itapirubá** tem a orla usada para ver baleia na temporada.",
+      "ids": [
+        "praia-da-vila",
+        "praia-do-porto",
+        "praia-dos-amores",
+        "praia-d-agua",
+        "praia-da-ribanceira",
+        "dunas-da-ribanceira",
+        "praia-de-itapiruba-norte"
+      ]
+    },
+    {
+      "tipo": "clima",
+      "titulo": "Temperatura do mar e chuva em Garopaba, mês a mês",
+      "intro": "O histórico abaixo é do centro de Garopaba. Repare na linha da temperatura do mar: fora do verão, a praia vira mais caminhada, surfe de roupa de borracha e, na temporada da baleia-franca, observação da terra.",
+      "regiao": "centro"
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de escolher a praia do dia",
+      "itens": [
+        "Com criança pequena, fique na Praia Central de Garopaba; Silveira, Ferrugem, Siriú, Ouvidor, Vermelha e Ribanceira têm mar forte e ficam para olhar da areia. Veja o aviso e a bandeira do dia; nem todas as praias têm guarda-vidas o ano todo.",
+        "No Rosa, entre onde há guarda-vidas e a água estiver mais calma; a onda muda de um canto da praia para o outro. Com criança, prefira a Praia Central de Garopaba ou a Lagoa de Ibiraquera.",
+        "A Praia Vermelha não tem rua: são cerca de 1,3 km de trilha, segundo blogs de viagem. Vá de tênis, leve água e volte antes de escurecer.",
+        "Baleia-franca: a temporada vai, em geral, de julho a novembro (em 2026 começou mais cedo, com filhote avistado já em junho), com mais chance em agosto e setembro. A observação é da terra: leve binóculo para o Rosa ou o Mirante das Baleias Francas, em Imbituba. Ver baleia é uma possibilidade, não uma garantia.",
+        "O acesso ao Silveira termina em estrada de terra: em dia de chuva, vá devagar e estacione onde não atrapalhe os moradores.",
+        "Fora do verão, parte dos restaurantes de praia fecha ou abre só em alguns dias: confirme antes de ir para a Gamboa ou o Siriú contando com almoço lá.",
+        "Depois de chuva forte, consulte o boletim de balneabilidade do IMA antes de entrar no mar."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Outros guias de Garopaba",
+      "md": "A base da hospedagem decide quais praias você vai usar todo dia: fique no Centro para ter a enseada a pé, na Ferrugem ou no Rosa para as praias de mar aberto, ou em Imbituba para o sul. Escolha a base antes das praias: trocar de lado todo dia custa tempo de estrada."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro em Garopaba e no Rosa",
+      "texto": "Diga quem vai e quantos dias tem: o roteiro separa as praias de banho das de surfe pela idade das crianças e põe as baleias no dia certo da temporada.",
+      "dias": 4
+    }
+  ]
+}

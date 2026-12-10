@@ -1,31 +1,17 @@
 {
-  "checked": "2026-12-06",
+  "checked": "2026-12-09",
   "items": [
-    {
-      "id": "cervejaria-bierland",
-      "type": "brewery",
-      "name": "Cervejaria Bierland",
-      "visit": true,
-      "note": "NSC (atualizada 23/10/2024) descreve visita à fábrica de ~30 min (grupos de até 20) com degustação no bar/loja; menor de 18 só com responsável. Dias/horários da loja (ter-sáb) e se exige agendamento: a confirmar. Um guia de 2019 dizia visita suspensa por reforma: a confirmar que voltou.",
-      "sources": [
-        {
-          "type": "manual",
-          "ref": "https://www.nsctotal.com.br/?p=7861162",
-          "fetched_at": "2026-12-06"
-        }
-      ]
-    },
     {
       "id": "eisenbahn",
       "type": "brewery",
       "name": "Eisenbahn",
       "visit": null,
-      "note": "Bar da cervejaria aberto só à tarde/noite (17h em diante, a confirmar; NSC 23/10/2024). Visita guiada: guias de 2017 e 2019 citam palestra com degustação, sem confirmação atual: a confirmar. Crianças: a confirmar.",
+      "note": "Bar da Eisenbahn reaberto como EisenHaus em 10/2026, após cinco anos fechado (Mercado&Consumo 21/10/2026). Visita guiada à fábrica não confirmada.",
       "sources": [
         {
-          "type": "manual",
-          "ref": "https://www.nsctotal.com.br/?p=7861162",
-          "fetched_at": "2026-12-06"
+          "type": "news",
+          "ref": "https://mercadoeconsumo.com.br/21/10/2026/foodservice/eisenbahn-reabre-bar-em-blumenau-apos-cinco-anos-fechado/",
+          "fetched_at": "2026-12-09"
         }
       ]
     },
@@ -61,13 +47,13 @@
       "id": "cervejaria-alles-blau-chope-artesanal-em-blumenau-distribuidora-de-chope-para-eventos-cerveja-artesanal-barril-de-chope",
       "type": "brewery",
       "name": "Alles Blau",
-      "visit": true,
-      "note": "NSC (23/10/2024): visita de ~15 min com 3 chopes, em dias fixos (qua e sex às 16h, a confirmar); loja/bar diário. Crianças: a confirmar.",
+      "visit": null,
+      "note": "Em 08/2026 a Alles Blau comprou a fábrica que foi da Bierland, em Itoupava Central (NSC 19/08/2026). Visita aberta ao público não confirmada: pergunte antes.",
       "sources": [
         {
-          "type": "manual",
-          "ref": "https://www.nsctotal.com.br/?p=7861162",
-          "fetched_at": "2026-12-06"
+          "type": "news",
+          "ref": "https://www.nsctotal.com.br/?p=8011713",
+          "fetched_at": "2026-12-09"
         }
       ]
     },

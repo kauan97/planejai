@@ -32,8 +32,12 @@ describe("breweries and colonial cafés", () => {
     expect(withTea).toBeGreaterThan(without);
   });
 
+  // Blumenau lost its open tour on 09/12/2026 (Bierland closed; Schornstein only on booked dates, bar shut in the
+  // afternoon), so the rule is checked in Floripa, which has curated tours.
   it("a brewery tour only for a group of adults (never offered to a family)", () => {
-    expect(stops(blumenau()).filter((s) => s.role === "brewery")).toHaveLength(1);
+    const floripa = blumenau({ destino: "florianopolis" });
+    expect(stops(floripa).filter((s) => s.role === "brewery")).toHaveLength(1);
+    expect(stops({ ...floripa, criancas: [8] }).some((s) => s.role === "brewery")).toBe(false);
     expect(stops(blumenau({ criancas: [8] })).some((s) => s.role === "brewery")).toBe(false);
   });
 

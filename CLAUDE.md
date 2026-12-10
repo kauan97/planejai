@@ -81,7 +81,7 @@ Planejador de viagens web. O usuário informa quem vai (adultos, crianças com i
 Pedido do tech lead: **antes de fazer algo que prejudique o SEO, pare, explique o risco e proponha o jeito seguro**. Só siga depois do ok, mesmo que o pedido seja direto. Isso vale para:
 - **URL:** mudar ou remover a URL de uma página publicada. Exige 301 (`next.config.ts` ou `npm run data:rename`).
 - **Title, H1 ou assunto:** mudar o de um guia ou hub já no ar. Só com motivo vindo do Search Console, uma vez a cada ~4 semanas por página.
-- **Publicação:** publicar mais de 3 guias novos por semana. Os guias entram numa fila pela data `publicadoEm` em `src/content/pages.ts`.
+- **Publicação:** passar do ritmo da fila. Desde 09/12/2026 (revisão do `seo-critic`): no máximo 3 guias por semana ISO, salvo o lote de lançamento de uma cidade sem guia (os 5 primeiros dela, uma cidade por semana, teto de 5 por semana). Os guias entram numa fila pela data `publicadoEm` em `src/content/pages.ts`, **um por dia útil, cidades novas primeiro** (pedido do tech lead em 09/12/2026). O hub entra sozinho no dia do 5º guia (`CITY_HUBS` segue a fila), e um guia só linka guias e hubs que já estarão no ar na data dele (teste em `content.test.ts`).
 - **Desindexar sem querer:** desligar `SITE.indexable`, pôr `noindex` ou `Disallow` numa página pública, ou linkar `/r` ou telas da ferramenta a partir de páginas indexáveis.
 - **Página rasa ou duplicada:** combinação sem conteúdo próprio, ou texto trocando só o nome da cidade.
 - **Peso e Core Web Vitals:** subir muito o JS, o LCP ou o CLS das páginas públicas (fonte nova, imagem sem dimensão, script de terceiro no `<head>`).
@@ -90,14 +90,16 @@ Pedido do tech lead: **antes de fazer algo que prejudique o SEO, pare, explique 
 **Testes que barram** (`src/app/seo.test.ts`):
 - URL publicada que some;
 - title que muda;
-- mais de 3 guias por semana;
+- semana fora da regra de cadência (3 por semana, ou o lote de lançamento de até 5);
 - sitemap e robots fora da regra.
 
 O registro do que está no ar fica em `src/app/seo-published.json`. **Depois de cada deploy, rode `npm run seo:snapshot`.**
 
+**Deploy diário dos guias (09/12/2026, autorização permanente do tech lead só para isso):** `.github/workflows/publicar-guias.yml` roda de segunda a sexta às 6h (Brasília). Só publica se houver guia com `publicadoEm` do dia, depois de testes, typecheck e `data:validate`; confere as URLs novas e faz o commit do `seo:snapshot`. Precisa dos secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` e de a fila estar na `main`. Qualquer outro deploy continua manual e só com pedido.
+
 ## Escopo do MVP (Fase 1, prioridade máxima)
 
-Destino: **Santa Catarina, começando por Florianópolis, Urubici (serra), Bombinhas (praia) e Balneário Camboriú com Itapema e Penha (liberado em 02/12/2026)**; **Blumenau + Pomerode e Garopaba + Imbituba** com dados completos desde 05/12/2026, mas com `listed: false` até o tech lead aprovar as pendências (ver `docs/CONTEXTO.md`), para turistas de qualquer origem (decisão de 08/11/2026, que antecipou a expansão prevista para a Fase 2). **Cidades combinadas (05/12/2026):** qualquer par de cidades listadas combina (pedido do tech lead), com dias mínimos e carro por par em `src/prototype/combo-pairs.ts` e rotas OSRM em `data/br/combo-routes.json`; motor em `src/prototype/combo.ts`, desenho em `docs/desenho-cidades-combinadas.md`. 3 e 4 cidades ficam para a etapa C.
+Destino: **Santa Catarina, começando por Florianópolis, Urubici (serra), Bombinhas (praia) e Balneário Camboriú com Itapema e Penha (liberado em 02/12/2026)**; **Blumenau + Pomerode e Garopaba + Imbituba** (listadas desde o deploy de 06/12/2026; guias na fila de 10 a 25/12/2026), para turistas de qualquer origem (decisão de 08/11/2026, que antecipou a expansão prevista para a Fase 2). **Cidades combinadas (05/12/2026):** qualquer par de cidades listadas combina (pedido do tech lead), com dias mínimos e carro por par em `src/prototype/combo-pairs.ts` e rotas OSRM em `data/br/combo-routes.json`; motor em `src/prototype/combo.ts`, desenho em `docs/desenho-cidades-combinadas.md`. 3 e 4 cidades ficam para a etapa C.
 
 - **Fluxo:** formulário (3 campos obrigatórios: origem, viajantes, dias), depois quiz visual de um toque por tela, depois 3 sugestões, escolha e ajuste, roteiro na tela com "Baixar PDF". No máximo três telas e menos de dois minutos até o roteiro.
 - **"Tanto faz" ≠ "Não sei":** "tanto faz" deixa o peso neutro; "não sei" significa "me recomende", e o sistema decide e explica a decisão.
@@ -437,6 +439,7 @@ Serve para validar a experiência antes do motor real. Usa lugares e clima reais
 
 Use só as contas pessoais abaixo. Nunca use as contas do trabalho nem mencione o empregador no repo, em commits ou em textos do projeto.
 - Claude: orlandokauan.barros@gmail.com
+  - **Trava (09/12/2026):** `.claude/hooks/require-personal-account.sh`, ligado em `.claude/settings.json` (SessionStart, UserPromptSubmit e PreToolUse), bloqueia mensagens e ferramentas de qualquer outra conta. Também bloqueia chave de API e sessão sem login. Para trocar de conta: `claude auth logout` e depois `claude auth login`, ou um perfil próprio com `CLAUDE_CONFIG_DIR`. Não remover sem pedido do tech lead.
 - GitHub: `kauan97`, pelo host SSH `github-pessoal` (o remote já está configurado). Commits com `orlandokauan.barros@gmail.com`.
 - `gh` CLI: confira com `gh auth status` se a conta ativa é `kauan97` antes de usar.
 

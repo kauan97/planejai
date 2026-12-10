@@ -1,0 +1,112 @@
+{
+  "destino": "garopaba",
+  "pagina": "3-dias",
+  "tipo": "dias",
+  "title": "Roteiro de 3 dias em Garopaba e na Praia do Rosa",
+  "description": "Roteiro de 3 dias em Garopaba e na Praia do Rosa para casal: base no Rosa, um lado da costa por dia, trilha pelo costão e o que fazer se chover.",
+  "h1": "Roteiro de 3 dias em Garopaba e na Praia do Rosa, com base no Rosa",
+  "queryAlvo": "roteiro 3 dias garopaba",
+  "publicadoEm": "2026-12-14",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, trilhas, mirantes, museus, restaurantes e distâncias em Garopaba e Imbituba)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: dias com chuva e vento por mês em Garopaba",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "Viagens e Caminhos: Garopaba SC, praias e trilhas (Praia Vermelha acessada por trilha)",
+      "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total: quando e onde ver as baleias-francas em SC (temporada de julho a novembro; Praia do Rosa e Gamboa)",
+      "url": "https://www.nsctotal.com.br/?p=7180209",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 16/06/2026: temporada 2026 da baleia-franca começou mais cedo (filhote em Itapirubá Norte); pico em agosto e setembro; Centro Nacional de Conservação da Baleia Franca com visita guiada",
+      "url": "https://www.nsctotal.com.br/?p=7946321",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Cervejaria Imbé, site oficial (degustação orientada e agendamento de visita à fábrica)",
+      "url": "https://www.cervejaimbe.com.br/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "Base no **Rosa**, no meio da costa: Ferrugem e Garopaba ao norte, Ibiraquera e Imbituba ao sul.",
+    "Um lado da costa por dia, com a praia de manhã e o jantar perto da pousada para não dirigir à noite.",
+    "Dia de chuva vira museu, igreja antiga e Armação Baleeira; o mar fica para o dia seguinte."
+  ],
+  "capa": "trilha-praia-vermelha-praia-do-ouvidor",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Em 3 dias, Garopaba e a Praia do Rosa rendem melhor com o casal hospedado no **Rosa** e um trecho da costa por dia: um lado sobe para a Ferrugem e o centro de Garopaba, o outro desce para Ibiraquera e Imbituba. O exemplo abaixo é o que o nosso planejador monta para um casal em janeiro, com o mar no ponto mais quente do ano e a região em alta temporada.\n\nVale saber antes de reservar: a Praia do Rosa e a Lagoa de Ibiraquera ficam em **Imbituba**, não em Garopaba, mas tudo cabe na mesma viagem. As praias ficam separadas por morros e estradas que contornam lagoas, e ônibus entre elas é raro. O roteiro conta com carro e escolhe poucas praias por dia, perto umas das outras. Depois do exemplo, por que a base fica no Rosa, como o mar muda a ordem dos dias e o que fazer quando chove."
+    },
+    {
+      "tipo": "roteiro",
+      "titulo": "Roteiro de 3 dias em Garopaba e no Rosa, dia a dia",
+      "intro": "Para cada dia, a região, as paradas de cada período e o motivo de cada escolha. Os restaurantes ficam perto do programa do dia ou da pousada. Muitos lugares de praia mudam de dias e horários fora do verão: confirme no site oficial antes de ir.",
+      "dias": 3,
+      "mes": 1,
+      "perfil": "casal"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por que a base no Rosa",
+      "md": "O Rosa fica no meio do trecho que interessa ao casal. Da pousada, a Ferrugem e o centro histórico de Garopaba ficam para um lado, e a Barra do Ibiraquera, a Praia do Luz e o centro de Imbituba para o outro. No alto da praia, o **Centrinho do Rosa** junta restaurantes, bares e lojas: é ali que o jantar costuma cair, perto da cama.\n\nA troca mais comum é ficar no **centro de Garopaba**, a única região onde o nosso planejador deixa circular a pé, com a enseada e os barcos de pesca na frente. Quem vem para surfar prefere o Silveira. Os prós e contras de cada uma estão em [onde ficar em Garopaba](/destinos/garopaba/onde-ficar)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "A praia muda com o mar do dia",
+      "md": "A costa entre Garopaba e Imbituba é quase toda de mar aberto. **Silveira, Ferrugem, Ouvidor, Praia Vermelha, Siriú e Ribanceira** têm onda forte e são praias de surfe; a **Praia do Rosa** também recebe ondulação. Para banho, a **Praia de Garopaba**, a enseada do centro, é mais abrigada que as praias de mar aberto; veja a bandeira do dia. Olhe a previsão de ondas na véspera e, se o mar subir, troque a ordem dos dias: o roteiro aberto no planejador deixa mover uma parada de um dia para outro.\n\nA trilha entre o Rosa e a Praia Vermelha, que segue pelo costão até o Ouvidor, pede chão seco e luz do dia. Encaixe na manhã mais firme da previsão e leve água: a Vermelha não tem rua nem comércio. Confira o trecho e a volta antes de sair, porque o caminho pelo costão não tem saída no meio. A lista completa de praias está em [praias de Garopaba](/destinos/garopaba/praias)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Se chover",
+      "md": "Janeiro aparece no nosso histórico com muitos dias de chuva, mas a conta inclui chuva fraca: nem todo dia molhado perde a praia. Quando fechar de vez, junte programas cobertos de um mesmo lado. Em Garopaba, a **Casa de Cultura** conta a história da ocupação do município, a **Armação Baleeira** lembra o tempo da caça à baleia e a **Igreja São Joaquim** fica no centro histórico, a poucos passos. Para o lado de Imbituba, a **Igreja Sant'Ana de Vila Nova**, marcada como patrimônio no mapa, e o **Museu das Conchas de Itapirubá**. Para quem gosta de cerveja, a **Cervejaria Imbé** anuncia no site oficial degustação orientada e visita à fábrica com agendamento.\n\nDepois de chuva forte, confira o boletim de balneabilidade do IMA antes de voltar ao mar."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para adaptar os 3 dias em Garopaba e no Rosa",
+      "itens": [
+        "Com mais um dia, suba ao norte até o Siriú e a Gamboa, ou faça a travessia pelo costão do Rosa até o Ouvidor, num dia seco e com saída cedo.",
+        "Com crianças, a base muda para o centro de Garopaba, na enseada mais abrigada, com as praias de mar aberto como passeio e não como praia do dia todo.",
+        "De dezembro a fevereiro é alta temporada: reserve a pousada cedo e chegue às praias de manhã, antes de o movimento crescer.",
+        "De abril a novembro, muitos restaurantes e bares de praia fecham ou reduzem os dias: confirme antes de sair da pousada.",
+        "A baleia-franca aparece em geral de julho a novembro, com mais chance em agosto e setembro, e a observação é da terra, nos mirantes e em praias como o Rosa. É uma possibilidade, não uma garantia, e o mar fica frio para banho.",
+        "Vindo de avião, desça no aeroporto de Florianópolis e siga de carro pela BR-101; aplicativo de transporte é fraco na região, então conte com carro alugado.",
+        "Não gostou de uma parada? No roteiro aberto no planejador, Trocar mostra outras opções perto do resto do dia."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seus 3 dias em Garopaba e no Rosa",
+      "texto": "Diga de onde sai, quem vai e o mês: o roteiro escolhe a base, junta as praias de cada lado da costa e traz um programa coberto para o dia de chuva.",
+      "dias": 3
+    }
+  ]
+}

@@ -119,8 +119,8 @@ export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
     rough: GAROPABA_ROUGH,
     noSunset: new Set(["barra-da-ferrugem"]),
     signatureCuisine: SEAFOOD,
-    // Right whale season, seen from land, July to November, peak in September (NSC Total, nsctotal.com.br/?p=7180209, read
-    // 06/12/2026; it names Praia do Rosa and the deck of the Centro Nacional de Conservação da Baleia Franca).
+    // Right whale season, seen from land, July to November, best in August and September (NSC Total ?p=7180209 and
+    // ?p=7946321 of 16/06/2026, read 09/12/2026; it names Praia do Rosa and the deck of the Centro Nacional de Conservação da Baleia Franca).
     seasonSpots: {
       ids: new Set(["praia-da-vigia", "praia-do-rosa", "armacao-baleeira", "mirante-garopaba", "mirante-das-baleias-francas", "projeto-baleia-franca"]),
       from: "07-01",

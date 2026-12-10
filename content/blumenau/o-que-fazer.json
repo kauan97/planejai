@@ -1,0 +1,173 @@
+{
+  "destino": "blumenau",
+  "pagina": "o-que-fazer",
+  "tipo": "o-que-fazer",
+  "title": "O que fazer em Blumenau e Pomerode: museus, Vila Germânica e trilhas",
+  "description": "O que fazer em Blumenau e Pomerode por região: Rua XV e museus, Vila Germânica, Spitzkopf no Garcia, Itoupavas, enxaimel e programa para dia de chuva.",
+  "h1": "O que fazer em Blumenau e Pomerode, região por região",
+  "queryAlvo": "o que fazer em blumenau",
+  "publicadoEm": "2026-12-21",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (museus, pontes, parques, mirantes, trilhas e bairros de Blumenau e Pomerode)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "NSC Total, 30/03/2023: subida ao Morro do Spitzkopf reaberta, só aos fins de semana e pela manhã, trilha de 1h30 a 2h até o cume; parte do morro no Parque Nacional da Serra do Itajaí",
+      "url": "https://www.nsctotal.com.br/?p=6806198",
+      "consultadoEm": "2026-12-05",
+      "validoAte": "2027-06-30"
+    },
+    {
+      "nome": "Wikivoyage: Parque Nacional da Serra do Itajaí (Parque das Nascentes, na Nova Rússia; regras de visita que mudaram ao longo do tempo, agendamento)",
+      "url": "https://en.wikivoyage.org/wiki/Serra_do_Itaja%C3%AD_National_Park",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 16/04/2025: fotos antigas da Estrada de Ferro Santa Catarina (montagem da Ponte de Ferro em 1931, trem na ponte em 1965)",
+      "url": "https://www.nsctotal.com.br/?p=7454681",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 23/10/2024: roteiro cervejeiro de Blumenau (visitas à Bierland e à Alles Blau)",
+      "url": "https://www.nsctotal.com.br/?p=7861162",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "Sympla: visita guiada à fábrica da Cervejaria Schornstein (data marcada; menores de 18 anos não entram na fábrica)",
+      "url": "https://www.sympla.com.br/evento/visita-guiada-a-fabrica-10h-cervejaria-schornstein/3602963",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "NSC Total: Vinícola Casa Pavesi, na Nova Rússia (visitas no fim de semana, com reserva)",
+      "url": "https://www.nsctotal.com.br/?p=2415551",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "OpenStreetMap: Ponte de Ferro (way 52241830, nome oficial Ponte Aldo Pereira de Andrade, entre a Boa Vista e a Ponta Aguda)",
+      "url": "https://www.openstreetmap.org/way/52241830",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "Centro a pé: **Rua XV**, Ponte de Ferro e museus da cerveja, da família colonial e de hábitos.",
+    "Spitzkopf e Nova Rússia, no Garcia, para trilha com carro; confirme antes se a subida ao cume está aberta.",
+    "Chuva pede museu: da Rua XV ao Bom Retiro e ao centro de Pomerode, há opção coberta perto."
+  ],
+  "capa": "parque-vila-germanica",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "O que fazer em Blumenau cabe em três tipos de programa: história e museus no Centro, a pé pela Rua XV de Novembro; trilha e mata no Garcia, com o Morro Spitzkopf e a Nova Rússia; e o dia em Pomerode, a cidade vizinha, com casas enxaimel, zoológico e café colonial. A Vila Germânica é onde acontece a Oktoberfest; no resto do ano, o movimento depende da agenda do parque.\n\nA cidade se espalha ao longo do Rio Itajaí-Açu e dos vales dos ribeirões, então vale montar cada dia numa região só. Centro e Vila Germânica num dia, Garcia em outro, Pomerode no terceiro, passando pelas Itoupavas no caminho. Assim você não perde a manhã no trânsito entre bairros."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro de Blumenau: Rua XV, museus e pontes",
+      "intro": "O Centro é a parte que se faz a pé. Na **Rua XV de Novembro** ficam o **Museu da Cerveja** e o **Museu de Hábitos e Costumes**; perto dali, o **Museu da Família Colonial** reúne três casas tombadas pelo patrimônio de Santa Catarina. A **Ponte de Ferro** (oficialmente Ponte Aldo Pereira de Andrade), montada em 1931 para os trens da antiga Estrada de Ferro Santa Catarina, cruza o Itajaí-Açu da Boa Vista, ao lado do Centro, até a Ponta Aguda, e rende a foto clássica do rio. Encaixe no mesmo passeio o **Mausoléu do Doutor Blumenau**, a **Catedral São Paulo Apóstolo** e a programação do **Teatro Carlos Gomes**.",
+      "ids": [
+        "museu-da-cerveja",
+        "museu-de-habitos-e-costumes",
+        "museu-da-familia-colonial",
+        "ponte-de-ferro",
+        "mausoleu-doutor-blumenau",
+        "catedral-sao-paulo-apostolo",
+        "teatro-carlos-gomes",
+        "vapor-blumenau"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Vila Germânica e Oktoberfest",
+      "intro": "O **Parque Vila Germânica** é o pavilhão da Oktoberfest, em outubro. No resto do ano, o movimento depende da agenda do parque: confira antes de ir. Em outubro, a hospedagem encarece e esgota cedo, o ingresso é pago na maioria dos dias e o trânsito perto da Vila pesa: veja as datas da edição no site oficial. Com criança, o **Parque Ramiro Ruediger**, na Velha, é a área verde para correr ao ar livre.",
+      "ids": [
+        "parque-vila-germanica",
+        "portal-da-vila-germanica",
+        "parque-ramiro-ruediger"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Garcia: Spitzkopf, Nova Rússia e trilhas",
+      "intro": "O **Morro Spitzkopf** é a trilha mais conhecida de Blumenau, e parte dele fica no Parque Nacional da Serra do Itajaí. É trilha de montanha, de cerca de duas horas só de subida: leve água, saia cedo e não suba com chuva ou barro. Em 2023 a subida ao cume foi reaberta só aos sábados e domingos, pela manhã, e o acesso já foi fechado antes. Não achamos confirmação de 2026: veja o site ou o contato do parque antes de sair de casa. Mais ao fundo, na **Nova Rússia**, ficam o Parque das Nascentes, cujas visitas pedem agendamento, segundo guia de viagem (confirme com a prefeitura), e a Vinícola Casa Pavesi, que costuma receber visitas no fim de semana, com reserva; confirme. No caminho, a **Igreja do Espírito Santo**, luterana de 1877. O **Mirante Morro do Sapo** exige trilha e não serve para criança pequena. Tudo aqui pede carro.",
+      "ids": [
+        "spitzkopf",
+        "igreja-do-espirito-santo",
+        "mirante-morro-do-sapo",
+        "ecomuseu-doutor-agobar-fagundes"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Velha, Água Verde e Norte: cristal, indústria e Vila Itoupava",
+      "intro": "Na Velha, o **Museu do Cristal** mostra como areia e fogo viram cristal, tema ligado à indústria do vale. Subindo para o norte, a **Ponte de Granito Rosa**, de 1909, fica na Itoupava Seca; o **Memórias Karsten**, no Testo Salto, conta a história da tecelagem; e a **Vila Itoupava**, área rural no limite com Pomerode, tem o **Museu dos Clubes de Caça e Tiro** e o **Mirante Claus Feldmann**. Dá para parar nessa região no caminho de Pomerode.",
+      "ids": [
+        "museu-do-cristal-de-blumenau",
+        "ponte-de-granito-rosa",
+        "memorias-karsten",
+        "museu-dos-clubes-de-caca-e-tiro",
+        "mirante-claus-feldmann"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Pomerode: enxaimel, zoológico e café colonial",
+      "intro": "Pomerode vale um dia inteiro. No centro ficam o **Bioparque Zoo Pomerode** e museus pequenos, como o do Automóvel e o do Brinquedo; no Testo Alto, a Rota do Enxaimel, com casas históricas como a **Casa Strutz**, e o tour da fábrica de chocolates **Nugali**. O guia completo, com o caminho saindo de Blumenau, está em [Pomerode: o que fazer](/destinos/blumenau/pomerode).",
+      "ids": [
+        "bioparque-zoo-pomerode",
+        "casa-do-imigrante-carl-weege",
+        "museu-do-automovel-pomerode",
+        "casa-strutz",
+        "tour-nugali"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "O que fazer em Blumenau com chuva",
+      "intro": "Deixe sempre um dia coberto na manga. Os museus do Centro se fazem a pé entre um e outro; o **Museu de Ecologia Fritz Müller** guarda cerca de quatro mil itens, segundo o OpenStreetMap, entre insetos, fósseis e minerais, e agrada criança curiosa. O **Museu Hering**, no Bom Retiro, conta a história da marca têxtil nascida na cidade, e o **Museu da Água** fica na Boa Vista. O **Museu de Arte de Blumenau** completa a lista. Dias e horários mudam: confira no site oficial de cada um. Com pet, a regra muda de lugar para lugar: pergunte antes de levar o animal.",
+      "ids": [
+        "casa-fritz-muller",
+        "museu-hering",
+        "museu-da-agua",
+        "museu-de-arte-de-blumenau"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cervejarias de Blumenau",
+      "md": "Cerveja faz parte da viagem para muitos adultos. A **Bierland** e a **Alles Blau** costumam fazer visitas curtas com degustação, com agendamento, e a **Schornstein** vende visita guiada com data marcada, em que menores de 18 anos não entram na fábrica. Dias, reserva e regras para crianças mudam: confira no site oficial de cada uma antes de ir, e deixe o carro na base se for beber."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Onde ficar e como dividir os dias",
+      "md": "Para escolher a base entre o Centro, a região da Vila Germânica, o Garcia e Pomerode, leia [onde ficar em Blumenau](/destinos/blumenau/onde-ficar). Em três dias, uma divisão que funciona: Centro e Vila Germânica no primeiro, Pomerode no segundo, Garcia no terceiro, guardando o Spitzkopf para sábado ou domingo de manhã."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair pelos bairros",
+      "itens": [
+        "Antes de marcar o Spitzkopf, confirme no site ou no contato do parque se a subida está aberta; em 2023 ela costumava ser só no fim de semana, pela manhã.",
+        "No Spitzkopf, leve água e documento com foto, saia cedo e desista se tiver chovido: barro deixa a trilha perigosa.",
+        "No Centro, ande a pé; Garcia, Nova Rússia, Vila Itoupava e o Testo Alto pedem carro.",
+        "Em outubro, reserve a hospedagem com bastante antecedência e confira as datas da Oktoberfest no site oficial.",
+        "Na Oktoberfest, vá para a Vila Germânica de aplicativo ou ônibus e combine quem dirige.",
+        "Fora de outubro, o movimento da Vila Germânica depende da agenda do parque: confira antes.",
+        "Em dia de chuva forte, evite trilhas e a estrada da Nova Rússia; acompanhe os alertas da Defesa Civil.",
+        "Deixe um dia de museus livre na agenda e troque com a trilha se a previsão mostrar chuva.",
+        "Na Nova Rússia, combine a visita ao Parque das Nascentes e à Casa Pavesi antes de subir."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro em Blumenau e Pomerode",
+      "texto": "Diga quem vai e quantos dias tem: o roteiro agrupa museus, trilhas e Pomerode por região e já separa um plano B coberto para a chuva.",
+      "dias": 3
+    }
+  ]
+}

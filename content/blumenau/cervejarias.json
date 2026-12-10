@@ -1,0 +1,157 @@
+{
+  "destino": "blumenau",
+  "pagina": "cervejarias",
+  "tipo": "o-que-fazer",
+  "title": "Cervejarias em Blumenau e Pomerode: visitas e cafés coloniais",
+  "description": "Cervejarias em Blumenau e Pomerode: quais têm visita à fábrica, bares de chope, Museu da Cerveja, cafés coloniais e como voltar sem dirigir.",
+  "h1": "Cervejarias e cafés coloniais em Blumenau e Pomerode",
+  "queryAlvo": "cervejarias em blumenau",
+  "publicadoEm": "2026-12-24",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (bares, cervejarias, cafés e museus de Blumenau e Pomerode)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "NSC Total, 06/04/2026: Museu da Cerveja de Blumenau (salas, visita guiada, degustações)",
+      "url": "https://www.nsctotal.com.br/?p=7861162",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Sympla: visita guiada à fábrica da Cervejaria Schornstein em Pomerode (regras de idade e roupa)",
+      "url": "https://www.sympla.com.br/evento/visita-guiada-a-fabrica-10h-cervejaria-schornstein/3602963",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Mercado&Consumo, 21/10/2026: Eisenbahn reabre bar em Blumenau (EisenHaus)",
+      "url": "https://mercadoeconsumo.com.br/21/10/2026/foodservice/eisenbahn-reabre-bar-em-blumenau-apos-cinco-anos-fechado/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "PANROTAS, 14/07/2017: roteiro cervejeiro de Blumenau (Wunder Bier sem visita, só bar anexo)",
+      "url": "https://www.panrotas.com.br/noticia-turismo/destinos/2017/07/conheca-o-roteiro-cervejeiro-de-blumenau-e-arredores_147843.html",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "Melhores Destinos: cervejarias em Blumenau (visitas da Bierland e de outras fábricas)",
+      "url": "https://guia.melhoresdestinos.com.br/cervejarias-em-blumenau-211-2698-p.html",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 25/01/2022: Vinícola Casa Pavesi (visita no fim de semana, reserva, degustação na adega)",
+      "url": "https://www.nsctotal.com.br/?p=2415551",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "NSC Total, 18/12/2025: café colonial Mahlzeit em casa de 1910 na Rota do Enxaimel, Pomerode",
+      "url": "https://www.nsctotal.com.br/?p=7760071",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Mahlzeit Café Colonial: site oficial",
+      "url": "https://www.mahlzeit.com.br",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 165 (Lei 11.705/2008): dirigir sob influência de álcool",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Estatuto da Criança e do Adolescente, art. 243: bebida alcoólica a menor de 18",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l8069.htm",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "Visita à fábrica com data marcada: Schornstein em Pomerode, Alles Blau e Bierland; confirme antes.",
+    "Sem tour, o chope das marcas locais sai nos bares delas: Schornstein, EisenHaus e Wunder Bier.",
+    "Café colonial é programa de tarde em Pomerode; quem bebe volta de táxi ou aplicativo."
+  ],
+  "capa": "museu-da-agua",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Em Blumenau, dá para visitar fábrica de cerveja, beber chope no bar da própria cervejaria e fechar a tarde num café colonial em Pomerode. Poucas fábricas abrem para visita guiada, e quase sempre com data marcada; o resto do roteiro cervejeiro acontece nos bares das marcas, no **Centro**, na **Velha** e no **Norte** da cidade.\n\nA conta que muda o planejamento é a distância. O Centro e a Rua XV de Novembro se fazem a pé, mas as fábricas ficam espalhadas pelas Itoupavas, pela Fortaleza e por Pomerode, a cerca de 30 km pela SC-418. Quem vai beber precisa decidir antes quem dirige, ou deixar o carro na hospedagem e rodar de táxi ou aplicativo, que atendem bem a cidade. A lei brasileira não tem tolerância para álcool ao volante (Código de Trânsito, art. 165)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Museu da Cerveja e Vila Germânica, o começo do roteiro",
+      "intro": "O **Museu da Cerveja** fica na Rua XV de Novembro, na Praça Hercílio Luz, no centro histórico. A visita guiada passa por oito salas temáticas, leva perto de uma hora e meia e inclui três degustações ao longo do caminho; termina com vista para o Rio Itajaí-Açu. Para passeio guiado em inglês, a reserva é obrigatória. No **Parque Vila Germânica**, na Velha, acontece a Oktoberfest em outubro; fora da festa, recebe outros eventos ao longo do ano. Colado ao parque, o **Setor 4 Eisenbahn Bierhaus** serve chapa de linguiças e bratwurst para acompanhar o chope.",
+      "ids": [
+        "museu-da-cerveja",
+        "parque-vila-germanica",
+        "setor-4-eisenbahn-bierhaus"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cervejarias com visita à fábrica em Blumenau e Pomerode",
+      "md": "- **Schornstein, em Pomerode:** a fábrica fica no Centro de Pomerode e vende visitas guiadas com data e hora marcadas, com degustação de chope tirado do tanque. Menores de 18 anos não entram na fábrica, e só se entra de calçado fechado e calça comprida. O bar da marca, a Kneipe, fica ao lado.\n- **Alles Blau, no Norte de Blumenau:** reportagem de 2024 descreve uma visita curta, com degustação, em dias fixos da semana. Confira os dias atuais antes de ir.\n- **Bierland, no Norte, perto das Itoupavas:** a fábrica recebeu por anos grupos pequenos em visita guiada com degustação, e uma reportagem de 2024 dizia que menor só entra com responsável. Guias mais antigos citam a visita suspensa para reforma: confirme no site oficial se ela está acontecendo e se precisa agendar.\n- **Wunder Bier, na Fortaleza:** as fontes divergem sobre visita à fábrica. Trate como bar de fábrica, com biergarten, e pergunte antes se houver tour.\n\nO **Biergarten Pomerânia**, em Pomerode, aparece em listas de cervejarias da cidade, mas não achamos confirmação recente de visita à fábrica; conte com ele como lugar para comer e beber."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Bares de cervejaria e chope em Blumenau",
+      "intro": "A **Eisenbahn** reabriu o bar da marca em Blumenau em outubro de 2026, depois de cinco anos fechado, com o nome **EisenHaus**. O **Bar e Cervejaria Schornstein**, no Centro, o **Omas Haus**, na Ponta Aguda, a **Balbúrdia**, na Itoupava Seca, e o **My Beer Factory**, no Jardim Blumenau, têm mesas ao ar livre e ficam a poucos minutos de aplicativo uns dos outros. O **Norden**, no Boa Vista, é biergarten. O EisenHaus fica mais a oeste, no Salto Weissbach. A **Wunder Bier** fica mais longe, na Fortaleza: vá de carro com motorista ou de aplicativo.",
+      "ids": [
+        "eisenhaus",
+        "bar-e-cervejaria-schornstein",
+        "omas-hauss",
+        "balburdia-cervejeira-bar",
+        "my-beer-factory-e-pub",
+        "norden-bar-e-biergarten",
+        "wunder-bier"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Cerveja em Pomerode",
+      "intro": "Pomerode rende meio dia: a **Schornstein Kneipe**, ao lado da fábrica, e o **Biergarten Pomerânia**, de cozinha alemã, ficam no Centro. Combine com a [visita a Pomerode](/destinos/blumenau/pomerode) e deixe a volta para Blumenau com quem não bebeu.",
+      "ids": [
+        "schornstein-kneipe",
+        "biergarten-pomerania"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Cafés coloniais em Pomerode e Blumenau",
+      "intro": "O café colonial é refeição longa, de mesa farta e doces de receita alemã, e serve bem no lugar do almoço tardio. O **Mahlzeit**, aberto em 2026 numa casa de 1910 restaurada na Rota do Enxaimel, no Testo Alto, serve em buffet livre pratos de Pomerode e da região. O **Frau Dickmann**, café rural no Testo Central, tem mesas ao ar livre. O **Torten Paradies**, no centro de Pomerode, é conhecido pelas tortas alemãs. Em Blumenau, o **Ana Maria** fica no Victor Konder, perto do Centro. Dias de funcionamento e reserva mudam: confira no site oficial de cada um.",
+      "ids": [
+        "mahlzeit-cafe-colonial",
+        "frau-dickmann-cafe-rural",
+        "torten-paradies",
+        "ana-maria-restaurante-e-cafe-colonial"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Vinho na Nova Rússia: Casa Pavesi",
+      "md": "Para quem prefere vinho, a **Vinícola Casa Pavesi** fica no bairro Progresso, na região do Garcia, com acesso pela estrada da Nova Rússia. É produção familiar e pequena; reportagem de 2022 descreve visita aos sábados e domingos, com degustação no restaurante da adega e reserva antecipada. A informação tem alguns anos: confirme no canal oficial antes de subir. O caminho passa perto do Spitzkopf, então dá para juntar com a manhã de trilha, mas nunca dirija de volta depois da degustação."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair para as cervejarias",
+      "itens": [
+        "Visita guiada costuma ter vaga limitada e data fixa: compre ou agende antes, sobretudo em outubro e dezembro.",
+        "Deixe o carro na hospedagem e use táxi ou aplicativo; para Pomerode, vá com alguém que não vai beber.",
+        "Com menores no grupo: por lei, bebida alcoólica não é servida a quem tem menos de 18 anos (ECA, art. 243), e a fábrica da Schornstein não recebe menores.",
+        "Na Schornstein, vá de calçado fechado e calça comprida, ou a entrada na fábrica é recusada.",
+        "Na Oktoberfest, a fila dos pavilhões e o trânsito perto da Vila Germânica pesam: chegue cedo ou vá em dia de semana.",
+        "Para o resto da viagem, veja [o que fazer em Blumenau](/destinos/blumenau/o-que-fazer) e [onde ficar em Blumenau](/destinos/blumenau/onde-ficar); com crianças, [Blumenau com crianças](/destinos/blumenau/com-criancas)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte a viagem com as cervejarias de Blumenau",
+      "texto": "Diga quem vai e quantos dias tem; em Personalizar, marque cervejaria ou café colonial e o roteiro encaixa a visita numa tarde da viagem.",
+      "dias": 3
+    }
+  ]
+}

@@ -64,13 +64,27 @@ import floripaDeSaoPaulo from "../../content/florianopolis/saindo-de-sao-paulo.j
 import bombinhas3Dias from "../../content/bombinhas/3-dias.json";
 import urubiciFimDeSemana from "../../content/urubici/fim-de-semana.json";
 import bcVeraoComCriancas from "../../content/balneario-camboriu/verao-com-criancas.json";
+// Garopaba: launch batch (seo-critic, 09/12/2026: up to 5 for a city with no guide), hub on the 5th.
+import garopabaPraias from "../../content/garopaba/praias.json";
+import garopabaOndeFicar from "../../content/garopaba/onde-ficar.json";
+import garopaba3Dias from "../../content/garopaba/3-dias.json";
+import garopabaComCriancas from "../../content/garopaba/com-criancas.json";
+import garopabaTrilhas from "../../content/garopaba/trilhas.json";
+import hubGaropaba from "../../content/hubs/garopaba.json";
+// Blumenau: launch batch (3 on 24/12, 2 on 31/12), hub on the 5th.
+import blumenauOQueFazer from "../../content/blumenau/o-que-fazer.json";
+import blumenauOndeFicar from "../../content/blumenau/onde-ficar.json";
+import blumenauPomerode from "../../content/blumenau/pomerode.json";
+import blumenauCervejarias from "../../content/blumenau/cervejarias.json";
+import blumenauComCriancas from "../../content/blumenau/com-criancas.json";
+import hubBlumenau from "../../content/hubs/blumenau.json";
 
 /**
  * Every guide in content/, published or queued. The quality gate (content.test.ts) runs on all of them.
  * A guide goes live on its `publicadoEm` date, at the first deploy on or after it: a new domain should get
  * 2–3 guides a week, never a batch (seo-critic, 03/12/2026; guarded in seo.test.ts).
  */
-export const ALL_CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027, floripaJaneiro, floripaCarnaval, floripaDeCuritiba, floripaDePortoAlegre, floripaDeSaoPaulo, bombinhas3Dias, urubiciFimDeSemana, bcVeraoComCriancas].map((p) => ContentPage.parse(p));
+export const ALL_CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027, floripaJaneiro, floripaCarnaval, floripaDeCuritiba, floripaDePortoAlegre, floripaDeSaoPaulo, bombinhas3Dias, urubiciFimDeSemana, bcVeraoComCriancas, garopabaPraias, garopabaOndeFicar, garopaba3Dias, garopabaComCriancas, garopabaTrilhas, blumenauOQueFazer, blumenauOndeFicar, blumenauPomerode, blumenauCervejarias, blumenauComCriancas].map((p) => ContentPage.parse(p));
 
 /** Build date (UTC, YYYY-MM-DD): the static build decides which queued guides are live. */
 const BUILD_DAY = new Date().toISOString().slice(0, 10);
@@ -177,7 +191,10 @@ export function relatedPages(page: ContentPage): { same: ContentPage[]; other: C
 }
 
 /** Own text of each city hub (content/hubs/<cidade>.json): title, description, intro and where to start. */
-export const CITY_HUBS: CityHubContent[] = [hubFloripa, hubUrubici, hubBombinhas, hubBc].map((h) => CityHubContent.parse(h));
+/** Every hub text, written ahead of time; a city's hub only goes live with its HUB_MIN_PAGES-th guide. */
+export const ALL_CITY_HUBS: CityHubContent[] = [hubFloripa, hubUrubici, hubBombinhas, hubBc, hubGaropaba, hubBlumenau].map((h) => CityHubContent.parse(h));
+/** Hub texts of the cities whose hub is live (the queue decides, like the guides). */
+export const CITY_HUBS: CityHubContent[] = ALL_CITY_HUBS.filter((h) => hubCities().some((c) => c.destino === h.destino));
 export const hubContentOf = (destino: string) => CITY_HUBS.find((h) => h.destino === destino) ?? null;
 
 /**
@@ -196,7 +213,7 @@ export const guidesCiting = (destino: string, id: string) =>
  * /destinos showcase (06/12/2026, ux-critic + seo-critic, approved by the tech lead): what kind of guide a
  * page is (a badge with words people search, never a code), and the order of a city's guides by intent.
  */
-export type GuideKindIcon = "compass" | "calendar" | "house" | "users" | "waves" | "mountain" | "ticket" | "cloudRain" | "bus" | "wind" | "sun" | "thermometer" | "route" | "lightbulb" | "bookOpen";
+export type GuideKindIcon = "compass" | "calendar" | "house" | "users" | "waves" | "mountain" | "ticket" | "cloudRain" | "bus" | "wind" | "sun" | "thermometer" | "route" | "lightbulb" | "bookOpen" | "wine" | "landmark";
 export type GuideKind = { label: string; icon: GuideKindIcon; order: number };
 
 const FROM_CITY: Record<string, string> = { curitiba: "Curitiba", "porto-alegre": "Porto Alegre", "sao-paulo": "São Paulo" };
@@ -213,6 +230,8 @@ export function guideKind(p: Pick<ContentPage, "pagina">): GuideKind {
   if (s === "praias") return { label: "Praias", icon: "waves", order: 4 };
   if (s === "trilhas" || s === "cachoeiras") return { label: s === "trilhas" ? "Trilhas" : "Cachoeiras", icon: "mountain", order: 4 };
   if (s === "beto-carrero") return { label: "Parque temático", icon: "ticket", order: 4 };
+  if (s === "cervejarias") return { label: "Cervejarias e cafés", icon: "wine", order: 4 };
+  if (s === "pomerode") return { label: "Cidade vizinha", icon: "landmark", order: 4 };
   if (s in SEASONS) return { label: SEASONS[s]!, icon: s === "inverno" ? "thermometer" : s === "quando-ir" || s === "carnaval" ? "calendar" : "sun", order: 5 };
   if (s.startsWith("feriados")) return { label: "Feriados", icon: "calendar", order: 5 };
   if (s === "chuva") return { label: "Dia de chuva", icon: "cloudRain", order: 6 };

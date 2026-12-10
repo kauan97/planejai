@@ -1,0 +1,120 @@
+{
+  "destino": "blumenau",
+  "pagina": "onde-ficar",
+  "tipo": "onde-ficar",
+  "title": "Onde ficar em Blumenau: Centro, Vila Germânica ou Pomerode",
+  "description": "Onde ficar em Blumenau conforme a viagem: Centro sem carro, perto da Vila Germânica na Oktoberfest, Garcia para trilha ou Pomerode com crianças.",
+  "h1": "Onde ficar em Blumenau: qual base escolher para cada viagem",
+  "queryAlvo": "onde ficar em blumenau",
+  "publicadoEm": "2026-12-22",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (bairros, museus, parques e acessos de Blumenau e Pomerode)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "NSC Total, 30/03/2023: Morro do Spitzkopf aberto à subida só aos fins de semana e pela manhã",
+      "url": "https://www.nsctotal.com.br/?p=6806198",
+      "consultadoEm": "2026-12-05",
+      "validoAte": "2027-06-30"
+    },
+    {
+      "nome": "Melhores Destinos: Pomerode (distância de Blumenau; ônibus entre as duas cidades; zoológico e museus)",
+      "url": "https://www.melhoresdestinos.com.br/pomerode.html",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Wikivoyage: Parque Nacional da Serra do Itajaí (Nova Rússia: acesso de carro, transporte público muito limitado)",
+      "url": "https://en.wikivoyage.org/wiki/Serra_do_Itaja%C3%AD_National_Park",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "**Centro** para quem chega sem carro: Rua XV, museus e Ponte de Ferro a pé.",
+    "Perto da Vila Germânica na Oktoberfest, para voltar da festa sem depender do trânsito.",
+    "Pomerode para família com criança e casal sem pressa; o Garcia para quem vem pela trilha."
+  ],
+  "capa": "ponte-de-ferro",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Onde ficar em Blumenau, em resumo: **Centro** para quem vem sem carro ou na primeira viagem, **arredores da Vila Germânica** para a Oktoberfest e as feiras do parque, **Garcia** para trilha e mata, **Pomerode** para família com criança e casal que prefere ritmo de interior. O Centro é a única região que se resolve a pé; o resto da cidade se espalha por vales e pede carro ou aplicativo.\n\nPense primeiro no que vai ocupar os dias. Quem quer museus, cervejaria e Rua XV gasta pouco tempo no carro ficando no Centro. Quem vai a Pomerode quase todo dia, por causa do zoológico ou das casas enxaimel, ganha tempo dormindo lá: a cidade fica a cerca de 25 a 30 km do Centro de Blumenau, de 40 minutos a 1 hora por estrada."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro de Blumenau: sem carro e primeira viagem",
+      "intro": "**A favor:** Rua XV, Museu da Cerveja, Museu da Família Colonial, Ponte de Ferro e Teatro Carlos Gomes ficam a uma caminhada um do outro, com restaurantes e bares em volta. O ônibus urbano é limitado para o turista. **Contra:** para o Garcia, o Spitzkopf e Pomerode você vai precisar de carro ou aplicativo; para Pomerode, existe linha de ônibus entre as rodoviárias (confirme os horários). Boa escolha para casal, amigos, viagem curta e quem chega de ônibus.",
+      "ids": [
+        "ponte-de-ferro",
+        "museu-da-cerveja",
+        "museu-da-familia-colonial",
+        "teatro-carlos-gomes"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Perto da Vila Germânica: Oktoberfest e eventos",
+      "intro": "**A favor:** em outubro, dormir perto do Parque Vila Germânica permite ir e voltar da Oktoberfest a pé ou com uma corrida curta, sem enfrentar o trânsito que se forma em volta da Vila. O Parque Ramiro Ruediger, na mesma região da Velha, é a área verde para a criança gastar energia. **Contra:** é a região que mais encarece e esgota no mês da festa; fora de outubro, o movimento depende da agenda do parque. Reserve com muita antecedência e confira as datas da edição no site oficial.",
+      "ids": [
+        "parque-vila-germanica",
+        "portal-da-vila-germanica",
+        "parque-ramiro-ruediger",
+        "museu-do-cristal-de-blumenau"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Garcia e Nova Rússia: trilha e mata",
+      "intro": "**A favor:** sai de perto do Spitzkopf, da Nova Rússia e do Parque das Nascentes, e as manhãs de trilha começam sem atravessar a cidade. **Contra:** transporte público quase não chega à Nova Rússia e a noite do Centro fica longe. Em 2023 a subida ao Spitzkopf foi reaberta só aos sábados e domingos, pela manhã, e o acesso já foi fechado antes: confirme com o parque antes de reservar por causa dela. Boa escolha para casal ou amigos que vêm pela natureza, sempre de carro.",
+      "ids": [
+        "spitzkopf",
+        "igreja-do-espirito-santo",
+        "mirante-morro-do-sapo"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Pomerode: família, casal e ritmo de interior",
+      "intro": "**A favor:** o Bioparque Zoo Pomerode, o Museu do Brinquedo e o Parque Linear do Rio do Testo ficam no centro da cidade, perto um do outro, e o Testo Alto, com a Rota do Enxaimel e os cafés coloniais, fica a uma curta distância de carro. O Centro de Blumenau fica a cerca de 25 a 30 km, de 40 minutos a 1 hora por estrada. Ritmo de cidade pequena à noite. **Contra:** a Rua XV, as cervejarias e a Vila Germânica viram passeio de carro na estrada, e a volta à noite pede motorista que não bebeu. Boa escolha para família com criança, idosos e casal que quer sossego; detalhes em [Pomerode: o que fazer](/destinos/blumenau/pomerode).",
+      "ids": [
+        "bioparque-zoo-pomerode",
+        "museu-do-brinquedo-pomerode",
+        "parque-linear-do-rio-do-testo",
+        "casa-do-imigrante-carl-weege"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "E o norte, nas Itoupavas?",
+      "md": "As Itoupavas ficam no meio do caminho entre o Centro e Pomerode. A Itoupava Seca, colada ao Centro, tem a Ponte de Granito Rosa e acesso rápido à Rua XV; a Vila Itoupava, já na área rural, tem o Museu dos Clubes de Caça e Tiro e combina com quem quer dividir os dias entre as duas cidades. Para quem tem carro e pretende ir a Pomerode e ao Centro na mesma viagem, é um meio-termo; sem carro, prefira o Centro."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para decidir em um minuto",
+      "itens": [
+        "Sem carro ou chegando de ônibus: Centro, perto da Rua XV.",
+        "Oktoberfest: perto da Vila Germânica, reservando meses antes; vá para a festa de aplicativo ou ônibus e combine quem dirige.",
+        "Família com criança pequena: Pomerode, perto do zoológico, ou o Centro se quiser museus a pé.",
+        "Trilha no Spitzkopf e na Nova Rússia: Garcia, com carro, confirmando antes se a subida ao Spitzkopf está aberta.",
+        "Casal em viagem tranquila: Pomerode, com café colonial e a Rota do Enxaimel no Testo Alto.",
+        "Viagem de dois dias: fique no Centro e faça Pomerode num bate-volta.",
+        "Com pet, a regra muda de lugar para lugar: pergunte antes de levar o animal, na hospedagem e em cada passeio.",
+        "Em dia de chuva forte, evite trilhas e a estrada da Nova Rússia; acompanhe os alertas da Defesa Civil.",
+        "Escolhida a base, veja [o que fazer em Blumenau](/destinos/blumenau/o-que-fazer) região por região."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Deixe o planejador escolher a base",
+      "texto": "Ele cruza quem vai, o mês da viagem e o que você quer fazer, e indica entre Centro, Vila Germânica, Garcia e Pomerode com o motivo e o link de busca de hospedagem.",
+      "dias": 3
+    }
+  ]
+}

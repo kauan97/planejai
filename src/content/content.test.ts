@@ -11,7 +11,7 @@ import { buildItinerary, buildVersions, photoOf, placeById, regionLabelOf } from
 import { DEFAULTS } from "../prototype/query";
 import { destinationData } from "../prototype/registry";
 import { plainText } from "./markdown";
-import { areaName, ALL_CONTENT_PAGES as CONTENT_PAGES, CITY_COVERS, guideKind } from "./pages";
+import { areaName, ALL_CONTENT_PAGES as CONTENT_PAGES, CITY_COVERS, guideKind, PLACE_PAGES } from "./pages";
 import { ContentPage, STATE_ID } from "./schema";
 
 const MIN_WORDS = 350;
@@ -200,5 +200,30 @@ describe("city hub texts (content/hubs)", () => {
       const shared = [...wa].filter((w) => wb.has(w)).length / Math.min(wa.size, wb.size);
       expect(shared).toBeLessThan(0.4);
     }
+  });
+});
+
+const TODAY = new Date().toISOString().slice(0, 10);
+
+describe("internal links follow the queue", () => {
+  it("a guide only links to guides and hubs already live on its own publish date (no 404 in between)", () => {
+    const live = (path: string, day: string): boolean => {
+      const [, , destino, pagina] = path.split("/");
+      if (pagina && PLACE_PAGES.some((p) => p.destino === destino && p.id === pagina)) return true; // place pages are not queued
+      if (pagina) return CONTENT_PAGES.some((p) => p.destino === destino && p.pagina === pagina && p.publicadoEm <= day);
+      // A hub /destinos/<cidade> is live once the city has 5 guides published (HUB_MIN_PAGES).
+      return CONTENT_PAGES.filter((p) => p.destino === destino && p.publicadoEm <= day).length >= 5;
+    };
+    const broken: string[] = [];
+    for (const page of CONTENT_PAGES) {
+      const text = JSON.stringify(page.blocos);
+      for (const m of text.matchAll(/\]\((\/destinos\/[a-z0-9-]+(?:\/[a-z0-9-]+)?)\)/g)) {
+        const target = m[1]!;
+        // What matters is the queue ahead: from the later of today and the guide's own date.
+        const from = page.publicadoEm > TODAY ? page.publicadoEm : TODAY;
+        if (!live(target, from)) broken.push(`${page.destino}/${page.pagina} (${page.publicadoEm}) → ${target}`);
+      }
+    }
+    expect(broken, "link para guia ou hub que ainda não estará no ar na data deste guia: tire o link ou mova a data").toEqual([]);
   });
 });

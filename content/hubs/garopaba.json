@@ -1,0 +1,25 @@
+{
+  "destino": "garopaba",
+  "title": "Garopaba e Praia do Rosa: praias, trilhas e onde ficar",
+  "description": "Guia de Garopaba e da Praia do Rosa: enseada abrigada no centro, praias de surfe, trilhas pelo costão, baleias de julho a novembro e onde se hospedar.",
+  "intro": "Garopaba fica no litoral sul catarinense e divide a viagem com a vizinha Imbituba, dona da **Praia do Rosa** e da Lagoa de Ibiraquera. Quem vem para surfar escolhe o Silveira ou a Ferrugem; quem viaja com criança pequena se acomoda no **centro de Garopaba**, junto da enseada mais abrigada e dos barcos de pesca, onde dá para andar sem carro. Casais procuram as pousadas no morro do Rosa e as trilhas do costão. Nos registros de 1991 a 2020, o oceano chega perto de 25 °C entre janeiro e março e fica abaixo de 18 °C em julho e agosto, justamente quando a baleia-franca aparece: em geral de julho a novembro, com mais chance em agosto e setembro, ela é observada da terra, sem garantia. Em Itapirubá Norte, o Centro Nacional de Conservação da Baleia Franca tem visita guiada. Pelo ar, o aeroporto é o de Florianópolis, ao norte pela BR-101. Entre uma praia e outra há morros e lagoas, e pouco ônibus.",
+  "comecar": ["praias", "onde-ficar", "3-dias"],
+  "revisadoEm": "2026-12-09",
+  "fontes": [
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "NSC Total: quando e onde ver as baleias-francas em SC",
+      "url": "https://www.nsctotal.com.br/?p=7180209",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 16/06/2026: temporada 2026 da baleia-franca começou mais cedo (filhote em Itapirubá Norte); pico em agosto e setembro; Centro Nacional de Conservação da Baleia Franca com visita guiada",
+      "url": "https://www.nsctotal.com.br/?p=7946321",
+      "consultadoEm": "2026-12-09"
+    }
+  ]
+}

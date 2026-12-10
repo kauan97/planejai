@@ -1,0 +1,129 @@
+{
+  "destino": "garopaba",
+  "pagina": "com-criancas",
+  "tipo": "o-que-fazer",
+  "title": "Garopaba com crianças: praias abrigadas, passeios e cuidados",
+  "description": "Garopaba com crianças: a enseada abrigada do centro, as lagoas da Barra e de Ibiraquera, as praias de onda a evitar e as baleias de julho a novembro.",
+  "h1": "Garopaba com crianças: enseada abrigada, lagoas e baleias",
+  "queryAlvo": "garopaba com crianças",
+  "publicadoEm": "2026-12-15",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, mirantes, museus e trilhas de Garopaba e Imbituba)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "Viagens e Caminhos: Garopaba SC (Praia Central na enseada do centro; Vigia entre costões; Silveira de surfe)",
+      "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Catraca Livre: Garopaba com crianças (Silveira de ondas fortes; relato de piscinas na lagoa da Barra)",
+      "url": "https://catracalivre.com.br/viagem-livre/garopaba-sc-com-criancas-sera-que-da-onda/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Esse Mundo É Nosso: Barra de Ibiraquera (lagoa rasa preferida por famílias; pesca da tainha de maio a julho)",
+      "url": "https://www.essemundoenosso.com.br/?p=37196",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total: quando e onde ver as baleias-francas em SC (julho a novembro; Gamboa e Praia do Rosa; visita guiada no centro de conservação em Imbituba)",
+      "url": "https://www.nsctotal.com.br/?p=7180209",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 16/06/2026: temporada 2026 da baleia-franca começou mais cedo (filhote em Itapirubá Norte); pico em agosto e setembro; Centro Nacional de Conservação da Baleia Franca com visita guiada",
+      "url": "https://www.nsctotal.com.br/?p=7946321",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "Base no **centro de Garopaba**: enseada mais abrigada, barcos de pesca na areia e quase tudo a pé.",
+    "Silveira, Ferrugem, Ouvidor, Vermelha, Siriú e Ribanceira têm onda forte: com os pequenos, só da areia.",
+    "De julho a novembro, mirantes e o Centro Nacional de Conservação da Baleia Franca entram no roteiro."
+  ],
+  "capa": "praia-da-barra",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Em Garopaba, o banho de mar com criança pequena fica na **Praia de Garopaba**, a enseada do centro, mais abrigada que as praias de mar aberto; veja a bandeira do dia antes de entrar. Fora do mar, as famílias costumam ir às lagoas: a da **Praia da Barra**, ao sul da Ferrugem, e a de **Ibiraquera**, ao lado da Barra do Ibiraquera.\n\nO resto da costa é de mar aberto e fama de surfe, e isso muda o roteiro. Por isso a versão para família do nosso planejador fica no **centro de Garopaba**, a única região onde se resolve quase tudo a pé, com restaurantes perto da areia. As outras praias entram como passeio de carro, de manhã. Com criança pequena, deixe de fora as praias de onda forte e as que só se alcança por trilha."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Enseada e lagoas para criança em Garopaba",
+      "intro": "A **Praia de Garopaba** é a da cidade: areia na frente do centro histórico, barcos de pesca e uma enseada mais abrigada que as praias de mar aberto; veja a bandeira do dia. Na **Praia da Barra**, relatos mencionam piscinas na lagoa, que mudam com a chuva: olhe como está antes de estender a canga. Na **Lagoa de Ibiraquera**, de água salobra, as famílias costumam ir para a margem enquanto o mar ao lado fica para quem pratica esporte. Cuidado com as crianças perto de quem pratica kite e windsurf, que usam a mesma lagoa. De maio a julho é época da pesca da tainha, e trechos da praia e da lagoa podem ser interditados: confirme antes de ir.",
+      "ids": [
+        "praia-de-garopaba",
+        "praia-da-barra",
+        "praia-barra-do-ibiraquera"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "O que evitar com criança pequena",
+      "itens": [
+        "Silveira, Ferrugem, Ouvidor, Praia Vermelha, Siriú e Ribanceira são praias de mar aberto e onda forte: com criança pequena, só da areia; sem guarda-vidas confirmado, evite entrar.",
+        "A Praia do Rosa recebe ondulação de surfe: não é praia de banho para criança pequena, e o Centrinho fica no alto, com descida até a areia.",
+        "A Praia Vermelha só se alcança por trilha, sem comércio no caminho; deixe para quando as crianças já caminharem com folga.",
+        "A Praia da Vigia é uma pequena prainha de costão no canto da enseada, a pé pelo centro histórico, sem estrutura e sem guarda-vidas confirmado: confira o mar na hora e não conte com ela para banho de criança pequena.",
+        "Antes do banho, e sempre depois de chuva forte, confira o boletim de balneabilidade do IMA para a praia do dia."
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Baleias-francas com crianças, de julho a novembro",
+      "intro": "Em geral de julho a novembro, com mais chance em agosto e setembro, a baleia-franca vem parir e amamentar no litoral entre Garopaba e Laguna, e a observação é da terra. Em 2026 a temporada começou mais cedo, com filhote visto em junho em Itapirubá Norte. O **Mirante das Baleias Francas** é um mirante em Imbituba, com vista para o mar, e o **Mirante Garopaba** fica na própria cidade. Em Itapirubá Norte, o **Centro Nacional de Conservação da Baleia Franca** tem visita guiada e explica a espécie para quem ainda não viu nenhuma; confirme os dias e se há agendamento. Leve binóculo e paciência: ver baleia é uma possibilidade, não uma garantia.",
+      "ids": [
+        "mirante-das-baleias-francas",
+        "mirante-garopaba",
+        "projeto-baleia-franca"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Passeios curtos e plano B de chuva",
+      "intro": "No centro de Garopaba, a **Casa de Cultura** conta a história da ocupação do município e tem exposições temporárias, e a **Armação Baleeira** lembra o tempo em que a baleia caçada era processada ali, assunto que costuma prender a atenção das crianças depois de um dia de mirante. Para o lado de Imbituba, o **Museu das Conchas de Itapirubá** é uma visita curta, que cabe entre a praia e o almoço. Nenhum deles ocupa o dia inteiro: junte dois num dia fechado e confira dias e horários no site oficial antes de sair.",
+      "ids": [
+        "casa-de-cultura-e-biblioteca-municipal-de-garopaba",
+        "armacao-baleeira",
+        "museu-das-conchas-de-itapiruba"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Carro, base e época com a família",
+      "itens": [
+        "As praias ficam a vários quilômetros umas das outras e o ônibus entre elas é raro: fora do centro, conte com carro.",
+        "Até 10 anos ou 1,45 m, a criança vai no banco de trás, em cadeirinha ou assento de elevação adequado (Código de Trânsito, art. 64): se alugar carro, reserve o item junto.",
+        "Escolha a hospedagem a poucos minutos de caminhada da enseada; a comparação das regiões está em [onde ficar em Garopaba](/destinos/garopaba/onde-ficar).",
+        "Na temporada das baleias o mar está frio para banho: a viagem pende para mirante, lagoa e museu, não para a areia.",
+        "De abril a novembro, parte dos restaurantes de praia fecha ou reduz os dias; o centro de Garopaba segue com mais opções.",
+        "Para a lista completa de praias, veja [praias de Garopaba](/destinos/garopaba/praias); para um roteiro curto, [3 dias em Garopaba e na Praia do Rosa](/destinos/garopaba/3-dias)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro em Garopaba com crianças, perto da enseada",
+      "texto": "Informe a idade das crianças: o roteiro fica no centro de Garopaba, perto da enseada mais abrigada, e deixa de fora as praias de onda forte e as de trilha.",
+      "dias": 5
+    }
+  ]
+}

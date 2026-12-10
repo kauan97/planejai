@@ -1,0 +1,90 @@
+# Daily guide release (tech lead, 09/12/2026): one guide per business day.
+# A guide goes live at the first build on or after its `publicadoEm` (src/content/pages.ts, BUILD_DAY in UTC),
+# so this deploys on weekdays at 06:00 in Brasília, only when a guide is due that day. The tech lead authorized
+# the automatic deploy for this purpose; any other deploy is still manual (npm run deploy).
+# Secrets (repo Settings > Secrets and variables > Actions): CLOUDFLARE_API_TOKEN (template "Edit Cloudflare
+# Workers", only the personal account) and CLOUDFLARE_ACCOUNT_ID.
+name: Publicar guias do dia
+
+on:
+  schedule:
+    - cron: "0 9 * * 1-5" # 06:00 BRT, Monday to Friday
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Publicar mesmo sem guia com data de hoje"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write # commits the seo-published.json snapshot
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Guias com data de hoje
+        id: due
+        run: |
+          today="$(date -u +%F)"
+          due="$(grep -rl "\"publicadoEm\": \"$today\"" content || true)"
+          echo "$due"
+          if [ -n "$due" ] || [ "${{ inputs.force }}" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "Nenhum guia para hoje ($today)."; fi
+          {
+            echo "urls<<EOF"
+            echo "$due" | sed -n 's#^content/\([a-z0-9-]*\)/\([a-z0-9-]*\)\.json$#https://roteirosc.com.br/destinos/\1/\2#p'
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.go == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar
+        if: steps.due.outputs.go == 'true'
+        run: npm ci
+
+      - name: Testes, tipos e dados (barram o deploy)
+        if: steps.due.outputs.go == 'true'
+        run: |
+          npm test
+          npm run typecheck
+          npm run data:validate
+
+      - name: Deploy
+        if: steps.due.outputs.go == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run deploy
+
+      - name: Conferir os guias no ar
+        if: steps.due.outputs.go == 'true'
+        run: |
+          sleep 20
+          for url in ${{ steps.due.outputs.urls }}; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "$url")"
+            echo "$code $url"
+            [ "$code" = "200" ] || exit 1
+          done
+
+      - name: Registrar o que está no ar (seo:snapshot)
+        if: steps.due.outputs.go == 'true'
+        run: |
+          npm run seo:snapshot
+          if ! git diff --quiet -- src/app/seo-published.json; then
+            git config user.name "Orlando Kauan"
+            git config user.email "orlandokauan.barros@gmail.com"
+            git add src/app/seo-published.json
+            git commit -m "seo:snapshot do deploy de $(date -u +%d/%m)"
+            git push
+          fi

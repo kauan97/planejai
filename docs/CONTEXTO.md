@@ -69,6 +69,63 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 09/12/2026 (2): bugs do celular, culinária e trava de conta (planejado; só a trava foi feita)
+
+- **Plano completo para retomar:** [docs/plano-bugs-celular-2026-12-09.md](plano-bugs-celular-2026-12-09.md). O plano das correções de Blumenau pelo copywriter está em [docs/plano-copywriter-blumenau-2026-12-09.md](plano-copywriter-blumenau-2026-12-09.md).
+- **Bugs do celular** (tech lead, iPhone em modo escuro), revistos por `ux-critic` e `product-critic`, que concordaram com todos:
+  1. "Montar meu roteiro" no rodapé abre com Floripa e rolado até as datas. Vai para `/planejar?destino=auto`, no topo.
+  2. "Conte sua viagem" no rodapé não rola nem foca. Rolagem suave até a caixa e foco no texto.
+  3. Dias recolhidos no celular: prévia com degradê e "Ver dia completo".
+  4. A linha "~3 h livres · ~5 min" parece ser da parada de baixo. Vira pílulas no trilho, com espaço simétrico.
+  5. "Por que aqui?" em texto corrido.
+  6. "Ajuda" quebra sozinho na barra. Vira só ícone no celular, e a barra não quebra.
+  7. Preferência de culinária.
+- **Decisões do tech lead:**
+  - culinária entra já como bônus (até 1 refeição por dia, com aviso quando não houver perto), e depois um lote offline preenche `cuisine` nos rascunhos, com revisão do `travel-critic`. Hoje só 8% (BC) a 15% (Floripa) dos restaurantes têm a tag;
+  - "evitar" (ex.: sem frutos do mar) entra com o aviso fixo "confira o cardápio", nunca como garantia;
+  - "Por que aqui?" em texto corrido.
+- **QA de layout:** precisa barrar essas quebras, com controle órfão numa linha, rótulo quebrado, conector entre paradas, estados com troca e dia recolhido, modo escuro e 375×660.
+- **Fontes que sustentaram fatos de Blumenau** (manter citando a fonte):
+  - Museu da Cerveja na praça Hercílio Luz, com vista do rio (NSC ?p=7886261);
+  - desfile gratuito da Oktoberfest na Rua XV (NSC ?p=8005974).
+- **Trava de conta:** o Claude Code só funciona nesta pasta com a conta pessoal. Ver "Contas" no CLAUDE.md.
+
+### 09/12/2026: guias de Garopaba e Blumenau, fila de um por dia útil e deploy diário (local, sem deploy)
+
+- **Cadência (revisão do `seo-critic`):** o teto de 3 guias por semana era cautela nossa, não regra do Google, que pune texto em série e não a frequência. Regra nova em `seo.test.ts`: 3 por semana ISO, salvo o lote de lançamento de uma cidade sem guia (os 5 primeiros dela, uma cidade por semana, teto de 5 por semana).
+- **Fila (pedido do tech lead):** um guia por dia útil, cidades novas primeiro.
+  - Garopaba: praias 10/12, onde ficar 11/12, 3 dias 14/12, com crianças 15/12 e trilhas 16/12, quando o hub nasce.
+  - Depois: BC verão com crianças 17/12 e Bombinhas 3 dias 18/12.
+  - Blumenau: o que fazer 21/12, onde ficar 22/12, Pomerode 23/12, cervejarias 24/12 e com crianças 25/12, quando o hub nasce.
+  - Por fim: Urubici fim de semana 28/12, Floripa saindo de POA 29/12 e saindo de SP 30/12.
+- **Hubs na fila:** `ALL_CITY_HUBS` guarda os textos e `CITY_HUBS` só inclui a cidade com 5 guias no ar, então o hub entra sozinho.
+- **Teste novo** (`content.test.ts`): um guia só linka guias e hubs que já estarão no ar na data dele, sem 404 no meio da fila. Os links para irmãos que saem depois saem do texto (o slider "Mais guias" cobre a ligação): feito em Garopaba; em Blumenau faltam 4, no plano do copywriter.
+- **Deploy diário** (`.github/workflows/publicar-guias.yml`, autorizado pelo tech lead só para os guias):
+  - roda de segunda a sexta às 6h de Brasília e só faz deploy se houver guia do dia;
+  - antes, testes, typecheck e `data:validate`; depois, confere as URLs e faz o commit do `seo:snapshot`.
+  - **Para ligar:** push da fila para a `main` e os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no GitHub.
+- **Guias:** escritos pelo `copywriter` e conferidos pelo `travel-critic`.
+- **Correções de Garopaba:**
+  - o Rosa, a Luz e Ibiraquera ficam em Imbituba;
+  - baleias de julho a novembro, com pico em agosto e setembro; em 2026, filhote visto em junho;
+  - Vigia é costão sem guarda-vidas;
+  - avisos de bandeira e ressaca.
+- **Correções de Blumenau:**
+  - a Bierland fechou, e a fábrica passou à Alles Blau em 08/2026;
+  - a Eisenbahn reabriu o bar como EisenHaus em 10/2026;
+  - Museu da Água sem confirmação recente;
+  - Spitzkopf com "confirme";
+  - pet "pergunte antes", porque não há fonte pública.
+- **Dados:**
+  - `experiences.json` de Blumenau: a Bierland saiu, e Alles Blau e Eisenbahn ficaram com `visit: null` e fontes novas.
+  - Aviso `museu-da-agua-confirmar` em `notices.ts`; `spitzkopf-horario` vale até 31/03/2027.
+  - Sem a Bierland, Blumenau fica sem visita de cervejaria automática: a Schornstein só abre com data marcada e o bar fecha à tarde. O teste da regra passou a usar Floripa.
+- **Perguntas abertas ao tech lead:**
+  - fonte para pet em museus e no zoológico;
+  - status do Museu da Água;
+  - Vigia para criança pequena no motor;
+  - regra de 8 anos no Rosa.
+
 ### 08/12/2026 (2): bug crítico da troca no dia de parque e coruja com animações novas (publicado em 08/12, versão 68d5f0e3, commit 9349785, na main)
 
 - **Bug crítico (reportado pelo tech lead): trocar uma atração mudava o dia inteiro.** Reproduzido em BC com criança (dia do Beto Carrero) e em Urubici com o bate-volta do Rio do Rastro. Todo "Trocar/Mover/Deixar livre" trava as outras paradas (`fixo`). O motor só montava o dia de parque quando o parque **não** estava travado, então o dia virava dia comum e as paradas travadas caíam nas posições erradas. A troca seguinte desfazia o problema, e o dia ficava alternando. Correção em `engine.ts` (`pinnedParkDay`): o dia com o parque travado na 1ª posição continua dia de parque, e o ramo do parque vem antes do ramo da parada travada. Teste em `park.test.ts` (falha sem a correção). Conferido no navegador: 40+ trocas em Floripa, Bombinhas, Urubici e BC (desktop e celular), e em todas só a parada escolhida muda.

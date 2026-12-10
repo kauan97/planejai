@@ -1,0 +1,135 @@
+{
+  "destino": "blumenau",
+  "pagina": "pomerode",
+  "tipo": "o-que-fazer",
+  "title": "Pomerode: o que fazer na cidade mais alemã do Brasil",
+  "description": "O que fazer em Pomerode: Rota do Enxaimel no Testo Alto, zoológico, museus do centro, café colonial, mirantes e como ir saindo de Blumenau.",
+  "h1": "Pomerode: o que fazer, da Rota do Enxaimel ao zoológico",
+  "queryAlvo": "o que fazer em pomerode",
+  "publicadoEm": "2026-12-23",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (casas históricas do Testo Alto e do Testo Rega, museus, parques, trilhas e mirantes de Pomerode)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "ONU Turismo, Best Tourism Villages: Testo Alto (Rota do Enxaimel de 16 km, cerca de 50 casas enxaimel protegidas, patrimônio reconhecido pelo Iphan; 2021)",
+      "url": "https://tourism-villages.unwto.org/en/villages/testo-alto/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total: Rota do Enxaimel de Pomerode recebe selo internacional de turismo da ONU (2021)",
+      "url": "https://www.nsctotal.com.br/?p=2872691",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Melhores Destinos: Pomerode (apelido de cidade mais alemã do Brasil, sem definição oficial; distância de Blumenau; ônibus; Torten Paradies)",
+      "url": "https://www.melhoresdestinos.com.br/pomerode.html",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Mahlzeit Café Colonial, site oficial (casa histórica no Testo Alto)",
+      "url": "https://www.mahlzeit.com.br",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "Gazeta do Povo: como visitar a Osterfest 2026 em Pomerode (festa de fevereiro até a Páscoa)",
+      "url": "https://www.gazetadopovo.com.br/santa-catarina/como-visitar-a-osterfest-2026-em-pomerode/",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "Rota do Enxaimel: mais de 16 km de estrada rural no **Testo Alto**, com casas protegidas; vá de carro.",
+    "No centro, o zoológico e museus pequenos (Automóvel, Brinquedo, Interativo) resolvem o dia com criança.",
+    "Fica a cerca de 25 a 30 km do Centro de Blumenau, com linha de ônibus entre as rodoviárias."
+  ],
+  "capa": "casa-do-imigrante-carl-weege",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "O que fazer em Pomerode, em resumo: percorrer a **Rota do Enxaimel**, no Testo Alto, ver o **zoológico** e os museus do centro e parar num **café colonial**. A cidade fica a cerca de 25 a 30 km do Centro de Blumenau e cabe num bate-volta, mas rende melhor com uma noite por lá.\n\nPomerode se apresenta como a cidade mais alemã do Brasil. É um apelido, não um título oficial: vem da imigração de famílias da Pomerânia, no século XIX, e da arquitetura e das tradições que ficaram. O que dá para ver de fato são as casas em enxaimel, a técnica de madeira aparente com tijolo entre as vigas, espalhadas pelo interior do município."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Rota do Enxaimel: casas históricas no Testo Alto",
+      "intro": "A Rota do Enxaimel percorre mais de 16 km de estrada rural no Testo Alto, entre roças e morros de Mata Atlântica, com cerca de 50 casas enxaimel protegidas pelo Iphan. O Testo Alto recebeu o selo Best Tourism Villages, da ONU Turismo (2021). Pelo caminho ficam a **Casa Strutz**, de 1895, a **Casa Siewert**, de 1913, que segundo o OpenStreetMap tem visita guiada, e a **Casa Raduenz**; a **Casa Haut**, de 1901, está no Testo Rega (anos segundo o OpenStreetMap). Nem toda casa abre por dentro e muitas são moradia: confira antes quais recebem visita e não entre em terreno sem convite. No mesmo bairro ficam o tour da fábrica de chocolates **Nugali** (confirme dias e reserva) e a **Trilha da Natureza**.",
+      "ids": [
+        "casa-strutz",
+        "casa-siewert",
+        "casa-raduenz",
+        "casa-haut",
+        "tour-nugali",
+        "trilha-da-natureza-testo-alto"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Zoológico e museus no centro de Pomerode",
+      "intro": "O **Bioparque Zoo Pomerode** é o programa de meio dia com criança, com entrada paga (valores no site oficial). Perto dele, os museus são pequenos e se somam numa tarde: o **Museu do Automóvel** e o **Museu do Brinquedo**, ambos acessíveis para cadeira de rodas segundo o OpenStreetMap, o **Museu Interativo Brasil Alemanha**, a casa-museu de esculturas em madeira **Ervin Curt Teichmann** e o **Museu do Marceneiro**. Com pet, a regra muda de lugar para lugar: pergunte antes de levar o animal.",
+      "ids": [
+        "bioparque-zoo-pomerode",
+        "museu-do-automovel-pomerode",
+        "museu-do-brinquedo-pomerode",
+        "museu-interativo-brasil-alemanha",
+        "casa-do-escultor-ervin-curt-teichmann",
+        "museu-do-marceneiro"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "História dos imigrantes: Casa Carl Weege e cemitério",
+      "intro": "O **Museu Casa do Imigrante Carl Weege** funciona numa casa enxaimel tombada, bom começo para entender a imigração. O **Cemitério dos Imigrantes**, também tombado, fica no centro e é visita curta, de dia. O **Memorial Arthur Schmidt** completa a volta para quem gosta de história local.",
+      "ids": [
+        "casa-do-imigrante-carl-weege",
+        "cemiterio-dos-imigrantes",
+        "memorial-arthur-schmidt"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Mirantes, parques e trilhas curtas",
+      "intro": "O **Parque Linear do Rio do Testo** e a **Trilha da Saúde**, de cascalho fino, são caminhadas curtas no centro, boas com criança. O **Mirante Morro da Turquia** mostra a cidade de cima e se alcança de carro. O **Mirante Morro Azul** fica no fim de uma trilha e não serve para criança pequena nem carrinho; evite com chuva. O **Parque Natural Municipal Freymund Germer** tem horário de visita próprio: confira antes.",
+      "ids": [
+        "parque-linear-do-rio-do-testo",
+        "trilha-da-saude",
+        "mirante-morro-da-turquia",
+        "mirante-morro-azul",
+        "parque-natural-municipal-freymund-germer"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Café colonial em Pomerode",
+      "md": "Café colonial é a refeição longa da tarde, com cucas, tortas, pães e frios da cozinha dos imigrantes. A **Torten Paradies** é um dos cafés coloniais conhecidos da cidade; no Testo Alto, o **Mahlzeit** serve café colonial numa casa histórica. Formato, dias e reserva mudam: confira no site oficial de cada um antes de ir e deixe o almoço leve nesse dia."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Como ir de Blumenau a Pomerode",
+      "md": "**De carro**, são cerca de 25 a 30 km saindo do Centro de Blumenau, de 40 minutos a 1 hora conforme o trânsito, passando pelas Itoupavas. É o jeito mais prático, porque a Rota do Enxaimel, os mirantes e as casas do Testo Alto ficam espalhados pela zona rural.\n\n**De ônibus**, existe linha entre a rodoviária de Blumenau e a de Pomerode; confirme os horários na rodoviária ou com a empresa. Sem carro, o centro de Pomerode (zoológico, museus, parque linear) se faz a pé; para o Testo Alto, combine aplicativo ou passeio guiado.\n\nSe quiser ficar mais de um dia, compare as bases em [onde ficar em Blumenau](/destinos/blumenau/onde-ficar). O resto da região, do Centro de Blumenau ao Spitzkopf, está em [o que fazer em Blumenau](/destinos/blumenau/o-que-fazer)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para aproveitar o dia em Pomerode",
+      "itens": [
+        "Faça o Testo Alto de manhã, com luz boa para as fotos das casas, e deixe o centro para a tarde.",
+        "Com criança, comece pelo zoológico e guarde os museus para a hora do calor ou da chuva.",
+        "Pergunte antes quais casas da Rota do Enxaimel abrem por dentro: muitas são moradia.",
+        "Em janeiro acontece a Festa Pomerana; a Osterfest costuma ocupar de fevereiro até a Páscoa. Veja as datas do ano no site oficial.",
+        "Se for provar cerveja ou ficar para o jantar, combine quem dirige de volta para Blumenau."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro com Pomerode",
+      "texto": "Diga quem vai e quantos dias tem: o roteiro encaixa Pomerode num dia próprio, com a Rota do Enxaimel, o zoológico e o café colonial na ordem certa.",
+      "dias": 3
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "destino": "garopaba",
+  "pagina": "onde-ficar",
+  "tipo": "onde-ficar",
+  "title": "Onde ficar em Garopaba: Centro, Rosa, Ferrugem ou Imbituba",
+  "description": "Onde ficar em Garopaba e na Praia do Rosa: Centro para família e sem carro, Ferrugem e Silveira para surfe, Rosa para casal, Imbituba na época das baleias.",
+  "h1": "Onde ficar em Garopaba: qual base escolher para família, casal ou surfe",
+  "queryAlvo": "onde ficar em garopaba",
+  "publicadoEm": "2026-12-11",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (bairros, praias, rodoviária, restaurantes e hospedagens em Garopaba e Imbituba)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "Viagens e Caminhos: praias de Garopaba (Praia Central com mais estrutura e mar calmo; Silveira a 2,5 km da cidade, com os últimos 600 m de terra; Ferrugem a 7 km do centro; Praia do Rosa pertence a Imbituba), atualizado em 25/03/2026",
+      "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Quero Viajar Mais: onde ficar em Garopaba (Centro para quem vai sem carro; Ferrugem como base do surfe e da noite; Silveira e Siriú com comércio básico e carro), atualizado em 03/06/2026",
+      "url": "https://www.queroviajarmais.com/onde-ficar-em-garopaba/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Correio Braziliense: Praia do Rosa, distrito de Imbituba, e a Lagoa de Ibiraquera, 21/03/2026",
+      "url": "https://www.correiobraziliense.com.br/cbradar/unica-praia-brasileira-entre-as-baias-mais-belas-do-mundo-essa-joia-exibe-baleias-a-poucos-metros-da-areia/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total: quando e onde ver as baleias-francas (julho a novembro)",
+      "url": "https://www.nsctotal.com.br/?p=7180209",
+      "consultadoEm": "2026-12-06"
+    },
+    {
+      "nome": "NSC Total: temporada da baleia-franca de 2026 começou mais cedo (filhote avistado em 16/06/2026 em Itapirubá Norte); temporada em geral de julho a novembro, com observação da terra",
+      "url": "https://www.nsctotal.com.br/?p=7946321",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "**Centro de Garopaba** para família e para quem chega de ônibus: mar calmo e quase tudo a pé.",
+    "Ferrugem ou Silveira para surfar e sair à noite; Praia do Rosa para casal, com trilhas e pousadas no morro.",
+    "Imbituba faz sentido na época das baleias, perto dos mirantes e do centro de visitantes da baleia-franca."
+  ],
+  "capa": "praia-do-rosa",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Onde ficar em Garopaba depende de quem vai: com criança ou sem carro, fique no **Centro**, de frente para a enseada de mar calmo; para surfar e ter vida noturna, na **Ferrugem** ou no **Silveira**; em viagem a dois, na **Praia do Rosa**; e na temporada das baleias, vale olhar **Imbituba**. O Norte, com Siriú e Gamboa, serve a quem quer sossego e tem carro.\n\nA escolha pesa mais aqui do que em cidade compacta. As praias ficam de 5 a 15 km umas das outras, separadas por morro e estrada de terra, o ônibus entre elas é pouco e aplicativo de transporte tem poucos motoristas fora do Centro, principalmente na alta temporada; conte com carro. Na prática, só o Centro funciona a pé; nas outras bases, cada troca de praia é de carro. Lembre ainda que o Rosa e Ibiraquera ficam em Imbituba, não em Garopaba: na busca da hospedagem, procure pelos dois nomes."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Centro de Garopaba: família, idosos e quem vem sem carro",
+      "intro": "**Por que ficar:** a Praia Central é enseada de mar calmo, com a maior parte do comércio, dos restaurantes e dos serviços da cidade logo atrás. O Centro Histórico, com a Armação Baleeira, a Igreja São Joaquim e a Casa de Cultura, dá para fazer a pé, assim como a Praia da Vigia. A rodoviária fica na entrada da cidade, a pouco mais de 1 km da praia em linha reta. **O que pesa:** o Rosa fica a uns 12 km em linha reta e 15 a 17 km por estrada pela SC-434, e a Ferrugem a cerca de 7 km do centro, então os dias de praia de onda pedem carro. **Para quem:** família com criança pequena, grupo com idosos e quem chega de ônibus.",
+      "ids": [
+        "praia-de-garopaba",
+        "praia-da-vigia",
+        "armacao-baleeira",
+        "igreja-sao-joaquim-da-garopaba",
+        "casa-de-cultura-e-biblioteca-municipal-de-garopaba"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Ferrugem e Silveira: base de surfista e de quem quer noite",
+      "intro": "**Por que ficar:** são as duas praias de surfe mais conhecidas da cidade. O Silveira fica a uns 2,5 km do Centro, no fim de um acesso de terra, com pousadas espalhadas pelo morro e pouco comércio. A Ferrugem concentra bares e o movimento jovem do verão, e dela saem as trilhas para o Ouvidor e a Praia Vermelha. **O que pesa:** mar forte nas duas, ruim para criança pequena entrar (com criança, fique na Praia Central). Veja o aviso e a bandeira do dia; nem todas as praias têm guarda-vidas o ano todo; na alta temporada a Ferrugem fica cheia e barulhenta à noite e, fora do Centro, aplicativo de transporte tem poucos motoristas: conte com carro. **Para quem:** surfista, grupo de amigos e casal sem criança que quer sair à noite.",
+      "ids": [
+        "praia-da-ferrugem",
+        "praia-do-silveira",
+        "praia-da-barra",
+        "praia-da-ferrugem-capao",
+        "trilha-praia-do-ouvidor-praia-da-ferrugem"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praia do Rosa e Ibiraquera: casal, trilhas e lagoa",
+      "intro": "**Por que ficar:** o Rosa é uma baía entre morros, com as pousadas na encosta e o Centrinho do Rosa no alto, onde ficam restaurantes, bares e lojas. Trilhas saem dali para a Praia Vermelha e, pelo Caminho do Rei, para a Praia do Luz. Mais ao sul, a Lagoa de Ibiraquera tem água calma para stand-up e kitesurfe, e na temporada da baleia-franca a baía é um dos pontos de observação da terra. **O que pesa:** o preço costuma ser mais alto que no Centro, segundo os guias que consultamos; o mar do Rosa é aberto e pode ter onda forte (com criança, prefira a Praia Central ou a lagoa). Veja o aviso e a bandeira do dia; nem todas as praias têm guarda-vidas o ano todo; o Centro de Garopaba fica a uns 12 km em linha reta e 15 a 17 km por estrada pela SC-434. De maio a julho, na pesca da tainha, praia e lagoa podem ter trechos interditados; confirme antes. **Para quem:** casal, lua de mel e quem gosta de caminhar de manhã cedo e jantar sem pegar estrada.",
+      "ids": [
+        "praia-do-rosa",
+        "centrinho-do-rosa",
+        "trilha-praia-do-rosa-praia-vermelha",
+        "trilha-praia-do-luz-caminho-do-rei",
+        "praia-barra-do-ibiraquera",
+        "praia-do-luz-ibiraquera"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Imbituba: Praia da Vila, porto e a costa das baleias",
+      "intro": "**Por que ficar:** Imbituba é uma cidade com porto e comércio próprios. A Praia da Vila fica perto do centro e o mapa colaborativo OpenStreetMap marca um acesso para cadeira de rodas nela (confirme com a prefeitura antes de ir); a Praia do Porto tem o Museu da Baleia ao lado. No sul do município, em Itapirubá, ficam o Centro de Visitantes da Baleia Franca e o Museu das Conchas, programas cobertos para dia de chuva. **O que pesa:** a Praia da Vila fica a quase 30 km do Centro de Garopaba em linha reta, e fica a uns 17 km do Rosa: quem quer as praias de Garopaba roda bastante. **Para quem:** viagem na temporada da baleia-franca, e quem já conhece Garopaba e quer outro lado da costa.",
+      "ids": [
+        "praia-da-vila",
+        "praia-do-porto",
+        "museu-da-baleia-franca",
+        "mirante-das-baleias-francas",
+        "projeto-baleia-franca",
+        "museu-das-conchas-de-itapiruba"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Norte de Garopaba: Siriú e Gamboa para quem quer silêncio",
+      "intro": "**Por que ficar:** dunas grandes no Siriú, a Gamboa com pouca gente e uma trilha costeira entre as duas. **O que pesa:** mapeamos bem menos hospedagens e restaurantes aqui do que no Centro e no Rosa, e os de praia costumam fechar ou reduzir os dias fora do verão; o mar do Siriú é forte. **Para quem:** casal ou família com carro que prefere natureza a estrutura.",
+      "ids": [
+        "praia-do-siriu",
+        "praia-da-gamboa",
+        "trilha-siriu-gamboa"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Chegada e deslocamento",
+      "itens": [
+        "O aeroporto mais perto é o de Florianópolis, a uns 40 km do Centro de Garopaba em linha reta; pela BR-101 o caminho é bem mais longo que isso.",
+        "Quem chega de ônibus desce na rodoviária de Garopaba: dali, só o Centro fica perto o bastante para ir sem carro.",
+        "Ao reservar no Silveira, no Rosa ou no Norte, pergunte se o acesso é de terra e se há vaga para o carro; em dia de chuva, ladeira de terra pesa.",
+        "Fora do verão, parte dos restaurantes de praia da Gamboa, do Siriú e do Rosa fecha ou abre só em alguns dias: escolha a base pensando em onde jantar.",
+        "Para ver baleias, prefira base no Rosa ou em Imbituba: a temporada vai, em geral, de julho a novembro (em 2026 começou mais cedo, com filhote avistado já em junho), com mais chance em agosto e setembro. A observação é da terra, com binóculo; avistar é uma possibilidade, não uma garantia.",
+        "Na busca de hospedagem, procure por \"Praia do Rosa\" e \"Ibiraquera\" além de Garopaba: as pousadas dali podem aparecer com endereço de Imbituba."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Outros guias de Garopaba",
+      "md": "Para saber em quais praias dá para nadar e em quais o mar é de surfe, veja [praias de Garopaba e da Praia do Rosa](/destinos/garopaba/praias)."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Compare Centro, Rosa e Silveira para o seu grupo",
+      "texto": "Diga quem vai, quantos dias e quanto quer gastar: o planejador compara a base no Centro, no Rosa e no Silveira e monta o roteiro a partir dela.",
+      "dias": 5
+    }
+  ]
+}

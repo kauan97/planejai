@@ -1,0 +1,130 @@
+{
+  "destino": "garopaba",
+  "pagina": "trilhas",
+  "tipo": "o-que-fazer",
+  "title": "Trilhas de Garopaba e da Praia do Rosa",
+  "description": "Trilhas de Garopaba e da Praia do Rosa por nível: Caminho do Rei, costão Rosa–Vermelha–Ouvidor–Ferrugem, Caranha, Siriú–Gamboa e Itapirubá.",
+  "h1": "Trilhas de Garopaba e da Praia do Rosa: do costão do Rosa à Gamboa",
+  "queryAlvo": "trilhas em garopaba",
+  "publicadoEm": "2026-12-16",
+  "revisadoEm": "2026-12-09",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (traçado das trilhas, nível sac_scale, visibilidade e piso)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "Viagens e Caminhos: Garopaba SC (Praia Vermelha por trilha de cerca de 1,3 km, em área com propriedade particular)",
+      "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Wikipedia: Itapirubá (praia na divisa de Imbituba com Laguna, com morro para caminhadas)",
+      "url": "https://pt.wikipedia.org/wiki/Itapirub%C3%A1",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total: quando e onde ver as baleias-francas em SC (Gamboa e Praia do Rosa como pontos de observação)",
+      "url": "https://www.nsctotal.com.br/?p=7180209",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NSC Total, 16/06/2026: temporada 2026 da baleia-franca começou mais cedo (filhote em Itapirubá Norte); pico em agosto e setembro; Centro Nacional de Conservação da Baleia Franca com visita guiada",
+      "url": "https://www.nsctotal.com.br/?p=7946321",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: dias com chuva por mês em Garopaba",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-05"
+    }
+  ],
+  "resumo": [
+    "As do **Rosa** são as mais marcadas: Caminho do Rei até a Praia do Luz e o costão até a Vermelha.",
+    "Rosa, Vermelha, Ouvidor e Ferrugem se emendam pela costa, segundo quem fez: combine a volta antes.",
+    "Siriú–Gamboa, no norte, e o morro de Itapirubá, no sul, são as mais vazias da região."
+  ],
+  "capa": "trilha-da-caranha",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "As trilhas de Garopaba e da Praia do Rosa seguem quase todas pelo costão, ligando uma praia à outra. As mais conhecidas saem do **Rosa**: o Caminho do Rei, até a Praia do Luz, e a trilha até a **Praia Vermelha**, que continua até o Ouvidor e a Ferrugem. No norte, uma trilha liga o **Siriú** à **Gamboa**; no sul de Imbituba, há a subida ao morro de **Itapirubá**.\n\nSobre o nível: o OpenStreetMap classifica duas, as do Rosa, como trilha de montanha (sac_scale mountain_hiking), com caminho bem visível. Nas outras o mapa não traz dificuldade nem extensão, então dizemos só o que sabemos do terreno. Todas pedem luz do dia, tênis com sola firme e água: nenhuma tem iluminação e as praias do meio do caminho não têm comércio garantido."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Trilhas do Rosa: Caminho do Rei e Rosa–Praia Vermelha",
+      "intro": "O **Caminho do Rei** sai da Praia do Rosa para o sul e chega à **Praia do Luz**, pequena e quieta, entre o Rosa e a Barra do Ibiraquera. Para o norte, a **Trilha Rosa–Praia Vermelha** contorna o morro pelo costão. As duas aparecem no mapa como trilha de montanha, com piso de terra e caminho bem visível: há subida e trechos de pedra, então não são para criança pequena nem para quem tem dificuldade de equilíbrio. De volta ao Rosa, o **Centrinho** fica no alto da praia, para o almoço ou um café.",
+      "ids": [
+        "trilha-praia-do-luz-caminho-do-rei",
+        "praia-do-luz",
+        "trilha-praia-do-rosa-praia-vermelha",
+        "praia-vermelha",
+        "centrinho-do-rosa"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Travessia pela costa: Vermelha, Ouvidor e Ferrugem",
+      "intro": "Na **Praia Vermelha**, a trilha é o acesso para quem visita. Relatos falam em trilha curta, cerca de 1,3 km pelo lado de Garopaba, em área com propriedade particular; o acesso pode mudar: informe-se na pousada e respeite cercas e avisos. Dali, a **Trilha Praia Vermelha–Ouvidor** segue pelo costão até o **Ouvidor**, praia de surfe, e a **Trilha Ouvidor–Ferrugem** fecha a sequência na Ferrugem. O mapa não traz nível nem extensão desses dois trechos. Segundo relatos de quem fez, os trechos se emendam numa travessia do Rosa à Ferrugem, que termina longe do carro: combine a volta antes de sair.",
+      "ids": [
+        "trilha-praia-vermelha-praia-do-ouvidor",
+        "praia-do-ouvidor",
+        "trilha-praia-do-ouvidor-praia-da-ferrugem",
+        "praia-da-ferrugem"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Trilha da Caranha, entre a Barra e o Ouvidor",
+      "intro": "A **Trilha da Caranha** liga a **Praia da Barra**, ao sul da Ferrugem, ao Ouvidor; no mapa, parte do piso é de areia, e a extensão não aparece. Na saída, a Barra tem a lagoa, que muda com a chuva, para a pausa depois da caminhada. Perto dali, o **Mirante da Praia da Ferrugem** dá a vista de cima da praia.",
+      "ids": [
+        "trilha-da-caranha",
+        "praia-da-barra",
+        "praia-da-ferrugem-capao"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Siriú–Gamboa e Morro de Itapirubá: as mais vazias",
+      "intro": "No norte de Garopaba, a **Trilha Siriú–Gamboa** sai da praia longa e com dunas do **Siriú** e termina na **Gamboa**, no norte do município, citada como ponto de observação de baleias, em geral de julho a novembro. No extremo sul de Imbituba, a **Trilha do Morro de Itapirubá** sobe o morro ao lado da praia de mesmo nome, com vista para o mar. O mapa não traz extensão nem nível de nenhuma das duas: reserve uma manhã e pergunte o estado do caminho na pousada.",
+      "ids": [
+        "trilha-siriu-gamboa",
+        "praia-do-siriu",
+        "praia-da-gamboa",
+        "trilha-morro-de-itapiruba",
+        "praia-de-itapiruba-norte"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair para a trilha",
+      "itens": [
+        "No verão, comece cedo e termine antes do sol mais forte do meio do dia.",
+        "Depois de chuva, adie as trilhas do costão: pedra e terra molhadas escorregam, e as subidas do Rosa ficam lisas.",
+        "Não faça as trilhas do costão com ressaca ou mar forte, nem a travessia longa sozinho.",
+        "Calce tênis com sola que agarre; chinelo só para o trecho final na areia.",
+        "Leve água e lanche: na Praia Vermelha não há rua nem comércio, e no Ouvidor e na Gamboa não conte com quiosque fora do verão.",
+        "Saiba a hora do pôr do sol e comece a volta com folga: nenhuma dessas trilhas tem iluminação.",
+        "Na travessia de ponta a ponta, deixe a volta combinada: aplicativo de transporte é fraco na região e o sinal de celular pode falhar no costão. Em emergência, Bombeiros 193.",
+        "Baixe o mapa no celular antes de sair e avise na pousada qual trilha vai fazer."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Como encaixar as trilhas nos dias",
+      "md": "Uma divisão simples: uma **manhã no Rosa**, com o Caminho do Rei até a Praia do Luz e banho na volta; uma **manhã de travessia**, do Rosa à Vermelha e, se o grupo estiver bem, até o Ouvidor; e, num dia mais calmo, a **Gamboa pelo Siriú**, que na temporada da baleia-franca ainda pode render um avistamento da areia, sem garantia. A praia de cada região está em [praias de Garopaba](/destinos/garopaba/praias); com crianças, veja antes [Garopaba com crianças](/destinos/garopaba/com-criancas). Para encaixar tudo numa viagem curta, há o [roteiro de 3 dias em Garopaba e na Praia do Rosa](/destinos/garopaba/3-dias), e a base certa está em [onde ficar em Garopaba](/destinos/garopaba/onde-ficar)."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Roteiro em Garopaba com trilha no horário certo",
+      "texto": "Diga quem vai e o ritmo do grupo: o roteiro põe a trilha de manhã, deixa a praia de surfe para quem tem idade e junta as trilhas do mesmo lado da costa.",
+      "dias": 4
+    }
+  ]
+}

@@ -6,7 +6,7 @@
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { ALL_CONTENT_PAGES, CITY_HUBS, CONTENT_PAGES, contentPath, hubCities, hubPath, PLACE_PAGES, placePagePath } from "@/content/pages";
+import { ALL_CONTENT_PAGES, CITY_HUBS, CONTENT_PAGES, contentPath, HUB_MIN_PAGES, hubCities, hubPath, PLACE_PAGES, placePagePath } from "@/content/pages";
 import robots from "./robots";
 import { LANG_PAIRS, publicRobots, SITE, toolRobots } from "./site";
 import sitemap from "./sitemap";
@@ -86,7 +86,15 @@ const weekOf = (day: string) => {
   return d.toISOString().slice(0, 10);
 };
 const LAUNCH = "2026-12-03";
+/**
+ * Cadence (seo-critic, 09/12/2026): at most 3 new guides per ISO week, except a city's launch batch.
+ * A guide is a launch guide when it is among the first HUB_MIN_PAGES guides of its city (a city with no
+ * guide yet gets its hub in one or two weeks). Per week: at most 3 regular guides, launch guides of a
+ * single city, and at most 5 new guides in all. Google punishes templated pages made at scale, not
+ * frequency; the batch is only fine because each guide carries its own city data.
+ */
 const MAX_GUIDES_PER_WEEK = 3;
+const MAX_WITH_LAUNCH = 5;
 
 describe("SEO guardrails", () => {
   if (process.env.SEO_SNAPSHOT === "1") {
@@ -115,10 +123,24 @@ describe("SEO guardrails", () => {
     ).toEqual([]);
   });
 
-  it(`at most ${MAX_GUIDES_PER_WEEK} new guides go live per week (a new domain must not publish in batches)`, () => {
-    const perWeek = new Map<string, string[]>();
-    for (const p of ALL_CONTENT_PAGES.filter((x) => x.publicadoEm >= LAUNCH)) perWeek.set(weekOf(p.publicadoEm), [...(perWeek.get(weekOf(p.publicadoEm)) ?? []), contentPath(p)]);
-    const crowded = [...perWeek].filter(([, pages]) => pages.length > MAX_GUIDES_PER_WEEK).map(([week, pages]) => `semana de ${week}: ${pages.join(", ")}`);
-    expect(crowded, `ALERTA SEO: mais de ${MAX_GUIDES_PER_WEEK} guias novos na mesma semana. Espalhe as datas de "publicadoEm" (fila em src/content/pages.ts).`).toEqual([]);
+  it(`at most ${MAX_GUIDES_PER_WEEK} new guides per week, or ${MAX_WITH_LAUNCH} with one city's launch batch (no batches of templated pages)`, () => {
+    const byCity = new Map<string, typeof ALL_CONTENT_PAGES>();
+    for (const p of ALL_CONTENT_PAGES) byCity.set(p.destino, [...(byCity.get(p.destino) ?? []), p]);
+    const launchGuides = new Set(
+      [...byCity.values()].flatMap((pages) => [...pages].sort((a, b) => a.publicadoEm.localeCompare(b.publicadoEm) || a.pagina.localeCompare(b.pagina)).slice(0, HUB_MIN_PAGES).map(contentPath)),
+    );
+    const perWeek = new Map<string, typeof ALL_CONTENT_PAGES>();
+    for (const p of ALL_CONTENT_PAGES.filter((x) => x.publicadoEm >= LAUNCH)) perWeek.set(weekOf(p.publicadoEm), [...(perWeek.get(weekOf(p.publicadoEm)) ?? []), p]);
+    const crowded = [...perWeek].flatMap(([week, pages]) => {
+      const launch = pages.filter((p) => launchGuides.has(contentPath(p)));
+      const regular = pages.length - launch.length;
+      const launchCities = new Set(launch.map((p) => p.destino));
+      const ok = regular <= MAX_GUIDES_PER_WEEK && launchCities.size <= 1 && pages.length <= (launch.length ? MAX_WITH_LAUNCH : MAX_GUIDES_PER_WEEK);
+      return ok ? [] : [`semana de ${week}: ${pages.map(contentPath).join(", ")}`];
+    });
+    expect(
+      crowded,
+      `ALERTA SEO: semana com guias demais. O limite é ${MAX_GUIDES_PER_WEEK} guias novos por semana, ou ${MAX_WITH_LAUNCH} quando há o lote de lançamento (os ${HUB_MIN_PAGES} primeiros guias) de uma única cidade. Espalhe as datas de "publicadoEm" (fila em src/content/pages.ts).`,
+    ).toEqual([]);
   });
 });
