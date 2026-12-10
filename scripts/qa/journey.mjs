@@ -181,9 +181,22 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   });
 
   // "Quando você pode ir?" (07/12/2026): month window + "Só em feriadão" gives long-weekend suggestions as radio cards.
+  // 10/12/2026: nothing said about dates → departure and return first; the months are one tap away.
+  await check(b, "Quando sem datas na URL abre ida e volta primeiro", async () => {
+    const card = `document.querySelector("[aria-labelledby=quando]")`;
+    await b.until(`!!${card}`);
+    const inputs = await b.ev(`${card}.querySelectorAll("input[type=date]").length`);
+    const summary = await b.ev(`${card}.querySelector("[class*=whenSummary]")?.innerText ?? ""`);
+    await b.ev(`${card}.scrollIntoView({ block: "start" })`);
+    await b.shot("formulario-quando-datas");
+    return { ok: inputs === 2 && /ida e a volta/.test(summary), detail: `${inputs} campos · ${summary.replace(/\n/g, " ")}` };
+  });
+
   await check(b, "Quando: janela de meses e Só em feriadão sugere feriadões", async () => {
     const card = `document.querySelector("[aria-labelledby=quando]")`;
     await b.until(`!!${card}`);
+    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Escolher datas flexíveis")?.click()`);
+    await b.until(`[...${card}.querySelectorAll("button")].some((x) => x.textContent.trim() === "Só em feriadão")`);
     await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Só em feriadão")?.click()`);
     const cards = await b.until(`${card}.querySelectorAll("[role=radiogroup] [role=radio]").length > 0`);
     const checked = await b.until(`!!${card}.querySelector("[role=radio][aria-checked=true]")`);

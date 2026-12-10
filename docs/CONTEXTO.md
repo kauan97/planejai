@@ -69,6 +69,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 10/12/2026 (2): datas exatas primeiro quando a pessoa não disse nada (publicado em 10/12)
+
+- Pedido do tech lead: sem nada de data na URL (`mes`, `meses`, `feriado`, `inicio`), o card "Quando você pode ir?" abre em Ida/Volta, com o resumo "escolha a ida e a volta" e "Escolher datas flexíveis" a um toque. Com mês, janela ou feriadão (vindos do "Conte sua viagem" ou da volta do quiz), segue nos meses.
+- Limite conhecido: quem escolhe só janeiro (o padrão, omitido da URL) e volta do quiz reabre em Ida/Volta. Quem segue sem preencher as datas continua com o mês padrão.
+- QA: `qa:journey` ganhou "Quando sem datas na URL abre ida e volta primeiro" (79/79); `qa:layout` ganhou a tela `formulario-sem-datas`.
+
 ### 10/12/2026: bugs do celular, culinária e QA que barra quebras (publicado em 10/12)
 
 - **Barra do roteiro:**

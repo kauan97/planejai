@@ -66,6 +66,8 @@ const MATRIX = [
 const SCREENS = [
   { name: "home", path: "/" },
   { name: "formulario", path: `/planejar?${TRIP}`, ready: "[aria-labelledby=quando]" },
+  // Nothing about dates: the card opens on departure and return (10/12/2026).
+  { name: "formulario-sem-datas", path: "/planejar?destino=bombinhas&dias=4", ready: "[aria-labelledby=quando] input[type=date]" },
   {
     name: "formulario-reserva-aberta",
     path: `/planejar?${TRIP}`,

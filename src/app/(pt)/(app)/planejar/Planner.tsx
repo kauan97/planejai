@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { candidatePeriods, peaksOf, tripEnd, type Period } from "@/prototype/dates";
 import { RUNTIME_CLIMATE } from "@/prototype/runtime/manifest";
@@ -233,7 +233,11 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
     [picked.join(","), days, trip.feriado, trip.sol, trip.gest, today, climate, lang],
   );
   const matches = (p: Period) => (trip.feriado ? trip.inicio === p.start : !trip.inicio && trip.mes === Number(p.start.slice(5, 7)));
-  const [exact, setExact] = useState(() => Boolean(trip.inicio) && !trip.feriado);
+  // Nothing said about dates yet (no month, window, holiday or day in the URL): departure and return first, which is
+  // what most people expect (tech lead, 10/12/2026); the flexible months stay one tap away.
+  const params = useSearchParams();
+  const saidWhen = ["mes", "meses", "feriado", "inicio"].some((k) => params.has(k));
+  const [exact, setExact] = useState(() => (Boolean(trip.inicio) && !trip.feriado) || !saidWhen);
   const end = trip.inicio ? tripEnd(trip.inicio, trip.dias) : null;
   const peaks = trip.inicio ? peaksOf(trip.inicio, trip.dias, lang) : [];
   const setDays = (n: number) => update({ dias: Math.min(MAX_DAYS, Math.max(1, n)) });
@@ -286,7 +290,7 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
     };
   }, []);
 
-  const summary = trip.inicio && end ? range(trip.inicio, end) : L.summaryMonth(monthName(trip.mes));
+  const summary = trip.inicio && end ? range(trip.inicio, end) : exact ? L.summaryPickDates : L.summaryMonth(monthName(trip.mes));
 
   return (
     <div

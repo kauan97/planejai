@@ -184,6 +184,7 @@ export const ui = {
     pregnant: "🤰 Gestante",
     when: "Quando e por quanto tempo?",
     daysCount: (n: number) => `${n} dia${s(n)}`,
+    summaryPickDates: "escolha a ida e a volta",
     summaryMonth: (month: string) => `em ${month} · a gente escolhe as datas`,
     summaryRange: (from: string, to: string) => `${from} a ${to}`,
     durationAria: "Duração da viagem",
