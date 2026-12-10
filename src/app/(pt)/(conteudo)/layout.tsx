@@ -8,6 +8,7 @@ import { SiteFooter } from "../(app)/_ui/SiteFooter";
 import { SavedLink, ThemeButton } from "../(app)/_ui/AppChrome";
 import { InlineIcon } from "../(app)/_ui/Icon";
 import { HashGlide } from "./HashGlide";
+import { NavPending } from "../(app)/_ui/NavPending";
 
 /**
  * Content pages: server-rendered and light (no app chrome; small islands only: theme, slider arrows,
@@ -54,7 +55,9 @@ export default function ContentLayout({ children }: { children: ReactNode }) {
         </div>
       </header>
       <HashGlide />
-      <main className={s.main}>{children}</main>
+      <main className={s.main}>
+        <NavPending label="Carregando a página">{children}</NavPending>
+      </main>
       <SiteFooter lang="pt" />
     </div>
   );

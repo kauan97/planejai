@@ -639,6 +639,7 @@ export const ui = {
     help: "Ajuda",
   },
   tune: {
+    avoidToggle: "Algo que preferem evitar?",
     tip: "Dá para deixar o roteiro com a sua cara: toque em Personalizar.",
     tipClose: "Fechar a dica",
     aria: (answered: number, total: number) => `Personalizar o roteiro: comida, horário, locomoção${answered ? ` (${answered} de ${total} preferências)` : ""}`,

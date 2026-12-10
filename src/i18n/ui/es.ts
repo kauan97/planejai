@@ -635,6 +635,7 @@ export const ui: UiText = {
     help: "Ayuda",
   },
   tune: {
+    avoidToggle: "¿Algo que prefieran evitar?",
     tip: "Podés dejar el itinerario a tu medida: tocá Personalizar.",
     tipClose: "Cerrar el consejo",
     aria: (answered: number, total: number) => `Personalizar el itinerario: comida, horario, traslados${answered ? ` (${answered} de ${total} preferencias)` : ""}`,

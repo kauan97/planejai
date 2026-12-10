@@ -8,6 +8,7 @@ import { Icon, IconSprite } from "./Icon";
 import { Logo } from "./Logo";
 import s from "../prototipo.module.css";
 import { SiteFooter } from "./SiteFooter";
+import { NavPending } from "./NavPending";
 
 /** The app's frame in both languages: app bar, screen transitions and the credits the licenses require. */
 export function PrototypeShell({ lang, children }: { lang: Lang; children: ReactNode }) {
@@ -36,7 +37,9 @@ export function PrototypeShell({ lang, children }: { lang: Lang; children: React
       <LanguageHint />
       {/* Screen transitions: forward slides left, back slides right, anything else cross-fades. */}
       <ViewTransition default={{ forward: "vt-forward", back: "vt-back", swap: "none", default: "vt-fade" }}>
-        <main className={s.main}>{children}</main>
+        <main className={s.main}>
+          <NavPending label={lang === "es" ? "Cargando la página" : "Carregando a página"}>{children}</NavPending>
+        </main>
       </ViewTransition>
       {/* The OSM credit the ODbL asks for, the sources page and the link groups (SiteFooter). */}
       <SiteFooter lang={lang} />

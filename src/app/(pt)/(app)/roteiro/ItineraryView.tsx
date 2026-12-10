@@ -4829,6 +4829,8 @@ function TuneBlock({
   trip: TripParams;
   hrefFor: (key: keyof TripParams, next: unknown) => string;
 }) {
+  const { t } = useI18n();
+  const [avoidOpen, setAvoidOpen] = useState(false);
   if (!screens.length) return null;
   return (
     <section className={s.tuneSection} aria-labelledby={`tune-h-${id}`}>
@@ -4840,6 +4842,13 @@ function TuneBlock({
         {screens.map((q) => {
           const value = trip[q.key];
           const list = Array.isArray(value) ? (value as string[]) : null;
+          // "Preferem evitar" one tap away (ux-critic, 10/12/2026): few need it; open when something is already set.
+          if (q.key === "semcozinha" && !list?.length && !avoidOpen)
+            return (
+              <button key={q.key} type="button" className={`${s.linkBtn} ${s.tapTarget}`} style={{ justifySelf: "start" }} onClick={() => setAvoidOpen(true)}>
+                {t.tune.avoidToggle}
+              </button>
+            );
           return (
             <div
               key={q.key}

@@ -9,6 +9,7 @@
  * travel-critic), the tags the code reads, the drafts' editorial fields and the reviewed photos.
  * A test fails when a runtime file is older than the data it comes from.
  */
+import { cuisineFromName } from "./cuisine-name";
 import { type PreviewPhotoOverride } from "./preview-photos";
 import { z } from "zod";
 import { createHash } from "node:crypto";
@@ -22,13 +23,14 @@ import { haversine } from "../data/import/origins";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
 /** OSM tags read by engine.ts and the screens. Add a key here when new code reads it. */
-/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" | "nightclub" | "winery_visit" (experiences.json). */
+/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" | "nightclub" | "winery_visit" (experiences.json); `roteirosc:cuisine` = "name" when `cuisine` came from the name (cuisine-name.ts). */
 export const RUNTIME_TAGS = [
   "amenity",
   "contact:instagram",
   "contact:website",
   "roteirosc:experience",
   "roteirosc:months",
+  "roteirosc:cuisine",
   "cuisine",
   "diet:vegan",
   "diet:vegetarian",
@@ -276,6 +278,13 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
     if (existsSync(join("public", `${local}-${LOCAL_PHOTO_WIDTHS[0]}.webp`))) photos[id] = { ...p, local };
   }
   const sortedPhotos = Object.fromEntries(Object.entries(photos).sort(([a], [b]) => (a < b ? -1 : 1)));
+
+  // Kind of food from the name when no source tags it (cuisine-name.ts, 10/12/2026), marked as such.
+  places.restaurant = (places.restaurant ?? []).map((p) => {
+    if (p.tags.cuisine) return p;
+    const cuisine = cuisineFromName(p.name);
+    return cuisine ? { ...p, tags: { ...p.tags, cuisine, "roteirosc:cuisine": "name" } } : p;
+  });
 
   // Sweets: Overture ice cream/gelato/açaí confirmed by Foursquare (two sources), never one closed.
   const confirmedSweets = new Set(Object.keys(foursquareOf(dir)?.overture_confirmed ?? {}));

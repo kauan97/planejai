@@ -1141,6 +1141,8 @@ function anchorOf(t: TripParams, slot: Slot, sunsetMin: number): number {
     case "dinner":
       // Intense: straight from the sunset to dinner. Otherwise there is time to go back, shower and rest.
       // Children under 10: dinner right after the sunset, by 20h at the latest (summer sunsets are past 19h).
+      // Up to 5 years old (product-critic, 10/12/2026: 20h is past a toddler's bedtime): 18h30, or 19h after a summer sunset.
+      if (t.criancas.some((age) => age <= 5)) return Math.min(19 * 60, Math.max(18 * 60 + 30, sunsetMin + 30));
       if (t.criancas.some((age) => age < 10)) return Math.min(20 * 60, Math.max(19 * 60, sunsetMin + 30));
       // "Jantar e cama" or older travelers: dinner by 19h30 at the latest (eval: 20h10 for a 72-year-old).
       if (t.noite.includes("early_night") || t.idosos > 0) return Math.min(19 * 60 + 30, Math.max(18 * 60 + 30, sunsetMin + 20));

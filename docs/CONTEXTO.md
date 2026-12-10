@@ -69,6 +69,14 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 10/12/2026 (3): skeleton nos guias, cozinha pelo nome e pendências dos revisores (publicado em 10/12)
+
+- **Skeleton e retorno no toque** (`_ui/NavPending.tsx`, nos dois layouts): escuta cliques em links internos do `<Link>`; link para guia, hub ou página institucional troca a página pelo skeleton do guia na hora (e sobe ao topo), qualquer outro mostra só a barra fina azul no topo. Some quando a rota muda; desiste em 15 s. A página antiga fica montada (só escondida). Sem efeito no HTML do servidor (SEO igual).
+- **Cozinha pelo nome** (`src/prototype/cuisine-name.ts`, aplicada no `data:runtime` só a restaurante sem `cuisine`, marcada `roteirosc:cuisine=name`): só palavras que dizem a comida (sushi, temakeria, pizzaria, churrascaria, parrilla, costelaria, hamburgueria, burger, peixaria, frutos do mar, ostras, camarão, trattoria, osteria); "Japa", "Grill" e "Cantina" ficam de fora. Cobertura: Floripa 14%→28%, Urubici 13%→23%, Bombinhas 9%→25%, BC 8%→28%, Blumenau 21%→27%, Garopaba 17%→38%.
+- **"Preferem evitar"** no Personalizar virou o link "Algo que preferem evitar?" (abre as opções; aberto quando já há algo marcado).
+- **Jantar com criança de até 5 anos:** 18h30, ou 19h depois de um pôr do sol de verão (antes 19h–20h, igual para menores de 10); logo depois de uma parada de pôr do sol pode ir a ~19h45. Teste em `dinner-kids.test.ts`.
+- **Barra fixa no iPhone SE:** a dica do PDF some enquanto o aviso de troca aparece e em telas com até 700 px de altura; o aviso fica numa linha. Depois de uma troca, 95 px de 679 (era ~30%).
+
 ### 10/12/2026 (2): datas exatas primeiro quando a pessoa não disse nada (publicado em 10/12)
 
 - Pedido do tech lead: sem nada de data na URL (`mes`, `meses`, `feriado`, `inicio`), o card "Quando você pode ir?" abre em Ida/Volta, com o resumo "escolha a ida e a volta" e "Escolher datas flexíveis" a um toque. Com mês, janela ou feriadão (vindos do "Conte sua viagem" ou da volta do quiz), segue nos meses.

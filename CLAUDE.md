@@ -28,7 +28,7 @@ Vem do [prompt-mestre.md](prompt-mestre.md).
 - **D1 (06/12/2026):** o tech lead liberou usar o D1 para o que fizer sentido (link curto, reportes, avaliações), sem dado pessoal e com prazo de validade; desenho em `docs/desenho-d1-gravacao.md`.
 - **Entrevista de 07/12/2026 (plano aplicado; ver `docs/CONTEXTO.md`):**
   - **Estado novo na URL:** `meses` (janela de meses), `feriado`, `sol`, `gest` e `inclui`; desde 08/12/2026 também `ida` e `volta` (período de saída e volta, "unknown" = Me recomende; `chega`/`parte` da reserva sempre ganham).
-  - **Culinária (10/12/2026):** `cozinha` e `semcozinha` na URL, perguntadas no Personalizar (só cozinhas com 3+ lugares) e lidas no "Conte sua viagem"; no motor, um jantar por dia no máximo e metade das noites; o evitar sempre com "confira o cardápio" (a tag `cuisine` cobre 8–21% dos restaurantes, então nunca é garantia).
+  - **Culinária (10/12/2026):** `cozinha` e `semcozinha` na URL, perguntadas no Personalizar (só cozinhas com 3+ lugares) e lidas no "Conte sua viagem"; no motor, um jantar por dia no máximo e metade das noites; o evitar sempre com "confira o cardápio" (a tag `cuisine` cobre 8–21% dos restaurantes, então nunca é garantia). Desde 10/12/2026 (3), a cozinha também é deduzida pelo nome no `data:runtime` (`cuisine-name.ts`, só palavras explícitas), e a cobertura foi para 23–38%.
   - **Gestante (`gest=1`):** é dado sensível. Nunca vai para o D1, `/api/evento` ou link curto. No motor, segue as regras de criança pequena, sem trilha nem degustação.
   - **Caixa de datas:** "janela + feriadão", com `candidatePeriods` em `dates.ts` e o clima mensal em `RUNTIME_CLIMATE`.
   - **"Incluir" no Personalizar:** só tipos com pelo menos 1 item curado em `experiences.json`.
