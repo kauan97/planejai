@@ -2156,6 +2156,11 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 
 ## 12. Pendências e próximos passos
 
+**Search Console (12/12/2026):**
+- 19/12: reler `npm run gsc` com o `seo-critic`. Meta: de 27 para 45+ indexadas e o Google voltando a rastrear as páginas antigas. Se o "último rastreio: nunca" não cair, segurar a fila de guias.
+- Quando `florianopolis/quando-ir` ou `santa-catarina/feriados-2027` estiverem indexados, o `copywriter` liga o inverno da ilha ao guia `urubici/inverno` (aceito pelo tech lead; hoje Urubici só recebe links do próprio hub, que ficou com 4).
+- Title e description só com 28+ dias de dados, 200+ impressões por página e posição estável de 1 a 10 com CTR abaixo de 1%.
+
 **Reservas (feitas em 30/11, a completar):**
 - Conferir num navegador real os links inferidos (Booking com idades, Hoteis.com com crianças, Skyscanner `childrenv2`, data na ClickBus) e criar uma checagem periódica dos links.
 - Buscar o id do Hostelworld para Urubici e Bombinhas.
