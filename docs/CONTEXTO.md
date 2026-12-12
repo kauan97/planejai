@@ -69,6 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 11/12/2026: deploy manual do guia do dia e secrets do deploy diário
+
+- O workflow `publicar-guias.yml` falhou no deploy (rodada de 10–11/12) porque faltavam os secrets. "Garopaba: onde ficar" (11/12) ficou em 404.
+- Deploy manual autorizado pelo tech lead (versão `35fb6cad`): as checagens passaram (806 testes, typecheck e `data:validate`). "Garopaba: praias" e "onde ficar" estão no ar e no sitemap, e o `seo:snapshot` foi commitado.
+- Os secrets `CLOUDFLARE_API_TOKEN` (token criado pelo tech lead, com política de zona `roteirosc.com.br` e de conta) e `CLOUDFLARE_ACCOUNT_ID` foram cadastrados com `gh secret set`. O token está ativo e consegue ler os deploys e o D1. A permissão de escrita será provada na 1ª rodada, em 14/12 ("Garopaba: 3 dias"): conferir com `gh run list --workflow publicar-guias.yml`.
+- O token passou pela conversa; recomendado gerar outro e trocar com `gh secret set CLOUDFLARE_API_TOKEN`.
+- **Atenção:** o workflow publica a `main` inteira. Tudo o que estiver na `main` num dia de guia vai para produção às 6h. Código ainda não pronto fica em branch.
+- O workflow só publica guias com `publicadoEm` igual ao dia (UTC). Um dia perdido não é recuperado sozinho: rodar com `gh workflow run publicar-guias.yml -f force=true` ou `npm run deploy`.
+
 ### 10/12/2026 (3): skeleton nos guias, cozinha pelo nome e pendências dos revisores (publicado em 10/12)
 
 - **Skeleton e retorno no toque** (`_ui/NavPending.tsx`, nos dois layouts): escuta cliques em links internos do `<Link>`; link para guia, hub ou página institucional troca a página pelo skeleton do guia na hora (e sobe ao topo), qualquer outro mostra só a barra fina azul no topo. Some quando a rota muda; desiste em 15 s. A página antiga fica montada (só escondida). Sem efeito no HTML do servidor (SEO igual).
