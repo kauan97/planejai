@@ -30,6 +30,7 @@
     "data:rename": "tsx src/data/rename.ts",
     "data:runtime": "tsx src/prototype/runtime-run.ts",
     "data:origins": "tsx src/data/import/origins-run.ts",
+    "data:deonibus": "tsx src/data/import/deonibus-run.ts",
     "qa:layout": "node scripts/qa/layout.mjs",
     "qa:journey": "node scripts/qa/journey.mjs",
     "eval:personas": "tsx src/prototype/personas.eval.ts",

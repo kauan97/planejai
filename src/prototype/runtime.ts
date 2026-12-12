@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -573,7 +573,8 @@ export const ORIGINS_RUNTIME_PATH = "src/prototype/runtime/origins.json";
 /**
  * Tuples instead of objects (5.5k rows: field names would double the file).
  * airport: [iata, city, lat, lng, size, curated route or null];
- * origin: [id, name, region, lat, lng, [[airport index, km], ...] nearest first].
+ * origin: [id, name, region, lat, lng, [[airport index, km], ...] nearest first, DeÔnibus slug?] (the slug only
+ * where data/br/deonibus.json has one).
  * Origins come sorted by population, largest first: the search ranks by position.
  */
 const RuntimeRoute = z
@@ -582,7 +583,12 @@ const RuntimeRoute = z
 export const RuntimeOrigins = z
   .object({
     airports: z.array(z.tuple([z.string(), z.string(), z.number(), z.number(), z.enum(["large", "medium", "small"]), RuntimeRoute.nullable()])),
-    origins: z.array(z.tuple([z.string(), z.string(), z.string(), z.number(), z.number(), z.array(z.tuple([z.number().int(), z.number()]))])),
+    origins: z.array(
+      z.union([
+        z.tuple([z.string(), z.string(), z.string(), z.number(), z.number(), z.array(z.tuple([z.number().int(), z.number()]))]),
+        z.tuple([z.string(), z.string(), z.string(), z.number(), z.number(), z.array(z.tuple([z.number().int(), z.number()])), z.string()]),
+      ]),
+    ),
   })
   .strict();
 export type RuntimeOrigins = z.infer<typeof RuntimeOrigins>;
@@ -592,6 +598,8 @@ const round3 = (n: number) => Math.round(n * 1000) / 1000;
 export function buildOriginsRuntime(dir = ORIGINS_DATA_DIR): RuntimeOrigins {
   const { origins } = OriginsFile.parse(readJson(join(dir, "origins.json")));
   const { airports } = AirportsFile.parse(readJson(join(dir, "airports.json")));
+  const deonibusPath = join(dir, "deonibus.json");
+  const deonibus = existsSync(deonibusPath) ? DeonibusFile.parse(readJson(deonibusPath)).origins : {};
   const routesPath = join(dir, "airport-routes.json");
   const routes = new Map((existsSync(routesPath) ? AirportRoutesFile.parse(readJson(routesPath)).routes : []).map((r) => [r.iata, r]));
   const index = new Map(airports.map((a, i) => [a.iata, i]));
@@ -604,7 +612,11 @@ export function buildOriginsRuntime(dir = ORIGINS_DATA_DIR): RuntimeOrigins {
     airports: airports.map((a) => [a.iata, a.city, round3(a.geo.lat), round3(a.geo.lng), a.size, routeOf(a.iata)]),
     origins: [...origins]
       .sort((a, b) => (b.population ?? 0) - (a.population ?? 0) || a.name.localeCompare(b.name, "pt") || a.id.localeCompare(b.id))
-      .map((o) => [o.id, o.name, o.region, round3(o.geo.lat), round3(o.geo.lng), o.airports.map((a): [number, number] => [index.get(a.iata)!, a.km])]),
+      .map((o): RuntimeOrigins["origins"][number] => {
+        const near = o.airports.map((a): [number, number] => [index.get(a.iata)!, a.km]);
+        const slug = deonibus[o.id];
+        return slug ? [o.id, o.name, o.region, round3(o.geo.lat), round3(o.geo.lng), near, slug] : [o.id, o.name, o.region, round3(o.geo.lat), round3(o.geo.lng), near];
+      }),
   };
 }
 
@@ -626,7 +638,7 @@ export function shardOrigins(full: RuntimeOrigins): Record<string, OriginShard> 
       if (local < 0) local = shard.airports.push(a) - 1;
       return [local, km];
     });
-    shard.origins.push([row[0], row[1], row[2], row[3], row[4], near]);
+    shard.origins.push(row[6] ? [row[0], row[1], row[2], row[3], row[4], near, row[6]] : [row[0], row[1], row[2], row[3], row[4], near]);
   }
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
 }

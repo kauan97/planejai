@@ -411,6 +411,7 @@ export const ui = {
     checkFlight: (airport: string) => `Comprar as passagens de ida e volta para o ${airport}`,
     checkBus: (station: string) => `Comprar as passagens de ônibus de ida e volta (${station})`,
     checkCar: "Reservar o carro (retirada no aeroporto ou no centro)",
+    checkInsurance: (seniors: boolean) => `Seguro viagem é opcional em viagem pelo Brasil. Na cotação, ajuste as idades: usamos 30 anos para adultos${seniors ? " e 60 para idosos" : ""}.`,
     checkEsim: "Comprar um eSIM para chegar com internet no celular",
     // Seat by age (CTB, Contran 819/2021): under 1 bebê-conforto, 1 to 4 cadeirinha, 4 to 7½ assento de elevação.
     seats: { baby: "bebê-conforto", child: "cadeirinha", booster: "assento de elevação" },
@@ -677,9 +678,10 @@ export const ui = {
   offers: {
     note: "Buscas prontas: você reserva direto no site.",
     // Always true: the flight link is round trip with dates; the others carry dates and people.
-    tag: { voo: "Ida e volta", onibus: "Busca pronta", carro: "Na chegada", esim: "Antes de embarcar", hospedagem: "Busca pronta" },
+    tag: { voo: "Ida e volta", onibus: "Busca pronta", carro: "Na chegada", esim: "Antes de embarcar", hospedagem: "Busca pronta", seguro: "Opcional" },
     reserveHere: "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis.",
     partnerShort: "★ Parceiro: você paga igual e o app segue grátis.",
+    quoteAt: (site: string) => `Cotar no ${site}`,
     reserveAt: (site: string) => `Reservar no ${site}`,
     partner: "parceiro do Roteiro SC",
   },

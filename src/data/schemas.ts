@@ -849,5 +849,19 @@ export const OriginsFile = z.object({ sources: z.array(Source).min(1), origins: 
 export type OriginsFile = z.infer<typeof OriginsFile>;
 export const AirportsFile = z.object({ sources: z.array(Source).min(1), airports: z.array(Airport).min(1) }).strict();
 export type AirportsFile = z.infer<typeof AirportsFile>;
+/**
+ * DeÔnibus search slugs (npm run data:deonibus): the form of each city's URL that their site accepts
+ * ("curitiba-pr-todos" or "chapeco-sc"), checked by HTTP. Destinations by our id, origins by IBGE code.
+ */
+export const DEONIBUS_FILE = "data/br/deonibus.json";
+const DeonibusSlug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*-[a-z]{2}(?:-todos)?$/);
+export const DeonibusFile = z
+  .object({
+    sources: z.array(Source).min(1),
+    destinations: z.record(z.string(), DeonibusSlug),
+    origins: z.record(z.string().regex(/^\d{7}$/), DeonibusSlug),
+  })
+  .strict();
+export type DeonibusFile = z.infer<typeof DeonibusFile>;
 /** Manual coordinates for municipalities Wikidata lacks (IBGE code → seat). */
 export const OriginOverrides = z.record(z.string().regex(/^\d{7}$/), OriginGeo);

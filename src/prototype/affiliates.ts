@@ -15,7 +15,6 @@ export type ProgramId =
   | "hostelworld"
   | "google-voos"
   | "skyscanner"
-  | "aviasales"
   | "clickbus"
   | "buser"
   | "deonibus"
@@ -23,7 +22,8 @@ export type ProgramId =
   | "rentcars"
   | "qeeq"
   | "airalo"
-  | "saily";
+  | "saily"
+  | "melhor-seguro";
 
 export type Affiliate = {
   /** How the plain URL becomes our tracked link; null = no tracked link for that page (keep it plain). */
@@ -48,6 +48,16 @@ export const PAGE_LINKS: Record<string, string> = {
 };
 const byPage = (url: string) => PAGE_LINKS[url] ?? null;
 
+/** Awin account (publisher id, "PF - Roteiro SC"). */
+export const AWIN_PUBLISHER = "3177575";
+/**
+ * Awin deep link: any page of the advertiser, wrapped. Checked on 12/12/2026 by following the redirect: it
+ * keeps the path and the query (route, dates, ages) and adds `awc=<mid>_...`, the click id that pays us.
+ * Advertiser ids (awinmid): DeÔnibus BR 65292, Melhor Seguro BR 120992 (from the tech lead's Link Builder).
+ */
+const awin = (mid: number) => (url: string) =>
+  `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${AWIN_PUBLISHER}&ued=${encodeURIComponent(url)}`;
+
 /**
  * Approved programs. Example, once Travelpayouts approves Booking:
  *   booking: { wrap: (url) => `https://tp.media/r?marker=${TRAVELPAYOUTS_MARKER}&trs=<TRS>&p=<P>&u=${encodeURIComponent(url)}` },
@@ -57,6 +67,10 @@ export const AFFILIATES: Partial<Record<ProgramId, Affiliate>> = {
   qeeq: { wrap: byPage },
   airalo: { wrap: byPage },
   saily: { wrap: byPage },
+  // Awin, approved 11/12/2026. Quero Passagem was approved too but stays OFF on purpose (0,01% conversion and
+  // eCPC zero in the Awin panel, 11/12/2026): do not add it without a new decision (docs/plano-monetizacao.md).
+  deonibus: { wrap: awin(65292) },
+  "melhor-seguro": { wrap: awin(120992) },
 };
 
 export const isMonetized = (id: string): boolean => id in AFFILIATES;

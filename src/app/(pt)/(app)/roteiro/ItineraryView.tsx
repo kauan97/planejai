@@ -108,6 +108,8 @@ import {
   carLinks,
   carPickupCity,
   esimLinks,
+  insuranceLinks,
+  DEONIBUS_DESTINATIONS,
   roomsFor,
   stayLinks,
   tripLinks,
@@ -193,7 +195,8 @@ const ALL_DAYS_KEY = "planejai:dias-abertos";
 type BookItem = {
   text: string;
   links: BookingLink[];
-  kind: OfferKind;
+  /** Insurance is never a booking item: optional, one line in "Antes de ir". */
+  kind: Exclude<OfferKind, "seguro">;
   booked: boolean;
 };
 /** Booking status per trip on this device (never in the URL nor on the server). */
@@ -968,6 +971,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   toUf: "SC",
                   depart: first.date,
                   back: last.date,
+                  deonibus: { from: origin.deonibus, to: DEONIBUS_DESTINATIONS[destino] },
                 })
               : [],
         );
@@ -980,6 +984,19 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const esimOffers: BookingLink[] = origin.id.startsWith("ext-")
     ? withPartners(esimLinks())
     : [];
+  // From Brazil: travel insurance as one optional line in "Antes de ir" (Melhor Seguro, 12/12/2026). Screen only.
+  const insuranceOffers: BookingLink[] =
+    !origin.id.startsWith("ext-") && first && last
+      ? withPartners(
+          insuranceLinks({
+            depart: first.date,
+            back: last.date,
+            adults: trip.adultos,
+            seniors: trip.idosos,
+            kidAges: trip.criancas,
+          }),
+        )
+      : [];
   const lodgingOptions = [
     ...destinationData(destino).places.lodging.map((p) => ({
       id: p.id,
@@ -3097,7 +3114,30 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                     </span>
                   </li>
                 ))}
+              {insuranceOffers.length > 0 && !viewOnly && (
+                <li className={s.noPrint}>
+                  <Icon name="shield" size={16} />
+                  <span>
+                    {I.checkInsurance(trip.idosos > 0)}
+                    {/* Own line (ux-critic, 12/12/2026): the link never dangles after a wrapped sentence. */}
+                    <span className={s.offerShortcutLine}>
+                      <OfferLink
+                        link={insuranceOffers[0]!}
+                        kind="seguro"
+                        className={s.offerShortcut}
+                        text={t.offers.quoteAt}
+                        star
+                      />
+                    </span>
+                  </span>
+                </li>
+              )}
             </ul>
+            {insuranceOffers.some((l) => l.affiliate) && !viewOnly && (
+              <p className={`${s.tiny} ${s.muted} ${s.noPrint}`} style={{ margin: 0 }}>
+                {t.offers.partnerShort}
+              </p>
+            )}
           </section>
 
           {!viewOnly && (
@@ -4891,7 +4931,7 @@ function TuneBlock({
   );
 }
 
-type OfferKind = "hospedagem" | "voo" | "onibus" | "carro" | "esim";
+type OfferKind = "hospedagem" | "voo" | "onibus" | "carro" | "esim" | "seguro";
 
 /**
  * "Reservar": filled-in searches in a fixed order, the same with or without a partner (withPartners), on a
@@ -4904,6 +4944,7 @@ const OFFER_ICON: Record<OfferKind, IconName> = {
   onibus: "bus",
   carro: "car",
   esim: "globe",
+  seguro: "shield",
 };
 
 /** A small true label on each booking band (ux-critic, 04/12/2026): the moment or what the link already carries. */

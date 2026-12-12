@@ -4558,6 +4558,15 @@
   white-space: nowrap;
 }
 
+/* The insurance link in "Antes de ir": on its own line, with a taller tap area. */
+.offerShortcutLine {
+  display: block;
+}
+
+.offerShortcutLine .offerShortcut {
+  padding-block: 10px;
+}
+
 .offerShortcut {
   display: inline-flex;
   align-items: center;

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
-import { carLinks, carPickupCity, citySlug, esimLinks, MIN_REVIEW_SCORE, roomsFor, stayLinks, tripLinks, withPartners } from "./booking";
-import { AFFILIATES, PAGE_LINKS, TRAVELPAYOUTS_MARKER } from "./affiliates";
+import { carLinks, carPickupCity, citySlug, DEONIBUS_DESTINATIONS, esimLinks, insuranceLinks, MIN_REVIEW_SCORE, roomsFor, stayLinks, tripLinks, withPartners } from "./booking";
+import { AFFILIATES, AWIN_PUBLISHER, PAGE_LINKS, TRAVELPAYOUTS_MARKER } from "./affiliates";
+import { DEONIBUS_FILE, DeonibusFile } from "../data/schemas";
 import { DESTINATIONS, DESTINATION_IDS } from "../data/destinations";
 
 const stay = { place: "Lagoa da Conceição, Florianópolis", city: "Florianópolis", uf: "SC", checkin: "2027-01-22", checkout: "2027-01-25", adults: 2, kidAges: [5, 1, 14], pets: true, rooms: 1 };
@@ -129,5 +130,47 @@ describe("car pickup city", () => {
     expect(carPickupCity("FLN")).toBe("Florianópolis");
     expect(carPickupCity("NVT")).toBe("Navegantes");
     expect(carPickupCity("GRU")).toBeNull();
+  });
+});
+
+describe("Awin partners (12/12/2026)", () => {
+  const bus = { mode: "bus" as const, fromCity: "Curitiba", fromUf: "PR", toCity: "Florianópolis", toUf: "SC", depart: "2026-12-24", back: "2026-12-31" };
+  const awinTarget = (url: string) => {
+    const u = new URL(url);
+    expect(u.origin + u.pathname).toBe("https://www.awin1.com/cread.php");
+    expect(u.searchParams.get("awinaffid")).toBe(AWIN_PUBLISHER);
+    return { mid: u.searchParams.get("awinmid"), ued: u.searchParams.get("ued")! };
+  };
+
+  it("DeÔnibus takes the marketplace place only with both checked slugs, as our Awin deep link", () => {
+    const [first, second] = withPartners(tripLinks({ ...bus, deonibus: { from: "curitiba-pr-todos", to: "florianopolis-sc-todos" } }));
+    expect(first!.id).toBe("deonibus");
+    expect(first!.affiliate).toBe(true);
+    const { mid, ued } = awinTarget(first!.url);
+    expect(mid).toBe("65292");
+    expect(ued).toBe("https://deonibus.com/passagens-de-onibus/curitiba-pr-todos-para-florianopolis-sc-todos?departureDate=24%2F12%2F2026&returnDate=31%2F12%2F2026");
+    expect(second!.id).toBe("buser");
+    // A slug missing on either side: ClickBus, never a guessed DeÔnibus URL (their wrong form is a 404).
+    for (const deonibus of [{ from: undefined, to: "florianopolis-sc-todos" }, { from: "curitiba-pr-todos", to: undefined }, undefined]) {
+      expect(tripLinks({ ...bus, deonibus })[0]!.id).toBe("clickbus");
+    }
+  });
+
+  it("every destination has its checked DeÔnibus slug, the same as data/br/deonibus.json", () => {
+    const file = DeonibusFile.parse(JSON.parse(readFileSync(DEONIBUS_FILE, "utf8")));
+    expect(DEONIBUS_DESTINATIONS).toEqual(file.destinations);
+    for (const id of DESTINATION_IDS) expect(DEONIBUS_DESTINATIONS[id], id).toBeTruthy();
+  });
+
+  it("Melhor Seguro: Brasil, the trip's dates and one age per traveler (real ages for children)", () => {
+    const [link] = withPartners(insuranceLinks({ depart: "2027-01-17", back: "2027-01-22", adults: 2, seniors: 1, kidAges: [8, 1] }));
+    expect(link!.affiliate).toBe(true);
+    const { mid, ued } = awinTarget(link!.url);
+    expect(mid).toBe("120992");
+    expect(ued).toBe("https://melhorseguro.com.br/search/2/2027-01-17/2027-01-22/30,30,60,8,1/false/ALL");
+  });
+
+  it("Quero Passagem stays off even approved (0,01% conversion)", () => {
+    expect(Object.keys(AFFILIATES)).not.toContain("queropassagem");
   });
 });

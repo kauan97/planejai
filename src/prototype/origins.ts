@@ -22,12 +22,17 @@ export type Origin = {
   lng: number;
   /** Airports with scheduled flights in the same country within 300 km (straight line), nearest first. */
   airports: { airport: Airport; km: number }[];
+  /** DeÔnibus search slug ("curitiba-pr-todos"), only where data/br/deonibus.json checked one. */
+  deonibus?: string;
 };
 
 /** Same layout as RuntimeOrigins in runtime.ts (tuples keep 5.5k rows small). */
 export type OriginShard = {
   airports: [iata: string, city: string, lat: number, lng: number, size: Airport["size"], route: AirportRoute | null][];
-  origins: [id: string, name: string, region: string, lat: number, lng: number, airports: [index: number, km: number][]][];
+  origins: (
+    | [id: string, name: string, region: string, lat: number, lng: number, airports: [index: number, km: number][]]
+    | [id: string, name: string, region: string, lat: number, lng: number, airports: [index: number, km: number][], deonibus: string]
+  )[];
 };
 export type OriginIndex = {
   /** Box of each shard: [minLat, maxLat, minLng, maxLng]. Geolocation loads the shards around the point. */
@@ -74,7 +79,12 @@ export function registerOriginShard(key: string, raw: OriginShard): void {
   const airports: Airport[] = raw.airports.map(([iata, city, lat, lng, size, route]) => ({ iata, city, lat, lng, size, route }));
   shards.set(
     key,
-    new Map(raw.origins.map(([id, name, region, lat, lng, near]) => [id, { id, name, region, lat, lng, airports: near.map(([i, km]) => ({ airport: airports[i]!, km })) }])),
+    new Map(
+      raw.origins.map(([id, name, region, lat, lng, near, deonibus]) => [
+        id,
+        { id, name, region, lat, lng, airports: near.map(([i, km]) => ({ airport: airports[i]!, km })), ...(deonibus ? { deonibus } : {}) },
+      ]),
+    ),
   );
 }
 

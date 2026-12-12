@@ -83,9 +83,33 @@ export function stayLinks(q: StayQuery): BookingLink[] {
 
 export type TripQuery =
   | { mode: "flight"; from: string; to: string; depart: string; back: string; adults: number; kidAges: number[]; lang?: "pt" | "es" }
-  | { mode: "bus"; fromCity: string; fromUf: string; toCity: string; toUf: string; depart: string; back: string };
+  | {
+      mode: "bus";
+      fromCity: string;
+      fromUf: string;
+      toCity: string;
+      toUf: string;
+      depart: string;
+      back: string;
+      /** DeÔnibus slugs checked by `npm run data:deonibus`; without both, the block keeps ClickBus. */
+      deonibus?: { from: string | undefined; to: string | undefined };
+    };
 
 const yymmdd = (iso: string) => iso.slice(2).replace(/-/g, "");
+const ddmmyyyy = (iso: string) => iso.split("-").reverse().join("/");
+
+/**
+ * DeÔnibus slug of each destination's bus arrival (`npm run data:deonibus`, 12/12/2026; a test keeps it in
+ * step with data/br/deonibus.json). Florianópolis needs "-todos"; Balneário Camboriú and Bombinhas reject it.
+ */
+export const DEONIBUS_DESTINATIONS: Record<string, string> = {
+  florianopolis: "florianopolis-sc-todos",
+  urubici: "urubici-sc-todos",
+  bombinhas: "bombinhas-sc",
+  "balneario-camboriu": "balneario-camboriu-sc",
+  blumenau: "blumenau-sc-todos",
+  garopaba: "garopaba-sc-todos",
+};
 /** "São José dos Pinhais", "PR" → "sao-jose-dos-pinhais-pr" (ClickBus and Buser city slugs). */
 export const citySlug = (city: string, uf: string) => `${normalizeName(city).replace(/ /g, "-")}-${uf.toLowerCase()}`;
 
@@ -101,10 +125,14 @@ export function tripLinks(q: TripQuery): BookingLink[] {
   }
   const from = citySlug(q.fromCity, q.fromUf);
   const to = citySlug(q.toCity, q.toUf);
-  return [
-    { id: "clickbus", label: "ClickBus", url: `https://www.clickbus.com.br/onibus/${from}/${to}?departureDate=${q.depart}` },
-    { id: "buser", label: "Buser", url: `https://www.buser.com.br/onibus/${from}/${to}?ida=${q.depart}` },
-  ];
+  // Fixed order: a ticket marketplace, then Buser (another model: charter by app). DeÔnibus (Awin partner,
+  // 12/12/2026) takes the marketplace place only where both slugs were checked, so nobody lands on a 404.
+  const d = q.deonibus;
+  const marketplace: BookingLink =
+    d?.from && d.to
+      ? { id: "deonibus", label: "DeÔnibus", url: `https://deonibus.com/passagens-de-onibus/${d.from}-para-${d.to}?${new URLSearchParams({ departureDate: ddmmyyyy(q.depart), returnDate: ddmmyyyy(q.back) })}` }
+      : { id: "clickbus", label: "ClickBus", url: `https://www.clickbus.com.br/onibus/${from}/${to}?departureDate=${q.depart}` };
+  return [marketplace, { id: "buser", label: "Buser", url: `https://www.buser.com.br/onibus/${from}/${to}?ida=${q.depart}` }];
 }
 
 /**
@@ -138,6 +166,18 @@ export function carLinks(iata: string | undefined): BookingLink[] {
     { id: "rentcars", label: "Rentcars", url: pages.rentcars },
     { id: "qeeq", label: "QEEQ", url: pages.qeeq },
   ];
+}
+
+/**
+ * Travel insurance, only for travelers from Brazil (12/12/2026): optional on a domestic trip, so one line in
+ * "Antes de ir", never a block. Melhor Seguro (Awin) compares insurers; the search comes filled in:
+ * /search/<region>/<from>/<to>/<ages>/<false>/ALL, region 2 = Brasil (checked in a browser on 12/12/2026),
+ * one age per traveler. Children go with their real ages; we do not know the adults' ages, so the item text
+ * asks to check them there (30 for adults, 60 for older travelers: the lowest age of each band we know of).
+ */
+export function insuranceLinks(q: { depart: string; back: string; adults: number; seniors: number; kidAges: number[] }): BookingLink[] {
+  const ages = [...Array<number>(q.adults).fill(30), ...Array<number>(q.seniors).fill(60), ...q.kidAges];
+  return [{ id: "melhor-seguro", label: "Melhor Seguro", url: `https://melhorseguro.com.br/search/2/${q.depart}/${q.back}/${ages.join(",")}/false/ALL` }];
 }
 
 /**
