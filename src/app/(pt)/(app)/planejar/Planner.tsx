@@ -57,6 +57,12 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
   // Load "Montando" ahead (its code and static shell), so the step after the last answer never shows a blank page.
   const buildingPath = path("/planejar/montando");
   useEffect(() => router.prefetch(buildingPath), [router, buildingPath]);
+  // Each step is a fresh Planner (key={step}) but the same page: only the query changes, so Next keeps the scroll and a
+  // phone could land on the footer instead of the next question (tech lead, 12/12/2026). Start every step at the top,
+  // unless the page was opened at a section (#datas).
+  useEffect(() => {
+    if (!window.location.hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, []);
   const ja = answered.length ? answered.join(",") : undefined;
   const go = (next: TripParams, nextStep: number) => {
     const forward = { transitionTypes: ["forward"] };
@@ -306,9 +312,12 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
         {L.windowLabel}
       </span>
       <p className={s.whenSummary} aria-live="polite">
-        <strong key={trip.dias} className={s.whenDays}>
-          {L.daysCount(trip.dias)}
-        </strong>
+        {/* Departure and return still empty: the days are only the URL default, so no count yet (tech lead, 12/12/2026). */}
+        {!(exact && !trip.inicio) && (
+          <strong key={trip.dias} className={s.whenDays}>
+            {L.daysCount(trip.dias)}
+          </strong>
+        )}
         <span>{summary}</span>
       </p>
 
@@ -627,8 +636,11 @@ function TripForm({
 
       <BookedChip trip={trip} update={update} icons={{ ticket: icons.ticket }} />
 
-      <details className={`${s.card} ${s.details} ${s.enter}`} style={{ ["--i" as string]: 3 }}>
-        <summary>{L.optional}</summary>
+      {/* Always open (tech lead, 12/12/2026): collapsed, people went past it and never set the budget. */}
+      <div className={`${s.card} ${s.enter}`} style={{ ["--i" as string]: 3 }} role="group" aria-labelledby="preferencias">
+        <span id="preferencias" className={s.optionalTitle}>
+          {L.optional}
+        </span>
         <div className={s.stack} style={{ marginTop: 8 }}>
           <label className={`${s.label} ${s.labelIcon}`} htmlFor="orcamento">
             {icons.budget}
@@ -678,7 +690,7 @@ function TripForm({
             ]}
           />
         </div>
-      </details>
+      </div>
 
       </div>
       <ScrollHint icon={icons.pointer} label={L.scrollHint} />

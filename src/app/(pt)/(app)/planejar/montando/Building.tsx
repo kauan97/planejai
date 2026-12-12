@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { DestinationId } from "@/data/destinations";
 import { loadDestinationClient } from "@/prototype/load-client";
 import { loadedData } from "@/prototype/registry";
@@ -13,12 +13,14 @@ export type BuildStep = { icon: ReactNode; text: string };
 const STEP_MS = 550;
 const STEP_CACHED_MS = 340;
 const PIN_MS = 420;
+/** The map gets at least 3 s on screen (tech lead, 12/12/2026): the steps stretch to fill it, cached or not. */
+const MIN_TOTAL_MS = 3000;
 
 /**
  * The waiting moment (08/12/2026, new screen chosen by the tech lead): the route map on top, a short title, and at
- * most three lines with real data of this trip. Each line lights up with a stretch of the route. It lasts ~2 s,
- * ~1.3 s when the destination is already in this browser, and never leaves before the destination data is here (the
- * itinerary computes in the browser). One live status line for screen readers.
+ * most three lines with real data of this trip. Each line lights up with a stretch of the route. It never leaves before
+ * the destination data is here (the itinerary computes in the browser). One live status line for screen readers.
+ * 12/12/2026: at least MIN_TOTAL_MS (3 s), the lines paced to fill it; reduced motion keeps the short version.
  */
 export function Building({
   steps,
@@ -41,6 +43,7 @@ export function Building({
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
   const [cached] = useState(() => destinos.every((id) => Boolean(loadedData(id))));
+  const started = useRef(0);
 
   useEffect(() => {
     router.prefetch(next);
@@ -56,12 +59,15 @@ export function Building({
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!started.current) started.current = performance.now();
     if (active < steps.length) {
-      const timer = setTimeout(() => setActive(active + 1), reduced ? 200 : cached ? STEP_CACHED_MS : STEP_MS);
+      const stepMs = Math.max(cached ? STEP_CACHED_MS : STEP_MS, (MIN_TOTAL_MS - PIN_MS) / Math.max(1, steps.length));
+      const timer = setTimeout(() => setActive(active + 1), reduced ? 200 : stepMs);
       return () => clearTimeout(timer);
     }
     if (!ready) return;
-    const timer = setTimeout(() => router.replace(next, { transitionTypes: ["forward"] }), reduced ? 150 : PIN_MS);
+    const left = MIN_TOTAL_MS - (performance.now() - started.current);
+    const timer = setTimeout(() => router.replace(next, { transitionTypes: ["forward"] }), reduced ? 150 : Math.max(PIN_MS, left));
     return () => clearTimeout(timer);
   }, [active, ready, cached, next, router, steps.length]);
 

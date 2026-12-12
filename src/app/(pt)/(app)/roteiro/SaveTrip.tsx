@@ -78,7 +78,7 @@ export function SaveTrip({
     );
   // One compact button; the "no account, this device only" explanation is its tooltip, not a paragraph.
   return (
-    <div className={`${s.stackSm} ${s.noPrint}`}>
+    <div className={`${s.stackSm} ${s.noPrint} ${s.saveWrap}`}>
       <button
         type="button"
         className={`${s.btnSoft} ${s.tapTarget} ${s.saveBtn}`}

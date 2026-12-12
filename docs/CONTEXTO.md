@@ -69,6 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 12/12/2026 (5): bugs do formulário e do roteiro no celular (tech lead)
+
+- **"Quando":** com ida e volta vazias, o resumo não mostra mais "4 dias". O 4 é só o padrão da URL; o resumo diz "escolha a ida e a volta".
+- **"Orçamento e preferências (opcional)"** sai do `<details>` e fica sempre aberto: fechado, o tech lead passava por ele e esquecia o orçamento.
+- **Cada passo do formulário e do quiz começa no topo.** Só a query muda entre os passos, então o Next mantinha o scroll, e no celular aparecia o rodapé no lugar da pergunta. O `Planner` remonta a cada passo e chama `scrollTo(0)`, a menos que a página tenha vindo com `#datas`.
+- **"Montando" dura pelo menos 3 s** (`MIN_TOTAL_MS` em `Building.tsx`): as linhas do mapa se espalham pelo tempo, com ou sem cache. Com movimento reduzido, continua curto.
+- **Roteiro:** "Salvar em Minhas viagens" fica centralizado no celular (o `.tapTarget` fixava `justify-self: start`) e "Escolher outras datas" ganhou espaço antes do botão.
+- `qa:layout` sem problemas no formulário, quiz, Montando, resumo do roteiro e roteiro escuro; 826 testes.
+
 ### 12/12/2026 (4): Sobre refeito e curadoria protegida nos Termos
 
 - **Sobre (`/sobre`):** URL, title e H1 continuam iguais (guardrail). A página abre com o tech lead em primeira pessoa e foto (`public/sobre/kauan-barros.{jpg,webp}`, flutuando ao lado do texto e com 72 px no celular), e a foto também foi para o `PERSON`. Seções novas:

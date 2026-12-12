@@ -1014,6 +1014,12 @@
   display: none;
 }
 
+/* Planner: "Orçamento e preferências (opcional)", always open (12/12/2026), with the weight of the old summary. */
+.optionalTitle {
+  display: block;
+  font-weight: 650;
+}
+
 .details summary::after {
   content: "";
   width: 8px;
@@ -4943,6 +4949,23 @@
   white-space: nowrap;
 }
 
+/* Phones: "Salvar em Minhas viagens" centered in the summary card (tech lead, 12/12/2026). */
+@media (max-width: 599px) {
+  .saveWrap {
+    justify-items: center;
+    text-align: center;
+  }
+  .saveWrap .saveBtn {
+    justify-self: center; /* .tapTarget pins it to the start */
+  }
+}
+
+/* "Escolher outras datas": room before the save button below it (tech lead, 12/12/2026). */
+.otherDatesLink {
+  display: inline-block;
+  margin: 4px 0 16px;
+}
+
 .tuneFoot {
   display: flex;
   flex-wrap: wrap;
@@ -4974,7 +4997,8 @@
 .justSwapped > :last-child::before {
   content: "";
   position: absolute;
-  inset: -4px 0 14px; /* inside the stop: never past the day card's edges */
+  /* Breathing room around the text (tech lead, 12/12/2026), still inside the day card's padding. */
+  inset: -10px -8px 6px;
   z-index: -1;
   border-radius: var(--r-md);
   pointer-events: none;
@@ -6655,7 +6679,8 @@
 .stopSelected > :last-child::after {
   content: "";
   position: absolute;
-  inset: -4px 0 14px; /* inside the stop: never past the day card's edges */
+  /* Breathing room around the text (tech lead, 12/12/2026), still inside the day card's padding. */
+  inset: -10px -8px 6px;
   z-index: -1;
   border-radius: var(--r-md);
   background: color-mix(in srgb, var(--brand-soft) 75%, transparent);

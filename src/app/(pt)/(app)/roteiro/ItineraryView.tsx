@@ -1590,7 +1590,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   </li>
                 </ul>
                 <Link
-                  className={s.link}
+                  className={`${s.link} ${s.otherDatesLink}`}
                   href={`${path("/planejar")}?${tripQuery(trip)}#datas`}
                   scroll={false}
                   transitionTypes={["back"]}
