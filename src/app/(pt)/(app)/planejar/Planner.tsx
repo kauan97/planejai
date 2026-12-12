@@ -17,6 +17,7 @@ import { MustSee } from "./MustSee";
 import { combinableWith, comboMinDays, comboPair, noCarChosen } from "@/prototype/combo-pairs";
 import { DESTINATIONS, LISTED_IDS, type DestinationId } from "@/data/destinations";
 import { OriginField } from "./OriginField";
+import { DateRange } from "./DateRange";
 import s from "../prototipo.module.css";
 
 type DestinationChoice = { id: TripParams["destino"]; name: string; emoji: string; hint: string };
@@ -185,7 +186,6 @@ const todayIso = () => {
   const d = new Date();
   return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
 };
-const daysBetween = (from: string, to: string) => Math.round((Date.parse(`${to}T12:00:00Z`) - Date.parse(`${from}T12:00:00Z`)) / 86_400_000);
 
 /**
  * "Quando e por quanto tempo?": one card for how long and when (a traveler missed the days count when it
@@ -323,32 +323,14 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
 
       {exact ? (
         <div className={s.stackSm}>
-          <div className={s.whenDates}>
-            <label className={s.whenDate}>
-              <span className={`${s.small} ${s.muted}`}>{L.departure}</span>
-              <input
-                type="date"
-                className={s.input}
-                min={tomorrow}
-                value={trip.inicio ?? ""}
-                onChange={(e) => update(e.target.value ? { inicio: e.target.value, mes: Number(e.target.value.slice(5, 7)), meses: [], feriado: false } : { inicio: undefined })}
-              />
-            </label>
-            <label className={s.whenDate}>
-              <span className={`${s.small} ${s.muted}`}>{L.returnDate}</span>
-              <input
-                type="date"
-                className={s.input}
-                min={trip.inicio ?? tomorrow}
-                disabled={!trip.inicio}
-                value={end ?? ""}
-                onChange={(e) => {
-                  if (!trip.inicio || !e.target.value || e.target.value < trip.inicio) return;
-                  setDays(daysBetween(trip.inicio, e.target.value) + 1);
-                }}
-              />
-            </label>
-          </div>
+          <DateRange
+            start={trip.inicio}
+            days={trip.dias}
+            min={tomorrow}
+            maxDays={MAX_DAYS}
+            onChange={(inicio, dias) => update({ inicio, dias, mes: Number(inicio.slice(5, 7)), meses: [], feriado: false })}
+            onClear={() => update({ inicio: undefined })}
+          />
           <button
             type="button"
             className={`${s.linkBtn} ${s.tapTarget}`}

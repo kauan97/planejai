@@ -67,7 +67,21 @@ const SCREENS = [
   { name: "home", path: "/" },
   { name: "formulario", path: `/planejar?${TRIP}`, ready: "[aria-labelledby=quando]" },
   // Nothing about dates: the card opens on departure and return (10/12/2026).
-  { name: "formulario-sem-datas", path: "/planejar?destino=bombinhas&dias=4", ready: "[aria-labelledby=quando] input[type=date]" },
+  { name: "formulario-sem-datas", path: "/planejar?destino=bombinhas&dias=4", ready: "[aria-labelledby=quando] button[aria-haspopup=dialog]" },
+  {
+    name: "formulario-calendario",
+    path: "/planejar?destino=bombinhas&dias=4",
+    ready: "[aria-labelledby=quando] button[aria-haspopup=dialog]",
+    act: async (p) => {
+      // O clique antes da hidratação se perde: repete até o calendário abrir.
+      const day = p.locator("[role=dialog] [data-day]").first();
+      for (let i = 0; i < 10 && !(await day.count()); i++) {
+        await p.locator("[aria-labelledby=quando] button[aria-haspopup=dialog]").first().click();
+        await day.waitFor({ timeout: 1500 }).catch(() => {});
+      }
+      await day.waitFor();
+    },
+  },
   {
     name: "formulario-reserva-aberta",
     path: `/planejar?${TRIP}`,

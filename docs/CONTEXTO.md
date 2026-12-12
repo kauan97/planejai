@@ -69,6 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 12/12/2026 (6): calendário de ida e volta no formulário (tech lead)
+
+- **Um calendário só** (`planejar/DateRange.tsx`, lógica pura em `range.ts` com testes) no lugar dos dois `input[type=date]`. Os campos Ida e Volta viram botões que abrem o calendário: o 1º toque marca a ida, o 2º marca a volta e preenche os dois. Tocar em "Volta" com a ida marcada edita só a volta. Antes da volta, o passar do mouse mostra a faixa.
+- **Celular:** folha de baixo com 1 mês. **A partir de 700 px:** janela central com 2 meses. Respeita o limite de 15 dias (`MAX_DAYS`), com a linha "Volta até X" enquanto se escolhe a volta. Os dias passados ficam desligados. Fechar sem a volta descarta a ida pendente.
+- **Feriado nacional** tem um ponto laranja e aparece no rótulo de leitor de tela (`nationalHolidays`). **Fim de semana** tem só os números em azul, sem fundo: com fundo, ele se confundia com a faixa (revisão do `ux-critic`).
+- **Acessibilidade:** `role=dialog` modal, grade com `tabindex` móvel, setas, Home/End e PageUp/PageDown, Esc, foco preso no painel e devolvido ao campo.
+- **Textos:** `planner.calendar` nos dois dicionários.
+- **`qa:layout`:** a tela `formulario-sem-datas` espera os botões novos, e entrou `formulario-calendario` (o calendário aberto); o clique se repete até a hidratação. 837 testes.
+
 ### 12/12/2026 (5): bugs do formulário e do roteiro no celular (tech lead)
 
 - **"Quando":** com ida e volta vazias, o resumo não mostra mais "4 dias". O 4 é só o padrão da URL; o resumo diz "escolha a ida e a volta".

@@ -5720,6 +5720,248 @@
   opacity: 0.55;
 }
 
+/* Range calendar (12/12/2026): fields that open one calendar for departure and return. */
+.dateField {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline: 12px;
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.rangeBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(14 28 38 / 0.38);
+  animation: rangeFade 160ms var(--ease);
+}
+
+.rangePanel {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  animation: rangeUp 220ms var(--ease);
+}
+
+@media (min-width: 600px) {
+  .rangeBackdrop {
+    align-items: center;
+    padding: 24px;
+  }
+  .rangePanel {
+    width: min(400px, 100%);
+    border-radius: var(--r-lg);
+    padding-bottom: 16px;
+  }
+  .rangeWide {
+    width: min(720px, 100%);
+  }
+}
+
+@keyframes rangeFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rangeUp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+.rangeHead {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+}
+
+.rangeStatus {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  text-align: center;
+}
+
+.rangeNav {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.rangeNav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.rangeMonths {
+  display: grid;
+  gap: 24px;
+}
+
+.rangeWide .rangeMonths {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rangeGrid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.rangeCaption {
+  padding-bottom: 6px;
+  font-weight: 650;
+}
+
+.rangeGrid th {
+  padding: 2px 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.rangeGrid th.rangeWeekendHead {
+  color: var(--brand-strong);
+}
+
+.rangeGrid td {
+  padding: 2px 0;
+  text-align: center;
+}
+
+.rangeDay {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* Weekends: blue digits only, so a long weekend stands out without competing with the chosen range (the blue band;
+   tech lead + ux-critic, 12/12/2026). */
+.rangeWeekend {
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .rangeDay:hover:not(:disabled) {
+    background: var(--surface-2);
+  }
+}
+
+.rangeDay:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.rangeDay:disabled {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rangeIn,
+.rangeIn:hover:not(:disabled) {
+  border-radius: 0;
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+.rangeEdge,
+.rangeEdge:hover:not(:disabled) {
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+.rangeDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rangeDay .rangeDot {
+  position: absolute;
+  bottom: 5px;
+  left: calc(50% - 3px);
+}
+
+.rangeEdge .rangeDot {
+  background: var(--brand-ink);
+}
+
+.rangeFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.rangeLegendCol {
+  display: grid;
+  gap: 4px;
+}
+
+.rangeLegend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rangeActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rangeBackdrop,
+  .rangePanel {
+    animation: none;
+  }
+}
+
 /* Long weekends: a row that scrolls sideways on phones (no wrap: 4 cards would push the form down). */
 .weekendRow {
   display: flex;
