@@ -14,6 +14,13 @@ const GENERIC = new Set([
   "pastelaria", "sorveteria", "quiosque", "mirante", "praia", "trilha", "café", "boteco", "lancheria",
 ]);
 
+/**
+ * Fast-food chains: never picked by the engine for a meal (Burger King came up as a Luxo dinner in Blumenau,
+ * 11/12/2026). They stay searchable, so a traveler who wants one can still add it.
+ */
+const FAST_FOOD_CHAIN = /^(burger king|mc ?donald'?s|subway|bob'?s|kfc|habib'?s|giraffas|spoleto|china in box|pizza hut|domino'?s|popeyes|jeronimo|madero container|starbucks)\b/i;
+export const isFastFoodChain = (name: string) => FAST_FOOD_CHAIN.test(name.trim());
+
 export function isPresentable(p: Candidate): boolean {
   const name = p.name.trim();
   if (!/^[\p{Lu}\d]/u.test(name)) return false; // "mirante sudoeste", "cozinha & arte": usually a description, not a name

@@ -13,6 +13,8 @@ import { Building, type BuildStep } from "./Building";
 import { RouteMap } from "./RouteMap";
 import { Mascot } from "../../_ui/Mascot";
 import { fmt } from "@/prototype/engine";
+import { haversineKm } from "@/prototype/cities";
+import { hubName } from "@/prototype/text";
 import s from "../../prototipo.module.css";
 
 /** The waiting screen, in the browser: it also downloads the destination data (see Building). */
@@ -35,10 +37,19 @@ export function MontandoClient() {
   const interest = trip.lugares.map((i) => B.interestNames[i]).filter(Boolean).slice(0, 2).join(lang === "es" ? " y " : " e ");
   const stops = (trip.com && trip.com !== destino ? [destino, trip.com] : [destino]) as DestinationId[];
   const names = stops.map((id) => DESTINATIONS[id].shortName).join(lang === "es" ? " y " : " e ");
+  // Honest about the flight (08/12 review): an unconfirmed route says so, and a town far from its airport
+  // (Urubici, Garopaba, Bombinhas, Blumenau) names the airport the plane actually lands at.
+  const flight =
+    arrival?.mode === "flight"
+      ? {
+          airport: haversineKm(destination.hubs.airport.geo, destination.hubs.bus.geo) > 40 ? hubName(lang, destino, "airport") : null,
+          note: arrival.flight?.unconfirmed ? ("confirm" as const) : arrival.flight?.connection ? ("connection" as const) : null,
+        }
+      : undefined;
   const steps: BuildStep[] = [
     {
       icon: icon(arrival?.mode === "flight" ? "plane" : arrival?.mode === "bus" ? "bus" : arrival?.mode === "own_car" ? "car" : "route"),
-      text: !arrival || !origin ? B.going(destination.shortName) : arrival.mode === "local" ? B.local(destination.shortName) : B.fromMode(origin.name, arrival.mode, destination.name, arrival.km),
+      text: !arrival || !origin ? B.going(destination.shortName) : arrival.mode === "local" ? B.local(destination.shortName) : B.fromMode(origin.name, arrival.mode, destination.name, arrival.km, flight),
     },
     { icon: icon("users"), text: B.group(trip.dias, B.who(trip.adultos, kids, trip.idosos)) },
     trip.orcamento

@@ -78,6 +78,8 @@ export type LocalFacts = {
   rough: Set<string>;
   noSunset: Set<string>;
   signatureCuisine?: RegExp;
+  /** Bonus of the signature cuisine (default 5). Higher where the typical food is the point of the trip (Blumenau). */
+  signatureWeight?: number;
   /** Places that are the point of the season ("MM-DD" window): a lighter day in it anchors there (whales in Garopaba). */
   seasonSpots?: { ids: Set<string>; from: string; to: string };
 };
@@ -112,7 +114,8 @@ export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
   bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, signatureCuisine: SEAFOOD },
   "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD },
   // 05/12/2026: no curated access, naturism or rough-sea list yet (to fill during curation).
-  blumenau: { ...NONE, noSunset: BLUMENAU_NO_SUNSET, signatureCuisine: /german/ },
+  // German food is the point of a Blumenau trip; with +5 the itineraries fell to pizza, poke and Chinese (11/12/2026).
+  blumenau: { ...NONE, noSunset: BLUMENAU_NO_SUNSET, signatureCuisine: /german/, signatureWeight: 10 },
   garopaba: {
     ...NONE,
     beachAccess: GAROPABA_BEACH_ACCESS,

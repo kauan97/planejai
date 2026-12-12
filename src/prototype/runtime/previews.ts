@@ -61,6 +61,15 @@ export const DESTINATION_PREVIEW: Record<string, PreviewPhoto[]> = {
       "page_url": "https://commons.wikimedia.org/wiki/File:Morro_da_Igreja_-_Pedra_Furada_-_Zoom_-_1.jpg"
     },
     {
+      "name": "Mirante da Serra do Rio do Rastro",
+      "url": "https://images.unsplash.com/photo-1559562591-6de6f7187f56?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8MXx8U2VycmElMjBkbyUyMFJpbyUyMGRvJTIwUmFzdHJvfGVufDF8MHx8fDE3OTY2MDY2NjR8MA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
+      "width": 960,
+      "height": 640,
+      "author": "Mateus Campos Felipe",
+      "license": "Unsplash",
+      "page_url": "https://unsplash.com/photos/green-covered-mountain-_fzl2PQH6kw?utm_source=roteiro_sc&utm_medium=referral"
+    },
+    {
       "name": "Cascata do Avencal",
       "url": "https://images.unsplash.com/photo-1574877495507-dd907df6d918?ixid=M3wxMTUwNTExfDB8MXxzZWFyY2h8M3x8VXJ1YmljaXxlbnwxfDB8fHwxNzk2MTY2MTAyfDA&ixlib=rb-4.1.0&w=960&q=75&auto=format&fit=max",
       "width": 960,

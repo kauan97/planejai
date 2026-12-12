@@ -290,8 +290,8 @@ export const ui: UiText = {
     climate: (month: string, place: string) => `Revisando el clima de ${month} en ${place}`,
     stepDone: "(listo)",
     stepActive: "(en curso)",
-    fromMode: (origin: string, mode: "flight" | "bus" | "own_car", place: string, km: number) =>
-      `De ${origin} a ${place}: ~${km} km, ${mode === "flight" ? "en avión" : mode === "bus" ? "en micro" : "en auto"}`,
+    fromMode: (origin: string, mode: "flight" | "bus" | "own_car", place: string, km: number, flight?: { airport: string | null; note: "confirm" | "connection" | null }) =>
+      `De ${origin} a ${place}: ~${km} km, ${mode === "flight" ? `en avión${flight?.airport ? ` hasta el ${flight.airport}` : ""}${flight?.note === "confirm" ? " (ruta a confirmar)" : flight?.note === "connection" ? ", con escala" : ""}` : mode === "bus" ? "en micro" : "en auto"}`,
     group: (days: number, who: string) => `${days} ${days === 1 ? "día" : "días"} para ${who}`,
     who: (adults: number, kids: number[], seniors: number) =>
       kids.length

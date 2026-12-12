@@ -160,6 +160,17 @@ export const TRIP_RULES: TripRule[] = [
 
 export const PLACE_RULES: PlaceRule[] = [
   {
+    // No official pet policy published by the zoo or the museums (travel-critic, 11/12/2026): ask, never assert.
+    id: "blumenau-pet-perguntar",
+    places: ["bioparque-zoo-pomerode", "museu-da-cerveja", "museu-hering", "1-predio-do-museu-hering", "museu-do-automovel-pomerode", "museu-do-brinquedo-pomerode"],
+    pet: true,
+    text: {
+      pt: "Pet: o local não publica regra para animais. Zoológicos e museus costumam não aceitar: pergunte antes e combine onde o pet fica.",
+      es: "Mascota: el lugar no publica reglas para animales. Zoológicos y museos suelen no aceptarlos: preguntá antes y resolvé dónde queda la mascota.",
+    },
+    source: { url: "https://www.zoopomerode.com.br/", checked: "2026-12-11", label: "Bioparque Zoo Pomerode (sem política de pets publicada)" },
+  },
+  {
     id: "beto-carrero-pet",
     places: ["beto-carrero-world"],
     pet: true,
@@ -248,8 +259,8 @@ export const PLACE_RULES: PlaceRule[] = [
     id: "spitzkopf-horario",
     places: ["spitzkopf"],
     text: {
-      pt: "Em 2023 a subida ao cume foi reaberta só aos sábados e domingos, de manhã, com documento com foto, e o acesso já foi fechado antes. É trilha de montanha: confirme no site do parque se está aberta antes de ir.",
-      es: "En 2023 la subida a la cumbre se reabrió solo sábados y domingos, de mañana, con documento con foto, y el acceso ya estuvo cerrado antes. Es un sendero de montaña: confirmá en el sitio del parque si está abierto antes de ir.",
+      pt: "Dias e horários do parque mudam: em 2023 a subida ao cume era só aos sábados e domingos, de manhã (até 12h30), com ingresso e documento com foto. É trilha de montanha: confirme no site do parque antes de ir.",
+      es: "Los días y horarios del parque cambian: en 2023 la subida a la cumbre era solo sábados y domingos, de mañana (hasta las 12:30), con entrada y documento con foto. Es un sendero de montaña: confirmá en el sitio del parque antes de ir.",
     },
     source: NSC_SPITZKOPF,
     // Source from 2023 with no 2026 confirmation (travel-critic, 09/12/2026): recheck sooner.

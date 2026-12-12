@@ -514,7 +514,7 @@ const thumb960 = (p: RuntimePhoto) =>
  */
 export const PREVIEW_PICKS: Record<string, readonly string[]> = {
   florianopolis: ["ponte-hercilio-luz", "praia-da-lagoinha-do-leste", "mirante-da-lagoa-da-conceicao", "praia-mole", "praia-de-canasvieiras"],
-  urubici: ["morro-da-igreja", "cascata-do-avencal", "cascata-veu-de-noiva"],
+  urubici: ["morro-da-igreja", "vista-da-serra-do-rio-do-rastro", "cascata-do-avencal", "cascata-veu-de-noiva"],
   bombinhas: ["praia-de-bombas", "mirante-de-mariscal", "trilha-da-sepultura", "praia-retiro-dos-padres", "mirante-do-morro-do-macaco"],
   "balneario-camboriu": ["praia-central-centro", "complexo-turistico-cristo-luz", "fg-big-wheel", "parque-unipraias", "praia-de-laranjeiras"],
   blumenau: ["parque-vila-germanica", "ponte-de-ferro", "teatro-carlos-gomes", "casa-do-imigrante-carl-weege", "spitzkopf"],

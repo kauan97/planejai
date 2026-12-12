@@ -7,6 +7,7 @@ import type { ClimateMonth, RegionId } from "../data/schemas";
 import { DESTINATIONS, FULL_DAY_IDS, LISTED_IDS } from "../data/destinations";
 import type { RuntimePlace as Candidate } from "./runtime";
 import { haversineKm } from "./cities";
+import { isFastFoodChain } from "./quality";
 import { DEFAULT_ORIGIN, normalizeOriginId, originById, type Airport, type Origin } from "./origins";
 import { configOnly, destinationData, isLoaded, isStroll, type DestinationData } from "./registry";
 import { planAnchors, preferredSlots, slotKey, type AnchorDay, type AnchorPlace } from "./anchors";
@@ -941,8 +942,9 @@ export function cuisineOptions(t: TripParams): Cuisine[] {
  */
 function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false, liked = false): number | null {
   const cuisine = p.tags.cuisine ?? "";
-  // Cafés are not a main meal.
+  // Cafés are not a main meal; a fast-food chain is never the engine's pick (searchable, see quality.ts).
   if ((slot === "lunch" || slot === "dinner") && isCafe(p)) return null;
+  if (isFastFoodChain(p.name)) return null;
   let s = completeness(p);
   for (const style of t.comida) if (CUISINE_FOR[style]?.test(cuisine)) s += 5;
   if (t.restricoes.includes("vegetarian") || t.restricoes.includes("vegan")) {
@@ -954,8 +956,9 @@ function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false,
   if (liked && t.cozinha.some((kind) => cuisineIs(p, kind)) && !(tight && cuisineFactor(cuisine, false) > 1)) s += hasSmallKids(t) ? 4 : 8;
   if (t.semcozinha.some((kind) => cuisineIs(p, kind))) s -= 12;
   // Tight budget: the signature bonus never pulls the default meal to a pricier kind of place (seafood, 05/12/2026).
-  const signature = localFactsOf(D.destination.id as DestinationId).signatureCuisine?.test(cuisine);
-  if (signature && !(tight && cuisineFactor(cuisine, false) > 1)) s += 5;
+  const facts = localFactsOf(D.destination.id as DestinationId);
+  const signature = facts.signatureCuisine?.test(cuisine);
+  if (signature && !(tight && cuisineFactor(cuisine, false) > 1)) s += facts.signatureWeight ?? 5;
   return s;
 }
 

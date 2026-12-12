@@ -69,6 +69,72 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 12/12/2026 (4): Sobre refeito e curadoria protegida nos Termos
+
+- **Sobre (`/sobre`):** URL, title e H1 continuam iguais (guardrail). A página abre com o tech lead em primeira pessoa e foto (`public/sobre/kauan-barros.{jpg,webp}`, flutuando ao lado do texto e com 72 px no celular), e a foto também foi para o `PERSON`. Seções novas:
+  - "Em números", calculado no build: destinos do manifesto, lugares arredondados para baixo ("2.900+") e `CONTENT_PAGES`;
+  - destinos com link para os hubs que existem;
+  - "Como um roteiro nasce", com exemplo, no lugar da lista de fontes (as fontes ficam com link para `/creditos`);
+  - "O que a gente não faz" (mantém o id `#politica`);
+  - "Como se sustenta" enxuto e um CTA "Montar meu roteiro" no fim.
+- **JSON-LD:** `PERSON` ganhou `jobTitle`, `homeLocation` e `worksFor`; `ORGANIZATION` ganhou `founder`. A description foi alinhada às seções novas. Revisão do `seo-critic` e do `ux-critic` sobre os prints, já aplicada.
+- **Termos, "Conteúdo e dados":** o texto antigo dizia que os arquivos de dados publicados seguem a ODbL, e isso liberava a cópia da curadoria que está em `/dados/<cidade>-<hash>.json`. Agora só o recorte que vem do OSM segue a ODbL. A curadoria (perfil, horários, restrições, motivos, descrições), as regras e os textos são todos os direitos reservados, com proibição de extração automatizada.
+- **Proteção contra cópia, conclusão:** citar as fontes não é o risco, e os créditos são obrigação de licença. Tirar o motor do aparelho ou bloquear robôs custaria mais do que protege.
+- **Pendências:** separar a curadoria num arquivo próprio, para reforçar a "base separada" da ODbL; um advogado conferir a cláusula antes de monetizar. Perfis pessoais (LinkedIn e Instagram) entraram no `sameAs` do `PERSON` e numa linha discreta em "Quem faz", com `rel="me"`.
+
+### 12/12/2026 (3): Search Console pela API (`npm run gsc`)
+
+Pedido do tech lead: trabalhar os resultados do Search Console sem exportação manual e saber se os guias novos já foram indexados.
+
+- **Acesso:** conta de serviço `gsc-reader@roteirosc.iam.gserviceaccount.com` (projeto `roteirosc` no Google Cloud, conta pessoal), adicionada como usuária da propriedade de domínio `sc-domain:roteirosc.com.br` com permissão Completa. A chave fica fora do repo, em `~/.config/roteirosc/gsc-key.json` (`GSC_KEY_FILE` no `.env.local` muda o caminho), e no GitHub vai como o secret `GSC_KEY`. Sem SDK: o JWT é assinado com `node:crypto` (`src/seo/gsc.ts`).
+- **`npm run gsc`** (`src/seo/gsc-run.ts`) puxa o desempenho desde 03/12/2026 (consulta, página, página×consulta, país, dispositivo e dia), os sitemaps e a inspeção de URL de cada URL do sitemap no ar. Grava `.cache/gsc/<data>/` (JSON bruto e `relatorio.md`).
+- **O relatório mostra:** quantas páginas estão indexadas; a lista "Pedir indexação à mão" (fora do índice 7+ dias depois de `publicadoEm`, com link da inspeção); canonical do Google diferente do nosso; consultas na posição 5–20; páginas por impressão com o 🏠 do `HOME_GUIDES`; e países, com ⭐ para AR, UY, PY e CL, o gatilho dos guias em espanhol.
+- **Sem "Solicitar indexação" pela API:** a Indexing API do Google é só para vagas de emprego e transmissões ao vivo, e usá-la para guias vai contra os termos. O pedido continua manual e só para o que a lista apontar.
+- **Automação:**
+  - `publicar-guias.yml` reenvia o `/sitemap.xml` depois de cada guia publicado (`--submit-sitemap`, sem barrar o deploy);
+  - `indexacao-semanal.yml` roda às segundas, às 8h30, publica o relatório no resumo do run e como artifact, e falha (o GitHub manda e-mail) quando há página fora do índice há 7+ dias (`--fail-on-stale`). Os dois só valem depois do push para a `main`.
+
+### 12/12/2026 (2): Awin ligada (DeÔnibus e Melhor Seguro)
+
+- **Aprovados na Awin (11/12/2026):** Quero Passagem, DeÔnibus e Melhor Seguro. Publisher 3177575; deep link `cread.php?awinmid=<mid>&awinaffid=3177575&ued=<url>` (DeÔnibus 65292, Melhor Seguro 120992). Redirect conferido em 12/12: mantém caminho e query e soma `awc=`, que é o que paga.
+- **Quero Passagem:** aprovado, mas fica desligado (conversão de 0,01%, eCPC zero).
+- **DeÔnibus no lugar da ClickBus** no bloco de ônibus (as duas são marketplace de rodoviária; Buser segue como 2º, outro modelo). O endereço `/passagens-de-onibus/<origem>-para-<destino>` aceita `-todos` só em algumas cidades e dá 404 na forma errada, sem regra e sem lista pública. `npm run data:deonibus` confere uma vez por HTTP os municípios a até 700 km dos destinos e grava `data/br/deonibus.json`; o slug vai no shard da origem (7º campo). Origem sem slug conferido continua com ClickBus. Refazer por trimestre.
+- **Melhor Seguro:** uma linha só no "Antes de ir", só para origem no Brasil e só na tela (nunca no PDF): "Seguro viagem: opcional… · ★ Cotar no Melhor Seguro", com a nota de parceiro logo abaixo. Busca `/search/2/<ida>/<volta>/<idades>/false/ALL` (2 = Brasil; uma idade por pessoa). Crianças com a idade real; adultos 30 e idosos 60 porque não perguntamos idade de adulto, e o texto pede para conferir as idades lá. Nunca vira item de "Reservar sua viagem".
+- **Revisão sobre o resultado (ux-critic e product-critic, 12/12/2026):** o texto do seguro passou a dizer a idade suposta ("Na cotação, ajuste as idades: usamos 30 anos para adultos e 60 para idosos"), porque o Melhor Seguro conta as pessoas pela lista de idades e não aceita adulto sem idade; o link foi para uma linha própria, com área de toque maior. A DeÔnibus fica no lugar da ClickBus (mesmo papel de marketplace; a ordem "marketplace, depois Buser" não mudou), mas a dúvida de confiança (marca menos conhecida) se decide pelo clique: comparar `reserva onibus-deonibus` × `onibus-buser` em `npm run metrics` por 2 semanas de tráfego e, se a DeÔnibus perder por larga margem, voltar a ClickBus ou inverter. `data:deonibus` é trimestral, junto com o Foursquare.
+- **Pendente do tech lead:** abrir no celular um roteiro saindo de Curitiba e tocar em DeÔnibus (a página deles dá 403 para navegador headless; o redirect com `awc=` foi conferido por HTTP).
+
+### 12/12/2026: Aviasales descartada
+
+- A Aviasales (Travelpayouts) só abre em inglês e em USD, então não entra no lugar do Skyscanner. Voo continua com Google Voos + Skyscanner como links simples, sem comissão. Saiu de `ProgramId` em `affiliates.ts`.
+- Travelpayouts premium (Booking, Trip.com…) segue bloqueado por falta de tráfego. Hospedagem com comissão depende da Awin (Expedia) ou do Stay22.
+
+### 11/12/2026 (2): pendências fechadas sem o tech lead (curadoria, fontes e perguntas abertas)
+
+O tech lead delegou: curadoria, escolha de fontes e perguntas abertas de dados e produto passam a ser decididas aqui, com os agentes. Ele foca em bugs, marketing e UX. Pesquisa feita por dois `travel-critic` (web, 11/12/2026); texto de guia ajustado pelo `copywriter`.
+
+- **"Montando sua viagem":** a frase do avião ficou honesta. Rota de confiança baixa diz "(rota a confirmar)", rota com conexão diz ", com conexão", e cidade longe do próprio aeroporto (mais de 40 km: Urubici, Garopaba, Bombinhas, Blumenau) diz "de avião até o aeroporto de X". Feito em `fromMode` (pt/es) e `MontandoClient.tsx`.
+- **Ida e volta (perguntas do travel-critic de 08/12), fechadas sem código:**
+  - o porta a porta do voo já soma 2 h de aeroporto e 1,2 h de táxi e subida (`flightHoursOf`);
+  - chegada depois da meia-noite não soma diária, porque a 1ª diária já é a noite em que a pessoa chega; a dica "reserve a partir da noite anterior" já existe;
+  - ônibus noturno fica para quando houver horário real das linhas ("ida à noite" já cobre).
+- **Garopaba:**
+  - Vigia continua liberada para criança pequena (mar de enseada calmo, NSC Total 19/02/2025), com descrição de aviso sobre a falta de posto de guarda-vidas do CBMSC 2024/25; `kids` 0,4 → 0,5;
+  - Praia do Rosa: idade mínima 8 → 4 (famílias vão; postos nos cantos Sul e Norte, NSC 03/11/2021; Lagoa do Meio sem vigilância);
+  - frase da Vigia em `com-criancas.json` corrigida pelo `copywriter`, com fonte;
+  - a temperatura do mar já estava preenchida.
+- **Blumenau:**
+  - Museu da Água com `skip` (agregador diz fechado, a lista de museus da NSC de 28/04/2026 não o inclui, sem fonte de reabertura);
+  - aviso de pet "pergunte antes" no Zoo Pomerode e nos museus (Cerveja, Hering, Automóvel, Brinquedo), porque nenhum publica regra;
+  - texto do Spitzkopf: "dias e horários mudam", com os dados de 2023 como referência. O motor não trava dia útil (as fontes divergem);
+  - Eisenbahn e Wunder Bier seguem sem visita confirmada (o EisenHaus é bar);
+  - **comida alemã:** `signatureWeight` 10 em Blumenau (antes +5 para todas as cidades), e as refeições alemãs subiram para ~2 de 5 na Vila Germânica e 3–4 de 6 em Pomerode;
+  - o Biergarten Pomerânia não entrou (abertura de 2026 não confirmada).
+- **Redes de fast-food** (Burger King, McDonald's, Subway…) nunca são escolhidas pelo motor numa refeição: apareceu Burger King como jantar Luxo em Blumenau. Continuam na busca. `isFastFoodChain` em `quality.ts`; testes em `blumenau-food.test.ts`.
+- **Prévia de Urubici:** entrou a foto do Rio do Rastro (Unsplash, já revisada).
+- **Decidido manter:** o par Bombinhas + Urubici (pedido "qualquer par"). Blumenau e Garopaba já estavam listadas.
+- **Baixa prioridade, registrado:** o "Me recomende" com orçamento (p48 do `eval:trips`) exige calcular o custo de cada destino antes de carregar a origem. A tela já avisa e oferece "Trocar por X".
+- **Vídeo:** o link do NotebookLM exige login; pedi ao tech lead o MP4 em `.cache/video/notebooklm.mp4`. Proposta: ele grava rosto e voz, e eu gravo as telas reais a 60 fps e monto.
+
 ### 11/12/2026: deploy manual do guia do dia e secrets do deploy diário
 
 - O workflow `publicar-guias.yml` falhou no deploy (rodada de 10–11/12) porque faltavam os secrets. "Garopaba: onde ficar" (11/12) ficou em 404.

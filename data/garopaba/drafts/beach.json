@@ -487,7 +487,7 @@
       "beach_quiet": 0.6,
       "nature": 0.4,
       "photogenic": 0.5,
-      "kids": 0.4,
+      "kids": 0.5,
       "hidden_gem": 0.5,
       "crowd": 0.3
     },
@@ -522,13 +522,13 @@
     "why_templates": [
       "Pequena praia no canto da enseada de Garopaba, junto ao centro."
     ],
-    "description": null,
+    "description": "Prainha de cerca de 100 m entre costões, a pé do centro. Mar em geral calmo, mas sem posto de guarda-vidas do CBMSC: com criança pequena, fique ao alcance e confira o mar na hora.",
     "facts": {
       "natural": "beach",
       "surface": "sand"
     },
     "review_notes": [
-      "Confirmar se a água é calma por ficar dentro da enseada."
+      "11/12/2026 travel-critic: mar de enseada calmo (NSC Total, 19/02/2025, ?p=7427653); fora dos postos do CBMSC 2024/25. Aviso, não filtro."
     ],
     "verification": "ai_extracted",
     "sources": [
@@ -1008,7 +1008,7 @@
       "stroller": null,
       "wheelchair": null,
       "pet": null,
-      "min_kid_age": 8,
+      "min_kid_age": 4,
       "requires_daylight": true,
       "requires_car": null,
       "dirt_road": null,
@@ -1023,7 +1023,7 @@
       "Enseada entre morros, a mais conhecida da região, com o Centrinho do Rosa no alto.",
       "OSM marca a praia como ponto de surfe."
     ],
-    "description": null,
+    "description": "Mar de ondas, centro do surfe da região. Com criança, prefira os cantos Sul e Norte, onde ficam os postos de guarda-vidas na temporada, e fique fora da água em dia de ondulação. A Lagoa do Meio é rasa e mais calma, mas sem vigilância.",
     "facts": {
       "natural": "beach",
       "surface": "sand",
@@ -1031,7 +1031,8 @@
     },
     "review_notes": [
       "Descida do Centrinho até a areia: confirmar se é rampa/escadaria (carrinho de bebê).",
-      "Mar de surfe: confirmar banho com criança pequena."
+      "Mar de surfe: confirmar banho com criança pequena.",
+      "11/12/2026 travel-critic: idade mínima 8 → 4 (famílias vão; postos nos cantos Sul e Norte, NSC Total 03/11/2021; Melhores Destinos jan/2025). Lagoa sem vigilância."
     ],
     "verification": "ai_extracted",
     "sources": [

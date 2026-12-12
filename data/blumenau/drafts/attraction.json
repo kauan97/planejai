@@ -5317,7 +5317,9 @@
     "id": "museu-da-agua",
     "kind": "attraction",
     "display_name": "Museu da Água",
-    "skip": null,
+    "skip": {
+      "reason": "Provavelmente fechado: whichmuseum marca fechado e a lista de museus da NSC (28/04/2026) não o inclui; sem fonte de reabertura (11/12/2026)."
+    },
     "affinity": {
       "culture": 0.4,
       "kids": 0.4,

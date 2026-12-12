@@ -291,8 +291,9 @@ export const ui = {
     stepDone: "(concluído)",
     stepActive: "(em andamento)",
     // Steps written from what the traveler filled in (02/12/2026): their origin, group, month, interests, budget.
-    fromMode: (origin: string, mode: "flight" | "bus" | "own_car", place: string, km: number) =>
-      `De ${origin} a ${place}: ~${km} km, ${mode === "flight" ? "de avião" : mode === "bus" ? "de ônibus" : "de carro"}`,
+    /** `airport`: the destination's airport when it is far from the town (Urubici flies to Floripa). */
+    fromMode: (origin: string, mode: "flight" | "bus" | "own_car", place: string, km: number, flight?: { airport: string | null; note: "confirm" | "connection" | null }) =>
+      `De ${origin} a ${place}: ~${km} km, ${mode === "flight" ? `de avião${flight?.airport ? ` até o ${flight.airport}` : ""}${flight?.note === "confirm" ? " (rota a confirmar)" : flight?.note === "connection" ? ", com conexão" : ""}` : mode === "bus" ? "de ônibus" : "de carro"}`,
     group: (days: number, who: string) => `${days} ${days === 1 ? "dia" : "dias"} para ${who}`,
     who: (adults: number, kids: number[], seniors: number) =>
       kids.length
