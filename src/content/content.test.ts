@@ -180,7 +180,7 @@ describe("content pages: quality gate", () => {
         const shared = [...ta].filter((g) => tb.has(g)).length;
         expect(shared / Math.min(ta.size, tb.size), `${a.pagina} × ${b.pagina}`).toBeLessThan(0.6);
       }
-  });
+  }, 20_000); // compares every pair of guides: grows with the queue, and a timeout would block the daily release
 });
 
 describe("city hub texts (content/hubs)", () => {

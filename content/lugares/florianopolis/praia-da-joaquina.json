@@ -5,27 +5,31 @@
   "description": "Praia da Joaquina, em Florianópolis: mar de surfe, sandboard nas dunas, como chegar a partir da Lagoa e o que saber antes de ir com crianças.",
   "h1": "Praia da Joaquina: dunas, surfe e como chegar",
   "queryAlvo": "praia da joaquina",
-  "intro": "A Joaquina é a praia de mar aberto do Leste da ilha cercada pelas dunas da Lagoa da Conceição. Ela serve para quem quer surfar, assistir ao surfe ou descer a areia de sandboard; para banho calmo com criança pequena, há escolhas melhores. São cerca de 3 km de areia, da Ponta do Retiro até o começo do Campeche.",
+  "intro": "A Joaquina é a praia de mar aberto do Leste da ilha ao lado das **dunas da Joaquina**, o ponto de sandboard mais conhecido de Florianópolis. Ela serve para quem quer surfar, assistir ao surfe ou descer a areia de prancha; para banho calmo com criança pequena, há escolhas melhores. São cerca de 3 km de areia, da Ponta do Retiro até o começo do Campeche.",
   "secoes": [
     {
-      "titulo": "Como chegar",
-      "md": "De carro, é um trajeto curto a partir do centrinho da Lagoa da Conceição. Sem carro, dá para ir a pé pela trilha que cruza as dunas desde a Lagoa. É areia fofa o caminho inteiro, sem uma sombra: vá cedo, de boné e com água. Não faça essa travessia ao meio-dia, com criança pequena ou sem água."
+      "titulo": "Como chegar e onde estacionar",
+      "md": "Pela SC-406, a partir da Lagoa da Conceição, ou pela Avenida das Rendeiras; o último trecho é a **Avenida Prefeito Acácio Garibaldi São Thiago**. Da Beira-Mar, no Centro, são cerca de 17 km.\n\nHá estacionamentos pagos perto da areia, e muita gente para na própria avenida de acesso; no verão, a vaga acaba cedo. De ônibus, a linha da Joaquina sai do Terminal da Lagoa (TILAG): confira número e horários no app antes de sair."
     },
     {
-      "titulo": "O mar e as dunas",
-      "md": "É praia oceânica, com onda boa parte do ano. Os surfistas a descobriram nos anos 1970, e ela já recebeu etapas de campeonatos mundiais. Quem não surfa entra no mar na frente do posto de guarda-vidas, onde houver posto funcionando, em geral só na temporada, e evita os cantos de pedra. Fora do verão, sem guarda-vidas, não passe da altura do joelho.\n\nAs dunas em volta são o **Parque Natural Municipal das Dunas da Lagoa da Conceição** e o ponto clássico de sandboard da ilha. Desça pela areia nua e evite pisar na vegetação rasteira: é ela que segura a duna no lugar."
+      "titulo": "Dunas da Joaquina: onde ficam e como fazer sandboard",
+      "md": "As dunas fazem parte do **Parque Natural Municipal das Dunas da Lagoa da Conceição**, criado em 1988, que ocupa a área de dunas e restinga entre a Avenida das Rendeiras e a praia. A entrada fica na avenida de acesso, pouco antes da praia, sinalizada com placa; dali é uma caminhada curta pela areia. Subir as dunas não custa nada. Florianópolis tem outro campo de dunas nos Ingleses, no Norte da Ilha, mas o da Joaquina é o mais conhecido.\n\nHá aluguel de prancha de sandboard no próprio local, cobrado por hora: confira o valor na hora. Alguns pontos podem aceitar só dinheiro; leve um pouco. Não precisa de experiência, mas comece pelas rampas mais baixas, porque a descida pega velocidade. Desça pela areia nua e não pise na vegetação rasteira: é ela que segura a duna no lugar.\n\nA subida é o que cansa. Calçado fechado ajuda a subir, óculos escuros protegem do reflexo da areia clara, e boné e protetor solar são obrigatórios: não há sombra nenhuma."
+    },
+    {
+      "titulo": "O mar: surfe e banho",
+      "md": "É praia oceânica, com onda boa parte do ano. Os surfistas a descobriram nos anos 1970, e ela já recebeu etapas de campeonatos mundiais. Quem não surfa entra no mar na frente do posto de guarda-vidas, onde houver posto funcionando, em geral só na temporada, e evita os cantos de pedra. Fora do verão, sem guarda-vidas, não passe da altura do joelho."
     },
     {
       "titulo": "Melhor época e horário",
-      "md": "A praia olha para o mar aberto. Quando o vento vem do mar, a água fica mexida e a areia das dunas voa na canela. Nesses dias, troque por uma praia abrigada, seguindo o guia de [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento). No verão, a manhã é a hora de subir a duna: à tarde a areia queima o pé."
+      "md": "A praia olha para o mar aberto. Quando o vento vem do mar, a água fica mexida e a areia das dunas voa na canela. Nesses dias, troque por uma praia abrigada, seguindo o guia de [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento). Para as dunas, o melhor é o começo da manhã ou um dia nublado: no verão, à tarde a areia queima o pé e o sol cansa rápido."
     },
     {
       "titulo": "Com crianças",
-      "md": "Com criança pequena, a Joaquina rende mais na areia do que na água: a onda quebra forte e o banho pede um adulto ao lado o tempo todo. Leve guarda-sol: a areia e as dunas não têm sombra. Para criança maior, descer a duna sentada numa prancha costuma ser o ponto alto do dia. Praias de água mais calma estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas)."
+      "md": "Com criança pequena, a Joaquina rende mais na areia do que na água: a onda quebra forte e o banho pede um adulto ao lado o tempo todo. Leve guarda-sol: a areia e as dunas não têm sombra. Para criança maior, descer a duna sentada numa prancha, nas rampas mais baixas e com um adulto esperando embaixo, costuma ser o ponto alto do dia. Praias de água mais calma estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas)."
     }
   ],
   "publicadoEm": "2026-12-02",
-  "revisadoEm": "2026-12-02",
+  "revisadoEm": "2026-12-12",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -40,6 +44,21 @@
       "nome": "OpenStreetMap: Praia da Joaquina (ponto de surfe)",
       "url": "https://www.openstreetmap.org/relation/6455059",
       "consultadoEm": "2026-11-06"
+    },
+    {
+      "nome": "NSC Total, \"Sandboard: onde fazer e quanto custa\" (11/01/2026): Parque Municipal das Dunas da Lagoa da Conceição entre a Avenida das Rendeiras e a Joaquina, criado em 1988, acesso gratuito, aluguel de prancha por hora, sem experiência prévia, dunas dos Ingleses, calçado fechado e óculos escuros",
+      "url": "https://www.nsctotal.com.br/?p=7775121",
+      "consultadoEm": "2026-12-12"
+    },
+    {
+      "nome": "Viagens e Caminhos, \"Praia da Joaquina\" (atualizado em 19/02/2024): acessos pela Avenida das Rendeiras, pela SC-406 e pela Av. Pref. Acácio Garibaldi São Thiago, 17 km da Beira-Mar, estacionamentos pagos, ônibus a partir do TILAG, pranchas para alugar no local e dunas mais baixas para crianças",
+      "url": "https://www.viagensecaminhos.com/praia-joaquina-florianopolis/",
+      "consultadoEm": "2026-12-12"
+    },
+    {
+      "nome": "Quanto Custa Viajar, \"Dunas da Joaquina\" (12/02/2020): placa de entrada das dunas antes da praia, aluguel no local, ir cedo no verão ou em dia nublado",
+      "url": "https://quantocustaviajar.com/blog/dunas-da-joaquina-florianopolis-santa-catarina",
+      "consultadoEm": "2026-12-12"
     }
   ]
 }
