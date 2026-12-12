@@ -1,0 +1,37 @@
+# Weekly Search Console check (tech lead, 12/12/2026): performance, sitemaps and URL Inspection of every sitemap
+# URL (src/seo/gsc-run.ts). Read-only. The report goes to the run summary and as an artifact; the job fails
+# (and GitHub e-mails the failure) when a page is still out of the index 7+ days after publication: open the
+# "Pedir indexação à mão" list and click "Solicitar indexação" in the Search Console.
+# Secret: GSC_KEY (JSON of gsc-reader@roteirosc.iam.gserviceaccount.com).
+name: Indexação no Google (semanal)
+
+on:
+  schedule:
+    - cron: "30 11 * * 1" # Monday 08:30 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gsc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Search Console
+        env:
+          GSC_KEY: ${{ secrets.GSC_KEY }}
+        run: npm run gsc -- --fail-on-stale
+      - name: Guardar o relatório
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gsc-${{ github.run_id }}
+          path: .cache/gsc/
+          retention-days: 90

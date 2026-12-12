@@ -88,3 +88,12 @@ jobs:
             git commit -m "seo:snapshot do deploy de $(date -u +%d/%m)"
             git push
           fi
+
+      # Tells Google the sitemap changed (secret GSC_KEY: the gsc-reader service account JSON; see src/seo/gsc.ts).
+      # Never blocks the release: the guide is already live at this point.
+      - name: Reenviar o sitemap ao Search Console
+        if: steps.due.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          GSC_KEY: ${{ secrets.GSC_KEY }}
+        run: npm run gsc -- --submit-sitemap

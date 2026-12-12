@@ -20,7 +20,7 @@ export const langAlternates = (pair: keyof typeof LANG_PAIRS) => ({ "pt-BR": LAN
  * When the text of each fixed page last changed (sitemap lastModified). Update it with the text: it is the
  * date Google sees, never the build time.
  */
-export const REVIEWED = { planejar: "2026-12-04", home: "2026-12-02", sobre: "2026-12-03", privacidade: "2026-12-04", termos: "2026-12-01", creditos: "2026-12-01" } as const;
+export const REVIEWED = { planejar: "2026-12-04", home: "2026-12-02", sobre: "2026-12-12", privacidade: "2026-12-04", termos: "2026-12-12", creditos: "2026-12-01" } as const;
 
 /**
  * Share image of the pages that set their own openGraph (a page's openGraph replaces the layout's, image
@@ -46,6 +46,7 @@ export const ORGANIZATION = {
   email: SITE.email,
   // Official profiles (tech lead, 05/12/2026): ties the brand to one entity. Add TikTok when it exists.
   sameAs: SOCIAL.map((p) => p.url),
+  founder: { "@id": `${SITE.url}/sobre#quem-faz` },
 } as const;
 
 /** The person who reviews and signs the guides (their byline links to /sobre#quem-faz). */
@@ -55,6 +56,12 @@ export const PERSON = {
   name: "Kauan Barros",
   description: "morador de Florianópolis",
   url: `${SITE.url}/sobre#quem-faz`,
+  image: `${SITE.url}/sobre/kauan-barros.jpg`,
+  jobTitle: "Desenvolvedor de software",
+  homeLocation: { "@type": "Place", name: "Florianópolis, SC" },
+  worksFor: { "@id": `${SITE.url}/#organizacao` },
+  // Personal profiles (tech lead, 12/12/2026): tie the byline to a real, verifiable person (E-E-A-T).
+  sameAs: ["https://www.linkedin.com/in/orlando-kauan-barros-da-silva-5aa632111", "https://www.instagram.com/kauan.barros.9/"],
 } as const;
 
 /** Robots for a public page (home, credits, content): indexable only after launch. */

@@ -60,8 +60,13 @@ export default function TermsPage() {
         <h2 className={s.contentH2}>Conteúdo e dados</h2>
         <p>
           Textos e roteiros podem ser usados para planejar a sua viagem e compartilhados com o link. Os dados de lugares vêm do OpenStreetMap (ODbL) e de outras bases
-          abertas, e as fotos têm a licença indicada em cada uma; veja <Link href="/creditos">Fontes e créditos</Link>. Os arquivos de dados que publicamos, derivados do
-          OpenStreetMap, seguem a licença ODbL 1.0.
+          abertas, e as fotos têm a licença indicada em cada uma; veja <Link href="/creditos">Fontes e créditos</Link>. Os fatos que vêm do OpenStreetMap (nome, posição e
+          atributos de cada lugar) continuam sob a licença ODbL 1.0.
+        </p>
+        <p>
+          O restante é do Roteiro SC, com todos os direitos reservados: os textos dos guias, as regras que montam os roteiros e a curadoria própria de cada lugar (perfil,
+          melhores horários, restrições, motivos e descrições), que é uma base separada da do OpenStreetMap: nos arquivos de dados do site, a parte que vem do OpenStreetMap segue a ODbL e a curadoria sobreposta não. Não é permitido copiar, extrair de forma automatizada ou
+          republicar esse conteúdo, no todo ou em parte, sem autorização por escrito. Citar um trecho com link para a página é bem-vindo.
         </p>
       </section>
 
