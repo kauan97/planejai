@@ -1,7 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { DESTINATION_IDS } from "../data/destinations";
 import { loadDestination, loadOrigins } from "./data";
-import { buildItinerary, buildVersions, cuisineIs, type Itinerary } from "./engine";
+import { buildItinerary, buildVersions, cuisineIs, placePrice, type Itinerary } from "./engine";
 import { localFactsOf } from "./local-facts";
 import type { TripParams } from "./params";
 import { DEFAULTS, tripQuery } from "./query";
@@ -66,6 +66,23 @@ describe("restaurants drawn among almost equal ones (docs/desenho-variedade-rest
 
   it("\"Trocar\" offers other places, never the one showing", () => {
     for (const s of meals(build(trip({ destino: "garopaba" })))) expect(s.swapTo).not.toBe(s.place.id);
+  });
+});
+
+describe("price and distance of a meal (travel-critic, 13/12/2026)", () => {
+  it("the luxury range only on a place reviewed as luxury; a snack bar stays cheap", () => {
+    const luxury = placePrice({ kind: "restaurant", id: "sem-rascunho", name: "Restaurante X", tags: {} } as never, "luxo");
+    const comfort = placePrice({ kind: "restaurant", id: "sem-rascunho", name: "Restaurante X", tags: {} } as never, "conforto");
+    const snack = placePrice({ kind: "restaurant", id: "sem-rascunho", name: "Joca's Lanches", tags: {} } as never, "conforto");
+    expect(luxury).toEqual(comfort);
+    expect(snack.kind === "range" && comfort.kind === "range" && snack.max < comfort.max).toBe(true);
+  });
+
+  it("on a lighter day, lunch is by the morning's beach", () => {
+    const t = trip({ destino: "florianopolis", de: "4314902", dias: 6, criancas: [4, 9], categoria: "economico", chegada: "own_car", lugares: ["beach_quiet", "nature"] });
+    const light = build(t).days.filter((d) => d.light);
+    expect(light.length).toBeGreaterThan(0);
+    for (const s of light.flatMap((d) => d.stops.filter((x) => x.slot === "lunch"))) expect(s.travel?.km ?? 0, s.place.id).toBeLessThanOrEqual(7.8);
   });
 });
 

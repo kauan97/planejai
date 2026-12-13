@@ -52,4 +52,4 @@ Margem de 3 pontos, com no máximo 1,5 km a mais em linha reta (`DRAW_MARGIN` e 
 
 **Da revisão do `travel-critic`, feito junto e só nos roteiros com `var=1`** (`misfit` em `engine.ts`): perdem pontos no jantar a lanchonete, a padaria, o cachorro-quente e o lugar que o rascunho só indica de dia; e a segunda casa da mesma marca na viagem. Nos 80 perfis, jantar em lugar desse tipo foi de 6 para 0.
 
-**Fica para depois:** faixa de preço que vem da categoria da viagem e não do lugar (churrascaria simples a preço de luxo), e refeições a mais de 6 km para criança pequena e idoso.
+**Feito em seguida (13/12):** a faixa de preço segue a casa (`mealCategory`), em todos os roteiros, e no dia mais leve o almoço fica perto da praia da manhã (só com `var=1`). Os jantares longe do último passeio são a volta para perto da hospedagem.

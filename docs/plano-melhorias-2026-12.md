@@ -39,35 +39,28 @@ A etapa 1 está no ar desde 13/12; falta só a conferência no iPhone (item 1). 
 | 12 | Orçamento digitado no Personalizar vale mesmo sem tocar em "Aplicar" | "Ver roteiro" e voltar do navegador levam o valor digitado. **Feito em 13/12** (o botão saiu) | P |
 | 11 | Um aviso visível por parada, o resto no toque | `qa:layout` sem problema. **Feito em 13/12** | P |
 
-### Passo B: três pessoas e variedade (16 a 23/12)
+### Passo B: refeições e motivos (a partir de 13/12)
+
+O tech lead já fez entrevistas com várias pessoas, e muitos dos bugs corrigidos vieram delas. Novas rodadas ficam para quando o app estiver mais maduro (13/12/2026); o [kit](teste-com-pessoas.md) está pronto. Os itens 6, 7 e 8 saem da fila.
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 6 | Primeira rodada: 3 pessoas no próprio celular | Travas anotadas | Tech lead: ~30 min por pessoa |
-| 7 | Corrigir o que travou 2 das 3 | No ar antes da 2ª rodada | M |
-| 9 | Restaurantes menos repetidos: [desenho](desenho-variedade-restaurantes.md) | Nenhum em mais de 60% dos perfis de uma cidade; `eval:trips` sem piora. **Feito em 13/12, com a meta de 60% atingida só em Florianópolis** (ver o desenho) | M |
+| 9 | Restaurantes menos repetidos: [desenho](desenho-variedade-restaurantes.md) | **Feito em 13/12**; a meta de 60% só em Florianópolis, o resto depende do 14 | M |
+| 13 | Preço e distância da refeição | **Feito em 13/12:** faixa de luxo só em casa revisada como luxo; no dia mais leve, almoço perto da praia | P |
+| 14 | Mais casas de prato típico: Garopaba, Blumenau, Urubici, Bombinhas e BC | Só com fonte; nenhum restaurante em mais de 60% dos perfis, ou o limite da cidade registrado | M |
+| 10 | Motivos genéricos viram motivos úteis, junto com o 14, uma cidade por vez | Só com fato que tenha fonte | M |
 
-Se faltar tempo, o 7 passa na frente do 9.
-
-### Passo C: segunda rodada e textos (26/12 a 10/01)
+### Passo C: praias com estrutura (janeiro)
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 8 | Segunda rodada: 5 a 7 pessoas | Nota média e travas registradas | Tech lead |
-| 10 | Motivos genéricos viram motivos úteis | Só com fato que tenha fonte; começa por Urubici e Bombinhas | M |
+| 15 | Guarda-vidas, banheiro e quiosque nas praias principais | Desenho aprovado; só com fonte (Bombeiros, prefeitura) | M/G |
 
-### Passo D: conteúdo novo (11 a 31/01)
-
-O teste escolhe um dos dois: passeio de barco e mergulho (Bombinhas e Florianópolis) ou praias com estrutura (guarda-vidas, banheiro, quiosque). Só com fonte.
-
-### Quando rever o plano
-
-- **23/12:** as 3 pessoas chegaram ao roteiro sozinhas? Se não, o resto para até isso resolver.
-- **10/01:** nota média de 4,5 ou mais libera o passo D. Abaixo disso, mais uma rodada de correções.
+Passeio de barco e mergulho ficam para depois.
 
 ## Em paralelo (tech lead)
 
-- **Vídeo 1, "Roteiro em 2 minutos":** pode gravar: a etapa 1 está no ar. O calendário de [plano-videos.md](plano-videos.md) começava em 05/12 e nenhum saiu. É o canal que pode trazer gente ainda nesta temporada.
+- **Vídeo 1, "Roteiro em 2 minutos":** já existe, em outro PC do tech lead. Falta publicar.
 - **Google:** pedir a indexação das 8 páginas de [indexacao.md](indexacao.md), copiar a chave do Search Console para este PC (`~/.config/roteirosc/gsc-key.json`) e reler o Search Console em 19/12. Com menos de 35 indexadas, adiar os guias de Blumenau (21 a 25/12).
 - **Receita:** cobrar a Civitatis e decidir sobre o Stay22, hoje o caminho sem tráfego mínimo para comissão de hospedagem.
 

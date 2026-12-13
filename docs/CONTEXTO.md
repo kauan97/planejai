@@ -75,6 +75,8 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Orçamento no Personalizar sem "Aplicar":** o valor entra sozinho 400 ms depois da última tecla, ou na hora ao sair (`budgetFlush`).
 - **Um aviso por parada no cartão:** o resto fica em "Por que aqui? Mais 1 aviso". Segurança vem antes de "bom saber" (`minor` no fim de `buildItinerary`).
 - **Sorteio estável dos restaurantes:** roteiro novo leva `var=1`, posto no "Montando". Sem a marca (links antigos, viagens salvas, guias), a escolha não muda. Números e limites em [desenho-variedade-restaurantes.md](desenho-variedade-restaurantes.md).
+- **Preço e distância da refeição:** faixa de luxo só em casa revisada como luxo, lanchonete sempre na econômica; no dia mais leve, o almoço é perto da praia da manhã.
+- **Teste com pessoas:** o tech lead já fez várias entrevistas, origem de muitos bugs corrigidos; novas rodadas só com o app mais maduro.
 - **`eval:trips`:** 18 perfis tinham `comida` como texto, e não lista, então o gosto deles era ignorado. Corrigido; a avaliação passou a usar `var=1`.
 
 ### 13/12/2026 (4): etapa 1 do plano e ajustes do roteiro (no ar desde 13/12)

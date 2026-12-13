@@ -1550,12 +1550,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       p.kind === "beach" && D.destination.kind === "beach" && isHighSeason(month) && (facts.crowded.has(p.id) || (D.drafts.get(p.id)?.affinity?.crowd ?? 0) > 0.5);
     // In its season, the season's own spot anchors the calm day (whales from land in Garopaba, July to November).
     const spots = facts.seasonSpots && inSeason(facts.seasonSpots, dates[0]!) ? facts.seasonSpots.ids : null;
+    // Lunch by the morning's beach, then back to rest: near the lodging it was a detour the other way (Daniela, 10 km).
+    const lunchThere = t.var && role === "meal" && slot === "lunch";
     const score = (sp: Spec) => (p: Candidate) => {
       if (notCalm(p) || offHour(p) || kidsPlace(p) || packed(p)) return null;
       const v = sp.score(p);
       return v !== null && spots?.has(p.id) ? v + 4 : v;
     };
-    return specs.map((sp) => ({ ...sp, score: score(sp), maxKm: Math.min(sp.maxKm, 8), near: base.geo }));
+    return specs.map((sp) => ({ ...sp, score: score(sp), maxKm: Math.min(sp.maxKm, 8), near: lunchThere ? sp.near : base.geo }));
   };
   const specForRaw = (role: Role, slot: Slot, ctx: DayCtx, near: LatLng | null): Spec[] => {
     // A wheel at 9h, a summer fair at 14h30 (13/12/2026): a sight with a reviewed time of day never comes before it.
@@ -1643,7 +1645,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
    */
   const misfit = (slot: Slot, p: Candidate): number => {
     const best = D.drafts.get(p.id)?.best_slots ?? [];
-    const snack = SNACK_NAME.test(plainName(p.name)) || /fast_food|hot_dog/.test(p.tags.cuisine ?? "");
+    const snack = isSnackHouse(p);
     const brand = brandOf(p.name);
     const sameHouse = brand.length >= 6 && [...used].some((id) => {
       const other = id === p.id ? undefined : byId.get(id);
@@ -2485,6 +2487,22 @@ function cuisineFactor(cuisine: string, cafe: boolean): number {
   return 1;
 }
 
+const isSnackHouse = (p: Candidate) => SNACK_NAME.test(plainName(p.name)) || /fast_food|hot_dog/.test(p.tags.cuisine ?? "");
+
+const PRICE_ORDER: Category[] = ["mochileiro", "economico", "conforto", "luxo"];
+/**
+ * The price range follows the house, not only the trip (travel-critic, 13/12/2026: a small-town steakhouse at
+ * R$ 190–350 in a luxury trip). The luxury range needs a reviewed draft that says so; a snack bar stays cheap.
+ */
+function mealCategory(p: Candidate, trip: Category): Category {
+  const reviewed = (D.drafts.get(p.id)?.categories ?? []).map((c) => PRICE_ORDER.indexOf(c));
+  const top = isSnackHouse(p) ? 1 : reviewed.length ? Math.max(...reviewed) : 2;
+  const low = isSnackHouse(p) || !reviewed.length ? 0 : Math.min(...reviewed);
+  // "Econômico" covers the backpacker too: only a place that starts at conforto raises the range.
+  const floor = low <= 1 ? 0 : low;
+  return PRICE_ORDER[Math.min(top, Math.max(floor, PRICE_ORDER.indexOf(trip)))]!;
+}
+
 export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"): PriceTag {
   const P = textOf(lang).price;
   if (isStroll(p)) return { kind: "free", label: P.stroll };
@@ -2500,7 +2518,7 @@ export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"):
   if (isViewpoint(p)) return p.tags.fee === "yes" ? range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson) : { kind: "free", label: P.free };
   if (p.kind === "trail") return { kind: "check", label: P.trail, usuallyFree: true };
   if (p.kind === "restaurant") {
-    const [min, max] = EXAMPLE_ITEM_PRICES.meal[category];
+    const [min, max] = EXAMPLE_ITEM_PRICES.meal[mealCategory(p, category)];
     const f = cuisineFactor(p.tags.cuisine ?? "", p.tags.amenity === "cafe");
     const r10 = (v: number) => Math.round(v / 5) * 5;
     return range(r10(min * f), r10(max * f), P.perPerson);
