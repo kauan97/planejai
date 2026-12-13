@@ -1,44 +1,72 @@
 # Plano de melhorias: 14/12/2026 a 31/01/2027
 
-Escrito em 13/12/2026. **Status: plano aprovado pelo tech lead em 13/12/2026.** Cada item de código ainda passa por desenho, quando for módulo novo, e nada vai para o ar sem pedido.
+Versão 2, de 13/12/2026, depois do deploy do "Me recomende". Substitui a versão 1 do mesmo dia. **Status: aprovado pelo tech lead em 13/12/2026.** Módulo novo ainda passa por desenho, e nada vai para o ar sem pedido.
 
-**Objetivo:** deixar motor e celular prontos para testar com pessoas e só depois escalar. Base: [progresso.md](progresso.md), [licoes-por-cidade.md](licoes-por-cidade.md) e o levantamento de 12/12.
+**Objetivo:** pôr gente de verdade usando o app nesta temporada, com o celular e o roteiro firmes o bastante para o teste valer.
 
-## Etapa 1: antes do Natal (14 a 23/12)
+## O que os números dizem (13/12)
 
-| # | Melhoria | Pronto quando | Situação |
+| Medida | Resultado | Leitura |
+|---|---|---|
+| Uso na semana 49 | 33 formulários abertos, 48 roteiros, 2 avaliações no total | Pouco uso, quase todo direto, e pode incluir o nosso. Não dá para decidir função nova por ele |
+| Salto de layout ao abrir o roteiro | CLS 1,37 na 1ª visita (bom: até 0,1) | Quase tudo é a animação do tour; o rodapé soma 0,19 na abertura seguinte |
+| Maior travada ao abrir, CPU 4x mais lenta | 212 ms (4 dias), 318 ms (10 dias) | Perto do alvo de 300 ms. Não precisa de backend |
+| "Trocar", CPU 4x mais lenta | 341 ms (4 dias), 723 ms (10 dias) | Lento no toque mais usado do roteiro |
+| Plano B de chuva, 80 perfis | 308 planos: 25 num forte ou museu ao ar livre, 19 a mais de 15 km | Erra justo no dia de chuva |
+| Repetição, 80 perfis | Em Bombinhas, 2 restaurantes aparecem nos 11 roteiros; Museu da Cerveja em 9 de 10 de Blumenau | Pouca personalização, e poucos negócios recebem tudo |
+| Cartões sem motivo | 0 de 1.148 | Resolvido. Sobram os genéricos, como "Restaurante no centro de Urubici" |
+
+Medido em produção com Chromium simulando celular (mediana de 3), e com o motor nos perfis do `eval:trips`. Não substitui um aparelho real.
+
+## Etapa 1: firme no celular (14 a 18/12)
+
+| # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 1 | Conferir no iPhone a versão que entra no ar em 14/12 (~6h) | BC 4 dias, Blumenau 5 dias, "Trocar" e São Joaquim com vinícolas vistos pelo tech lead | Espera o deploy |
-| 2 | "Me recomende" com orçamento, carro e as 6 cidades | Critérios em [desenho-me-recomende.md](desenho-me-recomende.md) | Publicado em 13/12; falta testar no iPhone |
-| 3 | Cartões e avisos: motivo útil e um aviso visível por parada | Nenhum cartão com motivo vazio; `qa:layout` sem problema | A fazer |
-| 4 | Medir o motor com a CPU 4 a 6 vezes mais lenta | Número registrado; otimizar só acima de 300 ms | A fazer |
+| 1 | Conferir no iPhone a versão no ar (tech lead) | "Me recomende", "Trocar", tour e PDF vistos | 15 min |
+| 2 | Tour e rodapé sem salto de layout | CLS até 0,1 na 1ª visita e na seguinte, com checagem no `qa:journey` | P |
+| 3 | Plano B coberto e perto | 0 ao ar livre; mais de 15 km só quando não houver opção, e avisado | P |
+| 4 | "Trocar" rápido em celular fraco | Até 200 ms (4 dias) e 400 ms (10 dias) com CPU 4x mais lenta | M |
 
-## Etapa 2: teste com pessoas (26/12 a 10/01)
+## Etapa 2: pessoas (16/12 a 10/01)
 
-| # | Melhoria | Pronto quando | Situação |
+| # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 5 | 8 a 10 pessoas no celular (o tech lead convida; roteiro e ficha de notas prontos antes) | Notas e travas anotadas | A fazer |
-| 6 | Corrigir o que travou, cruzando com o funil (`npm run metrics`) | Travas repetidas resolvidas | Depende do 5 |
+| 5 | Kit do teste: convite, 3 tarefas, ficha de notas | Pronto em 15/12 | P |
+| 6 | Primeira rodada: 3 pessoas antes do Natal | Travas anotadas | Tech lead: ~30 min por pessoa |
+| 7 | Corrigir o que travou 2 das 3 pessoas | Correções no ar antes da 2ª rodada | M |
+| 8 | Segunda rodada: 5 a 7 pessoas, de 26/12 a 10/01 | Nota média e travas registradas | Tech lead |
 
-## Etapa 3: conteúdo do roteiro (11 a 31/01)
+A versão 1 deixava o teste inteiro para depois do Natal. Três pessoas já mostram as travas grosseiras e ainda dá tempo de corrigir na temporada.
 
-| # | Melhoria | Pronto quando | Situação |
+## Etapa 3: roteiro menos repetido (21/12 a 08/01)
+
+| # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 7 | Barco e mergulho em Bombinhas e Florianópolis | Só itens com fonte, com dias e restrições | A fazer |
-| 8 | Praias com estrutura (guarda-vidas, banheiro, quiosque) | Praias principais com fonte | A fazer |
-| 9 | Plano B de chuva coberto e perto da base do dia | Nenhum plano B ao ar livre ou longe nos 80 perfis | A fazer |
-| 10 | Corvo Branco menos repetido | Medir a frequência antes de mexer | A fazer |
+| 9 | Variar restaurantes entre lugares de nota parecida, sempre igual para o mesmo link | Nenhum restaurante em mais de 60% dos perfis de uma cidade; `eval:trips` sem piora | M, com desenho |
+| 10 | Motivos genéricos viram motivos úteis | Só com fato que tenha fonte; começa por Urubici e Bombinhas | M |
+| 11 | Um aviso visível por parada, o resto no toque | `qa:layout` sem problema | P |
+
+**Risco do 9:** mexe no resultado de links já compartilhados. O desenho precisa dizer como um link antigo continua abrindo o mesmo roteiro.
+
+## Etapa 4: conteúdo novo (11 a 31/01)
+
+A ordem sai do teste. Candidatos: passeio de barco e mergulho em Bombinhas e Florianópolis; praias com estrutura (guarda-vidas, banheiro, quiosque). Só com fonte.
 
 ## Em paralelo (tech lead)
 
-- **Google:** 3 páginas pendentes em [indexacao.md](indexacao.md); reler o Search Console em 19/12. Com menos de 35 indexadas, adiar os guias de Blumenau.
-- **Vídeos:** o calendário de [plano-videos.md](plano-videos.md) começava em 05/12. Primeiro: "Roteiro em 2 minutos".
-- **Receita:** cobrar a Civitatis e decidir sobre o Stay22.
+- **Vídeo 1, "Roteiro em 2 minutos":** gravar depois da etapa 1. O calendário de [plano-videos.md](plano-videos.md) começava em 05/12 e nenhum saiu. É o canal que pode trazer gente ainda nesta temporada.
+- **Google:** pedir a indexação das 3 pendentes de [indexacao.md](indexacao.md) e reler o Search Console em 19/12. Com menos de 35 indexadas, adiar os guias de Blumenau (21 a 25/12).
+- **Receita:** cobrar a Civitatis e decidir sobre o Stay22, hoje o caminho sem tráfego mínimo para comissão de hospedagem.
+
+## Saiu do plano
+
+- **Corvo Branco menos repetido:** os restaurantes se repetem mais; entra no item 9.
+- **Medir o motor:** feito em 13/12. Virou o item 4.
 
 ## Fora até fevereiro
 
-Cidade nova, guias além da fila, novas etapas do espanhol, anúncios e mudança de títulos em massa.
+Cidade nova, guias além da fila, novas etapas do espanhol, anúncios, backend e mudança de títulos em massa.
 
 ## Cuidado com a `main`
 
-O deploy diário publica tudo o que estiver na `main` nos dias com guia na fila (quase todo dia útil até 30/12). Melhoria nova fica num branch até o teste do tech lead.
+O deploy diário publica tudo o que estiver na `main` nos dias com guia na fila (quase todo dia útil até 30/12). O trabalho é direto na `main`, sem branch (tech lead, 13/12/2026): o commit fica local e só recebe push quando puder ir ao ar.

@@ -69,6 +69,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (3): segredo fora do pacote, medições e plano versão 2 (local, sem commit)
+
+- **Deploy:** o OpenNext copiava o `.env.local` (só o `HF_TOKEN`) para dentro do pacote do servidor. `scripts/build-worker.mjs` limpa o arquivo, confere o pacote inteiro e barra o deploy se sobrar algum valor. `deploy` e `preview` usam o script.
+- **Branches:** `serra-catarinense` e `feat/espanhol-imprescindiveis-previa` apagadas; as duas já estavam inteiras na `main`.
+- **Medições** em celular simulado e nos 80 perfis (salto de layout, "Trocar", plano B, repetição) e as prioridades que saíram delas: [plano-melhorias-2026-12.md](plano-melhorias-2026-12.md).
+
 ### 13/12/2026 (2): "Me recomende" com orçamento, carro e as 6 cidades, e ajustes da tela do roteiro (publicado em 13/12)
 
 - **Plano até 31/01:** [plano-melhorias-2026-12.md](plano-melhorias-2026-12.md), aprovado. Este é o item 2; desenho e diferenças em [desenho-me-recomende.md](desenho-me-recomende.md).
