@@ -1,7 +1,7 @@
 # Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **12/12/2026**.
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **13/12/2026**.
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -68,6 +68,23 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 13/12/2026: aperfeiçoamento do motor antes do verão e funil por etapa (na `main` em 13/12/2026)
+
+Saiu do levantamento com quatro agentes (produto, UX, roteiros, SEO). O tech lead aprovou os itens 1 a 4.
+
+- **Clássicos (`highlights`):** Unipraias (manhã, 3+ dias) e Cristo Luz (pôr do sol, 4+) em Balneário; Parque Vila Germânica (tarde) e um dia em Pomerode (Zoo, 4+) em Blumenau; Praia do Rosa em Garopaba (de carro, sem criança de até 3 anos). Campos novos: `paid` (fora de "grátis primeiro" e mochileiro) e `farMinDays`. Programa de meio dia nunca entra sozinho na manhã da volta.
+- **Números (288 roteiros por cidade, antes → depois):** Unipraias 12 → 268; Cristo Luz 0 → 232; Praia do Rosa 41 → 163; confeitaria de Pomerode 288 → 235, agora só em dia de Pomerode (antes, salto de ~30 km).
+- **Horário:** roda-gigante, Cristo Luz e feira noturna nunca de manhã (`laterOnly`); os dois primeiros contam como pôr do sol (`roteirosc:sunset`). Os horários da roda-gigante e do Unipraias divergem entre as fontes, então viraram aviso ("confira no site"). Cristo Luz: 16h à meia-noite (Civitatis e Grupo Dicas).
+- **Distância:** último dia até 10 km da hospedagem enquanto houver o que ver; alta temporada de praia, 15 km primeiro (viagem com menos de 7 dias); degustação automática até 20 km fora da serra.
+- **"Trocar":** o horário que estava vazio continua vazio (`GAP_SLOT`, `--` no `fixo`); sem isso, o lugar recusado voltava em outro dia. O dia em outra cidade mantém a região depois da troca.
+- **Guias (só corpo do texto):** "feriados 2027" e "quando ir" ligam a Carnaval, janeiro e Urubici no inverno; "BC 3 dias" foi ajustado ao roteiro novo (bondinho no 1º dia).
+- **Funil:** eventos `quiz` (com `pergunta-<n>`), `sugestoes` e `escolha` (`versao-<n>`), sem migration; `npm run metrics` mostra onde as pessoas param. A página de privacidade cita as etapas novas.
+- **Checagens:** 876 testes, `qa:journey` 79/79, `qa:layout` 504/504 (Chromium; sem WebKit neste PC).
+- **Do `travel-critic`, recusado:** tirar a Vila Germânica fora da Oktoberfest (as fontes dizem que lojas e restaurantes abrem o ano todo) e "trilha repetida" no p26 (eram dois perfis).
+- **Em aberto:** pet na praia sem fonte da regra municipal; p48 e p52 estouram o orçamento em ~4%; horários oficiais do Unipraias e da roda-gigante.
+
+**Progresso por segmento:** em [progresso.md](progresso.md), com critérios e histórico. Motor 69%; o que mais trava é a validação com pessoas (38%).
 
 ### 12/12/2026 (8): Serra Catarinense, com São Joaquim como segunda base (branch `serra-catarinense`, sem deploy)
 

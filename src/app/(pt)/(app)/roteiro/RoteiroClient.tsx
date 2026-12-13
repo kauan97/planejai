@@ -11,7 +11,7 @@ import {
 } from "react";
 import { decodeTrip as parseTrip } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
-import { FREE_SLOT, parsePins } from "@/prototype/engine";
+import { FREE_SLOT, GAP_SLOT, parsePins } from "@/prototype/engine";
 import { loadExtrasClient } from "@/prototype/load-client";
 import { extrasLoaded, knowsPlace } from "@/prototype/registry";
 import { destinoOf } from "@/prototype/recommend";
@@ -53,7 +53,7 @@ export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
       : []),
     trip.hosp ?? null,
     ...String(raw.ideias ?? "").split(","),
-  ].filter((id): id is string => Boolean(id) && id !== FREE_SLOT && id !== "_");
+  ].filter((id): id is string => Boolean(id) && id !== FREE_SLOT && id !== GAP_SLOT && id !== "_");
   const needsExtras =
     base === "ready" &&
     !extrasLoaded(destino) &&

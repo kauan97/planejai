@@ -39,6 +39,9 @@ export function PlanejarClient() {
   const answered = parseAnswered(raw.ja);
   const QUIZ = pendingQuiz(trip.destino, answered, lang);
   const step = Number.isInteger(passo) && passo >= 0 && passo <= QUIZ.length ? passo : 0;
+  useEffect(() => {
+    if (step > 0) track("quiz", raw.destino, `quiz:${step}`, `pergunta-${step}`);
+  }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
   const G = t.guide;
   const hint = step === 0 ? "" : (G.questions[QUIZ[step - 1]!.key] ?? G.fallback);
   // The Spanish home links here with only the default origin: that is not "what I understood".

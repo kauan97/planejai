@@ -6,8 +6,10 @@
 /**
  * "dia-leve": a trip shown with a lighter day; "ritmo-normal": the person undid it (06/12/2026, product-critic:
  * if more than 30% undo it, the lighter day starts at 5 days instead of 4).
+ * "quiz" (each question shown, its number in the detail), "sugestoes" (the versions were shown) and "escolha" (one was
+ * opened, its position in the detail), since 13/12/2026: where people leave between the form and the itinerary.
  */
-export const EVENTS = ["inicio", "roteiro", "pdf", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal"] as const;
+export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal"] as const;
 export type TrackEvent = (typeof EVENTS)[number];
 
 /** sessionStorage key written by VIA_SCRIPT (RootDocument) on landing. */
@@ -18,7 +20,7 @@ const sent = new Set<string>();
 
 /**
  * `detail`: for "reserva", what was clicked, as "<tipo>-<programa>" (e.g. "hospedagem-booking"); for "roteiro", the
- * time bucket from the form (timeToItinerary). Never about the person.
+ * time bucket from the form (timeToItinerary); for "quiz", "pergunta-<n>"; for "escolha", "versao-<n>". Never about the person.
  */
 export function track(event: TrackEvent, destino?: string, once?: string, detail?: string): void {
   if (typeof window === "undefined" || !navigator.sendBeacon) return;

@@ -1,7 +1,7 @@
 "use client";
 
 import { rememberOriginal } from "../../roteiro/original-trip";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel, townOf } from "@/prototype/engine";
 import { buildCombo, comboCosts } from "@/prototype/combo";
@@ -12,6 +12,7 @@ import { tripQuery } from "@/prototype/query";
 import { destinoOf, recommendDestination } from "@/prototype/recommend";
 import { Icon, type IconName } from "../../_ui/Icon";
 import { Mascot } from "../../_ui/Mascot";
+import { track } from "../../_ui/track";
 import s from "../../prototipo.module.css";
 
 const ARRIVAL_ICON: Record<string, IconName> = { flight: "plane", bus: "bus", own_car: "car", local: "mapPin" };
@@ -40,6 +41,10 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   const shown = over ? [...versions].sort((a, b) => cost(a).total - cost(b).total) : versions;
   const best = versions[0]!;
   const dest = destinationOf(destino);
+  // Funnel: the versions were shown (once per destination and length in this tab).
+  useEffect(() => {
+    track("sugestoes", destino, `sugestoes:${destino}:${trip.dias}`);
+  }, [destino, trip.dias]);
   const maxLine = plan ? Math.max(plan.budget, plan.floor.total) : 1;
 
   return (
@@ -236,6 +241,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
               onClick={(e) => {
                 // The recommended itinerary: what "Desfazer alterações" goes back to.
                 rememberOriginal(tripQuery(trip, { versao: v.id }));
+                track("escolha", destino, `escolha:${destino}:${trip.dias}:${v.id}`, `versao-${i + 1}`);
                 // The itinerary page takes a moment: a spinner on the tapped button until it opens (08/12/2026).
                 if (!(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) setOpening(v.id);
               }}

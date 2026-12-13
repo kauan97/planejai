@@ -57,7 +57,7 @@ export default function PrivacyPage() {
       <section className={s.contentText}>
         <h2 className={s.contentH2}>Contagem anônima de uso</h2>
         <p>
-          Para saber se o site ajuda, contamos por dia quantas vezes cada etapa acontece: abrir o formulário, ver um roteiro, baixar o PDF, compartilhar e abrir um link de
+          Para saber se o site ajuda, contamos por dia quantas vezes cada etapa acontece: abrir o formulário, chegar a cada pergunta, ver as sugestões, escolher uma, ver um roteiro, baixar o PDF, compartilhar e abrir um link de
           reserva. Cada contagem guarda só a data, a etapa, o destino e de onde a visita veio (por exemplo, um link de vídeo, do PDF ou de uma busca). Não guardamos IP,
           navegador, cookie nem nada que identifique você; não dá para saber quem fez o quê.
         </p>

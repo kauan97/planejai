@@ -1,0 +1,41 @@
+# Progresso por segmento
+
+Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: atualizar conforme o projeto evolui.
+
+**Como se mede:** cada segmento tem uma lista de critérios verificáveis. Feito vale 1, parcial 0,5 e falta 0; a porcentagem é a soma dividida pelo total. Nunca mude um número sem mudar o critério e escrever a evidência no histórico. Os critérios foram propostos pelo `product-critic` em 13/12/2026, sem abrir o repositório, e corrigidos na conferência: são uma estimativa, e a primeira revisão deve conferir cada um.
+
+**Fase atual: aperfeiçoamento do motor.** Próxima sugerida: validação com pessoas (8 a 10 no celular).
+
+| Segmento | % | Pontos | O que mais falta |
+|---|---|---|---|
+| Experiência | 78 | 7/9 | Teste com pessoas reais |
+| Conteúdo | 75 | 6/8 | Guias das outras cidades, ainda na fila |
+| Infra e testes | 75 | 6/8 | Monitoramento em campo |
+| Motor | 69 | 5,5/8 | Preços e voos com fonte melhor |
+| Dados e curadoria | 63 | 5/8 | Aeroportos regionais e jantares na serra |
+| SEO | 61 | 5,5/9 | 27 de 62 páginas indexadas |
+| Mobile e desempenho | 50 | 4/8 | Medir em iPhone e em celular fraco |
+| Marketing | 50 | 4/8 | Canais ativos |
+| Receita | 44 | 4/9 | Comissão de hospedagem e tráfego |
+| Validação com pessoas | 38 | 3/8 | 20 pessoas com nota 4,5 ou mais; só 2 avaliações até hoje |
+| Espanhol | 29 | 2/7 | Textos e guias traduzidos |
+
+## Critérios
+
+- **Experiência:** até 3 telas e menos de 2 min (0,5) · roteiro editável (1) · PDF (1) · mapa (1) · "Conte sua viagem" (1) · orçamento que não fecha (1) · tour e mascote (1) · acessibilidade auditada (0,5) · teste de usabilidade (0)
+- **Conteúdo:** Florianópolis profunda (1) · outras cidades com 5 ou mais guias no ar (0,5) · assinatura (1) · filtro de qualidade (1) · cadência (1) · revisão de fatos (0,5) · feriados 2027 (1) · rotina de atualização (0)
+- **Infra e testes:** produção no Workers (1) · testes automáticos (1) · publicação diária dos guias (1) · validação de dados e tipos (1) · QA no navegador (1) · versão atual no ar (0,5) · monitoramento em campo (0) · privacidade e LGPD (0,5)
+- **Motor:** restrições duras (1) · afinidade e rascunhos (1) · plano de orçamento (1) · logística, vento e horários (1) · 80 perfis dentro do orçamento (0,5: p48 e p52 estouram ~4%) · clássicos e último dia (0,5: falta testar no ar) · preços com fonte (0,5) · voos com confiança alta (0)
+- **Dados e curadoria:** 6 destinos importados (1) · rascunhos revisados (1) · fotos (1) · estrutura de praia e passeios de barco (0,5) · aeroportos (0,5) · preços (0,5) · tabela bairro e região revisada (0) · lacunas de Urubici, Blumenau e Garopaba (0,5)
+- **SEO:** site indexável (1) · sitemap e dados estruturados (1) · testes que barram regressão (1) · páginas indexadas (0,5) · Core Web Vitals em campo (0) · tráfego orgânico (0) · Search Console em uso (0,5) · hubs e links internos (1) · imagens próprias (0,5)
+- **Mobile e desempenho:** `qa:layout` (0,5: sem WebKit neste PC) · Core Web Vitals em campo (0) · JS do roteiro (0,5) · motor em menos de 300 ms com CPU lenta (0, não medido) · páginas estáticas (1) · dias recolhidos no celular (1) · Safari real (0,5: bugs do iPhone do tech lead corrigidos) · PDF no celular (0,5)
+- **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (0) · parcerias (0) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (0)
+- **Receita:** plano (1) · Awin (0,5) · QEEQ (1) · identificação de afiliado (1) · programas premium (0) · hospedagem com comissão (0) · DeÔnibus (0,5) · receita real (0) · custos cobertos (0)
+- **Validação com pessoas:** eventos (1) · funil por etapa (1) · avaliação no app (1) · 20 pessoas (0) · nota 4,5 com amostra (0) · 40% chegam ao roteiro, com amostra confiável (0) · Core Web Vitals em campo (0) · teste moderado (0)
+- **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (0) · origens e rotas AR/UY/PY (0) · "Contá tu viaje" (0) · guias (0) · revisão de nativo (0)
+
+## Histórico
+
+| Data | Mudança | Motivo |
+|---|---|---|
+| 13/12/2026 | Primeira medição | Base para comparar daqui em diante |

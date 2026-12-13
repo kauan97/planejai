@@ -153,6 +153,10 @@ export type Destination = {
     /** A long or rough drive: not for older travelers on a slow pace nor reduced mobility. */
     notCalm?: true;
     note?: { pt: string; es: string };
+    /** From a lodging in another town (over 12 km away) it takes a day of its own: only by car and from this many days. */
+    farMinDays?: number;
+    /** A paid ticket: not for "programas grátis primeiro" nor a backpacker's trip. */
+    paid?: true;
     /** Only in these months (season of the boat trips, 04/12/2026). */
     months?: readonly number[];
     /** Only when the traveler wants one of these ("Que tipo de lugar?"); an unanswered question counts as yes. */
@@ -406,6 +410,12 @@ export const DESTINATIONS = {
       attraction: ['nwr["tourism"~"^(theme_park|zoo|aquarium)$"]["name"]'],
     },
     fullDay: [{ place: "beto-carrero-world" }],
+    // What people come to the city to see (13/12/2026: the cable car was in 12 of 288 simulated trips, the Cristo
+    // Luz in none). The quiet-beach trip keeps its beaches.
+    highlights: [
+      { place: "parque-unipraias", needsCar: false, minDays: 3, minKidAge: 0, paid: true, interests: ["beach_lively", "nature", "culture"] },
+      { place: "complexo-turistico-cristo-luz", needsCar: false, minDays: 4, minKidAge: 0, paid: true, interests: ["beach_lively", "culture"] },
+    ],
     review: "Regiões (Barra Sul junto do Centro), Uber bom e ônibus limitado, Penha como dia de parque: conferir pelo tech lead.",
   },
   // Onda 2 (05/12/2026, plano pré-aprovado pelo tech lead): Blumenau + Pomerode, no Vale Europeu. Listed since 06/12/2026 (tech lead).
@@ -458,6 +468,12 @@ export const DESTINATIONS = {
     // Tagged in ways the selectors miss (05/12/2026): Parque Vila Germânica (landuse=recreation_ground), Bioparque
     // Zoo Pomerode (tourism=zoo), Teatro Carlos Gomes and the Catedral São Paulo Apóstolo.
     extraOsm: { attraction: ["relation(5380828)", "relation(10555261)", "way(96949322)", "way(96949320)"] },
+    // The Oktoberfest park in the city, and Pomerode as a day of its own (13/12/2026): the zoo opens the day, and the
+    // lunch and the colonial café stay in town.
+    highlights: [
+      { place: "parque-vila-germanica", needsCar: false, minDays: 3, farMinDays: 5, minKidAge: 0 },
+      { place: "bioparque-zoo-pomerode", needsCar: false, minDays: 4, minKidAge: 0, paid: true },
+    ],
     review: "Regiões (Pomerode como uma só), alta temporada em outubro e dezembro, Uber bom e ônibus limitado: a confirmar pelo tech lead.",
   },
   // Onda 1 (05/12/2026): Garopaba + Praia do Rosa (Imbituba). Listed since 06/12/2026 (tech lead).
@@ -497,6 +513,8 @@ export const DESTINATIONS = {
     highSeason: [12, 1, 2],
     roadFactor: 1.3,
     windSides: null,
+    // The beach the region is known for (13/12/2026: in 41 of 288 simulated trips).
+    highlights: [{ place: "praia-do-rosa", needsCar: true, minDays: 3, minKidAge: 4 }],
     review: "Regiões (Ferrugem e Rosa juntas, Imbituba à parte), Uber fraco, rodoviária sem nome no OSM e temporada das baleias (jul–nov) fora da alta: a confirmar pelo tech lead.",
   },
 } as const satisfies Record<string, Destination>;

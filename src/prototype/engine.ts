@@ -78,6 +78,19 @@ const SWEET_KM = 1.2;
 const GUIDED_KM = 8;
 /** Older travelers on a slow pace: a tasting only this close to the lodging (straight line). */
 const CALM_TASTING_KM = 12;
+/** The last day's programs stay this close to the lodging while there is something to see there. */
+const LAST_DAY_KM = 10;
+/** Same in the beach season (traffic), on trips shorter than LONG_TRIP_DAYS. */
+const SEASON_KM = 15;
+const LONG_TRIP_DAYS = 7;
+/** From here on a sight takes half a day. */
+const HALF_DAY_MINUTES = 180;
+/** On the coast and in town a tasting nobody asked for is not worth a longer drive than this (Imbituba from the Silveira, 26 km). */
+const AUTO_TASTING_KM = 20;
+/** A colonial café farther than this from the lodging only comes in on a day already in its region. */
+const CAFE_DAY_KM = 12;
+/** A classic that asks for a car is still reachable by app ride or bus this close to the lodging. */
+const NO_CAR_KM = 5;
 /** A mountain dinner farther than this (straight line) from the lodging says so. */
 const FAR_DINNER_KM = 8;
 /** "Café perto da hospedagem": a short walk (about 8 minutes). */
@@ -747,6 +760,11 @@ export function parsePins(raw: string | undefined): Pins {
 
 /** A slot the traveler left free on purpose: the engine does not fill it. */
 export const FREE_SLOT = "-";
+/**
+ * A slot the engine had left empty (no sunset spot left on day 6) when another stop was swapped: it stays empty.
+ * Otherwise the place just rejected in "Trocar", free again, would reappear there (13/12/2026).
+ */
+export const GAP_SLOT = "--";
 
 /** Pins that reproduce the itinerary exactly: each slot's place, FREE_SLOT when left free, null when empty. */
 export function pinsOf(itinerary: Itinerary): Pins {
@@ -765,7 +783,7 @@ const setPin = (pins: Pins, itinerary: Itinerary, ref: SlotRef, value: string | 
 
 /** Pins that reproduce the itinerary, with one stop (or a day's rain plan) replaced. */
 export function swapPins(itinerary: Itinerary, day: number, target: { slot: Slot } | "rain", replacement: string): Pins {
-  const pins = pinsOf(itinerary);
+  const pins = pinsOf(itinerary).map((d) => ({ ...d, stops: d.stops.map((id) => id ?? GAP_SLOT) }));
   if (target === "rain") pins[day]!.rain = replacement;
   else setPin(pins, itinerary, { day, slot: target.slot }, replacement);
   return pins;
@@ -824,7 +842,7 @@ export function roleFor(slot: Slot, p: { kind: Candidate["kind"]; tags: Candidat
   if (experience === "winery_visit") return null;
   if (p.kind === "trail" && (slot === "morning" || slot === "afternoon")) return "trail";
   if (p.kind === "beach" && (slot === "morning" || slot === "afternoon")) return "beach";
-  if (p.kind === "attraction" && slot === "sunset") return p.tags.tourism === "viewpoint" ? "sunset" : null;
+  if (p.kind === "attraction" && slot === "sunset") return isSunsetSpot(p) ? "sunset" : null;
   if (p.kind === "attraction" && (slot === "morning" || slot === "afternoon")) return "culture";
   if (p.kind === "restaurant" && (slot === "lunch" || slot === "dinner")) return "meal";
   if (p.kind === "bar" && slot === "night") return "night";
@@ -886,6 +904,8 @@ const isRealAttraction = (p: Candidate) =>
   !/^ba[ií]a /i.test(p.name);
 const isIndoor = (p: Candidate) => p.tags.tourism === "museum" || p.tags.tourism === "gallery" || p.tags.tourism === "aquarium" || p.tags.amenity === "marketplace" || p.tags.historic === "church";
 const isViewpoint = (p: Candidate) => p.tags.tourism === "viewpoint";
+/** A viewpoint, or a sight people go up at the end of the day (runtime.ts SUNSET_SPOTS: Cristo Luz, the Big Wheel). */
+const isSunsetSpot = (p: { tags: Candidate["tags"] }) => p.tags.tourism === "viewpoint" || p.tags["roteirosc:sunset"] === "yes";
 const isCafe = (p: Candidate) => p.tags.amenity === "cafe" || p.tags.cuisine === "coffee_shop";
 
 /** Groups that should not get beaches reachable only by trail or boat. */
@@ -977,6 +997,7 @@ function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false,
   // Tight budget: the signature bonus never pulls the default meal to a pricier kind of place (seafood, 05/12/2026).
   const facts = localFactsOf(D.destination.id as DestinationId);
   const signature = facts.signatureCuisine?.test(cuisine);
+  if (facts.plainMeal?.has(p.id)) s -= 5;
   if (signature && !(tight && cuisineFactor(cuisine, false) > 1)) s += facts.signatureWeight ?? 5;
   return s;
 }
@@ -1333,7 +1354,7 @@ function slotsFor(t: TripParams, index: number, total: number, arrival: Arrival)
   return slots.length ? slots : ["lunch"];
 }
 
-type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean; light?: boolean };
+type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean; last: boolean; light?: boolean };
 
 export type BuildOptions = {
   /** Places the traveler rejected ("Trocar"): never suggested again. */
@@ -1393,6 +1414,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   for (const id of offSeasonIds(dates[0]!)) if (!pinned.has(id) && !t.quero.includes(id)) used.add(id);
   const regions = [...dayRegions(t, baseRegion, windFrom)];
   const lightSet = lightDays(t, regions.length);
+  // The last day too, when nothing fixed it elsewhere: its region was far from the lodging on some lengths of trip.
+  if (regions.length > 1 && version.arrival.mode !== "local" && ![baseRegion, ...neighborsOf(baseRegion)].includes(regions.at(-1)!)) regions[regions.length - 1] = baseRegion;
+  // A rebuild after "Trocar" has no anchoring: the day keeps the region of the sight that opens it, so its options
+  // stay the ones of that day (a day in Pomerode offered Blumenau's after one swap, 13/12/2026).
+  pins.forEach((d, i) => {
+    const sight = d.stops.map((id) => (id ? D.places.attraction.find((p) => p.id === id) ?? D.places.beach.find((p) => p.id === id) ?? D.places.trail.find((p) => p.id === id) : undefined)).find((p) => p !== undefined);
+    if (i < regions.length && sight?.region && !neighborsOf(regions[i]!).concat(regions[i]!).includes(sight.region)) regions[i] = sight.region;
+  });
   // A lighter day stays in the lodging's own region (little driving, back to rest early).
   for (const i of lightDays(t, regions.length)) if (i < regions.length) regions[i] = baseRegion;
   const warnings: string[] = [];
@@ -1427,6 +1456,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     // "Programas grátis primeiro" (Personalizar): free with a source (beach, viewpoint, fee=no) up, paid down.
     // Mochileiro gets the same bias without asking: free programs first (50-profile eval, 04/12/2026).
     const freeFirst = t.gratis === "free" || version.category === "mochileiro";
+    // A ticketed sight at sunset (Cristo Luz, the Big Wheel) has free viewpoints in its place.
+    if (freeFirst && p.tags["roteirosc:sunset"] === "yes") return null;
     const free = freeFirst && slot !== "lunch" && slot !== "dinner" && slot !== "night" ? (placePrice(p, version.category).kind === "free" ? 2 : placePrice(p, version.category).kind === "range" ? -4 : 0) : 0;
     return score + (baseNeighborhood !== null && p.neighborhood === baseNeighborhood ? 3 : 0) + bonus + free;
   };
@@ -1445,9 +1476,15 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const access = D.drafts.get(p.id)?.constraints?.access;
     return p.kind === "trail" || access === "trail" || access === "boat" || p.id in localFactsOf(D.destination.id as DestinationId).beachAccess || dayTripOf(p.id) !== undefined;
   };
+  const nearLodging = (score: (p: Candidate) => number | null, maxKm: number) => (p: Candidate) => (haversineKm(base.geo, p.geo) > maxKm ? null : score(p));
   /** "Dia mais leve": calm places only, within 8 km of the lodging. */
   const specFor = (role: Role, slot: Slot, ctx: DayCtx, near: LatLng | null): Spec[] => {
-    const specs = specForRaw(role, slot, ctx, near);
+    const raw = specForRaw(role, slot, ctx, near);
+    // The last day starts and ends near the lodging (bags, the road home), and in the beach season nobody crosses
+    // the destination for a beach (13/12/2026): first what is close, the usual radius only when that runs out.
+    const daytime = role === "beach" || role === "culture" || role === "trail";
+    const close = daytime && (ctx.last || (D.destination.kind === "beach" && isHighSeason(month) && dates.length < LONG_TRIP_DAYS)) ? raw.map((sp) => ({ ...sp, score: nearLodging(sp.score, ctx.last ? LAST_DAY_KM : SEASON_KM) })) : [];
+    const specs = [...close, ...raw];
     if (!ctx.light) return specs;
     if (role === "trail") return [];
     // A lighter day has one program, so it must fit the hour: no night fair in the morning (travel-critic, 06/12/2026).
@@ -1473,6 +1510,11 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     return specs.map((sp) => ({ ...sp, score: score(sp), maxKm: Math.min(sp.maxKm, 8), near: base.geo }));
   };
   const specForRaw = (role: Role, slot: Slot, ctx: DayCtx, near: LatLng | null): Spec[] => {
+    // A wheel at 9h, a summer fair at 14h30 (13/12/2026): a sight with a reviewed time of day never comes before it.
+    const laterOnly = (p: Candidate) => {
+      const best = D.drafts.get(p.id)?.best_slots;
+      return Boolean(best?.length) && !best!.includes("morning") && !(slot === "afternoon" && best!.includes("afternoon"));
+    };
     const open = (p: Candidate) => !knownClosed(p, ctx.weekday, anchorOf(t, slot, ctx.sunsetMin));
     // Reached by a trail or a boat (not `requires_daylight`: the drafts set it on almost every viewpoint).
     const darkDescent = (p: Candidate) => {
@@ -1483,7 +1525,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       case "trail":
         return [{ pool: D.places.trail, regions: ctx.nearby, score: (p) => withBase(slot, p, trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort) === null ? null : completeness(p) + crowdBias(t, p, month) + trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort)!), maxKm: 25, kmWeight: 0.4, near }];
       case "culture":
-        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, isRealAttraction(p) && !isViewpoint(p) && open(p) ? completeness(p) + crowdBias(t, p, month) : null), maxKm: 12, kmWeight: 0.4, near }];
+        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, isRealAttraction(p) && !isViewpoint(p) && !FULL_DAY_IDS.has(p.id) && !laterOnly(p) && open(p) ? completeness(p) + crowdBias(t, p, month) : null), maxKm: 12, kmWeight: 0.4, near }];
       case "beach":
         return [{ pool: D.places.beach, regions: ctx.nearby, score: (p) => withBase(slot, p, beachScore(t, p, month)), maxKm: 30, kmWeight: 0.4, near }];
       case "sunset":
@@ -1492,7 +1534,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         // and visiting hours (Morro da Igreja, ICMBio) are never a sunset stop. Nor a viewpoint reached by a
         // trail or a boat (Pedra do Morro do Lampião, Pico da Coroa): the way down would be in the
         // dark (travel-critic, 06/12/2026).
-        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isViewpoint(p) || p.tags.natural === "peak") && p.tags.waterway !== "waterfall" && p.region && !localFactsOf(D.destination.id as DestinationId).noSunset.has(p.id) && !darkDescent(p) ? completeness(p) + 1 : null), maxKm: noNightDrive ? 8 : mountain ? (ctx.first ? 8 : 12) : 20, kmWeight: 0.4, near: mountain || noNightDrive ? base.geo : near }];
+        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, (isSunsetSpot(p) || p.tags.natural === "peak") && open(p) && p.tags.waterway !== "waterfall" && p.region && !localFactsOf(D.destination.id as DestinationId).noSunset.has(p.id) && !darkDescent(p) ? completeness(p) + 1 : null), maxKm: noNightDrive ? 8 : mountain ? (ctx.first ? 8 : 12) : 20, kmWeight: 0.4, near: mountain || noNightDrive ? base.geo : near }];
       case "night": {
         // A curated brewery (experiences.json) is the bar people travel for: it leads among the bars nearby.
         // A nightclub only for "Balada" (and then it leads, up to 30 km from the lodging); never a winery at night.
@@ -1662,8 +1704,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     pins.length || options.skip?.size
       ? []
       : (D.destination.highlights ?? [])
-          .filter((h) => byId.has(h.place) && inZone(baseRegion, byId.get(h.place)!.region) && !requestedIds.has(h.place) && (!h.needsCar || hasCarHere) && dates.length >= h.minDays && !t.criancas.some((age) => age < h.minKidAge))
+          .filter((h) => byId.has(h.place) && inZone(baseRegion, byId.get(h.place)!.region) && !requestedIds.has(h.place) && (!h.needsCar || hasCarHere || (D.destination.transport.car !== "required" && haversineKm(byId.get(h.place)!.geo, base.geo) <= NO_CAR_KM)) && dates.length >= h.minDays && !t.criancas.some((age) => age < h.minKidAge))
           .filter((h) => !(h.notCalm && calmTrip))
+          .filter((h) => !h.farMinDays || haversineKm(byId.get(h.place)!.geo, base.geo) <= CAFE_DAY_KM || (hasCarHere && dates.length >= h.farMinDays))
+          .filter((h) => !(h.paid && (t.gratis === "free" || version.category === "mochileiro")))
+          // A beach the group would never get (surf with small kids, open sea with older travelers) is not a classic for it.
+          .filter((h) => byId.get(h.place)!.kind !== "beach" || beachScore(t, byId.get(h.place)!, month) !== null)
           .filter((h) => !h.months || h.months.includes(Number((dates[0] ?? "").slice(5, 7))))
           .filter((h) => !h.interests || t.lugares.length === 0 || h.interests.some((i) => t.lugares.includes(i)))
           .filter((h) => {
@@ -1685,6 +1731,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // per trip in the Vale and the mountains (never on the beach coast), and one brewery tour or tasting for a
   // group of adults; both in an afternoon, the one nearest the lodging. Asked for by name, they come as requests.
   const experienceIds = new Set<string>();
+  /** The ones the traveler ticked ("Incluir"): they go in before our own classics. */
+  const askedExperiences = new Set<string>();
   // Unlike the highlights, also after a "Trocar" (skip): the afternoon it opened must stay, or the days reshuffle.
   if (!pins.length && dates.length >= 2) {
     const nearest = (tag: string) =>
@@ -1698,13 +1746,17 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const cafe = D.destination.kind !== "beach" || t.inclui.includes("colonial_cafe") ? nearest("colonial_cafe") : undefined;
     if (cafe) experienceIds.add(cafe.id);
     const asked = adultsOnly ? t.inclui.filter((k) => k !== "colonial_cafe").map((k) => nearest(INCLUDE_TAG[k])) : [];
-    for (const p of asked) if (p) experienceIds.add(p.id);
+    for (const p of asked) if (p) {
+      experienceIds.add(p.id);
+      askedExperiences.add(p.id);
+    }
+    if (cafe && t.inclui.includes("colonial_cafe")) askedExperiences.add(cafe.id);
     // One tasting per trip for adults: a winery first in the mountains and on a romantic trip, else a brewery.
     const wineFirst = D.destination.kind === "mountain" || t.ocasiao === "honeymoon" || t.ocasiao === "proposal";
     // Never an automatic tasting nor a club for a pregnant traveler (gest, 07/12/2026): asked by name, still a request.
     const reachable = hasCarHere || D.destination.transport.car !== "required"; // Urubici without a car: no Uber to a winery 23 km away
     const tasting = adultsOnly && reachable && !asked.length && dates.length >= 3 ? (wineFirst ? (nearest("winery_visit") ?? nearest("brewery_visit")) : (nearest("brewery_visit") ?? nearest("winery_visit"))) : undefined;
-    if (tasting && !(calmTrip && haversineKm(tasting.geo, base.geo) > CALM_TASTING_KM)) experienceIds.add(tasting.id);
+    if (tasting && (mountain || haversineKm(tasting.geo, base.geo) <= AUTO_TASTING_KM) && !(calmTrip && haversineKm(tasting.geo, base.geo) > CALM_TASTING_KM)) experienceIds.add(tasting.id);
     // A lodging among the wineries (destinations.ts `wineBases`): one tasting per free middle day, the nearest ones.
     if (wineBase && adultsOnly && dates.length >= 3) {
       for (let left = dates.length - 2 - (autoTrip ? 1 : 0) - [...experienceIds].filter(isTasting).length; left > 0; left--) {
@@ -1783,9 +1835,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       .filter((id) => !pinned.has(id))
       .map((id) => {
         const p = byId.get(id)!;
-        const preferred = preferredSlots(p.kind, isViewpoint(p) || p.tags.natural === "peak", isStroll(p)).filter((slot) => roleFor(slot, p) !== null);
+        const preferred = preferredSlots(p.kind, isSunsetSpot(p) || p.tags.natural === "peak", isStroll(p)).filter((slot) => roleFor(slot, p) !== null);
         // A classic keeps its reviewed time of day (the Corvo Branco cut: morning, never the sunset slot).
-        if (experienceIds.has(id)) return { id, kind: p.kind, region: p.region, geo: p.geo, slots: (p.tags["roteirosc:experience"] === "nightclub" ? ["night"] : ["afternoon"]) as Slot[], optional: true };
+        if (experienceIds.has(id)) return { id, kind: p.kind, region: p.region, geo: p.geo, slots: (p.tags["roteirosc:experience"] === "nightclub" ? ["night"] : ["afternoon"]) as Slot[], optional: true, asked: askedExperiences.has(id), ...(p.tags["roteirosc:experience"] === "colonial_cafe" && haversineKm(p.geo, base.geo) > CAFE_DAY_KM ? { ownRegion: t.inclui.includes("colonial_cafe") ? ("prefer" as const) : ("require" as const) } : {}) };
         const reviewed = highlightIds.has(id) ? (D.drafts.get(id)?.best_slots ?? []).filter((slot): slot is Slot => roleFor(slot as Slot, p) !== null) : [];
         return { id, kind: p.kind, region: p.region, geo: p.geo, slots: reviewed.length ? reviewed : preferred };
       });
@@ -1793,7 +1845,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       neighbors: (r) => neighborsOf(r),
       // The lighter day takes no boat trip, trail or day trip, even a curated classic (Ilha do Campeche).
       // Nor a colonial café or a brewery: the lighter day keeps its free afternoon.
-      isOpen: (id, day, slot) => !(lightSet.has(day) && (notCalm(byId.get(id)!) || (experienceIds.has(id) && !(wineBase && isTasting(id))))) && !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
+      // A half-day sight we add ourselves (the cable car) is not for the morning of the way home; asked for, it may be.
+      isOpen: (id, day, slot) => !(highlightIds.has(id) && day === dates.length - 1 && version.arrival.mode !== "local" && byId.get(id)!.kind === "attraction" && (D.drafts.get(id)?.duration_minutes.typical ?? 0) >= HALF_DAY_MINUTES) && !(lightSet.has(day) && (notCalm(byId.get(id)!) || (experienceIds.has(id) && !(wineBase && isTasting(id))))) && !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
       fixed: (day, slot) => {
         if (day === parkDay && slot === "morning") return true;
         const dayPins = pins[day];
@@ -1824,7 +1877,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const region = regions[index]!;
     const weekdayIndex = new Date(`${date}T12:00:00Z`).getUTCDay();
     const sunset = sunsetLocal(date, base.geo.lat, base.geo.lng);
-    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, light: lightSet.has(index) };
+    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, last: index > 0 && index === dates.length - 1 && version.arrival.mode !== "local", light: lightSet.has(index) };
     ctxs.push(ctx);
     // Tickets: day 1 starts after landing, the transfer and check-in; the last day ends in time to leave.
     const slots = daySlots(index, toMinutes(sunset));
@@ -1877,9 +1930,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       last = place.geo;
     };
 
+    const dayAnchor = slots
+      .map((slot) => byId.get(anchorAt.get(slotKey(index, slot)) ?? ""))
+      .find((p) => p !== undefined && !experienceIds.has(p.id) && p.region === region && region !== baseRegion && haversineKm(p.geo, base.geo) > CAFE_DAY_KM);
     slots.forEach((slot, slotIndex) => {
       const pinnedId = dayPins?.stops[slotIndex];
       if (pinnedId === FREE_SLOT) return void free.push(slot);
+      if (pinnedId === GAP_SLOT) return;
       const pinnedPlace = pinnedId ? byId.get(pinnedId) : undefined;
       const pinnedRole = pinnedPlace ? roleFor(slot, pinnedPlace) : null;
       const parkHere = index === parkDay && slot === "morning" && anchoredPark !== null && !used.has(anchoredPark) && (!pinnedId || pinnedId === anchoredPark);
@@ -1912,31 +1969,35 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         return add(slot, anchorRole, anchorPlace, blocked ? [X.notes.requestedBlocked(blocked)] : [], true);
       }
 
+      // The first stop of a day set around a classic in another town (Pomerode from Blumenau) is looked for over there.
+      const here = stops.length === 0 && dayAnchor ? dayAnchor.geo : last;
       if (slot === "morning" || slot === "afternoon") {
         const wantTrail = trailAllowed(t) && slot === "morning" && index % 2 === 1;
-        const trail = wantTrail ? pick(specFor("trail", slot, ctx, last), taken) : null;
+        const trail = wantTrail ? pick(specFor("trail", slot, ctx, here), taken) : null;
         if (trail) return add(slot, "trail", trail);
         // "Grátis primeiro": the afternoon is not forced into a (usually paid) attraction; beaches and viewpoints come first.
         const wantCulture = t.gratis !== "free" && version.category !== "mochileiro" && slot === "afternoon" && (has(t.lugares, "culture") || region === "centro");
-        const attraction = wantCulture ? pick(specFor("culture", slot, ctx, last), taken) : null;
+        const attraction = wantCulture ? pick(specFor("culture", slot, ctx, here), taken) : null;
         if (attraction) return add(slot, "culture", attraction);
         const seaTemp = D.climate.find((c) => c.region === region && c.month === month)?.sea_temp_c;
         if (seaTemp != null && seaTemp < 20 && beachStops >= 1) {
-          const sight = pick(specFor("culture", slot, ctx, last), taken);
+          const sight = pick(specFor("culture", slot, ctx, here), taken);
           if (sight) return add(slot, "culture", sight);
         }
-        const beach = pick(specFor("beach", slot, ctx, last), taken);
+        const beach = pick(specFor("beach", slot, ctx, here), taken);
         if (beach) {
           beachStops++;
           return add(slot, "beach", beach);
         }
         // No beach (mountains) or none left nearby: an attraction (waterfall, viewpoint, museum), then a trail.
-        const sight = pick(specFor("culture", slot, ctx, last), taken);
+        const sight = pick(specFor("culture", slot, ctx, here), taken);
         if (sight) return add(slot, "culture", sight);
-        return add(slot, "trail", trailAllowed(t) ? pick(specFor("trail", slot, ctx, last), taken) : null);
+        return add(slot, "trail", trailAllowed(t) ? pick(specFor("trail", slot, ctx, here), taken) : null);
       }
       const role: Role = slot === "lunch" || slot === "dinner" ? "meal" : slot === "sunset" ? "sunset" : "night";
-      add(slot, role, pick(specFor(role, slot, ctx, last), taken));
+      // Lunch on the way to the classic of the afternoon (Vila Germânica), not back across town.
+      const beforeAfternoon = slot === "lunch" ? (byId.get(anchorAt.get(slotKey(index, "afternoon")) ?? "")?.geo ?? null) : null;
+      add(slot, role, pick(specFor(role, slot, ctx, here), taken, beforeAfternoon));
     });
 
     // Suggested schedule: each stop starts at its anchor or when the traveler gets there, whichever is later.

@@ -20,6 +20,13 @@ export type AnchorPlace = {
   geo?: { lat: number; lng: number };
   /** Our own extra (a colonial café, a brewery): placed after every request, and never reported as unplaced. */
   optional?: boolean;
+  /** An extra the traveler ticked ("Incluir"): placed along with the requests, before our own extras. */
+  asked?: boolean;
+  /**
+   * Far from the lodging (the colonial café of Pomerode on a Blumenau trip): goes on a day already in its region.
+   * "require": otherwise it stays out; "prefer": the traveler asked for the kind, so it comes in anyway.
+   */
+  ownRegion?: "require" | "prefer";
 };
 
 export type AnchorDay = {
@@ -98,9 +105,13 @@ export function planAnchors(places: AnchorPlace[], days: AnchorDay[], env: Ancho
     if (!d.slots.includes(slot)) score -= 7;
     return score - day * 0.01;
   };
+  /** A far extra on a day that neither is nor becomes its region's. */
+  const strays = (p: AnchorPlace, { day }: Spot, plan: Map<string, Spot>) =>
+    p.ownRegion !== undefined && days[day]!.region !== p.region && !places.some((q) => !q.optional && q.region === p.region && plan.get(q.id)?.day === day);
   const total = (plan: Map<string, Spot>) => {
     let sum = 0;
     const list = [...plan.entries()];
+    for (const [id, spot] of list) if (strays(places.find((p) => p.id === id)!, spot, plan)) sum -= 25;
     for (const [id, spot] of list) sum += own(places.find((p) => p.id === id)!, spot);
     for (let i = 0; i < list.length; i++)
       for (let j = i + 1; j < list.length; j++) {
@@ -121,7 +132,9 @@ export function planAnchors(places: AnchorPlace[], days: AnchorDay[], env: Ancho
   // 1. Greedy: most constrained first; each takes its best spot given the ones already placed.
   const plan = new Map<string, Spot>();
   const unplaced: string[] = [];
-  const order = places.map((p, i) => ({ p, i, n: spotsOf(p).length })).sort((a, b) => Number(Boolean(a.p.optional)) - Number(Boolean(b.p.optional)) || a.n - b.n || a.i - b.i);
+  // Ticked by the traveler, then the rest of the requests and classics, then our own extras.
+  const rank = (p: AnchorPlace) => (p.asked ? 0 : p.optional ? 2 : 1);
+  const order = places.map((p, i) => ({ p, i, n: spotsOf(p).length })).sort((a, b) => rank(a.p) - rank(b.p) || a.n - b.n || a.i - b.i);
   for (const { p } of order) {
     let best: { spot: Spot; score: number } | null = null;
     for (const spot of spotsOf(p)) {
@@ -156,6 +169,11 @@ export function planAnchors(places: AnchorPlace[], days: AnchorDay[], env: Ancho
       }
     }
     if (!improved) break;
+  }
+
+  for (const p of places) {
+    const spot = plan.get(p.id);
+    if (spot && p.ownRegion === "require" && strays(p, spot, plan)) plan.delete(p.id);
   }
 
   // 3. The plan as the engine reads it: slot → id, regions pulled by far requests, afternoons opened.

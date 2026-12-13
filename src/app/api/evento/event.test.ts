@@ -34,4 +34,11 @@ describe("booking clicks", () => {
     expect(readEvent({ e: "reserva", d: "email@x.com" }, H, "roteirosc.com.br")?.detail).toBeNull();
     expect(readEvent({ e: "pdf", d: "hospedagem-booking" }, H, "roteirosc.com.br")?.detail).toBeNull();
   });
+  it("the steps before the itinerary: question number and position of the version, nothing else (13/12/2026)", () => {
+    expect(readEvent({ e: "quiz", destino: "bombinhas", d: "pergunta-2" }, H, "roteirosc.com.br")).toMatchObject({ event: "quiz", detail: "pergunta-2" });
+    expect(readEvent({ e: "sugestoes", destino: "bombinhas" }, H, "roteirosc.com.br")).toMatchObject({ event: "sugestoes", detail: null });
+    expect(readEvent({ e: "escolha", d: "versao-3" }, H, "roteirosc.com.br")?.detail).toBe("versao-3");
+    expect(readEvent({ e: "quiz", d: "versao-3" }, H, "roteirosc.com.br")?.detail).toBeNull();
+    expect(readEvent({ e: "escolha", d: "honeymoon" }, H, "roteirosc.com.br")?.detail).toBeNull();
+  });
 });

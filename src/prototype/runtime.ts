@@ -30,6 +30,7 @@ export const RUNTIME_TAGS = [
   "contact:website",
   "roteirosc:experience",
   "roteirosc:months",
+  "roteirosc:sunset",
   "roteirosc:cuisine",
   "cuisine",
   "diet:vegan",
@@ -258,6 +259,8 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   // Hours we checked on the web when OSM has none (the engine's open() then keeps the place off the wrong days).
   const hours = HOURS_OVERRIDES[dir.split("/").pop() ?? ""] ?? {};
   for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (hours[p.id] ? { ...p, tags: { ...p.tags, opening_hours: hours[p.id]! } } : p));
+  const sunsetSpots = new Set(SUNSET_SPOTS[dir.split("/").pop() ?? ""] ?? []);
+  if (sunsetSpots.size) places.attraction = (places.attraction ?? []).map((p) => (sunsetSpots.has(p.id) ? { ...p, tags: { ...p.tags, "roteirosc:sunset": "yes" } } : p));
   const photosPath = join(dir, "photos.json");
   const allPhotos = existsSync(photosPath) ? z.record(z.string(), Photo).parse(readJson(photosPath)) : {};
   // Only photos a person reviewed, or with a Commons quality mark: automatic picks showed streets and strangers.
@@ -352,8 +355,18 @@ function overtureLodging(dir: string, neighborhoods: { id: string; region: strin
  *     guide of 27/11/2026 (Leone di Venezia), read 12/12/2026 (experiences.json).
  */
 const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
+  // Cristo Luz (13/12/2026): Civitatis and Grupo Dicas agree on 16h to midnight; Sunday may open earlier.
+  "balneario-camboriu": { "complexo-turistico-cristo-luz": "Mo-Su 16:00-24:00" },
   blumenau: { spitzkopf: "Sa,Su 08:00-12:30" },
   urubici: { "vinicola-villaggio-bassetti": "Tu-Sa 09:00-17:00", "winery-leone-di-venezia": "Tu-Sa 11:00-15:00", "vinicola-perico": "Tu-Sa 11:00-16:00" },
+};
+
+/**
+ * Sights people go up at the end of the day although OSM does not call them a viewpoint: they fit the sunset slot
+ * like one (13/12/2026: the Cristo Luz never came in and the Big Wheel came at 9h).
+ */
+const SUNSET_SPOTS: Record<string, readonly string[]> = {
+  "balneario-camboriu": ["complexo-turistico-cristo-luz", "fg-big-wheel"],
 };
 
 /** The engine's tag for a curated experience; null for a winery without a visit (a shop). */

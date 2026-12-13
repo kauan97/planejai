@@ -300,6 +300,24 @@ export const PLACE_RULES: PlaceRule[] = [
     source: { url: "https://fortalezas.eventos.ufsc.br/ingressos/", checked: "2026-12-04", label: "UFSC" },
   },
   {
+    id: "fg-big-wheel",
+    places: ["fg-big-wheel"],
+    text: {
+      pt: "Roda-gigante: o horário muda conforme o dia e a temporada, e em algumas quartas-feiras ela fecha. Confira no site oficial (fgbigwheel.com.br) antes de ir.",
+      es: "Rueda gigante: el horario cambia según el día y la temporada, y algunos miércoles cierra. Revisá el sitio oficial (fgbigwheel.com.br) antes de ir.",
+    },
+    source: { url: "https://www.grupodicas.com/ingresso-para-a-roda-gigante-de-balneario-camboriu", checked: "2026-12-13", label: "Grupo Dicas" },
+  },
+  {
+    id: "parque-unipraias",
+    places: ["parque-unipraias"],
+    text: {
+      pt: "Unipraias: os horários mudam com a temporada e os guias divergem. Confira o calendário no site oficial (unipraias.com.br) e separe a manhã: o bondinho passa pelo morro e desce em Laranjeiras.",
+      es: "Unipraias: los horarios cambian con la temporada y las guías no coinciden. Revisá el calendario en el sitio oficial (unipraias.com.br) y reservá la mañana: el teleférico pasa por el morro y baja en Laranjeiras.",
+    },
+    source: { url: "https://www.viagensecaminhos.com/parque-unipraias-bondinhos-de-balneario-camboriu/", checked: "2026-12-13", label: "Viagens e Caminhos" },
+  },
+  {
     id: "ilha-de-porto-belo",
     places: ["ilha-joao-da-cunha-bitencourt"],
     text: {
