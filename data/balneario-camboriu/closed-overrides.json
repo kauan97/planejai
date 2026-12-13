@@ -8,5 +8,35 @@
       "label": "Wanderlog"
     },
     "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "restaurante-lagosta-mista",
+    "tipo": "permanente",
+    "motivo": "Consta como fechado para sempre.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/82746",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "sapore-speciale",
+    "tipo": "permanente",
+    "motivo": "Consta como fechado para sempre.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/75607",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "restaurante-casa-do-camarao",
+    "tipo": "engano",
+    "motivo": "Repetida: mesmo endereço da Casa do Camarão Centro (Avenida Atlântica, 2100).",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/59543",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
   }
 ]

@@ -366,11 +366,17 @@ function overtureLodging(dir: string, neighborhoods: { id: string; region: strin
  */
 const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
   // Cristo Luz (13/12/2026): Civitatis and Grupo Dicas agree on 16h to midnight; Sunday may open earlier.
-  "balneario-camboriu": { "complexo-turistico-cristo-luz": "Mo-Su 16:00-24:00", "casa-do-camarao-centro": "We-Mo 11:00-23:30", "casa-da-lagosta": "Mo-Su 11:00-22:00" },
+  "balneario-camboriu": { "complexo-turistico-cristo-luz": "Mo-Su 16:00-24:00", "casa-do-camarao-centro": "We-Mo 11:00-23:30", "casa-da-lagosta": "Mo-Su 11:00-22:00",
+    "porto-camaroes": "Mo-Su 11:00-24:00", "o-pharol": "Mo-Su 11:30-24:00", "general-pepper": "Mo-Su 11:00-24:00", "pontocom-pizza": "Mo-Su 18:30-23:00", "lucca-bistro": "Mo-Sa 19:00-23:30; Sa,Su 11:30-15:30" },
   // Abendbrothaus: three guides agree on Sunday lunch only. Bierhaus: the sources disagree; only the days all of them give (13/12/2026).
   blumenau: { spitzkopf: "Sa,Su 08:00-12:30", "restaurante-abendbrothaus": "Su 11:30-15:30", "setor-4-eisenbahn-bierhaus": "Tu-Fr 11:30-14:30" },
   // Days and hours each page gives; Tatuíra only publishes Thursday to Sunday (13/12/2026).
-  bombinhas: { "restaurante-e-petiscaria-casa-da-lagosta": "Su-Th 11:00-17:00; Fr,Sa 11:00-22:00", "especiarias-do-mar": "We-Mo 11:30-16:00", "tatuira-petisqueira": "Th-Sa 11:30-22:00; Su 11:30-20:00", "berro-d-agua": "Su-Fr 10:00-23:00; Sa 10:00-16:30", "cesar-restaurante": "Mo-Su 11:30-23:00" },
+  bombinhas: { "restaurante-e-petiscaria-casa-da-lagosta": "Su-Th 11:00-17:00; Fr,Sa 11:00-22:00", "especiarias-do-mar": "We-Mo 11:30-16:00", "tatuira-petisqueira": "Th-Sa 11:30-22:00; Su 11:30-20:00", "berro-d-agua": "Su-Fr 10:00-23:00; Sa 10:00-16:30", "cesar-restaurante": "Mo-Su 11:30-23:00",
+    "marolas-restaurante-e-petiscaria": "Th-Tu 09:00-17:00", "lacador-restaurante-e-petiscaria": "We-Mo 11:00-17:00", "tomatino-cantina-italiana-bombinhas": "Su-Th 11:45-22:30; Fr 11:00-17:00; Sa 18:45-22:45" },
+  // From the same guide lists as the reasons in cuisine-curated.json: several beach houses only open by day (13/12/2026).
+  garopaba: {
+    "tasca-dos-acores": "Su 11:30-15:30; We,Th 18:00-21:45; Fr,Sa 11:30-15:30,18:00-21:45", "parador-garopaba": "Su 11:00-17:00; We-Sa 11:00-23:00", "restaurante-casarao": "Su,Sa 09:00-17:00; Mo,Tu,Th,Fr 09:00-16:00",
+    zanoni: "Su 12:00-16:00; Th 19:00-23:00; Fr,Sa 12:00-16:00,19:00-23:00", "restaurante-engenho-do-mar": "Mo-Su 12:00-23:00", "restaurante-mirador": "Mo-Su 12:30-22:00", "lua-marinha": "Su 12:00-23:00; Th 18:00-24:00; Fr,Sa 12:00-24:00" },
   // Pequeno Príncipe closes at 18h–19h (it was the dinner of most trips); where sources disagree, only the hours they share.
   floripa: {
     "pequeno-principe": "Su 10:30-18:30; Mo-Th 10:30-18:00; Fr,Sa 10:30-19:00", "bar-do-arante": "Mo-Su 11:30-17:00", ostradamus: "Tu-Sa 12:00-22:30; Su 12:00-17:00",
@@ -379,6 +385,8 @@ const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
   urubici: {
     casarao: "Mo-Fr 11:30-14:30; Sa,Su 11:30-15:00", "bodegao-da-serra": "Fr-We 11:30-21:00", "restaurante-la-fondue-muller": "Mo 18:00-22:30; Tu-Th 18:30-22:30; Fr 18:30-23:00; Sa,Su 18:00-23:00",
     "restaurante-chateau-du-valle": "Mo-Th 18:00-22:00; Fr,Sa 18:00-23:00", montes: "Tu-Fr 12:00-15:00,19:00-22:00; Sa 12:00-22:00; Su 12:00-15:00", "rancho-urubici": "We-Mo 09:00-17:00",
+    "manali-bistro": "Mo-Th 18:00-22:00; Fr,Sa 18:00-23:00", "pizzaria-rota-da-neve": "Su,Mo,We,Fr,Sa 11:30-23:00; Tu,Th 18:30-23:00", "la-morena": "Su 09:00-17:00,18:30-22:30; Mo,Tu 18:30-22:00; Th 09:00-17:00; Fr 11:30-15:00,18:30-22:00; Sa 11:30-15:00,18:00-23:00",
+    "emporium-serra-do-sol": "Mo-Sa 18:30-22:30", imperio: "Mo-Sa 11:30-19:00",
     "vinicola-villaggio-bassetti": "Tu-Sa 09:00-17:00", "winery-leone-di-venezia": "Tu-Sa 11:00-15:00", "vinicola-perico": "Tu-Sa 11:00-16:00" },
 };
 

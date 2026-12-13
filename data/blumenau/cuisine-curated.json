@@ -1,5 +1,41 @@
 [
   {
+    "id": "aikau-poke",
+    "cuisine": "hawaiian",
+    "why": "Poke num salão colorido e descontraído, no Centro de Blumenau.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/38112",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "bier-vila-choperia",
+    "cuisine": "german",
+    "why": "Parede de torneiras de chope e cozinha alemã, junto à Vila Germânica.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/38112",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "bierwein-restaurante-e-pizzaria",
+    "cuisine": "german;pizza",
+    "why": "Eisbein, marreco e pizzas no Passeio Pomerano, com terraço.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/561045",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "choperia-alemao-batata",
     "cuisine": "german",
     "why": "Batata recheada e chope num salão de estilo alemão, no Parque Vila Germânica.",
@@ -12,6 +48,42 @@
     ]
   },
   {
+    "id": "currywurst",
+    "cuisine": "german",
+    "why": "Currywurst, joelho de porco e hackepeter, com música alemã ao fundo.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/561045",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "funiculi-funicula",
+    "cuisine": "italian",
+    "why": "Massas e pizzas italianas no centro de Pomerode.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/561045",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "la-spezia",
+    "cuisine": "italian;pizza",
+    "why": "Massas, risotos e pizzas numa antiga fábrica de cerâmica, com jardim. Reserve antes.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/561045",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "moinho-do-vale-restaurante",
     "cuisine": "regional",
     "why": "Cozinha regional com vista para o rio Itajaí-Açu.",
@@ -19,6 +91,18 @@
       {
         "type": "manual",
         "ref": "https://guia.melhoresdestinos.com.br/restaurantes-em-blumenau-211-2700-p.html",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "quintal-toillier",
+    "cuisine": "italian",
+    "why": "Rodízio de massas e parmegiana, no centro de Pomerode.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/561045",
         "fetched_at": "2026-12-13"
       }
     ]
@@ -75,6 +159,30 @@
     ]
   },
   {
+    "id": "restaurante-maass",
+    "cuisine": "german;brazilian",
+    "why": "Cozinha alemã e chope no centro de Pomerode, no almoço.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/561045",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-mon-cheri",
+    "cuisine": "romanian",
+    "why": "Pratos de inspiração romena, para variar da cozinha alemã.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/561045",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "restaurante-wunderwald",
     "cuisine": "german;international",
     "why": "Marreco recheado e goulash numa casa enxaimel do Testo Central, em Pomerode.",
@@ -87,6 +195,18 @@
       {
         "type": "manual",
         "ref": "https://guia.melhoresdestinos.com.br/restaurantes-em-blumenau-211-2700-p.html",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "schoen",
+    "cuisine": "pizza",
+    "why": "Pizzaria e restaurante de cardápio variado, no centro de Pomerode.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/561045",
         "fetched_at": "2026-12-13"
       }
     ]

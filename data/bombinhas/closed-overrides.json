@@ -1,0 +1,33 @@
+[
+  {
+    "id": "armazem-do-pescador",
+    "tipo": "permanente",
+    "motivo": "Consta como fechado para sempre.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/82773",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "restaurante-do-lino",
+    "tipo": "reforma",
+    "motivo": "Consta como temporariamente fechado, sem data de volta. Conferir de novo em março.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/82773",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13",
+    "ate": "2027-03-13"
+  },
+  {
+    "id": "casa-da-lagosta",
+    "tipo": "engano",
+    "motivo": "Repetida: é a Restaurante e Petiscaria Casa da Lagosta, com outro ponto no mapa e outro site.",
+    "fonte": {
+      "url": "https://wanderlog.com/place/details/1180859",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
+  }
+]

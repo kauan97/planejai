@@ -24,6 +24,18 @@
     ]
   },
   {
+    "id": "churrascaria-tradicao",
+    "cuisine": "steak_house",
+    "why": "Churrasco com buffet, na estrada da serra.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "cristal-de-gelo-foundue-e-restaurante",
     "cuisine": "fondue",
     "why": "Sequência de fondue de queijo, carne e chocolate, em São Joaquim.",
@@ -36,6 +48,54 @@
     ]
   },
   {
+    "id": "emporium-serra-do-sol",
+    "cuisine": "italian;regional",
+    "why": "Massas e carnes da serra, com cervejas para acompanhar.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "imperio",
+    "cuisine": "brazilian",
+    "why": "Restaurante e café no mesmo lugar, para o almoço ou um lanche à tarde.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "la-morena",
+    "cuisine": "steak_house",
+    "why": "Carnes na brasa ao estilo argentino e brasileiro, com parrilla mista.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "manali-bistro",
+    "cuisine": "international",
+    "why": "Bistrô com várias opções vegetarianas, no centro de Urubici.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "montes",
     "cuisine": "international",
     "why": "Truta, risotos e carnes num salão rústico que costuma lotar: reserve.",
@@ -43,6 +103,54 @@
       {
         "type": "manual",
         "ref": "https://wanderlog.com/place/details/1181168",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "paradouro-don-jones",
+    "cuisine": "german",
+    "why": "Salão de madeira na entrada da Gruta de Lourdes, com massas e carnes.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "paradouro-santo-antonio",
+    "cuisine": "steak_house;trout",
+    "why": "Truta defumada e carnes, com buffet, na estrada da serra.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pizzaria-rota-da-neve",
+    "cuisine": "pizza",
+    "why": "Pizzas clássicas e da casa, no centro de Urubici.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "quinta-das-bromelias-bistro",
+    "cuisine": "brazilian",
+    "why": "Bistrô de decoração caprichada, para um jantar especial e sem pressa.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
         "fetched_at": "2026-12-13"
       }
     ]
@@ -103,6 +211,30 @@
       {
         "type": "manual",
         "ref": "https://wanderlog.com/list/geoCategory/209024/restaurants",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-pimenta-rosa",
+    "cuisine": "brazilian",
+    "why": "Salão aconchegante, com atendimento do próprio dono.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "semola",
+    "cuisine": "italian;pizza",
+    "why": "Massas e pizzas num salão com lareira. A casa aceita pets.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75670",
         "fetched_at": "2026-12-13"
       }
     ]

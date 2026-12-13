@@ -1,5 +1,17 @@
 [
   {
+    "id": "arnoldo-s-restaurante-grill-e-pizzaria",
+    "cuisine": "seafood;pizza",
+    "why": "Peixes, carnes e pizzas numa casa tradicional do Centro.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/82773",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "berro-d-agua",
     "cuisine": "seafood",
     "why": "Frutos do mar com mesas de frente para o mar, em Zimbros.",
@@ -70,6 +82,30 @@
     ]
   },
   {
+    "id": "lacador-restaurante-e-petiscaria",
+    "cuisine": "seafood;regional",
+    "why": "Frutos do mar e feijoada de frente para o mar, em Bombas.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/82773",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "marolas-restaurante-e-petiscaria",
+    "cuisine": "seafood;regional",
+    "why": "Frutos do mar com vista para a praia de Bombas, durante o dia.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/82773",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "restaurante-e-petiscaria-casa-da-lagosta",
     "cuisine": "seafood",
     "why": "Lagosta, camarão e sequências de frutos do mar, com deck quase na areia.",
@@ -99,6 +135,18 @@
       {
         "type": "manual",
         "ref": "https://www.viciadaemviajar.com/bombinhas-sc-veja-onde-comer/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "tomatino-cantina-italiana-bombinhas",
+    "cuisine": "italian",
+    "why": "Cantina italiana em Bombas, para variar dos frutos do mar.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/73850",
         "fetched_at": "2026-12-13"
       }
     ]

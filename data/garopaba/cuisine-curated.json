@@ -1,11 +1,53 @@
 [
   {
+    "id": "al-andaluz",
+    "cuisine": "brazilian",
+    "why": "Buffet e filé com molho de cogumelos, no Centro de Garopaba.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/321602",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cozinha-da-mamma",
+    "cuisine": "brazilian",
+    "why": "Buffet livre ou por quilo de frente para o mar, com risoto de camarão.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/321602",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "lua-marinha",
+    "cuisine": "seafood",
+    "why": "Frutos do mar em mesas ao ar livre, com vista para o mar, em Ibiraquera.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "parador-garopaba",
     "cuisine": "seafood",
+    "why": "Frutos do mar e pratos de inspiração grega, perto da praia do Centro.",
     "sources": [
       {
         "type": "manual",
         "ref": "https://cardapio.menu/restaurants/garopaba/parador-garopaba",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/321602",
         "fetched_at": "2026-12-13"
       },
       {
@@ -39,6 +81,18 @@
       {
         "type": "manual",
         "ref": "https://wanderlog.com/place/details/1392577/refugio-do-pescador",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-casarao",
+    "cuisine": "seafood",
+    "why": "Frutos do mar num salão calmo, em Ibiraquera.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
         "fetched_at": "2026-12-13"
       }
     ]
@@ -80,10 +134,52 @@
   {
     "id": "restaurante-sapore-di-pasta",
     "cuisine": "italian",
+    "why": "Massas e cozinha mediterrânea, na Praia do Rosa.",
     "sources": [
       {
         "type": "manual",
         "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "sudare-sushi-praia-do-rosa-sc",
+    "cuisine": "japanese",
+    "why": "Sushi com música ambiente, na Praia do Rosa.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "tasca-dos-acores",
+    "cuisine": "portuguese;seafood",
+    "why": "Cozinha açoriana com polvo, lula e camarão, no Centro de Garopaba.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/321602",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "zanoni",
+    "cuisine": "seafood",
+    "why": "Casa de família com anchova grelhada e polvo entre os pratos.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/321602",
         "fetched_at": "2026-12-13"
       }
     ]

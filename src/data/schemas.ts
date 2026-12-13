@@ -697,21 +697,21 @@ export const FOURSQUARE_FILE = "foursquare.json";
 /**
  * Places closed for good or for works, checked by hand with a source (interview feedback, 05/12/2026: closed
  * attractions still showed up). OSM-only attractions have no Foursquare twin, so nothing else catches them.
- * `reforma` comes back on its own after `ate`.
+ * `reforma` comes back on its own after `ate`. `engano` is no closed place: a duplicate, or a wrong spot on the map.
  */
 export const ClosedOverridesFile = z
   .array(
     z
       .object({
         id: Slug,
-        tipo: z.enum(["permanente", "reforma"]),
+        tipo: z.enum(["permanente", "reforma", "engano"]),
         motivo: z.string().min(5).max(200),
         fonte: z.object({ url: z.string().url(), label: z.string().min(2) }).strict(),
         verificadoEm: IsoDate,
         ate: IsoDate.optional(),
       })
       .strict()
-      .refine((c) => c.tipo === "permanente" || c.ate !== undefined, { message: "reforma precisa de `ate`" }),
+      .refine((c) => c.tipo !== "reforma" || c.ate !== undefined, { message: "reforma precisa de `ate`" }),
   );
 export type ClosedOverridesFile = z.infer<typeof ClosedOverridesFile>;
 export const CLOSED_OVERRIDES_FILE = "closed-overrides.json";

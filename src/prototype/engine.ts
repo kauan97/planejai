@@ -1579,7 +1579,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       // Luxo dinner only from reviewed drafts: an unreviewed OSM restaurant may be a snack bar (tech lead, 05/12/2026).
       // A curated house (cuisine-curated.json) was read about on the web, so it fills that gap instead of an empty dinner
       // (13/12/2026: two of three luxury dinners in Balneário were empty). Its price range stays the house's own.
-      const known = version.category === "luxo" && (p.tags["roteirosc:cuisine"] === "curated" || (mealReach > 0 && Boolean(draft)) || (mealReach === 2 && !isSnackHouse(p) && !isCoffeeHouse(p)));
+      const known = version.category === "luxo" && ((p.tags["roteirosc:cuisine"] === "curated" && !/burger/.test(p.tags.cuisine ?? "")) || (mealReach > 0 && Boolean(draft)) || (mealReach === 2 && !isSnackHouse(p) && !isCoffeeHouse(p)));
       const fitFor = known ? { ...fitOf(slot, p), category: "conforto" as const } : fitOf(slot, p);
       const blocked = draft ? draftBlocks(t, draft, fitOf(slot, p)) !== null && draftBlocks(t, draft, fitFor) !== null : false;
       fit = !draft ? (version.category === "luxo" && slot === "dinner" && !known ? null : 0) : blocked ? null : draftBonus(profile, draft, slot);

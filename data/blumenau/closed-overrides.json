@@ -1,0 +1,22 @@
+[
+  {
+    "id": "charcutaria-artesanal",
+    "tipo": "permanente",
+    "motivo": "Consta como fechada para sempre.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/38112",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "choperia-schornstein",
+    "tipo": "engano",
+    "motivo": "Repetida: é a Schornstein (fábrica e Kneipe), no mesmo endereço de Pomerode.",
+    "fonte": {
+      "url": "https://wanderlog.com/place/details/1785301",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
+  }
+]

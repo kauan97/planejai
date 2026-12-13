@@ -1,5 +1,17 @@
 [
   {
+    "id": "amalfi-florianopolis",
+    "cuisine": "seafood",
+    "why": "Frutos do mar e ostras com vista do pôr do sol, em Santo Antônio de Lisboa.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/30917",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "bar-do-arante",
     "cuisine": "seafood;regional",
     "why": "Peixe com pirão em frente à praia, com bilhetes de clientes pelas paredes.",
@@ -12,6 +24,30 @@
       {
         "type": "manual",
         "ref": "https://wanderlog.com/place/details/1158629/bar-do-arante",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "fogo-e-mar-praia",
+    "cuisine": "seafood",
+    "why": "Frutos do mar na brasa, com paella e polvo, perto da praia de Jurerê.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/38058",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "lindacap",
+    "cuisine": "seafood",
+    "why": "Frutos do mar numa casa de mais de meio século em Coqueiros, com ostras empanadas.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/38058",
         "fetched_at": "2026-12-13"
       }
     ]
@@ -75,6 +111,18 @@
       {
         "type": "manual",
         "ref": "https://jovempan.com.br/entretenimento/onde-comer-ostras-em-florianopolis-roteiro-do-ribeirao-da-ilha/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-deca",
+    "cuisine": "seafood",
+    "why": "Petiscos e frutos do mar com mesas na areia da Praia Mole.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/38058",
         "fetched_at": "2026-12-13"
       }
     ]

@@ -24,12 +24,90 @@
     ]
   },
   {
+    "id": "chaplin-restaurante",
+    "cuisine": "seafood",
+    "why": "Camarão, mexilhão e salmão na Avenida Atlântica, de frente para a orla.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/38124",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "general-pepper",
+    "cuisine": "burger",
+    "why": "Hambúrgueres em porções generosas, com opções veganas.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/59543",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "lucca-bistro",
+    "cuisine": "italian",
+    "why": "Bistrô italiano com risotos e mesas ao ar livre, bom para um jantar a dois.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/30983",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "mangiare-felice",
+    "cuisine": "italian",
+    "why": "Italiano tradicional na Avenida Atlântica: massas, carnes e frutos do mar.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/34554",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "o-pharol",
     "cuisine": "seafood",
+    "why": "Rodízio de frutos do mar e risotos com vista para o mar, na Avenida Atlântica.",
     "sources": [
       {
         "type": "manual",
         "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/38124",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pizza-bis",
+    "cuisine": "pizza",
+    "why": "Pizza artesanal de forno alemão, no Passeio San Miguel.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/38124",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pontocom-pizza",
+    "cuisine": "pizza",
+    "why": "Pizzas clássicas e doces, com espaço para as crianças brincarem.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/34554",
         "fetched_at": "2026-12-13"
       }
     ]
@@ -42,6 +120,30 @@
       {
         "type": "manual",
         "ref": "https://wanderlog.com/place/details/1158697/porto-camar%C3%B5es",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "porto-taquaras-restaurante",
+    "cuisine": "seafood",
+    "why": "Frutos do mar com vista, na Praia de Taquaras.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/82746",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-quarta-estacao",
+    "cuisine": "seafood;regional",
+    "why": "Casa tradicional na beira da Praia de Laranjeiras, com frutos do mar e carnes.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/75607",
         "fetched_at": "2026-12-13"
       }
     ]

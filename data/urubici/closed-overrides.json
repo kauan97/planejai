@@ -19,5 +19,26 @@
     },
     "verificadoEm": "2026-12-13",
     "ate": "2027-03-13"
+  },
+  {
+    "id": "baio-cozinha-afetiva-urubici",
+    "tipo": "reforma",
+    "motivo": "Consta como temporariamente fechado, sem data de volta. Conferir de novo em março.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/75670",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13",
+    "ate": "2027-03-13"
+  },
+  {
+    "id": "restaurante-pao-saloio",
+    "tipo": "engano",
+    "motivo": "O endereço é em Lages (Rua Aristiliano Ramos), mas o mapa põe a casa em São Joaquim.",
+    "fonte": {
+      "url": "https://applocal.com.br/empresa/restaurante-pao-saloio/lages/sc/13369194",
+      "label": "AppLocal"
+    },
+    "verificadoEm": "2026-12-13"
   }
 ]
