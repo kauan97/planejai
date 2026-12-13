@@ -69,7 +69,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 13/12/2026 (4): etapa 1 do plano e ajustes do roteiro (na `main` local, sem push nem deploy)
+### 13/12/2026 (4): etapa 1 do plano e ajustes do roteiro (no ar desde 13/12)
 
 - **Tour:** luz e balão andam por `transform`, e não por `top`/`left`. O salto de layout no celular foi de 1,37 para 0.
 - **"Trocar":** com CPU 4x mais lenta, 4 dias foi de 367 para 236 ms, e 10 dias, de 742 para 361 ms. O motor roda uma vez por endereço (`useMemo`), e aviso, brilho e diálogo de desfazer têm estado próprio, sem redesenhar o roteiro. `ItineraryView` não pode ler `PendingContext`.
