@@ -150,6 +150,8 @@ export type Destination = {
     needsCar: boolean;
     minDays: number;
     minKidAge: number;
+    /** A long or rough drive: not for older travelers on a slow pace nor reduced mobility. */
+    notCalm?: true;
     note?: { pt: string; es: string };
     /** Only in these months (season of the boat trips, 04/12/2026). */
     months?: readonly number[];
@@ -277,6 +279,7 @@ export const DESTINATIONS = {
         needsCar: true,
         minDays: 3,
         minKidAge: 6,
+        notCalm: true,
         note: {
           pt: "A SC-370 está em obras de pavimentação: confira a situação da estrada antes de ir e evite dia de neblina.",
           es: "La SC-370 está en obras de pavimentación: consultá el estado de la ruta antes de ir y evitá los días de niebla.",

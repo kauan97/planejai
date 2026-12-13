@@ -86,7 +86,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "centro",
       maxKmFromBase: 12,
       pitch: "Passeios curtos a até 12 km do centro, sem estrada de serra à noite",
-      score: (t) => pts(hasKids(t), 4) + pts(t.idosos > 0 || t.mobilidade, 2) + pts(t.ritmo === "relaxed", 1),
+      score: (t) => pts(hasKids(t), 4) + pts(t.idosos > 0 || t.mobilidade, 3) + pts(t.ritmo === "relaxed", 1),
     },
     {
       // São Joaquim, 1 h from Urubici (docs/desenho-serra.md, 12/12/2026): the base of the wineries. Adults' trip.

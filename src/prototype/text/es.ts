@@ -222,6 +222,8 @@ export const es: DomainText = {
     outside: "Lo elegiste vos, fuera de nuestras sugerencias para este día: revisá acceso y horario",
     hop: (minutes: number) => `~${minutes} min de la actividad anterior`,
     accessCrossing: "Solo en barco o por sendero: el tiempo de arriba llega hasta el punto de salida; el cruce no está incluido (revisá el horario del barco)",
+    guided: "Sin auto: andá con una agencia o un chofer de la ciudad, arreglado antes",
+    farDinner: "Cena lejos de la posada, por ruta de sierra de noche: preguntá antes si la posada sirve cena",
     driver: "Degustación con auto: quien maneja no toma (en Brasil la tolerancia es cero). Acuerden quién maneja o vayan en taxi",
     noCuisineNear: (kind: string) => `No tenemos ningún lugar de ${kind} confirmado cerca de acá: elegimos lo mejor que hay cerca`,
   },

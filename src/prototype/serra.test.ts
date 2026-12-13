@@ -99,3 +99,31 @@ describe("Serra do Corvo Branco (dirt stretch and works on the SC-370)", () => {
         expect(buildItinerary(trip({ dias: 5, ...over }), v, { today: "2026-12-12" }).days.flatMap((d) => d.stops.map((s) => s.place.id))).not.toContain("serra-corvo-branco");
   });
 });
+
+describe("Urubici: no car, older travelers, rural lodging", () => {
+  const days = (t: TripParams, id?: string) => build(t, id)!.days;
+  it("without a car there is a sight on the middle days, by day and with a local driver", () => {
+    const t = trip({ dias: 4, mes: 9, adultos: 1, chegada: "bus", locomocao: "public_transit", categoria: "economico", lugares: ["gastronomy"] });
+    for (const day of days(t, "mirantes").slice(1, -1)) {
+      const sights = day.stops.filter((s) => s.role !== "meal" && s.role !== "night");
+      expect(sights.length, `dia ${day.number}`).toBeGreaterThan(0);
+      for (const s of sights) if (s.role === "culture") expect(s.notes.join(" ")).toMatch(/motorista/);
+      expect(sights.some((s) => s.role === "winery")).toBe(false);
+    }
+  });
+
+  it("older travelers on a slow pace stay near the town", () => {
+    const t = trip({ idosos: 2, ritmo: "relaxed", mes: 8, lugares: ["nature"] });
+    expect(buildVersions(t)[0]!.id).toBe("familia");
+    for (const v of buildVersions(t)) {
+      const stops = buildItinerary(t, v, { today: "2026-12-12" }).days.flatMap((d) => d.stops);
+      expect(stops.some((s) => s.place.id === "serra-corvo-branco" || s.role === "winery")).toBe(false);
+    }
+  });
+
+  it("says when the dinner is far from a rural lodging", () => {
+    const stops = days(trip({ dias: 5, categoria: "luxo", ocasiao: "honeymoon" }), "refugio").flatMap((d) => d.stops.filter((s) => s.slot === "dinner"));
+    expect(stops.length).toBeGreaterThan(0);
+    for (const s of stops) if (["manali-bistro", "semola"].includes(s.place.id)) expect(s.notes.join(" ")).toMatch(/pousada serve jantar/);
+  });
+});

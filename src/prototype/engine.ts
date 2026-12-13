@@ -74,6 +74,12 @@ const isHighSeason = (month: number) => (D.destination.highSeason as readonly nu
 const strongSun = (month: number) => [11, 12, 1, 2, 3].includes(month);
 /** A short walk from the beach for the ice cream tip. */
 const SWEET_KM = 1.2;
+/** Without a car, how far (straight line) a local driver is worth it for one sight. */
+const GUIDED_KM = 8;
+/** Older travelers on a slow pace: a tasting only this close to the lodging (straight line). */
+const CALM_TASTING_KM = 12;
+/** A mountain dinner farther than this (straight line) from the lodging says so. */
+const FAR_DINNER_KM = 8;
 /** "Café perto da hospedagem": a short walk (about 8 minutes). */
 const CAFE_KM = 0.6;
 export const regionLabelOf = (destino: DestinationId, id: string, lang: Lang = "pt") => regionName(lang, destino, id);
@@ -1393,6 +1399,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   /** Places in the version's own neighborhood carry its identity (oysters and sunset in Santo Antônio). */
   const profile = profileOf(t);
   const fitCtx = { category: version.category, hasCar: version.local === "own_car" || version.local === "rental_car", needsEasyAccess: needsEasyAccess(t) };
+  /**
+   * No car where the town has neither Uber nor bus (Urubici, 12/12/2026): the sights near the lodging come in by day,
+   * with a local agency or driver (a note on the stop), instead of days with meals only.
+   */
+  const byGuide = D.destination.transport.car === "required" && !fitCtx.hasCar;
+  const guided = (p: Candidate) => byGuide && p.kind === "attraction" && D.drafts.get(p.id)?.constraints?.requires_car === true && haversineKm(base.geo, p.geo) <= GUIDED_KM;
+  const fitOf = (slot: Slot, p: Candidate) => (slot !== "sunset" && guided(p) ? { ...fitCtx, hasCar: true } : fitCtx);
   /** Draft filter + bonus per place and slot, fixed for the whole itinerary (null = ruled out). */
   const fitCache = new Map<string, number | null>();
   const draftFit = (slot: Slot, p: Candidate): number | null => {
@@ -1401,7 +1414,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     if (fit === undefined) {
       const draft = D.drafts.get(p.id);
       // Luxo dinner only from reviewed drafts: an unreviewed OSM restaurant may be a snack bar (tech lead, 05/12/2026).
-      fit = !draft ? (version.category === "luxo" && slot === "dinner" ? null : 0) : draftBlocks(t, draft, fitCtx) ? null : draftBonus(profile, draft, slot);
+      fit = !draft ? (version.category === "luxo" && slot === "dinner" ? null : 0) : draftBlocks(t, draft, fitOf(slot, p)) ? null : draftBonus(profile, draft, slot);
       fitCache.set(key, fit);
     }
     return fit;
@@ -1596,7 +1609,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   /** Why a place the traveler put in a slot is not one we would pick: access, profile, closed, far. */
   const pinnedNotes = (slot: Slot, role: Role, p: Candidate, ctx: DayCtx, near: LatLng | null): string[] => {
     const draft = D.drafts.get(p.id);
-    const blocked = draft ? draftBlocks(t, draft, fitCtx) : null;
+    const blocked = draft ? draftBlocks(t, draft, fitOf(slot, p)) : null;
     if (blocked) return [X.notes.blocked(blocked)];
     if (!specFor(role, slot, ctx, near).some((sp) => sp.score(p) !== null)) return [X.notes.outside];
     return [];
@@ -1643,11 +1656,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const requestedIds = new Set(t.quero.filter((id) => byId.has(id)));
   // Curated classics (destinations.ts `highlights`): anchored like a request in a fresh itinerary, never marked as one.
   const hasCarHere = version.local === "own_car" || version.local === "rental_car";
+  /** Older travelers on a slow pace, or reduced mobility: no long drive that nobody asked for. */
+  const calmTrip = (t.idosos > 0 && t.ritmo === "relaxed") || t.mobilidade;
   const highlightIds = new Set(
     pins.length || options.skip?.size
       ? []
       : (D.destination.highlights ?? [])
           .filter((h) => byId.has(h.place) && inZone(baseRegion, byId.get(h.place)!.region) && !requestedIds.has(h.place) && (!h.needsCar || hasCarHere) && dates.length >= h.minDays && !t.criancas.some((age) => age < h.minKidAge))
+          .filter((h) => !(h.notCalm && calmTrip))
           .filter((h) => !h.months || h.months.includes(Number((dates[0] ?? "").slice(5, 7))))
           .filter((h) => !h.interests || t.lugares.length === 0 || h.interests.some((i) => t.lugares.includes(i)))
           .filter((h) => {
@@ -1688,7 +1704,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     // Never an automatic tasting nor a club for a pregnant traveler (gest, 07/12/2026): asked by name, still a request.
     const reachable = hasCarHere || D.destination.transport.car !== "required"; // Urubici without a car: no Uber to a winery 23 km away
     const tasting = adultsOnly && reachable && !asked.length && dates.length >= 3 ? (wineFirst ? (nearest("winery_visit") ?? nearest("brewery_visit")) : (nearest("brewery_visit") ?? nearest("winery_visit"))) : undefined;
-    if (tasting) experienceIds.add(tasting.id);
+    if (tasting && !(calmTrip && haversineKm(tasting.geo, base.geo) > CALM_TASTING_KM)) experienceIds.add(tasting.id);
     // A lodging among the wineries (destinations.ts `wineBases`): one tasting per free middle day, the nearest ones.
     if (wineBase && adultsOnly && dates.length >= 3) {
       for (let left = dates.length - 2 - (autoTrip ? 1 : 0) - [...experienceIds].filter(isTasting).length; left > 0; left--) {
@@ -1838,7 +1854,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       // A stroll shows as "Passeio por <bairro>" in the trip's language.
       if (isStroll(place)) place = { ...place, name: strollName(L, place.name, D.destination.shortName) };
       const from = last ?? base.geo;
-      const moved = travel(from, place.geo, month, version.local);
+      const moved = travel(from, place.geo, month, guided(place) ? "rental_car" : version.local);
+      if (guided(place)) notes = [...notes, X.notes.guided];
+      // Rural lodging: the nearest reviewed dinner may be in town, a mountain drive in the dark both ways.
+      if (slot === "dinner" && mountain && haversineKm(base.geo, place.geo) > FAR_DINNER_KM) notes = [...notes, X.notes.farDinner];
       if (pinned && moved && moved.minutes > LONG_HOP_MINUTES) notes = [...notes, X.notes.hop(moved.minutes)];
       // Reached only by boat or trail: the road time stops at the pier or the trailhead (PDF review, 07/12/2026: Saquinho "~15 min").
       if (localFactsOf(D.destination.id as DestinationId).beachAccess[place.id]) notes = [...notes, X.notes.accessCrossing];

@@ -81,10 +81,14 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Bate-volta:** o cartão mostra um tempo de estrada só (antes, "~45 min" e "~65 min" juntos).
 - **Comparação com a base anterior (1.728 roteiros):** só Balneário Camboriú mudou (39, pelas duplicatas). Depois dela entrou a regra da vinícola sem carro, que muda Urubici para quem está sem carro.
 - **Perfis:** 10 novos da serra (80 no total). `eval:trips` acusa p48 e p52 por orçamento, e os dois já falhavam antes deste trabalho.
+- **Decisão do tech lead:** em 4 dias, uma vinícola e o Rio do Rastro; duas vinícolas a partir de 5 dias.
+- **Problemas antigos de Urubici corrigidos:**
+  - sem carro: passeios a até 8 km entram de dia, com a nota "vá com agência ou motorista da cidade" (`guided` em `engine.ts`); antes, só refeições;
+  - idosos em ritmo calmo ou mobilidade reduzida: sem Corvo Branco (`notCalm`) e sem degustação a mais de 12 km da hospedagem (também muda Garopaba); "Família na serra" vem primeiro;
+  - jantar a mais de 8 km da pousada rural ganha a nota para perguntar se a pousada serve jantar.
 - **Revisão do `travel-critic`: 3 de 5 para "Vinhos e frio"**, por ter só uma vinícola em 4 dias (o outro dia livre é do Rio do Rastro).
-- **Checagens:** 858 testes, typecheck, `data:validate`, `qa:journey` 79/79 e `qa:layout` 504/504 (sem WebKit neste PC).
+- **Checagens:** 861 testes, typecheck, `data:validate`, `qa:journey` 79/79 e `qa:layout` 504/504 (sem WebKit neste PC).
 - **Pendências:**
-  - problemas antigos de Urubici vistos na revisão: idosos ainda recebem o Corvo Branco e uma vinícola a 23 km; quem viaja sem carro recebe só refeições; na base rural, jantar a mais de 20 km;
   - a prévia do link compartilhado (`/r`) ainda diz "Urubici" quando a base é São Joaquim;
   - datas de 2027 da Vindima e da Festa da Maçã não confirmadas, então sem aviso de época;
   - orientação do Belvedere e do Mirante das Araucárias sem fonte (nunca entram como pôr do sol);

@@ -185,6 +185,8 @@ export const pt = {
     outside: "Escolha sua, fora das nossas sugestões para este dia: confira acesso e horário",
     hop: (minutes: number) => `~${minutes} min do programa anterior`,
     accessCrossing: "Só de barco ou por trilha: o tempo acima vai até o ponto de saída; a travessia não está incluída (confira o horário do barco)",
+    guided: "Sem carro: vá com agência ou motorista da cidade, combinado antes",
+    farDinner: "Jantar longe da pousada, por estrada de serra à noite: veja antes se a pousada serve jantar",
     driver: "Degustação com carro: quem dirige não bebe (Lei Seca, tolerância zero). Combine o motorista ou vá de táxi",
     noCuisineNear: (kind: string) => `Não temos nenhum lugar de ${kind} confirmado perto daqui: escolhemos o melhor por perto`,
   },
