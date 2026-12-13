@@ -1,6 +1,6 @@
 # Plano de melhorias: 14/12/2026 a 31/01/2027
 
-Versão 3, de 13/12/2026, com a etapa 1 no ar. A versão 2 foi aprovada no mesmo dia; esta detalha o que vem depois. **Status: aguardando o ok do tech lead.** Módulo novo ainda passa por desenho, e nada vai para o ar sem pedido.
+Versão 3, de 13/12/2026, com a etapa 1 no ar. A versão 2 foi aprovada no mesmo dia; esta detalha o que vem depois. **Status: aprovada em 13/12; passo A e item 9 prontos, ainda fora do ar.** Módulo novo ainda passa por desenho, e nada vai para o ar sem pedido.
 
 **Objetivo:** pôr gente de verdade usando o app nesta temporada, com o celular e o roteiro firmes o bastante para o teste valer.
 
@@ -35,9 +35,9 @@ A etapa 1 está no ar desde 13/12; falta só a conferência no iPhone (item 1). 
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 5 | Kit do teste: mensagem de convite, 3 tarefas, ficha de notas | Você consegue convidar alguém sem escrever nada | P |
-| 12 | Orçamento digitado no Personalizar vale mesmo sem tocar em "Aplicar" | "Ver roteiro" e voltar do navegador levam o valor digitado | P |
-| 11 | Um aviso visível por parada, o resto no toque | `qa:layout` sem problema | P |
+| 5 | Kit do teste: mensagem de convite, 3 tarefas, ficha de notas | Você consegue convidar alguém sem escrever nada. **Feito em 13/12:** [teste-com-pessoas.md](teste-com-pessoas.md) | P |
+| 12 | Orçamento digitado no Personalizar vale mesmo sem tocar em "Aplicar" | "Ver roteiro" e voltar do navegador levam o valor digitado. **Feito em 13/12** (o botão saiu) | P |
+| 11 | Um aviso visível por parada, o resto no toque | `qa:layout` sem problema. **Feito em 13/12** | P |
 
 ### Passo B: três pessoas e variedade (16 a 23/12)
 
@@ -45,7 +45,7 @@ A etapa 1 está no ar desde 13/12; falta só a conferência no iPhone (item 1). 
 |---|---|---|---|
 | 6 | Primeira rodada: 3 pessoas no próprio celular | Travas anotadas | Tech lead: ~30 min por pessoa |
 | 7 | Corrigir o que travou 2 das 3 | No ar antes da 2ª rodada | M |
-| 9 | Restaurantes menos repetidos: [desenho](desenho-variedade-restaurantes.md) | Nenhum em mais de 60% dos perfis de uma cidade; `eval:trips` sem piora | M, espera o ok do desenho |
+| 9 | Restaurantes menos repetidos: [desenho](desenho-variedade-restaurantes.md) | Nenhum em mais de 60% dos perfis de uma cidade; `eval:trips` sem piora. **Feito em 13/12, com a meta de 60% atingida só em Florianópolis** (ver o desenho) | M |
 
 Se faltar tempo, o 7 passa na frente do 9.
 

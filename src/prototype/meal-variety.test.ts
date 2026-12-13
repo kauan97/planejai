@@ -1,0 +1,82 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { DESTINATION_IDS } from "../data/destinations";
+import { loadDestination, loadOrigins } from "./data";
+import { buildItinerary, buildVersions, cuisineIs, type Itinerary } from "./engine";
+import { localFactsOf } from "./local-facts";
+import type { TripParams } from "./params";
+import { DEFAULTS, tripQuery } from "./query";
+import { decodeTrip } from "./trip";
+
+const ORIGINS = ["3550308", "3304557", "3106200", "4106902", "4314902", "5300108", "4209102", "4204202", "3509502", "4113700"];
+const trip = (over: Partial<TripParams>): TripParams => ({ ...DEFAULTS, var: true, ...over });
+const build = (t: TripParams): Itinerary => buildItinerary(t, buildVersions(t)[0]!, { today: "2026-11-09" });
+const meals = (it: Itinerary) => it.days.flatMap((d) => d.stops.filter((s) => s.role === "meal"));
+const ids = (it: Itinerary) => meals(it).map((s) => s.place.id).join();
+
+beforeAll(async () => {
+  for (const id of DESTINATION_IDS) await loadDestination(id);
+  await loadOrigins();
+});
+
+describe("restaurants drawn among almost equal ones (docs/desenho-variedade-restaurantes.md)", () => {
+  it("the same link always gives the same itinerary", () => {
+    for (const destino of DESTINATION_IDS) {
+      const t = trip({ destino });
+      expect(ids(build(decodeTrip(new URLSearchParams(tripQuery(t)))))).toBe(ids(build(t)));
+    }
+  });
+
+  it("links without the mark do not change with it: no draw, whatever the origin", () => {
+    // By car from two neighbor towns of the same region: without the draw, only the trip's facts decide.
+    const at = (de: string, on: boolean) => ids(build(trip({ destino: "bombinhas", de, chegada: "own_car", var: on })));
+    expect(at("4106902", false)).toBe(at("4113700", false));
+    expect(at("4106902", true)).not.toBe(at("4113700", true));
+  });
+
+  it("similar trips from ten cities do not get the same meals", () => {
+    for (const destino of DESTINATION_IDS) {
+      const different = new Set(ORIGINS.map((de) => ids(build(trip({ destino, de })))));
+      expect(different.size, destino).toBeGreaterThanOrEqual(8);
+    }
+  });
+
+  it("the pace does not change the draw: the first lunch or dinner that both trips share stays", () => {
+    const a = new Set(ids(build(trip({ destino: "florianopolis", ritmo: "any" }))).split(","));
+    const b = ids(build(trip({ destino: "florianopolis", gratis: "free" }))).split(",");
+    expect(b.filter((id) => a.has(id)).length).toBeGreaterThanOrEqual(b.length / 2);
+  });
+
+  it("the city's dish and an avoided cuisine keep their weight", () => {
+    const dish = localFactsOf("bombinhas").signatureCuisine!;
+    for (const de of ORIGINS) {
+      const places = meals(build(trip({ destino: "bombinhas", de }))).map((s) => s.place);
+      expect(places.some((p) => dish.test(p.tags.cuisine ?? "")), de).toBe(true);
+      const noPizza = meals(build(trip({ destino: "florianopolis", de, semcozinha: ["pizza_pasta"] }))).map((s) => s.place);
+      expect(noPizza.filter((p) => cuisineIs(p, "pizza_pasta")).map((p) => p.id), de).toEqual([]);
+    }
+  });
+
+  it("no hot dog stand or bakery for dinner, and never two units of the same house", () => {
+    for (const de of ORIGINS) {
+      const places = meals(build(trip({ destino: "balneario-camboriu", de, dias: 6 })));
+      expect(places.filter((m) => m.slot === "dinner" && /dog\b|padaria|lanchonete/i.test(m.place.name)).map((m) => m.place.id), de).toEqual([]);
+      expect(places.filter((m) => /casa do camar/i.test(m.place.name)).length, de).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("\"Trocar\" offers other places, never the one showing", () => {
+    for (const s of meals(build(trip({ destino: "garopaba" })))) expect(s.swapTo).not.toBe(s.place.id);
+  });
+});
+
+describe("one warning on the card", () => {
+  it("what is only good to know never comes before another note", async () => {
+    const { textOf } = await import("./text");
+    const X = textOf("pt");
+    for (const destino of DESTINATION_IDS)
+      for (const s of build(trip({ destino, dias: 6, cozinha: ["japanese"], lugares: ["gastronomy"] })).days.flatMap((d) => d.stops)) {
+        const minor = s.notes.map((n) => n === X.notes.driver || n === X.notes.farDinner);
+        expect([...minor].sort((a, b) => Number(a) - Number(b)), s.place.id).toEqual(minor);
+      }
+  });
+});

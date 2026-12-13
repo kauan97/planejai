@@ -911,6 +911,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
    */
   const [tuneDraft, setTuneDraft] = useState<string | null>(null);
   const applyOnTurn = useRef<string | null>(null);
+  /** A budget typed a moment ago, not in the draft yet. */
+  const budgetFlush = useRef<(() => string | null) | null>(null);
   const tripKey = tripQuery(trip);
   /** Counts the rebuilds made by Personalizar, bumped when the new itinerary commits (the booking card winks). */
   const [tuneRebuilt, setTuneRebuilt] = useState(0);
@@ -953,7 +955,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   const turnToDays = () => {
     tuneEntry.current = "none";
     window.history.scrollRestoration = "auto";
-    applyOnTurn.current = tuneDraft;
+    applyOnTurn.current = budgetFlush.current?.() ?? tuneDraft;
     setTuneOpen(false);
   };
   const closeTune = () => {
@@ -1869,6 +1871,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                     changed={draftTrip !== trip && tripQuery(draftTrip) !== tripKey}
                     swapped={swapped}
                     onDone={closeTune}
+                    budgetFlush={budgetFlush}
                     icon={<Icon name="sliders" size={18} />}
                   />
                 </ReplaceContext>
@@ -4018,6 +4021,17 @@ function StopView({
   const warnHours =
     Boolean(stop.hoursNote) && (stop.closedAtStart || place.kind === "trail");
   const quietHours = Boolean(stop.hoursNote) && !warnHours;
+  // One warning on the card (tech lead, 13/12/2026): closed at that time first, then the engine's order (what can
+  // spoil the visit first); the others go inside "Por que aqui?", which says how many there are.
+  const hoursWarning = warnHours ? [{ text: stop.hoursNote, icon: "clock" as const, strong: stop.closedAtStart }] : [];
+  const placeWarnings = stop.notes.map((text) => ({ text, icon: "alert" as const, strong: false }));
+  const [warning, ...moreWarnings] = stop.closedAtStart ? [...hoursWarning, ...placeWarnings] : [...placeWarnings, ...hoursWarning];
+  const warningLine = (w: NonNullable<typeof warning>) => (
+    <li key={w.text} className={`${s.alertLine} ${w.strong ? s.warnText : w.icon === "alert" ? s.noteText : ""}`}>
+      <Icon name={w.icon} size={14} />
+      {w.text}
+    </li>
+  );
   const tourMark = (name: string) => (tour ? { "data-tour": name } : {});
   return (
     <div className={s.stop} {...tourMark("stop")} data-qa-card>
@@ -4059,20 +4073,7 @@ function StopView({
         {/* Always visible: one reason (the "why", our rule of thumb) and anything the traveler must not miss. */}
         <ul className={s.reasons}>
           {mainWhy && <li>{mainWhy}</li>}
-          {warnHours && (
-            <li
-              className={`${s.alertLine} ${stop.closedAtStart ? s.warnText : ""}`}
-            >
-              <Icon name="clock" size={14} />
-              {stop.hoursNote}
-            </li>
-          )}
-          {stop.notes.map((n) => (
-            <li key={n} className={`${s.alertLine} ${s.noteText}`}>
-              <Icon name="alert" size={14} />
-              {n}
-            </li>
-          ))}
+          {warning && warningLine(warning)}
         </ul>
         <div className={s.priceLine}>
           <Price tag={placePrice(place, category, lang)} />
@@ -4086,11 +4087,13 @@ function StopView({
             <NewTab />
           </a>
         </div>
-        {(moreWhy.length > 0 || image || quietHours) && (
+        {(moreWhy.length > 0 || image || quietHours || moreWarnings.length > 0) && (
           <details className={s.stopMore}>
             <summary>
-              {moreWhy.length > 0 || quietHours ? X.whyHere : X.photo}
+              {moreWhy.length > 0 || quietHours || moreWarnings.length > 0 ? X.whyHere : X.photo}
+              {moreWarnings.length > 0 && ` ${X.moreWarnings(moreWarnings.length)}`}
             </summary>
+            {moreWarnings.length > 0 && <ul className={s.reasons}>{moreWarnings.map(warningLine)}</ul>}
             {(moreWhy.length > 0 || quietHours) && (
               // One running paragraph (09/12/2026, tech lead: a line per short reason wasted the phone's width).
               <p className={s.reasonsText}>
@@ -4708,17 +4711,24 @@ function TuneToggle({
 /**
  * "Quanto gastar" in Personalizar (interview, 07/12/2026): change the budget without going back to the form. The
  * verdict is live and honest: this itinerary's total (the one on screen, same version) against the typed value.
+ * No button of its own (13/12/2026): a typed value left without "Aplicar" was lost on "Ver roteiro". It joins the draft
+ * when the typing stops, and `flush` hands over a value typed right before the card turns.
  */
 const BUDGET_STEP = 500;
+const BUDGET_IDLE_MS = 400;
+type BudgetFlush = { current: (() => string | null) | null };
 function BudgetTune({
   trip,
   total,
   freeFirst,
   hrefFor,
   hrefTrip,
+  flush,
 }: {
   trip: TripParams;
   total: number;
+  /** The href of a value still waiting to join the draft, or null. */
+  flush: BudgetFlush;
   /** "Priorizar programas grátis" applies to this trip (tuneQuiz `gratis`): it lives here, always in the same place. */
   freeFirst: boolean;
   hrefFor: (value: number | undefined) => string;
@@ -4729,13 +4739,19 @@ function BudgetTune({
   const B = t.tune.budget;
   const replace = useContext(ReplaceContext);
   const [draft, setDraft] = useState<number | null>(trip.orcamento ?? null);
-  useEffect(() => setDraft(trip.orcamento ?? null), [trip.orcamento]);
+  /** Typed and not in the draft yet: a late answer from the draft must not overwrite it. */
+  const waiting = useRef(false);
+  const edit = (value: number | null) => {
+    waiting.current = true;
+    setDraft(value);
+  };
+  useEffect(() => {
+    if (!waiting.current) setDraft(trip.orcamento ?? null);
+  }, [trip.orcamento]);
   const valid = draft !== null && draft >= 100 && draft <= 1_000_000;
   const start = () => Math.ceil(total / BUDGET_STEP) * BUDGET_STEP;
   const step = (delta: number) =>
-    setDraft((v) =>
-      Math.min(1_000_000, Math.max(BUDGET_STEP, (v ?? start()) + delta)),
-    );
+    edit(Math.min(1_000_000, Math.max(BUDGET_STEP, (draft ?? start()) + delta)));
   // From the range's top, like the Orçamento block (budgetFit): "cabe" only when even the dear end fits.
   const fit = valid ? budgetFit(total, draft) : null;
   // It fits: nothing to say (tech lead, 08/12/2026); the line only speaks when the itinerary costs more.
@@ -4750,6 +4766,21 @@ function BudgetTune({
           : { cls: s.warnText, text: B.over(fmt(fit.gap)) };
   const dirty =
     (draft ?? undefined) !== trip.orcamento && (valid || draft === null);
+  const join = useEffectEvent(() => {
+    waiting.current = false;
+    if (dirty) replace(hrefFor(draft ?? undefined));
+  });
+  useEffect(() => {
+    if (!waiting.current) return;
+    const timer = setTimeout(() => join(), BUDGET_IDLE_MS);
+    return () => clearTimeout(timer);
+  }, [draft]);
+  useEffect(() => {
+    flush.current = () => (dirty ? hrefFor(draft ?? undefined) : null);
+    return () => {
+      flush.current = null;
+    };
+  });
   const showCheaper = fit !== null && fit.kind !== "fits" && !dirty;
   const lowerCategory =
     trip.categoria !== "any" && trip.categoria !== "unknown"
@@ -4794,11 +4825,10 @@ function BudgetTune({
             value={draft === null ? "" : fmt(draft)}
             onChange={(e) => {
               const digits = e.target.value.replace(/\D/g, "").slice(0, 7);
-              setDraft(digits ? Number(digits) : null);
+              edit(digits ? Number(digits) : null);
             }}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && dirty)
-                replace(hrefFor(valid ? draft! : undefined));
+              if (e.key === "Enter") join();
             }}
           />
         </div>
@@ -4809,15 +4839,6 @@ function BudgetTune({
           onClick={() => step(BUDGET_STEP)}
         >
           +
-        </button>
-        {/* Same row as the field (tech lead, 07/12/2026: the block was much taller than the others). */}
-        <button
-          type="button"
-          className={`${s.btn} ${s.btnSoft} ${s.budgetApply}`}
-          disabled={!dirty}
-          onClick={() => replace(hrefFor(valid ? draft! : undefined))}
-        >
-          {B.applyShort}
         </button>
       </div>
       <p
@@ -4839,7 +4860,11 @@ function BudgetTune({
             <button
               type="button"
               className={s.linkBtn}
-              onClick={() => replace(hrefFor(undefined))}
+              onClick={() => {
+                waiting.current = false;
+                setDraft(null);
+                replace(hrefFor(undefined));
+              }}
             >
               {B.clear}
             </button>
@@ -4881,6 +4906,7 @@ function TuneFace({
   changed,
   swapped,
   onDone,
+  budgetFlush,
   icon,
 }: {
   trip: TripParams;
@@ -4890,6 +4916,7 @@ function TuneFace({
   changed: boolean;
   swapped: boolean;
   onDone: () => void;
+  budgetFlush: BudgetFlush;
   icon: ReactNode;
 }) {
   const { t, path } = useI18n();
@@ -4948,6 +4975,7 @@ function TuneFace({
           total={total}
           freeFirst={screens.some((q) => q.key === "gratis")}
           hrefFor={(v) => hrefFor("orcamento", v)}
+          flush={budgetFlush}
           hrefTrip={(patch) =>
             `${path("/roteiro")}?${tripQuery({ ...trip, ...patch }, extra)}`
           }

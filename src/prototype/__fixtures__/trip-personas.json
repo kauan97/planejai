@@ -1630,7 +1630,7 @@
           "live_music"
         ],
         "ocasiao": "friends",
-        "comida": "local",
+        "comida": ["local"],
         "locomocao": "ride_hailing"
       },
       "espera": {
@@ -1665,7 +1665,7 @@
           "early_night"
         ],
         "ocasiao": "none",
-        "comida": "local",
+        "comida": ["local"],
         "locomocao": "rental_car"
       },
       "espera": {
@@ -1697,7 +1697,7 @@
           "early_night"
         ],
         "ocasiao": "none",
-        "comida": "quiet",
+        "comida": ["quiet"],
         "evitar": [
           "hard_trails",
           "early_wake_up",
@@ -1736,7 +1736,7 @@
           "sunset_drinks"
         ],
         "ocasiao": "honeymoon",
-        "comida": "fine_dining",
+        "comida": ["fine_dining"],
         "evitar": [
           "crowds"
         ],
@@ -1770,7 +1770,7 @@
           "live_music"
         ],
         "ocasiao": "none",
-        "comida": "raiz",
+        "comida": ["raiz"],
         "locomocao": "public_transit"
       },
       "espera": {
@@ -1841,7 +1841,7 @@
           "sunset_drinks"
         ],
         "ocasiao": "none",
-        "comida": "local",
+        "comida": ["local"],
         "locomocao": "ride_hailing"
       },
       "espera": {
@@ -1872,7 +1872,7 @@
           "early_night"
         ],
         "ocasiao": "none",
-        "comida": "local",
+        "comida": ["local"],
         "evitar": [
           "hard_trails",
           "dirt_roads"
@@ -1908,7 +1908,7 @@
           "early_night"
         ],
         "ocasiao": "none",
-        "comida": "raiz",
+        "comida": ["raiz"],
         "locomocao": "own_car"
       },
       "espera": {
@@ -1940,7 +1940,7 @@
           "sunset_drinks"
         ],
         "ocasiao": "proposal",
-        "comida": "fine_dining",
+        "comida": ["fine_dining"],
         "evitar": [
           "crowds"
         ],
@@ -1974,7 +1974,7 @@
           "early_night"
         ],
         "ocasiao": "friends",
-        "comida": "raiz",
+        "comida": ["raiz"],
         "locomocao": "own_car"
       },
       "espera": {
@@ -2006,7 +2006,7 @@
           "early_night"
         ],
         "ocasiao": "none",
-        "comida": "local",
+        "comida": ["local"],
         "evitar": [
           "hard_trails",
           "rough_sea"
@@ -2047,7 +2047,7 @@
           "early_night"
         ],
         "ocasiao": "none",
-        "comida": "raiz",
+        "comida": ["raiz"],
         "evitar": [
           "rough_sea",
           "hard_trails"
@@ -2084,7 +2084,7 @@
           "sunset_drinks"
         ],
         "ocasiao": "honeymoon",
-        "comida": "fine_dining",
+        "comida": ["fine_dining"],
         "evitar": [
           "crowds"
         ],
@@ -2118,7 +2118,7 @@
           "sunset_drinks"
         ],
         "ocasiao": "proposal",
-        "comida": "fine_dining",
+        "comida": ["fine_dining"],
         "locomocao": "own_car"
       },
       "espera": {
@@ -2193,7 +2193,7 @@
           "sunset_drinks"
         ],
         "ocasiao": "none",
-        "comida": "local",
+        "comida": ["local"],
         "locomocao": "own_car"
       },
       "espera": {
@@ -2224,7 +2224,7 @@
           "early_night"
         ],
         "ocasiao": "none",
-        "comida": "raiz",
+        "comida": ["raiz"],
         "locomocao": "own_car"
       },
       "espera": {
@@ -2258,7 +2258,7 @@
           "early_night"
         ],
         "ocasiao": "none",
-        "comida": "quiet",
+        "comida": ["quiet"],
         "evitar": [
           "hard_trails",
           "dirt_roads",
@@ -2296,7 +2296,7 @@
           "live_music"
         ],
         "ocasiao": "friends",
-        "comida": "raiz",
+        "comida": ["raiz"],
         "locomocao": "ride_hailing"
       },
       "espera": {

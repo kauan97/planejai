@@ -39,7 +39,8 @@ export type CaseResult = { c: TripCase; trip: TripParams; versions: Version[]; i
 const fmt = (n: number) => `R$ ${Math.round(n).toLocaleString("pt-BR")}`;
 
 export function runCase(c: TripCase): CaseResult {
-  const asked = { ...DEFAULTS, ...c.params } as TripParams;
+  // `var`: what a new trip gets on the site (restaurants drawn among almost equal ones).
+  const asked = { ...DEFAULTS, var: true, ...c.params } as TripParams;
   const trip: TripParams = asked.destino === "auto" ? { ...asked, destino: chooseDestination(asked, true).id, rec: true } : asked;
   const versions = buildVersions(trip);
   const v = versions[0]!;

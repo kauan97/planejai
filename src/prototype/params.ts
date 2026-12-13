@@ -32,6 +32,11 @@ export const TripParams = z.object({
    * "Montando". It only says who chose it, so edits in the itinerary never change the city.
    */
   rec: z.enum(["1", "0"]).catch("0").transform((v) => v === "1"),
+  /**
+   * Restaurants drawn among almost equal ones (13/12/2026). Set at "Montando" for new trips; links and saved trips
+   * without it, and the guides, keep the itinerary they always had.
+   */
+  var: z.enum(["1", "0"]).catch("0").transform((v) => v === "1"),
   /** Combined trip (stage A, 05/12/2026): the second city; the engine decides the order and the nights (combo.ts). */
   com: z.enum(DESTINATION_IDS as unknown as [DestinationId, ...DestinationId[]]).optional().catch(undefined),
   /** Origin city id (see cities.ts); geolocation picks the nearest one. */

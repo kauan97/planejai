@@ -1002,6 +1002,15 @@ export function cuisineOptions(t: TripParams): Cuisine[] {
  * `liked`: this meal may follow the traveler's taste (the engine decides which: one dinner a day, at most half of
  * the nights). A liked kind is worth more than the city's signature dish; a skipped kind costs more than any bonus.
  */
+const plainName = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const SNACK_NAME = /dog\b|\bdogao|\blanches?\b|\blanchonete|\bpaste(l|lao|laria|is)\b|\bpadaria|\bpanificadora|\bpao\b/;
+/** The house's name without the kind of place: "Restaurante Casa do Camarão" and "Casa do Camarão - Centro". */
+const brandOf = (name: string) => plainName(name).replace(/\b(restaurante|pizzaria|churrascaria|bar|grill)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
+const sameBrand = (a: string, b: string) => b.length >= 6 && (a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `));
+
+const isVegFriendly = (p: Candidate) =>
+  p.tags["diet:vegetarian"] === "yes" || p.tags["diet:vegetarian"] === "only" || p.tags["diet:vegan"] === "yes" || /vegetarian|vegan/.test(p.tags.cuisine ?? "");
+
 function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false, liked = false): number | null {
   const cuisine = p.tags.cuisine ?? "";
   // Cafés are not a main meal; a fast-food chain is never the engine's pick (searchable, see quality.ts).
@@ -1010,8 +1019,7 @@ function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false,
   let s = completeness(p);
   for (const style of t.comida) if (CUISINE_FOR[style]?.test(cuisine)) s += 5;
   if (t.restricoes.includes("vegetarian") || t.restricoes.includes("vegan")) {
-    const veg = p.tags["diet:vegetarian"] === "yes" || p.tags["diet:vegetarian"] === "only" || p.tags["diet:vegan"] === "yes" || /vegetarian|vegan/.test(cuisine);
-    s += veg ? 4 : 0;
+    s += isVegFriendly(p) ? 4 : 0;
   }
   if (hasKids(t) && /pizza/.test(cuisine) && !t.cozinha.length) s += 1;
   // With small kids it weighs less (the kids may not eat it), and on a tight budget it never pulls a pricier kind.
@@ -1124,7 +1132,7 @@ export function departureLegs(t: TripParams, arrival: Arrival, from: LatLng, fro
 const flightMinutes = (f: FlightPlan) => roundTo5(40 + (f.km / 750) * 60 + (f.connection ? CONNECTION_HOURS * 60 : 0));
 const roundTo5 = (minutes: number) => Math.max(5, Math.round(minutes / 5) * 5);
 
-/** Candidates across the given regions, best first (see bestIn). */
+/** Candidates across the given regions, best first. */
 function rankIn(
   pool: Candidate[],
   regions: RegionId[],
@@ -1150,9 +1158,26 @@ function rankIn(
   return options.sort((a, b) => b.score - a.score || (a.place.id < b.place.id ? -1 : 1));
 }
 
-function bestIn(...args: Parameters<typeof rankIn>): Candidate | null {
-  return rankIn(...args)[0]?.place ?? null;
+/** How far below the best one (in points; 1.2 = 1 km) a restaurant can be and still enter the draw. Calibrated on the 80 profiles. */
+const DRAW_MARGIN = 3;
+/** And never this much farther than the best one, in a straight line. */
+const DRAW_EXTRA_KM = 1.5;
+
+/** FNV-1a: the same text always gives the same number, on every device. */
+function hashOf(text: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
+  // Final mix: without it, texts that differ only at the end come out in almost the same order.
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
 }
+
+/**
+ * Seed of the restaurant draw (13/12/2026, docs/desenho-variedade-restaurantes.md): only what the traveler does not
+ * change in "Personalizar", so a new pace or budget does not shuffle every meal.
+ */
+const drawSeed = (t: TripParams) => [t.destino, t.de ?? "", t.dias, t.mes, t.adultos, t.criancas.join("-"), t.idosos].join("|");
 
 /** Road distance ≈ 1.3 × straight line; island speeds: ~40 km/h, ~26 km/h in high season. */
 function travel(from: { lat: number; lng: number } | null, to: { lat: number; lng: number }, month: number, local: Version["local"]) {
@@ -1491,7 +1516,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // The engine never picks a search-only place by itself: they are not in D.places (the pools).
   const byId = new Map<string, Candidate>([...D.extras.values(), ...D.strolls.values(), ...Object.values(D.places).flat()].map((p) => [p.id, p]));
 
-  type Spec = { pool: Candidate[]; regions: RegionId[]; score: (p: Candidate) => number | null; maxKm: number; kmWeight: number; near: LatLng | null };
+  type Spec = { pool: Candidate[]; regions: RegionId[]; score: (p: Candidate) => number | null; maxKm: number; kmWeight: number; near: LatLng | null; draw?: (ranked: Pick[], near: LatLng | null) => Pick[] };
 
   /** Candidate pool and scoring for a role; `near` is where the traveler is coming from. */
   /** Not a calm morning: trails, boat tours, places reached by trail or boat, day trips (Ilha do Campeche on the "leve" day). */
@@ -1591,30 +1616,84 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const repeat = (p: Candidate) => 2 * (cuisineUses.get(cuisineFamily(p.tags.cuisine) ?? "") ?? 0);
         const score = (p: Candidate) => {
           const s = open(p) ? restaurantScore(t, p, slot, tightBudget, likedOpen(slot)) : null;
-          return withBase(slot, p, s === null ? null : s - repeat(p));
+          return withBase(slot, p, s === null ? null : s - repeat(p) - (t.var ? misfit(slot, p) : 0));
         };
+        const draw = t.var ? drawMeals(slot) : undefined;
         // Mountain nights: frost and fog on curvy roads, so dinner stays within a few km of the lodging.
         if (mountain && slot === "dinner") {
           return [
-            { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 3, kmWeight: 1.2, near: base.geo },
-            { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 8, kmWeight: 1.2, near: base.geo },
+            { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 3, kmWeight: 1.2, near: base.geo, draw },
+            { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 8, kmWeight: 1.2, near: base.geo, draw },
             // A rural base (Urubici "refúgio", ~12 km from the town) had empty dinners: the town is the last resort.
-            { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 15, kmWeight: 1.2, near: base.geo },
+            { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 15, kmWeight: 1.2, near: base.geo, draw },
           ];
         }
         return [
-          { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 6, kmWeight: 1.2, near: nearBase ? base.geo : from },
-          { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 15, kmWeight: 1.2, near: from },
+          { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 6, kmWeight: 1.2, near: nearBase ? base.geo : from, draw },
+          { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 15, kmWeight: 1.2, near: from, draw },
         ];
       }
     }
+  };
+
+  /**
+   * Points off for a meal that does not suit the hour or repeats a house (travel-critic, 13/12/2026): a hot dog stand
+   * or a bakery for dinner, a place reviewed for lunch only at night, two units of the same chain in one trip. It is
+   * a weight, not a filter: in a town with nothing else open, it still beats an empty meal. New trips only (`var`).
+   */
+  const misfit = (slot: Slot, p: Candidate): number => {
+    const best = D.drafts.get(p.id)?.best_slots ?? [];
+    const snack = SNACK_NAME.test(plainName(p.name)) || /fast_food|hot_dog/.test(p.tags.cuisine ?? "");
+    const brand = brandOf(p.name);
+    const sameHouse = brand.length >= 6 && [...used].some((id) => {
+      const other = id === p.id ? undefined : byId.get(id);
+      return other?.kind === "restaurant" && sameBrand(brand, brandOf(other.name));
+    });
+    return (snack && (slot === "dinner" || version.category === "luxo") ? 8 : 0) + (slot === "dinner" && best.length > 0 && !best.includes("dinner") ? 8 : 0) + (sameHouse ? 12 : 0);
+  };
+
+  /**
+   * Places almost as good as the best one come in an order drawn from the trip itself, so similar trips do not all
+   * get the same two restaurants. What the traveler asked for, the city's dish and the distance are never traded.
+   */
+  const seed = drawSeed(t);
+  const drawMeals = (slot: Slot) => (ranked: Pick[], near: LatLng | null): Pick[] => {
+    const top = ranked[0];
+    if (!top) return ranked;
+    const signature = localFactsOf(D.destination.id as DestinationId).signatureCuisine;
+    const wanted = (p: Candidate) => {
+      const cuisine = p.tags.cuisine ?? "";
+      return [
+        ...t.comida.map((style) => CUISINE_FOR[style]?.test(cuisine) ?? false),
+        likedOpen(slot) && t.cozinha.some((kind) => cuisineIs(p, kind)),
+        isVegFriendly(p) && (t.restricoes.includes("vegetarian") || t.restricoes.includes("vegan")),
+        signature?.test(cuisine) ?? false,
+      ];
+    };
+    const best = wanted(top.place);
+    const asGood = (p: Candidate) => {
+      const own = wanted(p);
+      return best.every((yes, i) => !yes || own[i]);
+    };
+    const km = (p: Candidate) => (near ? haversineKm(near, p.geo) : 0);
+    const price = (p: Candidate) => cuisineFactor(p.tags.cuisine ?? "", false);
+    const close = ranked.filter((o) => top.score - o.score <= DRAW_MARGIN && asGood(o.place) && km(o.place) <= km(top.place) + DRAW_EXTRA_KM && (!tightBudget || price(o.place) <= price(top.place)));
+    const order = new Map(close.map((o) => [o.place.id, hashOf(`${seed}|${o.place.id}`)]));
+    const first = close.reduce((a, b) => (order.get(b.place.id)! > order.get(a.place.id)! ? b : a));
+    return [first, ...ranked.filter((o) => o !== first)];
+  };
+
+  /** Candidates of one spec, best first (the drawn one first when the spec has a draw). */
+  const rankSpec = (sp: Spec, exclude: (id: string) => boolean, next: LatLng | null): Pick[] => {
+    const ranked = rankIn(sp.pool, sp.regions, exclude, sp.near, sp.score, sp.maxKm, sp.kmWeight, next);
+    return sp.draw ? sp.draw(ranked, sp.near) : ranked;
   };
 
   /** Up to `n` options across the specs in order (narrow radius first), without repeats. */
   const rank = (specs: Spec[], exclude: (id: string) => boolean, next: LatLng | null, n: number): Candidate[] => {
     const out: Candidate[] = [];
     for (const sp of specs) {
-      for (const o of rankIn(sp.pool, sp.regions, exclude, sp.near, sp.score, sp.maxKm, sp.kmWeight, next)) {
+      for (const o of rankSpec(sp, exclude, next)) {
         if (!out.some((p) => p.id === o.place.id)) out.push(o.place);
         if (out.length >= n) return out;
       }
@@ -1624,7 +1703,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
 
   const pick = (specs: Spec[], exclude: (id: string) => boolean, next: LatLng | null = null): Candidate | null => {
     for (const sp of specs) {
-      const found = bestIn(sp.pool, sp.regions, exclude, sp.near, sp.score, sp.maxKm, sp.kmWeight, next);
+      const found = rankSpec(sp, exclude, next)[0]?.place;
       if (found) return found;
     }
     return null;
@@ -2259,12 +2338,18 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // One warning per subject (PDF review, 07/12/2026: the Corvo Branco road said three times on one stop): the place's
   // curated notes join into one line, and an older note about the same road (SC-370, BR-101…) gives way to it.
   const roadOf = (text: string) => text.match(/\b(?:SC|BR)-\d+/)?.[0] ?? null;
+  // Only the first note shows on the card: what can spoil the visit comes before what is good to know.
+  const minor = [X.notes.guided, X.notes.farDinner, X.notes.driver, ...t.cozinha.map((kind) => X.notes.noCuisineNear(X.cuisinePref[kind]))];
+  const weigh = (n: string) => minor.indexOf(n) + 1;
   for (const d of days)
     for (const st of d.stops) {
       const curated = placeNotes(st.place.id, { month, pet: t.pet, start: dates[0]! }, L);
-      if (!curated.length) continue;
+      if (!curated.length) {
+        st.notes = [...st.notes].sort((a, b) => weigh(a) - weigh(b));
+        continue;
+      }
       const roads = new Set(curated.map(roadOf).filter(Boolean));
-      st.notes = [...st.notes.filter((n) => !roads.has(roadOf(n))), curated.join(" ")];
+      st.notes = [...st.notes.filter((n) => !roads.has(roadOf(n))), curated.join(" ")].sort((a, b) => weigh(a) - weigh(b));
     }
   const notices = tripNotices({ destino: D.destination.id, dates, hasCar: hasCarTrip, pet: t.pet, placeIds: stopIds }, L);
   void anchorUnplaced; // the final list also catches requests whose slot vanished (tickets) or were moved by hand

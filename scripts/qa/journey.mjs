@@ -577,6 +577,29 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await b.shot("personalizar-orcamento");
     return { ok: verdict, detail: await b.ev(`document.querySelector("#personalizar-orcamento")?.closest("[class*=tuneGroup]")?.querySelector("[role=status]")?.textContent ?? ""`) };
   });
+  // 13/12: no "Aplicar" button: a budget typed right before leaving still counts.
+  await check(b, "Personalizar: orçamento digitado vale mesmo saindo na hora", async () => {
+    const open = `document.querySelector("#personalizar-botao")?.getAttribute("aria-expanded") === "true"`;
+    if (!(await b.ev(open))) await b.ev(`document.querySelector("#personalizar-botao")?.click()`);
+    await b.until(open);
+    await wait(900);
+    await b.ev(setField("#personalizar-orcamento", "7350"));
+    await b.ev("history.back()");
+    const ok = await b.until(`/[?&]orcamento=7350(&|$)/.test(location.search) && document.querySelector("#personalizar-botao")?.getAttribute("aria-expanded") !== "true"`, 8000);
+    return { ok, detail: await b.ev(`new URLSearchParams(location.search).get("orcamento")`) };
+  });
+  // 13/12: one warning per place on the card; the others are inside "Por que aqui?".
+  await check(b, "Roteiro: no máximo um aviso por parada", async () => {
+    await b.go("/roteiro?destino=urubici&var=1&de=4106902&dias=6&mes=7&orcamento=2500&chegada=own_car&locomocao=ride_hailing&versao=mirantes", 12000);
+    await b.until(`document.querySelectorAll("[id^=parada-]").length > 5`);
+    const seen = await b.ev(`(() => { const stops = [...document.querySelectorAll("[id^=parada-]")]; const count = (x) => [...x.querySelectorAll("[class*=alertLine]")].filter((w) => !w.closest("details")).length; return JSON.stringify({ paradas: stops.length, maximo: Math.max(...stops.map(count)), dentro: document.querySelectorAll("[id^=parada-] details summary").length, mais: [...document.querySelectorAll("[id^=parada-] summary")].filter((x) => /Mais \\d+ aviso/.test(x.textContent)).length }); })()`);
+    await b.ev(`[...document.querySelectorAll("[id^=parada-] summary")].find((x) => /Mais \\d+ aviso/.test(x.textContent))?.click()`);
+    await wait(400);
+    await b.ev(`[...document.querySelectorAll("[id^=parada-] summary")].find((x) => /Mais \\d+ aviso/.test(x.textContent))?.scrollIntoView({ block: "center" })`);
+    await b.shot("roteiro-avisos");
+    const n = JSON.parse(seen);
+    return { ok: n.maximo === 1 && n.mais >= 1, detail: seen };
+  });
   // 05/12: combined trip (stage A): one title for both cities, the drive on the moving day, a lodging per city.
   await b.go("/roteiro?destino=florianopolis&com=bombinhas&dias=7&de=4106902&chegada=own_car&mes=3", 12000);
   await check(b, "Cidades combinadas: título, dia de troca e uma hospedagem por cidade", async () => {

@@ -8517,31 +8517,14 @@
 
 .budgetRow {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px auto;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
   gap: 8px;
-  max-width: 30rem;
+  max-width: 22rem;
 }
 
 .budgetTune {
   gap: 8px;
-}
-
-/* Narrow phones: "Aplicar" goes under the field instead of squeezing it (qa:layout, iPhone SE). */
-@media (max-width: 400px) {
-  .budgetRow {
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-  }
-
-  .budgetApply {
-    grid-column: 1 / -1;
-  }
-}
-
-.budgetApply {
-  min-height: 44px;
-  padding-inline: 16px;
-  white-space: nowrap;
 }
 
 .budgetRow .input {

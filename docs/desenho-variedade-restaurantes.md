@@ -1,6 +1,6 @@
 # Desenho: restaurantes menos repetidos
 
-13/12/2026. **Status: proposta, espera o ok do tech lead.** Item 9 do [plano](plano-melhorias-2026-12.md).
+13/12/2026. **Status: aprovado e feito em 13/12, ainda fora do ar.** Item 9 do [plano](plano-melhorias-2026-12.md).
 
 ## Problema
 
@@ -32,3 +32,24 @@ Os roteiros novos levam `var=1` no endereço. Sem essa marca, o motor decide com
 ## Arquivos
 
 `engine.ts` (escolha das refeições), `params.ts`, `trip.ts` e `query.ts` (a marca `var`) e os testes. Sem dado novo e sem mudança de tela.
+
+## Resultado (13/12/2026)
+
+Margem de 3 pontos, com no máximo 1,5 km a mais em linha reta (`DRAW_MARGIN` e `DRAW_EXTRA_KM` em `engine.ts`).
+
+| Cidade | Mesma viagem saindo de 20 cidades: roteiros diferentes | Restaurantes usados nos 80 perfis | O mais repetido |
+|---|---|---|---|
+| Florianópolis | 3 → 20 | 73 → 101 | 50% → 44% |
+| Balneário Camboriú | 3 → 20 | 32 → 50 | 73% → 64% |
+| Bombinhas | 2 → 20 | 29 → 47 | 100% → 82% |
+| Urubici | 2 → 20 | 22 → 28 | 75% → 75% |
+| Blumenau | 3 → 20 | 24 → 25 | 80% → 80% |
+| Garopaba | 2 → 20 | 31 → 33 | 80% → 90% |
+
+- **A meta de 60% só foi atingida em Florianópolis.** Nas outras, o que se repete é quase sempre a casa do prato típico, que o sorteio respeita por regra. Margem maior (4 e 5) não resolveu. Para baixar mais, é preciso curar mais casas de prato típico, sobretudo em Garopaba e Blumenau.
+- Distância média até a refeição: 3,72 → 3,81 km (+2%).
+- `eval:trips`: só o p52 falha, como antes, mas o custo dele subiu de R$ 9.430 para R$ 9.570 (teto de R$ 9.000).
+
+**Da revisão do `travel-critic`, feito junto e só nos roteiros com `var=1`** (`misfit` em `engine.ts`): perdem pontos no jantar a lanchonete, a padaria, o cachorro-quente e o lugar que o rascunho só indica de dia; e a segunda casa da mesma marca na viagem. Nos 80 perfis, jantar em lugar desse tipo foi de 6 para 0.
+
+**Fica para depois:** faixa de preço que vem da categoria da viagem e não do lugar (churrascaria simples a preço de luxo), e refeições a mais de 6 km para criança pequena e idoso.

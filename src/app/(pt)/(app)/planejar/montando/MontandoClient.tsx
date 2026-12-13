@@ -25,7 +25,8 @@ import s from "../../prototipo.module.css";
  */
 export function MontandoClient() {
   const { lang, t } = useI18n();
-  const asked = withLang(decodeTrip(Object.fromEntries(useSearchParams())), lang);
+  // Every trip built from here on spreads its meals among almost equal restaurants (`var=1`); older links do not.
+  const asked: TripParams = { ...withLang(decodeTrip(Object.fromEntries(useSearchParams())), lang), var: true };
   const originState = useOriginState(asked.de);
   if (asked.destino !== "auto") return <Montando trip={asked} destino={asked.destino} originReady={originState === "ready"} />;
   if (asked.orcamento && originState === "loading")
