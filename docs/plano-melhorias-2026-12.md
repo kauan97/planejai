@@ -1,6 +1,6 @@
 # Plano de melhorias: 14/12/2026 a 31/01/2027
 
-Versão 3, de 13/12/2026, com a etapa 1 no ar. A versão 2 foi aprovada no mesmo dia; esta detalha o que vem depois. **Status: aprovada em 13/12; passo A e item 9 prontos, ainda fora do ar.** Módulo novo ainda passa por desenho, e nada vai para o ar sem pedido.
+Versão 4, de 13/12/2026, com a etapa 1 e os passos A e B no ar. **Status: passos D a G aguardam o ok do tech lead.** Módulo novo ainda passa por desenho, e nada vai para o ar sem pedido.
 
 **Objetivo:** pôr gente de verdade usando o app nesta temporada, com o celular e o roteiro firmes o bastante para o teste valer.
 
@@ -27,11 +27,11 @@ Medido em produção com Chromium simulando celular (mediana de 3), e com o moto
 | 3 | Plano B coberto e perto | 0 ao ar livre; mais de 15 km só quando não houver opção, e avisado. **Feito em 13/12** | P |
 | 4 | "Trocar" rápido em celular fraco | Até 200 ms (4 dias) e 400 ms (10 dias) com CPU 4x mais lenta. **13/12: 236 ms (era 367) e 361 ms (era 742)** | M |
 
-## Próximos passos (a partir de 14/12)
+## Feito em 13/12 e no ar
 
-A etapa 1 está no ar desde 13/12; falta só a conferência no iPhone (item 1). A ordem abaixo é a de execução.
+Da etapa 1, falta só a conferência no iPhone (item 1).
 
-### Passo A: preparar o teste (14 e 15/12)
+### Passo A: preparar o teste
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
@@ -39,7 +39,7 @@ A etapa 1 está no ar desde 13/12; falta só a conferência no iPhone (item 1). 
 | 12 | Orçamento digitado no Personalizar vale mesmo sem tocar em "Aplicar" | "Ver roteiro" e voltar do navegador levam o valor digitado. **Feito em 13/12** (o botão saiu) | P |
 | 11 | Um aviso visível por parada, o resto no toque | `qa:layout` sem problema. **Feito em 13/12** | P |
 
-### Passo B: refeições e motivos (a partir de 13/12)
+### Passo B: refeições e motivos
 
 O tech lead já fez entrevistas com várias pessoas, e muitos dos bugs corrigidos vieram delas. Novas rodadas ficam para quando o app estiver mais maduro (13/12/2026); o [kit](teste-com-pessoas.md) está pronto. Os itens 6, 7 e 8 saem da fila.
 
@@ -48,20 +48,46 @@ O tech lead já fez entrevistas com várias pessoas, e muitos dos bugs corrigido
 | 9 | Restaurantes menos repetidos: [desenho](desenho-variedade-restaurantes.md) | **Feito em 13/12**; a meta de 60% só em Florianópolis, o resto depende do 14 | M |
 | 13 | Preço e distância da refeição | **Feito em 13/12:** faixa de luxo só em casa revisada como luxo; no dia mais leve, almoço perto da praia | P |
 | 14 | Mais casas de prato típico: Garopaba, Blumenau, Urubici, Bombinhas e BC | **Garopaba feita em 13/12** (71% → 60%). **Blumenau feita em 13/12** (83% → 51%). **Bombinhas, Urubici, Balneário e Florianópolis feitas em 13/12**; limites registrados no CONTEXTO. Só com fonte; nenhum restaurante em mais de 60% dos perfis, ou o limite da cidade registrado | M |
-| 10 | Motivos genéricos viram motivos úteis, junto com o 14, uma cidade por vez | Só com fato que tenha fonte | M |
+| 10 | Motivos genéricos viram motivos úteis | **Parcial:** feito nas casas curadas do item 14; o resto virou o item 19 | M |
 
-### Passo C: praias com estrutura (janeiro)
+## Próximos passos (a partir de 14/12)
+
+A ordem abaixo é a de execução.
+
+### Passo D: guias com as regras novas (14 a 16/12)
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 15 | Guarda-vidas, banheiro e quiosque nas praias principais | Desenho aprovado; só com fonte (Bombeiros, prefeitura) | M/G |
+| 16 | Os roteiros de exemplo dos guias usam as regras novas de refeição. Hoje usam as antigas: "Garopaba em 3 dias", que sai em 14/12, mostra jantar numa lanchonete | Antes e depois de cada guia comparados; o texto do guia não contradiz o roteiro; URL, title e H1 iguais; `seo-critic` e `travel-critic` sem bloqueio | M |
+
+### Passo E: nenhum dia sem refeição (16 a 22/12)
+
+| # | Melhoria | Pronto quando | Tamanho |
+|---|---|---|---|
+| 17 | Refeições vazias. Em 81 dias simulados por perfil: Urubici de luxo, 18 almoços e 18 jantares; outros perfis de Urubici, cerca de 9; Bombinhas de luxo, 12 jantares; Florianópolis de luxo, 9 jantares; Blumenau, cerca de 9 almoços | No máximo 2 por perfil; onde não houver casa com fonte, o roteiro diz o que fazer (cozinhar na pousada, comer no caminho) | M |
+| 18 | Perfil p52, 6% acima do teto (R$ 9.570 para R$ 9.000) | `eval:trips` sem falha, ou o app avisa que não fecha | P |
+
+### Passo F: motivos e dados duvidosos (até 30/12)
+
+| # | Melhoria | Pronto quando | Tamanho |
+|---|---|---|---|
+| 19 | Motivos genéricos que sobraram, do mais mostrado para o menos | Os 10 restaurantes mais sugeridos de cada cidade com motivo próprio e fonte | M |
+| 20 | Dados duvidosos: Pão Saloio (endereço em Lages), Porto do Contrato (ainda funciona?), site errado da Casa da Lagosta, Schornstein duplicada, Casa Negra Trutaria fora da base | Cada um corrigido com fonte ou escondido | P |
+
+Limite conhecido: o Bodegão aparece em 93% dos roteiros simulados de Urubici. Sem mais casas com fonte, a repetição não cai; a Casa Negra ajuda.
+
+### Passo G: praias com estrutura (janeiro)
+
+| # | Melhoria | Pronto quando | Tamanho |
+|---|---|---|---|
+| 15 | Guarda-vidas, banheiro e quiosque nas praias principais, para famílias e idosos | Desenho aprovado antes do código; só com fonte (Bombeiros, prefeitura) | M/G |
 
 Passeio de barco e mergulho ficam para depois.
 
 ## Em paralelo (tech lead)
 
 - **Vídeo 1, "Roteiro em 2 minutos":** já existe, em outro PC do tech lead. Falta publicar.
-- **Google:** pedir a indexação das 8 páginas de [indexacao.md](indexacao.md), copiar a chave do Search Console para este PC (`~/.config/roteirosc/gsc-key.json`) e reler o Search Console em 19/12. Com menos de 35 indexadas, adiar os guias de Blumenau (21 a 25/12).
+- **Google:** pedir a indexação das 7 páginas de [indexacao.md](indexacao.md), copiar a chave do Search Console para este PC (`~/.config/roteirosc/gsc-key.json`) e reler o Search Console em 19/12. Com menos de 35 indexadas, adiar os guias de Blumenau (21 a 25/12).
 - **Receita:** cobrar a Civitatis e decidir sobre o Stay22, hoje o caminho sem tráfego mínimo para comissão de hospedagem.
 
 ## Saiu do plano

@@ -38,6 +38,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 13/12/2026 | Dados: casas curadas com fonte em 6 cidades, no ar. A porcentagem continua 63% | O critério de lacunas segue parcial: ainda há refeições vazias em Urubici, Bombinhas, Florianópolis e Blumenau |
 | 13/12/2026 | Motor: restaurantes menos repetidos e jantar sem lanchonete. A porcentagem continua 69% | Variedade não é critério; o p52 ainda estoura o orçamento |
 | 13/12/2026 | Mobile e desempenho: de 50% para 56% | Medido em produção com CPU 4x mais lenta: maior travada de 212 ms (4 dias) e 318 ms (10 dias) |
 | 13/12/2026 | Motor: p48 resolvido pelo "Me recomende" com orçamento. A porcentagem continua 69% | 79 de 80 perfis; falta o p52 |

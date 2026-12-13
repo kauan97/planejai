@@ -69,7 +69,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 13/12/2026 (8): Bombinhas, Urubici, Balneário e Florianópolis curadas; limite do prato típico (na `main` local, fora do ar)
+### 13/12/2026 (8): Bombinhas, Urubici, Balneário e Florianópolis curadas; limite do prato típico (no ar desde 13/12)
 
 - **Dados:** `cuisine-curated.json` nas quatro cidades (7 casas em Bombinhas, 9 em Urubici e São Joaquim, 4 em Balneário, 6 em Florianópolis), com horários em `HOURS_OVERRIDES`. Onde as fontes divergem, só as horas em que concordam. Quase todas as fontes são agregadores; nada foi confirmado com a casa.
 - **Correções de fato:** o Pequeno Príncipe fecha às 18h ou 19h e era o jantar de boa parte dos roteiros; o Casarão de Urubici é buffet caseiro só no almoço, não cozinha serrana.
@@ -95,7 +95,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Todas as cidades:** tipos de cozinha traduzidos ("german" aparecia em inglês em 12 casas de Blumenau; valor sem tradução some); casa de açaí ou sorvete perde pontos como almoço e jantar; sem programa à tarde, o jantar é perto da hospedagem. As duas últimas só em roteiros novos (`var`).
 - **Pendente:** os roteiros de exemplo dos guias não usam `var`, então ainda podem trazer lanchonete no jantar (Garopaba em 3 dias: Gaudério Lanches). Horário e dia de abertura dessas casas não têm fonte.
 
-### 13/12/2026 (5): preparo do teste e restaurantes menos repetidos (na `main` local, fora do ar)
+### 13/12/2026 (5): preparo do teste e restaurantes menos repetidos (no ar desde 13/12)
 
 - **Kit do teste com pessoas:** [teste-com-pessoas.md](teste-com-pessoas.md), com convite, 3 tarefas e ficha sem nome. Links com `?via=teste-1` a `teste-3`.
 - **Orçamento no Personalizar sem "Aplicar":** o valor entra sozinho 400 ms depois da última tecla, ou na hora ao sair (`budgetFlush`).
