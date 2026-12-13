@@ -48,6 +48,12 @@ describe("short quiz and fine-tuning", () => {
 describe("living Personalizar options (04/12/2026)", () => {
   const keys = (ctx: Parameters<typeof tuneQuiz>[2]) => tuneQuiz("florianopolis", "pt", ctx).map((q) => q.key);
   const base = { adultos: 2, criancas: [] as number[], dias: 4 };
+  it("the full-day option says when the day ends in a bar (tech lead, 13/12/2026)", () => {
+    const full = (ctx: object) => tuneQuiz("florianopolis", "pt", { adultos: 2, criancas: [], idosos: 0, mobilidade: false, pet: false, dias: 5, ...ctx } as never).find((q) => q.key === "folga")!.options.find((o) => o.value === "nao")!.label;
+    expect(full({ ritmo: "intense", noite: ["live_music"] })).toContain("bar após o jantar");
+    expect(full({ ritmo: "balanced", noite: ["live_music"] })).toBe("Não, dias cheios");
+  });
+
   it("each option shows only when it applies to the trip", () => {
     expect(keys(base)).not.toContain("gratis");
     expect(keys({ ...base, categoria: "economico" })).toContain("gratis");

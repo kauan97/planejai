@@ -448,7 +448,7 @@ export const ui: UiText = {
     leaveLodging: (time: string) => `Salida del alojamiento a las ${time}`,
     lightDay: "Día más tranquilo",
     lightDayWhy: "Un solo programa a la mañana, cerca del alojamiento, para descansar en el medio del viaje. ¿Querés algo más ese día? Usá el ＋ Agregar.",
-    lightDayOff: "Prefiero el ritmo normal",
+    lightDayOff: "Prefiero un día completo",
     rainChance: (pct: number) => `${pct}% de probabilidad histórica de lluvia`,
     forecast: (summary: string, min: number, max: number, rain: number | null, mm: number) => `${summary}, ${min}° a ${max}°${rain !== null ? `, ${rain}% de probabilidad de lluvia` : mm >= 1 ? `, ~${Math.round(mm)} mm de lluvia` : ""}`,
     alertShort: (title: string, severity: string) => `Alerta de INMET: ${title.toLowerCase()} (${severity.toLowerCase()})`,

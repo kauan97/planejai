@@ -79,7 +79,7 @@ export const QUIZ: QuizScreen[] = [
     key: "ritmo",
     title: "Qual o ritmo?",
     options: [
-      { value: "intense", label: "Ver tudo", emoji: "⚡", hint: "3 programas por dia" },
+      { value: "intense", label: "Ver tudo", emoji: "⚡", hint: "3 programas por dia, e bar depois do jantar se vocês gostam de sair à noite" },
       { value: "balanced", label: "Equilibrado", emoji: "⚖️", hint: "2 por dia" },
       { value: "relaxed", label: "Sem pressa", emoji: "🐢", hint: "1 por dia" },
     ],
@@ -208,7 +208,7 @@ const WORDS: Record<Lang, QuizWords> = {
       },
       ritmo: {
         title: "¿Qué ritmo?",
-        options: { intense: { label: "Ver todo", hint: "3 actividades por día" }, balanced: { label: "Equilibrado", hint: "2 por día" }, relaxed: { label: "Sin apuro", hint: "1 por día" } },
+        options: { intense: { label: "Ver todo", hint: "3 actividades por día, y bar después de cenar si les gusta salir de noche" }, balanced: { label: "Equilibrado", hint: "2 por día" }, relaxed: { label: "Sin apuro", hint: "1 por día" } },
       },
       horario: { title: "¿Tu horario?", options: { early: "Me levanto temprano", late: "Me acuesto tarde", depends: "Depende del día" } },
       comida: {
@@ -323,7 +323,7 @@ export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt", part
 /** The other 6 questions: the itinerary's "Ajustar o roteiro" panel. */
 /** What the living "Personalizar" options look at (the trip itself): who goes, how they move, how long, how much. */
 export type TuneContext = Party &
-  Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias" | "cozinha" | "semcozinha">> & {
+  Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias" | "cozinha" | "semcozinha" | "ritmo" | "noite">> & {
     /** "Incluir" kinds this destination has curated places for (engine `includeOptions`); none → no "Incluir". */
     includes?: readonly Include[];
     /** Kinds of food with 3+ places here (engine `cuisineOptions`); none → no food questions. */
@@ -364,7 +364,7 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     trilha: { key: "trilha", title: "Trilhas", options: [{ value: "leve", label: "Leves", emoji: "🚶" }, { value: "media", label: "Médias", emoji: "🥾" }, { value: "pesada", label: "Puxadas", emoji: "⛰️" }] },
     dirigir: { key: "dirigir", title: "Dirigir à noite", options: [{ value: "sem_noite", label: "Prefiro evitar", emoji: "🌙" }] },
     soneca: { key: "soneca", title: "Soneca das crianças", options: [{ value: "sim", label: "Pausa depois do almoço", emoji: "😴" }] },
-    folga: { key: "folga", title: "Dia mais leve no meio", options: [{ value: "sim", label: "Quero", emoji: "🛋️" }, { value: "nao", label: "Manter o ritmo", emoji: "🏃" }] },
+    folga: { key: "folga", title: "Dia mais leve no meio", options: [{ value: "sim", label: "Quero", emoji: "🛋️" }, { value: "nao", label: "Não, dias cheios", emoji: "🏃" }] },
     ida: {
       key: "ida",
       title: "Saída de casa",
@@ -429,7 +429,7 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     trilha: { key: "trilha", title: "Senderos", options: [{ value: "leve", label: "Livianos", emoji: "🚶" }, { value: "media", label: "Medios", emoji: "🥾" }, { value: "pesada", label: "Exigentes", emoji: "⛰️" }] },
     dirigir: { key: "dirigir", title: "Manejar de noche", options: [{ value: "sem_noite", label: "Prefiero evitarlo", emoji: "🌙" }] },
     soneca: { key: "soneca", title: "Siesta de los chicos", options: [{ value: "sim", label: "Pausa después del almuerzo", emoji: "😴" }] },
-    folga: { key: "folga", title: "Día más tranquilo en el medio", options: [{ value: "sim", label: "Quiero", emoji: "🛋️" }, { value: "nao", label: "Mantener el ritmo", emoji: "🏃" }] },
+    folga: { key: "folga", title: "Día más tranquilo en el medio", options: [{ value: "sim", label: "Quiero", emoji: "🛋️" }, { value: "nao", label: "No, días completos", emoji: "🏃" }] },
     ida: {
       key: "ida",
       title: "Salida de casa",
@@ -465,6 +465,8 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
   },
 };
 
+const FULL_DAY_WITH_BAR: Record<Lang, string> = { pt: "Não, dias cheios e bar após o jantar", es: "No, días completos y bar después de cenar" };
+
 /** Small kids who still nap: up to 5 years old. */
 const NAP_MAX_AGE = 5;
 
@@ -478,6 +480,7 @@ export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?
   const base = quizFor(destino, lang, ctx).filter((q) => !(CORE_KEYS as readonly string[]).includes(q.key));
   if (!ctx || ctx.dias === undefined) return base;
   const X = TUNE_EXTRA[lang];
+  const bars = ctx.ritmo === "intense" && Boolean(ctx.noite?.includes("live_music") || ctx.noite?.includes("party"));
   const byCar = ctx.chegada === "own_car" || ctx.locomocao === "rental_car" || ctx.locomocao === "own_car";
   return [
     ...base,
@@ -485,7 +488,8 @@ export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?
     ...(destino !== "auto" ? [X.trilha] : []),
     ...(byCar ? [X.dirigir] : []),
     ...(ctx.criancas.some((a) => a <= NAP_MAX_AGE) ? [X.soneca] : []),
-    ...(ctx.dias >= 4 ? [X.folga] : []),
+    // With bars asked for on the "Ver tudo" pace, a full day ends in a bar after dinner: the option says it (tech lead, 13/12/2026).
+    ...(ctx.dias >= 4 ? [bars ? { ...X.folga, options: X.folga.options.map((o) => (o.value === "nao" ? { ...o, label: FULL_DAY_WITH_BAR[lang] } : o)) } : X.folga] : []),
     // "Ida e volta" (08/12/2026): only when there is a trip to make (a local traveler has no leg to time).
     ...(ctx.dias >= 2 && !ctx.local ? [X.ida, X.volta] : []),
     ...(ctx.includes?.length ? [{ ...X.inclui, options: X.inclui.options.filter((o) => ctx.includes!.includes(o.value as Include)) }] : []),
