@@ -1404,7 +1404,7 @@ function slotsFor(t: TripParams, index: number, total: number, arrival: Arrival)
   return slots.length ? slots : ["lunch"];
 }
 
-type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean; last: boolean; light?: boolean; /** Nothing between lunch and dinner: they rest at the lodging and dine near it. */ homeFirst?: boolean };
+type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean; last: boolean; light?: boolean; /** No sunset stop before dinner: they go back to the lodging, rest and dine near it. */ homeFirst?: boolean };
 
 export type BuildOptions = {
   /** Places the traveler rejected ("Trocar"): never suggested again. */
@@ -1567,7 +1567,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const best = D.drafts.get(p.id)?.best_slots;
       return Boolean(best?.length) && !best!.includes("morning") && !(slot === "afternoon" && best!.includes("afternoon"));
     };
-    const open = (p: Candidate) => !knownClosed(p, ctx.weekday, anchorOf(t, slot, ctx.sunsetMin));
+    const anchor = anchorOf(t, slot, ctx.sunsetMin);
+    // A meal needs the house open for another 45 min: dinner at 20h30 where it closes at 21h (Blumenau, 13/12/2026).
+    const open = (p: Candidate) => !knownClosed(p, ctx.weekday, anchor) && !(t.var && role === "meal" && knownClosed(p, ctx.weekday, anchor + 44));
     // Reached by a trail or a boat (not `requires_daylight`: the drafts set it on almost every viewpoint).
     const darkDescent = (p: Candidate) => {
       const access = D.drafts.get(p.id)?.constraints?.access;
@@ -1740,7 +1742,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         return t.criancas.length ? [W.winery, W.wineryKids] : [W.winery];
       case "meal": {
         const from = near ?? base.geo;
-        const nearBase = slot === "dinner" && haversineKm(from, base.geo) <= 8;
+        const nearBase = slot === "dinner" && (haversineKm(from, base.geo) <= 8 || (ctx.homeFirst === true && haversineKm(place.geo, base.geo) <= 8));
         return restaurantWhy(t, place, prevSlot, nearBase ? base.geo : from, nearBase);
       }
     }
@@ -1999,7 +2001,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const weekdayIndex = new Date(`${date}T12:00:00Z`).getUTCDay();
     const sunset = sunsetLocal(date, base.geo.lat, base.geo.lng);
     const slots = daySlots(index, toMinutes(sunset));
-    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, last: index > 0 && index === dates.length - 1 && version.arrival.mode !== "local", light: lightSet.has(index), homeFirst: t.var && slots.includes("morning") && !slots.includes("afternoon") && !slots.includes("sunset") };
+    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, last: index > 0 && index === dates.length - 1 && version.arrival.mode !== "local", light: lightSet.has(index) };
     ctxs.push(ctx);
     // Tickets: day 1 starts after landing, the transfer and check-in; the last day ends in time to leave.
     const dayPins = pins[index]?.stops.length === slots.length ? pins[index] : undefined;
@@ -2118,6 +2120,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const role: Role = slot === "lunch" || slot === "dinner" ? "meal" : slot === "sunset" ? "sunset" : "night";
       // Lunch on the way to the classic of the afternoon (Vila Germânica), not back across town.
       const beforeAfternoon = slot === "lunch" ? (byId.get(anchorAt.get(slotKey(index, "afternoon")) ?? "")?.geo ?? null) : null;
+      // Hours between the last visit and dinner (Pomerode at 16h, dinner at 20h30, lodging 30 km away): home first.
+      // After a sunset or a full-day park they go straight to dinner. Kept in `ctx`, so "Trocar" looks in the same place.
+      if (slot === "dinner") ctx.homeFirst = t.var && stops.length > 0 && !stops.some((s) => s.slot === "sunset" || s.fullDay);
       add(slot, role, pick(specFor(role, slot, ctx, here), taken, beforeAfternoon));
     });
 

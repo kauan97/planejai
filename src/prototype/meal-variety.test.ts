@@ -76,6 +76,18 @@ describe("restaurants drawn among almost equal ones (docs/desenho-variedade-rest
         }
   });
 
+  it("no dinner at a house that closes right after, nor in the other town hours after the last visit", () => {
+    for (const de of ORIGINS) {
+      const it = build(trip({ destino: "blumenau", de }));
+      for (const d of it.days) {
+        const dinner = d.stops.find((s) => s.slot === "dinner");
+        if (!dinner) continue;
+        if (dinner.start === "20:30") expect(dinner.place.id, de).not.toBe("currywurst"); // closes at 21h
+        if (d.stops.length > 1 && !d.stops.some((s) => s.slot === "sunset" || s.fullDay)) expect(dinner.place.region, `${de} ${d.date}`).not.toBe("pomerode");
+      }
+    }
+  });
+
   it("with nothing between lunch and dinner, the dinner is near the lodging, not where the morning was", () => {
     const it = build(trip({ destino: "garopaba", dias: 4, mes: 5, idosos: 2, ritmo: "relaxed" }));
     const far = it.days.filter((d) => !d.stops.some((s) => s.slot === "afternoon" || s.slot === "sunset")).flatMap((d) => d.stops.filter((s) => s.slot === "dinner"));

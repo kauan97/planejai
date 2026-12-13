@@ -69,7 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 13/12/2026 (6): casas de Garopaba curadas e refeições (na `main` local, fora do ar)
+### 13/12/2026 (7): Blumenau curada e jantar perto da hospedagem (na `main` local, fora do ar)
+
+- **Blumenau e Pomerode:** 7 casas em `data/blumenau/cuisine-curated.json`. O restaurante mais repetido caiu de 83% para 51% (270 roteiros). Quase todo o ganho na Vila Germânica vem do Alemão Batata; Rancho Lemke, Wunderwald, Mundo Antigo, Abendbrothaus e Bierhaus ficam mais longe ou abrem poucos dias e quase não entram sozinhos (aparecem no "Trocar" e na busca).
+- **Horários:** Abendbrothaus só no domingo, no almoço e com reserva; Bierhaus de terça a sexta no almoço (os únicos dias em que as fontes concordam).
+- **Motor, todas as cidades, só roteiro novo (`var`):** sem pôr do sol nem parque de dia inteiro, o jantar é perto da hospedagem (antes, Pomerode às 16h e jantar lá às 20h30, a 30 km da cama); refeição só em casa aberta por mais 45 minutos. As outras cidades mantiveram a mesma repetição.
+- **Não usado:** Schornstein (a casa entra duas vezes nos dados e a avaliação mais recente é ruim).
+- **Pendente:** restaurante sem horário conhecido entra sem aviso de "confira".
+
+### 13/12/2026 (6): casas de Garopaba curadas e refeições (no ar desde 13/12)
 
 - **`data/<destino>/cuisine-curated.json`** (opcional, validado): tipo de cozinha e, quando a fonte diz algo útil, o motivo. O motivo curado abre a lista e tira a linha "Cozinha: …" (só em português). Entraram 6 casas de Garopaba e Rosa. **Fontes fracas** (agregadores): motivo só com o que foi lido.
 - **Ficaram de fora:** Bistrô Pedra da Vigia (consta como fechado), Urucum (fechado por um tempo) e Setenta e Sete (dados contraditórios).

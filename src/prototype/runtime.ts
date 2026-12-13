@@ -363,7 +363,8 @@ function overtureLodging(dir: string, neighborhoods: { id: string; region: strin
 const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
   // Cristo Luz (13/12/2026): Civitatis and Grupo Dicas agree on 16h to midnight; Sunday may open earlier.
   "balneario-camboriu": { "complexo-turistico-cristo-luz": "Mo-Su 16:00-24:00" },
-  blumenau: { spitzkopf: "Sa,Su 08:00-12:30" },
+  // Abendbrothaus: three guides agree on Sunday lunch only. Bierhaus: the sources disagree; only the days all of them give (13/12/2026).
+  blumenau: { spitzkopf: "Sa,Su 08:00-12:30", "restaurante-abendbrothaus": "Su 11:30-15:30", "setor-4-eisenbahn-bierhaus": "Tu-Fr 11:30-14:30" },
   urubici: { "vinicola-villaggio-bassetti": "Tu-Sa 09:00-17:00", "winery-leone-di-venezia": "Tu-Sa 11:00-15:00", "vinicola-perico": "Tu-Sa 11:00-16:00" },
 };
 

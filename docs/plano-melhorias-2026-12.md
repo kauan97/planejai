@@ -47,7 +47,7 @@ O tech lead já fez entrevistas com várias pessoas, e muitos dos bugs corrigido
 |---|---|---|---|
 | 9 | Restaurantes menos repetidos: [desenho](desenho-variedade-restaurantes.md) | **Feito em 13/12**; a meta de 60% só em Florianópolis, o resto depende do 14 | M |
 | 13 | Preço e distância da refeição | **Feito em 13/12:** faixa de luxo só em casa revisada como luxo; no dia mais leve, almoço perto da praia | P |
-| 14 | Mais casas de prato típico: Garopaba, Blumenau, Urubici, Bombinhas e BC | **Garopaba feita em 13/12** (71% → 60%). Só com fonte; nenhum restaurante em mais de 60% dos perfis, ou o limite da cidade registrado | M |
+| 14 | Mais casas de prato típico: Garopaba, Blumenau, Urubici, Bombinhas e BC | **Garopaba feita em 13/12** (71% → 60%). **Blumenau feita em 13/12** (83% → 51%). Só com fonte; nenhum restaurante em mais de 60% dos perfis, ou o limite da cidade registrado | M |
 | 10 | Motivos genéricos viram motivos úteis, junto com o 14, uma cidade por vez | Só com fato que tenha fonte | M |
 
 ### Passo C: praias com estrutura (janeiro)

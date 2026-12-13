@@ -1,0 +1,111 @@
+[
+  {
+    "id": "choperia-alemao-batata",
+    "cuisine": "german",
+    "why": "Batata recheada e chope num salão de estilo alemão, no Parque Vila Germânica.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1439847/alemo-batata-choperia",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "moinho-do-vale-restaurante",
+    "cuisine": "regional",
+    "why": "Cozinha regional com vista para o rio Itajaí-Açu.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://guia.melhoresdestinos.com.br/restaurantes-em-blumenau-211-2700-p.html",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "rancho-lemke",
+    "cuisine": "german",
+    "why": "Marreco e joelho de porco numa casa antiga da Rota do Enxaimel.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/onde-os-chefs-comem-com-heiko-grabolle-do-biergarten-em-pomerode/",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/2831036/restaurante-rancho-lemke",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-abendbrothaus",
+    "cuisine": "german",
+    "why": "Marreco recheado numa casa enxaimel da Vila Itoupava. Só atende com reserva.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1199809/abendbrothaus",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/blumenau/abendbrothaus",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.queroviajarmais.com/restaurantes-em-blumenau/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-pousada-rural-mundo-antigo",
+    "cuisine": "german",
+    "why": "Marreco recheado numa hospedagem rural, só em fins de semana e feriados.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/onde-os-chefs-comem-com-heiko-grabolle-do-biergarten-em-pomerode/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-wunderwald",
+    "cuisine": "german;international",
+    "why": "Marreco recheado e goulash numa casa enxaimel do Testo Central, em Pomerode.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://www.cnnbrasil.com.br/viagemegastronomia/gastronomia/onde-os-chefs-comem-com-heiko-grabolle-do-biergarten-em-pomerode/",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://guia.melhoresdestinos.com.br/restaurantes-em-blumenau-211-2700-p.html",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "setor-4-eisenbahn-bierhaus",
+    "cuisine": "german",
+    "why": "Buffet alemão no almoço, com spätzle e marreco, no Parque Vila Germânica.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1454958",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.queroviajarmais.com/restaurantes-em-blumenau/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  }
+]
