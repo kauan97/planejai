@@ -23,7 +23,7 @@ import { haversine } from "../data/import/origins";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
 /** OSM tags read by engine.ts and the screens. Add a key here when new code reads it. */
-/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" | "nightclub" | "winery_visit" (experiences.json); `roteirosc:cuisine` = "name" when `cuisine` came from the name (cuisine-name.ts), "curated" when from cuisine-curated.json, whose reason is `roteirosc:why`. */
+/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" | "nightclub" | "winery_visit" (experiences.json); `roteirosc:cuisine` = "name" when `cuisine` came from the name (cuisine-name.ts), "curated" when from cuisine-curated.json, whose reason is `roteirosc:why`; `roteirosc:hours` when the hours come from HOURS_OVERRIDES, not OSM. */
 export const RUNTIME_TAGS = [
   "amenity",
   "contact:instagram",
@@ -33,6 +33,7 @@ export const RUNTIME_TAGS = [
   "roteirosc:sunset",
   "roteirosc:cuisine",
   "roteirosc:why",
+  "roteirosc:hours",
   "cuisine",
   "diet:vegan",
   "diet:vegetarian",
@@ -259,7 +260,7 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   if (closed.size) for (const kind of Object.keys(places)) places[kind] = places[kind]!.filter((p) => !closed.has(p.id));
   // Hours we checked on the web when OSM has none (the engine's open() then keeps the place off the wrong days).
   const hours = HOURS_OVERRIDES[dir.split("/").pop() ?? ""] ?? {};
-  for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (hours[p.id] ? { ...p, tags: { ...p.tags, opening_hours: hours[p.id]! } } : p));
+  for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (hours[p.id] ? { ...p, tags: { ...p.tags, opening_hours: hours[p.id]!, "roteirosc:hours": "guides" } } : p));
   const sunsetSpots = new Set(SUNSET_SPOTS[dir.split("/").pop() ?? ""] ?? []);
   if (sunsetSpots.size) places.attraction = (places.attraction ?? []).map((p) => (sunsetSpots.has(p.id) ? { ...p, tags: { ...p.tags, "roteirosc:sunset": "yes" } } : p));
   const photosPath = join(dir, "photos.json");
@@ -297,6 +298,9 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
     const cuisine = cuisineFromName(p.name);
     return cuisine ? { ...p, tags: { ...p.tags, cuisine, "roteirosc:cuisine": "name" } } : p;
   });
+
+  // "Name | What it serves | Where": only the name on screen (the cuisine was already read from the whole of it).
+  for (const kind of ["restaurant", "bar"]) places[kind] = (places[kind] ?? []).map((p) => (p.name.includes(" | ") ? { ...p, name: p.name.split(" | ")[0]!.trim() || p.name } : p));
 
   // Sweets: Overture ice cream/gelato/açaí confirmed by Foursquare (two sources), never one closed.
   const confirmedSweets = new Set(Object.keys(foursquareOf(dir)?.overture_confirmed ?? {}));
@@ -362,10 +366,20 @@ function overtureLodging(dir: string, neighborhoods: { id: string; region: strin
  */
 const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
   // Cristo Luz (13/12/2026): Civitatis and Grupo Dicas agree on 16h to midnight; Sunday may open earlier.
-  "balneario-camboriu": { "complexo-turistico-cristo-luz": "Mo-Su 16:00-24:00" },
+  "balneario-camboriu": { "complexo-turistico-cristo-luz": "Mo-Su 16:00-24:00", "casa-do-camarao-centro": "We-Mo 11:00-23:30", "casa-da-lagosta": "Mo-Su 11:00-22:00" },
   // Abendbrothaus: three guides agree on Sunday lunch only. Bierhaus: the sources disagree; only the days all of them give (13/12/2026).
   blumenau: { spitzkopf: "Sa,Su 08:00-12:30", "restaurante-abendbrothaus": "Su 11:30-15:30", "setor-4-eisenbahn-bierhaus": "Tu-Fr 11:30-14:30" },
-  urubici: { "vinicola-villaggio-bassetti": "Tu-Sa 09:00-17:00", "winery-leone-di-venezia": "Tu-Sa 11:00-15:00", "vinicola-perico": "Tu-Sa 11:00-16:00" },
+  // Days and hours each page gives; Tatuíra only publishes Thursday to Sunday (13/12/2026).
+  bombinhas: { "restaurante-e-petiscaria-casa-da-lagosta": "Su-Th 11:00-17:00; Fr,Sa 11:00-22:00", "especiarias-do-mar": "We-Mo 11:30-16:00", "tatuira-petisqueira": "Th-Sa 11:30-22:00; Su 11:30-20:00", "berro-d-agua": "Su-Fr 10:00-23:00; Sa 10:00-16:30", "cesar-restaurante": "Mo-Su 11:30-23:00" },
+  // Pequeno Príncipe closes at 18h–19h (it was the dinner of most trips); where sources disagree, only the hours they share.
+  floripa: {
+    "pequeno-principe": "Su 10:30-18:30; Mo-Th 10:30-18:00; Fr,Sa 10:30-19:00", "bar-do-arante": "Mo-Su 11:30-17:00", ostradamus: "Tu-Sa 12:00-22:30; Su 12:00-17:00",
+    "rancho-acoriano-ribeirao-da-ilha": "Mo-Sa 11:00-23:00; Su 11:00-16:00", "trapiche-das-ostras": "Tu-Su 11:30-16:30", "muqueca-da-ilha": "Tu-Fr 10:30-23:00; Sa 10:00-23:00; Su 10:00-17:00",
+  },
+  urubici: {
+    casarao: "Mo-Fr 11:30-14:30; Sa,Su 11:30-15:00", "bodegao-da-serra": "Fr-We 11:30-21:00", "restaurante-la-fondue-muller": "Mo 18:00-22:30; Tu-Th 18:30-22:30; Fr 18:30-23:00; Sa,Su 18:00-23:00",
+    "restaurante-chateau-du-valle": "Mo-Th 18:00-22:00; Fr,Sa 18:00-23:00", montes: "Tu-Fr 12:00-15:00,19:00-22:00; Sa 12:00-22:00; Su 12:00-15:00", "rancho-urubici": "We-Mo 09:00-17:00",
+    "vinicola-villaggio-bassetti": "Tu-Sa 09:00-17:00", "winery-leone-di-venezia": "Tu-Sa 11:00-15:00", "vinicola-perico": "Tu-Sa 11:00-16:00" },
 };
 
 /**

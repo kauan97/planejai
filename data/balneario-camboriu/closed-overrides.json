@@ -1,0 +1,12 @@
+[
+  {
+    "id": "costao-de-laranjeiras",
+    "tipo": "permanente",
+    "motivo": "O Wanderlog mostra \"Permanently closed\"; nenhuma outra fonte confirma que abriu.",
+    "fonte": {
+      "url": "https://wanderlog.com/place/details/1032569",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
+  }
+]

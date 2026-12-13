@@ -76,6 +76,21 @@ describe("restaurants drawn among almost equal ones (docs/desenho-variedade-rest
         }
   });
 
+  it("a luxury trip dines at curated houses instead of having no dinner", () => {
+    for (const destino of ["balneario-camboriu", "bombinhas"] as const) {
+      const it = build(trip({ destino, categoria: "luxo", ocasiao: "honeymoon", dias: 4, mes: 5 }));
+      for (const d of it.days.slice(1, -1)) expect(d.stops.some((s) => s.slot === "dinner"), `${destino} ${d.date}`).toBe(true);
+    }
+  });
+
+  it("the city's dish fills about half of the days, not every meal", () => {
+    const dish = localFactsOf("urubici").signatureCuisine!;
+    for (const de of ORIGINS) {
+      const places = meals(build(trip({ destino: "urubici", de, dias: 5 }))).map((s) => s.place);
+      expect(places.filter((p) => dish.test(p.tags.cuisine ?? "")).length, de).toBeLessThan(places.length - 1);
+    }
+  });
+
   it("no dinner at a house that closes right after, nor in the other town hours after the last visit", () => {
     for (const de of ORIGINS) {
       const it = build(trip({ destino: "blumenau", de }));

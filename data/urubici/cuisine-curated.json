@@ -1,0 +1,110 @@
+[
+  {
+    "id": "bodegao-da-serra",
+    "cuisine": "trout;fondue;regional",
+    "why": "Truta com pinhão e fondue de queijo, num salão com carta de vinhos.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1181169",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "casarao",
+    "cuisine": "brazilian",
+    "why": "Buffet de comida caseira, só no almoço, com decoração de madeira de demolição.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1534569",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cristal-de-gelo-foundue-e-restaurante",
+    "cuisine": "fondue",
+    "why": "Sequência de fondue de queijo, carne e chocolate, em São Joaquim.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209024/restaurants",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "montes",
+    "cuisine": "international",
+    "why": "Truta, risotos e carnes num salão rústico que costuma lotar: reserve.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1181168",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "rancho-urubici",
+    "cuisine": "brazilian",
+    "why": "Buffet por quilo com mesas do lado de fora, na rodovia.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/urubici/rancho-urubici",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-chateau-du-valle",
+    "cuisine": "fondue;trout",
+    "why": "Sequência de fondue e truta empanada, com carta de vinhos. Reserve no fim de semana.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/2835126",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-la-fondue-muller",
+    "cuisine": "fondue;trout",
+    "why": "Sequência de fondue num salão rústico com lareira. Reserve antes.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1181159/restaurante-la-fondue-m%C3%BCller",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-morro-da-igreja",
+    "cuisine": "brazilian",
+    "why": "Buffet de comida caseira num ambiente simples.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/7096060/restaurante-morro-da-igreja",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-pequeno-bosque",
+    "cuisine": "italian;regional",
+    "why": "Cozinha italiana e entrevero, prato da serra, no centro de São Joaquim.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209024/restaurants",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  }
+]

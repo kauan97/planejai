@@ -1,0 +1,49 @@
+[
+  {
+    "id": "casa-da-lagosta",
+    "cuisine": "seafood",
+    "why": "Lagosta e camarão na Avenida Atlântica, perto da praia.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1199851/casa-da-lagosta",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "casa-do-camarao-centro",
+    "cuisine": "seafood",
+    "why": "Frutos do mar com vista para o mar, na Avenida Atlântica. Tem área infantil.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1472347/casa-do-camar%C3%A3o-centro",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "o-pharol",
+    "cuisine": "seafood",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "porto-camaroes",
+    "cuisine": "seafood",
+    "why": "Camarão e moqueca num terraço de frente para o mar, na Avenida Atlântica.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1158697/porto-camar%C3%B5es",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  }
+]

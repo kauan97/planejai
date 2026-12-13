@@ -69,13 +69,23 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 13/12/2026 (7): Blumenau curada e jantar perto da hospedagem (na `main` local, fora do ar)
+### 13/12/2026 (8): Bombinhas, Urubici, Balneário e Florianópolis curadas; limite do prato típico (na `main` local, fora do ar)
+
+- **Dados:** `cuisine-curated.json` nas quatro cidades (7 casas em Bombinhas, 9 em Urubici e São Joaquim, 4 em Balneário, 6 em Florianópolis), com horários em `HOURS_OVERRIDES`. Onde as fontes divergem, só as horas em que concordam. Quase todas as fontes são agregadores; nada foi confirmado com a casa.
+- **Correções de fato:** o Pequeno Príncipe fecha às 18h ou 19h e era o jantar de boa parte dos roteiros; o Casarão de Urubici é buffet caseiro só no almoço, não cozinha serrana.
+- **Fora dos roteiros:** Costão de Laranjeiras e Restaurante Estância (constam como fechados) e Moon Gastrobar (fechado por um tempo; reconferir até 13/03/2027), em `closed-overrides.json`.
+- **Motor (só roteiro novo, `var`):** o bônus do prato típico vale para metade dos dias (mínimo de 2 refeições); depois as outras casas competem com margem maior no sorteio. Beach club não é refeição com criança nem fora do verão. Jantar de luxo aceita casa curada: na lua de mel em Balneário, 54 de 81 dias ficavam sem jantar, e agora 1.
+- **Horário:** restaurante sem horário conhecido diz "Confira o horário antes de ir" no "Por que aqui?" e no PDF; horário vindo de guia não é mais atribuído ao OpenStreetMap.
+- **Limites que ficam:** Bodegão da Serra (93%, a única casa típica de Urubici aberta no almoço), Concha das Ostras (70%) e Pequeno Príncipe (63%, o único de frutos do mar curado no Campeche).
+- **A conferir:** Pão Saloio está em São Joaquim nos dados, mas o endereço achado é de Lages; Porto do Contrato (uma fonte diz desativado, outra o lista em abril de 2026); o site da "Casa da Lagosta" de Bombinhas (`casa-da-lagosta`) é o da casa de Balneário.
+
+### 13/12/2026 (7): Blumenau curada e jantar perto da hospedagem (no ar desde 13/12)
 
 - **Blumenau e Pomerode:** 7 casas em `data/blumenau/cuisine-curated.json`. O restaurante mais repetido caiu de 83% para 51% (270 roteiros). Quase todo o ganho na Vila Germânica vem do Alemão Batata; Rancho Lemke, Wunderwald, Mundo Antigo, Abendbrothaus e Bierhaus ficam mais longe ou abrem poucos dias e quase não entram sozinhos (aparecem no "Trocar" e na busca).
 - **Horários:** Abendbrothaus só no domingo, no almoço e com reserva; Bierhaus de terça a sexta no almoço (os únicos dias em que as fontes concordam).
 - **Motor, todas as cidades, só roteiro novo (`var`):** sem pôr do sol nem parque de dia inteiro, o jantar é perto da hospedagem (antes, Pomerode às 16h e jantar lá às 20h30, a 30 km da cama); refeição só em casa aberta por mais 45 minutos. As outras cidades mantiveram a mesma repetição.
 - **Não usado:** Schornstein (a casa entra duas vezes nos dados e a avaliação mais recente é ruim).
-- **Pendente:** restaurante sem horário conhecido entra sem aviso de "confira".
+- **Resolvido em (8):** restaurante sem horário conhecido entrava sem aviso de "confira".
 
 ### 13/12/2026 (6): casas de Garopaba curadas e refeições (no ar desde 13/12)
 

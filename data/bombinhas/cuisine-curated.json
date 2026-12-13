@@ -1,0 +1,106 @@
+[
+  {
+    "id": "berro-d-agua",
+    "cuisine": "seafood",
+    "why": "Frutos do mar com mesas de frente para o mar, em Zimbros.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/bombinhas/berro-dagua-3",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viciadaemviajar.com/bombinhas-sc-veja-onde-comer/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cesar-restaurante",
+    "cuisine": "seafood",
+    "why": "Paella, moqueca e anchova grelhada à beira-mar, em Bombas.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/bombinhas/cesar-25",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "concha-das-ostras",
+    "cuisine": "seafood",
+    "why": "Frutos do mar à beira-mar, no Centro de Bombinhas.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/bombinhas/concha-das-ostras",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "delicias-do-mar",
+    "cuisine": "seafood",
+    "why": "Camarão, moqueca e paella de frente para o mar, em Bombas.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/bombinhas/delicias-do-mar-8",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viciadaemviajar.com/bombinhas-sc-veja-onde-comer/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "especiarias-do-mar",
+    "cuisine": "seafood",
+    "why": "Sequência de camarão e paella à beira-mar, só no almoço.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/bombinhas/especiarias-do-mar",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-petiscaria-casa-da-lagosta",
+    "cuisine": "seafood",
+    "why": "Lagosta, camarão e sequências de frutos do mar, com deck quase na areia.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "http://www.casadalagostabombinhas.com.br/",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viciadaemviajar.com/bombinhas-sc-veja-onde-comer/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "tatuira-petisqueira",
+    "cuisine": "seafood",
+    "why": "Frutos do mar de frente para o pôr do sol, no Canto Grande.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "http://www.tatuirapetisqueira.com.br/",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.viciadaemviajar.com/bombinhas-sc-veja-onde-comer/",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  }
+]

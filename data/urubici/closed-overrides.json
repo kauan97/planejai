@@ -1,0 +1,23 @@
+[
+  {
+    "id": "restaurante-estancia",
+    "tipo": "permanente",
+    "motivo": "Duas listas do Wanderlog mostram \"Permanently Closed\" (Av. Adolfo Konder, 1844).",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/64961",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "moon-gastrobar-drinks-e-gastronomia-em-urubici",
+    "tipo": "reforma",
+    "motivo": "Consta como temporariamente fechado, sem data de volta. Conferir de novo em março.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/38187/most-famous-restaurants-in-urubici",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-13",
+    "ate": "2027-03-13"
+  }
+]

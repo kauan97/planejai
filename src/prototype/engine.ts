@@ -1006,6 +1006,8 @@ const plainName = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036
 const SNACK_NAME = /dog\b|\bdogao|\blanches?\b|\blanchonete|\bpaste(l|lao|laria|is)\b|\bpadaria|\bpanificadora|\bpao\b/;
 /** Açaí and ice cream shops are a snack, not lunch or dinner. */
 const SWEET_NAME = /\bacai(go|teria|ts)?\b|\bsorvet|\bgelat/;
+/** Beach clubs: a summer party by day, not a meal in the low season nor with children (13/12/2026). */
+const BEACH_CLUB = /\bbeach club\b|cafe de la musique|\bammo beach\b/;
 /** The house's name without the kind of place: "Restaurante Casa do Camarão" and "Casa do Camarão - Centro". */
 const brandOf = (name: string) => plainName(name).replace(/\b(restaurante|pizzaria|churrascaria|bar|grill)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const sameBrand = (a: string, b: string) => b.length >= 6 && (a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `));
@@ -1013,7 +1015,7 @@ const sameBrand = (a: string, b: string) => b.length >= 6 && (a === b || a.start
 const isVegFriendly = (p: Candidate) =>
   p.tags["diet:vegetarian"] === "yes" || p.tags["diet:vegetarian"] === "only" || p.tags["diet:vegan"] === "yes" || /vegetarian|vegan/.test(p.tags.cuisine ?? "");
 
-function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false, liked = false): number | null {
+function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false, liked = false, signatureFull = false): number | null {
   const cuisine = p.tags.cuisine ?? "";
   // Cafés are not a main meal; a fast-food chain is never the engine's pick (searchable, see quality.ts).
   if ((slot === "lunch" || slot === "dinner") && isCafe(p)) return null;
@@ -1031,7 +1033,7 @@ function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false,
   const facts = localFactsOf(D.destination.id as DestinationId);
   const signature = facts.signatureCuisine?.test(cuisine);
   if (facts.plainMeal?.has(p.id)) s -= 5;
-  if (signature && !(tight && cuisineFactor(cuisine, false) > 1)) s += facts.signatureWeight ?? 5;
+  if (signature && !(tight && cuisineFactor(cuisine, false) > 1)) s += (facts.signatureWeight ?? 5) - (signatureFull ? 5 : 0);
   return s;
 }
 
@@ -1162,6 +1164,8 @@ function rankIn(
 
 /** How far below the best one (in points; 1.2 = 1 km) a restaurant can be and still enter the draw. Calibrated on the 80 profiles. */
 const DRAW_MARGIN = 3;
+/** Once the city's dish had its days, any nearby house will do: a wider draw (Urubici, 13/12/2026). */
+const DRAW_MARGIN_FREE = 5;
 /** And never this much farther than the best one, in a straight line. */
 const DRAW_EXTRA_KM = 1.5;
 
@@ -1197,14 +1201,15 @@ function hoursNote(p: Candidate, open: boolean | null): string {
   const H = X.hours;
   if (OUTDOORS(p)) return p.kind === "trail" ? H.trailBack : "";
   const raw = p.tags.opening_hours;
-  // Unknown hours: no line per item (the "Antes de ir" checklist covers it once).
-  if (!raw) return "";
+  // Unknown hours: a restaurant says so inside "Por que aqui?" (13/12/2026); for the rest, the "Antes de ir" checklist covers it once.
+  if (!raw) return p.kind === "restaurant" ? H.check : "";
   const plain = describeOpeningHours(raw, L);
   if (!plain) return H.check;
   const hours = plain.charAt(0).toUpperCase() + plain.slice(1);
-  if (open === true) return H.open(hours);
-  if (open === false) return H.maybeClosed(hours);
-  return H.plain(hours);
+  const source = p.tags["roteirosc:hours"] ? H.guides : "OpenStreetMap";
+  if (open === true) return H.open(hours, source);
+  if (open === false) return H.maybeClosed(hours, source);
+  return H.plain(hours, source);
 }
 
 const hoursCache = new Map<string, WeekHours | null>();
@@ -1448,6 +1453,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const climate = D.climate.find((c) => c.region === baseRegion && c.month === month) ?? D.climate.find((c) => c.region === version.region && c.month === month) ?? null;
   const windFrom = climate?.wind_from ?? null;
   const used = new Set(skip);
+  /**
+   * The city's dish in half of the days (two meals at least), then the other houses compete (13/12/2026): with no
+   * limit, every trip to Urubici went through the same four trout and fondue houses.
+   */
+  let signatureMeals = 0;
+  const signatureFull = () => t.var && signatureMeals >= Math.max(2, Math.ceil(t.dias / 2));
   const cuisineUses = new Map<string, number>();
   // "O que vocês gostam de comer" (09/12/2026): one dinner a day follows the taste, on at most half of the nights,
   // so a family that loves sushi does not get sushi every night. `dayNow` is the day being built.
@@ -1493,7 +1504,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     if (fit === undefined) {
       const draft = D.drafts.get(p.id);
       // Luxo dinner only from reviewed drafts: an unreviewed OSM restaurant may be a snack bar (tech lead, 05/12/2026).
-      fit = !draft ? (version.category === "luxo" && slot === "dinner" ? null : 0) : draftBlocks(t, draft, fitOf(slot, p)) ? null : draftBonus(profile, draft, slot);
+      // A curated house (cuisine-curated.json) was read about on the web, so it fills that gap instead of an empty dinner
+      // (13/12/2026: two of three luxury dinners in Balneário were empty). Its price range stays the house's own.
+      const known = t.var && version.category === "luxo" && p.tags["roteirosc:cuisine"] === "curated";
+      const fitFor = known ? { ...fitOf(slot, p), category: "conforto" as const } : fitOf(slot, p);
+      const blocked = draft ? draftBlocks(t, draft, fitOf(slot, p)) !== null && draftBlocks(t, draft, fitFor) !== null : false;
+      fit = !draft ? (version.category === "luxo" && slot === "dinner" && !known ? null : 0) : blocked ? null : draftBonus(profile, draft, slot);
       fitCache.set(key, fit);
     }
     return fit;
@@ -1621,7 +1637,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         // Variety: each earlier meal of the same cuisine costs 2 points (three pizzerias in a row, Blumenau, 05/12/2026).
         const repeat = (p: Candidate) => 2 * (cuisineUses.get(cuisineFamily(p.tags.cuisine) ?? "") ?? 0);
         const score = (p: Candidate) => {
-          const s = open(p) ? restaurantScore(t, p, slot, tightBudget, likedOpen(slot)) : null;
+          const s = open(p) ? restaurantScore(t, p, slot, tightBudget, likedOpen(slot), signatureFull()) : null;
           return withBase(slot, p, s === null ? null : s - repeat(p) - (t.var ? misfit(slot, p) : 0));
         };
         const draw = t.var ? drawMeals(slot) : undefined;
@@ -1656,7 +1672,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const other = id === p.id ? undefined : byId.get(id);
       return other?.kind === "restaurant" && sameBrand(brand, brandOf(other.name));
     });
-    return (sweet || (snack && (slot === "dinner" || version.category === "luxo")) ? 8 : 0) + (slot === "dinner" && best.length > 0 && !best.includes("dinner") ? 8 : 0) + (sameHouse ? 12 : 0);
+    return (sweet || (snack && (slot === "dinner" || version.category === "luxo")) ? 8 : 0) + (slot === "dinner" && best.length > 0 && !best.includes("dinner") ? 8 : 0) + (sameHouse ? 12 : 0) + (BEACH_CLUB.test(plainName(p.name)) && (t.criancas.length > 0 || month > 3 && month < 12) ? 8 : 0);
   };
 
   /**
@@ -1674,7 +1690,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         ...t.comida.map((style) => CUISINE_FOR[style]?.test(cuisine) ?? false),
         likedOpen(slot) && t.cozinha.some((kind) => cuisineIs(p, kind)),
         isVegFriendly(p) && (t.restricoes.includes("vegetarian") || t.restricoes.includes("vegan")),
-        signature?.test(cuisine) ?? false,
+        !signatureFull() && (signature?.test(cuisine) ?? false),
       ];
     };
     const best = wanted(top.place);
@@ -1684,7 +1700,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     };
     const km = (p: Candidate) => (near ? haversineKm(near, p.geo) : 0);
     const price = (p: Candidate) => cuisineFactor(p.tags.cuisine ?? "", false);
-    const close = ranked.filter((o) => top.score - o.score <= DRAW_MARGIN && asGood(o.place) && km(o.place) <= km(top.place) + DRAW_EXTRA_KM && (!tightBudget || price(o.place) <= price(top.place)));
+    const close = ranked.filter((o) => top.score - o.score <= (signatureFull() ? DRAW_MARGIN_FREE : DRAW_MARGIN) && asGood(o.place) && km(o.place) <= km(top.place) + DRAW_EXTRA_KM && (!tightBudget || price(o.place) <= price(top.place)));
     const order = new Map(close.map((o) => [o.place.id, hashOf(`${seed}|${o.place.id}`)]));
     const first = close.reduce((a, b) => (order.get(b.place.id)! > order.get(a.place.id)! ? b : a));
     return [first, ...ranked.filter((o) => o !== first)];
@@ -2015,6 +2031,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (!place) return;
       used.add(place.id);
       const family = slot === "lunch" || slot === "dinner" ? cuisineFamily(place.tags.cuisine) : null;
+      if ((slot === "lunch" || slot === "dinner") && localFactsOf(D.destination.id as DestinationId).signatureCuisine?.test(place.tags.cuisine ?? "")) signatureMeals++;
       if (family) cuisineUses.set(family, (cuisineUses.get(family) ?? 0) + 1);
       // The taste the traveler gave: say it on the dinner that follows it, or once that none is near.
       let liked: Cuisine | undefined;
