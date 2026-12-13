@@ -258,6 +258,8 @@ export function RoteiroTour({
     markSeen();
     setIndex(0);
     setBox(null);
+    // Starts hidden in the middle (wide screens) and glides to its first place, like the light.
+    setPlace(isPhone() ? { side: "sheet-bottom" } : { side: "below", top: window.innerHeight / 2 - 115, left: window.innerWidth / 2 - 200 });
     return () => {
       window.dispatchEvent(new CustomEvent(TOUR_MENU_EVENT, { detail: false }));
       window.dispatchEvent(new CustomEvent(TOUR_PIN_EVENT, { detail: false }));
@@ -531,7 +533,7 @@ export function RoteiroTour({
         data-ready={box && !box.shape ? true : undefined}
         style={
           box
-            ? { top: box.y, left: box.x, width: box.w, height: box.h }
+            ? { transform: `translate(${box.x}px, ${box.y}px)`, width: box.w, height: box.h }
             : undefined
         }
       />
@@ -560,7 +562,8 @@ export function RoteiroTour({
         className={s.tourCard}
         data-side={place.side}
         data-final={final || undefined}
-        style={floating ? { top: place.top, left: place.left } : undefined}
+        data-ready={box ? true : undefined}
+        style={floating ? { transform: `translate(${place.left}px, ${place.top}px)` } : undefined}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
             e.preventDefault();

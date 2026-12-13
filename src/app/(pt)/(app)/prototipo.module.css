@@ -2006,6 +2006,23 @@
   min-width: 0;
 }
 
+.tripBelow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+
+.tripBelow[hidden] {
+  display: none;
+}
+
+/* Their targets are off the page while Personalizar is open. */
+.dayNav[inert] > a,
+.segmented[inert] {
+  opacity: 0.45;
+}
+
 @media (min-width: 900px) {
   .main {
     padding: 32px 32px 64px;
@@ -8680,11 +8697,13 @@
   pointer-events: auto;
 }
 
+/* Light and balloon move by `transform`, never top/left: moving a fixed box counts as layout shift (CLS 1.37, 13/12/2026). */
 /* The light: a box with a huge shadow darkens everything else; a white ring with a soft halo frames it. */
 .tourHole {
   position: fixed;
-  top: 50%;
-  left: 50%;
+  top: 0;
+  left: 0;
+  transform: translate(50vw, 50vh);
   width: 0;
   height: 0;
   border-radius: 14px;
@@ -8695,8 +8714,7 @@
     0 0 28px 10px rgba(255, 255, 255, 0.18),
     0 0 0 200vmax rgba(8, 20, 28, 0.72);
   transition:
-    top 0.25s ease-out,
-    left 0.25s ease-out,
+    transform 0.25s ease-out,
     width 0.25s ease-out,
     height 0.25s ease-out,
     opacity 0.2s ease-out;
@@ -8729,6 +8747,9 @@
 /* The owl and its balloon. */
 .tourCard {
   position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
   z-index: 1;
   display: flex;
   align-items: flex-end;
@@ -8737,23 +8758,28 @@
   pointer-events: auto;
   color: var(--ink);
   transition:
-    top 0.25s ease-out,
-    left 0.25s ease-out;
+    transform 0.25s ease-out,
+    opacity 0.2s ease-out;
+}
+
+.tourCard[data-ready] {
+  opacity: 1;
 }
 
 .tourCard[data-side="sheet-bottom"],
 .tourCard[data-side="sheet-top"] {
-  left: 12px;
+  --sheet-bottom: max(12px, env(safe-area-inset-bottom));
+  top: auto;
   right: 12px;
+  bottom: var(--sheet-bottom);
+  left: 12px;
   width: auto;
 }
 
-.tourCard[data-side="sheet-bottom"] {
-  bottom: max(12px, env(safe-area-inset-bottom));
-}
-
+/* Same anchor as the bottom sheet, lifted to the top: 100% is the balloon's own height. */
 .tourCard[data-side="sheet-top"] {
-  top: calc(12px + env(safe-area-inset-top));
+  transform: translateY(calc(100% + var(--sheet-bottom) + 12px + env(safe-area-inset-top) - 100vh));
+  transform: translateY(calc(100% + var(--sheet-bottom) + 12px + env(safe-area-inset-top) - 100dvh));
 }
 
 /* Phones: the owl sits on top of the balloon (beside it, it was cut by the screen edge and the action bar). */
@@ -9264,12 +9290,22 @@
   );
 }
 
+/*
+ * Never below its place (tech lead, 13/12/2026): the card closes the sticky column, and 1 px down made that column
+ * scroll: the scrollbar flashed and the text wrapped again. So no bounce past 0 on the way down.
+ */
 @keyframes book-hop {
-  35% {
-    transform: translateY(-5px);
+  40% {
+    transform: translateY(-6px);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
   }
-  70% {
-    transform: translateY(1px);
+  72% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  86% {
+    transform: translateY(-2px);
+    animation-timing-function: ease-in;
   }
   to {
     transform: none;

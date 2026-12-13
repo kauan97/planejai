@@ -23,9 +23,9 @@ Medido em produção com Chromium simulando celular (mediana de 3), e com o moto
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
 | 1 | Conferir no iPhone a versão no ar (tech lead) | "Me recomende", "Trocar", tour e PDF vistos | 15 min |
-| 2 | Tour e rodapé sem salto de layout | CLS até 0,1 na 1ª visita e na seguinte, com checagem no `qa:journey` | P |
-| 3 | Plano B coberto e perto | 0 ao ar livre; mais de 15 km só quando não houver opção, e avisado | P |
-| 4 | "Trocar" rápido em celular fraco | Até 200 ms (4 dias) e 400 ms (10 dias) com CPU 4x mais lenta | M |
+| 2 | Tour e rodapé sem salto de layout | CLS até 0,1 na 1ª visita e na seguinte, com checagem no `qa:journey`. **Feito em 13/12** (celular 0; desktop 0,09) | P |
+| 3 | Plano B coberto e perto | 0 ao ar livre; mais de 15 km só quando não houver opção, e avisado. **Feito em 13/12** | P |
+| 4 | "Trocar" rápido em celular fraco | Até 200 ms (4 dias) e 400 ms (10 dias) com CPU 4x mais lenta. **13/12: 236 ms (era 367) e 361 ms (era 742)** | M |
 
 ## Etapa 2: pessoas (16/12 a 10/01)
 

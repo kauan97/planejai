@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildItinerary, buildVersions, dayTripOffer, placePrice, type Itinerary } from "./engine";
+import { buildItinerary, buildVersions, dayTripOffer, pinsOf, placePrice, type Itinerary } from "./engine";
 import type { TripParams } from "./params";
 import { DEFAULTS } from "./query";
 
@@ -149,5 +149,41 @@ describe("Dia mais leve (06/12/2026)", () => {
     expect([...lightDays(t({ dias: 4, folga: "sim" }), 4)]).toEqual([2]);
     // Never the proposal day.
     expect([...lightDays(t({ dias: 5, ocasiao: "proposal" }), 5)]).toEqual([3]);
+  });
+});
+
+describe("rain plan: sheltered and near (13/12/2026)", () => {
+  const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
+    const r = Math.PI / 180;
+    const h = Math.sin(((b.lat - a.lat) * r) / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(((b.lng - a.lng) * r) / 2) ** 2;
+    return 12742 * Math.asin(Math.sqrt(h));
+  };
+  const OPEN_AIR = ["fortaleza-de-sao-jose-da-ponta-grossa", "museu-arqueologico-ao-ar-livre-costao-do-santinho", "museu-ao-ar-livre-de-oficinas-liticas", "jardim-botanico-de-florianopolis"];
+
+  it("never an open-air museum, and a far plan always says the distance", () => {
+    let plans = 0;
+    for (const destino of ["florianopolis", "garopaba", "urubici", "blumenau"] as const)
+      for (const mes of [1, 7])
+        for (const version of buildVersions({ ...DEFAULTS, destino, dias: 6, mes } as TripParams)) {
+          const it = buildItinerary({ ...DEFAULTS, destino, dias: 6, mes } as TripParams, version, { today: "2026-11-09" });
+          for (const day of it.days) {
+            if (!day.rainPlan) continue;
+            plans++;
+            expect(OPEN_AIR).not.toContain(day.rainPlan.id);
+            const program = day.stops.find((s) => s.role !== "meal" && s.role !== "night");
+            const nearest = Math.min(km(it.baseGeo, day.rainPlan.geo), program ? km(program.place.geo, day.rainPlan.geo) : Infinity);
+            expect(day.rainFarKm !== null, `${destino} ${day.rainPlan.id} a ${nearest.toFixed(1)} km`).toBe(nearest > 12);
+          }
+        }
+    expect(plans).toBeGreaterThan(50);
+  });
+
+  it("an old link pinned to an open-air plan gets a sheltered one", () => {
+    const t = { ...DEFAULTS, destino: "florianopolis", dias: 4, mes: 1 } as TripParams;
+    const version = buildVersions(t)[0]!;
+    const pins = pinsOf(buildItinerary(t, version, { today: "2026-11-09" }));
+    pins[1]!.rain = OPEN_AIR[0]!;
+    const again = buildItinerary(t, version, { today: "2026-11-09", pins });
+    expect(OPEN_AIR).not.toContain(again.days[1]!.rainPlan?.id);
   });
 });

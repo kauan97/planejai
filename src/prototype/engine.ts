@@ -702,6 +702,8 @@ export type Day = {
   /** Suggested time to leave the lodging. */
   leaveAt: string | null;
   rainPlan: Candidate | null;
+  /** Road km from the lodging, only when the rain plan is far from both the lodging and the day's program. */
+  rainFarKm: number | null;
   rainSwapTo: string | null;
   /** Historical chance of rain on this calendar day (not a forecast). */
   rainChance: number | null;
@@ -1680,10 +1682,20 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
 
   const isRainSpot = (p: Candidate) => {
     const draft = D.drafts.get(p.id);
-    if (draft && draftBlocks(t, draft, fitCtx)) return false;
+    // Open-air "museums" (Fortaleza de São José, Costão do Santinho) are no shelter: the reviewed draft says so (13/12/2026).
+    if (draft && (draftBlocks(t, draft, fitCtx) || draft.weather.rain_ok === false)) return false;
     return isRealAttraction(p) && (p.tags.tourism === "museum" || p.tags.tourism === "gallery" || (isIndoor(p) && isClassic(p)) || (draft?.weather.rain_ok === true && isIndoor(p)));
   };
-  const rainSpec = (ctx: DayCtx): Spec[] => [{ pool: D.places.attraction, regions: [...ctx.nearby, "centro"].filter((r) => ctx.nearby.includes(r) || inZone(baseRegion, r)), score: (p) => (isRainSpot(p) ? completeness(p) : null), maxKm: 12, kmWeight: 0.4, near: null }];
+  const RAIN_KM = 12;
+  /** Near the day's first program, then near the lodging; anywhere in reach (`far`) only when both are empty. */
+  const rainNear = (stops: Stop[]): LatLng[] => {
+    const program = stops.find((s) => s.role !== "meal" && s.role !== "night");
+    return [...(program ? [program.place.geo] : []), base.geo];
+  };
+  const rainSpec = (ctx: DayCtx, stops: Stop[], far: boolean): Spec[] => {
+    const spec = { pool: D.places.attraction, regions: [...ctx.nearby, "centro"].filter((r) => ctx.nearby.includes(r) || inZone(baseRegion, r)), score: (p: Candidate) => (isRainSpot(p) ? completeness(p) : null), maxKm: RAIN_KM, kmWeight: 0.4 };
+    return far ? [{ ...spec, near: null }] : rainNear(stops).map((near) => ({ ...spec, near }));
+  };
 
   /** The park day (index) and the park placed in it; -1 / null when the trip has none. */
   let parkDay = -1;
@@ -2072,11 +2084,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     // A day of meals only (arrival at night, departure after lunch) has nothing for rain to cancel.
     const outdoorDay = stops.some((s) => s.role !== "meal" && s.role !== "night");
     // Few indoor spots (Balneário has two): a spot can come back on a later day, never on the next one.
+    const repeated = (id: string) => id === lastRain || pinned.has(id) || stops.some((s) => s.place.id === id);
     const rainPlan = !outdoorDay
       ? null
       : pinnedRain && isRainSpot(pinnedRain) && !used.has(pinnedRain.id)
         ? pinnedRain
-        : (pick(rainSpec(ctx), taken) ?? pick(rainSpec(ctx), (id) => id === lastRain || pinned.has(id) || stops.some((s) => s.place.id === id)));
+        : (pick(rainSpec(ctx, stops, false), taken) ?? pick(rainSpec(ctx, stops, false), repeated) ?? pick(rainSpec(ctx, stops, true), taken) ?? pick(rainSpec(ctx, stops, true), repeated));
+    const rainFarKm = rainPlan && rainNear(stops).every((from) => haversineKm(from, rainPlan.geo) > RAIN_KM) ? Math.round(haversineKm(base.geo, rainPlan.geo) * 1.3) : null;
     if (rainPlan) used.add(rainPlan.id);
     lastRain = rainPlan?.id ?? null;
     const tips: string[] = [];
@@ -2141,6 +2155,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       stops,
       leaveAt,
       rainPlan,
+      rainFarKm,
       rainSwapTo: null,
       rainChance: dayClimate?.rain_chance_by_day[Number(date.slice(8, 10)) - 1] ?? null,
       sunset,
@@ -2171,7 +2186,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     });
     if (day.rainPlan) {
       const current = day.rainPlan.id;
-      day.rainSwapTo = cycle(rank(rainSpec(ctx), (id) => id !== current && used.has(id), null, SWAP_OPTIONS), current);
+      day.rainSwapTo = cycle(rank([...rainSpec(ctx, day.stops, false), ...(day.rainFarKm === null ? [] : rainSpec(ctx, day.stops, true))], (id) => id !== current && used.has(id), null, SWAP_OPTIONS), current);
     }
   });
 

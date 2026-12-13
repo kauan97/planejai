@@ -257,6 +257,7 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   // moves over each part, step 6 opens the "Editar" menu, "Pular" closes it and it does not come back; "Ajuda" reopens it.
   const card = `document.querySelector("[class*=tourCard]")`;
   const next = `[...${card}.querySelectorAll("button")].pop().click()`;
+  let tourShift = null;
   await check(b, "Tour do roteiro: spotlight (5 passos no celular, 6 no desktop), menu aberto em Trocar ou editar, Pular fecha, volta ao topo e Ajuda reabre", async () => {
     const opened = await b.until(`/Passo 1 de [56]/.test(${card}?.innerText ?? "")`, 20000);
     await wait(1200);
@@ -272,6 +273,8 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const final = await b.until(`/Passo (\\d) de \\1/.test(${card}.innerText) && !!document.querySelector("[class*=tourHole][data-final]")`);
     await wait(1200);
     await b.shot("roteiro-tour-reservar");
+    // 13/12: the light and the balloon move by transform; by top/left each step was a layout shift (CLS 1.37).
+    tourShift = await b.ev(`new Promise((done) => { let sum = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput && e.sources.some((x) => /tour/.test(x.node?.className ?? ""))) sum += e.value; }).observe({ type: "layout-shift", buffered: true }); setTimeout(() => done(sum), 300); })`);
     await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Voltar")?.click()`);
     await wait(600);
     await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Pular")?.click()`);
@@ -284,6 +287,7 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await b.until(`!document.querySelector("[class*=tourCard]")`);
     return { ok: opened && lit && menu && final && closed && top && seen && reopened, detail: JSON.stringify({ opened, lit, menu, final, closed, top, seen, reopened }) };
   });
+  await check(b, "Tour do roteiro: luz e balão andam sem salto de layout", async () => ({ ok: typeof tourShift === "number" && tourShift <= 0.1, detail: `CLS do tour ${tourShift?.toFixed?.(3)}` }));
   await check(b, "Não quero perder: o roteiro traz os pedidos com o selo", async () => {
     await b.until(`document.querySelectorAll("[class*=requestedBadge]").length >= 2`);
     const names = await b.ev(`[...document.querySelectorAll("[class*=requestedBadge]")].map((x) => x.closest("[class*=stopBody]")?.querySelector("[class*=stopName]")?.textContent).join(" | ")`);
@@ -503,6 +507,11 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const after = await b.ev(side);
     return { ok: after === height && onTop, detail: `lateral ${height}px → ${after}px, aviso por cima ${onTop}` };
   });
+  // 13/12: the booking card's hop went 1 px below its place and the left column flashed a scrollbar.
+  await check(b, "Desktop: pulinho do cartão de reservas não cria rolagem na lateral", async () => {
+    const extra = await b.ev(`new Promise((done) => { const a = document.querySelector("[class*=tripAside]"); a.style.maxHeight = "none"; let max = 0; dispatchEvent(new Event("planejai:book-shine")); const t0 = performance.now(); const f = () => { if (document.querySelector("[class*=bookShine]")) max = Math.max(max, a.scrollHeight - a.clientHeight, 0.001); performance.now() - t0 < 2400 ? requestAnimationFrame(f) : (a.style.maxHeight = "", done(max)); }; f(); })`);
+    return { ok: extra > 0 && extra < 1, detail: extra ? `sobra ${Math.round(extra)}px` : "o cartão não animou" };
+  });
   // 02/12: "Desfazer alterações" after a preference too (not only after swaps), back to the recommended trip.
   await b.go(ITINERARY, 12000);
   await b.until(`[...document.querySelectorAll("button")].some((x) => /Personalizar/.test(x.textContent))`, 15000);
@@ -532,6 +541,31 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     await b.ev(`[...document.querySelectorAll("dialog[open] button")].find((x) => x.textContent.trim() === "Manter")?.click()`);
     const kept = (await b.until(`!document.querySelector("dialog[open]")`)) && (await b.ev("location.search")) === before;
     return { ok: asked && kept };
+  });
+  // 13/12: the browser's Back with Personalizar open is "Ver roteiro": stays here, with what was marked.
+  await check(b, "Personalizar: voltar do navegador aplica e fica no roteiro", async () => {
+    const open = `document.querySelector("#personalizar-botao")?.getAttribute("aria-expanded") === "true"`;
+    const before = await b.ev("location.search");
+    const depth = await b.ev("history.length");
+    await b.ev(`document.querySelector("#personalizar-botao")?.click()`);
+    await b.until(open);
+    await wait(900);
+    // 13/12: Resumo, Orçamento, checklist and rating leave with the days and come back with the new ones.
+    const below = `document.querySelector("#resumo").checkVisibility() && document.querySelector("#orcamento").checkVisibility()`;
+    const hidden = !(await b.ev(below));
+    await b.ev(`document.querySelectorAll("#personalizar [aria-pressed=false]")[1]?.click()`);
+    await wait(300);
+    await b.ev("history.back()");
+    const applied = await b.until(`location.pathname === "/roteiro" && location.search !== ${JSON.stringify(before)}`, 8000);
+    const closed = await b.until(`!(${open})`);
+    const marked = await b.ev("location.search");
+    const back = await b.until(below);
+    await wait(600);
+    // Forward: never the trip from before the changes.
+    await b.ev("history.forward()");
+    await wait(1500);
+    const kept = (await b.ev("location.search")) === marked && !(await b.ev(open));
+    return { ok: applied && closed && kept && hidden && back, detail: JSON.stringify({ applied, closed, kept, hidden, back, entradas: (await b.ev("history.length")) - depth }) };
   });
   // 07/12: Personalizar has "Quanto gastar" with a live verdict.
   await check(b, "Personalizar: orçamento com veredito na hora", async () => {

@@ -5,14 +5,20 @@ import { flushSync } from "react-dom";
 import { BOOK_SHINE_EVENT, RoteiroTour, TOUR_MENU_EVENT, useFirstTour } from "./RoteiroTour";
 import {
   Fragment,
+  memo,
   useCallback,
   useContext,
   useEffect,
+  useEffectEvent,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   ViewTransition,
   type AnchorHTMLAttributes,
   type ReactNode,
+  type Ref,
 } from "react";
 import type {
   RuntimePhoto as Photo,
@@ -193,6 +199,8 @@ export const noteEdit = (text: string, anchor: string | null = null) => {
 };
 
 const ALL_DAYS_KEY = "planejai:dias-abertos";
+/** Marks the history entry added while Personalizar is open. */
+const TUNE_ENTRY = "roteiroTune";
 
 type BookItem = {
   text: string;
@@ -460,6 +468,96 @@ function StateLink({
  * adjustment. Still a real link (open in a new tab keeps working); a plain click opens the one ConfirmDialog of
  * the page (kept outside the toast, which leaves after a few seconds).
  */
+/** The stop that just changed glows for a moment after its flap turns (see .justSwapped). */
+function glow(el: HTMLElement | null) {
+  if (!el) return;
+  el.classList.remove(s.justSwapped!);
+  void el.offsetWidth; // a second swap of the same stop glows again
+  el.classList.add(s.justSwapped!);
+  setTimeout(() => el.classList.remove(s.justSwapped!), 1600);
+}
+
+type SwapNoteHandle = { show: (text: string, anchor?: string | null) => void; hide: () => void };
+
+/** The edit note, a toast: it leaves after a few seconds ("Desfazer alterações" stays in the toolbar). */
+function SwapNote({
+  ref,
+  undoHref,
+  onSee,
+  onAskUndo,
+}: {
+  ref: Ref<SwapNoteHandle>;
+  undoHref: string;
+  /** Goes to the stop the edit landed on. */
+  onSee: (anchor: string) => void;
+  onAskUndo: () => void;
+}) {
+  const I = useI18n().t.itinerary;
+  const [note, setNote] = useState<{ text: string; anchor: string | null } | null>(null);
+  useImperativeHandle(ref, () => ({
+    show: (text, anchor = null) => setNote({ text, anchor }),
+    hide: () => setNote(null),
+  }), []);
+  useEffect(() => {
+    if (!note) return;
+    const timer = setTimeout(() => setNote(null), 8000);
+    return () => clearTimeout(timer);
+  }, [note]);
+  return (
+    // Always in the DOM, so screen readers announce each swap.
+    <div className={s.swapNote} role="status" aria-live="polite">
+      {/* key: each new note slides in again, so an edit far from the corner is still noticed. */}
+      {note && (
+        <div key={note.text} className={s.swapToast}>
+          <span>{note.text}</span>
+          {note.anchor && (
+            <button
+              type="button"
+              className={s.linkBtn}
+              onClick={() => onSee(note.anchor!)}
+            >
+              {I.seeIt}
+            </button>
+          )}
+          <UndoLink className={s.linkBtn} href={undoHref} onAsk={onAskUndo} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+type UndoDialogHandle = { ask: () => void };
+
+/** "Desfazer alterações?": stays open, with a spinner on "Desfazer", until the rebuilt itinerary is on screen. */
+function UndoDialog({ ref, onConfirm }: { ref: Ref<UndoDialogHandle>; onConfirm: () => void }) {
+  const I = useI18n().t.itinerary;
+  const pending = useContext(PendingContext);
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  useImperativeHandle(ref, () => ({ ask: () => setOpen(true) }), []);
+  useEffect(() => {
+    if (busy && !pending) {
+      setBusy(false);
+      setOpen(false);
+    }
+  }, [busy, pending]);
+  return (
+    <ConfirmDialog
+      open={open}
+      title={I.undoTitle}
+      body={I.undoBody}
+      confirmLabel={I.undoYes}
+      cancelLabel={I.undoNo}
+      busy={busy}
+      onCancel={() => setOpen(false)}
+      onConfirm={() => {
+        setBusy(true);
+        onConfirm();
+      }}
+    />
+  );
+}
+
 function UndoLink({
   href,
   className,
@@ -582,20 +680,47 @@ function Price({ tag }: { tag: PriceTag }) {
   );
 }
 
-/** The whole itinerary, computed in the browser (the destination data is already loaded). */
-export function ItineraryView({ raw }: { raw: RawSearchParams }) {
+/** Everything the engine works out for an address: the versions, the itinerary on screen and its estimate. */
+function computeItinerary(raw: RawSearchParams, lang: Lang) {
+  const one = (k: string) => (Array.isArray(raw[k]) ? raw[k][0] : raw[k]);
+  const trip = withLang(decodeTrip(raw), lang);
+  const versions = buildVersions(trip);
+  const version = versions.find((v) => v.id === one("versao")) ?? versions[0]!;
+  const edits = {
+    skip: new Set((one("pular") ?? "").split(",").filter(Boolean)),
+    pins: parsePins(one("fixo")),
+  };
+  // A combined trip (combo.ts, stage A): two single-city itineraries joined by a moving day.
+  const combo = buildCombo(trip, version, edits);
+  const itinerary = combo ?? buildItinerary(trip, version, edits);
+  // The estimate follows the stops on screen (swaps, "Deixar livre", "Adicionar"), not just the version.
+  const costs = combo
+    ? comboCosts(trip, combo)
+    : itineraryCosts(trip, itinerary);
+  return { trip, versions, version, combo, itinerary, costs };
+}
+
+/**
+ * The whole itinerary, computed in the browser (the destination data is already loaded). Memoized, and the engine runs
+ * once per address (13/12/2026): "Trocar" ran it again for the pending state and for every note, menu or tour step,
+ * 0.3 to 0.7 s on a slow phone.
+ */
+export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const one = (k: string) => (Array.isArray(raw[k]) ? raw[k][0] : raw[k]);
   const { lang, t, T, locale, path } = useI18n();
   const I = t.itinerary;
   const ROTEIRO = path("/roteiro");
-  const trip = withLang(decodeTrip(raw), lang);
+  // Search-only places (Overture) arrive when the traveler opens a search: the engine runs again with them.
+  const [extrasTick, setExtrasTick] = useState(0);
+  const { trip, versions, version, combo, itinerary, costs } = useMemo(
+    () => computeItinerary(raw, lang),
+    [raw, lang, extrasTick], // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const destino = destinoOf(trip);
   const destination = destinationOf(destino);
   /** The city's guide (hub, or its only guide), opened in a new tab so the trip stays on screen. */
   const guides = useContext(GuidesContext);
   const cityGuide = guides[destino]?.city;
-  const versions = buildVersions(trip);
-  const version = versions.find((v) => v.id === one("versao")) ?? versions[0]!;
   /** Municipality of the lodging: São Joaquim in "Vinhos e frio", the destination everywhere else. */
   const town = townOf(destino, version.region);
   // Funnel: one "roteiro" per trip and version in this tab (swaps and edits don't count again).
@@ -615,21 +740,6 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   // Always with times (tech lead, 07/12/2026): "Por período" left the screen; old links with horarios=periodos
   // open with times too.
   const detailed = true;
-  // A combined trip (combo.ts, stage A): two single-city itineraries joined by a moving day.
-  const combo = buildCombo(trip, version, {
-    skip: new Set(skipped),
-    pins: parsePins(pinsRaw),
-  });
-  const itinerary =
-    combo ??
-    buildItinerary(trip, version, {
-      skip: new Set(skipped),
-      pins: parsePins(pinsRaw),
-    });
-  /** The estimate follows the stops on screen (swaps, "Deixar livre", "Adicionar"), not just the version. */
-  const costs = combo
-    ? comboCosts(trip, combo)
-    : itineraryCosts(trip, itinerary);
   const legs = combo?.combo.legs ?? null;
   /** City of a place (a combined trip has two): the first leg's when it knows the place, else the second's. */
   const destOf = (placeId: string): DestinationId =>
@@ -746,8 +856,6 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   /** Any edit ("Deixar livre", "Mover para…", "＋ Adicionar") is a new `fixo`: same mechanism as "Trocar". */
   const editHref = (pins: Pins, ideas: string[] = ideias, drop?: string) =>
     `${ROTEIRO}?${tripQuery(tripWithout(drop), { ...base, ideias: ideiasParam(ideas), pular: skipped.join(",") || undefined, fixo: encodePins(pins) })}`;
-  // Search-only places (Overture) arrive when the traveler opens a search: re-render with them.
-  const [, setExtrasTick] = useState(0);
   const needExtras = () => {
     if (!extrasLoaded(destino))
       loadExtrasClient(destino).then(
@@ -768,45 +876,32 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const ideaPlaces = [...new Set([...ideias, ...unplacedIds])]
     .map((id) => catalog.find((c) => c.id === id))
     .filter((c) => c !== undefined);
-  const [swapNote, setSwapNote] = useState("");
-  const [undoAsk, setUndoAsk] = useState(false);
   const replaceUrl = useContext(ReplaceContext);
-  const pending = useContext(PendingContext);
-  const [undoBusy, setUndoBusy] = useState(false);
-  useEffect(() => {
-    if (undoBusy && !pending) {
-      setUndoBusy(false);
-      setUndoAsk(false);
-    }
-  }, [undoBusy, pending]);
-  const [noteAnchor, setNoteAnchor] = useState<string | null>(null);
-  useEffect(() => {
+  // The note and the undo dialog keep their own state, and the glow is a class on the element: none of them redraws
+  // the whole itinerary, which costs ~0.2 s on a slow phone (13/12/2026). For the same reason this component must not
+  // read PendingContext.
+  const note = useRef<SwapNoteHandle>(null);
+  const undoDialog = useRef<UndoDialogHandle>(null);
+  const askUndo = () => undoDialog.current?.ask();
+  // Layout effect: the note comes in with the new itinerary; a passive one waits for the view transition to start.
+  useLayoutEffect(() => {
     pendingFade = false;
     if (pendingEdit) {
-      setSwapNote(pendingEdit);
-      setNoteAnchor(pendingEditAnchor);
+      note.current?.show(pendingEdit, pendingEditAnchor);
       pendingEdit = null;
       pendingEditAnchor = null;
-    } else if (pendingSwap) setNoteAnchor(null);
+    }
     const p = pendingSwap;
     if (!p) return;
-    const now = itinerary.days[p.day]?.stops.find((x) => x.slot === p.slot)
-      ?.place.name;
+    const day = itinerary.days[p.day];
+    const now = day?.stops.find((x) => x.slot === p.slot)?.place.name;
     if (now === p.from) return; // the new itinerary has not rendered yet
     pendingSwap = null;
     if (now) {
-      setSwapNote(I.swapped(p.from, now));
-      setFlash(`${p.day}-${p.slot}`);
+      note.current?.show(I.swapped(p.from, now));
+      glow(document.getElementById(`parada-${day!.number}-${p.slot}`));
     }
   });
-  // The stop that just changed glows for a moment after its flap turns (see .justSwapped).
-  const [flash, setFlash] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!flash) return;
-    const t = setTimeout(() => setFlash(null), 1600);
-    return () => clearTimeout(t);
-  }, [flash]);
   /** "Personalizar" turns the days over like a flash card: preferences on the back. */
   const [tuneOpen, setTuneOpen] = useState(false);
   /**
@@ -820,6 +915,14 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   /** Counts the rebuilds made by Personalizar, bumped when the new itinerary commits (the booking card winks). */
   const [tuneRebuilt, setTuneRebuilt] = useState(0);
   const tuneApplying = useRef(false);
+  /**
+   * Everything below the days (ideas, Resumo, Orçamento, checklist, rating) leaves while Personalizar is open and
+   * only comes back with the days on screen, already rebuilt (tech lead, 13/12/2026): it is about the old trip.
+   */
+  const [daysReady, setDaysReady] = useState(true);
+  useEffect(() => {
+    if (tuneApplying.current) setDaysReady(true);
+  }, [itinerary]);
   useEffect(() => {
     setTuneDraft(null);
     if (tuneApplying.current) {
@@ -830,10 +933,48 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const draftTrip = tuneDraft
     ? withLang(decodeTrip(new URL(tuneDraft, "http://x").searchParams), trip.lang)
     : trip;
-  const closeTune = () => {
+  /**
+   * The browser's Back with Personalizar open means "Ver roteiro" (tech lead, 13/12/2026: it left for the previous page
+   * and lost what was marked). Opening adds a history entry with the same address; every way of closing goes back over
+   * it, so Back and the buttons end in the same place and the next Back leaves the itinerary as usual.
+   */
+  const tuneEntry = useRef<"none" | "open" | "leaving">("none");
+  const openTune = () => {
+    if (tuneEntry.current === "none") {
+      // Going back over the entry must not jump to where the page was: the days turn right where the card is.
+      window.history.scrollRestoration = "manual";
+      window.history.pushState({ [TUNE_ENTRY]: true }, "", window.location.href);
+      tuneEntry.current = "open";
+    }
+    setView("list"); // phones: Personalizar turns the days over, so they must be on screen
+    setDaysReady(false);
+    setTuneOpen(true);
+  };
+  const turnToDays = () => {
+    tuneEntry.current = "none";
+    window.history.scrollRestoration = "auto";
     applyOnTurn.current = tuneDraft;
     setTuneOpen(false);
   };
+  const closeTune = () => {
+    if (tuneEntry.current === "none") return turnToDays();
+    if (tuneEntry.current === "leaving") return; // a double tap must not go back twice
+    tuneEntry.current = "leaving";
+    window.history.back();
+  };
+  const onBack = useEffectEvent((e: PopStateEvent) => {
+    if (tuneEntry.current !== "none") turnToDays();
+    // Forward into an entry left behind: its address is the trip before the changes, so step back to the current one.
+    else if ((e.state as Record<string, unknown> | null)?.[TUNE_ENTRY]) window.history.back();
+  });
+  useEffect(() => {
+    const listen = (e: PopStateEvent) => onBack(e);
+    window.addEventListener("popstate", listen);
+    return () => {
+      window.removeEventListener("popstate", listen);
+      window.history.scrollRestoration = "auto";
+    };
+  }, []);
   const [tourOpen, setTourOpen] = useFirstTour(!viewOnly);
   /** "Alterar orçamento" (Orçamento block) opens the back on the budget field instead of the title. */
   const tuneFocus = useRef<"title" | "budget" | "travel">("title");
@@ -855,7 +996,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     if (href && href !== location.pathname + location.search) {
       tuneApplying.current = true;
       replaceUrl(href);
-    }
+    } else if (face === "front") setDaysReady(true);
   }, [replaceUrl]);
   /** "Mudar horário de ida e volta" (Chegada and the way home): the back of the card, on its "Ida e volta" block. */
   const editTravel = () => {
@@ -863,7 +1004,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     document
       .getElementById("personalizar-botao")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTuneOpen(true);
+    openTune();
   };
   const editBudget = () => {
     openSection("orcamento");
@@ -871,17 +1012,11 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     document
       .getElementById("personalizar-botao")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setTuneOpen(true);
+    openTune();
   };
   useEffect(() => {
-    if (!swapped) setSwapNote("");
+    if (!swapped) note.current?.hide();
   }, [swapped]);
-  // The edit note is a toast: it leaves after a few seconds ("Desfazer alterações" stays in the toolbar).
-  useEffect(() => {
-    if (!swapNote) return;
-    const t = setTimeout(() => setSwapNote(""), 8000);
-    return () => clearTimeout(t);
-  }, [swapNote]);
   /** The whole state of the trip (what "Minhas viagens" stores), without the saved-trip id. */
   const stateQuery = new URLSearchParams(
     Object.entries(raw).flatMap(([k, v]) =>
@@ -1188,6 +1323,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 role="group"
                 aria-label={I.viewAs}
                 data-tour="map"
+                inert={!daysReady}
               >
                 <button
                   type="button"
@@ -1555,7 +1691,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             </div>
             {/* Wide screens: the left column lost its "Orçamento" shortcut, so the price leads to the split
                 (product-critic, approved by the tech lead on 07/12/2026). */}
-            {wide && (
+            {wide && daysReady && (
               <a
                 href="#orcamento"
                 className={`${s.linkBtn} ${s.small}`}
@@ -1629,7 +1765,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           {/* Desktop with the map beside (07/12/2026, tech lead): the days are the chips on the map, so the left
               column keeps the trip card and "Reservar sua viagem"; below 1280 px the day bar stays here and the
               booking list sits in the itinerary column. */}
-          {wide ? bookList : <DayNav items={navItems} />}
+          {wide ? bookList : <DayNav items={navItems} paused={!daysReady} />}
         </aside>
 
         <div className={s.tripMain}>
@@ -1646,7 +1782,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   trip={draftTrip}
                   open={tuneOpen}
                   pendingChanges={draftTrip !== trip && tripQuery(draftTrip) !== tripKey}
-                  onToggle={() => (tuneOpen ? closeTune() : setTuneOpen(true))}
+                  onToggle={() => (tuneOpen ? closeTune() : openTune())}
                   icon={<Icon name="sliders" size={16} />}
                 />
               </span>
@@ -1658,7 +1794,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 className={`${s.helpBtn} ${s.undoBtn}`}
                 short
                 href={undoHref}
-                onAsk={() => setUndoAsk(true)}
+                onAsk={askUndo}
               />
             )}
             {!viewOnly && (
@@ -1681,6 +1817,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           {/* "Não quero perder" that did not fit: said once, with the way to put them in a day. */}
           {itinerary.unplaced.length > 0 &&
             !viewOnly &&
+            daysReady &&
             !(!wide && view === "map") && (
               <p
                 className={`${s.small} ${s.noteText} ${s.noPrint}`}
@@ -1977,7 +2114,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                           <div
                             key={stop.slot}
                             id={`parada-${day.number}-${stop.slot}`}
-                            className={`${s.timelineItem} ${flash === `${dayIndex}-${stop.slot}` ? s.justSwapped : ""} ${highlightStop === `parada-${day.number}-${stop.slot}` ? s.stopSelected : ""} ${wide ? s.stopPickable : ""}`}
+                            className={`${s.timelineItem} ${highlightStop === `parada-${day.number}-${stop.slot}` ? s.stopSelected : ""} ${wide ? s.stopPickable : ""}`}
                             style={{ order: day.slots.indexOf(stop.slot) }}
                             // Next to the map: a click on the stop (not on its buttons or links) shows it there.
                             onClick={(e) => {
@@ -2109,7 +2246,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                                   })
                                 }
                                 onNoSwap={() =>
-                                  setSwapNote(I.noSwapNote(stop.place.name))
+                                  note.current?.show(I.noSwapNote(stop.place.name))
                                 }
                                 freeHref={editHref(
                                   setSlotPins(
@@ -2377,6 +2514,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                                 day.rainPlan.region ?? day.region,
                                 lang,
                               ),
+                              day.rainFarKm,
                             )}
                           </span>
                         </span>
@@ -2403,6 +2541,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             />
           )}
 
+          <div className={s.tripBelow} hidden={!daysReady}>
           {/* Ideas: places kept aside, to put into any day later */}
           {ideaPlaces.length > 0 && !viewOnly && !(!wide && view === "map") && (
             <section
@@ -3151,6 +3290,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               {I.otherVersions}
             </Link>
           </div>
+          </div>
         </div>
         {wide && (
           <aside className={`${s.tripMapSide} ${s.noPrint}`} data-tour="map">
@@ -3172,44 +3312,14 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           }}
         />
       )}
-      <ConfirmDialog
-        open={undoAsk}
-        title={I.undoTitle}
-        body={I.undoBody}
-        confirmLabel={I.undoYes}
-        cancelLabel={I.undoNo}
-        busy={undoBusy}
-        onCancel={() => setUndoAsk(false)}
-        onConfirm={() => {
-          // The dialog stays, with a spinner on "Desfazer", until the rebuilt itinerary is on screen.
-          setUndoBusy(true);
-          replaceUrl(undoHref);
-        }}
-      />
+      <UndoDialog ref={undoDialog} onConfirm={() => replaceUrl(undoHref)} />
       <div className={`${s.bottomBar} ${s.noPrint}`}>
-        {/* Always in the DOM, so screen readers announce each swap. */}
-        <div className={s.swapNote} role="status" aria-live="polite">
-          {/* key: each new note slides in again, so an edit far from the corner is still noticed. */}
-          {swapNote && (
-            <div key={swapNote} className={s.swapToast}>
-              <span>{swapNote}</span>
-              {noteAnchor && (
-                <button
-                  type="button"
-                  className={s.linkBtn}
-                  onClick={() => showInList(noteAnchor)}
-                >
-                  {I.seeIt}
-                </button>
-              )}
-              <UndoLink
-                className={s.linkBtn}
-                href={undoHref}
-                onAsk={() => setUndoAsk(true)}
-              />
-            </div>
-          )}
-        </div>
+        <SwapNote
+          ref={note}
+          undoHref={undoHref}
+          onSee={showInList}
+          onAskUndo={askUndo}
+        />
         <Actions
           title={I.shareTitle(town === destination.name ? destination.shortName : town, version.title)}
           icons={{
@@ -3247,7 +3357,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       />
     </div>
   );
-}
+});
 
 /** A price tag as plain text (the PDF has no icons or chips). */
 const priceText = (tag: PriceTag, T: DomainText) =>
@@ -3734,7 +3844,7 @@ function PrintView({
             {day.rainPlan && (
               <p className={s.pRain}>
                 <strong>{P.ifRain}</strong> {day.rainPlan.name} ·{" "}
-                {P.covered(regionLabel(day.rainPlan.region ?? day.region))}
+                {P.covered(regionLabel(day.rainPlan.region ?? day.region), day.rainFarKm)}
               </p>
             )}
             {dayIndex === itinerary.days.length - 1 && itinerary.departure && (

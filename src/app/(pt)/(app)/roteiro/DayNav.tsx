@@ -19,7 +19,8 @@ export type DayNavItem = {
  * Jump links for the itinerary with a light scroll-spy: the section in view is marked
  * (aria-current) and its chip is scrolled into the middle of the bar.
  */
-export function DayNav({ items }: { items: DayNavItem[] }) {
+/** `paused`: Personalizar is open, so the sections it points to are not on the page. */
+export function DayNav({ items, paused = false }: { items: DayNavItem[]; paused?: boolean }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
   const nav = useRef<HTMLElement>(null);
   const { t } = useI18n();
@@ -42,7 +43,7 @@ export function DayNav({ items }: { items: DayNavItem[] }) {
     );
     sections.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [items]);
+  }, [items, paused]);
 
   useEffect(() => {
     const chip = nav.current?.querySelector<HTMLElement>(
@@ -57,7 +58,7 @@ export function DayNav({ items }: { items: DayNavItem[] }) {
   }, [active]);
 
   return (
-    <nav ref={nav} className={s.dayNav} aria-label={t.dayNav.aria}>
+    <nav ref={nav} className={s.dayNav} inert={paused} aria-label={t.dayNav.aria}>
       {items.map((item) => (
         <a
           key={item.id}

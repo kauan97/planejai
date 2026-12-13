@@ -69,6 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (4): etapa 1 do plano e ajustes do roteiro (na `main` local, sem push nem deploy)
+
+- **Tour:** luz e balão andam por `transform`, e não por `top`/`left`. O salto de layout no celular foi de 1,37 para 0.
+- **"Trocar":** com CPU 4x mais lenta, 4 dias foi de 367 para 236 ms, e 10 dias, de 742 para 361 ms. O motor roda uma vez por endereço (`useMemo`), e aviso, brilho e diálogo de desfazer têm estado próprio, sem redesenhar o roteiro. `ItineraryView` não pode ler `PendingContext`.
+- **Plano B de chuva:** só lugar coberto (`rain_ok: false` sai) e a até 12 km em linha reta do programa do dia ou da hospedagem. Sem opção perto, o texto diz a distância (`rainFarKm`). Link antigo com plano ao ar livre recebe um coberto.
+- **Voltar com o Personalizar aberto** (navegador, gesto do celular ou seta do app) faz o mesmo que "Ver roteiro": aplica as escolhas e fica no roteiro. Abrir o painel cria uma entrada no histórico, e todo fechamento passa por ela.
+- **Personalizar aberto:** ideias, Resumo, Orçamento, checklist e avaliação saem da tela e só voltam com o roteiro novo pronto. Os atalhos de dia e "Lista | Mapa" ficam inativos.
+- **Pulinho do cartão de reservas:** descia 1 px, e a coluna lateral ganhava barra de rolagem por um instante. Agora nunca passa do lugar.
+
 ### 13/12/2026 (3): segredo fora do pacote, medições e plano versão 2 (local, sem commit)
 
 - **Deploy:** o OpenNext copiava o `.env.local` (só o `HF_TOKEN`) para dentro do pacote do servidor. `scripts/build-worker.mjs` limpa o arquivo, confere o pacote inteiro e barra o deploy se sobrar algum valor. `deploy` e `preview` usam o script.
