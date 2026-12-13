@@ -93,6 +93,8 @@ export const pt = {
     cheapest: "A versão mais em conta",
     cheaperTitle: (title: string) => `${title}, gastando menos`,
     base: (name: string, region: string | null) => (region ? `Base em ${name} (${region})` : `Base em ${name}`),
+    stayTitle: (name: string) => `Base em ${name}`,
+    stayPitch: (names: string[]) => `Hospedagem perto do que vocês não querem perder: ${names.length > 1 ? `${names.slice(0, -1).join(", ")} e ${names.at(-1)}` : names[0]}`,
     ownBase: (name: string) => `Tudo planejado a partir da sua hospedagem: ${name}`,
     centerOf: (place: string) => `Centro de ${place}`,
   },

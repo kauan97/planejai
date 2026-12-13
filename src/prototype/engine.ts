@@ -476,9 +476,51 @@ function townOfCentro(id: string): string {
 /** One category down for the cheaper take (Mochileiro stays). */
 const STEP_DOWN: Record<Category, Category> = { luxo: "conforto", conforto: "economico", economico: "mochileiro", mochileiro: "mochileiro" };
 
+/** A must-see beach or neighborhood this close to the lodging counts as "staying there". */
+const STAY_KM = 7;
+/** A ready-made base up to this much farther (on average) than the best neighborhood is still the better offer: it is curated. */
+const STAY_SLACK_KM = 2;
+/** Mapped places to stay a neighborhood needs to be offered as a base. */
+const STAY_MIN_LODGING = 5;
+
+/**
+ * Where to sleep when the must-sees ask for it (tech lead, 13/12/2026: Ingleses and Santinho ticked, lodging in Santo
+ * Antônio). Only beaches and neighborhoods move the base, and only when most of them are together: two beaches, or one
+ * neighborhood. Sights, a park day or a list spread over the island keep the usual versions.
+ */
+function stayNear(t: TripParams, archetypes: Archetype[]): { archetype: Archetype; names: string[] } | null {
+  const spots = requestedPlaces(t).filter((p) => p.kind === "beach" || isStroll(p));
+  if (!spots.length || t.hosp) return null;
+  const near = (geo: LatLng) => {
+    const covered = spots.filter((p) => haversineKm(geo, p.geo) <= STAY_KM);
+    return { covered, mean: covered.reduce((sum, p) => sum + haversineKm(geo, p.geo), 0) / Math.max(1, covered.length) };
+  };
+  const enough = (covered: Candidate[]) => covered.length * 3 >= spots.length * 2 && (covered.length >= 2 || covered.some(isStroll));
+  const rooms = new Map<string, number>();
+  for (const p of D.places.lodging) if (p.neighborhood) rooms.set(p.neighborhood, (rooms.get(p.neighborhood) ?? 0) + 1);
+  const areas = D.neighborhoods
+    .filter((n) => n.region && (rooms.get(n.id) ?? 0) >= STAY_MIN_LODGING)
+    .map((n) => ({ n, rooms: rooms.get(n.id)!, ...near(n.geo) }))
+    .filter((a) => enough(a.covered));
+  const most = Math.max(0, ...areas.map((a) => a.covered.length));
+  const full = areas.filter((a) => a.covered.length === most);
+  const closest = Math.min(...full.map((a) => a.mean));
+  // Among neighborhoods about as close, the one with more places to stay (Ingleses before Santinho).
+  const best = full.filter((a) => a.mean <= closest + 1.5).sort((a, b) => b.rooms - a.rooms || a.mean - b.mean)[0];
+  const ready = archetypes
+    .map((a) => ({ a, ...near(baseOf(a).geo) }))
+    .filter((x) => enough(x.covered) && x.covered.length >= most && (!best || x.mean <= best.mean + STAY_SLACK_KM))
+    .sort((x, y) => y.a.score(t) - x.a.score(t) || x.mean - y.mean)[0];
+  const namesOf = (list: Candidate[]) => list.slice(0, 3).map((p) => p.name);
+  if (ready) return { archetype: ready.a, names: namesOf(ready.covered) };
+  return best ? { archetype: { id: `perto-${best.n.id}`, title: "", base: best.n.id, pitch: "", score: () => 0 }, names: namesOf(best.covered) } : null;
+}
+
 export function buildVersions(t: TripParams): Version[] {
   use(t);
-  const archetypes = ARCHETYPES[destinoOf(t)];
+  const ready = ARCHETYPES[destinoOf(t)];
+  const stay = stayNear(t, ready);
+  const archetypes = stay && !ready.includes(stay.archetype) ? [stay.archetype, ...ready] : ready;
   // "Não quero perder": a base far from the requests loses points (0.15 per km of average distance),
   // so the lodging neighborhood ends up near what the traveler wants to see.
   const wanted = requestedPlaces(t);
@@ -491,7 +533,7 @@ export function buildVersions(t: TripParams): Version[] {
   const make = (a: Archetype, cheap: boolean): Version => {
     const suggested = baseOf(a);
     const base = hotel ? { ...suggested, name: hotel.name, region: (hotel.region ?? suggested.region) as RegionId, geo: hotel.geo } : suggested;
-    const words = X.archetypes[destinoOf(t)]?.[a.id] ?? { title: a.title, pitch: a.pitch };
+    const words = X.archetypes[destinoOf(t)]?.[a.id] ?? (stay?.archetype === a && !ready.includes(a) ? { title: V.stayTitle(suggested.name), pitch: V.stayPitch(stay.names) } : { title: a.title, pitch: a.pitch });
     // Economico/Mochileiro chosen (or the cheaper take): every version arrives and moves around the
     // budget way (bus up to ~14 h, local bus where there is one), not only the "gastando menos" card
     // (tech lead's test of 04/12/2026: low-cost friends from SP got a flight in the first version).
@@ -514,11 +556,17 @@ export function buildVersions(t: TripParams): Version[] {
       arrival,
       local,
       costs: costsFor(t, category, arrival, local, a.lodgingFactor ?? 1),
-      reasons: [reason, arrival.reason, hotel ? V.ownBase(hotel.name) : V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
+      reasons: [...(stay?.archetype === a && ready.includes(a) ? [V.stayPitch(stay.names)] : []), reason, arrival.reason, hotel ? V.ownBase(hotel.name) : V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
     };
   };
 
   const ranked = sorted.filter((a) => !a.offered || a.offered(t, make(a, false)));
+  if (stay && ranked.includes(stay.archetype)) {
+    ranked.splice(ranked.indexOf(stay.archetype), 1);
+    // Over the budget when the usual first one fits: still offered, second.
+    const fits = (a: Archetype) => t.orcamento == null || make(a, false).costs.total <= t.orcamento;
+    ranked.splice(!fits(stay.archetype) && fits(ranked[0]!) ? 1 : 0, 0, stay.archetype);
+  }
   const [first, second] = ranked as [Archetype, Archetype];
   // Never two cards alike (eval: "escolha entre A e A"): a version must differ in base or in category.
   const same = (a: Version, b: Version) => a.baseId === b.baseId && a.category === b.category;

@@ -131,6 +131,8 @@ export const es: DomainText = {
     cheapest: "La versión más económica",
     cheaperTitle: (title: string) => `${title}, gastando menos`,
     base: (name: string, region: string | null) => (region ? `Base en ${name} (${region})` : `Base en ${name}`),
+    stayTitle: (name: string) => `Base en ${name}`,
+    stayPitch: (names: string[]) => `Alojamiento cerca de lo que no se quieren perder: ${names.length > 1 ? `${names.slice(0, -1).join(", ")} y ${names.at(-1)}` : names[0]}`,
     ownBase: (name: string) => `Todo planeado desde tu alojamiento: ${name}`,
     centerOf: (place: string) => `Centro de ${place}`,
   },

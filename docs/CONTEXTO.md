@@ -69,6 +69,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (11): hospedagem perto dos imperdíveis (na `main` local, fora do ar)
+
+- **Pedido do tech lead:** com Ingleses e Santinho marcados, o roteiro hospedava em Santo Antônio de Lisboa.
+- **Regra (`stayNear` em `engine.ts`, todas as cidades):** se pelo menos dois terços das praias e bairros imperdíveis ficam a até 7 km de um mesmo ponto (duas praias, ou um bairro), a 1ª sugestão dorme ali. Uma base pronta que já fique perto ganha; senão, entra "Base em <bairro>" (`perto-<bairro>`), num bairro com 5 hospedagens mapeadas ou mais.
+- **Não muda a base:** imperdíveis espalhados, uma praia só, atrações, parque de dia inteiro e quem já tem reserva. Com orçamento, se ela não cabe e a base comum cabe, fica em segundo.
+
 ### 13/12/2026 (10): nenhuma refeição vazia e "Por que aqui?" só com motivo (na `main` local, fora do ar)
 
 - **Refeições vazias: zero** nas 6 cidades, em todas as versões, com 5 perfis, 3 meses e viagens de 3 e 5 dias (antes, até 27 almoços e 18 jantares em 216 dias no luxo de Urubici). Quando a busca normal não acha nada, o motor tenta de novo (`widening`, `mealReach`): aceita dirigir mais no dia leve ou na pousada rural e, no luxo, casa de conforto e depois casa sem revisão (nunca lanchonete nem cafeteria).

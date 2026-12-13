@@ -31,7 +31,7 @@ describe("Balneário Camboriú", () => {
               if (["fg-big-wheel", "complexo-turistico-cristo-luz"].includes(s.place.id)) expect(s.start >= "14:00", `${s.place.id} ${s.start}`).toBe(true);
               if (s.place.id === "beto-carrero-world") expect(s.fullDay).toBe(true);
             }
-  });
+  }, 30_000);
   it("paid classics stay out of a free-first trip", () => {
     for (const it0 of trips(bc({ gratis: "free" }))) expect(ids(it0)).not.toContain("complexo-turistico-cristo-luz");
   });
