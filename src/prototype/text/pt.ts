@@ -98,6 +98,7 @@ export const pt = {
     stayPitch: (names: string[]) => `Hospedagem perto do que vocês não querem perder: ${names.length > 1 ? `${names.slice(0, -1).join(", ")} e ${names.at(-1)}` : names[0]}`,
     ownBase: (name: string) => `Tudo planejado a partir da sua hospedagem: ${name}`,
     centerOf: (place: string) => `Centro de ${place}`,
+    ruralArea: "zona rural",
     nearArea: (place: string) => `perto de ${place}`,
   },
   exits: {
@@ -214,6 +215,7 @@ export const pt = {
     parkNoCar: "Sem carro: confirme antes como chegar ao parque e voltar (traslado ou excursão saindo da cidade)",
     kidsSun: "Sol forte das 10h às 15h: praia cedo e no fim da tarde, almoço e descanso na sombra no meio do dia",
     roadDay: (hours: number) => `Dia de estrada (~${hours} h até em casa): só um programa curto perto da hospedagem e almoço mais cedo`,
+    roadLate: (pastMidnight: boolean) => `. Saindo depois do almoço, vocês chegam ${pastMidnight ? "depois da meia-noite" : "tarde da noite"} em casa: para evitar, escolha a volta de manhã em Personalizar`,
     trailSummer: "Trilha no verão: comece cedo, leve água, protetor e chapéu",
     mountainCold: "Frio de serra: manhãs com geada e neblina; leve casaco, gorro e luvas, e confira a estrada antes de subir aos mirantes",
     nightOut: (bar: string, distance: number) => `Quer esticar a noite? ${bar} ${distance < 0.15 ? "fica ao lado do jantar" : `fica a ${distance.toFixed(1).replace(".", ",")} km do jantar`} (opcional)`,

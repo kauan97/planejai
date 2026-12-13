@@ -19,7 +19,7 @@ import { CUISINES, hasKids, hasSmallKids, INCLUDES, travelerCount, type Category
 import { localFactsOf } from "./local-facts";
 import { EXAMPLE_ITEM_PRICES, EXAMPLE_PRICES } from "./prices";
 import { pickDates, type DateChoice } from "./dates";
-import { inSeason, offSeasonIds, placeNotes, tripNotices, type TripNotice } from "./notices";
+import { inSeason, offSeasonIds, petBanned, placeNotes, tripNotices, type TripNotice } from "./notices";
 import { describeOpeningHours, isOpenAt, parseOpeningHours, type WeekHours } from "./hours";
 import { sunsetLocal } from "./sun";
 import { draftBlocks, draftBonus, draftDuration, profileOf } from "./affinity";
@@ -118,7 +118,10 @@ export function areaLabelOf(destino: DestinationId, p: { geo: LatLng; neighborho
   const named = (n: { id: string; name: string }) => (n.name === "Centro" ? X.centerOf(townOfCentro(n.id, DESTINATIONS[destino])) : n.name);
   if (own) return named(own);
   const near = neighborhoods.map((n) => ({ n, km: haversineKm(n.geo, p.geo) })).sort((a, b) => a.km - b.km)[0];
-  return near && near.km <= NEAR_AREA_KM ? X.nearArea(named(near.n)) : regionLabelOf(destino, p.region ?? "", lang);
+  if (near && near.km <= NEAR_AREA_KM) return X.nearArea(named(near.n));
+  // In the mountains a region is named after its town ("Centro de Urubici" for a winery 23 km away).
+  if (DESTINATIONS[destino].kind === "mountain") return X.ruralArea;
+  return regionLabelOf(destino, p.region ?? "", lang);
 }
 /** Municipality of a region: the destination's own, or the one the region declares (São Joaquim, in `urubici`). */
 export const townOf = (destino: DestinationId, region: string | null | undefined): string =>
@@ -1642,6 +1645,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   /** Draft filters and affinity on top of the rule score; places without a draft score neutral. */
   const withBase = (slot: Slot, p: Candidate, score: number | null) => {
     if (score === null || (version.maxKmFromBase !== null && mealReach === 0 && haversineKm(base.geo, p.geo) > version.maxKmFromBase)) return null;
+    if (t.pet && petBanned(p.id)) return null;
     const bonus = draftFit(slot, p);
     if (bonus === null) return null;
     // "Programas grátis primeiro" (Personalizar): free with a source (beach, viewpoint, fee=no) up, paid down.
@@ -1722,7 +1726,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       case "trail":
         return [{ pool: D.places.trail, regions: ctx.nearby, score: (p) => withBase(slot, p, trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort) === null ? null : completeness(p) + crowdBias(t, p, month) + trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort)!), maxKm: 25, kmWeight: 0.4, near }];
       case "culture":
-        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, isRealAttraction(p) && !isViewpoint(p) && !FULL_DAY_IDS.has(p.id) && !laterOnly(p) && open(p) ? completeness(p) + crowdBias(t, p, month) : null), maxKm: 12, kmWeight: 0.4, near }];
+        return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, isRealAttraction(p) && !isViewpoint(p) && p.tags["roteirosc:experience"] !== "winery_visit" && !FULL_DAY_IDS.has(p.id) && !laterOnly(p) && open(p) ? completeness(p) + crowdBias(t, p, month) : null), maxKm: 12, kmWeight: 0.4, near }];
       case "beach":
         return [{ pool: D.places.beach, regions: ctx.nearby, score: (p) => withBase(slot, p, beachScore(t, p, month)), maxKm: 30, kmWeight: 0.4, near }];
       case "sunset":
@@ -2010,6 +2014,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       : (D.destination.highlights ?? [])
           .filter((h) => byId.has(h.place) && inZone(baseRegion, byId.get(h.place)!.region) && !requestedIds.has(h.place) && (!h.needsCar || hasCarHere || (D.destination.transport.car !== "required" && haversineKm(byId.get(h.place)!.geo, base.geo) <= NO_CAR_KM)) && dates.length >= h.minDays && !t.criancas.some((age) => age < h.minKidAge))
           .filter((h) => !(h.notCalm && calmTrip))
+          // No animals on Ilha do Campeche (guide dogs only); nor another island by boat in its place.
+          .filter((h) => !(t.pet && (h.group === "island" || petBanned(h.place))))
           .filter((h) => !h.farMinDays || haversineKm(byId.get(h.place)!.geo, base.geo) <= CAFE_DAY_KM || (hasCarHere && dates.length >= h.farMinDays))
           .filter((h) => !(h.paid && (t.gratis === "free" || version.category === "mochileiro")))
           // A beach the group would never get (surf with small kids, open sea with older travelers) is not a classic for it.
@@ -2419,7 +2425,11 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     }
     if (isHighSeason(month) && D.destination.kind === "beach" && stops.some((s) => s.role === "trail")) tips.push(X.tips.trailSummer);
     if (D.destination.kind === "mountain" && [6, 7, 8].includes(month)) tips.push(X.tips.mountainCold);
-    if (ctx.last && roadHome && stops.length) tips.push(X.tips.roadDay(Math.round(version.arrival.hours)));
+    if (ctx.last && roadHome && stops.length) {
+      // Leaving after lunch, they get home late at night: say when, and how to change it (travel-critic, 13/12/2026).
+      const home = toMinutes(stops.at(-1)!.end) + 45 + version.arrival.hours * 60;
+      tips.push(X.tips.roadDay(Math.round(version.arrival.hours)) + (home >= 21 * 60 && t.volta === "any" ? X.tips.roadLate(home >= 24 * 60) : ""));
+    }
     const wantsNight = t.noite.includes("live_music") || t.noite.includes("party");
     const dinner = stops.find((s) => s.slot === "dinner");
     if (wantsNight && t.ritmo !== "intense" && dinner) {

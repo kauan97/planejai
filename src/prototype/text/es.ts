@@ -136,6 +136,7 @@ export const es: DomainText = {
     stayPitch: (names: string[]) => `Alojamiento cerca de lo que no se quieren perder: ${names.length > 1 ? `${names.slice(0, -1).join(", ")} y ${names.at(-1)}` : names[0]}`,
     ownBase: (name: string) => `Todo planeado desde tu alojamiento: ${name}`,
     centerOf: (place: string) => `Centro de ${place}`,
+    ruralArea: "zona rural",
     nearArea: (place: string) => `cerca de ${place}`,
   },
   exits: {
@@ -251,6 +252,7 @@ export const es: DomainText = {
     parkNoCar: "Sin auto: confirmá antes cómo llegar al parque y volver (traslado o excursión desde la ciudad)",
     kidsSun: "Sol fuerte de 10 a 15 h: playa temprano y a la tarde, almuerzo y descanso a la sombra al mediodía",
     roadDay: (hours: number) => `Día de ruta (~${hours} h hasta casa): solo un paseo corto cerca del alojamiento y almuerzo más temprano`,
+    roadLate: (pastMidnight: boolean) => `. Saliendo después del almuerzo, llegan ${pastMidnight ? "después de medianoche" : "tarde de noche"} a casa: para evitarlo, elegí la vuelta a la mañana en Personalizar`,
     trailSummer: "Sendero en verano: empezá temprano, llevá agua, protector y gorro",
     mountainCold: "Frío de sierra: mañanas con helada y niebla; llevá campera, gorro y guantes, y revisá la ruta antes de subir a los miradores",
     nightOut: (bar: string, distance: number) => `¿Querés estirar la noche? ${bar} ${distance < 0.15 ? "queda al lado de la cena" : `queda a ${distance.toFixed(1).replace(".", ",")} km de la cena`} (opcional)`,

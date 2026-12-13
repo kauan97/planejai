@@ -38,6 +38,19 @@ describe("the last day before a long drive", () => {
     for (const { v, itinerary } of all) for (const s of itinerary.days.at(-1)!.stops) expect(s.travel?.km ?? 0, `${v.id}: ${s.place.name}`).toBeLessThan(7);
   });
 
+  it("with a pet, never suggests Ilha do Campeche (no animals there)", () => {
+    const placed = (raw: Record<string, string>) => lastDays({ destino: "florianopolis", mes: "2", lugares: "nature", ...raw }).flatMap(({ itinerary }) => itinerary.days.flatMap((d) => d.stops.flatMap((s) => [s.place.id, ...s.alternatives])));
+    expect(placed({})).toContain("ilha-do-campeche");
+    expect(placed({ pet: "1" })).not.toContain("ilha-do-campeche");
+    expect(placed({ pet: "1", quero: "ilha-do-campeche" })).toContain("ilha-do-campeche");
+  });
+
+  it("says when they get home late, unless they chose the time", () => {
+    const tips = (raw: Record<string, string>) => lastDays({ destino: "florianopolis", mes: "4", ...raw })[0]!.itinerary.days.at(-1)!.tips.join(" ");
+    expect(tips({})).toContain("tarde da noite");
+    expect(tips({ volta: "tarde" })).not.toContain("tarde da noite");
+  });
+
   it("a short way home keeps the usual last day", () => {
     const t = parseTrip({ de: "4106902", chegada: "own_car", dias: "5", adultos: "2", destino: "florianopolis", mes: "4" });
     expect(buildItinerary(t, buildVersions(t)[0]!).days.at(-1)!.tips.some((x) => x.startsWith("Dia de estrada"))).toBe(false);

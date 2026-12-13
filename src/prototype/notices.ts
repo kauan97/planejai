@@ -46,6 +46,8 @@ type PlaceRule = {
   places: string[];
   /** Only for trips with a pet. */
   pet?: boolean;
+  /** With `pet`: the source says no animals at all (not "ask first"). */
+  banned?: true;
   /** Months (1-12) when the extra sentence applies. */
   months?: number[];
   /**
@@ -279,6 +281,17 @@ export const PLACE_RULES: PlaceRule[] = [
     },
     source: LOCAL_CURATION,
   },
+  {
+    id: "ilha-do-campeche-pet",
+    places: ["ilha-do-campeche"],
+    pet: true,
+    banned: true,
+    text: {
+      pt: "Pet: animais não podem desembarcar na ilha, só cão-guia. Combine onde o pet fica nesse dia.",
+      es: "Mascota: los animales no pueden desembarcar en la isla, solo perros guía. Resolvé dónde queda la mascota ese día.",
+    },
+    source: { url: "https://www.nsctotal.com.br/?p=7740996", checked: "2026-12-13", label: "NSC Total (regras de visitação)" },
+  },
   // Islands by boat (04/12/2026, travel-critic research): only facts with a source; prices are not given.
   {
     id: "ilha-do-campeche",
@@ -360,6 +373,9 @@ export function tripNotices(ctx: TripNoticeContext, lang: Lang): TripNotice[] {
       (r.peak !== "carnival" || ctx.dates.some((d) => carnival.has(d))),
   ).map((r) => ({ id: r.id, text: r.text[lang], source: r.source }));
 }
+
+/** Animals are not allowed there, with a source: never suggested to who travels with a pet, only kept when asked for. */
+export const petBanned = (placeId: string): boolean => PLACE_RULES.some((r) => r.banned && r.places.includes(placeId));
 
 /** Notes for one stop (joined in order: the road, then the winter sentence). */
 export function placeNotes(placeId: string, opts: { month: number; pet: boolean; start: string }, lang: Lang): string[] {

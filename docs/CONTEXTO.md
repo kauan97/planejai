@@ -73,6 +73,8 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 - **Cervejaria para quem não bebe:** só entra quando pedida; "Trocar" oferece sorveteria, café, praia ou passeio antes de outra cervejaria; `evitar=alcohol` ("Cervejaria e vinícola") vale para a viagem toda. Papel novo `treat` no motor e `sweets` virou lugar completo no runtime. Ver [desenho-troca-por-outro-tipo.md](desenho-troca-por-outro-tipo.md).
 - **Último dia antes de estrada longa** (carro, 5 h ou mais): um programa de até 2 h a no máximo 4 km da hospedagem, sem trilha, almoço às 12h e a dica "Dia de estrada". Sem nada perto, um passeio a pé pelo bairro (`roadHome` em `engine.ts`).
+- **Chegada tarde em casa:** quem não escolheu o horário da volta e chegaria depois das 21h lê isso no último dia, com o caminho para mudar.
+- **Pet:** a Ilha do Campeche não aceita animais (só cão-guia, com fonte); sai dos roteiros com pet, salvo se pedida (`banned` em `notices.ts`).
 - **Mapa:** o cartão do pin mostra o bairro ("Santinho", "perto de Ingleses", "Centro de Pomerode") em vez da região (`areaLabelOf`).
 - **"Manter o ritmo"** virou "Não, dias cheios" e avisa quando há bar após o jantar.
 - **Etapa F:** motivos próprios com fonte em dezenas de restaurantes das 6 cidades, horários que faltavam em 20 casas e 13 lugares escondidos (fechados, repetidos ou no endereço errado). `closed-overrides.json` ganhou o tipo `engano`.

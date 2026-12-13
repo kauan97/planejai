@@ -20,6 +20,6 @@ describe("areaLabelOf", () => {
     const lagoa = placeById("florianopolis", "a-casa-do-sushi")!;
     expect(areaLabelOf("florianopolis", lagoa)).toBe("perto de Lagoa da Conceição");
     expect(areaLabelOf("florianopolis", lagoa, "es")).toBe("cerca de Lagoa da Conceição");
-    expect(areaLabelOf("urubici", { ...placeById("urubici", "trilha-da-goiabinha")! })).not.toContain("perto");
+    expect(areaLabelOf("urubici", { ...placeById("urubici", "trilha-da-goiabinha")! })).toBe("zona rural");
   });
 });

@@ -21,6 +21,9 @@ describe("breweries and wineries", () => {
   it("never come in by themselves without being asked for", () => {
     for (const destino of LISTED_IDS) {
       expect(tastings({ destino, noite: "live_music,sunset_drinks" }).map((s) => s.place.id), destino).toEqual([]);
+      // Nor disguised as a sight (Leone di Venezia came in as "culture", 13/12/2026).
+      const lugares = "culture,gastronomy,nature";
+      expect(stopsOf({ destino, dias: "7", lugares, evitar: "alcohol" }).filter((s) => /^(brewery|winery)/.test(s.place.tags["roteirosc:experience"] ?? "")).map((s) => s.place.id), destino).toEqual([]);
     }
   });
 
