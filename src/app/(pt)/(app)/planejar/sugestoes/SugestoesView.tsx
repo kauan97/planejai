@@ -3,7 +3,7 @@
 import { rememberOriginal } from "../../roteiro/original-trip";
 import { useState } from "react";
 import Link from "next/link";
-import { budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel } from "@/prototype/engine";
+import { budgetPlan, buildItinerary, buildVersions, destinationOf, exampleRange, fmt, itineraryCosts, originOf, rangeLabel, townOf } from "@/prototype/engine";
 import { buildCombo, comboCosts } from "@/prototype/combo";
 import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
@@ -62,7 +62,7 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
             </>
           ) : (
             <>
-              {S.three(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : dest.shortName)}
+              {S.three(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : versions.some((v) => townOf(destino, v.region) !== townOf(destino, versions[0]!.region)) ? S.serra : dest.shortName)}
               <strong>{best.title}</strong>.
             </>
           )}

@@ -18,7 +18,77 @@
       {
         "type": "osm",
         "ref": "node/4295456880",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cervejaria-sao-joaquim",
+    "kind": "bar",
+    "name": "Cervejaria São Joaquim",
+    "osm": "way/809169528",
+    "geo": {
+      "lat": -28.308691,
+      "lng": -49.943941
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/809169528",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "house-beer",
+    "kind": "bar",
+    "name": "House Beer",
+    "osm": "node/10007529051",
+    "geo": {
+      "lat": -28.341263,
+      "lng": -49.622034
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "pub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10007529051",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "moon-urubici",
+    "kind": "bar",
+    "name": "Moon Urubici",
+    "osm": "node/14379412001",
+    "geo": {
+      "lat": -28.010006,
+      "lng": -49.590703
+    },
+    "neighborhood": "centro",
+    "region": "centro",
+    "tags": {
+      "amenity": "bar",
+      "cuisine": "burger;diner;sandwich"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14379412001",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -45,7 +115,30 @@
       {
         "type": "osm",
         "ref": "node/13332021381",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "terraco-pub",
+    "kind": "bar",
+    "name": "Terraço Pub",
+    "osm": "way/356126968",
+    "geo": {
+      "lat": -28.289486,
+      "lng": -49.934775
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "nightclub"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356126968",
+        "fetched_at": "2026-12-13"
       }
     ]
   }

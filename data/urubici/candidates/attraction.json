@@ -1,5 +1,52 @@
 [
   {
+    "id": "belvedere",
+    "kind": "attraction",
+    "name": "Belvedere",
+    "osm": "node/2689694288",
+    "geo": {
+      "lat": -28.288259,
+      "lng": -49.94128
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "tourism": "viewpoint",
+      "website": "https://turismo.saojoaquim.sc.gov.br/item/detalhe/1358"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2689694288",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-15-dias",
+    "kind": "attraction",
+    "name": "Cachoeira 15 Dias",
+    "osm": "node/13583453764",
+    "geo": {
+      "lat": -28.30161,
+      "lng": -49.539031
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13583453764",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "cachoeira-arco-iris",
     "kind": "attraction",
     "name": "Cachoeira Arco-Íris",
@@ -18,7 +65,7 @@
       {
         "type": "osm",
         "ref": "node/3940862501",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -41,7 +88,7 @@
       {
         "type": "osm",
         "ref": "node/3858825953",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -64,7 +111,7 @@
       {
         "type": "osm",
         "ref": "node/8753809688",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -87,7 +134,7 @@
       {
         "type": "osm",
         "ref": "node/3362653120",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -110,7 +157,7 @@
       {
         "type": "osm",
         "ref": "node/4864931347",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -133,7 +180,7 @@
       {
         "type": "osm",
         "ref": "node/4655002094",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -156,7 +203,7 @@
       {
         "type": "osm",
         "ref": "node/8285502531",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -179,7 +226,7 @@
       {
         "type": "osm",
         "ref": "node/3507809369",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -202,7 +249,7 @@
       {
         "type": "osm",
         "ref": "node/8285502427",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -225,7 +272,7 @@
       {
         "type": "osm",
         "ref": "node/8753804843",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -248,7 +295,7 @@
       {
         "type": "osm",
         "ref": "node/3507809238",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -271,7 +318,7 @@
       {
         "type": "osm",
         "ref": "node/2903616645",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -294,7 +341,7 @@
       {
         "type": "osm",
         "ref": "node/4655002095",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -317,7 +364,7 @@
       {
         "type": "osm",
         "ref": "node/601689005",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -340,7 +387,7 @@
       {
         "type": "osm",
         "ref": "node/5862374115",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -363,7 +410,7 @@
       {
         "type": "osm",
         "ref": "node/8765748967",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -386,7 +433,7 @@
       {
         "type": "osm",
         "ref": "node/5771055618",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -410,7 +457,7 @@
       {
         "type": "osm",
         "ref": "node/3940862741",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -433,7 +480,7 @@
       {
         "type": "osm",
         "ref": "node/8753816600",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -456,7 +503,7 @@
       {
         "type": "osm",
         "ref": "node/3940862508",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -479,7 +526,7 @@
       {
         "type": "osm",
         "ref": "node/4315743953",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -502,7 +549,7 @@
       {
         "type": "osm",
         "ref": "node/3940862511",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -525,7 +572,126 @@
       {
         "type": "osm",
         "ref": "node/2903616714",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "campo-de-pouso",
+    "kind": "attraction",
+    "name": "Campo de Pouso",
+    "osm": "node/2384613207",
+    "geo": {
+      "lat": -28.330225,
+      "lng": -49.537435
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "ele": "1565",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2384613207",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "canhambora",
+    "kind": "attraction",
+    "name": "Canhambora",
+    "osm": "node/13570420617",
+    "geo": {
+      "lat": -28.166989,
+      "lng": -49.515658
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1725",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420617",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "canhamborao",
+    "kind": "attraction",
+    "name": "Canhamborão",
+    "osm": "node/2384613178",
+    "geo": {
+      "lat": -28.162426,
+      "lng": -49.525195
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1735",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2384613178",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "canion-das-laranjeiras-fazenda-santa-candida",
+    "kind": "attraction",
+    "name": "Canion das Laranjeiras - Fazenda Santa Cândida",
+    "osm": "node/9675329617",
+    "geo": {
+      "lat": -28.270966,
+      "lng": -49.541597
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9675329617",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cascata-da-barrinha",
+    "kind": "attraction",
+    "name": "Cascata da Barrinha",
+    "osm": "node/3613610816",
+    "geo": {
+      "lat": -28.347609,
+      "lng": -49.599049
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "tourism": "attraction",
+      "waterway": "waterfall"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3613610816",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -548,7 +714,7 @@
       {
         "type": "osm",
         "ref": "node/5862373956",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -572,7 +738,7 @@
       {
         "type": "osm",
         "ref": "node/2903612767",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -595,7 +761,7 @@
       {
         "type": "osm",
         "ref": "node/8752978847",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -619,7 +785,7 @@
       {
         "type": "osm",
         "ref": "node/1010835106",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -642,7 +808,7 @@
       {
         "type": "osm",
         "ref": "node/8765745816",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -666,7 +832,55 @@
       {
         "type": "osm",
         "ref": "node/2680720953",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "chimarrao",
+    "kind": "attraction",
+    "name": "Chimarrão",
+    "osm": "node/13571662199",
+    "geo": {
+      "lat": -28.190093,
+      "lng": -49.52929
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "ele": "1650",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13571662199",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "funil",
+    "kind": "attraction",
+    "name": "Funil",
+    "osm": "node/13570420619",
+    "geo": {
+      "lat": -28.172607,
+      "lng": -49.51244
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1590",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420619",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -689,7 +903,7 @@
       {
         "type": "osm",
         "ref": "node/1010835140",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -713,7 +927,53 @@
       {
         "type": "osm",
         "ref": "node/2680720949",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "irineu-bornhausen",
+    "kind": "attraction",
+    "name": "Irineu Bornhausen",
+    "osm": "node/6537110411",
+    "geo": {
+      "lat": -28.392982,
+      "lng": -49.548955
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "historic": "memorial"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6537110411",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "mangueira-de-pedra-campo-aberto",
+    "kind": "attraction",
+    "name": "mangueira de pedra campo aberto",
+    "osm": "node/8740807017",
+    "geo": {
+      "lat": -28.170085,
+      "lng": -49.628899
+    },
+    "neighborhood": null,
+    "region": "sudoeste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/8740807017",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -736,7 +996,7 @@
       {
         "type": "osm",
         "ref": "node/4041626870",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -760,7 +1020,7 @@
       {
         "type": "osm",
         "ref": "node/9809425261",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -783,7 +1043,7 @@
       {
         "type": "osm",
         "ref": "node/9670787117",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -806,7 +1066,7 @@
       {
         "type": "osm",
         "ref": "node/8294248991",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -829,7 +1089,7 @@
       {
         "type": "osm",
         "ref": "node/9019217720",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -852,7 +1112,7 @@
       {
         "type": "osm",
         "ref": "node/12120676174",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -875,7 +1135,7 @@
       {
         "type": "osm",
         "ref": "node/10307230735",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -898,7 +1158,7 @@
       {
         "type": "osm",
         "ref": "node/8557466121",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -921,7 +1181,7 @@
       {
         "type": "osm",
         "ref": "node/9040891809",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -945,7 +1205,54 @@
       {
         "type": "osm",
         "ref": "node/9017328178",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "mirante-da-ronda",
+    "kind": "attraction",
+    "name": "Mirante da Ronda",
+    "osm": "node/4864691773",
+    "geo": {
+      "lat": -28.413877,
+      "lng": -49.564185
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4864691773",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "mirante-das-araucarias",
+    "kind": "attraction",
+    "name": "Mirante das Araucárias",
+    "osm": "node/3457717984",
+    "geo": {
+      "lat": -28.282229,
+      "lng": -49.961421
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "tourism": "viewpoint",
+      "website": "https://turismo.saojoaquim.sc.gov.br/item/detalhe/1353"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3457717984",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -968,7 +1275,53 @@
       {
         "type": "osm",
         "ref": "node/1122537932",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-canion-do-rio-tres-barras",
+    "kind": "attraction",
+    "name": "Mirante do Cânion do Rio Três Barras",
+    "osm": "node/9992594229",
+    "geo": {
+      "lat": -28.145776,
+      "lng": -49.490726
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9992594229",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "mirante-do-morro-preto",
+    "kind": "attraction",
+    "name": "Mirante do Morro Preto",
+    "osm": "node/9992594230",
+    "geo": {
+      "lat": -28.126005,
+      "lng": -49.493561
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9992594230",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -991,7 +1344,7 @@
       {
         "type": "osm",
         "ref": "node/8734278117",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1014,7 +1367,30 @@
       {
         "type": "osm",
         "ref": "node/13570420676",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "mirante-norte",
+    "kind": "attraction",
+    "name": "Mirante Norte",
+    "osm": "node/6552527719",
+    "geo": {
+      "lat": -28.40517,
+      "lng": -49.549249
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6552527719",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1038,7 +1414,7 @@
       {
         "type": "osm",
         "ref": "node/5243546717",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1062,7 +1438,78 @@
       {
         "type": "osm",
         "ref": "node/13545051850",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "mirante-serra-parque",
+    "kind": "attraction",
+    "name": "Mirante Serra Parque",
+    "osm": "node/14023521701",
+    "geo": {
+      "lat": -28.403257,
+      "lng": -49.548756
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14023521701",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "monumento-em-homenagem-a-kenshi-ushirozana",
+    "kind": "attraction",
+    "name": "Monumento Em Homenagem A Kenshi Ushirozana",
+    "osm": "node/12402820664",
+    "geo": {
+      "lat": -28.275197,
+      "lng": -49.931455
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "historic": "monument",
+      "website": "https://github.com/furuhashilab/2021gsc_Suzuka-Yoshida"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12402820664",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "monumento-em-homenagem-a-yoshio-yoshida-epagri-san-joaquin-experimental-station",
+    "kind": "attraction",
+    "name": "Monumento Em Homenagem A Yoshio Yoshida, Epagri - San Joaquin Experimental Station",
+    "osm": "node/12402863475",
+    "geo": {
+      "lat": -28.275077,
+      "lng": -49.931181
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "historic": "monument",
+      "website": "https://github.com/furuhashilab/2021gsc_Suzuka-Yoshida"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12402863475",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1086,7 +1533,7 @@
       {
         "type": "osm",
         "ref": "node/645716236",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1110,7 +1557,7 @@
       {
         "type": "osm",
         "ref": "node/4814374997",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1134,7 +1581,7 @@
       {
         "type": "osm",
         "ref": "node/2384613145",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1158,7 +1605,31 @@
       {
         "type": "osm",
         "ref": "node/4024680708",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-corneta",
+    "kind": "attraction",
+    "name": "Morro da Corneta",
+    "osm": "node/4179671927",
+    "geo": {
+      "lat": -28.138657,
+      "lng": -49.491433
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1782",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4179671927",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1182,7 +1653,7 @@
       {
         "type": "osm",
         "ref": "node/534990813",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1206,7 +1677,7 @@
       {
         "type": "osm",
         "ref": "node/2680860876",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1246,12 +1717,35 @@
       {
         "type": "osm",
         "ref": "node/600214650",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       },
       {
         "type": "wikidata",
         "ref": "https://www.wikidata.org/wiki/Q3099025",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "morro-da-igreja-1010835049",
+    "kind": "attraction",
+    "name": "Morro da Igreja",
+    "osm": "node/1010835049",
+    "geo": {
+      "lat": -28.127214,
+      "lng": -49.480149
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "tourism": "viewpoint"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1010835049",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1276,7 +1770,7 @@
       {
         "type": "osm",
         "ref": "node/8179104818",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1300,7 +1794,7 @@
       {
         "type": "osm",
         "ref": "node/1399083097",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1326,7 +1820,55 @@
       {
         "type": "osm",
         "ref": "node/11963634269",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "morro-dos-rodrigues",
+    "kind": "attraction",
+    "name": "Morro dos Rodrigues",
+    "osm": "node/13570420616",
+    "geo": {
+      "lat": -28.252521,
+      "lng": -49.532775
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "ele": "1400",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420616",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "morro-pousada-do-corvo-branco",
+    "kind": "attraction",
+    "name": "Morro Pousada do Corvo Branco",
+    "osm": "node/6122392139",
+    "geo": {
+      "lat": -28.208499,
+      "lng": -49.938073
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "ele": "1485",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6122392139",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1350,7 +1892,7 @@
       {
         "type": "osm",
         "ref": "node/534978618",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1375,7 +1917,79 @@
       {
         "type": "osm",
         "ref": "node/13332021383",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "museu-de-artes",
+    "kind": "attraction",
+    "name": "Museu de Artes",
+    "osm": "way/420055443",
+    "geo": {
+      "lat": -28.291641,
+      "lng": -49.936598
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "tourism": "museum"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/420055443",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "nascente-do-rio-pelotas",
+    "kind": "attraction",
+    "name": "Nascente do Rio Pelotas",
+    "osm": "node/3536918208",
+    "geo": {
+      "lat": -28.123353,
+      "lng": -49.479583
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "description": "Também é considerada a principal nascente do Rio Uruguai, que é a junção dos rios Pelotas e Canoas",
+      "natural": "spring",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3536918208",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "negacia",
+    "kind": "attraction",
+    "name": "Negacia",
+    "osm": "node/13570420618",
+    "geo": {
+      "lat": -28.173397,
+      "lng": -49.523598
+    },
+    "neighborhood": null,
+    "region": "leste",
+    "tags": {
+      "ele": "1665",
+      "natural": "peak"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420618",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1398,7 +2012,7 @@
       {
         "type": "osm",
         "ref": "node/13570420666",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1421,7 +2035,7 @@
       {
         "type": "osm",
         "ref": "way/1479335216",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1447,7 +2061,7 @@
       {
         "type": "osm",
         "ref": "node/9809425303",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1470,7 +2084,7 @@
       {
         "type": "osm",
         "ref": "node/8065071994",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1493,7 +2107,7 @@
       {
         "type": "osm",
         "ref": "node/8600196392",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1516,7 +2130,7 @@
       {
         "type": "osm",
         "ref": "node/8600196393",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1539,7 +2153,54 @@
       {
         "type": "osm",
         "ref": "way/355383545",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "praca-cesario-amarante",
+    "kind": "attraction",
+    "name": "Praça Cesário Amarante",
+    "osm": "way/262407104",
+    "geo": {
+      "lat": -28.291869,
+      "lng": -49.936459
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/262407104",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "praca-da-bandeira",
+    "kind": "attraction",
+    "name": "Praça da Bandeira",
+    "osm": "way/356140298",
+    "geo": {
+      "lat": -28.293926,
+      "lng": -49.935684
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356140298",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1562,7 +2223,7 @@
       {
         "type": "osm",
         "ref": "way/355383525",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1585,7 +2246,78 @@
       {
         "type": "osm",
         "ref": "way/355383546",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "praca-hercilio-luz",
+    "kind": "attraction",
+    "name": "Praça Hercílio Luz",
+    "osm": "way/356101459",
+    "geo": {
+      "lat": -28.292504,
+      "lng": -49.937991
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356101459",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "praca-joao-ribeiro",
+    "kind": "attraction",
+    "name": "Praça João Ribeiro",
+    "osm": "way/338653457",
+    "geo": {
+      "lat": -28.294173,
+      "lng": -49.932846
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "internet_access": "wlan",
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/338653457",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "praca-joaquim-p-de-medeiros",
+    "kind": "attraction",
+    "name": "Praça Joaquim P. de Medeiros",
+    "osm": "way/356341852",
+    "geo": {
+      "lat": -28.110007,
+      "lng": -49.988855
+    },
+    "neighborhood": null,
+    "region": "perico",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356341852",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1608,7 +2340,30 @@
       {
         "type": "osm",
         "ref": "way/1474290699",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "praca-jose-caetano-do-amaral",
+    "kind": "attraction",
+    "name": "Praça José Caetano do Amaral",
+    "osm": "way/981084791",
+    "geo": {
+      "lat": -28.337154,
+      "lng": -49.625781
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "leisure": "park"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981084791",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1631,7 +2386,7 @@
       {
         "type": "osm",
         "ref": "way/779577941",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1654,7 +2409,30 @@
       {
         "type": "osm",
         "ref": "node/5494608421",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "serra-do-rio-do-rastro",
+    "kind": "attraction",
+    "name": "Serra do Rio do Rastro",
+    "osm": "node/11760621170",
+    "geo": {
+      "lat": -28.401039,
+      "lng": -49.552476
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11760621170",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1677,7 +2455,7 @@
       {
         "type": "osm",
         "ref": "node/4861771758",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1700,7 +2478,7 @@
       {
         "type": "osm",
         "ref": "node/767990618",
-        "fetched_at": "2026-12-02"
+        "fetched_at": "2026-12-13"
       }
     ]
   }

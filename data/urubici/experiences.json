@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-06",
+  "checked": "2026-12-12",
   "items": [
     {
       "id": "tracado-cervejaria",
@@ -37,6 +37,81 @@
           "type": "manual",
           "ref": "https://quantocustaviajar.com/blog/vinicolas-da-serra-catarinense/",
           "fetched_at": "2026-12-06"
+        }
+      ]
+    },
+    {
+      "id": "vinicola-villaggio-bassetti",
+      "type": "winery",
+      "name": "Villaggio Bassetti",
+      "visit": true,
+      "note": "São Joaquim. Visita aos vinhedos e degustação de terça a sábado, das 9h às 17h, segundo o site da vinícola; grupos e fins de semana com agendamento.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://loja.villaggiobassetti.com.br/",
+          "fetched_at": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "villa-francioni",
+      "type": "winery",
+      "name": "Villa Francioni",
+      "visit": true,
+      "note": "São Joaquim. Tours guiados com degustação, todos os dias, em horários combinados pelo site ou WhatsApp, segundo a vinícola. Reserve antes.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.villafrancioni.com.br/",
+          "fetched_at": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "winery-leone-di-venezia",
+      "type": "winery",
+      "name": "Leone di Venezia",
+      "visit": true,
+      "note": "São Joaquim. Degustação de terça a sábado, com agendamento, segundo guia de novembro de 2026; confirme o horário.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.viagensecaminhos.com/o-que-fazer-em-sao-joaquim/",
+          "fetched_at": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "vinicola-boutique-d-alture",
+      "type": "winery",
+      "name": "D'Alture Vinícola Boutique",
+      "visit": true,
+      "note": "São Joaquim. Tour de visitação e degustação, com agendamento; horários a confirmar com a vinícola.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.dalture.com.br/",
+          "fetched_at": "2026-12-12"
+        },
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=7619806",
+          "fetched_at": "2026-12-12"
+        }
+      ]
+    },
+    {
+      "id": "vinicola-perico",
+      "type": "winery",
+      "name": "Vinícola Pericó",
+      "visit": true,
+      "note": "Longe das duas cidades e com cerca de 13 km de estrada de terra. Visita de terça a sábado, só com reserva feita uma semana antes, segundo o site.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.vinicolaperico.com.br/visite",
+          "fetched_at": "2026-12-12"
         }
       ]
     }

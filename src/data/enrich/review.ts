@@ -1,5 +1,8 @@
 /**
- * Travel-critic review of the AI drafts: one verdict per draft (approve, fix with a patch, reject).
+ * Travel-critic review of the AI drafts: one verdict per draft to review (approve, fix with a patch, reject).
+ * Drafts already reviewed need no new verdict. Of the restaurants and bars, only the flagged ones and a sample
+ * are required (select.ts); a draft left out of the review keeps no `ai_review`, so the record stays honest.
+ *   npm run -s data:review:plan -- --dest=<id>
  *   npm run -s data:review:check -- .cache/review/<dest>/<kind>.json
  *   npm run data:review:apply -- --dest=<id>
  * Verdict files that fail the check are reported and skipped; nothing partial is written.
@@ -9,6 +12,7 @@ import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
 import { DESTINATIONS, isDestinationId, type Destination } from "../destinations";
 import { DraftVerdict, DRAFTS_DIR, PlaceDraft } from "../schemas";
+import { flagOf, MAX_SAMPLE_ERRORS, missingVerdicts, planReview } from "./select";
 
 export const REVIEW_DIR = ".cache/review";
 
@@ -41,7 +45,10 @@ export function reviewIssues(drafts: PlaceDraft[], raw: unknown): string[] {
       else if (result.data.duration_minutes.typical < result.data.duration_minutes.min) issues.push(`${v.id}: duração típica menor que a mínima`);
     }
   }
-  for (const d of drafts) if (!seen.has(d.id)) issues.push(`${d.id}: sem veredito`);
+  const missing = missingVerdicts(planReview(drafts), parsed.data);
+  if (missing.sampleFailed && missing.ids.length)
+    issues.push(`amostra com ${Math.round(missing.sampleErrors * 100)}% de erro (limite ${MAX_SAMPLE_ERRORS * 100}%): revise todos os restantes`);
+  for (const id of missing.ids) issues.push(`${id}: sem veredito`);
   return issues;
 }
 
@@ -76,10 +83,21 @@ function main() {
     console.log(`OK: ${path}`);
     return;
   }
-  if (command !== "apply") throw new Error("uso: review.ts check <arquivo> | apply --dest=<id>");
+  if (command !== "apply" && command !== "plan") throw new Error("uso: review.ts plan --dest=<id> | check <arquivo> | apply --dest=<id>");
   const { values } = parseArgs({ args: rest, options: { dest: { type: "string", default: "florianopolis" } } });
   if (!isDestinationId(values.dest)) throw new Error(`destino desconhecido: ${values.dest}`);
   const destination = DESTINATIONS[values.dest];
+  if (command === "plan") {
+    for (const file of readdirSync(join(destination.dataDir, DRAFTS_DIR)).filter((f) => f.endsWith(".json")).sort()) {
+      const drafts = readDrafts(join(destination.dataDir, DRAFTS_DIR, file));
+      const plan = planReview(drafts);
+      const byId = new Map(drafts.map((d) => [d.id, d]));
+      console.log(`${file}: ${plan.required.length} obrigatórios, ${plan.sample.length} de amostra, ${plan.rest.length} só se a amostra falhar`);
+      for (const id of plan.required) console.log(`  ${id} (${flagOf(byId.get(id)!) ?? "revisão completa do tipo"})`);
+      for (const id of plan.sample) console.log(`  ${id} (amostra)`);
+    }
+    return;
+  }
   const dir = join(REVIEW_DIR, destination.id);
   const today = new Date().toISOString().slice(0, 10);
   const counts = { approve: 0, fix: 0, reject: 0 };
@@ -93,7 +111,8 @@ function main() {
     const target = draftsPath(destination, basename(file, ".json"));
     const verdicts = new Map(DraftVerdict.array().parse(JSON.parse(readFileSync(path, "utf8"))).map((v) => [v.id, v]));
     const updated = readDrafts(target).map((d) => {
-      const v = verdicts.get(d.id)!;
+      const v = verdicts.get(d.id);
+      if (!v) return d;
       counts[v.verdict] += 1;
       return applyVerdict(d, v, today);
     });

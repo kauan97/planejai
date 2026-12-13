@@ -138,7 +138,7 @@ export function tripLinks(q: TripQuery): BookingLink[] {
 /**
  * Car rental at the arrival airport, for the versions that plan a rented car (04/12/2026). Fixed order:
  * Rentcars (Brazilian, compares Localiza, Movida, Unidas, Foco; plain link until Awin approves us), then
- * QEEQ (Travelpayouts partner; its tracked links are per page, see QEEQ_LINKS). No dates: QEEQ's link is
+ * QEEQ (Travelpayouts partner; its tracked links are per page, see PAGE_LINKS in affiliates.ts). No dates: QEEQ's link is
  * a fixed page and Rentcars blocks robots, so its search format could not be checked.
  * Rentcars URLs: its pt-br airport pages, confirmed by the tech lead in a browser on 04/12/2026 (the site
  * blocks robots, so automated checks get a 403).

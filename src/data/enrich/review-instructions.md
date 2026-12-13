@@ -2,6 +2,9 @@
 
 Você é o `travel-critic` (leia `.claude/agents/travel-critic.md`). Aqui você **não só comenta**: dá um veredito por rascunho, que um script valida e aplica. Os rascunhos foram escritos por outra IA a partir do OSM e do Wikidata (`data/<pasta>/drafts/<kind>.json`, formato `PlaceDraft` em `src/data/schemas.ts`). O motor já usa todos os que não têm `skip`. A sua revisão decide o que fica, o que é corrigido e o que sai.
 
+## Quais rascunhos revisar
+Rode `npm run -s data:review:plan -- --dest=<destino>` e revise **todos os ids listados**. Rascunho que já tem `ai_review` não volta. Em restaurantes e bares, a lista traz os sinalizados (dúvida do autor, luxo, pôr do sol, acesso difícil) e uma amostra. Revise a amostra com o mesmo rigor: se mais de 10% dela não for `approve`, o `data:review:check` passa a exigir todos os restantes.
+
 ## Para cada rascunho, um veredito
 - `approve`: o rascunho faz sentido para um viajante real. Isso inclui um `skip` correto: lugar sem interesse que já está fora.
 - `fix`: o lugar é bom, mas algo está errado. Mande em `patch` só os campos a corrigir: `display_name`, `skip`, `affinity`, `categories`, `duration_minutes`, `best_slots`, `constraints`, `weather`, `why_templates`, `description`. Um campo de objeto (`constraints`, `weather`, `affinity`, `duration_minutes`) vai **inteiro**, porque substitui o original. Para trazer de volta um lugar pulado por engano, mande `"skip": null`.
@@ -33,7 +36,7 @@ Você é o `travel-critic` (leia `.claude/agents/travel-critic.md`). Aqui você 
 
 ## Saída
 - Um arquivo por tipo: `.cache/review/<destino>/<kind>.json`, onde `<destino>` é o id (`florianopolis`, `urubici`, `bombinhas`).
-- O arquivo é um array de `{ "id", "verdict", "reason", "patch"? }`, com **exatamente um veredito para cada rascunho** do arquivo de origem.
+- O arquivo é um array de `{ "id", "verdict", "reason", "patch"? }`, com **um veredito para cada id listado** pelo `data:review:plan`.
 - Arquivos grandes podem ser escritos aos poucos, mas o arquivo final precisa estar completo.
 - Rode `npm run -s data:review:check -- <arquivo>` e corrija até dar `OK`.
 - Não edite nenhum outro arquivo do projeto. Não rode servidor, build nem testes.

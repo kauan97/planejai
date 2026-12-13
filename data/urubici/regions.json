@@ -221,5 +221,23 @@
     "name": "Serra do Rio do Rastro (Bom Jardim da Serra)",
     "polygon": null,
     "travel_minutes": {}
+  },
+  {
+    "id": "sao-joaquim",
+    "name": "São Joaquim",
+    "polygon": null,
+    "travel_minutes": {}
+  },
+  {
+    "id": "perico",
+    "name": "Pericó (entre Urubici e São Joaquim)",
+    "polygon": null,
+    "travel_minutes": {}
+  },
+  {
+    "id": "bom-jardim",
+    "name": "Bom Jardim da Serra",
+    "polygon": null,
+    "travel_minutes": {}
   }
 ]

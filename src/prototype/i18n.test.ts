@@ -158,7 +158,7 @@ describe("Spanish interface text", () => {
   it("has no Portuguese left", () => {
     const allowed = ["São Paulo, SP", "Planeja", "Uber / 99"];
     const leaks = allStrings(es)
-      .map((s) => stripNames(s, ["Florianópolis", "Bombinhas", "Urubici", "Roteiro SC", "roteirosc.com.br", "São Paulo"]))
+      .map((s) => stripNames(s, ["Florianópolis", "Bombinhas", "Urubici", "São Joaquim", "Bom Jardim", "Roteiro SC", "roteirosc.com.br", "São Paulo"]))
       .filter((s) => !allowed.includes(s) && PORTUGUESE.test(s));
     expect(leaks).toEqual([]);
   });

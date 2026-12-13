@@ -13,7 +13,7 @@ import { configOnly, destinationData, isLoaded, isStroll, type DestinationData }
 import { planAnchors, preferredSlots, slotKey, type AnchorDay, type AnchorPlace } from "./anchors";
 import { ARCHETYPES, type Archetype } from "./archetypes";
 import { destinoOf } from "./recommend";
-import type { DestinationId, Hub } from "../data/destinations";
+import type { DayTrip, Destination, DestinationId, Hub } from "../data/destinations";
 import type { TripParams } from "./params";
 import { CUISINES, hasKids, hasSmallKids, INCLUDES, travelerCount, type Category, type Cuisine, type Include, type OUTBOUND_TIMES, type RETURN_TIMES } from "./trip";
 import { localFactsOf } from "./local-facts";
@@ -64,6 +64,11 @@ export function withAirportOf<T>(id: DestinationId | null, fn: () => T): T {
 }
 const regionLabel = (id: string) => regionName(L, D.destination.id, id);
 const neighborsOf = (id: string): string[] => [...(D.destination.regions[id]?.neighbors ?? [])];
+/** Whether the engine may go by itself from a lodging in `base` to `region` (destinations.ts `zones`). */
+const inZone = (base: string, region: string | null | undefined): boolean => {
+  const zones = D.destination.zones;
+  return !zones || !region || base === region || zones.some((z) => z.includes(base) && z.includes(region));
+};
 const isHighSeason = (month: number) => (D.destination.highSeason as readonly number[]).includes(month);
 /** Strong midday sun on the coast (southern summer): small kids at the beach early and late. */
 const strongSun = (month: number) => [11, 12, 1, 2, 3].includes(month);
@@ -72,6 +77,14 @@ const SWEET_KM = 1.2;
 /** "Café perto da hospedagem": a short walk (about 8 minutes). */
 const CAFE_KM = 0.6;
 export const regionLabelOf = (destino: DestinationId, id: string, lang: Lang = "pt") => regionName(lang, destino, id);
+/** Municipality of a region: the destination's own, or the one the region declares (São Joaquim, in `urubici`). */
+export const townOf = (destino: DestinationId, region: string | null | undefined): string =>
+  ((DESTINATIONS[destino] as Destination).regions[region ?? ""]?.town) ?? DESTINATIONS[destino].name;
+/** Same, from the version in the URL (the page title comes before the itinerary). */
+export function townOfVersion(destino: DestinationId, versionId: string | null | undefined): string {
+  const base = ARCHETYPES[destino].find((a) => versionId === a.id || versionId === `${a.id}-economica`)?.base;
+  return townOf(destino, base?.startsWith("region:") ? base.slice("region:".length) : null);
+}
 export const destinationOf = (destino: DestinationId) => DESTINATIONS[destino];
 /**
  * Photo of a place, only when a person picked it (photo-overrides.json) or Commons marked it as a
@@ -450,9 +463,7 @@ export function buildVersions(t: TripParams): Version[] {
   const wanted = requestedPlaces(t);
   const nearWanted = (a: Archetype) => (wanted.length ? (wanted.reduce((sum, p) => sum + haversineKm(baseOf(a).geo, p.geo), 0) / wanted.length) * 0.15 : 0);
   const scoreOf = (a: Archetype) => a.score(t) - nearWanted(a);
-  const ranked = [...archetypes].sort((a, b) => scoreOf(b) - scoreOf(a) || archetypes.indexOf(a) - archetypes.indexOf(b));
-  const [first, second] = ranked as [Archetype, Archetype];
-
+  const sorted = [...archetypes].sort((a, b) => scoreOf(b) - scoreOf(a) || archetypes.indexOf(a) - archetypes.indexOf(b));
   const V = X.version;
   // "Já tenho reserva": every version starts from the traveler's hotel (name, region, local transport).
   const hotel = t.hosp ? (D.places.lodging.find((p) => p.id === t.hosp) ?? D.extras.get(t.hosp) ?? null) : null;
@@ -486,6 +497,8 @@ export function buildVersions(t: TripParams): Version[] {
     };
   };
 
+  const ranked = sorted.filter((a) => !a.offered || a.offered(t, make(a, false)));
+  const [first, second] = ranked as [Archetype, Archetype];
   // Never two cards alike (eval: "escolha entre A e A"): a version must differ in base or in category.
   const same = (a: Version, b: Version) => a.baseId === b.baseId && a.category === b.category;
   const main = make(first, false);
@@ -1238,7 +1251,7 @@ function dayRegions(t: TripParams, base: RegionId, windFrom: string | null): Reg
     if (has(t.lugares, "beach_quiet") || has(t.lugares, "nature")) wish.push("sul");
   }
   // Filler days: neighbors of the base first, so nobody crosses the destination without a reason.
-  wish.push(...neighborsOf(base), ...regionIds);
+  wish.push(...neighborsOf(base), ...regionIds.filter((r) => inZone(base, r)));
   // Small kids, seniors or a slow pace: stay around the base instead of crossing the destination every day.
   const stayClose = hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.gest || t.ritmo === "relaxed";
   const allowed = stayClose ? new Set<RegionId>([base, ...neighborsOf(base)]) : null;
@@ -1326,6 +1339,8 @@ export type BuildOptions = {
 
 /** The curated day trip of the current destination with this place, if any (destinations.ts `dayTrips`). */
 const dayTripOf = (placeId: string) => (D.destination.dayTrips ?? []).find((d) => d.place === placeId);
+/** Drive to a day trip from the region of the lodging. */
+const tripMinutes = (trip: DayTrip, base: string): number => trip.driveMinutesFrom?.[base] ?? trip.driveMinutes;
 
 export function buildItinerary(t: TripParams, version: Version, options: BuildOptions = {}): Itinerary {
   use(t);
@@ -1592,7 +1607,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     if (draft && draftBlocks(t, draft, fitCtx)) return false;
     return isRealAttraction(p) && (p.tags.tourism === "museum" || p.tags.tourism === "gallery" || (isIndoor(p) && isClassic(p)) || (draft?.weather.rain_ok === true && isIndoor(p)));
   };
-  const rainSpec = (ctx: DayCtx): Spec[] => [{ pool: D.places.attraction, regions: [...ctx.nearby, "centro"], score: (p) => (isRainSpot(p) ? completeness(p) : null), maxKm: 12, kmWeight: 0.4, near: null }];
+  const rainSpec = (ctx: DayCtx): Spec[] => [{ pool: D.places.attraction, regions: [...ctx.nearby, "centro"].filter((r) => ctx.nearby.includes(r) || inZone(baseRegion, r)), score: (p) => (isRainSpot(p) ? completeness(p) : null), maxKm: 12, kmWeight: 0.4, near: null }];
 
   /** The park day (index) and the park placed in it; -1 / null when the trip has none. */
   let parkDay = -1;
@@ -1632,7 +1647,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     pins.length || options.skip?.size
       ? []
       : (D.destination.highlights ?? [])
-          .filter((h) => byId.has(h.place) && !requestedIds.has(h.place) && (!h.needsCar || hasCarHere) && dates.length >= h.minDays && !t.criancas.some((age) => age < h.minKidAge))
+          .filter((h) => byId.has(h.place) && inZone(baseRegion, byId.get(h.place)!.region) && !requestedIds.has(h.place) && (!h.needsCar || hasCarHere) && dates.length >= h.minDays && !t.criancas.some((age) => age < h.minKidAge))
           .filter((h) => !h.months || h.months.includes(Number((dates[0] ?? "").slice(5, 7))))
           .filter((h) => !h.interests || t.lugares.length === 0 || h.interests.some((i) => t.lugares.includes(i)))
           .filter((h) => {
@@ -1643,6 +1658,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
           .filter((h, i, all) => !h.group || all.findIndex((x) => x.group === h.group) === i)
           .map((h) => h.place),
   );
+  const wineBase = D.destination.wineBases?.includes(baseRegion) ?? false;
+  const isTasting = (id: string) => /^(winery|brewery)_visit$/.test(byId.get(id)?.tags["roteirosc:experience"] ?? "");
+  // The day trip that comes in by itself from this lodging (destinations.ts `autoFrom`); elsewhere it is only offered.
+  const autoTrip =
+    !pins.length && hasCarHere && t.criancas.length === 0 && !t.gest && !t.mobilidade && t.idosos === 0
+      ? ((D.destination.dayTrips ?? []).find((d) => d.autoFrom?.includes(baseRegion) && dates.length >= (d.autoMinDays ?? d.minDays) && byId.has(d.place) && !pinned.has(d.place) && !options.skip?.has(d.place))?.place ?? null)
+      : null;
   // Breweries and colonial cafés (experiences.json, tech lead 06/12/2026): in a fresh itinerary, one colonial café
   // per trip in the Vale and the mountains (never on the beach coast), and one brewery tour or tasting for a
   // group of adults; both in an afternoon, the one nearest the lodging. Asked for by name, they come as requests.
@@ -1651,7 +1673,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   if (!pins.length && dates.length >= 2) {
     const nearest = (tag: string) =>
       [...(D.places.restaurant ?? []), ...(D.places.bar ?? []), ...(D.places.attraction ?? [])]
-        .filter((p) => p.tags["roteirosc:experience"] === tag && inMonths(p, month) && !requestedIds.has(p.id) && !pinned.has(p.id) && !options.skip?.has(p.id))
+        .filter((p) => p.tags["roteirosc:experience"] === tag && inZone(baseRegion, p.region) && inMonths(p, month) && !requestedIds.has(p.id) && !experienceIds.has(p.id) && !pinned.has(p.id) && !options.skip?.has(p.id))
         .sort((a, b) => haversineKm(a.geo, base.geo) - haversineKm(b.geo, base.geo))[0];
     // "Incluir" (Personalizar, 07/12/2026): the kinds the traveler ticked come in even where the engine would not offer
     // them (a colonial café on the coast, a winery outside the mountains, a 2-day trip); a tasting still never with
@@ -1664,8 +1686,17 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     // One tasting per trip for adults: a winery first in the mountains and on a romantic trip, else a brewery.
     const wineFirst = D.destination.kind === "mountain" || t.ocasiao === "honeymoon" || t.ocasiao === "proposal";
     // Never an automatic tasting nor a club for a pregnant traveler (gest, 07/12/2026): asked by name, still a request.
-    const tasting = adultsOnly && !asked.length && dates.length >= 3 ? (wineFirst ? (nearest("winery_visit") ?? nearest("brewery_visit")) : (nearest("brewery_visit") ?? nearest("winery_visit"))) : undefined;
+    const reachable = hasCarHere || D.destination.transport.car !== "required"; // Urubici without a car: no Uber to a winery 23 km away
+    const tasting = adultsOnly && reachable && !asked.length && dates.length >= 3 ? (wineFirst ? (nearest("winery_visit") ?? nearest("brewery_visit")) : (nearest("brewery_visit") ?? nearest("winery_visit"))) : undefined;
     if (tasting) experienceIds.add(tasting.id);
+    // A lodging among the wineries (destinations.ts `wineBases`): one tasting per free middle day, the nearest ones.
+    if (wineBase && adultsOnly && dates.length >= 3) {
+      for (let left = dates.length - 2 - (autoTrip ? 1 : 0) - [...experienceIds].filter(isTasting).length; left > 0; left--) {
+        const next = nearest("winery_visit");
+        if (!next) break;
+        experienceIds.add(next.id);
+      }
+    }
     // "Balada": the nightclub nearest the lodging (up to 30 km), on the night out (partyNight or every night of an intense pace).
     // In season, the summer clubs (experiences.json `months`, Jurerê, Green Valley) are what people come for: they lead.
     const seasonal = t.noite.includes("party")
@@ -1697,14 +1728,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     requestedIds.delete(id);
     anchoredPark = id;
   }
-  const tripId = (D.destination.dayTrips ?? []).map((d) => d.place).find((id) => requestedIds.has(id) && byId.has(id) && !pinned.has(id));
+  const tripId = (D.destination.dayTrips ?? []).map((d) => d.place).find((id) => (requestedIds.has(id) || id === autoTrip) && byId.has(id) && !pinned.has(id));
   const parkId = tripId ?? (D.destination.fullDay ?? []).map((f) => f.place).find((id) => byId.has(id) && !pinned.has(id));
   if (parkDay < 0 && parkId && dates.length >= 3) {
     const draft = D.drafts.get(parkId);
     const fits = !(draft && draftBlocks(t, draft, fitCtx));
     // A baby (under 3) never gets the park by default: a whole day of lines and sun, no nap (travel-critic, 02/12/2026).
     const baby = t.criancas.some((age) => age < 3);
-    const wanted = requestedIds.has(parkId) || (!tripId && fits && hasKids(t) && !baby && (version.id === "familia" || has(t.lugares, "beach_lively") || t.ocasiao === "friends"));
+    const wanted = requestedIds.has(parkId) || (parkId === autoTrip && fits) || (!tripId && fits && hasKids(t) && !baby && (version.id === "familia" || has(t.lugares, "beach_lively") || t.ocasiao === "friends"));
     if (wanted) {
       const park = byId.get(parkId)!;
       const candidates = dates.map((date, index) => ({ date, index })).filter(({ index }) => index > 0 && index < dates.length - 1);
@@ -1746,7 +1777,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       neighbors: (r) => neighborsOf(r),
       // The lighter day takes no boat trip, trail or day trip, even a curated classic (Ilha do Campeche).
       // Nor a colonial café or a brewery: the lighter day keeps its free afternoon.
-      isOpen: (id, day, slot) => !(lightSet.has(day) && (notCalm(byId.get(id)!) || experienceIds.has(id))) && !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
+      isOpen: (id, day, slot) => !(lightSet.has(day) && (notCalm(byId.get(id)!) || (experienceIds.has(id) && !(wineBase && isTasting(id))))) && !knownClosed(byId.get(id)!, weekdays[day]!, anchorOf(t, slot, sunsets[day]!)),
       fixed: (day, slot) => {
         if (day === parkDay && slot === "morning") return true;
         const dayPins = pins[day];
@@ -1840,8 +1871,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const stop = stops[stops.length - 1]!;
         stop.fullDay = true;
         const trip = dayTripOf(anchoredPark);
-        const lead = trip ? W.dayTrip(trip.town, trip.driveMinutes) : W.parkDay;
+        const lead = trip ? W.dayTrip(trip.town, tripMinutes(trip, baseRegion)) : W.parkDay;
         stop.why = [lead, ...stop.why.filter((w) => w !== lead)].slice(0, 4);
+        // One drive time on the card: the curated one, not the straight-line estimate of `travel` ("~45 min" next to "~65 min").
+        if (trip && stop.travel) stop.travel = { ...stop.travel, minutes: tripMinutes(trip, baseRegion) };
         if (t.quero.includes(anchoredPark)) stop.requested = true;
         last = base.geo; // after a day in the park, dinner near the lodging (never on the park's side of the BR-101)
         return;
@@ -1899,7 +1932,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const trip = stop.fullDay ? dayTripOf(stop.place.id) : undefined;
       const anchor =
         stop.fullDay
-          ? trip ? 8 * 60 + trip.driveMinutes : 9 * 60 + 30 // a day trip: leave at 8h, there after the drive
+          ? trip ? 8 * 60 + tripMinutes(trip, baseRegion) : 9 * 60 + 30 // a day trip: leave at 8h, there after the drive
           : mountainWinter && heights
           ? Math.max(anchorOf(t, stop.slot, ctx.sunsetMin), 10 * 60)
           : mountainWinter && stop.slot === "dinner"
@@ -2340,7 +2373,7 @@ export function dayTripOffer(t: TripParams, version: Version, itinerary: Itinera
     if (t.lugares.length && !trip.interests.some((i) => (t.lugares as readonly string[]).includes(i))) continue;
     if (itinerary.days.some((d) => d.stops.some((s) => s.place.id === trip.place))) continue;
     const draft = D.drafts.get(trip.place);
-    return { place: trip.place, name: place.name, town: trip.town, driveMinutes: trip.driveMinutes, tip: trip.tip[L], why: draft?.why_templates[0] ?? "" };
+    return { place: trip.place, name: place.name, town: trip.town, driveMinutes: tripMinutes(trip, version.region), tip: trip.tip[L], why: draft?.why_templates[0] ?? "" };
   }
   return null;
 }

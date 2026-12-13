@@ -1,5 +1,136 @@
 [
   {
+    "id": "belvedere",
+    "kind": "attraction",
+    "display_name": "Belvedere",
+    "skip": null,
+    "affinity": {
+      "nature": 0.4,
+      "photogenic": 0.6,
+      "effort": 0.1,
+      "kids": 0.4,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 30
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante na área urbana de São Joaquim, uma parada rápida perto do centro."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint",
+      "website": "https://turismo.saojoaquim.sc.gov.br/item/detalhe/1358"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2689694288",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Mirante urbano de São Joaquim, parada curta; sem fonte de vista para o oeste, então sem sunset.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "cachoeira-15-dias",
+    "kind": "attraction",
+    "display_name": "Cachoeira 15 Dias",
+    "skip": {
+      "reason": "Só o ponto da queda no OSM, sem visita pública nem acesso confirmados."
+    },
+    "affinity": {
+      "nature": 0.7,
+      "photogenic": 0.6,
+      "hidden_gem": 0.6
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 90
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cachoeira no interior de Bom Jardim da Serra, para um passeio de natureza em meio período."
+    ],
+    "description": null,
+    "facts": {
+      "waterway": "waterfall"
+    },
+    "review_notes": [
+      "OSM só tem o ponto da queda: confirmar se há visita pública e se o acesso é por estrada de terra ou trilha."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13583453764",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "OSM só tem o ponto da queda, sem visita pública nem acesso confirmados; não indicar até confirmar.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "cachoeira-arco-iris",
     "kind": "attraction",
     "display_name": "Cachoeira Arco-Íris",
@@ -1530,6 +1661,329 @@
     }
   },
   {
+    "id": "campo-de-pouso",
+    "kind": "attraction",
+    "display_name": "Campo de Pouso",
+    "skip": {
+      "reason": "Cume marcado no OSM com nome de campo de pouso, sem atrativo nem trilha nas fontes; sem interesse turístico."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1565",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2384613207",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "canhambora",
+    "kind": "attraction",
+    "display_name": "Canhambora",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública nem acesso confirmados; não indicar subida."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1725",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420617",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "canhamborao",
+    "kind": "attraction",
+    "display_name": "Canhamborão",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública nem acesso confirmados; não indicar subida."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1735",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/2384613178",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "canion-das-laranjeiras-fazenda-santa-candida",
+    "kind": "attraction",
+    "display_name": "Cânion das Laranjeiras (Fazenda Santa Cândida)",
+    "skip": null,
+    "affinity": {
+      "nature": 0.9,
+      "photogenic": 0.9,
+      "effort": 0.6,
+      "hidden_gem": 0.4,
+      "rural": 0.5,
+      "cold_climate": 0.4,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 150,
+      "typical": 240
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": true,
+      "access": "trail"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante do cânion em fazenda de Bom Jardim da Serra: estrada de chão e caminhada até a borda; guias citam ingresso, confirme antes de ir."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Fica em fazenda: confirmar se a visita exige agendamento, guia ou ingresso.",
+      "Acesso provável por estrada de terra, talvez com caminhada até a borda; confirmar (muda duração, carro e idade mínima)."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9675329617",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Fazenda a ~12 km do centro por estrada de chão e cerca de 2,5 km de caminhada até a borda (viagensecaminhos.com, a confirmar); ingresso cobrado, valores divergem.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "cascata-da-barrinha",
+    "kind": "attraction",
+    "display_name": "Cascata da Barrinha",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Queda d'água a cerca de 50 m da Churrascaria Cascata, fácil de juntar com o almoço em Bom Jardim da Serra."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction",
+      "waterway": "waterfall"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3613610816",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Queda a ~50 m da Churrascaria Cascata, parada curta junto ao almoço; coerente.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "cascata-da-bigorna",
     "kind": "attraction",
     "display_name": "Cascata da Bigorna",
@@ -1944,6 +2398,134 @@
     }
   },
   {
+    "id": "chimarrao",
+    "kind": "attraction",
+    "display_name": "Chimarrão",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública nem acesso confirmados; não indicar subida."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1650",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13571662199",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "funil",
+    "kind": "attraction",
+    "display_name": "Funil",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública nem acesso confirmados; não indicar subida."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1590",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420619",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "gruta-nossa-senhora-de-lurdes",
     "kind": "attraction",
     "display_name": "Gruta Nossa Senhora de Lourdes",
@@ -2076,6 +2658,68 @@
       "verdict": "approve",
       "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "irineu-bornhausen",
+    "kind": "attraction",
+    "display_name": "Memorial Irineu Bornhausen",
+    "skip": {
+      "reason": "Memorial a poucos metros do mirante; não é parada própria. Manter só vista-da-serra-do-rio-do-rastro."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Monumento na região de Bom Jardim da Serra."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "memorial"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6537110411",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: memorial colado ao mirante da serra, não é parada própria.",
+      "at": "2026-12-13"
     }
   },
   {
@@ -2744,6 +3388,137 @@
     }
   },
   {
+    "id": "mirante-da-ronda",
+    "kind": "attraction",
+    "display_name": "Mirante da Ronda",
+    "skip": null,
+    "affinity": {
+      "nature": 0.8,
+      "photogenic": 0.8,
+      "hidden_gem": 0.4,
+      "kids": 0.3,
+      "cold_climate": 0.3,
+      "romance": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "morning"
+    ],
+    "constraints": {
+      "stroller": false,
+      "wheelchair": false,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": "short_walk"
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante em propriedade perto da Serra do Rio do Rastro, com entrada controlada e ingresso segundo guias; confirme a liberação antes de ir."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [
+      "Confirmar o acesso: fora da rodovia, provavelmente por estrada de terra em propriedade particular, talvez com ingresso."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4864691773",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Guias descrevem o Cânion da Ronda com ingresso, entrada pela estrada do parque eólico (nem sempre liberada) e trilha curta; confirmar antes (viagensecaminhos.com, a confirmar).",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "mirante-das-araucarias",
+    "kind": "attraction",
+    "display_name": "Mirante das Araucárias",
+    "skip": null,
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.6,
+      "effort": 0.1,
+      "kids": 0.4,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Mirante a oeste do centro de São Joaquim, listado no site de turismo da prefeitura."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint",
+      "website": "https://turismo.saojoaquim.sc.gov.br/item/detalhe/1353"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3457717984",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Estar a oeste do centro não prova vista para o poente; sem fonte, não acrescentar sunset.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "mirante-de-urubici",
     "kind": "attraction",
     "display_name": "Mirante de Urubici",
@@ -2808,6 +3583,132 @@
       "verdict": "approve",
       "reason": "Coerente com o tipo e a região; sem dado inventado, detalhes de acesso a confirmar.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-do-canion-do-rio-tres-barras",
+    "kind": "attraction",
+    "display_name": "Mirante do Cânion do Rio Três Barras",
+    "skip": {
+      "reason": "Ponto isolado na área do Morro da Igreja, sem trilha nem acesso confirmados nas fontes."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto de vista na serra catarinense."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9992594229",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: ponto isolado sem trilha nem acesso confirmados nas fontes.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "mirante-do-morro-preto",
+    "kind": "attraction",
+    "display_name": "Mirante do Morro Preto",
+    "skip": {
+      "reason": "Mesmo cume de morro-preto, já fora do roteiro por não ter trilha pública confirmada."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto de vista na serra catarinense."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9992594230",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: mesmo cume do Morro Preto, sem acesso público confirmado.",
+      "at": "2026-12-13"
     }
   },
   {
@@ -2947,6 +3848,69 @@
     }
   },
   {
+    "id": "mirante-norte",
+    "kind": "attraction",
+    "display_name": "Mirante Norte",
+    "skip": {
+      "reason": "Outro ponto com vista da mesma serra, a ~1,3 km do mirante principal; manter só vista-da-serra-do-rio-do-rastro."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto de vista na serra catarinense."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6552527719",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: vista da mesma serra a ~1,3 km do mirante principal; duplicata.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "mirante-parque-nacional-de-sao-joaquim",
     "kind": "attraction",
     "display_name": "Mirante do Parque Nacional de São Joaquim (serra leste)",
@@ -3083,6 +4047,195 @@
       "verdict": "fix",
       "reason": "Cume sem trilha confirmada; a trilha-serra-do-engenheiro-parte-alta cobre o programa.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "mirante-serra-parque",
+    "kind": "attraction",
+    "display_name": "Mirante Serra Parque",
+    "skip": {
+      "reason": "Outro ponto com vista da mesma serra, a ~1 km do mirante principal; manter só vista-da-serra-do-rio-do-rastro."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto de vista na serra catarinense."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/14023521701",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: ponto a ~1 km do mirante principal, sem atrativo próprio; evita parada duplicada na serra.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "monumento-em-homenagem-a-kenshi-ushirozana",
+    "kind": "attraction",
+    "display_name": "Monumento em Homenagem a Kenshi Ushirozana",
+    "skip": {
+      "reason": "Monumento menor em São Joaquim, sem atrativo descrito nas fontes; não sustenta uma parada do roteiro."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Monumento na região de São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "monument",
+      "website": "https://github.com/furuhashilab/2021gsc_Suzuka-Yoshida"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12402820664",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: monumento menor sem atrativo.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "monumento-em-homenagem-a-yoshio-yoshida-epagri-san-joaquin-experimental-station",
+    "kind": "attraction",
+    "display_name": "Monumento em Homenagem a Yoshio Yoshida",
+    "skip": {
+      "reason": "Monumento menor na estação experimental da Epagri (institucional); não sustenta uma parada do roteiro."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Monumento na região de São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "historic": "monument",
+      "website": "https://github.com/furuhashilab/2021gsc_Suzuka-Yoshida"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/12402863475",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: monumento em estação institucional da Epagri.",
+      "at": "2026-12-13"
     }
   },
   {
@@ -3366,6 +4519,70 @@
     }
   },
   {
+    "id": "morro-da-corneta",
+    "kind": "attraction",
+    "display_name": "Morro da Corneta",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública nem acesso confirmados; não indicar subida."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1782",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/4179671927",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "morro-da-cruz",
     "kind": "attraction",
     "display_name": "Morro da Cruz",
@@ -3584,6 +4801,69 @@
     }
   },
   {
+    "id": "morro-da-igreja-1010835049",
+    "kind": "attraction",
+    "display_name": "Morro da Igreja (mirante)",
+    "skip": {
+      "reason": "Duplicata: mirante do mesmo Morro da Igreja, a ~600 m do cume; manter só morro-da-igreja."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto de vista na serra catarinense."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "viewpoint"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/1010835049",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: duplicata do mirante do Morro da Igreja.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "morro-do-campestre",
     "kind": "attraction",
     "display_name": "Morro do Campestre",
@@ -3794,6 +5074,134 @@
     }
   },
   {
+    "id": "morro-dos-rodrigues",
+    "kind": "attraction",
+    "display_name": "Morro dos Rodrigues",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública nem acesso confirmados; não indicar subida."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1400",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420616",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "morro-pousada-do-corvo-branco",
+    "kind": "attraction",
+    "display_name": "Morro Pousada do Corvo Branco",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública nem acesso confirmados; não indicar subida."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1485",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/6122392139",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "morro-preto",
     "kind": "attraction",
     "display_name": "Morro Preto",
@@ -3929,6 +5337,200 @@
       "verdict": "fix",
       "reason": "Herança cultural era palpite pelo sobrenome; baixar afinidade até confirmar o acervo.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "museu-de-artes",
+    "kind": "attraction",
+    "display_name": "Museu de Artes",
+    "skip": {
+      "reason": "Sem fonte que confirme o nome oficial nem a visitação."
+    },
+    "affinity": {
+      "culture": 0.5,
+      "kids": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Museu no centro de São Joaquim, opção para um dia de chuva."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "museum"
+    },
+    "review_notes": [
+      "Nome genérico e sem horário nem acervo nas fontes; confirmar se está aberto à visita e o nome oficial."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/420055443",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Museu urbano como plano B de chuva; sem horário nas fontes, o motor deve cair em 'confira'.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "nascente-do-rio-pelotas",
+    "kind": "attraction",
+    "display_name": "Nascente do Rio Pelotas",
+    "skip": {
+      "reason": "Nascente a menos de 1 km do Morro da Igreja, sem trilha nem acesso à visita nas fontes; manter só morro-da-igreja."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Nascente do Rio Pelotas, na serra leste."
+    ],
+    "description": "Considerada também a principal nascente do Rio Uruguai, formado pela junção dos rios Pelotas e Canoas.",
+    "facts": {
+      "description": "Também é considerada a principal nascente do Rio Uruguai, que é a junção dos rios Pelotas e Canoas",
+      "natural": "spring",
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3536918208",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: sem acesso à visita nas fontes e colada ao Morro da Igreja.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "negacia",
+    "kind": "attraction",
+    "display_name": "Negacia",
+    "skip": {
+      "reason": "Só o cume no OSM, sem trilha pública nem acesso confirmados; não indicar subida."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Cume na serra catarinense, com altitude registrada no OSM."
+    ],
+    "description": null,
+    "facts": {
+      "ele": "1665",
+      "natural": "peak"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/13570420618",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Cume sem trilha nem acesso público confirmados; skip correto.",
+      "at": "2026-12-13"
     }
   },
   {
@@ -4399,6 +6001,131 @@
     }
   },
   {
+    "id": "praca-cesario-amarante",
+    "kind": "attraction",
+    "display_name": "Praça Cesário Amarante",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça em São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "internet_access": "wlan",
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/262407104",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: praça urbana sem atrativo turístico próprio.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "praca-da-bandeira",
+    "kind": "attraction",
+    "display_name": "Praça da Bandeira",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça em São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356140298",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: praça urbana sem atrativo turístico próprio.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "praca-dom-daniel-hostin",
     "kind": "attraction",
     "display_name": "Praça Dom Daniel Hostin",
@@ -4523,6 +6250,194 @@
     }
   },
   {
+    "id": "praca-hercilio-luz",
+    "kind": "attraction",
+    "display_name": "Praça Hercílio Luz",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça em São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "internet_access": "wlan",
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356101459",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: praça urbana sem atrativo turístico próprio.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "praca-joao-ribeiro",
+    "kind": "attraction",
+    "display_name": "Praça João Ribeiro",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça em São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "internet_access": "wlan",
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/338653457",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: praça urbana sem atrativo turístico próprio.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "praca-joaquim-p-de-medeiros",
+    "kind": "attraction",
+    "display_name": "Praça Joaquim P. de Medeiros",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça em São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356341852",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: praça urbana sem atrativo turístico próprio.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "praca-joaquina-de-lima-matos",
     "kind": "attraction",
     "display_name": "Praça Joaquina de Lima Matos",
@@ -4581,6 +6496,68 @@
       "verdict": "approve",
       "reason": "Skip correto: Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "praca-jose-caetano-do-amaral",
+    "kind": "attraction",
+    "display_name": "Praça José Caetano do Amaral",
+    "skip": {
+      "reason": "Praça urbana sem atrativo descrito nas fontes; sem interesse turístico próprio."
+    },
+    "affinity": {
+      "culture": 0.1
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 10,
+      "typical": 20
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Praça em Bom Jardim da Serra."
+    ],
+    "description": null,
+    "facts": {
+      "leisure": "park"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981084791",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: praça urbana sem atrativo turístico próprio.",
+      "at": "2026-12-13"
     }
   },
   {
@@ -4645,23 +6622,10 @@
     }
   },
   {
-    "skip": null,
-    "categories": [
-      "economico",
-      "conforto",
-      "luxo"
-    ],
-    "weather": {
-      "rain_ok": false,
-      "needs_calm_sea": null,
-      "bad_wind_from": []
-    },
-    "description": null,
-    "verification": "ai_extracted",
-    "updated_at": "2026-12-02",
     "id": "serra-corvo-branco",
     "kind": "attraction",
     "display_name": "Serra do Corvo Branco",
+    "skip": null,
     "affinity": {
       "nature": 0.9,
       "photogenic": 0.9,
@@ -4670,6 +6634,11 @@
       "kids": 0.3,
       "romance": 0.4
     },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
     "duration_minutes": {
       "min": 30,
       "typical": 60
@@ -4684,19 +6653,27 @@
       "min_kid_age": null,
       "requires_daylight": true,
       "requires_car": true,
-      "dirt_road": null,
+      "dirt_road": true,
       "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
     },
     "why_templates": [
       "O corte da Serra do Corvo Branco na SC-370: paredões de rocha dos dois lados da estrada. Vá de manhã, antes da neblina."
     ],
+    "description": null,
     "facts": {
       "tourism": "viewpoint"
     },
     "review_notes": [
       "Parada de carro na estrada, sem ingresso. SC-370 em pavimentação em 2026 (NSC Total): conferir a situação antes de ir.",
-      "Não serve para pôr do sol: a face é leste/sudeste e a tarde costuma ter sombra e neblina (travel-critic, 02/12/2026)."
+      "Não serve para pôr do sol: a face é leste/sudeste e a tarde costuma ter sombra e neblina (travel-critic, 02/12/2026).",
+      "Trecho de terra e obras na SC-370 (mesmo fato do aviso corvo-branco-road): marcado em 12/12/2026 para não ir a gestante nem a quem evita estrada de terra."
     ],
+    "verification": "ai_extracted",
     "sources": [
       {
         "type": "osm",
@@ -4704,11 +6681,75 @@
         "fetched_at": "2026-12-02"
       }
     ],
+    "updated_at": "2026-12-02",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",
       "reason": "Pedido na revisão de 02/12/2026: o corte é o que o viajante chama de Corvo Branco; slot manhã, carro obrigatório, aviso da obra.",
       "at": "2026-12-02"
+    }
+  },
+  {
+    "id": "serra-do-rio-do-rastro",
+    "kind": "attraction",
+    "display_name": "Serra do Rio do Rastro",
+    "skip": {
+      "reason": "Duplicata: ponto genérico da mesma serra; manter só vista-da-serra-do-rio-do-rastro, que é o mirante."
+    },
+    "affinity": {
+      "nature": 0.6,
+      "photogenic": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "morning",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": true,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Ponto de vista na serra catarinense."
+    ],
+    "description": null,
+    "facts": {
+      "tourism": "attraction"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11760621170",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Skip correto: duplicata genérica do mirante da serra.",
+      "at": "2026-12-13"
     }
   },
   {
@@ -4779,31 +6820,23 @@
     }
   },
   {
-    "skip": null,
-    "categories": [
-      "economico",
-      "conforto",
-      "luxo"
-    ],
-    "weather": {
-      "rain_ok": false,
-      "needs_calm_sea": null,
-      "bad_wind_from": []
-    },
-    "description": null,
-    "verification": "ai_extracted",
-    "updated_at": "2026-12-02",
     "id": "vista-da-serra-do-rio-do-rastro",
     "kind": "attraction",
     "display_name": "Mirante da Serra do Rio do Rastro",
+    "skip": null,
     "affinity": {
-      "nature": 1.0,
-      "photogenic": 1.0,
+      "nature": 1,
+      "photogenic": 1,
       "effort": 0.2,
       "crowd": 0.6,
       "kids": 0.3,
       "romance": 0.5
     },
+    "categories": [
+      "economico",
+      "conforto",
+      "luxo"
+    ],
     "duration_minutes": {
       "min": 30,
       "typical": 60
@@ -4821,15 +6854,22 @@
       "dirt_road": false,
       "access": null
     },
+    "weather": {
+      "rain_ok": false,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
     "why_templates": [
       "O mirante no alto da Serra do Rio do Rastro, com as curvas da SC-390 descendo a serra. Dia inteiro: saia cedo, antes da neblina, e volte com luz."
     ],
+    "description": null,
     "facts": {
       "tourism": "viewpoint"
     },
     "review_notes": [
       "Bate-volta desde Urubici (~1h30 de carro, estimativa do travel-critic a confirmar). Neblina sobe à tarde; interdições por obra ou neve: conferir a PMRv no dia. Não alimentar os quatis."
     ],
+    "verification": "ai_extracted",
     "sources": [
       {
         "type": "osm",
@@ -4837,6 +6877,7 @@
         "fetched_at": "2026-12-02"
       }
     ],
+    "updated_at": "2026-12-02",
     "ai_review": {
       "by": "travel-critic",
       "verdict": "approve",

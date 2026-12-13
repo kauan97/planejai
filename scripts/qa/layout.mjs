@@ -43,6 +43,7 @@ mkdirSync(OUT, { recursive: true });
 const TRIP = "destino=florianopolis&de=4106902&dias=4&mes=1&adultos=2&criancas=5,9&categoria=conforto";
 // Many Personalizar answers: the badge reaches two digits, the widest bar (09/12/2026).
 const TUNED = `${TRIP}&ritmo=calm&comida=raiz,local&noite=quiet&ocasiao=family&lugares=beach,nature&manha=early&transp=rental_car&conhece=first`;
+const VINHOS = "destino=urubici&de=4106902&dias=5&mes=7&chegada=own_car&lugares=gastronomy&inclui=winery";
 const URUBICI = "destino=urubici&de=4106902&dias=4&mes=5&adultos=2&lugares=nature&categoria=conforto";
 
 /** Devices: Playwright's descriptors (viewport, DPR, touch, user agent), each on its real engine. */
@@ -129,6 +130,9 @@ const SCREENS = [
     act: async (p) => p.evaluate(() => document.getElementById("resumo")?.scrollIntoView({ block: "start" })),
   },
   { name: "roteiro-urubici", path: `/roteiro?${URUBICI}`, ready: "[id^=parada-]", timeout: 30000 },
+  // Serra, second base (12/12/2026): the wineries of São Joaquim and the day trip that comes in by itself.
+  { name: "sugestoes-vinhos", path: `/planejar/sugestoes?${VINHOS}`, ready: "a[href*='/roteiro']", timeout: 25000 },
+  { name: "roteiro-vinhos", path: `/roteiro?${VINHOS}&versao=vinhos`, ready: "[id^=parada-]", timeout: 30000 },
   // States the tech lead hit on an iPhone (09/12/2026): the bar after an edit, day 2 collapsed and opened.
   {
     name: "roteiro-trocado",

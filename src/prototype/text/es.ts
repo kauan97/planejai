@@ -31,6 +31,9 @@ export const es: DomainText = {
       leste: "Sierra este (Morro da Igreja, Corvo Branco)",
       sudoeste: "Sudoeste (Vacas Gordas, Mundo Novo)",
       norte: "Norte (Águas Brancas, Rio dos Bugres)",
+      "sao-joaquim": "São Joaquim",
+      perico: "Pericó (entre Urubici y São Joaquim)",
+      "bom-jardim": "Bom Jardim da Serra",
     },
     bombinhas: { bombas: "Bombas y José Amândio", centro: "Centro y Quatro Ilhas", mariscal: "Mariscal y Canto Grande", zimbros: "Zimbros" },
     "balneario-camboriu": {
@@ -339,6 +342,7 @@ export const es: DomainText = {
   },
   recommend: {
     winter: "En invierno la sierra está en su mejor momento: frío, heladas, chimenea y cielo limpio para los miradores",
+    winterNoCar: "La sierra pide auto. Sin él, Blumenau tiene cultura y comida alemana, centro a pie y autos por aplicación",
     calm: "Mar calmo, agua clara y playas cerca unas de otras, sin traslados largos",
     variety: "La mayor variedad: más de 40 playas, senderos, gastronomía y vida nocturna",
   },
@@ -374,6 +378,7 @@ export const es: DomainText = {
       mirantes: { title: "Miradores y cascadas", pitch: "Base en el centro, cerca de las cascadas y de la ruta a los miradores de la sierra" },
       refugio: { title: "Refugio en el campo", pitch: "Posadas rurales, chimenea, silencio y cielo estrellado lejos del centro" },
       familia: { title: "En familia en la sierra", pitch: "Paseos cortos a hasta 12 km del centro, sin ruta de sierra de noche" },
+      vinhos: { title: "Vinos y frío", pitch: "Base en São Joaquim, cerca de las bodegas de altura y del frío más famoso de la sierra" },
     },
     bombinhas: {
       "mar-azul": { title: "Mar azul en el Centro", pitch: "Playa de Bombinhas y Quatro Ilhas, agua clara para snorkel y todo a pie" },

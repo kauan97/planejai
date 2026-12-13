@@ -1,5 +1,66 @@
 [
   {
+    "id": "agua-na-boca",
+    "kind": "restaurant",
+    "display_name": "Água na Boca",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.5
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Pizzaria no centro de São Joaquim, opção para jantar."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1065755563",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Pizzaria para jantar no centro de São Joaquim; coerente.",
+      "at": "2026-12-13"
+    }
+  },
+  {
     "id": "armazem-vale-das-montanhas",
     "kind": "restaurant",
     "display_name": "Armazém Vale das Montanhas",
@@ -136,6 +197,183 @@
     }
   },
   {
+    "id": "cafe-alto-da-serra",
+    "kind": "restaurant",
+    "display_name": "Café Alto da Serra",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.2,
+      "cold_climate": 0.4,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 45
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café no alto da Serra do Rio do Rastro, a cerca de 1 km do mirante principal em linha reta."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5008480121",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Café no topo da serra, parada de tarde, com carro; coerente.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "cafe-bom-jardim",
+    "kind": "restaurant",
+    "display_name": "Café Bom Jardim",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "cold_climate": 0.3,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 30,
+      "typical": 60
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café em Bom Jardim da Serra, para uma pausa na volta da Serra do Rio do Rastro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "cafe",
+      "contact:instagram": "https://www.instagram.com/cafebomjardim/"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9077426642",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
+    "id": "cafe-e-restaurante-mensageiro-da-montanha",
+    "kind": "restaurant",
+    "display_name": "Café e Restaurante Mensageiro da Montanha",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "cold_climate": 0.4,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 75
+    },
+    "best_slots": [
+      "lunch",
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Café e restaurante a menos de 100 m do mirante da Serra do Rio do Rastro, no mesmo passeio."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Rodovia Governador Irineu Bornhausen",
+      "addr:suburb": "Boca da Serra",
+      "amenity": "restaurant",
+      "contact:instagram": "mensageirodamontanha",
+      "contact:website": "https://www.mensageirodamontanhacafe.com.br/"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/277167609",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
     "id": "cafe-e-restaurante-rota-da-pedra",
     "kind": "restaurant",
     "display_name": "Café e Restaurante Rota da Pedra",
@@ -198,6 +436,61 @@
       "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
       "at": "2026-11-09"
     }
+  },
+  {
+    "id": "california-grill",
+    "kind": "restaurant",
+    "display_name": "Califórnia Grill",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "kids": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Bom Jardim da Serra, na cidade."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1063782155",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
   },
   {
     "id": "casarao",
@@ -266,6 +559,315 @@
       "verdict": "fix",
       "reason": "Endereço é na rodovia, não no centro; texto do motivo não pode afirmar o centro.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "churrascaria-cascata",
+    "kind": "restaurant",
+    "display_name": "Churrascaria Cascata",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria ao lado da Cascata da Barrinha, em Bom Jardim da Serra."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/277170975",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Churrascaria no almoço, junto à cascata; coerente.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "churrascaria-e-restaurante-xuxa",
+    "kind": "restaurant",
+    "display_name": "Churrascaria e Restaurante Xuxa",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria em Bom Jardim da Serra, na cidade."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10007447094",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Em Bom Jardim da Serra (só bate-volta) o jantar força descida noturna da serra; manter só almoço.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "churrascaria-schlichting",
+    "kind": "restaurant",
+    "display_name": "Churrascaria Schlichting",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria em São Joaquim, perto do centro."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/420055441",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Churrascaria perto do centro de São Joaquim; serve de almoço ou jantar.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "churrascaria-tropeiro",
+    "kind": "restaurant",
+    "display_name": "Churrascaria Tropeiro",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.2,
+      "kids": 0.4,
+      "rural": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria na Rodovia Governador Irineu Bornhausen, entre Bom Jardim da Serra e a Serra do Rio do Rastro."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "km 123",
+      "addr:street": "Rodovia Governador Irineu Bornhausen",
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/277170974",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Churrascaria de rodovia, só almoço, com carro; coerente.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "cristal-de-gelo-foundue-e-restaurante",
+    "kind": "restaurant",
+    "display_name": "Cristal de Gelo Fondue e Restaurante",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.6,
+      "refinement": 0.4,
+      "romance": 0.5,
+      "cold_climate": 0.6
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 75,
+      "typical": 105
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Fondue em São Joaquim, pelo nome da casa: combina com uma noite fria na serra."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356118607",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Fondue no nome combina com noite fria em São Joaquim; fica só em conforto.",
+      "at": "2026-12-13"
     }
   },
   {
@@ -465,6 +1067,61 @@
     }
   },
   {
+    "id": "latitud-28",
+    "kind": "restaurant",
+    "display_name": "Latitud 28",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de Bom Jardim da Serra."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "contact:phone": "+55 49 99147-0717"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9075150304",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
     "id": "manali-bistro",
     "kind": "restaurant",
     "display_name": "Manali Bistrô",
@@ -532,6 +1189,65 @@
     }
   },
   {
+    "id": "maria-s-bistro-e-hospedagem",
+    "kind": "restaurant",
+    "display_name": "Maria's Bistrô e Hospedagem",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.4,
+      "romance": 0.4,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Bistrô no centro de Bom Jardim da Serra, aberto das 16h às 23h (a confirmar)."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "69",
+      "addr:street": "Rua Manoel Esteves",
+      "amenity": "restaurant",
+      "contact:phone": "+55 49 99141-1871;+55 49 99121-1333;+55 49 3232-0122",
+      "opening_hours": "16:00-23:00",
+      "tourism": "guest_house"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981322984",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
     "id": "montes",
     "kind": "restaurant",
     "display_name": "Montês",
@@ -592,6 +1308,71 @@
       "verdict": "approve",
       "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "padaria-ponto-do-pao",
+    "kind": "restaurant",
+    "display_name": "Padaria Ponto do Pão",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 20,
+      "typical": 40
+    },
+    "best_slots": [
+      "afternoon"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Padaria e café na Avenida Ivo Silveira, aberta todos os dias das 8h às 20h (a confirmar).",
+      "Pausa simples para o café da tarde em São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "404",
+      "addr:street": "Avenida Ivo Silveira",
+      "amenity": "cafe",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "phone": "+55 49 3233-1777"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356101448",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Padaria com horário no OSM (8h às 20h), pausa de tarde; coerente.",
+      "at": "2026-12-13"
     }
   },
   {
@@ -656,6 +1437,75 @@
       "verdict": "approve",
       "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "pousada-caminho-da-neve",
+    "kind": "restaurant",
+    "display_name": "Restaurante da Pousada Caminho da Neve",
+    "skip": {
+      "reason": "Não confirmado se o restaurante atende quem não está hospedado."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante de pousada na Avenida Irineu Bornhausen, em São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "addr:street": "Avenida Irineu Bornhausen",
+      "amenity": "restaurant",
+      "phone": "+55 49 99123 0760",
+      "tourism": "guest_house",
+      "website": "http://www.pousadacaminhosdaneve.com.br/"
+    },
+    "review_notes": [
+      "É pousada com restaurante: confirmar se atende quem não está hospedado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356134032",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Restaurante de pousada com tag restaurant no OSM; confirmar se aceita não hóspedes (nome do site difere: 'caminhosdaneve').",
+      "at": "2026-12-13"
     }
   },
   {
@@ -790,6 +1640,235 @@
     }
   },
   {
+    "id": "restaurante-e-churrascaria-carvalho",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Churrascaria Carvalho",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.2,
+      "kids": 0.4,
+      "rural": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria na Rodovia Governador Irineu Bornhausen, entre Bom Jardim da Serra e a Serra do Rio do Rastro."
+    ],
+    "description": null,
+    "facts": {
+      "addr:housenumber": "km 121",
+      "addr:street": "Rodovia Governador Irineu Bornhausen",
+      "amenity": "restaurant",
+      "cuisine": "barbecue",
+      "phone": "+55 49 99125 9404; +55 49 99111 2165; +55 49 99122 5918"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/394431360",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
+    "id": "restaurante-e-churrascaria-do-pato",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Churrascaria do Pato",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Churrascaria no centro de São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9787144405",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Churrascaria no centro de São Joaquim; slots coerentes.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "restaurante-e-lanchonete-jeb",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Lanchonete JEB",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e lanchonete em Bom Jardim da Serra, para um almoço simples."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10007529042",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
+    "id": "restaurante-e-lanchonete-terra-do-gelo",
+    "kind": "restaurant",
+    "display_name": "Restaurante e Lanchonete Terra do Gelo",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.3,
+      "refinement": 0.1,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 45,
+      "typical": 60
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e lanchonete em São Joaquim, para um almoço simples."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356126974",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
     "id": "restaurante-estancia",
     "kind": "restaurant",
     "display_name": "Restaurante Estância",
@@ -917,6 +1996,122 @@
     }
   },
   {
+    "id": "restaurante-pequeno-bosque",
+    "kind": "restaurant",
+    "display_name": "Restaurante Pequeno Bosque",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.5,
+      "refinement": 0.3,
+      "cold_climate": 0.2
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante no centro de São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356126970",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "approve",
+      "reason": "Restaurante genérico no centro, afinidade neutra; sem exagero.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "sabor-da-serra",
+    "kind": "restaurant",
+    "display_name": "Sabor da Serra",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.2,
+      "kids": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch",
+      "dinner"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante em Bom Jardim da Serra, na cidade."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant"
+    },
+    "review_notes": [],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10007529041",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12"
+  },
+  {
     "id": "semola",
     "kind": "restaurant",
     "display_name": "Sêmola",
@@ -983,6 +2178,134 @@
       "verdict": "approve",
       "reason": "Coerente com o tipo de casa, slots e afinidade conservadores; cozinha e horário a confirmar.",
       "at": "2026-11-09"
+    }
+  },
+  {
+    "id": "serra-e-jardim",
+    "kind": "restaurant",
+    "display_name": "Serra e Jardim",
+    "skip": null,
+    "affinity": {
+      "gastronomy": 0.4,
+      "refinement": 0.3,
+      "cold_climate": 0.3
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": null,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante e pousada em Bom Jardim da Serra."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "tourism": "guest_house"
+    },
+    "review_notes": [
+      "É pousada com restaurante: confirmar se atende quem não está hospedado."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1063782363",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "Pousada com restaurante em Bom Jardim da Serra, só bate-volta: jantar obriga descida noturna da serra com neblina; manter só almoço.",
+      "at": "2026-12-13"
+    }
+  },
+  {
+    "id": "snow-valley",
+    "kind": "restaurant",
+    "display_name": "Snow Valley",
+    "skip": {
+      "reason": "Natureza do lugar não confirmada (restaurante, parque pago ou hospedagem)."
+    },
+    "affinity": {
+      "gastronomy": 0.4,
+      "kids": 0.5,
+      "cold_climate": 0.4
+    },
+    "categories": [
+      "economico",
+      "conforto"
+    ],
+    "duration_minutes": {
+      "min": 60,
+      "typical": 90
+    },
+    "best_slots": [
+      "lunch"
+    ],
+    "constraints": {
+      "stroller": null,
+      "wheelchair": null,
+      "pet": null,
+      "min_kid_age": null,
+      "requires_daylight": null,
+      "requires_car": true,
+      "dirt_road": null,
+      "access": null
+    },
+    "weather": {
+      "rain_ok": true,
+      "needs_calm_sea": null,
+      "bad_wind_from": []
+    },
+    "why_templates": [
+      "Restaurante marcado também como atração, entre Urubici e São Joaquim."
+    ],
+    "description": null,
+    "facts": {
+      "amenity": "restaurant",
+      "tourism": "attraction"
+    },
+    "review_notes": [
+      "OSM marca restaurante e atração ao mesmo tempo: confirmar se funciona, se serve refeição a quem só passa e se é um parque pago."
+    ],
+    "verification": "ai_extracted",
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5060935021",
+        "fetched_at": "2026-12-13"
+      }
+    ],
+    "updated_at": "2026-12-12",
+    "ai_review": {
+      "by": "travel-critic",
+      "verdict": "fix",
+      "reason": "OSM marca restaurante e atração; nada confirmado sobre funcionamento, parque pago ou refeição a visitante (busca sem resultado, 12/12/2026).",
+      "at": "2026-12-13"
     }
   },
   {

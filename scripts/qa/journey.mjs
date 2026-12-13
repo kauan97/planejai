@@ -150,7 +150,7 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await check(b, "Texto sem datas: Entendi oferece Informar as datas e abre as datas exatas", async () => {
     const text = await b.ev(`[...document.querySelectorAll("[role=status]")].find((x) => /Entendi assim/.test(x.textContent))?.innerText ?? ""`);
     await b.ev(click("Informar as datas"));
-    const opened = await b.until(`location.hash === "#datas" && document.querySelectorAll("[class*=whenCard] input[type=date]").length === 2`, 8000);
+    const opened = await b.until(`location.hash === "#datas" && document.querySelectorAll("[aria-labelledby=quando] button[aria-haspopup=dialog]").length >= 1`, 8000);
     await b.shot("texto-sem-datas");
     return { ok: /não disse quando/.test(text) && !/Só o mês/.test(text) && opened, detail: text.split("\n").find((l) => /quando|mês/.test(l)) ?? "" };
   });
@@ -185,11 +185,12 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   await check(b, "Quando sem datas na URL abre ida e volta primeiro", async () => {
     const card = `document.querySelector("[aria-labelledby=quando]")`;
     await b.until(`!!${card}`);
-    const inputs = await b.ev(`${card}.querySelectorAll("input[type=date]").length`);
+    // The calendar (12/12/2026) took the place of the two date inputs.
+    const inputs = await b.ev(`${card}.querySelectorAll("button[aria-haspopup=dialog]").length`);
     const summary = await b.ev(`${card}.querySelector("[class*=whenSummary]")?.innerText ?? ""`);
     await b.ev(`${card}.scrollIntoView({ block: "start" })`);
     await b.shot("formulario-quando-datas");
-    return { ok: inputs === 2 && /ida e a volta/.test(summary), detail: `${inputs} campos · ${summary.replace(/\n/g, " ")}` };
+    return { ok: inputs >= 1 && /ida e a volta/.test(summary), detail: `${inputs} campos · ${summary.replace(/\n/g, " ")}` };
   });
 
   await check(b, "Quando: janela de meses e Só em feriadão sugere feriadões", async () => {

@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": "terminal-rodoviario-pedro-mattos",
+    "kind": "transit_hub",
+    "name": "Terminal Rodoviário Pedro Mattos",
+    "osm": "way/356093005",
+    "geo": {
+      "lat": -28.291521,
+      "lng": -49.945227
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "bus_station"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356093005",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  }
+]

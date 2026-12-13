@@ -1,7 +1,7 @@
 # Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **07/12/2026**.
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **12/12/2026**.
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -68,6 +68,37 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 12/12/2026 (8): Serra Catarinense, com São Joaquim como segunda base (branch `serra-catarinense`, sem deploy)
+
+- **O destino `urubici` agora cobre Urubici, São Joaquim e Bom Jardim da Serra** e aparece no formulário como "Serra Catarinense". URL e páginas públicas não mudaram. Desenho e diferenças em [desenho-serra.md](desenho-serra.md).
+- **Versão nova "Vinhos e frio"**, com base em São Joaquim, só para quem dá sinal de querer. Uma vinícola por dia livre e o Rio do Rastro a partir de 4 dias.
+- **Vinícolas:** cinco novas em `experiences.json`, todas com visita numa página lida em 12/12/2026 (Villaggio Bassetti, Villa Francioni, Leone di Venezia, D'Alture e Pericó). Suzin, Vivalti, Monte Agudo, Altopiano, Serra do Sol e Urupema ficaram de fora, sem confirmação de visita.
+- **Duplicatas OSM × Overture** (`isTwin` em `import/overture.ts`): 34 restaurantes e bares entravam duas vezes no motor em todas as cidades. A cópia do Overture fica só na busca, então links antigos continuam valendo.
+- **Vinícola sem carro:** o motor não põe mais degustação sozinho para quem está sem carro num destino que exige carro.
+- **Município por região** (`town` em `destinations.ts`): as buscas de avaliação e de hospedagem usavam a cidade principal. Corrigido também para Pomerode, Itapema, Penha e Imbituba, onde o erro está no ar.
+- **Serra do Corvo Branco** marcada com `dirt_road` (o aviso já dizia "trecho de terra"): não vai mais para gestante nem para quem evita estrada de terra.
+- **Bate-volta:** o cartão mostra um tempo de estrada só (antes, "~45 min" e "~65 min" juntos).
+- **Comparação com a base anterior (1.728 roteiros):** só Balneário Camboriú mudou (39, pelas duplicatas). Depois dela entrou a regra da vinícola sem carro, que muda Urubici para quem está sem carro.
+- **Perfis:** 10 novos da serra (80 no total). `eval:trips` acusa p48 e p52 por orçamento, e os dois já falhavam antes deste trabalho.
+- **Revisão do `travel-critic`: 3 de 5 para "Vinhos e frio"**, por ter só uma vinícola em 4 dias (o outro dia livre é do Rio do Rastro).
+- **Checagens:** 858 testes, typecheck, `data:validate`, `qa:journey` 79/79 e `qa:layout` 504/504 (sem WebKit neste PC).
+- **Pendências:**
+  - problemas antigos de Urubici vistos na revisão: idosos ainda recebem o Corvo Branco e uma vinícola a 23 km; quem viaja sem carro recebe só refeições; na base rural, jantar a mais de 20 km;
+  - a prévia do link compartilhado (`/r`) ainda diz "Urubici" quando a base é São Joaquim;
+  - datas de 2027 da Vindima e da Festa da Maçã não confirmadas, então sem aviso de época;
+  - orientação do Belvedere e do Mirante das Araucárias sem fonte (nunca entram como pôr do sol);
+  - guias só com a indexação avançada (45+ páginas).
+
+### 12/12/2026 (7): plano de expansão 2027 e correções antes da serra (local, sem deploy)
+
+- **Plano aprovado** ([plano-expansao-2027.md](plano-expansao-2027.md)), depois de ouvir seis agentes: São Joaquim + Bom Jardim da Serra dentro do destino `urubici` até 30/04/2027; guia de baleias em maio; São Francisco do Sul para o verão de 2027/28; Laguna e Praia Grande só com sinal de busca.
+- **Foursquare:** o cache guarda a área consultada e é refeito quando um destino fica fora dela; cidade sem nenhum lugar na área é erro. O formato antigo do cache é descartado, então a próxima rodada precisa do `HF_TOKEN`.
+- **Rascunhos por IA** (`enrich/select.ts`): teto por cidade, e não por rodada (120 restaurantes, 40 bares), com mínimo em volta de cada base, cozinha típica primeiro e fechados de fora.
+- **Revisão por amostra:** praias, trilhas e atrações continuam completas. Em restaurantes e bares, `npm run -s data:review:plan -- --dest=<id>` lista os sinalizados (dúvida, luxo, pôr do sol, acesso difícil) e 15% dos outros; acima de 10% de erro na amostra, o `data:review:check` exige todos. Rascunho já revisado não volta, e o que ficou fora da revisão continua sem `ai_review`.
+- **Fatos locais:** o teste agora confere também `rough`, `noSunset` e `seasonSpots`. Nenhum id errado hoje.
+- **Próximo passo:** ok do tech lead em [desenho-serra.md](desenho-serra.md). Depois, `city:doctor` e "Me recomende" com orçamento e carro.
+- 847 testes, typecheck e `data:validate` passando.
 
 ### 12/12/2026 (6): calendário de ida e volta no formulário (tech lead)
 

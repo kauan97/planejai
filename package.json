@@ -25,6 +25,7 @@
     "data:enrich:prepare": "tsx src/data/enrich/prepare.ts",
     "data:enrich:check": "tsx src/data/enrich/check.ts",
     "data:enrich:apply": "tsx src/data/enrich/apply.ts",
+    "data:review:plan": "tsx src/data/enrich/review.ts plan",
     "data:review:check": "tsx src/data/enrich/review.ts check",
     "data:review:apply": "tsx src/data/enrich/review.ts apply",
     "data:rename": "tsx src/data/rename.ts",

@@ -18,7 +18,7 @@ import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
 import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
-import { lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
+import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
@@ -183,7 +183,10 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   // Restaurants and bars from Overture that Foursquare confirms (data plan, 04/12/2026): the engine may pick them.
   // Same name rules as OSM (no university canteens, no descriptions as names).
   const presentable = (p: RuntimePlace) => isPresentable({ ...p, tags: p.tags } as unknown as Candidate);
-  for (const p of overtureMeals(dir, neighborhoods).filter(presentable)) places[p.kind] = byId([...(places[p.kind] ?? []), p]);
+  // One that OSM already has under another spelling stays search-only (old links that pin it keep working).
+  const osmMeals = [...allCandidates.values()].filter((c) => c.kind === "restaurant" || c.kind === "bar");
+  const isRepeated = (p: { name: string; kind: string; geo: RuntimePlace["geo"] }) => osmMeals.some((c) => isTwin(c, p));
+  for (const p of overtureMeals(dir, neighborhoods).filter((p) => presentable(p) && !isRepeated(p))) places[p.kind] = byId([...(places[p.kind] ?? []), p]);
   // Breweries and colonial cafés (experiences.json, hand-checked): tagged for the engine. One left out by the
   // name rules, or only in Overture, joins the runtime: a person checked it on the web.
   const expPath = join(dir, EXPERIENCES_FILE);
@@ -345,9 +348,12 @@ function overtureLodging(dir: string, neighborhoods: { id: string; region: strin
  * Opening hours checked on the web, by data dir, for places OSM leaves without them.
  *   - Spitzkopf: the trail to the summit opens on weekend mornings (NSC Total 30/03/2023, read 05/12/2026;
  *     notices.ts "spitzkopf-horario" tells to confirm). Before, the engine put it on weekdays.
+ *   - Wineries of São Joaquim: visits Tuesday to Saturday, on their own sites (Villaggio Bassetti, Pericó) or a
+ *     guide of 27/11/2026 (Leone di Venezia), read 12/12/2026 (experiences.json).
  */
 const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
   blumenau: { spitzkopf: "Sa,Su 08:00-12:30" },
+  urubici: { "vinicola-villaggio-bassetti": "Tu-Sa 09:00-17:00", "winery-leone-di-venezia": "Tu-Sa 11:00-15:00", "vinicola-perico": "Tu-Sa 11:00-16:00" },
 };
 
 /** The engine's tag for a curated experience; null for a winery without a visit (a shop). */
@@ -396,6 +402,16 @@ export function promotedOvertureIds(dir: string): Set<string> {
   return new Set([...lodgingExamples(places), ...promotedMeals(places, confirmed)].map((p) => p.id).concat([...closedIds(dir)], curated));
 }
 
+/** Confirmed Overture eateries left out of the engine because OSM has the same house (isTwin): they stay in the search file. */
+function repeatedMealIds(dir: string): string[] {
+  const osm = ["restaurant", "bar"].flatMap((kind) => {
+    const path = join(dir, CANDIDATES_DIR, `${kind}.json`);
+    return existsSync(path) ? Candidate.array().parse(readJson(path)) : [];
+  });
+  const closed = closedIds(dir);
+  return overtureMeals(dir, []).filter((p) => !closed.has(p.id) && osm.some((c) => isTwin(c, p))).map((p) => p.id);
+}
+
 export const runtimePath = (id: string) => join("src/prototype/runtime", `${id}.json`);
 /** Search-only places (Overture) of a destination: a separate file, fetched only when the traveler searches. */
 export const extrasPath = (id: string) => join("src/prototype/runtime", `${id}-busca.json`);
@@ -423,6 +439,7 @@ export function buildExtras(dest: Destination): RuntimeExtras {
   if (!existsSync(path)) return { source: "", places: [] };
   const file = OvertureFile.parse(readJson(path));
   const promoted = promotedOvertureIds(dest.dataDir);
+  for (const id of repeatedMealIds(dest.dataDir)) promoted.delete(id);
   const overture: RuntimeExtras["places"] = file.places.filter((p) => !promoted.has(p.id)).map((p) => [p.id, p.name, p.kind, Math.round(p.geo.lat * 1e4) / 1e4, Math.round(p.geo.lng * 1e4) / 1e4, p.region, p.locality]);
   // Foursquare-only food and drink (no twin in OSM or Overture): searchable, never picked by the engine alone.
   const fsq = foursquareOf(dest.dataDir);

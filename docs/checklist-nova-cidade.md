@@ -19,9 +19,10 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
   - [ ] revisar avisos de bairro novo em `neighborhood-regions.json`.
 - [ ] Segunda fonte:
   - [ ] `npm run data:overture -- --dest=<id>`;
-  - [ ] `npm run data:foursquare`, que confirma, tira os fechados e lista as casas noturnas.
+  - [ ] `npm run data:foursquare`, que confirma, tira os fechados e lista as casas noturnas. Se a cidade estiver fora da área em cache, ele consulta de novo sozinho (precisa do `HF_TOKEN`).
 - [ ] Rascunhos e revisão:
-  - [ ] `data:enrich:prepare`, depois lotes, depois `data:enrich:apply`;
+  - [ ] `data:enrich:prepare` (depois do Foursquare), depois lotes, depois `data:enrich:apply`. Teto por cidade: 120 restaurantes e 40 bares, com pelo menos 15 e 4 em volta de cada base;
+  - [ ] `npm run -s data:review:plan -- --dest=<id>` lista o que revisar: tudo em praias, trilhas e atrações; em restaurantes e bares, os sinalizados e uma amostra de 15%. Se a amostra passar de 10% de erro, o `data:review:check` exige todos;
   - [ ] revisão do `travel-critic`, com `data:review:apply`.
 - [ ] Fotos: `npm run data:photos -- --dest=<id>`, conferindo à mão as dos pontos dos guias.
 - [ ] Conhecimento local: `local-facts.ts` e avisos de época em `src/prototype/notices.ts` (taxas, Réveillon, Carnaval, estradas), com fonte e `validUntil`.
@@ -56,7 +57,7 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
 
 ## 3. Reservas e afiliados
 - [ ] **Aluguel de carro:**
-  - [ ] se o aeroporto de chegada for novo, gerar no gerador de links da Travelpayouts o link da página do aeroporto na QEEQ e pôr em `QEEQ_LINKS` (`src/prototype/affiliates.ts`);
+  - [ ] se o aeroporto de chegada for novo, gerar no gerador de links da Travelpayouts o link da página do aeroporto na QEEQ e pôr em `PAGE_LINKS` (`src/prototype/affiliates.ts`);
   - [ ] pôr a página do aeroporto na Rentcars em `CAR_PAGES` (`src/prototype/booking.ts`);
   - [ ] o teste `booking.test.ts` falha enquanto faltar.
 - [ ] Hospedagem: `hostelworldCity` no destino, se houver hostels.

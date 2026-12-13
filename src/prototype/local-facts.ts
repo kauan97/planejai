@@ -89,8 +89,9 @@ const SEAFOOD = /seafood|fish|oyster/;
 /**
  * Morro da Igreja: access controlled by the ICMBio (Parque Nacional de São Joaquim), with booking and visiting
  * hours (a guide says 8h–17h, to be confirmed) and ~35 min of mountain road back (travel-critic, 03/12/2026).
+ * São Joaquim's two viewpoints: no source says they face west, so never promised as a sunset (12/12/2026).
  */
-const URUBICI_NO_SUNSET = new Set(["morro-da-igreja"]);
+const URUBICI_NO_SUNSET = new Set(["morro-da-igreja", "belvedere", "mirante-das-araucarias"]);
 /**
  * Spitzkopf: 4–5 h trail with weekend morning hours (summit 8h–12h30, NSC Total 30/03/2023, to be confirmed),
  * never a sunset stop (travel-critic, 05/12/2026).

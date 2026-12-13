@@ -8,26 +8,42 @@
     }
   ],
   "overture_confirmed": {
+    "altos-da-serra-hotel": "689f5ecda0d9c02668cfde5d",
+    "armazem-do-lanche": "4ef4e9e1a69d3d38d6bbe9a9",
     "ayllu-refugio-ecologico": "5860a34079ad4ba4459adfb5",
     "benta-rosa": "69ad7842ded5c07aeae6860e",
     "bodegao-da-serra": "561c1359498e86b31200342a",
+    "bourbon-cafe-e-cultura": "620e6cd6e8da1b7d42611154",
     "cacau-serra-chocolates": "550e05b3498e21161fa60e9b",
     "caffe-emporio": "5dffcce816d2ee0008d017fc",
+    "camping-ronda": "6a46a8b87249ca6bcd8c7307",
     "camping-urubici": "567eccaa498e759f8c22b830",
     "chateau-blanc-urubici": "597a9a81270ee7191395e480",
     "churrascaria-querencia": "68065f2b80ed2e336adf91da",
     "churrascaria-tradicao": "4e0600d2d1640223a4935d3b",
+    "cristal-de-gelo-fondue-e-restaurante": "4dc5fc242271f270513c436f",
     "deido-lanches": "4f76264ce4b06ff835027e81",
+    "emporio-aparados-da-serra": "4f527b01e4b0ddd8f71fb723",
     "estalagem-santo-antonio": "50084350e4b06bf3c7964221",
     "fazenda-bom-sucesso-urubici": "6a51a5cda5ffb3466d12a7cb",
+    "fazenda-invernada-grande": "57e6d1e739e0499a32819f1d",
     "hospedaria-kayser-haus": "5f9440f5e2a30229681d72aa",
     "hospedaria-rural-nossa-senhora-das-gracas": "8a158b887c3946a62587a11c",
     "hostel-armazem-do-heyokah": "554755c0498e25dc61261071",
+    "hotel-incomol": "4fd110ebe4b0d62a04bf8836",
+    "hotel-maristela": "4fd0fd55e4b007f8090f4581",
+    "hotel-nevada": "4fcff60de4b04c626239ae41",
+    "jardim-das-pedras": "64c3e81f71c26e62fef26b5c",
     "kiriri-ete-urubici-sc": "50e208eae4b092e9b421059c",
+    "l-amour-cafe": "6921f11ecb863575ffda660b",
     "la-morena": "5fd64c36f105af0baa2497df",
     "lenha-no-fogo": "53921ea7498ee4f7239cb963",
+    "loft-sao-joaquim": "54aeec69498e85d1b9087d13",
+    "maria-s-bistro-e-pousada": "1ce9cf3bd2a448e76e7c1bcc",
+    "mensageiro-da-montanha-cafe": "4ce19193aba88cfa5f1356d7",
     "mio-sorvete-artesanal": "6a46e7fa3107bc017ebe63ca",
     "moon-gastrobar-drinks-e-gastronomia-em-urubici": "6acc2001f5e33c45ef7bd16c",
+    "nataly-lanches-sao-joaquim": "4d1b498683c5a1cdaf8d2a4e",
     "one-coffe-cafeteria": "6a4bdecb3107bc017e43713b",
     "paes-e-lanchonete-padilha": "6a4704bd3107bc017ecea3a2",
     "panificadora-e-confeitaria-colonial": "520796b711d25caf4b5176dc",
@@ -37,40 +53,58 @@
     "plato-dos-ventos-pousada-boutique": "6a4be35c3107bc017e4713da",
     "pousada-aconchego": "df09f062086648ed1f2bd3c2",
     "pousada-alternativa-angela": "5687f062498ea1dcbf9ec3dd",
+    "pousada-alternativa-da-serra": "59b1bd30eacf4567b7d9dfe4",
+    "pousada-alternativa-naete": "5c0560aac58c4b2243399dcc",
     "pousada-amelia": "5220bc7e11d2ea7fb06fc895",
     "pousada-arcanjo-rafael": "8c4d7f1056db4442e7652de7",
     "pousada-arcanjo-rafael-urubici": "4ee251c5aa1f1c23b7510f30",
     "pousada-beija-flor": "51bc505a498e9227ae4d5d0e",
     "pousada-bela-vista": "66af6198beb41a5e2e9f30be",
+    "pousada-boa-vista-sao-joaquim": "538f15f1498e088ff4b29ae6",
     "pousada-caminhos-da-natureza": "62f6c6daf04b911cd9ab9d00",
     "pousada-cantinho-na-serra": "6a46cdc67249ca6bcda129ae",
     "pousada-cantos-e-encantos-urubici": "520ff0a711d2c9d74bb97d21",
+    "pousada-colina-da-neve": "4e032252483bb38cf0f1c9d8",
     "pousada-da-celia": "51deb9af498e23ffac5bba58",
+    "pousada-e-quiosque-frio-da-serra": "6a469a6c7249ca6bcd811ef9",
     "pousada-flor-de-tuna": "5719014f498e88a3a8cbb027",
+    "pousada-gianisella": "dd4ad0bff830418e21378bf8",
     "pousada-jardim-do-buda": "5ed39ab90ac202000873b531",
     "pousada-lago-da-colina": "532ed45c498e36bf03a707ad",
     "pousada-mato-verde": "69ecf980987dc952026bc1e6",
+    "pousada-monte-carlo": "4ef3d7c96da1a067a5f905b9",
     "pousada-morada-dos-sonhos": "6a4c35473107bc017e5cd490",
     "pousada-professor-verto": "50d8dabce4b0ca3049ede30b",
     "pousada-recanto-da-neve": "640805967ff2f8482e4d7755",
     "pousada-recanto-da-serra": "53016ecf498e0159689113d6",
     "pousada-requinte-serrano": "e4d5b30a94af45d449155dce",
+    "pousada-rural-vista-alegre": "61da080a10636f34559bab12",
+    "pousada-sao-joaquim": "52b8a87111d2d41155619819",
     "pousada-sentiero": "62d86244e4a695179a9f90b6",
     "pousada-serra-azul": "6a46ad487249ca6bcd8d85b3",
+    "pousada-serra-verde-sao-joaquim": "4f80b792e4b088077f17ac20",
     "pousada-valle-do-avencal": "5b660e14029a550039050d95",
     "pousada-vila-dos-butias": "602cea039f814c2c01b7209e",
     "pousada-vo-julia": "5c2272424c954c002cb660b7",
     "quinta-das-bromelias-bistro": "5b9da3d18ad62e00390314e5",
+    "recanto-da-maju": "6782ee36b22cca1de793b281",
+    "recanto-entre-rios": "64862e371cb56500bb4f25eb",
     "refugio-xaxim": "5c2a8b47d1a402002c8e1424",
     "restaurante-chateau-du-valle": "56831273498eecea1c047d80",
     "restaurante-la-fondue-muller": "51ce1b0c498e2beb94b3cdd4",
+    "restaurante-pao-saloio": "5af5b07f012358002ccedbd2",
     "restaurante-pimenta-rosa": "941156b171a3aaa9ad10622f",
+    "ristorante-toscano": "53a39254498ea2646967e10a",
     "royal-urubici": "6a4bde0a3107bc017e42d90d",
     "sorveteria-do-levi": "4f7cab6de4b086fa1f3fdce0",
+    "taberna-pizzaria": "4fd2915ee4b0e8d49c81c5f4",
     "top-burguer-urubici-delivery": "6a46c34a7249ca6bcd9896e5",
     "tracado-cervejaria": "647156f2f308e33267f34fc5",
+    "tuchos-pizzaria": "3e39bd48d4f14bd0fa40e39f",
     "vale-mandacaia": "64920d08d1faca29a563f228",
-    "villa-del-capo-pizzaria-e-restaurante": "6a5960672ff96e29f771a965"
+    "villa-del-capo-pizzaria-e-restaurante": "6a5960672ff96e29f771a965",
+    "villa-francioni": "4ea44896775b5c3e83ea2c14",
+    "vinhedos-do-monte-agudo": "5101b6ede4b0a24b4c97b2e1"
   },
   "closed": [
     {
@@ -79,8 +113,32 @@
       "date_closed": "2024-05-22"
     }
   ],
-  "nightlife": [],
+  "nightlife": [
+    {
+      "fsq_id": "50cd4ad7e4b03ef07f3cd420",
+      "name": "Clube Astréa",
+      "geo": {
+        "lat": -28.29231,
+        "lng": -49.93853
+      },
+      "category": "Arts and Entertainment > Night Club",
+      "locality": "São Joaquim",
+      "website": null
+    }
+  ],
   "search_only": [
+    {
+      "id": "bar-do-schuch",
+      "fsq_id": "114bf82a350e4290d6dc6a67",
+      "name": "Bar do Schuch",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.39101,
+        "lng": -49.39156
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Lauro Müller"
+    },
     {
       "id": "zeca-bar-restaurante-e-lanchonete",
       "fsq_id": "3217ad16153f407df573a3e0",
@@ -106,6 +164,42 @@
       "locality": "Urubici"
     },
     {
+      "id": "tiuba-s-bar",
+      "fsq_id": "3f2cdfb7279b4bd7834cb1c4",
+      "name": "Tiuba's Bar",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.28997,
+        "lng": -49.94536
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "pequeno-bosque-restaurante",
+      "fsq_id": "4c49c5566594be9ac2a48825",
+      "name": "Pequeno Bosque Restaurante",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29,
+        "lng": -49.93831
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "divino-grao",
+      "fsq_id": "4e06481a8877394591df0da9",
+      "name": "Divino Grão",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29037,
+        "lng": -49.93811
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "São Joaquim"
+    },
+    {
       "id": "restaurante-e-pizzaria-sabor-da-carne",
       "fsq_id": "4e96fef7e5fa60039ee8086c",
       "name": "Restaurante E Pizzaria Sabor Da Carne",
@@ -116,6 +210,30 @@
       },
       "category": "Dining and Drinking > Restaurant",
       "locality": "Urubici"
+    },
+    {
+      "id": "coquetel-lanches",
+      "fsq_id": "4ef8d4d9a69dea74fbdfe38f",
+      "name": "Coquetel Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29242,
+        "lng": -49.93481
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "mercado-e-lanchonete-baggio",
+      "fsq_id": "4f38511fe4b00d9f970b57a3",
+      "name": "Mercado e Lanchonete Baggio",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.38494,
+        "lng": -49.36213
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": null
     },
     {
       "id": "pizzaria-fratele",
@@ -154,6 +272,126 @@
       "locality": "Urubici"
     },
     {
+      "id": "churrascaria-schlischting",
+      "fsq_id": "4fd37002e4b0da814733637c",
+      "name": "Churrascaria Schlischting",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29126,
+        "lng": -49.94217
+      },
+      "category": "Dining and Drinking > Restaurant > BBQ Joint",
+      "locality": null
+    },
+    {
+      "id": "nataly-lanches",
+      "fsq_id": "502437f1e4b00d9a1e734fb1",
+      "name": "Nataly Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.28864,
+        "lng": -49.9344
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": null
+    },
+    {
+      "id": "bar-ramos",
+      "fsq_id": "502c4a71e4b0202f6fba3ccf",
+      "name": "Bar Ramos",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.27796,
+        "lng": -49.92921
+      },
+      "category": "Dining and Drinking > Restaurant > Seafood Restaurant",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "bosque-chocolate-caseiro",
+      "fsq_id": "519fa74a498e4704f4fe79f3",
+      "name": "Bosque Chocolate Caseiro",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29184,
+        "lng": -49.93584
+      },
+      "category": "Dining and Drinking > Dessert Shop",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "nataly-lanches-5216aa",
+      "fsq_id": "5216aac1498eef417807afcb",
+      "name": "Nataly Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29191,
+        "lng": -49.93734
+      },
+      "category": "Dining and Drinking > Restaurant > Fast Food Restaurant",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "restaurante-redivo",
+      "fsq_id": "52ec470f498e2d7f8695db77",
+      "name": "Restaurante Redivo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.37857,
+        "lng": -49.44075
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": null
+    },
+    {
+      "id": "boulevard-cafe-colonial",
+      "fsq_id": "530691a9498e292d25c0efd9",
+      "name": "Boulevard Café Colonial",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29353,
+        "lng": -49.9331
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "pani-per-tutte",
+      "fsq_id": "5338ceac498e7638415bdc5c",
+      "name": "pani per tutte",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.3528,
+        "lng": -49.30974
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
+      "locality": null
+    },
+    {
+      "id": "lohn-bier",
+      "fsq_id": "544d8029498e60f6ee086586",
+      "name": "Lohn Bier",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.3772,
+        "lng": -49.34066
+      },
+      "category": "Dining and Drinking > Brewery",
+      "locality": "Lauro Müller"
+    },
+    {
+      "id": "casa-do-vinho",
+      "fsq_id": "546c0e01498e8cb729fc39e3",
+      "name": "Casa do Vinho",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29367,
+        "lng": -49.93577
+      },
+      "category": "Dining and Drinking > Restaurant > Deli",
+      "locality": "São Joaquim"
+    },
+    {
       "id": "pizzaria-rota-da-neve",
       "fsq_id": "5570cd54498e24b19695a039",
       "name": "Pizzaria Rota da Neve",
@@ -164,6 +402,18 @@
       },
       "category": "Dining and Drinking > Restaurant > Pizzeria",
       "locality": "Urubici"
+    },
+    {
+      "id": "pesque-pague-sitio-esperanca",
+      "fsq_id": "567495ab498e3283465b8d2d",
+      "name": "Pesque Pague Sítio Esperança",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.37713,
+        "lng": -49.38128
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Lauro Muller"
     },
     {
       "id": "restaurante-veu-de-noiva",
@@ -178,6 +428,18 @@
       "locality": null
     },
     {
+      "id": "bistro-bacco-villa-francioni",
+      "fsq_id": "56c8e91c498e815bf061567b",
+      "name": "Bistrô Bacco - Villa Francioni",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.25742,
+        "lng": -49.95725
+      },
+      "category": "Dining and Drinking > Restaurant > Bistro",
+      "locality": "São Joaquim"
+    },
+    {
       "id": "restaurante-recanto-da-serra",
       "fsq_id": "57862cc4498e2aaa98493708",
       "name": "Restaurante Recanto da Serra",
@@ -187,6 +449,42 @@
         "lng": -49.59168
       },
       "category": "Dining and Drinking > Breakfast Spot",
+      "locality": null
+    },
+    {
+      "id": "panela-d-ferro",
+      "fsq_id": "579cc663498e51784ebce197",
+      "name": "Panela d' Ferro",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.28945,
+        "lng": -49.93507
+      },
+      "category": "Dining and Drinking > Restaurant > Comfort Food Restaurant",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "restaurante-sabor-serrano",
+      "fsq_id": "57a51fc6498e657cf881a85a",
+      "name": "Restaurante Sabor Serrano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.9552,
+        "lng": -49.87799
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Urupema"
+    },
+    {
+      "id": "cafe-serrano",
+      "fsq_id": "57ec23e4498e816ad53664da",
+      "name": "Café Serrano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.15916,
+        "lng": -50.01962
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House > Café",
       "locality": null
     },
     {
@@ -200,6 +498,18 @@
       },
       "category": "Dining and Drinking > Restaurant > Comfort Food Restaurant",
       "locality": "Urubici"
+    },
+    {
+      "id": "rota-49",
+      "fsq_id": "5a732bcdbcbf7a5f9b9bb440",
+      "name": "Rota 49",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29475,
+        "lng": -49.93101
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "São Joaquim"
     },
     {
       "id": "montes-restaurante",
@@ -286,6 +596,18 @@
       "locality": "Urubici"
     },
     {
+      "id": "mirante-12",
+      "fsq_id": "5da212b448f91000088d2e4d",
+      "name": "Mirante 12",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.38511,
+        "lng": -49.48498
+      },
+      "category": "Dining and Drinking > Bar > Pub",
+      "locality": "Lauro Müller"
+    },
+    {
       "id": "royal-salud-pizzaria",
       "fsq_id": "5e13c53dbe86b50008edf619",
       "name": "Royal Salud Pizzaria",
@@ -308,6 +630,54 @@
       },
       "category": "Dining and Drinking > Restaurant > Bistro",
       "locality": "Urubici"
+    },
+    {
+      "id": "lohn-pub",
+      "fsq_id": "5ed28c3d5ccc1400083a4507",
+      "name": "Lohn Pub",
+      "kind": "bar",
+      "geo": {
+        "lat": -28.37679,
+        "lng": -49.34073
+      },
+      "category": "Dining and Drinking > Bar > Pub",
+      "locality": null
+    },
+    {
+      "id": "kiosque-digala",
+      "fsq_id": "60a5bd212a314dc8eda4dd20",
+      "name": "Kiosque Digala",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.40874,
+        "lng": -49.56413
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Bom Jardim da Serra"
+    },
+    {
+      "id": "casarao-lanchonete-e-pizzaria",
+      "fsq_id": "60a9a1592331c57311bc1342",
+      "name": "Casarão Lanchonete E Pizzaria",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.33927,
+        "lng": -49.62582
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "Bom Jardim da Serra"
+    },
+    {
+      "id": "casa-pane",
+      "fsq_id": "60b90bc6a1db8e604b6e415a",
+      "name": "Casa Pane",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.39351,
+        "lng": -49.39839
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Lauro Muller"
     },
     {
       "id": "don-ventura",
@@ -356,6 +726,30 @@
       },
       "category": "Dining and Drinking > Restaurant",
       "locality": null
+    },
+    {
+      "id": "tradicao-serrana",
+      "fsq_id": "62110fd55bd97f5828212286",
+      "name": "Tradição Serrana",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.28976,
+        "lng": -49.93521
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Churrascaria",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "1948-carne-e-fogo",
+      "fsq_id": "64567decd97ac17475c265ee",
+      "name": "1948 Carne e Fogo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29478,
+        "lng": -49.9326
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "São Joaquim"
     },
     {
       "id": "trattoria-donna-otilia",
@@ -442,6 +836,18 @@
       "locality": "Urubici"
     },
     {
+      "id": "bom-do-sul",
+      "fsq_id": "66f973660e43f3125a809b4e",
+      "name": "Bom Do Sul",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.38226,
+        "lng": -49.34697
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant",
+      "locality": "Lauro Müller"
+    },
+    {
       "id": "churrascaria-tradicao-desde-2005",
       "fsq_id": "671e74061368062b64d8d4c0",
       "name": "Churrascaria Tradição Desde 2005",
@@ -452,6 +858,30 @@
       },
       "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Churrascaria",
       "locality": "Urubici"
+    },
+    {
+      "id": "restaurante-shutaka-s",
+      "fsq_id": "6735f2a2db5e1337caf16b5c",
+      "name": "Restaurante Shutaka's",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29093,
+        "lng": -49.94524
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "são joaquim"
+    },
+    {
+      "id": "thin-cut-bristo",
+      "fsq_id": "67a8e3d2f5a32d380c8aa8a3",
+      "name": "Thin Cut Bristo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29496,
+        "lng": -49.93232
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "São Joaquim"
     },
     {
       "id": "green-barn",
@@ -550,6 +980,30 @@
       "locality": "Urubici"
     },
     {
+      "id": "panificadora-eunice",
+      "fsq_id": "6a46a2c97249ca6bcd87bcaf",
+      "name": "Panificadora Eunice",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -27.95469,
+        "lng": -49.87643
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": "Urupema"
+    },
+    {
+      "id": "vitor-lanches",
+      "fsq_id": "6a46e7823107bc017ebdff12",
+      "name": "Vitor Lanches",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.43175,
+        "lng": -49.38649
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Lauro Müller"
+    },
+    {
       "id": "sabor-do-sul-espetaria",
       "fsq_id": "6a4701cd3107bc017ecd8c4e",
       "name": "Sabor do sul espetaria",
@@ -586,6 +1040,54 @@
       "locality": "Urubici"
     },
     {
+      "id": "cantinho-do-cafe",
+      "fsq_id": "6a49851f3107bc017e255204",
+      "name": "Cantinho do café",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29347,
+        "lng": -49.93554
+      },
+      "category": "Dining and Drinking > Cafe, Coffee, and Tea House",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "pizzaria-platano",
+      "fsq_id": "6a498c14b2f2366d8c829941",
+      "name": "Pizzaria Plátano",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.28998,
+        "lng": -49.93894
+      },
+      "category": "Dining and Drinking > Restaurant > Pizzeria",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "restaurante-chamine",
+      "fsq_id": "6a4c31303107bc017e59feb4",
+      "name": "Restaurante Chamine",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.39281,
+        "lng": -49.39031
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Lauro Müller"
+    },
+    {
+      "id": "padaria-sabor-da-serra",
+      "fsq_id": "6a591acffe91a050781842a1",
+      "name": "Padaria Sabor da Serra",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.38685,
+        "lng": -49.38838
+      },
+      "category": "Dining and Drinking > Bakery",
+      "locality": null
+    },
+    {
       "id": "zencke-restaurante",
       "fsq_id": "6a5a4e413473690a29c0b262",
       "name": "Zencke Restaurante",
@@ -610,6 +1112,42 @@
       "locality": null
     },
     {
+      "id": "restaurante-cascalheira",
+      "fsq_id": "6ab9455cb7530067ec497c21",
+      "name": "Restaurante Cascalheira",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.38705,
+        "lng": -49.48951
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Lauro Müller"
+    },
+    {
+      "id": "churrascaria-do-pato",
+      "fsq_id": "7795fe5d8c7a440168d70fde",
+      "name": "Churrascaria do Pato",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.28901,
+        "lng": -49.95043
+      },
+      "category": "Dining and Drinking > Restaurant > Latin American Restaurant > South American Restaurant > Brazilian Restaurant > Churrascaria",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "restaurante-casa-branca",
+      "fsq_id": "83ea22b7d23f4563e8594042",
+      "name": "Restaurante Casa Branca",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.33822,
+        "lng": -49.62623
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Bom Jardim da Serra"
+    },
+    {
       "id": "vinicola-thera",
       "fsq_id": "ab1ad7de150c455375c879e7",
       "name": "Vinicola Thera",
@@ -632,6 +1170,42 @@
       },
       "category": "Dining and Drinking > Bar > Sports Bar",
       "locality": "Urubici"
+    },
+    {
+      "id": "restaurante-e-lanchonete-terra-do-gelo",
+      "fsq_id": "cfb0cca552b545573bca0583",
+      "name": "Restaurante e Lanchonete Terra do Gelo",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.29135,
+        "lng": -49.94211
+      },
+      "category": "Dining and Drinking > Restaurant > Modern European Restaurant",
+      "locality": "São Joaquim"
+    },
+    {
+      "id": "tenda-da-lili",
+      "fsq_id": "e59dac9ae9794d4df73a6cf9",
+      "name": "Tenda da Lili",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.33995,
+        "lng": -49.62817
+      },
+      "category": "Dining and Drinking > Restaurant > Deli",
+      "locality": "Bom Jardim da Serra"
+    },
+    {
+      "id": "lanchonete-e-choperia-fiusa",
+      "fsq_id": "ea1472cde28144dc8752d5be",
+      "name": "Lanchonete e Choperia Fiusa",
+      "kind": "restaurant",
+      "geo": {
+        "lat": -28.3937,
+        "lng": -49.39815
+      },
+      "category": "Dining and Drinking > Restaurant",
+      "locality": "Lauro Müller"
     },
     {
       "id": "pimenta-rosa-urubici",

@@ -16,6 +16,8 @@ export type RegionDef = {
   /** Used when a place falls outside every neighborhood polygon (rural areas): nearest center wins. */
   center: LatLng;
   neighbors: string[];
+  /** Municipality, when it is not the destination's own (titles, lodging and review searches): São Joaquim in `urubici`. */
+  town?: string;
 };
 
 export type Hub = {
@@ -48,7 +50,15 @@ export type DayTrip = {
   town: string;
   /** Rough drive from the base, one way, in minutes (estimate, shown as "~"). */
   driveMinutes: number;
+  /** Other drive times by the region of the lodging, when the destination has bases far apart. */
+  driveMinutesFrom?: Readonly<Record<string, number>>;
   minDays: number;
+  /**
+   * Lodging regions where the day comes in by itself (adults-only car trips with `autoMinDays`+): from São Joaquim the
+   * Rio do Rastro is the sight of the trip, about 1 h away, not a detour to offer. Elsewhere it is only offered.
+   */
+  autoFrom?: readonly string[];
+  autoMinDays?: number;
   /** Fits only with these interests chosen in the quiz (or none chosen at all). */
   interests: readonly string[];
   /** Children younger than this rule it out (long curvy drive). */
@@ -95,6 +105,14 @@ export type Destination = {
   /** Air climate (NASA POWER): full years averaged. The sea uses NOAA OISST normals 1991–2020 (import/climate.ts). */
   climate: { from: string; to: string };
   regions: Record<string, RegionDef>;
+  /**
+   * Groups of regions close enough for an ordinary day, when the destination has bases ~1 h apart (Urubici and
+   * São Joaquim). What the engine picks by itself stays in the groups of the lodging's region; only a request, a
+   * pin or a day trip leaves them. Absent: every region is reachable, as in the other destinations.
+   */
+  zones?: readonly (readonly string[])[];
+  /** Lodging regions people choose for the wineries: one tasting per free middle day (the lighter day too), not one per trip. */
+  wineBases?: readonly string[];
   /** Where long-distance travelers land (airport, and the intercity bus stop or terminal). */
   hubs: { airport: Hub; bus: Hub };
   transport: TransportProfile;
@@ -206,18 +224,23 @@ export const DESTINATIONS = {
     id: "urubici",
     name: "Urubici",
     shortName: "Urubici",
-    aliases: ["serra catarinense", "morro da igreja", "pedra furada", "cascata do avencal"],
-    searchBox: [-49.8, -28.2, -49.3, -27.85],
-    searchTowns: ["Urubici"],
+    aliases: ["serra catarinense", "morro da igreja", "pedra furada", "cascata do avencal", "sao joaquim", "bom jardim da serra", "serra do rio do rastro"],
+    searchBox: [-50.1, -28.45, -49.3, -27.85],
+    searchTowns: ["Urubici", "São Joaquim", "Bom Jardim da Serra"],
     kind: "mountain",
     dataDir: "data/urubici",
-    osmRelation: 296623,
+    // Serra Catarinense (12/12/2026, docs/desenho-serra.md). Urubici first: its "centro" keeps the plain slug.
+    osmRelation: [
+      { id: 296623, town: "Urubici" },
+      { id: 296551, town: "São Joaquim" },
+      { id: 296777, town: "Bom Jardim da Serra" },
+    ],
     neighborhoodAdminLevel: 10,
-    // South to -28.45: the Rio do Rastro viewpoint (day trip), brought alone through `extraOsm`.
-    bounds: { minLat: -28.45, maxLat: -27.8, minLng: -49.95, maxLng: -49.25 },
+    // West to the wineries past São Joaquim (not the far farms of the Pelotas river); south to the Rio do Rastro.
+    bounds: { minLat: -28.45, maxLat: -27.8, minLng: -50.1, maxLng: -49.25 },
     seaPoint: null,
     timezone: "America/Sao_Paulo",
-    ibge: ["4218905"],
+    ibge: ["4218905", "4216503", "4202503"],
     climate: { from: "2016-01-01", to: "2025-12-31" },
     // Bairros only exist in the urban area; the rest is split around OSM hamlets (place=hamlet).
     regions: {
@@ -226,8 +249,15 @@ export const DESTINATIONS = {
       sudoeste: { label: "Sudoeste (Vacas Gordas, Mundo Novo)", center: { lat: -28.104, lng: -49.668 }, neighbors: ["centro"] },
       norte: { label: "Norte (Águas Brancas, Rio dos Bugres)", center: { lat: -27.964, lng: -49.58 }, neighbors: ["centro"] },
       // Day trip only (Bom Jardim da Serra): no neighbor, so no ordinary day ever lands there.
-      "rio-do-rastro": { label: "Serra do Rio do Rastro (Bom Jardim da Serra)", center: { lat: -28.3932, lng: -49.5488 }, neighbors: [] },
+      "rio-do-rastro": { label: "Serra do Rio do Rastro (Bom Jardim da Serra)", center: { lat: -28.3932, lng: -49.5488 }, neighbors: [], town: "Bom Jardim da Serra" },
+      // About 1 h from Urubici (OSRM, 12/12/2026): no link to its regions, so a day never drifts across the mountains.
+      "sao-joaquim": { label: "São Joaquim", center: { lat: -28.2939, lng: -49.9317 }, neighbors: [], town: "São Joaquim" },
+      perico: { label: "Pericó (entre Urubici e São Joaquim)", center: { lat: -28.14, lng: -49.82 }, neighbors: [], town: "São Joaquim" },
+      "bom-jardim": { label: "Bom Jardim da Serra", center: { lat: -28.337, lng: -49.625 }, neighbors: [], town: "Bom Jardim da Serra" },
     },
+    // Bom Jardim, the Rio do Rastro and Pericó (54 min from both towns, OSRM) are in no group with a base: day trip or request only.
+    zones: [["centro", "leste", "sudoeste", "norte"], ["sao-joaquim"], ["bom-jardim", "rio-do-rastro"]],
+    wineBases: ["sao-joaquim"],
     hubs: {
       airport: FLN_AIRPORT,
       // No bus station in OSM: intercity buses stop downtown (place=town node).
@@ -252,6 +282,8 @@ export const DESTINATIONS = {
           es: "La SC-370 está en obras de pavimentación: consultá el estado de la ruta antes de ir y evitá los días de niebla.",
         },
       },
+      // Keeps a morning in São Joaquim from being empty (zones: only from a lodging there).
+      { place: "mirante-das-araucarias", needsCar: true, minDays: 3, minKidAge: 0 },
     ],
     // The Corvo Branco cut (SC-370, on the town border) and the Rio do Rastro viewpoint (Bom Jardim da Serra).
     extraOsm: { attraction: ["node(5494608421)", "node(767990618)"] },
@@ -260,12 +292,16 @@ export const DESTINATIONS = {
         place: "vista-da-serra-do-rio-do-rastro",
         town: "Bom Jardim da Serra",
         driveMinutes: 95,
+        // 54 km / 55 min on the public OSRM (12/12/2026), plus the same margin for the slow curves.
+        driveMinutesFrom: { "sao-joaquim": 65 },
+        autoFrom: ["sao-joaquim"],
+        autoMinDays: 4,
         minDays: 3,
         interests: ["nature"],
         minKidAge: 6,
         tip: {
-          pt: "Chegue ao mirante entre 9h e 14h: a neblina do litoral costuma fechar a vista no fim da tarde, e sem vista o dia não compensa. No inverno, gelo e neve podem fechar a SC-390; confira a Polícia Militar Rodoviária no dia e volte com luz.",
-          es: "Llegá al mirador entre las 9 y las 14: la niebla del litoral suele tapar la vista al final de la tarde, y sin vista el día no vale la pena. En invierno, el hielo y la nieve pueden cerrar la SC-390; consultá a la Policía Militar Rodoviária ese día y volvé con luz.",
+          pt: "Chegue ao mirante entre 9h e 14h: a neblina do litoral costuma fechar a vista no fim da tarde, e sem vista o dia não compensa. Almoce em Bom Jardim da Serra, no caminho. No inverno, gelo e neve podem fechar a SC-390; confira a Polícia Militar Rodoviária no dia e volte com luz.",
+          es: "Llegá al mirador entre las 9 y las 14: la niebla del litoral suele tapar la vista al final de la tarde, y sin vista el día no vale la pena. Almorzá en Bom Jardim da Serra, de camino. En invierno, el hielo y la nieve pueden cerrar la SC-390; consultá a la Policía Militar Rodoviária ese día y volvé con luz.",
         },
         // 83 km / 83 min on the public OSRM (travel-critic, 06/12/2026); 95 keeps the slow curves of the SC-438/SC-390.
         source: { name: "travel-critic, pesquisa de 02/12 e 06/12/2026 (NSC Total, Diário do Comércio, OSRM)", url: "https://www.nsctotal.com.br/?p=7729529", fetched_at: "2026-12-06" },
@@ -344,9 +380,9 @@ export const DESTINATIONS = {
       pioneiros: { label: "Pioneiros e Praia dos Amores", center: { lat: -26.967, lng: -48.633 }, neighbors: ["centro"] },
       barra: { label: "Barra (bairro histórico)", center: { lat: -27.012, lng: -48.605 }, neighbors: ["centro", "interpraias"] },
       interpraias: { label: "Praias agrestes (Interpraias)", center: { lat: -27.03, lng: -48.587 }, neighbors: ["barra", "centro", "itapema"] },
-      itapema: { label: "Centro e Canto da Praia (Itapema)", center: { lat: -27.092, lng: -48.608 }, neighbors: ["meia-praia", "interpraias"] },
-      "meia-praia": { label: "Meia Praia (Itapema)", center: { lat: -27.13, lng: -48.598 }, neighbors: ["itapema"] },
-      penha: { label: "Penha (Beto Carrero e Armação)", center: { lat: -26.795, lng: -48.635 }, neighbors: [] },
+      itapema: { label: "Centro e Canto da Praia (Itapema)", center: { lat: -27.092, lng: -48.608 }, neighbors: ["meia-praia", "interpraias"], town: "Itapema" },
+      "meia-praia": { label: "Meia Praia (Itapema)", center: { lat: -27.13, lng: -48.598 }, neighbors: ["itapema"], town: "Itapema" },
+      penha: { label: "Penha (Beto Carrero e Armação)", center: { lat: -26.795, lng: -48.635 }, neighbors: [], town: "Penha" },
     },
     hubs: {
       airport: {
@@ -395,7 +431,7 @@ export const DESTINATIONS = {
       garcia: { label: "Garcia (Spitzkopf e Nova Rússia)", center: { lat: -26.955, lng: -49.065 }, neighbors: ["centro"] },
       velha: { label: "Velha e Água Verde", center: { lat: -26.925, lng: -49.12 }, neighbors: ["centro"] },
       norte: { label: "Norte (Itoupavas e Vila Itoupava)", center: { lat: -26.86, lng: -49.08 }, neighbors: ["centro", "pomerode"] },
-      pomerode: { label: "Pomerode", center: { lat: -26.7367, lng: -49.1682 }, neighbors: ["norte"] },
+      pomerode: { label: "Pomerode", center: { lat: -26.7367, lng: -49.1682 }, neighbors: ["norte"], town: "Pomerode" },
     },
     hubs: {
       airport: {
@@ -445,8 +481,8 @@ export const DESTINATIONS = {
       centro: { label: "Centro de Garopaba e Silveira", center: { lat: -28.025, lng: -48.615 }, neighbors: ["norte", "rosa"] },
       norte: { label: "Norte de Garopaba (Siriú e Gamboa)", center: { lat: -27.99, lng: -48.64 }, neighbors: ["centro"] },
       rosa: { label: "Ferrugem, Praia do Rosa e Ibiraquera", center: { lat: -28.12, lng: -48.65 }, neighbors: ["centro", "imbituba"] },
-      imbituba: { label: "Imbituba (Centro e Praia da Vila)", center: { lat: -28.235, lng: -48.67 }, neighbors: ["rosa", "itapiruba"] },
-      itapiruba: { label: "Sul de Imbituba (Itapirubá)", center: { lat: -28.31, lng: -48.71 }, neighbors: ["imbituba"] },
+      imbituba: { label: "Imbituba (Centro e Praia da Vila)", center: { lat: -28.235, lng: -48.67 }, neighbors: ["rosa", "itapiruba"], town: "Imbituba" },
+      itapiruba: { label: "Sul de Imbituba (Itapirubá)", center: { lat: -28.31, lng: -48.71 }, neighbors: ["imbituba"], town: "Imbituba" },
     },
     hubs: {
       airport: FLN_AIRPORT,

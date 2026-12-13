@@ -24,7 +24,7 @@ type DestinationChoice = { id: TripParams["destino"]; name: string; emoji: strin
 const destinationChoices = (t: UiText["planner"]): DestinationChoice[] => ([
   { id: "florianopolis", name: "Florianópolis", emoji: "🏝️", hint: t.destinations.florianopolis },
   { id: "bombinhas", name: "Bombinhas", emoji: "🐠", hint: t.destinations.bombinhas },
-  { id: "urubici", name: "Urubici", emoji: "🏔️", hint: t.destinations.urubici },
+  { id: "urubici", name: "Serra Catarinense", emoji: "🏔️", hint: t.destinations.urubici },
   { id: "balneario-camboriu", name: "Balneário Camboriú", emoji: "🎡", hint: t.destinations["balneario-camboriu"] },
   { id: "blumenau", name: "Blumenau", emoji: "🍺", hint: t.destinations.blumenau },
   { id: "garopaba", name: "Garopaba", emoji: "🐋", hint: t.destinations.garopaba },

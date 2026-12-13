@@ -8,7 +8,7 @@ describe("local facts are per destination", () => {
   it.each(DESTINATION_IDS)("every id in %s exists in that destination's data", (id) => {
     const known = new Set(Object.values(destinationData(id).places).flat().map((p) => p.id));
     const F = LOCAL_FACTS[id];
-    for (const placeId of [...Object.keys(F.beachAccess), ...F.naturism, ...F.crowded]) expect(known.has(placeId), `${id}: ${placeId}`).toBe(true);
+    for (const placeId of [...Object.keys(F.beachAccess), ...F.naturism, ...F.crowded, ...F.rough, ...F.noSunset, ...(F.seasonSpots?.ids ?? [])]) expect(known.has(placeId), `${id}: ${placeId}`).toBe(true);
   });
 
   it("does not leak the island's naturism beach to Bombinhas (same id, different beach)", () => {

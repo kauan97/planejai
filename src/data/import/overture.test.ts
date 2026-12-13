@@ -88,3 +88,16 @@ describe("Overture meals the engine may pick (two sources)", () => {
     expect(out.map((p) => p.id)).toEqual(["ok"]);
   });
 });
+
+describe("the same house in OSM and Overture (isTwin, 12/12/2026)", () => {
+  const at = (name: string, lat = 0, kind = "restaurant") => ({ name, kind, geo: { lat, lng: 0 } });
+  it("matches another spelling a few meters away, never another house", async () => {
+    const { isTwin } = await import("./overture");
+    expect(isTwin(at("Nave Mãe Pizzaria"), at("Pizzaria Nave Mãe", 0.00005))).toBe(true);
+    expect(isTwin(at("Cristal de Gelo Foundue e Restaurante"), at("Cristal de Gelo Fondue e Restaurante", 0.0001))).toBe(true);
+    expect(isTwin(at("Nave Mãe Pizzaria"), at("Pizzaria Nave Mãe", 0.01))).toBe(false); // ~1 km: another branch
+    expect(isTwin(at("Restaurante do Pato"), at("Restaurante do Zeca", 0.00005))).toBe(false);
+    expect(isTwin(at("Restaurante"), at("Pizzaria", 0.00005))).toBe(false); // only generic words
+    expect(isTwin(at("Moon Urubici", 0, "bar"), at("Moon Urubici"))).toBe(false); // the bar and its dinner
+  });
+});

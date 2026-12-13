@@ -423,6 +423,8 @@ describe("destination recommendation (Me recomende)", () => {
   it("decides and explains, and the engine follows the decision", async () => {
     const { recommendDestination, destinoOf } = await import("./recommend");
     expect(recommendDestination(trip({ destino: "auto", mes: 7, lugares: ["nature"] })).id).toBe("urubici");
+    // Without a car the mountains do not work: no Uber, no bus between the sights.
+    for (const locomocao of ["public_transit", "ride_hailing", "walk_bike"] as const) expect(recommendDestination(trip({ destino: "auto", mes: 7, locomocao })).id).toBe("blumenau");
     expect(recommendDestination(trip({ destino: "auto", mes: 1, criancas: [4] })).id).toBe("bombinhas");
     expect(recommendDestination(trip({ destino: "auto", mes: 3, lugares: ["beach_lively"] })).id).toBe("florianopolis");
     const t = trip({ destino: "auto", mes: 7 });

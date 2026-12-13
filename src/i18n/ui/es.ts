@@ -154,7 +154,7 @@ export const ui: UiText = {
     destinations: {
       florianopolis: "Isla con más de 40 playas",
       bombinhas: "Mar calmo y agua clara",
-      urubici: "Sierra, frío y cascadas",
+      urubici: "Urubici, São Joaquim y Bom Jardim",
       "balneario-camboriu": "Playa urbana, Beto Carrero e Interpraias",
       blumenau: "Cerveza, cultura alemana y Pomerode",
       garopaba: "Surf, ballenas y la playa de Rosa",
@@ -342,6 +342,8 @@ export const ui: UiText = {
       `Con R$ ${budget} para ${people} en ${days} días, ${place} no cierra saliendo de ${origin}. La opción más económica cuesta unos R$ ${floor}. Mirá abajo cómo acercarte.`,
     tightOwl: (floor: string, budget: string) => `Está justo: la opción más económica cuesta unos R$ ${floor}, un poco más que tus R$ ${budget}. Depende del precio real; mirá cómo acercarte.`,
     picked: ["Elegí ", ": ", ". La primera versión es la que mejor va con ustedes."],
+    /** When the versions stay in different towns (Urubici and São Joaquim). */
+    serra: "la Sierra Catarinense",
     three: (place: string) => `Te preparé 3 formas de vivir ${place}. La primera es la que mejor va con ustedes: `,
     overTitle: (place: string) => `Tu presupuesto y la cuenta de ${place}`,
     title: "3 versiones de tu viaje",

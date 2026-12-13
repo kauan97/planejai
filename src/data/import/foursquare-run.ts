@@ -3,8 +3,8 @@
  *
  * Reads Foursquare OS Places (Apache 2.0, gated on Hugging Face: HF_TOKEN in .env.local, never in git)
  * with DuckDB, once for the box around every destination (the parquet row groups carry latitude stats,
- * so DuckDB skips the rest of the world), caches the rows in .cache/foursquare/<release>/rows.json
- * (reruns are offline and identical) and writes data/<dest>/foursquare.json per destination.
+ * so DuckDB skips the rest of the world), caches the rows and their box in .cache/foursquare/<release>/rows.json
+ * (reruns are offline and identical; a destination outside the cached box triggers a new query) and writes data/<dest>/foursquare.json per destination.
  * A separate file on purpose: the Apache data never mixes into the OSM-derived (ODbL) candidates.
  * DuckDB is a dev dependency only: nothing of this runs in the app.
  */
@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { DuckDBInstance } from "@duckdb/node-api";
 import { DESTINATIONS, DESTINATION_IDS } from "../destinations";
 import { CANDIDATES_DIR, FOURSQUARE_FILE, FoursquareFile, OVERTURE_FILE, OvertureFile } from "../schemas";
+import { boxAround, cachedRows } from "./box-cache";
 import { buildFoursquareFile, type FsqRow } from "./foursquare";
 
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
@@ -21,15 +22,16 @@ const DATASET = "hf://datasets/foursquare/fsq-os-places";
 const cacheDir = join(".cache", "foursquare", release);
 const cachePath = join(cacheDir, "rows.json");
 
+const box = boxAround(DESTINATION_IDS.map((id) => DESTINATIONS[id].searchBox));
+const cached = existsSync(cachePath) && !process.argv.includes("--refresh") ? cachedRows<FsqRow>(JSON.parse(readFileSync(cachePath, "utf8")), box) : null;
 let rows: FsqRow[];
-if (existsSync(cachePath) && !process.argv.includes("--refresh")) {
-  rows = JSON.parse(readFileSync(cachePath, "utf8")) as FsqRow[];
+if (cached) {
+  rows = cached;
 } else {
   const env = existsSync(".env.local") ? readFileSync(".env.local", "utf8") : "";
   const token = process.env.HF_TOKEN ?? env.match(/^HF_TOKEN=(.+)$/m)?.[1]?.trim();
   if (!token) throw new Error("HF_TOKEN ausente: crie um token de leitura no Hugging Face e ponha em .env.local");
-  const boxes = DESTINATION_IDS.map((id) => DESTINATIONS[id].searchBox);
-  const [w, s, e, n] = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1])), Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))];
+  const [w, s, e, n] = box;
   const db = await (await DuckDBInstance.create(":memory:")).connect();
   await db.run(`INSTALL httpfs; LOAD httpfs; CREATE SECRET hf (TYPE HUGGINGFACE, TOKEN '${token.replace(/'/g, "")}');`);
   const reader = await db.runAndReadAll(`
@@ -50,7 +52,7 @@ if (existsSync(cachePath) && !process.argv.includes("--refresh")) {
     categories: Array.isArray((r.categories as { items?: unknown[] } | null)?.items) ? ((r.categories as { items: unknown[] }).items.map(String)) : [],
   }));
   mkdirSync(cacheDir, { recursive: true });
-  writeFileSync(cachePath, JSON.stringify(rows));
+  writeFileSync(cachePath, JSON.stringify({ box, rows }));
 }
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -59,6 +61,7 @@ for (const id of DESTINATION_IDS) {
   const dir = dest.dataDir;
   const [w, s, e, n] = dest.searchBox;
   const inBox = rows.filter((r) => r.lng > w && r.lng < e && r.lat > s && r.lat < n);
+  if (!inBox.length) throw new Error(`${dest.name}: nenhum lugar do Foursquare na área; confira o searchBox (nada foi gravado para esta cidade)`);
   const osm = ["restaurant", "bar", "lodging", "attraction"].flatMap((kind) => {
     const file = join(dir, CANDIDATES_DIR, `${kind}.json`);
     return existsSync(file) ? (readJson(file) as { id: string; name: string; geo: { lat: number; lng: number } }[]) : [];

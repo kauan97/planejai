@@ -305,6 +305,7 @@ export const pt = {
   },
   recommend: {
     winter: "No inverno a serra está no auge: frio, geada, lareira e céu limpo para os mirantes",
+    winterNoCar: "A serra pede carro. Sem ele, Blumenau tem cultura e comida alemã, centro a pé e carro por aplicativo",
     calm: "Mar calmo, água clara e praias perto umas das outras, sem deslocamentos longos",
     variety: "A maior variedade: mais de 40 praias, trilhas, gastronomia e vida noturna",
   },
@@ -342,6 +343,7 @@ export const pt = {
       mirantes: { title: "Mirantes e cachoeiras", pitch: "Base no centro, perto das cachoeiras e da estrada para os mirantes da serra" },
       refugio: { title: "Refúgio no campo", pitch: "Pousadas rurais, lareira, silêncio e céu estrelado longe do centro" },
       familia: { title: "Família na serra", pitch: "Passeios curtos a até 12 km do centro, sem estrada de serra à noite" },
+      vinhos: { title: "Vinhos e frio", pitch: "Base em São Joaquim, perto das vinícolas de altitude e do frio mais famoso da serra" },
     },
     bombinhas: {
       "mar-azul": { title: "Mar azul no Centro", pitch: "Praia de Bombinhas e Quatro Ilhas, água clara para snorkel e tudo a pé" },

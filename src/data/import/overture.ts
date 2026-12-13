@@ -178,3 +178,20 @@ export function promotedMeals(places: OverturePlace[], confirmed: Set<string>): 
     return [{ ...p, kind: p.kind, amenity }];
   });
 }
+
+/** Words that say the kind of house, not which one it is. */
+const GENERIC_WORDS = new Set("restaurante ristorante cafe cafeteria bar bistro pizzaria lanchonete churrascaria choperia cervejaria gastrobar grill lanches pub confeitaria padaria cozinha hospedagem pousada hotel de da do das dos the and e a o as os s".split(" "));
+const ownWords = (name: string) => new Set(norm(name).split(/[^a-z0-9]+/).filter((w) => w && !GENERIC_WORDS.has(w)));
+const TWIN_KM = 0.06;
+
+/**
+ * The same house in OSM and in Overture under slightly different names ("Nave Mãe Pizzaria" and "Pizzaria Nave Mãe",
+ * 5 m apart): the import only matches equal names, so both reached the engine and could come in one trip (12/12/2026).
+ * Same kind only: a bar that also serves dinner keeps its Overture restaurant entry.
+ */
+export function isTwin(a: { name: string; kind: string; geo: { lat: number; lng: number } }, b: { name: string; kind: string; geo: { lat: number; lng: number } }): boolean {
+  if (a.kind !== b.kind || haversine(a.geo, b.geo) > TWIN_KM) return false;
+  const [x, y] = [ownWords(a.name), ownWords(b.name)];
+  const shared = [...x].filter((w) => y.has(w)).length;
+  return shared >= 2 || (shared > 0 && shared === Math.min(x.size, y.size));
+}

@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": "nathan-autolocadora",
+    "kind": "car_rental",
+    "name": "Nathan Autolocadora",
+    "osm": "node/10007447100",
+    "geo": {
+      "lat": -28.340202,
+      "lng": -49.624509
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "car_rental"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10007447100",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  }
+]

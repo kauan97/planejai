@@ -48,6 +48,8 @@ import {
   placePrice,
   regionLabelOf,
   destinationOf,
+  townOf,
+  townOfVersion,
   photoOf,
   reviewsUrl,
   swapPins,
@@ -150,7 +152,7 @@ export function itineraryTitle(raw: RawSearchParams, t: UiText): string {
   const name =
     trip.com && trip.com !== trip.destino && trip.destino !== "auto"
       ? `${destinationOf(trip.destino).shortName} + ${destinationOf(trip.com).shortName}`
-      : destinationOf(destinoOf(trip)).name;
+      : townOfVersion(destinoOf(trip), Array.isArray(raw.versao) ? raw.versao[0] : raw.versao);
   return t.meta.itineraryTitle(trip.dias, name, trip.criancas.length > 0);
 }
 
@@ -594,6 +596,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   const cityGuide = guides[destino]?.city;
   const versions = buildVersions(trip);
   const version = versions.find((v) => v.id === one("versao")) ?? versions[0]!;
+  /** Municipality of the lodging: São Joaquim in "Vinhos e frio", the destination everywhere else. */
+  const town = townOf(destino, version.region);
   // Funnel: one "roteiro" per trip and version in this tab (swaps and edits don't count again).
   // The first one also says how long it took from the form (a bucket, nothing about the person).
   useEffect(
@@ -905,7 +909,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     first && last
       ? {
           place,
-          city: destination.name,
+          city: town,
           uf: "SC",
           checkin: first.date,
           checkout: last.date,
@@ -919,7 +923,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             version.category === "economico",
         }
       : null;
-  const baseStay = stayQuery(`${version.baseName}, ${destination.name}`);
+  const baseStay = stayQuery(version.baseName === town ? town : `${version.baseName}, ${town}`);
   /** Combined trip: one lodging per city, searched with that city's own nights. */
   const legStays = (legs ?? []).map((leg) => {
     const days = leg.itinerary.days;
@@ -941,7 +945,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
     : [];
   /** "Reservar no Booking" for one mapped lodging: the Booking search by its name, with dates and group. */
   const lodgingOffer = (name: string): BookingLink | null => {
-    const q = stayQuery(`${name}, ${destination.name}`);
+    const q = stayQuery(`${name}, ${town}`);
     return q ? (withPartners(stayLinks(q).slice(0, 1))[0] ?? null) : null;
   };
   // Ticket already booked ("Já tenho reserva": arrival/departure times known): no ticket search.
@@ -1463,7 +1467,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
             <span className={s.overline}>{version.title}</span>
             <h1 className={s.h2}>
               {I.title(
-                legs ? legs.map((l) => l.name).join(" + ") : destination.name,
+                legs ? legs.map((l) => l.name).join(" + ") : town,
                 trip.dias,
               )}
             </h1>
@@ -1611,7 +1615,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   people: travelerCount(trip),
                 }}
                 defaultName={I.tripName(
-                  destination.shortName,
+                  town === destination.name ? destination.shortName : town,
                   T.months[
                     Number(
                       (
@@ -2167,7 +2171,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                                   destOf(stop.place.id),
                                   stop.place.id,
                                 )}
-                                city={destinationOf(destOf(stop.place.id)).name}
+                                city={townOf(destOf(stop.place.id), stop.place.region)}
                                 destino={destOf(stop.place.id)}
                                 pin={{
                                   number: i + 1,
@@ -2808,7 +2812,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                   people: travelerCount(trip),
                 }}
                 defaultName={I.tripName(
-                  destination.shortName,
+                  town === destination.name ? destination.shortName : town,
                   T.months[
                     Number(
                       (
@@ -3218,7 +3222,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
           )}
         </div>
         <Actions
-          title={I.shareTitle(destination.shortName, version.title)}
+          title={I.shareTitle(town === destination.name ? destination.shortName : town, version.title)}
           icons={{
             download: <Icon name="download" size={18} />,
             share: <Icon name="share" size={18} />,
@@ -3234,7 +3238,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
         itinerary={itinerary}
         version={version}
         destinationName={
-          legs ? legs.map((l) => l.name).join(" + ") : destination.name
+          legs ? legs.map((l) => l.name).join(" + ") : town
         }
         people={people}
         totalRange={totalRange}

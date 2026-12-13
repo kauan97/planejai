@@ -1,5 +1,29 @@
 [
   {
+    "id": "agua-na-boca",
+    "kind": "restaurant",
+    "name": "Água na Boca",
+    "osm": "way/1065755563",
+    "geo": {
+      "lat": -28.290223,
+      "lng": -49.937069
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "pizza"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1065755563",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "armazem-vale-das-montanhas",
     "kind": "restaurant",
     "name": "Armazém Vale das Montanhas",
@@ -22,7 +46,7 @@
       {
         "type": "osm",
         "ref": "node/6204172558",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -48,7 +72,81 @@
       {
         "type": "osm",
         "ref": "way/1532025106",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cafe-alto-da-serra",
+    "kind": "restaurant",
+    "name": "Café Alto da Serra",
+    "osm": "node/5008480121",
+    "geo": {
+      "lat": -28.40174,
+      "lng": -49.551809
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "amenity": "cafe"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5008480121",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cafe-bom-jardim",
+    "kind": "restaurant",
+    "name": "Café Bom Jardim",
+    "osm": "node/9077426642",
+    "geo": {
+      "lat": -28.33984,
+      "lng": -49.630107
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "cafe",
+      "contact:instagram": "https://www.instagram.com/cafebomjardim/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9077426642",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cafe-e-restaurante-mensageiro-da-montanha",
+    "kind": "restaurant",
+    "name": "Café e Restaurante Mensageiro da Montanha",
+    "osm": "way/277167609",
+    "geo": {
+      "lat": -28.393024,
+      "lng": -49.549666
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "addr:street": "Rodovia Governador Irineu Bornhausen",
+      "addr:suburb": "Boca da Serra",
+      "amenity": "restaurant",
+      "contact:instagram": "mensageirodamontanha",
+      "contact:website": "https://www.mensageirodamontanhacafe.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/277167609",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -71,7 +169,30 @@
       {
         "type": "osm",
         "ref": "node/9197495811",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "california-grill",
+    "kind": "restaurant",
+    "name": "Califórnia Grill",
+    "osm": "way/1063782155",
+    "geo": {
+      "lat": -28.340443,
+      "lng": -49.619804
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1063782155",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -97,7 +218,128 @@
       {
         "type": "osm",
         "ref": "way/558868915",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-cascata",
+    "kind": "restaurant",
+    "name": "Churrascaria Cascata",
+    "osm": "way/277170975",
+    "geo": {
+      "lat": -28.348059,
+      "lng": -49.599195
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/277170975",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-e-restaurante-xuxa",
+    "kind": "restaurant",
+    "name": "Churrascaria e Restaurante Xuxa",
+    "osm": "node/10007447094",
+    "geo": {
+      "lat": -28.340869,
+      "lng": -49.622313
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "steak_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10007447094",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-schlichting",
+    "kind": "restaurant",
+    "name": "Churrascaria Schlichting",
+    "osm": "way/420055441",
+    "geo": {
+      "lat": -28.291321,
+      "lng": -49.942154
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/420055441",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "churrascaria-tropeiro",
+    "kind": "restaurant",
+    "name": "Churrascaria Tropeiro",
+    "osm": "way/277170974",
+    "geo": {
+      "lat": -28.358274,
+      "lng": -49.588796
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "km 123",
+      "addr:street": "Rodovia Governador Irineu Bornhausen",
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/277170974",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cristal-de-gelo-foundue-e-restaurante",
+    "kind": "restaurant",
+    "name": "Cristal de Gelo Foundue e Restaurante",
+    "osm": "way/356118607",
+    "geo": {
+      "lat": -28.292714,
+      "lng": -49.941383
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356118607",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -122,7 +364,7 @@
       {
         "type": "osm",
         "ref": "node/7640989088",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -146,7 +388,7 @@
       {
         "type": "osm",
         "ref": "node/6204172561",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -172,7 +414,31 @@
       {
         "type": "osm",
         "ref": "node/13711411683",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "latitud-28",
+    "kind": "restaurant",
+    "name": "Latitud 28",
+    "osm": "node/9075150304",
+    "geo": {
+      "lat": -28.339032,
+      "lng": -49.62568
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "restaurant",
+      "contact:phone": "+55 49 99147-0717"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9075150304",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -197,7 +463,35 @@
       {
         "type": "osm",
         "ref": "node/1122619093",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "maria-s-bistro-e-hospedagem",
+    "kind": "restaurant",
+    "name": "Maria's Bistrô e Hospedagem",
+    "osm": "way/981322984",
+    "geo": {
+      "lat": -28.337837,
+      "lng": -49.626877
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "69",
+      "addr:street": "Rua Manoel Esteves",
+      "amenity": "restaurant",
+      "contact:phone": "+55 49 99141-1871;+55 49 99121-1333;+55 49 3232-0122",
+      "opening_hours": "16:00-23:00",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981322984",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -220,7 +514,34 @@
       {
         "type": "osm",
         "ref": "way/1127316966",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "padaria-ponto-do-pao",
+    "kind": "restaurant",
+    "name": "Padaria Ponto do Pão",
+    "osm": "way/356101448",
+    "geo": {
+      "lat": -28.290414,
+      "lng": -49.946735
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "addr:housenumber": "404",
+      "addr:street": "Avenida Ivo Silveira",
+      "amenity": "cafe",
+      "opening_hours": "Mo-Su 08:00-20:00",
+      "phone": "+55 49 3233-1777"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356101448",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -244,7 +565,34 @@
       {
         "type": "osm",
         "ref": "node/5508089222",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-caminho-da-neve",
+    "kind": "restaurant",
+    "name": "Pousada Caminho da Neve",
+    "osm": "way/356134032",
+    "geo": {
+      "lat": -28.284955,
+      "lng": -49.927383
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "addr:street": "Avenida Irineu Bornhausen",
+      "amenity": "restaurant",
+      "phone": "+55 49 99123 0760",
+      "tourism": "guest_house",
+      "website": "http://www.pousadacaminhosdaneve.com.br/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356134032",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -270,7 +618,7 @@
       {
         "type": "osm",
         "ref": "node/7641015017",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -293,7 +641,104 @@
       {
         "type": "osm",
         "ref": "way/865275386",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-churrascaria-carvalho",
+    "kind": "restaurant",
+    "name": "Restaurante e Churrascaria Carvalho",
+    "osm": "way/394431360",
+    "geo": {
+      "lat": -28.348602,
+      "lng": -49.596651
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "km 121",
+      "addr:street": "Rodovia Governador Irineu Bornhausen",
+      "amenity": "restaurant",
+      "cuisine": "barbecue",
+      "phone": "+55 49 99125 9404; +55 49 99111 2165; +55 49 99122 5918"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/394431360",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-churrascaria-do-pato",
+    "kind": "restaurant",
+    "name": "Restaurante e Churrascaria do Pato",
+    "osm": "node/9787144405",
+    "geo": {
+      "lat": -28.2892,
+      "lng": -49.938851
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "restaurant",
+      "cuisine": "barbecue"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9787144405",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-lanchonete-jeb",
+    "kind": "restaurant",
+    "name": "Restaurante e Lanchonete JEB",
+    "osm": "node/10007529042",
+    "geo": {
+      "lat": -28.341284,
+      "lng": -49.621806
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10007529042",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-e-lanchonete-terra-do-gelo",
+    "kind": "restaurant",
+    "name": "Restaurante e Lanchonete Terra do Gelo",
+    "osm": "way/356126974",
+    "geo": {
+      "lat": -28.28336,
+      "lng": -49.929372
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356126974",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -316,7 +761,7 @@
       {
         "type": "osm",
         "ref": "node/415419660",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -339,7 +784,53 @@
       {
         "type": "osm",
         "ref": "way/930967286",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-pequeno-bosque",
+    "kind": "restaurant",
+    "name": "Restaurante Pequeno Bosque",
+    "osm": "way/356126970",
+    "geo": {
+      "lat": -28.289902,
+      "lng": -49.93819
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356126970",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "sabor-da-serra",
+    "kind": "restaurant",
+    "name": "Sabor da Serra",
+    "osm": "node/10007529041",
+    "geo": {
+      "lat": -28.341275,
+      "lng": -49.62109
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "restaurant"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/10007529041",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -366,7 +857,55 @@
       {
         "type": "osm",
         "ref": "node/5894330288",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "serra-e-jardim",
+    "kind": "restaurant",
+    "name": "Serra e Jardim",
+    "osm": "way/1063782363",
+    "geo": {
+      "lat": -28.341581,
+      "lng": -49.616834
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "amenity": "restaurant",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1063782363",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "snow-valley",
+    "kind": "restaurant",
+    "name": "Snow Valley",
+    "osm": "node/5060935021",
+    "geo": {
+      "lat": -28.229363,
+      "lng": -49.869473
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "amenity": "restaurant",
+      "tourism": "attraction"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/5060935021",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -390,7 +929,7 @@
       {
         "type": "osm",
         "ref": "node/414335095",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   }

@@ -18,7 +18,7 @@
       {
         "type": "osm",
         "ref": "node/9923037817",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -41,7 +41,7 @@
       {
         "type": "osm",
         "ref": "way/929680470",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -66,7 +66,7 @@
       {
         "type": "osm",
         "ref": "node/5777007882",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -89,7 +89,7 @@
       {
         "type": "osm",
         "ref": "way/929680472",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -112,7 +112,30 @@
       {
         "type": "osm",
         "ref": "way/929680471",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "encantos-da-serra",
+    "kind": "lodging",
+    "name": "Encantos da Serra",
+    "osm": "way/981323236",
+    "geo": {
+      "lat": -28.339119,
+      "lng": -49.634712
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981323236",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -138,7 +161,7 @@
       {
         "type": "osm",
         "ref": "way/1127316967",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -162,7 +185,34 @@
       {
         "type": "osm",
         "ref": "way/660309250",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "fazenda-santa-rita-turismo-rural",
+    "kind": "lodging",
+    "name": "Fazenda Santa Rita Turismo Rural",
+    "osm": "node/11196486711",
+    "geo": {
+      "lat": -28.312969,
+      "lng": -49.693586
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "internet_access": "yes",
+      "phone": "+55 49 99137-7041",
+      "reservation": "recommended",
+      "tourism": "hotel",
+      "website": "https://www.fazendasantaritaturismorural.com/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/11196486711",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -186,7 +236,7 @@
       {
         "type": "osm",
         "ref": "node/3013177399",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -214,7 +264,104 @@
       {
         "type": "osm",
         "ref": "node/415419662",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "hotel-fazenda-rota-dos-canions",
+    "kind": "lodging",
+    "name": "Hotel Fazenda Rota dos Cânions",
+    "osm": "way/418387766",
+    "geo": {
+      "lat": -28.352011,
+      "lng": -49.598416
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/418387766",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "hotel-minuano",
+    "kind": "lodging",
+    "name": "Hotel Minuano",
+    "osm": "node/3927253433",
+    "geo": {
+      "lat": -28.276663,
+      "lng": -49.928423
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3927253433",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "hotel-morada-dos-pinheiros",
+    "kind": "lodging",
+    "name": "Hotel Morada dos Pinheiros",
+    "osm": "way/277172126",
+    "geo": {
+      "lat": -28.338517,
+      "lng": -49.62708
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "543",
+      "addr:street": "Rua Antão de Paula Velho",
+      "contact:instagram": "https://www.instagram.com/hotelmoradadospinheiros/",
+      "contact:phone": "+55 49 3232-0106",
+      "reservation": "yes",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/277172126",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "incomel-park-hotel",
+    "kind": "lodging",
+    "name": "Incomel Park Hotel",
+    "osm": "way/356101446",
+    "geo": {
+      "lat": -28.290751,
+      "lng": -49.945892
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356101446",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -237,7 +384,7 @@
       {
         "type": "osm",
         "ref": "node/11478682501",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -262,7 +409,34 @@
       {
         "type": "osm",
         "ref": "node/5113663326",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-12",
+    "kind": "lodging",
+    "name": "Pousada 12",
+    "osm": "node/9077426659",
+    "geo": {
+      "lat": -28.339773,
+      "lng": -49.629821
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "contact:instagram": "https://www.instagram.com/pousadarota12/",
+      "contact:phone": "+55 49 99186-1123",
+      "contact:website": "https://pousadarota12.com.br/",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9077426659",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -288,7 +462,116 @@
       {
         "type": "osm",
         "ref": "node/5521331483",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-aconchego-dos-avos",
+    "kind": "lodging",
+    "name": "Pousada Aconchego dos Avós",
+    "osm": "way/981084783",
+    "geo": {
+      "lat": -28.339101,
+      "lng": -49.624232
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "272",
+      "addr:street": "Rua Antão de Paula Velho",
+      "contact:instagram": "https://www.instagram.com/aconchegodosavoss/",
+      "contact:phone": "+55 49 99112-7739;+55 49 99159-1804",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981084783",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-alternativa",
+    "kind": "lodging",
+    "name": "Pousada Alternativa",
+    "osm": "way/981322898",
+    "geo": {
+      "lat": -28.340246,
+      "lng": -49.624346
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "contact:phone": "+55 49 99146-1488",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981322898",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-alternativa-do-vovoi",
+    "kind": "lodging",
+    "name": "Pousada Alternativa do Vovoi",
+    "osm": "way/981322928",
+    "geo": {
+      "lat": -28.33907,
+      "lng": -49.629363
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "93",
+      "addr:street": "Rua Emílio Ribeiro",
+      "contact:phone": "+55 49 99138-0555",
+      "opening_hours": "24/7",
+      "reservation": "yes",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981322928",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-alternativa-vo-ivete",
+    "kind": "lodging",
+    "name": "Pousada Alternativa Vó Ivete",
+    "osm": "way/981323018",
+    "geo": {
+      "lat": -28.337379,
+      "lng": -49.62511
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "86",
+      "addr:street": "Rua Raniri Cassetari",
+      "contact:phone": "+55 49 99179-0254;+55 49 99138-5504;+55 49 3232-0182",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "reservation": "yes",
+      "tourism": "hostel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981323018",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -314,7 +597,7 @@
       {
         "type": "osm",
         "ref": "node/414335008",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -337,7 +620,7 @@
       {
         "type": "osm",
         "ref": "node/2680627022",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -365,7 +648,34 @@
       {
         "type": "osm",
         "ref": "way/908179267",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-branca-de-neve",
+    "kind": "lodging",
+    "name": "Pousada Branca de Neve",
+    "osm": "way/356126973",
+    "geo": {
+      "lat": -28.285901,
+      "lng": -49.932011
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "addr:housenumber": "220",
+      "addr:street": "Rua Francisco Zeferino Matos",
+      "phone": "+55 49 3233-1296",
+      "tourism": "guest_house",
+      "website": "http://www.serracatarinense.com/pousadabrancadeneve/"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356126973",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -391,7 +701,7 @@
       {
         "type": "osm",
         "ref": "node/415419661",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -416,7 +726,31 @@
       {
         "type": "osm",
         "ref": "node/3739511112",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-cantinho-feliz",
+    "kind": "lodging",
+    "name": "Pousada Cantinho Feliz",
+    "osm": "node/9672891917",
+    "geo": {
+      "lat": -28.338029,
+      "lng": -49.627929
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "phone": "+55 49 9 9141 7237",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9672891917",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -444,7 +778,35 @@
       {
         "type": "osm",
         "ref": "node/5894341186",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-charme-da-serra",
+    "kind": "lodging",
+    "name": "Pousada Charme da Serra",
+    "osm": "way/981322896",
+    "geo": {
+      "lat": -28.340099,
+      "lng": -49.624868
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "452",
+      "addr:street": "Rua Governador Ivo Silveira",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 49 99183-1211",
+      "opening_hours": "24/7",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981322896",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -468,7 +830,7 @@
       {
         "type": "osm",
         "ref": "node/9129390563",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -495,7 +857,7 @@
       {
         "type": "osm",
         "ref": "node/415419664",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -520,7 +882,7 @@
       {
         "type": "osm",
         "ref": "node/11196520870",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -544,7 +906,7 @@
       {
         "type": "osm",
         "ref": "node/9805042117",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -571,7 +933,38 @@
       {
         "type": "osm",
         "ref": "way/557697478",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-dos-papagaios",
+    "kind": "lodging",
+    "name": "Pousada dos Papagaios",
+    "osm": "way/981323251",
+    "geo": {
+      "lat": -28.337091,
+      "lng": -49.624856
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "70",
+      "addr:street": "Rua Raniri Cassetari",
+      "addr:suburb": "Centro",
+      "contact:phone": "+55 49 99191-5855;+55 49 99199-3383;+55 49 3232-0866",
+      "contact:website": "https://pousada-dos-papagaios.negocio.site/",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981323251",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -595,7 +988,7 @@
       {
         "type": "osm",
         "ref": "node/3474288813",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -618,7 +1011,7 @@
       {
         "type": "osm",
         "ref": "node/3455626701",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -641,7 +1034,7 @@
       {
         "type": "osm",
         "ref": "node/415419667",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -669,7 +1062,7 @@
       {
         "type": "osm",
         "ref": "node/12076048269",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -693,7 +1086,7 @@
       {
         "type": "osm",
         "ref": "node/9661538542",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -716,7 +1109,7 @@
       {
         "type": "osm",
         "ref": "node/3455626702",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -739,7 +1132,7 @@
       {
         "type": "osm",
         "ref": "way/356781630",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -763,7 +1156,33 @@
       {
         "type": "osm",
         "ref": "node/4864931322",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-rural-luz-do-sol",
+    "kind": "lodging",
+    "name": "Pousada Rural Luz do sol",
+    "osm": "node/9873172831",
+    "geo": {
+      "lat": -28.336977,
+      "lng": -49.974024
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "internet_access": "yes",
+      "phone": "+55 49 99175-3480",
+      "rooms": "1",
+      "tourism": "apartment"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9873172831",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -786,7 +1205,92 @@
       {
         "type": "osm",
         "ref": "node/4646282578",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-santa-vitoria",
+    "kind": "lodging",
+    "name": "Pousada Santa Vitória",
+    "osm": "way/981322915",
+    "geo": {
+      "lat": -28.339141,
+      "lng": -49.629512
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "79",
+      "addr:street": "Rua Emílio Ribeiro",
+      "contact:phone": "+55 49 3232-0304;+55 49 99157-7190;+55 49 99123-4400",
+      "contact:website": "http://pousadasantavitoria.com.br/",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981322915",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-serra-verde",
+    "kind": "lodging",
+    "name": "Pousada Serra Verde",
+    "osm": "node/3616300854",
+    "geo": {
+      "lat": -28.276371,
+      "lng": -49.929949
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "addr:housenumber": "287",
+      "addr:street": "Rua Pedro Matos",
+      "internet_access": "wlan",
+      "phone": "+55 49 3233-0141",
+      "tourism": "guest_house",
+      "website": "http://www.serrasc.com.br/serraverde/#&panel1-8"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/3616300854",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "pousada-tafona",
+    "kind": "lodging",
+    "name": "Pousada Tafona",
+    "osm": "way/981322974",
+    "geo": {
+      "lat": -28.338441,
+      "lng": -49.628927
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "324",
+      "addr:street": "Rua Emílio Ribeiro",
+      "contact:phone": "+55 49 3232-0294",
+      "contact:website": "https://pousadatafona.com.br/",
+      "reservation": "yes",
+      "start_date": "1966",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981322974",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -809,7 +1313,7 @@
       {
         "type": "osm",
         "ref": "node/425024057",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -835,7 +1339,7 @@
       {
         "type": "osm",
         "ref": "node/6739075886",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -862,7 +1366,7 @@
       {
         "type": "osm",
         "ref": "node/3455618989",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -885,7 +1389,30 @@
       {
         "type": "osm",
         "ref": "node/11478682574",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "rancho-sossego-da-serra",
+    "kind": "lodging",
+    "name": "Rancho Sossego da Serra",
+    "osm": "node/9818596617",
+    "geo": {
+      "lat": -28.338714,
+      "lng": -49.621739
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "node/9818596617",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -908,7 +1435,7 @@
       {
         "type": "osm",
         "ref": "way/818143455",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -935,7 +1462,79 @@
       {
         "type": "osm",
         "ref": "way/464717736",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "rio-do-rastro-eco-resort",
+    "kind": "lodging",
+    "name": "Rio do Rastro Eco Resort",
+    "osm": "way/355820082",
+    "geo": {
+      "lat": -28.393982,
+      "lng": -49.554824
+    },
+    "neighborhood": null,
+    "region": "rio-do-rastro",
+    "tags": {
+      "addr:street": "SC-390",
+      "contact:phone": "+55 48 99112 0073",
+      "contact:website": "http://www.riodorastro.com.br/",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/355820082",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "rota-da-kombi",
+    "kind": "lodging",
+    "name": "Rota da Kombi",
+    "osm": "way/1063782746",
+    "geo": {
+      "lat": -28.339879,
+      "lng": -49.633936
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1063782746",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "sao-joaquim-park-hotel",
+    "kind": "lodging",
+    "name": "São Joaquim Park Hotel",
+    "osm": "way/356118635",
+    "geo": {
+      "lat": -28.293616,
+      "lng": -49.932499
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/356118635",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -960,7 +1559,33 @@
       {
         "type": "osm",
         "ref": "way/931023893",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "solar-do-oriente-glamping-ecovillage",
+    "kind": "lodging",
+    "name": "Solar do Oriente - Glamping Ecovillage",
+    "osm": "way/1124987780",
+    "geo": {
+      "lat": -28.281725,
+      "lng": -49.919991
+    },
+    "neighborhood": null,
+    "region": "sao-joaquim",
+    "tags": {
+      "addr:housenumber": "2086",
+      "addr:street": "Avenida Irineu Bornhausen",
+      "addr:suburb": "Boa Vista",
+      "tourism": "hotel"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/1124987780",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -984,7 +1609,7 @@
       {
         "type": "osm",
         "ref": "way/969952114",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1007,7 +1632,38 @@
       {
         "type": "osm",
         "ref": "node/7279776199",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "villa-dos-ventos-hospedagem-container",
+    "kind": "lodging",
+    "name": "Villa dos Ventos Hospedagem Container",
+    "osm": "way/981323129",
+    "geo": {
+      "lat": -28.338697,
+      "lng": -49.613088
+    },
+    "neighborhood": null,
+    "region": "bom-jardim",
+    "tags": {
+      "addr:housenumber": "1379",
+      "addr:street": "Rua Boaventura Augusto Machado",
+      "addr:suburb": "Centro",
+      "contact:instagram": "https://www.instagram.com/villadosventos/",
+      "contact:phone": "+55 49 99101-5249;+55 49 99177-6807",
+      "internet_access": "wlan",
+      "opening_hours": "24/7",
+      "reservation": "yes",
+      "tourism": "guest_house"
+    },
+    "wikidata": null,
+    "sources": [
+      {
+        "type": "osm",
+        "ref": "way/981323129",
+        "fetched_at": "2026-12-13"
       }
     ]
   },
@@ -1030,7 +1686,7 @@
       {
         "type": "osm",
         "ref": "node/8975854985",
-        "fetched_at": "2026-11-09"
+        "fetched_at": "2026-12-13"
       }
     ]
   }

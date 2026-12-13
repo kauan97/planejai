@@ -19,7 +19,7 @@ export type Expect = {
   /** Quiet beaches asked: no packed beach (local-facts crowded) among the beach stops nor as the base. */
   semPraiaLotada?: boolean;
   /** "Jantar e cama", small kids, older travelers: no bar at night. */
-  semNoite?: boolean;
+  versao?: string; semVersao?: string; semNoite?: boolean;
   /** Older travelers, babies, reduced mobility: no trail stop. */
   semTrilha?: boolean;
   /** Babies/small kids: no rough sea beach. */
@@ -58,6 +58,9 @@ export function runCase(c: TripCase): CaseResult {
     checks.push({ name: "orçamento", ok: costs.total <= e.maxTotal || warned || over <= 0.03, detail: `${fmt(costs.total)} (teto ${fmt(e.maxTotal)}${note})` });
   }
   if (e.chegada) checks.push({ name: "chegada", ok: v.arrival.mode === e.chegada, detail: `${v.arrival.mode} (esperado ${e.chegada})` });
+  // Bases ~1 h apart (Serra): the first version must be the right one, and the other one must not show up.
+  if (e.versao) checks.push({ name: "versão", ok: v.id === e.versao, detail: `${v.id} (esperado ${e.versao})` });
+  if (e.semVersao) checks.push({ name: "sem versão", ok: !versions.some((x) => x.id.startsWith(e.semVersao!)), detail: versions.map((x) => x.id).join(", ") });
   if (e.semPraiaLotada) {
     const packed = stops.filter((s) => s.place.kind === "beach" && F.crowded.has(s.place.id)).map((s) => s.place.name);
     checks.push({ name: "praia sossegada", ok: packed.length === 0, detail: packed.length ? `lotadas: ${packed.join(", ")}` : `base ${v.baseName}` });

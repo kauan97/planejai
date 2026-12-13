@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { DuckDBInstance } from "@duckdb/node-api";
 import { DESTINATIONS, DESTINATION_IDS, type DestinationId } from "../destinations";
 import { CANDIDATES_DIR, OVERTURE_FILE, OVERTURE_IDS_FILE, OvertureFile } from "../schemas";
+import { cachedRows } from "./box-cache";
 import { buildOverturePlaces, selectRows, type KnownPlace, type OvertureRow } from "./overture";
 import { sortKeys } from "./slugs";
 
@@ -32,9 +33,10 @@ async function latestRelease(): Promise<string> {
 const release = arg("release") ?? (await latestRelease());
 const cacheDir = join(".cache", "overture", release);
 const cachePath = join(cacheDir, `${dest}.json`);
+const cached = existsSync(cachePath) && !process.argv.includes("--refresh") ? cachedRows<OvertureRow>(JSON.parse(readFileSync(cachePath, "utf8")), config.searchBox) : null;
 let rows: OvertureRow[];
-if (existsSync(cachePath) && !process.argv.includes("--refresh")) {
-  rows = JSON.parse(readFileSync(cachePath, "utf8")) as OvertureRow[];
+if (cached) {
+  rows = cached;
 } else {
   const [w, s, e, n] = config.searchBox;
   const reader = await db.runAndReadAll(`
@@ -57,7 +59,7 @@ if (existsSync(cachePath) && !process.argv.includes("--refresh")) {
     phone: r.phone === null ? null : String(r.phone),
   }));
   mkdirSync(cacheDir, { recursive: true });
-  writeFileSync(cachePath, JSON.stringify(rows));
+  writeFileSync(cachePath, JSON.stringify({ box: config.searchBox, rows }));
 }
 
 // What OSM already has (every kind we import from Overture), to drop duplicates.

@@ -2304,6 +2304,256 @@
         "chegada": "bus",
         "notas": "Esperam ônibus de SP (~12 h, conexão em Florianópolis), hostel perto da Ferrugem ou do centro, festas da Ferrugem no verão e aviso de que Uber é escasso e caro à noite (combinar volta). Ficam bravos com programa que exige carro sem alternativa ou com roteiro de dormir cedo."
       }
+    },
+    {
+      "id": "p71-serra-vinhos-casal-cwb",
+      "perfil": "Casal de Curitiba atrás das vinícolas, maio",
+      "historia": "A ideia é provar vinho de altitude com calma, quatro dias, de carro. Comer bem conta mais que trilha.",
+      "params": {
+        "destino": "urubici",
+        "de": "4106902",
+        "dias": 4,
+        "mes": 5,
+        "adultos": 2,
+        "categoria": "conforto",
+        "chegada": "own_car",
+        "lugares": [
+          "gastronomy"
+        ],
+        "inclui": [
+          "winery"
+        ]
+      },
+      "espera": {
+        "versao": "vinhos",
+        "chegada": "own_car",
+        "notas": "Base em São Joaquim, degustação com reserva, Rio do Rastro num dia cedo, quem dirige não bebe."
+      }
+    },
+    {
+      "id": "p72-serra-vinhos-5-dias-sp",
+      "perfil": "Dois casais de São Paulo, vinhos em cinco dias, agosto",
+      "historia": "Dois casais, voo até Floripa e carro alugado. Queremos mais de uma vinícola e uma noite de fondue.",
+      "params": {
+        "destino": "urubici",
+        "de": "3550308",
+        "dias": 5,
+        "mes": 8,
+        "adultos": 4,
+        "categoria": "conforto",
+        "chegada": "flight",
+        "locomocao": "rental_car",
+        "lugares": [
+          "gastronomy"
+        ],
+        "inclui": [
+          "winery"
+        ]
+      },
+      "espera": {
+        "versao": "vinhos",
+        "notas": "Duas vinícolas em dias diferentes, jantares em São Joaquim, folga no meio."
+      }
+    },
+    {
+      "id": "p73-serra-primeira-vez-natureza",
+      "perfil": "Casal que nunca foi à serra, natureza, outubro",
+      "historia": "Primeira vez na serra catarinense. Cachoeira, cânion, mirante. Vinho não é prioridade.",
+      "params": {
+        "destino": "urubici",
+        "de": "4205407",
+        "dias": 4,
+        "mes": 10,
+        "adultos": 2,
+        "chegada": "own_car",
+        "categoria": "conforto",
+        "conhece": "first_time",
+        "lugares": [
+          "nature"
+        ]
+      },
+      "espera": {
+        "semVersao": "vinhos",
+        "notas": "Urubici como base: Corvo Branco, Morro da Igreja, Avencal; Rio do Rastro só oferecido."
+      }
+    },
+    {
+      "id": "p74-serra-familia-quer-vinicola",
+      "perfil": "Família com filhos de 4 e 7 que marcou vinícola, julho",
+      "historia": "Gostamos de vinho, mas vamos com as crianças de 4 e 7.",
+      "params": {
+        "destino": "urubici",
+        "de": "4314902",
+        "dias": 4,
+        "mes": 7,
+        "adultos": 2,
+        "criancas": [
+          4,
+          7
+        ],
+        "chegada": "own_car",
+        "categoria": "conforto",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "inclui": [
+          "winery"
+        ]
+      },
+      "espera": {
+        "semVersao": "vinhos",
+        "chegada": "own_car",
+        "notas": "Nenhuma degustação; passeios curtos perto de Urubici."
+      }
+    },
+    {
+      "id": "p75-serra-gestante",
+      "perfil": "Casal com gestante, gastronomia, junho",
+      "historia": "Minha esposa está grávida. Queremos frio, boa comida e pouca estrada.",
+      "params": {
+        "destino": "urubici",
+        "de": "4202404",
+        "dias": 3,
+        "mes": 6,
+        "adultos": 2,
+        "gest": true,
+        "chegada": "own_car",
+        "categoria": "conforto",
+        "lugares": [
+          "gastronomy"
+        ],
+        "ritmo": "relaxed"
+      },
+      "espera": {
+        "semVersao": "vinhos",
+        "semTrilha": true,
+        "notas": "Sem degustação, sem trilha, sem terra."
+      }
+    },
+    {
+      "id": "p76-serra-sem-carro",
+      "perfil": "Jovem sem carro, gastronomia, setembro",
+      "historia": "Vou de ônibus, não dirijo.",
+      "params": {
+        "destino": "urubici",
+        "de": "4205407",
+        "dias": 3,
+        "mes": 9,
+        "adultos": 1,
+        "chegada": "bus",
+        "locomocao": "public_transit",
+        "categoria": "economico",
+        "lugares": [
+          "gastronomy"
+        ]
+      },
+      "espera": {
+        "semVersao": "vinhos",
+        "notas": "Aviso claro de que a serra pede carro; nada em São Joaquim."
+      }
+    },
+    {
+      "id": "p77-serra-semana-inteira",
+      "perfil": "Casal de São Paulo, uma semana com vinhos, junho",
+      "historia": "Sete dias na serra, com calma, natureza e vinho.",
+      "params": {
+        "destino": "urubici",
+        "de": "3550308",
+        "dias": 7,
+        "mes": 6,
+        "adultos": 2,
+        "chegada": "flight",
+        "locomocao": "rental_car",
+        "categoria": "conforto",
+        "lugares": [
+          "nature",
+          "gastronomy"
+        ],
+        "inclui": [
+          "winery"
+        ]
+      },
+      "espera": {
+        "semVersao": "vinhos",
+        "notas": "Sete dias pedem a base de Urubici, com a vinícola num dia; São Joaquim não enche uma semana."
+      }
+    },
+    {
+      "id": "p78-serra-lua-de-mel-luxo",
+      "perfil": "Lua de mel no luxo, julho",
+      "historia": "Queremos o melhor da serra, lareira e silêncio.",
+      "params": {
+        "destino": "urubici",
+        "de": "3550308",
+        "dias": 4,
+        "mes": 7,
+        "adultos": 2,
+        "chegada": "flight",
+        "locomocao": "rental_car",
+        "categoria": "luxo",
+        "ocasiao": "honeymoon"
+      },
+      "espera": {
+        "semVersao": "vinhos",
+        "notas": "Refúgio no campo em Urubici; São Joaquim não tem jantar de luxo revisado."
+      }
+    },
+    {
+      "id": "p79-serra-fim-de-semana-vinho",
+      "perfil": "Amigas de Florianópolis, fim de semana de vinho, abril",
+      "historia": "Três amigas, três dias, uma vinícola boa e jantar.",
+      "params": {
+        "destino": "urubici",
+        "de": "4205407",
+        "dias": 3,
+        "mes": 4,
+        "adultos": 3,
+        "chegada": "own_car",
+        "categoria": "economico",
+        "lugares": [
+          "gastronomy"
+        ],
+        "inclui": [
+          "winery"
+        ],
+        "ocasiao": "friends"
+      },
+      "espera": {
+        "versao": "vinhos",
+        "chegada": "own_car",
+        "notas": "Uma degustação no dia do meio; sem Rio do Rastro, que não cabe."
+      }
+    },
+    {
+      "id": "p80-serra-idosos",
+      "perfil": "Casal com os pais de 70, agosto",
+      "historia": "Levamos meus pais. Vista bonita sem caminhar muito e comida quente.",
+      "params": {
+        "destino": "urubici",
+        "de": "4205407",
+        "dias": 4,
+        "mes": 8,
+        "adultos": 2,
+        "idosos": 2,
+        "chegada": "own_car",
+        "categoria": "conforto",
+        "lugares": [
+          "nature"
+        ],
+        "ritmo": "relaxed",
+        "noite": [
+          "early_night"
+        ],
+        "evitar": [
+          "hard_trails"
+        ]
+      },
+      "espera": {
+        "semTrilha": true,
+        "semNoite": true,
+        "notas": "Base em Urubici, passeios curtos, nada de serra à noite."
+      }
     }
   ]
 }

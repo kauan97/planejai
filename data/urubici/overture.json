@@ -9,6 +9,38 @@
   ],
   "places": [
     {
+      "id": "altopiano-vinhas-e-vinhos",
+      "overture_id": "61897f3b-0bfc-4d3a-a00e-42d6cef6d83f",
+      "kind": "bar",
+      "name": "Altopiano Vinhas & Vinhos",
+      "geo": {
+        "lat": -28.18158,
+        "lng": -50.00861
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "bar",
+      "confidence": 0.82,
+      "website": null,
+      "phone": "+5547999486727"
+    },
+    {
+      "id": "blackgastrobar",
+      "overture_id": "ed0f36b4-7ec9-4f17-b825-f13787bf70e3",
+      "kind": "bar",
+      "name": "Blackgastrobar",
+      "geo": {
+        "lat": -28.29189,
+        "lng": -49.94317
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "bar",
+      "confidence": 0.96,
+      "website": null,
+      "phone": "+5549991161877"
+    },
+    {
       "id": "canadas-bar",
       "overture_id": "8e701c97-376a-4c21-906f-7a0896676582",
       "kind": "bar",
@@ -23,6 +55,22 @@
       "confidence": 0.97,
       "website": null,
       "phone": "+5549984081002"
+    },
+    {
+      "id": "karudo-s-bar",
+      "overture_id": "679fb645-4e1b-4434-8a6c-2e7cd9107779",
+      "kind": "bar",
+      "name": "Karudo's Bar",
+      "geo": {
+        "lat": -28.2909,
+        "lng": -49.94189
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "bar",
+      "confidence": 0.72,
+      "website": null,
+      "phone": null
     },
     {
       "id": "la-man-bistro",
@@ -41,6 +89,38 @@
       "phone": "+5547996068294"
     },
     {
+      "id": "over-beer-sao-joaquim",
+      "overture_id": "0ec54eea-5811-4487-9562-b18834545c07",
+      "kind": "bar",
+      "name": "Over Beer São Joaquim",
+      "geo": {
+        "lat": -28.26388,
+        "lng": -49.90424
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "bar",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+5549991927314"
+    },
+    {
+      "id": "over-beer-sao-joaquim-sao-joaquim",
+      "overture_id": "e4509ca1-da39-4e42-aaef-01f95da5e66c",
+      "kind": "bar",
+      "name": "Over Beer São Joaquim",
+      "geo": {
+        "lat": -28.2897,
+        "lng": -49.94009
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "bar",
+      "confidence": 0.93,
+      "website": null,
+      "phone": "+5549991927314"
+    },
+    {
       "id": "tracado-cervejaria",
       "overture_id": "85027777-4821-42cb-9c15-929f9be5a2c7",
       "kind": "bar",
@@ -55,6 +135,70 @@
       "confidence": 0.95,
       "website": null,
       "phone": "+5549999969174"
+    },
+    {
+      "id": "villa-francioni",
+      "overture_id": "93e2449d-4083-439c-9c6d-e818b25ea6b3",
+      "kind": "bar",
+      "name": "Villa Francioni",
+      "geo": {
+        "lat": -28.2571,
+        "lng": -49.95336
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "winery",
+      "confidence": 0.99,
+      "website": "http://www.villafrancioni.com.br/",
+      "phone": "+554932338200"
+    },
+    {
+      "id": "vinhedos-do-monte-agudo",
+      "overture_id": "e22aed78-9f69-47cb-8c6b-577a3cac812e",
+      "kind": "bar",
+      "name": "Vinhedos do Monte Agudo",
+      "geo": {
+        "lat": -28.24628,
+        "lng": -49.96212
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "winery",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5549991520117"
+    },
+    {
+      "id": "vinicola-boutique-d-alture",
+      "overture_id": "86c44552-be77-421d-9e13-8f16453d52ae",
+      "kind": "bar",
+      "name": "Vinícola Boutique D'alture",
+      "geo": {
+        "lat": -28.26864,
+        "lng": -49.96732
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "winery",
+      "confidence": 0.96,
+      "website": "www.dalture.com.br",
+      "phone": "+554930159311"
+    },
+    {
+      "id": "vinicola-perico",
+      "overture_id": "d17c6e26-49c9-487a-96e5-e1a159466b26",
+      "kind": "bar",
+      "name": "Vinícola Pericó",
+      "geo": {
+        "lat": -28.12372,
+        "lng": -49.82272
+      },
+      "region": "perico",
+      "locality": "São Joaquim",
+      "category": "winery",
+      "confidence": 0.83,
+      "website": null,
+      "phone": "+5549999224499"
     },
     {
       "id": "vinicola-serra-do-sol",
@@ -73,6 +217,22 @@
       "phone": "+5541998480545"
     },
     {
+      "id": "vinicola-suzin",
+      "overture_id": "02a50163-0434-424e-b31e-0a9b28be44e1",
+      "kind": "bar",
+      "name": "Vinícola Suzin",
+      "geo": {
+        "lat": -28.30829,
+        "lng": -49.9437
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "winery",
+      "confidence": 0.96,
+      "website": "http://www.vinicolasuzin.com.br/",
+      "phone": "+554932331038"
+    },
+    {
       "id": "vinicola-urupema",
       "overture_id": "96c9ce52-f1d2-4c04-86c7-b1993c15581c",
       "kind": "bar",
@@ -89,6 +249,54 @@
       "phone": "+5549988801181"
     },
     {
+      "id": "vinicola-villaggio-bassetti",
+      "overture_id": "b044377b-2883-4918-a8ac-d99c522a5f85",
+      "kind": "bar",
+      "name": "Vinícola Villaggio Bassetti",
+      "geo": {
+        "lat": -28.22581,
+        "lng": -49.98416
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "winery",
+      "confidence": 0.97,
+      "website": "http://www.villaggiobassetti.com.br/",
+      "phone": "+5549991828862"
+    },
+    {
+      "id": "vivalti-vinicola",
+      "overture_id": "fe1175ef-a8e9-47dc-ab15-953ce43b46e2",
+      "kind": "bar",
+      "name": "Vivalti Vinícola",
+      "geo": {
+        "lat": -28.22515,
+        "lng": -49.9877
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "winery",
+      "confidence": 0.9,
+      "website": "https://www.vinicolavivalti.com.br/",
+      "phone": "+5547992240175"
+    },
+    {
+      "id": "winery-leone-di-venezia",
+      "overture_id": "dcb4faba-ef76-4ac4-b921-63a7054ea949",
+      "kind": "bar",
+      "name": "Winery Leone di Venezia",
+      "geo": {
+        "lat": -28.23844,
+        "lng": -49.95413
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "winery",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5549999673668"
+    },
+    {
       "id": "aconchego-do-sereno-exclusive-chales",
       "overture_id": "4bb9fe11-81b5-49b0-ae27-6c99ab96bcfd",
       "kind": "lodging",
@@ -103,6 +311,22 @@
       "confidence": 0.88,
       "website": "http://Instagram.com/aconchegodosereno",
       "phone": "+5548999914156"
+    },
+    {
+      "id": "alameda-das-nascentes",
+      "overture_id": "3eb3331e-bceb-4c8f-a353-9ac610384ff8",
+      "kind": "lodging",
+      "name": "Alameda das Nascentes",
+      "geo": {
+        "lat": -28.31606,
+        "lng": -49.62127
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "inn",
+      "confidence": 0.75,
+      "website": "https://www.instagram.com/alameda_das_nascentes",
+      "phone": "+5549991450891"
     },
     {
       "id": "alma-cabanas-urubici",
@@ -151,6 +375,22 @@
       "confidence": 0.72,
       "website": "https://linktr.ee/altitude1140?utm_source=linktree_profile_share&ltsid=0e30cf29-c5f4-4f0f-ba43-8a641220baf0",
       "phone": "+554991206217"
+    },
+    {
+      "id": "altos-da-serra-hotel",
+      "overture_id": "7782d60f-e287-443d-85ef-65ed4e5f8912",
+      "kind": "lodging",
+      "name": "Altos da Serra Hotel",
+      "geo": {
+        "lat": -28.29077,
+        "lng": -49.94587
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": "http://www.altosdaserrahotel.com.br/",
+      "phone": "+5549991970757"
     },
     {
       "id": "arapy-cabana",
@@ -489,6 +729,22 @@
       "phone": "+5549999021273"
     },
     {
+      "id": "camping-ronda",
+      "overture_id": "b68c4550-8c01-47d5-85c1-ac93a1703a14",
+      "kind": "lodging",
+      "name": "Camping Ronda",
+      "geo": {
+        "lat": -28.42323,
+        "lng": -49.57254
+      },
+      "region": "rio-do-rastro",
+      "locality": "Bom Jardim da Serra",
+      "category": "campground",
+      "confidence": 0.96,
+      "website": "https://instagram.com/rondacamping",
+      "phone": "+5549991717816"
+    },
+    {
       "id": "camping-urubici",
       "overture_id": "81ccf354-78ac-4258-b671-49071b98e7a7",
       "kind": "lodging",
@@ -665,6 +921,38 @@
       "phone": "+5551985117617"
     },
     {
+      "id": "chale-alto-da-serra-pousada-wellness-spa",
+      "overture_id": "bac322f3-5699-41d9-9080-1c50757ebac7",
+      "kind": "lodging",
+      "name": "Chalé Alto da Serra - Pousada Wellness Spa",
+      "geo": {
+        "lat": -28.29156,
+        "lng": -49.9392
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "lodging",
+      "confidence": 1,
+      "website": "http://www.instagram.com/chalealtodaserrasaojoaquim",
+      "phone": "+5549985059409"
+    },
+    {
+      "id": "chale-boutique-recanto-dos-ursos-entire-place",
+      "overture_id": "aa03144a-6044-497b-a9f8-6aa48a9d6d4c",
+      "kind": "lodging",
+      "name": "Chalé Boutique Recanto dos Ursos - Entire Place",
+      "geo": {
+        "lat": -28.30263,
+        "lng": -49.9297
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "private_lodging",
+      "confidence": 0.9,
+      "website": null,
+      "phone": "+5549991577752"
+    },
+    {
       "id": "chale-canto-do-rio",
       "overture_id": "1c8ddd7a-a9cf-4405-a209-7b506c227169",
       "kind": "lodging",
@@ -679,6 +967,22 @@
       "confidence": 0.94,
       "website": "https://www.airbnb.com.br/users/show/143010000",
       "phone": "+5549991676950"
+    },
+    {
+      "id": "chales-altos-da-montanha",
+      "overture_id": "0ac587e7-edcf-49e7-94ba-4cf87eab4feb",
+      "kind": "lodging",
+      "name": "Chalés Altos da Montanha",
+      "geo": {
+        "lat": -28.39439,
+        "lng": -49.6483
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.95,
+      "website": "https://www.instagram.com/chalesaltosdamontanha/",
+      "phone": "+5548998450532"
     },
     {
       "id": "chales-altos-da-serra",
@@ -873,6 +1177,38 @@
       "phone": null
     },
     {
+      "id": "estalagem-carucacas",
+      "overture_id": "5f80bec1-4d62-4db0-8c1d-a52285c0625c",
+      "kind": "lodging",
+      "name": "Estalagem Carucacas",
+      "geo": {
+        "lat": -28.34029,
+        "lng": -49.62442
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "hotel",
+      "confidence": 0.86,
+      "website": "http://www.alecrimdouradoaromas.com.br/",
+      "phone": "+5548996045363"
+    },
+    {
+      "id": "estalagem-floradas-da-serra",
+      "overture_id": "2c48304f-9c95-47cf-b323-4093c0e38dda",
+      "kind": "lodging",
+      "name": "Estalagem Floradas da Serra",
+      "geo": {
+        "lat": -28.28256,
+        "lng": -49.93365
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.75,
+      "website": "http://www.estalagemfloradasdaserra.com.br/",
+      "phone": "+554931912056"
+    },
+    {
       "id": "estalagem-santa-clara",
       "overture_id": "cb034da1-9076-4d7b-92e0-9763e69e303c",
       "kind": "lodging",
@@ -937,6 +1273,22 @@
       "phone": "+5551999434953"
     },
     {
+      "id": "estancia-rio-pelotas",
+      "overture_id": "c560caa6-fc5c-4636-9349-d54c08a591ce",
+      "kind": "lodging",
+      "name": "Estância Rio Pelotas",
+      "geo": {
+        "lat": -28.26781,
+        "lng": -49.6407
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "hotel",
+      "confidence": 0.91,
+      "website": null,
+      "phone": null
+    },
+    {
       "id": "fazenda-bom-sucesso-urubici",
       "overture_id": "76f09bb1-31c1-4e28-a379-b41b822bd1e2",
       "kind": "lodging",
@@ -945,12 +1297,44 @@
         "lat": -28.09515,
         "lng": -49.7831
       },
-      "region": "sudoeste",
+      "region": "perico",
       "locality": "Urubici",
       "category": "lodging",
       "confidence": 0.92,
       "website": "http://www.fazendabomsucessourubici.com/",
       "phone": "+5547991479451"
+    },
+    {
+      "id": "fazenda-do-barreiro-turismo-rural",
+      "overture_id": "6e2b3402-ef3c-48d5-92b7-2d7eaa063a02",
+      "kind": "lodging",
+      "name": "Fazenda do Barreiro Turismo Rural",
+      "geo": {
+        "lat": -28.09288,
+        "lng": -50.04993
+      },
+      "region": "perico",
+      "locality": null,
+      "category": "hotel",
+      "confidence": 0.76,
+      "website": null,
+      "phone": "+554991121969"
+    },
+    {
+      "id": "fazenda-invernada-grande",
+      "overture_id": "4f4d8ef2-05be-4eff-a235-1a571defa89d",
+      "kind": "lodging",
+      "name": "Fazenda Invernada Grande",
+      "geo": {
+        "lat": -28.3404,
+        "lng": -49.62506
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5549991596241"
     },
     {
       "id": "fazenda-rancho-alegre-urubici",
@@ -1177,6 +1561,54 @@
       "phone": "+554932785354"
     },
     {
+      "id": "hostel-cambajuva",
+      "overture_id": "fab1a078-2c85-4894-bd21-e2ddfb9ed442",
+      "kind": "lodging",
+      "name": "Hostel Cambajuva",
+      "geo": {
+        "lat": -28.38814,
+        "lng": -49.6479
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.92,
+      "website": "https://www.instagram.com/hostelcambajuva/",
+      "phone": "+5549991574248"
+    },
+    {
+      "id": "hotel-fazenda-boutique-terra-do-gelo",
+      "overture_id": "00e1d8ec-4b88-4d9a-9862-9ac2b32b1ea3",
+      "kind": "lodging",
+      "name": "Hotel Fazenda Boutique Terra do Gelo",
+      "geo": {
+        "lat": -28.33771,
+        "lng": -49.65233
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.99,
+      "website": "http://www.booking.com/",
+      "phone": "+5549991914115"
+    },
+    {
+      "id": "hotel-fazenda-chales-da-serra",
+      "overture_id": "a1c93d2e-8d95-4354-a3f9-cfeb2777da71",
+      "kind": "lodging",
+      "name": "Hotel Fazenda Chalés da Serra",
+      "geo": {
+        "lat": -28.39574,
+        "lng": -49.65405
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "hotel",
+      "confidence": 0.78,
+      "website": null,
+      "phone": null
+    },
+    {
       "id": "hotel-fazenda-serra-do-panelao-urubici-sc",
       "overture_id": "f816fbe8-9510-4442-8fda-36dac36152ec",
       "kind": "lodging",
@@ -1191,6 +1623,70 @@
       "confidence": 0.94,
       "website": null,
       "phone": "+5549988010088"
+    },
+    {
+      "id": "hotel-incomol",
+      "overture_id": "c6815cb8-0669-4fd0-ab6e-1ef563db8264",
+      "kind": "lodging",
+      "name": "Hotel Incomol",
+      "geo": {
+        "lat": -28.29071,
+        "lng": -49.94595
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.96,
+      "website": null,
+      "phone": "+554932330980"
+    },
+    {
+      "id": "hotel-maristela",
+      "overture_id": "914fb0c4-06ec-439e-a7fe-29c4014dc123",
+      "kind": "lodging",
+      "name": "Hotel Maristela",
+      "geo": {
+        "lat": -28.29239,
+        "lng": -49.93467
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.94,
+      "website": "http://www.serrasc.com.br/hotelmaristela",
+      "phone": "+554932330007"
+    },
+    {
+      "id": "hotel-natal",
+      "overture_id": "10de3d5d-9751-4524-99ef-c0f5c6c01e1b",
+      "kind": "lodging",
+      "name": "Hotel Natal",
+      "geo": {
+        "lat": -28.29553,
+        "lng": -49.92982
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": "http://hotelnatal3.placeweb.site",
+      "phone": "+554932330088"
+    },
+    {
+      "id": "hotel-nevada",
+      "overture_id": "2642685b-88ac-4078-a5c3-cb35c6a17e25",
+      "kind": "lodging",
+      "name": "Hotel Nevada",
+      "geo": {
+        "lat": -28.29256,
+        "lng": -49.93479
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+554932330259"
     },
     {
       "id": "il-rifugio-cabanas-de-montanha",
@@ -1223,6 +1719,22 @@
       "confidence": 0.75,
       "website": "http://airbnb.com/h/cabanapinha",
       "phone": "+5549991224426"
+    },
+    {
+      "id": "jardim-das-pedras",
+      "overture_id": "71d5e76e-a19f-4a3f-95fb-2d17d67955c4",
+      "kind": "lodging",
+      "name": "Jardim das Pedras",
+      "geo": {
+        "lat": -28.32931,
+        "lng": -49.62199
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "hotel",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991107762"
     },
     {
       "id": "kiriri-ete-pousada-na-serra",
@@ -1273,6 +1785,22 @@
       "phone": "+554796891412"
     },
     {
+      "id": "laranjeiras-ecoturismo-pousada-e-passeios",
+      "overture_id": "85b3238d-7a2e-4e42-9074-529a319cc910",
+      "kind": "lodging",
+      "name": "Laranjeiras Ecoturismo Pousada e Passeios",
+      "geo": {
+        "lat": -28.29545,
+        "lng": -49.56929
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.93,
+      "website": null,
+      "phone": "+5549991617955"
+    },
+    {
       "id": "lenha-no-fogo",
       "overture_id": "ea0a4496-a957-4799-bd71-edc0f579bf39",
       "kind": "lodging",
@@ -1303,6 +1831,38 @@
       "confidence": 0.86,
       "website": "https://www.airbnb.com/h/lodgeterraalta",
       "phone": "+5548992108628"
+    },
+    {
+      "id": "loft-sao-joaquim",
+      "overture_id": "7a358ab6-625b-4c44-bce0-7b605df8787e",
+      "kind": "lodging",
+      "name": "Loft São Joaquim",
+      "geo": {
+        "lat": -28.2961,
+        "lng": -49.93896
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": "http://www.booking.com/hotel/br/loft-sao-joaquim.pt-br.html",
+      "phone": "+554932332376"
+    },
+    {
+      "id": "morada-reino-encantado",
+      "overture_id": "79341a48-e5ff-458c-813f-d8211b260d95",
+      "kind": "lodging",
+      "name": "Morada Reino Encantado",
+      "geo": {
+        "lat": -28.27246,
+        "lng": -49.93486
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "lodging",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5549991811956"
     },
     {
       "id": "parque-mundo-novo",
@@ -1401,6 +1961,38 @@
       "phone": "+5549999991635"
     },
     {
+      "id": "pousada-alternativa-da-serra",
+      "overture_id": "522fe927-a623-4cef-8fc5-c4ba5f900b46",
+      "kind": "lodging",
+      "name": "Pousada alternativa da serra",
+      "geo": {
+        "lat": -28.27601,
+        "lng": -49.91786
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "bed_and_breakfast",
+      "confidence": 0.96,
+      "website": "http://pousadaalternativadaserra.com.br/",
+      "phone": "+554999726048"
+    },
+    {
+      "id": "pousada-alternativa-naete",
+      "overture_id": "2d3aa665-3cdc-4f60-9f43-93f77dbe567b",
+      "kind": "lodging",
+      "name": "Pousada Alternativa Naete",
+      "geo": {
+        "lat": -28.33775,
+        "lng": -49.6261
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5549991481929"
+    },
+    {
       "id": "pousada-alternativa-viva-serra",
       "overture_id": "43ecae29-f339-4eb9-b1a7-1124d6269907",
       "kind": "lodging",
@@ -1431,6 +2023,22 @@
       "confidence": 0.98,
       "website": null,
       "phone": "+5549998185072"
+    },
+    {
+      "id": "pousada-amaral-s-alternativa",
+      "overture_id": "7d2a27b3-922a-44b6-927d-dd998033c883",
+      "kind": "lodging",
+      "name": "Pousada Amaral's Alternativa",
+      "geo": {
+        "lat": -28.29058,
+        "lng": -49.94626
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "bed_and_breakfast",
+      "confidence": 0.73,
+      "website": null,
+      "phone": null
     },
     {
       "id": "pousada-amelia",
@@ -1545,6 +2153,38 @@
       "phone": "+557536591602"
     },
     {
+      "id": "pousada-bela-tereza",
+      "overture_id": "e123202c-3e3a-4c76-98f4-1e4ed66615e2",
+      "kind": "lodging",
+      "name": "Pousada Bela Tereza",
+      "geo": {
+        "lat": -28.29391,
+        "lng": -49.93974
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5548999848904"
+    },
+    {
+      "id": "pousada-bela-tereza-sao-joaquim",
+      "overture_id": "fd1b5ee0-0f24-4a54-9e54-0fabfabf8e82",
+      "kind": "lodging",
+      "name": "Pousada Bela Tereza",
+      "geo": {
+        "lat": -28.29383,
+        "lng": -49.93243
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5548999848904"
+    },
+    {
       "id": "pousada-bela-vista",
       "overture_id": "0df37cc7-0288-498e-8a3b-710e67a94cb6",
       "kind": "lodging",
@@ -1575,6 +2215,22 @@
       "confidence": 0.89,
       "website": "https://www.booking.com/hotel/br/pousada-boa-vista-urubici.pt-br.html?aid=376377",
       "phone": "+5549999351512"
+    },
+    {
+      "id": "pousada-boa-vista-sao-joaquim",
+      "overture_id": "6cae838f-adfe-46dd-95c1-a1ddfdb55fa2",
+      "kind": "lodging",
+      "name": "Pousada Boa Vista",
+      "geo": {
+        "lat": -28.27495,
+        "lng": -49.9172
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "bed_and_breakfast",
+      "confidence": 0.96,
+      "website": "https://www.instagram.com/pousada.boa.vista/",
+      "phone": "+554932330397"
     },
     {
       "id": "pousada-bosque-urubici",
@@ -1687,6 +2343,22 @@
       "confidence": 0.78,
       "website": "https://www.instagram.com/caminhosdanatureza.urubici/",
       "phone": "+5549999462849"
+    },
+    {
+      "id": "pousada-caminhos-da-neve",
+      "overture_id": "30094955-af26-4508-9f95-a16acc8b4fc1",
+      "kind": "lodging",
+      "name": "Pousada Caminhos da Neve",
+      "geo": {
+        "lat": -28.285,
+        "lng": -49.92739
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5548999197652"
     },
     {
       "id": "pousada-caminhos-do-mel",
@@ -1817,6 +2489,22 @@
       "phone": null
     },
     {
+      "id": "pousada-chale-de-sitio",
+      "overture_id": "b693f98b-4752-4367-b076-82b00a7c4535",
+      "kind": "lodging",
+      "name": "Pousada Chalé de Sítio",
+      "geo": {
+        "lat": -28.39087,
+        "lng": -49.40203
+      },
+      "region": "rio-do-rastro",
+      "locality": null,
+      "category": "hotel",
+      "confidence": 0.73,
+      "website": null,
+      "phone": "+5548996478878"
+    },
+    {
       "id": "pousada-chales-no-lago",
       "overture_id": "d866ef2b-5842-4d0b-adcd-1d9a7ecc2550",
       "kind": "lodging",
@@ -1865,6 +2553,22 @@
       "phone": "+554932785488"
     },
     {
+      "id": "pousada-colina-da-neve",
+      "overture_id": "c632465f-2736-46d8-a947-15120c7bf692",
+      "kind": "lodging",
+      "name": "Pousada Colina da Neve",
+      "geo": {
+        "lat": -28.29387,
+        "lng": -49.93974
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+5549999741866"
+    },
+    {
       "id": "pousada-contos-e-sonhos",
       "overture_id": "9a434d94-ed1b-42c2-979e-5ec5f19e23ab",
       "kind": "lodging",
@@ -1879,6 +2583,22 @@
       "confidence": 0.91,
       "website": "https://contosesonhos.com/",
       "phone": "+5549991506000"
+    },
+    {
+      "id": "pousada-cravo-e-canela-sj-double-room",
+      "overture_id": "d3f5136f-ba4e-4b1c-990b-c2da798f4d82",
+      "kind": "lodging",
+      "name": "Pousada Cravo e Canela SJ - Double Room",
+      "geo": {
+        "lat": -28.28624,
+        "lng": -49.9337
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "lodging",
+      "confidence": 0.84,
+      "website": null,
+      "phone": "+49991282504"
     },
     {
       "id": "pousada-cristal-de-gelo-urubici-sc",
@@ -1993,6 +2713,22 @@
       "phone": "+554932782019"
     },
     {
+      "id": "pousada-e-quiosque-frio-da-serra",
+      "overture_id": "1481683a-71b1-42a8-a4a7-5a83903bd89e",
+      "kind": "lodging",
+      "name": "Pousada e Quiosque Frio Da Serra",
+      "geo": {
+        "lat": -28.33871,
+        "lng": -49.64773
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "bed_and_breakfast",
+      "confidence": 0.94,
+      "website": "https://www.instagram.com/pousada_e_quiosque_friodaserra/",
+      "phone": "+5549991439055"
+    },
+    {
       "id": "pousada-edelweiss",
       "overture_id": "8ec14108-a596-4e50-ad55-86bd3db543d5",
       "kind": "lodging",
@@ -2007,6 +2743,22 @@
       "confidence": 0.74,
       "website": null,
       "phone": null
+    },
+    {
+      "id": "pousada-em-sao-joaquim-sc-alternativa-da-serra",
+      "overture_id": "e173b621-aad0-42fa-8c6f-4f2800028f48",
+      "kind": "lodging",
+      "name": "Pousada em São Joaquim sc/ alternativa da serra",
+      "geo": {
+        "lat": -28.17988,
+        "lng": -49.51774
+      },
+      "region": "leste",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.77,
+      "website": "http://www.Pousadaalternativadaserra.com.br/",
+      "phone": "+5549999726048"
     },
     {
       "id": "pousada-encanto-do-avencal",
@@ -2103,6 +2855,38 @@
       "confidence": 0.98,
       "website": "http://www.fogoeterno.com.br/",
       "phone": "+5549991169094"
+    },
+    {
+      "id": "pousada-frio-da-serra-suite",
+      "overture_id": "982b6d0c-64fa-43d0-add3-12c021247d55",
+      "kind": "lodging",
+      "name": "Pousada Frio da serra - Suite",
+      "geo": {
+        "lat": -28.3389,
+        "lng": -49.64783
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "private_lodging",
+      "confidence": 0.8,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "pousada-gianisella",
+      "overture_id": "60027641-e344-4e9a-ab6a-73af4c8aec7d",
+      "kind": "lodging",
+      "name": "Pousada Gianisella",
+      "geo": {
+        "lat": -28.33772,
+        "lng": -49.62812
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.97,
+      "website": "http://www.pousadagianisella.com.br/",
+      "phone": "+554932320870"
     },
     {
       "id": "pousada-jardim-do-buda",
@@ -2217,6 +3001,22 @@
       "phone": "+554931910367"
     },
     {
+      "id": "pousada-maca-araucaria",
+      "overture_id": "9c61a528-0e00-4987-8ae7-30ea988cd583",
+      "kind": "lodging",
+      "name": "Pousada Maçã Araucária",
+      "geo": {
+        "lat": -28.29314,
+        "lng": -49.91896
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "inn",
+      "confidence": 0.73,
+      "website": "https://pousadamacaaraucaria.com.br/",
+      "phone": "+5549991224593"
+    },
+    {
       "id": "pousada-mato-verde",
       "overture_id": "955e6808-eb32-43d3-a401-597510e0c1d2",
       "kind": "lodging",
@@ -2249,6 +3049,22 @@
       "phone": "+5549984240623"
     },
     {
+      "id": "pousada-monte-carlo",
+      "overture_id": "dfd9fdf5-118d-400a-844e-0ed0072b4b41",
+      "kind": "lodging",
+      "name": "Pousada Monte Carlo",
+      "geo": {
+        "lat": -28.29316,
+        "lng": -49.94054
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.97,
+      "website": "http://www.booking.com/hotel/br/pousada-monte-carlo.pt-br.html?label=gen173nr-1DCAsoIEITcG91c2FkYS1tb250ZS1jYXJsb0gzYgVub3JlZmggiAEBmAEtwgEDYWJuyAEM2AED6AEBqAIE",
+      "phone": "+554932330301"
+    },
+    {
       "id": "pousada-morada-dos-sonhos",
       "overture_id": "afbc0bbd-e9f8-49c2-9789-3e40e061b074",
       "kind": "lodging",
@@ -2263,6 +3079,54 @@
       "confidence": 0.98,
       "website": "https://www.instagram.com/invites/contact/?i=2ejck0rkm1ah&utm_content=l8yxcpu",
       "phone": "+5549999782535"
+    },
+    {
+      "id": "pousada-paraiso-do-gelo",
+      "overture_id": "e39038ba-5648-4f29-b6b1-7dd24b072b06",
+      "kind": "lodging",
+      "name": "Pousada Paraíso do Gelo",
+      "geo": {
+        "lat": -28.28924,
+        "lng": -49.93361
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.76,
+      "website": "http://paraisodogelo1.placeweb.site/",
+      "phone": "+5549999500620"
+    },
+    {
+      "id": "pousada-paraiso-do-morro-agudo-sao-joaquim",
+      "overture_id": "df24ba6c-8b6c-48b5-88ac-92f766c1f095",
+      "kind": "lodging",
+      "name": "Pousada Paraiso do Morro Agudo - São Joaquim",
+      "geo": {
+        "lat": -28.26236,
+        "lng": -49.91754
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.85,
+      "website": null,
+      "phone": "+5549991728228"
+    },
+    {
+      "id": "pousada-paraiso-do-morro-agudo-sao-joaquim-sao-joaquim",
+      "overture_id": "26fdbc83-21d3-49dc-8927-6cc6ab1f1f0b",
+      "kind": "lodging",
+      "name": "Pousada Paraiso do Morro Agudo - São Joaquim",
+      "geo": {
+        "lat": -28.24816,
+        "lng": -49.91674
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.84,
+      "website": "http://www.paraisodomorroagudo.com.br/",
+      "phone": "+5549991728228"
     },
     {
       "id": "pousada-paraiso-na-serra",
@@ -2313,6 +3177,22 @@
       "phone": "+5549991380810"
     },
     {
+      "id": "pousada-pinheirao",
+      "overture_id": "3f497d82-7dbc-4343-aa40-bbe1d17d59fe",
+      "kind": "lodging",
+      "name": "Pousada Pinheirão",
+      "geo": {
+        "lat": -28.15836,
+        "lng": -49.79747
+      },
+      "region": "perico",
+      "locality": "São Joaquim",
+      "category": "bed_and_breakfast",
+      "confidence": 0.83,
+      "website": null,
+      "phone": "+5549991374721"
+    },
+    {
       "id": "pousada-professor-verto",
       "overture_id": "471c8279-f08b-4466-9d74-69c2be547b71",
       "kind": "lodging",
@@ -2327,6 +3207,38 @@
       "confidence": 0.99,
       "website": null,
       "phone": "+554932785295"
+    },
+    {
+      "id": "pousada-querencia-taruma",
+      "overture_id": "13757e36-4f55-497c-ac7a-e71eec39e2a6",
+      "kind": "lodging",
+      "name": "Pousada Querência Tarumã",
+      "geo": {
+        "lat": -28.25636,
+        "lng": -49.89862
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.93,
+      "website": null,
+      "phone": "+5549991804320"
+    },
+    {
+      "id": "pousada-querencia-taruma-sao-joaquim",
+      "overture_id": "3747a5b4-a412-486d-9ff9-c72c5717a40a",
+      "kind": "lodging",
+      "name": "Pousada Querência Tarumã",
+      "geo": {
+        "lat": -28.2307,
+        "lng": -49.8244
+      },
+      "region": "perico",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": null,
+      "phone": "+4991804320"
     },
     {
       "id": "pousada-quintal-do-avencal",
@@ -2441,6 +3353,54 @@
       "phone": "+5548991106453"
     },
     {
+      "id": "pousada-rota-12",
+      "overture_id": "0b3abff5-e640-4b8d-b684-4b736e670350",
+      "kind": "lodging",
+      "name": "Pousada Rota 12",
+      "geo": {
+        "lat": -28.33983,
+        "lng": -49.62989
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "bed_and_breakfast",
+      "confidence": 0.98,
+      "website": "http://www.pousadarota12.com.br/",
+      "phone": "+5549991861123"
+    },
+    {
+      "id": "pousada-rural-canto-do-riacho",
+      "overture_id": "54a9b644-544a-4845-a320-ad3b8e0d7f4b",
+      "kind": "lodging",
+      "name": "Pousada Rural Canto do Riacho",
+      "geo": {
+        "lat": -28.34121,
+        "lng": -49.60405
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "inn",
+      "confidence": 0.75,
+      "website": "https://www.instagram.com/pousadacantodoriacho/",
+      "phone": "+5549991855842"
+    },
+    {
+      "id": "pousada-rural-paraiso-dos-canions",
+      "overture_id": "cd848508-bc42-464b-9682-da5e170afda3",
+      "kind": "lodging",
+      "name": "Pousada Rural Paraíso Dos Cânions",
+      "geo": {
+        "lat": -28.30008,
+        "lng": -49.57637
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "hotel",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+5549991888338"
+    },
+    {
       "id": "pousada-rural-vale-da-neblina",
       "overture_id": "01952f30-cca0-453d-b0f6-e7483c0d4dd0",
       "kind": "lodging",
@@ -2457,6 +3417,22 @@
       "phone": "+5549991970193"
     },
     {
+      "id": "pousada-rural-vista-alegre",
+      "overture_id": "59f4fec1-33f1-4722-9064-29dc36613188",
+      "kind": "lodging",
+      "name": "Pousada Rural Vista Alegre",
+      "geo": {
+        "lat": -28.36679,
+        "lng": -49.66835
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.98,
+      "website": "http://www.instagram.com/pousadavistaalegre",
+      "phone": "+5549991238458"
+    },
+    {
       "id": "pousada-sabor-da-roca",
       "overture_id": "fb84c22b-ace1-47f1-b83d-0462aa398cda",
       "kind": "lodging",
@@ -2471,6 +3447,22 @@
       "confidence": 0.99,
       "website": "https://urubicipousadas.wixsite.com/sabordaroca",
       "phone": "+5548999431943"
+    },
+    {
+      "id": "pousada-sao-joaquim",
+      "overture_id": "a58e6c01-1082-4977-9c67-df7dfd71d347",
+      "kind": "lodging",
+      "name": "Pousada São Joaquim",
+      "geo": {
+        "lat": -28.29532,
+        "lng": -49.93023
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "inn",
+      "confidence": 0.91,
+      "website": null,
+      "phone": "+554932331508"
     },
     {
       "id": "pousada-sentiero",
@@ -2503,6 +3495,38 @@
       "confidence": 0.85,
       "website": "http://www.pousadaserraazul.com.br",
       "phone": "+554932785207"
+    },
+    {
+      "id": "pousada-serra-catarinense",
+      "overture_id": "48955dbb-ecac-40ac-8bf2-44362946cc95",
+      "kind": "lodging",
+      "name": "Pousada Serra Catarinense",
+      "geo": {
+        "lat": -28.25308,
+        "lng": -49.8956
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "lodging",
+      "confidence": 0.98,
+      "website": "http://www.pousadaserracatarinense.com.br/",
+      "phone": "+5549991881717"
+    },
+    {
+      "id": "pousada-serra-verde-sao-joaquim",
+      "overture_id": "9fb51c23-9085-40fa-9d31-4d2142cbb5b5",
+      "kind": "lodging",
+      "name": "Pousada Serra Verde",
+      "geo": {
+        "lat": -28.27673,
+        "lng": -49.93155
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "hotel",
+      "confidence": 0.84,
+      "website": "http://pousadaserraverde3.placeweb.site",
+      "phone": "+554932330141"
     },
     {
       "id": "pousada-sitio-do-trevo",
@@ -2745,6 +3769,22 @@
       "phone": "+5549991175980"
     },
     {
+      "id": "recanto-da-maju",
+      "overture_id": "5e1f13b7-a213-4b98-a7e7-507178fda905",
+      "kind": "lodging",
+      "name": "Recanto da Maju",
+      "geo": {
+        "lat": -28.34256,
+        "lng": -49.62694
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.8,
+      "website": null,
+      "phone": "+49991103144"
+    },
+    {
       "id": "recanto-das-araucarias",
       "overture_id": "7675bf73-c840-4a85-9cc1-bbc50a399af7",
       "kind": "lodging",
@@ -2775,6 +3815,22 @@
       "confidence": 0.87,
       "website": null,
       "phone": "+5547999937222"
+    },
+    {
+      "id": "recanto-entre-rios",
+      "overture_id": "b3df3b0f-c652-46d7-91d9-d437d2f5d92e",
+      "kind": "lodging",
+      "name": "Recanto Entre Rios",
+      "geo": {
+        "lat": -28.3342,
+        "lng": -49.65461
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "lodging",
+      "confidence": 0.88,
+      "website": "http://www.recantoentrerios.com.br/",
+      "phone": "+5549999734479"
     },
     {
       "id": "recanto-luz-da-serra",
@@ -2969,6 +4025,22 @@
       "phone": "+554932784115"
     },
     {
+      "id": "rota-dos-canions",
+      "overture_id": "f6b6bd20-e8d0-4058-8948-d6444fe04b3c",
+      "kind": "lodging",
+      "name": "Rota dos Cânions",
+      "geo": {
+        "lat": -28.34037,
+        "lng": -49.62504
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "hotel",
+      "confidence": 0.76,
+      "website": "http://www.hotelfazendarotadoscanions.com.br/",
+      "phone": "+555432320203"
+    },
+    {
       "id": "santa-barbara-urubici",
       "overture_id": "cd75ce17-6ee4-43d0-963c-4e7d26250cf8",
       "kind": "lodging",
@@ -3097,6 +4169,22 @@
       "phone": "+5549991120278"
     },
     {
+      "id": "solar-do-oriente",
+      "overture_id": "09676ef7-c45e-4502-bb19-dcf9d21cda24",
+      "kind": "lodging",
+      "name": "Solar do Oriente",
+      "geo": {
+        "lat": -28.28105,
+        "lng": -49.92187
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "lodging",
+      "confidence": 0.96,
+      "website": "http://solardooriente.com.br",
+      "phone": "+5549991731802"
+    },
+    {
       "id": "sombra-das-araucarias",
       "overture_id": "44c28783-45ad-40e4-b32d-1c524bd0c56d",
       "kind": "lodging",
@@ -3177,6 +4265,22 @@
       "phone": null
     },
     {
+      "id": "vila-serrana",
+      "overture_id": "463b9e52-1e27-478d-94bf-31b490810d0e",
+      "kind": "lodging",
+      "name": "Vila Serrana",
+      "geo": {
+        "lat": -28.34022,
+        "lng": -49.62596
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "hotel",
+      "confidence": 0.74,
+      "website": "https://www.instagram.com/pousadavillaserrana/",
+      "phone": "+5548991071037"
+    },
+    {
       "id": "villa-pasargada",
       "overture_id": "47de32ca-5d04-4880-b5a9-5b25d39436e6",
       "kind": "lodging",
@@ -3191,6 +4295,22 @@
       "confidence": 0.74,
       "website": null,
       "phone": "+5548999430431"
+    },
+    {
+      "id": "villa-san-martin",
+      "overture_id": "f598b9ab-23d1-43ea-af5a-e909e8484527",
+      "kind": "lodging",
+      "name": "Villa San Martín",
+      "geo": {
+        "lat": -28.38169,
+        "lng": -49.63947
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "hotel",
+      "confidence": 0.9,
+      "website": "http://villasanmartin.com.br/",
+      "phone": null
     },
     {
       "id": "villaggio-da-serra",
@@ -3223,6 +4343,38 @@
       "confidence": 0.71,
       "website": "http://atabernabistro.placeweb.site",
       "phone": "+556533822795"
+    },
+    {
+      "id": "armazem-do-lanche",
+      "overture_id": "05ee0997-8449-4afa-b036-8a09ca740b39",
+      "kind": "restaurant",
+      "name": "Armazém do Lanche",
+      "geo": {
+        "lat": -28.28979,
+        "lng": -49.93872
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549999402948"
+    },
+    {
+      "id": "atico-restaurante",
+      "overture_id": "028d0ea0-3b90-4f5a-811f-1e768056ac25",
+      "kind": "restaurant",
+      "name": "Ático Restaurante",
+      "geo": {
+        "lat": -28.29366,
+        "lng": -49.93254
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.88,
+      "website": "http://www.saojoaquimparkhotel.com.br",
+      "phone": "+554932330831"
     },
     {
       "id": "avencal-chocolates",
@@ -3271,6 +4423,38 @@
       "confidence": 0.97,
       "website": "http://Instagram.com/bodegaodaserra",
       "phone": "+554991979007"
+    },
+    {
+      "id": "boulevard-colonial-coffee",
+      "overture_id": "94c520e2-4a24-4a18-8257-74dd00b1a5bc",
+      "kind": "restaurant",
+      "name": "Boulevard colonial coffee",
+      "geo": {
+        "lat": -28.29351,
+        "lng": -49.93304
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "cafe",
+      "confidence": 0.99,
+      "website": "http://www.serra.com.br/boulevarcafe",
+      "phone": "+554932330017"
+    },
+    {
+      "id": "bourbon-cafe-e-cultura",
+      "overture_id": "6c4d70a0-ede9-45bb-b4e2-e8e7652e12c6",
+      "kind": "restaurant",
+      "name": "Bourbon café e cultura",
+      "geo": {
+        "lat": -28.29083,
+        "lng": -49.93616
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "cafe",
+      "confidence": 0.99,
+      "website": "https://www.instagram.com/bourboncafee/",
+      "phone": "+5549920009988"
     },
     {
       "id": "cacau-serra-chocolates",
@@ -3337,6 +4521,38 @@
       "phone": "+49991272540"
     },
     {
+      "id": "cafe-serrano",
+      "overture_id": "b59ac29f-f14a-45d2-a4b0-cfcb60740347",
+      "kind": "restaurant",
+      "name": "Cafe Serrano",
+      "geo": {
+        "lat": -28.30043,
+        "lng": -49.938
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "coffee_shop",
+      "confidence": 0.84,
+      "website": null,
+      "phone": "+554930159665"
+    },
+    {
+      "id": "cafecolonial-davopraseres",
+      "overture_id": "36c61cb9-4132-4e17-b00f-949bdc5c96a0",
+      "kind": "restaurant",
+      "name": "Cafecolonial Davopraseres",
+      "geo": {
+        "lat": -28.25047,
+        "lng": -49.88673
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "coffee_shop",
+      "confidence": 0.84,
+      "website": null,
+      "phone": "+5549999228639"
+    },
+    {
       "id": "caffe-emporio",
       "overture_id": "3ae41d2f-c306-4716-9029-e4bf0d2ca65a",
       "kind": "restaurant",
@@ -3351,6 +4567,38 @@
       "confidence": 0.75,
       "website": null,
       "phone": "+5549999700851"
+    },
+    {
+      "id": "chapelao-serrano-restaurante",
+      "overture_id": "d6915c0e-6aec-4e27-8cf9-45dee2c264cb",
+      "kind": "restaurant",
+      "name": "Chapelão Serrano Restaurante",
+      "geo": {
+        "lat": -28.29189,
+        "lng": -49.93281
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.75,
+      "website": "https://www.instagram.com/chapelaoserrano/",
+      "phone": "+5549991422995"
+    },
+    {
+      "id": "churrascaria-california",
+      "overture_id": "887ce0ea-8766-4e13-a79d-081f6a5b3ccf",
+      "kind": "restaurant",
+      "name": "Churrascaria Califórnia",
+      "geo": {
+        "lat": -28.33999,
+        "lng": -49.62355
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "restaurant",
+      "confidence": 0.9,
+      "website": "http://churrascariacalifornia.placeweb.site",
+      "phone": "+554932320234"
     },
     {
       "id": "churrascaria-e-restaurante-amorim",
@@ -3401,6 +4649,22 @@
       "phone": "+554932785179"
     },
     {
+      "id": "cristal-de-gelo-fondue-e-restaurante",
+      "overture_id": "df8f4373-afee-4e7a-8e50-8c68c3f273b8",
+      "kind": "restaurant",
+      "name": "Cristal de Gelo Fondue e Restaurante",
+      "geo": {
+        "lat": -28.29272,
+        "lng": -49.9413
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.99,
+      "website": "http://www.cristaldegelo.com.br/",
+      "phone": "+554932330831"
+    },
+    {
       "id": "deido-lanches",
       "overture_id": "fb475a13-e131-44ee-86fc-67bade09cceb",
       "kind": "restaurant",
@@ -3433,6 +4697,54 @@
       "phone": "+5549998314228"
     },
     {
+      "id": "edyson-costa",
+      "overture_id": "f0dc5e05-e489-4aa6-a005-16fede57ceaa",
+      "kind": "restaurant",
+      "name": "Edyson costa",
+      "geo": {
+        "lat": -28.2939,
+        "lng": -49.93332
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.73,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "el-toro-grill",
+      "overture_id": "3644ec48-a023-473b-be50-9505d219a87b",
+      "kind": "restaurant",
+      "name": "El Toro Grill",
+      "geo": {
+        "lat": -28.29229,
+        "lng": -49.93807
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+5549991996969"
+    },
+    {
+      "id": "emporio-aparados-da-serra",
+      "overture_id": "3b9005e1-89ce-4f1e-aba4-9761d6c5811a",
+      "kind": "restaurant",
+      "name": "Empório Aparados da Serra",
+      "geo": {
+        "lat": -28.34265,
+        "lng": -49.60628
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "restaurant",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+554932320569"
+    },
+    {
       "id": "encontro-das-serras-choperia-e-petiscaria",
       "overture_id": "4fbe0a09-ca67-452e-b068-74ea7b054fb1",
       "kind": "restaurant",
@@ -3447,6 +4759,38 @@
       "confidence": 0.83,
       "website": null,
       "phone": "+5549991861876"
+    },
+    {
+      "id": "ilha-espaco-gastronomico",
+      "overture_id": "ec995189-cfae-464c-bf29-1c9cccd0f9bb",
+      "kind": "restaurant",
+      "name": "Ilha Espaço Gastronômico",
+      "geo": {
+        "lat": -28.29009,
+        "lng": -49.94099
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.99,
+      "website": "https://wa.me/554991040608",
+      "phone": "+5549991040608"
+    },
+    {
+      "id": "ilha-lanches-e-sushi-bar",
+      "overture_id": "22861921-e86e-43e7-b160-b94330fb35b1",
+      "kind": "restaurant",
+      "name": "ILHA Lanches & Sushi Bar",
+      "geo": {
+        "lat": -28.29,
+        "lng": -49.94096
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.99,
+      "website": "https://wa.me/554991040608",
+      "phone": "+49991040608"
     },
     {
       "id": "instaladora-lalaio-materiais-eletricos-hidraulico-e-gas-urubici",
@@ -3465,6 +4809,22 @@
       "phone": "+5549991614962"
     },
     {
+      "id": "l-amour-cafe",
+      "overture_id": "fe1c1b40-6f31-4c76-bac1-4ff2c312204e",
+      "kind": "restaurant",
+      "name": "L'amour Café",
+      "geo": {
+        "lat": -28.29264,
+        "lng": -49.93567
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "cafe",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5549991107082"
+    },
+    {
       "id": "la-morena",
       "overture_id": "0267e8fb-c4cb-4d11-9920-0dadf6160f89",
       "kind": "restaurant",
@@ -3479,6 +4839,86 @@
       "confidence": 0.98,
       "website": null,
       "phone": "+5549991444931"
+    },
+    {
+      "id": "lanchonete-caminhos-da-neve",
+      "overture_id": "eecd8a7e-04c8-4357-a103-366664b1b49f",
+      "kind": "restaurant",
+      "name": "Lanchonete Caminhos da Neve",
+      "geo": {
+        "lat": -28.29349,
+        "lng": -49.93392
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5549991550685"
+    },
+    {
+      "id": "lanchonete-santa-fe-bandeira",
+      "overture_id": "dea45b8d-0d81-4e44-8473-c58ede197701",
+      "kind": "restaurant",
+      "name": "Lanchonete Santa fé Bandeira",
+      "geo": {
+        "lat": -28.28992,
+        "lng": -49.92207
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "fast_food_restaurant",
+      "confidence": 0.86,
+      "website": null,
+      "phone": "+5549991693747"
+    },
+    {
+      "id": "latitud28-restaurante-e-pizzaria",
+      "overture_id": "38a49882-6c66-4a7e-b0c2-159e6699b0c4",
+      "kind": "restaurant",
+      "name": "Latitud28 Restaurante e Pizzaria",
+      "geo": {
+        "lat": -28.33901,
+        "lng": -49.62571
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+49991470717"
+    },
+    {
+      "id": "maria-s-bistro-e-pousada",
+      "overture_id": "f71081ed-e214-4449-9a4a-2605340a6ceb",
+      "kind": "restaurant",
+      "name": "Maria's Bistrô e Pousada",
+      "geo": {
+        "lat": -28.33784,
+        "lng": -49.62677
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "restaurant",
+      "confidence": 0.81,
+      "website": null,
+      "phone": "+5549991211333"
+    },
+    {
+      "id": "mensageiro-da-montanha-cafe",
+      "overture_id": "fdc0c3b7-fccf-495e-b4eb-1b991be82cf1",
+      "kind": "restaurant",
+      "name": "Mensageiro da Montanha Café",
+      "geo": {
+        "lat": -28.39318,
+        "lng": -49.54971
+      },
+      "region": "rio-do-rastro",
+      "locality": "Bom Jardim da Serra",
+      "category": "cafe",
+      "confidence": 1,
+      "website": "http://www.mensageirodamontanhacafe.com.br/",
+      "phone": "+5549991129858"
     },
     {
       "id": "mio-sorvete-artesanal",
@@ -3497,6 +4937,38 @@
       "phone": null
     },
     {
+      "id": "mister-pancho-dogueria",
+      "overture_id": "8c339ee7-483c-40df-a39c-0414c351ee84",
+      "kind": "restaurant",
+      "name": "Mister Pancho Dogueria",
+      "geo": {
+        "lat": -28.29248,
+        "lng": -49.93822
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.87,
+      "website": "https://app.anota.ai/mister-pancho-dogueria-2?from=msa&utm_source=portal-share-btn",
+      "phone": "+5549991252423"
+    },
+    {
+      "id": "mix-lanches",
+      "overture_id": "73befb6b-8833-4cb1-a41f-1f7e69ea2aca",
+      "kind": "restaurant",
+      "name": "Mix Lanches",
+      "geo": {
+        "lat": -28.29452,
+        "lng": -49.93266
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.8,
+      "website": null,
+      "phone": "+5549991168000"
+    },
+    {
       "id": "mizur-gastrobar",
       "overture_id": "40d5b036-11aa-4d59-8236-3e62d0f8e162",
       "kind": "restaurant",
@@ -3513,6 +4985,22 @@
       "phone": "+5584981195350"
     },
     {
+      "id": "moca-steakhouse",
+      "overture_id": "8380e0fe-9ca6-46c7-bb27-596e975e9bee",
+      "kind": "restaurant",
+      "name": "Moca Steakhouse",
+      "geo": {
+        "lat": -28.28976,
+        "lng": -49.94004
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991162916"
+    },
+    {
       "id": "moon-gastrobar-drinks-e-gastronomia-em-urubici",
       "overture_id": "95f799d8-9163-4d88-acf4-2c3944e52f6f",
       "kind": "restaurant",
@@ -3527,6 +5015,22 @@
       "confidence": 0.97,
       "website": "https://instagram.com/moon.urubici",
       "phone": "+5549998253117"
+    },
+    {
+      "id": "nataly-lanches-sao-joaquim",
+      "overture_id": "8d3d644b-27a7-4ee0-a9c6-7819e47a1db2",
+      "kind": "restaurant",
+      "name": "Nataly Lanches - São Joaquim",
+      "geo": {
+        "lat": -28.29057,
+        "lng": -49.9361
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "fast_food_restaurant",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+5549991161553"
     },
     {
       "id": "one-coffe-cafeteria",
@@ -3561,6 +5065,38 @@
       "phone": null
     },
     {
+      "id": "padaria-e-confeitaria-dois-irmaos",
+      "overture_id": "774ac5d0-60f0-4bbe-b5a8-b32142e5e8cd",
+      "kind": "restaurant",
+      "name": "Padaria e Confeitaria Dois Irmãos",
+      "geo": {
+        "lat": -28.29286,
+        "lng": -49.93159
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+49991545320"
+    },
+    {
+      "id": "padaria-e-confeitaria-pao-serrano",
+      "overture_id": "41b49189-a039-4e99-8cb6-7adb4ccb9e47",
+      "kind": "restaurant",
+      "name": "Padaria e Confeitaria Pao Serrano",
+      "geo": {
+        "lat": -28.29797,
+        "lng": -49.93688
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991181663"
+    },
+    {
       "id": "padaria-e-confeitaria-sabor-do-sul",
       "overture_id": "6a2bd6bc-a2c7-410f-ba52-00fcdfb9d96e",
       "kind": "restaurant",
@@ -3575,6 +5111,22 @@
       "confidence": 0.93,
       "website": null,
       "phone": "+49998169850"
+    },
+    {
+      "id": "padaria-serrana",
+      "overture_id": "fe84e20e-e96c-4900-a7b1-5697a06521d2",
+      "kind": "restaurant",
+      "name": "Padaria Serrana",
+      "geo": {
+        "lat": -28.29112,
+        "lng": -49.93983
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.95,
+      "website": null,
+      "phone": "+554932331407"
     },
     {
       "id": "paes-e-lanchonete-padilha",
@@ -3609,6 +5161,22 @@
       "phone": "+5549991759170"
     },
     {
+      "id": "panificadora-pao-quente",
+      "overture_id": "2af53dfe-c3ee-4a61-bdd8-3b37695ab776",
+      "kind": "restaurant",
+      "name": "Panificadora Pão Quente",
+      "geo": {
+        "lat": -28.28989,
+        "lng": -49.93592
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.97,
+      "website": null,
+      "phone": "+554932333818"
+    },
+    {
       "id": "paradouro-don-jones",
       "overture_id": "052985ed-5d32-4f68-842c-71735beba5b2",
       "kind": "restaurant",
@@ -3641,6 +5209,38 @@
       "phone": "+554932784005"
     },
     {
+      "id": "pastelaria-ludico",
+      "overture_id": "af9c536e-0f34-44bb-bbbb-f2c570100964",
+      "kind": "restaurant",
+      "name": "Pastelaria Lúdico",
+      "geo": {
+        "lat": -28.29406,
+        "lng": -49.93393
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.89,
+      "website": null,
+      "phone": "+5549991254439"
+    },
+    {
+      "id": "pastelaria-turma-da-monica",
+      "overture_id": "f29db941-01c1-401e-bf03-3e1a37f867f1",
+      "kind": "restaurant",
+      "name": "Pastelaria turma da Mônica",
+      "geo": {
+        "lat": -28.29169,
+        "lng": -49.93412
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.92,
+      "website": null,
+      "phone": "+5549991118606"
+    },
+    {
       "id": "pizzaria-rota-da-neve",
       "overture_id": "fe5c0ed9-60e1-4397-b1f4-c74abe0de86e",
       "kind": "restaurant",
@@ -3655,6 +5255,22 @@
       "confidence": 0.97,
       "website": "http://www.pizzariarotadaneve.com",
       "phone": "+554932785251"
+    },
+    {
+      "id": "point-do-acai",
+      "overture_id": "3f1ef67c-e81f-455e-b95d-b0c5e16ca3c4",
+      "kind": "restaurant",
+      "name": "Point do Acai",
+      "geo": {
+        "lat": -28.2921,
+        "lng": -49.93542
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.99,
+      "website": null,
+      "phone": "+5549991151884"
     },
     {
       "id": "quinta-das-bromelias-bistro",
@@ -3703,6 +5319,22 @@
       "confidence": 0.98,
       "website": null,
       "phone": "+5549991326131"
+    },
+    {
+      "id": "restaurante-carvalho",
+      "overture_id": "0c2c2b68-0a06-4265-9d53-f37219426294",
+      "kind": "restaurant",
+      "name": "Restaurante Carvalho",
+      "geo": {
+        "lat": -28.3486,
+        "lng": -49.59648
+      },
+      "region": "bom-jardim",
+      "locality": "Bom Jardim da Serra",
+      "category": "restaurant",
+      "confidence": 0.94,
+      "website": "https://linktr.ee/Fernandohc1994?utm_source=linktree_admin_share",
+      "phone": "+5549991259405"
     },
     {
       "id": "restaurante-chateau-du-valle",
@@ -3769,6 +5401,22 @@
       "phone": "+554932784290"
     },
     {
+      "id": "restaurante-e-lanchonete-terra-do-gelo-sao-joaquim",
+      "overture_id": "5f7c0cd4-4568-41bc-a2e4-040c59bd685a",
+      "kind": "restaurant",
+      "name": "Restaurante e Lanchonete Terra do Gelo",
+      "geo": {
+        "lat": -28.28858,
+        "lng": -49.93348
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.94,
+      "website": null,
+      "phone": "+554932334275"
+    },
+    {
       "id": "restaurante-e-pizzaria-sabor-da-carne",
       "overture_id": "3586fa07-e6d3-400a-8e96-effd65697b99",
       "kind": "restaurant",
@@ -3801,6 +5449,22 @@
       "phone": "+5549998198942"
     },
     {
+      "id": "restaurante-pao-saloio",
+      "overture_id": "4da1aba5-8783-4a81-aa0d-10f8d06ac318",
+      "kind": "restaurant",
+      "name": "Restaurante Pão Saloio",
+      "geo": {
+        "lat": -28.29503,
+        "lng": -49.93069
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.93,
+      "website": "https://www.instagram.com/restaurantepaosaloio/",
+      "phone": "+554932333827"
+    },
+    {
       "id": "restaurante-pimenta-rosa",
       "overture_id": "1919f7c0-fb76-45af-a530-c724037bf9af",
       "kind": "restaurant",
@@ -3831,6 +5495,22 @@
       "confidence": 1,
       "website": "https://pousadaupserra.com.br/restaurante/",
       "phone": "+5549992006126"
+    },
+    {
+      "id": "ristorante-toscano",
+      "overture_id": "11101b6d-e649-47f6-b903-527f1d0efb67",
+      "kind": "restaurant",
+      "name": "Ristorante Toscano",
+      "geo": {
+        "lat": -28.28884,
+        "lng": -49.93353
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": "http://ristorantetoscano1.placeweb.site/",
+      "phone": "+5549991468255"
     },
     {
       "id": "royal-salud-restaurante-e-trattoria",
@@ -3881,6 +5561,22 @@
       "phone": "+4947988287951"
     },
     {
+      "id": "shutaka-s-restaurante-e-lanchonete",
+      "overture_id": "ddd76d15-3595-4ab6-969a-e51dc7a21c7f",
+      "kind": "restaurant",
+      "name": "Shutaka's Restaurante e Lanchonete",
+      "geo": {
+        "lat": -28.29097,
+        "lng": -49.94521
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991954560"
+    },
+    {
       "id": "sorveteria-do-levi",
       "overture_id": "ba833c63-c03b-4b1e-bf66-830845246a80",
       "kind": "restaurant",
@@ -3895,6 +5591,38 @@
       "confidence": 0.99,
       "website": null,
       "phone": "+5549999790339"
+    },
+    {
+      "id": "sorveteria-do-olavo",
+      "overture_id": "931a758f-762c-4aea-8a52-57e899880681",
+      "kind": "restaurant",
+      "name": "Sorveteria do Olavo",
+      "geo": {
+        "lat": -28.28513,
+        "lng": -49.93243
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.89,
+      "website": null,
+      "phone": null
+    },
+    {
+      "id": "sorveteria-italiana",
+      "overture_id": "f119a7f0-50f3-4ada-8eb7-63be282777cf",
+      "kind": "restaurant",
+      "name": "Sorveteria Italiana",
+      "geo": {
+        "lat": -28.29303,
+        "lng": -49.93401
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "casual_eatery",
+      "confidence": 0.98,
+      "website": null,
+      "phone": "+5549991648073"
     },
     {
       "id": "subway",
@@ -3929,6 +5657,22 @@
       "phone": "+554735217277"
     },
     {
+      "id": "taberna-pizzaria",
+      "overture_id": "f4212091-669e-490d-913c-838b93f6e8cc",
+      "kind": "restaurant",
+      "name": "Taberna Pizzaria",
+      "geo": {
+        "lat": -28.2963,
+        "lng": -49.93185
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.99,
+      "website": "https://tabernapizzariasj.menudino.com/",
+      "phone": "+554932330351"
+    },
+    {
       "id": "top-burguer-urubici-delivery",
       "overture_id": "a7da9a0f-89d7-491d-89b8-2deb78c02afd",
       "kind": "restaurant",
@@ -3943,6 +5687,22 @@
       "confidence": 0.96,
       "website": "https://api.whatsapp.com/send?phone=554932784902",
       "phone": "+554932784902"
+    },
+    {
+      "id": "tuchos-pizzaria",
+      "overture_id": "356aa97d-55de-4d52-adea-073d5759619e",
+      "kind": "restaurant",
+      "name": "Tuchos Pizzaria",
+      "geo": {
+        "lat": -28.28998,
+        "lng": -49.93888
+      },
+      "region": "sao-joaquim",
+      "locality": "São Joaquim",
+      "category": "restaurant",
+      "confidence": 0.79,
+      "website": "http://tuchospizzas1.placeweb.site",
+      "phone": "+554932330312"
     },
     {
       "id": "villa-del-capo-pizzaria-e-restaurante",

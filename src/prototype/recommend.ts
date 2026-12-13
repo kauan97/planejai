@@ -4,6 +4,7 @@
  * (origin distance, budget) comes in stage C.
  */
 import type { DestinationId } from "../data/destinations";
+import { noCarChosen } from "./combo-pairs";
 import type { TripParams } from "./params";
 import { hasSmallKids } from "./trip";
 import { textOf } from "./text";
@@ -15,6 +16,11 @@ export function recommendDestination(t: TripParams): DestinationPick {
   const wantsBeach = t.lugares.includes("beach_lively") || t.lugares.includes("beach_quiet");
   const winter = month >= 6 && month <= 8;
   const R = textOf(t.lang).recommend;
+  // Urubici only works by car (no Uber, no bus between the sights): without one, the Vale has direct buses,
+  // Uber and a center on foot (12/12/2026).
+  if (winter && !wantsBeach && noCarChosen(t.locomocao)) {
+    return { id: "blumenau", reason: R.winterNoCar };
+  }
   if (winter && !wantsBeach) {
     return { id: "urubici", reason: R.winter };
   }
