@@ -53,6 +53,18 @@
     ]
   },
   {
+    "id": "mu-gelato",
+    "cuisine": "ice_cream",
+    "why": "Gelato com sabores de frutas da região e opções sem açúcar, com mesas do lado de fora.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/3541880",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "muqueca-da-ilha",
     "cuisine": "seafood",
     "why": "Moqueca e bolinho de camarão em mesas na praia do Ribeirão.",

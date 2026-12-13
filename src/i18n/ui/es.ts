@@ -462,6 +462,8 @@ export const ui: UiText = {
     ideaNote: (place: string) => `${place} pasó a las ideas`,
     moveNote: (place: string, day: number, slot: string) => `${place} pasó al día ${day} · ${slot.toLowerCase()}`,
     swapped: (from: string, to: string) => `Cambié ${from} por ${to}`,
+    noDrinks: "Sin cervecerías ni bodegas en el viaje",
+    noDrinksDone: "Listo: sin cervecerías ni bodegas en este viaje",
     noSwapNote: (name: string) => `Por ahora, ${name} es la mejor opción cerca para ese horario. Podés sumar otro lugar con el ＋ del día o dejar el horario libre en el ⋯.`,
     restDay: "Día libre para descansar.",
     arrivalOnlyDay: "Día de viaje: llegá, hacé el check-in y descansá. Los paseos empiezan mañana.",

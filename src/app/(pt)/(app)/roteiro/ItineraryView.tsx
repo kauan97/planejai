@@ -52,6 +52,9 @@ import {
   mapsUrl,
   parsePins,
   placePrice,
+  areaLabelOf,
+  isAboutDrinks,
+  kindLabelOf,
   regionLabelOf,
   destinationOf,
   townOf,
@@ -182,7 +185,7 @@ function useMediaQuery(query: string): boolean {
 }
 
 /** Set by a "Trocar" tap; read after the new itinerary renders to say what came in (screen readers and a visible line). */
-let pendingSwap: { day: number; slot: string; from: string } | null = null;
+let pendingSwap: { day: number; slot: string; from: string; drinks?: boolean } | null = null;
 /** Set by "Deixar livre", "Mover para…" and "Adicionar": the line shown once the new itinerary renders. */
 let pendingEdit: string | null = null;
 /** Where the edit landed (an idea put in a day): the toast offers to go there. */
@@ -477,7 +480,8 @@ function glow(el: HTMLElement | null) {
   setTimeout(() => el.classList.remove(s.justSwapped!), 1600);
 }
 
-type SwapNoteHandle = { show: (text: string, anchor?: string | null) => void; hide: () => void };
+type NoteOffer = { label: string; href: string };
+type SwapNoteHandle = { show: (text: string, anchor?: string | null, offer?: NoteOffer | null) => void; hide: () => void };
 
 /** The edit note, a toast: it leaves after a few seconds ("Desfazer alterações" stays in the toolbar). */
 function SwapNote({
@@ -493,22 +497,35 @@ function SwapNote({
   onAskUndo: () => void;
 }) {
   const I = useI18n().t.itinerary;
-  const [note, setNote] = useState<{ text: string; anchor: string | null } | null>(null);
+  const [note, setNote] = useState<{ text: string; anchor: string | null; offer: NoteOffer | null } | null>(null);
+  const replaceUrl = useContext(ReplaceContext);
+  /** The time stops while the finger, the mouse or the focus is on the note. */
+  const [held, setHeld] = useState(false);
   useImperativeHandle(ref, () => ({
-    show: (text, anchor = null) => setNote({ text, anchor }),
+    show: (text, anchor = null, offer = null) => {
+      setHeld(false);
+      setNote({ text, anchor, offer });
+    },
     hide: () => setNote(null),
   }), []);
   useEffect(() => {
-    if (!note) return;
-    const timer = setTimeout(() => setNote(null), 8000);
+    if (!note || held) return;
+    const timer = setTimeout(() => setNote(null), note.offer ? 12_000 : 8000);
     return () => clearTimeout(timer);
-  }, [note]);
+  }, [note, held]);
   return (
     // Always in the DOM, so screen readers announce each swap.
     <div className={s.swapNote} role="status" aria-live="polite">
       {/* key: each new note slides in again, so an edit far from the corner is still noticed. */}
       {note && (
-        <div key={note.text} className={s.swapToast}>
+        <div
+          key={note.text}
+          className={s.swapToast}
+          onPointerEnter={() => setHeld(true)}
+          onPointerLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)}
+          onBlur={() => setHeld(false)}
+        >
           <span>{note.text}</span>
           {note.anchor && (
             <button
@@ -517,6 +534,19 @@ function SwapNote({
               onClick={() => onSee(note.anchor!)}
             >
               {I.seeIt}
+            </button>
+          )}
+          {note.offer && (
+            <button
+              type="button"
+              className={s.linkBtn}
+              onClick={() => {
+                pendingEdit = I.noDrinksDone;
+                pendingEditAnchor = null;
+                replaceUrl(note.offer!.href);
+              }}
+            >
+              {note.offer.label}
             </button>
           )}
           <UndoLink className={s.linkBtn} href={undoHref} onAsk={onAskUndo} />
@@ -856,6 +886,17 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   /** Any edit ("Deixar livre", "Mover para…", "＋ Adicionar") is a new `fixo`: same mechanism as "Trocar". */
   const editHref = (pins: Pins, ideas: string[] = ideias, drop?: string) =>
     `${ROTEIRO}?${tripQuery(tripWithout(drop), { ...base, ideias: ideiasParam(ideas), pular: skipped.join(",") || undefined, fixo: encodePins(pins) })}`;
+  /** "Sem cervejaria e vinícola": the trip keeps its edits; only the stops about drinks are picked again. */
+  const noDrinksHref = () => {
+    const pins = pinsOf(itinerary).map((d) => ({
+      ...d,
+      stops: d.stops.map((id) => {
+        const place = id ? placeById(destOf(id), id) : null;
+        return place && !trip.quero.includes(place.id) && /^(brewery|winery)/.test(place.tags["roteirosc:experience"] ?? "") ? null : id;
+      }),
+    }));
+    return `${ROTEIRO}?${tripQuery({ ...trip, evitar: [...trip.evitar, "alcohol"], inclui: trip.inclui.filter((k) => k === "colonial_cafe") }, { ...base, ideias: ideiasParam(ideias), pular: skipped.join(",") || undefined, fixo: encodePins(pins) })}`;
+  };
   const needExtras = () => {
     if (!extrasLoaded(destino))
       loadExtrasClient(destino).then(
@@ -898,7 +939,9 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     if (now === p.from) return; // the new itinerary has not rendered yet
     pendingSwap = null;
     if (now) {
-      note.current?.show(I.swapped(p.from, now));
+      // Out of a brewery or a winery: one tap says it is not for them, instead of swapping each one (tech lead, 13/12/2026).
+      const offer = p.drinks && !trip.evitar.includes("alcohol") ? { label: I.noDrinks, href: noDrinksHref() } : null;
+      note.current?.show(I.swapped(p.from, now), null, offer);
       glow(document.getElementById(`parada-${day!.number}-${p.slot}`));
     }
   });
@@ -1173,17 +1216,13 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       lat: x.place.geo.lat,
       lng: x.place.geo.lng,
       name: x.place.name,
-      kind: T.kind[x.place.kind],
+      kind: kindLabelOf(x.place, lang),
       when: T.slot[x.slot],
       time: detailed && x.start ? `${x.start}–${x.end}` : null,
       travel: x.travel
         ? `~${x.travel.minutes} min · ${String(x.travel.km).replace(".", ",")} km ${k === 0 ? I.fromLodging : I.fromPrevious}`
         : null,
-      region: regionLabelOf(
-        destOf(x.place.id),
-        x.place.region ?? d.region,
-        lang,
-      ),
+      region: areaLabelOf(destOf(x.place.id), { ...x.place, region: x.place.region ?? d.region }, lang),
       sunset: x.slot === "sunset" ? d.sunset : null,
       anchor: `parada-${d.number}-${x.slot}`,
     })),
@@ -2246,6 +2285,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                                     day: dayIndex,
                                     slot: stop.slot,
                                     from: stop.place.name,
+                                    drinks: isAboutDrinks(stop.place),
                                   })
                                 }
                                 onNoSwap={() =>
@@ -3787,7 +3827,7 @@ function PrintView({
                       <td>
                         <span className={s.pKind}>
                           {detailed ? `${T.slot[row.stop.slot]} · ` : ""}
-                          {T.kind[row.stop.place.kind]}
+                          {kindLabelOf(row.stop.place, lang)}
                           {row.stop.travel
                             ? P.travel(row.stop.travel.minutes)
                             : ""}
@@ -4062,7 +4102,7 @@ function StopView({
           {/* Each part stays whole; when they wrap, the "·" of the part that starts a line is hidden. */}
           <span className={s.kindText}>
             {detailed && <span>{T.slot[stop.slot]}</span>}
-            <span>{isStroll(place) ? t.add.stroll : T.kind[place.kind]}</span>
+            <span>{isStroll(place) ? t.add.stroll : kindLabelOf(place, lang)}</span>
           </span>
           {stop.requested && (
             <span className={s.requestedBadge}>

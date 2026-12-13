@@ -69,6 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (12): pedidos do tech lead no próprio roteiro e etapa F (na `main` local, fora do ar)
+
+- **Cervejaria para quem não bebe:** só entra quando pedida; "Trocar" oferece sorveteria, café, praia ou passeio antes de outra cervejaria; `evitar=alcohol` ("Cervejaria e vinícola") vale para a viagem toda. Papel novo `treat` no motor e `sweets` virou lugar completo no runtime. Ver [desenho-troca-por-outro-tipo.md](desenho-troca-por-outro-tipo.md).
+- **Último dia antes de estrada longa** (carro, 5 h ou mais): um programa de até 2 h a no máximo 4 km da hospedagem, sem trilha, almoço às 12h e a dica "Dia de estrada". Sem nada perto, um passeio a pé pelo bairro (`roadHome` em `engine.ts`).
+- **Mapa:** o cartão do pin mostra o bairro ("Santinho", "perto de Ingleses", "Centro de Pomerode") em vez da região (`areaLabelOf`).
+- **"Manter o ritmo"** virou "Não, dias cheios" e avisa quando há bar após o jantar.
+- **Etapa F:** motivos próprios com fonte em dezenas de restaurantes das 6 cidades, horários que faltavam em 20 casas e 13 lugares escondidos (fechados, repetidos ou no endereço errado). `closed-overrides.json` ganhou o tipo `engano`.
+- **Etapa G:** só o desenho, em [desenho-praias-estrutura.md](desenho-praias-estrutura.md).
+
 ### 13/12/2026 (11): hospedagem perto dos imperdíveis (na `main` local, fora do ar)
 
 - **Pedido do tech lead:** com Ingleses e Santinho marcados, o roteiro hospedava em Santo Antônio de Lisboa.

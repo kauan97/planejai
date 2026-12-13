@@ -346,6 +346,8 @@ export function understand(input: string, today: string = new Date().toISOString
   if (avoids(text, "(estradas? de (terra|chao)|chao batido)")) evitar.push("dirt_roads");
   if (avoids(text, "(acordar (muito )?cedo|madrugar)")) evitar.push("early_wake_up");
   if (avoids(text, "(mar (agitado|grosso|bravo)|ondas?( fortes?)?)")) evitar.push("rough_sea");
+  // "Não bebo", "sem álcool", "não gosto de cerveja" (tech lead, 13/12/2026). "Não bebo café" is not about alcohol.
+  if (has(text, /\bnao (bebo|bebe|bebemos|bebem)\b(?! (cafe|leite|refri\w*|agua|suco))/) || avoids(text, "(cervej\\w*|vinhos?|vinicolas?|alcool|bebidas? alcoolicas?|chopp?e?)")) evitar.push("alcohol");
   if (evitar.length) [(trip.evitar = evitar), chips.push(`Sem: ${evitar.map((e) => AVOID_LABEL[e]).join(", ")}`)];
   // Cut the avoided things out, so they do not count as interests below.
   const liked = text.replace(new RegExp(`\\b${NEGATION_BEFORE}( \\w+){0,3}? (trilhas?|caminhadas?|praias? lotadas?|mar \\w+|ondas?)\\b`, "g"), " ");
@@ -449,6 +451,7 @@ const AVOID_LABEL: Record<NonNullable<TripParams["evitar"]>[number], string> = {
   rough_sea: "mar agitado",
   dirt_roads: "estrada de terra",
   early_wake_up: "acordar cedo",
+  alcohol: "cervejaria e vinícola",
 };
 
 /** Windows of months people say instead of one month. */

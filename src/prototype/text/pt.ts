@@ -15,6 +15,7 @@ export const pt = {
   category: { mochileiro: "Mochileiro", economico: "Econômico", conforto: "Conforto", luxo: "Luxo" },
   local: { rental_car: "Carro alugado", own_car: "Carro próprio", ride_hailing: "Uber / 99", public_transit: "Ônibus urbano", walk_bike: "Bike e a pé" },
   kind: { beach: "Praia", trail: "Trilha", restaurant: "Restaurante", bar: "Bar", attraction: "Atração", lodging: "Hospedagem", car_rental: "Locadora", transit_hub: "Terminal" },
+  finerKind: { brewery_visit: "Cervejaria", winery_visit: "Vinícola", colonial_cafe: "Café colonial", ice_cream: "Sorveteria", acai: "Açaí", coffee_shop: "Café" },
   lodgingType: { hotel: "Hotel", guest_house: "Pousada", hostel: "Hostel", apartment: "Apartamento", chalet: "Chalé" } as Record<string, string>,
   cuisine: {
     seafood: "frutos do mar", fish: "peixes", regional: "regional", brazilian: "brasileira", pizza: "pizza", sushi: "sushi",
@@ -97,6 +98,7 @@ export const pt = {
     stayPitch: (names: string[]) => `Hospedagem perto do que vocês não querem perder: ${names.length > 1 ? `${names.slice(0, -1).join(", ")} e ${names.at(-1)}` : names[0]}`,
     ownBase: (name: string) => `Tudo planejado a partir da sua hospedagem: ${name}`,
     centerOf: (place: string) => `Centro de ${place}`,
+    nearArea: (place: string) => `perto de ${place}`,
   },
   exits: {
     days: (n: number) => `Ficar ${n} dia${n > 1 ? "s" : ""}, no modo mais econômico`,
@@ -138,6 +140,7 @@ export const pt = {
     pair: (a: string, b: string) => `${a} e ${b}`,
   },
   why: {
+    treat: "Pausa para um doce ou um café no meio da tarde",
     colonialCafe: "Café colonial: a mesa farta de bolos, pães, cucas e frios da tradição dos imigrantes",
     breweryVisit: "Cervejaria da região com visita ou degustação",
     breweryKids: "Degustação só para maiores de 18; confira no site se a visita aceita crianças",
@@ -210,6 +213,7 @@ export const pt = {
     kidsSea: "Com criança no mar: fiquem perto do guarda-vidas, respeitem a bandeira e confiram a balneabilidade do IMA no dia",
     parkNoCar: "Sem carro: confirme antes como chegar ao parque e voltar (traslado ou excursão saindo da cidade)",
     kidsSun: "Sol forte das 10h às 15h: praia cedo e no fim da tarde, almoço e descanso na sombra no meio do dia",
+    roadDay: (hours: number) => `Dia de estrada (~${hours} h até em casa): só um programa curto perto da hospedagem e almoço mais cedo`,
     trailSummer: "Trilha no verão: comece cedo, leve água, protetor e chapéu",
     mountainCold: "Frio de serra: manhãs com geada e neblina; leve casaco, gorro e luvas, e confira a estrada antes de subir aos mirantes",
     nightOut: (bar: string, distance: number) => `Quer esticar a noite? ${bar} ${distance < 0.15 ? "fica ao lado do jantar" : `fica a ${distance.toFixed(1).replace(".", ",")} km do jantar`} (opcional)`,

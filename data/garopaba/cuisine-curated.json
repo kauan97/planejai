@@ -24,6 +24,18 @@
     ]
   },
   {
+    "id": "gelateria-bering",
+    "cuisine": "ice_cream",
+    "why": "Gelato em estilo buffet, com sabores diferentes, no centro de Garopaba.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/3026972",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "lua-marinha",
     "cuisine": "seafood",
     "why": "Frutos do mar em mesas ao ar livre, com vista para o mar, em Ibiraquera.",

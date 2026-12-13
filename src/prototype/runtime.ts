@@ -89,8 +89,12 @@ export const RuntimeData = z.object({
   climate: z.array(ClimateMonth),
   photos: z.record(z.string(), RuntimePhoto),
   drafts: z.array(RuntimeDraft),
-  /** Ice cream and açaí with two sources (Overture + an open Foursquare twin): the summer "sorvete por perto" tip. */
-  sweets: z.array(z.tuple([z.string(), z.string(), z.number(), z.number()])).default([]),
+  /**
+   * Ice cream, gelato and açaí with two sources (Overture + an open Foursquare twin, or a page we read): the summer
+   * "sorvete por perto" tip and, since 13/12/2026, the afternoon treat "Trocar" offers. Never a meal.
+   * [id, name, lat, lng, region, neighborhood, cuisine, why]
+   */
+  sweets: z.array(z.tuple([z.string(), z.string(), z.number(), z.number(), z.string().nullable(), z.string().nullable(), z.enum(["ice_cream", "acai", "coffee_shop"]), z.string().nullable()])).default([]),
 });
 export type RuntimeData = z.infer<typeof RuntimeData>;
 
@@ -305,12 +309,26 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   // Sweets: Overture ice cream/gelato/açaí confirmed by Foursquare (two sources), never one closed.
   const confirmedSweets = new Set(Object.keys(foursquareOf(dir)?.overture_confirmed ?? {}));
   const gone = closedIds(dir);
+  const ownMeals = new Set((places.restaurant ?? []).map((p) => p.id));
+  const treatOf = (id: string): "ice_cream" | "coffee_shop" | null => {
+    const cuisine = curated.get(id)?.cuisine;
+    return cuisine === "ice_cream" || cuisine === "coffee_shop" ? cuisine : null;
+  };
   const sweetsFile = join(dir, OVERTURE_FILE);
   const sweets: RuntimeData["sweets"] = existsSync(sweetsFile)
     ? OvertureFile.parse(readJson(sweetsFile))
-        .places.filter((p) => SWEET_SHOP.test(p.name) && !NOT_SWEET_SHOP.test(p.name) && confirmedSweets.has(p.id) && !gone.has(p.id))
+        .places.filter((p) => !gone.has(p.id) && !ownMeals.has(p.id) && (treatOf(p.id) !== null || (SWEET_SHOP.test(p.name) && !NOT_SWEET_SHOP.test(p.name) && confirmedSweets.has(p.id))))
         .sort((a, b) => (a.id < b.id ? -1 : 1))
-        .map((p) => [p.id, cleanName(p.name), Math.round(p.geo.lat * 1e5) / 1e5, Math.round(p.geo.lng * 1e5) / 1e5])
+        .map((p) => [
+          p.id,
+          cleanName(p.name),
+          Math.round(p.geo.lat * 1e5) / 1e5,
+          Math.round(p.geo.lng * 1e5) / 1e5,
+          p.region,
+          nearestNeighborhood(neighborhoods, p.region, p.geo),
+          treatOf(p.id) ?? (/sorvet|gelat|picol/i.test(p.name) ? "ice_cream" : "acai"),
+          curated.get(p.id)?.why ?? null,
+        ])
     : [];
   return {
     sweets,

@@ -26,8 +26,8 @@ export type DestinationData = {
    * `planejai=stroll`), usable only when the traveler asks for it ("Não quero perder"), never picked by the engine.
    */
   strolls: Map<string, RuntimePlace>;
-  /** Ice cream and açaí with two sources, for the summer tip after the beach. */
-  sweets: { id: string; name: string; geo: { lat: number; lng: number } }[];
+  /** Ice cream, açaí and cafés for an afternoon stop (and the summer tip after the beach): never a meal, so out of `places`. */
+  sweets: RuntimePlace[];
 };
 
 export const STROLL_PREFIX = "bairro-";
@@ -56,7 +56,17 @@ export function register(id: DestinationId, raw: RuntimeData): DestinationData {
     extras: loaded.get(id)?.extras ?? new Map(),
     extrasLoaded: loaded.get(id)?.extrasLoaded ?? false,
     strolls: strollsOf(raw),
-    sweets: (raw.sweets ?? []).map(([sid, name, lat, lng]) => ({ id: sid, name, geo: { lat, lng } })),
+    sweets: (raw.sweets ?? []).map(([sid, name, lat, lng, region, neighborhood, cuisine, why]) => ({
+      id: sid,
+      kind: "restaurant",
+      name,
+      geo: { lat, lng },
+      region,
+      neighborhood,
+      tags: { amenity: cuisine === "coffee_shop" ? "cafe" : "ice_cream", cuisine, ...(why ? { "roteirosc:why": why } : {}) },
+      wikidata: null,
+      source: "overture" as const,
+    })),
   };
   loaded.set(id, data);
   return data;
@@ -77,7 +87,7 @@ export function registerExtras(id: DestinationId, raw: RuntimeExtras): void {
 export function knowsPlace(id: DestinationId, placeId: string): boolean {
   const data = loaded.get(id);
   if (!data) return false;
-  return data.extras.has(placeId) || data.strolls.has(placeId) || Object.values(data.places).some((list) => list.some((p) => p.id === placeId));
+  return data.extras.has(placeId) || data.strolls.has(placeId) || data.sweets.some((p) => p.id === placeId) || Object.values(data.places).some((list) => list.some((p) => p.id === placeId));
 }
 export const extrasLoaded = (id: DestinationId) => loaded.get(id)?.extrasLoaded ?? false;
 export const loadedData = (id: DestinationId) => loaded.get(id);

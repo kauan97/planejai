@@ -147,5 +147,17 @@
         "fetched_at": "2026-12-13"
       }
     ]
+  },
+  {
+    "id": "siciliana-gelato-artesanal",
+    "cuisine": "ice_cream",
+    "why": "Gelato artesanal na Praia dos Amores, com deck perto do mar.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/3370016",
+        "fetched_at": "2026-12-13"
+      }
+    ]
   }
 ]

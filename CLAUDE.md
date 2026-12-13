@@ -25,7 +25,9 @@ Vem do [prompt-mestre.md](prompt-mestre.md).
 - **Lições por cidade (05/12/2026):** todo bug ou aprendizado achado numa cidade vira linha em [docs/licoes-por-cidade.md](docs/licoes-por-cidade.md) e é conferido nas outras cidades e em toda cidade nova.
 - **Baladas e vinícolas (06/12/2026):** curadas em `experiences.json` (`nightclub`, `winery`, `months` para casa de temporada, `fsq_id` para casa só no Foursquare). Balada só para quem pediu "Balada", uma por viagem, à noite; vinícola é a degustação da viagem para adultos na serra e em viagem romântica. Nota de balada nunca afirma idade mínima sem fonte.
 - **Ajuste fino pelo uso (06/12/2026):** com o feedback e os reportes de erro no ar, as lacunas de dados e curadoria são resolvidas pelo Claude e depois ajustadas pelo que os usuários reportarem, sem esperar revisão do tech lead.
-- **Dia mais leve (06/12/2026):** quase toda viagem longa ganha um dia mais calmo no meio já na primeira montagem (`lightDays` em `engine.ts`), com selo e "Prefiro o ritmo normal" num toque.
+- **Dia mais leve (06/12/2026):** quase toda viagem longa ganha um dia mais calmo no meio já na primeira montagem (`lightDays` em `engine.ts`), com selo e "Prefiro um dia cheio" num toque.
+- **Cervejaria e vinícola (13/12/2026):** cervejaria só entra quando pedida em "Incluir"; vinícola também em viagem romântica e, na serra, para quem gosta de gastronomia. "Trocar" numa degustação oferece sorveteria, café ou passeio antes de outra igual; `evitar=alcohol` tira as duas da viagem.
+- **Último dia de carro (13/12/2026):** volta de 5 h ou mais pede um programa curto a até 4 km da hospedagem e almoço cedo.
 - **D1 (06/12/2026):** o tech lead liberou usar o D1 para o que fizer sentido (link curto, reportes, avaliações), sem dado pessoal e com prazo de validade; desenho em `docs/desenho-d1-gravacao.md`.
 - **Entrevista de 07/12/2026 (plano aplicado; ver `docs/CONTEXTO.md`):**
   - **Estado novo na URL:** `meses` (janela de meses), `feriado`, `sol`, `gest` e `inclui`; desde 08/12/2026 também `ida` e `volta` (período de saída e volta, "unknown" = Me recomende; `chega`/`parte` da reserva sempre ganham).

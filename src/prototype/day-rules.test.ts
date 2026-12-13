@@ -128,7 +128,7 @@ describe("living Personalizar options change the itinerary (04/12/2026)", () => 
       const it = build(t);
       return it.days.flatMap((d) => d.stops).filter((x) => x.role !== "meal" && x.role !== "night" && placePrice(x.place, it.version.category).kind === "range").length;
     };
-    const paid = { ...F, lugares: ["culture"], ritmo: "intense" } as TripParams;
+    const paid = { ...F, destino: "blumenau", lugares: ["culture"], ritmo: "intense" } as TripParams;
     expect(paidCount(paid)).toBeGreaterThan(0);
     expect(paidCount({ ...paid, gratis: "free" } as TripParams)).toBeLessThan(paidCount(paid));
     const hikers = { ...F, lugares: ["nature"], conhece: "knows_well" } as TripParams;

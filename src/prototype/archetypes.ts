@@ -98,7 +98,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       pitch: "Base em São Joaquim, perto das vinícolas de altitude e do frio mais famoso da serra",
       // Few sights besides the wineries and no reviewed Luxo dinner: 3 to 5 days, by car, for who gave a sign of wanting it.
       offered: (t, v) =>
-        !hasKids(t) && !t.gest && t.dias >= 3 && t.dias <= 5 && v.category !== "luxo" && (v.local === "rental_car" || v.local === "own_car") && v.arrival.mode !== "bus" && // the bus and the rental stop in Urubici
+        !hasKids(t) && !t.gest && !t.evitar.includes("alcohol") && t.dias >= 3 && t.dias <= 5 && v.category !== "luxo" && (v.local === "rental_car" || v.local === "own_car") && v.arrival.mode !== "bus" && // the bus and the rental stop in Urubici
         (t.inclui.includes("winery") || has(t.lugares, "gastronomy") || t.ocasiao === "honeymoon" || t.ocasiao === "proposal"),
       score: (t) => pts(t.inclui.includes("winery"), 5) + pts(has(t.lugares, "gastronomy") && !has(t.lugares, "nature"), 3) + pts(t.conhece !== "first_time" && t.conhece !== "unknown", 1) + pts(t.ocasiao === "honeymoon", 2) + pts(t.mes >= 5 && t.mes <= 8, 1),
     },

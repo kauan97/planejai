@@ -15,6 +15,7 @@ export const es: DomainText = {
   category: { mochileiro: "Mochilero", economico: "Económico", conforto: "Confort", luxo: "Lujo" },
   local: { rental_car: "Auto alquilado", own_car: "Auto propio", ride_hailing: "Uber o 99 (apps de viaje)", public_transit: "Colectivo", walk_bike: "Bici y a pie" },
   kind: { beach: "Playa", trail: "Sendero", restaurant: "Restaurante", bar: "Bar", attraction: "Atracción", lodging: "Alojamiento", car_rental: "Rent a car", transit_hub: "Terminal" },
+  finerKind: { brewery_visit: "Cervecería", winery_visit: "Bodega", colonial_cafe: "Café colonial", ice_cream: "Heladería", acai: "Açaí", coffee_shop: "Café" },
   lodgingType: { hotel: "Hotel", guest_house: "Posada", hostel: "Hostel", apartment: "Departamento", chalet: "Cabaña" },
   cuisine: {
     seafood: "mariscos", fish: "pescados", regional: "regional", brazilian: "brasileña", pizza: "pizza", sushi: "sushi",
@@ -135,6 +136,7 @@ export const es: DomainText = {
     stayPitch: (names: string[]) => `Alojamiento cerca de lo que no se quieren perder: ${names.length > 1 ? `${names.slice(0, -1).join(", ")} y ${names.at(-1)}` : names[0]}`,
     ownBase: (name: string) => `Todo planeado desde tu alojamiento: ${name}`,
     centerOf: (place: string) => `Centro de ${place}`,
+    nearArea: (place: string) => `cerca de ${place}`,
   },
   exits: {
     days: (n: number) => `Quedarse ${n} día${n > 1 ? "s" : ""}, en el modo más económico`,
@@ -176,6 +178,7 @@ export const es: DomainText = {
     pair: (a: string, b: string) => `${a} y ${b}`,
   },
   why: {
+    treat: "Pausa para algo dulce o un café a media tarde",
     colonialCafe: "Café colonial: la mesa abundante de tortas, panes, cucas y fiambres de la tradición de los inmigrantes",
     breweryVisit: "Cervecería de la zona con visita o degustación",
     breweryKids: "Degustación solo para mayores de 18; fijate en el sitio si la visita acepta chicos",
@@ -247,6 +250,7 @@ export const es: DomainText = {
     kidsSea: "Con chicos en el mar: quédense cerca del guardavidas, respeten la bandera y revisen la balneabilidad del IMA ese día",
     parkNoCar: "Sin auto: confirmá antes cómo llegar al parque y volver (traslado o excursión desde la ciudad)",
     kidsSun: "Sol fuerte de 10 a 15 h: playa temprano y a la tarde, almuerzo y descanso a la sombra al mediodía",
+    roadDay: (hours: number) => `Día de ruta (~${hours} h hasta casa): solo un paseo corto cerca del alojamiento y almuerzo más temprano`,
     trailSummer: "Sendero en verano: empezá temprano, llevá agua, protector y gorro",
     mountainCold: "Frío de sierra: mañanas con helada y niebla; llevá campera, gorro y guantes, y revisá la ruta antes de subir a los miradores",
     nightOut: (bar: string, distance: number) => `¿Querés estirar la noche? ${bar} ${distance < 0.15 ? "queda al lado de la cena" : `queda a ${distance.toFixed(1).replace(".", ",")} km de la cena`} (opcional)`,

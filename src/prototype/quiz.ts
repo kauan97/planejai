@@ -163,7 +163,7 @@ export const QUIZ: QuizScreen[] = [
     key: "evitar",
     title: "Nada disso, por favor",
     subtitle: "Marque o que quer evitar de jeito nenhum",
-    multi: { max: 6 },
+    multi: { max: 7 },
     options: [
       { value: "queues", label: "Fila", emoji: "🚶" },
       { value: "crowds", label: "Lugar lotado", emoji: "👥" },
@@ -171,6 +171,7 @@ export const QUIZ: QuizScreen[] = [
       { value: "rough_sea", label: "Mar agitado", emoji: "🌊" },
       { value: "dirt_roads", label: "Estrada de terra", emoji: "🟫" },
       { value: "early_wake_up", label: "Acordar cedo", emoji: "⏰" },
+      { value: "alcohol", label: "Cervejaria e vinícola", emoji: "🍺" },
     ],
   },
 ];
@@ -230,7 +231,7 @@ const WORDS: Record<Lang, QuizWords> = {
       evitar: {
         title: "Nada de esto, por favor",
         subtitle: "Marcá lo que querés evitar sí o sí",
-        options: { queues: "Filas", crowds: "Lugares llenos", hard_trails: "Senderos exigentes", rough_sea: "Mar picado", dirt_roads: "Caminos de tierra", early_wake_up: "Madrugar" },
+        options: { queues: "Filas", crowds: "Lugares llenos", hard_trails: "Senderos exigentes", rough_sea: "Mar picado", dirt_roads: "Caminos de tierra", early_wake_up: "Madrugar", alcohol: "Cervecerías y bodegas" },
       },
     },
     moveOnIsland: "¿Cómo te vas a mover en la isla?",
@@ -323,7 +324,7 @@ export function coreQuiz(destino: TripParams["destino"], lang: Lang = "pt", part
 /** The other 6 questions: the itinerary's "Ajustar o roteiro" panel. */
 /** What the living "Personalizar" options look at (the trip itself): who goes, how they move, how long, how much. */
 export type TuneContext = Party &
-  Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias" | "cozinha" | "semcozinha" | "ritmo" | "noite">> & {
+  Partial<Pick<TripParams, "categoria" | "orcamento" | "chegada" | "locomocao" | "dias" | "cozinha" | "semcozinha" | "ritmo" | "noite" | "evitar">> & {
     /** "Incluir" kinds this destination has curated places for (engine `includeOptions`); none → no "Incluir". */
     includes?: readonly Include[];
     /** Kinds of food with 3+ places here (engine `cuisineOptions`); none → no food questions. */
@@ -481,6 +482,8 @@ export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?
   if (!ctx || ctx.dias === undefined) return base;
   const X = TUNE_EXTRA[lang];
   const bars = ctx.ritmo === "intense" && Boolean(ctx.noite?.includes("live_music") || ctx.noite?.includes("party"));
+  // "Cervejaria e vinícola" under "Nada disso": the same two never show to be added.
+  const includes = (ctx.includes ?? []).filter((kind) => kind === "colonial_cafe" || !ctx.evitar?.includes("alcohol"));
   const byCar = ctx.chegada === "own_car" || ctx.locomocao === "rental_car" || ctx.locomocao === "own_car";
   return [
     ...base,
@@ -492,7 +495,7 @@ export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?
     ...(ctx.dias >= 4 ? [bars ? { ...X.folga, options: X.folga.options.map((o) => (o.value === "nao" ? { ...o, label: FULL_DAY_WITH_BAR[lang] } : o)) } : X.folga] : []),
     // "Ida e volta" (08/12/2026): only when there is a trip to make (a local traveler has no leg to time).
     ...(ctx.dias >= 2 && !ctx.local ? [X.ida, X.volta] : []),
-    ...(ctx.includes?.length ? [{ ...X.inclui, options: X.inclui.options.filter((o) => ctx.includes!.includes(o.value as Include)) }] : []),
+    ...(includes.length ? [{ ...X.inclui, options: X.inclui.options.filter((o) => includes.includes(o.value as Include)) }] : []),
     // Food (09/12/2026): only the kinds this destination has 3+ places of.
     ...(ctx.cuisines?.length
       ? [X.cozinha, X.semcozinha].map((q) => {

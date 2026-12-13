@@ -82,6 +82,18 @@
     ]
   },
   {
+    "id": "estacao-do-sorvete",
+    "cuisine": "ice_cream",
+    "why": "Sorvetes com muitas coberturas, além de açaí e crepes.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/3542795",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "lacador-restaurante-e-petiscaria",
     "cuisine": "seafood;regional",
     "why": "Frutos do mar e feijoada de frente para o mar, em Bombas.",

@@ -227,5 +227,17 @@
         "fetched_at": "2026-12-13"
       }
     ]
+  },
+  {
+    "id": "sorveteria-schmitt-blumenau",
+    "cuisine": "ice_cream",
+    "why": "O sorvete do seu Schmitt, o \"sujinho\", é um patrimônio da cidade.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://www.nsctotal.com.br/?p=2478595",
+        "fetched_at": "2026-12-13"
+      }
+    ]
   }
 ]

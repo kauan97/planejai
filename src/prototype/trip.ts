@@ -18,7 +18,7 @@ export const LOCAL_TRANSPORT = ["own_car", "rental_car", "ride_hailing", "public
 export const CROWD = ["popular", "hidden", "mix"] as const;
 export const KNOWS = ["first_time", "been_once", "knows_well"] as const;
 export const OCCASIONS = ["honeymoon", "proposal", "birthday", "friends", "first_trip_with_baby", "none"] as const;
-export const DEALBREAKERS = ["queues", "crowds", "hard_trails", "rough_sea", "dirt_roads", "early_wake_up"] as const;
+export const DEALBREAKERS = ["queues", "crowds", "hard_trails", "rough_sea", "dirt_roads", "early_wake_up", "alcohol"] as const;
 /** "Personalizar", 04/12/2026: options that only show when they apply (quiz.ts tuneQuiz). */
 export const FREE_FIRST = ["free"] as const;
 export const TRAIL_LEVELS = ["leve", "media", "pesada"] as const;
@@ -136,7 +136,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
     folga: choice(flat.folga, LIGHT_DAY),
     conhece: choice(flat.conhece, KNOWS),
     ocasiao: choice(flat.ocasiao, OCCASIONS),
-    evitar: list(flat.evitar, DEALBREAKERS, 6),
+    evitar: list(flat.evitar, DEALBREAKERS, 7),
     inclui: list(flat.inclui, INCLUDES, 3),
     quero: slugs(flat.quero, MAX_REQUESTS),
     lang: oneOf(flat.lang, LANGS, "pt"),

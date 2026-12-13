@@ -92,7 +92,7 @@ export const TripParams = z.object({
   badalado: withChoice(CROWD),
   conhece: withChoice(KNOWS),
   ocasiao: withChoice(OCCASIONS),
-  evitar: csv(z.enum(DEALBREAKERS), 6).catch([]),
+  evitar: csv(z.enum(DEALBREAKERS), 7).catch([]),
   /** "Personalizar" (04/12/2026), each shown only when it applies: free places first, trail level, no driving after dark, nap window for small kids, one lighter day. */
   gratis: withChoice(FREE_FIRST),
   trilha: withChoice(TRAIL_LEVELS),

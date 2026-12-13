@@ -12,6 +12,18 @@
     ]
   },
   {
+    "id": "cafe-el-torrador",
+    "cuisine": "coffee_shop",
+    "why": "Café especial com torra caprichada, bom para uma tarde fria.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/744251",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "casarao",
     "cuisine": "brazilian",
     "why": "Buffet de comida caseira, só no almoço, com decoração de madeira de demolição.",
@@ -235,6 +247,18 @@
       {
         "type": "manual",
         "ref": "https://wanderlog.com/list/geoCategory/75670",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "sorveteria-do-levi",
+    "cuisine": "ice_cream",
+    "why": "Muitos sabores, alguns bem diferentes, no caminho da Serra do Corvo Branco.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/9543692",
         "fetched_at": "2026-12-13"
       }
     ]
