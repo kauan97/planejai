@@ -1,5 +1,7 @@
 # Desenho: restaurantes menos repetidos
 
+> **13/12/2026:** a marca `var` foi removida. O app não foi lançado, então todos os roteiros usam estas regras.
+
 13/12/2026. **Status: aprovado e feito em 13/12, ainda fora do ar.** Item 9 do [plano](plano-melhorias-2026-12.md).
 
 ## Problema

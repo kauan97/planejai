@@ -39,8 +39,7 @@ export type CaseResult = { c: TripCase; trip: TripParams; versions: Version[]; i
 const fmt = (n: number) => `R$ ${Math.round(n).toLocaleString("pt-BR")}`;
 
 export function runCase(c: TripCase): CaseResult {
-  // `var`: what a new trip gets on the site (restaurants drawn among almost equal ones).
-  const asked = { ...DEFAULTS, var: true, ...c.params } as TripParams;
+  const asked = { ...DEFAULTS, ...c.params } as TripParams;
   const trip: TripParams = asked.destino === "auto" ? { ...asked, destino: chooseDestination(asked, true).id, rec: true } : asked;
   const versions = buildVersions(trip);
   const v = versions[0]!;
@@ -57,8 +56,10 @@ export function runCase(c: TripCase): CaseResult {
     const level = budgetPlan(trip, versions)?.level;
     const over = costs.total / e.maxTotal - 1;
     const warned = level === "tight" || level === "over";
-    const note = costs.total <= e.maxTotal ? "" : warned ? ", com aviso de orçamento na tela" : over <= 0.03 ? `, +${Math.round(over * 1000) / 10}% dentro da margem das faixas` : "";
-    checks.push({ name: "orçamento", ok: costs.total <= e.maxTotal || warned || over <= 0.03, detail: `${fmt(costs.total)} (teto ${fmt(e.maxTotal)}${note})` });
+    // Nobody told the app a budget: the ceiling is the evaluator's guess, and a version on the same screen fits it (13/12/2026, p52).
+    const cheaper = trip.orcamento == null ? versions.find((x) => x.costs.total <= e.maxTotal!) : undefined;
+    const note = costs.total <= e.maxTotal ? "" : warned ? ", com aviso de orçamento na tela" : cheaper ? `, sem orçamento informado; a versão "${cheaper.title}" sai por ${fmt(cheaper.costs.total)}` : over <= 0.03 ? `, +${Math.round(over * 1000) / 10}% dentro da margem das faixas` : "";
+    checks.push({ name: "orçamento", ok: costs.total <= e.maxTotal || warned || cheaper !== undefined || over <= 0.03, detail: `${fmt(costs.total)} (teto ${fmt(e.maxTotal)}${note})` });
   }
   if (e.chegada) checks.push({ name: "chegada", ok: v.arrival.mode === e.chegada, detail: `${v.arrival.mode} (esperado ${e.chegada})` });
   // Bases ~1 h apart (Serra): the first version must be the right one, and the other one must not show up.

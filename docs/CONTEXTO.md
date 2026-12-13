@@ -69,7 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 13/12/2026 (9): roteiros de exemplo dos guias com as regras novas (na `main` local, fora do ar)
+### 13/12/2026 (10): nenhuma refeição vazia e "Por que aqui?" só com motivo (na `main` local, fora do ar)
+
+- **Refeições vazias: zero** nas 6 cidades, em todas as versões, com 5 perfis, 3 meses e viagens de 3 e 5 dias (antes, até 27 almoços e 18 jantares em 216 dias no luxo de Urubici). Quando a busca normal não acha nada, o motor tenta de novo (`widening`, `mealReach`): aceita dirigir mais no dia leve ou na pousada rural e, no luxo, casa de conforto e depois casa sem revisão (nunca lanchonete nem cafeteria).
+- **Pomerode sem carro:** um dia caía no Garcia, sul de Blumenau, sem passeio nem almoço. Sem carro, nenhum dia vai para outra cidade a mais de 22 km da hospedagem.
+- **"Por que aqui?" (tech lead):** só aparece com argumento. "Confira o horário" sozinho não abre painel; só com horário conhecido, o botão vira "Horário". Tipo de cozinha e distância ficam juntos na linha visível, e a distância solta some quando há motivo melhor.
+- **Marca `var` removida:** o app ainda não foi lançado, então links antigos podem mudar (tech lead). Todo roteiro usa as regras novas; só os guias ficam sem sorteio (`noDraw`).
+- **p52:** a família não informou orçamento e o teto era palpite do avaliador; a checagem agora aceita quando a mesma tela oferece uma versão dentro dele. 80 de 80 perfis.
+
+### 13/12/2026 (9): roteiros de exemplo dos guias com as regras novas (no ar desde 13/12)
 
 - **Guias:** os 6 roteiros de exemplo usam as regras novas de refeição (`var`), mas sem sorteio e sem o limite do prato típico (`noDraw` em `BuildOptions`). Os dois existem para espalhar viajantes entre as casas; a página mostra um exemplo só, e com eles a Ozzy Dog e a Toco Dog entravam no almoço.
 - **O que mudou:** 2 de 6 guias, 5 refeições. Garopaba em 3 dias trocou o jantar na Gaudério Lanches pelo Z12 Sushi; Florianópolis em 5 dias trocou 4 refeições. Nenhum texto contradiz o roteiro; URL, title e H1 iguais.

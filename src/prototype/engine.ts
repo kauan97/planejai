@@ -93,6 +93,8 @@ const CAFE_DAY_KM = 12;
 const NO_CAR_KM = 5;
 /** A mountain dinner farther than this (straight line) from the lodging says so. */
 const FAR_DINNER_KM = 8;
+/** Straight line from the lodging to the center of a day's region, for a trip without a car. */
+const NO_CAR_DAY_KM = 22;
 /** "Café perto da hospedagem": a short walk (about 8 minutes). */
 const CAFE_KM = 0.6;
 export const regionLabelOf = (destino: DestinationId, id: string, lang: Lang = "pt") => regionName(lang, destino, id);
@@ -1467,7 +1469,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
    * limit, every trip to Urubici went through the same four trout and fondue houses.
    */
   let signatureMeals = 0;
-  const signatureFull = () => t.var && !options.noDraw && signatureMeals >= Math.max(2, Math.ceil(t.dias / 2));
+  const signatureFull = () => !options.noDraw && signatureMeals >= Math.max(2, Math.ceil(t.dias / 2));
   const cuisineUses = new Map<string, number>();
   // "O que vocês gostam de comer" (09/12/2026): one dinner a day follows the taste, on at most half of the nights,
   // so a family that loves sushi does not get sushi every night. `dayNow` is the day being built.
@@ -1486,6 +1488,14 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const lightSet = lightDays(t, regions.length);
   // The last day too, when nothing fixed it elsewhere: its region was far from the lodging on some lengths of trip.
   if (regions.length > 1 && version.arrival.mode !== "local" && ![baseRegion, ...neighborsOf(baseRegion)].includes(regions.at(-1)!)) regions[regions.length - 1] = baseRegion;
+  // Without a car, a day never lands in another town far from the lodging: from Pomerode, a day in Garcia (south of
+  // Blumenau) found neither a sight nor a lunch within reach (13/12/2026).
+  if (version.local !== "own_car" && version.local !== "rental_car")
+    regions.forEach((id, i) => {
+      const center = D.destination.regions[id]?.center;
+      const otherTown = D.destination.regions[id]?.town !== D.destination.regions[baseRegion]?.town;
+      if (otherTown && center && haversineKm(center, base.geo) > NO_CAR_DAY_KM) regions[i] = baseRegion;
+    });
   // A rebuild after "Trocar" has no anchoring: the day keeps the region of the sight that opens it, so its options
   // stay the ones of that day (a day in Pomerode offered Blumenau's after one swap, 13/12/2026).
   pins.forEach((d, i) => {
@@ -1505,17 +1515,23 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const byGuide = D.destination.transport.car === "required" && !fitCtx.hasCar;
   const guided = (p: Candidate) => byGuide && p.kind === "attraction" && D.drafts.get(p.id)?.constraints?.requires_car === true && haversineKm(base.geo, p.geo) <= GUIDED_KM;
   const fitOf = (slot: Slot, p: Candidate) => (slot !== "sunset" && guided(p) ? { ...fitCtx, hasCar: true } : fitCtx);
+  /**
+   * An empty meal gets a second and a third look (13/12/2026, docs/plano-melhorias-2026-12.md item 17):
+   * 1 = a lighter day or a rural lodging accepts a longer drive, and a luxury trip a reviewed comfort house;
+   * 2 = a luxury dinner also takes a house nobody reviewed, never a snack bar nor a coffee shop.
+   */
+  let mealReach: 0 | 1 | 2 = 0;
   /** Draft filter + bonus per place and slot, fixed for the whole itinerary (null = ruled out). */
   const fitCache = new Map<string, number | null>();
   const draftFit = (slot: Slot, p: Candidate): number | null => {
-    const key = `${slot}|${p.id}`;
+    const key = `${slot}|${p.id}|${mealReach}`;
     let fit = fitCache.get(key);
     if (fit === undefined) {
       const draft = D.drafts.get(p.id);
       // Luxo dinner only from reviewed drafts: an unreviewed OSM restaurant may be a snack bar (tech lead, 05/12/2026).
       // A curated house (cuisine-curated.json) was read about on the web, so it fills that gap instead of an empty dinner
       // (13/12/2026: two of three luxury dinners in Balneário were empty). Its price range stays the house's own.
-      const known = t.var && version.category === "luxo" && p.tags["roteirosc:cuisine"] === "curated";
+      const known = version.category === "luxo" && (p.tags["roteirosc:cuisine"] === "curated" || (mealReach > 0 && Boolean(draft)) || (mealReach === 2 && !isSnackHouse(p) && !isCoffeeHouse(p)));
       const fitFor = known ? { ...fitOf(slot, p), category: "conforto" as const } : fitOf(slot, p);
       const blocked = draft ? draftBlocks(t, draft, fitOf(slot, p)) !== null && draftBlocks(t, draft, fitFor) !== null : false;
       fit = !draft ? (version.category === "luxo" && slot === "dinner" && !known ? null : 0) : blocked ? null : draftBonus(profile, draft, slot);
@@ -1525,7 +1541,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   };
   /** Draft filters and affinity on top of the rule score; places without a draft score neutral. */
   const withBase = (slot: Slot, p: Candidate, score: number | null) => {
-    if (score === null || (version.maxKmFromBase !== null && haversineKm(base.geo, p.geo) > version.maxKmFromBase)) return null;
+    if (score === null || (version.maxKmFromBase !== null && mealReach === 0 && haversineKm(base.geo, p.geo) > version.maxKmFromBase)) return null;
     const bonus = draftFit(slot, p);
     if (bonus === null) return null;
     // "Programas grátis primeiro" (Personalizar): free with a source (beach, viewpoint, fee=no) up, paid down.
@@ -1560,7 +1576,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const daytime = role === "beach" || role === "culture" || role === "trail";
     const close = daytime && (ctx.last || (D.destination.kind === "beach" && isHighSeason(month) && dates.length < LONG_TRIP_DAYS)) ? raw.map((sp) => ({ ...sp, score: nearLodging(sp.score, ctx.last ? LAST_DAY_KM : SEASON_KM) })) : [];
     const specs = [...close, ...raw];
-    if (!ctx.light) return specs;
+    if (!ctx.light || (role === "meal" && mealReach > 0)) return specs;
     if (role === "trail") return [];
     // A lighter day has one program, so it must fit the hour: no night fair in the morning (travel-critic, 06/12/2026).
     const offHour = (p: Candidate) => {
@@ -1578,7 +1594,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     // In its season, the season's own spot anchors the calm day (whales from land in Garopaba, July to November).
     const spots = facts.seasonSpots && inSeason(facts.seasonSpots, dates[0]!) ? facts.seasonSpots.ids : null;
     // Lunch by the morning's beach, then back to rest: near the lodging it was a detour the other way (Daniela, 10 km).
-    const lunchThere = t.var && role === "meal" && slot === "lunch";
+    const lunchThere = role === "meal" && slot === "lunch";
     const score = (sp: Spec) => (p: Candidate) => {
       if (notCalm(p) || offHour(p) || kidsPlace(p) || packed(p)) return null;
       const v = sp.score(p);
@@ -1594,7 +1610,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     };
     const anchor = anchorOf(t, slot, ctx.sunsetMin);
     // A meal needs the house open for another 45 min: dinner at 20h30 where it closes at 21h (Blumenau, 13/12/2026).
-    const open = (p: Candidate) => !knownClosed(p, ctx.weekday, anchor) && !(t.var && role === "meal" && knownClosed(p, ctx.weekday, anchor + 44));
+    const open = (p: Candidate) => !knownClosed(p, ctx.weekday, anchor) && !(role === "meal" && knownClosed(p, ctx.weekday, anchor + 44));
     // Reached by a trail or a boat (not `requires_daylight`: the drafts set it on almost every viewpoint).
     const darkDescent = (p: Candidate) => {
       const access = D.drafts.get(p.id)?.constraints?.access;
@@ -1647,9 +1663,9 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const repeat = (p: Candidate) => 2 * (cuisineUses.get(cuisineFamily(p.tags.cuisine) ?? "") ?? 0);
         const score = (p: Candidate) => {
           const s = open(p) ? restaurantScore(t, p, slot, tightBudget, likedOpen(slot), signatureFull()) : null;
-          return withBase(slot, p, s === null ? null : s - repeat(p) - (t.var ? misfit(slot, p) : 0));
+          return withBase(slot, p, s === null ? null : s - repeat(p) - misfit(slot, p));
         };
-        const draw = t.var && !options.noDraw ? drawMeals(slot) : undefined;
+        const draw = !options.noDraw ? drawMeals(slot) : undefined;
         // Mountain nights: frost and fog on curvy roads, so dinner stays within a few km of the lodging.
         if (mountain && slot === "dinner") {
           return [
@@ -1662,6 +1678,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         return [
           { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 6, kmWeight: 1.2, near: nearBase ? base.geo : from, draw },
           { pool: D.places.restaurant, regions: mealRegions, score, maxKm: 15, kmWeight: 1.2, near: from, draw },
+          // Last resort for lunch: a waterfall with no restaurant around (Xaxim, Urubici) sends them back toward the town.
+          ...(mealReach > 0 && slot === "lunch" ? [{ pool: D.places.restaurant, regions: [base.region!, ...neighborsOf(base.region!)], score, maxKm: 22, kmWeight: 1.2, near: from, draw }] : []),
         ];
       }
     }
@@ -1670,7 +1688,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   /**
    * Points off for a meal that does not suit the hour or repeats a house (travel-critic, 13/12/2026): a hot dog stand
    * or a bakery for dinner, a place reviewed for lunch only at night, two units of the same chain in one trip. It is
-   * a weight, not a filter: in a town with nothing else open, it still beats an empty meal. New trips only (`var`).
+   * a weight, not a filter: in a town with nothing else open, it still beats an empty meal.
    */
   const misfit = (slot: Slot, p: Candidate): number => {
     const best = D.drafts.get(p.id)?.best_slots ?? [];
@@ -1786,15 +1804,30 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const curated = place.tags["roteirosc:why"];
     const lead = curated ?? D.drafts.get(place.id)?.why_templates[0];
     const kindPrefix = X.why.cuisine("");
-    return lead ? [lead, ...why.filter((w) => w !== lead && !(curated && w.startsWith(kindPrefix)))].slice(0, 4) : why;
+    return lead ? [lead, ...why.filter((w) => w !== lead && !(curated && w.startsWith(kindPrefix)) && !BARE_DISTANCE.test(w))].slice(0, 4) : why;
+  };
+
+  /** Runs `find` again with a wider reach while it comes back short (meals only). */
+  const widening = <T,>(role: Role, find: () => T, short: (found: T) => boolean): T => {
+    let found = find();
+    for (const reach of [1, 2] as const) {
+      if (role !== "meal" || !short(found)) break;
+      mealReach = reach;
+      found = find();
+    }
+    mealReach = 0;
+    return found;
   };
 
   /** Why a place the traveler put in a slot is not one we would pick: access, profile, closed, far. */
   const pinnedNotes = (slot: Slot, role: Role, p: Candidate, ctx: DayCtx, near: LatLng | null): string[] => {
     const draft = D.drafts.get(p.id);
     const blocked = draft ? draftBlocks(t, draft, fitOf(slot, p)) : null;
+    const fits = () => specFor(role, slot, ctx, near).some((sp) => sp.score(p) !== null);
+    // A meal found by the wider reach is ours too: after a "Trocar" it comes back as a pin.
+    if (widening(role, fits, (ok) => !ok)) return [];
     if (blocked) return [X.notes.blocked(blocked)];
-    if (!specFor(role, slot, ctx, near).some((sp) => sp.score(p) !== null)) return [X.notes.outside];
+    if (!fits()) return [X.notes.outside];
     return [];
   };
 
@@ -2151,8 +2184,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const beforeAfternoon = slot === "lunch" ? (byId.get(anchorAt.get(slotKey(index, "afternoon")) ?? "")?.geo ?? null) : null;
       // Hours between the last visit and dinner (Pomerode at 16h, dinner at 20h30, lodging 30 km away): home first.
       // After a sunset or a full-day park they go straight to dinner. Kept in `ctx`, so "Trocar" looks in the same place.
-      if (slot === "dinner") ctx.homeFirst = t.var && stops.length > 0 && !stops.some((s) => s.slot === "sunset" || s.fullDay);
-      add(slot, role, pick(specFor(role, slot, ctx, here), taken, beforeAfternoon));
+      if (slot === "dinner") ctx.homeFirst = stops.length > 0 && !stops.some((s) => s.slot === "sunset" || s.fullDay);
+      add(slot, role, widening(role, () => pick(specFor(role, slot, ctx, here), taken, beforeAfternoon), (p) => p === null));
     });
 
     // Suggested schedule: each stop starts at its anchor or when the traveler gets there, whichever is later.
@@ -2302,7 +2335,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const next = day.stops[k + 1]?.place.geo ?? null;
       const prev = stop.from;
       const elsewhere = (id: string) => id !== stop.place.id && used.has(id);
-      const options = rank(specFor(stop.role, stop.slot, ctx, prev), elsewhere, next, SWAP_OPTIONS);
+      const options = widening(stop.role, () => rank(specFor(stop.role, stop.slot, ctx, prev), elsewhere, next, SWAP_OPTIONS), (list) => list.length < 2);
       stop.alternatives = options.map((p) => p.id);
       stop.swapTo = cycle(options, stop.place.id);
     });
@@ -2456,6 +2489,9 @@ function beachWhy(t: TripParams, p: Candidate, region: RegionId, windFrom: strin
 }
 
 /** `prevSlot`: the stop before this meal that day (null: it starts from the lodging), so the distance names the right place. */
+/** "A 3,3 km do passeio da manhã": the travel leg above the card already says it, so it never follows a real reason. */
+const BARE_DISTANCE = /^A [\d,]+ km /;
+
 function restaurantWhy(t: TripParams, p: Candidate, prevSlot: Slot | null, near: { lat: number; lng: number }, nearLodging: boolean): string[] {
   const T = textOf(t.lang);
   const W = T.why;
@@ -2463,16 +2499,17 @@ function restaurantWhy(t: TripParams, p: Candidate, prevSlot: Slot | null, near:
   const cuisine = p.tags.cuisine;
   // A raw OSM value ("beef_bowl") never reaches the screen: without a translation, it is left out (13/12/2026).
   const kinds = [...new Set((cuisine ?? "").split(";").flatMap((c) => T.cuisine[c.trim()] ?? []))];
-  if (kinds.length) why.push(W.cuisine(kinds.join(", ")));
+  // Same reference as the travel leg drawn above the stop (the previous stop), so the numbers agree.
+  const km = Math.max(0.1, Math.round(haversineKm(near, p.geo) * 10) / 10);
+  const where = nearLodging ? W.nearLodging(km) : prevSlot === null ? W.kmFromLodging(km) : W.kmFrom(km, prevSlot === "morning");
+  // One line on the card, "Cozinha: pizza · a 0,8 km…": alone behind "Por que aqui?" neither is an argument (tech lead, 13/12/2026).
+  why.push(kinds.length ? `${W.cuisine(kinds.join(", "))} · ${where.charAt(0).toLowerCase()}${where.slice(1)}` : where);
   for (const style of t.comida) if (CUISINE_FOR[style]?.test(cuisine ?? "") && style !== "quiet") {
     why.push(W.food);
     break;
   }
-  const km = Math.max(0.1, Math.round(haversineKm(near, p.geo) * 10) / 10);
-  // Same reference as the travel leg drawn above the stop (the previous stop), so the numbers agree.
-  why.push(nearLodging ? W.nearLodging : prevSlot === null ? W.kmFromLodging(km) : W.kmFrom(km, prevSlot === "morning"));
   if (p.tags["diet:vegetarian"] === "yes" || p.tags["diet:vegetarian"] === "only") why.push(W.vegetarian);
-  return why.length ? why : [W.nearDay];
+  return why;
 }
 
 export const fmt = (value: number) => value.toLocaleString("pt-BR", { maximumFractionDigits: 0 });

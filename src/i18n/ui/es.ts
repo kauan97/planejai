@@ -571,6 +571,7 @@ export const ui: UiText = {
     whyHere: "¿Por qué acá?",
     moreWarnings: (n: number) => (n === 1 ? "1 aviso más" : `${n} avisos más`),
     photo: "Ver foto",
+    hoursOnly: "Horario",
     photoCredit: "Crédito de la foto",
     photoBy: (author: string) => `Foto: ${author} ·`,
     option: (n: number, total: number) => `opción ${n} de ${total}`,

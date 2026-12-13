@@ -11,8 +11,8 @@ import type { ContentBlock, ContentPage } from "./schema";
 /** The example itinerary of a "roteiro" block (the guide page shows it; its stops count in the reading time). */
 export function exampleTrip(destino: DestinationId, b: Extract<ContentBlock, { tipo: "roteiro" }>) {
   const group = b.perfil === "familia" ? { adultos: 2, criancas: [6, 9] } : b.perfil === "amigos" ? { adultos: 4, criancas: [] } : { adultos: 2, criancas: [] };
-  // `var`: the meal rules of new itineraries; `noDraw`: the page always shows the best house, not a drawn one.
-  const trip: TripParams = { ...DEFAULTS, var: true, destino, de: DESTINATIONS[destino].ibge[0]!, dias: b.dias, mes: b.mes, ...group };
+  // `noDraw`: the page always shows the best house, not a drawn one.
+  const trip: TripParams = { ...DEFAULTS, destino, de: DESTINATIONS[destino].ibge[0]!, dias: b.dias, mes: b.mes, ...group };
   const version = buildVersions(trip)[0]!;
   return { perfil: b.perfil, trip, version, itinerary: buildItinerary(trip, version, { noDraw: true }) };
 }

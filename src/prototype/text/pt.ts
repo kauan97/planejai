@@ -166,11 +166,10 @@ export const pt = {
     cuisine: (list: string) => `Cozinha: ${list}`,
     food: "Combina com o jeito que vocês gostam de comer",
     cuisineAsked: (kind: string) => `Vocês pediram ${kind}`,
-    nearLodging: "Perto da sua hospedagem, para jantar sem pegar estrada de novo",
+    nearLodging: (value: number) => `A cerca de ${km(value)} km da sua hospedagem, para jantar sem pegar estrada de novo`,
     kmFrom: (value: number, lunch: boolean) => `A ${km(value)} km ${lunch ? "do passeio da manhã" : "do programa anterior"}`,
     kmFromLodging: (value: number) => `A ${km(value)} km da hospedagem`,
     vegetarian: "Tem opção vegetariana (OpenStreetMap)",
-    nearDay: "Perto do roteiro do dia",
   },
   /** Why a draft rules a place out (affinity.ts), shown inside a note. */
   blocks: {

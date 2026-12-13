@@ -7,7 +7,6 @@ import type { TripParams } from "./params";
 export const DEFAULTS: TripParams = {
   destino: "florianopolis",
   rec: false,
-  var: false,
   com: undefined,
   de: "3550308",
   adultos: 2,

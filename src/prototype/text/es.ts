@@ -204,11 +204,10 @@ export const es: DomainText = {
     cuisine: (list: string) => `Cocina: ${list}`,
     food: "Va con la forma en que les gusta comer",
     cuisineAsked: (kind: string) => `Pidieron ${kind}`,
-    nearLodging: "Cerca de tu alojamiento, para cenar sin manejar de noche",
+    nearLodging: (value: number) => `A unos ${km(value)} km de tu alojamiento, para cenar sin manejar mucho de noche`,
     kmFrom: (value: number, lunch: boolean) => `A ${km(value)} km ${lunch ? "del paseo de la mañana" : "de la actividad anterior"}`,
     kmFromLodging: (value: number) => `A ${km(value)} km del alojamiento`,
     vegetarian: "Tiene opción vegetariana (OpenStreetMap)",
-    nearDay: "Cerca del recorrido del día",
   },
   blocks: {
     minAge: (age: number) => `edad mínima ${age}`,

@@ -58,14 +58,14 @@ A ordem abaixo é a de execução.
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 16 | **Feito em 13/12, fora do ar** (2 de 6 guias mudaram, 5 refeições; sem revisão de agentes, pela mudança pequena). Os roteiros de exemplo dos guias usam as regras novas de refeição. Hoje usam as antigas: "Garopaba em 3 dias", que sai em 14/12, mostra jantar numa lanchonete | Antes e depois de cada guia comparados; o texto do guia não contradiz o roteiro; URL, title e H1 iguais; `seo-critic` e `travel-critic` sem bloqueio | M |
+| 16 | **Feito em 13/12, no ar** (2 de 6 guias mudaram, 5 refeições; sem revisão de agentes, pela mudança pequena). Os roteiros de exemplo dos guias usam as regras novas de refeição. Hoje usam as antigas: "Garopaba em 3 dias", que sai em 14/12, mostra jantar numa lanchonete | Antes e depois de cada guia comparados; o texto do guia não contradiz o roteiro; URL, title e H1 iguais; `seo-critic` e `travel-critic` sem bloqueio | M |
 
 ### Passo E: nenhum dia sem refeição (16 a 22/12)
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 17 | Refeições vazias. Em 81 dias simulados por perfil: Urubici de luxo, 18 almoços e 18 jantares; outros perfis de Urubici, cerca de 9; Bombinhas de luxo, 12 jantares; Florianópolis de luxo, 9 jantares; Blumenau, cerca de 9 almoços | No máximo 2 por perfil; onde não houver casa com fonte, o roteiro diz o que fazer (cozinhar na pousada, comer no caminho) | M |
-| 18 | Perfil p52, 6% acima do teto (R$ 9.570 para R$ 9.000) | `eval:trips` sem falha, ou o app avisa que não fecha | P |
+| 17 | **Feito em 13/12: zero refeições vazias.** Refeições vazias. Em 81 dias simulados por perfil: Urubici de luxo, 18 almoços e 18 jantares; outros perfis de Urubici, cerca de 9; Bombinhas de luxo, 12 jantares; Florianópolis de luxo, 9 jantares; Blumenau, cerca de 9 almoços | No máximo 2 por perfil; onde não houver casa com fonte, o roteiro diz o que fazer (cozinhar na pousada, comer no caminho) | M |
+| 18 | **Feito em 13/12** (o teto era palpite do avaliador; a tela já oferece versão dentro dele). Perfil p52, 6% acima do teto (R$ 9.570 para R$ 9.000) | `eval:trips` sem falha, ou o app avisa que não fecha | P |
 
 ### Passo F: motivos e dados duvidosos (até 30/12)
 

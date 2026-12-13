@@ -8,7 +8,7 @@ import { DEFAULTS, tripQuery } from "./query";
 import { decodeTrip } from "./trip";
 
 const ORIGINS = ["3550308", "3304557", "3106200", "4106902", "4314902", "5300108", "4209102", "4204202", "3509502", "4113700"];
-const trip = (over: Partial<TripParams>): TripParams => ({ ...DEFAULTS, var: true, ...over });
+const trip = (over: Partial<TripParams>): TripParams => ({ ...DEFAULTS, ...over });
 const build = (t: TripParams): Itinerary => buildItinerary(t, buildVersions(t)[0]!, { today: "2026-11-09" });
 const meals = (it: Itinerary) => it.days.flatMap((d) => d.stops.filter((s) => s.role === "meal"));
 const ids = (it: Itinerary) => meals(it).map((s) => s.place.id).join();
@@ -24,13 +24,6 @@ describe("restaurants drawn among almost equal ones (docs/desenho-variedade-rest
       const t = trip({ destino });
       expect(ids(build(decodeTrip(new URLSearchParams(tripQuery(t)))))).toBe(ids(build(t)));
     }
-  });
-
-  it("links without the mark do not change with it: no draw, whatever the origin", () => {
-    // By car from two neighbor towns of the same region: without the draw, only the trip's facts decide.
-    const at = (de: string, on: boolean) => ids(build(trip({ destino: "bombinhas", de, chegada: "own_car", var: on })));
-    expect(at("4106902", false)).toBe(at("4113700", false));
-    expect(at("4106902", true)).not.toBe(at("4113700", true));
   });
 
   it("similar trips from ten cities do not get the same meals", () => {
@@ -152,6 +145,48 @@ describe("snacks and coffee shops, and the example itinerary of a guide (13/12/2
       const dinners = meals(exampleTrip(p.destino as never, b).itinerary).filter((s) => s.slot === "dinner");
       expect(dinners.map((s) => s.place.name).filter((n) => /lanche|\bdog\b|padaria/i.test(n) || coffee.test(n)), `${p.destino}/${p.pagina}`).toEqual([]);
     }
+  });
+});
+
+describe("\"Por que aqui?\" only with a real reason (tech lead, 13/12/2026)", () => {
+  it("a bare distance never follows another reason, and kind of food and distance share one line", () => {
+    for (const destino of DESTINATION_IDS)
+      for (const de of ORIGINS)
+        for (const s of meals(build(trip({ destino, de })))) {
+          expect(s.why.length, s.place.id).toBeGreaterThan(0);
+          expect(s.why.slice(1).filter((w) => /^A [\d,]+ km /.test(w)), s.place.id).toEqual([]);
+          const kind = s.why.find((w) => w.startsWith("Cozinha:"));
+          if (kind) expect(kind, s.place.id).toMatch(/ · a .*km /);
+        }
+  });
+});
+
+describe("no planned meal is left empty (13/12/2026)", () => {
+  const GROUPS: Partial<TripParams>[] = [{}, { criancas: [4, 9] }, { idosos: 2 }, { categoria: "luxo", ocasiao: "honeymoon" }, { categoria: "economico" }];
+  it("every version of every city has lunch and dinner on the days that plan them", () => {
+    const empty: string[] = [];
+    for (const destino of DESTINATION_IDS)
+      for (const over of GROUPS)
+        for (const mes of [1, 4, 7])
+          for (const dias of [3, 5]) {
+            const t = trip({ destino, mes, dias, ...over });
+            for (const v of buildVersions(t))
+              for (const d of buildItinerary(t, v, { today: "2026-11-09" }).days)
+                for (const slot of ["lunch", "dinner"] as const)
+                  if (d.slots.includes(slot) && !d.stops.some((s) => s.slot === slot || (slot === "lunch" && s.fullDay))) empty.push(`${destino} ${v.id} ${JSON.stringify(over)} mês ${mes}, dia ${d.number} de ${dias}: ${slot}`);
+          }
+    expect(empty).toEqual([]);
+  }, 60_000);
+
+  it("a meal found farther away is not flagged as outside our suggestions after a swap", async () => {
+    const { pinsOf } = await import("./engine");
+    const t = trip({ destino: "urubici", dias: 5, mes: 1 });
+    const v = buildVersions(t).find((x) => x.id === "refugio")!;
+    const first = buildItinerary(t, v, { today: "2026-11-09" });
+    const again = buildItinerary(t, v, { today: "2026-11-09", pins: pinsOf(first) });
+    expect(ids(again)).toBe(ids(first));
+    const outside = /^Escolha sua, fora das nossas/;
+    expect(meals(again).flatMap((s) => s.notes).filter((n) => outside.test(n))).toEqual([]);
   });
 });
 

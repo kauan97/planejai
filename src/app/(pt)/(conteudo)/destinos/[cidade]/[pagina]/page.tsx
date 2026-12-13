@@ -479,7 +479,7 @@ function Block({ id, block, destino, city, first, trip, cover }: { id: string; b
 /** The engine's example itinerary of a "N dias" page: day by day, a photo per day when one is good, the rain plan. */
 function ExampleItinerary({ id, block, destino, trip }: { id: string; block: Extract<ContentBlock, { tipo: "roteiro" }>; destino: DestinationId; trip: ExampleTrip }) {
   const { itinerary, version } = trip;
-  const planner = `/planejar?${tripQuery({ ...trip.trip, de: DEFAULTS.de, var: false })}`;
+  const planner = `/planejar?${tripQuery({ ...trip.trip, de: DEFAULTS.de })}`;
   return (
     <section className={s.contentText}>
       <h2 id={id} className={s.contentH2}>

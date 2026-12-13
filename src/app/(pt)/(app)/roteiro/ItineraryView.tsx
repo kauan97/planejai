@@ -4020,7 +4020,8 @@ function StopView({
   // Opening hours: a warning (closed, or "back before dark" on a trail) stays visible; plain hours go in "Por que aqui?".
   const warnHours =
     Boolean(stop.hoursNote) && (stop.closedAtStart || place.kind === "trail");
-  const quietHours = Boolean(stop.hoursNote) && !warnHours;
+  // "Confira o horário" is no reason to open a panel: it only joins a real one (tech lead, 13/12/2026).
+  const quietHours = Boolean(stop.hoursNote) && !warnHours && (moreWhy.length > 0 || Boolean(place.tags.opening_hours));
   // One warning on the card (tech lead, 13/12/2026): closed at that time first, then the engine's order (what can
   // spoil the visit first); the others go inside "Por que aqui?", which says how many there are.
   const hoursWarning = warnHours ? [{ text: stop.hoursNote, icon: "clock" as const, strong: stop.closedAtStart }] : [];
@@ -4090,7 +4091,7 @@ function StopView({
         {(moreWhy.length > 0 || image || quietHours || moreWarnings.length > 0) && (
           <details className={s.stopMore}>
             <summary>
-              {moreWhy.length > 0 || quietHours || moreWarnings.length > 0 ? X.whyHere : X.photo}
+              {moreWhy.length > 0 || moreWarnings.length > 0 ? X.whyHere : quietHours ? X.hoursOnly : X.photo}
               {moreWarnings.length > 0 && ` ${X.moreWarnings(moreWarnings.length)}`}
             </summary>
             {moreWarnings.length > 0 && <ul className={s.reasons}>{moreWarnings.map(warningLine)}</ul>}
