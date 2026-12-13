@@ -69,6 +69,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (9): roteiros de exemplo dos guias com as regras novas (na `main` local, fora do ar)
+
+- **Guias:** os 6 roteiros de exemplo usam as regras novas de refeição (`var`), mas sem sorteio e sem o limite do prato típico (`noDraw` em `BuildOptions`). Os dois existem para espalhar viajantes entre as casas; a página mostra um exemplo só, e com eles a Ozzy Dog e a Toco Dog entravam no almoço.
+- **O que mudou:** 2 de 6 guias, 5 refeições. Garopaba em 3 dias trocou o jantar na Gaudério Lanches pelo Z12 Sushi; Florianópolis em 5 dias trocou 4 refeições. Nenhum texto contradiz o roteiro; URL, title e H1 iguais.
+- **No app:** o sorteio não troca mais um restaurante por lanchonete ou cafeteria, e cafeteria (`isCoffeeHouse`) perde pontos no jantar (a Havanna aparecia em Jurerê). Links novos (`var=1`) já abertos podem mudar uma refeição; os antigos, não.
+
 ### 13/12/2026 (8): Bombinhas, Urubici, Balneário e Florianópolis curadas; limite do prato típico (no ar desde 13/12)
 
 - **Dados:** `cuisine-curated.json` nas quatro cidades (7 casas em Bombinhas, 9 em Urubici e São Joaquim, 4 em Balneário, 6 em Florianópolis), com horários em `HOURS_OVERRIDES`. Onde as fontes divergem, só as horas em que concordam. Quase todas as fontes são agregadores; nada foi confirmado com a casa.

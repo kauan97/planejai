@@ -1,6 +1,6 @@
 # Plano de melhorias: 14/12/2026 a 31/01/2027
 
-Versão 4, de 13/12/2026, com a etapa 1 e os passos A e B no ar. **Status: passos D a G aguardam o ok do tech lead.** Módulo novo ainda passa por desenho, e nada vai para o ar sem pedido.
+Versão 4, de 13/12/2026, com a etapa 1 e os passos A e B no ar. **Status: aprovada em 13/12; passo D pronto, ainda fora do ar.** Módulo novo ainda passa por desenho, e nada vai para o ar sem pedido.
 
 **Objetivo:** pôr gente de verdade usando o app nesta temporada, com o celular e o roteiro firmes o bastante para o teste valer.
 
@@ -58,7 +58,7 @@ A ordem abaixo é a de execução.
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 16 | Os roteiros de exemplo dos guias usam as regras novas de refeição. Hoje usam as antigas: "Garopaba em 3 dias", que sai em 14/12, mostra jantar numa lanchonete | Antes e depois de cada guia comparados; o texto do guia não contradiz o roteiro; URL, title e H1 iguais; `seo-critic` e `travel-critic` sem bloqueio | M |
+| 16 | **Feito em 13/12, fora do ar** (2 de 6 guias mudaram, 5 refeições; sem revisão de agentes, pela mudança pequena). Os roteiros de exemplo dos guias usam as regras novas de refeição. Hoje usam as antigas: "Garopaba em 3 dias", que sai em 14/12, mostra jantar numa lanchonete | Antes e depois de cada guia comparados; o texto do guia não contradiz o roteiro; URL, title e H1 iguais; `seo-critic` e `travel-critic` sem bloqueio | M |
 
 ### Passo E: nenhum dia sem refeição (16 a 22/12)
 

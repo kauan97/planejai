@@ -1008,6 +1008,13 @@ const SNACK_NAME = /dog\b|\bdogao|\blanches?\b|\blanchonete|\bpaste(l|lao|laria|
 const SWEET_NAME = /\bacai(go|teria|ts)?\b|\bsorvet|\bgelat/;
 /** Beach clubs: a summer party by day, not a meal in the low season nor with children (13/12/2026). */
 const BEACH_CLUB = /\bbeach club\b|cafe de la musique|\bammo beach\b/;
+/** A coffee shop (not a bistro, a "café e restaurante" nor a colonial café): fine by day, not a dinner (13/12/2026). */
+const COFFEE_NAME = /\bcafe(s|teria|haus|zao|cito)?\b|\bcoffe+\b|\bkaffee\b|\bhavanna\b|\bconfeitaria\b/;
+const ALSO_MEALS = /restaurante|bistro|crep|pizz|burg|grill|buffet|gastro|colonial|\bbar\b/;
+const isCoffeeHouse = (p: Candidate) => {
+  const name = plainName(p.name);
+  return (COFFEE_NAME.test(name) && !ALSO_MEALS.test(name)) || /^(coffee|coffee_shop)$/.test(p.tags.cuisine ?? "");
+};
 /** The house's name without the kind of place: "Restaurante Casa do Camarão" and "Casa do Camarão - Centro". */
 const brandOf = (name: string) => plainName(name).replace(/\b(restaurante|pizzaria|churrascaria|bar|grill)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const sameBrand = (a: string, b: string) => b.length >= 6 && (a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `));
@@ -1417,6 +1424,8 @@ export type BuildOptions = {
   pins?: Pins;
   /** ISO date used to pick dates when only the month is given (injectable for tests). */
   today?: string;
+  /** Guides: always the best meal of each slot. The draw and the limit of the city's dish spread travelers among houses; a page has one example. */
+  noDraw?: boolean;
 };
 
 /** The curated day trip of the current destination with this place, if any (destinations.ts `dayTrips`). */
@@ -1458,7 +1467,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
    * limit, every trip to Urubici went through the same four trout and fondue houses.
    */
   let signatureMeals = 0;
-  const signatureFull = () => t.var && signatureMeals >= Math.max(2, Math.ceil(t.dias / 2));
+  const signatureFull = () => t.var && !options.noDraw && signatureMeals >= Math.max(2, Math.ceil(t.dias / 2));
   const cuisineUses = new Map<string, number>();
   // "O que vocês gostam de comer" (09/12/2026): one dinner a day follows the taste, on at most half of the nights,
   // so a family that loves sushi does not get sushi every night. `dayNow` is the day being built.
@@ -1640,7 +1649,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
           const s = open(p) ? restaurantScore(t, p, slot, tightBudget, likedOpen(slot), signatureFull()) : null;
           return withBase(slot, p, s === null ? null : s - repeat(p) - (t.var ? misfit(slot, p) : 0));
         };
-        const draw = t.var ? drawMeals(slot) : undefined;
+        const draw = t.var && !options.noDraw ? drawMeals(slot) : undefined;
         // Mountain nights: frost and fog on curvy roads, so dinner stays within a few km of the lodging.
         if (mountain && slot === "dinner") {
           return [
@@ -1672,7 +1681,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const other = id === p.id ? undefined : byId.get(id);
       return other?.kind === "restaurant" && sameBrand(brand, brandOf(other.name));
     });
-    return (sweet || (snack && (slot === "dinner" || version.category === "luxo")) ? 8 : 0) + (slot === "dinner" && best.length > 0 && !best.includes("dinner") ? 8 : 0) + (sameHouse ? 12 : 0) + (BEACH_CLUB.test(plainName(p.name)) && (t.criancas.length > 0 || month > 3 && month < 12) ? 8 : 0);
+    return (sweet || (snack && (slot === "dinner" || version.category === "luxo")) ? 8 : 0) + (slot === "dinner" && (best.length > 0 ? !best.includes("dinner") : isCoffeeHouse(p)) ? 8 : 0) + (sameHouse ? 12 : 0) + (BEACH_CLUB.test(plainName(p.name)) && (t.criancas.length > 0 || month > 3 && month < 12) ? 8 : 0);
   };
 
   /**
@@ -1694,8 +1703,11 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       ];
     };
     const best = wanted(top.place);
+    // Nor does the draw trade a restaurant for a hot dog stand or a coffee shop (Balneário and Jurerê, 13/12/2026).
+    const light = (p: Candidate) => isSnackHouse(p) || isCoffeeHouse(p);
     const asGood = (p: Candidate) => {
       const own = wanted(p);
+      if (light(p) && !light(top.place)) return false;
       return best.every((yes, i) => !yes || own[i]);
     };
     const km = (p: Candidate) => (near ? haversineKm(near, p.geo) : 0);

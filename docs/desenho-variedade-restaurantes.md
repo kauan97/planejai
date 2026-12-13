@@ -15,7 +15,7 @@ O motor sempre pega o restaurante de maior nota perto do programa. Como a nota d
 
 ## Links antigos
 
-Os roteiros novos levam `var=1` no endereço. Sem essa marca, o motor decide como hoje, e links e viagens salvas abrem o mesmo roteiro de antes. Os roteiros dos guias também ficam sem a marca, para não mudar página já indexada.
+Os roteiros novos levam `var=1` no endereço. Sem essa marca, o motor decide como hoje, e links e viagens salvas abrem o mesmo roteiro de antes. Os roteiros dos guias usam as regras novas desde 13/12/2026, sem o sorteio nem o limite do prato típico (`noDraw`).
 
 ## Como validar
 

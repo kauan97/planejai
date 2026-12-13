@@ -123,6 +123,38 @@ describe("restaurants drawn among almost equal ones (docs/desenho-variedade-rest
   });
 });
 
+describe("snacks and coffee shops, and the example itinerary of a guide (13/12/2026)", () => {
+  const coffee = /havanna|coffee|cafeteria|confeitaria/i;
+  it("no coffee shop for dinner and no hot dog stand drawn for lunch in the cities with many houses", () => {
+    for (const destino of ["florianopolis", "balneario-camboriu", "blumenau"] as const)
+      for (const de of ORIGINS)
+        for (const dias of [3, 5]) {
+          const all = meals(build(trip({ destino, de, dias, criancas: [6, 9] })));
+          expect(all.filter((s) => s.slot === "dinner" && coffee.test(s.place.name)).map((s) => s.place.name), `${destino} ${de}`).toEqual([]);
+          expect(all.filter((s) => /\bdog\b/i.test(s.place.name)).map((s) => s.place.name), `${destino} ${de}`).toEqual([]);
+        }
+  });
+
+  it("without the draw, the origin of a neighbor town does not change the meals", () => {
+    const at = (de: string) => {
+      const t = trip({ destino: "bombinhas", de, chegada: "own_car" });
+      return ids(buildItinerary(t, buildVersions(t)[0]!, { today: "2026-11-09", noDraw: true }));
+    };
+    expect(at("4106902")).toBe(at("4113700"));
+  });
+
+  it("every guide's example itinerary has no snack bar for dinner", async () => {
+    const { ALL_CONTENT_PAGES } = await import("../content/pages");
+    const { exampleTrip } = await import("../content/guide-minutes");
+    const guides = ALL_CONTENT_PAGES.flatMap((p) => p.blocos.flatMap((b) => (b.tipo === "roteiro" ? [{ p, b }] : [])));
+    expect(guides.length).toBeGreaterThanOrEqual(6);
+    for (const { p, b } of guides) {
+      const dinners = meals(exampleTrip(p.destino as never, b).itinerary).filter((s) => s.slot === "dinner");
+      expect(dinners.map((s) => s.place.name).filter((n) => /lanche|\bdog\b|padaria/i.test(n) || coffee.test(n)), `${p.destino}/${p.pagina}`).toEqual([]);
+    }
+  });
+});
+
 describe("price and distance of a meal (travel-critic, 13/12/2026)", () => {
   it("the luxury range only on a place reviewed as luxury; a snack bar stays cheap", () => {
     const luxury = placePrice({ kind: "restaurant", id: "sem-rascunho", name: "Restaurante X", tags: {} } as never, "luxo");
