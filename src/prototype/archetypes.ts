@@ -13,6 +13,8 @@ export type Archetype = {
   title: string;
   /** Neighborhood slug, or `region:<id>` for a rural base. */
   base: string;
+  /** Region of the base neighborhood when its id is not the region's: the cost of a city whose data is not loaded needs it (mainVersionCost). */
+  baseRegion?: string;
   pitch: string;
   score: (t: TripParams) => number;
   /** Example nightly price relative to the category average (Jurerê costs more than Campeche). */
@@ -198,6 +200,7 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       id: "silveira",
       title: "Surfe e trilhas no Silveira",
       base: "prainha-do-silveira",
+      baseRegion: "centro",
       pitch: "Ondas do Silveira, trilha da Praia da Gamboa e a Ferrugem perto para a noite",
       score: (t) => pts(has(t.lugares, "beach_lively"), 2) + pts(has(t.lugares, "nature"), 2) + pts(t.ocasiao === "friends", 2) + pts(t.ritmo === "intense", 1) + pts(t.noite.includes("party"), 1) - pts(hasSmallKids(t), 3),
     },

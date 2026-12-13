@@ -24,7 +24,11 @@ export function PlanejarClient() {
   const params = useSearchParams();
   const { lang, t, path } = useI18n();
   const raw = Object.fromEntries(params);
-  const decoded = withLang(decodeTrip(raw), lang);
+  const fromUrl = withLang(decodeTrip(raw), lang);
+  // Back from a trip whose city we picked: the form shows "Me recomende" again, unless the traveler already tied the
+  // trip to that city (a place they do not want to miss, or their own hotel).
+  const reopen = fromUrl.rec && !fromUrl.quero.length && !fromUrl.hosp;
+  const decoded: TripParams = { ...fromUrl, rec: false, ...(reopen ? { destino: "auto" as const } : {}) };
   // No origin yet: each language starts from its main market (Spanish: Buenos Aires).
   const trip: TripParams = raw.de ? decoded : { ...decoded, de: DEFAULT_ORIGIN_OF[lang] };
   // Funnel: the form was opened (once per tab; the destination may still be "auto").

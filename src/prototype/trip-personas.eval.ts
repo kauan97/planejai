@@ -5,6 +5,7 @@
  * Run: npm run eval:trips
  */
 import cases from "./__fixtures__/trip-personas.json";
+import { chooseDestination } from "./choose-destination";
 import { budgetPlan, buildItinerary, buildVersions, itineraryCosts, placePrice, type Itinerary, type Version } from "./engine";
 import { localFactsOf } from "./local-facts";
 import type { TripParams } from "./params";
@@ -38,7 +39,8 @@ export type CaseResult = { c: TripCase; trip: TripParams; versions: Version[]; i
 const fmt = (n: number) => `R$ ${Math.round(n).toLocaleString("pt-BR")}`;
 
 export function runCase(c: TripCase): CaseResult {
-  const trip = { ...DEFAULTS, ...c.params } as TripParams;
+  const asked = { ...DEFAULTS, ...c.params } as TripParams;
+  const trip: TripParams = asked.destino === "auto" ? { ...asked, destino: chooseDestination(asked, true).id, rec: true } : asked;
   const versions = buildVersions(trip);
   const v = versions[0]!;
   const itinerary = buildItinerary(trip, v, { today: "2026-11-09" });

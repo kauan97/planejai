@@ -1,5 +1,6 @@
 "use client";
 
+import { LISTED_IDS, type DestinationId } from "@/data/destinations";
 import { rememberOriginal } from "../../roteiro/original-trip";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { tripQuery } from "@/prototype/query";
+import { chooseDestination, cityReason } from "@/prototype/choose-destination";
 import { destinoOf, recommendDestination } from "@/prototype/recommend";
 import { Icon, type IconName } from "../../_ui/Icon";
 import { Mascot } from "../../_ui/Mascot";
@@ -25,7 +27,12 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   const S = t.suggestions;
   const trip = withLang(decodeTrip(raw), lang);
   const destino = destinoOf(trip);
-  const recommended = trip.destino === "auto" ? recommendDestination(trip) : null;
+  // "Me recomende": chosen at "Montando" (rec=1); an old link with destino=auto keeps the old rules and wording.
+  const choice = trip.rec ? chooseDestination({ ...trip, destino: "auto" }, true) : null;
+  // The trip changed since the choice (a budget exit): keep the city, with no word on what the budget did.
+  const current = choice?.id === destino ? choice : null;
+  const reason = trip.rec ? cityReason(trip, destino) : trip.destino === "auto" ? recommendDestination(trip).reason : null;
+  const placeName = (id: DestinationId) => (id === "urubici" ? S.serra : destinationOf(id).name);
   const versions = buildVersions(trip);
   // Card price = the itinerary's own estimate (same number the roteiro shows before any edit).
   // Combined trip: each card is the whole trip with that version in the first city (combo.ts).
@@ -45,34 +52,54 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
   useEffect(() => {
     track("sugestoes", destino, `sugestoes:${destino}:${trip.dias}`);
   }, [destino, trip.dias]);
+  const cardFits = Boolean(plan && current?.fits && cost(best).total <= plan.budget);
+  // Came from "Prefere X?": the way back to the city we had picked (`ou`, only on this screen).
+  const before = LISTED_IDS.find((id) => id === raw.ou && id !== destino) ?? null;
+  const other = before ?? current?.second ?? null;
   const maxLine = plan ? Math.max(plan.budget, plan.floor.total) : 1;
 
   return (
     <div className={s.stackLg}>
-      {over && plan ? (
-        <Mascot mood="worried">
-          {plan.firm
-            ? S.firm(fmt(plan.budget), t.common.people(people), trip.dias, dest.shortName, origin.name, fmt(plan.floor.total))
-            : S.tightOwl(fmt(plan.floor.total), fmt(plan.budget))}
-        </Mascot>
-      ) : (
-        <Mascot mood="wave">
-          {recommended ? (
-            <>
-              {S.picked[0]}
-              <strong>{dest.name}</strong>
-              {S.picked[1]}
-              {recommended.reason.charAt(0).toLowerCase() + recommended.reason.slice(1)}
-              {S.picked[2]}
-            </>
-          ) : (
-            <>
-              {S.three(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : versions.some((v) => townOf(destino, v.region) !== townOf(destino, versions[0]!.region)) ? S.serra : dest.shortName)}
-              <strong>{best.title}</strong>.
-            </>
-          )}
-        </Mascot>
-      )}
+      <div className={s.stackSm}>
+        {over && plan ? (
+          <Mascot mood="worried">
+            {plan.firm
+              ? S.firm(fmt(plan.budget), t.common.people(people), trip.dias, dest.shortName, origin.name, fmt(plan.floor.total))
+              : S.tightOwl(fmt(plan.floor.total), fmt(plan.budget))}
+          </Mascot>
+        ) : (
+          <Mascot mood="wave">
+            {reason ? (
+              <>
+                {S.picked[0]}
+                <strong>{dest.name}</strong>
+                {S.picked[1]}
+                {reason.charAt(0).toLowerCase() + reason.slice(1)}
+                {/* Only with the card's own price inside the budget: what the owl says must match what is on screen. */}
+                {plan && cardFits && S.pickedFits(fmt(plan.budget))}
+                {plan && cardFits && current?.overBudget && S.pickedOver(placeName(current.overBudget))}
+                {/* The first card already says "Mais a sua cara"; old links keep their sentence. */}
+                {trip.rec ? "." : S.picked[2]}
+              </>
+            ) : (
+              <>
+                {S.three(trip.com && combos.get(best.id) ? combos.get(best.id)!.combo.legs.map((l) => l.name).join(" + ") : versions.some((v) => townOf(destino, v.region) !== townOf(destino, versions[0]!.region)) ? S.serra : dest.shortName)}
+                <strong>{best.title}</strong>.
+              </>
+            )}
+          </Mascot>
+        )}
+
+        {other && (before || !over) && (
+          <Link
+            className={`${s.linkBtn} ${s.tapTarget}`}
+            href={`${path("/planejar/sugestoes")}?${tripQuery({ ...trip, destino: other, rec: Boolean(before), quero: [], hosp: undefined }, before ? {} : { ou: destino })}`}
+            transitionTypes={[before ? "back" : "forward"]}
+          >
+            {before ? S.secondBack(placeName(other)) : S.second(placeName(other))}
+          </Link>
+        )}
+      </div>
 
       <header className={s.stackSm}>
         <h1 className={s.h2}>{over ? S.overTitle(dest.shortName) : S.title}</h1>

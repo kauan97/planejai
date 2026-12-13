@@ -29,24 +29,26 @@ export function useDestinationReady(destino: DestinationId, de: string): Destina
       alive = false;
     };
   }, [destino, origin]);
-  return state;
+  // Another city on the same screen ("Trocar por…", the second option of "Me recomende"): this render comes before
+  // the effect, with the old "ready", and the engine would throw without the new city's data (13/12/2026).
+  return state === "ready" && !ready() ? "loading" : state;
 }
 
-/** Only the origin's state shard (a few KB): the "Montando" screen shows the distance with it. */
-export function useOriginReady(de: string): boolean {
+/** Only the origin's state shard (a few KB): "Montando" shows the distance, and "Me recomende" compares costs, with it. */
+export function useOriginState(de: string): DestinationState {
   const origin = normalizeOriginId(de);
-  const [ready, setReady] = useState(() => originById(origin) !== null);
+  const [state, setState] = useState<DestinationState>(() => (originById(origin) !== null ? "ready" : "loading"));
   useEffect(() => {
     let alive = true;
-    setReady(originById(origin) !== null);
+    setState(originById(origin) !== null ? "ready" : "loading");
     loadOriginClient(origin)
-      .then(() => alive && setReady(true))
-      .catch(() => {});
+      .then(() => alive && setState("ready"))
+      .catch(() => alive && setState("failed"));
     return () => {
       alive = false;
     };
   }, [origin]);
-  return ready;
+  return state === "ready" && originById(origin) === null ? "loading" : state;
 }
 
 /** After this, a slow connection gets a word and a way out instead of an endless skeleton. */

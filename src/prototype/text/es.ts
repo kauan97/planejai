@@ -347,6 +347,16 @@ export const es: DomainText = {
     winterNoCar: "La sierra pide auto. Sin él, Blumenau tiene cultura y comida alemana, centro a pie y autos por aplicación",
     calm: "Mar calmo, agua clara y playas cerca unas de otras, sin traslados largos",
     variety: "La mayor variedad: más de 40 playas, senderos, gastronomía y vida nocturna",
+    city: {
+      florianopolis: "Más de 40 playas, senderos, gastronomía y vida nocturna",
+      urubici: "Miradores, cascadas y el aire fresco de la sierra",
+      "balneario-camboriu": "Playa en el centro, restaurantes cerca y paseos a pocos minutos unos de otros",
+      blumenau: "Cultura y comida alemana, con Pomerode al lado",
+      garopaba: "Playas rodeadas de naturaleza, del pueblo a la Praia do Rosa",
+    },
+    whales: "Temporada de ballenas francas y playas rodeadas de naturaleza, del pueblo a la Praia do Rosa",
+    kidsBc: "Playa en el centro, paseo en teleférico y el Beto Carrero World cerca, buenos para los chicos",
+    noCar: ", y podés moverte en colectivo o con autos por aplicación",
   },
   beachAccess: {
     florianopolis: {

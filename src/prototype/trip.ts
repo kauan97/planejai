@@ -96,6 +96,7 @@ export function decodeTrip(search: Raw | URLSearchParams): TripParams {
   const budget = flat.orcamento === undefined ? undefined : Number(flat.orcamento);
   return {
     destino: oneOf(flat.destino, ["auto", ...DESTINATION_IDS] as const, "florianopolis"),
+    rec: flat.rec === "1",
     com: (DESTINATION_IDS as readonly string[]).includes(flat.com ?? "") ? (flat.com as DestinationId) : undefined,
     de: normalizeOriginId(flat.de),
     adultos: int(flat.adultos, 1, 12, 2),

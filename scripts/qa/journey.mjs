@@ -168,6 +168,22 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: times === 2, detail: `${times} campos de horário` };
   });
 
+  // "Me recomende" (13/12/2026): the city is picked once, at Montando, and the second option is one tap away.
+  const REC = "destino=auto&de=4113700&dias=5&mes=6&orcamento=4000&categoria=economico&lugares=gastronomy,nature";
+  await b.go(`/planejar/montando?${REC}`, 1000);
+  await b.until(`location.pathname.endsWith("/sugestoes") && /Escolhi/.test(document.querySelector("main")?.innerText ?? "")`, 25000);
+  await check(b, "Me recomende: cidade dentro do orçamento, fixa na URL", async () => {
+    const text = await b.ev(`document.querySelector("main").innerText`);
+    return { ok: text.includes("Escolhi Florianópolis") && (await b.ev(`new URLSearchParams(location.search).get("rec") === "1" && !location.search.includes("auto")`)), detail: text.slice(0, 120) };
+  });
+  await b.ev(`[...document.querySelectorAll("main a")].find((a) => a.textContent.startsWith("Prefere"))?.click()`);
+  await b.until(`location.search.includes("destino=urubici") && !!document.querySelector("a[href*='/roteiro']")`, 20000);
+  await check(b, "Me recomende: a 2ª opção troca de cidade sem quebrar a tela", async () => ({
+    ok: await b.ev(`location.search.includes("destino=urubici") && document.querySelectorAll("a[href*='/roteiro?']").length >= 3`),
+  }));
+  await b.ev(`[...document.querySelectorAll("main a")].find((a) => a.textContent.startsWith("Voltar para Florianópolis"))?.click()`);
+  await check(b, "Me recomende: volta para a cidade escolhida", async () => ({ ok: await b.until(`location.search.includes("rec=1") && document.querySelector("main")?.innerText.includes("Escolhi Florianópolis")`, 20000) }));
+
   // Form on the phone: no side column; the strip appears only after a tap, closed, and opens the slide.
   await b.go("/planejar");
   await b.ev(`[...document.querySelectorAll("[class*=destOption]")][1]?.click()`);
@@ -308,10 +324,10 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   const beforeSwap = await names();
   await b.until(`!!${day2}?.querySelector("a[title^=Trocar]")`, 15000);
   await b.ev(`${day2}.querySelector("a[title^=Trocar]").click()`);
-  await b.until(`/trocad/.test(document.querySelector("[class*=swapNote]")?.textContent ?? "")`);
+  await b.until(`/Troquei/.test(document.querySelector("[class*=swapNote]")?.textContent ?? "")`);
   await check(b, "Trocar: muda só a parada e avisa", async () => {
     const note = await b.ev(`document.querySelector("[class*=swapNote]")?.textContent ?? ""`);
-    return { ok: (await names()) !== beforeSwap && /trocad/.test(note), detail: note };
+    return { ok: (await names()) !== beforeSwap && /Troquei/.test(note), detail: note };
   });
   // The stop menu (06/12/2026) is a <dialog>: its content exists only while it is open.
   const openMenu = async (n = 0) => {
@@ -476,13 +492,16 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const [bar, aside] = await b.ev(`["[class*=bottomBar] [class*=actions]", "[class*=tripAside]"].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().right))`);
     return { ok: bar <= aside, detail: `ações até ${bar}px, lateral até ${aside}px` };
   });
-  await check(b, "Desktop: aviso de edição não cobre a lateral", async () => {
+  // 13/12: the note is a toast over the page: it never shrinks the left column (no scrollbar because of it).
+  await check(b, "Desktop: aviso de edição vem por cima, sem mudar a lateral", async () => {
+    const side = `document.querySelector("[class*=tripAside]").clientHeight`;
+    const height = await b.ev(side);
     await b.ev(`document.querySelector("a[title^=Trocar]")?.click()`);
-    // Wait for the note itself (a fixed delay flaked on a cold dev server), then for the sidebar to shrink.
+    // Wait for the note itself (a fixed delay flaked on a cold dev server), then for it to finish sliding in (it lasts 8 s).
     await b.until(`!!document.querySelector("[class*=swapNote]")?.textContent`);
-    await wait(300);
-    const r = await b.ev(`(() => { const a = document.querySelector("[class*=tripAside]").getBoundingClientRect(); const n = document.querySelector("[class*=swapNote]").getBoundingClientRect(); return [Math.round(a.bottom), Math.round(n.top)]; })()`);
-    return { ok: r[0] <= r[1], detail: `lateral até ${r[0]}px, aviso a partir de ${r[1]}px` };
+    const onTop = await b.until(`(() => { const r = document.querySelector("[class*=swapToast]")?.getBoundingClientRect(); return !!r && r.left >= 0 && !!document.elementFromPoint(r.left + 20, r.top + 12)?.closest("[class*=swapToast]"); })()`, 5000);
+    const after = await b.ev(side);
+    return { ok: after === height && onTop, detail: `lateral ${height}px → ${after}px, aviso por cima ${onTop}` };
   });
   // 02/12: "Desfazer alterações" after a preference too (not only after swaps), back to the recommended trip.
   await b.go(ITINERARY, 12000);
@@ -636,7 +655,8 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
   });
   // The footer links (09/12/2026, tech lead): "Montar meu roteiro" opens a clean form at the top with "Me recomende";
   // "Conte sua viagem" glides to the text box and focuses it, from a guide and from the home itself.
-  const footerLink = (name) => `(() => { scrollTo(0, document.body.scrollHeight); [...document.querySelectorAll("footer a")].find((a) => a.textContent.trim() === "${name}")?.click(); })()`;
+  // Instant: guides scroll smoothly, and a click in the middle of that glide would leave a few pixels on the next page.
+  const footerLink = (name) => `(() => { scrollTo({ top: document.body.scrollHeight, behavior: "instant" }); [...document.querySelectorAll("footer a")].find((a) => a.textContent.trim() === "${name}")?.click(); })()`;
   await b.go("/destinos/florianopolis/o-que-fazer");
   await b.ev(footerLink("Montar meu roteiro"));
   await b.until(`location.pathname === "/planejar"`, 10000);

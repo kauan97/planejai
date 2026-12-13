@@ -6,9 +6,10 @@ import { decodeTrip, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { tripQuery } from "@/prototype/query";
-import { destinoOf } from "@/prototype/recommend";
+import { chooseDestination } from "@/prototype/choose-destination";
+import type { TripParams } from "@/prototype/params";
 import { Icon } from "../../_ui/Icon";
-import { useOriginReady } from "../../_ui/useDestination";
+import { useOriginState } from "../../_ui/useDestination";
 import { Building, type BuildStep } from "./Building";
 import { RouteMap } from "./RouteMap";
 import { Mascot } from "../../_ui/Mascot";
@@ -17,15 +18,37 @@ import { haversineKm } from "@/prototype/cities";
 import { hubName } from "@/prototype/text";
 import s from "../../prototipo.module.css";
 
-/** The waiting screen, in the browser: it also downloads the destination data (see Building). */
+/**
+ * The waiting screen, in the browser. "Me recomende" is answered here, once: the city goes into the URL of the next
+ * screens (`rec=1`), so nothing the traveler edits later changes it. Comparing costs needs the origin's data; without
+ * a budget, or when that download fails, the choice does not wait for it.
+ */
 export function MontandoClient() {
+  const { lang, t } = useI18n();
+  const asked = withLang(decodeTrip(Object.fromEntries(useSearchParams())), lang);
+  const originState = useOriginState(asked.de);
+  if (asked.destino !== "auto") return <Montando trip={asked} destino={asked.destino} originReady={originState === "ready"} />;
+  if (asked.orcamento && originState === "loading")
+    return (
+      <div className={`${s.narrow} ${s.buildScreen}`}>
+        <div className={`${s.card} ${s.building}`}>
+          <div className={s.buildHead} role="status">
+            <Mascot mood="thinking" size={34} />
+            <h1 className={s.buildTitle}>{t.building.choosing}</h1>
+          </div>
+        </div>
+      </div>
+    );
+  const { id } = chooseDestination(asked, originState === "ready");
+  return <Montando trip={{ ...asked, destino: id, rec: true }} destino={id} originReady={originState === "ready"} />;
+}
+
+/** The route map and the steps, while Building downloads the destination data. */
+function Montando({ trip, destino, originReady }: { trip: TripParams; destino: DestinationId; originReady: boolean }) {
   const { lang, t, T, path } = useI18n();
   const B = t.building;
-  const trip = withLang(decodeTrip(Object.fromEntries(useSearchParams())), lang);
-  const destino = destinoOf(trip);
   const month = trip.inicio ? Number(trip.inicio.slice(5, 7)) : trip.mes;
   // The origin's shard is usually here already (the planner prefetches it); until then, no distance.
-  const originReady = useOriginReady(trip.de);
   const origin = originReady ? originOf(trip) : null;
   const arrival = originReady ? arrivalFor(trip, false) : null;
   const destination = DESTINATIONS[destino];

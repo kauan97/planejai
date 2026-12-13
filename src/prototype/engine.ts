@@ -351,7 +351,7 @@ export function costsFor(t: TripParams, category: Category, arrival: Arrival, lo
   return { lines, reserve, total, perPerson: Math.round(total / people), gap: t.orcamento ? total - t.orcamento : null };
 }
 
-/** The itinerary's own estimate: `toConfirm` counts the stops without any price source (theme parks, trails…). */
+/** The itinerary's own estimate: `toConfirm` counts the stops that may cost something and have no price source (theme parks, boat trips…; not trails). */
 export type ItineraryCosts = Costs & { toConfirm: number; unpriced: string[] };
 
 /**
@@ -399,7 +399,7 @@ export function itineraryCosts(t: TripParams, it: Itinerary): ItineraryCosts {
         activities += mid(tag) * adults;
       }
       else {
-        if (tag.kind === "check") (toConfirm += 1), unpriced.add(stop.place.name);
+        if (tag.kind === "check" && !tag.usuallyFree) (toConfirm += 1), unpriced.add(stop.place.name);
         activities += mid(tag) * people;
       }
     }
@@ -537,6 +537,27 @@ export function buildVersions(t: TripParams): Version[] {
   return versions;
 }
 
+/**
+ * Cost of the first version `buildVersions` would offer in another city, from the configuration alone: in the
+ * browser only the trip's destination is loaded ("Me recomende" compares all of them, choose-destination.ts).
+ * Same steps as `make` above, for a trip with no requested place nor own lodging; a test keeps the two equal.
+ */
+export function mainVersionCost(t: TripParams, destino: DestinationId): number {
+  const trip: TripParams = { ...t, destino, com: undefined, quero: [], hosp: undefined };
+  use(trip);
+  const frugal = trip.categoria === "economico" || trip.categoria === "mochileiro";
+  const arrival = arrivalFor(trip, frugal);
+  const archetypes = ARCHETYPES[destino];
+  for (const a of [...archetypes].sort((x, y) => y.score(trip) - x.score(trip) || archetypes.indexOf(x) - archetypes.indexOf(y))) {
+    const region = a.baseRegion ?? (a.base.startsWith("region:") ? a.base.slice("region:".length) : a.base);
+    const local = localTransportFor(trip, arrival, frugal, region);
+    const { category } = categoryFor(trip, arrival, local, a.lodgingFactor ?? 1);
+    if (a.offered && !a.offered(trip, { category, local, arrival })) continue;
+    return costsFor(trip, category, arrival, local, a.lodgingFactor ?? 1).total;
+  }
+  throw new Error(`destino '${destino}' sem versão para a viagem`);
+}
+
 // ---------------------------------------------------------------------------
 // Budget plan: what the budget buys and the ways out (spec: "quando não fecha, diz quanto falta e as saídas")
 // ---------------------------------------------------------------------------
@@ -608,7 +629,7 @@ export function budgetPlan(t: TripParams, versions: Version[]): BudgetPlan | nul
     const otherFloor = floorOf({ ...t, destino: other }).total;
     use(t);
     if (otherFloor < floor.total - 100 && otherFloor < cheapest - 50) {
-      others.push({ id: `destino-${other}`, label: E.destination(DESTINATIONS[other].name), total: otherFloor, patch: { destino: other } });
+      others.push({ id: `destino-${other}`, label: E.destination(DESTINATIONS[other].name), total: otherFloor, patch: { destino: other, rec: false } });
     }
   }
   exits.push(...others.sort((a, b) => a.total - b.total).slice(0, 2));
@@ -2349,7 +2370,8 @@ export const websiteOf = (p: Candidate) => p.tags.website ?? p.tags["contact:web
 export type PriceTag =
   | { kind: "free"; label: string }
   | { kind: "range"; min: number; max: number; unit: string; example: true }
-  | { kind: "check"; label: string };
+  /** No price in our data. `usuallyFree`: trails and churches, not something to set money aside for. */
+  | { kind: "check"; label: string; usuallyFree?: true };
 
 const roundPrice = (v: number) => (v >= 200 ? Math.round(v / 50) * 50 : Math.round(v / 5) * 5);
 const range = (min: number, max: number, unit: string): PriceTag => ({ kind: "range", min: roundPrice(min), max: roundPrice(max), unit, example: true });
@@ -2376,7 +2398,7 @@ export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"):
   if (p.kind === "beach") return { kind: "free", label: P.freeBeach };
   // A viewpoint with a ticket (Mirante Eco 360, OSM fee=yes) is not free (travel-critic, 06/12/2026).
   if (isViewpoint(p)) return p.tags.fee === "yes" ? range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson) : { kind: "free", label: P.free };
-  if (p.kind === "trail") return { kind: "check", label: P.trail };
+  if (p.kind === "trail") return { kind: "check", label: P.trail, usuallyFree: true };
   if (p.kind === "restaurant") {
     const [min, max] = EXAMPLE_ITEM_PRICES.meal[category];
     const f = cuisineFactor(p.tags.cuisine ?? "", p.tags.amenity === "cafe");
@@ -2391,7 +2413,7 @@ export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"):
   if (p.kind === "attraction" && (/^(monument|memorial)$/.test(p.tags.historic ?? "") || p.tags.tourism === "artwork")) return { kind: "free", label: P.free };
   // Attraction without a known fee: "a confirmar" (50-profile eval: "R$ 0–40" told the traveler nothing and
   // inflated or deflated the sum). Churches keep their own wording.
-  if (p.kind === "attraction") return p.tags.historic === "church" ? { kind: "check", label: P.church } : p.tags.fee === "yes" ? range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson) : { kind: "check", label: P.unknown };
+  if (p.kind === "attraction") return p.tags.historic === "church" ? { kind: "check", label: P.church, usuallyFree: true } : p.tags.fee === "yes" ? range(...EXAMPLE_ITEM_PRICES.attraction, P.perPerson) : { kind: "check", label: P.unknown };
   if (p.kind === "lodging") return lodgingPrice(category, lang);
   return { kind: "check", label: P.unknown };
 }

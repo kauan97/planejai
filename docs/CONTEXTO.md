@@ -69,6 +69,24 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (2): "Me recomende" com orçamento, carro e as 6 cidades, e ajustes da tela do roteiro (publicado em 13/12)
+
+- **Plano até 31/01:** [plano-melhorias-2026-12.md](plano-melhorias-2026-12.md), aprovado. Este é o item 2; desenho e diferenças em [desenho-me-recomende.md](desenho-me-recomende.md).
+- **Escolha** (`choose-destination.ts`): filtro (carro, mar, dias), pontos por interesse e época, e o orçamento só troca a cidade quando a troca resolve.
+- **Cidade fixa:** o "Montando" grava `destino=<cidade>&rec=1`. Antes, `auto` era recalculado a cada ajuste e a cidade podia mudar no meio do roteiro. `recommend.ts` ficou congelado para os links antigos.
+- **Tela:** motivo, orçamento e um link para a 2ª opção, com volta.
+- **Bug antigo corrigido** (`useDestination.tsx`): trocar de cidade nas sugestões quebrava a página.
+- **Ajustes da tela do roteiro (tech lead):**
+  - "Priorizar programas grátis" vive na caixa do orçamento, como chave que não muda de lugar;
+  - caixas do Personalizar em ordem de relevância (`tunePriority` em `quiz.ts`), só pelas respostas do formulário e do quiz, para um toque nunca mover nada; orçamento sempre primeiro;
+  - "Comida que preferem evitar" dentro da caixa de comida;
+  - tour na parada mais alta da tela, seja qual for; "Salvar em Minhas viagens" centralizado também no desktop;
+  - orçamento: "3 a confirmar" virou "2 sem preço", com os nomes do que pode ter custo. Trilha e igreja, em geral grátis, saíram da conta (`usuallyFree`);
+  - aviso de edição como toast vindo da esquerda, por cima da página, sem encolher a coluna.
+- **Checagens:** 896 testes, typecheck, `data:validate`, `qa:journey` 82/82, `qa:layout` 516/516 (Chromium). `eval:trips`: só o p52 falha, como antes.
+- **Pontos revistos** depois do `travel-critic`: seção 9 do desenho.
+- **Em aberto:** quem prefere programas grátis ainda pode receber a Ilha do Campeche (barco pago) e visita a cervejaria.
+
 ### 13/12/2026: aperfeiçoamento do motor antes do verão e funil por etapa (na `main` em 13/12/2026)
 
 Saiu do levantamento com quatro agentes (produto, UX, roteiros, SEO). O tech lead aprovou os itens 1 a 4.

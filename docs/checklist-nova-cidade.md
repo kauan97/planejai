@@ -52,7 +52,7 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
 - [ ] **Clima mensal (07/12/2026):** o `data:runtime` grava em `RUNTIME_CLIMATE` (manifesto) a chuva, o mar e a máxima de cada mês. Isso alimenta as sugestões da caixa de datas ("Prefiro menos chuva", "mar a X °C") e o "Me recomende".
   - Conferir que a cidade tem `climate.json` completo.
   - Mar `null` só fora do litoral.
-- [ ] **Gestante e "Me recomende":** conferir se a cidade nova entra em `recommend.ts`. Hoje, gestante, criança pequena ou mar calmo levam a Bombinhas. Se a cidade tiver enseadas calmas melhores, discutir com o `travel-critic`.
+- [ ] **Gestante e "Me recomende":** pôr a cidade nova em `choose-destination.ts` (pontos por interesse, carro, mar calmo) e o motivo em `recommend.city` (pt e es). `recommend.ts` está congelado. Hoje, gestante, criança pequena ou mar calmo levam a Bombinhas. Se a cidade tiver enseadas calmas melhores, discutir com o `travel-critic`.
 - [ ] `npm run data:runtime` e `npm run data:validate`.
 
 ## 3. Reservas e afiliados

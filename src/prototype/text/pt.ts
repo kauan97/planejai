@@ -310,6 +310,17 @@ export const pt = {
     winterNoCar: "A serra pede carro. Sem ele, Blumenau tem cultura e comida alemã, centro a pé e carro por aplicativo",
     calm: "Mar calmo, água clara e praias perto umas das outras, sem deslocamentos longos",
     variety: "A maior variedade: mais de 40 praias, trilhas, gastronomia e vida noturna",
+    /** choose-destination.ts (13/12/2026): why each city, in the traveler's terms. */
+    city: {
+      florianopolis: "Mais de 40 praias, trilhas, gastronomia e vida noturna",
+      urubici: "Mirantes, cachoeiras e o ar fresco da serra",
+      "balneario-camboriu": "Praia no Centro, restaurantes por perto e passeios a poucos minutos uns dos outros",
+      blumenau: "Cultura e comida alemã, com Pomerode ao lado",
+      garopaba: "Praias cercadas de natureza, da vila à Praia do Rosa",
+    },
+    whales: "Temporada de baleias-francas e praias cercadas de natureza, da vila à Praia do Rosa",
+    kidsBc: "Praia no Centro, passeio de bondinho e o Beto Carrero World por perto, bons para as crianças",
+    noCar: ", e dá para andar de ônibus ou aplicativo",
   },
   /** Beach access notes (local-facts.ts), by destination and place id. */
   beachAccess: {

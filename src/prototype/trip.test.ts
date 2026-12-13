@@ -14,6 +14,7 @@ function rng(seed: number) {
 
 const VALUES: Record<string, string[]> = {
   destino: ["urubici", "bombinhas", "auto", "florianopolis", "xyz", ""],
+  rec: ["1", "0", "x", ""],
   de: ["curitiba", "porto-alegre", "nowhere", "", "4209300", "ext-buenos-aires", "123", "ext-", "9999999"],
   adultos: ["0", "1", "12", "13", "2.5", "", "abc", "-1"],
   criancas: ["", "5", "0,17", "18", "3,abc", "1,2,3,4,5,6,7,8,9,10,11", ",4,", "2.5"],

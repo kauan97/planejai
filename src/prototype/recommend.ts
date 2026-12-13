@@ -1,7 +1,7 @@
 /**
- * "Me recomende" for the destination (spec: "não sei" = the system decides and explains).
- * Few, explainable rules on season and who is going; the full ranking of SC destinations
- * (origin distance, budget) comes in stage C.
+ * The first "Me recomende" rules, FROZEN on 13/12/2026: links saved or shared with `destino=auto` must keep
+ * opening the same city. New trips go through choose-destination.ts, which picks once (at "Montando") and
+ * writes the city in the URL. Do not improve the rules here.
  */
 import type { DestinationId } from "../data/destinations";
 import { noCarChosen } from "./combo-pairs";

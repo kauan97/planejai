@@ -62,6 +62,14 @@ describe("itineraryCosts", () => {
     if (it.days.some((d) => d.stops.some((s) => s.place.id === "beto-carrero-world"))) expect(itineraryCosts(bc, it).toConfirm).toBeGreaterThan(0);
   });
 
+  it("a trail is usually free: it is not listed as something to price", () => {
+    const t = { ...FLORIPA, lugares: ["nature"], dias: 6 } as TripParams;
+    const it1 = build(t);
+    const trails = it1.days.flatMap((d) => d.stops).filter((s) => s.place.kind === "trail");
+    expect(trails.length).toBeGreaterThan(0);
+    for (const s of trails) if (placePrice(s.place, "conforto").kind === "check") expect(itineraryCosts(t, it1).unpriced).not.toContain(s.place.name);
+  });
+
   it("own lodging removes the lodging line; arrival and local transport come from the version", () => {
     const own = { ...it0, ownLodging: destinationData("florianopolis").places.lodging[0]! };
     expect(itineraryCosts(FLORIPA, own).lines.some((l) => l.key === "lodging")).toBe(false);

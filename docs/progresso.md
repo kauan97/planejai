@@ -25,7 +25,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 - **Experiência:** até 3 telas e menos de 2 min (0,5) · roteiro editável (1) · PDF (1) · mapa (1) · "Conte sua viagem" (1) · orçamento que não fecha (1) · tour e mascote (1) · acessibilidade auditada (0,5) · teste de usabilidade (0)
 - **Conteúdo:** Florianópolis profunda (1) · outras cidades com 5 ou mais guias no ar (0,5) · assinatura (1) · filtro de qualidade (1) · cadência (1) · revisão de fatos (0,5) · feriados 2027 (1) · rotina de atualização (0)
 - **Infra e testes:** produção no Workers (1) · testes automáticos (1) · publicação diária dos guias (1) · validação de dados e tipos (1) · QA no navegador (1) · versão atual no ar (0,5) · monitoramento em campo (0) · privacidade e LGPD (0,5)
-- **Motor:** restrições duras (1) · afinidade e rascunhos (1) · plano de orçamento (1) · logística, vento e horários (1) · 80 perfis dentro do orçamento (0,5: p48 e p52 estouram ~4%) · clássicos e último dia (0,5: falta testar no ar) · preços com fonte (0,5) · voos com confiança alta (0)
+- **Motor:** restrições duras (1) · afinidade e rascunhos (1) · plano de orçamento (1) · logística, vento e horários (1) · 80 perfis dentro do orçamento (0,5: só o p52 estoura, ~5%) · clássicos e último dia (0,5: falta testar no ar) · preços com fonte (0,5) · voos com confiança alta (0)
 - **Dados e curadoria:** 6 destinos importados (1) · rascunhos revisados (1) · fotos (1) · estrutura de praia e passeios de barco (0,5) · aeroportos (0,5) · preços (0,5) · tabela bairro e região revisada (0) · lacunas de Urubici, Blumenau e Garopaba (0,5)
 - **SEO:** site indexável (1) · sitemap e dados estruturados (1) · testes que barram regressão (1) · páginas indexadas (0,5) · Core Web Vitals em campo (0) · tráfego orgânico (0) · Search Console em uso (0,5) · hubs e links internos (1) · imagens próprias (0,5)
 - **Mobile e desempenho:** `qa:layout` (0,5: sem WebKit neste PC) · Core Web Vitals em campo (0) · JS do roteiro (0,5) · motor em menos de 300 ms com CPU lenta (0, não medido) · páginas estáticas (1) · dias recolhidos no celular (1) · Safari real (0,5: bugs do iPhone do tech lead corrigidos) · PDF no celular (0,5)
@@ -38,4 +38,5 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 13/12/2026 | Motor: p48 resolvido pelo "Me recomende" com orçamento. A porcentagem continua 69% | 79 de 80 perfis; falta o p52 |
 | 13/12/2026 | Primeira medição | Base para comparar daqui em diante |

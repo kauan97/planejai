@@ -89,7 +89,7 @@ import { useI18n } from "@/i18n/context";
 import type { Lang } from "@/i18n/lang";
 import type { UiText } from "@/i18n/ui/pt";
 import { tripQuery } from "@/prototype/query";
-import { toggleOption, tuneQuiz, type QuizScreen } from "@/prototype/quiz";
+import { byTunePriority, toggleOption, tunePriority, tuneQuiz, type QuizScreen } from "@/prototype/quiz";
 import type { TripParams } from "@/prototype/params";
 import { destinoOf } from "@/prototype/recommend";
 import { tripBrief } from "@/prototype/brief";
@@ -879,7 +879,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   // The edit note is a toast: it leaves after a few seconds ("Desfazer alterações" stays in the toolbar).
   useEffect(() => {
     if (!swapNote) return;
-    const t = setTimeout(() => setSwapNote(""), 6000);
+    const t = setTimeout(() => setSwapNote(""), 8000);
     return () => clearTimeout(t);
   }, [swapNote]);
   /** The whole state of the trip (what "Minhas viagens" stores), without the saved-trip id. */
@@ -1402,14 +1402,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
   ].filter((x) => x !== null);
   const checklist = checklistItems.map((x) => x.text);
   // "Reserve pelos links…" only when a link there really pays us (otherwise the sentence would be false).
-  // The tour's stop: the first sight of day 1 (or of the first day that has one); a meal when there is none.
+  // The tour's stop: the one highest on the screen, whatever it is, so the tour scrolls the least (tech lead,
+  // 13/12/2026). Day 1 as a rule; the next day with a stop when day 1 is only the arrival.
   const tourStop = (() => {
-    for (const d of itinerary.days) {
-      const sight = d.stops.find(
-        (x) => x.role !== "meal" && x.role !== "night",
-      );
-      if (sight) return `${d.number}|${sight.slot}`;
-    }
     const d = itinerary.days.find((x) => x.stops.length);
     return d ? `${d.number}|${d.stops[0]!.slot}` : null;
   })();
@@ -1595,7 +1590,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 </ul>
                 <Link
                   className={`${s.link} ${s.otherDatesLink}`}
-                  href={`${path("/planejar")}?${tripQuery(trip)}#datas`}
+                  href={`${path("/planejar")}?${tripQuery({ ...trip, rec: false })}#datas`}
                   scroll={false}
                   transitionTypes={["back"]}
                 >
@@ -3016,7 +3011,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                       <span>
                         {l.label}{" "}
                         <span className={`${s.small} ${s.muted}`}>
-                          · {l.detail}
+                          · {lineDetail(l, costs.unpriced, I)}
                         </span>
                       </span>
                       <strong>{lineValue(l, costs.unpriced, I)}</strong>
@@ -3039,15 +3034,8 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
               <strong>{I.total}</strong>
               <strong>{rangeLabel(totalRange)}</strong>
             </div>
-            {(changed || unpricedLine(costs, trip.orcamento, I)) && (
-              <span className={`${s.tiny} ${s.muted}`}>
-                {[
-                  changed ? I.costsUpdated : null,
-                  unpricedLine(costs, trip.orcamento, I),
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
+            {changed && (
+              <span className={`${s.tiny} ${s.muted}`}>{I.costsUpdated}</span>
             )}
             {costs.gap !== null &&
               (costs.gap > 0 ? (
@@ -3201,8 +3189,9 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
       <div className={`${s.bottomBar} ${s.noPrint}`}>
         {/* Always in the DOM, so screen readers announce each swap. */}
         <div className={s.swapNote} role="status" aria-live="polite">
+          {/* key: each new note slides in again, so an edit far from the corner is still noticed. */}
           {swapNote && (
-            <>
+            <div key={swapNote} className={s.swapToast}>
               <span>{swapNote}</span>
               {noteAnchor && (
                 <button
@@ -3218,7 +3207,7 @@ export function ItineraryView({ raw }: { raw: RawSearchParams }) {
                 href={undoHref}
                 onAsk={() => setUndoAsk(true)}
               />
-            </>
+            </div>
           )}
         </div>
         <Actions
@@ -3299,22 +3288,24 @@ function fitText(
     : I.fits(fmt(fit.slack));
 }
 
-/** The stops left out of the sum, by name; not again when the verdict already names them ("Cabe se…"). */
-function unpricedLine(
-  costs: { total: number; unpriced?: string[] },
-  budget: number | undefined,
+/**
+ * What a cost line is made of. "Passeios" names, right there, the stops that may cost something and have no price in
+ * our data (tech lead, 13/12/2026: "3 a confirmar" did not say what, nor whether there was something to do).
+ */
+function lineDetail(
+  l: CostLine,
+  unpriced: readonly string[] | undefined,
   I: UiText["itinerary"],
-): string | null {
-  if (!costs.unpriced?.length) return null;
-  if (
-    budgetFit(costs.total, budget)?.kind === "fits" &&
-    costs.unpriced.length <= 3
-  )
-    return null;
-  return I.unpriced(costs.unpriced.join(", "));
+): string {
+  if (l.key !== "activities" || !unpriced?.length) return l.detail;
+  const names =
+    unpriced.length > 4
+      ? I.andMore(unpriced.slice(0, 3).join(", "), unpriced.length - 3)
+      : unpriced.join(", ");
+  return l.value === 0 ? I.unpriced(names) : `${l.detail}. ${I.unpriced(names)}`;
 }
 
-/** A cost line's value: "Passeios" at R$ 0 with stops still to price reads "a confirmar", never "R$ 0". */
+/** A cost line's value: "Passeios" at R$ 0 reads "2 sem preço" or "Grátis", never "R$ 0". */
 function lineValue(
   l: CostLine,
   unpriced: readonly string[] | undefined,
@@ -3322,7 +3313,8 @@ function lineValue(
 ): string {
   // How many stops are still to price shows next to the value, so every swap, "Deixar livre" or "Adicionar"
   // moves this line (tech lead, 08/12/2026) without inventing a ticket price.
-  if (l.key !== "activities" || !unpriced?.length) return `R$ ${fmt(l.value)}`;
+  if (l.key !== "activities") return `R$ ${fmt(l.value)}`;
+  if (!unpriced?.length) return l.value === 0 ? I.allFree : `R$ ${fmt(l.value)}`;
   return l.value === 0
     ? I.toConfirmCount(unpriced.length)
     : I.plusToConfirm(`R$ ${fmt(l.value)}`, unpriced.length);
@@ -3776,7 +3768,7 @@ function PrintView({
             {costs.lines.map((l) => (
               <tr key={l.key}>
                 <td>
-                  {l.label} <span>· {l.detail}</span>
+                  {l.label} <span>· {lineDetail(l, costs.unpriced, t.itinerary)}</span>
                 </td>
                 <td>{lineValue(l, costs.unpriced, t.itinerary)}</td>
               </tr>
@@ -3796,11 +3788,6 @@ function PrintView({
             {costs.gap > 0
               ? P.over(fmt(costs.gap))
               : fitText(costs, trip.orcamento, t.itinerary)}
-          </p>
-        )}
-        {unpricedLine(costs, trip.orcamento, t.itinerary) && (
-          <p className={s.pMeta}>
-            {unpricedLine(costs, trip.orcamento, t.itinerary)}
           </p>
         )}
       </section>
@@ -4616,11 +4603,14 @@ const BUDGET_STEP = 500;
 function BudgetTune({
   trip,
   total,
+  freeFirst,
   hrefFor,
   hrefTrip,
 }: {
   trip: TripParams;
   total: number;
+  /** "Priorizar programas grátis" applies to this trip (tuneQuiz `gratis`): it lives here, always in the same place. */
+  freeFirst: boolean;
   hrefFor: (value: number | undefined) => string;
   /** The same itinerary with other answers (the "Para baratear" shortcuts). */
   hrefTrip: (patch: Partial<TripParams>) => string;
@@ -4650,6 +4640,7 @@ function BudgetTune({
           : { cls: s.warnText, text: B.over(fmt(fit.gap)) };
   const dirty =
     (draft ?? undefined) !== trip.orcamento && (valid || draft === null);
+  const showCheaper = fit !== null && fit.kind !== "fits" && !dirty;
   const lowerCategory =
     trip.categoria !== "any" && trip.categoria !== "unknown"
       ? CATEGORIES[CATEGORIES.indexOf(trip.categoria) - 1]
@@ -4657,9 +4648,6 @@ function BudgetTune({
   const cheaper = [
     ...(trip.dias > 2
       ? [{ label: B.fewerDays, href: hrefTrip({ dias: trip.dias - 1 }) }]
-      : []),
-    ...(trip.gratis !== "free"
-      ? [{ label: B.freeFirst, href: hrefTrip({ gratis: "free" }) }]
       : []),
     ...(lowerCategory
       ? [
@@ -4749,14 +4737,26 @@ function BudgetTune({
         )}
       </p>
       {/* Over the budget (applied, not a draft being typed): the ways to make this same trip cheaper. */}
-      {fit && fit.kind !== "fits" && !dirty && cheaper.length > 0 && (
+      {(freeFirst || (showCheaper && cheaper.length > 0)) && (
         <div className={s.budgetCheaper} role="group" aria-label={B.cheaper}>
           <span className={s.small}>{B.cheaper}</span>
-          {cheaper.map((c) => (
-            <StateLink key={c.label} className={s.chip} href={c.href}>
-              {c.label}
+          {/* A switch that stays where it was tapped (tech lead, 13/12/2026: it vanished and showed up far below). */}
+          {freeFirst && (
+            <StateLink
+              className={s.chip}
+              role="button"
+              aria-pressed={trip.gratis === "free"}
+              href={hrefTrip({ gratis: trip.gratis === "free" ? "any" : "free" })}
+            >
+              <span aria-hidden>🆓</span> {B.freeFirst}
             </StateLink>
-          ))}
+          )}
+          {showCheaper &&
+            cheaper.map((c) => (
+              <StateLink key={c.label} className={s.chip} href={c.href}>
+                {c.label}
+              </StateLink>
+            ))}
         </div>
       )}
     </div>
@@ -4788,6 +4788,25 @@ function TuneFace({
     includes: includeOptions(trip),
     cuisines: cuisineOptions(trip),
   });
+  const ofBlock = (keys: readonly string[] | null) =>
+    byTunePriority(
+      screens.filter((q) =>
+        keys ? keys.includes(q.key) : !["gratis", "inclui", "ida", "volta"].includes(q.key),
+      ),
+      trip,
+    );
+  const first = (b: { screens: QuizScreen[] }) =>
+    b.screens[0] ? tunePriority(b.screens[0].key, trip) : 0;
+  const sections = [
+    { id: "taste", title: t.tune.sections.taste, screens: ofBlock(null) },
+    {
+      id: "travel",
+      title: t.tune.sections.travel,
+      note: trip.chega || trip.parte ? t.tune.ticketTimes : t.tune.travelNote,
+      screens: ofBlock(["ida", "volta"]),
+    },
+    { id: "include", title: t.tune.sections.include, screens: ofBlock(["inclui"]) },
+  ].sort((a, b) => first(b) - first(a));
   const hrefFor = (key: keyof TripParams, next: unknown) =>
     `${path("/roteiro")}?${tripQuery({ ...trip, [key]: next } as TripParams, extra)}`;
   return (
@@ -4817,34 +4836,17 @@ function TuneFace({
         <BudgetTune
           trip={trip}
           total={total}
+          freeFirst={screens.some((q) => q.key === "gratis")}
           hrefFor={(v) => hrefFor("orcamento", v)}
           hrefTrip={(patch) =>
             `${path("/roteiro")}?${tripQuery({ ...trip, ...patch }, extra)}`
           }
         />
       </section>
-      <TuneBlock
-        id="taste"
-        title={t.tune.sections.taste}
-        screens={screens.filter((q) => !["inclui", "ida", "volta"].includes(q.key))}
-        trip={trip}
-        hrefFor={hrefFor}
-      />
-      <TuneBlock
-        id="travel"
-        title={t.tune.sections.travel}
-        note={trip.chega || trip.parte ? t.tune.ticketTimes : t.tune.travelNote}
-        screens={screens.filter((q) => q.key === "ida" || q.key === "volta")}
-        trip={trip}
-        hrefFor={hrefFor}
-      />
-      <TuneBlock
-        id="include"
-        title={t.tune.sections.include}
-        screens={screens.filter((q) => q.key === "inclui")}
-        trip={trip}
-        hrefFor={hrefFor}
-      />
+      {/* Most useful first for this traveler (tunePriority); the budget stays on top for everyone. */}
+      {sections.map((b) => (
+        <TuneBlock key={b.id} {...b} trip={trip} hrefFor={hrefFor} />
+      ))}
       <footer className={s.tuneFoot}>
         <p className={`${s.small} ${s.muted}`} role="status">
           {changed ? t.tune.updated : ""}
@@ -4875,6 +4877,8 @@ function TuneBlock({
 }) {
   const { t } = useI18n();
   const [avoidOpen, setAvoidOpen] = useState(false);
+  /** The link that opened the list is gone: the focus goes to the list's title. */
+  const justOpened = useRef(false);
   if (!screens.length) return null;
   return (
     <section className={s.tuneSection} aria-labelledby={`tune-h-${id}`}>
@@ -4884,19 +4888,17 @@ function TuneBlock({
       {note && <p className={`${s.small} ${s.muted}`}>{note}</p>}
       <div className={s.tuneGroups}>
         {screens.map((q) => {
-          const value = trip[q.key];
-          const list = Array.isArray(value) ? (value as string[]) : null;
-          // "Preferem evitar" one tap away (ux-critic, 10/12/2026): few need it; open when something is already set.
-          if (q.key === "semcozinha" && !list?.length && !avoidOpen)
-            return (
-              <button key={q.key} type="button" className={`${s.linkBtn} ${s.tapTarget}`} style={{ justifySelf: "start" }} onClick={() => setAvoidOpen(true)}>
-                {t.tune.avoidToggle}
-              </button>
-            );
+          // What to skip lives in the food box (tech lead, 13/12/2026: alone, "preferem evitar" did not say it was about
+          // food). One tap away (ux-critic, 10/12/2026): few need it; open when something is already set.
+          if (q.key === "semcozinha") return null;
+          const avoid =
+            q.key === "cozinha"
+              ? screens.find((x) => x.key === "semcozinha")
+              : undefined;
           return (
             <div
               key={q.key}
-              className={s.tuneGroup}
+              className={`${s.tuneGroup} ${avoid ? s.tuneGroupWide : ""}`}
               role="group"
               aria-labelledby={`tune-${q.key}`}
             >
@@ -4906,32 +4908,72 @@ function TuneBlock({
               {q.subtitle && (
                 <span className={`${s.small} ${s.muted}`}>{q.subtitle}</span>
               )}
-              <div className={s.tuneChips}>
-                {q.options.map((o) => {
-                  const on = list ? list.includes(o.value) : value === o.value;
-                  const next = list
-                    ? toggleOption(q, list, o.value)
-                    : on
-                      ? "any"
-                      : o.value;
-                  return (
-                    <StateLink
-                      key={o.value}
-                      className={s.chip}
-                      role="button"
-                      aria-pressed={on}
-                      href={hrefFor(q.key, next)}
-                    >
-                      <span aria-hidden>{o.emoji}</span> {o.label}
-                    </StateLink>
-                  );
-                })}
-              </div>
+              <TuneChips q={q} trip={trip} hrefFor={hrefFor} />
+              {avoid &&
+                (trip.semcozinha.length || avoidOpen ? (
+                  <div className={s.tuneAvoid} role="group" aria-labelledby="tune-semcozinha">
+                    <span id="tune-semcozinha" className={s.tuneQuestion} tabIndex={-1} ref={(el) => { if (justOpened.current) el?.focus(); justOpened.current = false; }}>
+                      {avoid.title}
+                    </span>
+                    {avoid.subtitle && (
+                      <span className={`${s.small} ${s.muted}`}>{avoid.subtitle}</span>
+                    )}
+                    <TuneChips q={avoid} trip={trip} hrefFor={hrefFor} />
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    className={`${s.linkBtn} ${s.tapTarget}`}
+                    onClick={() => {
+                      justOpened.current = true;
+                      setAvoidOpen(true);
+                    }}
+                  >
+                    {t.tune.avoidToggle}
+                  </button>
+                ))}
             </div>
           );
         })}
       </div>
     </section>
+  );
+}
+
+/** The options of one Personalizar question: each tap writes the draft (StateLink). */
+function TuneChips({
+  q,
+  trip,
+  hrefFor,
+}: {
+  q: QuizScreen;
+  trip: TripParams;
+  hrefFor: (key: keyof TripParams, next: unknown) => string;
+}) {
+  const value = trip[q.key];
+  const list = Array.isArray(value) ? (value as string[]) : null;
+  return (
+    <div className={s.tuneChips}>
+      {q.options.map((o) => {
+        const on = list ? list.includes(o.value) : value === o.value;
+        const next = list
+          ? toggleOption(q, list, o.value)
+          : on
+            ? "any"
+            : o.value;
+        return (
+          <StateLink
+            key={o.value}
+            className={s.chip}
+            role="button"
+            aria-pressed={on}
+            href={hrefFor(q.key, next)}
+          >
+            <span aria-hidden>{o.emoji}</span> {o.label}
+          </StateLink>
+        );
+      })}
+    </div>
   );
 }
 

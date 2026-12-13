@@ -7,6 +7,7 @@ import { DESTINATIONS } from "../data/destinations";
 import { nationalHolidays } from "./dates";
 import type { Itinerary, Stop } from "./engine";
 import type { TripParams } from "./params";
+import { cityReason } from "./choose-destination";
 import { recommendDestination } from "./recommend";
 import { textOf } from "./text";
 
@@ -30,7 +31,7 @@ export function tripBrief(t: TripParams, it: Itinerary): TripBrief {
   if (t.destino === "auto") {
     const pick = recommendDestination(t);
     why.push(B.whyDestination(DESTINATIONS[pick.id]?.shortName ?? pick.id, pick.reason));
-  }
+  } else if (t.rec) why.push(B.whyDestination(DESTINATIONS[t.destino].shortName, cityReason(t, t.destino)));
   let holiday = false;
   const first = days[0]?.date;
   const last = days.at(-1)?.date;

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { coreQuiz, QUIZ, quizFor, tuneQuiz } from "./quiz";
+import { coreQuiz, QUIZ, quizFor, tuneQuiz, byTunePriority, tunePriority } from "./quiz";
+import type { TripParams } from "./params";
+import { DEFAULTS } from "./query";
 
 const values = (destino: Parameters<typeof quizFor>[0], key: string) => quizFor(destino).find((q) => q.key === key)!.options.map((o) => o.value);
 
@@ -68,5 +70,28 @@ describe("Personalizar → Incluir (07/12/2026)", () => {
     expect(inc(["winery"])?.options.map((o) => o.value)).toEqual(["winery"]);
     expect(inc([])).toBeUndefined();
     expect(inc()).toBeUndefined();
+  });
+});
+
+/** Order of the Personalizar boxes (13/12/2026): by the form and quiz answers, never by what the panel itself edits. */
+describe("tunePriority", () => {
+  const who = { ...DEFAULTS, dias: 5 };
+  const order = (over: Partial<TripParams>) => {
+    const t = { ...who, ...over };
+    return byTunePriority(tuneQuiz("florianopolis", "pt", { ...t, cuisines: ["seafood"], includes: ["brewery"] }), t).map((q) => q.key);
+  };
+
+  it("leads with what the traveler cares about", () => {
+    expect(order({ lugares: ["nature"] })[0]).toBe("trilha");
+    expect(order({ lugares: ["gastronomy"] }).slice(0, 2)).toEqual(["comida", "cozinha"]);
+    expect(order({ criancas: [3], lugares: ["nature"] })[0]).toBe("soneca");
+    expect(order({ criancas: [3], lugares: ["nature"] }).indexOf("trilha")).toBeGreaterThan(order({ lugares: ["nature"] }).indexOf("trilha"));
+  });
+
+  it("does not move a box because of a tap in the panel", () => {
+    const common = (keys: string[]) => keys.filter((k) => order({ lugares: ["nature"] }).includes(k as never));
+    for (const tap of [{ badalado: "hidden" }, { cozinha: ["seafood"] }, { trilha: "leve" }, { locomocao: "rental_car" }, { folga: "sim" }] as Partial<TripParams>[])
+      expect(common(order({ lugares: ["nature"], ...tap }))).toEqual(order({ lugares: ["nature"] }));
+    expect(tunePriority("dirigir", who)).toBeLessThan(tunePriority("locomocao", who));
   });
 });

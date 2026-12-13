@@ -695,28 +695,54 @@
   }
 }
 
+/*
+ * The edit note: a card over the page, just above the bar (tech lead, 13/12/2026). It takes no room, so the left column
+ * never shrinks or scrolls for it, and it slides in from the left to be noticed. The status region stays in the DOM.
+ */
 .swapNote {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 12px;
-  font-size: 14px;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 16px;
+  right: 16px;
+  pointer-events: none;
 }
 
 .swapNote:empty {
   display: none;
 }
 
-/*
- * iPhone SE (ux-critic, 10/12/2026): the bar took ~30% of the screen with the swap toast, the PDF hint and the
- * buttons. The hint steps aside while the toast is up and on short screens; the toast keeps to one line there
- * (the status region still announces the whole sentence).
- */
-.bottomBar:has(.swapNote:not(:empty)) .printHint {
-  display: none;
+.swapToast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  max-width: 480px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+  font-size: 14px;
+  pointer-events: auto;
+  animation: toastIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-100% - 32px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swapToast {
+    animation: none;
+  }
+}
+
+/* iPhone SE (ux-critic, 10/12/2026): the bar took ~30% of the screen; the PDF hint steps aside on short screens. */
 @media (max-width: 599px) and (max-height: 700px) {
   .bottomBar {
     gap: 6px;
@@ -731,23 +757,9 @@
     min-width: 0;
   }
 
-  .swapNote {
-    flex-wrap: nowrap;
+  .swapToast {
+    padding: 8px 12px;
     font-size: 13px;
-  }
-
-  .swapNote > span {
-    flex: 1 1 auto;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .swapNote > button,
-  .swapNote > a {
-    flex-shrink: 0;
-    white-space: nowrap;
   }
 }
 
@@ -2056,18 +2068,9 @@
     white-space: nowrap;
   }
 
-  /* Desktop: the bar under the sidebar has no background, so the edit note becomes its own card,
-     and the sidebar shrinks to leave room for it instead of sliding under it. */
-  .tripLayout ~ .bottomBar .swapNote:not(:empty) {
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: 0 4px 16px rgb(0 0 0 / 0.08);
-  }
-
-  .tripLayout:has(~ .bottomBar .swapNote:not(:empty)) .tripAside {
-    max-height: calc(100dvh - var(--appbar-h) - 260px);
+  .tripLayout ~ .bottomBar .swapNote {
+    left: 0;
+    right: 0;
   }
 
   .tripAside .dayNav {
@@ -4915,6 +4918,18 @@
   background: var(--surface-2);
 }
 
+/* Food: what they like and what to skip, in one box across the two columns. */
+.tuneGroupWide {
+  grid-column: 1 / -1;
+}
+
+.tuneAvoid {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
 .tuneQuestion {
   font-size: 15px;
   font-weight: 650;
@@ -4949,15 +4964,14 @@
   white-space: nowrap;
 }
 
-/* Phones: "Salvar em Minhas viagens" centered in the summary card (tech lead, 12/12/2026). */
-@media (max-width: 599px) {
-  .saveWrap {
-    justify-items: center;
-    text-align: center;
-  }
-  .saveWrap .saveBtn {
-    justify-self: center; /* .tapTarget pins it to the start */
-  }
+/* "Salvar em Minhas viagens" centered in the summary card (tech lead, 12/12/2026; desktop too since 13/12/2026). */
+.saveWrap {
+  justify-items: center;
+  text-align: center;
+}
+
+.saveWrap .saveBtn {
+  justify-self: center; /* .tapTarget pins it to the start */
 }
 
 /* "Escolher outras datas": room before the save button below it (tech lead, 12/12/2026). */

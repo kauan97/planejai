@@ -349,7 +349,7 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     },
     semcozinha: {
       key: "semcozinha",
-      title: "Preferem evitar",
+      title: "Comida que preferem evitar",
       subtitle: "Nem todo restaurante informa o que serve: confira o cardápio.",
       multi: { max: 2 },
       options: [
@@ -414,7 +414,7 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     },
     semcozinha: {
       key: "semcozinha",
-      title: "Prefieren evitar",
+      title: "Comida que prefieren evitar",
       subtitle: "No todos los restaurantes informan lo que sirven: revisá la carta.",
       multi: { max: 2 },
       options: [
@@ -499,3 +499,48 @@ export function tuneQuiz(destino: TripParams["destino"], lang: Lang = "pt", ctx?
       : []),
   ];
 }
+
+/**
+ * Personalizar, most useful first (tech lead, 13/12/2026): ordered by what the traveler already told us in the form
+ * and the quiz. Only answers this panel does not edit count, so a tap never moves the boxes. The budget is not here:
+ * it always comes first.
+ */
+export function tunePriority(key: QuizScreen["key"], t: Pick<TripParams, "lugares" | "ritmo" | "noite" | "ocasiao" | "criancas" | "idosos" | "mobilidade" | "gest">): number {
+  const likes = (i: TripParams["lugares"][number]) => t.lugares.includes(i);
+  const fragile = t.idosos > 0 || t.mobilidade || t.gest || t.criancas.some((a) => a < 8);
+  switch (key) {
+    case "soneca":
+      return 100;
+    case "trilha":
+      return likes("nature") && !fragile ? 90 : likes("nature") ? 60 : 20;
+    case "comida":
+      return likes("gastronomy") ? 88 : 50;
+    case "cozinha":
+      return likes("gastronomy") ? 86 : 48;
+    case "semcozinha":
+      return likes("gastronomy") ? 85 : 47; // shown inside the "cozinha" box
+    case "inclui":
+      return likes("gastronomy") ? 84 : likes("culture") ? 70 : 42;
+    case "evitar":
+      return fragile ? 80 : 40;
+    case "badalado":
+      return likes("beach_lively") || likes("beach_quiet") || t.noite.includes("party") ? 75 : 35;
+    case "folga":
+      return t.ritmo === "relaxed" || fragile ? 72 : 30;
+    case "horario":
+      return t.noite.includes("party") || t.noite.includes("early_night") ? 65 : 45;
+    case "locomocao":
+      return 55;
+    case "dirigir":
+      return 54; // right after the transport that brings it up
+    case "ida":
+      return 44;
+    case "volta":
+      return 43;
+    default:
+      return 25;
+  }
+}
+/** `screens` by `tunePriority` (ties keep the original order). */
+export const byTunePriority = (screens: QuizScreen[], t: Parameters<typeof tunePriority>[1]): QuizScreen[] =>
+  [...screens].sort((a, b) => tunePriority(b.key, t) - tunePriority(a.key, t));
