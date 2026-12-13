@@ -31,6 +31,8 @@ import {
   CLOSED_OVERRIDES_FILE,
   ClosedOverridesFile,
   EXPERIENCES_FILE,
+  CURATED_CUISINE_FILE,
+  type CuratedCuisineFile,
   ExperiencesFile,
   FoursquareFile,
   OVERTURE_IDS_FILE,
@@ -41,7 +43,7 @@ import { AWAITING_IMPORT, DESTINATIONS, destinationByDir, type Destination } fro
 
 type Issue = { file: string; message: string };
 
-const OPTIONAL_FILES = new Set(["photos.json", "photos-stock.json", "photo-overrides.json", "slug-renames.json"]);
+const OPTIONAL_FILES = new Set(["photos.json", "photos-stock.json", "photo-overrides.json", "slug-renames.json", "cuisine-curated.json"]);
 
 function readJson(path: string): unknown {
   return JSON.parse(readFileSync(path, "utf8"));
@@ -161,6 +163,7 @@ export function validate(dir: string): Issue[] {
   validateFoursquare(dir, candidateIds, issues);
   validateClosedOverrides(dir, candidateIds, issues);
   validateExperiences(dir, candidateIds, issues);
+  validateCuratedCuisine(dir, (loaded["cuisine-curated.json"] as CuratedCuisineFile | null | undefined) ?? null, candidateIds, issues);
   const renames = loaded["slug-renames.json"] as SlugRenames | null | undefined;
   const ids = loaded["ids.json"] as IdMap | null | undefined;
   if (renames && ids) {
@@ -285,6 +288,18 @@ function validateExperiences(dir: string, candidateIds: Set<string> | null, issu
     } else if (!overture.has(e.id) && candidateIds && !candidateIds.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: não existe nos dados (OSM ou Overture)` });
     if (closed.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: o Foursquare diz que fechou` });
     if ((e.type === "colonial_cafe" || e.type === "nightclub") && e.visit !== null) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: \`visit\` só vale para cervejaria e vinícola (use null)` });
+  }
+}
+
+/** cuisine-curated.json: every id is a place of ours (OSM or Overture), none listed as closed, no repeats. */
+function validateCuratedCuisine(dir: string, file: CuratedCuisineFile | null, candidateIds: Set<string> | null, issues: Issue[]): void {
+  if (!file) return;
+  const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
+  const closed = new Set(existsSync(join(dir, FOURSQUARE_FILE)) ? (readJson(join(dir, FOURSQUARE_FILE)) as { closed: { id: string }[] }).closed.map((c) => c.id) : []);
+  for (const id of duplicates(file.map((e) => e.id))) issues.push({ file: CURATED_CUISINE_FILE, message: `id duplicado: ${id}` });
+  for (const { id } of file) {
+    if (!overture.has(id) && candidateIds && !candidateIds.has(id)) issues.push({ file: CURATED_CUISINE_FILE, message: `${id}: não existe nos dados (OSM ou Overture)` });
+    if (closed.has(id)) issues.push({ file: CURATED_CUISINE_FILE, message: `${id}: o Foursquare diz que fechou` });
   }
 }
 

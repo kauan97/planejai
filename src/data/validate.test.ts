@@ -220,6 +220,20 @@ describe("validate candidates/", () => {
     expect(messages()).toEqual([]);
   });
 
+  it("rejects a curated cuisine without a page, with a number in the reason, or for a place we do not have", () => {
+    writeCandidates([candidate()]);
+    const write = (over: object) =>
+      writeFileSync(join(dir, "cuisine-curated.json"), JSON.stringify([{ id: "praia-do-pantano-do-sul", cuisine: "seafood", why: "Frutos do mar com vista.", sources: [{ type: "manual", ref: "https://example.com/casa", fetched_at: "2026-12-13" }], ...over }]));
+    write({});
+    expect(messages()).toEqual([]);
+    write({ id: "casa-inventada" });
+    expect(messages()).toContain("cuisine-curated.json: casa-inventada: não existe nos dados (OSM ou Overture)");
+    write({ why: "Prato por R$ 80." });
+    expect(messages().some((m) => m.startsWith("cuisine-curated.json"))).toBe(true);
+    write({ sources: [{ type: "manual", ref: "ouvi dizer", fetched_at: "2026-12-13" }] });
+    expect(messages().some((m) => m.startsWith("cuisine-curated.json"))).toBe(true);
+  });
+
   it("rejects a candidate filed under the wrong kind", () => {
     writeCandidates([candidate({ kind: "trail" })]);
     expect(messages()).toContain("candidates/beach.json: praia-do-pantano-do-sul: kind 'trail' no arquivo de 'beach'");

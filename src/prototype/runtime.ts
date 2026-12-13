@@ -16,14 +16,14 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
 import { originShardKey, UF_BY_PREFIX, type OriginIndex, type OriginShard } from "./origins";
 
 /** OSM tags read by engine.ts and the screens. Add a key here when new code reads it. */
-/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" | "nightclub" | "winery_visit" (experiences.json); `roteirosc:cuisine` = "name" when `cuisine` came from the name (cuisine-name.ts). */
+/** `roteirosc:experience` is ours, not OSM: "colonial_cafe" | "brewery_visit" | "brewery" | "nightclub" | "winery_visit" (experiences.json); `roteirosc:cuisine` = "name" when `cuisine` came from the name (cuisine-name.ts), "curated" when from cuisine-curated.json, whose reason is `roteirosc:why`. */
 export const RUNTIME_TAGS = [
   "amenity",
   "contact:instagram",
@@ -32,6 +32,7 @@ export const RUNTIME_TAGS = [
   "roteirosc:months",
   "roteirosc:sunset",
   "roteirosc:cuisine",
+  "roteirosc:why",
   "cuisine",
   "diet:vegan",
   "diet:vegetarian",
@@ -286,7 +287,12 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   const sortedPhotos = Object.fromEntries(Object.entries(photos).sort(([a], [b]) => (a < b ? -1 : 1)));
 
   // Kind of food from the name when no source tags it (cuisine-name.ts, 10/12/2026), marked as such.
+  // Before it, what a page we read says (cuisine-curated.json, 13/12/2026); it wins over the OSM tag too.
+  const curatedPath = join(dir, CURATED_CUISINE_FILE);
+  const curated = new Map((existsSync(curatedPath) ? CuratedCuisineFile.parse(readJson(curatedPath)) : []).map((e) => [e.id, e]));
   places.restaurant = (places.restaurant ?? []).map((p) => {
+    const known = curated.get(p.id);
+    if (known) return { ...p, tags: { ...p.tags, cuisine: known.cuisine, "roteirosc:cuisine": "curated", ...(known.why ? { "roteirosc:why": known.why } : {}) } };
     if (p.tags.cuisine) return p;
     const cuisine = cuisineFromName(p.name);
     return cuisine ? { ...p, tags: { ...p.tags, cuisine, "roteirosc:cuisine": "name" } } : p;

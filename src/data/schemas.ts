@@ -745,6 +745,22 @@ export const ExperiencesFile = z
 export type ExperiencesFile = z.infer<typeof ExperiencesFile>;
 export const EXPERIENCES_FILE = "experiences.json";
 
+/**
+ * Kind of food (and, when a source says something useful, the reason shown first) of restaurants no open data tags
+ * (13/12/2026). Only what was read on the page in `sources`: `why` states facts, never price, hours or address.
+ */
+export const CuratedCuisine = z
+  .object({
+    id: Slug,
+    cuisine: z.string().regex(/^[a-z_]+(;[a-z_]+)*$/, "valores de cuisine do OSM, separados por ;"),
+    why: z.string().min(10).max(110).regex(/^[^\d$]*$/, "sem preço, horário nem número").optional(),
+    sources: z.array(Source.extend({ ref: z.url() })).min(1),
+  })
+  .strict();
+export const CuratedCuisineFile = z.array(CuratedCuisine);
+export type CuratedCuisineFile = z.infer<typeof CuratedCuisineFile>;
+export const CURATED_CUISINE_FILE = "cuisine-curated.json";
+
 /** Road km and free-flow minutes between the lodging bases of combined-trip cities (OSRM, offline import). */
 export const ComboRoutesFile = z
   .object({
@@ -775,6 +791,7 @@ export const DATA_FILES = {
   "photos-stock.json": StockPhotos,
   "photo-overrides.json": PhotoOverrides,
   "slug-renames.json": SlugRenames,
+  "cuisine-curated.json": CuratedCuisineFile,
 } as const;
 
 // ---------------------------------------------------------------------------

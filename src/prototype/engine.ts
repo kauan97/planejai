@@ -1004,6 +1004,8 @@ export function cuisineOptions(t: TripParams): Cuisine[] {
  */
 const plainName = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const SNACK_NAME = /dog\b|\bdogao|\blanches?\b|\blanchonete|\bpaste(l|lao|laria|is)\b|\bpadaria|\bpanificadora|\bpao\b/;
+/** Açaí and ice cream shops are a snack, not lunch or dinner. */
+const SWEET_NAME = /\bacai(go|teria|ts)?\b|\bsorvet|\bgelat/;
 /** The house's name without the kind of place: "Restaurante Casa do Camarão" and "Casa do Camarão - Centro". */
 const brandOf = (name: string) => plainName(name).replace(/\b(restaurante|pizzaria|churrascaria|bar|grill)\b/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 const sameBrand = (a: string, b: string) => b.length >= 6 && (a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `));
@@ -1402,7 +1404,7 @@ function slotsFor(t: TripParams, index: number, total: number, arrival: Arrival)
   return slots.length ? slots : ["lunch"];
 }
 
-type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean; last: boolean; light?: boolean };
+type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean; last: boolean; light?: boolean; /** Nothing between lunch and dinner: they rest at the lodging and dine near it. */ homeFirst?: boolean };
 
 export type BuildOptions = {
   /** Places the traveler rejected ("Trocar"): never suggested again. */
@@ -1612,7 +1614,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       case "meal": {
         // Eat where you are: near the previous stop; dinner near the lodging only when the day ends close to it.
         const from = near ?? base.geo;
-        const nearBase = slot === "dinner" && (mountain || noNightDrive || haversineKm(from, base.geo) <= 8);
+        const nearBase = slot === "dinner" && (mountain || noNightDrive || ctx.homeFirst || haversineKm(from, base.geo) <= 8);
         const mealRegions = nearBase ? [base.region!, ...neighborsOf(base.region!)] : ctx.nearby;
         // Variety: each earlier meal of the same cuisine costs 2 points (three pizzerias in a row, Blumenau, 05/12/2026).
         const repeat = (p: Candidate) => 2 * (cuisineUses.get(cuisineFamily(p.tags.cuisine) ?? "") ?? 0);
@@ -1646,12 +1648,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   const misfit = (slot: Slot, p: Candidate): number => {
     const best = D.drafts.get(p.id)?.best_slots ?? [];
     const snack = isSnackHouse(p);
+    const sweet = SWEET_NAME.test(plainName(p.name)) || /^(ice_cream|acai|dessert)$/.test(p.tags.cuisine ?? "");
     const brand = brandOf(p.name);
     const sameHouse = brand.length >= 6 && [...used].some((id) => {
       const other = id === p.id ? undefined : byId.get(id);
       return other?.kind === "restaurant" && sameBrand(brand, brandOf(other.name));
     });
-    return (snack && (slot === "dinner" || version.category === "luxo") ? 8 : 0) + (slot === "dinner" && best.length > 0 && !best.includes("dinner") ? 8 : 0) + (sameHouse ? 12 : 0);
+    return (sweet || (snack && (slot === "dinner" || version.category === "luxo")) ? 8 : 0) + (slot === "dinner" && best.length > 0 && !best.includes("dinner") ? 8 : 0) + (sameHouse ? 12 : 0);
   };
 
   /**
@@ -1748,8 +1751,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
    * Drafts are written in Portuguese: other languages use the rule reasons until their drafts exist (stage E2).
    */
   const withDraftWhy = (place: Candidate, why: string[]): string[] => {
-    const lead = L === "pt" ? D.drafts.get(place.id)?.why_templates[0] : undefined;
-    return lead ? [lead, ...why.filter((w) => w !== lead)].slice(0, 4) : why;
+    if (L !== "pt") return why;
+    // A curated reason already says the kind of food: "Cozinha: ..." right after would repeat it.
+    const curated = place.tags["roteirosc:why"];
+    const lead = curated ?? D.drafts.get(place.id)?.why_templates[0];
+    const kindPrefix = X.why.cuisine("");
+    return lead ? [lead, ...why.filter((w) => w !== lead && !(curated && w.startsWith(kindPrefix)))].slice(0, 4) : why;
   };
 
   /** Why a place the traveler put in a slot is not one we would pick: access, profile, closed, far. */
@@ -1991,10 +1998,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const region = regions[index]!;
     const weekdayIndex = new Date(`${date}T12:00:00Z`).getUTCDay();
     const sunset = sunsetLocal(date, base.geo.lat, base.geo.lng);
-    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, last: index > 0 && index === dates.length - 1 && version.arrival.mode !== "local", light: lightSet.has(index) };
+    const slots = daySlots(index, toMinutes(sunset));
+    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, last: index > 0 && index === dates.length - 1 && version.arrival.mode !== "local", light: lightSet.has(index), homeFirst: t.var && slots.includes("morning") && !slots.includes("afternoon") && !slots.includes("sunset") };
     ctxs.push(ctx);
     // Tickets: day 1 starts after landing, the transfer and check-in; the last day ends in time to leave.
-    const slots = daySlots(index, toMinutes(sunset));
     const dayPins = pins[index]?.stops.length === slots.length ? pins[index] : undefined;
     const stops: Stop[] = [];
     // Every day starts at the lodging, so the first stop is weighed by the distance from it
@@ -2420,7 +2427,9 @@ function restaurantWhy(t: TripParams, p: Candidate, prevSlot: Slot | null, near:
   const W = T.why;
   const why: string[] = [];
   const cuisine = p.tags.cuisine;
-  if (cuisine) why.push(W.cuisine(cuisine.split(";").map((c) => T.cuisine[c.trim()] ?? c.trim().replace(/_/g, " ")).join(", ")));
+  // A raw OSM value ("beef_bowl") never reaches the screen: without a translation, it is left out (13/12/2026).
+  const kinds = [...new Set((cuisine ?? "").split(";").flatMap((c) => T.cuisine[c.trim()] ?? []))];
+  if (kinds.length) why.push(W.cuisine(kinds.join(", ")));
   for (const style of t.comida) if (CUISINE_FOR[style]?.test(cuisine ?? "") && style !== "quiet") {
     why.push(W.food);
     break;

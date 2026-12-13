@@ -21,6 +21,11 @@ export const pt = {
     japanese: "japonesa", italian: "italiana", steak_house: "churrascaria", barbecue: "churrasco", burger: "hambúrguer",
     mexican: "mexicana", portuguese: "portuguesa", coffee_shop: "café", vegetarian: "vegetariana", vegan: "vegana",
     arab: "árabe", chinese: "chinesa", french: "francesa", international: "internacional", oysters: "ostras", ice_cream: "sorvete",
+    german: "alemã", asian: "asiática", mediterranean: "mediterrânea", middle_eastern: "árabe", thai: "tailandesa", korean: "coreana",
+    argentinian: "argentina", american: "americana", hawaiian: "havaiana", romanian: "romena", pasta: "massas", massas: "massas",
+    noodle: "massas", italian_pizza: "pizza", fondue: "fondue", grill: "grelhados", barbeque: "churrasco", breakfast: "café da manhã",
+    coffee: "café", sandwich: "sanduíches", juice: "sucos", cake: "bolos", empanada: "empanadas", Mineira: "mineira",
+    Rodizio: "rodízio",
   } as Record<string, string>,
   /** The kinds of food in "O que vocês gostam de comer" (09/12/2026), as they read in a sentence. */
   cuisinePref: { japanese: "japonês", pizza_pasta: "pizza e massas", steak_house: "churrascaria", burger: "hambúrguer", seafood: "frutos do mar" },

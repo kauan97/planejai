@@ -69,6 +69,14 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (6): casas de Garopaba curadas e refeições (na `main` local, fora do ar)
+
+- **`data/<destino>/cuisine-curated.json`** (opcional, validado): tipo de cozinha e, quando a fonte diz algo útil, o motivo. O motivo curado abre a lista e tira a linha "Cozinha: …" (só em português). Entraram 6 casas de Garopaba e Rosa. **Fontes fracas** (agregadores): motivo só com o que foi lido.
+- **Ficaram de fora:** Bistrô Pedra da Vigia (consta como fechado), Urucum (fechado por um tempo) e Setenta e Sete (dados contraditórios).
+- **Resultado:** em 270 roteiros de Garopaba, o restaurante mais repetido caiu de 71% para 60%.
+- **Todas as cidades:** tipos de cozinha traduzidos ("german" aparecia em inglês em 12 casas de Blumenau; valor sem tradução some); casa de açaí ou sorvete perde pontos como almoço e jantar; sem programa à tarde, o jantar é perto da hospedagem. As duas últimas só em roteiros novos (`var`).
+- **Pendente:** os roteiros de exemplo dos guias não usam `var`, então ainda podem trazer lanchonete no jantar (Garopaba em 3 dias: Gaudério Lanches). Horário e dia de abertura dessas casas não têm fonte.
+
 ### 13/12/2026 (5): preparo do teste e restaurantes menos repetidos (na `main` local, fora do ar)
 
 - **Kit do teste com pessoas:** [teste-com-pessoas.md](teste-com-pessoas.md), com convite, 3 tarefas e ficha sem nome. Links com `?via=teste-1` a `teste-3`.

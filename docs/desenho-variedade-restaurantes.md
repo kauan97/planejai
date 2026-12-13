@@ -47,6 +47,7 @@ Margem de 3 pontos, com no máximo 1,5 km a mais em linha reta (`DRAW_MARGIN` e 
 | Garopaba | 2 → 20 | 31 → 33 | 80% → 90% |
 
 - **A meta de 60% só foi atingida em Florianópolis.** Nas outras, o que se repete é quase sempre a casa do prato típico, que o sorteio respeita por regra. Margem maior (4 e 5) não resolveu. Para baixar mais, é preciso curar mais casas de prato típico, sobretudo em Garopaba e Blumenau.
+- **Garopaba, 13/12 (item 14):** com 6 casas curadas, o mais repetido caiu de 71% para 60% (270 roteiros, medição própria, não comparável com a tabela acima).
 - Distância média até a refeição: 3,72 → 3,81 km (+2%).
 - `eval:trips`: só o p52 falha, como antes, mas o custo dele subiu de R$ 9.430 para R$ 9.570 (teto de R$ 9.000).
 

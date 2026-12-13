@@ -1,0 +1,91 @@
+[
+  {
+    "id": "parador-garopaba",
+    "cuisine": "seafood",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/garopaba/parador-garopaba",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/321602",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "ragu-cucina",
+    "cuisine": "italian",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "refugio-do-pescador",
+    "cuisine": "seafood",
+    "why": "Frutos do mar, com paella entre os pratos.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/1392577/refugio-do-pescador",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-engenho-do-mar",
+    "cuisine": "seafood",
+    "why": "Frutos do mar, com mesas ao ar livre e vista para a praia.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://cardapio.menu/restaurants/imbituba/engenho-do-mar",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-mirador",
+    "cuisine": "seafood",
+    "why": "Frutos do mar no resort Solar Mirador; confirme se atende quem não é hóspede.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      },
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/2832264/restaurante-mirador",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "restaurante-sapore-di-pasta",
+    "cuisine": "italian",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/209911",
+        "fetched_at": "2026-12-13"
+      }
+    ]
+  }
+]

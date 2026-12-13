@@ -56,6 +56,33 @@ describe("restaurants drawn among almost equal ones (docs/desenho-variedade-rest
     }
   });
 
+  it("a curated reason opens the list and replaces the kind-of-food line, in Portuguese only", () => {
+    const curated = (lang: "pt" | "es") =>
+      ORIGINS.flatMap((de) => meals(build(trip({ destino: "garopaba", de, lang })))).filter((s) => s.place.tags["roteirosc:why"]);
+    expect(curated("pt").length).toBeGreaterThan(0);
+    for (const s of curated("pt")) {
+      expect(s.why.includes(s.place.tags["roteirosc:why"]!), s.place.id).toBe(true);
+      expect(s.why.some((w) => w.startsWith("Cozinha:")), s.place.id).toBe(false);
+    }
+    for (const s of curated("es")) expect(s.why, s.place.id).not.toContain(s.place.tags["roteirosc:why"]);
+  });
+
+  it("no açaí shop as a meal, and the kind of food never shows a raw English value", () => {
+    for (const destino of DESTINATION_IDS)
+      for (const de of ORIGINS)
+        for (const s of meals(build(trip({ destino, de, criancas: [3, 8] })))) {
+          expect(s.place.name, `${destino} ${de}`).not.toMatch(/a[cç]a[ií](go|teria|ts)?\b/i);
+          expect(s.why.find((w) => w.startsWith("Cozinha:")) ?? "", s.place.id).not.toMatch(/german|asian|thai|grill|breakfast|coffee|_/);
+        }
+  });
+
+  it("with nothing between lunch and dinner, the dinner is near the lodging, not where the morning was", () => {
+    const it = build(trip({ destino: "garopaba", dias: 4, mes: 5, idosos: 2, ritmo: "relaxed" }));
+    const far = it.days.filter((d) => !d.stops.some((s) => s.slot === "afternoon" || s.slot === "sunset")).flatMap((d) => d.stops.filter((s) => s.slot === "dinner"));
+    expect(far.length).toBeGreaterThan(0);
+    for (const s of far) expect(Math.hypot((s.place.geo.lat - it.baseGeo.lat) * 111, (s.place.geo.lng - it.baseGeo.lng) * 98), s.place.id).toBeLessThan(8);
+  });
+
   it("no hot dog stand or bakery for dinner, and never two units of the same house", () => {
     for (const de of ORIGINS) {
       const places = meals(build(trip({ destino: "balneario-camboriu", de, dias: 6 })));
