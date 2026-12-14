@@ -69,6 +69,14 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 14/12/2026 (2): publicação diária recupera atraso
+
+As duas primeiras rodadas do `publicar-guias.yml` começaram ~17 h depois das 6h, já no dia seguinte em UTC, e a segunda pulou o guia do dia.
+
+- **Agora:** publica todo guia vencido que não está em `seo-published.json` (`scripts/guides-due.mjs`, com teste) e tenta três vezes por manhã (4h17, 6h47 e 10h23).
+- **Prova:** mudar o arquivo do workflow dispara uma rodada completa, com deploy.
+- **`gh` nesta máquina** está numa conta que não é a `kauan97`: acompanhar pela página pública do Actions.
+
 ### 14/12/2026: passeios pagos, 1ª etapa
 
 Detalhes, limites e o que falta em [desenho-passeios-pagos.md](desenho-passeios-pagos.md).
@@ -347,7 +355,7 @@ O tech lead delegou: curadoria, escolha de fontes e perguntas abertas de dados e
 - Os secrets `CLOUDFLARE_API_TOKEN` (token criado pelo tech lead, com política de zona `roteirosc.com.br` e de conta) e `CLOUDFLARE_ACCOUNT_ID` foram cadastrados com `gh secret set`. O token está ativo e consegue ler os deploys e o D1. A permissão de escrita será provada na 1ª rodada, em 14/12 ("Garopaba: 3 dias"): conferir com `gh run list --workflow publicar-guias.yml`.
 - O token passou pela conversa; recomendado gerar outro e trocar com `gh secret set CLOUDFLARE_API_TOKEN`.
 - **Atenção:** o workflow publica a `main` inteira. Tudo o que estiver na `main` num dia de guia vai para produção às 6h. Código ainda não pronto fica em branch.
-- O workflow só publica guias com `publicadoEm` igual ao dia (UTC). Um dia perdido não é recuperado sozinho: rodar com `gh workflow run publicar-guias.yml -f force=true` ou `npm run deploy`.
+- ~~O workflow só publica guias com `publicadoEm` igual ao dia.~~ Corrigido em 14/12/2026.
 
 ### 10/12/2026 (3): skeleton nos guias, cozinha pelo nome e pendências dos revisores (publicado em 10/12)
 

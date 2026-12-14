@@ -101,7 +101,7 @@ Pedido do tech lead: **antes de fazer algo que prejudique o SEO, pare, explique 
 
 O registro do que está no ar fica em `src/app/seo-published.json`. **Depois de cada deploy, rode `npm run seo:snapshot`.**
 
-**Deploy diário dos guias (09/12/2026, autorização permanente do tech lead só para isso):** `.github/workflows/publicar-guias.yml` roda de segunda a sexta às 6h (Brasília). Só publica se houver guia com `publicadoEm` do dia, depois de testes, typecheck e `data:validate`; confere as URLs novas e faz o commit do `seo:snapshot`. Precisa dos secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` e de a fila estar na `main`. Qualquer outro deploy continua manual e só com pedido.
+**Deploy diário dos guias (09/12/2026, autorização permanente do tech lead só para isso):** `.github/workflows/publicar-guias.yml` roda de segunda a sexta, três vezes por manhã (4h17, 6h47 e 10h23, porque o GitHub atrasa). Só publica se houver guia vencido que ainda não está no ar (`scripts/guides-due.mjs`), depois de testes, typecheck e `data:validate`; confere as URLs novas e faz o commit do `seo:snapshot`. Precisa dos secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` e de a fila estar na `main`. Qualquer outro deploy continua manual e só com pedido.
 
 ## Escopo do MVP (Fase 1, prioridade máxima)
 
