@@ -1,0 +1,81 @@
+{
+  "checked_at": "2026-12-13",
+  "sites": [
+    {
+      "id": "belvedere",
+      "url": "https://turismo.saojoaquim.sc.gov.br/item/detalhe/1358"
+    },
+    {
+      "id": "hotel-aconchego",
+      "url": "https://www.hotelaconchegosc.com.br/"
+    },
+    {
+      "id": "mirante-das-araucarias",
+      "url": "https://turismo.saojoaquim.sc.gov.br/item/detalhe/1353"
+    },
+    {
+      "id": "pizzaria-rota-da-neve",
+      "url": "http://www.pizzariarotadaneve.com"
+    },
+    {
+      "id": "pousada-12",
+      "url": "https://pousadarota12.com.br/"
+    },
+    {
+      "id": "pousada-alternativa-da-serra",
+      "url": "http://pousadaalternativadaserra.com.br/"
+    },
+    {
+      "id": "pousada-bela-vista",
+      "url": "http://www.belavistaurubici.com/"
+    },
+    {
+      "id": "pousada-chales-no-lago",
+      "url": "http://www.pousadachalesnolago.com.br"
+    },
+    {
+      "id": "pousada-da-flores",
+      "url": "https://www.pousadadasfloresurubici.com.br/"
+    },
+    {
+      "id": "pousada-da-invernada",
+      "url": "http://www.pousadafazendadainvernada.com.br/home"
+    },
+    {
+      "id": "pousada-de-montanha-edelweiss",
+      "url": "https://vida-edelweiss.com/"
+    },
+    {
+      "id": "pousada-e-bistro-encanto-do-avencal",
+      "url": "http://www.pousadaencantodoavencal.com.br/"
+    },
+    {
+      "id": "pousada-recanto-da-serra",
+      "url": "http://recantodaserraurubici.com.br/"
+    },
+    {
+      "id": "pousada-refugio-das-araucarias",
+      "url": "http://chalerefugiodasaraucarias.com.br/"
+    },
+    {
+      "id": "pousada-rota-12",
+      "url": "http://www.pousadarota12.com.br/"
+    },
+    {
+      "id": "pousada-santa-vitoria",
+      "url": "http://pousadasantavitoria.com.br/"
+    },
+    {
+      "id": "pousada-tafona",
+      "url": "https://pousadatafona.com.br/"
+    },
+    {
+      "id": "refugio-terras-do-sul",
+      "url": "https://terrasdosul.eco.br"
+    },
+    {
+      "id": "ux-container-guesthouse",
+      "url": "http://www.uxurubici.com.br/"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-12-13",
+  "sites": [
+    {
+      "id": "apartamentos-rud-vivi",
+      "url": "http://www.rudvivi.com.br/"
+    },
+    {
+      "id": "aquarela-do-mar-pousada",
+      "url": "www.aquareledomarpousada.com.br"
+    },
+    {
+      "id": "camarao-peixe-e-cia",
+      "url": "http://www.camaraopeixeecia.com/"
+    },
+    {
+      "id": "camping-bombas",
+      "url": "http://www.campingbombas.com.br/"
+    },
+    {
+      "id": "casa-do-homem-do-mar",
+      "url": "http://www.chm.org.br/"
+    },
+    {
+      "id": "cesar-restaurante",
+      "url": "http://cesarrestaurante.com.br/"
+    },
+    {
+      "id": "delicias-do-mar",
+      "url": "http://www.restaurantedeliciasdomar.com/"
+    },
+    {
+      "id": "gale-beach-camping",
+      "url": "http://galebeachcamping.com.br/"
+    },
+    {
+      "id": "hotel-bela-onda",
+      "url": "https://hotelbelaonda4ilhas.com.br/"
+    },
+    {
+      "id": "hotel-fazenda-de-bombas-bombinhas",
+      "url": "http://www.hotelfazendadebombas.com.br/"
+    },
+    {
+      "id": "ilha-da-gale-tourist-hotel",
+      "url": "http://www.ilhadagaletouristhotel.com/"
+    },
+    {
+      "id": "pisco-brasil-cocina-y-bar",
+      "url": "https://nuv.link/piscobrasil"
+    },
+    {
+      "id": "pousada-arawi",
+      "url": "http://www.pousadaarawi.com.br/"
+    },
+    {
+      "id": "pousada-banana-house",
+      "url": "http://www.pousadabananahouse.com.br/"
+    },
+    {
+      "id": "pousada-canaa",
+      "url": "http://www.pousadacanaa.com.br/"
+    },
+    {
+      "id": "pousada-caracol-ii",
+      "url": "http://www.pousadacaracol2.com.br/"
+    },
+    {
+      "id": "pousada-martanha-double-room",
+      "url": "http://www.pousadamartanha.com/"
+    },
+    {
+      "id": "pousada-nari-nari",
+      "url": "https://www.pousadanarinari.com.br/"
+    },
+    {
+      "id": "pousada-paraty",
+      "url": "http://www.bombinhaspousadaparaty.com.br/"
+    },
+    {
+      "id": "pousada-portal-do-sol",
+      "url": "https://bombinhasportaldosol.com.br/"
+    },
+    {
+      "id": "pousada-shalom-tia-iza",
+      "url": "http://www.pousadashalompb.com.br/"
+    },
+    {
+      "id": "residencial-holandes",
+      "url": "http://www.residencialholandes.com/"
+    },
+    {
+      "id": "yogogula",
+      "url": "http://yogogula.com.br/"
+    }
+  ]
+}

@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -31,6 +31,7 @@ export const RUNTIME_TAGS = [
   "roteirosc:experience",
   "roteirosc:months",
   "roteirosc:sunset",
+  "roteirosc:rep",
   "roteirosc:cuisine",
   "roteirosc:why",
   "roteirosc:hours",
@@ -302,6 +303,20 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
     const cuisine = cuisineFromName(p.name);
     return cuisine ? { ...p, tags: { ...p.tags, cuisine, "roteirosc:cuisine": "name" } } : p;
   });
+
+  // Our own check (reputation.json): only what changes the choice goes to the browser.
+  const reputationPath = join(dir, REPUTATION_FILE);
+  const checked = new Map((existsSync(reputationPath) ? ReputationFile.parse(readJson(reputationPath)) : []).filter((r) => r.status === "ok" || r.status === "avoid").map((r) => [r.id, r.status]));
+  const deadPath = join(dir, DEAD_SITES_FILE);
+  const dead = new Map((existsSync(deadPath) ? DeadSitesFile.parse(readJson(deadPath)).sites : []).map((d) => [d.id, d.url]));
+  for (const kind of ["restaurant", "bar", "attraction", "lodging"])
+    places[kind] = (places[kind] ?? []).map((p) => {
+      const status = checked.get(p.id);
+      const gone = dead.get(p.id);
+      if (!status && !gone) return p;
+      const tags = Object.fromEntries(Object.entries(p.tags).filter(([k, v]) => !((k === "website" || k === "contact:website") && v === gone)));
+      return { ...p, tags: status ? { ...tags, "roteirosc:rep": status } : tags };
+    });
 
   // "Name | What it serves | Where": only the name on screen (the cuisine was already read from the whole of it).
   for (const kind of ["restaurant", "bar"]) places[kind] = (places[kind] ?? []).map((p) => (p.name.includes(" | ") ? { ...p, name: p.name.split(" | ")[0]!.trim() || p.name } : p));

@@ -761,6 +761,32 @@ export const CuratedCuisineFile = z.array(CuratedCuisine);
 export type CuratedCuisineFile = z.infer<typeof CuratedCuisineFile>;
 export const CURATED_CUISINE_FILE = "cuisine-curated.json";
 
+/**
+ * Our own check of the places the engine recommends (tech lead, 13/12/2026; docs/desenho-reputacao.md): open, and well
+ * received on a public page. It keeps our decision, why, the page and the date, never a third party's score (their
+ * terms forbid storing it). `ok` gains points, `weak`/`none` do not, `avoid` is only there to be picked by hand.
+ * Closed, duplicate or misplaced places go to closed-overrides.json.
+ */
+export const Reputation = z
+  .object({
+    id: Slug,
+    status: z.enum(["ok", "weak", "avoid", "none"]),
+    evidence: z.enum(["google", "rating", "guide", "press", "official", "none"]),
+    reason: z.string().min(5).max(200).regex(/^[^\d$]*$/, "sem nota, preço nem número"),
+    sources: z.array(Source.extend({ ref: z.url() })),
+    checked_at: IsoDate,
+  })
+  .strict()
+  .refine((r) => r.status === "none" || r.sources.length > 0, { message: "decisão sem fonte" });
+export const ReputationFile = z.array(Reputation);
+export type ReputationFile = z.infer<typeof ReputationFile>;
+export const REPUTATION_FILE = "reputation.json";
+
+/** Websites whose domain no longer exists: the link leaves the screen (and the place loses the point for having one). */
+export const DeadSitesFile = z.object({ checked_at: IsoDate, sites: z.array(z.object({ id: Slug, url: z.string().min(4) }).strict()) }).strict();
+export type DeadSitesFile = z.infer<typeof DeadSitesFile>;
+export const DEAD_SITES_FILE = "dead-sites.json";
+
 /** Road km and free-flow minutes between the lodging bases of combined-trip cities (OSRM, offline import). */
 export const ComboRoutesFile = z
   .object({

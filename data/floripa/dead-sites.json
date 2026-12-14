@@ -1,0 +1,509 @@
+{
+  "checked_at": "2026-12-13",
+  "sites": [
+    {
+      "id": "a-brasileira",
+      "url": "http://abrasileira.floripa.br/"
+    },
+    {
+      "id": "aly-s-classic-burger",
+      "url": "http://www.alysburger.app/"
+    },
+    {
+      "id": "aruna-eco-spa",
+      "url": "https://www.arunaecospa.com.br/"
+    },
+    {
+      "id": "bar-toca-do-rato",
+      "url": "http://www.bar_toca_do_rato.com/"
+    },
+    {
+      "id": "barracuda-restaurante",
+      "url": "https://barracudarestaurante.com.br/"
+    },
+    {
+      "id": "bikao-lanches",
+      "url": "http://www.bikaolanches.com/"
+    },
+    {
+      "id": "boteco-vaiquemquer",
+      "url": "https://www.botecovaiquemquer.com.br/"
+    },
+    {
+      "id": "brasileirissimo",
+      "url": "http://www.pizzariabrasileirissimo.com.br/saojose/"
+    },
+    {
+      "id": "cachorrao-hot-dog",
+      "url": "http://www.cachorraohotdog.com/"
+    },
+    {
+      "id": "cafe-del-mar",
+      "url": "https://caffedelmar.com.br/"
+    },
+    {
+      "id": "cafe-do-museu",
+      "url": "http://www.cafedomuseu.com/"
+    },
+    {
+      "id": "cafe-psique",
+      "url": "http://www.cafepsique.com/"
+    },
+    {
+      "id": "caiowa-floripa-guesthouse",
+      "url": "http://www.caiowa.com.br/"
+    },
+    {
+      "id": "caopeche-lanches-e-dogs",
+      "url": "http://www.caopeche.com.br/"
+    },
+    {
+      "id": "castrum-brew-pub",
+      "url": "http://www.castrumbrewpub.com.br/"
+    },
+    {
+      "id": "cervejaria-4-0-no-bosque",
+      "url": "http://www.bruxadobosque.com/"
+    },
+    {
+      "id": "chez-cris-cafe-e-bistro",
+      "url": "http://www.chezcriscafebistro.com.br"
+    },
+    {
+      "id": "conexao-48",
+      "url": "http://www.conexao48hostel.com.br/"
+    },
+    {
+      "id": "corico-frango-na-brasa",
+      "url": "http://www.corico.com.br/"
+    },
+    {
+      "id": "d-grillos",
+      "url": "https://www.grillos.com.br/"
+    },
+    {
+      "id": "deck-house",
+      "url": "http://www.deckhouse.com.br"
+    },
+    {
+      "id": "didge-steakhouse-pub",
+      "url": "http://florianopolis.didge.com.br"
+    },
+    {
+      "id": "disblenda",
+      "url": "http://www.disblenda.com/"
+    },
+    {
+      "id": "doctor-julio-pub",
+      "url": "http://doctorjuliopub.com.br"
+    },
+    {
+      "id": "dupao",
+      "url": "http://padaria-dupao.placestars.com"
+    },
+    {
+      "id": "europa-cafe-e-bar",
+      "url": "http://www.europacafeebos.com.br/"
+    },
+    {
+      "id": "figaro-s-pizzaria",
+      "url": "http://www.figaros.app/"
+    },
+    {
+      "id": "fiji-sushi-lounge",
+      "url": "http://www.fijisushi.com.br"
+    },
+    {
+      "id": "franklin-bar",
+      "url": "http://www.franklinbar.com.br/"
+    },
+    {
+      "id": "gambarzeira",
+      "url": "http://www.gambarzeira.com.br/"
+    },
+    {
+      "id": "gold-lounge",
+      "url": "http://goldlounge.com.br/"
+    },
+    {
+      "id": "golden-executive-hotel",
+      "url": "http://www.goldenhoteleeventos.com.br/"
+    },
+    {
+      "id": "hai-poke",
+      "url": "http://haipoke.com.br/"
+    },
+    {
+      "id": "hanna-san-diego-apart-hotel",
+      "url": "http://sandiegoaparthotel.com/"
+    },
+    {
+      "id": "havanna-cafe-jurere-cafeteria-argentina",
+      "url": "http://www.havannabr.com.br/"
+    },
+    {
+      "id": "heavy-beer-burguer",
+      "url": "http://www.heavybeerburguer.com.br/"
+    },
+    {
+      "id": "hotel-das-palmas",
+      "url": "http://www.hoteldaspalmas.com/"
+    },
+    {
+      "id": "hotel-e-restaurante-heinz",
+      "url": "http://www.hotelheinz.com.br/sobre-o-hotel"
+    },
+    {
+      "id": "hotel-itaguacu",
+      "url": "http://www.hotelitaguacu.com.br/"
+    },
+    {
+      "id": "hotel-monteiro-canasvieiras",
+      "url": "http://www.aparthotelrobertomonteiro.com.br/"
+    },
+    {
+      "id": "isla-parrilla",
+      "url": "http://www.islaparrilla.com.br/"
+    },
+    {
+      "id": "izakaya-nankin",
+      "url": "http://www.izakayanankin.com/"
+    },
+    {
+      "id": "jardins-resto-cafe",
+      "url": "http://www.jardinsrestocafe.com.br"
+    },
+    {
+      "id": "kantal-juice-bar",
+      "url": "http://www.kantal.com.br/"
+    },
+    {
+      "id": "la-kasa-loka",
+      "url": "www.lakasaloka.com.br"
+    },
+    {
+      "id": "lagoinha-s-guest-house",
+      "url": "http://lagoinhasguesthouse.com.br/"
+    },
+    {
+      "id": "lamiro",
+      "url": "http://lamiroemporio.com.br/"
+    },
+    {
+      "id": "lexus-plaza-apartamentos",
+      "url": "http://hotellexusresidence.com.br/"
+    },
+    {
+      "id": "mama-africa-hostel",
+      "url": "http://www.mamaafricahostel.com.br/"
+    },
+    {
+      "id": "naturices-e-gordices",
+      "url": "http://naturicesegordices.com.br/"
+    },
+    {
+      "id": "nefasta-cervejaria-artesanal",
+      "url": "http://www.nefastacervejaria.com/"
+    },
+    {
+      "id": "nokka-japanese",
+      "url": "https://nokkajapanese.com.br/"
+    },
+    {
+      "id": "nostro-babbo-restaurante",
+      "url": "http://nostrobabbo.com.br/"
+    },
+    {
+      "id": "o-artesao-floripa",
+      "url": "http://www.oartesaofloripa.com.br/"
+    },
+    {
+      "id": "oinc",
+      "url": "http://www.oinc.co/"
+    },
+    {
+      "id": "on-the-road-hostel-florianopolis",
+      "url": "http://www.ontheroadhostel.com.br/"
+    },
+    {
+      "id": "panorama-hostel-ecobackpackers",
+      "url": "http://www.panoramahostel.info/"
+    },
+    {
+      "id": "pastelaria-da-barra",
+      "url": "http://www.pastelariadabarra.com.br/"
+    },
+    {
+      "id": "pizzaria-bem-vindo",
+      "url": "http://pizzariabemvindo.com.br/"
+    },
+    {
+      "id": "pizzaria-dom-biote",
+      "url": "http://pizzariadombiote.com.br/"
+    },
+    {
+      "id": "pizzaria-la-fornalha",
+      "url": "http://www.pizzarialafornalha.com"
+    },
+    {
+      "id": "pizzaria-lorenzo-s",
+      "url": "http://pizzarialorenzos.com.br"
+    },
+    {
+      "id": "pizzaria-massa-fina",
+      "url": "http://www.pizzariamassafinasc.com.br"
+    },
+    {
+      "id": "ponto-x-lanches",
+      "url": "http://www.pontoxlanches.com.br/"
+    },
+    {
+      "id": "pousada-abaete",
+      "url": "http://www.pousadaabaete.com.br"
+    },
+    {
+      "id": "pousada-apart-hotel-antoniolli",
+      "url": "http://www.pousadaapartantoniolli.com.br/index.php"
+    },
+    {
+      "id": "pousada-beira-rio-barra-da-lagoa",
+      "url": "https://www.pousadabeirariobarradalagoa.com/"
+    },
+    {
+      "id": "pousada-brisas-do-mar",
+      "url": "http://www.pousadabrisasdomarfloripa.com.br/"
+    },
+    {
+      "id": "pousada-casa-de-mar",
+      "url": "http://pousadacasademar.com/"
+    },
+    {
+      "id": "pousada-crisana",
+      "url": "http://www.pousadacrisana.net/"
+    },
+    {
+      "id": "pousada-da-praia",
+      "url": "http://www.pousadadapraia.net/"
+    },
+    {
+      "id": "pousada-do-professor",
+      "url": "http://www.pousadadoprofessor.com"
+    },
+    {
+      "id": "pousada-edelweiss",
+      "url": "https://www.pousadaedelweiss.com.br/"
+    },
+    {
+      "id": "pousada-estacao-sol-e-lua",
+      "url": "http://www.pousadaestacaosolelua.com/"
+    },
+    {
+      "id": "pousada-flori-galo",
+      "url": "http://www.florigalo.com.br/"
+    },
+    {
+      "id": "pousada-green",
+      "url": "http://www.pousadagreen.com.br/"
+    },
+    {
+      "id": "pousada-isabela",
+      "url": "http://www.pousadaisabela.com.br"
+    },
+    {
+      "id": "pousada-julia-karoline",
+      "url": "http://www.pousadajuliakaroline.com.br/"
+    },
+    {
+      "id": "pousada-jurere",
+      "url": "http://www.pousadajurere.com.br/"
+    },
+    {
+      "id": "pousada-marques-floripa",
+      "url": "http://www.pousadamarquesfloripa.com.br/"
+    },
+    {
+      "id": "pousada-marujo",
+      "url": "http://www.guesthousemarujo.com.br"
+    },
+    {
+      "id": "pousada-milani",
+      "url": "http://www.pousadamilani.com.br/"
+    },
+    {
+      "id": "pousada-mirante-floripa",
+      "url": "http://pousadamirantefloripa.com.br/site/"
+    },
+    {
+      "id": "pousada-mocambique",
+      "url": "http://POUSADAMOCAMBIQUE.COM/"
+    },
+    {
+      "id": "pousada-na-praia-dos-ingleses",
+      "url": "http://www.pousadalacroix.com.br/"
+    },
+    {
+      "id": "pousada-pedra-da-boa-vista",
+      "url": "http://www.pedradaboavista.com.br/"
+    },
+    {
+      "id": "pousada-remanso",
+      "url": "http://www.remansoresidencial.com.ar/"
+    },
+    {
+      "id": "pousada-restaurante-do-museu",
+      "url": "http://www.pousadadomuseu.com.br"
+    },
+    {
+      "id": "pousada-utopia",
+      "url": "http://www.pousadautopia.com/"
+    },
+    {
+      "id": "pousada-villa-francesca",
+      "url": "https://www.villafrancescapousada.com/"
+    },
+    {
+      "id": "pousada-vitoria-brilho-do-mar",
+      "url": "http://www.pousadavitoriabrilhodomar.com.br/"
+    },
+    {
+      "id": "pousada-viver-floripa",
+      "url": "http://www.pousadaviverfloripa.com.br/"
+    },
+    {
+      "id": "praia-pousada-tatuira",
+      "url": "http://www.pousadatatuira.com.br"
+    },
+    {
+      "id": "recanto-do-campeche",
+      "url": "http://www.recantodocampeche.com.br"
+    },
+    {
+      "id": "residencial-habitue",
+      "url": "http://www.residencialhabituesc.com.br/"
+    },
+    {
+      "id": "residencial-soleil",
+      "url": "http://soleilfloripa.com"
+    },
+    {
+      "id": "restaurante-aladym",
+      "url": "http://www.aladymrest.com.br/"
+    },
+    {
+      "id": "restaurante-areias",
+      "url": "http://anunciesaojose.com.br/restaurante-areias-lanches-e-porcoes-bairro-areias-sao-jose.php"
+    },
+    {
+      "id": "restaurante-beira-d-agua-florianopolis",
+      "url": "http://www.restaurantebeiradagua.com.br/"
+    },
+    {
+      "id": "restaurante-beira-mar",
+      "url": "http://www.abeiramar.com.br/"
+    },
+    {
+      "id": "restaurante-e-pizzaria-cheiro-verde",
+      "url": "http://www.cheiroverdekobrasol.com.br"
+    },
+    {
+      "id": "restaurante-lagoa-bonita",
+      "url": "http://www.restaurantelagoabonita.com.br/"
+    },
+    {
+      "id": "restaurante-manaka",
+      "url": "http://www.restaurantemanaka.com.br/"
+    },
+    {
+      "id": "restaurante-panela-de-barro-florianopolis",
+      "url": "http://www.anunciecidade.com.br/"
+    },
+    {
+      "id": "restaurante-tutti-frutti",
+      "url": "http://www.tuttifruttikobrasol.com.br/"
+    },
+    {
+      "id": "rosso",
+      "url": "http://www.rossorestro.com.br"
+    },
+    {
+      "id": "sereno-cafe",
+      "url": "http://www.serenocafe.com.br/"
+    },
+    {
+      "id": "sharks-sports-bar",
+      "url": "http://sharksbar.com.br/"
+    },
+    {
+      "id": "skinao-grill",
+      "url": "http://churrascariaskinao.com.br/"
+    },
+    {
+      "id": "submarino-hostel",
+      "url": "http://www.submarinohostel.com/"
+    },
+    {
+      "id": "sunhouse-hostel",
+      "url": "http://www.sunhousebackpackers.com.br"
+    },
+    {
+      "id": "sushimasa",
+      "url": "http://restaurantesushimasa.com.br"
+    },
+    {
+      "id": "taverna-jester",
+      "url": "http://tavernajester.com.br"
+    },
+    {
+      "id": "the-black-swan",
+      "url": "http://www.theblackswan.com.br/home.html"
+    },
+    {
+      "id": "the-magic-monkey-hostel",
+      "url": "http://magicmonkeyhostel.com/"
+    },
+    {
+      "id": "trindade-bebidas",
+      "url": "http://www.trindadebebidas.com"
+    },
+    {
+      "id": "valhalla-hostel",
+      "url": "http://www.valhallahostel.com/"
+    },
+    {
+      "id": "villa-guest-house",
+      "url": "http://www.villaguesthouse.com.br/"
+    },
+    {
+      "id": "vini-di-altezza-adega-wine-bar-e-bistro",
+      "url": "http://vinidialtezza.com/"
+    },
+    {
+      "id": "vizu-parrilla-bar",
+      "url": "http://www.vizu710.com.br/"
+    },
+    {
+      "id": "voila-hostel",
+      "url": "http://www.voilahostel.com.br/"
+    },
+    {
+      "id": "wamaki-santa-monica",
+      "url": "http://wamaki.com.br"
+    },
+    {
+      "id": "waterman-brasil-surf-camp",
+      "url": "http://watermanbrasil.com/"
+    },
+    {
+      "id": "x-bem-bom",
+      "url": "http://www.xbembom.com.br/"
+    },
+    {
+      "id": "xodo-hamburgueria-e-pastelaria",
+      "url": "http://www.xodotudodebom.com.br/"
+    },
+    {
+      "id": "yamaki-sushi",
+      "url": "https://yamakisushi.com.br/"
+    }
+  ]
+}

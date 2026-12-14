@@ -1022,7 +1022,13 @@ export function placeById(destino: DestinationId, id: string): Candidate | null 
 
 const isClassic = (p: Candidate) => p.wikidata !== null || p.tags.wikipedia !== undefined;
 // Overture places (two sources, no review yet) fill gaps; reviewed OSM places come first on a tie.
+/** Checked by us, with a source (reputation.json): worth more than any tag. Without evidence a place stays, below these (tech lead, 13/12/2026). */
+const REPUTATION_POINTS = 4;
+const reputation = (p: Candidate) => (p.tags["roteirosc:rep"] === "ok" ? REPUTATION_POINTS : 0);
+/** Poorly received in more than one source: only by the traveler's own choice. */
+const avoided = (p: Candidate) => p.tags["roteirosc:rep"] === "avoid";
 const completeness = (p: Candidate) =>
+  reputation(p) +
   (p.source === "overture" ? -1 : 0) +
   (p.tags.opening_hours ? 2 : 0) + (p.tags.website || p.tags["contact:website"] || p.tags["contact:instagram"] ? 1 : 0) + (p.wikidata ? 2 : 0) + (p.wikidata?.has_image ? 1 : 0) + (p.tags.cuisine ? 1 : 0);
 
@@ -1866,6 +1872,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const asGood = (p: Candidate) => {
       const own = wanted(p);
       if (light(p) && !light(top.place)) return false;
+      // Nor a checked place for one without evidence.
+      if (reputation(p) < reputation(top.place)) return false;
       return best.every((yes, i) => !yes || own[i]);
     };
     const km = (p: Candidate) => (near ? haversineKm(near, p.geo) : 0);
@@ -1878,7 +1886,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
 
   /** Candidates of one spec, best first (the drawn one first when the spec has a draw). */
   const rankSpec = (sp: Spec, exclude: (id: string) => boolean, next: LatLng | null): Pick[] => {
-    const ranked = rankIn(sp.pool, sp.regions, exclude, sp.near, sp.score, sp.maxKm, sp.kmWeight, next);
+    const ranked = rankIn(sp.pool.filter((p) => !avoided(p)), sp.regions, exclude, sp.near, sp.score, sp.maxKm, sp.kmWeight, next);
     return sp.draw ? sp.draw(ranked, sp.near) : ranked;
   };
 
@@ -2535,7 +2543,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // the base neighborhood, then its region, then the neighbor regions. The search link covers the rest.
   // Overture examples (name states the type) come after OSM and never stand for luxo.
   const ofCategory = (p: Candidate) => lodgingTypes[version.category].includes(p.tags.tourism ?? "") && !(p.source === "overture" && version.category === "luxo");
-  const rankLodging = (list: Candidate[]) => [...list].sort((a, b) => (a.source ? 1 : 0) - (b.source ? 1 : 0) || completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
+  const rankLodging = (list: Candidate[]) => list.filter((p) => !avoided(p)).sort((a, b) => reputation(b) - reputation(a) || (a.source ? 1 : 0) - (b.source ? 1 : 0) || completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
   const steps: ((p: Candidate) => boolean)[] = [
     (p) => (version.baseId.startsWith("region:") ? p.region === version.region : p.neighborhood === version.baseId),
     (p) => p.region === version.region,
@@ -2613,7 +2621,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // "Café perto da hospedagem" (tech lead, 06/12/2026): on day 1, the nearest café within a short walk of the
   // lodging (OSM or Overture confirmed by Foursquare: two sources, like the ice cream tip). Not a colonial café.
   const cafeNear = (D.places.restaurant ?? [])
-    .filter((p) => isCafe(p) && !p.tags["roteirosc:experience"])
+    .filter((p) => isCafe(p) && !p.tags["roteirosc:experience"] && !avoided(p))
     .map((p) => ({ p, km: haversineKm(base.geo, p.geo) }))
     .filter((c) => c.km <= CAFE_KM)
     .sort((a, b) => a.km - b.km)[0];

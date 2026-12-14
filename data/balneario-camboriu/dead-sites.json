@@ -1,0 +1,257 @@
+{
+  "checked_at": "2026-12-13",
+  "sites": [
+    {
+      "id": "aipim-pie",
+      "url": "http://www.aipimpie.com.br/"
+    },
+    {
+      "id": "cabral-restaurante",
+      "url": "https://cabralrestaurantes.com.br"
+    },
+    {
+      "id": "camboriu-hotel",
+      "url": "http://www.camboriuhotel.net/"
+    },
+    {
+      "id": "cantina-dilda",
+      "url": "http://www.cantinadilda.com/"
+    },
+    {
+      "id": "casa-di-pastel",
+      "url": "http://www.casadipastelbc.com.br/"
+    },
+    {
+      "id": "chales-da-sinha",
+      "url": "http://www.chalesdasinha.com.br/"
+    },
+    {
+      "id": "circulo-argentino-de-santa-catarina",
+      "url": "www.argentinaencamboriu.com.br"
+    },
+    {
+      "id": "estrela-d-alva-pousada",
+      "url": "http://www.estreladalvapenha.com.br/"
+    },
+    {
+      "id": "fares-comida-arabe",
+      "url": "http://www.farescomidaarabe.com.br"
+    },
+    {
+      "id": "fresh-bowl-salads",
+      "url": "http://freshbowl.com.br"
+    },
+    {
+      "id": "hostel-barra-bar",
+      "url": "http://www.hostelbarrabar.com.br/"
+    },
+    {
+      "id": "hostel-in-bc",
+      "url": "http://www.hostelin.com.br/"
+    },
+    {
+      "id": "hostel-saxonia-bc",
+      "url": "http://hostelsaxoniabc.com.br/"
+    },
+    {
+      "id": "hotel-anjo-gabriel",
+      "url": "http://www.hotelanjogabrielpenha.com.br/"
+    },
+    {
+      "id": "hotel-balneario-itapocoroi",
+      "url": "http://www.hotelitapocoroi.com.br/"
+    },
+    {
+      "id": "hotel-italia",
+      "url": "http://hotelitalia.com.br/"
+    },
+    {
+      "id": "hotel-mirante-do-bosque",
+      "url": "http://www.mirantedobosque.com.br"
+    },
+    {
+      "id": "hotel-natal",
+      "url": "http://www.visitehotelnatal.com.br/"
+    },
+    {
+      "id": "hotel-vela-azul",
+      "url": "http://www.hpraiamar.com.br/comodi.html"
+    },
+    {
+      "id": "ilton-dias",
+      "url": "http://www.residencialiltondias.com.br/"
+    },
+    {
+      "id": "jaistur-hotel",
+      "url": "http://www.hoteljaistur.com.br"
+    },
+    {
+      "id": "karaoke-kasa-hostel-bar-de-balneario-camboriu",
+      "url": "https://www.karaokekasahostel.com.br/"
+    },
+    {
+      "id": "la-vita",
+      "url": "http://www.restaurantelavita.com.br/"
+    },
+    {
+      "id": "mega-restaurante",
+      "url": "http://www.megarestaurantebc.com.br/"
+    },
+    {
+      "id": "o-de-casa-hostel-hostel-em-balneario-camboriu",
+      "url": "http://www.booking.ccm/Pulse-HNFcBL"
+    },
+    {
+      "id": "o-padeiro-artisan-bakery",
+      "url": "http://www.opadeiroartisan.com"
+    },
+    {
+      "id": "o-quintal-bc",
+      "url": "http://www.oquintalbc.com/"
+    },
+    {
+      "id": "pao-come",
+      "url": "http://www.pao.come.com.br/"
+    },
+    {
+      "id": "parador-estaleiro-hotel-balneario-camboriu",
+      "url": "http://www.paradorestaleirohotel.com.br/"
+    },
+    {
+      "id": "pizzaria-pilequinho",
+      "url": "http://pizzariapilequinho.com.br"
+    },
+    {
+      "id": "pontocom-pizza",
+      "url": "http://www.pizzariapizza.com"
+    },
+    {
+      "id": "pousada-alegria-do-cowboy",
+      "url": "https://alegriadocowboy.com.br/dicas/orcamento.html"
+    },
+    {
+      "id": "pousada-caminhos-do-litoral",
+      "url": "http://www.pousadacaminhosdolitoral.com.br/"
+    },
+    {
+      "id": "pousada-carolina",
+      "url": "http://www.pousadacarolina.com/"
+    },
+    {
+      "id": "pousada-chale-dois-amores",
+      "url": "http://www.pousadachaledoisamores.com.br/"
+    },
+    {
+      "id": "pousada-coracao-do-oceano",
+      "url": "http://www.pousadacoracaodooceano.com.br/"
+    },
+    {
+      "id": "pousada-costa-container",
+      "url": "http://www.pousadacosta.com.br/"
+    },
+    {
+      "id": "pousada-da-jake",
+      "url": "https://pousadadajake.com.br/"
+    },
+    {
+      "id": "pousada-do-santo",
+      "url": "http://www.pousadadosanto.com.br/"
+    },
+    {
+      "id": "pousada-dona-elena",
+      "url": "http://www.pousadadonaelena.com.br/"
+    },
+    {
+      "id": "pousada-enseada-sao-miguel",
+      "url": "http://www.pousadaenseadasaomiguel.com.br/"
+    },
+    {
+      "id": "pousada-irmaos-goncalves",
+      "url": "http://www.pousadairmaosgoncalves.com.br/"
+    },
+    {
+      "id": "pousada-irmaos-goncalves-penha",
+      "url": "http://www.pousadairmaosgoncalves.com.br/"
+    },
+    {
+      "id": "pousada-mar-de-almirante",
+      "url": "http://www.pousadamardealmirante.com/"
+    },
+    {
+      "id": "pousada-marina",
+      "url": "http://www.itapemahotel.com/"
+    },
+    {
+      "id": "pousada-nascer-do-sol",
+      "url": "http://www.nascerdosol.net"
+    },
+    {
+      "id": "pousada-pedra-da-ilha",
+      "url": "https://bellacurve.co/"
+    },
+    {
+      "id": "pousada-rota-dos-mares",
+      "url": "http://www.pousadarotadosmares.com.br/"
+    },
+    {
+      "id": "pousada-sonho-meu",
+      "url": "http://www.pousadasonhomeupenha.com.br/"
+    },
+    {
+      "id": "pousada-tres-irmaos",
+      "url": "http://pousada3irmaos.com.br/"
+    },
+    {
+      "id": "pousada-verdes-mares",
+      "url": "http://www.pousadaverdesmaresbc.com.br/"
+    },
+    {
+      "id": "pousada-vida-e-mar",
+      "url": "http://www.POUSADAVIDAEMAR.COM.BR/"
+    },
+    {
+      "id": "pousada-vo-maricota",
+      "url": "http://www.pousadavomaricota.com.br/"
+    },
+    {
+      "id": "recanto-armacao-pousada",
+      "url": "http://www.recantoarmacao.com/"
+    },
+    {
+      "id": "restaurante-dom-alberto",
+      "url": "https://www.restaurantedomalberto.com.br/"
+    },
+    {
+      "id": "restaurante-pao-nosso",
+      "url": "http://www.camaraoearte.com.br"
+    },
+    {
+      "id": "santinho-pescados-caicara",
+      "url": "http://www.santinhopeixaria.com.br/"
+    },
+    {
+      "id": "seu-ze",
+      "url": "https://www.choperiaseuze.com.br/"
+    },
+    {
+      "id": "space-adventure",
+      "url": "https://camboriu.spaceadventure.com.br"
+    },
+    {
+      "id": "taj-bar",
+      "url": "http://www.tajbc.com.br/"
+    },
+    {
+      "id": "tap-house-bc",
+      "url": "http://www.taphousebc.com.br/"
+    },
+    {
+      "id": "tap-house-coffe-bar",
+      "url": "http://www.taphousebc.com.br/"
+    },
+    {
+      "id": "tubaz-pub-karaoke",
+      "url": "https://www.azpubkaraoke.net/"
+    }
+  ]
+}

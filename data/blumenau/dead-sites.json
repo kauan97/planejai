@@ -1,0 +1,93 @@
+{
+  "checked_at": "2026-12-13",
+  "sites": [
+    {
+      "id": "blumenau-tourist-hotel",
+      "url": "http://www.blumenautouristhotel.com.br"
+    },
+    {
+      "id": "cafe-boutique",
+      "url": "http://www.cafeboutiquecafeteria.com.br/"
+    },
+    {
+      "id": "cafeteria-especial",
+      "url": "https://www.educareforma.com.br/cafeteriaespecial"
+    },
+    {
+      "id": "churrascaria-ataliba-blumenau",
+      "url": "http://www.churrascariataliba.com.br"
+    },
+    {
+      "id": "espetinho-de-ouro",
+      "url": "http://www.espetinhodeouro.com/"
+    },
+    {
+      "id": "fritz-saudavel",
+      "url": "http://www.fritzsaudavel.com.br"
+    },
+    {
+      "id": "hostel-da-maga",
+      "url": "http://www.casadamaga.com/"
+    },
+    {
+      "id": "hotel-oasis-chartouni",
+      "url": "http://www.oasischartounihotel.com.br/"
+    },
+    {
+      "id": "ipom-defumados-blumenau",
+      "url": "http://www.ipom.com.br"
+    },
+    {
+      "id": "metroville",
+      "url": "http://metroville.com.br/"
+    },
+    {
+      "id": "museu-interativo-brasil-alemanha",
+      "url": "https://museubrasilalemanha.com.br"
+    },
+    {
+      "id": "nacho-man",
+      "url": "https://www.nachomanbnu.com.br/"
+    },
+    {
+      "id": "neanderthal-gastronomia",
+      "url": "https://www.neanderthalgastronomia.com.br/"
+    },
+    {
+      "id": "papparella-pizzaria",
+      "url": "https://blumenau.papparella.com/"
+    },
+    {
+      "id": "pousada-by-rieger",
+      "url": "http://www.pousadabyrieger.com.br/"
+    },
+    {
+      "id": "pousada-dilocare",
+      "url": "http://www.dilocare.com.br/"
+    },
+    {
+      "id": "pousada-rio-da-prata-eco",
+      "url": "http://www.pousadariodaprataeco.com.br/"
+    },
+    {
+      "id": "pub-brasil-lanches-blumenau",
+      "url": "http://www.pubrasil.com/"
+    },
+    {
+      "id": "restaurante-chines",
+      "url": "http://www.restaurantechines.net/"
+    },
+    {
+      "id": "riska-faka",
+      "url": "http://www.portalriska.com.br"
+    },
+    {
+      "id": "saporito-pizza",
+      "url": "http://www.saporitopizza.com.br/"
+    },
+    {
+      "id": "veg-pizza",
+      "url": "http://www.vegpizzabnu.com/"
+    }
+  ]
+}

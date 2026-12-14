@@ -32,6 +32,10 @@ import {
   ClosedOverridesFile,
   EXPERIENCES_FILE,
   CURATED_CUISINE_FILE,
+  REPUTATION_FILE,
+  ReputationFile,
+  DEAD_SITES_FILE,
+  DeadSitesFile,
   type CuratedCuisineFile,
   ExperiencesFile,
   FoursquareFile,
@@ -164,6 +168,7 @@ export function validate(dir: string): Issue[] {
   validateClosedOverrides(dir, candidateIds, issues);
   validateExperiences(dir, candidateIds, issues);
   validateCuratedCuisine(dir, (loaded["cuisine-curated.json"] as CuratedCuisineFile | null | undefined) ?? null, candidateIds, issues);
+  validateReputation(dir, candidateIds, issues);
   const renames = loaded["slug-renames.json"] as SlugRenames | null | undefined;
   const ids = loaded["ids.json"] as IdMap | null | undefined;
   if (renames && ids) {
@@ -289,6 +294,25 @@ function validateExperiences(dir: string, candidateIds: Set<string> | null, issu
     if (closed.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: o Foursquare diz que fechou` });
     if ((e.type === "colonial_cafe" || e.type === "nightclub") && e.visit !== null) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: \`visit\` só vale para cervejaria e vinícola (use null)` });
   }
+}
+
+/** reputation.json and dead-sites.json: schema, ids of ours, no repeats, and nothing both checked and taken out. */
+function validateReputation(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
+  const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
+  const experiences = existsSync(join(dir, EXPERIENCES_FILE)) ? new Set((readJson(join(dir, EXPERIENCES_FILE)) as { items: { id: string }[] }).items.map((e) => e.id)) : new Set<string>();
+  const known = (id: string) => !candidateIds || candidateIds.has(id) || overture.has(id) || experiences.has(id);
+  const path = join(dir, REPUTATION_FILE);
+  if (existsSync(path)) {
+    const file = check(REPUTATION_FILE, ReputationFile, readJson(path), issues) ?? [];
+    const out = new Set(existsSync(join(dir, CLOSED_OVERRIDES_FILE)) ? (readJson(join(dir, CLOSED_OVERRIDES_FILE)) as { id: string }[]).map((c) => c.id) : []);
+    for (const id of duplicates(file.map((e) => e.id))) issues.push({ file: REPUTATION_FILE, message: `id duplicado: ${id}` });
+    for (const { id } of file) {
+      if (!known(id)) issues.push({ file: REPUTATION_FILE, message: `${id}: não existe nos dados` });
+      if (out.has(id)) issues.push({ file: REPUTATION_FILE, message: `${id}: está em ${CLOSED_OVERRIDES_FILE}` });
+    }
+  }
+  const deadPath = join(dir, DEAD_SITES_FILE);
+  if (existsSync(deadPath)) for (const { id } of check(DEAD_SITES_FILE, DeadSitesFile, readJson(deadPath), issues)?.sites ?? []) if (!known(id)) issues.push({ file: DEAD_SITES_FILE, message: `${id}: não existe nos dados` });
 }
 
 /** cuisine-curated.json: every id is a place of ours (OSM or Overture), none listed as closed, no repeats. */
