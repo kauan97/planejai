@@ -128,9 +128,9 @@ describe("Incluir (colonial café, brewery, winery)", () => {
 
   it("offers only what the destination has curated", async () => {
     const { includeOptions } = await import("./engine");
-    expect(includeOptions(T({ destino: "blumenau" })).sort()).toEqual(["brewery", "colonial_cafe", "winery"]);
-    expect(includeOptions(T({ destino: "bombinhas" }))).toEqual([]);
-    expect(includeOptions(T({ destino: "blumenau", criancas: [6] }))).toEqual(["colonial_cafe"]);
+    expect(includeOptions(T({ destino: "blumenau" })).sort()).toEqual(["adventure", "brewery", "colonial_cafe", "winery"]);
+    expect(includeOptions(T({ destino: "bombinhas" }))).toEqual(["boat"]);
+    expect(includeOptions(T({ destino: "blumenau", criancas: [6] }))).toEqual(["colonial_cafe", "adventure"]);
     expect(includeOptions(T({ destino: "blumenau", gest: true }))).toEqual(["colonial_cafe"]);
   });
 

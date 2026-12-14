@@ -1,6 +1,25 @@
 # Desenho: passeios pagos no roteiro
 
-Proposta de 13/12/2026, **aguardando o ok do tech lead**. Pedidos dele: melhorar os passeios pagos, que estão fracos, e dar uma pequena prioridade ao que existe na Civitatis, já pensando nos links de afiliado.
+**Aprovado pelo tech lead e aplicado em 14/12/2026 (1ª etapa).**
+
+## No ar
+
+- **Dados:** `data/<destino>/tours.json` (`programs` viram lugares do app, no ponto de saída; `links` dão tipo e página de reserva a lugares que já temos). Sem preço, vaga nem nota.
+- **5 programas:** free tour no Centro (Floripa), barco pirata (BC e Bombinhas), Sky Bike (Urubici) e Spitz Pomer (Pomerode).
+- **Já tínhamos e agora contam como passeio de barco:** Ilha do Campeche, Anhatomirim e Ilha de Porto Belo.
+- **Link "Reservar (Civitatis)"** em 10 atrações nossas e em 4 dos 5 programas (a Sky Bike não está lá). É link simples até a parceria sair.
+- **Quando entra:** só se a pessoa marcar em "Incluir" (Passeio de barco, Aventura, Tour guiado) ou aceitar a oferta do Resumo, uma por viagem e nunca junto com o bate-volta.
+- **Quem recebe:** gestante não recebe barco nem aventura; altura mínima, tamanho do grupo, pet e cadeira de rodas seguem a página.
+- **Desempate:** entre dois à mesma distância, vence o que dá para reservar online (vale 3 km). O motor não sabe qual é a plataforma nem se há comissão.
+
+## Falta
+
+- **Parceria aprovada:** pôr `civitatis` em `affiliates.ts`. Antes disso, incluir os cartões das paradas no cálculo de `anyPartner` (`ItineraryView.tsx`), para a frase de identificação aparecer.
+- **Programas de mais de 4 horas** (barco pirata de Floripa, tour completo, mergulho no Arvoredo): não cabem num período do dia.
+- **Garopaba e Imbituba:** nenhum programa com segunda fonte.
+- **Conferir:** horários de saída dos barcos e do free tour; regras de pet e acesso da Sky Bike.
+
+# Proposta original
 
 ## Por que está fraco
 

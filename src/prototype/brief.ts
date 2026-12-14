@@ -60,7 +60,8 @@ export function tripBrief(t: TripParams, it: Itinerary): TripBrief {
   if (t.noite.includes("live_music")) asks.push({ text: B.liveMusic, ok: false });
   if (t.ocasiao === "proposal") ask(B.labels.proposal, daysWith((s) => s.role === "sunset" && s.why.some((w) => w === T.why.proposal)));
   const experience = { brewery: "brewery", colonial_cafe: "teatime", winery: "winery" } as const;
-  for (const kind of t.inclui) ask(B.labels[kind], daysWith((s) => s.role === experience[kind]));
+  for (const kind of t.inclui)
+    ask(B.labels[kind], daysWith((s) => (kind === "boat" || kind === "adventure" || kind === "guided_tour" ? s.place.tags["roteirosc:tour"] === kind : s.role === experience[kind])));
   if (t.mobilidade) asks.push({ text: B.mobility, ok: true });
   if (t.gest) asks.push({ text: B.gest, ok: true });
   return { why, asks };

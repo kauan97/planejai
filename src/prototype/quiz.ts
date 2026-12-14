@@ -390,12 +390,15 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     inclui: {
       key: "inclui",
       title: "Também gostaria de visitar",
-      subtitle: "Um de cada, numa tarde, entre os lugares que conferimos.",
+      subtitle: "Um de cada, entre os lugares e passeios que conferimos.",
       multi: { max: 3 },
       options: [
         { value: "colonial_cafe", label: "Café colonial", emoji: "☕" },
         { value: "brewery", label: "Cervejaria", emoji: "🍺" },
         { value: "winery", label: "Vinícola", emoji: "🍷" },
+        { value: "boat", label: "Passeio de barco", emoji: "⛵" },
+        { value: "adventure", label: "Aventura", emoji: "🪂" },
+        { value: "guided_tour", label: "Tour guiado", emoji: "🚶" },
       ],
     },
   },
@@ -455,12 +458,15 @@ const TUNE_EXTRA: Record<Lang, { gratis: QuizScreen; trilha: QuizScreen; dirigir
     inclui: {
       key: "inclui",
       title: "También me gustaría visitar",
-      subtitle: "Uno de cada, en una tarde, entre los lugares que revisamos.",
+      subtitle: "Uno de cada, entre los lugares y paseos que revisamos.",
       multi: { max: 3 },
       options: [
         { value: "colonial_cafe", label: "Café colonial", emoji: "☕" },
         { value: "brewery", label: "Cervecería", emoji: "🍺" },
         { value: "winery", label: "Bodega", emoji: "🍷" },
+        { value: "boat", label: "Paseo en barco", emoji: "⛵" },
+        { value: "adventure", label: "Aventura", emoji: "🪂" },
+        { value: "guided_tour", label: "Tour guiado", emoji: "🚶" },
       ],
     },
   },

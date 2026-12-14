@@ -42,7 +42,7 @@ export const RETURN_TIMES = ["manha", "tarde", "noite"] as const;
  */
 export const CUISINES = ["japanese", "pizza_pasta", "steak_house", "burger", "seafood"] as const;
 export type Cuisine = (typeof CUISINES)[number];
-export const INCLUDES = ["brewery", "colonial_cafe", "winery"] as const;
+export const INCLUDES = ["brewery", "colonial_cafe", "winery", "boat", "adventure", "guided_tour"] as const;
 export type Include = (typeof INCLUDES)[number];
 
 export type Category = (typeof CATEGORIES)[number];

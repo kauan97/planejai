@@ -122,6 +122,16 @@ const SCREENS = [
       if (await b.count()) await b.click();
     },
   },
+  // A paid program on the card, with price, route and booking link on one line, and the offer in the Resumo (14/12/2026).
+  ...["", "/es"].flatMap((lang) => [
+    { name: `roteiro-passeio${lang ? "-es" : ""}`, path: `${lang}/roteiro?destino=balneario-camboriu&de=3550308&dias=5&mes=1&adultos=2&inclui=boat`, ready: "a[href*='civitatis.com']", timeout: 30000 },
+    { name: `roteiro-passeio-oferta${lang ? "-es" : ""}`, path: `${lang}/roteiro?destino=balneario-camboriu&de=3550308&dias=5&mes=1&adultos=2`, ready: "[id^=parada-]", timeout: 30000, act: async (p) => {
+      // On the phone the Resumo starts folded.
+      const peek = p.locator("#resumo button[aria-expanded='false']").first();
+      if ((await peek.count()) && (await peek.isVisible())) await peek.click();
+      await p.locator("#passeio-titulo").waitFor({ timeout: 15000 });
+    } },
+  ]),
   // The longest chip of the panel, "Não, dias cheios e bar após o jantar", left its card (tech lead, 13/12/2026).
   ...["", "/es"].map((lang) => ({
     name: `roteiro-personalizar-chip-longo${lang ? "-es" : ""}`,

@@ -15,7 +15,7 @@ export const es: DomainText = {
   category: { mochileiro: "Mochilero", economico: "Económico", conforto: "Confort", luxo: "Lujo" },
   local: { rental_car: "Auto alquilado", own_car: "Auto propio", ride_hailing: "Uber o 99 (apps de viaje)", public_transit: "Colectivo", walk_bike: "Bici y a pie" },
   kind: { beach: "Playa", trail: "Sendero", restaurant: "Restaurante", bar: "Bar", attraction: "Atracción", lodging: "Alojamiento", car_rental: "Rent a car", transit_hub: "Terminal" },
-  finerKind: { brewery_visit: "Cervecería", winery_visit: "Bodega", colonial_cafe: "Café colonial", ice_cream: "Heladería", acai: "Açaí", coffee_shop: "Café" },
+  finerKind: { boat: "Barco", adventure: "Aventura", guided_tour: "Tour guiado", brewery_visit: "Cervecería", winery_visit: "Bodega", colonial_cafe: "Café colonial", ice_cream: "Heladería", acai: "Açaí", coffee_shop: "Café" },
   lodgingType: { hotel: "Hotel", guest_house: "Posada", hostel: "Hostel", apartment: "Departamento", chalet: "Cabaña" },
   cuisine: {
     seafood: "mariscos", fish: "pescados", regional: "regional", brazilian: "brasileña", pizza: "pizza", sushi: "sushi",
@@ -187,6 +187,7 @@ export const es: DomainText = {
     brewery: "Cervecería de la zona",
     winery: "Bodega de la zona con visita o degustación",
     wineryKids: "Degustación solo para mayores de 18; fijate en el sitio si la visita acepta chicos",
+    tour: { boat: "Paseo en barco entre los que revisamos", adventure: "Actividad de aventura entre las que revisamos", guided_tour: "Recorrido con guía por la ciudad" },
     nightclub: "El boliche que pidieron, el más cerca del alojamiento",
     nightclubAge: "La agenda cambia según la temporada: fijate la fiesta de la noche, la entrada y la edad mínima en el sitio o en Instagram, y llevá documento con foto",
     parkDay: "Día entero en el parque: llegada sugerida cerca de la apertura y almuerzo adentro",
@@ -237,6 +238,12 @@ export const es: DomainText = {
     guided: "Sin auto: andá con una agencia o un chofer de la ciudad, arreglado antes",
     farDinner: "Cena lejos de la posada, por ruta de sierra de noche: preguntá antes si la posada sirve cena",
     driver: "Degustación con auto: quien maneja no toma (en Brasil la tolerancia es cero). Acuerden quién maneja o vayan en taxi",
+    minHeight: (m: string) => `Altura mínima de ${m} m`,
+    tour: {
+      boat: "El horario es una sugerencia: revisá las salidas y reservá. Con mar movido o poca gente, el barco puede no salir",
+      adventure: "Depende del tiempo y puede tener altura mínima y peso máximo: fijate antes de ir",
+      guided_tour: "El horario es una sugerencia: elegí la salida en la página de reserva y ajustá el día",
+    },
     noCuisineNear: (kind: string) => `No tenemos ningún lugar de ${kind} confirmado cerca de acá: elegimos lo mejor que hay cerca`,
   },
   tips: {
@@ -279,6 +286,7 @@ export const es: DomainText = {
   price: {
     breweryVisit: "Visita: revisá valor y horarios en el sitio",
     wineryVisit: "Degustación: revisá valor, días y si hay que reservar",
+    tour: "Valor, días y lugares: revisalos antes de ir",
     nightclub: "Entrada: revisá valor y agenda en el sitio",
     park: "Entrada: revisá el sitio oficial",
     stroll: "Paseo a pie por la calle, sin entrada",
@@ -354,6 +362,9 @@ export const es: DomainText = {
       brewery: "Cervecería",
       colonial_cafe: "Café colonial",
       winery: "Bodega",
+      boat: "Paseo en barco",
+      adventure: "Aventura",
+      guided_tour: "Tour guiado",
     },
   },
   recommend: {

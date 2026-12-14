@@ -1,0 +1,67 @@
+{
+ "checked_at": "2026-12-13",
+ "programs": [
+  {
+   "id": "free-tour-centro-de-florianopolis",
+   "type": "guided_tour",
+   "name": "Free tour a pé pelo Centro",
+   "geo": {
+    "lat": -27.597897,
+    "lng": -48.551861
+   },
+   "duration_minutes": 120,
+   "slots": [
+    "morning",
+    "afternoon"
+   ],
+   "min_age": null,
+   "wheelchair": false,
+   "pet": true,
+   "why": "Caminhada guiada pelo Centro histórico, em grupo pequeno; no fim, cada um dá a gorjeta que achar justa.",
+   "book": "https://www.civitatis.com/br/florianopolis/free-tour-florianopolis/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/florianopolis/free-tour-florianopolis/",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "osm",
+     "ref": "way/454467255",
+     "fetched_at": "2026-12-13"
+    }
+   ],
+   "max_group": 6
+  }
+ ],
+ "links": [
+  {
+   "id": "ilha-do-campeche",
+   "type": "boat",
+   "book": "https://www.civitatis.com/br/florianopolis/passeio-barco-ilha-campeche/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/florianopolis/passeio-barco-ilha-campeche/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "ilha-de-anhatomirim",
+   "type": "boat",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://en.guiafloripa.com.br/tourism/florianopolis-tours/schooner-trips",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://www.acif.org.br/?p=10921",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  }
+ ]
+}

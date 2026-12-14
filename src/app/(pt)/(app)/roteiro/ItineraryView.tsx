@@ -32,6 +32,7 @@ import {
   catalogOf,
   placeById,
   dayTripOffer,
+  tourOffer,
   FREE_SLOT,
   movePins,
   moveTargets,
@@ -125,6 +126,7 @@ import {
   stayLinks,
   tripLinks,
   withPartners,
+  ticketLink,
   type BookingLink,
 } from "@/prototype/booking";
 import { destinationData, extrasLoaded } from "@/prototype/registry";
@@ -209,7 +211,7 @@ type BookItem = {
   text: string;
   links: BookingLink[];
   /** Insurance is never a booking item: optional, one line in "Antes de ir". */
-  kind: Exclude<OfferKind, "seguro">;
+  kind: Exclude<OfferKind, "seguro" | "passeio">;
   booked: boolean;
 };
 /** Booking status per trip on this device (never in the URL nor on the server). */
@@ -895,7 +897,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
         return place && !trip.quero.includes(place.id) && /^(brewery|winery)/.test(place.tags["roteirosc:experience"] ?? "") ? null : id;
       }),
     }));
-    return `${ROTEIRO}?${tripQuery({ ...trip, evitar: [...trip.evitar, "alcohol"], inclui: trip.inclui.filter((k) => k === "colonial_cafe") }, { ...base, ideias: ideiasParam(ideias), pular: skipped.join(",") || undefined, fixo: encodePins(pins) })}`;
+    return `${ROTEIRO}?${tripQuery({ ...trip, evitar: [...trip.evitar, "alcohol"], inclui: trip.inclui.filter((k) => k !== "brewery" && k !== "winery") }, { ...base, ideias: ideiasParam(ideias), pular: skipped.join(",") || undefined, fixo: encodePins(pins) })}`;
   };
   const needExtras = () => {
     if (!extrasLoaded(destino))
@@ -2705,6 +2707,16 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
               />
             )}
 
+            {!viewOnly && (
+              <TourCard
+                offer={combo ? null : tourOffer(trip, version, itinerary)}
+                destino={destino}
+                addHref={(kind) =>
+                  `${ROTEIRO}?${tripQuery({ ...trip, inclui: [...trip.inclui, kind] }, { ...base, pular: skipped.join(",") || undefined })}`
+                }
+              />
+            )}
+
             <div className={`${s.card} ${s.stack}`}>
               {forecast && (
                 <>
@@ -4043,6 +4055,7 @@ function StopView({
   const { lang, t, T } = useI18n();
   const X = t.stop;
   const site = websiteOf(place);
+  const ticket = ticketLink(place.tags["roteirosc:book"]);
   /** Restaurants, bars and attractions: "Avaliações" (Google Maps) is the place page; the others get "Google Maps". */
   const hasReviews =
     place.kind === "restaurant" ||
@@ -4127,6 +4140,9 @@ function StopView({
             {X.route}
             <NewTab />
           </a>
+          {ticket && (
+            <OfferLink link={ticket} kind="passeio" className={`${s.routeLink} ${s.noPrint}`} text={X.ticket} star />
+          )}
         </div>
         {(moreWhy.length > 0 || image || quietHours || moreWarnings.length > 0) && (
           <details className={s.stopMore}>
@@ -5156,7 +5172,7 @@ function TuneChips({
   );
 }
 
-type OfferKind = "hospedagem" | "voo" | "onibus" | "carro" | "esim" | "seguro";
+type OfferKind = "hospedagem" | "voo" | "onibus" | "carro" | "esim" | "seguro" | "passeio";
 
 /**
  * "Reservar": filled-in searches in a fixed order, the same with or without a partner (withPartners), on a
@@ -5164,6 +5180,7 @@ type OfferKind = "hospedagem" | "voo" | "onibus" | "carro" | "esim" | "seguro";
  * pelos links do Roteiro SC" line in "Antes de ir". Partner links keep rel="sponsored". Never in the PDF.
  */
 const OFFER_ICON: Record<OfferKind, IconName> = {
+  passeio: "ticket",
   hospedagem: "house",
   voo: "plane",
   onibus: "bus",
@@ -5182,7 +5199,7 @@ function Offers({
   title: string;
   hint?: string;
   links: BookingLink[];
-  kind: OfferKind;
+  kind: Exclude<OfferKind, "passeio">;
 }) {
   const { t } = useI18n();
   return (
@@ -5282,32 +5299,83 @@ function DayTripCard({
 }) {
   const { t } = useI18n();
   const D = t.itinerary.dayTrip;
-  const replace = useContext(ReplaceContext);
-  const key = offer ? `planejai:bv:${destino}:${offer.place}` : "";
-  const [hidden, setHidden] = useState(true);
-  useEffect(() => {
-    try {
-      setHidden(Boolean(key) && localStorage.getItem(key) === "no");
-    } catch {
-      setHidden(false);
-    }
-  }, [key]);
-  if (!offer || hidden) return null;
+  if (!offer) return null;
   const h = Math.floor(offer.driveMinutes / 60);
   const m = offer.driveMinutes % 60;
   const drive = h ? `${h}h${m ? String(m).padStart(2, "0") : ""}` : `${m} min`;
   return (
-    <section className={s.dayTripCard} aria-labelledby="bate-volta-titulo">
-      <strong id="bate-volta-titulo">{D.title(offer.name)}</strong>
-      <p className={`${s.small} ${s.muted}`}>{D.body(offer.town, drive)}</p>
-      <p className={`${s.small} ${s.muted}`}>{offer.tip}</p>
+    <OneOffer
+      id="bate-volta-titulo"
+      storageKey={`planejai:bv:${destino}:${offer.place}`}
+      title={D.title(offer.name)}
+      lines={[D.body(offer.town, drive), offer.tip]}
+      addLabel={D.addAria(offer.name)}
+      href={addHref(offer.place)}
+    />
+  );
+}
+
+/** A paid program that fits this trip (13/12/2026), in the same card; never together with a day trip (tourOffer). */
+function TourCard({
+  offer,
+  destino,
+  addHref,
+}: {
+  offer: ReturnType<typeof tourOffer>;
+  destino: string;
+  addHref: (kind: NonNullable<ReturnType<typeof tourOffer>>["kind"]) => string;
+}) {
+  const { t } = useI18n();
+  if (!offer) return null;
+  const P = t.itinerary.tourOffer;
+  return (
+    <OneOffer
+      id="passeio-titulo"
+      storageKey={`planejai:passeio:${destino}:${offer.id}`}
+      title={P.title(offer.name)}
+      lines={[P.body[offer.kind]]}
+      addLabel={t.itinerary.dayTrip.addAria(offer.name)}
+      href={addHref(offer.kind)}
+    />
+  );
+}
+
+/** The card of an offer: what it is, "Pôr no roteiro" (re-plans) and "Agora não" (hidden on this device). */
+function OneOffer({
+  id,
+  storageKey: key,
+  title,
+  lines,
+  addLabel,
+  href,
+}: {
+  id: string;
+  storageKey: string;
+  title: string;
+  lines: string[];
+  addLabel: string;
+  href: string;
+}) {
+  const { t } = useI18n();
+  const D = t.itinerary.dayTrip;
+  const replace = useContext(ReplaceContext);
+  const [hidden, setHidden] = useState(true);
+  useEffect(() => {
+    try {
+      setHidden(localStorage.getItem(key) === "no");
+    } catch {
+      setHidden(false);
+    }
+  }, [key]);
+  if (hidden) return null;
+  return (
+    <section className={s.dayTripCard} aria-labelledby={id}>
+      <strong id={id}>{title}</strong>
+      {lines.map((line) => (
+        <p key={line} className={`${s.small} ${s.muted}`}>{line}</p>
+      ))}
       <div className={s.dayTripActions}>
-        <button
-          type="button"
-          className={s.btn}
-          aria-label={D.addAria(offer.name)}
-          onClick={() => replace(addHref(offer.place))}
-        >
+        <button type="button" className={s.btn} aria-label={addLabel} onClick={() => replace(href)}>
           {D.add}
         </button>
         <button

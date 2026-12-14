@@ -25,6 +25,7 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
   - [ ] `npm run -s data:review:plan -- --dest=<id>` lista o que revisar: tudo em praias, trilhas e atrações; em restaurantes e bares, os sinalizados e uma amostra de 15%. Se a amostra passar de 10% de erro, o `data:review:check` exige todos;
   - [ ] revisão do `travel-critic`, com `data:review:apply`.
 - [ ] Reputação (`docs/desenho-reputacao.md`): conferir os lugares mais recomendados em `data/<id>/reputation.json`, com fonte, e tirar fechados e repetidos por `closed-overrides.json`.
+- [ ] Passeios pagos (`docs/desenho-passeios-pagos.md`): `data/<id>/tours.json`, com ponto de saída e fonte.
 - [ ] Fotos: `npm run data:photos -- --dest=<id>`, conferindo à mão as dos pontos dos guias.
 - [ ] Conhecimento local: `local-facts.ts` e avisos de época em `src/prototype/notices.ts` (taxas, Réveillon, Carnaval, estradas), com fonte e `validUntil`.
 - [ ] Pela curadoria, só o que tiver fonte: casas noturnas, passeios de barco e praias com estrutura.

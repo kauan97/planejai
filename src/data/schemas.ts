@@ -782,6 +782,49 @@ export const ReputationFile = z.array(Reputation);
 export type ReputationFile = z.infer<typeof ReputationFile>;
 export const REPUTATION_FILE = "reputation.json";
 
+/**
+ * Paid programs (docs/desenho-passeios-pagos.md, 13/12/2026): a boat, a guided walk or an adventure is not a map point,
+ * so OSM has none. `programs` become places of the app (the point is where it starts, with its own source); `links` give
+ * a kind and/or a booking page to a place we already have. Never a price, a seat or a rating: the page says it.
+ * Only programs of up to half a day: longer ones do not fit a slot of the day yet.
+ */
+export const TOUR_TYPES = ["boat", "adventure", "guided_tour"] as const;
+export const TourType = z.enum(TOUR_TYPES);
+export type TourType = z.infer<typeof TourType>;
+const TourSources = z.array(Source).min(1);
+export const TourProgram = z
+  .object({
+    id: Slug,
+    type: TourType,
+    name: z.string().min(5).max(60),
+    geo: z.object({ lat: z.number(), lng: z.number() }),
+    duration_minutes: z.number().int().min(30).max(240),
+    slots: z.array(z.enum(["morning", "afternoon"])).min(1),
+    months: z.array(z.number().int().min(1).max(12)).min(1).optional(),
+    min_age: z.number().int().min(0).max(17).nullable(),
+    /** Minimum height the page states, in cm (shown on the card). */
+    min_height_cm: z.number().int().min(80).max(180).optional(),
+    /** Largest group the page takes. */
+    max_group: z.number().int().min(1).max(50).optional(),
+    /** First departure of the day, when two sources agree. */
+    first_departure: z.string().regex(/^\d{2}:\d{2}$/).optional(),
+    wheelchair: z.boolean().nullable(),
+    pet: z.boolean().nullable(),
+    hours: z.string().optional(),
+    why: z.string().min(10).max(160).regex(/^[^\d$]*$/, "sem preço, horário nem número"),
+    website: z.url().optional(),
+    book: z.url().optional(),
+    sources: TourSources,
+  })
+  .strict();
+export const TourLink = z
+  .object({ id: Slug, type: TourType.optional(), book: z.url().optional(), sources: TourSources })
+  .strict()
+  .refine((l) => l.type !== undefined || l.book !== undefined, { message: "link sem tipo nem página de reserva" });
+export const ToursFile = z.object({ checked_at: IsoDate, programs: z.array(TourProgram), links: z.array(TourLink) }).strict();
+export type ToursFile = z.infer<typeof ToursFile>;
+export const TOURS_FILE = "tours.json";
+
 /** Websites whose domain no longer exists: the link leaves the screen (and the place loses the point for having one). */
 export const DeadSitesFile = z.object({ checked_at: IsoDate, sites: z.array(z.object({ id: Slug, url: z.string().min(4) }).strict()) }).strict();
 export type DeadSitesFile = z.infer<typeof DeadSitesFile>;

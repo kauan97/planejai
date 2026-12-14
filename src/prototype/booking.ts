@@ -26,6 +26,12 @@ export function withPartners(links: BookingLink[]): BookingLink[] {
   });
 }
 
+/** Booking page of a paid program or a ticketed sight (tours.json `book`): the place's own page, plain until the program approves us. */
+export function ticketLink(url: string | undefined): BookingLink | null {
+  if (!url || !/^https:\/\/www\.civitatis\.com\//.test(url)) return null;
+  return withPartners([{ id: "civitatis", label: "Civitatis", url }])[0] ?? null;
+}
+
 /** Minimum guest rating of the lodging searches (0–10 scale, tech lead's rule of 03/12/2026). */
 export const MIN_REVIEW_SCORE = 7;
 

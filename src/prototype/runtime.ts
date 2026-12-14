@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -30,6 +30,11 @@ export const RUNTIME_TAGS = [
   "contact:website",
   "roteirosc:experience",
   "roteirosc:months",
+  "roteirosc:tour",
+  "roteirosc:book",
+  "roteirosc:height",
+  "roteirosc:group",
+  "roteirosc:from",
   "roteirosc:sunset",
   "roteirosc:rep",
   "roteirosc:cuisine",
@@ -260,6 +265,41 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
       places[place.kind] = byId([...(places[place.kind] ?? []), place]);
     }
   }
+  // Paid programs (tours.json): new places where each one starts, plus the kind and the booking page of places we have.
+  const toursPath = join(dir, TOURS_FILE);
+  const tours = existsSync(toursPath) ? ToursFile.parse(readJson(toursPath)) : null;
+  const programs = (tours?.programs ?? []).map((p): RuntimePlace => {
+    const near = neighborhoods.filter((n) => n.region).map((n) => ({ n, km: haversine(n.geo, p.geo) })).sort((a, b) => a.km - b.km)[0];
+    shownIds.add(p.id);
+    return {
+      id: p.id,
+      kind: "attraction",
+      name: p.name,
+      geo: p.geo,
+      neighborhood: near && near.km <= NEIGHBORHOOD_KM ? near.n.id : null,
+      region: near?.n.region ?? null,
+      tags: {
+        "roteirosc:experience": "tour",
+        "roteirosc:tour": p.type,
+        "roteirosc:rep": "ok",
+        ...(p.book ? { "roteirosc:book": p.book } : {}),
+        ...(p.months ? { "roteirosc:months": p.months.join(",") } : {}),
+        ...(p.max_group ? { "roteirosc:group": String(p.max_group) } : {}),
+        ...(p.first_departure ? { "roteirosc:from": p.first_departure } : {}),
+        ...(p.min_height_cm ? { "roteirosc:height": (p.min_height_cm / 100).toFixed(2).replace(".", ",") } : {}),
+        ...(p.website ? { website: p.website } : {}),
+        ...(p.hours ? { opening_hours: p.hours } : {}),
+      },
+      wikidata: null,
+    };
+  });
+  if (programs.length) places.attraction = byId([...(places.attraction ?? []), ...programs]);
+  const tourLinks = new Map((tours?.links ?? []).map((l) => [l.id, l]));
+  if (tourLinks.size)
+    places.attraction = (places.attraction ?? []).map((p) => {
+      const l = tourLinks.get(p.id);
+      return l ? { ...p, tags: { ...p.tags, ...(l.type ? { "roteirosc:tour": l.type } : {}), ...(l.book ? { "roteirosc:book": l.book } : {}) } } : p;
+    });
   // Places Foursquare lists as closed (and nowhere open) leave the runtime.
   const closed = closedIds(dir);
   if (closed.size) for (const kind of Object.keys(places)) places[kind] = places[kind]!.filter((p) => !closed.has(p.id));
@@ -351,8 +391,9 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
     neighborhoods: byId(neighborhoods),
     climate: ClimateMonth.array().parse(readJson(join(dir, "climate.json"))),
     photos: sortedPhotos,
-    drafts: byId(
-      [...drafts.values()]
+    drafts: byId([
+      ...(tours?.programs ?? []).map(tourDraft),
+      ...[...drafts.values()]
         .filter((d) => shownIds.has(d.id))
         .map(({ id, affinity, categories, duration_minutes, best_slots, constraints, weather, why_templates, description }) => ({
           id,
@@ -365,9 +406,27 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
           why_templates: why_templates.slice(0, 1),
           description,
         })),
-    ),
+    ]),
   };
 }
+
+/** The engine reads a program like any reviewed place: who it fits, when, for how long. */
+const tourDraft = (p: ToursFile["programs"][number]): RuntimeData["drafts"][number] => ({
+  id: p.id,
+  affinity: p.type === "guided_tour" ? { culture: 0.9, heritage: 0.8 } : p.type === "boat" ? { nature: 0.7, photogenic: 0.7, kids: 0.8 } : { nature: 0.6, kids: 0.6, effort: 0.5 },
+  categories: ["economico", "conforto", "luxo"],
+  duration_minutes: { min: p.duration_minutes, typical: p.duration_minutes },
+  best_slots: p.slots,
+  constraints: {
+    requires_daylight: true,
+    ...(p.min_age !== null ? { min_kid_age: p.min_age } : {}),
+    ...(p.wheelchair !== null ? { wheelchair: p.wheelchair } : {}),
+    ...(p.pet !== null ? { pet: p.pet } : {}),
+  },
+  weather: { rain_ok: false, needs_calm_sea: p.type === "boat" ? true : null, bad_wind_from: [] },
+  why_templates: [p.why],
+  description: null,
+});
 
 const NEIGHBORHOOD_KM = 1.5;
 

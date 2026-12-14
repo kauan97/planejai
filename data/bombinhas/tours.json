@@ -1,0 +1,54 @@
+{
+ "checked_at": "2026-12-13",
+ "programs": [
+  {
+   "id": "barco-pirata-de-bombinhas",
+   "type": "boat",
+   "name": "Barco pirata de Bombinhas",
+   "geo": {
+    "lat": -27.18153,
+    "lng": -48.522114
+   },
+   "duration_minutes": 180,
+   "slots": [
+    "morning",
+    "afternoon"
+   ],
+   "min_age": null,
+   "wheelchair": false,
+   "pet": true,
+   "why": "Sai do trapiche de Morrinhos e para em ilha e praia da região para banho de mar.",
+   "book": "https://www.civitatis.com/br/bombinhas/passeio-barco-pirata-bombinhas/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/bombinhas/passeio-barco-pirata-bombinhas/",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "osm",
+     "ref": "way/370271606",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  }
+ ],
+ "links": [
+  {
+   "id": "ilha-joao-da-cunha-bitencourt",
+   "type": "boat",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.nsctotal.com.br/?p=7090534",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://myside.com.br/guia-itapema/ilha-de-porto-belo-sc",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  }
+ ]
+}

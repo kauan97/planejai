@@ -1,0 +1,137 @@
+{
+ "checked_at": "2026-12-13",
+ "programs": [
+  {
+   "id": "barco-pirata-de-balneario-camboriu",
+   "type": "boat",
+   "name": "Barco pirata da Barra Sul",
+   "geo": {
+    "lat": -27.004435,
+    "lng": -48.603125
+   },
+   "duration_minutes": 80,
+   "slots": [
+    "morning",
+    "afternoon"
+   ],
+   "min_age": null,
+   "wheelchair": null,
+   "pet": false,
+   "why": "Passeio de barco temático pela orla, com volta na Ilha das Cabras e opção de descer em Laranjeiras.",
+   "book": "https://www.civitatis.com/br/balneario-camboriu/passeio-barco-pirata-balneario-camboriu/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/balneario-camboriu/passeio-barco-pirata-balneario-camboriu/",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://www.nsctotal.com.br/?p=7542904",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://guia.melhoresdestinos.com.br/passeio-de-barco-pirata-balneario-camboriu.html",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "osm",
+     "ref": "way/545753529",
+     "fetched_at": "2026-12-13"
+    }
+   ],
+   "first_departure": "10:00"
+  }
+ ],
+ "links": [
+  {
+   "id": "fg-big-wheel",
+   "book": "https://www.civitatis.com/br/balneario-camboriu/roda-gigante-fg-big-wheel/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/balneario-camboriu/roda-gigante-fg-big-wheel/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "complexo-turistico-cristo-luz",
+   "book": "https://www.civitatis.com/br/balneario-camboriu/ingresso-cristo-luz/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-cristo-luz/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "oceanic-aquarium",
+   "book": "https://www.civitatis.com/br/balneario-camboriu/ingresso-oceanic-aquarium/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-oceanic-aquarium/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "space-adventure",
+   "book": "https://www.civitatis.com/br/balneario-camboriu/ingresso-space-adventure-balneario-camboriu/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-space-adventure-balneario-camboriu/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "parque-aventura-jurassica",
+   "book": "https://www.civitatis.com/br/balneario-camboriu/ingresso-aventura-jurassica/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-aventura-jurassica/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "classic-car-show",
+   "book": "https://www.civitatis.com/br/balneario-camboriu/ingresso-classic-car-show/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-classic-car-show/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "aventura-pirata",
+   "book": "https://www.civitatis.com/br/balneario-camboriu/ingresso-aventura-pirata/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/balneario-camboriu/ingresso-aventura-pirata/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  },
+  {
+   "id": "beto-carrero-world",
+   "book": "https://www.civitatis.com/br/penha/ingresso-beto-carrero-world/",
+   "sources": [
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/penha/ingresso-beto-carrero-world/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  }
+ ]
+}

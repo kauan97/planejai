@@ -15,7 +15,7 @@ export const pt = {
   category: { mochileiro: "Mochileiro", economico: "Econômico", conforto: "Conforto", luxo: "Luxo" },
   local: { rental_car: "Carro alugado", own_car: "Carro próprio", ride_hailing: "Uber / 99", public_transit: "Ônibus urbano", walk_bike: "Bike e a pé" },
   kind: { beach: "Praia", trail: "Trilha", restaurant: "Restaurante", bar: "Bar", attraction: "Atração", lodging: "Hospedagem", car_rental: "Locadora", transit_hub: "Terminal" },
-  finerKind: { brewery_visit: "Cervejaria", winery_visit: "Vinícola", colonial_cafe: "Café colonial", ice_cream: "Sorveteria", acai: "Açaí", coffee_shop: "Café" },
+  finerKind: { boat: "Barco", adventure: "Aventura", guided_tour: "Tour guiado", brewery_visit: "Cervejaria", winery_visit: "Vinícola", colonial_cafe: "Café colonial", ice_cream: "Sorveteria", acai: "Açaí", coffee_shop: "Café" },
   lodgingType: { hotel: "Hotel", guest_house: "Pousada", hostel: "Hostel", apartment: "Apartamento", chalet: "Chalé" } as Record<string, string>,
   cuisine: {
     seafood: "frutos do mar", fish: "peixes", regional: "regional", brazilian: "brasileira", pizza: "pizza", sushi: "sushi",
@@ -149,6 +149,7 @@ export const pt = {
     brewery: "Cervejaria da região",
     winery: "Vinícola da região com visita ou degustação",
     wineryKids: "Degustação só para maiores de 18; confira no site se a visita aceita crianças",
+    tour: { boat: "Passeio de barco entre os que conferimos", adventure: "Programa de aventura entre os que conferimos", guided_tour: "Caminhada com guia pela cidade" },
     nightclub: "Balada que vocês pediram, a mais perto da hospedagem",
     nightclubAge: "A agenda muda por temporada: confira a festa da noite, o ingresso e a idade mínima no site ou no Instagram, e leve documento com foto",
     parkDay: "Dia inteiro no parque: chegada sugerida perto da abertura e almoço lá dentro",
@@ -200,6 +201,12 @@ export const pt = {
     guided: "Sem carro: vá com agência ou motorista da cidade, combinado antes",
     farDinner: "Jantar longe da pousada, por estrada de serra à noite: veja antes se a pousada serve jantar",
     driver: "Degustação com carro: quem dirige não bebe (Lei Seca, tolerância zero). Combine o motorista ou vá de táxi",
+    minHeight: (m: string) => `Altura mínima de ${m} m`,
+    tour: {
+      boat: "O horário é uma sugestão: confira as saídas e reserve. Com mar agitado ou pouca gente, o barco pode não sair",
+      adventure: "Depende do tempo e pode ter altura mínima e peso máximo: confira antes de ir",
+      guided_tour: "O horário é uma sugestão: escolha a saída na página de reserva e ajuste o dia",
+    },
     noCuisineNear: (kind: string) => `Não temos nenhum lugar de ${kind} confirmado perto daqui: escolhemos o melhor por perto`,
   },
   tips: {
@@ -242,6 +249,7 @@ export const pt = {
   price: {
     breweryVisit: "Visita: confira valor e horários no site",
     wineryVisit: "Degustação: confira valor, dias e se precisa agendar",
+    tour: "Valor, dias e vagas: confira antes de ir",
     nightclub: "Entrada: confira valor e agenda no site",
     park: "Ingresso: confira no site oficial",
     stroll: "Passeio a pé em área pública, sem ingresso",
@@ -317,6 +325,9 @@ export const pt = {
       brewery: "Cervejaria",
       colonial_cafe: "Café colonial",
       winery: "Vinícola",
+      boat: "Passeio de barco",
+      adventure: "Aventura",
+      guided_tour: "Tour guiado",
     },
   },
   recommend: {

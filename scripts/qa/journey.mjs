@@ -686,6 +686,22 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     const card = await b.ev(`!!document.getElementById("bate-volta-titulo")`);
     return { ok: inTrip && !card, detail: `no roteiro ${inTrip} · cartão ${card}` };
   });
+  // Paid programs (14/12/2026): one offered, accepted into the trip, with its booking page on the card.
+  await b.go("/roteiro?destino=balneario-camboriu&de=3550308&dias=5&mes=1&adultos=2", 12000);
+  await b.until(`!!document.getElementById("passeio-titulo")`, 20000);
+  await check(b, "Passeio pago: oferecido no Resumo", async () => {
+    const card = await b.ev(`document.getElementById("passeio-titulo")?.textContent ?? ""`);
+    return { ok: /Barco pirata/.test(card), detail: `"${card}"` };
+  });
+  await b.ev(`document.getElementById("passeio-titulo")?.parentElement.querySelector("button")?.click()`);
+  await b.until(`/inclui=boat/.test(location.search) && [...document.querySelectorAll("[id^=parada-]")].some((x) => /Barco pirata/.test(x.textContent))`, 15000);
+  await b.ev(`[...document.querySelectorAll("[id^=parada-]")].find((x) => /Barco pirata/.test(x.textContent))?.scrollIntoView({ block: "center" })`);
+  await wait(300);
+  await check(b, "Passeio pago: Pôr no roteiro traz o barco, com link de reserva, e o cartão some", async () => {
+    const link = await b.ev(`[...document.querySelectorAll("[id^=parada-]")].find((x) => /Barco pirata/.test(x.textContent))?.querySelector("a[href*='civitatis.com']")?.textContent ?? ""`);
+    const card = await b.ev(`!!document.getElementById("passeio-titulo")`);
+    return { ok: /Reservar/.test(link) && !card, detail: `"${link}" · cartão ${card}` };
+  });
   await b.go(ITINERARY, 12000);
   await b.until(`[...document.querySelectorAll("summary")].some((x) => /Por que essas datas/.test(x.textContent))`, 20000);
   await b.ev(`(() => { const d = [...document.querySelectorAll("details")].find((x) => /Por que essas datas/.test(x.textContent)); if (!d) return; d.open = true; [...d.querySelectorAll("a")].find((a) => /outras datas/.test(a.textContent))?.click(); })()`);

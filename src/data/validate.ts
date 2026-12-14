@@ -31,6 +31,8 @@ import {
   CLOSED_OVERRIDES_FILE,
   ClosedOverridesFile,
   EXPERIENCES_FILE,
+  TOURS_FILE,
+  ToursFile,
   CURATED_CUISINE_FILE,
   REPUTATION_FILE,
   ReputationFile,
@@ -169,6 +171,7 @@ export function validate(dir: string): Issue[] {
   validateExperiences(dir, candidateIds, issues);
   validateCuratedCuisine(dir, (loaded["cuisine-curated.json"] as CuratedCuisineFile | null | undefined) ?? null, candidateIds, issues);
   validateReputation(dir, candidateIds, issues);
+  validateTours(dir, candidateIds, issues);
   const renames = loaded["slug-renames.json"] as SlugRenames | null | undefined;
   const ids = loaded["ids.json"] as IdMap | null | undefined;
   if (renames && ids) {
@@ -294,6 +297,18 @@ function validateExperiences(dir: string, candidateIds: Set<string> | null, issu
     if (closed.has(e.id)) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: o Foursquare diz que fechou` });
     if ((e.type === "colonial_cafe" || e.type === "nightclub") && e.visit !== null) issues.push({ file: EXPERIENCES_FILE, message: `${e.id}: \`visit\` só vale para cervejaria e vinícola (use null)` });
   }
+}
+
+/** tours.json: schema, a program never reuses an id of ours, a link always points to one. */
+function validateTours(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
+  const path = join(dir, TOURS_FILE);
+  if (!existsSync(path)) return;
+  const file = check(TOURS_FILE, ToursFile, readJson(path), issues);
+  if (!file) return;
+  for (const id of duplicates([...file.programs, ...file.links].map((e) => e.id))) issues.push({ file: TOURS_FILE, message: `id duplicado: ${id}` });
+  for (const p of file.programs) if (candidateIds?.has(p.id)) issues.push({ file: TOURS_FILE, message: `${p.id}: já é um lugar nosso (use links)` });
+  const experiences = existsSync(join(dir, EXPERIENCES_FILE)) ? new Set((readJson(join(dir, EXPERIENCES_FILE)) as { items: { id: string }[] }).items.map((e) => e.id)) : new Set<string>();
+  for (const l of file.links) if (candidateIds && !candidateIds.has(l.id) && !experiences.has(l.id)) issues.push({ file: TOURS_FILE, message: `${l.id}: não existe nos dados` });
 }
 
 /** reputation.json and dead-sites.json: schema, ids of ours, no repeats, and nothing both checked and taken out. */

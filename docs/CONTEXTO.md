@@ -69,7 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
-### 13/12/2026 (15): lugares conferidos nas 6 cidades (na `main` local, fora do ar)
+### 14/12/2026: passeios pagos, 1ª etapa
+
+Detalhes, limites e o que falta em [desenho-passeios-pagos.md](desenho-passeios-pagos.md).
+
+- **Novo:** 5 programas conferidos, três opções em "Incluir", uma oferta no Resumo e o link de reserva no cartão da parada.
+- **Corrigido:** ilha de barco aparecia de 9h às 10h55; agora ocupa a manhã (Campeche, 9h às 14h) e o almoço vem depois. Os botões do cartão de oferta não quebram mais em duas linhas.
+- **Checagens:** testes, 80 perfis, `qa:layout` completo e `qa:journey` 89/89. Revisado pelo `travel-critic`.
+
+### 13/12/2026 (15): lugares conferidos nas 6 cidades
 
 Pedido do tech lead: recomendar só lugar bem recebido, conferir o que fechou e mostrar o antes e depois. Regra, números e limites em [desenho-reputacao.md](desenho-reputacao.md).
 

@@ -755,7 +755,7 @@ export const slotIcon = (s: Slot) => SLOT_ICON[s];
 /** What a stop is for; a swap keeps the role (a beach is replaced by a beach). */
 /** "treat": ice cream or coffee in the afternoon, what "Trocar" offers for a tasting (tech lead, 13/12/2026). */
 /** "teatime": a colonial café in the afternoon; "brewery"/"winery": a tour or tasting (experiences.json). */
-export type Role = "trail" | "culture" | "beach" | "meal" | "sunset" | "night" | "teatime" | "brewery" | "winery" | "treat";
+export type Role = "trail" | "culture" | "beach" | "meal" | "sunset" | "night" | "teatime" | "brewery" | "winery" | "treat" | "tour";
 
 export type Stop = {
   slot: Slot;
@@ -955,12 +955,17 @@ const inMonths = (p: Candidate, month: number) => {
 
 /** Ice cream, açaí or a café: an afternoon stop on its own, not a meal. */
 const isTreat = (p: { tags: Candidate["tags"] }) => p.tags.amenity === "ice_cream" || p.tags.amenity === "cafe" || /^(ice_cream|acai|coffee_shop|coffee)$/.test(p.tags.cuisine ?? "");
+/** Kind of paid program (tours.json): a program of its own, or a place we have that is one (Ilha do Campeche by boat). */
+const tourOf = (p: { tags: Candidate["tags"] }) => (p.tags["roteirosc:tour"] as TourKind | undefined) ?? null;
+const isTour = (p: { tags: Candidate["tags"] }) => p.tags["roteirosc:experience"] === "tour";
 /** "Bar" for a brewery or "Restaurante" for an ice cream shop hid what a swap had changed (ux-critic, 13/12/2026). */
 export function kindLabelOf(p: { kind: Candidate["kind"]; tags?: Candidate["tags"] }, lang: Lang = "pt"): string {
   const K = textOf(lang);
   const tags = p.tags ?? {};
   const experience = tags["roteirosc:experience"];
   if (experience === "brewery_visit" || experience === "winery_visit" || experience === "colonial_cafe") return K.finerKind[experience];
+  const tour = tourOf({ tags });
+  if (experience === "tour" && tour) return K.finerKind[tour];
   if (p.kind === "restaurant" && tags.cuisine === "acai") return K.finerKind.acai;
   if (p.kind === "restaurant" && (tags.amenity === "ice_cream" || tags.cuisine === "ice_cream")) return K.finerKind.ice_cream;
   if (p.kind === "restaurant" && (tags.amenity === "cafe" || /^(coffee_shop|coffee)$/.test(tags.cuisine ?? ""))) return K.finerKind.coffee_shop;
@@ -978,6 +983,7 @@ export function roleFor(slot: Slot, p: { kind: Candidate["kind"]; tags: Candidat
   if (slot === "afternoon" && experience === "winery_visit") return "winery";
   // A winery is a tasting, never a museum morning nor a bar at night.
   if (experience === "winery_visit") return null;
+  if (experience === "tour") return slot === "morning" || slot === "afternoon" ? "tour" : null;
   if (p.kind === "restaurant" && slot === "afternoon" && isTreat(p)) return "treat";
   if (p.kind === "trail" && (slot === "morning" || slot === "afternoon")) return "trail";
   if (p.kind === "beach" && (slot === "morning" || slot === "afternoon")) return "beach";
@@ -1397,6 +1403,7 @@ function durationOf(role: Role, slot: Slot): number {
   if (role === "night") return 120;
   if (role === "teatime" || role === "brewery" || role === "winery") return 90;
   if (role === "treat") return 45;
+  if (role === "tour") return 120; // the program's own duration wins (draft)
   return 65;
 }
 
@@ -1752,6 +1759,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     switch (role) {
       case "trail":
         return [{ pool: D.places.trail, regions: ctx.nearby, score: (p) => withBase(slot, p, trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort) === null ? null : completeness(p) + crowdBias(t, p, month) + trailLevelFit(t, D.drafts.get(p.id)?.affinity?.effort)!), maxKm: 25, kmWeight: 0.4, near }];
+      case "tour":
+        // "Trocar" on a paid program: the other ones nearby, then the sights of that time of day.
+        return [
+          { pool: (D.places.attraction ?? []).filter(isTour), regions: ctx.nearby, score: (p) => withBase(slot, p, inMonths(p, month) && tourFits(t, p) && open(p) ? completeness(p) : null), maxKm: 20, kmWeight: 0.4, near },
+          ...specFor("culture", slot, ctx, near),
+        ];
       case "culture":
         return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, isRealAttraction(p) && !isViewpoint(p) && p.tags["roteirosc:experience"] !== "winery_visit" && !FULL_DAY_IDS.has(p.id) && !laterOnly(p) && open(p) ? completeness(p) + crowdBias(t, p, month) : null), maxKm: 12, kmWeight: 0.4, near }];
       case "beach":
@@ -1937,6 +1950,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         return [W.colonialCafe];
       case "brewery":
         return t.criancas.length ? [W.breweryVisit, W.breweryKids] : [W.breweryVisit];
+      case "tour":
+        return [W.tour[tourOf(place) ?? "guided_tour"]];
       case "winery":
         return t.criancas.length ? [W.winery, W.wineryKids] : [W.winery];
       case "meal": {
@@ -2084,7 +2099,17 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const adultsOnly = t.criancas.length === 0 && !t.gest;
     const cafe = D.destination.kind !== "beach" || t.inclui.includes("colonial_cafe") ? nearest("colonial_cafe") : undefined;
     if (cafe) experienceIds.add(cafe.id);
-    const asked = adultsOnly && !noAlcohol ? t.inclui.filter((k) => k !== "colonial_cafe").map((k) => nearest(INCLUDE_TAG[k])) : [];
+    const asked = adultsOnly && !noAlcohol ? t.inclui.flatMap((k) => (k === "brewery" || k === "winery" ? [nearest(INCLUDE_TAG[k])] : [])) : [];
+    // Boat, adventure, guided tour: also with children, as long as the program takes them. One already in the trip
+    // (Ilha do Campeche, a classic) is the boat trip asked for, not a second one.
+    for (const kind of t.inclui) {
+      if (!isTourKind(kind)) continue;
+      const there = [...highlightIds, ...requestedIds].find((id) => tourOf(byId.get(id) ?? { tags: {} }) === kind);
+      const place = there ? byId.get(there)! : nearestTour(t, kind, base, baseRegion, month, fitCtx, (id) => pinned.has(id) || Boolean(options.skip?.has(id)));
+      if (!place) continue;
+      if (!requestedIds.has(place.id)) experienceIds.add(place.id);
+      askedExperiences.add(place.id);
+    }
     for (const p of asked) if (p) {
       experienceIds.add(p.id);
       askedExperiences.add(p.id);
@@ -2180,6 +2205,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const p = byId.get(id)!;
         const preferred = preferredSlots(p.kind, isSunsetSpot(p) || p.tags.natural === "peak", isStroll(p)).filter((slot) => roleFor(slot, p) !== null);
         // A classic keeps its reviewed time of day (the Corvo Branco cut: morning, never the sunset slot).
+        if (experienceIds.has(id) && tourOf(p)) return { id, kind: p.kind, region: p.region, geo: p.geo, slots: ((D.drafts.get(id)?.best_slots ?? ["morning", "afternoon"]) as Slot[]).filter((slot) => roleFor(slot, p) !== null), optional: true, asked: true };
         if (experienceIds.has(id)) return { id, kind: p.kind, region: p.region, geo: p.geo, slots: (p.tags["roteirosc:experience"] === "nightclub" ? ["night"] : ["afternoon"]) as Slot[], optional: true, asked: askedExperiences.has(id), ...(p.tags["roteirosc:experience"] === "colonial_cafe" && haversineKm(p.geo, base.geo) > CAFE_DAY_KM ? { ownRegion: t.inclui.includes("colonial_cafe") ? ("prefer" as const) : ("require" as const) } : {}) };
         const reviewed = highlightIds.has(id) ? (D.drafts.get(id)?.best_slots ?? []).filter((slot): slot is Slot => roleFor(slot as Slot, p) !== null) : [];
         return { id, kind: p.kind, region: p.region, geo: p.geo, slots: reviewed.length ? reviewed : preferred };
@@ -2260,6 +2286,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (localFactsOf(D.destination.id as DestinationId).beachAccess[place.id]) notes = [...notes, X.notes.accessCrossing];
       // A tasting on a car trip: whoever drives does not drink (Lei Seca: zero tolerance). PDF review, 07/12/2026.
       if ((role === "winery" || role === "brewery") && (version.local === "rental_car" || version.local === "own_car")) notes = [...notes, X.notes.driver];
+      const tour = tourOf(place);
+      // An island we already had carries its own warning (notices.ts): the general one would say it twice.
+      if (tour && isTour(place)) notes = [...notes, X.notes.tour[tour]];
+      if (place.tags["roteirosc:height"]) notes = [...notes, X.notes.minHeight(place.tags["roteirosc:height"])];
       stops.push({
         slot, role, place, why: withDraftWhy(place, whyFor(role, slot, place, ctx, last, stops.at(-1)?.slot ?? null)), description: L === "pt" ? (D.drafts.get(place.id)?.description ?? null) : null, travel: travel(from, place.geo, month, version.local), from,
         start: "", end: "", hoursNote: "", closedAtStart: false, alternatives: [], swapTo: null, notes,
@@ -2382,12 +2412,13 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
               : anchorOf(t, stop.slot, ctx.sunsetMin);
       const earlyLunch = ctx.last && roadHome && stop.slot === "lunch" && t.horario !== "late";
       const arrive: number | null = clockMin === null ? null : clockMin + (stop.travel?.minutes ?? 0);
-      const startMin: number = arrive === null ? anchor : Math.max(earlyLunch ? 12 * 60 : anchor, arrive);
+      const departs = stop.place.tags["roteirosc:from"] ? toMinutes(stop.place.tags["roteirosc:from"]) : 0;
+      const startMin: number = departs && stop.slot === "morning" ? Math.max(departs, anchor, arrive ?? 0) : arrive === null ? anchor : Math.max(earlyLunch ? 12 * 60 : anchor, arrive);
       if (clockMin === null) leaveAt = clock(startMin - (stop.travel?.minutes ?? 0));
       const endMin: number =
         stop.fullDay
           ? trip ? 15 * 60 + 30 : 17 * 60 // a day trip: head back mid-afternoon, on the road with daylight
-          : stop.role === "sunset" ? Math.max(startMin + 30, ctx.sunsetMin + 20) : summerKids && stop.slot === "morning" ? startMin + 150 : startMin + (stop.role === "meal" || stop.role === "night" || stop.role === "teatime" ? durationOf(stop.role, stop.slot) : draftDuration(D.drafts.get(stop.place.id), durationOf(stop.role, stop.slot)));
+          : stop.role === "sunset" ? Math.max(startMin + 30, ctx.sunsetMin + 20) : summerKids && stop.slot === "morning" ? startMin + 150 : startMin + (stop.role === "tour" || tourOf(stop.place) === "boat" ? (D.drafts.get(stop.place.id)?.duration_minutes.typical ?? durationOf(stop.role, stop.slot)) : stop.role === "meal" || stop.role === "night" || stop.role === "teatime" ? durationOf(stop.role, stop.slot) : draftDuration(D.drafts.get(stop.place.id), durationOf(stop.role, stop.slot)));
       const shortProgram = ctx.last && roadHome && stop.slot === "morning" && !stop.requested;
       const roadDayEnd = shortProgram ? Math.min(endMin, startMin + ROAD_DAY_PROGRAM_MINUTES) : endMin;
       let open = OUTDOORS(stop.place) ? null : isOpenAt(hoursOf(stop.place), weekdayIndex, startMin);
@@ -2783,6 +2814,7 @@ export function placePrice(p: Candidate, category: Category, lang: Lang = "pt"):
   if (p.tags["roteirosc:experience"] === "brewery_visit") return { kind: "check", label: P.breweryVisit };
   if (p.tags["roteirosc:experience"] === "winery_visit") return { kind: "check", label: P.wineryVisit };
   if (p.tags["roteirosc:experience"] === "nightclub") return { kind: "check", label: P.nightclub };
+  if (isTour(p)) return { kind: "check", label: P.tour };
   // Theme parks: no source for the ticket price, so no example range either (never invent a price).
   if (FULL_DAY_IDS.has(p.id)) return { kind: "check", label: P.park };
   if (p.tags.fee === "no") return { kind: "free", label: P.freeOsm };
@@ -2839,7 +2871,7 @@ export type DayTripOffer = { place: string; name: string; town: string; driveMin
  * none chosen). Never when it is already in the itinerary or was asked for.
  */
 /** experiences.json tag of each "Incluir" chip (Personalizar, 07/12/2026). */
-const INCLUDE_TAG: Record<Include, string> = { brewery: "brewery_visit", colonial_cafe: "colonial_cafe", winery: "winery_visit" };
+const INCLUDE_TAG: Record<Exclude<Include, TourKind>, string> = { brewery: "brewery_visit", colonial_cafe: "colonial_cafe", winery: "winery_visit" };
 
 /**
  * "Incluir" chips this trip can offer: only kinds with a curated place in the destination (experiences.json), never
@@ -2849,9 +2881,67 @@ export function includeOptions(t: TripParams): Include[] {
   use(t);
   const places = [...(D.places.restaurant ?? []), ...(D.places.bar ?? []), ...(D.places.attraction ?? [])];
   return INCLUDES.filter((kind) => {
+    if (isTourKind(kind)) return (D.places.attraction ?? []).some((p) => tourOf(p) === kind && tourFits(t, p));
     if (kind !== "colonial_cafe" && (t.criancas.length > 0 || t.gest)) return false;
     return places.some((p) => p.tags["roteirosc:experience"] === INCLUDE_TAG[kind]);
   });
+}
+
+type TourKind = Extract<Include, "boat" | "adventure" | "guided_tour">;
+const isTourKind = (kind: Include): kind is TourKind => kind === "boat" || kind === "adventure" || kind === "guided_tour";
+
+/** Who the program takes. Pregnancy: no boat nor adventure; a pet only where the page accepts it. */
+function tourFits(t: TripParams, p: Candidate): boolean {
+  if (t.gest && tourOf(p) !== "guided_tour") return false;
+  if (p.tags["roteirosc:group"] && travelerCount(t) > Number(p.tags["roteirosc:group"])) return false;
+  // Hanging from a cable: never offered with reduced mobility unless the page says it takes everyone.
+  if (t.mobilidade && tourOf(p) === "adventure" && D.drafts.get(p.id)?.constraints?.wheelchair !== true) return false;
+  if (t.pet && (petBanned(p.id) || D.drafts.get(p.id)?.constraints?.pet === false)) return false;
+  // A minimum height (Sky Bike, 1,40 m): most children reach it around 10. The card says the height, never an age.
+  if (p.tags["roteirosc:height"] && t.criancas.some((age) => age < HEIGHT_AGE)) return false;
+  const draft = D.drafts.get(p.id);
+  return !(draft && draftBlocks(t, draft, { category: t.categoria === "any" || t.categoria === "unknown" ? "conforto" : t.categoria, hasCar: true, needsEasyAccess: needsEasyAccess(t) }));
+}
+
+const HEIGHT_AGE = 10;
+/** How far from the lodging a program can start, and how many km being bookable online is worth between two of them. */
+const TOUR_KM = 35;
+const BOOKABLE_KM = 3;
+/**
+ * The program of a kind for this lodging: the nearest; between two about as near, the one with a booking page (the
+ * traveler can settle it now). The engine does not know which platform it is nor whether it pays us.
+ */
+function nearestTour(t: TripParams, kind: TourKind, base: { geo: LatLng }, baseRegion: string, month: number, ctx: { category: Category; hasCar: boolean; needsEasyAccess: boolean }, out: (id: string) => boolean): Candidate | undefined {
+  const cost = (p: Candidate) => haversineKm(p.geo, base.geo) - (p.tags["roteirosc:book"] ? BOOKABLE_KM : 0);
+  return (D.places.attraction ?? [])
+    .filter((p) => tourOf(p) === kind && !out(p.id) && inMonths(p, month) && tourFits(t, p) && inZone(baseRegion, p.region) && haversineKm(p.geo, base.geo) <= TOUR_KM)
+    .filter((p) => {
+      const draft = D.drafts.get(p.id);
+      return !(draft && draftBlocks(t, draft, ctx)) && (ctx.hasCar || D.destination.transport.car !== "required");
+    })
+    .sort((a, b) => cost(a) - cost(b) || (a.id < b.id ? -1 : 1))[0];
+}
+
+export type TourOffer = { kind: TourKind; id: string; name: string };
+/** One paid program offered after the itinerary is ready, like the day trip (which comes first). */
+const TOUR_INTERESTS: Record<TourKind, readonly string[]> = { boat: ["beach_lively", "beach_quiet", "nature"], adventure: ["nature"], guided_tour: ["culture"] };
+/** Cold months: no boat offered by us (asked for, it still comes in). */
+const COLD_SEA_MONTHS = [6, 7, 8];
+
+export function tourOffer(t: TripParams, version: Version, itinerary: Itinerary): TourOffer | null {
+  use(t);
+  if (itinerary.days.length < 3 || t.inclui.length >= 3 || t.gratis === "free" || version.category === "mochileiro" || dayTripOffer(t, version, itinerary)) return null;
+  const inTrip = itinerary.days.flatMap((d) => d.stops.map((s) => tourOf(s.place)));
+  const month = Number(itinerary.days[0]!.date.slice(5, 7));
+  const base = baseById(version.baseId);
+  const ctx = { category: version.category, hasCar: version.local === "own_car" || version.local === "rental_car", needsEasyAccess: needsEasyAccess(t) };
+  for (const kind of ["boat", "adventure", "guided_tour"] as const) {
+    if (inTrip.includes(kind) || t.inclui.includes(kind) || (kind === "boat" && COLD_SEA_MONTHS.includes(month))) continue;
+    if (t.lugares.length && !TOUR_INTERESTS[kind].some((i) => (t.lugares as readonly string[]).includes(i))) continue;
+    const place = nearestTour(t, kind, base, version.region, month, ctx, () => false);
+    if (place) return { kind, id: place.id, name: place.name };
+  }
+  return null;
 }
 
 export function dayTripOffer(t: TripParams, version: Version, itinerary: Itinerary): DayTripOffer | null {

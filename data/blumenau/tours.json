@@ -1,0 +1,44 @@
+{
+ "checked_at": "2026-12-13",
+ "programs": [
+  {
+   "id": "spitz-pomer",
+   "type": "adventure",
+   "name": "Spitz Pomer (Pomerode)",
+   "geo": {
+    "lat": -26.738123,
+    "lng": -49.172627
+   },
+   "duration_minutes": 120,
+   "slots": [
+    "morning",
+    "afternoon"
+   ],
+   "min_age": null,
+   "wheelchair": true,
+   "pet": true,
+   "why": "Parque de aventura no Centro de Pomerode, com tirolesa, circuito nas árvores e balanço gigante.",
+   "website": "https://spitzpomer.com.br",
+   "hours": "Mo-Su 10:00-18:00",
+   "book": "https://www.civitatis.com/br/pomerode/ingresso-spitz-pomer/",
+   "sources": [
+    {
+     "type": "osm",
+     "ref": "way/356937681",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://www.nsctotal.com.br/?p=7186709",
+     "fetched_at": "2026-12-13"
+    },
+    {
+     "type": "manual",
+     "ref": "https://www.civitatis.com/br/pomerode/ingresso-spitz-pomer/",
+     "fetched_at": "2026-12-13"
+    }
+   ]
+  }
+ ],
+ "links": []
+}

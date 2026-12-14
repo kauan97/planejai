@@ -19377,8 +19377,7 @@
       "typical": 330
     },
     "best_slots": [
-      "morning",
-      "afternoon"
+      "morning"
     ],
     "constraints": {
       "stroller": false,
