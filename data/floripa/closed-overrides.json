@@ -1,0 +1,232 @@
+[
+  {
+    "id": "astro-carianos",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Astro, a 0 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/13345305501",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "bar-e-restaurante-acores",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Açores Bar e Restaurante, a 5 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/4613241320",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "cafe-de-la-musique",
+    "tipo": "permanente",
+    "motivo": "Listado como fechado permanentemente em guia de bares",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/7713",
+      "label": "wanderlog.com"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "cambireia-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Cambirela Hotel, a 33 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/13128280429",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "castelmar-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Castelmar, a 36 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/262479784",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "doremi",
+    "tipo": "engano",
+    "motivo": "Repetido de Do Re Mi (Daniela)",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/38058",
+      "label": "wanderlog.com"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "freguesia",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Freguesia Bar e Restaurante, a 33 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/3548321744",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "fuso-concept-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Fuso Hotel, a 58 m, com o mesmo site.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/946494544",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hotel-don-zepe",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Don Zepe Hotel, a 8 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/268529707",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hotel-hola",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hola, a 10 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/604080605",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "marisqueira-sintra",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Marisqueria Sintra, a 11 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/311030503",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "perellos-restaurante-bar",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Perello's, a 5 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/10106620517",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pimenta-malagueta",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pimenta Malagheta, a 112 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/4924133660",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pizzaria-bem-vindo",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pizzaria Bemvindo, a 14 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/1551826435",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pizzeria-elba-d-italia",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pizzaria Elba d'Italia, a 76 m, com o mesmo site.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/261459642",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "point-riozinho",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Point do Riozinho, a 108 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/1453300933",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "porto-da-ilha-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Porto da Ilha, a 11 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/227073641",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pousada-barratur",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pousada Barratour, a 50 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/1433567862",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pousada-quintal-da-sol",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pousada Quintal do Sol, a 18 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/4232943600",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "rangos-do-farol",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Rango's do Farol, a 7 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/234017012",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "saragaco",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Saragaça, a 10 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/5402588034",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "tea-house-floripa-restaurante",
+    "tipo": "engano",
+    "motivo": "Aparece como espaço de casamentos e eventos, não como restaurante.",
+    "fonte": {
+      "url": "https://www.casamentos.com.br/casa-para-casamento/tea-house-floripa--e234331",
+      "label": "casamentos.com.br"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "the-ranch-food-park",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que The Ranch Foodpark, a 7 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/1329418249",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  }
+]

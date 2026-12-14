@@ -53,6 +53,15 @@ describe("only well received places come first (tech lead, 13/12/2026)", () => {
     });
   });
 
+  it("a viewpoint or a beach does not gain from being checked", async () => {
+    const data = await loadDestination("florianopolis");
+    const open = [...data.places.attraction.filter((p) => p.tags.tourism === "viewpoint"), ...data.places.beach].map((p) => p.id);
+    const picked = () => stopsOf(trip({ dias: 7 })).map((s) => s.place.id);
+    let without: string[] = [];
+    await withRep(open, undefined, () => { without = picked(); });
+    await withRep(open, "ok", () => expect(picked()).toEqual(without));
+  });
+
   it("a website whose domain is gone is never linked", async () => {
     for (const id of DESTINATION_IDS) {
       const path = `${DESTINATIONS[id].dataDir}/${DEAD_SITES_FILE}`;

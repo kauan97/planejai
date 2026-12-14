@@ -40,5 +40,15 @@
       "label": "AppLocal"
     },
     "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pousada-aconchego",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Aconchego, a 5 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/415419662",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
   }
 ]

@@ -1,0 +1,836 @@
+[
+ {
+  "id": "bodegao-da-serra",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cabanas-cold-mountain",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://maladeaventuras.com/pousadas-em-urubici",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-arco-iris",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Faz parte do conjunto de cachoeiras com visitação paga, descrito em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-da-neve",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Cachoeira descrita em guia, com trilha curta.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-da-paixao",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Faz parte do conjunto de cachoeiras com visitação paga, descrito em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-da-saudade",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Faz parte do conjunto de cachoeiras com visitação paga, descrito em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-do-papua",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Atração paga, aberta e descrita em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-do-xaxim",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Atração do Parque Nacional, aberta ao público e descrita em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-dos-vacarianos",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Cachoeira de acesso livre descrita em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-pe-de-cortica",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Faz parte do conjunto de cachoeiras com visitação paga, descrito em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camping-do-motochileiro",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.worldpackers.com/pt-BR/positions/69698/details",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camping-rio-urubici",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casarao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cascata-do-avencal",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Atração paga, aberta e descrita em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cascata-mundo-novo",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Faz parte do ingresso do Avencal, descrita em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chale-alto-da-serra-pousada-wellness-spa",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-sao-joaquim/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrascaria-tradicao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "emporium-serra-do-sol",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "estancia-vo-ana",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-armazem-do-heyokah",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://momondo.com/hotels/urubici/Hostel-Armazem-do-Heyokah.mhd790535.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-minuano",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "imperio",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "inscricoes-rupestres",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Sítio de visita aberto, descrito em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-morena",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "manali-bistro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-das-araucarias",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-de-urubici",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Mirante de acesso livre à beira da rodovia, citado em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-do-parque-nacional-de-sao-joaquim",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte confirmando visitação atual.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "montes",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "morro-do-parapente-urubici-sc",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Mirante com visitação paga, aberto e descrito em guia.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "paradouro-santo-antonio",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-rota-da-neve",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-alto-da-colina",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-bela-vista",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-branca-de-neve",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-cantos-e-encantos",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.aventuradobrasil.com/travel/brazil-urubici-pousada-pousada-cantos-e-encantos/66045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-colina-da-neve",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-sao-joaquim/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-da-invernada",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/onde-ficar-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-de-montanha-edelweiss",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-encanto-do-avencal",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-fazenda-fogo-eterno",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://booking.com/hotel/br/fazenda-fogo-eterno.en-gb.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-flor-de-tuna",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-fogo-eterno",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com.br/Hoteis-Pousada-Fogo-Eterno-Urubici.2018595.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-girassol",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/onde-ficar-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-lago-da-colina",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelated.com/brazil/urubici/pousada-lago-da-colina",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-pedra-preta-chales",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelocity.com/es/Urubici-Hoteles-Pousada-Fazenda-Pedra-Preta.h24305136.Opiniones-Hotel",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-querencia-taruma",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-sao-joaquim/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-serra-verde",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-valle-do-avencal",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vila-dos-butias",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-cascata-do-avencal",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-chateau-du-valle",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-la-fondue-muller",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-morro-da-igreja",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "royal-urubici",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "semola",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75670",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "serra-bela-hospedaria-rural",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "serra-corvo-branco",
+  "status": "weak",
+  "evidence": "press",
+  "reason": "Estrada em obras, com a fenda ainda visível pelo lado de Urubici.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=7944627",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tres-quedas",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Trilha dentro do Parque Nacional citada em guia, sem detalhes atuais.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viagensecaminhos.com/urubici-sc/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vale-da-geada-hospedagem-e-camping",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "villa-francioni",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://airial.travel/attractions/brazil/vin%C3%ADcola-villa-francioni-LOSwcr-b",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vinicola-boutique-d-alture",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vinicola-thera",
+  "status": "weak",
+  "evidence": "press",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://catracalivre.com.br/viagem-livre/bom-retiro-sc-surpreende-com-gastronomia-vinhos-e-hospedagem-rural/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vista-da-serra-do-rio-do-rastro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zeca-s-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zeca-s-hotel",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ }
+]

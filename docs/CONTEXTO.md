@@ -69,9 +69,18 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (15): lugares conferidos nas 6 cidades (na `main` local, fora do ar)
+
+Pedido do tech lead: recomendar só lugar bem recebido, conferir o que fechou e mostrar o antes e depois. Regra, números e limites em [desenho-reputacao.md](desenho-reputacao.md).
+
+- **Resultado:** refeições em lugar conferido foram de 57% para 86% das paradas simuladas; hospedagens citadas, de 43% para 68%.
+- **Museu Engenho do Sertão (Bombinhas):** uma lista o marca como fechado por um tempo, sem outra fonte. Continua no app, porque três guias no ar o citam. **Confirmar com o museu.**
+- **Revisão do `travel-critic`:** mirante conferido tomava o lugar de outros passeios, então paisagem saiu da regra, e o bônus caiu de 4 para 3 pontos para manter variedade.
+- **Layout:** o botão da home cabe inteiro em qualquer altura de tela, e os cartões do Personalizar seguem a largura do painel.
+
 ### 13/12/2026 (14): reputação dos lugares recomendados (na `main` local, fora do ar)
 
-- **Medição e proposta:** [desenho-reputacao.md](desenho-reputacao.md), com três agentes ouvidos. Aguarda o ok do tech lead.
+- **Medição e proposta:** [desenho-reputacao.md](desenho-reputacao.md), com três agentes ouvidos. Aprovado e aplicado na entrada (15).
 - **Corrigido:** lugar marcado como `engano` (repetido ou no lugar errado) continuava no app, porque o filtro só tirava fechado e em reforma. Eram quatro: Casa do Camarão (BC, em 42% das viagens simuladas), Casa da Lagosta (Bombinhas), Choperia Schornstein (Blumenau) e Pão Saloio (Urubici). Teste em `closed-overrides.test.ts`.
 - **Textos:** saíram os motivos do Amalfi e do Restaurante Deca (Floripa), que falavam de outro bairro; "Costa o do Santinho" virou "Costão do Santinho".
 

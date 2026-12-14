@@ -1022,9 +1022,12 @@ export function placeById(destino: DestinationId, id: string): Candidate | null 
 
 const isClassic = (p: Candidate) => p.wikidata !== null || p.tags.wikipedia !== undefined;
 // Overture places (two sources, no review yet) fill gaps; reviewed OSM places come first on a tie.
-/** Checked by us, with a source (reputation.json): worth more than any tag. Without evidence a place stays, below these (tech lead, 13/12/2026). */
-const REPUTATION_POINTS = 4;
-const reputation = (p: Candidate) => (p.tags["roteirosc:rep"] === "ok" ? REPUTATION_POINTS : 0);
+/** Checked by us, with a source (reputation.json): worth more than any tag. Without evidence a place stays, below these (tech lead, 13/12/2026).
+ *  3 and not 4: almost the same share of checked meals, with more houses in the itineraries. */
+const REPUTATION_POINTS = 3;
+/** A beach, a trail, a viewpoint or a waterfall needs no review to be worth the visit: only businesses and attractions compete on it. */
+const isOpenAir = (p: Candidate) => p.kind === "beach" || p.kind === "trail" || p.tags.tourism === "viewpoint" || p.tags.natural !== undefined || p.tags.waterway !== undefined;
+const reputation = (p: Candidate) => (p.tags["roteirosc:rep"] === "ok" && !isOpenAir(p) ? REPUTATION_POINTS : 0);
 /** Poorly received in more than one source: only by the traveler's own choice. */
 const avoided = (p: Candidate) => p.tags["roteirosc:rep"] === "avoid";
 const completeness = (p: Candidate) =>

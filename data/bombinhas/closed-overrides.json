@@ -29,5 +29,56 @@
       "label": "Wanderlog"
     },
     "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "camarao-peixe-e-cia",
+    "tipo": "permanente",
+    "motivo": "Marcado como fechado permanentemente em lista de guia",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/82773",
+      "label": "wanderlog.com"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "engenho-da-pizza",
+    "tipo": "permanente",
+    "motivo": "Marcado como fechado permanentemente em lista de guia",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/22085",
+      "label": "wanderlog.com"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "porto-gaia-restaurante-wine-bar",
+    "tipo": "reforma",
+    "motivo": "Marcado como fechado temporariamente em lista de guia",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/209157",
+      "label": "wanderlog.com"
+    },
+    "verificadoEm": "2026-12-13",
+    "ate": "2027-03-31"
+  },
+  {
+    "id": "pousada-aquarela-do-mar",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Aquarela do Mar Pousada, a 14 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/4249798193",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pousada-castellammare",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Castellamare Pousada, a 46 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/3214208320",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
   }
 ]

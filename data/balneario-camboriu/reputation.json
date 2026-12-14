@@ -1,0 +1,2826 @@
+[
+ {
+  "id": "agua-de-coco",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "alberto-s-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "alquimia-do-sabor",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "aroma-gourmet-restaurante-de-comida-caseira-em-balneario-camboriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ataliba-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "atoba-praia-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "aventura-pirata",
+  "status": "weak",
+  "evidence": "press",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.melhoresdestinos.com.br/promocao/ultimos-dias-ingressos-balneario-camboriu-30out26",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bahama-mamma-bar-e-grill",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bartolomeu-botequim",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "be-happy",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "beto-carrero-world",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Parque com reconhecimento em ranking internacional; reclamações comuns são fila e atendimento",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.melhoresdestinos.com.br/melhores-parques-mundo-brasil-tripadvisor-2026.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bokas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bonabrigo-hostel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com.br/Hoteis-Bonabrigo-Hostel-Balneario-Camboriu.3555022.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bouganville-guest-house-bc",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://momondo.com/hotels/balneario-camboriu/Bouganville-Guest-House-Bc.mhd3009691.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "boutique-do-pao-de-lo-itapema-sc",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brasileirinho-beach-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brava-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brazil-pizza-e-steakhouse",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brisa-do-mar-de7125e3-711",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "broadway",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cabral-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cafe-colonial-tirolez",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cafe-du-centre",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "california-bar-e-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camarao-express",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camboriu-praia-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camping-estaleirinho",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cana-da-orla",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "candeias-hotel-viviane",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.tripbase.com/destinations/balneario-camboriu-brazil/hotels/candeias-residencial-viviane/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cantina-vo-jaques",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-da-lagosta",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-di-pastel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38124",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-do-camarao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-do-camarao-centro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-do-marisco",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-do-tempero",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-iberica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cavanhas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "caza-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/30983",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "centro-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chaplin-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chef-jhon-pizzas-e-esfihas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chef-sandro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "china-express-sushi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cholo-culinaria-peruana",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrascaria-boi-nobre",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrascaria-ferrari",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75607",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrascaria-imperio-de-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrascaria-venturin",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrasco-na-brasa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "classic-car-show",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1595311/top-things-to-do-and-attractions-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "coisa-querida-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38124",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "comida-caseira-casa-branca",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "complexo-turistico-cristo-luz",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1595311/top-things-to-do-and-attractions-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "costelaco-do-tonho",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "creperia-delice",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "crocodilos-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "d-asti-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "d-billys-burguer-e-bbq",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "das-antiga-taquaras",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "delicias-do-canto",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "deposito-cocktail-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "di-paroli-pizzaria-e-massas-artesanais-balneario-camboriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/30983",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "distretto-bar-e-trattoria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "distretto-bar-e-trattoria-itapema",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "divino-camaroes",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dom-cordoni",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "don-leo-s",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "donuts-now",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "famiglia-mercaldo-pizzeria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fares-comida-arabe",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "felissimo-exclusive-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fg-big-wheel",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Descrita em guias como atração de destaque da cidade",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://guia.melhoresdestinos.com.br/passeios-balneario-camboriu.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "frigideiras",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "galeto-di-paolo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ganesh-barra-norte",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "general-pepper",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/1429683/general-pepper-hamburgueria",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "giuseppe-massas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "green-valley",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/251599",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "growfit-balneario-camboriu-barra-sul",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "growfit-itapema",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gustare-forneria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "h-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hamburgo-palace-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "herois-da-pizza",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hm-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hollywood-bowl",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hortela-pimenta",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-325",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.es.kayak.com/Balneario-Camboriu-Hoteles-Hostel-325.2759394.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-brisa-do-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-in-bc",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Balneario-Camboriu-Hotels-Hostel-In-Bc.2883347.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-saxonia-bc",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-bella-camboriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-bhally",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-blumenau",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-d-sintra",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-das-americas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-flat-concept",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-genova",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/543638/hotel-g%C3%AAnova",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-geranium",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-gumz",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-ilha-da-madeira",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-marimar-the-place",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-miramar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-negrini",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-palmas-executivo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-pires",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-plaza-camboriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-rieger",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-rosenbrock",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-sibara-flat-e-convencoes",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ibis-styles",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "itograzz-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jef-e-bia-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "julio-lanches",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kabaak",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kawaii-sushi",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "koi-sushi",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-barca",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-cazza",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-vita",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "liana-rafaela-e-seus-quitutes",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "light-food-way",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "los-paleteros",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lucca-bistro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "macarronada-italiana",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "madero",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75607",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "maki-chef",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mangiare-felice",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "marias-1500-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "marquesa-pousada-bar-e-praia",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://uk.hotels.com/ho565973/marquesa-pousada-de-praia-balneario-camboriu-brazil",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "matuto-restaurante-e-petiscaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mediterraneo",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mega-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "melo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mercado-publico-nelson-santos",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mercure-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mini-kalzone",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mino-osteria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-barra",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre este mirante",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-praia-vermelha",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-de-taquarinhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.buser.com.br/destinos/pontos-turisticos/sc/balneario-camboriu/mirante-da-rodovia-interpraias",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "moenda-calamares",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "narval",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "nobre-s-parrilla-e-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-padeiro-artisan-bakery",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-pescador",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-pharol",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-quintal-bc",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-terrier",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "oba-oba-restaurante-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "oceanic-aquarium",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1595311/top-things-to-do-and-attractions-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "outback-steakhouse",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/30983",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pao-come",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parque-aventura-jurassica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1595311/top-things-to-do-and-attractions-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parque-linear-orla-do-centro-joao-amadeu-russi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parque-unipraias",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1595311/top-things-to-do-and-attractions-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pecorino-bar-e-trattoria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pedreira-s-burguer",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "peixaria-dom-diego",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "peixaria-vieira-s",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre este lugar nem sobre o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "petisqueira-alirio",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizza-bc",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizza-bis",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38124",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizza-bis-passeio-san-miguel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizza-crush-bc",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizza-hot-bc",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-bau-do-tesouro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-maranello-bc",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-pilequinho",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pontocom-pizza",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-camaroes",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-camaroes-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-penha-food-park",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-taquaras-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "posadas-atenas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "positive-hostel",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Balneario-Camboriu-Hotels-Positive-Hostel.2759470.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vida-e-mar",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://sk.airbnb.com/rooms/1549299576551754435",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praca-do-molhe-da-barra-sul",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1595311/top-things-to-do-and-attractions-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-do-estaleiro-guest-house",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rancho-do-opa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "recanto-fabio",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "reserva-praia-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-bella-casa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-canoinhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-costao-parador-praia-do-estaleirinho",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-de-ville",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75607",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-dom-alberto",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-dudu-restaurante-em-balneario-camboriu",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-e-petiscaria-taquaras",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-guacamole-cocina-mexicana",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-indaia",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Aparece em guia de restaurantes familiares de Itapema, local exato a confirmar",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-lago-s",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-o-caseirinho",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-paladar-balneario-camboriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38124",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-pavao-gigante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-porto-esmeralda",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-praiamar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-quarta-estacao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75607",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-recanto-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-recanto-dos-artistas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-telhadinho",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rizzu-marina-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rota-burguers",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sabor-especial",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sabores-de-balneario-camboriu-food-park",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sagres-praia-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "san-carlos-churrascaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75607",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "san-marino-cassino-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sandri-city-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sea-beach",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "segredos-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "seikatsu-sushi-bar-e-petiscaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "serrano-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "seven-number",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "shawarmaria-siriana-balneario-camboriu",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sombreiro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "space-adventure",
+  "status": "ok",
+  "evidence": "press",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.melhoresdestinos.com.br/promocao/ultimos-dias-ingressos-balneario-camboriu-30out26",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "starv-hamburgueria-artesanal-balneario-camburiu",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "stylu-s-grill",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sushi-central",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "taj-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tapera",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/10668983/tapera-restaurante-beira-mar-itapema",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "temaki-art-gastronomia-japonesa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "temakin-balneario-camboriu",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "toca-do-camarao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "toit-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tribus-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/251599",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tropikalya-gold-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138417/best-hotels-in-balneario-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vikings",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vizinhos-espetinhos",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "yonkou-sushi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "yor-burger",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "yujin-temakeria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zoo-balneario-camboriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1595311/top-things-to-do-and-attractions-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ }
+]

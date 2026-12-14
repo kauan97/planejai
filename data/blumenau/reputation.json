@@ -1,0 +1,2260 @@
+[
+ {
+  "id": "ahoy-tavern-club-blumenau",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "aikau-poke",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ame",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "baggio-pizzeria-e-focacceria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "baracchetta",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/208895",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bier-vila-choperia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "biergarten-pomerania",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bierwein-restaurante-e-pizzaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bioparque-zoo-pomerode",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "black-pizza",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "blu-pizza",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bonassoli",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brava-sushi",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brazza-hamburgueria-artesanal",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brotland",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-branca-pousada",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelmyth.com/Pomerode/Hotels",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-do-escultor-ervin-curt-teichmann",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-do-imigrante-carl-weege",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-fritz-muller",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/143802",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-siewert",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "catedral-sao-paulo-apostolo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106023/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "celeiro-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cemiterio-dos-imigrantes",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "choperia-alemao-batata",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrascaria-ataliba-blumenau",
+  "status": "weak",
+  "evidence": "press",
+  "reason": "churrascaria tradicional; a unidade antiga estava de mudança e há dúvida sobre qual endereço funciona hoje",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=6930312",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "colonia-germanica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "currywurst",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "democrata-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "die-ecke-gastronomie",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "don-corleone-pizzas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "don-peppone",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dona-cecilia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/208895",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dudonne-pizzaria-e-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "due-sapori",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "eisenbahn",
+  "status": "weak",
+  "evidence": "press",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://mercadoeconsumo.com.br/21/10/2026/foodservice/eisenbahn-reabre-bar-em-blumenau-apos-cinco-anos-fechado/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "essen-platz-restaurante",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/blumenau/essen-platz",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "essencia-germanica",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "food-park-pomerode-essen-park",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "frantz-steak-e-beer",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fritz-burguer-bier",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "funiculi-funicula",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gaijin-oriental-food",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garten-chales",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.amimir.com/en/ciudad/211866-pomerode",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gondolier",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "green-life-real-food",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gutes-essen",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "himmelblau-palace-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-da-maga",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1787622",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-dina",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1787622",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-feel-home",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1787622",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-lumaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1787622",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-paradies",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://ostrovok.ru/hotel/brazil/pomerode/mid6910476/hostel_paradies",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-vento-minuano",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://ph.hotels.com/ho1480837056/pousada-hostel-vento-minuano-blumenau-brazil",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-villa-pomerania",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1787622",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-10",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-bergblick",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-caiua",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-europa",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelocity.com/Blumenau-Hotels-Hotel-Europa.h68094320.Hotel-Reviews",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-gloria-blumenau",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-oasis-chartouni",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-pousada-xv",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1787622",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-schroeder",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.amimir.com/en/ciudad/211866-pomerode",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-slaviero-blumenau",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-steinhausen",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-villa-do-vale",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ibis",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ibis-budget-blumenau",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "igreja-do-espirito-santo",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "il-gattonero-cucina-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kaffee-ecke",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ki-delicia-yogurteria-pomerode-pomerode",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kombina-felice",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-spezia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "locomotiva-macuca",
+  "status": "ok",
+  "evidence": "press",
+  "reason": "marco da cidade, restaurado e exposto na Estação Unifique",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=6899227",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "madrugadao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "magnani",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mahlzeit-cafe-colonial",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mailde-bistro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "memorial-arthur-schmidt",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mestre-li",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-morro-azul",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-morro-da-turquia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "moinho-do-vale-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "momentos-cafe-resto",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mortadella-ristorante-e-pizzeria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-benetton-harleyro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-da-cerveja",
+  "status": "ok",
+  "evidence": "official",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=7861162",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-da-familia-colonial",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/143802",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-de-arte-de-blumenau",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-de-habitos-e-costumes",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/143802",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-do-automovel-pomerode",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-do-brinquedo-pomerode",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-do-cristal-de-blumenau",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106023/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-do-marceneiro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-haas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/143802",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-hering",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106023/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-interativo-brasil-alemanha",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Fontes divergem sobre estar aberto.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "no-jardim-resto-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "nonno-nico-restobar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "norden-bar-e-biergarten",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-porao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "oh-my-bread",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "oliv",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "oma-martha",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "one-gastro-art",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "orientali",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "paraiso-enxaimel-mundo-antigo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parque-linear-do-rio-do-testo",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parque-ramiro-ruediger",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106023/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parque-vila-germanica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106023/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pepper-jack",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "per-tutti",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-don-giacomo",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizze-forneria-contemporanea",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "plaza-blumenau-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pommern-kaffee",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/208895",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ponte-de-ferro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106023/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ponte-de-granito-rosa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-agradavel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-berliner",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-blumenau",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://sp.booking.com/hotel/br/pousada-blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-casarao-gastehaus",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-dein-haus",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Pomerode-Hotels-Dein-Haus-Pousada.2005988.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-do-galdino",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1787622",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-do-imigrante",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-edelweiss",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-harmonia-pomerana",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-hoff-haus",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-lena-rosa",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-max",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.momondo.com/hotels/pomerode/Dein-Haus-Pousada.mhd2005988.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "quality-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "quintal-toillier",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rancho-lemke",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "recanto-divisa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "recanto-silvestre",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106023/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-abendbrothaus",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-chines",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-eldorado",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-funiculi-funicula",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-glatz-e-lamin",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-jun-yu",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-lunge",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-maass",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-mon-cheri",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-pomerhof",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-rahn",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-recanto-do-sabores",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-rodolfu-s",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-schroeder",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-tipico-siedlertal",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-vila-germanica",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://guia.melhoresdestinos.com.br/restaurantes-em-blumenau-211-2700-p.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-wunderwald",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rivage",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rosa-mexicano",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rota-da-truta",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sabor-especial",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sabor-imperial",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "santo-fogao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "schoen",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "schornstein-kneipe",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "senhora-farinha-bakery",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "setor-4-eisenbahn-bierhaus",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/1454958",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "shak-s-bar-e-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "stettin-suites",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.momondo.com/hotels/pomerode/Hostel-Suites-Stettin.mhd2331162.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sushi-koban-centro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sushi-real-express",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sushi-yuzu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sushiaki",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tarthurel-pizzaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/208895",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tarturfo-giardino",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "terra-de-canaa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "terrace-bar-e-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "the-basement-english-pub",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tio-pytter",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "toca-da-pedra",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tomato-pasta-e-pizza",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "torten-paradies",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/561045",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tour-nugali",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "trattoria-la-farina",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tunga",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75595",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vapor-blumenau",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.expedia.com/es/Vapor-Blumenau-Ponta-Aguda.d553248621532464335.Guia-Turistica",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vegecetera",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38112",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "village-du-lac",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/pomerode.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vinicola-casa-pavesi",
+  "status": "weak",
+  "evidence": "press",
+  "reason": "vinícola descrita por imprensa local, sem informação de visitação",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=2415551",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ }
+]

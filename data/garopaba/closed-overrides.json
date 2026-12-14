@@ -31,5 +31,35 @@
     },
     "verificadoEm": "2026-12-13",
     "ate": "2027-03-13"
+  },
+  {
+    "id": "hotel-garopaba-centro",
+    "tipo": "engano",
+    "motivo": "Repetido: é o Hotel Garopaba, no mesmo quarteirão.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/8427236933",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "lobo-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Lobo, a 29 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/660805591",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pousada-descanso-do-rei-ibiraquera",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pousada Descanso do Rei, a 8 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/13502516240",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
   }
 ]

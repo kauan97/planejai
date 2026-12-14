@@ -1,0 +1,1610 @@
+[
+ {
+  "id": "ancoradouro",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/2153239/ancoradouro-restaurante",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "apartamentos-rud-vivi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "aquarela-do-mar-pousada",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.za.kayak.com/Bombinhas-Hotels-Pousada-Aquarela-do-Mar.702815.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "arabi-s-esfiharia",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "araca-silvestre",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209157",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "arnoldo-s-restaurante-grill-e-pizzaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82773",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bejoca-restaurante-bombinhas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "belvedere",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "berro-d-agua",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "black-bull",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bombinhas-guest-house",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://au.hotels.com/ho2253936800/bombinhas-guest-house-bombinhas-brazil",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bombinhas-praia-apart-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bombinhas-summer-beach",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.melhoresdestinos.com.br/pousadas-bombinhas.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bombinhas-tourist-apart-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bombordo-bistro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bonna-pizza",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bora-bora-pousada",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "boreste",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "buraco-na-proa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cabana-restaurante-choperia-petiscaria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "caboto-restaurante-e-cervejaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "caffe-haus",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camping-bombas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "candeias-casa-amarela",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "candeias-costa-verde",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.bestday.com.mx/hoteles/h-7389680/costa-verde-by-candeias",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cantina-bombinhas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "caracol",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-da-dona-santa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/22085",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casarao-da-massa",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/bombinhas/casarao-da-massa-2",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "castellamare-pousada",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cesar-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chale-suico-bombinhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chales-do-holandes-eco-pousada",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrascaria-e-pizzaria-arte-brasileira",
+  "status": "avoid",
+  "evidence": "google",
+  "reason": "Recepção irregular na fonte lida.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/22085",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "concha-das-ostras",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dax-bombinhas-hostel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.atrapalo.com/hoteles/2869600-0_dax-bombinhas-hostel",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "delicias-do-mar",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/bombinhas/delicias-do-mar-8",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "don-tecchio",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "el-fogon-de-los-amigos",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "especiarias-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "foodastic",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "frango-da-praia",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garagem-da-pizza",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garden-bombinhas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garden-bombinhas-bombinhas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hamburgueria-e-restaurante-porto-do-sol",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-perola-do-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-cores-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-morada-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-vila-do-farol",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ilha-joao-da-cunha-bitencourt",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "koncha-marinha-petiscaria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-grispela",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.instahop.com/hops/La-Grispela",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lacador-restaurante-e-petiscaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82773",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "macuco-restaurante-e-eventos",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "magia-do-tempero",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mama-mia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mamma-vitoria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mandalas-steakhouse-e-bar",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção em agregador; alguns relatos de serviço lento",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/bombinhas/mandalas-steakhouse",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "marolas-restaurante-e-petiscaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82773",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mestre-das-aguas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "midori-sushi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-de-mariscal",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.buser.com.br/destinos/pontos-turisticos/sc/bombinhas/mirante-do-mariscal",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-do-morro-do-macaco",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106062",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-eco-360",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106062",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-jose-estevao-filho",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/718036/mirante-de-bombas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "moquem-do-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mr-duque",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-comunitario-engenho-do-sertao",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Uma lista de guia o marca como fechado por um tempo, sem outra fonte que confirme. Conferir antes de ir.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106062",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-eco-360",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-barao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-barao-bombas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "palatto-pizzaria-e-grill",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pao-da-vovo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/22085",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "patagonia-chef",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "patio-bombinhas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "petiscaria-dellu",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "petiscaria-e-choperia-silva",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7806",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pinha-pinhao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "piscina-natural-da-sepultura",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/106062",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-da-mamma",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-belo-hostel-e-pousada",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-da-tainha",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "poseidon-o-mestre-do-hamburger",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-al-mare",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-bella-bombinhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-brisa-do-mar-bombinhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-caminho-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-canario-azul",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-canto-das-pedras",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Guia descreve pousada na beira da praia com boa limpeza e atendimento",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/3931572/pousada-canto-das-pedras",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-canto-das-trilhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-canto-grande",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-caracol-ii",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-cristalmar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-do-arvoredo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-dos-ingleses",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-garateia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-gaucha",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-hibisco",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-mare-mansa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-morada-da-praia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-oasis-de-mariscal",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-palmeiras",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-portal-do-sol",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-refugio-costeiro-ii",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-retiro-das-ilhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-riviera-bombinhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vale-del-sol",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://expedia.com/Bombinhas-hotels-Pousada-Vale-Del-Sol.h48444072.Hotel-information",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vila-boa-vida",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vila-do-bosque",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vila-do-coral",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vila-portuguesa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-villa-garoupeta",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viamichelin.pt/mapas-plantas/hoteis/poi/bombinhas-88215_000-10qenqcuk",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "quarto-camping-e-hostel-bombinhas",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://uk.hotels.com/ho1029883552/hostel-e-quarto-camping-bombinhas-bombinhas-brazil",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "recanto-do-marujo",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "reikai-sushi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "residencial-praia-bombas",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://uk.hotels.com/ho951430624/residencial-praia-bombas-bombinhas-brazil",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-ancora",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/22085",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-canto-do-macuco",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/22085",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-don-piquira",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82773",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-e-petiscaria-casa-da-lagosta",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-e-petiscaria-sabor-nordestino",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-e-pizzaria-paladar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-francielle",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/73850",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-olimpio",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rubia-melo-atelie-de-sabores",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sabores-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "suculenta-burger-resto-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tatuira-petisqueira",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tomatino-cantina-italiana-bombinhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vacanero-churrasbar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vila-do-centro-apart-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vila-rooftop-bistro-e-lounge",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento atual",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vo-lauro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "yogogula",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/3542769/yogogula",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ }
+]

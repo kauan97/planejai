@@ -18,5 +18,115 @@
       "label": "Wanderlog"
     },
     "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "bierwein-pizzaria-e-restaurante-pomerode",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Bierwein Restaurante e Pizzaria, a 74 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/5055148528",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "factory",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Factory, a 12 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/4510519747",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "familien-haus-pousada",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pousada Familien Haus, a 60 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/436161882",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "granbalaio-hostel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hostel Granbalaio, a 9 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/12229699858",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hostel-stettin",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Stettin Suítes, a 20 m, com o mesmo site.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/429222108",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hotel-norte-blu",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel NorteBlu, a 21 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/483510234",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "levame",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Levâme Café, a 24 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/11034696073",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "oasis-chartouni-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Oásis Chartouni, a 7 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/456604022",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "presto-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Presto, a 7 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/3537041736",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "varanda-da-villa",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Varanda da Vila, a 0 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/6237888581",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "villa-do-vale-boutique-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Villa do Vale, a 16 m, com o mesmo site.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/533283140",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
   }
 ]

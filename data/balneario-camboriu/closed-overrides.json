@@ -38,5 +38,135 @@
       "label": "Wanderlog"
     },
     "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "boka-s",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Bokas, a 8 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/10316952500",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "centromar-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Centro Mar, a 16 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/4636472589",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "chaplin-bar",
+    "tipo": "permanente",
+    "motivo": "Lista de guia marca o bar como fechado permanentemente",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/251599",
+      "label": "wanderlog.com"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "cottone-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Cottone, a 14 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/724636251",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "guinza-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Guinza, a 16 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/11481046669",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hotel-itapocoroi",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Balneário Itapocorói, a 0 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://overturemaps.org",
+      "label": "overturemaps.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hotel-marambaia",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Marambaia Hotel, a 19 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/908497475",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hotel-melo",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Melo, a 19 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/414866999",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hotel-riosmar",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pousada Riosmar, a 18 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/relation/2709741",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "hotel-vieiras",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Vieira's, a 22 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/way/360034613",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "jaistur-hotel",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Jaistur, a 9 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/12150362964",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pousada-7-mares",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Pousada Sete Mares, a 14 m, com o mesmo site.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/3960728820",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
+  },
+  {
+    "id": "pousada-do-pescador-penha-sc",
+    "tipo": "engano",
+    "motivo": "Repetido: é o mesmo lugar que Hotel Pousada do Pescador, a 2 m, com o mesmo nome.",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/node/2595328707",
+      "label": "openstreetmap.org"
+    },
+    "verificadoEm": "2026-12-13"
   }
 ]

@@ -1,6 +1,52 @@
 # Desenho: só recomendar lugar conferido
 
-Proposta de 13/12/2026, **aguardando o ok do tech lead**. Pedido dele: o motor só recomenda lugar de boa reputação (no mínimo 3 de 5); os demais existem para a pessoa escolher à mão.
+**Aprovado pelo tech lead e aplicado em 13/12/2026**, com uma mudança: lugar sem evidência continua no roteiro, com pontuação menor. Não há filtro por cidade.
+
+## Como ficou
+
+| Estado | O que é | Motor |
+|---|---|---|
+| `ok` | aberto e bem recebido numa fonte pública lida | +3 pontos (`REPUTATION_POINTS`); no sorteio, nunca é trocado por um sem conferência |
+| `weak` / `none` | existe, mas sem prova de boa recepção / sem fonte | sem bônus |
+| `avoid` | reputação irregular na fonte | só à mão |
+
+- **Paisagem não ganha pontos:** praia, trilha, mirante, pico e cachoeira ficam fora da regra. Na primeira versão os mirantes conferidos tomavam os outros passeios (Mirante de Mariscal foi de 59% para 84% das viagens).
+- **Por que 3 e não 4:** com 4, a cobertura sobe no máximo 4 pontos por cidade e menos casas aparecem. A distância até as refeições quase não muda com o bônus.
+- **Dados:** `data/<destino>/reputation.json` guarda decisão, motivo nosso, fonte e data, nunca a nota. Fechado, repetido ou no lugar errado vai em `closed-overrides.json`.
+- **Nota do Google:** quando aparece na busca, pesa mais para quem confere. Não é guardada nem exibida.
+- **Sites mortos:** `data/<destino>/dead-sites.json`, 284 links fora da tela (o domínio não existe em dois serviços de DNS).
+
+## Antes e depois
+
+672 viagens simuladas por cidade, duas versões de cada. O estado dos lugares é o de hoje nas duas colunas.
+
+| Paradas em lugar conferido e bem recebido | Antes | Depois |
+|---|---|---|
+| Restaurantes e bares | 57% | 86% |
+| Atrações | 61% | 65% |
+| Hospedagens citadas | 43% | 68% |
+
+| Refeições por cidade | Antes | Depois |
+|---|---|---|
+| Florianópolis | 21% | 64% |
+| Urubici | 79% | 86% |
+| Bombinhas | 59% | 94% |
+| Balneário Camboriú | 61% | 94% |
+| Blumenau | 62% | 90% |
+| Garopaba | 61% | 89% |
+
+- **Lugares conferidos:** 1.125. São 612 `ok`, 385 `none`, 127 `weak` e 1 `avoid`.
+- **Saíram do app:** 4 fechados de vez, 1 fechado por um tempo e 51 repetidos ou no lugar errado, além de 4 repetidos já marcados que um erro mantinha na tela.
+- **Limite:** os fechamentos vêm de listas do Wanderlog, uma fonte só. Foursquare e OSM foram cruzados com os 4.920 lugares e não provaram nenhum outro. Um lugar que fechou sem avisar nenhuma fonte continua no app.
+
+## O que falta
+
+- Florianópolis: um terço das refeições ainda cai em casa sem prova de boa recepção.
+- Concentração: menos casas diferentes aparecem (Florianópolis, de 349 para 207; Al Baleeira, de 24% para 43% das viagens). Só melhora com mais casas conferidas.
+- 248 lugares bem avaliados que não temos (`.cache/reputacao/faltam-*.json`, fora do git).
+- Validade: reconferir em 12 meses.
+
+## Proposta original
 
 ## Situação medida
 

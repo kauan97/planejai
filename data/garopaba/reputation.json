@@ -1,0 +1,1696 @@
+[
+ {
+  "id": "abacate-e-music-bio-hostel",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "agua-na-boca",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "al-andaluz",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "al-garve",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "albergue-explorer-hostel-paradise",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "alecrim-pousada",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelocity.com/Garopaba-Hotels-Alecrim-Pousada.h16231242.Hotel-Reviews",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "aloha-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "armacao-baleeira",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=7952975",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "arte-da-tribo-hostel-e-camping",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.momondo.com.br/hoteis/praia-do-rosa/Arte-da-Tribo-Hsotel-Camping---Hostel.mhd4653449.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "atlantix-bar-e-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bigodes-bar-e-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bistro-pedra-da-vigia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "boto-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bukit",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cabocla-bistro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cafecito-co",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camping-garopaba",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camping-lagoamar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camping-square-garopaba",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "candeias-basfak-praia",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-da-praia",
+  "status": "weak",
+  "evidence": "google",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-do-padre",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-munay",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://airbnb.com/h/casamunaypdr",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casaflorhospedagens",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "coral-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cores-do-poente",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cozinha-da-mamma",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "da-barra",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "deck-resto-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dunas-da-ribanceira",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fazenda-do-rosa",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelocity.com/Imbituba-Hotels-Fazenda-Do-Rosa.h20221236.Hotel-Reviews",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ferrujao",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Garopaba-Hotels-Pousada-Ferrujao.479985.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fuxicos-e-comidas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garagem-burger",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garomaki-temakeria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garopaba-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garopaba-mar-hotel",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Garopaba-Hotels-Garopaba-Mar-Hotel.395074.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gauderio-lanches",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gelomel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "goen-temaki-lounge",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "h2o-sushi-bar",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://th.foursquare.com/svet/list/garopaba",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-ferrugem-eco-village",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-garopaba",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-lobo",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-pousada-laguna-rosa",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-praia-do-rosa",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "igreja-sao-joaquim-da-garopaba",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594892/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "issho-restaurante-japones-na-praia-do-rosa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kumaras-garopaba",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/garopaba/espaco-kumaras",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lanchonete-maria-fumaca",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lua-marinha",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mambembe-culinaria-etnica",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "manias-do-sul",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "maram-beach-garden",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "marca-toro-parrilla-e-loja-restaurante-em-garopaba",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "massala-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mini-kalzone",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-bento-pedro-felizardo-de-mello",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-praia-do-porto",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-das-baleias-francas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-garopaba",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://us.trip.com/hotels/garopaba-hotels-list-59016/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mistica-pizza",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "morada-do-sol-apart-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://momondo.com/hotels/garopaba/Morada-do-Sol-Apart-Hotel-Garopaba.mhd2225960.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-da-baleia-franca",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "fontes divergem sobre visitação aberta; ligar antes",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/596023",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "na-beira-pizza-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-jangadeiro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "oficinas-liticas",
+  "status": "weak",
+  "evidence": "press",
+  "reason": "sítio arqueológico sem visitação estruturada e com relato de pisoteio",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.lex.com.br/justica-federal-determina-medidas-para-preservacao-do-sitio-arqueologico-capao-de-garopaba/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "paes-e-cucas-garopaba",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parador-garopaba",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pico-da-tribo",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "casa noturna com pousada; abre em dias de evento, não é bar diário",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://picodatribo.com.br",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-a-portenha",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-dos-pampas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-margherita",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ponto-dos-hibiscos",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://spinach.guide/venues/ponto-dos-hibiscos-176139/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-areias-do-rosa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-beira-mar",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-brisa-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-bronzatto",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-cacau",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-capao",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-chaday",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-descanso-do-rei",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://momondo.com/hotels/praia-do-rosa/Pousada-Descanso-do-Rei.mhd702839.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-e-pizzaria-barbatana",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/3238501/pousada-barbatana",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-lagoa-do-rosa-ltda",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-lagoa-encantada",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-las-piedras",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-marina-da-praia",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelated.com/brazil/garopaba/pousada-marina-da-praia",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-morro-das-palmeiras",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-paradise-ferrugem",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-paraiso-gaia-family-suite",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-rosa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-rosa-08",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-rosa-natribus",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-rosa-tropicalia",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-saint-germain",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelmyth.com/Garopaba/Hotels",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vila-dos-coqueiros",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-village-garopaba",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.momondo.com/hotels/garopaba/Pousada-Village-Garopaba.mhd2006039.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-da-ferrugem",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594892/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-da-ferrugem-capao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594892/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-da-gamboa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594892/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-da-vigia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594892/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-do-luz-ibiraquera",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-do-silveira",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594892/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-do-siriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594892/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praia-hotel-imbituba",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ragu-cucina",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "refugio-do-pescador",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-bifao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-casarao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-do-maneca",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-e-churrascaria-boi-preto",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-e-pizzaria-marcao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-e-pizzaria-vitale",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-engenho-do-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-gamboa-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-mirador",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-oxente-menino",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-sapore-di-pasta",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-setenta-e-sete",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/garopaba/setentaesete",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-siriu-norte-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-zequinha",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/imbituba/zequinha-2",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sambaqui",
+  "status": "weak",
+  "evidence": "press",
+  "reason": "sítio arqueológico sem visitação estruturada",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.lex.com.br/justica-federal-determina-medidas-para-preservacao-do-sitio-arqueologico-capao-de-garopaba/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "santo-oficio",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "shirahama-sushi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "shiva-boutique-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "silvestre-praia-hotel",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sudare-sushi-praia-do-rosa-sc",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tai-ice",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tartaruga",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/imbituba-brasil/tartaruga-6",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tasca-dos-acores",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "the-shakers",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tigre-asiatico",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tigre-maki-sushi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tortteria-541",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vere-pizza",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "warth-beef-and-beer",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "wookies-cookies-fofinhos",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "z12-pub-sushi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "z12-sushi",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/imbituba/z12-sushi-garopaba",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zanoni",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zen-bistro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "sem fonte sobre funcionamento e recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zolet-pizzas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ }
+]

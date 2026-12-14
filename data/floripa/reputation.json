@@ -1,0 +1,4224 @@
+[
+ {
+  "id": "39jurerebythesea",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "a-boleira",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.aboleirabolos.com/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "a-casa-do-sushi",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.acasadosushi.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "acor",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/acor-restaurante-e-bar",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "acores-bar-e-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "acqua-plage",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Citado em guia de Jurerê entre as boas opções de frutos do mar",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://luxuryhomefloripa.com.br/en/alta-gastronomia-de-jurere-internacional-melhores-restaurantes",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "al-baleeira",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/florianopolis/a-baleeira",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "amalfi",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/64832",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "amalfi-florianopolis",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte própria no bairro indicado; pode ser o Amalfi de Santo Antônio de Lisboa",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "amazon-tastes",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ammo-beach",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "anomada",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "antares-club-hotel-lagoinha",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Florianopolis-Hotels-Antares-Club-Hotel-Lagoinha.448860.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "antonio-s-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "apetito",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "arrombassi-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "artesano-pizza-bar-santa-monica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "arthenz-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "artusi-ristorante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "asas-de-aguia",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "assador",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "atoa-na-joa",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://atoanajoa.webnode.com/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bar-deraiz",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bar-do-arante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bar-do-deca",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bar-do-vadinho",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://bardovadinho3.placeweb.site",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bar-e-restaurante-silva",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bar-restaurante-saquinho",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "barraco-da-mole",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "barracuda-restaurante",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/barracuda-restaurante-grill",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "beer-praia",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bendita-cucina-italiana",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "boemia-hamburgueria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/80896",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "boka-s",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/florianopolis/bokas-cachoeira",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "boka-s-lagoa",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/florianopolis/bokas-lagoa",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "bossa-jurere-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-em-jurere-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "botanico-colheita-criativa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/64832",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "boteco-ze-mane",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "botequim-floripa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "box-32",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "caapora",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.happycow.net/reviews/caapora-espaco-de-culturas-florianopolis-183953",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cacarola-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachoeira-da-carabina",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cachorro-quente-praia-da-armacao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cafe-cultura",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cafe-francois",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/18422",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "caminho-do-forte",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "campeiro-assados",
+  "status": "weak",
+  "evidence": "google",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "camping-e-hostel-recanto-do-santinho",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "canada-burguer-campeche",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://canadaburguer.saipos.com/home",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "canas-pizzaria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "canas-verde-bar-e-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "canoa-grande",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cantinho-da-dona-vera",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "caprese-floripa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "carne-e-malte-burger-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/39843",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-da-literatura-catarinense-poeta-cruz-e-sousa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-do-paulo",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-mare-floripa-coliving-coworking-and-community",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-para-temporada",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Nome genérico, sem fonte sobre o lugar.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casarao-e-engenho-dos-andrades",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Citado em guia, sem confirmação atual de visitação.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://audiala.com/en/brazil/florianopolis/casarao-e-engenho-dos-andrades",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "catedral-metropolitana",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "centro-social-da-cerveja",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chales-saint-germain",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.maladeaventuras.com/melhores-pousadas-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chao-batido",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cheers",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chefs-restaurantes",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chez-altamiro-florianopolis",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.chezaltamiro.com.br",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chopp-do-gus",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chuleta-na-tabua",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.apontador.com.br/local/sc/florianopolis/comida_caseira/ZJ32W4AY/chuleta_na_tabua.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "churrascaria-campeiro-assados",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cine-cafe-e-creperia",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.cinecafefloripa.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cite-rooftop",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "coco-bambu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "colher-de-pau",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "confiance-restaurante",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://restauranteconfiancegastronomia1.placeweb.site/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "costillas-grill-costelaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/explore/147586/canasvieiras",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cris-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://booking.com/hotel/br/cris-florianopolis.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "cronopio-parrilla",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "d-grillos",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dale-cozinha-artesanal",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "deck-6",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/florianopolis/deck6",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "delicias-portuguesas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "di-roma-pizza-restaurant",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "didge-steakhouse-pub",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "do-re-mi",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "doce-magia",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "don-zepe-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelocity.com/Florianopolis-Hotels-Hotel-Don-Zepe.h4344191.Hotel-Reviews",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "duca",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "eatsy-restaurante-e-cafeteria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ecomuseu-do-ribeirao-da-ilha",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Citado como museu de Florianópolis, sem dados atuais de visita.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://sesc-sc.com.br/museudeflorianopolis/cultura/museu-de-florianopolis-celebra-um-ano-com-programacao-especial-e-visitacao-gratuita-",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "encantos-do-peri",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "engenho-do-vo",
+  "status": "weak",
+  "evidence": "none",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.tripadvisor.co.nz/Restaurant_Review-g303576-d4678495-Reviews-Engenho_do_Vo-Florianopolis_State_of_Santa_Catarina.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "escritorio-na-praia",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "espaco-nutrir",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "espaco-sublime",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "estacao-261",
+  "status": "weak",
+  "evidence": "none",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.apontador.com.br/em/jurere-florianopolis-sc/bares-e-restaurantes",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "estacao-da-gula",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "estilo-centro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "familia-tagliari",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://familiatagliari.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "family-coffee",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "feeling-lounge-floripa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "feito-pizzas-e-massas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fim-de-tarde",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "flat-amsterdam",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "floripa-burgers",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "floripa-surf-hostel",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "floripao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/5928",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fogo-e-mar-praia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "folha-beach-club",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "forneria-catarina-centro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "forneria-paulistana",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.forneriapaulistana.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fortaleza-de-sao-jose-da-ponta-grossa",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Fortaleza aberta à visitação, descrita em matérias recentes.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.uai.com.br/cidades/2026/04/12/muralhas-de-1740-e-mar-sem-ondas-a-praia-que-ja-foi-fortaleza-militar-e-hoje-abriga-uma-piscina-natural-de-mar-tranquilo/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "frango-e-espeto",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/florianopolis/frango-espeto",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fundacao-hassis",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "fuso-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.maladeaventuras.com/melhores-pousadas-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gaivotas-praia-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-na-praia-dos-ingleses-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "galeto-da-mamma",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "garden-family-and-friends",
+  "status": "weak",
+  "evidence": "google",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://gaybnbtravel.com/place/garden-family-and-friends",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gattai",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "gauchos-na-barra",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "golfinho",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "golfinhos-apart-hotel",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hai-poke",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hitoshi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-canasvieiras",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com.br/Hoteis-Hostel-Canasvieiras-Florianopolis.532243.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-boutique-quinta-das-videiras",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-costa-norte-ingleses",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-na-praia-dos-ingleses-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-residencial-carolina",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Florianopolis-Hotels-Residencial-Apart-Hotel-Carolina.436296.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-sete-ilhas",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-em-jurere-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hotel-slaviero-ingleses-convention",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-na-praia-dos-ingleses-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "iguarias",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "il-campanario-villaggio-resort",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-em-jurere-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ilha-de-anhatomirim",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Fortaleza sob gestão da UFSC; faltam dados atuais de visita.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://fortalezas.eventos.ufsc.br/ingressos/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ilha-do-campeche",
+  "status": "ok",
+  "evidence": "press",
+  "reason": "Passeio funcionando, com regras de agendamento e limite diário.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=7781443",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ilha-formosa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ilhas-de-jurere",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://seteilhas.com.br/site/gastronomia/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ilhota-das-ostras",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ingleses-palace-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-na-praia-dos-ingleses-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ingleses-park-hotel",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-na-praia-dos-ingleses-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "isla-parrilla",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "it-s-italian-trattoria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jardim-botanico-de-florianopolis",
+  "status": "ok",
+  "evidence": "press",
+  "reason": "Parque em funcionamento, com novidades recentes na imprensa local.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=8013828",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jardim-das-bruxas-410",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jazzinn",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jensai-sushi",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://jensai.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jivago-social-club",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Fontes divergem: uma lista antiga diz que fechou, um diretório mostra festas depois dela.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.thegayagenda.fyi/florianopolis/businesses/jivago-social-club/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "john-bull-layback",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jurere-b-e-b",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.hotelscombined.com/Hotel/Jurere_BB.htm",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jurere-beach-village",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-em-jurere-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jurere-s-grill",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/florianopolis/jureres-grill",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kazuaki-sushi",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte atual sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kia-ora",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kikoni-japafood",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "koze-hostel",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.expedia.co.uk/Florianopolis-Hotels-Koze-Hostel.h15363101.Hotel-Information",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "kulturas",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://spinach.guide/venues/kulturas-174604/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-brasaria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-cave",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-cremona",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-serena",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Existe em guias antigos, sem confirmação de funcionamento atual",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://acontecendoaqui.com.br/?p=42359",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-solana",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lagoa-house-trip",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "le-pario-bistro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "leka",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lemuria-aparts",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Florianopolis-Hotels-Lemuria-Aparts.2006010.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lindacap",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "liquorice-gastro-pub",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lisbela-e-o-cozinheiro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lucila",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "macarronada-italiana",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "malam",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento ou recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mamma-mia-resto-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mandala",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mar-massas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "marisqueria-sintra",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "massa-viva-grill",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.massaviva.com.br",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "may",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/1181301/restaurante-may-santo-ant%C3%B4nio",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "meninas-de-minas-cafe",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "menu-grillo-restaurante-e-pizzaria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mercado-publico-aldirio-simoes",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mercado-sahat",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mercearia-jacare",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://merceariajacare1.placeweb.site",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "meu-cantinho",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://meucantinhochurrascaria.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mini-kalzone-082ea1a6-988",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mini-kalzone-lagoa-da-conceicao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-baleia",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-barra-da-lagoa-norte",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-barra-da-lagoa-sul",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-beira-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-boa-vista",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-lagoa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-lagoa-da-conceicao",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Mirante conhecido, aberto ao público e recomendado em guias.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://visitefloripa.com.br/en/?p=3536",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-da-praia-brava",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Mirante de onde saem os voos duplos, citado em guias.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/horario-de-verao/galeria/7-ideias-de-passeios-que-fogem-do-comum-para-curtir-o-verao-em-floripa",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-do-morro-da-cruz",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Principal mirante da cidade, recomendado para o pôr do sol.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://visitefloripa.com.br/en/?p=1843",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-do-morro-das-canas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirante-do-morro-das-pedras",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Mirante listado em guia de turismo de Floripa.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://visitefloripa.com.br/en/?p=1843",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mirantes-grill-centro",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/mirantes-grill",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "monumento-a-rendeira",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "moochacho",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/80896",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "muqueca-da-ilha",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/muqueca-da-ilha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-da-escola-catarinense",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-de-arte-de-santa-catarina",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "museu-do-homem-do-sambaqui",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://visitefloripa.com.br/en/?p=4417",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "nacanoa-oyster-bar",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://whatsapp.nacanoa.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "nande",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "nankin-sushi-express",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "natur-campeche",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.expedia.com/Florianópolis-hotels-Pousada-Natur-Campeche.h111925007.Hotel-information",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "nice",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "no-class",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "nostra-pizza",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "nova-pousada-dos-chas",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://m.booking.com/hotel/br/pousada-jureremirim.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-original-na-brasa-parrilla",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-tao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-timoneiro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ocean-house",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "oinc",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "oliveira",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Descrita em guia como um dos restaurantes mais tradicionais da Lagoa",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://en.guiafloripa.com.br/servicos/comer-e-beber/restaurantes/comida-tipica-frutos-do-mar-culinaria/restaurante-oliveira.php",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "olivia-cucina",
+  "status": "ok",
+  "evidence": "press",
+  "reason": "Descrito pela imprensa como casa de qualidade do Grupo Noma em Jurerê",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=7490783",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "osli-restaurante",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://lkdesignhotel.com.br/gastronomia/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ostra-da-ilha",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ostradamus",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "otoro-sushi-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "out-rooftop",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ox-beef-club",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "paiol-beach-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "paixao-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "paladar",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.apontador.com.br/local/sc/florianopolis/comida_variada/QLUSJEJ6/restaurante_paladar.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "panifico",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/5928",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pao-a-mao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/5928",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "paraiso-da-neia-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parque-da-luz",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pedra-careca",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "penthouse-florianopolis",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pequeno-principe",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Página oficial na rede indica casa ativa, sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://linktr.ee/restaurantepequenoprincipe",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "perello-s",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "peri-restaurante",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "piazza-8-pizzeria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pier-de-observacao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-basilico",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Citada em guia como pizzaria tradicional da Lagoa",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.viajenaviagem.com/destino/florianopolis/onde-comer",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-bel-mangio",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-bemvindo",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/florianopolis/bem-vindo-pizzaria",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-chico-toicinho",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.apontador.com.br/local/sc/florianopolis/pizzarias/5M97J2GP/chico_toicinho.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-das-rendeiras",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://pizzariadasrendeiras.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-elba-d-italia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-estrela",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-juca-pato",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-lenha-e-oliva",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Guia de lugares cita como uma das boas pizzarias de Floripa.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/1401466/lenha--oliva",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-panelas",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.clicoupizza.com/pizzariapanelasscflorianopolis",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-papparella",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/restaurantes/noticia/restaurantes-no-feriado-em-floripa",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-sabor-da-ilha",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzarium-pizzaria-artesanal",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://pedido.anota.ai/loja/pizzarium-pizza-artesanal",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ponta-das-caranhas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ponto-x-pizzaria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "por-dios-tapas-y-bodega",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-do-contrato",
+  "status": "ok",
+  "evidence": "press",
+  "reason": "Citado em guias do roteiro de ostras do Ribeirão da Ilha",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://jovempan.com.br/entretenimento/onde-comer-ostras-em-florianopolis-roteiro-do-ribeirao-da-ilha/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "porto-oliveira-gastronomia",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "posh-club",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-assefaz",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-das-samambaias",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.es.kayak.com/Florianopolis-Hoteles-Pousada-das-Samambaias.450555.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-do-capitao",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-dora",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-dos-chas",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.kayak.com/Florianopolis-Hotels-Pousada-dos-Chas-Hotel-Boutique.344713.ksp",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-dos-sonhos",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.maladeaventuras.com/melhores-pousadas-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-favareto",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-na-praia-dos-ingleses-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-ilha-da-magia",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://hotels.com/ho679883",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-ilha-faceira",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-old-beach",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-santa-genoveva-campeche",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.maladeaventuras.com/melhores-pousadas-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-santarina",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.maladeaventuras.com/melhores-pousadas-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vento-sul",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vila-rosada",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.maladeaventuras.com/melhores-pousadas-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-vila-tamarindo-eco-lodge",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "praca-xv-de-novembro",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "primeira-calcada-pavimentada-de-santa-catarina",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "puerto-escondido-kioske-mexicano",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rabodigalo-santa-monica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rampa-parapente",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Ponto de decolagem de voo duplo, citado em guias.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/horario-de-verao/galeria/7-ideias-de-passeios-que-fogem-do-comum-para-curtir-o-verao-em-floripa",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rancho-acoriano",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rancho-acoriano-ribeirao-da-ilha",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://ranchoacoriano.com",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rancho-da-ilha",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/1240629",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ratones-craft-beer",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/80896",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "recanto-da-lagoa-gastro-bar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "recanto-do-campeche",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "recanto-dos-paes-florianopolis",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/5928",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-2-irmaos",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-adriana",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-beira-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-deca",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.apontador.com.br/local/sc/florianopolis/frutos_do_mar/7R58C6F9/restaurante_deca_canto_da_lagoa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-delicias-do-campo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/95175",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-delicias-do-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-do-gaucho",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-do-moca",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/restaurante-do-moca",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-don-pepe",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.casadopalhaco.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-gira-sol",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-il-caravaggio",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-lagoa-bonita",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-lindacap",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-lula",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Existe nas fontes, mas em outro bairro",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/1240632/lula-restaurante",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-manaka",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://carta.menu/restaurants/florianopolis/manaka",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-marinheiro-s",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://restaurantemarinheiros.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-o-nutri",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://carta.menu/restaurants/florianopolis/nutri",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-papa-tudo-almoco-no-campeche-buffet-livre-campeche-restaurante-campeche",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-pitangueiras",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-por-do-sol-frutos-do-mar-praia-do-forte-florianopolis",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-schiavon",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-senhor-do-engenho",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-style-oriental",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "resto-bar-panamericana-canasvieiras",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/80896",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ristorante-pizzaria-campeche",
+  "status": "weak",
+  "evidence": "none",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiamais.com.br/florianopolis-sc/restaurantes/restaurante/13011648-14/ristorante-e-pizzaria-campeche",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rock-burger-artesanal",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/80896",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rosarito-taqueria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rosso",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://all.accor.com/a/pt-br/limitless/thematics/food-drink/santo-antonio-de-lisboa-florianopolis.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rufus-bar",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.rufusbar.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ruinas-da-bateria-de-sao-caetano-da-ponta-grossa",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sabor-da-aldeia",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.plantspack.com/place/sabor-da-aldeia-florianopolis",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sabor-e-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sagaza",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "santa-redonda",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/santa-redonda",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "santo-di-casa",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://bit.ly/delisanto",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "santo-kanto-restobar-floripa",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Descrito como casa pequena e agradável, mas pode ter mudado de nome",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/3368370/santo-kanto-restobar-florianópolis",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sao-sebastiao-da-praia",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sea-wolf-hostel-lagoa-da-conceicao",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/hostels/city/br/florianopolis.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "selina",
+  "status": "weak",
+  "evidence": "rating",
+  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.travelocity.com/Florianopolis-Hotels-Selina-Floripa.h4461289.Hotel-Information",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "shiva",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sol-de-verao",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "soul-brothers-hamburgueria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/39843",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "spazzio-jurere-internacional",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.spazzio.com.br/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "spitfire-pizzaria",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "st-claire",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "stack",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://cardapio.menu/restaurants/barra-da-lagoa/stack-8",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sushi-vibe",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sushiway",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "talher-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tamarutaca",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tarsila-bar-de-coqueteis",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tens-tempo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/18422",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "terraza-music-park",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "http://www.musicpark.com.br",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "the-black-swan",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Pub citado em guias, mas fontes antigas e domínio fora do ar",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www-lonelyplanet-com-57e2.imagizer.com/brazil/lagoa-da-conceicao/nightlife/black-swan/a/poi-dri/1372524/1326405",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tia-jurema",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "toca-do-paru",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Citada em guia oficial de turismo como casa de frutos do mar de bom custo-benefício",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://visitefloripa.com.br/en_us/?p=4732",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tonho-boteco",
+  "status": "ok",
+  "evidence": "press",
+  "reason": "Bar de Santo Antônio de Lisboa premiado e citado pela imprensa local.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.nsctotal.com.br/?p=7878289",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "toppo",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "trapiche-da-beira-mar",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "trofi-restaurante-e-forneria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/2359",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tropical-bar",
+  "status": "weak",
+  "evidence": "guide",
+  "reason": "Possível o mesmo lugar que Vereda Tropical, sem fonte própria com esse nome",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.apontador.com.br/local/sc/florianopolis/comida_variada/C4046259373B6U3B62/vereda_tropical.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "turkish-kebab-store",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://api.whatsapp.com/send?phone=5548984643869&text=Ol%C3%A1%2C+boa+noite%21+Vim+pelo+Insta+",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "uai-de-minas",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "umas-e-ostras",
+  "status": "ok",
+  "evidence": "press",
+  "reason": "Citada em guia como queridinha dos moradores de Ribeirão da Ilha",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://jovempan.com.br/entretenimento/onde-comer-ostras-em-florianopolis-roteiro-do-ribeirao-da-ilha/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "uncle-joe-s",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/39843",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "via-cappella",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vibe-poke",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "villa-acoriana",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "villa-da-pizza-e-grill",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "villa-do-porto",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "villas-jurere-hotel-boutique",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-em-jurere-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vo-flor",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "wfc-world-fried-chicken",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento e recepção.",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "wooden-tap-beer",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "yogolatte-frozen-yogurt",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zahara",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre funcionamento ou recepção",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zeca-bar-e-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-13"
+ },
+ {
+  "id": "zila-restaurante-e-eventos",
+  "status": "none",
+  "evidence": "none",
+  "reason": "Sem fonte sobre a recepção e o funcionamento",
+  "sources": [],
+  "checked_at": "2026-12-13"
+ }
+]
