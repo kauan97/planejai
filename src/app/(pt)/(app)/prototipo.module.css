@@ -4336,6 +4336,78 @@
   font: inherit;
 }
 
+/* "Montar minha viagem" always whole on the first screen (tech lead, 13/12/2026): a short window gets a smaller
+   headline and box; only very short ones lose the lines that repeat the headline. After .tellInput on purpose. */
+@media (min-width: 900px) and (max-height: 820px) {
+  .home {
+    margin-top: -24px;
+  }
+
+  .hero > .stack {
+    gap: 10px;
+  }
+
+  .display {
+    font-size: clamp(32px, 6.8dvh, 54px);
+  }
+
+  .tell .tellInput {
+    height: 84px;
+    min-height: 84px;
+  }
+
+  .art {
+    max-width: min(100%, 62dvh);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 720px) {
+  .home {
+    margin-top: -8px;
+  }
+
+  .hero > .stack {
+    gap: 8px;
+  }
+
+  .display {
+    font-size: clamp(28px, 8.2vw, 40px);
+  }
+
+  .tell .tellInput {
+    height: 84px;
+    min-height: 84px;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 600px) {
+  .display {
+    font-size: clamp(25px, 7.2vw, 34px);
+  }
+
+  .hero .lead {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 500px) {
+  .hero .overline,
+  .hero .metaRow {
+    display: none;
+  }
+
+  .home {
+    padding-top: 0;
+    margin-top: -14px;
+  }
+
+  .tell .tellInput {
+    height: 64px;
+    min-height: 64px;
+  }
+}
+
 .tellChips {
   display: flex;
   flex-wrap: wrap;
@@ -4920,14 +4992,17 @@
   gap: 12px;
 }
 
+/* One or two cards a row by the panel's own width, not the screen's: with the map beside it the panel has ~420 px on a
+   1280 px laptop, and two cards cut their chips (13/12/2026). */
 @media (min-width: 720px) {
   .tuneGroups {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   }
 }
 
 .tuneGroup {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   align-content: start;
   padding: 14px 14px 16px;
@@ -4972,9 +5047,15 @@
   justify-content: center;
 }
 
-/* A chip's label stays whole: the chip moves to the next line instead. */
+/* The chip moves to the next line before its label breaks; alone on the line and still too long, the label wraps
+   ("Não, dias cheios e bar após o jantar" left its card, 13/12/2026). */
 .tuneChips .chip {
-  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  padding-block: 8px;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .saveBtn {

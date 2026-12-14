@@ -122,6 +122,17 @@ const SCREENS = [
       if (await b.count()) await b.click();
     },
   },
+  // The longest chip of the panel, "Não, dias cheios e bar após o jantar", left its card (tech lead, 13/12/2026).
+  ...["", "/es"].map((lang) => ({
+    name: `roteiro-personalizar-chip-longo${lang ? "-es" : ""}`,
+    path: `${lang}/roteiro?${TRIP.replace("&criancas=5,9", "").replace("dias=4", "dias=6")}&ritmo=intense&noite=live_music`,
+    ready: "[id^=parada-]",
+    timeout: 30000,
+    act: async (p) => {
+      const b = p.getByRole("button", { name: /Personali[zs]ar/i }).first();
+      if (await b.count()) await b.click();
+    },
+  })),
   {
     name: "roteiro-resumo",
     path: `/roteiro?${TRIP}`,
@@ -204,6 +215,30 @@ const SCREENS = [
   { name: "termos", path: "/termos" },
   { name: "es-home", path: "/es" },
 ];
+
+/**
+ * The home's main button is whole on the first screen at every usual window height (tech lead, 13/12/2026: cut on a
+ * notebook with the bookmarks bar, 1510×741). Browser bars already taken off the heights below.
+ */
+const HOME_WINDOWS = {
+  desktop: [[1920, 945], [1510, 741], [1440, 789], [1366, 633], [1280, 593], [1024, 640]],
+  phone: [[414, 720], [390, 664], [375, 553], [360, 560], [320, 454]],
+};
+async function heroButtonHidden(page, isPhone) {
+  const before = page.viewportSize();
+  const problems = [];
+  for (const [width, height] of HOME_WINDOWS[isPhone ? "phone" : "desktop"]) {
+    await page.setViewportSize({ width, height });
+    const bottom = await page.evaluate(() => {
+      scrollTo(0, 0);
+      const el = [...document.querySelectorAll("main button[type=submit], main a[class*=btn]")].find((x) => /Montar minha viagem|Armar mi viaje/.test(x.textContent ?? ""));
+      return el ? el.getBoundingClientRect().bottom : null;
+    });
+    if (bottom === null || bottom > height - 8) problems.push({ kind: "botão principal fora da primeira tela", detail: `${width}×${height}: ${bottom === null ? "não achado" : `termina em ${Math.round(bottom)}px`}`, boxes: [] });
+  }
+  await page.setViewportSize(before);
+  return problems;
+}
 
 /** Runs in the page: returns the problems found, with the boxes to draw. */
 function inspect(isPhone) {
@@ -348,6 +383,15 @@ function inspect(isPhone) {
     if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0 && !inScroller(el)) {
       problems.push({ kind: "texto vazando", detail: `${label(el)} (${el.scrollWidth} > ${el.clientWidth}px)`, boxes: [box(el)] });
     }
+  }
+
+  // 4c. A control past the right edge of its own card (the chip is wide enough for its text, so 4 does not see it).
+  for (const el of controls) {
+    const card = el.closest("[class*=tuneGroup], [class*=Card], [class*=card]");
+    if (!card || card === el || inScroller(el) || getComputedStyle(el).position === "absolute") continue;
+    const r = el.getBoundingClientRect();
+    const c = card.getBoundingClientRect();
+    if (c.width > 0 && r.left < c.right && r.right > c.right + 1) problems.push({ kind: "saindo do cartão", detail: `${label(el)} (${Math.round(r.right - c.right)}px além)`, boxes: [box(el)] });
   }
 
   // 4a. With a mouse there is no swipe: a sideways scroller whose content runs past its edge hides it
@@ -586,6 +630,7 @@ async function runDevice(entry) {
         await page.waitForTimeout(500);
       }
       const { problems, warnings } = await page.evaluate(inspect, isPhone);
+      if (screen.path === "/" || screen.path === "/es") problems.push(...(await heroButtonHidden(page, isPhone)));
       let shot = null;
       if (problems.length) {
         shot = `${screen.name}--${entry.name.replace(/\s+/g, "-")}-${engine}.png`;
