@@ -103,7 +103,7 @@ const SWEET_SHOP = /sorvet|gelat|a[cç]a[ií]|picol/i;
 const NOT_SWEET_SHOP = /pastel|caldo|lanch|restaurante|pizz|hamb[uú]rg|burger|espeto|bar\b/i;
 
 /** "Morro do Parapente - Urubici/SC" → "Morro do Parapente": the city is already on screen. */
-export const cleanName = (name: string) => name.replace(/\s*[-–|]\s*[^-–|]*\/\s*SC\s*$/i, "").trim() || name;
+export const cleanName = (name: string) => name.replace(/\bCosta o do\b/, "Costão do").replace(/\s*[-–|]\s*[^-–|]*\/\s*SC\s*$/i, "").trim() || name;
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
 const byId = <T extends { id: string }>(list: T[]) => [...list].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -420,11 +420,11 @@ const SUNSET_SPOTS: Record<string, readonly string[]> = {
 export const experienceTag = (e: { type: string; visit: boolean | null }) =>
   e.type === "colonial_cafe" ? "colonial_cafe" : e.type === "nightclub" ? "nightclub" : e.type === "winery" ? (e.visit ? "winery_visit" : null) : e.visit ? "brewery_visit" : "brewery";
 const foursquareOf = (dir: string): FoursquareFile | null => (existsSync(join(dir, FOURSQUARE_FILE)) ? FoursquareFile.parse(readJson(join(dir, FOURSQUARE_FILE))) : null);
-/** Closed: Foursquare's closures plus the hand-checked overrides (works only until `ate`). */
+/** Out of the app: Foursquare's closures plus the hand-checked overrides (closed, duplicate or misplaced for good; works only until `ate`). */
 const closedIds = (dir: string) => {
   const today = new Date().toISOString().slice(0, 10);
   const manual = existsSync(join(dir, CLOSED_OVERRIDES_FILE)) ? ClosedOverridesFile.parse(readJson(join(dir, CLOSED_OVERRIDES_FILE))) : [];
-  return new Set([...(foursquareOf(dir)?.closed.map((c) => c.id) ?? []), ...manual.filter((c) => c.tipo === "permanente" || (c.ate ?? "") >= today).map((c) => c.id)]);
+  return new Set([...(foursquareOf(dir)?.closed.map((c) => c.id) ?? []), ...manual.filter((c) => c.tipo !== "reforma" || (c.ate ?? "") >= today).map((c) => c.id)]);
 };
 const nearestNeighborhood = (neighborhoods: { id: string; region: string | null; geo: { lat: number; lng: number } }[], region: string, geo: { lat: number; lng: number }) => {
   const near = neighborhoods

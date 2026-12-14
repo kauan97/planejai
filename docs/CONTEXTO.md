@@ -69,6 +69,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (14): reputação dos lugares recomendados (na `main` local, fora do ar)
+
+- **Medição e proposta:** [desenho-reputacao.md](desenho-reputacao.md), com três agentes ouvidos. Aguarda o ok do tech lead.
+- **Corrigido:** lugar marcado como `engano` (repetido ou no lugar errado) continuava no app, porque o filtro só tirava fechado e em reforma. Eram quatro: Casa do Camarão (BC, em 42% das viagens simuladas), Casa da Lagosta (Bombinhas), Choperia Schornstein (Blumenau) e Pão Saloio (Urubici). Teste em `closed-overrides.test.ts`.
+- **Textos:** saíram os motivos do Amalfi e do Restaurante Deca (Floripa), que falavam de outro bairro; "Costa o do Santinho" virou "Costão do Santinho".
+
 ### 13/12/2026 (13): um imperdível já pesa na hospedagem (na `main` local, fora do ar)
 
 Pedido do tech lead: quem quer ver a Barra da Lagoa em 3 dias não pode dormir longe dela, em nenhuma cidade.

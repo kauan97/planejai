@@ -2,7 +2,6 @@
   {
     "id": "amalfi-florianopolis",
     "cuisine": "seafood",
-    "why": "Frutos do mar e ostras com vista do pôr do sol, em Santo Antônio de Lisboa.",
     "sources": [
       {
         "type": "manual",
@@ -130,7 +129,6 @@
   {
     "id": "restaurante-deca",
     "cuisine": "seafood",
-    "why": "Petiscos e frutos do mar com mesas na areia da Praia Mole.",
     "sources": [
       {
         "type": "manual",

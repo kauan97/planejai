@@ -1,0 +1,60 @@
+# Desenho: só recomendar lugar conferido
+
+Proposta de 13/12/2026, **aguardando o ok do tech lead**. Pedido dele: o motor só recomenda lugar de boa reputação (no mínimo 3 de 5); os demais existem para a pessoa escolher à mão.
+
+## Situação medida
+
+672 viagens simuladas por cidade, duas versões de cada. "Com ficha" = refeições recomendadas em lugar com ficha editorial nossa.
+
+| Cidade | Restaurantes | Que somam 90% das refeições | Com ficha | Hospedagens |
+|---|---|---|---|---|
+| Florianópolis | 1.319 | 179 | 42% | 623 |
+| Balneário Camboriú | 433 | 88 | 27% | 359 |
+| Blumenau | 455 | 67 | 91% | 145 |
+| Bombinhas | 134 | 61 | 65% | 197 |
+| Garopaba | 121 | 59 | 45% | 286 |
+| Urubici | 54 | 15 | 63% | 165 |
+
+- **Nota:** nenhum lugar tem. Google, Tripadvisor e Yelp não deixam guardar a nota; publicar um "sim/não" calculado dela é ambíguo, então não fazemos.
+- **Amostra do `travel-critic` (66 dos mais recomendados):** 32 com nota em algum agregador, todas de 3,9 ou mais; 18 só com descrição; 16 sem evidência nenhuma. São indícios de resumos de busca, não notas oficiais.
+- **Conclusão:** o risco maior não é recomendar lugar ruim, é recomendar lugar do qual não sabemos nada.
+
+## Regra
+
+Três estados por lugar, só nos dados:
+
+| Estado | O que é | Motor (roteiro e "Trocar") | Busca manual |
+|---|---|---|---|
+| `ok` | conferido: aberto e com boa reputação em fonte pública | recomenda | aparece |
+| `unchecked` | ninguém conferiu | não recomenda | aparece |
+| `avoid` | reputação ruim recorrente | não recomenda | aparece, sem rótulo negativo |
+
+- **Vale para** restaurante, bar, balada, degustação, passeio pago e hospedagem citada pelo nome. Praia, mirante, trilha e praça gratuitos não pedem.
+- **"Mínimo 3 de 5" vira critério de quem confere,** não número guardado. O registro tem só a decisão, o motivo nosso, a fonte e a data.
+- **Evidência mínima:** uma página pública que confirme nome e cidade e mostre recepção boa. Só descrição vale se for guia ou imprensa; diretório com endereço não vale.
+- **Validade:** 12 meses; depois volta a `unchecked`.
+- **Na tela:** nenhuma nota nossa. Nunca dizer que um negócio é ruim.
+- **Fechado, repetido ou lugar errado:** sai de tudo (`closed-overrides.json`, já funciona).
+
+## Arquivos
+
+- `data/<destino>/reputation.json`: `{ id, status, reason, sources[], checked_at }`, com schema Zod em `schemas.ts` e conferência no `validate.ts`.
+- `runtime.ts`: leva só o estado (`ok`) para o navegador.
+- `engine.ts`: filtro duro nos tipos acima, ligado por cidade (`reputationGate` em `destinations.ts`).
+- Teste: com a regra ligada, 100% das paradas dos tipos acima são `ok`.
+
+## Ordem
+
+1. Schema, validação e medição (`npm run eval:reputacao`), com a regra desligada.
+2. Conferência por cidade, começando pela menor: Urubici, Garopaba, Bombinhas, Blumenau, BC, Floripa (~470 restaurantes, em lotes).
+3. Ligar a regra cidade a cidade, quando os conferidos cobrirem 95% das refeições simuladas. Até lá, o conferido só ganha pontos.
+4. Passeios de barco e mergulho, hoje a maior lacuna: Floripa, Bombinhas e Garopaba.
+5. Hospedagem: continua por bairro, com a busca do Booking já em nota 7 ou mais; a lista de nomes mapeados só volta quando conferida.
+
+## Lacunas de cobertura apontadas (a confirmar na conferência)
+
+- **Passeios:** escuna em Bombinhas, mergulho no Arvoredo, barco à Ilha do Campeche com operadora, atrações pagas do Parque Mundo Novo e Altos do Corvo Branco em Urubici.
+- **Restaurantes ausentes:** Illa e Atrio (Urubici), Restaurante da Ana (Bombinhas), Webers e Rasselbock (Blumenau/Pomerode), Rosa dos Ventos (Garopaba).
+- **Só na busca:** Bonomi (Floripa), A Taberna (Urubici), Bistrô do Morro (Bombinhas), Number Seven e Telhadão (BC), Café Benkendorff (Blumenau), Brotô Bistrô (Garopaba).
+- **Presentes e quase nunca recomendados:** Artusi, Box 32, Boka's (Floripa), Abendbrothaus e Biergarten (Blumenau), Oceanic Aquarium (BC).
+- **Muito recomendados sem evidência:** Restaurante Cascata do Avencal e Zeca's Bar (Urubici), Porto Taquaras e Quarta Estação (BC), Maass (Blumenau), Garomaki (Garopaba), Leka e Fogo & Mar (Floripa).
