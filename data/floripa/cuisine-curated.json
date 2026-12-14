@@ -1,6 +1,6 @@
 [
   {
-    "id": "amalfi-florianopolis",
+    "id": "amalfi",
     "cuisine": "seafood",
     "sources": [
       {
@@ -110,6 +110,17 @@
     ]
   },
   {
+    "id": "por-dios-tapas-y-bodega",
+    "cuisine": "spanish",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://restaurantguru.com/Por-Dios-Tapas-Y-Bodega-Florianopolis",
+        "fetched_at": "2026-12-14"
+      }
+    ]
+  },
+  {
     "id": "rancho-acoriano-ribeirao-da-ilha",
     "cuisine": "seafood",
     "why": "Moqueca, anchova grelhada e ostras com vista para o mar.",
@@ -146,6 +157,23 @@
         "type": "manual",
         "ref": "https://wanderlog.com/place/details/3483923/trapiche-das-ostras",
         "fetched_at": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "zeca-bar-e-restaurante",
+    "cuisine": "seafood",
+    "why": "Camarão, ostra e peixe em frente à praia do Campeche. Funciona só de dia.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/3483949/zeca-bar-e-restaurante",
+        "fetched_at": "2026-12-14"
+      },
+      {
+        "type": "manual",
+        "ref": "https://www.rappi.com.br/restaurantes/900662930-zeca-bar-e-restaurante",
+        "fetched_at": "2026-12-14"
       }
     ]
   }

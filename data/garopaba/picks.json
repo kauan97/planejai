@@ -1,0 +1,118 @@
+[
+ {
+  "id": "bersabeer-praia-do-rosa",
+  "type": "bar"
+ },
+ {
+  "id": "broto-bistro",
+  "type": "restaurant"
+ },
+ {
+  "id": "coral-restaurante",
+  "type": "restaurant"
+ },
+ {
+  "id": "guna-hamburgueria",
+  "type": "restaurant"
+ },
+ {
+  "id": "lola-resto-bar",
+  "type": "restaurant"
+ },
+ {
+  "id": "morada-da-praia-do-rosa",
+  "type": "hotel"
+ },
+ {
+  "id": "pico-santo",
+  "type": "restaurant"
+ },
+ {
+  "id": "pitaya-apart-hotel",
+  "type": "hotel"
+ },
+ {
+  "id": "pizzaria-arte-na-pedra",
+  "type": "restaurant"
+ },
+ {
+  "id": "pizzaria-artesanal-girassole-praia-do-rosa",
+  "name": "Pizzaria Girassole",
+  "type": "restaurant"
+ },
+ {
+  "id": "pousada-bungalow",
+  "type": "guest_house"
+ },
+ {
+  "id": "pousada-santa-terezinha",
+  "type": "guest_house"
+ },
+ {
+  "id": "pousada-solar-dos-lirios-praia-do-rosa",
+  "name": "Pousada Solar dos Lírios",
+  "type": "guest_house"
+ },
+ {
+  "id": "pousada-vida-sol-e-mar-ecoresort-e-beach-village",
+  "name": "Vida Sol e Mar EcoResort",
+  "type": "hotel"
+ },
+ {
+  "id": "quinta-do-bucanero",
+  "type": "hotel"
+ },
+ {
+  "id": "restaurante-algarve",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-caminho-de-compostela",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-trem-bom-de-minas",
+  "type": "restaurant"
+ },
+ {
+  "id": "rincao-parrilla",
+  "type": "restaurant"
+ },
+ {
+  "id": "rosa-grill",
+  "type": "restaurant"
+ },
+ {
+  "id": "salvatore-cafeteria",
+  "type": "cafe"
+ },
+ {
+  "id": "sape-guest",
+  "type": "guest_house"
+ },
+ {
+  "id": "siritipinica",
+  "type": "restaurant"
+ },
+ {
+  "id": "suites-vila-jjae",
+  "type": "guest_house"
+ },
+ {
+  "id": "tche-to-a-fim",
+  "type": "restaurant"
+ },
+ {
+  "id": "villa-buena-vista",
+  "type": "guest_house"
+ },
+ {
+  "id": "villa-gardena-suites-double-or-twin-room-with-partial-sea-view",
+  "name": "Villa Gardena Suítes",
+  "type": "guest_house"
+ },
+ {
+  "id": "ygarapaba-restaurante",
+  "type": "restaurant"
+ }
+]

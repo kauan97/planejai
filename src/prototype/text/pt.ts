@@ -23,7 +23,7 @@ export const pt = {
     mexican: "mexicana", portuguese: "portuguesa", coffee_shop: "café", vegetarian: "vegetariana", vegan: "vegana",
     arab: "árabe", chinese: "chinesa", french: "francesa", international: "internacional", oysters: "ostras", ice_cream: "sorvete",
     trout: "truta", german: "alemã", asian: "asiática", mediterranean: "mediterrânea", middle_eastern: "árabe", thai: "tailandesa", korean: "coreana",
-    argentinian: "argentina", american: "americana", hawaiian: "havaiana", romanian: "romena", pasta: "massas", massas: "massas",
+    argentinian: "argentina", spanish: "espanhola", american: "americana", hawaiian: "havaiana", romanian: "romena", pasta: "massas", massas: "massas",
     noodle: "massas", italian_pizza: "pizza", fondue: "fondue", grill: "grelhados", barbeque: "churrasco", breakfast: "café da manhã",
     coffee: "café", sandwich: "sanduíches", juice: "sucos", cake: "bolos", empanada: "empanadas", Mineira: "mineira",
     Rodizio: "rodízio",

@@ -232,6 +232,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "eco-pousada-invernador",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "emporium-serra-do-sol",
   "status": "ok",
   "evidence": "google",
@@ -252,6 +266,20 @@
   "reason": "Sem fonte sobre funcionamento e recepção.",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hospedaria-kayser-haus",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://maladeaventuras.com/pousadas-em-urubici",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "hostel-armazem-do-heyokah",
@@ -442,6 +470,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "pousada-caminhos-da-natureza",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-urubici/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "pousada-cantos-e-encantos",
   "status": "weak",
   "evidence": "guide",
@@ -468,6 +510,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-cravo-e-canela-sj-double-room",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-em-sao-joaquim/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pousada-da-invernada",

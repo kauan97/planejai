@@ -130,6 +130,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "blum-s-kaffee",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75595",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "bonassoli",
   "status": "ok",
   "evidence": "google",
@@ -236,6 +250,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "casa-raduenz",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1594874/attractions",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "casa-siewert",
   "status": "ok",
   "evidence": "google",
@@ -284,6 +312,20 @@
   "reason": "sem fonte sobre funcionamento e recepção",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "chokolaten-pomerode",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321583",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "choperia-alemao-batata",
@@ -400,6 +442,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "due-pastelaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/208895",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "due-sapori",
@@ -716,6 +772,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "hotel-franco-blumenau",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/blumenau.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "hotel-gloria-blumenau",
   "status": "ok",
   "evidence": "google",
@@ -986,6 +1056,20 @@
   "reason": "sem fonte sobre funcionamento e recepção",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mil-s-cafeteria-e-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/208895",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "mirante-morro-azul",
@@ -1310,6 +1394,34 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "panificadora-e-confeitaria-dona-ella",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/208895",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "panificadora-ripao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/208895",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "paraiso-enxaimel-mundo-antigo",
   "status": "ok",
   "evidence": "google",
@@ -1452,6 +1564,20 @@
   "reason": "sem fonte sobre funcionamento e recepção",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "portus-padaria-artesanal",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75595",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pousada-agradavel",

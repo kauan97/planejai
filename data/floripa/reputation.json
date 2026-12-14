@@ -92,6 +92,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "allegro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/54122/",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "amalfi",
   "status": "ok",
   "evidence": "google",
@@ -303,17 +317,17 @@
  },
  {
   "id": "bar-do-vadinho",
-  "status": "weak",
-  "evidence": "official",
-  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Recomendado por guia local do Sul da ilha.",
   "sources": [
    {
     "type": "manual",
-    "ref": "http://bardovadinho3.placeweb.site",
-    "fetched_at": "2026-12-13"
+    "ref": "https://maneviajante.com.br/restaurantes-sul-da-ilha-floripa/",
+    "fetched_at": "2026-12-14"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
  },
  {
   "id": "bar-e-restaurante-silva",
@@ -346,18 +360,32 @@
   "checked_at": "2026-12-13"
  },
  {
-  "id": "barracuda-restaurante",
-  "status": "weak",
-  "evidence": "guide",
-  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "id": "baruc-natural",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
   "sources": [
    {
     "type": "manual",
-    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/barracuda-restaurante-grill",
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
     "fetched_at": "2026-12-13"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "beach-burger-jurere",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/39843",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "beer-praia",
@@ -486,6 +514,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brulee-doceria-gourmet",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/5928",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "caapora",
@@ -622,6 +664,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "cantina-santa-maria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "cantinho-da-dona-vera",
   "status": "none",
   "evidence": "none",
@@ -658,6 +714,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "casa-da-lagoa",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.expedia.com.sg/h27711061.Hotel-Information",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "casa-da-literatura-catarinense-poeta-cruz-e-sousa",
   "status": "none",
   "evidence": "none",
@@ -672,6 +742,20 @@
   "reason": "Sem fonte sobre funcionamento e recepção.",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-mar-campeche",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "casa-mare-floripa-coliving-coworking-and-community",
@@ -934,6 +1018,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "da-terra-restaurante-natural",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/2359",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "dale-cozinha-artesanal",
   "status": "none",
   "evidence": "none",
@@ -1020,6 +1118,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "dolce-vita-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82680/best-seafood-restaurants-in-florianopolis",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "don-zepe-hotel",
   "status": "ok",
   "evidence": "rating",
@@ -1040,6 +1152,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "dupao",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "eatsy-restaurante-e-cafeteria",
@@ -1064,12 +1190,54 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "el-padre-pizzaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/80896",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "emporio-sul-floripa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "encantos-do-peri",
   "status": "none",
   "evidence": "none",
   "reason": "Sem fonte sobre a recepção e o funcionamento",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "engelke-breads-and-co",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/5928",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "engenho-do-vo",
@@ -1310,6 +1478,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "forno-milano-pizzaria-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "fortaleza-de-sao-jose-da-ponta-grossa",
   "status": "ok",
   "evidence": "guide",
@@ -1434,6 +1616,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "guacamole",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "hai-poke",
   "status": "none",
   "evidence": "none",
@@ -1448,6 +1644,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hostel-aroeira-do-campo",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "hostel-canasvieiras",
@@ -1554,6 +1764,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "il-cantuccio-pizzaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "ilha-de-anhatomirim",
@@ -1690,6 +1914,20 @@
   "reason": "Sem fonte sobre funcionamento e recepção.",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "jay-bistro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "jazzinn",
@@ -1834,6 +2072,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "krone-cafe-e-padaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "kulturas",
   "status": "ok",
   "evidence": "rating",
@@ -1846,6 +2098,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-botte-pizzaria-italiana",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/1843685",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "la-brasaria",
@@ -1898,6 +2164,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lagoa-azul",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82680/best-seafood-restaurants-in-florianopolis",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "lagoa-house-trip",
@@ -2036,6 +2316,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mar-e-mar-florianopolis",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-na-praia-dos-ingleses-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "mar-massas",
@@ -2325,17 +2619,17 @@
  },
  {
   "id": "muqueca-da-ilha",
-  "status": "weak",
+  "status": "ok",
   "evidence": "guide",
-  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "reason": "Recomendado por guia local do Sul da ilha.",
   "sources": [
    {
     "type": "manual",
-    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/muqueca-da-ilha",
-    "fetched_at": "2026-12-13"
+    "ref": "https://maneviajante.com.br/restaurantes-sul-da-ilha-floripa/",
+    "fetched_at": "2026-12-14"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
  },
  {
   "id": "museu-da-escola-catarinense",
@@ -2420,6 +2714,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "nipo-sushi-beiramar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "no-class",
   "status": "ok",
   "evidence": "google",
@@ -2462,6 +2770,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "o-patio",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Recomendado por guia local do Sul da ilha.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://maneviajante.com.br/restaurantes-sul-da-ilha-floripa/",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "o-tao",
@@ -2688,6 +3010,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "pedacinho-do-ceu",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Recomendado por guia local do Sul da ilha.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://maneviajante.com.br/restaurantes-sul-da-ilha-floripa/",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "pedra-careca",
   "status": "none",
   "evidence": "none",
@@ -2740,6 +3076,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pier-54-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/59477/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pier-de-observacao",
@@ -2920,6 +3270,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "ponta-d-agulha-costelaria-florianopolis",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Recomendado por guia local do Sul da ilha.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://maneviajante.com.br/restaurantes-sul-da-ilha-floripa/",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "ponta-das-caranhas",
   "status": "ok",
   "evidence": "google",
@@ -2943,11 +3307,17 @@
  },
  {
   "id": "por-dios-tapas-y-bodega",
-  "status": "none",
-  "evidence": "none",
-  "reason": "Sem fonte sobre a recepção e o funcionamento",
-  "sources": [],
-  "checked_at": "2026-12-13"
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://restaurantguru.com/Por-Dios-Tapas-Y-Bodega-Florianopolis",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "porto-do-contrato",
@@ -3106,6 +3476,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "pousada-kindermann-apartamentos-na-praia-de-jurere-florianopolis",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.queroviajarmais.com/hoteis-na-praia-dos-ingleses-em-florianopolis/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "pousada-old-beach",
   "status": "ok",
   "evidence": "rating",
@@ -3118,6 +3502,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-recanto-do-neca",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.dicasdeviagem.com/pousadas-na-praia-do-campeche/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pousada-santa-genoveva-campeche",
@@ -3257,17 +3655,17 @@
  },
  {
   "id": "rancho-acoriano-ribeirao-da-ilha",
-  "status": "weak",
-  "evidence": "official",
-  "reason": "Site responde, mas sem fonte sobre a recepção",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
   "sources": [
    {
     "type": "manual",
-    "ref": "http://ranchoacoriano.com",
-    "fetched_at": "2026-12-13"
+    "ref": "https://wanderlog.com/place/details/3230742",
+    "fetched_at": "2026-12-14"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
  },
  {
   "id": "rancho-da-ilha",
@@ -3352,18 +3750,46 @@
   "checked_at": "2026-12-13"
  },
  {
-  "id": "restaurante-deca",
-  "status": "weak",
-  "evidence": "guide",
-  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "id": "restaurante-cabral",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
   "sources": [
    {
     "type": "manual",
-    "ref": "https://www.apontador.com.br/local/sc/florianopolis/frutos_do_mar/7R58C6F9/restaurante_deca_canto_da_lagoa.html",
-    "fetched_at": "2026-12-13"
+    "ref": "https://wanderlog.com/list/geoCategory/75541/restaurants",
+    "fetched_at": "2026-12-14"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "restaurante-carapeva",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/12250002/restaurante-carapeva",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "restaurante-deca",
+  "status": "ok",
+  "evidence": "rating",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.tripadvisor.com/Restaurant_Review-g303576-d3854098-Reviews-Restaurante_Deca-Florianopolis_State_of_Santa_Catarina.html",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "restaurante-delicias-do-campo",
@@ -3424,12 +3850,40 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "restaurante-engenho-do-vo",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Recomendado por guia local do Sul da ilha.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://maneviajante.com.br/restaurantes-sul-da-ilha-floripa/",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "restaurante-gira-sol",
   "status": "none",
   "evidence": "none",
   "reason": "Sem fonte sobre a recepção e o funcionamento",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-gugu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "restaurante-il-caravaggio",
@@ -3444,6 +3898,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-kamala",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/786418",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "restaurante-lagoa-bonita",
@@ -3566,6 +4034,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "restaurante-quinha",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "restaurante-schiavon",
   "status": "none",
   "evidence": "none",
@@ -3683,17 +4165,31 @@
  },
  {
   "id": "sabor-da-aldeia",
-  "status": "weak",
+  "status": "ok",
   "evidence": "guide",
-  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "reason": "Recomendado por guia local do Sul da ilha.",
   "sources": [
    {
     "type": "manual",
-    "ref": "https://www.plantspack.com/place/sabor-da-aldeia-florianopolis",
-    "fetched_at": "2026-12-13"
+    "ref": "https://maneviajante.com.br/restaurantes-sul-da-ilha-floripa/",
+    "fetched_at": "2026-12-14"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "sabor-da-costa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82680/best-seafood-restaurants-in-florianopolis",
+    "fetched_at": "2026-12-14"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "sabor-e-mar",
@@ -3713,17 +4209,17 @@
  },
  {
   "id": "santa-redonda",
-  "status": "weak",
+  "status": "ok",
   "evidence": "guide",
-  "reason": "A fonte confirma que existe, sem dizer o bastante sobre a recepção.",
+  "reason": "Recomendado por guia local do Sul da ilha.",
   "sources": [
    {
     "type": "manual",
-    "ref": "https://www.guiadasemana.com.br/florianopolis/restaurantes/estabelecimento/santa-redonda",
-    "fetched_at": "2026-12-13"
+    "ref": "https://maneviajante.com.br/restaurantes-sul-da-ilha-floripa/",
+    "fetched_at": "2026-12-14"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
  },
  {
   "id": "santo-di-casa",
@@ -3766,6 +4262,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "scuna-sul-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "sea-wolf-hostel-lagoa-da-conceicao",
@@ -3916,6 +4426,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "tekapo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/11282",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "tens-tempo",
   "status": "ok",
   "evidence": "google",
@@ -3944,6 +4468,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "thai-house-floripa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/2359",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "the-black-swan",
   "status": "weak",
   "evidence": "guide",
@@ -3956,6 +4494,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "the-roof",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/7713",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "tia-jurema",
@@ -4038,6 +4590,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "tsan-the-restaurante-vegetariano",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/2359",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "turkish-kebab-store",
   "status": "weak",
   "evidence": "official",
@@ -4086,6 +4652,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "usina-do-hamburguer",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/39843",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "via-cappella",
@@ -4146,6 +4726,34 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vista-nipo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/38058",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "vitrola-hamburgueria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/39843",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "vo-flor",

@@ -1,0 +1,145 @@
+[
+ {
+  "id": "alma-restaurante",
+  "fsq_id": "5c649a774a1cc0002c597dce",
+  "type": "restaurant"
+ },
+ {
+  "id": "batatas-litoral",
+  "fsq_id": "6504f9506e09d7634b27e271",
+  "type": "restaurant"
+ },
+ {
+  "id": "brava-sushi-praia-brava",
+  "fsq_id": "4d840013f1e56ea8d69b6c8a",
+  "type": "restaurant"
+ },
+ {
+  "id": "brother-s-sushi-gastrobar",
+  "fsq_id": "5285674d11d2004887231780",
+  "type": "restaurant"
+ },
+ {
+  "id": "campano-campo-carne-e-fogo",
+  "type": "restaurant"
+ },
+ {
+  "id": "dhoo-sushi-lounge",
+  "type": "restaurant"
+ },
+ {
+  "id": "doliva-sushi-mar-e-bar",
+  "type": "restaurant"
+ },
+ {
+  "id": "hf-sports-burger",
+  "type": "restaurant"
+ },
+ {
+  "id": "itapanni-balneario-camboriu",
+  "name": "Itapanni",
+  "type": "cafe"
+ },
+ {
+  "id": "kustom-burgers",
+  "type": "restaurant"
+ },
+ {
+  "id": "la-favorita-penha",
+  "type": "restaurant"
+ },
+ {
+  "id": "lindomar-restaurante-e-petisqueira",
+  "type": "restaurant"
+ },
+ {
+  "id": "lupa-armacao-panificacao-e-gastronomia",
+  "name": "Lupã Armação",
+  "type": "cafe"
+ },
+ {
+  "id": "maple-steakhouse",
+  "type": "restaurant"
+ },
+ {
+  "id": "max-s-ristorante",
+  "type": "restaurant"
+ },
+ {
+  "id": "mity-sushi",
+  "type": "restaurant"
+ },
+ {
+  "id": "ox-steakhouse-balneario-camboriu",
+  "name": "OX SteakHouse",
+  "type": "restaurant"
+ },
+ {
+  "id": "pantai-sushi-e-culinaria-asiatica",
+  "fsq_id": "4ebf1cb329c25ce5a1b243df",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-aquarius-atlantica",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-dona-adda-meia-praia-itapema",
+  "name": "Restaurante Dona Adda",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-drummond",
+  "fsq_id": "586c22ad730a9256e0772e43",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-elizete",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-olho-d-agua",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-tartarugas-rafael",
+  "type": "restaurant"
+ },
+ {
+  "id": "segredos-do-sabor-chef-edson",
+  "type": "restaurant"
+ },
+ {
+  "id": "smoke-house-restaurante-bbq",
+  "fsq_id": "2d543d347df34732305de49e",
+  "name": "Smoke House BBQ",
+  "type": "restaurant"
+ },
+ {
+  "id": "sophis-cafe-sorvete-e-cia",
+  "name": "Sophis Café",
+  "type": "cafe"
+ },
+ {
+  "id": "spot-coffee-itapema",
+  "fsq_id": "632648d0414a72698979a958",
+  "type": "cafe"
+ },
+ {
+  "id": "stop-chic",
+  "type": "restaurant"
+ },
+ {
+  "id": "telhadao-restaurante",
+  "fsq_id": "4d23cd3ef39ca1430c2570b8",
+  "type": "restaurant"
+ },
+ {
+  "id": "the-bunker-663",
+  "type": "bar"
+ },
+ {
+  "id": "vo-neia",
+  "type": "restaurant"
+ }
+]

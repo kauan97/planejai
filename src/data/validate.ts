@@ -36,6 +36,8 @@ import {
   CURATED_CUISINE_FILE,
   REPUTATION_FILE,
   ReputationFile,
+  PICKS_FILE,
+  PicksFile,
   DEAD_SITES_FILE,
   DeadSitesFile,
   type CuratedCuisineFile,
@@ -171,6 +173,7 @@ export function validate(dir: string): Issue[] {
   validateExperiences(dir, candidateIds, issues);
   validateCuratedCuisine(dir, (loaded["cuisine-curated.json"] as CuratedCuisineFile | null | undefined) ?? null, candidateIds, issues);
   validateReputation(dir, candidateIds, issues);
+  validatePicks(dir, candidateIds, issues);
   validateTours(dir, candidateIds, issues);
   const renames = loaded["slug-renames.json"] as SlugRenames | null | undefined;
   const ids = loaded["ids.json"] as IdMap | null | undefined;
@@ -315,7 +318,8 @@ function validateTours(dir: string, candidateIds: Set<string> | null, issues: Is
 function validateReputation(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
   const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
   const experiences = existsSync(join(dir, EXPERIENCES_FILE)) ? new Set((readJson(join(dir, EXPERIENCES_FILE)) as { items: { id: string }[] }).items.map((e) => e.id)) : new Set<string>();
-  const known = (id: string) => !candidateIds || candidateIds.has(id) || overture.has(id) || experiences.has(id);
+  const picks = new Set(existsSync(join(dir, PICKS_FILE)) ? (readJson(join(dir, PICKS_FILE)) as { id: string }[]).map((p) => p.id) : []);
+  const known = (id: string) => !candidateIds || candidateIds.has(id) || overture.has(id) || experiences.has(id) || picks.has(id);
   const path = join(dir, REPUTATION_FILE);
   if (existsSync(path)) {
     const file = check(REPUTATION_FILE, ReputationFile, readJson(path), issues) ?? [];
@@ -328,6 +332,31 @@ function validateReputation(dir: string, candidateIds: Set<string> | null, issue
   }
   const deadPath = join(dir, DEAD_SITES_FILE);
   if (existsSync(deadPath)) for (const { id } of check(DEAD_SITES_FILE, DeadSitesFile, readJson(deadPath), issues)?.sites ?? []) if (!known(id)) issues.push({ file: DEAD_SITES_FILE, message: `${id}: não existe nos dados` });
+}
+
+/** picks.json: each one exists in the open data it points at, is checked `ok`, is not closed and does not take an id already in use. */
+function validatePicks(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
+  const path = join(dir, PICKS_FILE);
+  if (!existsSync(path)) return;
+  const file = check(PICKS_FILE, PicksFile, readJson(path), issues);
+  if (!file) return;
+  const list = <T>(name: string, pick: (raw: never) => T[]): T[] => (existsSync(join(dir, name)) ? pick(readJson(join(dir, name)) as never) : []);
+  const overture = new Map(list(OVERTURE_FILE, (f: { places: { id: string; confidence: number }[] }) => f.places).map((p) => [p.id, p.confidence]));
+  const fsq = existsSync(join(dir, FOURSQUARE_FILE)) ? FoursquareFile.parse(readJson(join(dir, FOURSQUARE_FILE))) : null;
+  const searchOnly = new Set(fsq?.search_only.map((p) => p.fsq_id));
+  const ok = new Set(list(REPUTATION_FILE, (f: { id: string; status: string }[]) => f).filter((r) => r.status === "ok").map((r) => r.id));
+  const closed = new Set([...(fsq?.closed ?? []), ...list(CLOSED_OVERRIDES_FILE, (f: { id: string }[]) => f)].map((c) => c.id));
+  const bad = (id: string, message: string) => issues.push({ file: PICKS_FILE, message: `${id}: ${message}` });
+  for (const id of duplicates(file.map((p) => p.id))) bad(id, "id duplicado");
+  for (const p of file) {
+    if (p.fsq_id !== undefined) {
+      if (!searchOnly.has(p.fsq_id)) bad(p.id, `fsq_id ${p.fsq_id} não está em ${FOURSQUARE_FILE}`);
+      if (overture.has(p.id) || candidateIds?.has(p.id)) bad(p.id, "id já usado por outro lugar");
+    } else if (!overture.has(p.id)) bad(p.id, `não existe em ${OVERTURE_FILE}`);
+    else if (overture.get(p.id)! < 0.8 && !fsq?.overture_confirmed[p.id]) bad(p.id, "confiança baixa no Overture e sem par no Foursquare");
+    if (!ok.has(p.id)) bad(p.id, `precisa de um "ok" em ${REPUTATION_FILE}`);
+    if (closed.has(p.id)) bad(p.id, "consta como fechado");
+  }
 }
 
 /** cuisine-curated.json: every id is a place of ours (OSM or Overture), none listed as closed, no repeats. */

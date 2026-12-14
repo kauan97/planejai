@@ -38,6 +38,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 14/12/2026 | Dados: ~105 casas novas e refeições em lugar conferido de 86% para 90% (Florianópolis, de 64% para 85%). Infra: deploy diário provado numa rodada completa. As porcentagens não mudam | A publicação diária já contava como feita; reputação não é critério da lista |
 | 14/12/2026 | Passeios pagos, 1ª etapa: 5 programas e links de reserva. A porcentagem de dados continua 63% | O critério de estrutura de praia e barcos segue parcial: falta a estrutura das praias |
 | 13/12/2026 | Dados: 1.125 lugares conferidos; refeições em lugar conferido foram de 57% para 86% das paradas simuladas. A porcentagem continua 63% | Reputação não é critério da lista, e o de lacunas segue parcial |
 | 13/12/2026 | Motor e dados: troca entre tipos, último dia leve, motivos e horários das casas. As porcentagens não mudam | Nenhum critério virou: falta publicar e ouvir quem usa |

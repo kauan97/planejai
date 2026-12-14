@@ -1,0 +1,150 @@
+[
+ {
+  "id": "baruc-natural",
+  "fsq_id": "5a919927efa82a14a9283226",
+  "type": "restaurant"
+ },
+ {
+  "id": "beach-burger-jurere",
+  "type": "restaurant"
+ },
+ {
+  "id": "brulee-doceria-gourmet",
+  "fsq_id": "63922c531f09215410c355c3",
+  "name": "Brulée Cafeteria",
+  "type": "cafe"
+ },
+ {
+  "id": "cantina-santa-maria",
+  "name": "Cantina Santa Maria Parrilla",
+  "type": "restaurant"
+ },
+ {
+  "id": "casa-da-lagoa",
+  "type": "guest_house"
+ },
+ {
+  "id": "casa-mar-campeche",
+  "type": "guest_house"
+ },
+ {
+  "id": "da-terra-restaurante-natural",
+  "type": "restaurant"
+ },
+ {
+  "id": "el-padre-pizzaria",
+  "type": "restaurant"
+ },
+ {
+  "id": "emporio-sul-floripa",
+  "fsq_id": "6796ba872cb1cd345582cd06",
+  "type": "restaurant"
+ },
+ {
+  "id": "engelke-breads-and-co",
+  "name": "Engelke Breads & Co",
+  "type": "cafe"
+ },
+ {
+  "id": "forno-milano-pizzaria-restaurante",
+  "name": "Forno Milano Pizzaria",
+  "type": "restaurant"
+ },
+ {
+  "id": "hostel-aroeira-do-campo",
+  "name": "Hostel Aroeira do Campo",
+  "type": "hostel"
+ },
+ {
+  "id": "il-cantuccio-pizzaria",
+  "name": "Il Cantuccio Pizzaria",
+  "type": "restaurant"
+ },
+ {
+  "id": "jay-bistro",
+  "type": "restaurant"
+ },
+ {
+  "id": "krone-cafe-e-padaria",
+  "type": "cafe"
+ },
+ {
+  "id": "la-botte-pizzaria-italiana",
+  "name": "La Botte Pizzaria Italiana",
+  "type": "restaurant"
+ },
+ {
+  "id": "mar-e-mar-florianopolis",
+  "type": "hotel"
+ },
+ {
+  "id": "nipo-sushi-beiramar",
+  "type": "restaurant"
+ },
+ {
+  "id": "o-patio",
+  "type": "bar"
+ },
+ {
+  "id": "pedacinho-do-ceu",
+  "type": "restaurant"
+ },
+ {
+  "id": "pier-54-restaurante",
+  "type": "restaurant"
+ },
+ {
+  "id": "pousada-kindermann-apartamentos-na-praia-de-jurere-florianopolis",
+  "name": "Pousada Kindermann",
+  "type": "guest_house"
+ },
+ {
+  "id": "pousada-recanto-do-neca",
+  "type": "guest_house"
+ },
+ {
+  "id": "restaurante-carapeva",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-gugu",
+  "type": "restaurant"
+ },
+ {
+  "id": "restaurante-quinha",
+  "fsq_id": "4cb4b390aef16dcb84f8d054",
+  "type": "restaurant"
+ },
+ {
+  "id": "tekapo",
+  "fsq_id": "65f0c1e9aec71e64a0ec2ae2",
+  "type": "cafe"
+ },
+ {
+  "id": "thai-house-floripa",
+  "type": "restaurant"
+ },
+ {
+  "id": "the-roof",
+  "fsq_id": "524f8b23498e0ae056e31813",
+  "type": "bar"
+ },
+ {
+  "id": "usina-do-hamburguer",
+  "fsq_id": "58eab8b9109dfe0a74843f9d",
+  "type": "restaurant"
+ },
+ {
+  "id": "vista-nipo",
+  "type": "restaurant"
+ },
+ {
+  "id": "vitrola-hamburgueria",
+  "name": "Vitrola Burger",
+  "type": "restaurant"
+ },
+ {
+  "id": "zeca-bar-e-restaurante",
+  "type": "restaurant"
+ }
+]

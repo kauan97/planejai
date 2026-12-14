@@ -116,6 +116,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "bersabeer-praia-do-rosa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "bigodes-bar-e-restaurante",
   "status": "none",
   "evidence": "none",
@@ -144,6 +158,20 @@
   "reason": "sem fonte sobre funcionamento e recepção",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "broto-bistro",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "bukit",
@@ -440,6 +468,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "guna-hamburgueria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "h2o-sushi-bar",
   "status": "weak",
   "evidence": "rating",
@@ -568,6 +610,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "lola-resto-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "lua-marinha",
   "status": "ok",
   "evidence": "google",
@@ -688,6 +744,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "morada-da-praia-do-rosa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "morada-do-sol-apart-hotel",
   "status": "ok",
   "evidence": "rating",
@@ -788,12 +858,68 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "pico-santo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "pitaya-apart-hotel",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "pizzaria-a-portenha",
   "status": "none",
   "evidence": "none",
   "reason": "sem fonte sobre funcionamento e recepção",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pizzaria-arte-na-pedra",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "pizzaria-artesanal-girassole-praia-do-rosa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pizzaria-dos-pampas",
@@ -888,6 +1014,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "pousada-bungalow",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "pousada-cacau",
   "status": "ok",
   "evidence": "google",
@@ -916,6 +1056,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "pousada-capitao-cook",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "pousada-chaday",
   "status": "ok",
   "evidence": "google",
@@ -928,6 +1082,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-cheiro-de-mar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pousada-descanso-do-rei",
@@ -956,6 +1124,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-gopak",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pousada-lagoa-do-rosa-ltda",
@@ -1028,6 +1210,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "pousada-natural-park",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "pousada-paradise-ferrugem",
   "status": "ok",
   "evidence": "rating",
@@ -1054,6 +1250,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-prazeres-do-rosa",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pousada-rosa",
@@ -1124,6 +1334,48 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "pousada-santa-terezinha",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "pousada-solar-dos-lirios-praia-do-rosa",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "pousada-vida-sol-e-mar-ecoresort-e-beach-village",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pousada-vila-dos-coqueiros",
@@ -1260,6 +1512,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "quinta-do-bucanero",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "ragu-cucina",
   "status": "ok",
   "evidence": "google",
@@ -1288,6 +1554,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "restaurante-algarve",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "restaurante-bifao",
   "status": "ok",
   "evidence": "google",
@@ -1300,6 +1580,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-caminho-de-compostela",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "restaurante-casarao",
@@ -1446,6 +1740,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "restaurante-trem-bom-de-minas",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "restaurante-zequinha",
   "status": "ok",
   "evidence": "rating",
@@ -1458,6 +1766,48 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rincao-parrilla",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "rosa-grill",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "salvatore-cafeteria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209911",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "sambaqui",
@@ -1480,6 +1830,20 @@
   "reason": "sem fonte sobre funcionamento e recepção",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sape-guest",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/garopaba.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "shirahama-sushi",
@@ -1518,6 +1882,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "siritipinica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "sudare-sushi-praia-do-rosa-sc",
   "status": "ok",
   "evidence": "google",
@@ -1530,6 +1908,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "suites-vila-jjae",
+  "status": "ok",
+  "evidence": "guide",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://www.booking.com/city/br/praia-do-rosa.html",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "tai-ice",
@@ -1566,6 +1958,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "tche-to-a-fim",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "the-shakers",
@@ -1620,6 +2026,34 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "villa-buena-vista",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "villa-gardena-suites-double-or-twin-room-with-partial-sea-view",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138472/",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "warth-beef-and-beer",
   "status": "none",
   "evidence": "none",
@@ -1634,6 +2068,20 @@
   "reason": "sem fonte sobre funcionamento e recepção",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ygarapaba-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/321602",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "z12-pub-sushi",

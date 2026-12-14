@@ -39,11 +39,29 @@
 - **Saíram do app:** 4 fechados de vez, 1 fechado por um tempo e 51 repetidos ou no lugar errado, além de 4 repetidos já marcados que um erro mantinha na tela.
 - **Limite:** os fechamentos vêm de listas do Wanderlog, uma fonte só. Foursquare e OSM foram cruzados com os 4.920 lugares e não provaram nenhum outro. Um lugar que fechou sem avisar nenhuma fonte continua no app.
 
+## Segunda rodada (14/12/2026): casas que faltavam
+
+Medido do mesmo jeito, com as mesmas viagens:
+
+| Refeições em lugar conferido | 13/12 | 14/12 |
+|---|---|---|
+| Florianópolis | 64% | 85% |
+| Urubici | 86% | 86% |
+| Bombinhas | 94% | 94% |
+| Balneário Camboriú | 94% | 95% |
+| Blumenau | 90% | 90% |
+| Garopaba | 89% | 92% |
+| **Média** | 86% | 90% |
+
+- **Por que faltavam:** das 248 casas bem avaliadas que não apareciam, a maioria já estava no Overture ou no Foursquare, mas só em um dos dois. O motor exige duas fontes, então elas ficavam só na busca.
+- **Solução:** `data/<destino>/picks.json`. A nossa conferência vale como segunda fonte. Lugar e posição vêm sempre do dado aberto; o arquivo só aponta a casa, limpa o nome e diz o tipo. O `data:validate` exige `ok` em `reputation.json`, e Overture com 0,8 ou mais ou par no Foursquare.
+- **Ficaram de fora:** homônimo, bairro que não bate, rede grande, interior de Camboriú e o que deixou dúvida.
+- **O que mais pesou em Florianópolis:** dez casas somavam metade do que faltava, quase todas no Sul da ilha. Conferir essas rendeu mais do que incluir novas.
+
 ## O que falta
 
-- Florianópolis: um terço das refeições ainda cai em casa sem prova de boa recepção.
 - Concentração: menos casas diferentes aparecem (Florianópolis, de 349 para 207; Al Baleeira, de 24% para 43% das viagens). Só melhora com mais casas conferidas.
-- 248 lugares bem avaliados que não temos (`.cache/reputacao/faltam-*.json`, fora do git).
+- Cerca de 70 casas bem avaliadas sem registro nos dados abertos (Boni's Bar, por exemplo): só entram quando aparecerem no OSM, no Overture ou no Foursquare.
 - Validade: reconferir em 12 meses.
 
 ## Proposta original

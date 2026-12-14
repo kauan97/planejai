@@ -1,0 +1,31 @@
+[
+ {
+  "id": "chokolaten-pomerode",
+  "type": "cafe"
+ },
+ {
+  "id": "due-pastelaria",
+  "type": "restaurant"
+ },
+ {
+  "id": "hotel-franco-blumenau",
+  "type": "hotel"
+ },
+ {
+  "id": "mil-s-cafeteria-e-restaurante",
+  "type": "cafe"
+ },
+ {
+  "id": "panificadora-e-confeitaria-dona-ella",
+  "name": "Confeitaria Dona Ella",
+  "type": "cafe"
+ },
+ {
+  "id": "panificadora-ripao",
+  "type": "cafe"
+ },
+ {
+  "id": "portus-padaria-artesanal",
+  "type": "cafe"
+ }
+]

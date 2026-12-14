@@ -128,5 +128,6 @@
       "label": "openstreetmap.org"
     },
     "verificadoEm": "2026-12-13"
-  }
+  },
+  {"id": "1824-cafe-bistro", "tipo": "permanente", "motivo": "Consta como fechada para sempre.", "fonte": {"url": "https://wanderlog.com/list/geoCategory/208895", "label": "Wanderlog"}, "verificadoEm": "2026-12-14"}
 ]

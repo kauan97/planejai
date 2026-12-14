@@ -527,7 +527,7 @@ function stayNear(t: TripParams, archetypes: Archetype[]): { archetype: Archetyp
   };
   const enough = (covered: Candidate[]) => covered.length * 3 >= spots.length * 2 && (covered.length >= 2 || covered.some(isStroll));
   const rooms = new Map<string, number>();
-  for (const p of D.places.lodging) if (p.neighborhood) rooms.set(p.neighborhood, (rooms.get(p.neighborhood) ?? 0) + 1);
+  for (const p of D.places.lodging) if (p.neighborhood && !isBoatOnly(p.geo)) rooms.set(p.neighborhood, (rooms.get(p.neighborhood) ?? 0) + 1);
   const areas = D.neighborhoods
     .filter((n) => n.region && (rooms.get(n.id) ?? 0) >= STAY_MIN_LODGING)
     .map((n) => ({ n, rooms: rooms.get(n.id)!, ...near(n.geo) }))
@@ -1142,6 +1142,9 @@ const SWEET_NAME = /\bacai(go|teria|ts)?\b|\bsorvet|\bgelat|milk ?shake/;
 const BEACH_CLUB = /\bbeach club\b|cafe de la musique|\bammo beach\b/;
 /** A coffee shop (not a bistro, a "café e restaurante" nor a colonial café): fine by day, not a dinner (13/12/2026). */
 const COFFEE_NAME = /\bcafe(s|teria|haus|zao|cito)?\b|\bcoffe+\b|\bkaffee\b|\bhavanna\b|\bconfeitaria\b/;
+/** A pizzeria that says no more than that opens at night in most of these towns: without known hours, not a lunch (14/12/2026). */
+const PIZZERIA = /\bpizza(ria)?s?\b/;
+const nightPizzeria = (p: Candidate) => !p.tags.opening_hours && PIZZERIA.test(plainName(p.name)) && !/restaurante|buffet|\bbar\b/.test(plainName(p.name));
 const ALSO_MEALS = /restaurante|bistro|crep|pizz|burg|grill|buffet|gastro|colonial|\bbar\b/;
 const isCoffeeHouse = (p: Candidate) => {
   const name = plainName(p.name);
@@ -1154,11 +1157,14 @@ const sameBrand = (a: string, b: string) => b.length >= 6 && (a === b || a.start
 const isVegFriendly = (p: Candidate) =>
   p.tags["diet:vegetarian"] === "yes" || p.tags["diet:vegetarian"] === "only" || p.tags["diet:vegan"] === "yes" || /vegetarian|vegan/.test(p.tags.cuisine ?? "");
 
+/** Nowhere near a road (Costa da Lagoa): reached by boat or on foot, whatever the straight line says. */
+const isBoatOnly = (geo: LatLng) => Boolean(localFactsOf(D.destination.id as DestinationId).boatOnly?.some((a) => haversineKm(a, geo) <= a.km));
+
 function restaurantScore(t: TripParams, p: Candidate, slot: Slot, tight = false, liked = false, signatureFull = false): number | null {
   const cuisine = p.tags.cuisine ?? "";
   // Cafés are not a main meal; a fast-food chain is never the engine's pick (searchable, see quality.ts).
   if ((slot === "lunch" || slot === "dinner") && isCafe(p)) return null;
-  if (isFastFoodChain(p.name)) return null;
+  if (isFastFoodChain(p.name) || isBoatOnly(p.geo)) return null;
   let s = completeness(p);
   for (const style of t.comida) if (CUISINE_FOR[style]?.test(cuisine)) s += 5;
   if (t.restricoes.includes("vegetarian") || t.restricoes.includes("vegan")) {
@@ -1783,7 +1789,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const bar = (p: Candidate) => {
           const exp = p.tags["roteirosc:experience"];
           if (noAlcohol && (exp === "brewery_visit" || exp === "brewery" || BEER_NAME.test(plainName(p.name)))) return null;
-          if (exp === "winery_visit" || (exp === "nightclub" && (!party || !inMonths(p, month))) || !open(p)) return null;
+          if (exp === "winery_visit" || (exp === "nightclub" && (!party || !inMonths(p, month))) || isBoatOnly(p.geo) || !open(p)) return null;
           return completeness(p) + (exp === "nightclub" ? 3 : exp ? 1.5 : 0);
         };
         const club = (p: Candidate) => (p.tags["roteirosc:experience"] === "nightclub" ? bar(p) : null);
@@ -1861,7 +1867,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const other = id === p.id ? undefined : byId.get(id);
       return other?.kind === "restaurant" && sameBrand(brand, brandOf(other.name));
     });
-    return (sweet || (snack && (slot === "dinner" || version.category === "luxo")) ? 8 : 0) + (slot === "dinner" && (best.length > 0 ? !best.includes("dinner") : isCoffeeHouse(p)) ? 8 : 0) + (sameHouse ? 12 : 0) + (BEACH_CLUB.test(plainName(p.name)) && (t.criancas.length > 0 || month > 3 && month < 12) ? 8 : 0);
+    return (sweet || (snack && (slot === "dinner" || version.category === "luxo")) ? 8 : 0) + (slot === "dinner" && (best.length > 0 ? !best.includes("dinner") : isCoffeeHouse(p)) ? 8 : 0) + (slot === "lunch" && nightPizzeria(p) ? 8 : 0) + (sameHouse ? 12 : 0) + (BEACH_CLUB.test(plainName(p.name)) && (t.criancas.length > 0 || month > 3 && month < 12) ? 8 : 0);
   };
 
   /**
@@ -2283,7 +2289,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (slot === "dinner" && mountain && haversineKm(base.geo, place.geo) > FAR_DINNER_KM) notes = [...notes, X.notes.farDinner];
       if (pinned && moved && moved.minutes > LONG_HOP_MINUTES) notes = [...notes, X.notes.hop(moved.minutes)];
       // Reached only by boat or trail: the road time stops at the pier or the trailhead (PDF review, 07/12/2026: Saquinho "~15 min").
-      if (localFactsOf(D.destination.id as DestinationId).beachAccess[place.id]) notes = [...notes, X.notes.accessCrossing];
+      if (localFactsOf(D.destination.id as DestinationId).beachAccess[place.id] || isBoatOnly(place.geo)) notes = [...notes, X.notes.accessCrossing];
       // A tasting on a car trip: whoever drives does not drink (Lei Seca: zero tolerance). PDF review, 07/12/2026.
       if ((role === "winery" || role === "brewery") && (version.local === "rental_car" || version.local === "own_car")) notes = [...notes, X.notes.driver];
       const tour = tourOf(place);
@@ -2577,7 +2583,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // the base neighborhood, then its region, then the neighbor regions. The search link covers the rest.
   // Overture examples (name states the type) come after OSM and never stand for luxo.
   const ofCategory = (p: Candidate) => lodgingTypes[version.category].includes(p.tags.tourism ?? "") && !(p.source === "overture" && version.category === "luxo");
-  const rankLodging = (list: Candidate[]) => list.filter((p) => !avoided(p)).sort((a, b) => reputation(b) - reputation(a) || (a.source ? 1 : 0) - (b.source ? 1 : 0) || completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
+  const rankLodging = (list: Candidate[]) => list.filter((p) => !avoided(p) && !isBoatOnly(p.geo)).sort((a, b) => reputation(b) - reputation(a) || (a.source ? 1 : 0) - (b.source ? 1 : 0) || completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
   const steps: ((p: Candidate) => boolean)[] = [
     (p) => (version.baseId.startsWith("region:") ? p.region === version.region : p.neighborhood === version.baseId),
     (p) => p.region === version.region,

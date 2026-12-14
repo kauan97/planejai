@@ -432,6 +432,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "deck-da-lagoinha",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "delicias-do-mar",
   "status": "ok",
   "evidence": "rating",
@@ -488,6 +502,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento atual",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "forneria-oliva",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "frango-da-praia",
@@ -860,6 +888,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "parador-tropical",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/138444/best-hotels-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "patagonia-chef",
@@ -1360,6 +1402,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rancho-do-vital",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75634/where-to-eat-best-restaurants-in-bombinhas",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "recanto-do-marujo",

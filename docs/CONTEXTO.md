@@ -69,12 +69,26 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 14/12/2026 (3): casas bem avaliadas que faltavam
+
+Pedido do tech lead: atuar nos dados, começando por Florianópolis. Números e regra em [desenho-reputacao.md](desenho-reputacao.md), na segunda rodada.
+
+- **Novo arquivo:** `data/<destino>/picks.json`, casas que só um dado aberto lista e que a nossa conferência confirma. Testes em `picks.test.ts`.
+- **Resultado:** refeições em lugar conferido foram de 86% para 90%; em Florianópolis, de 64% para 85%.
+- **Fechados que ainda apareciam:** Barracuda (Lagoa), Armazém Tamandaré (BC) e 1824 Café Bistrô (Pomerode). Taboo Tiki Bar volta a ser conferido em março.
+- **Revisão do `travel-critic`, já corrigido:**
+  - **Costa da Lagoa** só tem acesso por barco ou trilha, e o motor mandava almoçar lá "a 20 min de carro". Área `boatOnly` em `local-facts.ts`: nunca é escolha do motor; posta à mão, avisa da travessia.
+  - **Pizzaria sem horário conhecido** quase não entra mais no almoço.
+  - **Link "Site"** não aponta mais para Tripadvisor, iFood, Rappi ou Maps, e perde códigos de rastreio (`ownSite`).
+- **Em aberto:** horários de Zeca Bar e Restaurante Deca (fontes divergem, confirmar por telefone); muitas casas novas de Itapema e Pomerode quase só aparecem em "Adicionar", porque nenhuma versão tem base perto.
+- **Civitatis:** perfil em análise; os links seguem simples.
+
 ### 14/12/2026 (2): publicação diária recupera atraso
 
 As duas primeiras rodadas do `publicar-guias.yml` começaram ~17 h depois das 6h, já no dia seguinte em UTC, e a segunda pulou o guia do dia.
 
 - **Agora:** publica todo guia vencido que não está em `seo-published.json` (`scripts/guides-due.mjs`, com teste) e tenta três vezes por manhã (4h17, 6h47 e 10h23).
-- **Prova:** mudar o arquivo do workflow dispara uma rodada completa, com deploy.
+- **Prova:** mudar o arquivo do workflow dispara uma rodada completa, com deploy. A de 14/12 (1c3e0c8) passou inteira: primeiro deploy feito pelo GitHub com os secrets.
 - **`gh` nesta máquina** está numa conta que não é a `kauan97`: acompanhar pela página pública do Actions.
 
 ### 14/12/2026: passeios pagos, 1ª etapa

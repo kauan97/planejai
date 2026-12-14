@@ -1,0 +1,18 @@
+[
+ {
+  "id": "deck-da-lagoinha",
+  "type": "restaurant"
+ },
+ {
+  "id": "forneria-oliva",
+  "type": "restaurant"
+ },
+ {
+  "id": "parador-tropical",
+  "type": "camp_site"
+ },
+ {
+  "id": "rancho-do-vital",
+  "type": "restaurant"
+ }
+]

@@ -28,6 +28,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "alma-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "alquimia-do-sabor",
   "status": "ok",
   "evidence": "google",
@@ -112,6 +126,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento atual",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "batatas-litoral",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "be-happy",
@@ -220,6 +248,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "brava-sushi-praia-brava",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "brazil-pizza-e-steakhouse",
   "status": "none",
   "evidence": "none",
@@ -242,6 +284,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento atual",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "brother-s-sushi-gastrobar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "cabral-restaurante",
@@ -320,6 +376,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "campano-campo-carne-e-fogo",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "camping-estaleirinho",
@@ -730,6 +800,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "dhoo-sushi-lounge",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75607",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "di-paroli-pizzaria-e-massas-artesanais-balneario-camboriu",
   "status": "ok",
   "evidence": "google",
@@ -784,6 +868,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "doliva-sushi-mar-e-bar",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "dom-cordoni",
@@ -1008,6 +1106,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "hf-sports-burger",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "hm-hotel",
@@ -1364,6 +1476,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "itapanni-balneario-camboriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/30983",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "itograzz-restaurante",
   "status": "none",
   "evidence": "none",
@@ -1442,6 +1568,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "kustom-burgers",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "la-barca",
   "status": "ok",
   "evidence": "google",
@@ -1468,6 +1608,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "la-favorita-penha",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "la-vita",
@@ -1500,6 +1654,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "lindomar-restaurante-e-petisqueira",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "los-paleteros",
   "status": "none",
   "evidence": "none",
@@ -1520,6 +1688,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "lupa-armacao-panificacao-e-gastronomia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "macarronada-italiana",
@@ -1572,6 +1754,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "maple-steakhouse",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/30983",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "marias-1500-restaurante",
   "status": "none",
   "evidence": "none",
@@ -1606,6 +1802,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "max-s-ristorante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "mediterraneo",
@@ -1712,6 +1922,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "mity-sushi",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "moenda-calamares",
   "status": "ok",
   "evidence": "google",
@@ -1724,6 +1948,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "mundo-selvagem-pizza",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "narval",
@@ -1840,6 +2078,34 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "ox-steakhouse-balneario-camboriu",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/30983",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "pantai-sushi-e-culinaria-asiatica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "pao-come",
@@ -2210,6 +2476,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "restaurante-aquarius-atlantica",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "restaurante-bella-casa",
   "status": "ok",
   "evidence": "google",
@@ -2274,6 +2554,34 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "restaurante-dona-adda-meia-praia-itapema",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
+  "id": "restaurante-drummond",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75607",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "restaurante-dudu-restaurante-em-balneario-camboriu",
   "status": "none",
   "evidence": "none",
@@ -2288,6 +2596,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento atual",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-elizete",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/82746",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "restaurante-guacamole-cocina-mexicana",
@@ -2332,6 +2654,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento atual",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "restaurante-olho-d-agua",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/34554",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "restaurante-paladar-balneario-camboriu",
@@ -2414,6 +2750,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "restaurante-tartarugas-rafael",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75607",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "restaurante-telhadinho",
   "status": "ok",
   "evidence": "google",
@@ -2440,6 +2790,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "rock-burger",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "rota-burguers",
@@ -2550,6 +2914,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "segredos-do-sabor-chef-edson",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "seikatsu-sushi-bar-e-petiscaria",
   "status": "ok",
   "evidence": "google",
@@ -2594,6 +2972,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "smoke-house-restaurante-bbq",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "sombreiro",
   "status": "ok",
   "evidence": "google",
@@ -2606,6 +2998,20 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "sophis-cafe-sorvete-e-cia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "space-adventure",
@@ -2622,12 +3028,40 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "spot-coffee-itapema",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/293672",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "starv-hamburgueria-artesanal-balneario-camburiu",
   "status": "none",
   "evidence": "none",
   "reason": "Sem fonte sobre a recepção e o funcionamento atual",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "stop-chic",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "stylu-s-grill",
@@ -2658,6 +3092,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "tai-oriental-cuisine",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209156/restaurants",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "taj-bar",
   "status": "ok",
   "evidence": "google",
@@ -2686,6 +3134,20 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "telhadao-restaurante",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
+ },
+ {
   "id": "temaki-art-gastronomia-japonesa",
   "status": "ok",
   "evidence": "google",
@@ -2706,6 +3168,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento atual",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "the-bunker-663",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/251599",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "toca-do-camarao",
@@ -2772,6 +3248,20 @@
   "reason": "Sem fonte sobre a recepção e o funcionamento atual",
   "sources": [],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "vo-neia",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Bem avaliado em página pública sobre a cidade, com registro aberto nos dados que usamos.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/list/geoCategory/75674/onde-comer-os-melhores-restaurantes-em-penha",
+    "fetched_at": "2026-12-13"
+   }
+  ],
+  "checked_at": "2026-12-14"
  },
  {
   "id": "yonkou-sushi",

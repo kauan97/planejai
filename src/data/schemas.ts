@@ -783,6 +783,25 @@ export type ReputationFile = z.infer<typeof ReputationFile>;
 export const REPUTATION_FILE = "reputation.json";
 
 /**
+ * Well received houses the engine could not reach (14/12/2026): they are in our Overture or Foursquare files, but only one
+ * of them lists the house, so it was search-only. The second source is our own check: every pick needs an `ok` in
+ * reputation.json. The place and its position always come from the open data (`fsq_id` = from foursquare.json's
+ * search_only, where `id` is ours); `name` only cleans how it is written; `type` is the OSM value the engine reads.
+ */
+export const Pick = z
+  .object({
+    id: Slug,
+    fsq_id: z.string().min(1).optional(),
+    name: z.string().min(2).optional(),
+    type: z.enum(["restaurant", "cafe", "bar", "hotel", "guest_house", "hostel", "camp_site"]),
+  })
+  .strict();
+export const PicksFile = z.array(Pick);
+export type PicksFile = z.infer<typeof PicksFile>;
+export const PICKS_FILE = "picks.json";
+export const pickKind = (type: z.infer<typeof Pick>["type"]) => (type === "bar" ? "bar" : type === "restaurant" || type === "cafe" ? "restaurant" : "lodging") as "bar" | "restaurant" | "lodging";
+
+/**
  * Paid programs (docs/desenho-passeios-pagos.md, 13/12/2026): a boat, a guided walk or an adventure is not a map point,
  * so OSM has none. `programs` become places of the app (the point is where it starts, with its own source); `links` give
  * a kind and/or a booking page to a place we already have. Never a price, a seat or a rating: the page says it.

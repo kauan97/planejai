@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, PICKS_FILE, PicksFile, pickKind, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -109,6 +109,21 @@ const SWEET_SHOP = /sorvet|gelat|a[cç]a[ií]|picol/i;
 const NOT_SWEET_SHOP = /pastel|caldo|lanch|restaurante|pizz|hamb[uú]rg|burger|espeto|bar\b/i;
 
 /** "Morro do Parapente - Urubici/SC" → "Morro do Parapente": the city is already on screen. */
+const NOT_OWN_SITE = /(^|\.)(tripadvisor\.[a-z.]+|ifood\.com\.br|99app\.com|rappi\.com\.br|maps\.app\.goo\.gl)$/i;
+/** The house's own page without tracking codes; null when the link is somebody else's page about it. */
+export function ownSite(raw: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return raw; // "www.x.com.br": the screens already deal with it
+  }
+  if (NOT_OWN_SITE.test(url.hostname)) return null;
+  const tracked = [...url.searchParams.keys()].filter((k) => /^(fbclid|gclid|igshid|utm_.*)$/i.test(k));
+  if (!tracked.length) return raw;
+  for (const k of tracked) url.searchParams.delete(k);
+  return url.toString();
+}
 export const cleanName = (name: string) => name.replace(/\bCosta o do\b/, "Costão do").replace(/\s*[-–|]\s*[^-–|]*\/\s*SC\s*$/i, "").trim() || name;
 
 const readJson = (path: string): unknown => JSON.parse(readFileSync(path, "utf8"));
@@ -200,6 +215,13 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   const osmMeals = [...allCandidates.values()].filter((c) => c.kind === "restaurant" || c.kind === "bar");
   const isRepeated = (p: { name: string; kind: string; geo: RuntimePlace["geo"] }) => osmMeals.some((c) => isTwin(c, p));
   for (const p of overtureMeals(dir, neighborhoods).filter((p) => presentable(p) && !isRepeated(p))) places[p.kind] = byId([...(places[p.kind] ?? []), p]);
+  // Houses we checked by hand that only one open source lists (picks.json, 14/12/2026).
+  for (const p of pickedPlaces(dir, neighborhoods)) {
+    // One that was already promoted changes kind here: Overture files the Zeca Bar e Restaurante, a lunch place, as a bar.
+    for (const kind of Object.keys(places)) places[kind] = places[kind]!.filter((q) => q.id !== p.id);
+    shownIds.add(p.id);
+    places[p.kind] = byId([...(places[p.kind] ?? []), p]);
+  }
   // Breweries and colonial cafés (experiences.json, hand-checked): tagged for the engine. One left out by the
   // name rules, or only in Overture, joins the runtime: a person checked it on the web.
   const expPath = join(dir, EXPERIENCES_FILE);
@@ -344,6 +366,20 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
     return cuisine ? { ...p, tags: { ...p.tags, cuisine, "roteirosc:cuisine": "name" } } : p;
   });
 
+  // "Site" is the house's own page: never a delivery app, a review page or a map; tracking codes go out too.
+  for (const kind of Object.keys(places))
+    places[kind] = places[kind]!.map((p) => {
+      const tags = { ...p.tags };
+      for (const key of ["website", "contact:website"] as const) {
+        const url = tags[key];
+        if (url === undefined) continue;
+        const own = ownSite(url);
+        if (own) tags[key] = own;
+        else delete tags[key];
+      }
+      return { ...p, tags };
+    });
+
   // Our own check (reputation.json): only what changes the choice goes to the browser.
   const reputationPath = join(dir, REPUTATION_FILE);
   const checked = new Map((existsSync(reputationPath) ? ReputationFile.parse(readJson(reputationPath)) : []).filter((r) => r.status === "ok" || r.status === "avoid").map((r) => [r.id, r.status]));
@@ -354,7 +390,7 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
       const status = checked.get(p.id);
       const gone = dead.get(p.id);
       if (!status && !gone) return p;
-      const tags = Object.fromEntries(Object.entries(p.tags).filter(([k, v]) => !((k === "website" || k === "contact:website") && v === gone)));
+      const tags = Object.fromEntries(Object.entries(p.tags).filter(([k, v]) => !((k === "website" || k === "contact:website") && gone !== undefined && (v === gone || v === ownSite(gone)))));
       return { ...p, tags: status ? { ...tags, "roteirosc:rep": status } : tags };
     });
 
@@ -471,7 +507,7 @@ const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
     zanoni: "Su 12:00-16:00; Th 19:00-23:00; Fr,Sa 12:00-16:00,19:00-23:00", "restaurante-engenho-do-mar": "Mo-Su 12:00-23:00", "restaurante-mirador": "Mo-Su 12:30-22:00", "lua-marinha": "Su 12:00-23:00; Th 18:00-24:00; Fr,Sa 12:00-24:00" },
   // Pequeno Príncipe closes at 18h–19h (it was the dinner of most trips); where sources disagree, only the hours they share.
   floripa: {
-    "pequeno-principe": "Su 10:30-18:30; Mo-Th 10:30-18:00; Fr,Sa 10:30-19:00", "bar-do-arante": "Mo-Su 11:30-17:00", ostradamus: "Tu-Sa 12:00-22:30; Su 12:00-17:00",
+    "pequeno-principe": "Su 10:30-18:30; Mo-Th 10:30-18:00; Fr,Sa 10:30-19:00", "bar-do-arante": "Mo-Su 11:30-17:00", "zeca-bar-e-restaurante": "Mo-Su 10:00-18:00", "restaurante-deca": "Mo-Su 11:30-14:30", ostradamus: "Tu-Sa 12:00-22:30; Su 12:00-17:00",
     "rancho-acoriano-ribeirao-da-ilha": "Mo-Sa 11:00-23:00; Su 11:00-16:00", "trapiche-das-ostras": "Tu-Su 11:30-16:30", "muqueca-da-ilha": "Tu-Fr 10:30-23:00; Sa 10:00-23:00; Su 10:00-17:00",
   },
   urubici: {
@@ -525,6 +561,43 @@ function overtureMeals(dir: string, neighborhoods: { id: string; region: string 
   }));
 }
 
+/** What Foursquare says the house serves, as the OSM `cuisine` the engine reads: picks have no other tag for it. */
+const FSQ_CUISINE: [RegExp, string][] = [
+  [/Seafood/, "seafood"], [/Sushi|Japanese/, "japanese"], [/Pizzeria/, "pizza"], [/Burger/, "burger"], [/Steakhouse|Churrascaria|BBQ/, "steak_house"],
+  [/Vegan and Vegetarian/, "vegetarian"], [/Italian/, "italian"], [/Asian/, "asian"], [/Brazilian/, "brazilian"],
+];
+const picksOf = (dir: string): PicksFile => (existsSync(join(dir, PICKS_FILE)) ? PicksFile.parse(readJson(join(dir, PICKS_FILE))) : []);
+function pickedPlaces(dir: string, neighborhoods: { id: string; region: string | null; geo: { lat: number; lng: number } }[]): RuntimePlace[] {
+  const picks = picksOf(dir);
+  if (!picks.length) return [];
+  const overture = new Map(OvertureFile.parse(readJson(join(dir, OVERTURE_FILE))).places.map((p) => [p.id, p]));
+  const fsq = new Map(foursquareOf(dir)?.search_only.map((p) => [p.fsq_id, p]));
+  return picks.flatMap((pick) => {
+    const o = pick.fsq_id ? undefined : overture.get(pick.id);
+    const f = pick.fsq_id ? fsq.get(pick.fsq_id) : undefined;
+    const geo = o?.geo ?? f?.geo;
+    if (!geo) return []; // validate.ts reports it
+    const kind = pickKind(pick.type);
+    // Foursquare has no region of ours: the one of the closest neighborhood, as for the night clubs.
+    const region = o?.region ?? neighborhoods.filter((n) => n.region).map((n) => ({ n, km: haversine(n.geo, geo) })).sort((a, b) => a.km - b.km)[0]?.n.region;
+    if (!region) return [];
+    const site = o?.website;
+    const cuisine = pick.type === "restaurant" && f ? FSQ_CUISINE.find(([re]) => re.test(f.category))?.[1] : undefined;
+    const place: RuntimePlace = {
+      id: pick.id,
+      kind,
+      name: pick.name ?? cleanName((o ?? f)!.name),
+      geo,
+      neighborhood: nearestNeighborhood(neighborhoods, region, geo),
+      region,
+      tags: { [kind === "lodging" ? "tourism" : "amenity"]: pick.type, ...(cuisine ? { cuisine } : {}), ...(site ? { website: site } : {}) },
+      wikidata: null,
+      source: o ? "overture" : "foursquare",
+    };
+    return [place];
+  });
+}
+
 /** Ids of the Overture places the runtime already carries (lodging examples): left out of the search file. */
 export function promotedOvertureIds(dir: string): Set<string> {
   const path = join(dir, OVERTURE_FILE);
@@ -533,7 +606,7 @@ export function promotedOvertureIds(dir: string): Set<string> {
   const confirmed = new Set(Object.keys(foursquareOf(dir)?.overture_confirmed ?? {}));
   // Curated breweries and colonial cafés already ride in the runtime too.
   const curated = existsSync(join(dir, EXPERIENCES_FILE)) ? ExperiencesFile.parse(readJson(join(dir, EXPERIENCES_FILE))).items.map((e) => e.id) : [];
-  return new Set([...lodgingExamples(places), ...promotedMeals(places, confirmed)].map((p) => p.id).concat([...closedIds(dir)], curated));
+  return new Set([...lodgingExamples(places), ...promotedMeals(places, confirmed)].map((p) => p.id).concat([...closedIds(dir)], curated, picksOf(dir).map((p) => p.id)));
 }
 
 /** Confirmed Overture eateries left out of the engine because OSM has the same house (isTwin): they stay in the search file. */
@@ -584,6 +657,7 @@ export function buildExtras(dest: Destination): RuntimeExtras {
   // A search-only place curated in experiences.json (a winery by fsq_id) is a real place now: not twice.
   const expPath = join(dest.dataDir, EXPERIENCES_FILE);
   const curated = new Set(existsSync(expPath) ? ExperiencesFile.parse(readJson(expPath)).items.flatMap((e) => (e.fsq_id ? [e.fsq_id] : [])) : []);
+  for (const p of picksOf(dest.dataDir)) if (p.fsq_id) curated.add(p.fsq_id);
   const foursquare: RuntimeExtras["places"] = (fsq?.search_only ?? []).filter((p) => !curated.has(p.fsq_id)).map((p) => {
     const id = used.has(p.id) ? `${p.id}-${p.fsq_id.slice(0, 6).toLowerCase()}` : p.id;
     used.add(id);

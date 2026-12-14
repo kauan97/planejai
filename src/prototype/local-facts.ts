@@ -17,6 +17,9 @@ const FLORIPA_BEACH_ACCESS: Record<string, BeachAccess> = {
   "praia-do-rio-das-pacas": { access: "trail", note: "Acesso só por trilha", review: true },
 };
 
+/** Costa da Lagoa: only by boat or by the trail (viciadaemviajar.com and civitatis.com, read on 14/12/2026). */
+const FLORIPA_BOAT_ONLY = [{ lat: -27.5452, lng: -48.461, km: 1.1 }];
+
 /** Official naturism beaches: never for groups with children; flagged for everyone else. */
 const FLORIPA_NATURISM = new Set(["praia-da-galheta"]);
 
@@ -83,6 +86,11 @@ export type LocalFacts = {
   /** Bonus of the signature cuisine (default 5). Higher where the typical food is the point of the trip (Blumenau). */
   signatureWeight?: number;
   /** Places that are the point of the season ("MM-DD" window): a lighter day in it anchors there (whales in Garopaba). */
+  /**
+   * Places with no road (14/12/2026): a circle around each. What is inside is never our pick for a meal, a bar or a
+   * bed; chosen by hand, it carries the crossing warning. The distance by road there is fiction.
+   */
+  boatOnly?: { lat: number; lng: number; km: number }[];
   seasonSpots?: { ids: Set<string>; from: string; to: string };
 };
 const NONE: LocalFacts = { beachAccess: {}, naturism: new Set(), crowded: new Set(), rough: new Set(), noSunset: new Set() };
@@ -112,7 +120,7 @@ const GAROPABA_BEACH_ACCESS: Record<string, BeachAccess> = {
 };
 
 export const LOCAL_FACTS: Record<DestinationId, LocalFacts> = {
-  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD },
+  florianopolis: { beachAccess: FLORIPA_BEACH_ACCESS, naturism: FLORIPA_NATURISM, crowded: FLORIPA_CROWDED, rough: FLORIPA_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD, boatOnly: FLORIPA_BOAT_ONLY },
   urubici: { ...NONE, noSunset: URUBICI_NO_SUNSET, signatureCuisine: /trout|fondue|regional/ },
   bombinhas: { ...NONE, crowded: BOMBINHAS_CROWDED, rough: BOMBINHAS_ROUGH, signatureCuisine: SEAFOOD },
   "balneario-camboriu": { beachAccess: BC_BEACH_ACCESS, naturism: BC_NATURISM, crowded: BC_CROWDED, rough: BC_ROUGH, noSunset: new Set(), signatureCuisine: SEAFOOD },

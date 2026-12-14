@@ -1,0 +1,19 @@
+[
+ {
+  "id": "eco-pousada-invernador",
+  "type": "guest_house"
+ },
+ {
+  "id": "hospedaria-kayser-haus",
+  "type": "guest_house"
+ },
+ {
+  "id": "pousada-caminhos-da-natureza",
+  "type": "guest_house"
+ },
+ {
+  "id": "pousada-cravo-e-canela-sj-double-room",
+  "name": "Pousada Cravo e Canela",
+  "type": "guest_house"
+ }
+]

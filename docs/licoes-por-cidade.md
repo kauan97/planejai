@@ -26,6 +26,9 @@ Legenda das cidades conferidas: FLN Florianópolis, URU Urubici, BOM Bombinhas, 
 | todas, 08/12/2026 | "Trocar" às vezes não mudava nada: a próxima opção da lista já estava em outra parada, e o motor não repete lugar. | Trocar em sequência refeições do mesmo dia. | `nextInRing` (`swap-ring.ts`) pula opções que já estão no roteiro. | todas (regra global) |
 | BLU, 11/12/2026 | Rede de fast-food (Burger King) como jantar Luxo, e a comida típica perdia para pizza, poke e chinês. | Refeições de cada versão no `eval:trips` ou num dump (`blumenau-food.test.ts`). | `isFastFoodChain` em `quality.ts` (o motor nunca escolhe), e `signatureWeight` por cidade em `local-facts.ts`. | todas (regra de rede global); peso só em BLU |
 | eval, 05/12/2026 | "Me recomende" escolhe destino cuja versão não cabe no orçamento (p48), ou que exige carro para quem vai sem. | `choose-destination.test.ts`. | `choose-destination.ts`; cidade nova precisa de pontos, motivo e regra de carro ali. | todas (13/12/2026) |
+| FLN (14/12/2026) | Cozinha atribuída ao homônimo: o Amalfi de Jurerê levou "frutos do mar" da página do Amalfi de Santo Antônio de Lisboa | Duas casas com o mesmo nome na cidade: o endereço da fonte bate com o bairro do nosso registro? | `cuisine-curated.json`, `reputation.json` | FLN; nas outras, conferir ao curar |
+| FLN (14/12/2026) | Restaurante de almoço classificado como bar pela fonte (Zeca Bar e Restaurante) nunca entrava nas refeições | "Bar e Restaurante" no nome com `kind` bar | `picks.json` com `type` certo e horário em `HOURS_OVERRIDES` | FLN |
+| FLN (14/12/2026) | Restaurante em lugar sem estrada (Costa da Lagoa) indicado com tempo de carro | Bairro, ilha ou vila que só se alcança de barco ou trilha | `boatOnly` em `local-facts.ts` | FLN; nas outras, nenhum caso conhecido, conferir em cidade nova |
 
 ## Dados e curadoria local
 

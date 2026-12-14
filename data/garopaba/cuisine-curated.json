@@ -70,6 +70,17 @@
     ]
   },
   {
+    "id": "pico-santo",
+    "cuisine": "burger",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/list/geoCategory/321602",
+        "fetched_at": "2026-12-14"
+      }
+    ]
+  },
+  {
     "id": "ragu-cucina",
     "cuisine": "italian",
     "sources": [

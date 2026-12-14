@@ -168,5 +168,6 @@
       "label": "openstreetmap.org"
     },
     "verificadoEm": "2026-12-13"
-  }
+  },
+  {"id": "armazem-tamandare", "tipo": "permanente", "motivo": "Consta como fechada para sempre.", "fonte": {"url": "https://wanderlog.com/list/geoCategory/209341/where-to-eat-best-restaurants-in-camboriu", "label": "Wanderlog"}, "verificadoEm": "2026-12-14"}
 ]

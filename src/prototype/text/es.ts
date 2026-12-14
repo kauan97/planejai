@@ -23,7 +23,7 @@ export const es: DomainText = {
     mexican: "mexicana", portuguese: "portuguesa", coffee_shop: "café", vegetarian: "vegetariana", vegan: "vegana",
     arab: "árabe", chinese: "china", french: "francesa", international: "internacional", oysters: "ostras", ice_cream: "helado",
     trout: "trucha", german: "alemana", asian: "asiática", mediterranean: "mediterránea", middle_eastern: "árabe", thai: "tailandesa", korean: "coreana",
-    argentinian: "argentina", american: "americana", hawaiian: "hawaiana", romanian: "rumana", pasta: "pastas", massas: "pastas",
+    argentinian: "argentina", spanish: "española", american: "americana", hawaiian: "hawaiana", romanian: "rumana", pasta: "pastas", massas: "pastas",
     noodle: "pastas", italian_pizza: "pizza", fondue: "fondue", grill: "parrilla", barbeque: "churrasco", breakfast: "desayuno",
     coffee: "café", sandwich: "sándwiches", juice: "jugos", cake: "tortas", empanada: "empanadas", Mineira: "mineira",
     Rodizio: "rodizio",
