@@ -505,6 +505,11 @@ const STEP_DOWN: Record<Category, Category> = { luxo: "conforto", conforto: "eco
 const STAY_KM = 7;
 /** A ready-made base up to this much farther (on average) than the best neighborhood is still the better offer: it is curated. */
 const STAY_SLACK_KM = 2;
+/** Up to this many days, a base this much farther from the must-sees than the closest one goes to the end of the line. */
+const SHORT_STAY_DAYS = 5;
+const SHORT_STAY_SLACK_KM = 6;
+/** From here on (straight line) the card says how far the must-see is. */
+const FAR_WANTED_KM = 10;
 /** Mapped places to stay a neighborhood needs to be offered as a base. */
 const STAY_MIN_LODGING = 5;
 
@@ -546,11 +551,23 @@ export function buildVersions(t: TripParams): Version[] {
   const ready = ARCHETYPES[destinoOf(t)];
   const stay = stayNear(t, ready);
   const archetypes = stay && !ready.includes(stay.archetype) ? [stay.archetype, ...ready] : ready;
-  // "Não quero perder": a base far from the requests loses points (0.15 per km of average distance),
-  // so the lodging neighborhood ends up near what the traveler wants to see.
-  const wanted = requestedPlaces(t);
-  const nearWanted = (a: Archetype) => (wanted.length ? (wanted.reduce((sum, p) => sum + haversineKm(baseOf(a).geo, p.geo), 0) / wanted.length) * 0.15 : 0);
-  const scoreOf = (a: Archetype) => a.score(t) - nearWanted(a);
+  // "Não quero perder": every must-see, even a single one, pulls the lodging to its side, and harder on a short trip
+  // (tech lead, 13/12/2026: Barra da Lagoa in 3 days never sleeps far from it). A whole-day outing (a park, a day
+  // trip, an island by boat) does not count: it takes its own day wherever they sleep.
+  const wanted = requestedPlaces(t).filter((p) => !FULL_DAY_IDS.has(p.id) && !dayTripOf(p.id) && D.drafts.get(p.id)?.constraints?.access !== "boat");
+  const meanKm = (a: Archetype) => (wanted.length ? wanted.reduce((sum, p) => sum + haversineKm(baseOf(a).geo, p.geo), 0) / wanted.length : 0);
+  const closest = Math.min(...archetypes.map(meanKm));
+  const rate = t.dias <= SHORT_STAY_DAYS ? 0.6 : t.dias <= 7 ? 0.4 : 0.25;
+  const farPenalty = (a: Archetype) => meanKm(a) * rate + (t.dias <= SHORT_STAY_DAYS && meanKm(a) > closest + SHORT_STAY_SLACK_KM ? 10 : 0);
+  const scoreOf = (a: Archetype) => a.score(t) - farPenalty(a);
+  /** The nearest and the farthest must-see from this base, when it is worth saying. */
+  const wantedNote = (geo: LatLng): string[] => {
+    const byKm = wanted.map((p) => ({ name: p.name, km: haversineKm(geo, p.geo) })).sort((x, y) => x.km - y.km);
+    const last = byKm.at(-1);
+    if (!last) return [];
+    if (last.km <= STAY_KM) return [X.version.stayPitch(byKm.slice(0, 3).map((x) => x.name))];
+    return last.km > FAR_WANTED_KM ? [X.version.farWanted(last.name, Math.round(last.km * D.destination.roadFactor))] : [];
+  };
   const sorted = [...archetypes].sort((a, b) => scoreOf(b) - scoreOf(a) || archetypes.indexOf(a) - archetypes.indexOf(b));
   const V = X.version;
   // "Já tenho reserva": every version starts from the traveler's hotel (name, region, local transport).
@@ -581,11 +598,12 @@ export function buildVersions(t: TripParams): Version[] {
       arrival,
       local,
       costs: costsFor(t, category, arrival, local, a.lodgingFactor ?? 1),
-      reasons: [...(stay?.archetype === a && ready.includes(a) ? [V.stayPitch(stay.names)] : []), reason, arrival.reason, hotel ? V.ownBase(hotel.name) : V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
+      // The new base already says it in the pitch; with an own booking there is nothing to choose.
+      reasons: [...(hotel || (stay?.archetype === a && !ready.includes(a)) ? [] : wantedNote(base.geo)), reason, arrival.reason, hotel ? V.ownBase(hotel.name) : V.base(base.name, base.name === regionLabel(base.region) ? null : regionLabel(base.region))],
     };
   };
 
-  const ranked = sorted.filter((a) => !a.offered || a.offered(t, make(a, false)));
+  const ranked = sorted.filter((a) => !a.offered || a.offered(t, make(a, false), wanted.length > 0 && meanKm(a) <= closest + 1 && meanKm(a) <= FAR_WANTED_KM));
   if (stay && ranked.includes(stay.archetype)) {
     ranked.splice(ranked.indexOf(stay.archetype), 1);
     // Over the budget when the usual first one fits: still offered, second.

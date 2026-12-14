@@ -69,6 +69,18 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 13/12/2026 (13): um imperdível já pesa na hospedagem (na `main` local, fora do ar)
+
+Pedido do tech lead: quem quer ver a Barra da Lagoa em 3 dias não pode dormir longe dela, em nenhuma cidade.
+
+- **Criar base nova** continua pedindo duas praias ou um bairro (`stayNear`). **Escolher entre as bases prontas** agora pesa qualquer imperdível (`farPenalty`, em `buildVersions`):
+  - até 5 dias: 0,6 ponto por km, e a base 6 km ou mais além da mais próxima vai para o fim da fila;
+  - 6 e 7 dias: 0,4; 8 ou mais: 0,25, porque a viagem longa tem um dia para ir e voltar.
+- **Não contam:** parque de dia inteiro, bate-volta e lugar de barco, que já têm o próprio dia.
+- **São Joaquim** abre como base para quem marcou algo lá, mesmo sem pedir vinícola (criança, Luxo e ônibus continuam de fora).
+- **No cartão:** "Hospedagem perto do que vocês não querem perder" ou "X, que vocês não querem perder, fica a ~N km" (a partir de 10 km em linha reta).
+- **Limite conhecido:** só com a Praia dos Ingleses marcada, a 1ª versão fica em Jurerê (~14 km) ou, para quem quer gastronomia, em Santo Antônio (~17 km).
+
 ### 13/12/2026 (12): pedidos do tech lead no próprio roteiro e etapa F (na `main` local, fora do ar)
 
 - **Cervejaria para quem não bebe:** só entra quando pedida; "Trocar" oferece sorveteria, café, praia ou passeio antes de outra cervejaria; `evitar=alcohol` ("Cervejaria e vinícola") vale para a viagem toda. Papel novo `treat` no motor e `sweets` virou lugar completo no runtime. Ver [desenho-troca-por-outro-tipo.md](desenho-troca-por-outro-tipo.md).

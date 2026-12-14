@@ -19,8 +19,8 @@ export type Archetype = {
   score: (t: TripParams) => number;
   /** Example nightly price relative to the category average (Jurerê costs more than Campeche). */
   lodgingFactor?: number;
-  /** When the version may be offered at all (the score only ranks); absent: always. */
-  offered?: (t: TripParams, v: { category: string; local: string; arrival: { mode: string } }) => boolean;
+  /** When the version may be offered at all (the score only ranks); absent: always. `wantedHere`: the must-sees are around this base. */
+  offered?: (t: TripParams, v: { category: string; local: string; arrival: { mode: string } }, wantedHere?: boolean) => boolean;
   /** Keep every stop within this distance of the base (family versions). */
   maxKmFromBase?: number;
 };
@@ -97,9 +97,9 @@ export const ARCHETYPES: Record<DestinationId, Archetype[]> = {
       base: "region:sao-joaquim",
       pitch: "Base em São Joaquim, perto das vinícolas de altitude e do frio mais famoso da serra",
       // Few sights besides the wineries and no reviewed Luxo dinner: 3 to 5 days, by car, for who gave a sign of wanting it.
-      offered: (t, v) =>
+      offered: (t, v, wantedHere) =>
         !hasKids(t) && !t.gest && !t.evitar.includes("alcohol") && t.dias >= 3 && t.dias <= 5 && v.category !== "luxo" && (v.local === "rental_car" || v.local === "own_car") && v.arrival.mode !== "bus" && // the bus and the rental stop in Urubici
-        (t.inclui.includes("winery") || has(t.lugares, "gastronomy") || t.ocasiao === "honeymoon" || t.ocasiao === "proposal"),
+        (wantedHere || t.inclui.includes("winery") || has(t.lugares, "gastronomy") || t.ocasiao === "honeymoon" || t.ocasiao === "proposal"),
       score: (t) => pts(t.inclui.includes("winery"), 5) + pts(has(t.lugares, "gastronomy") && !has(t.lugares, "nature"), 3) + pts(t.conhece !== "first_time" && t.conhece !== "unknown", 1) + pts(t.ocasiao === "honeymoon", 2) + pts(t.mes >= 5 && t.mes <= 8, 1),
     },
   ],

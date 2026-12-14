@@ -73,3 +73,4 @@ Legenda das cidades conferidas: FLN Florianópolis, URU Urubici, BOM Bombinhas, 
 | FLN, 13/12/2026 | Na manhã da volta para São Paulo (~9 h), o roteiro cruzava a ilha até Jurerê. | Ler o último dia de quem vem de carro de longe. | `roadHome` em `engine.ts`. | todas (regra global, com teste) |
 | FLN, 13/12/2026 | Cervejaria para quem não bebe, e "Trocar" só dava outra cervejaria. | Trocar cada degustação e ver se aparece outro tipo. | `mixedSwap` e `evitar=alcohol`. | todas (regra global, com teste) |
 | BLU, 13/12/2026 | "Incluir cervejaria" não tem efeito: a única com visita abre às 18h30. | Conferir se cada opção de "Incluir" tem casa aberta à tarde. | Pendente: curar outra casa. | só BLU até agora |
+| FLN, 13/12/2026 | Um imperdível só quase não mudava a hospedagem: Ingleses em 5 dias dormia no Campeche (~37 km). | Marcar 1 lugar em cada ponta da cidade, com 3 e 5 dias, e ver a base da 1ª versão. | `farPenalty` em `engine.ts`. | todas (regra global, com teste) |
