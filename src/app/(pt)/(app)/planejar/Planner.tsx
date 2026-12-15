@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { candidatePeriods, peaksOf, tripEnd, type Period } from "@/prototype/dates";
 import { RUNTIME_CLIMATE } from "@/prototype/runtime/manifest";
 import type { TripParams } from "@/prototype/params";
@@ -296,6 +296,25 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
     };
   }, []);
 
+  // Flexible ↔ exact swaps a tall pane for a short one (or back): if the card's top ends up off screen, bring it
+  // back, so the traveler never has to scroll up to find the calendar (tech lead, 12/12/2026).
+  const switched = useRef(false);
+  const switchMode = (toExact: boolean) => {
+    switched.current = true;
+    setExact(toExact);
+  };
+  useLayoutEffect(() => {
+    if (!switched.current) return;
+    switched.current = false;
+    const el = card.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top;
+    const bar = parseFloat(getComputedStyle(el).scrollMarginTop) || 72;
+    if (top < bar || top > innerHeight * 0.5) {
+      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    }
+  }, [exact]);
+
   const summary = trip.inicio && end ? range(trip.inicio, end) : exact ? L.summaryPickDates : L.summaryMonth(monthName(trip.mes));
 
   return (
@@ -335,7 +354,7 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
             type="button"
             className={`${s.linkBtn} ${s.tapTarget}`}
             onClick={() => {
-              setExact(false);
+              switchMode(false);
               update({ inicio: undefined });
             }}
           >
@@ -430,7 +449,7 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
             </div>
           )}
 
-          <button type="button" className={`${s.linkBtn} ${s.tapTarget}`} style={{ justifySelf: "start" }} onClick={() => setExact(true)}>
+          <button type="button" className={`${s.linkBtn} ${s.tapTarget}`} style={{ justifySelf: "start" }} onClick={() => switchMode(true)}>
             {L.exactDates}
           </button>
         </>

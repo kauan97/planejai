@@ -122,10 +122,15 @@ export const ui: UiText = {
     overline: "Santa Catarina, de la costa a la sierra",
     headline: ["Decinos quién va y ", "cuánto querés gastar", ". Nosotros armamos el ", "itinerario", "."],
     lead: "Un itinerario día por día, con llegada, alojamiento, paseos y presupuesto, listo en menos de dos minutos.",
-    promises: ["Gratis, sin registrarte", "Saliendo desde donde estás", "PDF para llevar sin conexión"],
+    promises: ["Gratis, sin registro", "Desde donde estés", "PDF sin conexión"],
     start: "Armar mi viaje",
     how: {
       title: "Cómo funciona",
+      video: {
+        cover: "Mirá cómo funciona",
+        duration: "1 min",
+        label: "Ver el video: cómo funciona Roteiro SC (1 min, en portugués, con subtítulos)",
+      },
       steps: [
         { title: "Contá quién viaja", text: "Adultos, chicos con su edad, cuántos días y desde dónde salís. El presupuesto es opcional." },
         { title: "Elegí una de las 3 versiones", text: "Cada una con el barrio base, cómo llegar y el costo estimado por persona." },

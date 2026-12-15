@@ -21,6 +21,32 @@ Escrito pelo `marketing-strategist` em 03/12/2026, para revisão do tech lead. N
 
 **Link:** TikTok e Reels não têm link clicável na legenda, então o link vai na bio. O link curto `roteirosc.com.br/v/vNN` redireciona para `/?via=video&utm_content=vNN`, para atribuir cada vídeo.
 
+**Padrão dos vídeos semanais (12/12/2026, pedido do tech lead depois do s01):** o formato do s01 foi aprovado: fotos de paisagem com Ken Burns no gancho e depois a tela do app.
+- **Voz:** a mesma do vídeo 02, gerada pelo Gemini TTS: voz `Autonoe`, modelo `gemini-3.1-flash-tts-preview` e a direção (STYLE) de `.cache/video/gemini-tts.mjs`. A direção pede uma locutora jovem de publicidade e "SC" falado "ésse cê". Gravar com `TTS=gemini`, nunca com edge-tts.
+  - **Cota:** a cota grátis é de 10 falas por dia por modelo. Use o cache em `.cache/video/voice-cache/`, para não gastar a cota de novo ao regravar.
+- **Legendas:** iguais às do `rec-02.mjs`:
+  - cartão escuro `rgb(15 42 58/.9)`, peso 700 e 15,5 px;
+  - palavras-chave em `<em>` laranja `#ffc061`;
+  - *pop* a cada fala;
+  - classe `.top` quando a legenda cobre o conteúdo.
+  - **Fonte:** copie o CSS e o `__caption` do `rec-02.mjs` atual, sem editar esse arquivo (ele é do vídeo 02).
+- **Imagens:** paisagens de qualidade e, quando houver, clipes curtos de vídeo (3–5 s).
+  - **Fontes:** Commons/MTur Destinos (domínio público ou CC BY), Unsplash, Pixabay (API; tem pouco de SC) e Pexels (à mão; a chave da API está pausada).
+  - **Licenças:** nada em CC BY-SA. YouTube só com termos claros.
+  - **Conferência:** o `travel-critic` confere se cada imagem é mesmo o lugar dito.
+- **Pendência:** regravar o s01 (Beto Carrero, `.cache/video/rec-s01.mjs`) com essa voz e essas legendas, trocando as fotos fracas, assim que a cota do Gemini voltar. Depois vêm s02 (BC 3 dias), s03 (praia com criança em Floripa) e s04 (janeiro em SC), no mesmo padrão.
+- **Gravação:** sempre no display `:117`. O `:99` é da gravação do vídeo 02.
+- **Vídeo 02, rodada de 15/12/2026 (pedido do tech lead, revisado pelo `ux-critic` e pelo `marketing-strategist`):**
+  - **Sem zoom de câmera:** ele não gostou.
+  - **Mesmo ritmo do começo ao fim:** a abertura estava a 6,2 sílabas/s, contra 4,0–4,8 no meio. Versões novas escolhidas pela medida, e a abertura sem `atempo`.
+  - **Capa de abertura:** "Ei," no quadro 0, depois "você!", o símbolo da marca animado (mapa de SC em branco, a rota se desenhando e o pin caindo) e a pergunta com "Santa Catarina" em laranja. Sai para cima, opaca, com um whoosh. A coruja saiu da capa (o tech lead achou mal desenhada nesse tamanho).
+  - **Legenda sem faixa cinza atrás.**
+  - **"Pronto! Três versões":** entra junto com a tela das versões (o último toque do quiz espera a fala).
+  - **Fala das cidades:** testada e retirada a pedido (ficou melhor sem). Ficaram no card final o "Exemplo de roteiro" e o selo "6 destinos em SC".
+  - **Efeitos em `.cache/video/sfx.mjs`, sintetizados:** teclado mecânico, clique de mouse no "Montar", pops, whoosh e ticks.
+  - **Versão curta (~27 s):** abertura, versões, troca e final.
+  - **Recusadas pelo tech lead por ora (o vídeo será o fixado do Instagram):** encurtar a longa para ~45 s (cortar "Personalizar", juntar a marca ao gancho e enxugar as falas de digitação e quiz); mostrar o resultado antes do processo; digitar outra cidade no exemplo.
+
 ## 1. Dez roteiros (15–40 s)
 
 | # | Título | Duração e público | Gancho | O que mostra | CTA |

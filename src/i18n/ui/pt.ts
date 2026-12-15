@@ -126,6 +126,11 @@ export const ui = {
     start: "Montar minha viagem",
     how: {
       title: "Como funciona",
+      video: {
+        cover: "Veja como funciona",
+        duration: "1 min",
+        label: "Assistir ao vídeo: como funciona o Roteiro SC (1 min, com legendas)",
+      },
       steps: [
         { title: "Conte quem vai", text: "Adultos, crianças com a idade, quantos dias e de onde você sai. O orçamento é opcional." },
         { title: "Escolha uma das 3 versões", text: "Cada uma com o bairro-base, o jeito de chegar e o custo estimado por pessoa." },

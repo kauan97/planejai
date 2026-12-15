@@ -5,10 +5,15 @@ import { footerAreas, GUIDES_PATH, homeGuides } from "@/content/pages";
 import { GuideSlider } from "../../(conteudo)/destinos/GuideSlider";
 import { ORGANIZATION, SITE } from "@/app/site";
 import { HeroArt } from "./HeroArt";
+import { HowVideo } from "./HowVideo";
+import { ISLAND, PIN, ROUTE, STATE } from "./Logo";
 import { Icon } from "./Icon";
 import { TellTrip } from "./TellTrip";
 import { NewTripReset } from "./NewTripReset";
 import s from "../prototipo.module.css";
+
+/** The video 02 cut for the site (15/12/2026): ends on the PDF, without the "link na bio" of the social version. */
+const HOW_VIDEO = "/videos/como-funciona-29b71904.mp4";
 
 export function HomeScreen({ lang }: { lang: Lang }) {
   const t = uiOf(lang).home;
@@ -72,7 +77,31 @@ export function HomeScreen({ lang }: { lang: Lang }) {
         <h2 id="como-funciona" className={s.h2}>
           {t.how.title}
         </h2>
-        <ol className={s.howSteps}>
+        <div className={lang === "pt" ? s.howWithVideo : undefined}>
+        {/* The video is in Portuguese: only on the Portuguese home. Tap to play, nothing loads before. */}
+        {lang === "pt" && (
+          <HowVideo src={HOW_VIDEO} label={t.how.video.label} describedBy="como-funciona-passos">
+            <svg className={s.howCoverMap} viewBox="-12 -40 534.5 431.8" aria-hidden focusable="false">
+              <path d={STATE} fill="#fff" stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+              <path d={ISLAND} fill="#fff" stroke="#fff" strokeWidth={5} strokeLinejoin="round" />
+              <path d={ROUTE} fill="none" stroke="#0b6fa4" strokeWidth={22} strokeLinecap="round" strokeDasharray="30 30" />
+              <g transform="translate(162 -22) scale(2)">
+                <path d={PIN} fill="#f08a1c" stroke="#fff" strokeWidth={7} strokeLinejoin="round" />
+                <circle cx={50} cy={37} r={12.5} fill="#fff" />
+              </g>
+            </svg>
+            <span className={s.howCoverTitle}>{t.how.video.cover}</span>
+            <span className={s.howCoverPlay} aria-hidden>
+              <svg viewBox="0 0 24 24" width="30" height="30">
+                <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+              </svg>
+            </span>
+            <span className={s.howCoverTime} aria-hidden>
+              {t.how.video.duration}
+            </span>
+          </HowVideo>
+        )}
+        <ol id="como-funciona-passos" className={s.howSteps}>
           {t.how.steps.map((step, i) => (
             <li key={step.title}>
               <span className={s.howNumber} aria-hidden>
@@ -85,6 +114,7 @@ export function HomeScreen({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ol>
+        </div>
         <h3 id="confianca">{t.trust.title}</h3>
         <ul className={s.trustList} aria-labelledby="confianca">
           {t.trust.items.map((item) => (

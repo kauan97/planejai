@@ -310,6 +310,29 @@ Saiu do levantamento com quatro agentes (produto, UX, roteiros, SEO). O tech lea
 - **Próximo passo:** ok do tech lead em [desenho-serra.md](desenho-serra.md). Depois, `city:doctor` e "Me recomende" com orçamento e carro.
 - 847 testes, typecheck e `data:validate` passando.
 
+### 15/12/2026: vídeo "Veja como funciona" na home (tech lead)
+
+- **Onde:** dentro da faixa "Como funciona" da home em português (fora da 1ª dobra). No celular fica acima dos passos; no desktop, à direita deles (220 px). Não aparece em `/es`, porque o vídeo é em português.
+- **Como:** a capa é HTML/SVG renderizado no servidor: azul da marca, mapa de SC da logo (`STATE`, `ISLAND`, `ROUTE`, `PIN` de `Logo.tsx`), "Veja como funciona" (texto escolhido pelo tech lead), play laranja e selo "1 min". O `<video>` só entra no toque (`HowVideo.tsx`, ilha de cliente pequena). Nada do vídeo baixa antes disso; o foco vai para o vídeo e o `play()` é chamado no toque.
+- **Arquivo:** `public/videos/como-funciona-29b71904.mp4` (3,9 MB, 720p). É o vídeo 02 cortado no PDF, sem o "link na bio" da versão das redes. Cache imutável em `public/_headers` (`/videos/*`). Trocar o vídeo = arquivo com hash novo + `HOW_VIDEO` em `HomeScreen.tsx`.
+- **SEO:** sem `VideoObject`, porque o vídeo não é o assunto principal da home. Title, H1 e URL não mudam. Os 3 passos ao lado são o equivalente em texto (`aria-describedby`).
+- **Revisão do `ux-critic` sobre o resultado:** passos primeiro e vídeo à direita, foco no vídeo, contraste do selo e rótulo acessível mais curto. A sugestão de outro texto na capa foi recusada, porque o texto foi pedido pelo tech lead.
+- **Junto:** as vantagens da home em espanhol ficaram mais curtas ("Gratis, sin registro", "Desde donde estés", "PDF sin conexión"). Elas quebravam em duas linhas e tiravam o "Armar mi viaje" da 1ª tela em notebook (8 falhas no `qa:layout`, vindas da E4).
+- **Estado:** só local, sem deploy.
+
+### 12/12/2026 (10): troca de datas flexíveis/exatas sem perder o card (tech lead)
+
+- Bug: ao tocar em "Escolher datas exatas", o painel encolhia e, no celular, o card de datas ficava acima da tela (era preciso rolar para cima). O mesmo acontecia na volta para as flexíveis.
+- Correção em `Planner.tsx` (`switchMode` + `useLayoutEffect`): depois da troca, se o topo do card saiu da tela (ou ficou abaixo da metade), a página rola até ele (`block: "start"`, respeita `scroll-margin-top` e reduced motion). Conferido em 390 e 1280 px, nas duas direções; testes e typecheck ok. Ainda não publicado.
+
+### 12/12/2026 (9): padrão dos vídeos semanais (tech lead)
+
+- **s01 (Beto Carrero) aprovado no formato:** fotos de paisagem com Ken Burns e depois a tela do app.
+- **Voz e legendas:** passam a ser as mesmas do vídeo 02 (Gemini TTS `Autonoe` e cartão escuro com destaque laranja).
+- **Imagens:** paisagens melhores e clipes de vídeo quando houver.
+- **Regravação:** o s01 será regravado quando a cota do Gemini voltar.
+- **Detalhes:** [plano-videos.md](plano-videos.md), seção 0 ("Padrão dos vídeos semanais").
+
 ### 12/12/2026 (6): calendário de ida e volta no formulário (tech lead)
 
 - **Um calendário só** (`planejar/DateRange.tsx`, lógica pura em `range.ts` com testes) no lugar dos dois `input[type=date]`. Os campos Ida e Volta viram botões que abrem o calendário: o 1º toque marca a ida, o 2º marca a volta e preenche os dois. Tocar em "Volta" com a ida marcada edita só a volta. Antes da volta, o passar do mouse mostra a faixa.
