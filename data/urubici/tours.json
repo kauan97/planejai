@@ -1,54 +1,91 @@
 {
- "checked_at": "2026-12-13",
- "programs": [
-  {
-   "id": "sky-bike-do-avencal",
-   "type": "adventure",
-   "name": "Sky Bike no Parque Mundo Novo",
-   "geo": {
-    "lat": -28.055071,
-    "lng": -49.616707
-   },
-   "duration_minutes": 60,
-   "slots": [
-    "morning",
-    "afternoon"
-   ],
-   "min_age": null,
-   "wheelchair": null,
-   "pet": null,
-   "why": "Bicicleta presa a cabos de aço sobre o cânion da Cascata do Avencal, com outros brinquedos de aventura por perto.",
-   "sources": [
+  "checked_at": "2026-12-13",
+  "programs": [
     {
-     "type": "manual",
-     "ref": "https://catracalivre.com.br/viagem-livre/passeio-de-bike-a-120-m-de-altura-e-atracao-em-urubici-sc/",
-     "fetched_at": "2026-12-13"
+      "id": "sky-bike-do-avencal",
+      "type": "adventure",
+      "name": "Sky Bike no Parque Mundo Novo",
+      "geo": {
+        "lat": -28.055071,
+        "lng": -49.616707
+      },
+      "duration_minutes": 60,
+      "slots": [
+        "morning",
+        "afternoon"
+      ],
+      "min_age": null,
+      "wheelchair": null,
+      "pet": null,
+      "why": "Bicicleta presa a cabos de aço sobre o cânion da Cascata do Avencal, com outros brinquedos de aventura por perto.",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://catracalivre.com.br/viagem-livre/passeio-de-bike-a-120-m-de-altura-e-atracao-em-urubici-sc/",
+          "fetched_at": "2026-12-13"
+        },
+        {
+          "type": "manual",
+          "ref": "https://catracalivre.com.br/viagem-livre/urubici-sc-e-as-experiencias-que-fazem-a-viagem-valer-a-pena/",
+          "fetched_at": "2026-12-13"
+        },
+        {
+          "type": "manual",
+          "ref": "https://www.nsctotal.com.br/?p=6939644",
+          "fetched_at": "2026-12-13"
+        }
+      ],
+      "min_height_cm": 140
     },
     {
-     "type": "manual",
-     "ref": "https://catracalivre.com.br/viagem-livre/urubici-sc-e-as-experiencias-que-fazem-a-viagem-valer-a-pena/",
-     "fetched_at": "2026-12-13"
-    },
-    {
-     "type": "manual",
-     "ref": "https://www.nsctotal.com.br/?p=6939644",
-     "fetched_at": "2026-12-13"
+      "id": "tour-completo-por-urubici",
+      "type": "guided_tour",
+      "name": "Tour completo por Urubici",
+      "geo": {
+        "lat": -28.015454,
+        "lng": -49.591978
+      },
+      "duration_minutes": 360,
+      "slots": [
+        "morning"
+      ],
+      "min_age": null,
+      "wheelchair": false,
+      "pet": false,
+      "covers": [
+        "belvedere",
+        "inscricoes-rupestres",
+        "morro-da-igreja",
+        "cascata-veu-de-noiva",
+        "cascata-do-avencal"
+      ],
+      "why": "Dia com guia pelos clássicos de Urubici: Morro da Igreja, cascatas e inscrições rupestres, saindo da Matriz.",
+      "book": "https://www.civitatis.com/br/urubici/tour-completo-urubici/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.civitatis.com/br/urubici/tour-completo-urubici/",
+          "fetched_at": "2026-12-13"
+        },
+        {
+          "type": "osm",
+          "ref": "way/237590150",
+          "fetched_at": "2026-12-14"
+        }
+      ]
     }
-   ],
-   "min_height_cm": 140
-  }
- ],
- "links": [
-  {
-   "id": "vinicola-villaggio-bassetti",
-   "book": "https://www.civitatis.com/br/sao-joaquim/tour-bicicleta-vinhedos-bassetti-degustacao/",
-   "sources": [
+  ],
+  "links": [
     {
-     "type": "manual",
-     "ref": "https://www.civitatis.com/br/sao-joaquim/tour-bicicleta-vinhedos-bassetti-degustacao/",
-     "fetched_at": "2026-12-13"
+      "id": "vinicola-villaggio-bassetti",
+      "book": "https://www.civitatis.com/br/sao-joaquim/tour-bicicleta-vinhedos-bassetti-degustacao/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.civitatis.com/br/sao-joaquim/tour-bicicleta-vinhedos-bassetti-degustacao/",
+          "fetched_at": "2026-12-13"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

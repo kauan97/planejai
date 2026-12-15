@@ -153,6 +153,7 @@ export const pt = {
     nightclub: "Balada que vocês pediram, a mais perto da hospedagem",
     nightclubAge: "A agenda muda por temporada: confira a festa da noite, o ingresso e a idade mínima no site ou no Instagram, e leve documento com foto",
     parkDay: "Dia inteiro no parque: chegada sugerida perto da abertura e almoço lá dentro",
+    tourDay: "Passeio de dia inteiro: ele ocupa o dia, e o jantar fica perto da hospedagem",
     dayTrip: (town: string, minutes: number) => `Bate-volta a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de carro de cada lado (estimativa), dia inteiro`,
     requested: (region: string) => `Você pediu: o resto do dia foi montado por perto (${region})`,
     trail: ["Você curte trilha e natureza", "Saia cedo: trilha pede luz do dia para voltar"],
@@ -219,6 +220,7 @@ export const pt = {
     proposal: (time: string, dinner: string | null) =>
       `Dia do pedido: chegue ao mirante uns 30 min antes do pôr do sol (${time}) e ${dinner ? `reserve o jantar no ${dinner} com antecedência` : "reserve um jantar perto da hospedagem com antecedência"}`,
     parkDay: "O parque nem sempre abre todos os dias: confirme no site oficial os dias, o horário e o ingresso antes de comprar. Na temporada e nos feriados ele lota, e a BR-101 até lá também",
+    tourDay: "Passeio de dia inteiro: confira na página o ponto de encontro, o horário de saída, se o almoço está incluído e a política de cancelamento por tempo ruim antes de reservar",
     kidsSea: "Com criança no mar: fiquem perto do guarda-vidas, respeitem a bandeira e confiram a balneabilidade do IMA no dia",
     parkNoCar: "Sem carro: confirme antes como chegar ao parque e voltar (traslado ou excursão saindo da cidade)",
     kidsSun: "Sol forte das 10h às 15h: praia cedo e no fim da tarde, almoço e descanso na sombra no meio do dia",

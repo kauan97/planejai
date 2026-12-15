@@ -957,6 +957,14 @@ const inMonths = (p: Candidate, month: number) => {
 const isTreat = (p: { tags: Candidate["tags"] }) => p.tags.amenity === "ice_cream" || p.tags.amenity === "cafe" || /^(ice_cream|acai|coffee_shop|coffee)$/.test(p.tags.cuisine ?? "");
 /** Kind of paid program (tours.json): a program of its own, or a place we have that is one (Ilha do Campeche by boat). */
 const tourOf = (p: { tags: Candidate["tags"] }) => (p.tags["roteirosc:tour"] as TourKind | undefined) ?? null;
+/** Longer than this (min), a paid program takes a whole middle day (tours.json allows up to 240 in one slot). */
+const TOUR_SLOT_MINUTES = 240;
+/** A paid program longer than half a day (tours.json, 14/12/2026): it takes a whole middle day, like the park. */
+// Only our own programs (tours.json `programs`): a place of ours with a booking link (Ilha do Campeche, 5 h) keeps its
+// morning and the lunch after it.
+const wholeDayTour = (p: { id: string; tags: Candidate["tags"] }) => p.tags["roteirosc:experience"] === "tour" && tourOf(p) !== null && (D.drafts.get(p.id)?.duration_minutes.typical ?? 0) > TOUR_SLOT_MINUTES;
+/** Whether a trip has room for one: 3+ days (a middle day), no baby (a whole day out, no nap: the park rule). */
+const wholeDayRoom = (t: TripParams, days: number) => days >= 3 && !t.criancas.some((age) => age < 3);
 const isTour = (p: { tags: Candidate["tags"] }) => p.tags["roteirosc:experience"] === "tour";
 /** "Bar" for a brewery or "Restaurante" for an ice cream shop hid what a swap had changed (ux-critic, 13/12/2026). */
 export function kindLabelOf(p: { kind: Candidate["kind"]; tags?: Candidate["tags"] }, lang: Lang = "pt"): string {
@@ -2091,6 +2099,8 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // per trip in the Vale and the mountains (never on the beach coast), and one brewery tour or tasting for a
   // group of adults; both in an afternoon, the one nearest the lodging. Asked for by name, they come as requests.
   const experienceIds = new Set<string>();
+  /** A whole-day program ticked in "Incluir": it takes the park day (below). */
+  let wholeDayTourId: string | null = null;
   /** The ones the traveler ticked ("Incluir"): they go in before our own classics. */
   const askedExperiences = new Set<string>();
   // Unlike the highlights, also after a "Trocar" (skip): the afternoon it opened must stay, or the days reshuffle.
@@ -2111,9 +2121,10 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     for (const kind of t.inclui) {
       if (!isTourKind(kind)) continue;
       const there = [...highlightIds, ...requestedIds].find((id) => tourOf(byId.get(id) ?? { tags: {} }) === kind);
-      const place = there ? byId.get(there)! : nearestTour(t, kind, base, baseRegion, month, fitCtx, (id) => pinned.has(id) || Boolean(options.skip?.has(id)));
+      const place: Candidate | undefined = there ? byId.get(there)! : nearestTour(t, kind, base, baseRegion, month, fitCtx, (id) => pinned.has(id) || Boolean(options.skip?.has(id)), wholeDayRoom(t, dates.length) && !autoTrip && !wholeDayTourId);
       if (!place) continue;
-      if (!requestedIds.has(place.id)) experienceIds.add(place.id);
+      if (wholeDayTour(place)) wholeDayTourId = place.id;
+      else if (!requestedIds.has(place.id)) experienceIds.add(place.id);
       askedExperiences.add(place.id);
     }
     for (const p of asked) if (p) {
@@ -2160,7 +2171,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // Already placed by an earlier build and pinned ("fixo": any Trocar/Mover pins the whole itinerary) as the
   // first stop of a day: that day stays the park day. Without this, one swap elsewhere turned the park day into
   // a regular day and its pins fell into the wrong slots (the whole day changed; bug of 08/12/2026).
-  const wholeDayIds = new Set([...(D.destination.dayTrips ?? []).map((d) => d.place), ...(D.destination.fullDay ?? []).map((f) => f.place)]);
+  const wholeDayIds = new Set([...(D.destination.dayTrips ?? []).map((d) => d.place), ...(D.destination.fullDay ?? []).map((f) => f.place), ...(D.places.attraction ?? []).filter(wholeDayTour).map((p) => p.id)]);
   const pinnedParkDay = dates.length >= 3 ? pins.findIndex((d, index) => index > 0 && index < dates.length - 1 && d.stops.length > 0 && wholeDayIds.has(d.stops[0] ?? "") && byId.has(d.stops[0]!)) : -1;
   if (pinnedParkDay >= 0) {
     const id = pins[pinnedParkDay]!.stops[0]!;
@@ -2171,13 +2182,15 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     anchoredPark = id;
   }
   const tripId = (D.destination.dayTrips ?? []).map((d) => d.place).find((id) => (requestedIds.has(id) || id === autoTrip) && byId.has(id) && !pinned.has(id));
-  const parkId = tripId ?? (D.destination.fullDay ?? []).map((f) => f.place).find((id) => byId.has(id) && !pinned.has(id));
+  const parks = (D.destination.fullDay ?? []).map((f) => f.place).filter((id) => byId.has(id) && !pinned.has(id));
+  // A park asked for by name comes before a whole-day program; the program before a park we would offer ourselves.
+  const parkId = tripId ?? parks.find((id) => requestedIds.has(id)) ?? (wholeDayTourId && byId.has(wholeDayTourId) && !pinned.has(wholeDayTourId) ? wholeDayTourId : undefined) ?? parks[0];
   if (parkDay < 0 && parkId && dates.length >= 3) {
     const draft = D.drafts.get(parkId);
     const fits = !(draft && draftBlocks(t, draft, fitCtx));
     // A baby (under 3) never gets the park by default: a whole day of lines and sun, no nap (travel-critic, 02/12/2026).
     const baby = t.criancas.some((age) => age < 3);
-    const wanted = requestedIds.has(parkId) || (parkId === autoTrip && fits) || (!tripId && fits && hasKids(t) && !baby && (version.id === "familia" || has(t.lugares, "beach_lively") || t.ocasiao === "friends"));
+    const wanted = requestedIds.has(parkId) || parkId === wholeDayTourId || (parkId === autoTrip && fits) || (!tripId && fits && hasKids(t) && !baby && (version.id === "familia" || has(t.lugares, "beach_lively") || t.ocasiao === "friends"));
     if (wanted) {
       const park = byId.get(parkId)!;
       const candidates = dates.map((date, index) => ({ date, index })).filter(({ index }) => index > 0 && index < dates.length - 1);
@@ -2192,6 +2205,11 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         anchoredPark = parkId;
       }
     }
+  }
+  // A whole-day program visits places of ours (the Urubici tour: Morro da Igreja, Avencal…): not again on another day.
+  for (const id of anchoredPark && wholeDayTour(byId.get(anchoredPark)!) ? (byId.get(anchoredPark)!.tags["roteirosc:covers"] ?? "").split(",").filter(Boolean) : []) {
+    used.add(id);
+    requestedIds.delete(id);
   }
   const anchorAt = new Map<string, string>();
   const anchorUnplaced: string[] = [];
@@ -2327,7 +2345,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         const stop = stops[stops.length - 1]!;
         stop.fullDay = true;
         const trip = dayTripOf(anchoredPark);
-        const lead = trip ? W.dayTrip(trip.town, tripMinutes(trip, baseRegion)) : W.parkDay;
+        const lead = trip ? W.dayTrip(trip.town, tripMinutes(trip, baseRegion)) : wholeDayTour(park) ? W.tourDay : W.parkDay;
         stop.why = [lead, ...stop.why.filter((w) => w !== lead)].slice(0, 4);
         // One drive time on the card: the curated one, not the straight-line estimate of `travel` ("~45 min" next to "~65 min").
         if (trip && stop.travel) stop.travel = { ...stop.travel, minutes: tripMinutes(trip, baseRegion) };
@@ -2404,7 +2422,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       const trip = stop.fullDay ? dayTripOf(stop.place.id) : undefined;
       const anchor =
         stop.fullDay
-          ? trip ? 8 * 60 + tripMinutes(trip, baseRegion) : 9 * 60 + 30 // a day trip: leave at 8h, there after the drive
+          ? trip ? 8 * 60 + tripMinutes(trip, baseRegion) : wholeDayTour(stop.place) ? (tourOf(stop.place) === "adventure" && isHighSeason(month) && D.destination.kind === "beach" ? 7 * 60 + 30 : 8 * 60 + 30) : 9 * 60 + 30 // a day trip: leave at 8h, there after the drive
           : mountainWinter && heights
           ? Math.max(anchorOf(t, stop.slot, ctx.sunsetMin), 10 * 60)
           : mountainWinter && stop.slot === "dinner"
@@ -2423,7 +2441,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (clockMin === null) leaveAt = clock(startMin - (stop.travel?.minutes ?? 0));
       const endMin: number =
         stop.fullDay
-          ? trip ? 15 * 60 + 30 : 17 * 60 // a day trip: head back mid-afternoon, on the road with daylight
+          ? trip ? 15 * 60 + 30 : wholeDayTour(stop.place) ? startMin + D.drafts.get(stop.place.id)!.duration_minutes.typical : 17 * 60 // a day trip: head back mid-afternoon, on the road with daylight
           : stop.role === "sunset" ? Math.max(startMin + 30, ctx.sunsetMin + 20) : summerKids && stop.slot === "morning" ? startMin + 150 : startMin + (stop.role === "tour" || tourOf(stop.place) === "boat" ? (D.drafts.get(stop.place.id)?.duration_minutes.typical ?? durationOf(stop.role, stop.slot)) : stop.role === "meal" || stop.role === "night" || stop.role === "teatime" ? durationOf(stop.role, stop.slot) : draftDuration(D.drafts.get(stop.place.id), durationOf(stop.role, stop.slot)));
       const shortProgram = ctx.last && roadHome && stop.slot === "morning" && !stop.requested;
       const roadDayEnd = shortProgram ? Math.min(endMin, startMin + ROAD_DAY_PROGRAM_MINUTES) : endMin;
@@ -2476,6 +2494,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const fullDayStop = stops.find((s) => s.fullDay);
     const fullDayTrip = fullDayStop ? dayTripOf(fullDayStop.place.id) : undefined;
     if (fullDayTrip) tips.push(fullDayTrip.tip[L]);
+    else if (fullDayStop && wholeDayTour(fullDayStop.place)) tips.push(X.tips.tourDay);
     else if (fullDayStop) {
       tips.push(X.tips.parkDay);
       if (version.local !== "rental_car" && version.local !== "own_car") tips.push(X.tips.parkNoCar);
@@ -2917,10 +2936,10 @@ const BOOKABLE_KM = 3;
  * The program of a kind for this lodging: the nearest; between two about as near, the one with a booking page (the
  * traveler can settle it now). The engine does not know which platform it is nor whether it pays us.
  */
-function nearestTour(t: TripParams, kind: TourKind, base: { geo: LatLng }, baseRegion: string, month: number, ctx: { category: Category; hasCar: boolean; needsEasyAccess: boolean }, out: (id: string) => boolean): Candidate | undefined {
+function nearestTour(t: TripParams, kind: TourKind, base: { geo: LatLng }, baseRegion: string, month: number, ctx: { category: Category; hasCar: boolean; needsEasyAccess: boolean }, out: (id: string) => boolean, wholeDay: boolean): Candidate | undefined {
   const cost = (p: Candidate) => haversineKm(p.geo, base.geo) - (p.tags["roteirosc:book"] ? BOOKABLE_KM : 0);
   return (D.places.attraction ?? [])
-    .filter((p) => tourOf(p) === kind && !out(p.id) && inMonths(p, month) && tourFits(t, p) && inZone(baseRegion, p.region) && haversineKm(p.geo, base.geo) <= TOUR_KM)
+    .filter((p) => tourOf(p) === kind && !out(p.id) && (wholeDay || !wholeDayTour(p)) && inMonths(p, month) && tourFits(t, p) && inZone(baseRegion, p.region) && haversineKm(p.geo, base.geo) <= TOUR_KM)
     .filter((p) => {
       const draft = D.drafts.get(p.id);
       return !(draft && draftBlocks(t, draft, ctx)) && (ctx.hasCar || D.destination.transport.car !== "required");
@@ -2928,7 +2947,7 @@ function nearestTour(t: TripParams, kind: TourKind, base: { geo: LatLng }, baseR
     .sort((a, b) => cost(a) - cost(b) || (a.id < b.id ? -1 : 1))[0];
 }
 
-export type TourOffer = { kind: TourKind; id: string; name: string };
+export type TourOffer = { kind: TourKind; id: string; name: string; wholeDay: boolean };
 /** One paid program offered after the itinerary is ready, like the day trip (which comes first). */
 const TOUR_INTERESTS: Record<TourKind, readonly string[]> = { boat: ["beach_lively", "beach_quiet", "nature"], adventure: ["nature"], guided_tour: ["culture"] };
 /** Cold months: no boat offered by us (asked for, it still comes in). */
@@ -2944,8 +2963,8 @@ export function tourOffer(t: TripParams, version: Version, itinerary: Itinerary)
   for (const kind of ["boat", "adventure", "guided_tour"] as const) {
     if (inTrip.includes(kind) || t.inclui.includes(kind) || (kind === "boat" && COLD_SEA_MONTHS.includes(month))) continue;
     if (t.lugares.length && !TOUR_INTERESTS[kind].some((i) => (t.lugares as readonly string[]).includes(i))) continue;
-    const place = nearestTour(t, kind, base, version.region, month, ctx, () => false);
-    if (place) return { kind, id: place.id, name: place.name };
+    const place = nearestTour(t, kind, base, version.region, month, ctx, () => false, wholeDayRoom(t, itinerary.days.length) && !itinerary.days.some((d) => d.stops.some((s) => s.fullDay)));
+    if (place) return { kind, id: place.id, name: place.name, wholeDay: wholeDayTour(place) };
   }
   return null;
 }

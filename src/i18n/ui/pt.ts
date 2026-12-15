@@ -439,6 +439,7 @@ export const ui = {
         adventure: "Entra numa manhã ou tarde do roteiro. Depende do tempo; valor e regras, confira antes de ir.",
         guided_tour: "Entra numa manhã ou tarde do roteiro. Escolha a saída e reserve antes.",
       },
+      wholeDay: "Ocupa um dia inteiro no meio da viagem. Depende do tempo; valor, saída e o que está incluído, confira antes de reservar.",
     },
     budget: "Orçamento",
     longTrip: (time: string) => `Viagem longa (~${time}): saia na véspera ou pule o primeiro programa`,

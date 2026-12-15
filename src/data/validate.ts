@@ -311,6 +311,7 @@ function validateTours(dir: string, candidateIds: Set<string> | null, issues: Is
   for (const id of duplicates([...file.programs, ...file.links].map((e) => e.id))) issues.push({ file: TOURS_FILE, message: `id duplicado: ${id}` });
   for (const p of file.programs) if (candidateIds?.has(p.id)) issues.push({ file: TOURS_FILE, message: `${p.id}: já é um lugar nosso (use links)` });
   const experiences = existsSync(join(dir, EXPERIENCES_FILE)) ? new Set((readJson(join(dir, EXPERIENCES_FILE)) as { items: { id: string }[] }).items.map((e) => e.id)) : new Set<string>();
+  for (const p of file.programs) for (const id of p.covers ?? []) if (candidateIds && !candidateIds.has(id)) issues.push({ file: TOURS_FILE, message: `${p.id}: covers ${id} não existe nos dados` });
   for (const l of file.links) if (candidateIds && !candidateIds.has(l.id) && !experiences.has(l.id)) issues.push({ file: TOURS_FILE, message: `${l.id}: não existe nos dados` });
 }
 

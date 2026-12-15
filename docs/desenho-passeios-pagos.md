@@ -62,3 +62,12 @@ Um ponto a decidir: a regra do produto diz que **negócio nunca paga para aparec
 1. Links de reserva nas atrações com ingresso que já temos.
 2. Schema, validação e os ~20 programas da tabela, conferidos um a um.
 3. Oferta no roteiro; depois, as opções em "Incluir".
+
+## Passeios de mais de 4 horas (14/12/2026)
+
+- `duration_minutes` vai até 720. Acima de 240 min, um programa nosso (`programs`, nunca um `link`) ocupa um dia inteiro no meio da viagem pelo mesmo caminho do dia de parque (`parkDay`/`anchoredPark`, `stop.fullDay`): nunca na chegada nem na volta, só com 3 dias ou mais e sem bebê (menos de 3 anos).
+- Só entra se a pessoa marcar o tipo em "Incluir" ou aceitar a oferta do Resumo (o cartão diz "Ocupa um dia inteiro no meio da viagem"). Parque pedido pelo nome ganha do passeio, e o passeio ganha do parque que o motor ofereceria sozinho. Bate-volta (`dayTrips`) ganha de tudo.
+- Horário: saída às 8h30, ou às 7h30 para trilha (`adventure`) no verão de praia (travel-critic). O fim é a duração da página. Depois, jantar perto da hospedagem. Dica fixa do dia: conferir o ponto de encontro, a saída, o almoço e o cancelamento por tempo ruim.
+- `covers`: os lugares nossos que o passeio visita saem dos outros dias (o tour de Urubici tira Morro da Igreja, Avencal, Véu de Noiva, Belvedere e Inscrições Rupestres).
+- Programas: barco pirata saindo da ponte Hercílio Luz e trilha guiada à Lagoinha do Leste (14+) em Florianópolis; tour completo por Urubici. Fonte: página da Civitatis (13/12/2026) e o ponto de partida no OSM.
+- Ficaram de fora: excursões para outra cidade (conflitam com cidades combinadas), safári de Bombinhas (12 h, avaliação de 2023), mergulho no Arvoredo (embarque em Floripa, sem segunda fonte), tour do vinho de São Joaquim (vinícolas não nomeadas).

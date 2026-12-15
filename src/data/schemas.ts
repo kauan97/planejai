@@ -805,7 +805,8 @@ export const pickKind = (type: z.infer<typeof Pick>["type"]) => (type === "bar" 
  * Paid programs (docs/desenho-passeios-pagos.md, 13/12/2026): a boat, a guided walk or an adventure is not a map point,
  * so OSM has none. `programs` become places of the app (the point is where it starts, with its own source); `links` give
  * a kind and/or a booking page to a place we already have. Never a price, a seat or a rating: the page says it.
- * Only programs of up to half a day: longer ones do not fit a slot of the day yet.
+ * Up to half a day (240 min) a program takes one slot; a longer one (14/12/2026) takes a whole middle day, like the
+ * park day, and `covers` lists the places of ours it visits, so the rest of the trip does not repeat them.
  */
 export const TOUR_TYPES = ["boat", "adventure", "guided_tour"] as const;
 export const TourType = z.enum(TOUR_TYPES);
@@ -817,7 +818,9 @@ export const TourProgram = z
     type: TourType,
     name: z.string().min(5).max(60),
     geo: z.object({ lat: z.number(), lng: z.number() }),
-    duration_minutes: z.number().int().min(30).max(240),
+    duration_minutes: z.number().int().min(30).max(720),
+    /** Places of ours the program visits (a whole-day tour): kept off the other days. */
+    covers: z.array(Slug).min(1).optional(),
     slots: z.array(z.enum(["morning", "afternoon"])).min(1),
     months: z.array(z.number().int().min(1).max(12)).min(1).optional(),
     min_age: z.number().int().min(0).max(17).nullable(),

@@ -191,6 +191,7 @@ export const es: DomainText = {
     nightclub: "El boliche que pidieron, el más cerca del alojamiento",
     nightclubAge: "La agenda cambia según la temporada: fijate la fiesta de la noche, la entrada y la edad mínima en el sitio o en Instagram, y llevá documento con foto",
     parkDay: "Día entero en el parque: llegada sugerida cerca de la apertura y almuerzo adentro",
+    tourDay: "Paseo de día entero: ocupa todo el día, y la cena queda cerca del alojamiento",
     dayTrip: (town: string, minutes: number) => `Excursión de un día a ${town}: ~${minutes >= 90 ? `${Math.floor(minutes / 60)}h${String(minutes % 60).padStart(2, "0")}` : `${minutes} min`} de auto por trayecto (estimación), día entero`,
     requested: (region: string) => `Lo pediste: el resto del día se armó cerca (${region})`,
     trail: ["Te gustan los senderos y la naturaleza", "Salí temprano: el sendero pide luz de día para volver"],
@@ -256,6 +257,7 @@ export const es: DomainText = {
     proposal: (time: string, dinner: string | null) =>
       `Día de la propuesta: llegá al mirador unos 30 min antes de el atardecer (${time}) y ${dinner ? `reservá la cena en ${dinner} con anticipación` : "reservá una cena cerca del alojamiento con anticipación"}`,
     parkDay: "El parque no siempre abre todos los días: confirmá en el sitio oficial los días, el horario y la entrada antes de comprar. En temporada y feriados se llena, y la BR-101 hasta allá también",
+    tourDay: "Paseo de día entero: revisá en la página el punto de encuentro, el horario de salida, si el almuerzo está incluido y la política de cancelación por mal tiempo antes de reservar",
     kidsSea: "Con chicos en el mar: quédense cerca del guardavidas, respeten la bandera y revisen la balneabilidad del IMA ese día",
     parkNoCar: "Sin auto: confirmá antes cómo llegar al parque y volver (traslado o excursión desde la ciudad)",
     kidsSun: "Sol fuerte de 10 a 15 h: playa temprano y a la tarde, almuerzo y descanso a la sombra al mediodía",

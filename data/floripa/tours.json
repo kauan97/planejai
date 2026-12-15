@@ -1,67 +1,130 @@
 {
- "checked_at": "2026-12-13",
- "programs": [
-  {
-   "id": "free-tour-centro-de-florianopolis",
-   "type": "guided_tour",
-   "name": "Free tour a pé pelo Centro",
-   "geo": {
-    "lat": -27.597897,
-    "lng": -48.551861
-   },
-   "duration_minutes": 120,
-   "slots": [
-    "morning",
-    "afternoon"
-   ],
-   "min_age": null,
-   "wheelchair": false,
-   "pet": true,
-   "why": "Caminhada guiada pelo Centro histórico, em grupo pequeno; no fim, cada um dá a gorjeta que achar justa.",
-   "book": "https://www.civitatis.com/br/florianopolis/free-tour-florianopolis/",
-   "sources": [
+  "checked_at": "2026-12-13",
+  "programs": [
     {
-     "type": "manual",
-     "ref": "https://www.civitatis.com/br/florianopolis/free-tour-florianopolis/",
-     "fetched_at": "2026-12-13"
+      "id": "free-tour-centro-de-florianopolis",
+      "type": "guided_tour",
+      "name": "Free tour a pé pelo Centro",
+      "geo": {
+        "lat": -27.597897,
+        "lng": -48.551861
+      },
+      "duration_minutes": 120,
+      "slots": [
+        "morning",
+        "afternoon"
+      ],
+      "min_age": null,
+      "wheelchair": false,
+      "pet": true,
+      "why": "Caminhada guiada pelo Centro histórico, em grupo pequeno; no fim, cada um dá a gorjeta que achar justa.",
+      "book": "https://www.civitatis.com/br/florianopolis/free-tour-florianopolis/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.civitatis.com/br/florianopolis/free-tour-florianopolis/",
+          "fetched_at": "2026-12-13"
+        },
+        {
+          "type": "osm",
+          "ref": "way/454467255",
+          "fetched_at": "2026-12-13"
+        }
+      ],
+      "max_group": 6
     },
     {
-     "type": "osm",
-     "ref": "way/454467255",
-     "fetched_at": "2026-12-13"
-    }
-   ],
-   "max_group": 6
-  }
- ],
- "links": [
-  {
-   "id": "ilha-do-campeche",
-   "type": "boat",
-   "book": "https://www.civitatis.com/br/florianopolis/passeio-barco-ilha-campeche/",
-   "sources": [
-    {
-     "type": "manual",
-     "ref": "https://www.civitatis.com/br/florianopolis/passeio-barco-ilha-campeche/",
-     "fetched_at": "2026-12-13"
-    }
-   ]
-  },
-  {
-   "id": "ilha-de-anhatomirim",
-   "type": "boat",
-   "sources": [
-    {
-     "type": "manual",
-     "ref": "https://en.guiafloripa.com.br/tourism/florianopolis-tours/schooner-trips",
-     "fetched_at": "2026-12-13"
+      "id": "barco-pirata-da-ponte-hercilio-luz",
+      "type": "boat",
+      "name": "Barco pirata pelas baías, saindo da ponte",
+      "geo": {
+        "lat": -27.594555,
+        "lng": -48.562825
+      },
+      "duration_minutes": 360,
+      "slots": [
+        "morning"
+      ],
+      "min_age": null,
+      "wheelchair": false,
+      "pet": false,
+      "why": "Dia inteiro de barco pelas baías da ilha, saindo do cais sob a ponte Hercílio Luz, com paradas para banho.",
+      "book": "https://www.civitatis.com/br/florianopolis/passeio-barco-pirata-florianopolis/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.civitatis.com/br/florianopolis/passeio-barco-pirata-florianopolis/",
+          "fetched_at": "2026-12-13"
+        },
+        {
+          "type": "osm",
+          "ref": "node/2905016924",
+          "fetched_at": "2026-12-14"
+        }
+      ]
     },
     {
-     "type": "manual",
-     "ref": "https://www.acif.org.br/?p=10921",
-     "fetched_at": "2026-12-13"
+      "id": "trilha-guiada-lagoinha-do-leste",
+      "type": "adventure",
+      "name": "Trilha guiada à Lagoinha do Leste",
+      "geo": {
+        "lat": -27.781815,
+        "lng": -48.50811
+      },
+      "duration_minutes": 360,
+      "slots": [
+        "morning"
+      ],
+      "min_age": 14,
+      "wheelchair": false,
+      "pet": false,
+      "covers": [
+        "praia-da-lagoinha-do-leste"
+      ],
+      "why": "Trilha difícil com guia até a Lagoinha do Leste, saindo do Pântano do Sul, para quem não quer ir sozinho.",
+      "book": "https://www.civitatis.com/br/florianopolis/trilha-parque-natural-lagoinha-leste/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.civitatis.com/br/florianopolis/trilha-parque-natural-lagoinha-leste/",
+          "fetched_at": "2026-12-13"
+        },
+        {
+          "type": "osm",
+          "ref": "way/172026025",
+          "fetched_at": "2026-12-14"
+        }
+      ]
     }
-   ]
-  }
- ]
+  ],
+  "links": [
+    {
+      "id": "ilha-do-campeche",
+      "type": "boat",
+      "book": "https://www.civitatis.com/br/florianopolis/passeio-barco-ilha-campeche/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.civitatis.com/br/florianopolis/passeio-barco-ilha-campeche/",
+          "fetched_at": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "ilha-de-anhatomirim",
+      "type": "boat",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://en.guiafloripa.com.br/tourism/florianopolis-tours/schooner-trips",
+          "fetched_at": "2026-12-13"
+        },
+        {
+          "type": "manual",
+          "ref": "https://www.acif.org.br/?p=10921",
+          "fetched_at": "2026-12-13"
+        }
+      ]
+    }
+  ]
 }

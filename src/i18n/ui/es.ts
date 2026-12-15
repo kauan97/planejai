@@ -436,6 +436,7 @@ export const ui: UiText = {
         adventure: "Ocupa una mañana o una tarde del itinerario. Depende del tiempo; valor y reglas, revisalos antes de ir.",
         guided_tour: "Ocupa una mañana o una tarde del itinerario. Elegí la salida y reservá antes.",
       },
+      wholeDay: "Ocupa un día entero en el medio del viaje. Depende del tiempo; valor, salida y qué incluye, revisalos antes de reservar.",
     },
     budget: "Presupuesto",
     longTrip: (time: string) => `Viaje largo (~${time}): salí el día anterior o salteá la primera actividad`,

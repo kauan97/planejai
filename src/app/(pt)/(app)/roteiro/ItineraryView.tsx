@@ -5333,7 +5333,7 @@ function TourCard({
       id="passeio-titulo"
       storageKey={`planejai:passeio:${destino}:${offer.id}`}
       title={P.title(offer.name)}
-      lines={[P.body[offer.kind]]}
+      lines={[offer.wholeDay ? P.wholeDay : P.body[offer.kind]]}
       addLabel={t.itinerary.dayTrip.addAria(offer.name)}
       href={addHref(offer.kind)}
     />

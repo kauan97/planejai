@@ -81,3 +81,58 @@ describe("paid programs (docs/desenho-passeios-pagos.md)", () => {
     }
   });
 });
+
+describe("whole-day programs (over 4 h, 14/12/2026)", () => {
+  const LONG = [
+    ["urubici", "guided_tour", "tour-completo-por-urubici"],
+    ["florianopolis", "adventure", "trilha-guiada-lagoinha-do-leste"],
+  ] as const;
+  const dayOf = (t: TripParams, id: string) => build(t).it.days.find((d) => d.stops.some((s) => s.place.id === id));
+
+  it.each(LONG)("%s: the %s takes a whole middle day, from the morning, with the tip to check the page", (destino, kind, id) => {
+    const t = trip({ destino, inclui: [kind], adultos: 2, criancas: [] });
+    const { it: plan } = build(t);
+    const index = plan.days.findIndex((d) => d.stops.some((s) => s.place.id === id));
+    expect(index, destino).toBeGreaterThan(0);
+    expect(index).toBeLessThan(plan.days.length - 1);
+    const day = plan.days[index]!;
+    const stop = day.stops.find((s) => s.place.id === id)!;
+    expect(stop.fullDay).toBe(true);
+    expect(stop.slot).toBe("morning");
+    expect(day.stops.map((s) => s.slot)).not.toContain("lunch");
+    expect(day.stops.map((s) => s.slot)).not.toContain("afternoon");
+    expect(stop.end >= "13:30").toBe(true);
+    expect(day.tips.join(" ")).toMatch(/ponto de encontro/);
+  });
+
+  it("the Urubici tour's stops are not repeated on another day", () => {
+    const { it: plan } = build(trip({ destino: "urubici", inclui: ["guided_tour"], dias: 5 }));
+    const ids = plan.days.flatMap((d) => d.stops.map((s) => s.place.id));
+    expect(ids).toContain("tour-completo-por-urubici");
+    for (const id of ["morro-da-igreja", "cascata-do-avencal", "belvedere", "inscricoes-rupestres", "cascata-veu-de-noiva"]) expect(ids).not.toContain(id);
+  });
+
+  it("no room for a whole day: 2-day trip or a baby, never the long one", () => {
+    expect(dayOf(trip({ destino: "urubici", inclui: ["guided_tour"], dias: 2 }), "tour-completo-por-urubici")).toBeUndefined();
+    expect(dayOf(trip({ destino: "urubici", inclui: ["guided_tour"], criancas: [1] }), "tour-completo-por-urubici")).toBeUndefined();
+  });
+
+  it("the guided trail needs 14 years, as its page says", () => {
+    expect(dayOf(trip({ destino: "florianopolis", inclui: ["adventure"], criancas: [10] }), "trilha-guiada-lagoinha-do-leste")).toBeUndefined();
+  });
+
+  it("a long program pinned by a swap stays the whole day", () => {
+    const t = trip({ destino: "urubici", inclui: ["guided_tour"] });
+    const { version, it: plan } = build(t);
+    const pins = plan.days.map((d) => ({ stops: d.stops.map((s) => s.place.id) }));
+    const again = buildItinerary(t, version, { today: "2026-12-14", pins } as Parameters<typeof buildItinerary>[2]);
+    const stop = again.days.flatMap((d) => d.stops).find((s) => s.place.id === "tour-completo-por-urubici");
+    expect(stop?.fullDay).toBe(true);
+  });
+});
+
+it("a whole-day trail in the beach summer leaves at 7h30 (travel-critic, 14/12/2026)", () => {
+  const { it: plan } = build(trip({ destino: "florianopolis", inclui: ["adventure"], mes: 1 }));
+  const stop = plan.days.flatMap((d) => d.stops).find((s) => s.place.id === "trilha-guiada-lagoinha-do-leste")!;
+  expect(stop.start).toBe("07:30");
+});
