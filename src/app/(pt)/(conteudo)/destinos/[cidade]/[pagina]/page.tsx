@@ -4,7 +4,7 @@ import { PhotoCredit } from "../../PhotoCredit";
 import { readingMinutes } from "@/content/reading";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ORGANIZATION, PERSON, publicRobots, SITE, OG_IMAGE } from "@/app/site";
+import { INSTAGRAM, ORGANIZATION, PERSON, publicRobots, SITE, OG_IMAGE } from "@/app/site";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { areaName, CONTENT_PAGES, contentPath, findContent, findPlacePage, hasHub, hasPlacePage, hubPath, GUIDES_PATH, isStatePage, PLACE_PAGES, placePagePath, relatedPages, guideKind } from "@/content/pages";
 import { PlaceView } from "./PlaceView";
@@ -267,6 +267,16 @@ export default async function ContentPageView({ params }: { params: Params }) {
           </div>
         )}
       </GuideSlider>
+      {/* Instagram (tech lead, 15/12/2026, after ux/seo/product review): one text line after the internal links,
+          no embed, no promise of frequency. */}
+      <p className={s.socialLine}>
+        Dicas de {areaName(page.destino)} no Instagram:{" "}
+        <a href={INSTAGRAM.url} target="_blank" rel="me noopener noreferrer" className={s.extLink}>
+          {INSTAGRAM.handle}
+          <InlineIcon name="externalLink" size={13} strokeWidth={2} />
+          <span className={s.srOnly}> (Instagram do Roteiro SC, abre em nova aba)</span>
+        </a>
+      </p>
       {/* Closed by default (tech lead, 06/12/2026): the list stays in the HTML, one tap to open. */}
       <details className={`${s.details} ${s.contentSources}`}>
         <summary>

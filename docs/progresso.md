@@ -38,6 +38,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 15/12/2026 | Estratégia de Instagram aprovada, link do Instagram nos guias e no PDF, evento `guia` para visitas vindas do Instagram. Marketing continua em 50% | O critério "estratégia" já contava; "vídeos publicados" e "calendário rodando" só viram com posts no ar |
 | 14/12/2026 | Espanhol: de 29% para 43% | "Contá tu viaje" no ar na home em espanhol, com as mesmas regras do português e testes próprios (E4) |
 | 14/12/2026 | Passeios de mais de 4 horas (dia inteiro) e "na dúvida, remover". As porcentagens de motor e dados não mudam | Nenhum critério virou: a estrutura das praias segue em aberto |
 | 14/12/2026 | Dados: ~105 casas novas e refeições em lugar conferido de 86% para 90% (Florianópolis, de 64% para 85%). Infra: deploy diário provado numa rodada completa. As porcentagens não mudam | A publicação diária já contava como feita; reputação não é critério da lista |

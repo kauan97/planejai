@@ -77,6 +77,42 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - O Cloudflare Web Analytics e o Search Console não podem ser apagados: ao lê-los, considerar só a partir de 15/12/2026.
 - **Aparelhos do tech lead fora das métricas:** abrir qualquer página com `?interno=1` (ex.: `roteirosc.com.br/?interno=1`) marca o navegador no `localStorage` (`planejai:interno`), e ele deixa de enviar funil, reportes, avaliações e votos nos guias (`isInternal` em `track.ts`; a caixa de avaliação finge o envio). `?interno=0` desmarca. Vale por navegador: marcar celular, PC e cada navegador. O Cloudflare Web Analytics continua contando.
 
+### 15/12/2026 (2): agente `social-strategist` e estratégia de Instagram
+- Pedido do tech lead: ganhar alcance e seguidores no Instagram (@roteiro_sc, quase zero seguidores). Restrições: conta sem rosto e sem voz própria (voz Gemini Autonoe, fotos licenciadas, tela do app), 8 h ou mais por semana.
+- Diagnóstico: o `docs/plano-videos.md` foi feito para levar visitas ao site (demos do app). Demo de ferramenta não dá motivo para seguir. A conta precisa de conteúdo útil sobre SC em séries, com o app como desfecho.
+- Criado `.claude/agents/social-strategist.md`: cuida do jogo dentro da plataforma (formatos, sinais de distribuição, ganchos, cadência, perfil, colabs, Insights). O `marketing-strategist` continua com canais e funil.
+- Estratégia em `docs/marketing/estrategia-instagram.md`.
+- Debate (mesmo dia): `ux-critic`, `marketing-strategist`, `seo-critic`, `product-critic` e `travel-critic` criticaram (`docs/marketing/debate-instagram.md`), o `social-strategist` replicou e o tech lead aprovou as 6 decisões:
+  - 4 posts por semana (1 animação "Dia pronto", 2 carrosséis, 1 drone com informação), ~8,3 h, e a semana 0 com o template da animação;
+  - drone só com clipe autorizado, e nada no Parna São Joaquim até resposta escrita do ICMBio;
+  - métricas: envios por alcance e roteiros `ig-*` com o mesmo peso; `via` por série; decisão firme no dia 60 (13/02);
+  - evento `guia` só quando o `via` da sessão começa com `ig-` (beacon dentro do `VIA_SCRIPT`);
+  - link do Instagram no fim do guia (depois de "Mais guias") e no rodapé do PDF;
+  - guias de janeiro e fevereiro pedidos ao `copywriter`, a partir de 04/01.
+
+- Implementado (local, sem commit):
+  - **fim de cada guia:** uma linha depois de "Mais guias": "Dicas de {cidade} no Instagram: @roteiro_sc" (`INSTAGRAM` em `site.ts`, `.socialLine`, alvo de 44 px);
+  - **rodapé do PDF:** " · Instagram @roteiro_sc";
+  - **evento `guia`:** sai do `VIA_SCRIPT` (agora em `src/app/_root/via-script.ts`, com teste) só quando o `via` da sessão começa com `ig-`, uma vez por página e aba; o `detail` é `guia-<slug>`, e `npm run metrics` mostra as visitas por `via`;
+  - **testes:** 991 de 991 passando, typecheck ok e `qa:layout` dos guias com 72 de 72 telas sem problema.
+- **Consulta ao ICMBio:** o rascunho está em `docs/marketing/consulta-icmbio-drone.md`; o tech lead envia.
+- **Guias de janeiro e fevereiro:** pedidos ao `copywriter`, com a pauta em `docs/marketing/pauta-guias-jan-fev-2027.md`.
+- **Carnaval 2027 fora de Floripa:** 3 guias já na fila (Bombinhas 04/01, BC e Itapema 05/01, Garopaba e Rosa 06/01).
+  - O `travel-critic` conferiu os fatos e as correções foram aplicadas: a Ferrugem sem desfile de blocos; a abertura de BC "adiada", não cancelada; saíram as ruas 307–313 de Itapema, o "concurso de fantasias", a Laranjeiras como praia calma e o "toda a programação gratuita".
+  - Os outros 6 guias da pauta ficam para as próximas sessões. Os de fevereiro e março pedem `fevereiro` e `marco` em `SEASONS`.
+  - Sem página própria para a TPA: o valor muda a cada temporada.
+  - Testes: 1006 de 1006, typecheck e `data:validate` ok.
+
+### 15/12/2026 (3): CLAUDE.md enxuto e regras de economia de tokens
+- O CLAUDE.md passou de 69 KB para ~18 KB: só regras e decisões vigentes. A versão longa está em `docs/arquivo/CLAUDE-completo-2026-12-15.md`.
+- Seção nova "Economia de sessão e tokens":
+  - só os revisores pertinentes, com entrada resumida;
+  - uma rodada de crítica e uma de réplica;
+  - agente novo com resumo, em vez de retomar o antigo;
+  - folha de contato para revisar imagens;
+  - logs e arquivos lidos só no trecho que interessa.
+- Revisão por tamanho da entrega: pequena, visual ou maior.
+
 ### 14/12/2026 (4): na dúvida, remover; passeios de dia inteiro; "Contá tu viaje" (fim da sessão, tudo na `main`)
 
 Pedido do tech lead: "se tivermos dúvidas, podemos remover… seguir com passeios de mais de 4 horas e espanhol completo. Cidade nova, só depois de validar as atuais." A sessão terminou com tudo commitado e enviado para a `main` (o deploy sai na próxima rodada do `publicar-guias.yml` ou num `npm run deploy` manual).

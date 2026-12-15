@@ -80,6 +80,13 @@ describe("content pages: quality gate", () => {
     for (const p of CONTENT_PAGES) expect(guideKind(p).label, p.pagina).not.toBe("Guia");
   });
 
+  it("queued guide kinds from the Jan–Feb 2027 pauta get their own badge", () => {
+    expect(guideKind({ pagina: "fevereiro" }).label).toBe("Fevereiro");
+    expect(guideKind({ pagina: "marco" }).label).toBe("Março");
+    expect(guideKind({ pagina: "saindo-de-florianopolis" }).label).toBe("Saindo de Florianópolis");
+    expect(guideKind({ pagina: "saindo-de-balneario-camboriu" }).label).toBe("Saindo de Balneário Camboriú");
+  });
+
   it("every file in content/ is published through pages.ts and matches its path", () => {
     // content/hubs holds the hub texts (CityHubContent), checked below.
     const files = readdirSync("content").filter((dir) => dir !== "hubs" && dir !== "lugares").flatMap((dir) => readdirSync(join("content", dir)).map((f) => join("content", dir, f)));

@@ -688,6 +688,7 @@ export const ui: UiText = {
     dayMapLink: "abrir la ruta en Google Maps",
     dayMapQr: "o apuntá la cámara al código",
     makeYours: "¿Querés armar tu viaje? Armar el itinerario es gratis en ",
+    instagram: " · Instagram ",
     credits: "Datos © colaboradores de OpenStreetMap (ODbL). Fuentes y créditos de fotos: roteirosc.com.br/es/creditos. Los precios son ejemplos, no cotizaciones.",
   },
   tour: {

@@ -9,7 +9,7 @@
  * "quiz" (each question shown, its number in the detail), "sugestoes" (the versions were shown) and "escolha" (one was
  * opened, its position in the detail), since 13/12/2026: where people leave between the form and the itinerary.
  */
-export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal"] as const;
+export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal", "guia"] as const;
 export type TrackEvent = (typeof EVENTS)[number];
 
 /** sessionStorage key written by VIA_SCRIPT (RootDocument) on landing. */

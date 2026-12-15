@@ -81,3 +81,9 @@ try {
 } catch {
   console.log("\n(feedback ainda não existe neste banco: rode as migrations)");
 }
+
+// Guide and hub visits that came from Instagram (event "guia", only sent when via starts with "ig-", 15/12/2026).
+const guides = run(`SELECT via, SUM(n) AS n FROM events WHERE event='guia' AND day >= date('now','-28 day') GROUP BY via ORDER BY n DESC`);
+console.log("\nGuias visitados vindos do Instagram (28 dias):");
+if (guides.length === 0) console.log("  nenhum ainda");
+else for (const r of guides) console.log(`  ${r.via.padEnd(24)} ${r.n}`);

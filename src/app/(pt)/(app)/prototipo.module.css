@@ -8012,6 +8012,19 @@
   color: var(--brand);
 }
 
+/* "Dicas de X no Instagram" at the end of a guide: one quiet line, 44 px tap target. */
+.socialLine {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.socialLine a {
+  display: inline-block;
+  padding-block: 11px; /* 44 px tap target without breaking the line */
+  font-weight: 600;
+}
+
 .extLink svg {
   display: inline;
   margin-left: 4px;

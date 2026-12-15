@@ -155,7 +155,7 @@ import {
 import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip } from "./PersonalizeTip";
 import { track, reportPlace, timeToItinerary } from "../_ui/track";
-import { SITE } from "@/app/site";
+import { INSTAGRAM, SITE } from "@/app/site";
 
 /** Same title pattern the public pages will use ("Roteiro de 4 dias em Florianópolis com crianças"). */
 export function itineraryTitle(raw: RawSearchParams, t: UiText): string {
@@ -3986,6 +3986,8 @@ function PrintView({
           <a href={`${SITE.url}${lang === "es" ? "/es" : "/"}?via=pdf`}>
             roteirosc.com.br
           </a>
+          {P.instagram}
+          <a href={INSTAGRAM.url}>{INSTAGRAM.handle}</a>
         </p>
         <p>{P.credits}</p>
       </footer>

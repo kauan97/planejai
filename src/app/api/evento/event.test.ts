@@ -34,6 +34,10 @@ describe("booking clicks", () => {
     expect(readEvent({ e: "reserva", d: "email@x.com" }, H, "roteirosc.com.br")?.detail).toBeNull();
     expect(readEvent({ e: "pdf", d: "hospedagem-booking" }, H, "roteirosc.com.br")?.detail).toBeNull();
   });
+  it("a guide visit from Instagram keeps only the page slug as detail (15/12/2026)", () => {
+    expect(readEvent({ e: "guia", destino: "florianopolis", via: "ig-vento", d: "guia-lado-da-ilha-vento" }, H, "roteirosc.com.br")).toEqual({ event: "guia", destino: "florianopolis", via: "ig-vento", detail: "guia-lado-da-ilha-vento" });
+    expect(readEvent({ e: "guia", d: "Fulano" }, H, "roteirosc.com.br")?.detail).toBeNull();
+  });
   it("the steps before the itinerary: question number and position of the version, nothing else (13/12/2026)", () => {
     expect(readEvent({ e: "quiz", destino: "bombinhas", d: "pergunta-2" }, H, "roteirosc.com.br")).toMatchObject({ event: "quiz", detail: "pergunta-2" });
     expect(readEvent({ e: "sugestoes", destino: "bombinhas" }, H, "roteirosc.com.br")).toMatchObject({ event: "sugestoes", detail: null });

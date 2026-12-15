@@ -34,7 +34,9 @@ export function readEvent(body: unknown, headers: Headers, siteHost: string): { 
         ? d
         : e === "roteiro" && /^tempo-(0-1|1-2|2-5|5-mais)$/.test(d)
           ? d
-          : (e === "quiz" && /^pergunta-[1-9]$/.test(d)) || (e === "escolha" && /^versao-[1-4]$/.test(d))
+          : e === "guia" && /^guia-[a-z0-9-]{2,60}$/.test(d)
+            ? d
+            : (e === "quiz" && /^pergunta-[1-9]$/.test(d)) || (e === "escolha" && /^versao-[1-4]$/.test(d))
             ? d
             : null;
   return { event: e as TrackEvent, destino: dest, via: v, detail };

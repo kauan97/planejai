@@ -1,0 +1,146 @@
+{
+  "destino": "garopaba",
+  "pagina": "carnaval",
+  "tipo": "como-se-preparar",
+  "title": "Carnaval 2027 em Garopaba e na Praia do Rosa: festa e sossego",
+  "description": "Carnaval 2027 em Garopaba e na Praia do Rosa: blocos no Centro e na Gamboa em 2026, o CarnaKids, festas pagas no Rosa e onde descansar.",
+  "h1": "Carnaval 2027 em Garopaba e na Praia do Rosa: onde é a festa e onde dá para descansar",
+  "queryAlvo": "carnaval 2027 garopaba",
+  "publicadoEm": "2027-01-06",
+  "revisadoEm": "2026-12-15",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "InfoMoney: quando é o Carnaval de 2027 (terça-feira, 9 de fevereiro; não é feriado nacional, e a folga depende de decretos e do empregador)",
+      "url": "https://www.infomoney.com.br/brasil/quando-e-carnaval-2027/",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "SC Todo Dia (12/02/2026): Carnaval de Garopaba de 13 a 17/02/2026, com Centro, Gamboa e Praia da Ferrugem; expectativa de mais de 150 mil foliões, mais de 20 mil no desfile de cerca de dez blocos no Centro no sábado, mais de 25 mil na Gamboa e mais de 50 mil circulando na Ferrugem; CarnaKids no Centro e na Praia Central",
+      "url": "https://sctd.com.br/geral/carnaval-de-garopaba-deve-receber-150-mil-pessoas-em-cinco-dias-de-festa/",
+      "consultadoEm": "2026-12-15",
+      "validoAte": "2027-02-01"
+    },
+    {
+      "nome": "Rádio Estação Garopaba (12/02/2026): programação do Carnaval 2026, com o Centro nos cinco dias, a Gamboa no domingo e na segunda, carnaval infantil na Praça Governador Ivo Silveira no domingo e na Praia Central na terça",
+      "url": "https://radioestacaogaropaba.com/carnaval-garopaba-2026-confira-a-programacao-completa-no-centro-e-na-gamboa/",
+      "consultadoEm": "2026-12-15",
+      "validoAte": "2027-02-01"
+    },
+    {
+      "nome": "Visite Garopaba, site oficial de turismo: Carnaval 2026 em Garopaba",
+      "url": "https://visitegaropaba.tur.br/en/blocos-praia-e-festa-vem-ver-como-sera-o-carnaval-2026-em-garopaba/",
+      "consultadoEm": "2026-12-15",
+      "validoAte": "2027-02-01"
+    },
+    {
+      "nome": "Sympla: pacote de eventos com abadá do Carnaval 2026 numa casa de festas da Praia do Rosa, de 14 a 17/02/2026 (evento privado e pago, encerrado)",
+      "url": "https://www.sympla.com.br/evento/lgc/3204021",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Viagens e Caminhos: praias de Garopaba (Praia Central de mar calmo; Ferrugem a 7 km do centro; Praia do Rosa pertence a Imbituba)",
+      "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Motiva ViaCosteira (23/01/2026): BR-101 Sul/SC, entre Paulo Lopes e Passo de Torres, com recomendação de viajar antes das 8h ou depois das 19h nos dias de pico do verão",
+      "url": "https://rodovias.motiva.com.br/costeira/noticias/2026/janeiro/fluxo-na-br-101-sul-sc-continua-intenso-durante-os-primeiros-dia/",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "NSC Total (17/04/2024): fila de mais de 30 km na BR-101 no Morro dos Cavalos, em Palhoça, com a pista reduzida para obras depois de um deslizamento",
+      "url": "https://www.nsctotal.com.br/noticias/br-101-em-palhoca-tem-quase-30km-de-fila-nesta-quarta-feira",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "OpenStreetMap (praias, lagoas, trilhas e bairros de Garopaba e Imbituba)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-15"
+    }
+  ],
+  "resumo": [
+    "Em 2026, a festa de rua ficou no **Centro de Garopaba** e na Gamboa; a Ferrugem lotou, sem palco oficial listado.",
+    "A Praia do Rosa fica em Imbituba, fora da programação de Garopaba; em 2026, teve festas pagas em casas de festa.",
+    "Para descansar, Ibiraquera e a Praia do Luz; com criança, enseada de manhã e CarnaKids."
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "O Carnaval de 2027 vai de sábado, **6 de fevereiro**, à Quarta-feira de Cinzas, dia 10. Em Garopaba, a festa de rua da prefeitura se dividiu em 2026 entre o **Centro** e a **Gamboa**, e a **Ferrugem** lotou: foram cinco dias, com a expectativa de mais de 150 mil foliões. Já a **Praia do Rosa** fica no município vizinho, Imbituba, e não aparece na programação de Garopaba: ali, o Carnaval acontece em casas de festa, com ingresso.\n\nNa prática, a região oferece as duas viagens no mesmo feriado. Quem quer bloco fica no Centro ou na Gamboa; quem quer descanso procura lagoa, trilha e as praias ao sul do Rosa. Abaixo, onde foi a festa em 2026, onde dormir em cada caso, o que muda com crianças e como chegar sem passar a tarde na BR-101. O Carnaval não é feriado nacional: confira o decreto do seu estado e o calendário em [feriados 2027](/destinos/santa-catarina/feriados-2027)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Centro de Garopaba: desfile de blocos e palco nos cinco dias",
+      "md": "Em 2026, o Centro teve programação de sexta a terça, com escola de samba convidada na abertura, bandas locais à noite e, no sábado, o **desfile de cerca de dez blocos**, com a previsão de mais de 20 mil pessoas. O bloco **Doçura** e o abre-alas da Cia. Atitude estavam na lista.\n\nO Centro é também a base de família da região: a **Praia de Garopaba**, a enseada da cidade, tem mar calmo e fica a uma caminhada. No Carnaval, isso significa dormir perto do palco. Se a ideia é festa com crianças, é a melhor escolha, porque o programa infantil também foi ali. Se a ideia é silêncio, procure hospedagem a algumas quadras da praça e da orla e pergunte na reserva até que horas o som chega."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Ferrugem e Gamboa: as duas surpresas do mapa",
+      "md": "A **Ferrugem**, a cerca de 7 km do Centro, já é a praia do movimento jovem no verão. No Carnaval de 2026, a previsão era de mais de 50 mil pessoas circulando por ali durante o feriado, sem palco oficial listado. Para quem vai pela festa e pelo surfe, é a base. Para família, o mar forte e a multidão pesam contra.\n\nA **Gamboa**, no extremo norte, é a praia que no resto do verão costuma ter pouca gente. No Carnaval é diferente: em 2026, ela teve programação no domingo e na segunda, com descida de blocos e a expectativa de mais de 25 mil pessoas. Quem escolhe o Norte para fugir da festa deve conferir se a Gamboa vai repetir a programação em 2027."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Praia do Rosa no Carnaval: festa paga e pousada no morro",
+      "md": "O Rosa não teve palco na programação de Garopaba de 2026, porque fica em Imbituba. Em 2026, houve festas pagas em casas de festa (uma delas vendeu pela internet um pacote com abadá) e os bares do **Centrinho do Rosa**, no alto da praia. Se a programação de Imbituba incluir o Rosa em 2027, ela sai no site da prefeitura de Imbituba.\n\nPara quem dorme no Rosa, duas coisas pesam no feriado. As pousadas ficam na encosta, muitas com ladeira até a areia: com chuva e carro cheio, isso conta. E o mar da Praia do Rosa é de onda: com criança pequena, a praia de banho fica em Garopaba ou na lagoa de Ibiraquera. As praias por tipo de mar estão em [praias de Garopaba e da Praia do Rosa](/destinos/garopaba/praias)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Para descansar no Carnaval: lagoa, trilha e Imbituba",
+      "intro": "Ao sul do Rosa, a **Barra do Ibiraquera** é onde a lagoa encontra o mar, com água calma do lado da lagoa. A **Praia do Luz** se alcança pela trilha do **Caminho do Rei**, saindo do Rosa: vá de manhã, de tênis e com água. Em Imbituba, a **Praia da Vila** e a **Praia do Porto**, com o Museu da Baleia ao lado, ficaram fora da programação de Garopaba; a de Imbituba sai no site da prefeitura de lá. As trilhas da costa estão em [trilhas de Garopaba e da Praia do Rosa](/destinos/garopaba/trilhas).",
+      "ids": [
+        "praia-barra-do-ibiraquera",
+        "praia-do-luz",
+        "trilha-praia-do-luz-caminho-do-rei",
+        "praia-da-vila",
+        "museu-da-baleia-franca"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Carnaval com crianças em Garopaba: enseada, lagoa e CarnaKids",
+      "intro": "Em 2026, o **CarnaKids** teve carnaval infantil na Praça Governador Ivo Silveira, no Centro, no domingo à tarde, e outro na **Praia Central** na terça, no fim da tarde, com mini trio e banda local. De manhã, a **Praia de Garopaba** é a de banho. Na hora do sol forte, a **Casa de Cultura** e a **Armação Baleeira**, no Centro Histórico, são programa a pé. Mais cuidados por idade em [Garopaba com crianças](/destinos/garopaba/com-criancas).",
+      "ids": [
+        "praia-de-garopaba",
+        "praia-da-barra",
+        "casa-de-cultura-e-biblioteca-municipal-de-garopaba",
+        "armacao-baleeira"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Chegar e se mover: BR-101, Morro dos Cavalos e estrada de terra",
+      "md": "Garopaba e o Rosa ficam no trecho sul da BR-101 em Santa Catarina, onde a concessionária ViaCosteira recomendou, nos picos do verão de 2026, viajar antes das 8h ou depois das 19h. Quem vem do norte, de Florianópolis ou de mais longe, passa pelo **Morro dos Cavalos**, em Palhoça, trecho sujeito a obras e filas: confira a PRF antes de sair. Chegue na quinta ou cedo na sexta, e volte depois da Quarta-feira de Cinzas.\n\nNa região, as praias ficam separadas por morro e trecho de terra, e o ônibus entre elas é pouco. Com o feriado cheio, escolha a base pela praia que vai usar todo dia e mexa pouco no carro. A comparação das bases está em [onde ficar em Garopaba](/destinos/garopaba/onde-ficar); para a ilha, veja [Carnaval em Florianópolis](/destinos/florianopolis/carnaval)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para o Carnaval em Garopaba e no Rosa dar certo",
+      "itens": [
+        "Ao buscar hospedagem, procure por Garopaba e por Imbituba: o Rosa e Ibiraquera aparecem com endereço de Imbituba.",
+        "Pergunte na reserva se há estadia mínima no feriado, se o acesso é de terra e se há vaga para o carro.",
+        "Antes de fechar, veja no mapa a distância até a praça do Centro e a Gamboa, os pontos de festa de 2026.",
+        "Se a viagem é pela festa no Rosa, compre o ingresso antes de fechar a hospedagem.",
+        "Com criança no bloco, combine um ponto de encontro e escreva o seu telefone numa pulseira ou etiqueta na roupa dela.",
+        "Bebeu, não dirija: entre o Rosa, a Ferrugem e o Centro a estrada passa por morro; combine a volta antes de sair.",
+        "Silveira, Ferrugem e Rosa têm mar de onda: no feriado cheio, entre só perto do guarda-vidas e nunca com bandeira vermelha.",
+        "Depois de chuva forte, consulte o boletim de balneabilidade do IMA antes de entrar no mar ou na lagoa."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu Carnaval em Garopaba",
+      "texto": "Diga de onde sai, quem vai e se quer bloco ou descanso: o roteiro sai com a base certa, a praia de cada dia e o caminho para fugir do pico da BR-101.",
+      "dias": 5,
+      "mes": 2
+    }
+  ]
+}

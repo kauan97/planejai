@@ -34,6 +34,9 @@ export const SOCIAL = [
   { name: "Instagram", url: "https://www.instagram.com/roteiro_sc/" },
 ] as const;
 
+/** The Instagram profile, linked at the end of the guides and in the PDF footer (tech lead, 15/12/2026). */
+export const INSTAGRAM = { handle: "@roteiro_sc", url: SOCIAL[1].url } as const;
+
 /** The publisher of every page (JSON-LD), defined once and referenced by @id. */
 export const ORGANIZATION = {
   "@type": "Organization",

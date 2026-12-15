@@ -692,6 +692,7 @@ export const ui = {
     dayMapLink: "abrir a rota no Google Maps",
     dayMapQr: "ou aponte a câmera para o código",
     makeYours: "Quer montar a sua viagem? Montar o roteiro é grátis em ",
+    instagram: " · Instagram ",
     credits: "Dados © colaboradores do OpenStreetMap (ODbL). Fontes e créditos de fotos: roteirosc.com.br/creditos. Preços são valores de exemplo, não cotações.",
   },
   tour: {

@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import { HTML_LANG, type Lang } from "@/i18n/lang";
 import "../globals.css";
+import { VIA_SCRIPT } from "./via-script";
 
 // Self-hosted at build time by next/font: no request to Google at runtime, no layout shift.
 // "optional", not "swap": swapping to Inter after the first paint re-paints the text and moved the LCP from
@@ -19,12 +20,6 @@ export const viewport: Viewport = {
 /** Applies the saved theme before first paint (light is the default), so dark mode never flashes. */
 const THEME_SCRIPT = `try{if(localStorage.getItem("planejai-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
-/**
- * Where this visit came from, kept for the tab (anonymous funnel, track.ts): `via` (pdf, wa, video,
- * pousada...) or `utm_source`; else, on the first page only, the referrer's host ("google.com"), prefixed
- * "guia-" when the visit landed on a guide (/destinos). Inline: no JS bundle.
- */
-const VIA_SCRIPT = `try{var q=new URLSearchParams(location.search),v=q.get("via")||q.get("utm_source");if(!v&&!sessionStorage.getItem("planejai:via")){var h=document.referrer?new URL(document.referrer).hostname.replace(/^www\\./,""):"";if(h===location.hostname)h="";if(location.pathname.indexOf("/destinos")===0)v="guia-"+(h||"direto");else if(h)v=h}if(v)sessionStorage.setItem("planejai:via",v.toLowerCase().slice(0,40))}catch(e){}`;
 
 /**
  * The tech lead's own devices (15/12/2026): `?interno=1` on any page marks this browser as internal and
@@ -44,7 +39,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
     // a guide lands at the top at once; only in-page anchors glide).
     <html lang={HTML_LANG[lang]} className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + VIA_SCRIPT + INTERNAL_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + INTERNAL_SCRIPT + VIA_SCRIPT }} />
         {children}
       </body>
     </html>
