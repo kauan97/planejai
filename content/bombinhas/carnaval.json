@@ -3,7 +3,7 @@
   "pagina": "carnaval",
   "tipo": "como-se-preparar",
   "title": "Carnaval 2027 em Bombinhas: onde é a festa, praias e trânsito",
-  "description": "Carnaval 2027 em Bombinhas: onde a festa da prefeitura aconteceu em 2026, praias de baía longe do som, a TPA, o acesso único e o que reservar antes.",
+  "description": "Carnaval 2027 em Bombinhas: onde a festa da prefeitura aconteceu em 2026, praias de baía longe do som, a TPA, a única via de acesso e o que reservar antes.",
   "h1": "Carnaval 2027 em Bombinhas: onde fica a folia, onde dormir e que praia escolher",
   "queryAlvo": "carnaval 2027 bombinhas",
   "publicadoEm": "2027-01-04",
@@ -37,7 +37,7 @@
       "consultadoEm": "2026-12-15"
     },
     {
-      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental, período de cobrança e acesso único à cidade)",
+      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental e período de cobrança)",
       "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
       "consultadoEm": "2026-12-15"
     },
@@ -60,6 +60,11 @@
     {
       "nome": "IMA: balneabilidade das praias de Santa Catarina",
       "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Melhores Destinos: como chegar a Bombinhas (uma única via de acesso, a partir de Porto Belo)",
+      "url": "https://guia.melhoresdestinos.com.br/como-chegar-bombinhas.html",
       "consultadoEm": "2026-12-15"
     }
   ],
@@ -108,8 +113,8 @@
     },
     {
       "tipo": "texto",
-      "titulo": "TPA e o acesso único: chegar e sair no feriado",
-      "md": "O Carnaval cai dentro do período da **Taxa de Preservação Ambiental (TPA)**, que a prefeitura cobra por veículo de 15 de novembro a 15 de abril. Pague antes, pelo canal indicado no site oficial da prefeitura, e confira lá o valor e as isenções da temporada 2026/27.\n\nA mesma lei da taxa fala em **acesso único** à cidade: todo carro que chega ou sai passa pelo mesmo caminho. A véspera do feriado concentra o fluxo: chegue na quinta ou bem cedo na sexta. Na volta, sair depois da Quarta-feira de Cinzas evita o último dia do feriado, quando todo mundo sai ao mesmo tempo.\n\nDentro da cidade, as ruas fechadas e os bairros separados por morros fazem o carro poder ficar lento à noite. Escolha uma região por dia, como no [roteiro de 3 dias em Bombinhas](/destinos/bombinhas/3-dias)."
+      "titulo": "TPA e a única via de acesso: chegar e sair no feriado",
+      "md": "O Carnaval cai dentro do período da **Taxa de Preservação Ambiental (TPA)**, que a prefeitura cobra por veículo de 15 de novembro a 15 de abril. Pague antes, pelo canal indicado no site oficial da prefeitura, e confira lá o valor e as isenções da temporada 2026/27.\n\nA cidade tem **uma única via pavimentada de acesso**, a partir da BR-101 em Porto Belo: todo carro que chega ou sai passa pelo mesmo caminho. A véspera do feriado concentra o fluxo: chegue na quinta ou bem cedo na sexta. Na volta, sair depois da Quarta-feira de Cinzas evita o último dia do feriado, quando todo mundo sai ao mesmo tempo.\n\nDentro da cidade, as ruas fechadas e os bairros separados por morros fazem o carro poder ficar lento à noite. Escolha uma região por dia, como no [roteiro de 3 dias em Bombinhas](/destinos/bombinhas/3-dias)."
     },
     {
       "tipo": "texto",

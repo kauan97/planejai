@@ -82,13 +82,16 @@ import hubBlumenau from "../../content/hubs/blumenau.json";
 import bombinhasCarnaval from "../../content/bombinhas/carnaval.json";
 import bcCarnaval from "../../content/balneario-camboriu/carnaval.json";
 import garopabaCarnaval from "../../content/garopaba/carnaval.json";
+// Jan 2027 pauta: Curitiba road trips (12/01 and 14/01).
+import bcDeCuritiba from "../../content/balneario-camboriu/saindo-de-curitiba.json";
+import bombinhasDeCuritiba from "../../content/bombinhas/saindo-de-curitiba.json";
 
 /**
  * Every guide in content/, published or queued. The quality gate (content.test.ts) runs on all of them.
  * A guide goes live on its `publicadoEm` date, at the first deploy on or after it: a new domain should get
  * 2–3 guides a week, never a batch (seo-critic, 03/12/2026; guarded in seo.test.ts).
  */
-export const ALL_CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027, floripaJaneiro, floripaCarnaval, floripaDeCuritiba, floripaDePortoAlegre, floripaDeSaoPaulo, bombinhas3Dias, urubiciFimDeSemana, bcVeraoComCriancas, garopabaPraias, garopabaOndeFicar, garopaba3Dias, garopabaComCriancas, garopabaTrilhas, blumenauOQueFazer, blumenauOndeFicar, blumenauPomerode, blumenauCervejarias, blumenauComCriancas, bombinhasCarnaval, bcCarnaval, garopabaCarnaval].map((p) => ContentPage.parse(p));
+export const ALL_CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027, floripaJaneiro, floripaCarnaval, floripaDeCuritiba, floripaDePortoAlegre, floripaDeSaoPaulo, bombinhas3Dias, urubiciFimDeSemana, bcVeraoComCriancas, garopabaPraias, garopabaOndeFicar, garopaba3Dias, garopabaComCriancas, garopabaTrilhas, blumenauOQueFazer, blumenauOndeFicar, blumenauPomerode, blumenauCervejarias, blumenauComCriancas, bombinhasCarnaval, bcCarnaval, garopabaCarnaval, bcDeCuritiba, bombinhasDeCuritiba].map((p) => ContentPage.parse(p));
 
 /** Build date (UTC, YYYY-MM-DD): the static build decides which queued guides are live. */
 const BUILD_DAY = new Date().toISOString().slice(0, 10);

@@ -1,0 +1,124 @@
+{
+  "destino": "bombinhas",
+  "pagina": "saindo-de-curitiba",
+  "tipo": "como-se-preparar",
+  "title": "Bombinhas saindo de Curitiba: rota, TPA, ônibus e quando sair",
+  "description": "Bombinhas saindo de Curitiba: cerca de 250 km pela BR-101 até Porto Belo, como pagar a TPA, ônibus com troca no caminho e o horário que evita fila.",
+  "h1": "Bombinhas saindo de Curitiba: rota de carro, TPA, ônibus e a melhor hora de sair",
+  "queryAlvo": "bombinhas saindo de curitiba",
+  "publicadoEm": "2027-01-14",
+  "revisadoEm": "2026-12-15",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OSRM sobre o OpenStreetMap: rota de carro da rodoviária de Curitiba ao Centro de Bombinhas, cerca de 253 km pela BR-376 e BR-101, com saída em Porto Belo",
+      "url": "https://project-osrm.org/",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Rocco Imóveis: de Curitiba a Bombinhas, cerca de 4 horas de carro com trânsito normal pela BR-376, BR-101 e SC-412; sem linha direta de ônibus, com troca em Balneário Camboriú ou Itapema",
+      "url": "https://roccoimob.com/en/how-many-km-is-it-to-bombinhas-from-parana-and-how-to-get-there/",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Em Sampa, rotas rodoviárias: praças de pedágio no caminho do Paraná a Bombinhas (São José dos Pinhais, Garuva, Araquari) e saída da BR-101 para Porto Belo",
+      "url": "https://www.emsampa.com.br/rotas_rodoviarias_V/pontagrossa_bombinhas.htm",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "NSC Total: praças de pedágio da BR-101 em SC, com a de Porto Belo (Autopista Litoral Sul)",
+      "url": "https://www.nsctotal.com.br/noticias/pedagios-br-101-sc-dicas-nsc",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Prefeitura de Bombinhas: Lei Complementar 185/2013 (Taxa de Preservação Ambiental por veículo, de 15 de novembro a 15 de abril)",
+      "url": "https://bombinhas.sc.gov.br/uploads/sites/369/2021/12/1101326_Lei_Complementar_1852013___Institui_a_TPA.pdf",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "SBT News: TPA de Bombinhas cobrada desde 15/11/2026 até 15/04/2027; pagamento antecipado pelo site ou aplicativo oficial, por tags de pedágio ou nos pontos de acesso em Bombas e Zimbros (reportagem; a confirmar no site oficial da prefeitura)",
+      "url": "https://sbtnews.sbt.com.br/noticia/brasil/bombinhas-sc-passa-a-cobrar-taxa-ambiental-para-turistas",
+      "consultadoEm": "2026-12-15",
+      "validoAte": "2027-04-15"
+    },
+    {
+      "nome": "Checkmybus: Curitiba a Bombinhas sem viagem direta na consulta, com conexões por Balneário Camboriú, Itapema ou Tijucas",
+      "url": "https://www.checkmybus.com/curitiba/bombinhas-sc",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Buser: nenhum horário de Bombinhas para Curitiba na consulta, com sugestão de embarque em Itapema",
+      "url": "https://www.buser.com.br/onibus/bombinhas-sc/curitiba-pr",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "PRF: condições das rodovias federais",
+      "url": "https://www.gov.br/prf/pt-br",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-03"
+    }
+  ],
+  "resumo": [
+    "De Curitiba são cerca de **250 km**: perto de quatro horas de carro, com saída da BR-101 em Porto Belo.",
+    "De 15 de novembro a 15 de abril, a TPA é cobrada por carro, pela placa: pague antes pelo canal oficial.",
+    "Ônibus direto é incerto: o caminho seguro é trocar em Balneário Camboriú ou Itapema."
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Bombinhas fica a cerca de **250 km** de Curitiba: perto de quatro horas de carro com trânsito normal, pela BR-376 até a divisa e pela BR-101 até Porto Belo, de onde uma estrada curta entra na península. O carro é o jeito mais prático, porque as praias ficam separadas por morros e o ônibus local é limitado. De ônibus funciona para casal ou grupo pequeno que se hospeda no Centro.\n\nEntre novembro e abril, conte também com a **Taxa de Preservação Ambiental (TPA)**, cobrada por veículo na entrada da cidade. Abaixo, a rota e os pedágios, como pagar a taxa, o que dá para fazer de ônibus e o horário de saída que poupa fila."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De carro: a rota de Curitiba a Bombinhas pela BR-101",
+      "md": "Saia de Curitiba pela **BR-376**, desça a Serra do Mar até Garuva e siga pela **BR-101** para o sul, passando por Joinville, Itajaí, Balneário Camboriú e Itapema. A saída para Bombinhas fica em Porto Belo. Dali, a estrada atravessa Porto Belo e entra na península pelo lado de **Bombas e José Amândio**. São cerca de 250 km no cálculo de rota sobre o OpenStreetMap; um guia local fala em cerca de quatro horas com trânsito normal.\n\nAté o litoral norte catarinense, o caminho passa por três praças de pedágio da Arteris Litoral Sul: São José dos Pinhais, no Paraná, e Garuva e Araquari, em Santa Catarina. A quarta praça, em Porto Belo, fica bem perto do acesso a Bombinhas: confira no mapa se ela cai no seu trajeto. As tarifas mudam com os reajustes; confira no site da concessionária ou no da ANTT."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "TPA de Bombinhas: quando é cobrada e como pagar",
+      "md": "A **TPA** é cobrada por veículo, não por pessoa, de 15 de novembro a 15 de abril, pela lei municipal que criou a taxa. A cidade identifica o carro pela placa na entrada. Na abertura da temporada 2026/27, a imprensa informou que dá para pagar antes pelo site ou pelo aplicativo oficial da TPA, por tags de pedágio de algumas empresas ou nos pontos de atendimento junto às entradas, em Bombas e em Zimbros.\n\nO valor muda conforme o tipo de veículo e a temporada, e a lei prevê isenções: confira tudo no site oficial da prefeitura antes de sair de Curitiba. Pague só pelo canal que a prefeitura indica e guarde o comprovante no celular. Se a sua tag de pedágio estiver habilitada para a TPA, confirme no aplicativo dela antes de contar com o desconto automático."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De ônibus: troca em Balneário Camboriú ou Itapema",
+      "md": "Linha direta de Curitiba para Bombinhas é incerta: os buscadores de passagem divergem, e na nossa consulta nenhum mostrava viagem sem troca nos dois sentidos. O caminho mais seguro é o ônibus de Curitiba até **Balneário Camboriú** ou **Itapema**, que têm saídas de mais de uma empresa, e o último trecho de táxi ou de transfer combinado antes. Confira os horários na empresa, porque a oferta muda na temporada.\n\nQuem chega sem carro deve ficar no **Centro e Quatro Ilhas**. A **Praia de Bombinhas**, a **Praia de Quatro Ilhas** e a **Praia da Sepultura** ficam perto, e a feira e os restaurantes também. Fora do Centro, cada troca de praia é de carro: os bairros ficam separados por morros e quase sem calçada entre eles. A escolha do bairro está em [onde ficar em Bombinhas](/destinos/bombinhas/onde-ficar)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Quando sair de Curitiba para não pegar fila",
+      "md": "Em sábado de temporada e em véspera de feriado, a BR-101 trava no litoral norte catarinense, entre Joinville, Itajaí e Itapema, e a entrada da península depois de Porto Belo fica lenta. A saída é o horário. Deixe Curitiba bem cedo no sábado, ou na sexta depois do jantar, e chegue antes do almoço. Na volta, saia de Bombinhas cedo no domingo ou à noite: a tarde do último dia de feriado põe todo mundo na mesma estrada.\n\nA Serra do Mar, na BR-376, pede atenção nos dois sentidos, com neblina e chuva frequentes. Antes de sair, confira a PRF e os canais da Autopista Litoral Sul, e acompanhe o trânsito no aplicativo de mapas.\n\nFora da temporada da TPA, de meados de abril a meados de novembro, não há taxa e a cidade fica mais vazia. O feriado de Carnaval cai dentro dela e tem regras próprias: veja [Carnaval em Bombinhas](/destinos/bombinhas/carnaval)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Parada no caminho: Beto Carrero e Balneário Camboriú",
+      "md": "O Beto Carrero, em Penha, e Balneário Camboriú ficam na BR-101, antes de Porto Belo. Não encaixe o parque na ida: ele pede um dia inteiro. Em viagem de quatro dias ou mais com criança, faça o parque num dia do meio, saindo de Bombinhas cedo e voltando para jantar. O guia [Beto Carrero e Balneário Camboriú saindo de Curitiba](/destinos/balneario-camboriu/saindo-de-curitiba) mostra o caminho e como dividir os dias.\n\nPara quem fica só na península, as **praias de baía**, como a **Praia de Bombas** e a **Praia de Zimbros**, têm água mais parada que Mariscal e Quatro Ilhas, de mar aberto. Escolha pela previsão do dia em [praias de Bombinhas](/destinos/bombinhas/praias)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Antes de sair de Curitiba rumo a Bombinhas",
+      "itens": [
+        "Na temporada, pague a TPA pelo canal do site oficial da prefeitura antes de pegar a estrada.",
+        "Pergunte na reserva se a vaga de garagem está incluída: fora do Centro, cada troca de praia é de carro.",
+        "Família: carro, com cadeirinha ou assento de elevação no banco de trás até os 10 anos, salvo se a criança já tiver 1,45 m (Código de Trânsito, art. 64).",
+        "Com criança, a base em Bombas põe praia de baía na porta; veja [Bombinhas com crianças](/destinos/bombinhas/com-criancas).",
+        "Leve a máscara de snorkel de casa: a piscina natural da Sepultura rende nas manhãs de mar calmo e água clara.",
+        "Fim de semana prolongado? O [roteiro de 3 dias em Bombinhas](/destinos/bombinhas/3-dias) divide a península por região.",
+        "Para os dias de chuva ou de mar mexido, veja [o que fazer em Bombinhas](/destinos/bombinhas/o-que-fazer)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte a viagem de Curitiba a Bombinhas",
+      "texto": "Informe Curitiba como origem, quem vai e quantos dias tem: o roteiro compara carro e ônibus, escolhe a base pela praia e já começa o primeiro dia na península.",
+      "dias": 3
+    }
+  ]
+}

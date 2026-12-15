@@ -1,0 +1,126 @@
+{
+  "destino": "balneario-camboriu",
+  "pagina": "saindo-de-curitiba",
+  "tipo": "como-se-preparar",
+  "title": "Beto Carrero e Balneário Camboriú saindo de Curitiba",
+  "description": "Beto Carrero saindo de Curitiba: cerca de 200 km pela BR-376 e BR-101, bate e volta de carro ou excursão, ônibus até Penha e quando vale dormir em BC.",
+  "h1": "Beto Carrero e Balneário Camboriú saindo de Curitiba: bate e volta, excursão e ônibus",
+  "queryAlvo": "beto carrero saindo de curitiba",
+  "capa": "fg-big-wheel",
+  "publicadoEm": "2027-01-12",
+  "revisadoEm": "2026-12-15",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "Melhores Destinos: onde fica o Beto Carrero e como chegar (200 km de Curitiba pela BR-376 e BR-101 até a rodovia do parque, com pedágio), publicado em 21/03/2025",
+      "url": "https://www.melhoresdestinos.com.br/beto-carrero-onde-fica-como-chegar.html",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Valor Final: Curitiba a Balneário Camboriú, 225 km, de 2h35 (via livre) a 3h22 (trânsito pesado) de carro, ônibus de 3h06 a 4h02, três praças de pedágio federais (rota consultada em 25/09/2026, pedágios da ANTT de 18/08/2026)",
+      "url": "https://valorfinal.com.br/tempo-de-viagem/curitiba-para-balneario-camboriu",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Em Sampa, rotas rodoviárias: praças de pedágio no caminho de Curitiba ao litoral norte de SC (São José dos Pinhais, BR-376; Garuva e Araquari, BR-101)",
+      "url": "https://www.emsampa.com.br/rotas_rodoviarias_V/pontagrossa_bombinhas.htm",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Beto Carrero World, site oficial: pacote de transporte de um dia de operadora, com saída de Curitiba e de São José dos Pinhais, chegada ao parque pela manhã e volta depois da última atração (esgotado na consulta)",
+      "url": "https://www.betocarrero.com.br/en/pacotes/transpassaporte-operadora-de-turismo-ltda-me-somente-transporte-1-dia-saindo-de-curitiba-ou-sao-jose-pinhais/T002",
+      "consultadoEm": "2026-12-15",
+      "validoAte": "2027-06-30"
+    },
+    {
+      "nome": "Beto Carrero World, site oficial: localização na Armação, em Penha, a 37 km de Balneário Camboriú",
+      "url": "https://betocarrero.com.br/instituto/localizacao",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "Buser: ônibus da rodoviária de Curitiba à Armação, em Penha, perto do parque (Flixbus, cerca de 2h45; sem volta listada)",
+      "url": "https://www.buser.com.br/onibus/curitiba-pr/beto-carrero-world-penha-sc",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Melhores Destinos: quando ir ao Beto Carrero (alta e baixa temporada, dias mais vazios, manutenção de atrações e chuva)",
+      "url": "https://guia.melhoresdestinos.com.br/quando-ir-ao-beto-carrero-melhor-epoca.html",
+      "consultadoEm": "2026-12-02"
+    },
+    {
+      "nome": "gov.br: Cadastur, cadastro obrigatório de agências de turismo e transportadoras turísticas no Ministério do Turismo",
+      "url": "https://www.gov.br/pt-br/servicos/cadastrar-prestadora-de-servico-turistico",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "PRF: condições das rodovias federais",
+      "url": "https://www.gov.br/prf/pt-br",
+      "consultadoEm": "2026-12-15"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-03"
+    }
+  ],
+  "resumo": [
+    "Até o Beto Carrero são cerca de **200 km**: perto de três horas de carro pela BR-376 e pela BR-101.",
+    "Bate e volta dá, mas soma umas seis horas de estrada no mesmo dia do parque.",
+    "Com duas noites, durma em Balneário Camboriú ou em Penha e deixe o parque para um dia do meio."
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Saindo de Curitiba, o Beto Carrero World fica a cerca de **200 km**, na Armação, em Penha: perto de três horas de carro pela BR-376 e pela BR-101 com trânsito normal. Dá para ir de carro, de excursão com volta no mesmo dia ou de ônibus de linha até Penha. Balneário Camboriú fica a 37 km do parque, segundo o site oficial, e serve de base para quem quer mais de um dia.\n\nO que decide é a conta do dia. Ida, parque da abertura ao fim e volta passam fácil de quinze horas fora de casa. Abaixo, cada jeito de ir, quando o bate e volta faz sentido e como montar dois ou três dias com o parque no meio e a praia em volta."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De carro: rota, pedágios e tempo de Curitiba ao Beto Carrero",
+      "md": "A rota é uma só. Saia pela **BR-376**, desça a Serra do Mar até Garuva e pegue a **BR-101** para o sul, passando por Joinville, até a rodovia de acesso ao parque, em Penha. São cerca de 200 km, segundo o Melhores Destinos. Até Balneário Camboriú, a estrada soma uns 225 km: de duas horas e meia a três horas e meia de carro, conforme o trânsito, segundo o Valor Final.\n\nNo caminho há **três praças de pedágio** da Arteris Litoral Sul: São José dos Pinhais, ainda no Paraná, e Garuva e Araquari, em Santa Catarina. As tarifas mudam com os reajustes: confira no site da concessionária ou no da ANTT. O parque cobra estacionamento na entrada; o valor está no site oficial.\n\nO trecho que mais pesa é a Serra do Mar na BR-376: neblina e chuva deixam a descida lenta, e a subida da volta também. Em véspera de feriado, confira a situação na PRF antes de sair."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Bate e volta de Curitiba ao Beto Carrero: dá, mas pesa",
+      "md": "Fazer tudo no mesmo dia é possível. Para chegar perto da abertura, a saída é de madrugada. Depois de um dia inteiro andando no parque, vêm mais três horas de estrada, à noite, com a serra no fim.\n\nO problema é quem dirige a volta: é a mesma pessoa que passou o dia em fila e montanha-russa. Se for de carro, divida a direção entre dois adultos e pare no caminho se bater sono. Criança que dorme na volta continua na cadeirinha ou no assento de elevação, no banco de trás, até os 10 anos, salvo se já tiver 1,45 m (Código de Trânsito, art. 64). Se ninguém quiser pegar a BR-376 de noite e cansado, a excursão resolve."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Excursão e transfer saindo de Curitiba",
+      "md": "Agências de Curitiba vendem o bate e volta de ônibus, só com o transporte ou com o ingresso junto. O próprio site do Beto Carrero lista pacotes de operadoras com saída do Centro de Curitiba e de São José dos Pinhais. No pacote que conferimos, a saída era por volta das 6h, a chegada ao parque antes das 10h e a volta depois da última atração, com chegada a Curitiba perto das 23h. Esse pacote estava esgotado, e cada operadora tem a sua programação: confira horário, ponto de saída e o que está incluído antes de pagar.\n\nAntes de fechar, consulte a agência no **Cadastur**, o cadastro do Ministério do Turismo, obrigatório para agências e transportadoras turísticas. A vantagem da excursão é que ninguém do grupo dirige à noite. A desvantagem é o horário fixo: se a criança cansar às três da tarde, a volta continua no fim do dia."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De ônibus: até a Armação ou até Balneário Camboriú",
+      "md": "Há ônibus de linha da rodoviária de Curitiba com desembarque na Armação, em Penha, perto do parque. Os buscadores de passagem listam a viagem com a Flixbus, em cerca de 2h45, mas não mostram volta à noite: confira na empresa. Sem volta no mesmo dia, o ônibus serve para quem vai dormir em Penha.\n\nPara Balneário Camboriú também há ônibus de Curitiba, com chegada ao Terminal Rodoviário de Balneário Camboriú; a viagem leva de três a quatro horas, segundo o Valor Final. De BC ao parque, o caminho é de aplicativo, de traslado de agência ou de ônibus com troca em Piçarras, como explica o guia [Beto Carrero saindo de Balneário Camboriú](/destinos/balneario-camboriu/beto-carrero)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Dois ou três dias: o parque no meio e a praia em volta",
+      "md": "Com duas noites ou mais, a viagem fica outra. Chegue no primeiro dia sem pressa, faça o parque no segundo, inteiro, e deixe o resto para a praia. É assim que o nosso planejador monta: o Beto Carrero nunca cai no dia da chegada nem no da volta, que já têm estrada.\n\nA base decide o resto. Quem quer o parque em dois dias seguidos dorme em Penha, perto da **Praia da Armação do Itapocorói**. Quem quer orla, restaurante e passeio à noite dorme em Balneário Camboriú: a **Praia Central**, a **FG Big Wheel** e o **Parque Unipraias** ficam perto da hospedagem, e o parque fica a 37 km. A **Meia Praia**, em Itapema, é outra base de orla, ao sul de BC e mais longe do parque. Os prós e contras de cada bairro estão em [onde ficar em Balneário Camboriú](/destinos/balneario-camboriu/onde-ficar), e um exemplo dia a dia em [Balneário Camboriú em 3 dias](/destinos/balneario-camboriu/3-dias)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para a viagem de Curitiba ao Beto Carrero dar certo",
+      "itens": [
+        "Confira no site oficial se o parque abre no dia escolhido e quais atrações estarão em manutenção, antes de comprar o ingresso.",
+        "Se der para escolher, fuja de janeiro, julho e feriados prolongados: de março a junho e em agosto e setembro, fora dos feriados, a fila costuma ser menor.",
+        "Com chuva forte na previsão, troque o dia: o parque abre, mas atrações param com raio e vento forte.",
+        "Bate e volta de carro só com dois motoristas, ou com uma noite em Penha ou em BC para não pegar a serra cansado.",
+        "Na volta de feriado, a BR-101 e a BR-376 lotam no último dia à tarde: saia cedo ou depois do jantar.",
+        "Viagem com crianças pequenas: as praias e passeios por idade estão em [Balneário Camboriú com crianças](/destinos/balneario-camboriu/com-criancas).",
+        "Para os dias sem parque, veja [o que fazer em Balneário Camboriú](/destinos/balneario-camboriu/o-que-fazer).",
+        "Vai seguir até a ilha? O guia [Florianópolis saindo de Curitiba](/destinos/florianopolis/saindo-de-curitiba) cobre o resto da BR-101."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte a viagem de Curitiba ao Beto Carrero",
+      "texto": "Informe Curitiba como origem, quem vai e quantos dias tem: o roteiro compara carro e ônibus e, na versão para família, põe o Beto Carrero num dia inteiro do meio da viagem.",
+      "dias": 3
+    }
+  ]
+}
