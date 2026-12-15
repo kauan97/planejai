@@ -507,7 +507,7 @@ const HOURS_OVERRIDES: Record<string, Record<string, string>> = {
     zanoni: "Su 12:00-16:00; Th 19:00-23:00; Fr,Sa 12:00-16:00,19:00-23:00", "restaurante-engenho-do-mar": "Mo-Su 12:00-23:00", "restaurante-mirador": "Mo-Su 12:30-22:00", "lua-marinha": "Su 12:00-23:00; Th 18:00-24:00; Fr,Sa 12:00-24:00" },
   // Pequeno Príncipe closes at 18h–19h (it was the dinner of most trips); where sources disagree, only the hours they share.
   floripa: {
-    "pequeno-principe": "Su 10:30-18:30; Mo-Th 10:30-18:00; Fr,Sa 10:30-19:00", "bar-do-arante": "Mo-Su 11:30-17:00", "zeca-bar-e-restaurante": "Mo-Su 10:00-18:00", "restaurante-deca": "Mo-Su 11:30-14:30", ostradamus: "Tu-Sa 12:00-22:30; Su 12:00-17:00",
+    "pequeno-principe": "Su 10:30-18:30; Mo-Th 10:30-18:00; Fr,Sa 10:30-19:00", "bar-do-arante": "Mo-Su 11:30-17:00", ostradamus: "Tu-Sa 12:00-22:30; Su 12:00-17:00",
     "rancho-acoriano-ribeirao-da-ilha": "Mo-Sa 11:00-23:00; Su 11:00-16:00", "trapiche-das-ostras": "Tu-Su 11:30-16:30", "muqueca-da-ilha": "Tu-Fr 10:30-23:00; Sa 10:00-23:00; Su 10:00-17:00",
   },
   urubici: {

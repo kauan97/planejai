@@ -3041,17 +3041,17 @@
  },
  {
   "id": "pequeno-principe",
-  "status": "weak",
-  "evidence": "official",
-  "reason": "Página oficial na rede indica casa ativa, sem fonte sobre a recepção",
+  "status": "avoid",
+  "evidence": "rating",
+  "reason": "Recepção irregular em mais de uma fonte.",
   "sources": [
    {
     "type": "manual",
-    "ref": "https://linktr.ee/restaurantepequenoprincipe",
-    "fetched_at": "2026-12-13"
+    "ref": "https://www.tripadvisor.com/Restaurant_Review-g303576-d4535406-Reviews-Restaurante_Pequeno_Principe-Florianopolis_State_of_Santa_Catarina.html",
+    "fetched_at": "2026-12-14"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
  },
  {
   "id": "perello-s",
@@ -3779,9 +3779,9 @@
  },
  {
   "id": "restaurante-deca",
-  "status": "ok",
+  "status": "avoid",
   "evidence": "rating",
-  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "reason": "Horário sem confirmação: as fontes divergem.",
   "sources": [
    {
     "type": "manual",
@@ -4809,17 +4809,17 @@
  },
  {
   "id": "zeca-bar-e-restaurante",
-  "status": "ok",
-  "evidence": "google",
-  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "status": "avoid",
+  "evidence": "rating",
+  "reason": "Horário sem confirmação: as fontes divergem.",
   "sources": [
    {
     "type": "manual",
-    "ref": "https://wanderlog.com/list/geoCategory/7713",
-    "fetched_at": "2026-12-13"
+    "ref": "https://www.rappi.com.br/restaurantes/900662930-zeca-bar-e-restaurante",
+    "fetched_at": "2026-12-14"
    }
   ],
-  "checked_at": "2026-12-13"
+  "checked_at": "2026-12-14"
  },
  {
   "id": "zila-restaurante-e-eventos",

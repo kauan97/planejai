@@ -142,9 +142,5 @@
   "id": "vitrola-hamburgueria",
   "name": "Vitrola Burger",
   "type": "restaurant"
- },
- {
-  "id": "zeca-bar-e-restaurante",
-  "type": "restaurant"
  }
 ]
