@@ -13,8 +13,8 @@ const pin = (rim) => `<g transform="translate(162 -22) scale(2)"><path d="${PIN}
 const symbol = (rim, route = true) => `<path d="${STATE}" fill="${BRAND}" stroke="${BRAND}" stroke-width="5" stroke-linejoin="round"/><path d="${ISLAND}" fill="${BRAND}" stroke="${BRAND}" stroke-width="5" stroke-linejoin="round"/>${route ? `<path d="${ROUTE}" fill="none" stroke="${rim}" stroke-width="22" stroke-linecap="round" stroke-dasharray="30 30"/>` : ""}${pin(rim)}`;
 const lockup = (rim, ink) => `<svg viewBox="0 -104 738 128" xmlns="http://www.w3.org/2000/svg"><svg x="0" y="-103" width="156" height="126" viewBox="-12 -40 534.5 431.8" overflow="visible">${symbol(rim)}</svg><g transform="translate(181 0)"><path d="${ROTEIRO}" fill="${ink}"/><path d="${SC}" fill="${BRAND}"/></g></svg>`;
 
-// Favicon: at 16 px the state is a blur, so the pin alone on the blue square.
-const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="${BRAND}"/><g transform="translate(4.6 3.6) scale(.228)"><path d="${PIN}" fill="${DOT}" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="37" r="12.5" fill="#fff"/></g></svg>\n`;
+// Favicon: at 16 px the state is a blur, so the pin alone; on the profile picture's blue gradient since 15/12/2026.
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><radialGradient id="g" cx="50%" cy="32%" r="75%"><stop offset="0" stop-color="#1f95d6"/><stop offset=".55" stop-color="${BRAND}"/><stop offset="1" stop-color="#06486d"/></radialGradient></defs><rect width="32" height="32" rx="7" fill="url(#g)"/><g transform="translate(4.6 3.6) scale(.228)"><path d="${PIN}" fill="${DOT}" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="37" r="12.5" fill="#fff"/></g></svg>\n`;
 writeFileSync("src/app/icon.svg", icon);
 
 const page = (w, h, body) => `<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=block" rel="stylesheet"><style>*{margin:0;box-sizing:border-box}body{width:${w}px;height:${h}px;overflow:hidden;font-family:Inter,sans-serif}</style></head><body>${body}</body></html>`;
@@ -26,12 +26,26 @@ const og = page(1200, 630, `<div style="position:relative;width:1200px;height:63
   <svg style="position:absolute;right:-40px;bottom:-30px;width:470px;opacity:.12" viewBox="-12 -40 534.5 431.8"><path d="${STATE}" fill="${BRAND}"/><path d="${ISLAND}" fill="${BRAND}"/></svg>
 </div>`);
 
-// Profile picture: square (the networks crop the circle); the symbol with room around it.
-const profile = page(1080, 1080, `<div style="width:1080px;height:1080px;background:#f6f9fb;display:grid;place-items:center"><svg style="width:820px" viewBox="-12 -40 534.5 431.8">${symbol("#f6f9fb")}</svg></div>`);
-const apple = page(180, 180, `<div style="width:180px;height:180px;background:${BRAND};display:grid;place-items:center"><svg style="width:100px" viewBox="0 0 100 100"><path d="${PIN}" fill="${DOT}" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="37" r="12.5" fill="#fff"/></svg></div>`);
+// Profile picture (15/12/2026): the video cover's blue (radial gradient, soft blobs, dot grid) with the white state,
+// blue route and orange pin. Square; the networks crop the circle, so the symbol stays inside it.
+const profile = page(1080, 1080, `<div style="position:relative;width:1080px;height:1080px;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1f95d6 0,#0b6fa4 55%,#06486d 100%);display:grid;place-items:center">
+  <div style="position:absolute;width:620px;height:620px;left:-230px;top:-200px;border-radius:50%;background:#59c2f2;filter:blur(110px);opacity:.55"></div>
+  <div style="position:absolute;width:560px;height:560px;right:-260px;bottom:-200px;border-radius:50%;background:#ff9d3b;filter:blur(110px);opacity:.4"></div>
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.12) 3px,transparent 3.2px);background-size:54px 54px"></div>
+  <svg style="position:relative;width:790px;margin-top:30px;filter:drop-shadow(0 18px 30px rgb(0 0 0/.25))" viewBox="-12 -40 534.5 431.8">
+    <path d="${STATE}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="${ISLAND}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="${ROUTE}" fill="none" stroke="${BRAND}" stroke-width="22" stroke-linecap="round" stroke-dasharray="30 30"/>${pin("#fff")}</svg></div>`);
+// Home-screen icon (15/12/2026): the profile picture's symbol at 180 px; iOS and Android round the corners themselves.
+const apple = page(180, 180, `<div style="position:relative;width:180px;height:180px;overflow:hidden;background:radial-gradient(circle at 50% 32%,#1f95d6 0,${BRAND} 55%,#06486d 100%);display:grid;place-items:center">
+  <div style="position:absolute;width:100px;height:100px;left:-40px;top:-36px;border-radius:50%;background:#59c2f2;filter:blur(20px);opacity:.5"></div>
+  <svg style="position:relative;width:150px;margin-top:6px;filter:drop-shadow(0 3px 5px rgb(0 0 0/.25))" viewBox="-12 -40 534.5 431.8">
+    <path d="${STATE}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="${ISLAND}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <path d="${ROUTE}" fill="none" stroke="${BRAND}" stroke-width="22" stroke-linecap="round" stroke-dasharray="30 30"/>${pin("#fff")}</svg></div>`);
 
 const browser = await chromium.launch();
-for (const [html, w, h, out] of [[og, 1200, 630, "public/og.png"], [profile, 1080, 1080, "docs/marca/perfil-1080.png"], [apple, 180, 180, "src/app/apple-icon.png"]]) {
+const all = [[og, 1200, 630, "public/og.png"], [profile, 1080, 1080, "docs/marca/perfil-1080.png"], [apple, 180, 180, "src/app/apple-icon.png"]];
+// ONLY=perfil regenerates just the matching outputs (the others stay byte for byte).
+for (const [html, w, h, out] of all.filter(([, , , o]) => !process.env.ONLY || o.includes(process.env.ONLY))) {
   const p = await browser.newPage({ viewport: { width: w, height: h } });
   await p.setContent(html, { waitUntil: "networkidle" });
   await p.evaluate(() => document.fonts.ready);
