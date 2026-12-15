@@ -1,7 +1,7 @@
 # Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **14/12/2026** (ver "14/12/2026 (4)" na seção 4 para retomar em outro PC).
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **15/12/2026** (ver "14/12/2026 (4)" na seção 4 para retomar em outro PC).
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -68,6 +68,14 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 15/12/2026: métricas zeradas (início da divulgação)
+
+- Tudo o que estava no D1 até aqui era teste do tech lead e de amigos. Com a divulgação nas redes começando, `events`, `clicks`, `feedback`, `place_reports` e `guide_votes` foram zerados em produção. **A série real começa em 15/12/2026.**
+- `short_links` ficou intacta (20 links), para não quebrar roteiros já compartilhados.
+- Backup antes do reset, só local e fora do git: `.cache/backup/d1-2026-12-15-antes-reset.sql`.
+- O Cloudflare Web Analytics e o Search Console não podem ser apagados: ao lê-los, considerar só a partir de 15/12/2026.
+- **Aparelhos do tech lead fora das métricas:** abrir qualquer página com `?interno=1` (ex.: `roteirosc.com.br/?interno=1`) marca o navegador no `localStorage` (`planejai:interno`), e ele deixa de enviar funil, reportes, avaliações e votos nos guias (`isInternal` em `track.ts`; a caixa de avaliação finge o envio). `?interno=0` desmarca. Vale por navegador: marcar celular, PC e cada navegador. O Cloudflare Web Analytics continua contando.
 
 ### 14/12/2026 (4): na dúvida, remover; passeios de dia inteiro; "Contá tu viaje" (fim da sessão, tudo na `main`)
 

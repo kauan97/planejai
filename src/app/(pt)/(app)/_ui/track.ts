@@ -15,6 +15,18 @@ export type TrackEvent = (typeof EVENTS)[number];
 /** sessionStorage key written by VIA_SCRIPT (RootDocument) on landing. */
 export const VIA_KEY = "planejai:via";
 
+/** localStorage key set by INTERNAL_SCRIPT (RootDocument) with `?interno=1`: the tech lead's own devices. */
+export const INTERNAL_KEY = "planejai:interno";
+
+/** True on a device marked internal: nothing is counted in D1 (funnel, reports, ratings, guide votes). */
+export function isInternal(): boolean {
+  try {
+    return typeof window !== "undefined" && localStorage.getItem(INTERNAL_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 /** Steps already counted in this tab (one "roteiro" per trip, not one per swap). */
 const sent = new Set<string>();
 
@@ -23,7 +35,7 @@ const sent = new Set<string>();
  * time bucket from the form (timeToItinerary); for "quiz", "pergunta-<n>"; for "escolha", "versao-<n>". Never about the person.
  */
 export function track(event: TrackEvent, destino?: string, once?: string, detail?: string): void {
-  if (typeof window === "undefined" || !navigator.sendBeacon) return;
+  if (typeof window === "undefined" || !navigator.sendBeacon || isInternal()) return;
   const key = `${event}:${once ?? Math.random()}`;
   if (sent.has(key)) return;
   sent.add(key);
@@ -65,7 +77,7 @@ export function timeToItinerary(): string | null {
 
 /** "Este lugar fechou ou está errado?" (06/12/2026): one anonymous count per tap, reviewed by hand. */
 export function reportPlace(destino: string, place: string, kind: "closed" | "hours" | "location" | "wrong"): void {
-  if (typeof window === "undefined" || !navigator.sendBeacon) return;
+  if (typeof window === "undefined" || !navigator.sendBeacon || isInternal()) return;
   const key = `report:${place}:${kind}`;
   if (sent.has(key)) return;
   sent.add(key);

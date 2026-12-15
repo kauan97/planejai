@@ -27,6 +27,12 @@ const THEME_SCRIPT = `try{if(localStorage.getItem("planejai-theme")==="dark")doc
 const VIA_SCRIPT = `try{var q=new URLSearchParams(location.search),v=q.get("via")||q.get("utm_source");if(!v&&!sessionStorage.getItem("planejai:via")){var h=document.referrer?new URL(document.referrer).hostname.replace(/^www\\./,""):"";if(h===location.hostname)h="";if(location.pathname.indexOf("/destinos")===0)v="guia-"+(h||"direto");else if(h)v=h}if(v)sessionStorage.setItem("planejai:via",v.toLowerCase().slice(0,40))}catch(e){}`;
 
 /**
+ * The tech lead's own devices (15/12/2026): `?interno=1` on any page marks this browser as internal and
+ * `?interno=0` clears it, so tests stop counting in D1 (track.ts `isInternal`). Inline, before any beacon.
+ */
+const INTERNAL_SCRIPT = `try{var i=new URLSearchParams(location.search).get("interno");if(i==="1")localStorage.setItem("planejai:interno","1");else if(i==="0")localStorage.removeItem("planejai:interno")}catch(e){}`;
+
+/**
  * The <html> of both root layouts ((pt) and (es)): two root layouts so each language gets its own
  * <html lang> from the server (screen readers and search engines read it). Moving between them is
  * a full page load, which only happens on the language switch.
@@ -38,7 +44,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
     // a guide lands at the top at once; only in-page anchors glide).
     <html lang={HTML_LANG[lang]} className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + VIA_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + VIA_SCRIPT + INTERNAL_SCRIPT }} />
         {children}
       </body>
     </html>

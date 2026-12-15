@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
+import { isInternal } from "../_ui/track";
 import { requestShortCode } from "./short-link";
 
 const MAX = 280;
@@ -57,6 +58,8 @@ export function FeedbackBox({
 
   const send = async () => {
     if (!nota || state === "sending") return;
+    // The tech lead's devices (?interno=1): the box still works, nothing reaches D1.
+    if (isInternal()) return setState("sent");
     setState("sending");
     // On the itinerary screen the URL is the itinerary: its short link is what was rated.
     const r = code ?? (via === "tela" ? await requestShortCode() : null);

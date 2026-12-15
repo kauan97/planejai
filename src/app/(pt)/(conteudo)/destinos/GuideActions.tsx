@@ -2,12 +2,14 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { guideVote, isGuideSaved, setGuideVote, toggleSavedGuide, type GuideVote } from "@/prototype/saved-guides";
+import { isInternal } from "../../(app)/_ui/track";
 import s from "../../(app)/prototipo.module.css";
 
 type Icons = { like: ReactNode; dislike: ReactNode; save: ReactNode; share: ReactNode; link: ReactNode; whatsapp: ReactNode };
 
 /** Anonymous count in D1 (like, dislike, share); never the person, never the saved list. */
 function count(path: string, kind: "like" | "dislike" | "share") {
+  if (isInternal()) return;
   try {
     navigator.sendBeacon?.("/api/guia", new Blob([JSON.stringify({ path, kind })], { type: "text/plain" }));
   } catch {}
