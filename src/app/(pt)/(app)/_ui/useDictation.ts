@@ -28,7 +28,7 @@ export type DictationError = "denied" | "no-speech" | "network" | "other";
  * Safari to Apple, as the UI says). `supported` is false on Firefox and old browsers: no button then.
  * Final phrases go to `onText`; `interim` shows what is being heard right now.
  */
-export function useDictation(onText: (text: string) => void) {
+export function useDictation(onText: (text: string) => void, language = "pt-BR") {
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState("");
@@ -44,7 +44,7 @@ export function useDictation(onText: (text: string) => void) {
     const Ctor = recognitionCtor();
     if (!Ctor || listening) return;
     const r = new Ctor();
-    r.lang = "pt-BR";
+    r.lang = language;
     r.continuous = true;
     r.interimResults = true;
     r.onresult = (e) => {

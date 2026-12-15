@@ -125,7 +125,12 @@ function readMoney(text: string): { value: number; at: number; end: number } | n
   return best;
 }
 
-export function understand(input: string, today: string = new Date().toISOString().slice(0, 10)): Understood {
+export function understand(input: string, today: string = new Date().toISOString().slice(0, 10), lang: "pt" | "es" = "pt"): Understood {
+  const pt = understandPt(lang === "es" ? fromSpanish(fold(input)) : input, today);
+  return lang === "es" ? toSpanish(pt, fold(input)) : pt;
+}
+
+function understandPt(input: string, today: string): Understood {
   let text = fold(input);
   const trip: Partial<TripParams> = {};
   const answered = new Set<keyof TripParams>();
@@ -527,4 +532,133 @@ export function exactDates(text: string, today: string, days: number | null): { 
     return start >= today ? { start, days } : null;
   }
   return { start: date, days: null };
+}
+
+/**
+ * "Contá tu viaje" (E4, 14/12/2026): the Spanish text (Rioplatense and general) becomes the Portuguese words the rules
+ * above already read, so one set of rules serves both; the chips come back in Spanish (`toSpanish`). The text is
+ * folded first (lowercase, no accents). Longer phrases before single words.
+ */
+const ES_TO_PT: [RegExp, string | ((...m: string[]) => string)][] = [
+  // "o"/"u" is "or" in Spanish (first: later rules write the Portuguese article "o").
+  [/\b(o|u)\b/g, "ou"],
+  [/\b(recomendame|recomendanos)\b/g, "me recomende"], [/\bno se (a )?donde\b/g, "nao sei para onde"], [/\bcual es (el )?mejor\b/g, "qual e o melhor"], [/\bsierra\b/g, "serra"],
+  // Origin and who.
+  [/\b(saliendo|partiendo) (de|desde)\b/g, "saindo de"], [/\b(salimos|salgo) (de|desde)\b/g, "saimos de"], [/\bvivimos en\b/g, "moramos em"], [/\bvivo en\b/g, "moro em"],
+  [/\bsomos de\b/g, "nos somos de"], [/\bsoy de\b/g, "eu sou de"], [/\b(bs ?as|baires|caba|capital federal)\b/g, "buenos aires"], [/\bmontevideo\b/g, "montevideu"], [/\basuncion\b/g, "assuncao"],
+  [/\b(mi|la) (novia|pareja)\b/g, "minha namorada"], [/\b(mi|el) novio\b/g, "meu namorado"], [/\bmi (esposa|mujer|senora)\b/g, "minha esposa"], [/\bmi (esposo|marido)\b/g, "meu marido"],
+  [/\b(nosotros dos|los dos|las dos|en pareja)\b/g, "nos dois"], [/\b(dos|2) parejas\b/g, "dois casais"], [/\bpareja de amig([oa])s\b/g, "casal de amig$1s"], [/\bpareja\b/g, "casal"],
+  [/\b(viajo|voy|vamos) (solo|sola)\b/g, "vou sozinho"], [/\byo y (el|la) ([a-z]+)\b/g, (_, art: string, name: string) => `eu e ${art === "el" ? "o" : "a"} ${name}`], [/\byo y mi\b/g, "eu e minha"],
+  [/\bmis (hijos|hijas|chicos|nenes)\b/g, "meus filhos"], [/\b(hijos|hijas|nenes|chicos|chiquitos)\b/g, "filhos"], [/\b(hijo|hija|nene|nena)\b/g, "filho"], [/\b(ninos|ninas)\b/g, "criancas"], [/\b(nino|nina)\b/g, "crianca"],
+  [/\bmis padres\b/g, "meus pais"], [/\bmis abuelos\b/g, "meus avos"], [/\bmi abuel[oa]\b/g, "minha avo"], [/\b(personas mayores|adultos mayores|tercera edad)\b/g, "idosos"], [/\bjubilad\w*\b/g, "aposentados"],
+  [/\b(perr[oa]s?|perrit[oa]s?|mascotas?)\b/g, "cachorro"], [/\bembarazada\b/g, "gravida"], [/\bsilla de ruedas\b/g, "cadeira de rodas"], [/\bmovilidad reducida\b/g, "mobilidade reduzida"], [/\bbaston\b/g, "bengala"],
+  [/\btiene\b/g, "tem"], [/\btienen\b/g, "tem"], [/\bmeses\b/g, "meses"],
+  // When and how long.
+  [/\bdel (\d{1,2}) al (\d{1,2})\b/g, "de $1 a $2"], [/\bfin de semana largo\b/g, "feriadao"], [/\bfinde largo\b/g, "feriadao"], [/\bfinde\b/g, "fim de semana"], [/\bferiado largo\b/g, "feriado prolongado"],
+  [/\bnoches?\b/g, "noites"], [/\benero\b/g, "janeiro"], [/\bfebrero\b/g, "fevereiro"], [/\bmarzo\b/g, "marco"], [/\bmayo\b/g, "maio"], [/\bjunio\b/g, "junho"], [/\bjulio\b/g, "julho"],
+  [/\bs[e]?tiembre\b/g, "setembro"], [/\bseptiembre\b/g, "setembro"], [/\boctubre\b/g, "outubro"], [/\bnoviembre\b/g, "novembro"], [/\bdiciembre\b/g, "dezembro"],
+  [/\bverano\b/g, "verao"], [/\binvierno\b/g, "inverno"], [/\bprimer\b/g, "primeiro"], [/\bsin lluvia\b/g, "sem chuva"], [/\bpoca lluvia\b/g, "pouca chuva"], [/\bbuen tiempo\b/g, "tempo bom"],
+  // Numbers.
+  [/\buno\b/g, "um"], [/\buna\b/g, "uma"], [/\bdos\b/g, "dois"], [/\bcuatro\b/g, "quatro"], [/\bsiete\b/g, "sete"], [/\bocho\b/g, "oito"], [/\bnueve\b/g, "nove"], [/\bdiez\b/g, "dez"], [/\bonce\b/g, "onze"],
+  [/\bveinte\b/g, "vinte"], [/\btreinta\b/g, "trinta"], [/\bcuarenta\b/g, "quarenta"], [/\bcincuenta\b/g, "cinquenta"],
+  // Money: reais only (no exchange rate yet: dollars and pesos are flagged by toSpanish).
+  [/\bpresupuesto\b/g, "orcamento"], [/\breales\b/g, "reais"], [/\bpor persona\b/g, "por pessoa"], [/\bpor pareja\b/g, "por casal"], [/\bcada uno\b/g, "cada um"], [/\bhasta\b/g, "ate"],
+  [/\btenemos\b/g, "temos"], [/\btengo\b/g, "tenho"],
+  // Getting there and around.
+  [/\b(en|de) avion\b/g, "de aviao"], [/\bvuelos?\b/g, "voo"], [/\baeropuerto\b/g, "aeroporto"], [/\b(vamos|voy|ir|iremos) en (auto|coche|carro)\b/g, "vamos de carro"], [/\ben (auto|coche)\b/g, "de carro"],
+  [/\b(vamos|voy|ir) en (micro|colectivo|bus|omnibus)\b/g, "vamos de onibus"], [/\ben (micro|colectivo|bus|omnibus)\b/g, "de onibus"], [/\balquilar (un )?(auto|coche)\b/g, "alugar carro"], [/\b(auto|coche) alquilado\b/g, "carro alugado"],
+  // Category.
+  [/\bmochiler\w*\b/g, "mochileiro"], [/\blujos[oa]s?\b/g, "luxuoso"], [/\blujo\b/g, "luxo"], [/\bconfortable\b/g, "confortavel"], [/\bcomod[oa]\b/g, "confortavel"],
+  // Avoid.
+  [/\bno (tomo|tomamos|bebo|bebemos)\b/g, "nao bebo"], [/\bno (nos|me) gusta(n)?\b/g, "nao gostamos de"], [/\bno quiero\b/g, "nao quero"], [/\bno queremos\b/g, "nao queremos"], [/\bno\b/g, "nao"],
+  [/\bsin\b/g, "sem"], [/\bodio\b/g, "odeio"], [/\b(senderos?|trekkings?|caminatas?)\b/g, "trilhas"], [/\bcolas\b/g, "filas"], [/\b(llen[oa]s? de gente|multitud(es)?|abarrotad[oa]s?)\b/g, "lotadas"],
+  [/\b(caminos? de (tierra|ripio)|ripio)\b/g, "estrada de terra"], [/\blevantar(se|nos|me)? temprano\b/g, "acordar cedo"], [/\bmadrugar\b/g, "madrugar"], [/\bolas\b/g, "ondas"], [/\bmar picado\b/g, "mar agitado"],
+  [/\bcervezas?\b/g, "cerveja"], [/\bvinos?\b/g, "vinho"], [/\bbodegas?\b/g, "vinicolas"],
+  // Interests.
+  [/\bplayas\b/g, "praias"], [/\bplaya\b/g, "praia"], [/\bdesiertas?\b/g, "desertas"], [/\bcon (movida|onda|gente)\b/g, "agitada"], [/\bmovida\b/g, "agito"], [/\bnaturaleza\b/g, "natureza"], [/\bcascadas?\b/g, "cachoeiras"],
+  [/\bmontanas?\b/g, "montanhas"], [/\bbuceo\b/g, "mergulho"], [/\bpaseos? en barco\b/g, "passeio de barco"], [/\bpaisajes?\b/g, "paisagem"], [/\bmuseos\b/g, "museus"], [/\biglesias\b/g, "igrejas"],
+  [/\bcomer bien\b/g, "comer bem"], [/\bbuena comida\b/g, "boa comida"], [/\bmariscos\b/g, "frutos do mar"], [/\bbuenos restaurantes\b/g, "bons restaurantes"],
+  [/\bpastas\b/g, "massas"], [/\basados?\b/g, "churrasco"], [/\bhamburguesas?\b/g, "hamburguer"], [/\bcamarones\b/g, "camarao"], [/\bpescados?\b/g, "peixe"], [/\blactosa\b/g, "lactose"],
+  // Pace and nights.
+  [/\brelajad[oa]s?\b/g, "relax"], [/\bsin (apuro|prisa)\b/g, "sem pressa"], [/\bver todo\b/g, "ver tudo"], [/\bconocer todo\b/g, "conhecer tudo"], [/\baprovechar al maximo\b/g, "aproveitar ao maximo"],
+  [/\bboliches?\b/g, "balada"], [/\bsalir de noche\b/g, "sair a noite"], [/\bvida nocturna\b/g, "vida noturna"], [/\bfiestas?\b/g, "festa"], [/\bmusica en vivo\b/g, "musica ao vivo"],
+  [/\b(atardecer|puesta del sol|puesta de sol)\b/g, "por do sol"], [/\bdormir temprano\b/g, "dormir cedo"], [/\btemprano\b/g, "cedo"],
+  // Occasion and choosing.
+  [/\bluna de miel\b/g, "lua de mel"], [/\b(pedida de mano|pedirle casamiento|pedirle matrimonio|propuesta de matrimonio)\b/g, "pedido de casamento"], [/\baniversario de casados\b/g, "aniversario de casamento"],
+  [/\b(cumpleanos|cumple)\b/g, "aniversario"], [/\bprimer viaje con (el|la) bebe\b/g, "primeira viagem com o bebe"],
+  // Small words last.
+  [/\ben el\b/g, "no"], [/\ben la\b/g, "na"], [/\b(los|las) (filhos|criancas)\b/g, "os $2"],
+  [/\by\b/g, "e"], [/\bcon\b/g, "com"], [/\ben\b/g, "em"], [/\bdel\b/g, "de"], [/\bmis\b/g, "meus"], [/\bmi\b/g, "meu"], [/\byo\b/g, "eu"], [/\bnosotros\b/g, "nos"],
+  [/\bquiero\b/g, "quero"], [/\bnos gusta\b/g, "gostamos de"], [/\bdias\b/g, "dias"],
+];
+function fromSpanish(folded: string): string {
+  let out = folded;
+  for (const [re, pt] of ES_TO_PT) out = typeof pt === "string" ? out.replace(re, pt) : out.replace(re, pt);
+  return out;
+}
+
+const ES_MONTH: Record<string, string> = {
+  janeiro: "enero", fevereiro: "febrero", março: "marzo", abril: "abril", maio: "mayo", junho: "junio",
+  julho: "julio", agosto: "agosto", setembro: "septiembre", outubro: "octubre", novembro: "noviembre", dezembro: "diciembre",
+};
+const ES_EXACT: Record<string, string> = {
+  "Destino: me recomende": "Destino: recomendame", "Em feriadão": "En fin de semana largo", "Menos chuva (pelo histórico)": "Menos lluvia (según el histórico)",
+  "Com pet": "Con mascota", Gestante: "Embarazada", "Mobilidade reduzida": "Movilidad reducida", "Indo de avião": "En avión", "Indo de carro": "En auto", "Indo de ônibus": "En micro",
+  "Carro alugado": "Auto alquilado", "Uber/99": "Uber/99", Mochileiro: "Mochilero", Econômico: "Económico", Luxo: "Lujo", Conforto: "Confort",
+  "Praia (o quiz pergunta qual)": "Playa (el quiz pregunta cuál)", "Ritmo tranquilo": "Ritmo tranquilo", "Ritmo intenso": "Ritmo intenso", Balada: "Boliche",
+  "Barzinho e música": "Bares y música", "Pôr do sol": "Atardecer", "Noites cedo": "Noches tempranas", "Pedido de casamento": "Pedida de mano", "Lua de mel": "Luna de miel",
+  Bodas: "Aniversario de casados", Aniversário: "Cumpleaños", "Primeira viagem com bebê": "Primer viaje con el bebé", "Viagem de amigos": "Viaje de amigos",
+  "No 1º semestre": "En el 1.er semestre", "No 2º semestre": "En el 2.º semestre", "No 1º trimestre": "En el 1.er trimestre", "No 2º trimestre": "En el 2.º trimestre",
+  "No 3º trimestre": "En el 3.er trimestre", "No 4º trimestre": "En el 4.º trimestre", "No verão": "En verano", "No inverno": "En invierno",
+};
+/** Labels that come inside a list ("Sem: filas, trilha pesada"). */
+const ES_LABEL: Record<string, string> = {
+  "praia agitada": "playa con movida", "praia tranquila": "playa tranquila", "trilha e natureza": "senderos y naturaleza", "história e cultura": "historia y cultura", gastronomia: "gastronomía",
+  vegetariano: "vegetariano", vegano: "vegano", "sem glúten": "sin gluten", "sem lactose": "sin lactosa",
+  filas: "filas", "lugares lotados": "lugares llenos", "trilha pesada": "senderos exigentes", "mar agitado": "mar picado", "estrada de terra": "caminos de tierra", "acordar cedo": "madrugar",
+  "cervejaria e vinícola": "cervecería y bodega", japonês: "japonesa", "pizza e massas": "pizza y pastas", churrascaria: "parrilla", hambúrguer: "hamburguesa", "frutos do mar": "mariscos",
+};
+const ES_PERIOD: Record<string, string> = { "de madrugada": "de madrugada", "de manhã": "a la mañana", "à tarde": "a la tarde", "à noite": "a la noche" };
+const ES_OUTSIDE: Record<string, string> = { Itália: "Italia", França: "Francia", Madri: "Madrid", "Nova York": "Nueva York", "Foz do Iguaçu": "Foz de Iguazú" };
+const ES_UNUSED = [
+  "“las mejores playas”: no armamos rankings de playas; el quiz pregunta el tipo de playa",
+  "“trimestre”: elegí los meses en el formulario",
+  "crucero",
+  "“all inclusive”",
+  "nieve: no se puede prever con anticipación",
+];
+const list = (v: string) => v.split(", ").map((x) => ES_LABEL[x] ?? x).join(", ");
+const plural = (n: string, one: string, many: string) => `${n} ${n === "1" ? one : many}`;
+function chipEs(c: string): string {
+  if (ES_EXACT[c]) return ES_EXACT[c];
+  let m: RegExpExecArray | null;
+  if ((m = /^Destino: me ajude a escolher \((.*)\)$/.exec(c))) return `Destino: ayudame a elegir (${m[1]!.replace(/ ou /g, " o ")})`;
+  if ((m = /^(\d+) dias?( \(máximo por enquanto\))?$/.exec(c))) return plural(m[1]!, "día", "días") + (m[2] ? " (máximo por ahora)" : "");
+  if ((m = /^De (\d+) de (\S+) a (\d+) de (\S+) \((\d+) dias?\)$/.exec(c))) return `Del ${m[1]} de ${ES_MONTH[m[2]!]} al ${m[3]} de ${ES_MONTH[m[4]!]} (${plural(m[5]!, "día", "días")})`;
+  if ((m = /^A partir de (\d+) de (\S+)$/.exec(c))) return `Desde el ${m[1]} de ${ES_MONTH[m[2]!]}`;
+  if ((m = /^Em (\S+)$/.exec(c)) && ES_MONTH[m[1]!]) return `En ${ES_MONTH[m[1]!]}`;
+  if ((m = /^(\d+) crianças?(?: \((.*) anos\))?$/.exec(c))) return plural(m[1]!, "niño", "niños") + (m[2] ? ` (${m[2].replace(/ e /g, " y ")} años)` : "");
+  if ((m = /^(\d+) idosos?$/.exec(c))) return plural(m[1]!, "persona mayor", "personas mayores");
+  if ((m = /^(\d+) adultos?$/.exec(c))) return plural(m[1]!, "adulto", "adultos");
+  if ((m = /^Até R\$ (.*)$/.exec(c))) return `Hasta R$ ${m[1]}`;
+  if ((m = /^Saída (.*)$/.exec(c))) return `Salida ${ES_PERIOD[m[1]!] ?? m[1]}`;
+  if ((m = /^Volta (.*)$/.exec(c))) return `Vuelta ${ES_PERIOD[m[1]!] ?? m[1]}`;
+  if ((m = /^Sem: (.*)$/.exec(c))) return `Sin: ${list(m[1]!)}`;
+  if ((m = /^Gostam de (.*)$/.exec(c))) return `Les gusta: ${list(m[1]!)}`;
+  if ((m = /^Evitar (.*)$/.exec(c))) return `Evitar: ${list(m[1]!)}`;
+  if (c.split(", ").every((x) => ES_LABEL[x])) return list(c);
+  return c; // a destination's name
+}
+/** Dollars and pesos (E3 brings the exchange rate): said, never converted with a made-up rate. */
+const FOREIGN_MONEY = /\b(dolares|usd|us\$|u\$s|pesos)\b/;
+function toSpanish(u: Understood, folded?: string): Understood {
+  const foreign = Boolean(folded && FOREIGN_MONEY.test(folded));
+  const { orcamento: _drop, ...trip } = u.trip;
+  return {
+    ...u,
+    trip: foreign ? trip : u.trip,
+    chips: u.chips.filter((c) => !(foreign && c.startsWith("Até R$"))).map(chipEs),
+    outside: u.outside.map((o) => ES_OUTSIDE[o] ?? o),
+    unused: u.unused.map((label) => ES_UNUSED[UNUSED.findIndex(([, l]) => l === label)] ?? label).concat(foreign ? ["valores en dólares o pesos: poné el presupuesto en reales"] : []),
+  };
 }

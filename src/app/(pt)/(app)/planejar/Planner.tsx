@@ -104,7 +104,7 @@ export function Planner({ initial, step, answered, guide, icons, traveler }: Pro
             </Link>
           )}
         </div>
-        <PackingTrack step={step} total={QUIZ.length} packed={screen.key} owl={traveler.owl} goal={traveler.goal} />
+        <PackingTrack step={step} total={QUIZ.length} packed={screen.key} owl={traveler.owl} goal={traveler.goal} lang={lang} />
       </div>
 
       {guide}

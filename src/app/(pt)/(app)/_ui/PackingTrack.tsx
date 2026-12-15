@@ -14,6 +14,11 @@ export const PACKED: Record<string, { emoji: string; label: string }> = {
   ocasiao: { emoji: "🎁", label: "uma surpresa" },
   evitar: { emoji: "☂️", label: "guarda-chuva" },
 };
+/** The same items on the Spanish screens. */
+const PACKED_ES: Record<string, string> = {
+  lugares: "protector solar", ritmo: "zapatillas cómodas", horario: "despertador", comida: "apetito", noite: "ropa para la noche",
+  locomocao: "mapa", badalado: "anteojos de sol", conhece: "cámara", ocasiao: "una sorpresa", evitar: "paraguas",
+};
 
 const STICKER_COLORS = ["var(--accent)", "var(--brand)", "#e76f51", "#8ab17d", "#6c8ebf"];
 
@@ -23,7 +28,7 @@ const STICKER_COLORS = ["var(--accent)", "var(--brand)", "#e76f51", "#8ab17d", "
  * waits at the end. Each quiz step is a fresh mount (the URL is the state), so the walk animates
  * from `--from` to `--to` with CSS only. Decorative: the step count is announced as text elsewhere.
  */
-export function PackingTrack({ step, total, packed, owl, goal }: { step: number; total: number; packed: string; owl: ReactNode; goal: ReactNode }) {
+export function PackingTrack({ step, total, packed, owl, goal, lang = "pt" }: { step: number; total: number; packed: string; owl: ReactNode; goal: ReactNode; lang?: "pt" | "es" }) {
   const pct = (n: number) => `${Math.min(100, Math.max(0, (n / total) * 100))}%`;
   const item = PACKED[packed];
   const style = { "--from": pct(step - 1), "--to": pct(step) } as CSSProperties;
@@ -39,7 +44,7 @@ export function PackingTrack({ step, total, packed, owl, goal }: { step: number;
         {item && (
           // Past the middle of the track the label grows to the left, so it never leaves the screen.
           <span className={`${s.pop} ${step / total > 0.5 ? s.popLeft : ""}`}>
-            {item.emoji} + {item.label}
+            {item.emoji} + {lang === "es" ? (PACKED_ES[packed] ?? item.label) : item.label}
           </span>
         )}
         <svg className={s.suitcase} width="26" height="30" viewBox="0 0 26 30">

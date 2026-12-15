@@ -1,8 +1,6 @@
 import Link from "next/link";
-import { LinkPending } from "./LinkPending";
-import { DEFAULT_ORIGIN_OF, localePath, type Lang } from "@/i18n/lang";
+import type { Lang } from "@/i18n/lang";
 import { uiOf } from "@/i18n/server";
-import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { footerAreas, GUIDES_PATH, homeGuides } from "@/content/pages";
 import { GuideSlider } from "../../(conteudo)/destinos/GuideSlider";
 import { ORGANIZATION, SITE } from "@/app/site";
@@ -45,18 +43,9 @@ export function HomeScreen({ lang }: { lang: Lang }) {
               </span>
             ))}
           </div>
-          {/* "Conte sua viagem" reads Portuguese only; Spanish gets its own rules in stage E4. Until then, straight to the form. */}
+          {/* "Conte sua viagem" in both languages (E4, 14/12/2026: Spanish read by the same rules, understand.ts). */}
           <NewTripReset />
-          {lang === "pt" ? (
-            <TellTrip nextIcon={<Icon name="chevronRight" size={18} className={s.nudge} />} micIcon={<Icon name="mic" size={20} />} />
-          ) : (
-            <Link href={`${localePath(lang, "/planejar")}?${tripQuery({ ...DEFAULTS, de: DEFAULT_ORIGIN_OF[lang] })}`} className={`${s.btn} ${s.btnBlock}`} transitionTypes={["forward"]}>
-              {t.start}
-              <LinkPending>
-                <Icon name="chevronRight" size={18} className={s.nudge} />
-              </LinkPending>
-            </Link>
-          )}
+          <TellTrip nextIcon={<Icon name="chevronRight" size={18} className={s.nudge} />} micIcon={<Icon name="mic" size={20} />} />
         </div>
         <HeroArt lang={lang} />
       </section>

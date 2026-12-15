@@ -13,10 +13,10 @@ import { pendingQuiz } from "@/prototype/quiz";
 import { understand } from "@/prototype/understand";
 import { clearTell, readTellDraft, saveTell, saveTellDraft } from "./tell-store";
 import { glideToTell, TELL_ID } from "./tell-glide";
+import { useI18n } from "@/i18n/context";
+import { DEFAULT_ORIGIN_OF } from "@/i18n/lang";
 import { useDictation } from "./useDictation";
 import s from "../prototipo.module.css";
-
-const EXAMPLE = "Ex.: 5 dias em Floripa em março, eu e minha namorada, saindo de Curitiba, até R$ 4 mil.";
 
 /**
  * "Conte sua viagem": free text read by rules in the browser (understand.ts), then the form shows
@@ -24,6 +24,8 @@ const EXAMPLE = "Ex.: 5 dias em Floripa em março, eu e minha namorada, saindo d
  */
 export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: ReactNode }) {
   const router = useRouter();
+  const { lang, t: ui, path } = useI18n();
+  const L = ui.tell;
   const id = useId();
   const [text, setText] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -50,25 +52,20 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
   }, [text, restored]);
   // The next screen, ready before the tap (tech lead, 08/12/2026: /planejar took a moment on the first visit).
   useEffect(() => {
-    const go = () => router.prefetch("/planejar");
+    const go = () => router.prefetch(path("/planejar"));
     if ("requestIdleCallback" in window) {
       const handle = requestIdleCallback(go, { timeout: 2500 });
       return () => cancelIdleCallback(handle);
     }
     const timer = setTimeout(go, 1200);
     return () => clearTimeout(timer);
-  }, [router]);
+  }, [router, path]);
   /** Writing: the city index the text needs ("saindo de Curitiba") starts coming now, not on the tap. */
   const warmUp = () => {
     loadOriginIndexClient().catch(() => {});
   };
-  const voice = useDictation((said) => setText((t) => (t.trim() ? `${t.trim()} ${said}` : said)));
-  const DICTATION_ERROR = {
-    denied: "Sem permissão para o microfone. Libere nas configurações do navegador ou digite.",
-    "no-speech": "Não ouvi nada. Toque no microfone e fale de novo.",
-    network: "A transcrição precisa de internet. Confira a conexão ou digite.",
-    other: "Não consegui ouvir agora. Tente de novo ou digite.",
-  } as const;
+  const voice = useDictation((said) => setText((t) => (t.trim() ? `${t.trim()} ${said}` : said)), lang === "es" ? "es-AR" : "pt-BR");
+  const DICTATION_ERROR = L.errors;
 
   const submit = async () => {
     if (busy) return;
@@ -76,11 +73,11 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
     if (!text.trim()) {
       clearTell();
       setBusy(true);
-      router.push("/planejar", { transitionTypes: ["forward"] });
+      router.push(path("/planejar"), { transitionTypes: ["forward"] });
       return;
     }
     setBusy(true);
-    const u = understand(text);
+    const u = understand(text, undefined, lang);
     let de: string | undefined;
     if (u.originName) {
       // The search index (~55 KB, cached) resolves "curitiba" to its IBGE code.
@@ -99,14 +96,14 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
         quero = matchPlaces(text, catalog);
         wanted = quero.map((id) => {
           const e = catalog.find((c) => c.id === id)!;
-          return e.stroll ? strollName("pt", e.name, DESTINATIONS[known].shortName) : e.name;
+          return e.stroll ? strollName(lang, e.name, DESTINATIONS[known].shortName) : e.name;
         });
       } catch {
         // Data did not load (offline): the text still works without the requests.
       }
     }
     saveTell({
-      chips: [...(found ? [...u.chips, `Saindo de ${found.name}, ${found.region}`] : u.chips), ...(wanted.length ? [`Não quero perder: ${wanted.join(", ")}`] : [])],
+      chips: [...(found ? [...u.chips, L.origin(found.name, found.region)] : u.chips), ...(wanted.length ? [L.wanted(wanted.join(", "))] : [])],
       outside: u.outside,
       kidsWithoutAge: u.kidsWithoutAge,
       unused: u.unused,
@@ -116,7 +113,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
     });
     // Asked for somewhere we do not cover and no SC destination: "Me recomende" picks among ours.
     const destino = u.trip.destino ?? (u.outside.length ? "auto" : DEFAULTS.destino);
-    const trip = { ...DEFAULTS, ...u.trip, destino, ...(de ? { de } : {}), ...(quero.length ? { quero } : {}) };
+    const trip = { ...DEFAULTS, de: DEFAULT_ORIGIN_OF[lang], ...u.trip, destino, ...(de ? { de } : {}), ...(quero.length ? { quero } : {}) };
     const ja = u.answered.join(",") || undefined;
     // Origin, who goes and how long came in the text (the form's 3 required fields): straight to the
     // questions still missing, with the "Entendi" card and a "Corrigir" back to the form. Otherwise
@@ -127,7 +124,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
     const choosesDates = (u.trip.meses?.length ?? 0) > 1 || u.trip.feriado === true;
     const skipForm = complete && !choosesDates && pendingQuiz(trip.destino, u.answered).length > 0;
     // via=texto: only a form opened from a text shows the "Entendi" card (an old summary never leaks into a new trip).
-    router.push(`/planejar?${tripQuery(trip, skipForm ? { passo: "1", ja, via: "texto" } : { ja, via: "texto" })}`, { transitionTypes: ["forward"] });
+    router.push(`${path("/planejar")}?${tripQuery(trip, skipForm ? { passo: "1", ja, via: "texto" } : { ja, via: "texto" })}`, { transitionTypes: ["forward"] });
   };
 
   return (
@@ -140,7 +137,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
       }}
     >
       <label className={s.label} htmlFor={id}>
-        Conte sua viagem do seu jeito
+        {L.label}
       </label>
       <div className={s.tellBox}>
         <textarea
@@ -148,7 +145,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
           id={id}
           className={`${s.input} ${s.tellInput}`}
           rows={4}
-          placeholder={EXAMPLE}
+          placeholder={L.example}
           value={voice.interim ? `${text}${text ? " " : ""}${voice.interim}` : text}
           onChange={(e) => setText(e.target.value)}
           onFocus={warmUp}
@@ -160,7 +157,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
           <button
             type="button"
             className={s.clearBtn}
-            aria-label="Limpar o texto"
+            aria-label={L.clear}
             onClick={() => {
               setText("");
               inputRef.current?.focus();
@@ -177,7 +174,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
             className={`${s.micBtn} ${voice.listening ? s.micOn : ""}`}
             onClick={voice.listening ? voice.stop : voice.start}
             aria-pressed={voice.listening}
-            aria-label={voice.listening ? "Parar de ouvir" : "Falar em vez de digitar"}
+            aria-label={voice.listening ? L.micOn : L.micOff}
           >
             {micIcon}
           </button>
@@ -187,13 +184,13 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
           moment the audio actually goes to the browser's service) or an error. */}
       <span className={`${s.small} ${s.muted}`} role="status" aria-live="polite">
         {voice.listening
-          ? "Ouvindo… toque de novo para terminar. O áudio é transcrito pelo seu navegador (Google ou Apple); o Roteiro SC não guarda nada."
+          ? L.listening
           : voice.error
             ? DICTATION_ERROR[voice.error]
             : ""}
       </span>
       <button type="submit" className={`${s.btn} ${s.btnHero} ${busy ? s.btnBusy : ""}`} disabled={busy} aria-busy={busy || undefined}>
-        {busy ? (text.trim() ? "Lendo…" : "Abrindo…") : "Montar minha viagem"}
+        {busy ? (text.trim() ? L.reading : L.opening) : L.submit}
         {!busy && nextIcon}
       </button>
     </form>

@@ -1,7 +1,7 @@
 # Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **13/12/2026**.
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **14/12/2026** (ver "14/12/2026 (4)" na seção 4 para retomar em outro PC).
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -68,6 +68,38 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 14/12/2026 (4): na dúvida, remover; passeios de dia inteiro; "Contá tu viaje" (fim da sessão, tudo na `main`)
+
+Pedido do tech lead: "se tivermos dúvidas, podemos remover… seguir com passeios de mais de 4 horas e espanhol completo. Cidade nova, só depois de validar as atuais." A sessão terminou com tudo commitado e enviado para a `main` (o deploy sai na próxima rodada do `publicar-guias.yml` ou num `npm run deploy` manual).
+
+- **Regra nova, "na dúvida, remover":** lugar com fontes divergentes (horário, qualidade, aberto ou fechado) vira `avoid` na reputação, sem pesquisa a fundo. Aplicada a Zeca Bar e Restaurante Deca (horários divergentes) e à Pousada Pequeno Príncipe (recepção irregular). Zeca saiu também de `picks.json`, da culinária curada e de `HOURS_OVERRIDES`. Refeições em lugar conferido: 90,2% (média das 6 cidades). Regra também no CLAUDE.md e na memória do Claude.
+- **Passeios de mais de 4 horas** (detalhes em [desenho-passeios-pagos.md](desenho-passeios-pagos.md)):
+  - `TourProgram.duration_minutes` vai até 720. Acima de 240 min, um programa de `tours.json` ocupa um dia inteiro do meio da viagem pelo caminho do dia de parque (`wholeDayTour`, `wholeDayRoom` e `stop.fullDay` em `engine.ts`). Precisa de 3 dias ou mais e de nenhum bebê. Só entra por "Incluir" ou pela oferta do Resumo, que passa a dizer "Ocupa um dia inteiro" (`TourOffer.wholeDay`).
+  - O campo `covers` tira dos outros dias os lugares que o passeio visita.
+  - Saída às 8h30; trilha no verão de praia às 7h30 (pedido do `travel-critic`). O dia termina com a dica de conferir o ponto de encontro, a saída, o almoço e o cancelamento.
+  - Programas: barco pirata saindo da ponte Hercílio Luz e trilha guiada à Lagoinha do Leste (14+) em Florianópolis; tour completo por Urubici. Excursões para outra cidade ficaram de fora.
+  - Revisão do `travel-critic` sobre a saída real do motor. Corrigido: trilha cedo no verão, e a Ilha do Campeche (link, 5 h) não vira mais dia inteiro. Aceito como está: tarde livre depois do passeio, jantar no horário normal e restrições de gestante (barco e aventura já são barrados em `tourFits`).
+- **Espanhol, E4 ("Contá tu viaje"):**
+  - A home em espanhol ganhou a caixa de texto e a voz (`es-AR`).
+  - `understand(text, today, "es")` passa o texto por `ES_TO_PT` (palavras do espanhol, inclusive rioplatense: "finde largo", "boliche", "micro", "nene") e usa as mesmas regras do português. Os chips voltam em espanhol (`chipEs`).
+  - Valor em dólar ou peso nunca vira orçamento em reais: o cartão pede o valor em reais.
+  - TellTrip, o cartão "Entendí así" (`Understood.tsx`) e a mala do quiz (`PackingTrack`, que mostrava "tênis confortável" em espanhol) agora leem os dicionários `t.tell`.
+  - Testes em `understand-es.test.ts`. As personas em português seguem em 190/190.
+  - Conferido no Chrome headless: home → "Entendí así" → quiz em espanhol.
+- **Espanhol, o que falta:**
+  - **E2:** rascunhos `.es`, ou seja, motivos e descrições dos lugares e o nome e o motivo dos passeios pagos. Hoje o nome do programa aparece em português na oferta, por exemplo "Trilha guiada à Lagoinha do Leste".
+  - **E3:** origens AR/UY/PY, rotas, fronteira e câmbio.
+  - Guias em espanhol.
+  - Revisão de um nativo.
+- **Pendências desta sessão:**
+  - Civitatis ainda em análise: ao aprovar, pôr `civitatis` em `affiliates.ts` e incluir os cartões das paradas em `anyPartner`.
+  - Estrutura de praia: perguntar ao CBMSC. O desenho em `docs/desenho-praias-estrutura.md` aguarda o ok do tech lead.
+  - Search Console: reler em 19/12.
+  - **Risco em março de 2027:** um fechamento `reforma` vencido (Taboo Tiki Bar em 14/03, outros em 13/03) só sai do runtime no próximo `data:runtime`, e o teste de runtime desatualizado pode barrar a publicação diária. Antes dessas datas, rodar `npm run data:runtime` e commitar, ou reconferir as casas.
+  - Vista Nipô talvez duplique o Nipô Primavera (mesmo endereço na SC-401).
+  - Casas novas de Itapema e Pomerode quase não entram, porque nenhuma versão tem base perto.
+  - Brava Sushi e Drummond ficam em Itajaí, mas aparecem como `praia-dos-amores`.
 
 ### 14/12/2026 (3): casas bem avaliadas que faltavam
 

@@ -18,7 +18,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 | Marketing | 50 | 4/8 | Canais ativos |
 | Receita | 44 | 4/9 | Comissão de hospedagem e tráfego |
 | Validação com pessoas | 38 | 3/8 | 20 pessoas com nota 4,5 ou mais; só 2 avaliações até hoje |
-| Espanhol | 29 | 2/7 | Textos e guias traduzidos |
+| Espanhol | 43 | 3/7 | Motivos dos lugares (E2), origens AR/UY/PY (E3) e guias |
 
 ## Critérios
 
@@ -32,12 +32,14 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 - **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (0) · parcerias (0) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (0)
 - **Receita:** plano (1) · Awin (0,5) · QEEQ (1) · identificação de afiliado (1) · programas premium (0) · hospedagem com comissão (0) · DeÔnibus (0,5) · receita real (0) · custos cobertos (0)
 - **Validação com pessoas:** eventos (1) · funil por etapa (1) · avaliação no app (1) · 20 pessoas (0) · nota 4,5 com amostra (0) · 40% chegam ao roteiro, com amostra confiável (0) · Core Web Vitals em campo (0) · teste moderado (0)
-- **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (0) · origens e rotas AR/UY/PY (0) · "Contá tu viaje" (0) · guias (0) · revisão de nativo (0)
+- **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (0) · origens e rotas AR/UY/PY (0) · "Contá tu viaje" (1) · guias (0) · revisão de nativo (0)
 
 ## Histórico
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 14/12/2026 | Espanhol: de 29% para 43% | "Contá tu viaje" no ar na home em espanhol, com as mesmas regras do português e testes próprios (E4) |
+| 14/12/2026 | Passeios de mais de 4 horas (dia inteiro) e "na dúvida, remover". As porcentagens de motor e dados não mudam | Nenhum critério virou: a estrutura das praias segue em aberto |
 | 14/12/2026 | Dados: ~105 casas novas e refeições em lugar conferido de 86% para 90% (Florianópolis, de 64% para 85%). Infra: deploy diário provado numa rodada completa. As porcentagens não mudam | A publicação diária já contava como feita; reputação não é critério da lista |
 | 14/12/2026 | Passeios pagos, 1ª etapa: 5 programas e links de reserva. A porcentagem de dados continua 63% | O critério de estrutura de praia e barcos segue parcial: falta a estrutura das praias |
 | 13/12/2026 | Dados: 1.125 lugares conferidos; refeições em lugar conferido foram de 57% para 86% das paradas simuladas. A porcentagem continua 63% | Reputação não é critério da lista, e o de lacunas segue parcial |
