@@ -71,7 +71,7 @@ import garopaba3Dias from "../../content/garopaba/3-dias.json";
 import garopabaComCriancas from "../../content/garopaba/com-criancas.json";
 import garopabaTrilhas from "../../content/garopaba/trilhas.json";
 import hubGaropaba from "../../content/hubs/garopaba.json";
-// Blumenau: launch batch (3 on 24/12, 2 on 31/12), hub on the 5th.
+// Blumenau: launch batch (seo-critic, 09/12/2026: up to 5 for a city with no guide), one a day 21–25/12, hub on the 5th.
 import blumenauOQueFazer from "../../content/blumenau/o-que-fazer.json";
 import blumenauOndeFicar from "../../content/blumenau/onde-ficar.json";
 import blumenauPomerode from "../../content/blumenau/pomerode.json";

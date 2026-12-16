@@ -22,7 +22,7 @@ Escrito pelo `marketing-strategist` em 03/12/2026, para revisão do tech lead. N
 **Link:** TikTok e Reels não têm link clicável na legenda, então o link vai na bio. O link curto `roteirosc.com.br/v/vNN` redireciona para `/?via=video&utm_content=vNN`, para atribuir cada vídeo.
 
 **Padrão dos vídeos semanais (12/12/2026, pedido do tech lead depois do s01):** o formato do s01 foi aprovado: fotos de paisagem com Ken Burns no gancho e depois a tela do app.
-- **Voz:** a mesma do vídeo 02, gerada pelo Gemini TTS: voz `Autonoe`, modelo `gemini-3.1-flash-tts-preview` e a direção (STYLE) de `.cache/video/gemini-tts.mjs`. A direção pede uma locutora jovem de publicidade e "SC" falado "ésse cê". Gravar com `TTS=gemini`, nunca com edge-tts.
+- **Voz:** a mesma do vídeo 02, gerada pelo Gemini TTS: voz `Leda` (desde 16/12/2026; antes era a `Autonoe`), modelo `gemini-3.1-flash-tts-preview` e a direção (STYLE) de `.cache/video/gemini-tts.mjs`. A direção pede uma fala levemente sorrindo, curiosa e informativa, como quem conta uma descoberta a um amigo, e "SC" falado "ésse cê". Gravar com `TTS=gemini`, nunca com edge-tts.
   - **Cota:** a cota grátis é de 10 falas por dia por modelo. Use o cache em `.cache/video/voice-cache/`, para não gastar a cota de novo ao regravar.
 - **Legendas:** iguais às do `rec-02.mjs`:
   - cartão escuro `rgb(15 42 58/.9)`, peso 700 e 15,5 px;

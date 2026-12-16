@@ -6,6 +6,11 @@ As metas e os números de crescimento são estimativas, não medições. Fatos d
 
 ## Decisões para o tech lead
 
+**Revisto pelo tech lead em 15/12/2026 (tarde):**
+- **5 posts por semana a partir da semana 1.** Entra um carrossel "SC esta semana", tirado de guia já publicado e sem foto. O Claude produz as peças; o tech lead revisa a folha de contato e posta (~30 min por post).
+- **Carrossel em mapa quando falta foto licenciada do lugar.** O mapa é do OpenFreeMap/OSM, com as cores da marca, pinos e traçados reais, e com crédito "© colaboradores do OpenStreetMap · OpenFreeMap". Gerador: `.cache/video/carrossel-garopaba.mjs`. Gráfico com informação própria conta como original.
+- Rotina de comunidade, manual e sem automação: veja "Comunidade e engajamento".
+
 **Aprovadas pelo tech lead em 15/12/2026, todas como recomendadas:** 4 posts por semana, drone só com clipe autorizado, consulta ao ICMBio, os patamares do dia 60, o evento `guia` restrito ao `via=ig-*`, os dois links do site e os guias de janeiro e fevereiro.
 
 1. **Cadência e horas.**
@@ -79,6 +84,7 @@ As metas e os números de crescimento são estimativas, não medições. Fatos d
 - **O drone abre o post, não é o assunto.** Drone só com o nome do lugar não sai.
 - **Proporção inicial (4 posts por semana):** carrossel com informação 50%, animação 25%, drone com informação 25%.
 - **Demo do app:** fora da cadência. Fica o vídeo 02 fixado e Stories de vez em quando.
+  - A narração do vídeo 02 é a Autonoe, então ele também leva o rótulo de IA (ligado em 16/12/2026).
 - **Regra de troca na 4ª semana:**
   - se a animação fizer pelo menos **1,5×** os envios e salvamentos por alcance da média dos outros formatos, ela vai a 2 por semana, no lugar de um carrossel;
   - sem clipe de drone em 30 dias, a animação ocupa a vaga do drone.
@@ -160,7 +166,7 @@ A conta cresce sendo **o perfil que decide por você em SC**: qual praia com ess
 **Som e acessibilidade:**
 - legenda queimada em todo vídeo, porque muita gente assiste sem som;
 - texto alternativo em cada slide;
-- rótulo de IA ligado em toda peça com a Autonoe (a plataforma posiciona o rótulo);
+- rótulo de IA ligado em toda peça com a Autonoe, inclusive no vídeo 02 de demo (a plataforma posiciona o rótulo). Esqueceu? Dá para ligar depois em ⋯ → Editar, como foi feito no vídeo 02 em 16/12/2026. "Áudio original" no cabeçalho é só o crédito do som e não tem relação com o rótulo;
 - música só da biblioteca;
 - efeitos de `.cache/video/sfx.mjs`.
 
@@ -278,7 +284,7 @@ A conta cresce sendo **o perfil que decide por você em SC**: qual praia com ess
 
 | Semana | Guias que entram | Posts casados |
 |---|---|---|
-| 16–22/12 (semana 0, template da animação) | Garopaba trilhas (16, **abre o hub de Garopaba**), BC verão com criança (17), Bombinhas 3 dias (18) | Carrossel "Calma ou onda? Garopaba" (a Praia do Rosa fica em Imbituba) → `garopaba/praias`. Carrossel "Trilhas do Rosa" (16) → `garopaba/trilhas` + destaque → hub. Drone de BC (clipe do Pixabay conferido) "BC no verão com criança: praia cedo, volta no fim da tarde" (17) → `verao-com-criancas`. |
+| 16–22/12 (semana 0, template da animação) | Garopaba trilhas (16, **abre o hub de Garopaba**), BC verão com criança (17), Bombinhas 3 dias (18) | Carrossel "Calma ou onda? Garopaba" (a Praia do Rosa fica em Imbituba) → `garopaba/praias`. Carrossel "Trilhas do Rosa" (16) → `garopaba/trilhas` + destaque → hub. Drone de BC (clipe do Pixabay conferido; o tech lead prefere o `clip-bc-b`, 15/12) "BC no verão com criança: praia cedo, volta no fim da tarde" (17) → `verao-com-criancas`. |
 | 23–27/12 | Blumenau: Pomerode (23), cervejarias (24), com crianças (25, **abre o hub**); o que fazer (21) e onde ficar (22) já no ar | **Animação "Dia pronto em Bombinhas (base no Centro)"** → ferramenta + `bombinhas/3-dias`. Carrossel "Choveu no litoral? Blumenau a pé: Rua XV, Ponte de Ferro e museus" → `blumenau/o-que-fazer`. Carrossel "Natal no Vale: Blumenau e Pomerode" (datas a confirmar no site oficial; Natal de Blumenau na Vila Germânica até 10/01/2027 e de Pomerode até 03/01/2027, segundo a imprensa) → hub de Blumenau. Sem post em 25/12. |
 | 28/12–03/01 | Urubici fim de semana (28), saindo de Porto Alegre (29), saindo de São Paulo (30) | **Animação "Sábado na serra leste de Urubici"** (28) → ferramenta + `fim-de-semana` (sem drone do Parna). Carrossel "Saindo de Porto Alegre: olhe o Morro dos Cavalos na PRF antes" (29) → guia. Carrossel "Saindo de SP: avião, carro ou ônibus noturno" (30) → guia. Sem post em 31/12. |
 | 04–11/01 | Fila vazia (ver Decisão 6) | **"Quando voltar"** do pico (trecho sul da BR-101, dado da Motiva ViaCosteira em `janeiro`) → `janeiro`. "Janeiro é o mês que mais chove" → `janeiro`/`chuva`. Animação "Dia pronto em Floripa com criança" (Norte, praia de baía) → ferramenta + `5-dias`. |
@@ -314,7 +320,8 @@ Só link de texto, sem embed e sem script de terceiro. Nada se constrói antes d
 | Seg | 12h + Story com figurinha | Drone com informação (sem clipe: carrossel) | Decide por você ou Temporada |
 | Ter | 19h + Story com figurinha | Carrossel de fotos | Decide por você |
 | Qua | 12h + Story com figurinha | **Animação "Dia pronto"** | Roteiro pronto |
-| Sex | 18h + Story com figurinha | Carrossel de fotos | Temporada ou Roteiro pronto |
+| Qui | 19h + Story com figurinha | **Carrossel "SC esta semana"** (de guia publicado, mapa ou dado) | Temporada |
+| Sex | 18h + Story com figurinha | Carrossel de fotos ou mapa | Temporada ou Roteiro pronto |
 
 O dia de cada post se ajusta à estreia do guia casado.
 
@@ -332,9 +339,20 @@ O dia de cada post se ajusta à estreia do guia casado.
 | Montar a semana pela fila e ler Insights + `npm run metrics` | 0,4 |
 | **Total** | **~8,3 h** |
 
+- **5º post (desde 15/12):** +0,8 h de revisão e publicação do tech lead; a produção fica com o Claude.
 - **Semana 0 (16–22/12):** template da animação (6–8 h) + 3 posts (2 carrosséis e 1 drone de BC), ~11–13 h uma vez só.
 - **Piso, se a semana apertar:** 3 posts (sem o drone), ~7 h.
 - **Cota do Gemini:** 1 animação (~10 falas) + 1 drone (~5) = ~15 falas por semana. Carrosséis não usam voz.
+
+## Comunidade e engajamento (15/12/2026)
+
+Manual, de 20 a 30 min por dia, sem automação, sem grupo de engajamento e sem seguir para deixar de seguir.
+- **Nos 30 min depois de postar:** responder todo comentário, com uma pergunta de volta.
+- **De 10 a 15 comentários por dia com informação** (nunca "que lindo!") em perfis de turismo das prefeituras, pousadas e restaurantes pequenos e criadores locais de SC. Sem link.
+- **Caçar perguntas** em hashtags e locais (#garopaba, local "Praia do Rosa") e responder de verdade.
+- **Seguir de 5 a 10 perfis de SC por dia,** com critério (turismo, pousadas do kit, fotógrafos e pilotos de drone, criadores locais). Sem rajadas.
+- **Fotógrafos locais:** comentar e repostar o trabalho deles é o caminho para pedir autorização das fotos que faltam.
+- **Palavra no comentário → DM manual** com o link `?via=ig-...`; não guardar nome nem @.
 
 ## Kit para pousadas (escala menor)
 

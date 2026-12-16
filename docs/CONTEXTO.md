@@ -103,6 +103,53 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
   - Sem página própria para a TPA: o valor muda a cada temporada.
   - Testes: 1006 de 1006, typecheck e `data:validate` ok.
 
+### 16/12/2026 (2): fila de guias conferida e indexação
+- Os 17 guias da fila têm revisão registrada. Os 5 revisados em 03/12 passaram de novo pelo `travel-critic`, só nos fatos que mudam com o tempo:
+  - `urubici/fim-de-semana`: a SC-370 (Corvo Branco) deixa de constar "em obra"; agora está "perto da conclusão em dez/2026, confirme se está liberada", com a fonte de 22/11/2026;
+  - `florianopolis/saindo-de-porto-alegre`: "cerca de seis horas" de carro, como diz a fonte da ANTT, e não mais "perto de cinco";
+  - os outros 3 estão ok.
+- GSC (run manual da checagem semanal): 64 de 66 indexadas, `garopaba/trilhas` entrou no mesmo dia. Fora do índice: `bombinhas/onde-ficar` (rastreada, não indexada, 14 dias) e o hub `/destinos/garopaba` (novo). Detalhe em `docs/indexacao.md`.
+
+### 16/12/2026: reels animados (motion graphics com a coruja)
+- O tech lead priorizou uma série de reels animados e informativos (vetor plano, mapa real do OSM com zoom, a coruja interagindo com objetos animados), no lugar de mais carrosséis estáticos. A referência de estilo é um reel do @floripa (09/12).
+- O padrão, a pauta e a ordem de produção estão em [docs/marketing/pauta-reels-animados.md](marketing/pauta-reels-animados.md). Na publicação, Floripa vem primeiro (maior procura); a Praia Vermelha serviu para montar o template.
+- Gerador (fora do git): `.cache/video/anim/video-01-praia-vermelha.mjs`. Cada quadro é calculado a partir do tempo e os tempos das cenas saem da duração da voz. A voz de rascunho é o edge-tts, a final é do Google AI Studio (Leda desde 16/12). Os efeitos e a música são os do vídeo 02.
+- Rascunho 1 em 16/12, com 30 s. O "comente X e receba na DM" ficou de fora porque é DM automatizada.
+- Vídeo 1 final (16/12, 42,2 s, com e sem a nossa trilha). O tech lead recusou a voz Autonoe e escolheu a **Leda** entre 8 amostras, com uma direção nova: levemente sorrindo, curiosa e informativa (padrão em `gemini-tts.mjs` e no motor).
+- Aprendizados de 3 referências (@floripa, Dunas da Joaquina, "Floripa Explica") aplicados nos dois vídeos:
+  - legenda palavra por palavra, com as palavras-chave em laranja (`*assim*` no `cap`);
+  - selo "Roteiro SC · Dica NN" no alto;
+  - fonte do fato em letra pequena acima da legenda;
+  - número contando (1,3 km);
+  - ícone andando na ponta da trilha do mapa;
+  - em Floripa, barras de dias com chuva por mês vindas do `data/floripa/climate.json` (janeiro ≈ 21, NASA POWER 2016–2025); o calendário passou a marcar 21 dias, e não 14 sem fonte;
+  - pergunta para comentário no fim, num balão (sem DM automatizada).
+- Cuidado com a direção do Gemini TTS: com aspas e regras de pronúncia, a Leda leu a instrução em voz alta ("SC se fala letra por letra"), o que deixou cada fala com 10–17 s. A direção agora só descreve o tom, e o "ésse-cê" fica no próprio texto. Antes de renderizar, confira cada fala nova pela transcrição (Gemini 3.5 Flash Lite, fora da cota de TTS).
+- Motor: `.cache/video/anim/engine.mjs` e `page-lib.js` (`captions`, `meta`, `along`, `count`). A cota grátis do Gemini TTS é de 10 falas por dia, e os dois vídeos somam 11 falas: a voz final sai em dois dias.
+
+### 15/12/2026 (5): carrosséis de Garopaba em mapa e 5 posts por semana
+- Decisões do tech lead:
+  - carrossel em mapa quando falta foto licenciada (das 14 fotos de Garopaba, 13 são CC BY-SA);
+  - 5 posts por semana a partir da semana 1, com o carrossel "SC esta semana" às quintas;
+  - rotina de comunidade manual em `docs/marketing/estrategia-instagram.md`.
+- O gerador fica em `.cache/video/carrossel-garopaba.mjs`:
+  - MapLibre do repositório + tiles do OpenFreeMap no Playwright, cores da marca, 1080×1440;
+  - as trilhas vêm dos nomes no OSM, coletadas em z14 e desenhadas em qualquer zoom;
+  - o Overpass estava fora do ar; o Unsplash bloqueia acesso automatizado.
+- Prontos: "Trilhas do Rosa" (7 lâminas) e "Calma ou onda? #1" (8). Revisados pelo `ux-critic`, o `travel-critic` e o `social-strategist`. O kit de publicação está em `docs/marketing/posts/2026-12-semana-0.md`.
+- Regras que saíram da revisão:
+  - traçado parcial no OSM não entra (Caminho do Rei, Siriú–Gamboa);
+  - lagoa é "água calma", não "mar calmo";
+  - a Praia Vermelha nunca recebe rótulo de município (a divisa do OSM passa em cima dela).
+
+### 15/12/2026 (4): deploy do Instagram e mais 2 guias na fila
+- No ar (deploy manual pedido pelo tech lead, versão `84b802b9`): linha do Instagram no fim dos guias e no rodapé do PDF, e evento `guia` só para `via=ig-*`. O beacon respeita o `?interno=1` (o `INTERNAL_SCRIPT` roda antes do `VIA_SCRIPT`, com teste).
+- Na fila: "Beto Carrero e Balneário Camboriú saindo de Curitiba" (12/01) e "Bombinhas saindo de Curitiba" (14/01), do `copywriter`, conferidos pelo `travel-critic`. O de Bombinhas fica sem capa: as fotos boas já são capa de outros guias.
+- `guideKind`: selos Fevereiro, Março, Saindo de Florianópolis e Saindo de Balneário Camboriú. Os guias 6, 7 e 9 da pauta já podem ser escritos.
+- Bombinhas (`carnaval`, `onde-ficar`, `3-dias`): saiu a frase "a lei fala em acesso único", que não foi confirmada na LC 185/2013. Agora é "uma única via pavimentada de acesso, a partir da BR-101 em Porto Belo", com a fonte do Melhores Destinos. Os pontos de cobrança da TPA em Bombas e Zimbros não são uma segunda estrada.
+- Faltam 4 guias da pauta (6 a 9).
+- Testes: 1021 de 1021, typecheck e `data:validate` ok.
+
 ### 15/12/2026 (3): CLAUDE.md enxuto e regras de economia de tokens
 - O CLAUDE.md passou de 69 KB para ~18 KB: só regras e decisões vigentes. A versão longa está em `docs/arquivo/CLAUDE-completo-2026-12-15.md`.
 - Seção nova "Economia de sessão e tokens":
@@ -557,7 +604,7 @@ O tech lead delegou: curadoria, escolha de fontes e perguntas abertas de dados e
   - Blumenau: o que fazer 21/12, onde ficar 22/12, Pomerode 23/12, cervejarias 24/12 e com crianças 25/12, quando o hub nasce.
   - Por fim: Urubici fim de semana 28/12, Floripa saindo de POA 29/12 e saindo de SP 30/12.
 - **Hubs na fila:** `ALL_CITY_HUBS` guarda os textos e `CITY_HUBS` só inclui a cidade com 5 guias no ar, então o hub entra sozinho.
-- **Teste novo** (`content.test.ts`): um guia só linka guias e hubs que já estarão no ar na data dele, sem 404 no meio da fila. Os links para irmãos que saem depois saem do texto (o slider "Mais guias" cobre a ligação): feito em Garopaba; em Blumenau faltam 4, no plano do copywriter.
+- **Teste novo** (`content.test.ts`): um guia só linka guias e hubs que já estarão no ar na data dele, sem 404 no meio da fila. Os links para irmãos que saem depois saem do texto (o slider "Mais guias" cobre a ligação): feito em Garopaba e em Blumenau (plano do copywriter aplicado; conferido em 16/12/2026).
 - **Deploy diário** (`.github/workflows/publicar-guias.yml`, autorizado pelo tech lead só para os guias):
   - roda de segunda a sexta às 6h de Brasília e só faz deploy se houver guia do dia;
   - antes, testes, typecheck e `data:validate`; depois, confere as URLs e faz o commit do `seo:snapshot`.

@@ -7,7 +7,7 @@
   "h1": "Florianópolis saindo de Porto Alegre: de carro, de ônibus ou de avião",
   "queryAlvo": "florianópolis saindo de porto alegre",
   "publicadoEm": "2026-12-29",
-  "revisadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-16",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -56,14 +56,14 @@
     }
   ],
   "resumo": [
-    "De carro, cerca de **460 km** pela Freeway e pela BR-101, perto de cinco horas.",
+    "De carro, cerca de **460 km** pela Freeway e pela BR-101, cerca de seis horas.",
     "No verão, saia antes do amanhecer e confira o Morro dos Cavalos na PRF antes.",
     "Casal em viagem curta ganha tempo no voo direto; família costuma ir de carro."
   ],
   "blocos": [
     {
       "tipo": "texto",
-      "md": "De Porto Alegre a Florianópolis são cerca de **460 km**, pela Freeway até Osório e depois pela BR-101 no sentido norte: perto de cinco horas de carro com trânsito normal, sem contar as paradas. Para família e para quem fica uma semana, o carro costuma ganhar. Para casal em viagem curta, o voo direto encurta o dia, e o ônibus resolve para quem vai ficar no Centro.\n\nO caminho tem oito pedágios e um gargalo conhecido no fim, já em Palhoça. Abaixo, a rota, os pedágios e onde o trânsito trava; o ônibus e o avião; e a escolha pelo tamanho do grupo e pelos dias."
+      "md": "De Porto Alegre a Florianópolis são cerca de **460 km**, pela Freeway até Osório e depois pela BR-101 no sentido norte: cerca de seis horas de carro com trânsito normal, segundo a ANTT, sem contar as paradas. Para família e para quem fica uma semana, o carro costuma ganhar. Para casal em viagem curta, o voo direto encurta o dia, e o ônibus resolve para quem vai ficar no Centro.\n\nO caminho tem oito pedágios e um gargalo conhecido no fim, já em Palhoça. Abaixo, a rota, os pedágios e onde o trânsito trava; o ônibus e o avião; e a escolha pelo tamanho do grupo e pelos dias."
     },
     {
       "tipo": "texto",

@@ -1,0 +1,65 @@
+# Reels animados: pauta e padrão (16/12/2026)
+
+Série de reels informativos em motion graphics (vetor plano, mapa real do OSM com zoom, a coruja interagindo com objetos animados). Pedido do tech lead em 15–16/12/2026: pautas "extremamente relevantes para o público e informativas, que prendam a atenção". Referência de estilo: reel do @floripa de 09/12/2026 (Matadeiro).
+
+## Padrão
+
+- **25 a 35 s**, com 5 ou 6 cenas. Gancho com movimento já nos primeiros 2 s, a cena 2 é o zoom do mapa e cada cena traz um fato.
+- **Objetos animados** ligados ao tema (guarda-sol, onda, mochila, placa de trilha; depois neve, ônibus, relógio, nuvem e seta de vento). A coruja interage com eles quando fizer sentido.
+- **O vídeo é o chamariz do guia (tech lead, 16/12):** traz as informações principais, e o CTA mostra o que tem a mais no artigo ("no guia: X, Y e Z, link na bio"). O gancho para a ferramenta só entra quando fizer sentido.
+- **Slogan no fim de todo vídeo (tech lead, 16/12):** "Siga o Roteiro SC pra mais dicas de Santa Catarina".
+- **Capa própria por vídeo:** composição diferente a cada vez (não um molde com o texto trocado), legível no recorte 3:4 da grade, para não parecer conteúdo em série feito por IA.
+- **Kit do post a cada versão final (tech lead, 16/12):** a legenda pensada para a busca do Instagram (as palavras-chave na primeira linha), os fatos do guia, o CTA e o slogan, até 5 hashtags relevantes (lugar, assunto e região), o link da bio com `?via=ig-reel-...` e o rótulo de IA ligado. Fica em `docs/marketing/posts/reels/`.
+- **CTA sem automação de DM:** "Salve e mande pra quem vai com você. Guia completo no link da bio". O último quadro volta ao gancho, para o vídeo rodar em loop.
+- **Voz:** o rascunho sai no edge-tts (grátis) para validar o texto. A final é do Google AI Studio: a voz **Leda**, num tom levemente sorrindo, curioso e informativo (escolhida em 16/12/2026 entre 8 amostras; a Autonoe foi recusada). O rótulo de IA fica ligado.
+- **Fatos** só dos guias (`content/<cidade>/*.json`). Distância e trilha levam "cerca de". Nunca preço, horário ou fila sem fonte.
+- **Gerador:** `.cache/video/anim/video-01-praia-vermelha.mjs` (fora do git). Cada quadro é calculado a partir do tempo, os tempos das cenas saem da voz e o mesmo arquivo gera os efeitos e a música.
+- **Produção:** 2 ou 3 reels por semana. O template leva cerca de 1h30–2h por vídeo enquanto a biblioteca de objetos cresce e cerca de 45 min–1 h depois. O render leva de 10 a 15 min.
+
+## Linguagem visual: o que aproveitar das referências (16/12/2026)
+
+Duas referências do tech lead: os reels do @floripa sobre o Matadeiro e sobre as Dunas da Joaquina. Aproveitamos as técnicas, não a identidade: nada de rosa com verde-limão nem de fonte condensada. Nossa marca segue o azul-mar, o laranja, a Inter e a coruja.
+
+- **Número que conta subindo, com uma comparação visual:** "até 20 m de areia, mais alto que um prédio de 6 andares", com uma régua crescendo ao lado. O dado vira imagem. Só usar número com fonte.
+- **Mapa dentro de um cartão com borda arredondada,** aproximando em etapas (ilha → região → contorno pontilhado da área → pino), como alternativa ao mapa em tela cheia.
+- **Cor de fundo própria em cada cena** (sólida e forte), que dá o ritmo da troca de assunto. Dentro da nossa paleta: azul-mar, areia, laranja, verde-mar, noite e céu.
+- **Itens entrando em fila no ritmo da fala** ("leve: água, óculos, protetor, tênis"): o ícone cai e a etiqueta aparece.
+- **Corte transversal explicativo:** raízes da vegetação segurando a duna, por exemplo, para explicar o porquê de uma regra.
+- **Objeto em ação ilustrando o fato:** a prancha descendo a duna com um rastro pontilhado; uma etiqueta de preço balançando (só com preço de fonte, com a data).
+- **Transições:** chicote (deslize com desfoque), máscara e corte casado (a forma de uma cena continua na outra, como a duna que vira a cena seguinte), e zoom no objeto que leva à próxima cena.
+- **Texto:** blocos curtos que entram em sequência e saem com desfoque e deslize. Etiquetas pequenas em caixa preta ou colorida para os detalhes.
+
+### Terceira referência: o "Floripa Explica", ep. 11 (Rio Vermelho)
+
+Não é de turismo, mas é a melhor no uso do mapa:
+- **Moldura de série em todo quadro:** o nome da série no canto superior esquerdo e "EP. 11" no direito. Para nós: "ROTEIRO SC · DICA 03", ou uma série por tema.
+- **Fonte no rodapé de cada cena,** em letra pequena (livro, censo, foto aérea com ano). Combina com o nosso princípio de mostrar fonte e data: "Fonte: NASA POWER, 2016–2025", "ViaCosteira, jan/2026".
+- **Legenda palavra por palavra,** com a palavra-chave dentro de um quadro amarelo, no lugar da frase inteira num cartão. Fica mais dinâmica.
+- **Contorno brilhante da área** (bairro, praia, parque) sobre o mapa escuro, saindo do mapa da ilha e aproximando até a área. Para nós: estilo escuro do OpenFreeMap, com o contorno do OSM.
+- **Rotas desenhadas com um ícone andando por cima** (navio, estrada que ganha asfalto). Para nós: ônibus, balsa, carro na SC-401.
+- **Números que contam e barras que comparam** (população com o ranking do bairro).
+- **Cartões ilustrados sobre o mapa,** com a ilustração em moldura arredondada sobre o mapa (corte do rio, terra × água).
+- **Pergunta antes da resposta:** "é a terra ou é a água?", em tela dividida com "?". Segura a pessoa até a revelação.
+- **CTA de comentário natural:** "Qual é o teu bairro? Comenta aqui". Comentário espontâneo pode, DM automatizada não. Para nós: "Qual praia é a sua? Comenta aí".
+- **O que fica de fora:** fotos aéreas históricas e de satélite, por causa da licença (Esri e Sentinel recente têm restrição comercial). Usamos o mapa vetorial do OSM.
+
+## Ordem de produção (social-strategist, 16/12/2026)
+
+As notas são estimativas, porque a busca não trouxe dado de demanda. Para medir de verdade, use a caixa de perguntas dos Stories e o Search Console dos guias.
+
+1. Praia Vermelha: "A praia que não tem rua" (rascunho feito em 16/12)
+2. Floripa em janeiro: o que ninguém avisa (com a versão em espanhol no mesmo pacote)
+3. Floripa sem carro
+4. Carnaval 2027: qual cidade de SC? (no ar até meados de janeiro)
+5. Vento sul? Vá para o outro lado da ilha
+6. Saindo de Curitiba: a hora de sair (**conferir a fonte do dado de trânsito**)
+7. Errar a base em Floripa custa horas (onde ficar)
+8. Mole ou Joaquina?
+9. BC ou Bombinhas com criança?
+10. Bombinhas: onde nadar × onde só olhar
+11. Beto Carrero: erros que estragam o dia (**conferir a fonte**; sem preço nem horário)
+12. Floripa com chuva: o Centro a pé
+
+**Reservas:** a trilha curta de Bombinhas; chegar cedo à praia lotada (precisa de fonte); cerveja em Blumenau sem dirigir. Serra com neve e baleia-franca ficam para a janela de inverno.
+
+**Regra:** depois dos 3 primeiros, comparar envios/alcance e salvamentos/alcance. O tema que passar de 3× a média ganha uma parte 2 ou a versão em outra cidade. O que ficar abaixo da média sai da fila.

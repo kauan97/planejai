@@ -7,7 +7,7 @@
   "h1": "Urubici em um fim de semana: roteiro de 2 ou 3 dias",
   "queryAlvo": "urubici fim de semana",
   "publicadoEm": "2026-12-28",
-  "revisadoEm": "2026-12-03",
+  "revisadoEm": "2026-12-16",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -40,9 +40,9 @@
       "consultadoEm": "2026-12-01"
     },
     {
-      "nome": "Reportagens da NSC Total sobre as obras de pavimentação da SC-370 na Serra do Corvo Branco (sem cronograma oficial datado)",
-      "url": "https://www.nsctotal.com.br/",
-      "consultadoEm": "2026-12-01"
+      "nome": "Imprensa regional (22/11/2026): obras da SC-370 na Serra do Corvo Branco acima de 90%, com inauguração anunciada para 19/12/2026",
+      "url": "https://dol.com.br/noticias/brasil/969136/estrada-mais-temida-do-brasil-sera-inaugurada-com-super-show",
+      "consultadoEm": "2026-12-16"
     }
   ],
   "resumo": [
@@ -71,7 +71,7 @@
     {
       "tipo": "texto",
       "titulo": "O sábado da serra leste: autorização e estrada",
-      "md": "O dia inteiro fica para a **Serra leste (Morro da Igreja, Corvo Branco)**, onde estão os mirantes que fazem a viagem. Duas coisas precisam ser resolvidas antes de sair de casa. O acesso ao **Morro da Igreja** é controlado: peça o agendamento ao Parque Nacional de São Joaquim, do ICMBio, e confira quando ele é liberado, os horários de visitação e onde retirar o ingresso; a regra já mudou antes. O passo a passo está em [Morro da Igreja](/destinos/urubici/morro-da-igreja).\n\nA SC-370, na Serra do Corvo Branco, está em obra de pavimentação: confirme a situação da estrada com a Polícia Militar Rodoviária ou com o órgão estadual de infraestrutura antes de incluir o Corvo Branco no dia. Com neblina fechada lá em cima, a vista pode não abrir: tenha o domingo como segunda chance."
+      "md": "O dia inteiro fica para a **Serra leste (Morro da Igreja, Corvo Branco)**, onde estão os mirantes que fazem a viagem. Duas coisas precisam ser resolvidas antes de sair de casa. O acesso ao **Morro da Igreja** é controlado: peça o agendamento ao Parque Nacional de São Joaquim, do ICMBio, e confira quando ele é liberado, os horários de visitação e onde retirar o ingresso; a regra já mudou antes. O passo a passo está em [Morro da Igreja](/destinos/urubici/morro-da-igreja).\n\nA SC-370, na Serra do Corvo Branco, passou por obra de pavimentação que, segundo o governo estadual, estava perto da conclusão em dezembro de 2026: confirme com a Polícia Militar Rodoviária ou com a Secretaria de Infraestrutura se o trecho está liberado e sem pista única antes de incluir o Corvo Branco no dia. Com neblina fechada lá em cima, a vista pode não abrir: tenha o domingo como segunda chance."
     },
     {
       "tipo": "texto",
