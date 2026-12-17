@@ -18,7 +18,10 @@ O tech lead só revisa e aprova. O Claude prepara o post, e o GitHub Actions pub
    - em caso de erro, abre uma issue.
 
    Para sair de novo, corrija a causa e volte o post para `aprovado`.
-4. **`saude-token-ig.yml`**, às segundas: confere se o token ainda alcança a conta e abre uma issue se ele parou.
+4. **Stories:** quando o `post.json` tem `stories`, cada um sai sozinho `delayMinutes` depois do post, por padrão 120 (decisão do tech lead em 17/12). A rodada seguinte do cron publica, e o estado de cada story fica gravado à parte. Se um story falhar, o post continua publicado, o story fica com `erro` e não é repetido.
+   - São só Stories simples, de imagem JPEG ou vídeo 9:16: a API não tem figurinha de link, enquete ou local, nem o "compartilhar post no Story". Story com figurinha continua à mão. Eu gero a arte com espaço para a figurinha.
+   - A arte 9:16 é gerada junto com o kit, a partir da capa, e passa pela mesma revisão.
+5. **`saude-token-ig.yml`**, às segundas: confere se o token ainda alcança a conta e abre uma issue se ele parou.
 
 ## Peças
 
@@ -44,10 +47,10 @@ O tech lead só revisa e aprova. O Claude prepara o post, e o GitHub Actions pub
 
 ## Decisões e limites
 
-- **Mídia em release do GitHub**, e não no Worker (limite de 25 MiB por arquivo; os reels têm de 50 a 70 MB) nem no R2 (pede cartão). Ela fica fora do git. A URL de download redireciona, e **o primeiro post confirma que a Meta segue o redirect**. Se não seguir, o plano B é reencodar para no máximo 24 MB e servir pelo Worker.
+- **Mídia em release do GitHub**, e não no Worker (limite de 25 MiB por arquivo; os reels têm de 50 a 70 MB) nem no R2 (pede cartão). Ela fica fora do git. A URL de download redireciona, e a Meta segue o redirect (confirmado em 17/12). O nome do asset leva o hash do conteúdo, porque o GitHub guarda em cache o 404 de uma URL consultada antes do upload.
 - **Post aprovado fica público na release antes da hora.** Aceitável para o nosso conteúdo.
 - **Rótulo de IA:** `aiLabel` vira `is_ai_generated`, só na criação (Meta, changelog de 2026). No carrossel, só no container principal.
-- **Carrossel 3:4:** a documentação oficial diz de 4:5 a 1,91:1. A checagem só avisa, e **o primeiro carrossel confirma**. Se a Meta recusar, renderizar em 4:5.
+- **Carrossel 3:4:** a documentação oficial diz de 4:5 a 1,91:1. A checagem só avisa. A API aceitou o carrossel de balneabilidade em 3:4 (17/12); falta conferir no app se não houve corte.
 - **Publicação dupla:** antes de criar o container, o script compara a legenda com os 12 posts mais recentes. Isso cobre a rodada que publicou e caiu antes do commit.
 - **Fica à mão:**
   - fixar o comentário (a API não fixa);
@@ -72,5 +75,7 @@ O tech lead só revisa e aprova. O Claude prepara o post, e o GitHub Actions pub
   "status": "pendente"
 }
 ```
+
+Para um story 2 h depois, acrescente `"stories": [{ "file": "story.jpg" }]`. Para outro atraso, use `"delayMinutes": 60`.
 
 O carrossel usa `"type": "carousel"` e `"images": ["01-capa.jpg", …]`, com 2 a 10 imagens JPEG na ordem.

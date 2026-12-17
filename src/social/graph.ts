@@ -128,6 +128,11 @@ export class GraphClient {
     return this.createContainer({ image_url: imageUrl, is_carousel_item: true });
   }
 
+  /** Business accounts only. No caption and no stickers: the API has none for stories. */
+  createStory(p: { imageUrl?: string; videoUrl?: string }): Promise<string> {
+    return this.createContainer({ media_type: "STORIES", image_url: p.imageUrl, video_url: p.videoUrl });
+  }
+
   /** The AI label goes on the carousel container only (Meta changelog). */
   createCarousel(p: { children: string[]; caption: string; aiLabel: boolean }): Promise<string> {
     return this.createContainer({

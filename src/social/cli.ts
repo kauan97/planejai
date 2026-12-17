@@ -3,7 +3,8 @@
  * npm run social -- check <id>      → checks the local media against the API limits (no upload)
  * npm run social -- approve <id>    → check, fit the reel for the API, upload to the `social-media` release,
  *                                     status aprovado. Then commit and push only that post.json (CLAUDE.md).
- * npm run social -- publish         → (CI) publishes approved posts whose publishAt has come; exit 1 on any erro
+ * npm run social -- publish         → (CI) publishes approved posts whose publishAt has come, and their stories
+ *                                     delayMinutes after the post; exit 1 on any erro
  * npm run social -- health          → (CI) the token still reaches the account; exit 1 otherwise
  *
  * CI env: IG_ACCESS_TOKEN (secret, system user token), IG_USER_ID (variable), optional GRAPH_API_VERSION.
@@ -13,10 +14,10 @@ import { createHash } from "node:crypto";
 import { appendFileSync, copyFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import { GraphClient } from "./graph";
-import { checkCover, checkImage, checkReel, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
-import { applyOutcome, isDue, publishPost, toIsoOffset } from "./publish";
+import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
+import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, toIsoOffset } from "./publish";
 import { findPost, readQueue, writePost, type QueueEntry } from "./queue";
-import { localMedia, type SocialPost } from "./schema";
+import { isVideoFile, localMedia, type MediaSlot, type SocialPost } from "./schema";
 
 const RELEASE_TAG = "social-media";
 const GITHUB_LOGIN = "kauan97";
@@ -45,27 +46,32 @@ function list(): void {
 }
 
 /** Checks every local file; returns the files to upload (the reel replaced by its fitted copy). */
-function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: { file: string; slot: string }[]; ok: boolean } {
+type Upload = { file: string; slot: MediaSlot; index?: number };
+
+function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: Upload[]; ok: boolean } {
   const ffmpeg = ffmpegPath(ROOT);
-  const uploads: { file: string; slot: string }[] = [];
+  const uploads: Upload[] = [];
   let ok = true;
-  for (const { file, slot } of localMedia(entry.post)) {
+  for (const { file, slot, index } of localMedia(entry.post)) {
     let path = join(entry.dir, file);
     let result: Check;
-    if (slot === "video") {
-      if (opts.fit) path = normalizeReel(ffmpeg, path, join(ROOT, ".cache/social", entry.post.id));
-      result = checkReel(probeFile(ffmpeg, path), fileBytes(path));
+    const video = slot === "video" || (slot === "story" && isVideoFile(file));
+    if (video && opts.fit) path = normalizeReel(ffmpeg, path, join(ROOT, ".cache/social", entry.post.id));
+    if (slot === "story") result = checkStory(probeFile(ffmpeg, path), fileBytes(path), extname(path), video);
+    else if (slot === "video") result = checkReel(probeFile(ffmpeg, path), fileBytes(path));
+    else if (slot === "cover") result = checkCover(probeFile(ffmpeg, path), fileBytes(path), extname(path));
+    else result = checkImage(probeFile(ffmpeg, path), fileBytes(path), extname(path));
+    if (video) {
       if (!opts.fit) {
         // approve re-encodes the audio to 48 kHz, so the sample rate is not a blocker before it.
         const rate = result.errors.filter((e) => e.includes(" Hz "));
         result = { errors: result.errors.filter((e) => !rate.includes(e)), warnings: [...result.warnings, ...rate.map((e) => `${e}: o approve converte`)] };
       }
-    } else if (slot === "cover") result = checkCover(probeFile(ffmpeg, path), fileBytes(path), extname(path));
-    else result = checkImage(probeFile(ffmpeg, path), fileBytes(path), extname(path));
+    }
     for (const w of result.warnings) console.log(`  aviso  ${file}: ${w}`);
     for (const e of result.errors) console.log(`  ERRO   ${file}: ${e}`);
     if (result.errors.length) ok = false;
-    uploads.push({ file: path, slot });
+    uploads.push({ file: path, slot, ...(index === undefined ? {} : { index }) });
   }
   if (entry.post.aiLabel === false && entry.post.type === "reel") console.log("  aviso  aiLabel false: a voz sintética pede o rótulo de IA");
   return { uploads, ok };
@@ -87,7 +93,8 @@ async function approve(id: string, now: Date): Promise<void> {
     gh("release", "create", RELEASE_TAG, "--prerelease", "--title", "Mídia do Instagram", "--notes", "Mídia aprovada para o @roteiro_sc (src/social). Não é uma versão do site.");
   }
   const uploaded: NonNullable<SocialPost["uploaded"]> = {};
-  for (const { file, slot } of uploads) {
+  const stories = (entry.post.stories ?? []).map((st) => ({ ...st }));
+  for (const { file, slot, index } of uploads) {
     // Asset names carry the post id so two posts never overwrite each other. `gh release upload file#x` only sets
     // a display label, so the file is copied under the asset name first.
     // The content hash makes every version a new URL: GitHub caches a 404 for a URL probed before the upload.
@@ -103,17 +110,18 @@ async function approve(id: string, now: Date): Promise<void> {
     if (!res.ok) throw new Error(`${asset} subiu mas a URL pública respondeu ${res.status}: ${url}`);
     if (slot === "video") uploaded.video = url;
     else if (slot === "cover") uploaded.cover = url;
+    else if (slot === "story" && index !== undefined && stories[index]) stories[index].url = url;
     else (uploaded.images ??= []).push(url);
     console.log(`  subiu  ${asset}`);
   }
   const { error: _drop, ...rest } = entry.post;
-  writePost(entry.file, { ...rest, status: "aprovado", uploaded, approvedAt: toIsoOffset(now) } as SocialPost);
+  writePost(entry.file, { ...rest, status: "aprovado", uploaded, approvedAt: toIsoOffset(now), ...(stories.length ? { stories } : {}) } as SocialPost);
   console.log(`${id}: aprovado, sai a partir de ${entry.post.publishAt}. Falta o commit e o push de ${entry.file}.`);
   if (Date.parse(entry.post.publishAt) <= now.getTime()) console.log("  aviso  publishAt já passou: sai na próxima rodada do workflow");
 }
 
 async function publish(now: Date): Promise<number> {
-  const due = readQueue().filter((e) => isDue(e.post, now));
+  const due = readQueue().filter((e) => isDue(e.post, now) || dueStories(e.post, now).length > 0);
   if (!due.length) {
     console.log("Nenhum post vencido.");
     return 0;
@@ -122,14 +130,26 @@ async function publish(now: Date): Promise<number> {
   let failures = 0;
   const summary: string[] = [];
   for (const entry of due) {
-    const outcome = await publishPost(c, entry.post);
-    writePost(entry.file, applyOutcome(entry.post, outcome, now));
-    if (outcome.kind === "error") {
-      failures++;
-      summary.push(`- **${entry.post.id}**: erro: ${outcome.message}`);
-    } else {
-      const extra = outcome.kind === "already" ? " (já estava no ar)" : outcome.commentError ? ` (comentário falhou: ${outcome.commentError})` : "";
-      summary.push(`- **${entry.post.id}**: publicado ${outcome.permalink ?? outcome.mediaId}${extra}`);
+    let post = entry.post;
+    if (isDue(post, now)) {
+      const outcome = await publishPost(c, post);
+      post = applyOutcome(post, outcome, now);
+      writePost(entry.file, post);
+      if (outcome.kind === "error") {
+        failures++;
+        summary.push(`- **${post.id}**: erro: ${outcome.message}`);
+      } else {
+        const extra = outcome.kind === "already" ? " (já estava no ar)" : outcome.commentError ? ` (comentário falhou: ${outcome.commentError})` : "";
+        summary.push(`- **${post.id}**: publicado ${outcome.permalink ?? outcome.mediaId}${extra}`);
+      }
+    }
+    // With delayMinutes 0 the story goes in the same run; otherwise a later run picks it up.
+    for (const i of dueStories(post, now)) {
+      const outcome = await publishStory(c, post.stories![i]!);
+      post = applyStoryOutcome(post, i, outcome, now);
+      writePost(entry.file, post);
+      if (outcome.kind === "error") failures++;
+      summary.push(`- **${post.id}** story ${i + 1}: ${outcome.kind === "error" ? `erro: ${outcome.message}` : `publicado ${outcome.mediaId}`}`);
     }
   }
   const text = summary.join("\n");

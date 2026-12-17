@@ -41,6 +41,27 @@ const Uploaded = z.object({
   images: z.array(PublicUrl).optional(),
 });
 
+/** Plain story (no stickers: the API has no link, poll or location sticker) that goes out after the post. */
+const Story = z
+  .object({
+    /** 9:16 JPEG or MP4, relative to the post folder. */
+    file: LocalFile,
+    /** Minutes after the post went out (tech lead, 17/12/2026: 2 h). */
+    delayMinutes: z.number().int().min(0).max(24 * 60).default(120),
+    url: PublicUrl.optional(),
+    status: z.enum(["publicado", "erro"]).optional(),
+    mediaId: z.string().regex(/^\d+$/).optional(),
+    publishedAt: z.iso.datetime({ offset: true }).optional(),
+    error: z.string().optional(),
+  })
+  .superRefine((st, ctx) => {
+    if (st.status === "publicado" && !(st.mediaId && st.publishedAt)) ctx.addIssue({ code: "custom", path: ["mediaId"], message: "story publicado sem mediaId ou publishedAt" });
+    if (st.status === "erro" && !st.error) ctx.addIssue({ code: "custom", path: ["error"], message: "story com erro sem a mensagem" });
+  });
+
+export const STORY_VIDEO_EXT = [".mp4", ".mov"];
+export const isVideoFile = (file: string) => STORY_VIDEO_EXT.some((e) => file.toLowerCase().endsWith(e));
+
 const common = {
   /** Same as the folder name; used in "post X aprovado" and in the asset names. */
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
@@ -58,6 +79,7 @@ const common = {
   mediaId: z.string().regex(/^\d+$/).optional(),
   permalink: PublicUrl.optional(),
   error: z.string().optional(),
+  stories: z.array(Story).max(10).optional(),
 };
 
 const Reel = z.object({
@@ -95,22 +117,27 @@ export type SocialPost = z.infer<typeof SocialPostSchema>;
 export type ReelPost = Extract<SocialPost, { type: "reel" }>;
 export type CarouselPost = Extract<SocialPost, { type: "carousel" }>;
 export type ImagePost = Extract<SocialPost, { type: "image" }>;
+export type SocialStory = NonNullable<SocialPost["stories"]>[number];
+
+export type MediaSlot = "video" | "cover" | "image" | "story";
 
 /** The local files of a post, in publishing order, with the `uploaded` slot each one fills. */
-export function localMedia(post: SocialPost): { file: string; slot: "video" | "cover" | "image" }[] {
+export function localMedia(post: SocialPost): { file: string; slot: MediaSlot; index?: number }[] {
+  const stories = (post.stories ?? []).map((st, index) => ({ file: st.file, slot: "story" as const, index }));
   switch (post.type) {
     case "reel":
-      return [{ file: post.video, slot: "video" }, ...(post.cover ? [{ file: post.cover, slot: "cover" as const }] : [])];
+      return [{ file: post.video, slot: "video" }, ...(post.cover ? [{ file: post.cover, slot: "cover" as const }] : []), ...stories];
     case "image":
-      return [{ file: post.image, slot: "image" }];
+      return [{ file: post.image, slot: "image" }, ...stories];
     case "carousel":
-      return post.images.map((file) => ({ file, slot: "image" as const }));
+      return [...post.images.map((file) => ({ file, slot: "image" as const })), ...stories];
   }
 }
 
 export function uploadedComplete(post: SocialPost): boolean {
   const u = post.uploaded;
   if (!u) return false;
+  if ((post.stories ?? []).some((st) => !st.url)) return false;
   switch (post.type) {
     case "reel":
       return Boolean(u.video) && (!post.cover || Boolean(u.cover));

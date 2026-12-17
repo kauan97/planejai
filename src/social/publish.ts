@@ -3,7 +3,7 @@
  * (queue.ts reads and writes post.json), so the tests drive it with a fake client.
  */
 import type { GraphClient, RecentMedia } from "./graph";
-import type { SocialPost } from "./schema";
+import { isVideoFile, type SocialPost, type SocialStory } from "./schema";
 
 export function isDue(post: SocialPost, now: Date): boolean {
   return post.status === "aprovado" && Date.parse(post.publishAt) <= now.getTime();
@@ -22,7 +22,7 @@ export type PublishOutcome =
 
 type Client = Pick<
   GraphClient,
-  "recentMedia" | "createReel" | "createImage" | "createCarouselItem" | "createCarousel" | "waitFinished" | "publish" | "permalink" | "comment"
+  "recentMedia" | "createReel" | "createImage" | "createCarouselItem" | "createCarousel" | "createStory" | "waitFinished" | "publish" | "permalink" | "comment"
 >;
 
 async function createContainer(client: Client, post: SocialPost): Promise<string> {
@@ -98,4 +98,37 @@ export function applyOutcome(post: SocialPost, outcome: PublishOutcome, now: Dat
 export function toIsoOffset(d: Date): string {
   const local = new Date(d.getTime() - 3 * 3600_000);
   return `${local.toISOString().slice(0, 19)}-03:00`;
+}
+
+/** Indexes of the stories whose time has come: the post is live, the story never ran, the delay has passed. */
+export function dueStories(post: SocialPost, now: Date): number[] {
+  if (post.status !== "publicado" || !post.publishedAt) return [];
+  const live = Date.parse(post.publishedAt);
+  return (post.stories ?? []).flatMap((st, i) => (!st.status && st.url && live + st.delayMinutes * 60_000 <= now.getTime() ? [i] : []));
+}
+
+export async function publishStory(client: Client, story: SocialStory): Promise<{ kind: "published"; mediaId: string } | { kind: "error"; message: string }> {
+  try {
+    if (!story.url) throw new Error("story sem a URL da mídia");
+    const creationId = await client.createStory(isVideoFile(story.file) ? { videoUrl: story.url } : { imageUrl: story.url });
+    await client.waitFinished(creationId, isVideoFile(story.file) ? {} : { intervalMs: 3_000, timeoutMs: 120_000 });
+    return { kind: "published", mediaId: await client.publish(creationId) };
+  } catch (e) {
+    return { kind: "error", message: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+export function applyStoryOutcome(
+  post: SocialPost,
+  index: number,
+  outcome: { kind: "published"; mediaId: string } | { kind: "error"; message: string },
+  now: Date,
+): SocialPost {
+  const stories = (post.stories ?? []).map((st, i) => {
+    if (i !== index) return st;
+    if (outcome.kind === "error") return { ...st, status: "erro" as const, error: outcome.message };
+    const { error: _drop, ...rest } = st;
+    return { ...rest, status: "publicado" as const, mediaId: outcome.mediaId, publishedAt: toIsoOffset(now) };
+  });
+  return { ...post, stories };
 }

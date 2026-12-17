@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { GraphClient, GraphError, type FetchLike } from "./graph";
-import { checkImage, checkReel, parseProbe } from "./media";
-import { applyOutcome, isDue, publishPost, sameCaption, toIsoOffset } from "./publish";
+import { checkImage, checkReel, checkStory, parseProbe } from "./media";
+import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, sameCaption, toIsoOffset } from "./publish";
 import { parsePostFile } from "./queue";
 import { SocialPostSchema, type SocialPost } from "./schema";
 
@@ -223,5 +223,55 @@ describe("fila", () => {
   it("compara legendas ignorando espaços", () => {
     expect(sameCaption("a  b\n c", "a b c")).toBe(true);
     expect(sameCaption(undefined, "a")).toBe(false);
+  });
+});
+
+describe("stories", () => {
+  const STORY = `${REL}/s.jpg`;
+  function withStory(over: Record<string, unknown> = {}): SocialPost {
+    return SocialPostSchema.parse({ ...carousel(), stories: [{ file: "story.jpg", url: STORY, ...over }] });
+  }
+
+  it("atraso padrão de 2 h e aprovado exige a URL do story", () => {
+    expect(withStory().stories![0]!.delayMinutes).toBe(120);
+    expect(SocialPostSchema.safeParse({ ...carousel(), stories: [{ file: "story.jpg" }] }).success).toBe(false);
+  });
+
+  it("só vence 2 h depois do post publicado e nunca de novo", () => {
+    const live = { ...withStory(), status: "publicado", mediaId: "1", publishedAt: "2026-12-20T18:00:00-03:00" } as SocialPost;
+    expect(dueStories(withStory(), new Date("2026-12-21T00:00:00Z"))).toEqual([]); // post ainda não publicado
+    expect(dueStories(live, new Date("2026-12-20T22:59:00Z"))).toEqual([]);
+    expect(dueStories(live, new Date("2026-12-20T23:00:00Z"))).toEqual([0]);
+    const done = applyStoryOutcome(live, 0, { kind: "published", mediaId: "77" }, new Date("2026-12-20T23:01:00Z"));
+    expect(done.stories![0]).toMatchObject({ status: "publicado", mediaId: "77", publishedAt: "2026-12-20T20:01:00-03:00" });
+    expect(dueStories(done, new Date("2026-12-21T12:00:00Z"))).toEqual([]);
+    expect(SocialPostSchema.safeParse(done).success).toBe(true);
+  });
+
+  it("publica como STORIES, imagem ou vídeo, e falha vira erro só do story", async () => {
+    const { fetch, calls } = fakeFetch(graphRoutes());
+    const c = new GraphClient({ token: "t", igUserId: "1784", fetch, sleep: async () => {} });
+    expect(await publishStory(c, withStory().stories![0]!)).toEqual({ kind: "published", mediaId: "17900000000000001" });
+    expect(calls.find((x) => x.method === "POST" && x.path === "1784/media")!.params).toEqual({ media_type: "STORIES", image_url: STORY });
+
+    const v = SocialPostSchema.parse({ ...carousel(), stories: [{ file: "story.mp4", url: `${REL}/s.mp4` }] });
+    const { fetch: f2, calls: c2 } = fakeFetch(graphRoutes());
+    await publishStory(new GraphClient({ token: "t", igUserId: "1784", fetch: f2, sleep: async () => {} }), v.stories![0]!);
+    expect(c2.find((x) => x.method === "POST")!.params).toEqual({ media_type: "STORIES", video_url: `${REL}/s.mp4` });
+
+    const broken = new GraphClient({ token: "t", igUserId: "1", fetch: fakeFetch(() => ({ error: { message: "boom", code: 1 } })).fetch });
+    const live = { ...withStory(), status: "publicado", mediaId: "1", publishedAt: "2026-12-20T18:00:00-03:00" } as SocialPost;
+    const failed = applyStoryOutcome(live, 0, await publishStory(broken, live.stories![0]!), new Date());
+    expect(failed.status).toBe("publicado");
+    expect(failed.stories![0]).toMatchObject({ status: "erro", error: expect.stringMatching(/boom/) });
+    expect(dueStories(failed, new Date("2027-01-01T00:00:00Z"))).toEqual([]);
+  });
+
+  it("checa o story: JPEG 9:16 passa, 3:4 só avisa, vídeo acima de 60 s é barrado", () => {
+    const tall = parseProbe(JPEG_34.replace("1080x1440", "1080x1920"));
+    expect(checkStory(tall, 200_000, ".jpg", false)).toEqual({ errors: [], warnings: [] });
+    expect(checkStory(parseProbe(JPEG_34), 200_000, ".jpg", false).warnings[0]).toMatch(/9:16/);
+    const reelProbe = { ...parseProbe(REEL_PROBE), audio: { codec: "aac", sampleRate: 48000, channels: 2 } };
+    expect(checkStory(reelProbe, 50e6, ".mp4", true).errors).toEqual(["story de 61.4 s (de 3 a 60 s)"]);
   });
 });
