@@ -1,0 +1,84 @@
+# Instagram queue (tech lead, 17/12/2026): publishes on @roteiro_sc only posts he approved ("post X aprovado",
+# status aprovado in docs/marketing/posts/<kind>/<slug>/post.json) once their publishAt has come, then commits the
+# new status. Design: docs/desenho-publicacao-instagram.md. Every 30 minutes because GitHub does not guarantee the
+# hour; a run with nothing due stops before installing anything.
+# Secret IG_ACCESS_TOKEN (system user token of the "Roteiro SC" business portfolio, never expires) and
+# variable IG_USER_ID (repo Settings > Secrets and variables > Actions).
+name: Publicar no Instagram
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+permissions:
+  contents: write # commits post.json with status publicado or erro
+  issues: write # opens an issue when a post fails
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Posts aprovados e vencidos
+        id: due
+        run: |
+          due="$(node scripts/social-due.mjs)"
+          echo "${due:-Nenhum post vencido.}"
+          if [ -n "$due" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-node@v4
+        if: steps.due.outputs.go == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar
+        if: steps.due.outputs.go == 'true'
+        run: npm ci
+
+      - name: Publicar
+        id: pub
+        if: steps.due.outputs.go == 'true'
+        continue-on-error: true
+        shell: bash # pipefail: tee must not hide the exit code
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: npm run -s social -- publish | tee "$RUNNER_TEMP/social.md"
+
+      # Also after a failure: the posts that went out must be marked publicado, or the next run would retry them.
+      - name: Registrar o estado dos posts
+        if: steps.due.outputs.go == 'true'
+        run: |
+          if ! git diff --quiet -- docs/marketing/posts; then
+            git config user.name "Orlando Kauan"
+            git config user.email "orlandokauan.barros@gmail.com"
+            git add docs/marketing/posts/*/*/post.json
+            git commit -m "social: estado dos posts de $(TZ=America/Sao_Paulo date +%d/%m\ %H:%M)"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Abrir issue da falha
+        if: steps.pub.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "O workflow não conseguiu publicar no Instagram: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo
+            cat "$RUNNER_TEMP/social.md" 2>/dev/null || true
+            echo
+            echo "Corrija a causa e volte o post para \`aprovado\` (sem o campo \`error\`) para ele sair na próxima rodada."
+          } > "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Instagram: falha ao publicar ($(TZ=America/Sao_Paulo date +%d/%m))" --body-file "$RUNNER_TEMP/issue.md"
+          exit 1

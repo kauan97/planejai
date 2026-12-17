@@ -37,7 +37,8 @@
     "eval:personas": "tsx src/prototype/personas.eval.ts",
     "data:overture": "tsx src/data/import/overture-run.ts",
     "data:foursquare": "tsx src/data/import/foursquare-run.ts",
-    "data:combo-routes": "tsx src/data/import/combo-routes-run.ts"
+    "data:combo-routes": "tsx src/data/import/combo-routes-run.ts",
+    "social": "tsx src/social/cli.ts"
   },
   "engines": {
     "node": ">=22"

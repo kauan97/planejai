@@ -69,6 +69,26 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 17/12/2026 (3): publicação automática no Instagram (local, falta commit)
+
+- **Pedido:** automatizar a publicação. O tech lead só revisa e diz "post X aprovado", e o resto anda sozinho. Ele preferiu o script ao agendamento manual no Meta Business Suite.
+- **Meta:**
+  - o @roteiro_sc (Business) saiu do portfólio automático "Roteiro SC | Viagem em SC", preso ao login do Instagram, e foi para o portfólio "Roteiro SC", do Facebook pessoal;
+  - o app "Roteiro SC Publisher" está em modo de desenvolvimento, no login unificado;
+  - o usuário do sistema `roteirosc-publisher` tem um token que não expira.
+- **Decisões:**
+  - aprovação pelo chat, com commit e push só do `post.json` (autorização permanente, registrada no CLAUDE.md);
+  - mídia na release `social-media` do GitHub, e não no Worker (25 MiB por arquivo; os reels têm de 50 a 70 MB) nem no R2 (pede cartão).
+- **Feito:**
+  - `src/social/` (schema, Graph API, publicação com deduplicação pela legenda, checagem e conversão de mídia, CLI `npm run social`) e 17 testes com a API simulada;
+  - workflows `publicar-social.yml` (a cada 30 min) e `saude-token-ig.yml` (às segundas).
+  - Desenho em `docs/desenho-publicacao-instagram.md`.
+- **Achado:** os nossos renders saem com áudio a 96 kHz, e a API aceita até 48 kHz. O `approve` converte sem mexer na imagem.
+- **A confirmar no primeiro post:**
+  - se a Meta segue o redirect da URL da release;
+  - se aceita o carrossel 3:4;
+  - se o `is_ai_generated` liga o rótulo.
+
 ### 15/12/2026: métricas zeradas (início da divulgação)
 
 - Tudo o que estava no D1 até aqui era teste do tech lead e de amigos. Com a divulgação nas redes começando, `events`, `clicks`, `feedback`, `place_reports` e `guide_votes` foram zerados em produção. **A série real começa em 15/12/2026.**
@@ -2528,6 +2548,8 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 ---
 
 ## 12. Pendências e próximos passos
+
+**Instagram automático (17/12/2026):** o tech lead grava `IG_ACCESS_TOKEN` e `IG_USER_ID` no GitHub; commit e push do módulo `src/social` e dos workflows quando ele pedir; o primeiro post confirma o redirect da release, o 3:4 e o rótulo de IA (ver `docs/desenho-publicacao-instagram.md`).
 
 **Search Console (12/12/2026):**
 - 19/12: reler `npm run gsc` com o `seo-critic`. Meta: de 27 para 45+ indexadas e o Google voltando a rastrear as páginas antigas. Se o "último rastreio: nunca" não cair, segurar a fila de guias.

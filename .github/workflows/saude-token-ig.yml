@@ -1,0 +1,56 @@
+# Weekly check that the Instagram token still reaches @roteiro_sc (tech lead, 17/12/2026). The system user token
+# does not expire, but it dies if someone revokes it, removes the account from the portfolio or Meta changes the
+# permission. Opens one issue (not one per week) while it is broken. See docs/desenho-publicacao-instagram.md.
+name: Saúde do token do Instagram
+
+on:
+  schedule:
+    - cron: "29 11 * * 1" # Monday 08:29 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar
+        run: npm ci
+
+      - name: Conferir o token
+        id: health
+        continue-on-error: true
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+        run: npm run -s social -- health 2>&1 | tee "$RUNNER_TEMP/health.txt"; exit "${PIPESTATUS[0]}"
+
+      - name: Abrir issue se o token parou
+        if: steps.health.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Instagram: o token de publicação parou de funcionar"
+          if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+            {
+              echo "A checagem semanal falhou: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              echo
+              echo '```'
+              cat "$RUNNER_TEMP/health.txt"
+              echo '```'
+              echo
+              echo "Gere um token novo no portfólio Roteiro SC (Usuários do sistema → roteirosc-publisher → Gerar token, validade Nunca) e grave com \`gh secret set IG_ACCESS_TOKEN\`."
+            } > "$RUNNER_TEMP/issue.md"
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
+          fi
+          exit 1

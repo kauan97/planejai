@@ -12,7 +12,7 @@ Carregado em toda sessão e em todo agente: **só regras e decisões vigentes**.
 - Mais de um caminho razoável: opções com trade-offs em poucas linhas e uma recomendação.
 - Falta informação: no máximo 3 perguntas por vez.
 - Código e nomes técnicos em inglês; interface e conversa em português.
-- **Tudo fica local:** não faça commit, push nem deploy até eu pedir. A exceção é o deploy diário dos guias (abaixo).
+- **Tudo fica local:** não faça commit, push nem deploy até eu pedir. As exceções são o deploy diário dos guias (abaixo) e o post do Instagram aprovado (em Redes).
 - **Documentação viva:** a cada entrega relevante, atualize [docs/CONTEXTO.md](docs/CONTEXTO.md) (histórico datado e seções afetadas) e [docs/progresso.md](docs/progresso.md) (critérios que mudaram, com evidência). Diga o que subiu ou desceu.
 - **Cidade nova:** siga [docs/checklist-nova-cidade.md](docs/checklist-nova-cidade.md). Todo bug ou aprendizado de uma cidade vira linha em [docs/licoes-por-cidade.md](docs/licoes-por-cidade.md) e é conferido nas outras.
 - **Ajuste fino pelo uso:** lacunas de dados e curadoria são resolvidas pelo Claude e ajustadas pelos reportes dos usuários, sem esperar revisão do tech lead.
@@ -177,6 +177,7 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
   - Nunca imitar a identidade do governo de SC, da Santur, do MTur ou da Embratur.
 - **Mascote:** a coruja-buraqueira (`Mascot.tsx`), só nos momentos-chave, com no máximo uma animação de evento por tela.
 - **Redes:** sem rosto e sem voz própria, com voz sintética e o rótulo de IA ligado. A ordem de formatos e o padrão de produção estão na estratégia de Instagram e no [docs/plano-videos.md](docs/plano-videos.md). Nada de embed ou widget do Instagram no site.
+- **Publicação no Instagram** ([docs/desenho-publicacao-instagram.md](docs/desenho-publicacao-instagram.md)): o Claude gera o post como `pendente`. Quando o tech lead diz "post X aprovado", roda `npm run social -- approve X` e faz commit e push **só daquele `post.json`** (autorização permanente de 17/12/2026). O `publicar-social.yml` publica no @roteiro_sc só o que estiver aprovado e vencido.
 
 ## Contas
 
@@ -195,6 +196,7 @@ Use só as contas pessoais abaixo. Nunca use contas do trabalho nem mencione o e
 - `npm run qa:journey`: com o `npm run dev` rodando; grava os prints em `.cache/qa/<data>/`.
 - `npm run -s eval:personas`; `npm run eval:trips`.
 - `npm run metrics`: funil anônimo por origem (`via`), lido do D1.
+- `npm run social -- list | check <id> | approve <id>`: fila do Instagram.
 - Importação e curadoria: `data:import`, `data:overture`, `data:foursquare`, `data:photos`, `data:origins` e `data:deonibus`. Ver o `docs/CONTEXTO.md` e o `docs/plano-dados.md`.
 
 ## Roadmap
