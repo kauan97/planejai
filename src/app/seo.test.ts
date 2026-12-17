@@ -7,7 +7,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ALL_CONTENT_PAGES, CITY_HUBS, CONTENT_PAGES, contentPath, HUB_MIN_PAGES, hubCities, hubPath, PLACE_PAGES, placePagePath } from "@/content/pages";
-import robots from "./robots";
+import robots, { TOOL_DISALLOW } from "./robots";
 import { LANG_PAIRS, publicRobots, SITE, toolRobots } from "./site";
 import sitemap from "./sitemap";
 
@@ -22,10 +22,15 @@ describe("launch: indexing and sitemap", () => {
     expect(toolRobots).toEqual({ index: false, follow: true });
   });
 
-  it("robots.txt blocks nothing and points to the sitemap", () => {
+  it("robots.txt blocks only tool screens, never a public page, and points to the sitemap", () => {
     const r = robots();
     expect(r.sitemap).toBe(`${SITE.url}/sitemap.xml`);
-    expect(JSON.stringify(r.rules)).not.toContain("disallow");
+    // Google matches Disallow as a path prefix (query string included).
+    const blocked = (u: string) => TOOL_DISALLOW.some((p) => u.startsWith(p));
+    expect(urls.filter(blocked)).toEqual([]);
+    for (const u of ["/", "/es", "/planejar", "/es/planejar", "/destinos", "/?utm_source=ig"]) expect(blocked(u), u).toBe(false);
+    for (const u of ["/planejar/sugestoes?ida=noite", "/planejar?destino=urubici", "/roteiro?versao=sossego", "/es/roteiro?x=1", "/r?destino=x", "/r/abc123", "/viagens", "/avaliar"])
+      expect(blocked(u), u).toBe(true);
   });
 
   it("the sitemap has unique, absolute URLs on the domain, with no tool screen or query string", () => {

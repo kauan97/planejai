@@ -2,10 +2,17 @@ import type { MetadataRoute } from "next";
 import { SITE } from "./site";
 
 /**
- * Nothing is blocked here: a blocked page never shows Google its noindex. Tool screens carry
- * `noindex, follow` and, until launch, every page is noindex (SITE.indexable in site.ts).
- * Query strings are not blocked: campaign links (utm_*) must still reach the canonical pages.
+ * Tool screens are blocked (17/12/2026). They carry `noindex, follow` and their state lives in the query
+ * string, so every chip is a new URL: from 16/12 Googlebot was permuting them (~25k requests/day, all
+ * SSR, over the free plan's 10 ms CPU) and spending crawl budget away from the guides. None of them is
+ * in the index. Bare `/planejar` stays open (it is the CTA of every public page); public pages and
+ * campaign links (utm_*) are untouched. `/api` stays open: blocking it could hide resources Google needs
+ * to render public pages.
  */
+export const TOOL_DISALLOW: readonly string[] = ["/planejar/", "/planejar?", "/roteiro", "/viagens", "/avaliar", "/r/", "/r?"].flatMap(
+  (p) => [p, `/es${p}`],
+);
+
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/" }], sitemap: `${SITE.url}/sitemap.xml` };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: [...TOOL_DISALLOW] }], sitemap: `${SITE.url}/sitemap.xml` };
 }
