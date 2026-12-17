@@ -1,0 +1,30 @@
+{
+  "id": "balneabilidade",
+  "caption": "Mar bonito não é laudo. Balneabilidade em SC: como conferir se a praia está própria para banho.\n\nAbra o mapa do IMA, toque no ponto mais perto de onde você vai entrar e confira a data da coleta. De outubro a março sai laudo novo toda sexta. Depois de chuva forte, o IMA recomenda evitar o banho de mar por 24 a 48 h.\n\nMande para o grupo da viagem.\nSiga o Roteiro SC para mais dicas de Santa Catarina.\n\n#balneabilidade #praiasdesc #santacatarina #florianopolis #dicasdeviagem",
+  "publishAt": "2026-12-17T14:00:00-03:00",
+  "aiLabel": false,
+  "firstComment": "Você já olhava o laudo antes de entrar? Responde sim ou não 👇",
+  "status": "aprovado",
+  "type": "carousel",
+  "images": [
+    "01-capa.jpg",
+    "02-como-conferir.jpg",
+    "03-propria.jpg",
+    "04-ponto.jpg",
+    "05-sexta.jpg",
+    "06-chuva.jpg",
+    "07-final.jpg"
+  ],
+  "uploaded": {
+    "images": [
+      "https://github.com/kauan97/planejai/releases/download/social-media/balneabilidade-9ad5954d-01-capa.jpg",
+      "https://github.com/kauan97/planejai/releases/download/social-media/balneabilidade-72271a74-02-como-conferir.jpg",
+      "https://github.com/kauan97/planejai/releases/download/social-media/balneabilidade-3b55abdf-03-propria.jpg",
+      "https://github.com/kauan97/planejai/releases/download/social-media/balneabilidade-9ac6a233-04-ponto.jpg",
+      "https://github.com/kauan97/planejai/releases/download/social-media/balneabilidade-bbbd73fd-05-sexta.jpg",
+      "https://github.com/kauan97/planejai/releases/download/social-media/balneabilidade-1cd72ba4-06-chuva.jpg",
+      "https://github.com/kauan97/planejai/releases/download/social-media/balneabilidade-064941c0-07-final.jpg"
+    ]
+  },
+  "approvedAt": "2026-12-17T14:03:06-03:00"
+}

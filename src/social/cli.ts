@@ -9,8 +9,9 @@
  * CI env: IG_ACCESS_TOKEN (secret, system user token), IG_USER_ID (variable), optional GRAPH_API_VERSION.
  */
 import { execFileSync } from "node:child_process";
-import { appendFileSync } from "node:fs";
-import { extname, join } from "node:path";
+import { createHash } from "node:crypto";
+import { appendFileSync, copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, extname, join } from "node:path";
 import { GraphClient } from "./graph";
 import { checkCover, checkImage, checkReel, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
 import { applyOutcome, isDue, publishPost, toIsoOffset } from "./publish";
@@ -70,7 +71,7 @@ function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: { file: st
   return { uploads, ok };
 }
 
-function approve(id: string, now: Date): void {
+async function approve(id: string, now: Date): Promise<void> {
   const entry = findPost(id);
   if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado`);
   const login = gh("api", "user", "--jq", ".login");
@@ -87,10 +88,19 @@ function approve(id: string, now: Date): void {
   }
   const uploaded: NonNullable<SocialPost["uploaded"]> = {};
   for (const { file, slot } of uploads) {
-    // Asset names carry the post id so two posts never overwrite each other.
-    const asset = `${id}-${file.split("/").at(-1)}`.replace(/[^A-Za-z0-9._-]/g, "-");
-    gh("release", "upload", RELEASE_TAG, `${file}#${asset}`, "--clobber");
+    // Asset names carry the post id so two posts never overwrite each other. `gh release upload file#x` only sets
+    // a display label, so the file is copied under the asset name first.
+    // The content hash makes every version a new URL: GitHub caches a 404 for a URL probed before the upload.
+    const hash = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
+    const asset = `${id}-${hash}-${file.split("/").at(-1)}`.replace(/[^A-Za-z0-9._-]/g, "-");
+    const staged = join(ROOT, ".cache/social", id, "upload", asset);
+    mkdirSync(dirname(staged), { recursive: true });
+    copyFileSync(file, staged);
+    gh("release", "upload", RELEASE_TAG, staged, "--clobber");
     const url = `https://github.com/${repo}/releases/download/${RELEASE_TAG}/${asset}`;
+    // The same check Meta will make: a public GET that follows the redirect.
+    const res = await fetch(url, { method: "HEAD", redirect: "follow" });
+    if (!res.ok) throw new Error(`${asset} subiu mas a URL pública respondeu ${res.status}: ${url}`);
     if (slot === "video") uploaded.video = url;
     else if (slot === "cover") uploaded.cover = url;
     else (uploaded.images ??= []).push(url);
@@ -149,7 +159,7 @@ async function main(): Promise<number> {
     }
     case "approve":
       if (!arg) throw new Error("uso: social approve <id>");
-      approve(arg, now);
+      await approve(arg, now);
       return 0;
     case "publish":
       return publish(now);
