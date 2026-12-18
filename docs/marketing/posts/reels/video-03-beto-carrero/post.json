@@ -4,7 +4,7 @@
   "publishAt": "2026-12-18T12:15:00-03:00",
   "aiLabel": true,
   "firstComment": "Qual desses você quase cometeu? Responda 1, 2 ou 3 👇",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 2,
   "contentHash": "8b71ade872c90663",
   "uploaded": {
@@ -12,8 +12,12 @@
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-03-beto-carrero-b1807809-video-03-beto-carrero-capa.jpg"
   },
   "approvedAt": "2026-12-18T12:26:45-03:00",
+  "publishedAt": "2026-12-18T12:37:10-03:00",
+  "mediaId": "18211426003372450",
+  "permalink": "https://www.instagram.com/reel/DhGFCNwBSkM/",
   "type": "reel",
   "video": "video-03-beto-carrero.mp4",
   "cover": "video-03-beto-carrero-capa.jpg",
-  "shareToFeed": true
+  "shareToFeed": true,
+  "mediaRemovedAt": "2026-12-18T12:37:12-03:00"
 }
