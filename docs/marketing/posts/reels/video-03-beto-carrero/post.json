@@ -4,16 +4,17 @@
   "publishAt": "2026-12-18T12:15:00-03:00",
   "aiLabel": true,
   "firstComment": "Qual desses você quase cometeu? Responda 1, 2 ou 3 👇",
-  "status": "aprovado",
+  "status": "erro",
   "revision": 2,
   "contentHash": "8b71ade872c90663",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-03-beto-carrero-ae1ddfa9-video-03-beto-carrero.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-03-beto-carrero-b1807809-video-03-beto-carrero-capa.jpg"
   },
+  "approvedAt": "2026-12-18T12:26:45-03:00",
   "type": "reel",
   "video": "video-03-beto-carrero.mp4",
   "cover": "video-03-beto-carrero-capa.jpg",
   "shareToFeed": true,
-  "approvedAt": "2026-12-18T12:26:45-03:00"
+  "error": "POST 17841438914195150/media_publish: An unexpected error has occurred. Please retry your request later."
 }
