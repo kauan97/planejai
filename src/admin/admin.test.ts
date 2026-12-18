@@ -5,6 +5,7 @@ import { changedParts, diffPost, isAssetOf, lineDiff } from "@/social/revision";
 import { approvalBlocker, readPostForm, readRequest, requestTargets, unapprovalBlocker } from "./actions";
 import { displayStatus, nextPublishRun, PUBLISH_CRON_MINUTES } from "./status";
 import { buildTimeline } from "./timeline";
+import { playableUrl, previewOf, RELEASE_BASE, releaseAsset } from "./preview";
 import type { Activity } from "./store";
 import { ADMIN_USER, checkLogin, fromB64url, hashPassword, sameOrigin, signSession, verifyPassword, verifySession } from "./auth";
 import { dispatchDecision, postPaths, readQueueFromGitHub, type Fetch } from "./github";
@@ -330,5 +331,24 @@ describe("history", () => {
   it("only removes this post's release assets, not another post with the same prefix", () => {
     expect(isAssetOf("video-01-1a2b3c4d-reel.mp4", "video-01")).toBe(true);
     expect(isAssetOf("video-01-praia-1a2b3c4d-reel.mp4", "video-01")).toBe(false);
+  });
+});
+
+describe("release videos in the panel", () => {
+  it("plays our release videos through /admin/release and leaves images on GitHub", () => {
+    const video = `${RELEASE_BASE}video-03-beto-carrero-ae1ddfa9-video-03-beto-carrero.mp4`;
+    const cover = `${RELEASE_BASE}video-03-beto-carrero-b1807809-video-03-beto-carrero-capa.jpg`;
+    expect(playableUrl(video)).toBe("/admin/release/video-03-beto-carrero-ae1ddfa9-video-03-beto-carrero.mp4");
+    expect(playableUrl(cover)).toBe(cover);
+    expect(playableUrl(undefined)).toBeUndefined();
+    const post = SocialPostSchema.parse({ id: "x", caption: "c", publishAt: "2026-12-18T12:15:00-03:00", aiLabel: true, status: "pendente", type: "reel", video: "x.mp4", uploaded: { video, cover } });
+    expect(previewOf(post, false)).toMatchObject({ video: playableUrl(video), cover });
+  });
+  it("never proxies another host or a path out of the release", () => {
+    expect(releaseAsset("https://example.com/a.mp4")).toBeNull();
+    expect(releaseAsset(`${RELEASE_BASE}../../evil.mp4`)).toBeNull();
+    expect(releaseAsset(`${RELEASE_BASE}a/b.mp4`)).toBeNull();
+    expect(releaseAsset(`https://github.com/outro/repo/releases/download/social-media/a.mp4`)).toBeNull();
+    expect(playableUrl("https://example.com/a.mp4")).toBe("https://example.com/a.mp4");
   });
 });
