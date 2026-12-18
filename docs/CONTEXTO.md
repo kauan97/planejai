@@ -69,6 +69,17 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 18/12/2026 (3): reel 03 do Beto Carrero e deploy de tudo (commit `d0106a7`, deploy feito)
+
+- **Reel 03, "3 erros que estragam o seu dia no Beto Carrero":** está em `docs/marketing/posts/reels/video-03-beto-carrero/` (final, 44,4 s, Leda). Evolui o template do 02:
+  - o 1º quadro é a capa já em movimento;
+  - cada erro vem como "errado × certo" (✗ vermelho e depois ✓ verde);
+  - a rota real BC → Penha (OSRM) aparece no mapa;
+  - o fim emenda no começo (loop).
+  Passou por social-strategist, travel-critic e ux-critic. As falas foram conferidas por transcrição (Gemini 3.5 Flash Lite). Está na fila do Instagram como `pendente`, para hoje às 18h, e só sai com a aprovação no /admin.
+- **Português das falas:** imperativos sempre na forma "você" (confira, meça, mande). O tech lead pegou um "mede as crianças" no rascunho.
+- **Deploy:** subiu tudo o que estava local desde 16/12: painel admin, métricas, vitais, espanhol dos lugares e o `sameAs` só com o Instagram. As migrations 0007–0009 foram aplicadas no D1 remoto antes do deploy. O `robots.txt` tem `Disallow: /admin` e o `/admin` responde com `X-Robots-Tag: noindex`. O `seo:snapshot` não mudou.
+
 ### 18/12/2026 (2): painel admin, ícones e paginação (local, sem commit nem deploy)
 
 - **Pedido:** melhorar o visual do painel com ícones e paginar onde precisa, antes de subir.
