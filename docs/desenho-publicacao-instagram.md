@@ -2,6 +2,8 @@
 
 O tech lead só revisa e aprova. O Claude prepara o post, e o GitHub Actions publica no horário.
 
+> **Desde 17/12/2026 (4):** a aprovação também é feita no painel `/admin`. O `stage` sobe a mídia ainda como pendente, e depois da publicação o `cleanup` apaga essa mídia do release. Ver [desenho-painel-admin.md](desenho-painel-admin.md).
+
 ## Fluxo
 
 1. **Claude gera o post** como `pendente`: o kit de sempre (`kit.md`, mídia, capa) e um `post.json` na mesma pasta, em `docs/marketing/posts/<reels|carrosseis>/<id>/`. A revisão continua pela folha de contato.

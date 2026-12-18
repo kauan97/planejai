@@ -11,6 +11,7 @@ import {
 import s from "../prototipo.module.css";
 import { ReplaceContext } from "./replace";
 import { useI18n } from "@/i18n/context";
+import { track } from "../_ui/track";
 
 /**
  * "Salvar em Minhas viagens": keeps the trip on this device (no account). Once saved, the URL carries
@@ -59,6 +60,8 @@ export function SaveTrip({
   const save = () => {
     const trip = saveTrip(facts, defaultName);
     if (!trip) return setFailed(true);
+    // Funnel and admin metrics: the click only (the copy stays on this device; nothing says the person came back).
+    track("salvar", facts.destino);
     const url = new URL(window.location.href);
     url.searchParams.set("salva", trip.id);
     replace(`${url.pathname}${url.search}`);

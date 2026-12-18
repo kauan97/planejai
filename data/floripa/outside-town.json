@@ -1,0 +1,803 @@
+[
+  {
+    "id": "artesao-do-pao",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59238/-48.61506",
+      "label": "OpenStreetMap (Nominatim): Rua Caetano José Ferreira, São José, CEP 88102-280"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "bacanas-restaurante-e-lanches",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59805/-48.60836",
+      "label": "OpenStreetMap (Nominatim): Rua Altamiro Di Bernardi, São José, CEP 88101-010"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "baita-dog-e-burger",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.6007/-48.60932",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88102-400"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "bar-cristovao",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59224/-48.61073",
+      "label": "OpenStreetMap (Nominatim): Avenida Governador Irineu Bornhausen, São José, CEP 88101-300"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "bar-do-bidu",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59033/-48.61146",
+      "label": "OpenStreetMap (Nominatim): Rua Dom Pedro II, São José, CEP 88101-091"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "bar-imbuia",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59179/-48.61216",
+      "label": "OpenStreetMap (Nominatim): Rua Adhemar da Silva, São José, CEP 88101-091"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "big-portion",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59566/-48.614",
+      "label": "OpenStreetMap (Nominatim): Avenida Lédio João Martins, São José, CEP 88102-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "bokao-restaurante-campinas",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59318/-48.60954",
+      "label": "OpenStreetMap (Nominatim): Rua Irmãos Vieira, São José, CEP 88101-290"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "boteco-do-aurino",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60206/-48.61373",
+      "label": "OpenStreetMap (Nominatim): Avenida Acioni Souza Filho, São José, CEP 88102-971"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "brasileirissimo",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58064/-48.60808",
+      "label": "OpenStreetMap (Nominatim): Rua Manoel Loureiro, São José, CEP 88117-020"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "burger-king",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58535/-48.61388",
+      "label": "OpenStreetMap (Nominatim): Rua Gerôncio Thives, São José, CEP 88117-900"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "cafe-cordel",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59058/-48.61342",
+      "label": "OpenStreetMap (Nominatim): Rua Koesa, São José, CEP 88102-310"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "cafe-cultura-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60129/-48.61333",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88101-001"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "cafe-da-jaque",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60002/-48.60928",
+      "label": "OpenStreetMap (Nominatim): Avenida Marechal Castelo Branco, São José, CEP 88101-040"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "cafe-paris-b4843187-844",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58656/-48.61243",
+      "label": "OpenStreetMap (Nominatim): Rua Domingos André Zanini, São José, CEP 88117-907"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "cafe-paris-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59274/-48.61397",
+      "label": "OpenStreetMap (Nominatim): Rua Koesa, São José, CEP 88102-320"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "camarao-a-jato",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58481/-48.61385",
+      "label": "OpenStreetMap (Nominatim): Rua Gerôncio Thives, São José, CEP 88117-900"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "camely-grill-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58524/-48.6136",
+      "label": "OpenStreetMap (Nominatim): Rua Gerôncio Thives, São José, CEP 88117-900"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "cantina-zabot-restaurante",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.57293/-48.60225",
+      "label": "OpenStreetMap (Nominatim): Rua Coronel Américo, São José, CEP 88095-700"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "canto-a",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59551/-48.61247",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "casa-de-bolos-kobrasol",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59501/-48.61351",
+      "label": "OpenStreetMap (Nominatim): Rua José Fermínio Novaes, São José, CEP 88101-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "chefia-s-boteko",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60035/-48.61155",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-050"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "china-in-box-restaurante-de-comida-chinesa",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59294/-48.61242",
+      "label": "OpenStreetMap (Nominatim): Rua Osni João Vieira, São José, CEP 88101-270"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "chopp-do-gus-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59395/-48.61335",
+      "label": "OpenStreetMap (Nominatim): Avenida Lédio João Martins, São José, CEP 88101-101"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "concordia-lanchonete",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60193/-48.61755",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88101-600"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "d-boca-s-dogs-e-lanches",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.57395/-48.60056",
+      "label": "OpenStreetMap (Nominatim): Rua Eugênio Portela, São José, CEP 88095-700"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "d-gust-creperia",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59863/-48.60836",
+      "label": "OpenStreetMap (Nominatim): Rua Wanderlei Júnior, São José, CEP 88101-010"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "damk-pizza-spotmarkt-sj-food-hall",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60163/-48.61399",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88101-070"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "diaudi-hotel",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59388/-48.61628",
+      "label": "OpenStreetMap (Nominatim): Avenida Delamar José da Silva, São José, CEP 88102-101"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "digodell-s-restaurante",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.6005/-48.61348",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88101-000"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "dona-banoffee",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59787/-48.60635",
+      "label": "OpenStreetMap (Nominatim): Avenida Salvador Di Bernardi, São José, CEP 88101-420"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "estacao-cafe-camelao",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59896/-48.60822",
+      "label": "OpenStreetMap (Nominatim): Rua Wanderlei Júnior, São José, CEP 88101-010"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "foca-s-bar",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59143/-48.60905",
+      "label": "OpenStreetMap (Nominatim): Avenida Governador Irineu Bornhausen, São José, CEP 88101-350"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "forneria-catarina-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.6007/-48.61121",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88101-001"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "forneria-paganini",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59434/-48.60945",
+      "label": "OpenStreetMap (Nominatim): Rua Vereador Mário Pires, São José, CEP 88101-290"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "frango-e-fritas-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58957/-48.61254",
+      "label": "OpenStreetMap (Nominatim): Avenida Lédio João Martins, São José, CEP 88102-000"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "frango-mix",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59401/-48.60969",
+      "label": "OpenStreetMap (Nominatim): Rua Vereador Mário Pires, São José, CEP 88101-290"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "hamei-sushi-kobrasol-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60093/-48.61467",
+      "label": "OpenStreetMap (Nominatim): Rua Jornalista Bento Silvério, São José, CEP 88101-100"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "heavy-beer-burguer",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.5738/-48.60021",
+      "label": "OpenStreetMap (Nominatim): Servidão Marinheiro Max Schramm, São José, CEP 88095-700"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "hello-donuts",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59354/-48.61259",
+      "label": "OpenStreetMap (Nominatim): Rua Adhemar da Silva, São José, CEP 88101-091"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "hotel-kennedy-slim",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60093/-48.60913",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88102-400"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "hotel-lunes",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59737/-48.60939",
+      "label": "OpenStreetMap (Nominatim): Rua Altamiro Di Bernardi, São José, CEP 88101-010"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "hotel-marquinho",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60073/-48.60951",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88102-400"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "hotel-slim-sao-jose-zion",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60108/-48.61678",
+      "label": "OpenStreetMap (Nominatim): Rua Tiradentes, São José, CEP 88102-040"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "hotel-werlich",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59599/-48.61266",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "ilhas-gregas",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58032/-48.60193",
+      "label": "OpenStreetMap (Nominatim): Rua Celso Bayma, São José, CEP 88117-037"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "jg-assados",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59403/-48.61126",
+      "label": "OpenStreetMap (Nominatim): Avenida Governador Irineu Bornhausen, São José, CEP 88101-300"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "k-platz-hotel",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60063/-48.61084",
+      "label": "OpenStreetMap (Nominatim): Avenida Cruz e Souza, São José, CEP 88101-040"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "kazuaki",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.5949/-48.61308",
+      "label": "OpenStreetMap (Nominatim): Rua Adhemar da Silva, São José, CEP 88101-270"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "kel-grill",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.5938/-48.60897",
+      "label": "OpenStreetMap (Nominatim): Rua Irmãos Vieira, São José, CEP 88101-290"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "kennedy-executive-hotel",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59741/-48.61834",
+      "label": "OpenStreetMap (Nominatim): Rua Maria Bernardina Vaz Borges, São José, CEP 88102-045"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "la-pasta",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58537/-48.61377",
+      "label": "OpenStreetMap (Nominatim): Rua Gerôncio Thives, São José, CEP 88117-900"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "lanchonete-e-restaurante-castelo-branco",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.6003/-48.609",
+      "label": "OpenStreetMap (Nominatim): Avenida Marechal Castelo Branco, São José, CEP 88101-040"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "leve-cafeina",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59965/-48.60934",
+      "label": "OpenStreetMap (Nominatim): Avenida Marechal Castelo Branco, São José, CEP 88101-040"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "liverpool-sport-bar",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60062/-48.61539",
+      "label": "OpenStreetMap (Nominatim): Rua Antônio Scherer, São José, CEP 88102-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "macarronada-italiana-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60218/-48.61449",
+      "label": "OpenStreetMap (Nominatim): Rua Augusto Salles Koerich, São José, CEP 88102-971"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "marcipan",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58454/-48.60545",
+      "label": "OpenStreetMap (Nominatim): Rua Nossa Senhora Aparecida, São José, CEP 88812-735"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "martiny-grelharia",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58539/-48.6136",
+      "label": "OpenStreetMap (Nominatim): Rua Gerôncio Thives, São José, CEP 88117-900"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "massa-viva-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59229/-48.61067",
+      "label": "OpenStreetMap (Nominatim): Avenida Governador Irineu Bornhausen, São José, CEP 88101-300"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "mcdonald-s-f51ec516-d87",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58521/-48.61364",
+      "label": "OpenStreetMap (Nominatim): Rua Gerôncio Thives, São José, CEP 88117-900"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "mcdonald-s-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60084/-48.61265",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88101-050"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "mega-top-lanches",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60056/-48.60838",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88102-400"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "noa-lounge",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59744/-48.61203",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-050"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "nosso-quintal-food-park",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.57179/-48.60378",
+      "label": "OpenStreetMap (Nominatim): Avenida Leoberto Leal, São José, CEP 88117-001"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "o-bohemio-bar",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59587/-48.61379",
+      "label": "OpenStreetMap (Nominatim): Rua Wilson Nascimento, São José, CEP 88101-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "o-bohemio-food-park",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59283/-48.614",
+      "label": "OpenStreetMap (Nominatim): Rua Koesa, São José, CEP 88102-320"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "oliva-cafe-e-bistro",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60028/-48.61287",
+      "label": "OpenStreetMap (Nominatim): Rua Dinarte Domingues, São José, CEP 88101-070"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "papa-brasil-pizzas-e-sachet",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.5968/-48.61659",
+      "label": "OpenStreetMap (Nominatim): Rua Charles Ferrari, São José, CEP 88108-140"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "personal-hot-dog",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59838/-48.61494",
+      "label": "OpenStreetMap (Nominatim): Rua Emerson Ferrari, São José, CEP 88102-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "piggz-restaurante",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60022/-48.61151",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-050"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "pizzaria-hipopotamus",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60212/-48.61832",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88101-600"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "pizzaria-juca-pato-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59402/-48.61641",
+      "label": "OpenStreetMap (Nominatim): Avenida Delamar José da Silva, São José, CEP 88102-101"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "pytdog-lanches-prensados",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58575/-48.60972",
+      "label": "OpenStreetMap (Nominatim): Rua Gerôncio Thives, São José, CEP 88117-290"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "quiero-cafe-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59955/-48.61609",
+      "label": "OpenStreetMap (Nominatim): Rua Sete de Setembro, São José, CEP 88102-040"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "quiosque-das-massas",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.592/-48.60999",
+      "label": "OpenStreetMap (Nominatim): Avenida Governador Irineu Bornhausen, São José, CEP 88101-300"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "raulino-s-restaurante",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59537/-48.61284",
+      "label": "OpenStreetMap (Nominatim): Rua Altamiro Di Bernardi, São José, CEP 88101-010"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "restaurante-e-pizzaria-cheiro-verde",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59255/-48.6131",
+      "label": "OpenStreetMap (Nominatim): Avenida Lédio João Martins, São José, CEP 88102-000"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "risotteria-suprema-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60034/-48.61156",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-050"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "s-a-casa-do-sushi-sao-jose-sc",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59432/-48.6115",
+      "label": "OpenStreetMap (Nominatim): Avenida Salvador Di Bernardi, São José, CEP 88101-420"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "saiko-temakeria",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59599/-48.61228",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "shake-do-rafa",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59606/-48.61237",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "solopizza-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58481/-48.61385",
+      "label": "OpenStreetMap (Nominatim): Rua Gerôncio Thives, São José, CEP 88117-900"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "subway-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59771/-48.6145",
+      "label": "OpenStreetMap (Nominatim): Avenida Lédio João Martins, São José, CEP 88102-090"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "tenda-nordestina",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59227/-48.61047",
+      "label": "OpenStreetMap (Nominatim): Avenida Governador Irineu Bornhausen, São José, CEP 88101-300"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "tridog-picanha-lanches",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60031/-48.60849",
+      "label": "OpenStreetMap (Nominatim): Avenida Presidente Kennedy, São José, CEP 88102-400"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "unika-bar-sao-jose",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.60054/-48.61137",
+      "label": "OpenStreetMap (Nominatim): Rua Elizeu di Bernardi, São José, CEP 88101-050"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "unkai-oriental",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59698/-48.61546",
+      "label": "OpenStreetMap (Nominatim): Rua Charles Ferrari, São José, CEP 88108-140"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "village-country-bar",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.58673/-48.61266",
+      "label": "OpenStreetMap (Nominatim): Rua Domingos André Zanini, São José, CEP 88117-907"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "zanoni-sushi-ya",
+    "municipio": "São José",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.59711/-48.61123",
+      "label": "OpenStreetMap (Nominatim): Rua Dezenove de Março, São José, CEP 88101-250"
+    },
+    "verificadoEm": "2026-12-16"
+  }
+]

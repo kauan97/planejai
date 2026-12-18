@@ -29,6 +29,10 @@ import {
   OVERTURE_FILE,
   FOURSQUARE_FILE,
   CLOSED_OVERRIDES_FILE,
+  OUTSIDE_TOWN_FILE,
+  OutsideTownFile,
+  SPANISH_FILE,
+  SpanishFile,
   ClosedOverridesFile,
   EXPERIENCES_FILE,
   TOURS_FILE,
@@ -170,6 +174,8 @@ export function validate(dir: string): Issue[] {
   validateOverture(dir, candidateIds, destination, issues);
   validateFoursquare(dir, candidateIds, issues);
   validateClosedOverrides(dir, candidateIds, issues);
+  validateOutsideTown(dir, candidateIds, issues);
+  validateSpanish(dir, issues);
   validateExperiences(dir, candidateIds, issues);
   validateCuratedCuisine(dir, (loaded["cuisine-curated.json"] as CuratedCuisineFile | null | undefined) ?? null, candidateIds, issues);
   validateReputation(dir, candidateIds, issues);
@@ -280,6 +286,27 @@ function validateClosedOverrides(dir: string, candidateIds: Set<string> | null, 
   for (const c of file) if (!overture.has(c.id) && candidateIds && !candidateIds.has(c.id)) issues.push({ file: CLOSED_OVERRIDES_FILE, message: `${c.id}: lugar fechado que não existe nos dados` });
 }
 
+/** outside-town.json: schema, and every id exists in our data (OSM candidate, Overture or a pick). */
+function validateOutsideTown(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
+  const path = join(dir, OUTSIDE_TOWN_FILE);
+  if (!existsSync(path)) return;
+  const file = check(OUTSIDE_TOWN_FILE, OutsideTownFile, readJson(path), issues);
+  if (!file) return;
+  const overture = existsSync(join(dir, OVERTURE_FILE)) ? (readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id) : [];
+  const picks = existsSync(join(dir, PICKS_FILE)) ? (readJson(join(dir, PICKS_FILE)) as { id: string }[]).map((p) => p.id) : [];
+  const known = new Set([...overture, ...picks]);
+  for (const o of file) if (!known.has(o.id) && candidateIds && !candidateIds.has(o.id)) issues.push({ file: OUTSIDE_TOWN_FILE, message: `${o.id}: lugar fora do município que não existe nos dados` });
+}
+
+/**
+ * es.json (stage E2): schema only. A stale entry (its Portuguese changed) is not an error: the runtime leaves it out and
+ * `npm run data:es -- plan` lists it again, so a daily publish is never blocked by a translation.
+ */
+function validateSpanish(dir: string, issues: Issue[]): void {
+  const path = join(dir, SPANISH_FILE);
+  if (existsSync(path)) check(SPANISH_FILE, SpanishFile, readJson(path), issues);
+}
+
 /** experiences.json: schema, every id exists in our data (OSM candidate or Overture), none listed as closed, no repeats. */
 function validateExperiences(dir: string, candidateIds: Set<string> | null, issues: Issue[]): void {
   const path = join(dir, EXPERIENCES_FILE);
@@ -360,14 +387,15 @@ function validatePicks(dir: string, candidateIds: Set<string> | null, issues: Is
   }
 }
 
-/** cuisine-curated.json: every id is a place of ours (OSM or Overture), none listed as closed, no repeats. */
+/** cuisine-curated.json: every id is a place of ours (OSM, Overture or a pick), none listed as closed, no repeats. */
 function validateCuratedCuisine(dir: string, file: CuratedCuisineFile | null, candidateIds: Set<string> | null, issues: Issue[]): void {
   if (!file) return;
-  const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
+  const picks = existsSync(join(dir, PICKS_FILE)) ? (readJson(join(dir, PICKS_FILE)) as { id: string }[]).map((p) => p.id) : [];
+  const overture = new Set([...(existsSync(join(dir, OVERTURE_FILE)) ? (readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id) : []), ...picks]);
   const closed = new Set(existsSync(join(dir, FOURSQUARE_FILE)) ? (readJson(join(dir, FOURSQUARE_FILE)) as { closed: { id: string }[] }).closed.map((c) => c.id) : []);
   for (const id of duplicates(file.map((e) => e.id))) issues.push({ file: CURATED_CUISINE_FILE, message: `id duplicado: ${id}` });
   for (const { id } of file) {
-    if (!overture.has(id) && candidateIds && !candidateIds.has(id)) issues.push({ file: CURATED_CUISINE_FILE, message: `${id}: não existe nos dados (OSM ou Overture)` });
+    if (!overture.has(id) && candidateIds && !candidateIds.has(id)) issues.push({ file: CURATED_CUISINE_FILE, message: `${id}: não existe nos dados (OSM, Overture ou picks)` });
     if (closed.has(id)) issues.push({ file: CURATED_CUISINE_FILE, message: `${id}: o Foursquare diz que fechou` });
   }
 }

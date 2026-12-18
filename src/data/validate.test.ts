@@ -227,11 +227,23 @@ describe("validate candidates/", () => {
     write({});
     expect(messages()).toEqual([]);
     write({ id: "casa-inventada" });
-    expect(messages()).toContain("cuisine-curated.json: casa-inventada: não existe nos dados (OSM ou Overture)");
+    expect(messages()).toContain("cuisine-curated.json: casa-inventada: não existe nos dados (OSM, Overture ou picks)");
     write({ why: "Prato por R$ 80." });
     expect(messages().some((m) => m.startsWith("cuisine-curated.json"))).toBe(true);
     write({ sources: [{ type: "manual", ref: "ouvi dizer", fetched_at: "2026-12-13" }] });
     expect(messages().some((m) => m.startsWith("cuisine-curated.json"))).toBe(true);
+  });
+
+  it("outside-town.json: a place of ours across the municipal line, with a source (16/12/2026)", () => {
+    writeCandidates([candidate()]);
+    const write = (over: object) =>
+      writeFileSync(join(dir, "outside-town.json"), JSON.stringify([{ id: "praia-do-pantano-do-sul", municipio: "Itajaí", fonte: { url: "https://www.openstreetmap.org/", label: "OpenStreetMap" }, verificadoEm: "2026-12-16", ...over }]));
+    write({});
+    expect(messages()).toEqual([]);
+    write({ id: "casa-inventada" });
+    expect(messages()).toContain("outside-town.json: casa-inventada: lugar fora do município que não existe nos dados");
+    write({ fonte: { url: "ouvi dizer", label: "x" } });
+    expect(messages().some((m) => m.startsWith("outside-town.json"))).toBe(true);
   });
 
   it("rejects a candidate filed under the wrong kind", () => {

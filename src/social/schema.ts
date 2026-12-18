@@ -3,8 +3,10 @@
  * kit in docs/marketing/posts/<kind>/<slug>/. Media paths are relative to that folder and stay out of git; on
  * approval they are uploaded to the `social-media` GitHub release and their public URLs are written in `uploaded`.
  *
- * Lifecycle: pendente (Claude made it) → aprovado (the tech lead said "post X aprovado") → publicado (workflow)
- *            or erro (workflow; fix the cause and set it back to aprovado).
+ * Lifecycle: pendente (Claude made it and ran `social stage`: media in the release, preview in /admin)
+ *            → aprovado ("Aprovar" in /admin or "post X aprovado" in the chat) → publicado (workflow)
+ *            or erro (workflow; fix the cause and set it back to aprovado). After the post and its stories went out,
+ *            `social cleanup` deletes the release copies (docs/desenho-painel-admin.md).
  */
 import { z } from "zod";
 
@@ -73,7 +75,13 @@ const common = {
   /** Posted as a comment right after publishing. The API cannot pin it: pin by hand in the app. */
   firstComment: z.string().trim().min(1).max(CAPTION_MAX_CHARS).optional(),
   status: z.enum(POST_STATUSES),
+  /** Version of the media and text the tech lead reviews in /admin; `social stage` bumps it when the media changes. */
+  revision: z.number().int().min(1).default(1),
+  /** reviewHash() of the revision on show: `social stage` bumps `revision` when it changes (media or text). */
+  contentHash: z.string().regex(/^[0-9a-f]{16}$/).optional(),
   uploaded: Uploaded.optional(),
+  /** When `social cleanup` deleted the release copies (post and stories done); the permalink stays. */
+  mediaRemovedAt: z.iso.datetime({ offset: true }).optional(),
   approvedAt: z.iso.datetime({ offset: true }).optional(),
   publishedAt: z.iso.datetime({ offset: true }).optional(),
   mediaId: z.string().regex(/^\d+$/).optional(),
@@ -111,7 +119,32 @@ export const SocialPostSchema = z
       ctx.addIssue({ code: "custom", path: ["mediaId"], message: "post publicado sem mediaId ou publishedAt" });
     }
     if (post.status === "erro" && !post.error) ctx.addIssue({ code: "custom", path: ["error"], message: "post com erro sem a mensagem" });
+    if (post.mediaRemovedAt && post.status !== "publicado") ctx.addIssue({ code: "custom", path: ["mediaRemovedAt"], message: "só post publicado perde a mídia do release" });
   });
+
+/**
+ * What the tech lead reviews: text, schedule, label and media URLs. Any change makes a new revision, so "Aprovar"
+ * never approves something he did not see. FNV-1a 64-bit over canonical JSON: no node:crypto, runs in the Worker too.
+ */
+export function reviewHash(post: SocialPost): string {
+  const shown = {
+    caption: post.caption,
+    firstComment: post.firstComment ?? null,
+    publishAt: post.publishAt,
+    aiLabel: post.aiLabel,
+    shareToFeed: post.type === "reel" ? post.shareToFeed : null,
+    uploaded: post.uploaded ?? null,
+    stories: (post.stories ?? []).map((st) => [st.url ?? st.file, st.delayMinutes]),
+  };
+  let h = 0xcbf29ce484222325n;
+  for (const byte of new TextEncoder().encode(JSON.stringify(shown))) h = BigInt.asUintN(64, (h ^ BigInt(byte)) * 0x100000001b3n);
+  return h.toString(16).padStart(16, "0");
+}
+
+/** Post out and every story resolved (published or failed): the release copies are no longer needed. */
+export function mediaDone(post: SocialPost): boolean {
+  return post.status === "publicado" && (post.stories ?? []).every((st) => st.status !== undefined);
+}
 
 export type SocialPost = z.infer<typeof SocialPostSchema>;
 export type ReelPost = Extract<SocialPost, { type: "reel" }>;

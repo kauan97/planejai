@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
-import { isInternal } from "../_ui/track";
+import { currentTripId, isInternal } from "../_ui/track";
 import { requestShortCode } from "./short-link";
 
 const MAX = 280;
@@ -76,6 +76,8 @@ export function FeedbackBox({
           destino,
           dias,
           r,
+          // The tab's itinerary (admin metrics): only the rating number goes to it, never the text.
+          rid: via === "tela" ? (currentTripId() ?? undefined) : undefined,
           site: trap,
         }),
       });

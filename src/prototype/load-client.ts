@@ -7,9 +7,9 @@
  *   trip's origin, a few KB.
  */
 import type { DestinationId } from "../data/destinations";
-import { extrasLoaded, loadedData, register, registerExtras, type DestinationData } from "./registry";
-import type { RuntimeData, RuntimeExtras } from "./runtime";
-import { RUNTIME_ASSETS, RUNTIME_EXTRAS, RUNTIME_ORIGINS } from "./runtime/manifest";
+import { extrasLoaded, loadedData, register, registerExtras, registerSpanish, spanishLoaded, type DestinationData } from "./registry";
+import type { RuntimeData, RuntimeExtras, RuntimeSpanish } from "./runtime";
+import { RUNTIME_ASSETS, RUNTIME_EXTRAS, RUNTIME_ORIGINS, RUNTIME_SPANISH } from "./runtime/manifest";
 import {
   DEFAULT_ORIGIN,
   isOriginIndexLoaded,
@@ -43,10 +43,17 @@ function once<T>(key: string, url: string, fetcher: typeof fetch, done: (raw: ne
   return promise;
 }
 
-export function loadDestinationClient(id: DestinationId, fetcher: typeof fetch = fetch): Promise<DestinationData> {
-  const ready = loadedData(id);
-  if (ready) return Promise.resolve(ready);
-  return once(`dest:${id}`, (RUNTIME_ASSETS as Record<DestinationId, string>)[id], fetcher, (raw: RuntimeData) => register(id, raw));
+/** The page is in Spanish: its root layout sets <html lang="es">. */
+const pageIsSpanish = () => typeof document !== "undefined" && document.documentElement.lang.startsWith("es");
+
+/**
+ * The destination's data; on a Spanish page also its Spanish texts (stage E2, a few KB), so the itinerary never shows
+ * our Portuguese reasons there. The Portuguese pages never download them.
+ */
+export async function loadDestinationClient(id: DestinationId, fetcher: typeof fetch = fetch, spanish = pageIsSpanish()): Promise<DestinationData> {
+  const data = loadedData(id) ?? (await once(`dest:${id}`, (RUNTIME_ASSETS as Record<DestinationId, string>)[id], fetcher, (raw: RuntimeData) => register(id, raw)));
+  if (spanish && !spanishLoaded(id)) await once(`es:${id}`, (RUNTIME_SPANISH as Record<DestinationId, string>)[id], fetcher, (raw: RuntimeSpanish) => registerSpanish(id, raw)).catch(() => {});
+  return data;
 }
 
 /**

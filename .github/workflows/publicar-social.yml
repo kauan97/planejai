@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write # commits post.json with status publicado or erro
+  contents: write # commits post.json with status publicado or erro; deletes release assets of published posts
   issues: write # opens an issue when a post fails
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
         with:
           ref: main
 
-      - name: Posts aprovados e vencidos
+      - name: Posts aprovados e vencidos, mídia para apagar
         id: due
         run: |
           due="$(node scripts/social-due.mjs)"
@@ -54,6 +54,15 @@ jobs:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
         run: npm run -s social -- publish | tee "$RUNNER_TEMP/social.md"
+
+      # Tech lead, 17/12/2026: once the post and its stories are out, the release copies go (Instagram keeps its own).
+      - name: Apagar a mídia já publicada
+        id: clean
+        if: steps.due.outputs.go == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run -s social -- cleanup
 
       # Also after a failure: the posts that went out must be marked publicado, or the next run would retry them.
       - name: Registrar o estado dos posts
@@ -81,4 +90,16 @@ jobs:
             echo "Corrija a causa e volte o post para \`aprovado\` (sem o campo \`error\`) para ele sair na próxima rodada."
           } > "$RUNNER_TEMP/issue.md"
           gh issue create --title "Instagram: falha ao publicar ($(TZ=America/Sao_Paulo date +%d/%m))" --body-file "$RUNNER_TEMP/issue.md"
+          exit 1
+
+      # A cleanup failure repeats every run until fixed: one open issue, not one per run (same as saude-token-ig.yml).
+      - name: Abrir issue da limpeza
+        if: steps.clean.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Instagram: falha ao apagar a mídia publicada do release"
+          if [ -z "$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" --body "Veja o passo \"Apagar a mídia já publicada\": ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. A publicação não é afetada."
+          fi
           exit 1

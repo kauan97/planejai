@@ -1,5 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { CLICK_UPSERT, readEvent, UPSERT, type D1 } from "./event";
+import { isTripAction, recordTrip, recordTripAction, type TripDb } from "./trips";
 
 /**
  * Anonymous funnel counter (track.ts): adds 1 to today's count of event × destination × via in D1.
@@ -19,6 +20,9 @@ export async function POST(request: Request): Promise<Response> {
     const day = new Date().toISOString().slice(0, 10);
     if (db) await db.prepare(UPSERT).bind(day, ev.event, ev.destino, ev.via).run();
     if (db && ev.detail) await db.prepare(CLICK_UPSERT).bind(day, ev.detail, ev.destino).run();
+    // Per itinerary (admin panel, 18/12/2026): only when the beacon carries the tab's itinerary id.
+    if (db && ev.rid && ev.event === "roteiro" && ev.summary) await recordTrip(db as unknown as TripDb, { rid: ev.rid, destino: ev.destino, via: ev.via, summary: ev.summary, places: ev.places });
+    else if (db && ev.rid && isTripAction(ev.event)) await recordTripAction(db as unknown as TripDb, { rid: ev.rid, event: ev.event, destino: ev.destino, places: ev.places });
   } catch {
     // Counting never breaks anything for the person.
   }

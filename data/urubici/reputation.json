@@ -888,5 +888,19 @@
    }
   ],
   "checked_at": "2026-12-13"
+ },
+ {
+  "id": "casa-negra-trutaria",
+  "status": "ok",
+  "evidence": "google",
+  "reason": "Boa recepção na fonte lida, sem sinal de fechamento.",
+  "sources": [
+   {
+    "type": "manual",
+    "ref": "https://wanderlog.com/place/details/2835097",
+    "fetched_at": "2026-12-16"
+   }
+  ],
+  "checked_at": "2026-12-16"
  }
 ]

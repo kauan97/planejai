@@ -1,0 +1,82 @@
+# "Aprovar" and "Voltar para revisão" in /admin (docs/desenho-painel-admin.md): the Worker dispatches this with the post
+# id, the revision the tech lead looked at and the action. aprovar: refuses a revision that is no longer the current one,
+# sets status aprovado; publicar-social.yml publishes it when publishAt comes (media uploaded by `social stage`).
+# voltar: an approved post not published yet goes back to pendente, out of the publishing queue. Commits only that post.json.
+name: Aprovar ou voltar post do Instagram
+# The panel finds the result of a tap by this title (src/admin/github.ts decisionRuns).
+run-name: "${{ inputs.acao }} ${{ inputs.id }} r${{ inputs.revision }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "id do post (nome da pasta)"
+        required: true
+        type: string
+      revision:
+        description: "revisão vista no painel"
+        required: true
+        type: string
+      acao:
+        description: "aprovar ou voltar para revisão"
+        required: true
+        type: choice
+        options: [aprovar, voltar]
+
+# Same group as the publisher: both commit post.json files, and "voltar" never races a publish.
+concurrency:
+  group: social
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Conferir a entrada
+        env:
+          ID: ${{ inputs.id }}
+          REV: ${{ inputs.revision }}
+        run: |
+          [[ "$ID" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "id inválido"; exit 1; }
+          [[ "$REV" =~ ^[1-9][0-9]{0,3}$ ]] || { echo "revisão inválida"; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Aprovar ou voltar
+        env:
+          ID: ${{ inputs.id }}
+          REV: ${{ inputs.revision }}
+          ACAO: ${{ inputs.acao }}
+        shell: bash # pipefail: tee must not hide the exit code
+        run: |
+          if [ "$ACAO" = "voltar" ]; then cmd=unapprove; else cmd=approve; fi
+          npm run -s social -- "$cmd" "$ID" --revision "$REV" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit do post.json
+        env:
+          ID: ${{ inputs.id }}
+          ACAO: ${{ inputs.acao }}
+        run: |
+          file="$(ls docs/marketing/posts/*/"$ID"/post.json)"
+          if ! git diff --quiet -- "$file"; then
+            git config user.name "Orlando Kauan"
+            git config user.email "orlandokauan.barros@gmail.com"
+            git add "$file"
+            if [ "$ACAO" = "voltar" ]; then msg="voltou para revisão"; else msg="aprovado"; fi
+            git commit -m "social: $ID $msg pelo painel"
+            git pull --rebase
+            git push
+          fi

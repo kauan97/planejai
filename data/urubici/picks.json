@@ -15,5 +15,10 @@
   "id": "pousada-cravo-e-canela-sj-double-room",
   "name": "Pousada Cravo e Canela",
   "type": "guest_house"
+ },
+ {
+  "id": "casa-negra-trutaria",
+  "fsq_id": "5c96ab4a5455b2002c7128f6",
+  "type": "restaurant"
  }
 ]

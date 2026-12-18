@@ -19,6 +19,8 @@ export type Feedback = {
   linkCode: string | null;
   via: (typeof FEEDBACK_VIAS)[number];
   sinal: (typeof FEEDBACK_SIGNALS)[number] | null;
+  /** The itinerary row of the rating's tab (trips.id), when the screen sent it. */
+  rid: string | null;
 };
 
 /** Controls and invisible characters out, spaces collapsed; null when nothing is left. */
@@ -49,7 +51,8 @@ export function readFeedback(body: unknown, headers: Headers, siteHost: string):
   if (!linkCode && !destino) return null;
   const texto = cleanText(b.texto);
   const sinal = FEEDBACK_SIGNALS.find((x) => x === b.sinal) ?? null;
-  return { destino, dias, nota, texto, publicavel: Boolean(texto) && b.publicavel === true, linkCode, via, sinal };
+  const rid = typeof b.rid === "string" && /^[a-z0-9]{12}$/.test(b.rid) ? b.rid : null;
+  return { destino, dias, nota, texto, publicavel: Boolean(texto) && b.publicavel === true, linkCode, via, sinal, rid };
 }
 
 /** Destination and days from the stored itinerary query (a short link), when the screen did not send them. */

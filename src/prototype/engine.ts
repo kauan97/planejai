@@ -52,6 +52,22 @@ const use = (t: TripParams) => {
   D = airportOverride && airportOverride !== id ? { ...data, destination: { ...data.destination, hubs: { ...data.destination.hubs, airport: DESTINATIONS[airportOverride].hubs.airport } } } : data;
   return D;
 };
+/**
+ * Our own texts in the trip's language (stage E2, 16/12/2026). Drafts and curated reasons are written in Portuguese; in
+ * Spanish they come from the destination's Spanish file, and a text without a fresh translation is left out (the rule
+ * reasons, already in Spanish, remain). Never a Portuguese sentence on a Spanish page.
+ */
+const draftWhyOf = (id: string): string | null => (L === "pt" ? (D.drafts.get(id)?.why_templates[0] ?? null) : (D.es?.drafts[id]?.[0] ?? null));
+const draftDescriptionOf = (id: string): string | null => (L === "pt" ? (D.drafts.get(id)?.description ?? null) : (D.es?.drafts[id]?.[1] ?? null));
+const curatedWhyOf = (place: { id: string; tags: Record<string, string | undefined> }): string | null => {
+  const pt = place.tags["roteirosc:why"] ?? null;
+  return L === "pt" || !pt ? pt : (D.es?.cuisine[place.id] ?? null);
+};
+/** A paid program's name is a description ("Trilha guiada à ..."): Spanish when there is one. */
+const localName = <P extends { id: string; name: string }>(place: P): P => {
+  const name = L === "pt" ? undefined : D.es?.names[place.id];
+  return name ? { ...place, name } : place;
+};
 /** Runs `fn` with every destination using the airport of `id` (a combined trip has one airport). */
 export function withAirportOf<T>(id: DestinationId | null, fn: () => T): T {
   const before = airportOverride;
@@ -1959,7 +1975,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         if (place.tags["roteirosc:experience"] === "nightclub") return [W.nightclub, W.nightclubAge];
         return place.tags["roteirosc:experience"] ? [W.brewery, ...W.night] : [...W.night];
       case "treat":
-        return [...(place.tags["roteirosc:why"] && L === "pt" ? [place.tags["roteirosc:why"]] : []), W.treat];
+        return [...(curatedWhyOf(place) ? [curatedWhyOf(place)!] : []), W.treat];
       case "teatime":
         return [W.colonialCafe];
       case "brewery":
@@ -1978,13 +1994,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
 
   /**
    * The draft's first reason leads (it knows the place); the rule reasons follow, without repeats.
-   * Drafts are written in Portuguese: other languages use the rule reasons until their drafts exist (stage E2).
+   * In Spanish the lead comes from the Spanish file (stage E2); without a translation only the rule reasons remain.
    */
   const withDraftWhy = (place: Candidate, why: string[]): string[] => {
-    if (L !== "pt") return why;
     // A curated reason already says the kind of food: "Cozinha: ..." right after would repeat it.
-    const curated = place.tags["roteirosc:why"];
-    const lead = curated ?? D.drafts.get(place.id)?.why_templates[0];
+    const curated = curatedWhyOf(place);
+    const lead = curated ?? draftWhyOf(place.id);
     const kindPrefix = X.why.cuisine("");
     return lead ? [lead, ...why.filter((w) => w !== lead && !(curated && w.startsWith(kindPrefix)) && !BARE_DISTANCE.test(w))].slice(0, 4) : why;
   };
@@ -2315,7 +2330,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       if (tour && isTour(place)) notes = [...notes, X.notes.tour[tour]];
       if (place.tags["roteirosc:height"]) notes = [...notes, X.notes.minHeight(place.tags["roteirosc:height"])];
       stops.push({
-        slot, role, place, why: withDraftWhy(place, whyFor(role, slot, place, ctx, last, stops.at(-1)?.slot ?? null)), description: L === "pt" ? (D.drafts.get(place.id)?.description ?? null) : null, travel: travel(from, place.geo, month, version.local), from,
+        slot, role, place: localName(place), why: withDraftWhy(place, whyFor(role, slot, place, ctx, last, stops.at(-1)?.slot ?? null)), description: draftDescriptionOf(place.id), travel: travel(from, place.geo, month, version.local), from,
         start: "", end: "", hoursNote: "", closedAtStart: false, alternatives: [], swapTo: null, notes,
         ...(isRequest(place.id) ? { requested: true, why: [W.requested(regionLabel(place.region ?? region)), ...withDraftWhy(place, whyFor(role, slot, place, ctx, last, stops.at(-1)?.slot ?? null))].slice(0, 4) } : {}),
       });
@@ -2964,7 +2979,7 @@ export function tourOffer(t: TripParams, version: Version, itinerary: Itinerary)
     if (inTrip.includes(kind) || t.inclui.includes(kind) || (kind === "boat" && COLD_SEA_MONTHS.includes(month))) continue;
     if (t.lugares.length && !TOUR_INTERESTS[kind].some((i) => (t.lugares as readonly string[]).includes(i))) continue;
     const place = nearestTour(t, kind, base, version.region, month, ctx, () => false, wholeDayRoom(t, itinerary.days.length) && !itinerary.days.some((d) => d.stops.some((s) => s.fullDay)));
-    if (place) return { kind, id: place.id, name: place.name, wholeDay: wholeDayTour(place) };
+    if (place) return { kind, id: place.id, name: localName(place).name, wholeDay: wholeDayTour(place) };
   }
   return null;
 }
@@ -2980,8 +2995,7 @@ export function dayTripOffer(t: TripParams, version: Version, itinerary: Itinera
     if (t.criancas.some((age) => age < trip.minKidAge)) continue;
     if (t.lugares.length && !trip.interests.some((i) => (t.lugares as readonly string[]).includes(i))) continue;
     if (itinerary.days.some((d) => d.stops.some((s) => s.place.id === trip.place))) continue;
-    const draft = D.drafts.get(trip.place);
-    return { place: trip.place, name: place.name, town: trip.town, driveMinutes: tripMinutes(trip, version.region), tip: trip.tip[L], why: draft?.why_templates[0] ?? "" };
+    return { place: trip.place, name: place.name, town: trip.town, driveMinutes: tripMinutes(trip, version.region), tip: trip.tip[L], why: draftWhyOf(trip.place) ?? "" };
   }
   return null;
 }

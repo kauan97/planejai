@@ -5,7 +5,7 @@ import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
 const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
-const UPDATED = "6 de dezembro de 2026";
+const UPDATED = "18 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -60,6 +60,18 @@ export default function PrivacyPage() {
           Para saber se o site ajuda, contamos por dia quantas vezes cada etapa acontece: abrir o formulário, chegar a cada pergunta, ver as sugestões, escolher uma, ver um roteiro, baixar o PDF, compartilhar e abrir um link de
           reserva. Cada contagem guarda só a data, a etapa, o destino e de onde a visita veio (por exemplo, um link de vídeo, do PDF ou de uma busca). Não guardamos IP,
           navegador, cookie nem nada que identifique você; não dá para saber quem fez o quê.
+        </p>
+        <p>
+          <strong>Resumo de cada roteiro:</strong> quando um roteiro aparece na tela, guardamos um resumo dele com um código aleatório que vale só para aquela aba: a hora
+          (arredondada), o destino, os dias, o mês, quantos adultos e quantas crianças (sem idades), a categoria, a ocasião, a faixa de orçamento, o estado de origem e
+          se o roteiro foi baixado em PDF, compartilhado, salvo, levou a um link de reserva ou recebeu nota. Não guardamos a marca &ldquo;Gestante&rdquo;, idades,
+          preferências de comida, IP, navegador nem nada que identifique você. O resumo é apagado depois de 90 dias. Também somamos por dia quantas vezes cada lugar
+          apareceu em roteiros e em PDFs baixados, por até 13 meses, para saber quais lugares mais ajudam.
+        </p>
+        <p>
+          <strong>Velocidade do site:</strong> para saber se as páginas abrem rápido no seu aparelho, medimos quanto tempo cada uma leva para aparecer e responder ao toque.
+          Guardamos só a data, o tipo de página (por exemplo, &ldquo;guia&rdquo; ou &ldquo;roteiro&rdquo;), se é celular ou computador e uma faixa de tempo, somados por dia,
+          por até 13 meses. Não guardamos o endereço exato da página nem nada que identifique você.
         </p>
         <p>
           <strong>&ldquo;Este lugar fechou?&rdquo;:</strong> quando você avisa que um lugar fechou ou está com informação errada, guardamos só a data, o destino, o lugar e o

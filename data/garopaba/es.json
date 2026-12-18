@@ -1,0 +1,579 @@
+{
+ "drafts": {
+  "agua-na-boca": {
+   "of": "85521fb2",
+   "why": "Bar en el centro de Garopaba, con mesas al aire libre.",
+   "description": null
+  },
+  "al-andaluz": {
+   "of": "c8caf6fb",
+   "why": "Restaurante en el centro de Garopaba.",
+   "description": null
+  },
+  "al-garve": {
+   "of": "c8caf6fb",
+   "why": "Restaurante en el centro de Garopaba.",
+   "description": null
+  },
+  "arena-praia": {
+   "of": "b93c9677",
+   "why": "Bar en el centro de Imbituba.",
+   "description": null
+  },
+  "armacao-baleeira": {
+   "of": "59321079",
+   "why": "Construcción histórica de 1790 ligada a la pesca de la ballena, en el Centro Histórico de Garopaba.",
+   "description": "Creada en 1790, tenía cuatro tanques para derretir la grasa de ballena."
+  },
+  "bali-hai-garopaba": {
+   "of": "d1f6b85e",
+   "why": "Boliche en Garopaba; mirá la agenda en el sitio antes de ir.",
+   "description": null
+  },
+  "bar-do-dreno": {
+   "of": "73d07599",
+   "why": "Bar en Campo d'Una, Imbituba.",
+   "description": null
+  },
+  "bar-do-errado": {
+   "of": "b93c9677",
+   "why": "Bar en el centro de Imbituba.",
+   "description": null
+  },
+  "barra-da-ferrugem": {
+   "of": "4812d99e",
+   "why": "Mirador en la boca de la laguna, al sur de Ferrugem.",
+   "description": null
+  },
+  "beleza-pura": {
+   "of": "b70ac553",
+   "why": "Boliche en Ibiraquera, cerca de Rosa; confirmá que abra en tu fecha.",
+   "description": null
+  },
+  "bigodes-bar-e-restaurante": {
+   "of": "4d575d6e",
+   "why": "Bar y restaurante en la playa de Gamboa, al norte de Garopaba.",
+   "description": null
+  },
+  "cabocla-bistro": {
+   "of": "f10a41b3",
+   "why": "Bistró en el centro de Garopaba, cerca de la costanera.",
+   "description": null
+  },
+  "cachoeira-bar": {
+   "of": "2e5c76b0",
+   "why": "Pescados y mariscos en Siriú.",
+   "description": null
+  },
+  "cantina-do-doce": {
+   "of": "c8038e4f",
+   "why": "Café en la Barra de Ibiraquera.",
+   "description": null
+  },
+  "cantinho-da-dezinha": {
+   "of": "7be2c103",
+   "why": "Pescados y mariscos en Gamboa.",
+   "description": null
+  },
+  "canto-da-praia-restaurante": {
+   "of": "2e5c76b0",
+   "why": "Pescados y mariscos en Siriú.",
+   "description": null
+  },
+  "capela-santa-cruz": {
+   "of": "31a8b53a",
+   "why": "Capilla de 1906 en la localidad de Araçatuba, en Imbituba.",
+   "description": null
+  },
+  "casa-da-praia": {
+   "of": "537235be",
+   "why": "Restaurante en Grama, cerca de la playa de Rosa.",
+   "description": null
+  },
+  "casa-de-carnes-assados-do-sul": {
+   "of": "7dfcb861",
+   "why": "Parrilla y asados en Campo d'Una.",
+   "description": null
+  },
+  "casa-de-cultura-e-biblioteca-municipal-de-garopaba": {
+   "of": "18d0053b",
+   "why": "Cuenta la historia del poblamiento de Garopaba y tiene muestras temporarias.",
+   "description": "Inaugurado en 2021, reúne un espacio sobre la historia del poblamiento del municipio, una muestra temporaria y la biblioteca pública."
+  },
+  "casa-do-padre": {
+   "of": "f767224b",
+   "why": "Restaurante en el centro de Garopaba, cerca de la costanera, con mesas al aire libre.",
+   "description": null
+  },
+  "centrinho-do-rosa": {
+   "of": "577b5e49",
+   "why": "Pueblito en lo alto de la playa de Rosa, con restaurantes, bares y negocios.",
+   "description": null
+  },
+  "chocolate-artesanal-garopaba": {
+   "of": "40799839",
+   "why": "Café y chocolate artesanal en Areias de Macacu.",
+   "description": null
+  },
+  "churrascaria-lanchonete-e-pizzaria-nova-brasilia": {
+   "of": "489a1000",
+   "why": "Parrilla y pizzería en el barrio Nova Brasília, en Imbituba.",
+   "description": null
+  },
+  "coza-do-mar": {
+   "of": "acf5b603",
+   "why": "Restaurante en la Barra de Ibiraquera.",
+   "description": null
+  },
+  "cozinha-da-mamma": {
+   "of": "c8caf6fb",
+   "why": "Restaurante en el centro de Garopaba.",
+   "description": null
+  },
+  "da-barra": {
+   "of": "acf5b603",
+   "why": "Restaurante en la Barra de Ibiraquera.",
+   "description": null
+  },
+  "dedas-bar": {
+   "of": "9baca528",
+   "why": "Cocina regional en Siriú.",
+   "description": null
+  },
+  "delicia-de-cafe": {
+   "of": "224c9af6",
+   "why": "Café en Grama, cerca de la playa de Rosa.",
+   "description": null
+  },
+  "dunas-da-ribanceira": {
+   "of": "e6fbfe7b",
+   "why": "Campo de médanos en Imbituba, al lado de la playa de Ribanceira.",
+   "description": null
+  },
+  "ferrujao": {
+   "of": "34abc2a8",
+   "why": "Restaurante en Garopaba, camino a Ferrugem.",
+   "description": null
+  },
+  "garden-bistro": {
+   "of": "1b279736",
+   "why": "Bistró en Ibiraquera, cerca de la playa de Rosa.",
+   "description": null
+  },
+  "goen-temaki-lounge": {
+   "of": "655d0614",
+   "why": "Restaurante en Ibiraquera, cerca de Rosa; por el nombre, comida japonesa.",
+   "description": null
+  },
+  "igreja-sant-ana-de-mirim": {
+   "of": "3ade471e",
+   "why": "Iglesia de 1844 en Mirim, Imbituba.",
+   "description": null
+  },
+  "igreja-sant-ana-de-vila-nova": {
+   "of": "a722ed03",
+   "why": "Iglesia de 1747 en Vila Nova, Imbituba, marcada en OSM como patrimonio.",
+   "description": null
+  },
+  "igreja-sao-joaquim-da-garopaba": {
+   "of": "96bb4d14",
+   "why": "Iglesia en el centro de Garopaba, marcada como patrimonio histórico en OpenStreetMap.",
+   "description": null
+  },
+  "lua-marinha": {
+   "of": "46a61a61",
+   "why": "Pescados y mariscos en Ibiraquera, con mesas al aire libre.",
+   "description": null
+  },
+  "magia-do-trigo": {
+   "of": "facda575",
+   "why": "Restaurante sobre la ruta de la playa de Rosa.",
+   "description": null
+  },
+  "mambembe-culinaria-etnica": {
+   "of": "3f4f7b6d",
+   "why": "Cocina étnica en Garopaba.",
+   "description": null
+  },
+  "manias-do-sul": {
+   "of": "c8caf6fb",
+   "why": "Restaurante en el centro de Garopaba.",
+   "description": null
+  },
+  "mercado-do-produtor": {
+   "of": "1716ebe5",
+   "why": "Mercado de productores en el centro de Imbituba.",
+   "description": null
+  },
+  "mirante-bento-pedro-felizardo-de-mello": {
+   "of": "96b81ffd",
+   "why": "Mirador en Guaiúba, en el sur de Imbituba.",
+   "description": null
+  },
+  "mirante-da-praia-do-porto": {
+   "of": "a61bf3ac",
+   "why": "Mirador sobre la playa del Porto, en Imbituba.",
+   "description": null
+  },
+  "mirante-das-baleias-francas": {
+   "of": "5530cff7",
+   "why": "Mirador en Imbituba para ver la ballena franca.",
+   "description": null
+  },
+  "mirante-garopaba": {
+   "of": "9828a70a",
+   "why": "Mirador en Ferraz, sobre el centro de Garopaba.",
+   "description": null
+  },
+  "museu-da-baleia-franca": {
+   "of": "2fcc7b9d",
+   "why": "Museo sobre la ballena franca y su caza en Imbituba, cerca de la playa del Porto.",
+   "description": null
+  },
+  "museu-das-conchas-de-itapiruba": {
+   "of": "faa8d5f9",
+   "why": "Museo de caracoles en Itapirubá, en el sur de Imbituba.",
+   "description": null
+  },
+  "na-pureza": {
+   "of": "91d7af32",
+   "why": "Restaurante en Ibiraquera, cerca de la playa de Rosa.",
+   "description": null
+  },
+  "natural-arte-coffee-bar": {
+   "of": "fb1f6e18",
+   "why": "Café en Gamboa, al norte de Garopaba.",
+   "description": null
+  },
+  "o-jangadeiro": {
+   "of": "2928ea73",
+   "why": "Restaurante en el centro de Imbituba.",
+   "description": null
+  },
+  "o-pastelao": {
+   "of": "deeba02e",
+   "why": "Restaurante en el centro de Garopaba para comer algo rápido.",
+   "description": null
+  },
+  "oficinas-liticas": {
+   "of": "075c24ff",
+   "why": "Sitio arqueológico con talleres líticos (marcas de pulido de piedra) en Capão.",
+   "description": null
+  },
+  "pizzaria-a-portenha": {
+   "of": "9362cb2b",
+   "why": "Pizzería en el centro de Garopaba.",
+   "description": null
+  },
+  "pizzaria-galvani": {
+   "of": "e625f2ae",
+   "why": "Pizzería en la zona de Porto da Vila, en Imbituba.",
+   "description": null
+  },
+  "praia-barra-do-ibiraquera": {
+   "of": "0b847a46",
+   "why": "Donde la laguna de Ibiraquera se junta con el mar, al sur de Rosa.",
+   "description": null
+  },
+  "praia-d-agua": {
+   "of": "9be8cef5",
+   "why": "Playa chica de Imbituba, al norte del puerto.",
+   "description": null
+  },
+  "praia-da-barra": {
+   "of": "d6aef479",
+   "why": "Playa al sur de Ferrugem, donde la laguna se junta con el mar.",
+   "description": null
+  },
+  "praia-da-ferrugem": {
+   "of": "723c9bf2",
+   "why": "Playa de surf en Garopaba, entre cerros, conocida por el movimiento joven en verano.",
+   "description": null
+  },
+  "praia-da-ferrugem-capao": {
+   "of": "80cfe328",
+   "why": "Mirador con vista a la playa de Ferrugem.",
+   "description": null
+  },
+  "praia-da-gamboa": {
+   "of": "bab1f4ba",
+   "why": "Playa tranquila en el extremo norte de Garopaba, pasando Siriú.",
+   "description": null
+  },
+  "praia-da-ribanceira": {
+   "of": "e807ab52",
+   "why": "Playa larga de Imbituba, al lado de los médanos de Ribanceira.",
+   "description": null
+  },
+  "praia-da-vigia": {
+   "of": "09c73dd7",
+   "why": "Playa chica en la punta de la bahía de Garopaba, junto al centro.",
+   "description": "Playita de unos 100 m entre rocas, a pie desde el centro. Mar en general calmo, pero sin puesto de guardavidas del CBMSC: con chicos chicos, quedate cerca y fijate cómo está el mar en el momento."
+  },
+  "praia-da-vila": {
+   "of": "c77c7c0d",
+   "why": "Playa urbana de Imbituba, cerca del centro.",
+   "description": null
+  },
+  "praia-de-garopaba": {
+   "of": "6c01d107",
+   "why": "Playa de la bahía en el centro de Garopaba, cerca del Centro Histórico y de los barcos de pesca.",
+   "description": null
+  },
+  "praia-de-itapiruba-norte": {
+   "of": "28387b03",
+   "why": "Playa en el sur de Imbituba, al lado del cerro de Itapirubá.",
+   "description": null
+  },
+  "praia-do-luz": {
+   "of": "26a608d1",
+   "why": "Playa chica entre Rosa y la Barra de Ibiraquera, unida a Rosa por el sendero del Caminho do Rei.",
+   "description": null
+  },
+  "praia-do-luz-ibiraquera": {
+   "of": "0c201824",
+   "why": "Mirador con vista a la playa do Luz, en Ibiraquera.",
+   "description": null
+  },
+  "praia-do-ouvidor": {
+   "of": "fc79bba6",
+   "why": "Playa entre Ferrugem y Praia Vermelha, unida a las dos por senderos costeros.",
+   "description": null
+  },
+  "praia-do-porto": {
+   "of": "54c15d35",
+   "why": "Playa de Imbituba al lado del puerto y del Museo de la Ballena Franca.",
+   "description": null
+  },
+  "praia-do-rosa": {
+   "of": "9f92c2ed",
+   "why": "Bahía entre cerros, la más conocida de la zona, con el Centrinho do Rosa en lo alto.",
+   "description": "Mar con olas, centro del surf de la región. Con chicos, elegí las puntas Sur y Norte, donde están los puestos de guardavidas en temporada, y no se metan al agua los días de mar de fondo. La Lagoa do Meio es baja y más tranquila, pero sin guardavidas."
+  },
+  "praia-do-silveira": {
+   "of": "f84b5328",
+   "why": "Playa de mar abierto al sur del centro de Garopaba, conocida por el surf.",
+   "description": null
+  },
+  "praia-do-siriu": {
+   "of": "3605828f",
+   "why": "Playa larga en el norte de Garopaba, con médanos de fondo.",
+   "description": null
+  },
+  "praia-dos-amores": {
+   "of": "3b02c1ad",
+   "why": "Playa chica de Imbituba, entre Ribanceira y el puerto.",
+   "description": null
+  },
+  "praia-vermelha": {
+   "of": "53773ec4",
+   "why": "Playa entre Rosa y Ouvidor, a la que se llega por un sendero costero.",
+   "description": null
+  },
+  "projeto-baleia-franca": {
+   "of": "885ce8ef",
+   "why": "Base del proyecto de conservación de la ballena franca en Itapirubá, abierta a visitas.",
+   "description": null
+  },
+  "restaurante-cachoeira-do-macacu": {
+   "of": "dc254821",
+   "why": "Restaurante en Macacu, en el interior norte de Garopaba.",
+   "description": null
+  },
+  "restaurante-casarao": {
+   "of": "0baf8f32",
+   "why": "Pescados en Ibiraquera.",
+   "description": null
+  },
+  "restaurante-da-helena": {
+   "of": "537235be",
+   "why": "Restaurante en Grama, cerca de la playa de Rosa.",
+   "description": null
+  },
+  "restaurante-do-maneca": {
+   "of": "f66bd1d0",
+   "why": "Pescados y mariscos en la playa de Gamboa, al norte de Garopaba.",
+   "description": null
+  },
+  "restaurante-e-churrascaria-boi-preto": {
+   "of": "e4d03576",
+   "why": "Parrilla en Porto da Vila, en Imbituba.",
+   "description": null
+  },
+  "restaurante-gamboa-mar": {
+   "of": "f66bd1d0",
+   "why": "Pescados y mariscos en la playa de Gamboa, al norte de Garopaba.",
+   "description": null
+  },
+  "restaurante-humberto": {
+   "of": "88f95f81",
+   "why": "Restaurante en Porto da Vila, en Imbituba.",
+   "description": null
+  },
+  "restaurante-setenta-e-sete": {
+   "of": "c8caf6fb",
+   "why": "Restaurante en el centro de Garopaba.",
+   "description": null
+  },
+  "restaurante-siriu-norte-bar": {
+   "of": "cf1a5c79",
+   "why": "Pescados y mariscos en Siriú, al norte de Garopaba.",
+   "description": null
+  },
+  "sambaqui": {
+   "of": "4da68bde",
+   "why": "Sambaquí (sitio arqueológico de pueblos precoloniales) en Capão, en Garopaba.",
+   "description": null
+  },
+  "santo-oficio": {
+   "of": "0dbf5405",
+   "why": "Galería en el centro histórico de Garopaba.",
+   "description": null
+  },
+  "santorini": {
+   "of": "83d1f4e7",
+   "why": "Pizzería en el centro de Garopaba.",
+   "description": null
+  },
+  "shirahama-sushi": {
+   "of": "c5140df0",
+   "why": "Cocina japonesa en el centro de Garopaba, cerca de la costanera.",
+   "description": null
+  },
+  "ski-dunas-bar": {
+   "of": "17912ec1",
+   "why": "Pescados y mariscos cerca de los médanos entre Siriú y el centro de Garopaba.",
+   "description": null
+  },
+  "taberna-do-pirata-burguer-house": {
+   "of": "9f6b7c5f",
+   "why": "Hamburguesería en Campo d'Una, Imbituba.",
+   "description": null
+  },
+  "tartaruga": {
+   "of": "aed197d9",
+   "why": "Pescados y mariscos en la Barra de Ibiraquera, con mesas al aire libre.",
+   "description": null
+  },
+  "tasca-dos-acores": {
+   "of": "a103575f",
+   "why": "Cocina portuguesa y regional, con pescados y mariscos, en el centro de Garopaba.",
+   "description": null
+  },
+  "tigre-asiatico": {
+   "of": "aa690174",
+   "why": "Cocina asiática en Ibiraquera, cerca de la playa de Rosa.",
+   "description": null
+  },
+  "trilha-da-caranha": {
+   "of": "f9824b50",
+   "why": "Sendero corto de arena cerca de la playa de Ouvidor.",
+   "description": null
+  },
+  "trilha-morro-de-itapiruba": {
+   "of": "fcd72bd3",
+   "why": "Subida al cerro de Itapirubá, en el sur de Imbituba, con vista al mar.",
+   "description": null
+  },
+  "trilha-praia-do-luz-caminho-do-rei": {
+   "of": "ad0ae8ff",
+   "why": "Sendero costero entre la playa de Rosa y la playa do Luz.",
+   "description": null
+  },
+  "trilha-praia-do-ouvidor-praia-da-ferrugem": {
+   "of": "c74b78b5",
+   "why": "Sendero costero que une la playa de Ouvidor con Ferrugem.",
+   "description": null
+  },
+  "trilha-praia-do-rosa-praia-vermelha": {
+   "of": "21918ef1",
+   "why": "Sendero costero de Rosa hasta Praia Vermelha.",
+   "description": null
+  },
+  "trilha-praia-vermelha-praia-do-ouvidor": {
+   "of": "ca1b4b98",
+   "why": "Sendero costero entre Praia Vermelha y la playa de Ouvidor.",
+   "description": null
+  },
+  "trilha-siriu-gamboa": {
+   "of": "b554d516",
+   "why": "Sendero entre la playa de Siriú y la playa de Gamboa, en el norte de Garopaba.",
+   "description": null
+  },
+  "urucum-lounge": {
+   "of": "43ea5b6d",
+   "why": "Cocina regional en Ibiraquera, cerca de la playa de Rosa.",
+   "description": null
+  },
+  "vere-pizza": {
+   "of": "983e1a74",
+   "why": "Pizzería en Garopaba, cerca del centro.",
+   "description": null
+  },
+  "z12-pub-sushi": {
+   "of": "8f6ac094",
+   "why": "Sushi y bar en el centro de Garopaba.",
+   "description": null
+  },
+  "zanoni": {
+   "of": "14975253",
+   "why": "Parrilla, pescados y mariscos y sushi en Palhocinha, al sur del centro de Garopaba.",
+   "description": null
+  }
+ },
+ "cuisine": {
+  "al-andaluz": {
+   "of": "f336d659",
+   "why": "Buffet y lomo con salsa de hongos, en el centro de Garopaba."
+  },
+  "cozinha-da-mamma": {
+   "of": "aa5dc334",
+   "why": "Buffet libre o por kilo frente al mar, con risotto de camarones."
+  },
+  "gelateria-bering": {
+   "of": "79ddf76a",
+   "why": "Gelato tipo buffet, con sabores distintos, en el centro de Garopaba."
+  },
+  "lua-marinha": {
+   "of": "dcc95ab9",
+   "why": "Pescados y mariscos en mesas al aire libre, con vista al mar, en Ibiraquera."
+  },
+  "parador-garopaba": {
+   "of": "60b7af26",
+   "why": "Pescados y mariscos y platos de inspiración griega, cerca de la playa del centro."
+  },
+  "refugio-do-pescador": {
+   "of": "38a35053",
+   "why": "Pescados y mariscos, con paella entre los platos."
+  },
+  "restaurante-casarao": {
+   "of": "06207fbb",
+   "why": "Pescados y mariscos en un salón tranquilo, en Ibiraquera."
+  },
+  "restaurante-engenho-do-mar": {
+   "of": "26be7cf7",
+   "why": "Pescados y mariscos, con mesas al aire libre y vista a la playa."
+  },
+  "restaurante-mirador": {
+   "of": "560052c6",
+   "why": "Pescados y mariscos en el resort Solar Mirador; confirmá si atiende a quien no está alojado."
+  },
+  "restaurante-sapore-di-pasta": {
+   "of": "04d20cdf",
+   "why": "Pastas y cocina mediterránea, en la playa de Rosa."
+  },
+  "sudare-sushi-praia-do-rosa-sc": {
+   "of": "e07edbae",
+   "why": "Sushi con música de fondo, en la playa de Rosa."
+  },
+  "tasca-dos-acores": {
+   "of": "097bc145",
+   "why": "Cocina azoriana con pulpo, calamar y camarones, en el centro de Garopaba."
+  },
+  "zanoni": {
+   "of": "7b868262",
+   "why": "Casa de familia con anchoa de banco a la parrilla y pulpo entre los platos."
+  }
+ },
+ "names": {}
+}

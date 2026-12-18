@@ -3,11 +3,13 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DESTINATION_IDS, DESTINATIONS, LISTED_IDS, type DestinationId } from "../data/destinations";
-import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, climateSummary, destinationPreview, PREVIEW_PICKS, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime } from "./runtime";
+import { buildExtras, extrasPath, serializeExtras, assetName, buildOriginsRuntime, ORIGIN_SHARDS_DIR, originIndex, shardOrigins, buildRuntime, climateSummary, destinationPreview, PREVIEW_PICKS, manifestSource, PREVIEW_PATH, previewSource, ORIGINS_RUNTIME_PATH, placeCount, PUBLIC_DATA_DIR, RuntimeData, RuntimeOrigins, runtimePath, serializeOrigins, serializeRuntime, buildSpanish, serializeSpanish, spanishPath } from "./runtime";
 
 const fresh = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeRuntime(buildRuntime(DESTINATIONS[id]))]));
 const freshExtras = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeExtras(buildExtras(DESTINATIONS[id]))]));
 const extrasAssets = Object.fromEntries(DESTINATION_IDS.map((id) => [id, assetName(`${id}-busca`, freshExtras[id]!)]));
+const freshEs = Object.fromEntries(DESTINATION_IDS.map((id) => [id, serializeSpanish(buildSpanish(DESTINATIONS[id], RuntimeData.parse(JSON.parse(fresh[id]!))))]));
+const esAssets = Object.fromEntries(DESTINATION_IDS.map((id) => [id, assetName(`${id}-es`, freshEs[id]!)]));
 const freshOrigins = serializeOrigins(buildOriginsRuntime());
 const fullOrigins = RuntimeOrigins.parse(JSON.parse(freshOrigins));
 const indexText = serializeOrigins(originIndex(fullOrigins));
@@ -19,6 +21,11 @@ describe("runtime files (run npm run data:runtime when these fail)", () => {
     expect(readFileSync(runtimePath(id), "utf8")).toBe(fresh[id]);
   });
 
+  it.each(DESTINATION_IDS)("%s: Spanish file up to date, also as a hashed static asset (stage E2)", (id) => {
+    expect(readFileSync(spanishPath(id), "utf8")).toBe(freshEs[id]);
+    expect(readFileSync(join(PUBLIC_DATA_DIR, esAssets[id]!), "utf8")).toBe(freshEs[id]);
+  });
+
   it.each(DESTINATION_IDS)("%s matches the runtime schema", (id) => {
     expect(RuntimeData.safeParse(JSON.parse(fresh[id]!)).success).toBe(true);
   });
@@ -27,7 +34,7 @@ describe("runtime files (run npm run data:runtime when these fail)", () => {
     const assets = Object.fromEntries(DESTINATION_IDS.map((id) => [id, assetName(id, fresh[id]!)]));
     const counts = Object.fromEntries(DESTINATION_IDS.map((id) => [id, placeCount(JSON.parse(fresh[id]!) as RuntimeData)]));
     const climate = Object.fromEntries(DESTINATION_IDS.map((id) => [id, climateSummary(JSON.parse(fresh[id]!) as RuntimeData)]));
-    expect(readFileSync("src/prototype/runtime/manifest.ts", "utf8")).toBe(manifestSource(assets, counts, originAssets, extrasAssets, climate));
+    expect(readFileSync("src/prototype/runtime/manifest.ts", "utf8")).toBe(manifestSource(assets, counts, originAssets, extrasAssets, climate, esAssets));
     for (const [id, name] of Object.entries(assets)) {
       const path = join(PUBLIC_DATA_DIR, name);
       expect(existsSync(path)).toBe(true);

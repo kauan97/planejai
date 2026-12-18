@@ -1,8 +1,15 @@
 /**
  * npm run social -- list            → the queue: id, status, publishAt, type
  * npm run social -- check <id>      → checks the local media against the API limits (no upload)
- * npm run social -- approve <id>    → check, fit the reel for the API, upload to the `social-media` release,
- *                                     status aprovado. Then commit and push only that post.json (CLAUDE.md).
+ * npm run social -- stage <id> [--nota "o que mudou"]
+ *                                   → check, fit the video for the API, upload to the `social-media` release; stays
+ *                                     pendente (preview in /admin). Then commit and push only that post.json.
+ * npm run social -- approve <id> [--revision N]
+ *                                   → status aprovado (stages first when run locally). CI: aprovar-social.yml.
+ * npm run social -- revisar <id> --local [--nota "..."] → local panel test: a delivery without upload
+ * npm run social -- unapprove <id> [--revision N] → aprovado back to pendente (CI: aprovar-social.yml, acao voltar)
+ * npm run social -- pedidos [--local] → open change requests written in /admin (remote D1, via wrangler; --local: dev)
+ * npm run social -- cleanup         → (CI) deletes the release copies of posts out with every story resolved
  * npm run social -- publish         → (CI) publishes approved posts whose publishAt has come, and their stories
  *                                     delayMinutes after the post; exit 1 on any erro
  * npm run social -- health          → (CI) the token still reaches the account; exit 1 otherwise
@@ -11,17 +18,20 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import { GraphClient } from "./graph";
 import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
 import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, toIsoOffset } from "./publish";
-import { findPost, readQueue, writePost, type QueueEntry } from "./queue";
-import { isVideoFile, localMedia, type MediaSlot, type SocialPost } from "./schema";
+import { findPost, parsePostFile, POSTS_ROOT, readQueue, writePost, type QueueEntry } from "./queue";
+import { diffPost, isAssetOf } from "./revision";
+import { isVideoFile, localMedia, mediaDone, reviewHash, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
 
 const RELEASE_TAG = "social-media";
 const GITHUB_LOGIN = "kauan97";
 const ROOT = process.cwd();
+/** SOCIAL_POSTS_ROOT: another queue folder, for the local panel test (.cache/admin-teste/posts). */
+const QUEUE_ROOT = process.env.SOCIAL_POSTS_ROOT ?? POSTS_ROOT;
 
 function env(name: string): string {
   const v = process.env[name];
@@ -40,7 +50,7 @@ function client(): GraphClient {
 const gh = (...args: string[]) => execFileSync("gh", args, { encoding: "utf8" }).trim();
 
 function list(): void {
-  for (const { post } of readQueue()) {
+  for (const { post } of readQueue(QUEUE_ROOT)) {
     console.log(`${post.status.padEnd(9)} ${post.publishAt}  ${post.type.padEnd(8)} ${post.id}${post.error ? `  ← ${post.error}` : ""}`);
   }
 }
@@ -77,21 +87,66 @@ function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: Upload[]; 
   return { uploads, ok };
 }
 
-async function approve(id: string, now: Date): Promise<void> {
-  const entry = findPost(id);
-  if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado`);
+const inCi = () => process.env.GITHUB_ACTIONS === "true";
+
+
+function postUrls(post: SocialPost): string[] {
+  const u = post.uploaded ?? {};
+  return [u.video, u.cover, ...(u.images ?? []), ...(post.stories ?? []).map((st) => st.url)].filter((x): x is string => Boolean(x));
+}
+
+/** The same check Meta will make: a public GET that follows the redirect. */
+async function checkPublic(urls: string[]): Promise<void> {
+  for (const url of urls) {
+    const res = await fetch(url, { method: "HEAD", redirect: "follow" });
+    if (!res.ok) throw new Error(`a URL pública respondeu ${res.status}: ${url}`);
+  }
+}
+
+function ensureGh(): string {
   const login = gh("api", "user", "--jq", ".login");
   if (login !== GITHUB_LOGIN) throw new Error(`gh está logado como ${login}, não ${GITHUB_LOGIN}`);
+  return gh("repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner");
+}
 
+function deleteAssets(names: string[]): void {
+  for (const name of names) {
+    try {
+      gh("release", "delete-asset", RELEASE_TAG, name, "--yes");
+      console.log(`  apagou ${name}`);
+    } catch (e) {
+      // Already gone is fine: cleanup may run twice.
+      if (!String(e instanceof Error ? e.message : e).includes("not found")) throw e;
+    }
+  }
+}
+
+/** Remote D1, through wrangler (local runs only; the panel writes there). */
+function d1<T>(sql: string): T[] {
+  // `pedidos --local`: the D1 copy of `npm run dev`, for tests of the panel.
+  const where = process.argv.includes("--local") ? "--local" : "--remote";
+  const out = execFileSync("npx", ["wrangler", "d1", "execute", "roteirosc", where, "--json", "--command", sql], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  return (JSON.parse(out) as { results: T[] }[])[0]?.results ?? [];
+}
+
+/**
+ * Check, fit the video for the API, upload to the release and fill `uploaded`, keeping the post pendente: the
+ * preview in /admin plays these URLs. Replaced media leaves the release. Media or text that changed since the last stage (reviewHash) makes revision + 1 and closes the change
+ * requests of the older revisions. An approved post goes back to pendente.
+ */
+async function stage(id: string): Promise<SocialPost> {
+  const entry = findPost(id, QUEUE_ROOT);
+  if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado`);
+  const repo = ensureGh();
   const { uploads, ok } = check(entry, { fit: true });
-  if (!ok) throw new Error(`${id}: corrija os erros acima antes de aprovar`);
+  if (!ok) throw new Error(`${id}: corrija os erros acima antes de subir`);
 
-  const repo = gh("repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner");
   try {
     gh("release", "view", RELEASE_TAG, "--json", "tagName");
   } catch {
-    gh("release", "create", RELEASE_TAG, "--prerelease", "--title", "Mídia do Instagram", "--notes", "Mídia aprovada para o @roteiro_sc (src/social). Não é uma versão do site.");
+    gh("release", "create", RELEASE_TAG, "--prerelease", "--title", "Mídia do Instagram", "--notes", "Mídia dos posts do @roteiro_sc (src/social). Não é uma versão do site.");
   }
+  const before = postUrls(entry.post);
   const uploaded: NonNullable<SocialPost["uploaded"]> = {};
   const stories = (entry.post.stories ?? []).map((st) => ({ ...st }));
   for (const { file, slot, index } of uploads) {
@@ -100,28 +155,171 @@ async function approve(id: string, now: Date): Promise<void> {
     // The content hash makes every version a new URL: GitHub caches a 404 for a URL probed before the upload.
     const hash = createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 8);
     const asset = `${id}-${hash}-${file.split("/").at(-1)}`.replace(/[^A-Za-z0-9._-]/g, "-");
-    const staged = join(ROOT, ".cache/social", id, "upload", asset);
-    mkdirSync(dirname(staged), { recursive: true });
-    copyFileSync(file, staged);
-    gh("release", "upload", RELEASE_TAG, staged, "--clobber");
     const url = `https://github.com/${repo}/releases/download/${RELEASE_TAG}/${asset}`;
-    // The same check Meta will make: a public GET that follows the redirect.
-    const res = await fetch(url, { method: "HEAD", redirect: "follow" });
-    if (!res.ok) throw new Error(`${asset} subiu mas a URL pública respondeu ${res.status}: ${url}`);
+    if (!before.includes(url)) {
+      const staged = join(ROOT, ".cache/social", id, "upload", asset);
+      mkdirSync(dirname(staged), { recursive: true });
+      copyFileSync(file, staged);
+      gh("release", "upload", RELEASE_TAG, staged, "--clobber");
+      console.log(`  subiu  ${asset}`);
+    }
+    await checkPublic([url]);
     if (slot === "video") uploaded.video = url;
     else if (slot === "cover") uploaded.cover = url;
     else if (slot === "story" && index !== undefined && stories[index]) stories[index].url = url;
     else (uploaded.images ??= []).push(url);
-    console.log(`  subiu  ${asset}`);
   }
+  const after = postUrls({ ...entry.post, uploaded, stories } as SocialPost);
+  const { error: _e, approvedAt: _a, ...rest } = entry.post;
+  const post = finishRevision(entry, { ...rest, status: "pendente", uploaded, ...(stories.length ? { stories } : {}) } as SocialPost);
+  // The replaced media stays in the release until the post is out: the history shows it next to the new one.
+  // `cleanup` deletes every asset of the post (prefix "<id>-") at the end.
+  console.log(`Falta o commit e o push de ${entry.file}; a prévia fica em /admin/post/${id}.`);
+  return post;
+}
+
+const sql = (v: string | number | null) => (v === null ? "NULL" : typeof v === "number" ? String(v) : `'${v.replace(/'/g, "''")}'`);
+
+function flag(name: string): string | undefined {
+  const i = process.argv.indexOf(name);
+  return i > 0 ? process.argv[i + 1] : undefined;
+}
+
+/** The version the tech lead last saw: a snapshot per revision (written below), else the committed post.json. */
+function previousVersion(entry: QueueEntry): SocialPost | undefined {
+  const snap = join(ROOT, ".cache/social", entry.post.id, "revisoes", `${entry.post.revision}.json`);
+  try {
+    return parsePostFile(entry.file, existsSync(snap) ? readFileSync(snap, "utf8") : execFileSync("git", ["show", `HEAD:${entry.file}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }));
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Ends a Claude delivery: media or text that changed since the revision on show (reviewHash) makes revision + 1, so an
+ * approval of the old one is refused; the delivery goes to the panel's history and bell (with --nota, what was done),
+ * and the requests of older revisions are closed as answered by it.
+ */
+function finishRevision(entry: QueueEntry, draft: SocialPost): SocialPost {
+  const contentHash = reviewHash(draft);
+  const first = entry.post.contentHash === undefined;
+  const changed = !first && entry.post.contentHash !== contentHash;
+  const revision = changed ? entry.post.revision + 1 : entry.post.revision;
+  const previous = changed ? previousVersion(entry) : undefined;
+  const post = { ...draft, revision, contentHash } as SocialPost;
+  writePost(entry.file, post);
+  const snap = join(ROOT, ".cache/social", post.id, "revisoes", `${revision}.json`);
+  mkdirSync(dirname(snap), { recursive: true });
+  writeFileSync(snap, `${JSON.stringify(post, null, 2)}\n`);
+  if (!first && !changed) {
+    console.log(`${post.id}: nada mudou desde a revisão ${revision}`);
+    return post;
+  }
+  const changes = previous ? diffPost(previous, post) : [];
+  const parts = changes.map((c) => c.part);
+  const note = flag("--nota");
+  // A new revision tells what was done (tech lead's review, 18/12/2026): the history shows the note next to the diff.
+  if (changed && !note) console.log("  aviso  revisão sem --nota: o histórico vai mostrar só o que mudou, sem explicar");
+  const now = new Date().toISOString();
+  try {
+    d1(
+      `INSERT INTO social_activity (post_id, revision, actor, kind, target, body, changes, created_at) VALUES (${sql(post.id)}, ${revision}, 'claude', ${sql(first ? "criado" : "revisao")}, ${sql(parts.join(", ") || null)}, ${sql(note ?? null)}, ${sql(changes.length ? JSON.stringify(changes) : null)}, ${sql(now)})`,
+    );
+    if (changed) {
+      d1(`UPDATE social_activity SET resolved_at = ${sql(now)}, resolved_revision = ${revision} WHERE post_id = ${sql(post.id)} AND kind = 'alteracao' AND revision < ${revision} AND resolved_at IS NULL`);
+    }
+  } catch {
+    console.log("  aviso  não consegui gravar o histórico no D1 (wrangler); o painel não vai avisar desta revisão");
+  }
+  console.log(`${post.id}: pendente, revisão ${revision}${first ? " (primeira)" : ` (nova: ${parts.join(", ") || "mudança"})`}`);
+  return post;
+}
+
+/**
+ * Local panel test only (ADMIN_QUEUE_LOCAL): a delivery without upload, for a post edited on disk.
+ * In production every delivery goes through `stage`, which also uploads the media that changed.
+ */
+function revise(id: string): void {
+  if (!process.argv.includes("--local")) throw new Error("revisar é só para o teste local (--local); em produção use stage");
+  const entry = findPost(id, QUEUE_ROOT);
+  finishRevision(entry, entry.post);
+}
+
+/**
+ * Approve the staged revision. In CI (aprovar-social.yml, from the panel) the media must already be staged and
+ * `revision` must still be the current one; locally ("post X aprovado" in the chat) it stages first when needed.
+ */
+async function approve(id: string, now: Date, revision?: number): Promise<void> {
+  let entry = findPost(id, QUEUE_ROOT);
+  if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado`);
+  if (revision !== undefined && revision !== entry.post.revision) {
+    throw new Error(`${id}: a revisão aprovada (${revision}) não é mais a atual (${entry.post.revision}); abra o painel de novo`);
+  }
+  if (entry.post.status === "aprovado") {
+    console.log(`${id}: já estava aprovado (revisão ${entry.post.revision})`);
+    return;
+  }
+  if (!uploadedComplete(entry.post)) {
+    if (inCi()) throw new Error(`${id}: a mídia ainda não subiu (o Claude precisa rodar social stage)`);
+    await stage(id);
+    entry = findPost(id, QUEUE_ROOT);
+  }
+  await checkPublic(postUrls(entry.post));
   const { error: _drop, ...rest } = entry.post;
-  writePost(entry.file, { ...rest, status: "aprovado", uploaded, approvedAt: toIsoOffset(now), ...(stories.length ? { stories } : {}) } as SocialPost);
-  console.log(`${id}: aprovado, sai a partir de ${entry.post.publishAt}. Falta o commit e o push de ${entry.file}.`);
+  writePost(entry.file, { ...rest, status: "aprovado", approvedAt: toIsoOffset(now) } as SocialPost);
+  console.log(`${id}: aprovado (revisão ${entry.post.revision}), sai a partir de ${entry.post.publishAt}.`);
   if (Date.parse(entry.post.publishAt) <= now.getTime()) console.log("  aviso  publishAt já passou: sai na próxima rodada do workflow");
 }
 
+/**
+ * "Voltar para revisão" in /admin (aprovar-social.yml, acao voltar): an approved post that has not gone out yet goes
+ * back to pendente, out of the publishing queue. Same concurrency group as the publisher, so it never races a publish.
+ */
+function unapprove(id: string, revision?: number): void {
+  const entry = findPost(id, QUEUE_ROOT);
+  if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado: não dá mais para voltar`);
+  if (entry.post.status !== "aprovado") {
+    console.log(`${id}: não estava na fila de publicação (${entry.post.status})`);
+    return;
+  }
+  if (revision !== undefined && revision !== entry.post.revision) throw new Error(`${id}: a revisão mudou (${entry.post.revision}); abra o painel de novo`);
+  const { approvedAt: _a, ...rest } = entry.post;
+  writePost(entry.file, { ...rest, status: "pendente" } as SocialPost);
+  console.log(`${id}: de volta para revisão, fora da fila de publicação`);
+}
+
+/** Deletes the release copies of posts that are out with every story resolved (tech lead, 17/12/2026). */
+function cleanup(now: Date): number {
+  const done = readQueue(QUEUE_ROOT).filter((e) => mediaDone(e.post) && !e.post.mediaRemovedAt);
+  if (!done.length) {
+    console.log("Nenhuma mídia para apagar.");
+    return 0;
+  }
+  const assets = gh("release", "view", RELEASE_TAG, "--json", "assets", "--jq", ".assets[].name").split("\n").filter(Boolean);
+  for (const entry of done) {
+    console.log(`${entry.post.id}:`);
+    // Every version ever staged, not only the published one.
+    deleteAssets(assets.filter((a) => isAssetOf(a, entry.post.id)));
+    writePost(entry.file, { ...entry.post, mediaRemovedAt: toIsoOffset(now) });
+  }
+  return 0;
+}
+
+/** Open change requests from /admin, for the Claude to work on ("atende o painel"). */
+function requests(): number {
+  const rows = d1<{ post_id: string; revision: number; target: string | null; body: string | null; created_at: string }>(
+    "SELECT post_id, revision, target, body, created_at FROM social_activity WHERE kind = 'alteracao' AND resolved_at IS NULL ORDER BY post_id, id",
+  );
+  if (!rows.length) {
+    console.log("Nenhum pedido aberto.");
+    return 0;
+  }
+  for (const r of rows) console.log(`${r.post_id} (revisão ${r.revision}) · ${r.target ?? "geral"} · ${r.created_at.slice(0, 16)}\n  ${r.body ?? ""}`);
+  return 0;
+}
+
 async function publish(now: Date): Promise<number> {
-  const due = readQueue().filter((e) => isDue(e.post, now) || dueStories(e.post, now).length > 0);
+  const due = readQueue(QUEUE_ROOT).filter((e) => isDue(e.post, now) || dueStories(e.post, now).length > 0);
   if (!due.length) {
     console.log("Nenhum post vencido.");
     return 0;
@@ -175,18 +373,41 @@ async function main(): Promise<number> {
       return 0;
     case "check": {
       if (!arg) throw new Error("uso: social check <id>");
-      return check(findPost(arg), { fit: false }).ok ? 0 : 1;
+      return check(findPost(arg, QUEUE_ROOT), { fit: false }).ok ? 0 : 1;
     }
-    case "approve":
-      if (!arg) throw new Error("uso: social approve <id>");
-      await approve(arg, now);
+    case "stage":
+      if (!arg) throw new Error("uso: social stage <id>");
+      await stage(arg);
       return 0;
+    case "approve": {
+      if (!arg) throw new Error("uso: social approve <id> [--revision N]");
+      const flag = process.argv.indexOf("--revision");
+      const rev = flag > 0 ? Number(process.argv[flag + 1]) : undefined;
+      if (rev !== undefined && !(Number.isInteger(rev) && rev >= 1)) throw new Error("--revision precisa ser um inteiro ≥ 1");
+      await approve(arg, now, rev);
+      return 0;
+    }
+    case "unapprove": {
+      if (!arg) throw new Error("uso: social unapprove <id> [--revision N]");
+      const rev = flag("--revision") === undefined ? undefined : Number(flag("--revision"));
+      if (rev !== undefined && !(Number.isInteger(rev) && rev >= 1)) throw new Error("--revision precisa ser um inteiro ≥ 1");
+      unapprove(arg, rev);
+      return 0;
+    }
+    case "cleanup":
+      return cleanup(now);
+    case "revisar":
+      if (!arg) throw new Error("uso: social revisar <id> --local [--nota \"o que mudou\"]");
+      revise(arg);
+      return 0;
+    case "pedidos":
+      return requests();
     case "publish":
       return publish(now);
     case "health":
       return health();
     default:
-      throw new Error("uso: social list | check <id> | approve <id> | publish | health");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health");
   }
 }
 

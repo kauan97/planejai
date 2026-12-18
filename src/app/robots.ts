@@ -13,6 +13,9 @@ export const TOOL_DISALLOW: readonly string[] = ["/planejar/", "/planejar?", "/r
   (p) => [p, `/es${p}`],
 );
 
+/** Admin panel (17/12/2026): behind a login, noindex by header too; never linked from the site. */
+export const ADMIN_DISALLOW: readonly string[] = ["/admin"];
+
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: "*", allow: "/", disallow: [...TOOL_DISALLOW] }], sitemap: `${SITE.url}/sitemap.xml` };
+  return { rules: [{ userAgent: "*", allow: "/", disallow: [...TOOL_DISALLOW, ...ADMIN_DISALLOW] }], sitemap: `${SITE.url}/sitemap.xml` };
 }

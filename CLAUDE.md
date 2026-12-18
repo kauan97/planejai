@@ -26,7 +26,7 @@ Carregado em toda sessão e em todo agente: **só regras e decisões vigentes**.
   - `seo-critic`: SEO técnico e busca de viagem.
   - `marketing-strategist`: canais e funil com orçamento perto de zero.
   - `revenue-strategist`: receita. O plano vigente está em [docs/plano-monetizacao.md](docs/plano-monetizacao.md).
-  - `social-strategist`: alcance e seguidores no Instagram, TikTok e Shorts, e o giro entre redes, guias e ferramenta. A estratégia vigente está em [docs/marketing/estrategia-instagram.md](docs/marketing/estrategia-instagram.md).
+  - `social-strategist`: alcance e seguidores no Instagram e o giro entre a rede, os guias e a ferramenta. **Só Instagram desde 17/12/2026:** o TikTok saiu (alcance e engajamento bem menores nos testes do tech lead). A estratégia vigente está em [docs/marketing/estrategia-instagram.md](docs/marketing/estrategia-instagram.md).
   - `copywriter`: guias.
 - **Revisão por tamanho da entrega (revisto em 15/12/2026):** os agentes revisam o **resultado implementado** (prints, PDF, jornada), não só o plano. Itere no que levantarem antes de entregar.
   - **Pequena** (ajuste de texto, bug pontual, CSS local): testes e typecheck.
@@ -122,6 +122,7 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
 - **Espanhol:**
   - rotas `/es/...`, idioma vindo da rota;
   - **todo texto novo entra nos dois dicionários** (`src/prototype/text/`, `src/i18n/ui/`); `i18n.test.ts` barra português na tela em espanhol;
+  - texto nosso de lugar (rascunho, cozinha curada, nome de passeio) ganha espanhol em `data/<destino>/es.json` pelo `npm run data:es`; tradução de um português que mudou cai sozinha e volta o motivo das regras;
   - valor em dólar ou peso nunca vira orçamento.
 - **Metas de performance:**
   - LCP < 2,0 s em 4G, INP < 200 ms, CLS < 0,05, Lighthouse SEO = 100;
@@ -177,7 +178,7 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
   - Nunca imitar a identidade do governo de SC, da Santur, do MTur ou da Embratur.
 - **Mascote:** a coruja-buraqueira (`Mascot.tsx`), só nos momentos-chave, com no máximo uma animação de evento por tela.
 - **Redes:** sem rosto e sem voz própria, com voz sintética e o rótulo de IA ligado. A ordem de formatos e o padrão de produção estão na estratégia de Instagram e no [docs/plano-videos.md](docs/plano-videos.md). Nada de embed ou widget do Instagram no site.
-- **Publicação no Instagram** ([docs/desenho-publicacao-instagram.md](docs/desenho-publicacao-instagram.md)): o Claude gera o post como `pendente`. Quando o tech lead diz "post X aprovado", roda `npm run social -- approve X` e faz commit e push **só daquele `post.json`** (autorização permanente de 17/12/2026). O `publicar-social.yml` publica no @roteiro_sc só o que estiver aprovado e vencido.
+- **Publicação no Instagram** ([docs/desenho-publicacao-instagram.md](docs/desenho-publicacao-instagram.md), [docs/desenho-painel-admin.md](docs/desenho-painel-admin.md)): o Claude gera o post, roda `npm run social -- stage X` (mídia no release, fica `pendente`) e faz commit e push **só daquele `post.json`**. Vale também para "post X aprovado" no chat (`approve X`) e para a versão nova depois de "atende o painel" (`pedidos`). Autorização permanente de 17/12/2026. O tech lead aprova em `/admin`; o `publicar-social.yml` publica só o aprovado e vencido, e depois apaga a mídia do release.
 
 ## Contas
 
@@ -196,7 +197,7 @@ Use só as contas pessoais abaixo. Nunca use contas do trabalho nem mencione o e
 - `npm run qa:journey`: com o `npm run dev` rodando; grava os prints em `.cache/qa/<data>/`.
 - `npm run -s eval:personas`; `npm run eval:trips`.
 - `npm run metrics`: funil anônimo por origem (`via`), lido do D1.
-- `npm run social -- list | check <id> | approve <id>`: fila do Instagram.
+- `npm run social -- list | check <id> | stage <id> | approve <id> | pedidos`: fila do Instagram. `npm run admin:secrets`: senha e tokens do `/admin`.
 - Importação e curadoria: `data:import`, `data:overture`, `data:foursquare`, `data:photos`, `data:origins` e `data:deonibus`. Ver o `docs/CONTEXTO.md` e o `docs/plano-dados.md`.
 
 ## Roadmap

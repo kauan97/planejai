@@ -10,34 +10,38 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 |---|---|---|---|
 | Experiência | 78 | 7/9 | Teste com pessoas reais |
 | Conteúdo | 75 | 6/8 | Guias das outras cidades, ainda na fila |
-| Infra e testes | 75 | 6/8 | Monitoramento em campo |
+| Infra e testes | 81 | 6,5/8 | Medição em campo pronta, falta ir ao ar |
 | Motor | 69 | 5,5/8 | Preços e voos com fonte melhor |
 | Dados e curadoria | 63 | 5/8 | Aeroportos regionais e jantares na serra |
-| SEO | 61 | 5,5/9 | 27 de 62 páginas indexadas |
+| SEO | 67 | 6/9 | Core Web Vitals e tráfego orgânico medidos em campo |
 | Mobile e desempenho | 56 | 4,5/8 | Salto de layout do tour, "Trocar" em celular fraco e teste no iPhone |
 | Marketing | 50 | 4/8 | Canais ativos |
 | Receita | 44 | 4/9 | Comissão de hospedagem e tráfego |
 | Validação com pessoas | 38 | 3/8 | 20 pessoas com nota 4,5 ou mais; só 2 avaliações até hoje |
-| Espanhol | 43 | 3/7 | Motivos dos lugares (E2), origens AR/UY/PY (E3) e guias |
+| Espanhol | 57 | 4/7 | Origens AR/UY/PY (E3), guias e revisão de nativo |
 
 ## Critérios
 
 - **Experiência:** até 3 telas e menos de 2 min (0,5) · roteiro editável (1) · PDF (1) · mapa (1) · "Conte sua viagem" (1) · orçamento que não fecha (1) · tour e mascote (1) · acessibilidade auditada (0,5) · teste de usabilidade (0)
 - **Conteúdo:** Florianópolis profunda (1) · outras cidades com 5 ou mais guias no ar (0,5) · assinatura (1) · filtro de qualidade (1) · cadência (1) · revisão de fatos (0,5) · feriados 2027 (1) · rotina de atualização (0)
-- **Infra e testes:** produção no Workers (1) · testes automáticos (1) · publicação diária dos guias (1) · validação de dados e tipos (1) · QA no navegador (1) · versão atual no ar (0,5) · monitoramento em campo (0) · privacidade e LGPD (0,5)
+- **Infra e testes:** produção no Workers (1) · testes automáticos (1) · publicação diária dos guias (1) · validação de dados e tipos (1) · QA no navegador (1) · versão atual no ar (0,5) · monitoramento em campo (0,5: medição pronta, falta ir ao ar) · privacidade e LGPD (0,5)
 - **Motor:** restrições duras (1) · afinidade e rascunhos (1) · plano de orçamento (1) · logística, vento e horários (1) · 80 perfis dentro do orçamento (0,5: só o p52 estoura, ~5%) · clássicos e último dia (0,5: falta testar no ar) · preços com fonte (0,5) · voos com confiança alta (0)
 - **Dados e curadoria:** 6 destinos importados (1) · rascunhos revisados (1) · fotos (1) · estrutura de praia e passeios de barco (0,5) · aeroportos (0,5) · preços (0,5) · tabela bairro e região revisada (0) · lacunas de Urubici, Blumenau e Garopaba (0,5)
-- **SEO:** site indexável (1) · sitemap e dados estruturados (1) · testes que barram regressão (1) · páginas indexadas (0,5) · Core Web Vitals em campo (0) · tráfego orgânico (0) · Search Console em uso (0,5) · hubs e links internos (1) · imagens próprias (0,5)
+- **SEO:** site indexável (1) · sitemap e dados estruturados (1) · testes que barram regressão (1) · páginas indexadas (1: 64 de 66 em 16/12) · Core Web Vitals em campo (0) · tráfego orgânico (0) · Search Console em uso (0,5) · hubs e links internos (1) · imagens próprias (0,5)
 - **Mobile e desempenho:** `qa:layout` (0,5: sem WebKit neste PC) · Core Web Vitals em campo (0) · JS do roteiro (0,5) · motor em menos de 300 ms com CPU lenta (0,5: com CPU 4x mais lenta, 212 ms em 4 dias e 318 ms em 10) · páginas estáticas (1) · dias recolhidos no celular (1) · Safari real (0,5: bugs do iPhone do tech lead corrigidos) · PDF no celular (0,5)
 - **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (0) · parcerias (0) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (0)
 - **Receita:** plano (1) · Awin (0,5) · QEEQ (1) · identificação de afiliado (1) · programas premium (0) · hospedagem com comissão (0) · DeÔnibus (0,5) · receita real (0) · custos cobertos (0)
 - **Validação com pessoas:** eventos (1) · funil por etapa (1) · avaliação no app (1) · 20 pessoas (0) · nota 4,5 com amostra (0) · 40% chegam ao roteiro, com amostra confiável (0) · Core Web Vitals em campo (0) · teste moderado (0)
-- **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (0) · origens e rotas AR/UY/PY (0) · "Contá tu viaje" (1) · guias (0) · revisão de nativo (0)
+- **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (1) · origens e rotas AR/UY/PY (0) · "Contá tu viaje" (1) · guias (0) · revisão de nativo (0)
 
 ## Histórico
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 16/12/2026 | Espanhol: de 43% para 57% | E2: 1.369 textos de lugar (motivos, descrições, cozinhas e nomes de passeio) em espanhol nas 6 cidades, com teste que barra português (ainda local, sem deploy) |
+| 18/12/2026 | Painel `/admin` com métricas, roteiros, interações e sino (local). As porcentagens não mudam | Nenhum critério virou: os de validação (40% chegam ao roteiro, nota 4,5) dependem de ir ao ar e ter amostra. O painel só facilita medir |
+| 16/12/2026 | Dados: 95 lugares do outro lado da divisa do município sem bairro errado, Nipô duplicado escondido e Casa Negra em Urubici. A porcentagem continua 63% | Nenhum critério virou: as lacunas de Urubici, Blumenau e Garopaba seguem parciais |
+| 16/12/2026 | Infra: de 75% para 81%. SEO: de 61% para 67% | Medição de Core Web Vitals em campo pronta, local (vale 0,5 até ir ao ar e ter dados; os critérios de CWV em campo de SEO, Mobile e Validação só viram com números). Indexação: 64 de 66 páginas na checagem de 16/12 |
 | 15/12/2026 | Estratégia de Instagram aprovada, link do Instagram nos guias e no PDF, evento `guia` para visitas vindas do Instagram. Marketing continua em 50% | O critério "estratégia" já contava; "vídeos publicados" e "calendário rodando" só viram com posts no ar |
 | 14/12/2026 | Espanhol: de 29% para 43% | "Contá tu viaje" no ar na home em espanhol, com as mesmas regras do português e testes próprios (E4) |
 | 14/12/2026 | Passeios de mais de 4 horas (dia inteiro) e "na dúvida, remover". As porcentagens de motor e dados não mudam | Nenhum critério virou: a estrutura das praias segue em aberto |

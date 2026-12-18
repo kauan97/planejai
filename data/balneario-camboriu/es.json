@@ -1,0 +1,904 @@
+{
+ "drafts": {
+  "4avenida-lounge-bar": {
+   "of": "1c8e8e00",
+   "why": "Lounge bar en el centro, cerca de Barra Sul, donde se concentra la noche de la ciudad.",
+   "description": null
+  },
+  "a-bodega": {
+   "of": "0ced05d3",
+   "why": "Pub en el centro de Penha.",
+   "description": null
+  },
+  "agua-de-coco": {
+   "of": "344a7b9e",
+   "why": "Restaurante en Meia Praia, Itapema.",
+   "description": null
+  },
+  "argos-gastropub": {
+   "of": "20ea5e55",
+   "why": "Gastropub en el centro, cerca de Barra Sul.",
+   "description": null
+  },
+  "armazem-tamandare": {
+   "of": "b9c24b3f",
+   "why": "Café en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "assadao-penha": {
+   "of": "8423c394",
+   "why": "Restaurante en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "ataliba-grill": {
+   "of": "af823e47",
+   "why": "Parrilla en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "atelier-dos-paes": {
+   "of": "dbaa6144",
+   "why": "Café y panadería en el centro de Penha, bueno para el desayuno.",
+   "description": null
+  },
+  "aventura-pirata": {
+   "of": "e462c8ef",
+   "why": "Atracción temática de piratas en la zona de Barra Sul, pensada para chicos.",
+   "description": null
+  },
+  "barco-pirata-de-balneario-camboriu": {
+   "of": "83634e47",
+   "why": "Paseo en barco temático por la costa, con vuelta a la Ilha das Cabras y opción de bajar en Laranjeiras.",
+   "description": null
+  },
+  "be-happy": {
+   "of": "8423c394",
+   "why": "Restaurante en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "beto-carrero-world": {
+   "of": "dc40c300",
+   "why": "Parque temático en Penha, el gran programa para familias con chicos en la zona.",
+   "description": "Parque temático en Penha, Santa Catarina."
+  },
+  "blue-pizzaria": {
+   "of": "1f4c7faf",
+   "why": "Pizzería en Meia Praia, Itapema, opción sencilla para cenar en familia.",
+   "description": null
+  },
+  "bokas": {
+   "of": "344a7b9e",
+   "why": "Restaurante en Meia Praia, Itapema.",
+   "description": null
+  },
+  "boteco-do-seco": {
+   "of": "47169681",
+   "why": "Bodegón sobre la Avenida Atlântica, cerca de la costanera central.",
+   "description": null
+  },
+  "brava-grill": {
+   "of": "bfcfed52",
+   "why": "Parrilla en el centro, abierta al mediodía y a la noche (a confirmar).",
+   "description": null
+  },
+  "brazil-pizza-e-steakhouse": {
+   "of": "49dc71fc",
+   "why": "Pizza y carnes en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "broadway": {
+   "of": "86749865",
+   "why": "Comida brasileña en el barrio Ilhota, en Itapema.",
+   "description": null
+  },
+  "brothers": {
+   "of": "b05e2e6d",
+   "why": "Hamburguesas y comida japonesa en la costanera de Meia Praia, en Itapema.",
+   "description": null
+  },
+  "cabral-restaurante": {
+   "of": "a28bb837",
+   "why": "Restaurante en el centro de Itapema.",
+   "description": null
+  },
+  "cachoeira-da-praia-vermelha": {
+   "of": "633d983d",
+   "why": "Cascada cerca de Praia Vermelha, en Penha.",
+   "description": null
+  },
+  "cafe-colonial-tirolez": {
+   "of": "d2bbc2b1",
+   "why": "Café colonial en el barrio Ilhota, en Itapema, bueno para la tarde.",
+   "description": null
+  },
+  "cafe-du-centre": {
+   "of": "ce7ec5d5",
+   "why": "Cafetería y dulcería en el centro de Itapema, según la descripción de OSM.",
+   "description": null
+  },
+  "california-bar-e-restaurante": {
+   "of": "9a50c9d8",
+   "why": "Bar y restaurante sobre la Avenida Atlântica, cerca de Barra Sul.",
+   "description": null
+  },
+  "camarao-express": {
+   "of": "220ae5a9",
+   "why": "Platos de camarones en el barrio dos Estados, en Balneário Camboriú.",
+   "description": null
+  },
+  "canto-da-praia": {
+   "of": "42cde243",
+   "why": "Rincón de arena al norte de la costa de Itapema, cerca de las rocas.",
+   "description": null
+  },
+  "carrancas": {
+   "of": "248e449e",
+   "why": "Pub en la playa de Armação, en Penha.",
+   "description": null
+  },
+  "casa-acae": {
+   "of": "3b27f1e4",
+   "why": "Comida regional con mesas al aire libre en Estaleiro, en las playas agrestes de Interpraias.",
+   "description": null
+  },
+  "casa-do-tempero": {
+   "of": "8423c394",
+   "why": "Restaurante en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "casa-verde": {
+   "of": "37774d30",
+   "why": "Café con comida regional y mesas al aire libre, sobre la ruta de acceso a Penha.",
+   "description": null
+  },
+  "cedrus-restaurante-arabe": {
+   "of": "191550d8",
+   "why": "Comida árabe en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "cervejaria-barra-sul": {
+   "of": "31bbd882",
+   "why": "Cervecería cerca de Barra Sul, abierta todos los días hasta las 22 h (a confirmar).",
+   "description": null
+  },
+  "chaplin-bar": {
+   "of": "b843a297",
+   "why": "Pub sobre la Avenida Atlântica, frente a la costanera central.",
+   "description": null
+  },
+  "chaplin-restaurante": {
+   "of": "440fe79e",
+   "why": "Pescados y mariscos sobre la Avenida Atlântica, abierto hasta tarde (a confirmar).",
+   "description": null
+  },
+  "chef-sandro": {
+   "of": "cedf7267",
+   "why": "Restaurante en Casa Branca, en Itapema, abierto al mediodía y a la noche (a confirmar).",
+   "description": null
+  },
+  "churrascaria-boi-nobre": {
+   "of": "0a6e04b4",
+   "why": "Parrilla en Nova Esperança, cerca del barrio da Barra.",
+   "description": null
+  },
+  "churrascaria-ferrari": {
+   "of": "279a0fae",
+   "why": "Parrilla en el centro, con sistema de espeto corrido según la descripción de OSM.",
+   "description": null
+  },
+  "churrascaria-imperio-de-restaurante": {
+   "of": "4404659b",
+   "why": "Parrilla en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "churrascaria-pampa": {
+   "of": "2b269c14",
+   "why": "Parrilla sobre la Rodovia Mário Covas, en Nova Esperança.",
+   "description": null
+  },
+  "classic-car-show": {
+   "of": "f3c54279",
+   "why": "Museo de autos antiguos sobre la Avenida Normando Tedesco, cerca de Barra Sul.",
+   "description": null
+  },
+  "colonial-cafeteria": {
+   "of": "cf9fdb13",
+   "why": "Cafetería en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "comida-caseira-casa-branca": {
+   "of": "292947b2",
+   "why": "Comida casera regional en Casa Branca, en Itapema.",
+   "description": null
+  },
+  "complexo-turistico-cristo-luz": {
+   "of": "acf69c95",
+   "why": "Estatua en el cerro sobre el centro, con vista a la costa y a los edificios de Balneário.",
+   "description": null
+  },
+  "costao": {
+   "of": "21df5a1b",
+   "why": "Playa chica de arena junto a las rocas, en Canto da Praia, en Itapema.",
+   "description": null
+  },
+  "delicias-do-canto": {
+   "of": "a28bb837",
+   "why": "Restaurante en el centro de Itapema.",
+   "description": null
+  },
+  "dom-amado": {
+   "of": "d1869be5",
+   "why": "Restaurante en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "don-leo-s": {
+   "of": "708dedac",
+   "why": "Pizzería en el centro de Penha, opción de cena cerca de Beto Carrero.",
+   "description": null
+  },
+  "emporio-casa-rustica": {
+   "of": "362ff4d8",
+   "why": "Café y almacén en Meia Praia, Itapema, abierto todos los días (a confirmar).",
+   "description": null
+  },
+  "emporio-costa-do-sol": {
+   "of": "9e0da950",
+   "why": "Café y almacén en Santa Lídia, en Penha.",
+   "description": null
+  },
+  "fares-comida-arabe": {
+   "of": "ae235c3b",
+   "why": "Comida árabe en el centro, a pocas cuadras de la Avenida Atlântica.",
+   "description": null
+  },
+  "fg-big-wheel": {
+   "of": "dc4231b8",
+   "why": "Vuelta al mundo frente al mar en Pioneiros, con vista de la costa desde arriba.",
+   "description": null
+  },
+  "forneria-oliva-pier": {
+   "of": "29e3ceab",
+   "why": "Pizzería de horno en la costanera de Meia Praia, en Itapema.",
+   "description": null
+  },
+  "frigideiras": {
+   "of": "ba077903",
+   "why": "Restaurante en la costanera del centro de Itapema.",
+   "description": null
+  },
+  "galeto-di-paolo": {
+   "of": "0a3fcad4",
+   "why": "Restaurante en Itapema, abierto al mediodía y a la noche (a confirmar).",
+   "description": null
+  },
+  "garcia-s": {
+   "of": "344a7b9e",
+   "why": "Restaurante en Meia Praia, Itapema.",
+   "description": null
+  },
+  "gertrudes-bier": {
+   "of": "171d9246",
+   "why": "Cervecería al aire libre (biergarten) sobre la Avenida Nereu Ramos, en el centro de Penha.",
+   "description": null
+  },
+  "giardino": {
+   "of": "555a4b8f",
+   "why": "Café en el barrio Ilhota, en Itapema.",
+   "description": null
+  },
+  "harmonia-da-terra": {
+   "of": "38c31b60",
+   "why": "Restaurante solo vegano y vegetariano en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "itograzz-restaurante": {
+   "of": "0a3dee12",
+   "why": "Comida regional en el centro, abierto solo al mediodía (a confirmar).",
+   "description": null
+  },
+  "jhonys": {
+   "of": "344a7b9e",
+   "why": "Restaurante en Meia Praia, Itapema.",
+   "description": null
+  },
+  "kabaak": {
+   "of": "4480800b",
+   "why": "Sushi en Meia Praia, Itapema.",
+   "description": null
+  },
+  "la-barca": {
+   "of": "708dedac",
+   "why": "Pizzería en el centro de Penha, opción de cena cerca de Beto Carrero.",
+   "description": null
+  },
+  "la-cazza": {
+   "of": "ea33a2a6",
+   "why": "Pizzería en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "lucca-bistro": {
+   "of": "ea44ecac",
+   "why": "Bistró en el centro de Balneário Camboriú, para una cena de a dos.",
+   "description": null
+  },
+  "maki-chef": {
+   "of": "09d1772a",
+   "why": "Sushi en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "malagueta": {
+   "of": "d7f17988",
+   "why": "Pub en el centro de Itapema, con mesas al aire libre.",
+   "description": null
+  },
+  "mana-pizzaria": {
+   "of": "978d2c02",
+   "why": "Pizzería con cocina italiana en el centro de Itapema.",
+   "description": null
+  },
+  "marias-1500-restaurante": {
+   "of": "e0e35c33",
+   "why": "Comida regional en el centro, cerca de la Avenida Atlântica.",
+   "description": null
+  },
+  "marita": {
+   "of": "8423c394",
+   "why": "Restaurante en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "mediterraneo": {
+   "of": "a35c2d83",
+   "why": "Pescados en Armação do Itapocorói, barrio de pescadores de Penha.",
+   "description": null
+  },
+  "meia-praia": {
+   "of": "49f0424f",
+   "why": "La playa principal de Itapema, larga y urbana, con la ciudad de fondo.",
+   "description": null
+  },
+  "mercado-publico-nelson-santos": {
+   "of": "da1a5b8b",
+   "why": "Mercado público en el centro de Itapema.",
+   "description": null
+  },
+  "mirante-da-barra": {
+   "of": "f376db28",
+   "why": "Mirador en el barrio histórico da Barra, cerca del río Camboriú.",
+   "description": null
+  },
+  "mirante-da-praia-vermelha": {
+   "of": "eb7a68a2",
+   "why": "Mirador sobre Praia Vermelha, en Penha, marcado en OSM como punto de vuelo libre.",
+   "description": null
+  },
+  "mirante-de-taquarinhas": {
+   "of": "a68a1d2d",
+   "why": "Mirador sobre la playa de Taquarinhas, en las playas agrestes de Balneário.",
+   "description": null
+  },
+  "mundo-selvagem-resto-bar": {
+   "of": "3f86b4b1",
+   "why": "Cocina italiana y francesa sobre la Avenida Atlântica, con mesas al aire libre (a confirmar).",
+   "description": null
+  },
+  "narval": {
+   "of": "8423c394",
+   "why": "Restaurante en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "o-pelourinho": {
+   "of": "931b4ce9",
+   "why": "Comida regional en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "o-pescador": {
+   "of": "16baa214",
+   "why": "Restaurante en Canto da Praia, en Itapema; por el nombre, con pescados y mariscos.",
+   "description": null
+  },
+  "oceania": {
+   "of": "860f57b0",
+   "why": "Bar en la playa de Armação, en Penha.",
+   "description": null
+  },
+  "oceanic-aquarium": {
+   "of": "5e1debb5",
+   "why": "Acuario en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "pacifico-beach": {
+   "of": "4072956b",
+   "why": "Restaurante en la playa de Armação, en Penha.",
+   "description": null
+  },
+  "padaria-zuqui": {
+   "of": "dba3376f",
+   "why": "Panadería y café en Canto da Praia, en Itapema.",
+   "description": null
+  },
+  "parque-aventura-jurassica": {
+   "of": "d6d03441",
+   "why": "Parque temático de dinosaurios, en el barrio dos Estados.",
+   "description": null
+  },
+  "parque-das-capivaras": {
+   "of": "fa05e36c",
+   "why": "Parque sobre la Avenida Nereu Ramos, en Meia Praia, abierto todo el día.",
+   "description": null
+  },
+  "parque-linear-orla-do-centro-joao-amadeu-russi": {
+   "of": "30ab437d",
+   "why": "Parque lineal en la costanera del centro de Itapema, bueno para caminar junto al mar.",
+   "description": null
+  },
+  "parque-unipraias": {
+   "of": "c74cc4c6",
+   "why": "Teleférico que sale de Barra Sul, pasa por el cerro de Mata Atlántica y baja en Laranjeiras.",
+   "description": null
+  },
+  "pastelao-chopp-bar": {
+   "of": "a78eaf0a",
+   "why": "Chopp y pastel en Meia Praia, Itapema; un plan sencillo.",
+   "description": null
+  },
+  "penha-grill": {
+   "of": "f1af313b",
+   "why": "Parrilla en el centro de Penha.",
+   "description": null
+  },
+  "penhasco-cervejaria": {
+   "of": "23157b80",
+   "why": "Cervecería en Penha, abierta de jueves a domingo durante el día (a confirmar).",
+   "description": null
+  },
+  "pesque-e-pague-luau-da-barra": {
+   "of": "b53adbee",
+   "why": "Pesca en estanque con restaurante, lejos de la costa de Itapema.",
+   "description": null
+  },
+  "petisqueira-alirio": {
+   "of": "7571e65d",
+   "why": "Picadas de comida brasileña en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "petisqueira-do-elio": {
+   "of": "9450e12a",
+   "why": "Picadas en la playa de Armação, en Penha.",
+   "description": null
+  },
+  "pietros": {
+   "of": "38b224c6",
+   "why": "Restaurante sobre la Avenida Nereu Ramos, en el centro de Itapema.",
+   "description": null
+  },
+  "pizza-big": {
+   "of": "438c549a",
+   "why": "Pizzería en el centro de Penha, opción sencilla de cena cerca de Beto Carrero.",
+   "description": null
+  },
+  "pizza-da-familia": {
+   "of": "f006fa56",
+   "why": "Pizzería en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "pizzaria-coisas-do-chico": {
+   "of": "69aa1ceb",
+   "why": "Pizzería en Meia Praia, Itapema.",
+   "description": null
+  },
+  "ponta-da-vigia": {
+   "of": "e9ae6343",
+   "why": "Mirador en la punta de la bahía de Penha, cerca de Armação.",
+   "description": null
+  },
+  "praca-da-biblia": {
+   "of": "2107d4aa",
+   "why": "Plaza en el centro con feria de artesanías en carpas y bandas locales en vivo (a confirmar).",
+   "description": "Plaza en el centro con feria de artesanías en carpas, bandas locales, gimnasio al aire libre y souvenirs."
+  },
+  "praca-do-molhe-da-barra-sul": {
+   "of": "0b581685",
+   "why": "Plaza al final de la Avenida Atlântica, junto al espigón de Barra Sul, en la desembocadura del río Camboriú.",
+   "description": null
+  },
+  "praca-do-trapiche": {
+   "of": "7ceecd6e",
+   "why": "Plaza en Armação do Itapocorói, en Penha, marcada como histórica en OSM.",
+   "description": null
+  },
+  "praia-alegre": {
+   "of": "2ca64f95",
+   "why": "Playa urbana del centro de Penha.",
+   "description": null
+  },
+  "praia-central": {
+   "of": "cd6758c8",
+   "why": "Playa urbana del centro de Itapema, con la ciudad junto al mar.",
+   "description": null
+  },
+  "praia-central-centro": {
+   "of": "5f861fa4",
+   "why": "La playa símbolo de Balneário Camboriú, a lo largo de la Avenida Atlântica y sus edificios altos.",
+   "description": null
+  },
+  "praia-da-armacao-do-itapocoroi": {
+   "of": "4a41a294",
+   "why": "Playa de la bahía de Armação, antigua villa ballenera de Penha, cerca de Beto Carrero.",
+   "description": null
+  },
+  "praia-da-estrela": {
+   "of": "1ac32668",
+   "why": "Playa chica en el lado este de la península de Penha.",
+   "description": null
+  },
+  "praia-da-ilhota": {
+   "of": "d7960106",
+   "why": "Playa de arena en el barrio Ilhota, entre el centro de Itapema y Praia Grossa.",
+   "description": null
+  },
+  "praia-da-paciencia": {
+   "of": "da2e8339",
+   "why": "Playa de arena en la zona de Armação, en Penha.",
+   "description": null
+  },
+  "praia-das-conchas": {
+   "of": "b5cc120a",
+   "why": "Playa chica entre Pioneiros y la playa dos Amores, al norte de Balneário Camboriú.",
+   "description": null
+  },
+  "praia-de-laranjeiras": {
+   "of": "8b8ebe77",
+   "why": "La primera playa de Interpraias, a la que también se llega con el teleférico Unipraias.",
+   "description": null
+  },
+  "praia-de-sao-miguel": {
+   "of": "a412e1da",
+   "why": "Playa de arena en Gravatá, al sur de Penha.",
+   "description": null
+  },
+  "praia-de-taquaras": {
+   "of": "c96dd1ae",
+   "why": "Playa de arena en Interpraias, con acceso por la ruta que une las playas agrestes.",
+   "description": null
+  },
+  "praia-de-taquarinhas": {
+   "of": "e8b0af44",
+   "why": "Playa agreste chica de Interpraias, vecina de Taquaras.",
+   "description": null
+  },
+  "praia-do-buraco": {
+   "of": "bd516f76",
+   "why": "Playa chica cerca de la playa dos Amores, en el norte de Balneário Camboriú.",
+   "description": null
+  },
+  "praia-do-estaleirinho": {
+   "of": "34c2bd07",
+   "why": "Playa agreste al final de Interpraias, ya cerca de Itapema.",
+   "description": null
+  },
+  "praia-do-estaleiro": {
+   "of": "eee39953",
+   "why": "Playa agreste de Interpraias, al sur de Praia do Pinho.",
+   "description": null
+  },
+  "praia-do-manguinho": {
+   "of": "da2e8339",
+   "why": "Playa de arena en la zona de Armação, en Penha.",
+   "description": null
+  },
+  "praia-do-monge": {
+   "of": "4a2f1089",
+   "why": "Playa de arena en el lado este de la península de Penha.",
+   "description": null
+  },
+  "praia-do-pinho": {
+   "of": "d4cedb7c",
+   "why": "Playa naturista en Interpraias, según la nota ligada al lugar en OSM; tenelo en cuenta.",
+   "description": "Playa naturista de Balneário Camboriú, en la zona de Interpraias."
+  },
+  "praia-do-porto": {
+   "of": "da52e145",
+   "why": "Playa chica de arena al norte de Itapema, cerca de Ilhota.",
+   "description": null
+  },
+  "praia-grande": {
+   "of": "4a2f1089",
+   "why": "Playa de arena en el lado este de la península de Penha.",
+   "description": null
+  },
+  "praia-grossa": {
+   "of": "3f244418",
+   "why": "Playa agreste de Itapema, rodeada de monte, a la que se llega por un sendero; el mar pide atención.",
+   "description": null
+  },
+  "praia-pequena": {
+   "of": "341ec810",
+   "why": "Playa chica vecina de Praia Grande, en Penha.",
+   "description": null
+  },
+  "praia-sao-roque": {
+   "of": "1ac32668",
+   "why": "Playa chica en el lado este de la península de Penha.",
+   "description": null
+  },
+  "praia-vermelha": {
+   "of": "0404a350",
+   "why": "Playa agreste de Penha, rodeada de monte.",
+   "description": null
+  },
+  "pratico-cafe": {
+   "of": "b9c24b3f",
+   "why": "Café en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "qualquer-lugar-restaurante": {
+   "of": "d1869be5",
+   "why": "Restaurante en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "rancho-da-canoa": {
+   "of": "085edecf",
+   "why": "Bar en Armação, en Penha.",
+   "description": null
+  },
+  "rapa-nui-bar": {
+   "of": "c7e61b9b",
+   "why": "Bar en Penha, cerca de Armação.",
+   "description": null
+  },
+  "recanto-do-guarapuvu": {
+   "of": "1a1f6ce5",
+   "why": "Restaurante en Sertão do Trombudo, zona rural de Itapema, abierto al mediodía (a confirmar).",
+   "description": null
+  },
+  "recanto-fabio": {
+   "of": "d15767d5",
+   "why": "Pescados y mariscos en el barrio Ilhota, en Itapema.",
+   "description": null
+  },
+  "restaurante-avenida-buffet-livre": {
+   "of": "ec66f062",
+   "why": "Buffet libre en el centro, opción práctica para el almuerzo.",
+   "description": null
+  },
+  "restaurante-bella-casa": {
+   "of": "4fede746",
+   "why": "Restaurante en el centro de Penha.",
+   "description": null
+  },
+  "restaurante-casa-do-camarao": {
+   "of": "882eaa4b",
+   "why": "Pescados y mariscos sobre la Avenida Atlântica, frente a la costanera central.",
+   "description": null
+  },
+  "restaurante-comida-caseira-e-sopas": {
+   "of": "e09d71e8",
+   "why": "Comida casera en el centro, opción sencilla y económica.",
+   "description": null
+  },
+  "restaurante-cristo-luz": {
+   "of": "bbaf77bb",
+   "why": "Pizzería en el complejo del Cristo Luz, en el barrio das Nações.",
+   "description": null
+  },
+  "restaurante-do-goiano": {
+   "of": "ce8b7305",
+   "why": "Restaurante sencillo en el centro de Penha.",
+   "description": null
+  },
+  "restaurante-dom-alberto": {
+   "of": "799077a9",
+   "why": "Restaurante en el centro de Balneário Camboriú, a una cuadra de la Avenida Atlântica.",
+   "description": null
+  },
+  "restaurante-e-bistro-sao-luis": {
+   "of": "19ca40d4",
+   "why": "Restaurante y bistró en el centro de Penha.",
+   "description": null
+  },
+  "restaurante-indaia": {
+   "of": "8b7757fe",
+   "why": "Restaurante en Sertãozinho, en Itapema, lejos de la costa.",
+   "description": null
+  },
+  "restaurante-lagosta-mista": {
+   "of": "2cbdd4e1",
+   "why": "Restaurante sobre la Avenida Atlântica, frente a la costanera central.",
+   "description": null
+  },
+  "restaurante-o-caseirinho": {
+   "of": "a71020d6",
+   "why": "Comida regional casera en el centro, abierto al mediodía (a confirmar).",
+   "description": null
+  },
+  "restaurante-quarta-estacao": {
+   "of": "70d302f1",
+   "why": "Restaurante sobre la rambla de la playa de Laranjeiras, con pescados y mariscos, carnes y mesas al aire libre.",
+   "description": null
+  },
+  "restaurante-rech": {
+   "of": "be9b371d",
+   "why": "Parrilla sobre la colectora de la BR-101, en el centro de Itapema.",
+   "description": null
+  },
+  "sabores-do-ceu": {
+   "of": "344a7b9e",
+   "why": "Restaurante en Meia Praia, Itapema.",
+   "description": null
+  },
+  "saloon-snooker-bar": {
+   "of": "3c54b65b",
+   "why": "Bar con pool sobre la Avenida Atlântica, en el centro.",
+   "description": null
+  },
+  "san-carlos-churrascaria": {
+   "of": "4404659b",
+   "why": "Parrilla en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "sea-beach": {
+   "of": "ff099475",
+   "why": "Restaurante en Ilhota, en Itapema.",
+   "description": null
+  },
+  "seven-number": {
+   "of": "d1869be5",
+   "why": "Restaurante en el centro de Balneário Camboriú.",
+   "description": null
+  },
+  "shawarmaria-siriana-balneario-camboriu": {
+   "of": "1aba059f",
+   "why": "Shawarmería de cocina siria en el centro.",
+   "description": null
+  },
+  "sombreiro": {
+   "of": "c72c7d0b",
+   "why": "Restaurante en Armação, en Penha.",
+   "description": null
+  },
+  "space-adventure": {
+   "of": "53d885ce",
+   "why": "Atracción de temática espacial en el barrio dos Estados.",
+   "description": null
+  },
+  "stylu-s-grill": {
+   "of": "83071b11",
+   "why": "Pizza y parrilla en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "tamboo-gastronomia": {
+   "of": "4072956b",
+   "why": "Restaurante en la playa de Armação, en Penha.",
+   "description": null
+  },
+  "tapera": {
+   "of": "a28bb837",
+   "why": "Restaurante en el centro de Itapema.",
+   "description": null
+  },
+  "tio-patinhas": {
+   "of": "6f8e4faf",
+   "why": "Comida regional en Armação do Itapocorói, en Penha.",
+   "description": null
+  },
+  "toca-do-camarao": {
+   "of": "27ac612b",
+   "why": "Pescados y mariscos en el centro de Itapema.",
+   "description": null
+  },
+  "trilha-costao-pinho": {
+   "of": "65e0dd46",
+   "why": "Sendero por las rocas junto a Praia do Pinho, playa naturista de Interpraias; tenelo en cuenta.",
+   "description": null
+  },
+  "trilha-pico-da-bandeira": {
+   "of": "f8159d57",
+   "why": "Sendero hasta el Pico da Bandeira, cerro de Gravatá, en Penha.",
+   "description": null
+  },
+  "trilha-praia-da-faceira": {
+   "of": "f9e72c8a",
+   "why": "Sendero hasta la playa de Faceira, en la zona de Armação, en Penha.",
+   "description": null
+  },
+  "trilha-praia-da-paca": {
+   "of": "b520ebbb",
+   "why": "Sendero hasta la playa da Paca, en Penha.",
+   "description": null
+  },
+  "trilha-praia-galheta": {
+   "of": "48d5984e",
+   "why": "Sendero hasta la playa da Galheta, en Gravatá, en Penha.",
+   "description": null
+  },
+  "trilha-praia-grossa-br-101": {
+   "of": "10b6f76c",
+   "why": "Sendero de tierra bien marcado que baja de la BR-101 hasta Praia Grossa.",
+   "description": null
+  },
+  "villa-cafe": {
+   "of": "ac1a405c",
+   "why": "Café en Morretes, Itapema.",
+   "description": null
+  },
+  "vizinhos-espetinhos": {
+   "of": "9457f4b3",
+   "why": "Brochetas en Canto da Praia, en Itapema; cena sencilla.",
+   "description": null
+  },
+  "vo-maria-cofee": {
+   "of": "4a2dceee",
+   "why": "Café en Meia Praia, Itapema.",
+   "description": null
+  },
+  "xizito": {
+   "of": "4468ec1b",
+   "why": "Sandwichería de xis (el sándwich gaúcho) en el centro de Itapema; cena rápida y económica.",
+   "description": null
+  },
+  "zoo-balneario-camboriu": {
+   "of": "851c9d98",
+   "why": "Zoológico sobre la Rodovia Mário Covas, salida hacia las playas agrestes.",
+   "description": null
+  }
+ },
+ "cuisine": {
+  "casa-da-lagosta": {
+   "of": "e1e8d3b1",
+   "why": "Langosta y camarones sobre la Avenida Atlântica, cerca de la playa."
+  },
+  "casa-do-camarao-centro": {
+   "of": "3a6220e2",
+   "why": "Pescados y mariscos con vista al mar, sobre la Avenida Atlântica. Tiene área para chicos."
+  },
+  "chaplin-restaurante": {
+   "of": "a5d6fb2a",
+   "why": "Camarones, mejillones y salmón sobre la Avenida Atlântica, frente a la costanera."
+  },
+  "general-pepper": {
+   "of": "8d1d4f8c",
+   "why": "Hamburguesas en porciones generosas, con opciones veganas."
+  },
+  "lucca-bistro": {
+   "of": "062805d7",
+   "why": "Bistró italiano con risottos y mesas al aire libre, bueno para una cena de a dos."
+  },
+  "mangiare-felice": {
+   "of": "4ce8460f",
+   "why": "Italiano tradicional sobre la Avenida Atlântica: pastas, carnes, pescados y mariscos."
+  },
+  "o-pharol": {
+   "of": "f5addd90",
+   "why": "Tenedor libre de pescados y mariscos y risottos con vista al mar, sobre la Avenida Atlântica."
+  },
+  "pizza-bis": {
+   "of": "fcc65720",
+   "why": "Pizza artesanal de horno alemán, en el Passeio San Miguel."
+  },
+  "pontocom-pizza": {
+   "of": "750da7a4",
+   "why": "Pizzas clásicas y dulces, con espacio para que jueguen los chicos."
+  },
+  "porto-camaroes": {
+   "of": "9ff5ffed",
+   "why": "Camarones y moqueca en una terraza frente al mar, sobre la Avenida Atlântica."
+  },
+  "porto-taquaras-restaurante": {
+   "of": "55e04520",
+   "why": "Pescados y mariscos con vista, en la playa de Taquaras."
+  },
+  "restaurante-quarta-estacao": {
+   "of": "81e3a417",
+   "why": "Local tradicional frente a la playa de Laranjeiras, con pescados y mariscos y carnes."
+  },
+  "siciliana-gelato-artesanal": {
+   "of": "6fe38724",
+   "why": "Gelato artesanal en la playa dos Amores, con deck cerca del mar."
+  }
+ },
+ "names": {
+  "barco-pirata-de-balneario-camboriu": {
+   "of": "75825c4c",
+   "name": "Barco pirata de Barra Sul"
+  }
+ }
+}

@@ -1,0 +1,334 @@
+import { describe, expect, it } from "vitest";
+import { SocialPostSchema, mediaDone, reviewHash, type SocialPost } from "@/social/schema";
+import { readFileSync } from "node:fs";
+import { changedParts, diffPost, isAssetOf, lineDiff } from "@/social/revision";
+import { approvalBlocker, readPostForm, readRequest, requestTargets, unapprovalBlocker } from "./actions";
+import { displayStatus, nextPublishRun, PUBLISH_CRON_MINUTES } from "./status";
+import { buildTimeline } from "./timeline";
+import type { Activity } from "./store";
+import { ADMIN_USER, checkLogin, fromB64url, hashPassword, sameOrigin, signSession, verifyPassword, verifySession } from "./auth";
+import { dispatchDecision, postPaths, readQueueFromGitHub, type Fetch } from "./github";
+import { LOGIN_MAX_FAILURES, loginBucket, loginLocked, recordLoginFailure, type D1Db, type D1Stmt } from "./store";
+
+const PASSWORD = "uma-senha-bem-comprida-2026";
+const KEY = "k".repeat(43);
+const REL = "https://github.com/kauan97/planejai/releases/download/social-media";
+
+function carousel(over: Record<string, unknown> = {}): SocialPost {
+  return SocialPostSchema.parse({
+    id: "balneabilidade",
+    type: "carousel",
+    caption: "Como conferir a balneabilidade.\n\n#santacatarina",
+    publishAt: "2026-12-21T12:00:00-03:00",
+    aiLabel: false,
+    images: ["01.jpg", "02.jpg"],
+    status: "pendente",
+    uploaded: { images: [`${REL}/a.jpg`, `${REL}/b.jpg`] },
+    ...over,
+  });
+}
+
+describe("admin password", () => {
+  it("verifies the right password and refuses a wrong one", async () => {
+    const stored = await hashPassword(PASSWORD, 1_000);
+    expect(stored).toMatch(/^pbkdf2-sha256\$1000\$[\w-]+\$[\w-]{43}$/);
+    expect(await verifyPassword(PASSWORD, stored)).toBe(true);
+    expect(await verifyPassword(`${PASSWORD}x`, stored)).toBe(false);
+  });
+
+  it("salts every hash", async () => {
+    expect(await hashPassword(PASSWORD, 1_000)).not.toBe(await hashPassword(PASSWORD, 1_000));
+  });
+
+  it("refuses short passwords and malformed stored hashes", async () => {
+    await expect(hashPassword("curta")).rejects.toThrow(/12/);
+    for (const bad of ["", "plain", "md5$1000$abc$def", "pbkdf2-sha256$10$AAAA$" + "A".repeat(43), "pbkdf2-sha256$1000$$" + "A".repeat(43)]) {
+      expect(await verifyPassword(PASSWORD, bad)).toBe(false);
+    }
+  });
+
+  it("needs both the user and the password", async () => {
+    const stored = await hashPassword(PASSWORD, 1_000);
+    expect(await checkLogin(ADMIN_USER, PASSWORD, { hash: stored })).toBe(true);
+    expect(await checkLogin(` ${ADMIN_USER} `, PASSWORD, { hash: stored })).toBe(true);
+    expect(await checkLogin("admin", PASSWORD, { hash: stored })).toBe(false);
+    expect(await checkLogin(ADMIN_USER, PASSWORD, {})).toBe(false);
+  });
+
+  it("takes the fixed password of .dev.vars when there is no hash, and the hash first", async () => {
+    expect(await checkLogin(ADMIN_USER, PASSWORD, { plain: PASSWORD })).toBe(true);
+    expect(await checkLogin(ADMIN_USER, "outra-senha-comprida", { plain: PASSWORD })).toBe(false);
+    expect(await checkLogin(ADMIN_USER, "curta", { plain: "curta" })).toBe(false);
+    const stored = await hashPassword("a-do-hash-comprida", 1_000);
+    expect(await checkLogin(ADMIN_USER, PASSWORD, { hash: stored, plain: PASSWORD })).toBe(false);
+  });
+
+  it("decodes only base64url", () => {
+    expect(fromB64url("a+b/")).toBeNull();
+    expect(fromB64url("AQID")).toEqual(new Uint8Array([1, 2, 3]));
+  });
+});
+
+describe("admin session", () => {
+  const now = Date.parse("2026-12-17T12:00:00Z");
+
+  it("accepts its own cookie until it expires", async () => {
+    const { value, maxAge } = await signSession(KEY, now);
+    expect(maxAge).toBe(7 * 24 * 3600);
+    expect(await verifySession(KEY, value, now + 1000)).toBe(true);
+    expect(await verifySession(KEY, value, now + maxAge * 1000 + 1)).toBe(false);
+  });
+
+  it("refuses another key, a changed expiry, garbage and a short key", async () => {
+    const { value } = await signSession(KEY, now);
+    expect(await verifySession("x".repeat(43), value, now)).toBe(false);
+    const [exp, sig] = value.split(".");
+    expect(await verifySession(KEY, `${Number(exp) + 1000}.${sig}`, now)).toBe(false);
+    expect(await verifySession(KEY, "abc", now)).toBe(false);
+    expect(await verifySession(KEY, undefined, now)).toBe(false);
+    expect(await verifySession("curta", value, now)).toBe(false);
+  });
+
+  it("takes form posts only from its own origin", () => {
+    const req = (origin?: string) => new Request("https://roteirosc.com.br/admin/acoes/entrar", { method: "POST", headers: origin ? { origin } : {} });
+    expect(sameOrigin(req("https://roteirosc.com.br"))).toBe(true);
+    expect(sameOrigin(req("https://evil.example"))).toBe(false);
+    expect(sameOrigin(req())).toBe(false);
+  });
+});
+
+/** Just enough D1 for admin_login_fail. */
+function fakeDb(): D1Db {
+  const rows = new Map<string, number>();
+  const stmt = (sql: string, args: unknown[] = []): D1Stmt => ({
+    bind: (...values) => stmt(sql, values),
+    run: async () => {
+      if (sql.startsWith("INSERT")) rows.set(String(args[0]), (rows.get(String(args[0])) ?? 0) + 1);
+      if (sql.startsWith("DELETE")) for (const k of [...rows.keys()]) if (k < String(args[0])) rows.delete(k);
+      return {};
+    },
+    first: async <T,>() => (rows.has(String(args[0])) ? ({ n: rows.get(String(args[0])) } as T) : null),
+    all: async <T,>() => ({ results: [] as T[] }),
+  });
+  return { prepare: (sql) => stmt(sql) };
+}
+
+describe("login lock", () => {
+  it("buckets by 15 minutes", () => {
+    expect(loginBucket(new Date("2026-12-17T14:29:59Z"))).toBe("2026-12-17T14:15");
+    expect(loginBucket(new Date("2026-12-17T14:30:00Z"))).toBe("2026-12-17T14:30");
+  });
+
+  it("locks after the maximum failures, until the next window", async () => {
+    const db = fakeDb();
+    const t = new Date("2026-12-17T14:16:00Z");
+    for (let i = 0; i < LOGIN_MAX_FAILURES - 1; i++) await recordLoginFailure(db, t);
+    expect(await loginLocked(db, t)).toBe(false);
+    await recordLoginFailure(db, t);
+    expect(await loginLocked(db, t)).toBe(true);
+    expect(await loginLocked(db, new Date("2026-12-17T14:31:00Z"))).toBe(false);
+  });
+});
+
+describe("queue from GitHub", () => {
+  const tree = [
+    { name: "carrosseis", object: { entries: [{ name: "balneabilidade", object: { entries: [{ name: "01.jpg" }, { name: "post.json" }] } }, { name: "rascunho", object: { entries: [{ name: "kit.md" }] } }] } },
+    { name: "reels", object: { entries: [{ name: "video-03", object: { entries: [{ name: "post.json" }] } }] } },
+    { name: "2026-12-semana-0.md", object: null },
+  ];
+
+  it("finds only folders with a post.json", () => {
+    expect(postPaths(tree)).toEqual(["docs/marketing/posts/carrosseis/balneabilidade/post.json", "docs/marketing/posts/reels/video-03/post.json"]);
+  });
+
+  it("reads every post in two requests and reports the broken ones", async () => {
+    const calls: string[] = [];
+    const fetchImpl: Fetch = async (_url, init) => {
+      const { query } = JSON.parse(String(init?.body)) as { query: string };
+      calls.push(query);
+      expect((init?.headers as Record<string, string>).authorization).toBe("Bearer tok");
+      if (calls.length === 1) return Response.json({ data: { repository: { object: { entries: tree } } } });
+      return Response.json({ data: { repository: { p0: { text: JSON.stringify(carousel()) }, p1: { text: "{" } } } });
+    };
+    const items = await readQueueFromGitHub(fetchImpl, "tok");
+    expect(calls).toHaveLength(2);
+    expect(calls[1]).toContain('p0: object(expression: "main:docs/marketing/posts/carrosseis/balneabilidade/post.json")');
+    expect(items[0]?.post?.revision).toBe(1);
+    expect(items[1]).toMatchObject({ id: "video-03", post: null, problem: "post.json não é JSON válido" });
+  });
+
+  it("flags a post whose id is not its folder", async () => {
+    let n = 0;
+    const fetchImpl: Fetch = async () =>
+      Response.json(
+        n++ === 0
+          ? { data: { repository: { object: { entries: [tree[0]] } } } }
+          : { data: { repository: { p0: { text: JSON.stringify(carousel({ id: "outro" })) } } } },
+      );
+    expect((await readQueueFromGitHub(fetchImpl, "tok"))[0]?.problem).toMatch(/diferente da pasta/);
+  });
+
+  it("raises GitHub errors", async () => {
+    const fetchImpl: Fetch = async () => Response.json({ errors: [{ message: "Bad credentials" }] }, { status: 401 });
+    await expect(readQueueFromGitHub(fetchImpl, "tok")).rejects.toThrow(/401: Bad credentials/);
+  });
+
+  it("dispatches the decision with the id, the revision and the action", async () => {
+    let sent: { url: string; body: unknown } | undefined;
+    const ok: Fetch = async (url, init) => {
+      sent = { url, body: JSON.parse(String(init?.body)) };
+      return new Response(null, { status: 204 });
+    };
+    await dispatchDecision(ok, "tok", "balneabilidade", 2, "voltar");
+    expect(sent?.url).toBe("https://api.github.com/repos/kauan97/planejai/actions/workflows/aprovar-social.yml/dispatches");
+    expect(sent?.body).toEqual({ ref: "main", inputs: { id: "balneabilidade", revision: "2", acao: "voltar" } });
+    await expect(dispatchDecision(async () => new Response("no", { status: 403 }), "tok", "x", 1, "aprovar")).rejects.toThrow(/403/);
+  });
+});
+
+describe("panel actions", () => {
+  const form = (fields: Record<string, string>) => {
+    const f = new FormData();
+    for (const [k, v] of Object.entries(fields)) f.set(k, v);
+    return f;
+  };
+
+  it("reads the post reference and refuses anything else", () => {
+    expect(readPostForm(form({ id: "balneabilidade", revision: "2" }))).toEqual({ id: "balneabilidade", revision: 2 });
+    expect(readPostForm(form({ id: "../x", revision: "1" }))).toBeNull();
+    expect(readPostForm(form({ id: "a", revision: "0" }))).toBeNull();
+    expect(readPostForm(form({ id: "a", revision: "1.5" }))).toBeNull();
+  });
+
+  it("lists what a request can point at", () => {
+    expect(requestTargets(carousel({ firstComment: "Responde 👇" }))).toEqual(["Geral", "Slide 1", "Slide 2", "Legenda", "1º comentário", "Horário"]);
+  });
+
+  it("validates the request text and target", () => {
+    const post = carousel();
+    expect(readRequest(form({ alvo: "Slide 2", pedido: " trocar a cor do título " }), post)).toEqual({ target: "Slide 2", body: "trocar a cor do título" });
+    expect(readRequest(form({ alvo: "Slide 9", pedido: "trocar" }), post)).toBeNull();
+    expect(readRequest(form({ alvo: "Geral", pedido: "ok" }), post)).toBeNull();
+  });
+
+  it("approves only the current staged revision of a pending post", () => {
+    expect(approvalBlocker(carousel(), 1)).toBeNull();
+    expect(approvalBlocker(carousel({ revision: 2 }), 1)).toMatch(/revisão 2/);
+    expect(approvalBlocker(carousel({ uploaded: undefined }), 1)).toMatch(/não subiu/);
+    expect(approvalBlocker(carousel({ status: "aprovado", approvedAt: "2026-12-17T10:00:00-03:00" }), 1)).toMatch(/aprovado/);
+  });
+});
+
+describe("revision of what was reviewed", () => {
+  it("changes with the caption, the schedule or the media, not with the status", () => {
+    const base = reviewHash(carousel());
+    expect(base).toMatch(/^[0-9a-f]{16}$/);
+    expect(reviewHash(carousel({ caption: "Outra legenda" }))).not.toBe(base);
+    expect(reviewHash(carousel({ publishAt: "2026-12-22T12:00:00-03:00" }))).not.toBe(base);
+    expect(reviewHash(carousel({ uploaded: { images: [`${REL}/a.jpg`, `${REL}/c.jpg`] } }))).not.toBe(base);
+    expect(reviewHash(carousel({ status: "aprovado", approvedAt: "2026-12-17T10:00:00-03:00" }))).toBe(base);
+  });
+
+  it("blocks approving a post edited after its last stage", () => {
+    const staged = carousel();
+    const hash = reviewHash(staged);
+    expect(approvalBlocker(carousel({ contentHash: hash }), 1)).toBeNull();
+    expect(approvalBlocker(carousel({ contentHash: hash, caption: "Mudou sem stage" }), 1)).toMatch(/stage/);
+  });
+});
+
+describe("release cleanup", () => {
+  const published = { status: "publicado", approvedAt: "2026-12-17T10:00:00-03:00", publishedAt: "2026-12-17T14:04:15-03:00", mediaId: "1" };
+
+  it("waits for every story to be resolved", () => {
+    expect(mediaDone(carousel(published))).toBe(true);
+    expect(mediaDone(carousel())).toBe(false);
+    const story = { file: "s.jpg", url: `${REL}/s.jpg` };
+    expect(mediaDone(carousel({ ...published, stories: [story] }))).toBe(false);
+    expect(mediaDone(carousel({ ...published, stories: [{ ...story, status: "erro", error: "x" }] }))).toBe(true);
+  });
+
+  it("only a published post loses its release copies", () => {
+    expect(() => carousel({ mediaRemovedAt: "2026-12-17T15:00:00-03:00" })).toThrow(/publicado/);
+  });
+});
+
+const approvedAt = "2026-12-17T10:00:00-03:00";
+const act = (over: Partial<Activity>): Activity => ({
+  id: 1, post_id: "balneabilidade", revision: 1, actor: "tech_lead", kind: "alteracao", target: null, body: null,
+  created_at: "2026-12-17T12:00:00.000Z", resolved_at: null, resolved_revision: null, seen_at: null, ...over,
+});
+
+describe("status and publish estimate", () => {
+  it("runs the estimate on the publisher's cron minutes", () => {
+    const yml = readFileSync(".github/workflows/publicar-social.yml", "utf8");
+    expect(yml).toContain(`cron: "${PUBLISH_CRON_MINUTES.join(",")} * * * *"`);
+  });
+
+  it("is the first :11 or :41 at or after the scheduled time, or now when it has passed", () => {
+    const now = new Date("2026-12-17T20:00:00Z");
+    expect(nextPublishRun("2026-12-22T18:00:00-03:00", now).toISOString()).toBe("2026-12-22T21:11:00.000Z");
+    expect(nextPublishRun("2026-12-22T18:11:00-03:00", now).toISOString()).toBe("2026-12-22T21:11:00.000Z");
+    expect(nextPublishRun("2026-12-22T18:12:00-03:00", now).toISOString()).toBe("2026-12-22T21:41:00.000Z");
+    expect(nextPublishRun("2026-12-01T10:00:00-03:00", now).toISOString()).toBe("2026-12-17T20:11:00.000Z");
+  });
+
+  it("says where the post is, including a decision on its way", () => {
+    expect(displayStatus(carousel(), null, 0).label).toBe("Aguardando sua revisão");
+    expect(displayStatus(carousel(), null, 2).label).toBe("Em ajuste pelo Claude");
+    expect(displayStatus(carousel(), act({ kind: "aprovacao" }), 0).label).toBe("Aprovando…");
+    const approved = carousel({ status: "aprovado", approvedAt });
+    expect(displayStatus(approved, null, 0)).toMatchObject({ label: "Aguardando publicação", step: 1 });
+    expect(displayStatus(approved, act({ kind: "desaprovacao" }), 0).label).toBe("Voltando para revisão…");
+  });
+
+  it("lets an approved post go back only while it has not gone out", () => {
+    expect(unapprovalBlocker(carousel({ status: "aprovado", approvedAt }), 1)).toBeNull();
+    expect(unapprovalBlocker(carousel(), 1)).toMatch(/fila/);
+    expect(unapprovalBlocker(carousel({ status: "publicado", approvedAt, publishedAt: "2026-12-17T14:04:15-03:00", mediaId: "1" }), 1)).toMatch(/publicado/);
+  });
+});
+
+describe("history", () => {
+  it("merges the panel, the Claude and the publisher, newest first, and ties requests to the revision that answered them", () => {
+    const post = carousel({ status: "publicado", revision: 2, approvedAt: "2026-12-17T13:00:00-03:00", publishedAt: "2026-12-17T14:04:15-03:00", mediaId: "1", permalink: "https://www.instagram.com/p/x/" });
+    const entries = buildTimeline(post, [
+      act({ id: 1, actor: "claude", kind: "criado", created_at: "2026-12-17T12:00:00.000Z" }),
+      act({ id: 2, target: "Slide 2", body: "mais contraste", created_at: "2026-12-17T12:30:00.000Z", resolved_at: "2026-12-17T15:00:00.000Z", resolved_revision: 2 }),
+      act({ id: 3, actor: "claude", kind: "revisao", revision: 2, target: "Slide 2, Legenda", body: "Título em branco", created_at: "2026-12-17T15:00:00.000Z" }),
+      act({ id: 4, kind: "aprovacao", revision: 2, created_at: "2026-12-17T15:50:00.000Z" }),
+    ]);
+    expect(entries.map((e) => e.title)).toEqual([
+      "Publicado no Instagram",
+      "Marcado como aprovado, na fila de publicação",
+      "Você aprovou a revisão 2",
+      "Claude enviou a revisão 2",
+      "Você pediu uma alteração",
+      "Claude enviou o post para revisão (revisão 1)",
+    ]);
+    expect(entries[3]).toMatchObject({ chips: ["Slide 2", "Legenda"], quote: "Título em branco", note: "Atende: Slide 2 (pedido de 17/12)" });
+    expect(entries[4]?.status).toEqual({ label: "Atendido na revisão 2", tone: "ok" });
+  });
+
+  it("names what changed between two versions", () => {
+    const a = carousel();
+    const b = carousel({ caption: "Outra", uploaded: { images: [`${REL}/a.jpg`, `${REL}/x.jpg`] }, publishAt: "2026-12-22T12:00:00-03:00" });
+    expect(changedParts(a, b)).toEqual(["Slide 2", "Legenda", "Horário"]);
+    expect(changedParts(a, a)).toEqual([]);
+    expect(diffPost(a, b)[0]).toEqual({ part: "Slide 2", kind: "midia", before: a.uploaded?.images?.[1] ?? null, after: `${REL}/x.jpg` });
+  });
+
+  it("diffs captions line by line", () => {
+    expect(lineDiff("Praia\nVento sul\n#sc", "Praia\nVento norte\n#sc")).toEqual([
+      { op: "same", text: "Praia" },
+      { op: "del", text: "Vento sul" },
+      { op: "add", text: "Vento norte" },
+      { op: "same", text: "#sc" },
+    ]);
+  });
+
+  it("only removes this post's release assets, not another post with the same prefix", () => {
+    expect(isAssetOf("video-01-1a2b3c4d-reel.mp4", "video-01")).toBe(true);
+    expect(isAssetOf("video-01-praia-1a2b3c4d-reel.mp4", "video-01")).toBe(false);
+  });
+});

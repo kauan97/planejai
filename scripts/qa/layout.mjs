@@ -605,9 +605,11 @@ async function runDevice(entry) {
   if (engine === "firefox") delete options.isMobile;
   const context = await browser.newContext({ ...options, reducedMotion: "reduce" });
   // The first-visit tour of the itinerary (07/12/2026) would cover the screens being measured: mark it as seen.
+  // The device is also internal (18/12/2026): hundreds of QA itineraries were landing in the local D1 metrics.
   await context.addInitScript(() => {
     try {
       localStorage.setItem("planejai:tour-roteiro", "1");
+      localStorage.setItem("planejai:interno", "1");
     } catch {}
   });
   const isPhone = (options.viewport?.width ?? 1280) < 600;

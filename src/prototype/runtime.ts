@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, PICKS_FILE, PicksFile, pickKind, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, PICKS_FILE, PicksFile, pickKind, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -327,6 +327,9 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   // Places Foursquare lists as closed (and nowhere open) leave the runtime.
   const closed = closedIds(dir);
   if (closed.size) for (const kind of Object.keys(places)) places[kind] = places[kind]!.filter((p) => !closed.has(p.id));
+  // Across the municipal line (outside-town.json): no neighborhood of our town, so the label reads "perto de <bairro>".
+  const outsideTown = new Set(existsSync(join(dir, OUTSIDE_TOWN_FILE)) ? OutsideTownFile.parse(readJson(join(dir, OUTSIDE_TOWN_FILE))).map((o) => o.id) : []);
+  if (outsideTown.size) for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (outsideTown.has(p.id) ? { ...p, neighborhood: null } : p));
   // Hours we checked on the web when OSM has none (the engine's open() then keeps the place off the wrong days).
   const hours = HOURS_OVERRIDES[dir.split("/").pop() ?? ""] ?? {};
   for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (hours[p.id] ? { ...p, tags: { ...p.tags, opening_hours: hours[p.id]!, "roteirosc:hours": "guides" } } : p));
@@ -673,6 +676,65 @@ export function buildExtras(dest: Destination): RuntimeExtras {
 export const serializeExtras = (data: RuntimeExtras) => `${JSON.stringify(data)}\n`;
 export const serializeRuntime = (data: RuntimeData) => `${JSON.stringify(data)}\n`;
 
+// ---------------------------------------------------------------------------
+// Spanish (stage E2, 16/12/2026): a separate file per destination, fetched only by the Spanish pages
+// ---------------------------------------------------------------------------
+
+/** Short hash of the Portuguese a Spanish entry translates (SpanishFile `of`). */
+export const ptHash = (...texts: (string | null | undefined)[]) => createHash("sha1").update(texts.map((t) => t ?? "").join("\n")).digest("hex").slice(0, 8);
+
+/** What the Spanish pages need: [why, description] per draft, the curated cuisine reason and the programs' names. */
+export type RuntimeSpanish = { drafts: Record<string, [string | null, string | null]>; cuisine: Record<string, string>; names: Record<string, string> };
+
+/** The Portuguese texts of a runtime that reach the screen and need Spanish, with their hashes (data:es plan). */
+export function spanishSources(data: RuntimeData, programIds: ReadonlySet<string>): {
+  drafts: Record<string, { of: string; why: string | null; description: string | null }>;
+  cuisine: Record<string, { of: string; why: string }>;
+  names: Record<string, { of: string; name: string }>;
+} {
+  const drafts = Object.fromEntries(
+    data.drafts
+      .filter((d) => d.why_templates[0] || d.description)
+      .map((d) => [d.id, { of: ptHash(d.why_templates[0], d.description), why: d.why_templates[0] ?? null, description: d.description ?? null }]),
+  );
+  const cuisineWhy = [
+    ...Object.values(data.places).flatMap((list) => list.flatMap((p): [string, string][] => (p.tags["roteirosc:why"] ? [[p.id, p.tags["roteirosc:why"]]] : []))),
+    ...data.sweets.flatMap(([id, , , , , , , why]): [string, string][] => (why ? [[id, why]] : [])),
+  ];
+  const cuisine = Object.fromEntries(cuisineWhy.map(([id, why]) => [id, { of: ptHash(why), why }]));
+  const names = Object.fromEntries(
+    Object.values(data.places)
+      .flat()
+      .filter((p) => programIds.has(p.id))
+      .map((p) => [p.id, { of: ptHash(p.name), name: p.name }]),
+  );
+  return { drafts, cuisine, names };
+}
+
+/** Ids of the paid programs (tours.json): their names are descriptions ("Trilha guiada à ..."), so they get Spanish too. */
+export const programIdsOf = (dir: string): Set<string> =>
+  new Set(existsSync(join(dir, TOURS_FILE)) ? ToursFile.parse(readJson(join(dir, TOURS_FILE))).programs.map((p) => p.id) : []);
+
+/** The Spanish file of a destination, keeping only fresh entries (same hash as today's Portuguese) for what is shown. */
+export function buildSpanish(destination: Pick<Destination, "dataDir">, data: RuntimeData): RuntimeSpanish {
+  const dir = destination.dataDir;
+  const path = join(dir, SPANISH_FILE);
+  const out: RuntimeSpanish = { drafts: {}, cuisine: {}, names: {} };
+  if (!existsSync(path)) return out;
+  const es = SpanishFile.parse(readJson(path));
+  const src = spanishSources(data, programIdsOf(dir));
+  for (const [id, e] of Object.entries(es.drafts)) {
+    const pt = src.drafts[id];
+    if (pt && pt.of === e.of) out.drafts[id] = [pt.why ? e.why : null, pt.description ? e.description : null];
+  }
+  for (const [id, e] of Object.entries(es.cuisine)) if (src.cuisine[id]?.of === e.of) out.cuisine[id] = e.why;
+  for (const [id, e] of Object.entries(es.names)) if (src.names[id]?.of === e.of) out.names[id] = e.name;
+  return out;
+}
+
+export const spanishPath = (id: string) => join("src/prototype/runtime", `${id}.es.json`);
+export const serializeSpanish = (data: RuntimeSpanish) => `${JSON.stringify(data)}\n`;
+
 /** Static copies for the browser, served by Workers assets (no CPU) at /dados/<name>. */
 export const PUBLIC_DATA_DIR = "public/dados";
 
@@ -706,7 +768,7 @@ export function climateSummary(data: RuntimeData): ClimateSummary {
   };
 }
 
-export const manifestSource = (assets: Record<string, string>, counts: Record<string, number>, origins: OriginAssets, extras: Record<string, string>, climate: Record<string, ClimateSummary>) =>
+export const manifestSource = (assets: Record<string, string>, counts: Record<string, number>, origins: OriginAssets, extras: Record<string, string>, climate: Record<string, ClimateSummary>, spanish: Record<string, string>) =>
   `// Generated by \`npm run data:runtime\`. Do not edit: a test checks it matches the data.\nexport const RUNTIME_ASSETS = ${JSON.stringify(
     Object.fromEntries(Object.entries(assets).map(([id, name]) => [id, `/dados/${name}`])),
     null,
@@ -717,6 +779,10 @@ export const manifestSource = (assets: Record<string, string>, counts: Record<st
     2,
   )};\n\n/** Search-only places (Overture) per destination, fetched when the traveler searches. */\nexport const RUNTIME_EXTRAS: Record<keyof typeof RUNTIME_ASSETS, string> = ${JSON.stringify(
     Object.fromEntries(Object.entries(extras).map(([id, name]) => [id, `/dados/${name}`])),
+    null,
+    2,
+  )};\n\n/** Spanish texts per destination (stage E2), fetched only by the Spanish pages. */\nexport const RUNTIME_SPANISH: Record<keyof typeof RUNTIME_ASSETS, string> = ${JSON.stringify(
+    Object.fromEntries(Object.entries(spanish).map(([id, name]) => [id, `/dados/${name}`])),
     null,
     2,
   )};\n\n/** Monthly weather per destination (climateSummary): the form ranks months and long weekends with it. */\nexport const RUNTIME_CLIMATE: Record<keyof typeof RUNTIME_ASSETS, { rain: number[]; sea: (number | null)[]; tmax: number[] }> = ${JSON.stringify(climate)};\n`;

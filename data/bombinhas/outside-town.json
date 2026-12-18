@@ -1,0 +1,29 @@
+[
+  {
+    "id": "araca-silvestre",
+    "municipio": "Porto Belo",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.13237/-48.52929",
+      "label": "OpenStreetMap (Nominatim): Rua Antônio José de Aquino, Porto Belo, CEP 89210-000"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "cabanas-do-araca",
+    "municipio": "Porto Belo",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.12409/-48.52263",
+      "label": "OpenStreetMap (Nominatim): Rua Antônio José de Aquino, Porto Belo, CEP 88215-000"
+    },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "cabanas-do-araca-porto-belo",
+    "municipio": "Porto Belo",
+    "fonte": {
+      "url": "https://www.openstreetmap.org/#map=19/-27.13401/-48.52807",
+      "label": "OpenStreetMap (Nominatim): Rua Recanto dos Açores, Porto Belo, CEP 88215-000"
+    },
+    "verificadoEm": "2026-12-16"
+  }
+]

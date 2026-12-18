@@ -72,7 +72,7 @@ A ordem abaixo é a de execução.
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
 | 19 | **Feito em 13/12 (local).** Motivos genéricos que sobraram, do mais mostrado para o menos | Os 10 restaurantes mais sugeridos de cada cidade com motivo próprio e fonte | M |
-| 20 | **Feito em 13/12 (local), menos a Casa Negra.** Dados duvidosos: Pão Saloio (endereço em Lages), Porto do Contrato (ainda funciona?), site errado da Casa da Lagosta, Schornstein duplicada, Casa Negra Trutaria fora da base | Cada um corrigido com fonte ou escondido | P |
+| 20 | **Feito em 13/12 (local); a Casa Negra entrou em 16/12.** Dados duvidosos: Pão Saloio (endereço em Lages), Porto do Contrato (ainda funciona?), site errado da Casa da Lagosta, Schornstein duplicada, Casa Negra Trutaria fora da base | Cada um corrigido com fonte ou escondido | P |
 
 Limite conhecido: o Bodegão aparece em 93% dos roteiros simulados de Urubici. Sem mais casas com fonte, a repetição não cai; a Casa Negra ajuda.
 
@@ -80,7 +80,7 @@ Limite conhecido: o Bodegão aparece em 93% dos roteiros simulados de Urubici. S
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 15 | **Desenho pronto em [desenho-praias-estrutura.md](desenho-praias-estrutura.md), aguarda ok.** Guarda-vidas, banheiro e quiosque nas praias principais, para famílias e idosos | Desenho aprovado antes do código; só com fonte (Bombeiros, prefeitura) | M/G |
+| 15 | **Desenho pronto em [desenho-praias-estrutura.md](desenho-praias-estrutura.md), aprovado em 16/12.** Guarda-vidas, banheiro e quiosque nas praias principais, para famílias e idosos | Desenho aprovado antes do código; só com fonte (Bombeiros, prefeitura) | M/G |
 
 Passeio de barco e mergulho ficam para depois.
 

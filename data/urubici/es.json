@@ -1,0 +1,598 @@
+{
+ "drafts": {
+  "agua-na-boca": {
+   "of": "7f23cd6b",
+   "why": "Pizzería en el centro de São Joaquim, opción para la cena.",
+   "description": null
+  },
+  "armazem-vale-das-montanhas": {
+   "of": "7455ac6f",
+   "why": "Café con tortas y tienda de regalos sobre la Avenida Adolfo Konder, en el centro.",
+   "description": null
+  },
+  "baio-cozinha-afetiva-urubici": {
+   "of": "25048c9d",
+   "why": "Restaurante sobre la Rua Cesário Amarante, en el centro de Urubici.",
+   "description": null
+  },
+  "bar-serra-azul": {
+   "of": "90243d2d",
+   "why": "Bar en el centro de Urubici, opción para la noche.",
+   "description": null
+  },
+  "belvedere": {
+   "of": "902479dc",
+   "why": "Mirador en la zona urbana de São Joaquim, una parada rápida cerca del centro.",
+   "description": null
+  },
+  "cachoeira-arco-iris": {
+   "of": "c33ccec0",
+   "why": "Cascada en la zona del centro de Urubici.",
+   "description": null
+  },
+  "cachoeira-arroio-da-boca-da-serra": {
+   "of": "ecaad9af",
+   "why": "Cascada en la sierra este, al final del sendero del mismo nombre.",
+   "description": null
+  },
+  "cachoeira-boca-da-serra": {
+   "of": "1734d058",
+   "why": "Cascada en la sierra este de Urubici, cerca del valle del Rio do Bispo.",
+   "description": null
+  },
+  "cachoeira-da-esfinge": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-da-neve": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-da-paixao": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-da-saudade": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-da-varginha": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-da-vitoria": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-de-sao-pedro": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-do-fritz": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-do-papua": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-do-peixinho": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-do-rio-canoas": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-do-rio-da-cobras": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-do-xaxim": {
+   "of": "24f924ab",
+   "why": "Salto de agua en la zona de Vacas Gordas y Mundo Novo, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-dos-namorados": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-dos-vacarianos": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-pe-de-cortica": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-rio-dos-bugres": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-surpresa": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cachoeira-tres-irmas": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cafe-alto-da-serra": {
+   "of": "38462964",
+   "why": "Café en lo alto de la Serra do Rio do Rastro, a cerca de 1 km del mirador principal en línea recta.",
+   "description": null
+  },
+  "cafe-bom-jardim": {
+   "of": "70e3e6fd",
+   "why": "Café en Bom Jardim da Serra, para una pausa a la vuelta de la Serra do Rio do Rastro.",
+   "description": null
+  },
+  "cafe-e-restaurante-mensageiro-da-montanha": {
+   "of": "2a68fd7c",
+   "why": "Café y restaurante a menos de 100 m del mirador de la Serra do Rio do Rastro, en el mismo paseo.",
+   "description": null
+  },
+  "cafe-e-restaurante-rota-da-pedra": {
+   "of": "f43791b8",
+   "why": "Café y restaurante en la sierra este, fuera del centro, útil como parada en los paseos de la zona.",
+   "description": null
+  },
+  "california-grill": {
+   "of": "8785fbab",
+   "why": "Restaurante en Bom Jardim da Serra, en el pueblo.",
+   "description": null
+  },
+  "canion-das-laranjeiras-fazenda-santa-candida": {
+   "of": "d0147610",
+   "why": "Mirador del cañón en una estancia de Bom Jardim da Serra: camino de tierra y caminata hasta el borde; las guías mencionan entrada paga, confirmá antes de ir.",
+   "description": null
+  },
+  "casarao": {
+   "of": "bb5ebd44",
+   "why": "Restaurante de cocina regional en Urubici (a confirmar).",
+   "description": null
+  },
+  "cascata-da-barrinha": {
+   "of": "1d83cbbb",
+   "why": "Salto de agua a unos 50 m de la Churrascaria Cascata, fácil de sumar al almuerzo en Bom Jardim da Serra.",
+   "description": null
+  },
+  "cascata-da-bigorna": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cascata-do-avencal": {
+   "of": "b3c3a160",
+   "why": "Salto de agua cerca del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cascata-mundo-novo": {
+   "of": "cf596cef",
+   "why": "Salto de agua en la zona del centro de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cascata-veu-de-noiva": {
+   "of": "548629f3",
+   "why": "Salto de agua en la sierra este de Urubici, para un paseo de naturaleza de medio día.",
+   "description": null
+  },
+  "cavernas-do-rio-dos-bugres": {
+   "of": "72aac6a4",
+   "why": "Entrada de cuevas en la zona del Rio dos Bugres, marcada como atracción turística en OSM.",
+   "description": null
+  },
+  "cervejaria-sao-joaquim": {
+   "of": "d8cd0449",
+   "why": "Cervecería en São Joaquim, a unos 2 km del centro.",
+   "description": null
+  },
+  "churrascaria-cascata": {
+   "of": "0c94383a",
+   "why": "Parrilla al lado de la Cascata da Barrinha, en Bom Jardim da Serra.",
+   "description": null
+  },
+  "churrascaria-e-restaurante-xuxa": {
+   "of": "b4216b97",
+   "why": "Parrilla en Bom Jardim da Serra, en el pueblo.",
+   "description": null
+  },
+  "churrascaria-schlichting": {
+   "of": "3973b169",
+   "why": "Parrilla en São Joaquim, cerca del centro.",
+   "description": null
+  },
+  "churrascaria-tropeiro": {
+   "of": "e06193a6",
+   "why": "Parrilla sobre la Rodovia Governador Irineu Bornhausen, entre Bom Jardim da Serra y la Serra do Rio do Rastro.",
+   "description": null
+  },
+  "cristal-de-gelo-foundue-e-restaurante": {
+   "of": "7e7c8afb",
+   "why": "Fondue en São Joaquim, por el nombre del local: ideal para una noche fría en la sierra.",
+   "description": null
+  },
+  "emporium-serra-do-sol": {
+   "of": "8ac118ff",
+   "why": "Restaurante sobre la Avenida Adolfo Konder, en el barrio Santa Catarina.",
+   "description": null
+  },
+  "guardiao-do-avencal": {
+   "of": "769a7cb0",
+   "why": "Café en el barrio Brasília, al lado de las Inscrições Rupestres.",
+   "description": null
+  },
+  "imperio": {
+   "of": "8ac118ff",
+   "why": "Restaurante sobre la Avenida Adolfo Konder, en el barrio Santa Catarina.",
+   "description": null
+  },
+  "inscricoes-rupestres": {
+   "of": "6dac9d60",
+   "why": "Sitio arqueológico con inscripciones rupestres, en el barrio Brasília, cerca del centro de Urubici.",
+   "description": null
+  },
+  "latitud-28": {
+   "of": "fcdb6d84",
+   "why": "Restaurante en el centro de Bom Jardim da Serra.",
+   "description": null
+  },
+  "manali-bistro": {
+   "of": "94cabd65",
+   "why": "Bistró sobre la Avenida Adolfo Konder, en el centro de Urubici.",
+   "description": null
+  },
+  "maria-s-bistro-e-hospedagem": {
+   "of": "f898d55a",
+   "why": "Bistró en el centro de Bom Jardim da Serra, abierto de 16 a 23 h (a confirmar).",
+   "description": null
+  },
+  "mirante-da-passarela-de-vidro": {
+   "of": "2ddde270",
+   "why": "Mirador con pasarela de vidrio (según OSM) en la sierra este de Urubici.",
+   "description": null
+  },
+  "mirante-da-ronda": {
+   "of": "41a28d6e",
+   "why": "Mirador en un campo privado cerca de la Serra do Rio do Rastro, con ingreso controlado y entrada paga según las guías; confirmá que esté habilitado antes de ir.",
+   "description": null
+  },
+  "mirante-das-araucarias": {
+   "of": "5bd9f117",
+   "why": "Mirador al oeste del centro de São Joaquim, en el sitio de turismo de la municipalidad.",
+   "description": null
+  },
+  "mirante-de-urubici": {
+   "of": "50e3c572",
+   "why": "Mirador en el barrio Brasília, cerca del centro, para ver el pueblo y el valle.",
+   "description": null
+  },
+  "mirante-do-parque-nacional-de-sao-joaquim": {
+   "of": "7f2adecc",
+   "why": "Mirador del Parque Nacional de São Joaquim en la zona de Vacas Gordas y Mundo Novo.",
+   "description": null
+  },
+  "mirante-parque-nacional-de-sao-joaquim": {
+   "of": "0141a6e6",
+   "why": "Mirador a 1.121 m (OSM) en la sierra este, con el nombre del Parque Nacional de São Joaquim.",
+   "description": null
+  },
+  "montes": {
+   "of": "62b29c8e",
+   "why": "Restaurante en el centro de Urubici.",
+   "description": null
+  },
+  "moon-urubici": {
+   "of": "1dd3d540",
+   "why": "Bar con hamburguesas y sándwiches en el centro de Urubici.",
+   "description": null
+  },
+  "morro-da-igreja": {
+   "of": "0e72df3d",
+   "why": "Cerro de 1.822 m de altura (OSM), en la sierra este de Urubici.",
+   "description": null
+  },
+  "morro-do-campestre": {
+   "of": "67131ab9",
+   "why": "Cerro marcado como atracción turística en OSM, sobre la Estrada Geral Campestre, al norte de Urubici.",
+   "description": null
+  },
+  "morro-do-parapente-urubici-sc": {
+   "of": "c565b10b",
+   "why": "Cerro cerca del centro de Urubici, abierto todos los días de 6 a 18 h (a confirmar).",
+   "description": null
+  },
+  "museu-brunken": {
+   "of": "7971788f",
+   "why": "Museo a la vera de la ruta Pedro Fridolin Kunhen, opción para un día de lluvia.",
+   "description": null
+  },
+  "padaria-ponto-do-pao": {
+   "of": "8308034f",
+   "why": "Panadería y café sobre la Avenida Ivo Silveira, abierta todos los días de 8 a 20 h (a confirmar).",
+   "description": null
+  },
+  "paradouro-santo-antonio": {
+   "of": "bea75bf0",
+   "why": "Restaurante de carnes, pescados y mariscos cerca de la Rodovia Pedro Fridolin Kunhen.",
+   "description": null
+  },
+  "paredao-das-abelhas": {
+   "of": "45a38aba",
+   "why": "Pared de roca en la sierra este, cerca del Morro das Cobras, marcada como atracción turística en OSM.",
+   "description": null
+  },
+  "parque-altos-corvo-branco": {
+   "of": "e6aeee5e",
+   "why": "Parque en la sierra este, cerca de Corvo Branco, abierto de 8:30 a 16:30 (a confirmar).",
+   "description": null
+  },
+  "rancho-urubici": {
+   "of": "f0ffe1ba",
+   "why": "Restaurante a la vera de la Rodovia Pedro Fridolin Kunhen, en Urubici.",
+   "description": null
+  },
+  "restaurante-cascata-do-avencal": {
+   "of": "b4055e26",
+   "why": "Restaurante cerca de la Cascata do Avencal, bueno para almorzar en el mismo paseo.",
+   "description": null
+  },
+  "restaurante-e-churrascaria-carvalho": {
+   "of": "e06193a6",
+   "why": "Parrilla sobre la Rodovia Governador Irineu Bornhausen, entre Bom Jardim da Serra y la Serra do Rio do Rastro.",
+   "description": null
+  },
+  "restaurante-e-churrascaria-do-pato": {
+   "of": "211ecf19",
+   "why": "Parrilla en el centro de São Joaquim.",
+   "description": null
+  },
+  "restaurante-e-lanchonete-jeb": {
+   "of": "c46b7264",
+   "why": "Restaurante y rotisería en Bom Jardim da Serra, para un almuerzo sencillo.",
+   "description": null
+  },
+  "restaurante-e-lanchonete-terra-do-gelo": {
+   "of": "31922264",
+   "why": "Restaurante y rotisería en São Joaquim, para un almuerzo sencillo.",
+   "description": null
+  },
+  "restaurante-estancia": {
+   "of": "f129465d",
+   "why": "Restaurante en el barrio Traçado, en Urubici.",
+   "description": null
+  },
+  "restaurante-morro-da-igreja": {
+   "of": "fca42460",
+   "why": "Restaurante en la sierra este, camino al Morro da Igreja, bueno para almorzar en el mismo paseo.",
+   "description": null
+  },
+  "restaurante-pequeno-bosque": {
+   "of": "ee1f293f",
+   "why": "Restaurante en el centro de São Joaquim.",
+   "description": null
+  },
+  "rota-370-urubici": {
+   "of": "34316fbb",
+   "why": "Pub a la vera de la Rodovia Pedro Fridolin Kunhen, abierto todos los días de 9 a 24 h (a confirmar).",
+   "description": null
+  },
+  "sabor-da-serra": {
+   "of": "8785fbab",
+   "why": "Restaurante en Bom Jardim da Serra, en el pueblo.",
+   "description": null
+  },
+  "semola": {
+   "of": "aade413e",
+   "why": "Restaurante italiano sobre la Avenida Adolfo Konder, en el barrio Traçado.",
+   "description": null
+  },
+  "serra-corvo-branco": {
+   "of": "27dcd595",
+   "why": "El corte de la Serra do Corvo Branco en la SC-370: paredes de roca a los dos lados de la ruta. Andá de mañana, antes de la neblina.",
+   "description": null
+  },
+  "serra-e-jardim": {
+   "of": "187a8243",
+   "why": "Restaurante y posada en Bom Jardim da Serra.",
+   "description": null
+  },
+  "sky-bike-do-avencal": {
+   "of": "a442d880",
+   "why": "Bicicleta colgada de cables de acero sobre el cañón de la Cascata do Avencal, con otros juegos de aventura cerca.",
+   "description": null
+  },
+  "tour-completo-por-urubici": {
+   "of": "bb444866",
+   "why": "Día con guía por los clásicos de Urubici: Morro da Igreja, cascadas e inscripciones rupestres, saliendo de la iglesia Matriz.",
+   "description": null
+  },
+  "tres-quedas": {
+   "of": "002dcfe0",
+   "why": "Salto de agua en la zona de Vacas Gordas y Mundo Novo, al final de la Trilha das Três Quedas.",
+   "description": null
+  },
+  "trilha-da-goiabinha": {
+   "of": "680cb83f",
+   "why": "Sendero en la zona de Vacas Gordas y Mundo Novo, para quien quiere caminar por el interior de Urubici.",
+   "description": null
+  },
+  "trilha-do-morro-boa-vista-via-paraiso-da-serra": {
+   "of": "8c0c12d8",
+   "why": "Sendero de subida al Morro da Boa Vista, cumbre de 1.823 m (a confirmar).",
+   "description": null
+  },
+  "trilha-do-morro-boa-vista-via-rio-dos-bugres": {
+   "of": "0c7241af",
+   "why": "Sendero de subida al Morro da Boa Vista por el valle del Rio dos Bugres.",
+   "description": null
+  },
+  "trilha-do-xaxim": {
+   "of": "785e0eaa",
+   "why": "Sendero cerca del centro de Urubici, bueno para una caminata de medio día.",
+   "description": null
+  },
+  "trilha-morro-comprido": {
+   "of": "62a0a7a0",
+   "why": "Sendero al Morro Comprido (1.446 m en OSM), en la sierra este.",
+   "description": null
+  },
+  "trilha-morro-da-igreja-rio-do-bispo": {
+   "of": "91b1b807",
+   "why": "Travesía entre el Morro da Igreja y el valle del Rio do Bispo, para quien disfruta de los senderos largos en la sierra.",
+   "description": null
+  },
+  "trilha-morro-das-cobras": {
+   "of": "7912d8ef",
+   "why": "Sendero de tierra al Morro das Cobras, en la sierra este, con un mirador en el camino.",
+   "description": null
+  },
+  "trilha-penhasco": {
+   "of": "faf6747e",
+   "why": "Sendero corto cerca del centro de Urubici, en el barrio Brasília.",
+   "description": null
+  },
+  "trilha-rio-do-bispo": {
+   "of": "2e8c3a69",
+   "why": "Sendero por el valle del Rio do Bispo, en la sierra este.",
+   "description": null
+  },
+  "trilha-serra-do-engenheiro-parte-alta": {
+   "of": "6f39af27",
+   "why": "Sendero en la parte alta de la Serra do Engenheiro, en la sierra este de Urubici.",
+   "description": null
+  },
+  "vista-da-serra-do-rio-do-rastro": {
+   "of": "94dd1fff",
+   "why": "El mirador en lo alto de la Serra do Rio do Rastro, con las curvas de la SC-390 bajando la sierra. Día entero: salí temprano, antes de la neblina, y volvé con luz.",
+   "description": null
+  },
+  "zeca-s-bar": {
+   "of": "5ecf4b38",
+   "why": "Pizzería en el centro de Urubici, opción para la cena.",
+   "description": null
+  }
+ },
+ "cuisine": {
+  "bodegao-da-serra": {
+   "of": "cf6449d5",
+   "why": "Trucha con piñones y fondue de queso, en un salón con carta de vinos."
+  },
+  "cafe-el-torrador": {
+   "of": "fa72f642",
+   "why": "Café de especialidad con un tostado muy cuidado, ideal para una tarde fría."
+  },
+  "casa-negra-trutaria": {
+   "of": "14470dde",
+   "why": "Truchería familiar: trucha en varias preparaciones, con guarniciones que cambian según el día."
+  },
+  "casarao": {
+   "of": "1eadef9a",
+   "why": "Buffet de comida casera, solo al mediodía, con decoración de madera de demolición."
+  },
+  "churrascaria-tradicao": {
+   "of": "f60154a2",
+   "why": "Parrilla con buffet, sobre la ruta de la sierra."
+  },
+  "cristal-de-gelo-foundue-e-restaurante": {
+   "of": "809d3097",
+   "why": "Secuencia de fondue de queso, carne y chocolate, en São Joaquim."
+  },
+  "emporium-serra-do-sol": {
+   "of": "5f3f5ef8",
+   "why": "Pastas y carnes de la sierra, con cervezas para acompañar."
+  },
+  "imperio": {
+   "of": "b9ba6831",
+   "why": "Restaurante y café en el mismo lugar, para almorzar o merendar."
+  },
+  "la-morena": {
+   "of": "40c18c61",
+   "why": "Carnes a las brasas al estilo argentino y brasileño, con parrillada mixta."
+  },
+  "manali-bistro": {
+   "of": "963609b5",
+   "why": "Bistró con varias opciones vegetarianas, en el centro de Urubici."
+  },
+  "montes": {
+   "of": "69929797",
+   "why": "Trucha, risottos y carnes en un salón rústico que suele llenarse: reservá."
+  },
+  "paradouro-don-jones": {
+   "of": "2dea503c",
+   "why": "Salón de madera en la entrada de la Gruta de Lourdes, con pastas y carnes."
+  },
+  "paradouro-santo-antonio": {
+   "of": "cd64bf9d",
+   "why": "Trucha ahumada y carnes, con buffet, sobre la ruta de la sierra."
+  },
+  "pizzaria-rota-da-neve": {
+   "of": "84ac3300",
+   "why": "Pizzas clásicas y de la casa, en el centro de Urubici."
+  },
+  "quinta-das-bromelias-bistro": {
+   "of": "95998e7f",
+   "why": "Bistró con una decoración muy cuidada, para una cena especial y sin apuro."
+  },
+  "rancho-urubici": {
+   "of": "5cccad3a",
+   "why": "Buffet por kilo con mesas afuera, sobre la ruta."
+  },
+  "restaurante-chateau-du-valle": {
+   "of": "44afb7b7",
+   "why": "Secuencia de fondue y trucha rebozada, con carta de vinos. Reservá el fin de semana."
+  },
+  "restaurante-la-fondue-muller": {
+   "of": "0c6b47d6",
+   "why": "Secuencia de fondue en un salón rústico con hogar. Reservá antes."
+  },
+  "restaurante-morro-da-igreja": {
+   "of": "bcccbb5f",
+   "why": "Buffet de comida casera en un ambiente sencillo."
+  },
+  "restaurante-pequeno-bosque": {
+   "of": "58deac65",
+   "why": "Cocina italiana y entrevero, plato de la sierra, en el centro de São Joaquim."
+  },
+  "restaurante-pimenta-rosa": {
+   "of": "5613c619",
+   "why": "Salón acogedor, atendido por el propio dueño."
+  },
+  "semola": {
+   "of": "2fb8b479",
+   "why": "Pastas y pizzas en un salón con hogar. Aceptan mascotas."
+  },
+  "sorveteria-do-levi": {
+   "of": "8a8694ca",
+   "why": "Muchos sabores, algunos bien distintos, camino a la Serra do Corvo Branco."
+  }
+ },
+ "names": {
+  "sky-bike-do-avencal": {
+   "of": "083b3e1e",
+   "name": "Sky Bike en el Parque Mundo Novo"
+  },
+  "tour-completo-por-urubici": {
+   "of": "32a49fb9",
+   "name": "Tour completo por Urubici"
+  }
+ }
+}

@@ -57,6 +57,16 @@ Proposta de 06/12/2026, depois de o tech lead pedir QR code com link curto no PD
 - **Proteção:** limite por origem e um campo invisível contra robôs.
 - **Prazo:** 24 meses. O texto pode ser apagado a pedido pelo e-mail de contato.
 
+## 4. Core Web Vitals em campo (`/api/vitais`)
+
+Feito em 16/12/2026 (desenho pré-aprovado pelo tech lead). Ainda local: a migration remota sai junto com o deploy.
+
+- **Uso:** saber o LCP, o INP, o CLS e o TTFB no aparelho de quem usa, e não só no laboratório. O Google classifica pelos dados de campo, e o CrUX ainda não tem tráfego nosso.
+- **No navegador:** `src/app/_root/Vitals.tsx`, no `RootDocument`, usa o `useReportWebVitals` do Next (o `web-vitals` que já vem nele, sem dependência nova; chunk de 4,3 KB gzip). Manda um beacon por métrica, sem navegação suave e sem aparelho interno. `VITALS_SAMPLE` reduz a amostra se a cota grátis apertar.
+- **Tabela `vitals`:** `day`, `metric`, `page` (tipo: home, planejar, roteiro, destinos, hub, guia, outra), `device` (celular ou computador), `upto` (limite superior da faixa; 1e9 = acima da última) e `n`. O valor vira faixa e o caminho vira tipo no servidor (`vitals.ts`): não fica valor exato, URL nem nada da pessoa.
+- **Leitura:** `npm run metrics` mostra o p75 e a % no "bom" do Google por tipo de página e aparelho, em 28 dias. As faixas incluem os limites do Google e as nossas metas (LCP 2000, CLS 0,05).
+- **Prazo:** 13 meses.
+
 ## Ordem sugerida
 
 1. **"Fechou?"**: o menor esforço, e fecha o ciclo do feedback sobre atrações fechadas.

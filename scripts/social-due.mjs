@@ -4,7 +4,10 @@
  * `npm run social -- publish`, which runs only when this prints something. Same rules as isDue and dueStories in
  * src/social/publish.ts.
  *
- *   node scripts/social-due.mjs   → "<id>" or "<id> story <n>" per line, nothing when there is nothing to publish
+ * Also "<id> limpar" for a post out with every story resolved whose release copies are still there (mediaDone in
+ * src/social/schema.ts), so `npm run social -- cleanup` runs.
+ *
+ *   node scripts/social-due.mjs   → "<id>", "<id> story <n>" or "<id> limpar" per line, nothing when there is nothing to do
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -23,6 +26,7 @@ for (const kind of existsSync(root) ? readdirSync(root, { withFileTypes: true })
         const delay = (st.delayMinutes ?? 120) * 60_000;
         if (!st.status && st.url && Date.parse(post.publishedAt) + delay <= now) console.log(`${post.id} story ${i + 1}`);
       });
+      if (!post.mediaRemovedAt && (post.stories ?? []).every((st) => st.status)) console.log(`${post.id} limpar`);
     }
   }
 }

@@ -30,12 +30,11 @@ export const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Rotei
 
 /** Official profiles: JSON-LD `sameAs` and the footer icons (SocialLinks). */
 export const SOCIAL = [
-  { name: "YouTube", url: "https://www.youtube.com/@RoteiroSC" },
   { name: "Instagram", url: "https://www.instagram.com/roteiro_sc/" },
 ] as const;
 
 /** The Instagram profile, linked at the end of the guides and in the PDF footer (tech lead, 15/12/2026). */
-export const INSTAGRAM = { handle: "@roteiro_sc", url: SOCIAL[1].url } as const;
+export const INSTAGRAM = { handle: "@roteiro_sc", url: SOCIAL[0].url } as const;
 
 /** The publisher of every page (JSON-LD), defined once and referenced by @id. */
 export const ORGANIZATION = {
@@ -47,7 +46,7 @@ export const ORGANIZATION = {
   url: `${SITE.url}/`,
   logo: `${SITE.url}/icon.svg`,
   email: SITE.email,
-  // Official profiles (tech lead, 05/12/2026): ties the brand to one entity. Add TikTok when it exists.
+  // Official profiles (tech lead, 05/12/2026): ties the brand to one entity. Only Instagram since 17/12/2026: TikTok left (much less reach and engagement in the tech lead's tests); YouTube left on 16/12 (channel on hold).
   sameAs: SOCIAL.map((p) => p.url),
   founder: { "@id": `${SITE.url}/sobre#quem-faz` },
 } as const;

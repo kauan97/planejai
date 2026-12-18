@@ -5,8 +5,8 @@
  */
 import "server-only";
 import type { DestinationId } from "../data/destinations";
-import { extrasLoaded, loadedData, register, registerExtras, type DestinationData } from "./registry";
-import type { RuntimeData, RuntimeExtras } from "./runtime";
+import { extrasLoaded, loadedData, register, registerExtras, registerSpanish, spanishLoaded, type DestinationData } from "./registry";
+import type { RuntimeData, RuntimeExtras, RuntimeSpanish } from "./runtime";
 import { isShardLoaded, registerAllOrigins, type OriginShard } from "./origins";
 
 export { destinationData, isLoaded, configOnly, type DestinationData } from "./registry";
@@ -15,11 +15,13 @@ export { destinationData, isLoaded, configOnly, type DestinationData } from "./r
 // destination id (destinations.ts), so a new destination needs no line here.
 const LOADERS = (id: DestinationId): Promise<{ default: unknown }> => import(`./runtime/${id}.json`);
 const EXTRAS = (id: DestinationId): Promise<{ default: unknown }> => import(`./runtime/${id}-busca.json`);
+const SPANISH = (id: DestinationId): Promise<{ default: unknown }> => import(`./runtime/${id}.es.json`);
 
-/** Server and tests: the destination plus its search-only places (the browser fetches those on demand). */
+/** Server and tests: the destination plus its search-only places and Spanish texts (the browser fetches those on demand). */
 export async function loadDestination(id: DestinationId): Promise<DestinationData> {
   const data = loadedData(id) ?? register(id, (await LOADERS(id)).default as RuntimeData);
   if (!extrasLoaded(id)) registerExtras(id, (await EXTRAS(id)).default as RuntimeExtras);
+  if (!spanishLoaded(id)) registerSpanish(id, (await SPANISH(id)).default as RuntimeSpanish);
   return data;
 }
 

@@ -154,7 +154,7 @@ import {
 } from "./short-link";
 import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip } from "./PersonalizeTip";
-import { track, reportPlace, timeToItinerary } from "../_ui/track";
+import { track, trackItinerary, reportPlace, timeToItinerary } from "../_ui/track";
 import { INSTAGRAM, SITE } from "@/app/site";
 
 /** Same title pattern the public pages will use ("Roteiro de 4 dias em Florianópolis com crianças"). */
@@ -757,14 +757,28 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   const town = townOf(destino, version.region);
   // Funnel: one "roteiro" per trip and version in this tab (swaps and edits don't count again).
   // The first one also says how long it took from the form (a bucket, nothing about the person).
+  // Since 18/12/2026 it also carries the tab's itinerary id, a whitelisted summary and the place ids (admin metrics:
+  // itineraries, PDFs and the places ranking; never gest, ages, cuisine or diet).
   useEffect(
     () =>
-      track(
-        "roteiro",
-        destino,
-        `${destino}:${trip.dias}:${version.id}`,
+      trackItinerary(
+        {
+          destino,
+          dias: trip.dias,
+          versao: Math.max(1, versions.findIndex((v) => v.id === version.id) + 1),
+          mes: trip.mes,
+          adultos: trip.adultos + trip.idosos,
+          criancas: trip.criancas.length,
+          categoria: trip.categoria,
+          ocasiao: trip.ocasiao,
+          orcamento: trip.orcamento,
+          origem: trip.de,
+          places: [...new Set(itinerary.days.flatMap((d) => d.stops.map((st) => st.place.id)))],
+        },
         timeToItinerary() ?? undefined,
       ),
+    // Once per trip and version: swaps and edits are not new itineraries.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [destino, trip.dias, version.id],
   );
   const skipped = (one("pular") ?? "").split(",").filter(Boolean);

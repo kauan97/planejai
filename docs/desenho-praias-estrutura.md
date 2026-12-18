@@ -1,6 +1,6 @@
 # Desenho: praias com estrutura
 
-13/12/2026. **Status: aguarda o ok do tech lead. Nada foi codificado.** Item 15 do [plano](plano-melhorias-2026-12.md).
+13/12/2026. **Status: aprovado pelo tech lead em 16/12/2026. Nada foi codificado ainda.** Item 15 do [plano](plano-melhorias-2026-12.md).
 
 ## Para quem
 

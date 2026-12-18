@@ -229,6 +229,35 @@
     },
     "verificadoEm": "2026-12-13"
   },
-  {"id": "barracuda-restaurante", "tipo": "permanente", "motivo": "Consta como fechado para sempre em duas páginas.", "fonte": {"url": "https://wanderlog.com/place/details/1483376", "label": "Wanderlog"}, "verificadoEm": "2026-12-14"},
-  {"id": "taboo-tiki-bar", "tipo": "reforma", "motivo": "Consta como temporariamente fechado, sem data de volta. Conferir de novo em março.", "fonte": {"url": "https://wanderlog.com/list/geoCategory/77326/best-restaurants-with-a-view-in-florianopolis", "label": "Wanderlog"}, "verificadoEm": "2026-12-14", "ate": "2027-03-14"}
+  {
+    "id": "barracuda-restaurante",
+    "tipo": "permanente",
+    "motivo": "Consta como fechado para sempre em duas páginas.",
+    "fonte": {
+      "url": "https://wanderlog.com/place/details/1483376",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-14"
+  },
+  {
+    "id": "taboo-tiki-bar",
+    "tipo": "reforma",
+    "motivo": "Consta como temporariamente fechado, sem data de volta. Conferir de novo em março.",
+    "fonte": {
+      "url": "https://wanderlog.com/list/geoCategory/77326/best-restaurants-with-a-view-in-florianopolis",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-14",
+    "ate": "2027-03-14"
+  },
+  {
+    "id": "nipo-sushi",
+    "tipo": "engano",
+    "motivo": "Repetido: é o Vista Nipô, no mesmo endereço (SC-401, 4150, Passeio Primavera) e com o mesmo site.",
+    "fonte": {
+      "url": "https://wanderlog.com/place/details/2828431/vista-nipô",
+      "label": "Wanderlog"
+    },
+    "verificadoEm": "2026-12-16"
+  }
 ]

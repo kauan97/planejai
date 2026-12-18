@@ -11,3 +11,10 @@ next-env.d.ts
 .dev.vars*
 .DS_Store
 .cache/
+
+# Reels: each folder in docs/marketing/posts/reels/ holds the post kit (kit.md) and the covers, which are versioned,
+# next to the final video and the review sheets, which stay local (large binaries).
+docs/marketing/posts/reels/*/*.mp4
+docs/marketing/posts/reels/*/revisao-*.jpg
+docs/marketing/posts/reels/*/versao.txt
+docs/marketing/posts/carrosseis/*/revisao-*.jpg

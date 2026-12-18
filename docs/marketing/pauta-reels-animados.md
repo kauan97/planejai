@@ -60,6 +60,14 @@ As notas são estimativas, porque a busca não trouxe dado de demanda. Para medi
 11. Beto Carrero: erros que estragam o dia (**conferir a fonte**; sem preço nem horário)
 12. Floripa com chuva: o Centro a pé
 
+**Revisão de 17/12/2026 (tech lead, social-strategist e travel-critic):** o próximo reel é **"3 erros que estragam seu dia no Beto Carrero"** (o 11º sobe para 1º, porque é o tema que a família manda para o grupo da viagem), com link para `/destinos/balneario-camboriu/beto-carrero?via=ig-reel-beto-carrero`. A Praia Vermelha está pronta, mas fica guardada.
+- Fatos: 37 km de BC, "cerca de 40 min sem trânsito, bem mais no verão", dia inteiro e nunca no dia da chegada ou da volta, chegar perto da abertura, e conferir a altura mínima das atrações no site do parque.
+- Ficam de fora: "abre todos os dias" (fica só "confira o calendário"), novidades sem inauguração confirmada, fila, horário, preço e obra na BR-101.
+- Sem "comente BETO que eu mando": é a automação de DM que já recusamos.
+- **Produzido em 18/12/2026:** `docs/marketing/posts/reels/video-03-beto-carrero/` (final, 44 s). Evolui o template do 02: 1º quadro = capa já em movimento, "errado × certo" em cada erro e fim que emenda no começo.
+
+**Assunto em alta (17/12/2026):** quando outras páginas repercutirem uma notícia, entramos com o conteúdo que não envelhece e em formato rápido (carrossel), sem trocar a fila dos reels. O primeiro foi a balneabilidade do IMA (`docs/marketing/posts/carrosseis/balneabilidade/`).
+
 **Reservas:** a trilha curta de Bombinhas; chegar cedo à praia lotada (precisa de fonte); cerveja em Blumenau sem dirigir. Serra com neve e baleia-franca ficam para a janela de inverno.
 
 **Regra:** depois dos 3 primeiros, comparar envios/alcance e salvamentos/alcance. O tema que passar de 3× a média ganha uma parte 2 ou a versão em outra cidade. O que ficar abaixo da média sai da fila.

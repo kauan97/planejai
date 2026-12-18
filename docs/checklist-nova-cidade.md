@@ -76,6 +76,7 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
 
 ## 5. Espanhol
 - [ ] Rótulos das regiões e textos novos em pt e es.
+- [ ] Motivos, descrições, cozinhas curadas e nomes de passeio em espanhol (16/12/2026): `npm run data:es -- plan --dest=<id>`, traduzir `.cache/es/<id>.todo.json` para `.cache/es/<id>.done.json` (rioplatense, mesmos fatos, nomes próprios como estão), `npm run data:es -- apply --dest=<id>` e `npm run data:runtime`. Rodar de novo sempre que um rascunho mudar.
 - [ ] `i18n.test.ts` passando.
 
 ## 6. Validação

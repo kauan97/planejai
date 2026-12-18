@@ -5,7 +5,7 @@
  */
 import { DESTINATIONS, type Destination, type DestinationId } from "../data/destinations";
 import type { CandidateKind, ClimateMonth } from "../data/schemas";
-import type { RuntimeData, RuntimeDraft, RuntimeExtras, RuntimePhoto, RuntimePlace } from "./runtime";
+import type { RuntimeData, RuntimeDraft, RuntimeExtras, RuntimePhoto, RuntimePlace, RuntimeSpanish } from "./runtime";
 
 export type DestinationData = {
   destination: Destination;
@@ -28,6 +28,11 @@ export type DestinationData = {
   strolls: Map<string, RuntimePlace>;
   /** Ice cream, açaí and cafés for an afternoon stop (and the summer tip after the beach): never a meal, so out of `places`. */
   sweets: RuntimePlace[];
+  /**
+   * Spanish of our Portuguese texts (stage E2): the draft's reason and description, the curated cuisine reason, the
+   * programs' names. Null until loaded (registerSpanish); a text without Spanish falls back to the rule reasons.
+   */
+  es: RuntimeSpanish | null;
 };
 
 export const STROLL_PREFIX = "bairro-";
@@ -56,6 +61,7 @@ export function register(id: DestinationId, raw: RuntimeData): DestinationData {
     extras: loaded.get(id)?.extras ?? new Map(),
     extrasLoaded: loaded.get(id)?.extrasLoaded ?? false,
     strolls: strollsOf(raw),
+    es: loaded.get(id)?.es ?? null,
     sweets: (raw.sweets ?? []).map(([sid, name, lat, lng, region, neighborhood, cuisine, why]) => ({
       id: sid,
       kind: "restaurant",
@@ -83,6 +89,13 @@ export function registerExtras(id: DestinationId, raw: RuntimeExtras): void {
   );
   data.extrasLoaded = true;
 }
+/** Adds the Spanish texts of a loaded destination (the Spanish pages fetch them with the data). */
+export function registerSpanish(id: DestinationId, raw: RuntimeSpanish): void {
+  const data = loaded.get(id);
+  if (!data) throw new Error(`destino '${id}' não carregado antes do espanhol`);
+  data.es = raw;
+}
+export const spanishLoaded = (id: DestinationId) => loaded.get(id)?.es != null;
 /** Whether a place id is known (curated or, once loaded, search-only). */
 export function knowsPlace(id: DestinationId, placeId: string): boolean {
   const data = loaded.get(id);
@@ -128,5 +141,6 @@ export function configOnly(id: DestinationId): DestinationData {
     extrasLoaded: false,
     strolls: new Map(),
     sweets: [],
+    es: null,
   };
 }

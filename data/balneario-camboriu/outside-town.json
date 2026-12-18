@@ -1,0 +1,20 @@
+[
+  {
+    "id": "brava-sushi-praia-brava",
+    "municipio": "Itajaí",
+    "fonte": { "url": "https://www.openstreetmap.org/#map=19/-26.95761/-48.62925", "label": "OpenStreetMap: Av. Dr. José Medeiros Vieira, Praia Brava, Itajaí (CEP 88306-826)" },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "hortela-pimenta",
+    "municipio": "Itajaí",
+    "fonte": { "url": "https://www.openstreetmap.org/#map=19/-26.95637/-48.63268", "label": "OpenStreetMap: Av. Carlos Drummond de Andrade, Itajaí" },
+    "verificadoEm": "2026-12-16"
+  },
+  {
+    "id": "restaurante-drummond",
+    "municipio": "Itajaí",
+    "fonte": { "url": "https://wanderlog.com/list/geoCategory/208911/restaurants", "label": "Av. Carlos Drummond de Andrade, 70, Praia Brava (CEP 88306-830, de Itajaí); OpenStreetMap confirma Itajaí" },
+    "verificadoEm": "2026-12-16"
+  }
+]

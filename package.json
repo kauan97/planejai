@@ -23,6 +23,7 @@
     "data:photos:local": "tsx src/data/import/photos-local.ts",
     "data:photos:stock": "tsx --env-file=.env.local src/data/import/stock-photos.ts",
     "data:enrich:prepare": "tsx src/data/enrich/prepare.ts",
+    "data:es": "tsx src/data/enrich/spanish.ts",
     "data:enrich:check": "tsx src/data/enrich/check.ts",
     "data:enrich:apply": "tsx src/data/enrich/apply.ts",
     "data:review:plan": "tsx src/data/enrich/review.ts plan",
@@ -38,7 +39,8 @@
     "data:overture": "tsx src/data/import/overture-run.ts",
     "data:foursquare": "tsx src/data/import/foursquare-run.ts",
     "data:combo-routes": "tsx src/data/import/combo-routes-run.ts",
-    "social": "tsx src/social/cli.ts"
+    "social": "tsx src/social/cli.ts",
+    "admin:secrets": "tsx src/admin/secrets-cli.ts"
   },
   "engines": {
     "node": ">=22"

@@ -69,6 +69,49 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 18/12/2026 (2): painel admin, ícones e paginação (local, sem commit nem deploy)
+
+- **Pedido:** melhorar o visual do painel com ícones e paginar onde precisa, antes de subir.
+- **Feito:**
+  - `src/app/admin/icons.tsx`: ícones SVG de traço (estilo Lucide), sempre decorativos (`aria-hidden`), em títulos de seção, menu, sino (um por tipo), KPIs, selos, botões do post e estados vazios. Sem fonte de ícones nem JS.
+  - Paginação no servidor (`pager.ts`, `Pager.tsx`, `?p=N` com âncora): Roteiros criados (30 por página, no lugar do "Ver mais"), Interações (avaliações, guias e reportes, 15 cada, parâmetros `av`, `gp`, `rp`) e Publicados na fila (10, `pub`). `recentTrips` e `recentFeedback` ganharam `offset`; `feedbackCount` é novo.
+  - `qa:layout` marca o aparelho como interno (`planejai:interno`): uma rodada tinha gravado 302 roteiros no D1 local. Em produção não acontece (o QA roda contra o dev), mas sujava as métricas locais.
+- **Checagens:** 1122 testes, typecheck e `data:validate` passam. O `qa:layout` não cobre o `/admin` e o site não mudou. ux-critic sobre a folha de contato.
+
+### 18/12/2026: painel admin, fase 2 (métricas e sino) e ajustes da fase 1 (local, sem commit nem deploy)
+
+- **Pedido:** ver no painel quantos roteiros foram criados (com a data), se baixaram o PDF ou salvaram, e receber no sino cada curtida de guia e cada avaliação, "para saber se estamos crescendo sem rodar comandos". Desenho e conclusões dos agentes pré-aprovados; sem publicar nem fazer deploy.
+- **Feito:**
+  - Tabelas `trips` (resumo em whitelist por roteiro, 90 dias), `place_hits` (agregado diário, 13 meses), `admin_feed` (sino) e `admin_state` (`0009_metrics.sql`).
+  - Telas Métricas, Roteiros criados e Avaliações e interações. Menu real.
+  - Sino com avaliações, curtidas agrupadas, reportes, marcos, o resumo de ontem e o alerta de 2 dias sem evento.
+  - Página `/privacidade` com o parágrafo "Resumo de cada roteiro".
+  - O TikTok saiu do site (`SOCIAL`): só Instagram, por decisão do tech lead (alcance menor).
+  - Detalhes em [desenho-painel-admin.md](desenho-painel-admin.md).
+- **Fase 1:**
+  - diff antes e depois no histórico;
+  - motivo do bloqueio no topo;
+  - status da execução no GitHub;
+  - "Tirar da fila" discreto;
+  - grupo "Com o Claude" na fila;
+  - título legível do post.
+- **Aprendizados:**
+  - Headless Chromium é descartado como bot pelo `/api/evento` (`HeadlessChrome`). Para testar a gravação, use um user agent de celular.
+  - A classe `.adm-bar` já era a barra fixa, e o gráfico precisou de outro nome.
+  - Os testes de SQL agora rodam num SQLite real (`node:sqlite`) com todas as migrações.
+- **Para ir ao ar (só com pedido):**
+  - migrações 0007–0009 no D1 remoto;
+  - `npm run admin:secrets`;
+  - token fine-grained do GitHub;
+  - commit, push e deploy.
+
+### 17/12/2026 (4): painel admin, fase 1 (fila do Instagram)
+
+- **Pedido:** painel em `/admin` para métricas, avaliações e lugares mais usados, começando pela aprovação dos posts: ver o conteúdo, pedir alteração, o Claude refaz, o tech lead aprova e o post entra na fila. Desenho em [desenho-painel-admin.md](desenho-painel-admin.md).
+- **Decisões do tech lead:** login `kauan97` com senha em hash (não Cloudflare Access); post pendente e mídia ficam públicos no GitHub antes da aprovação; ranking de lugares gravado junto com o roteiro (fase 3); mídia sai do release depois de publicada.
+- **Feito (local):** login com PBKDF2 (10 mil iterações; 100 mil custam ~47 ms, acima dos 10 ms do plano grátis) e trava de 10 erros por 15 min; fila lida do `main` por GraphQL; prévia com swipe, player, legenda e stories; "Pedir alteração" grava em `social_reviews` (D1, `0008_admin.sql`); "Aprovar" dispara o `aprovar-social.yml`, que recusa revisão velha. CLI nova: `stage`, `approve --revision`, `pedidos`, `cleanup`. 21 testes novos.
+- **Aprendizado:** `Referrer-Policy: no-referrer` faz o Chrome mandar `Origin: null` no POST de formulário, e a conferência de origem recusava o login. Ficou `same-origin`.
+
 ### 17/12/2026 (3): publicação automática no Instagram (local, falta commit)
 
 - **Pedido:** automatizar a publicação. O tech lead só revisa e diz "post X aprovado", e o resto anda sozinho. Ele preferiu o script ao agendamento manual no Meta Business Suite.
@@ -84,10 +127,102 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
   - workflows `publicar-social.yml` (a cada 30 min) e `saude-token-ig.yml` (às segundas).
   - Desenho em `docs/desenho-publicacao-instagram.md`.
 - **Achado:** os nossos renders saem com áudio a 96 kHz, e a API aceita até 48 kHz. O `approve` converte sem mexer na imagem.
-- **A confirmar no primeiro post:**
-  - se a Meta segue o redirect da URL da release;
-  - se aceita o carrossel 3:4;
-  - se o `is_ai_generated` liga o rótulo.
+- **Primeiro post automático (17/12, 14h04):** o carrossel de balneabilidade, adiantado da sexta a pedido do tech lead (https://www.instagram.com/p/DhDrIFNnQsE/). Ficou confirmado:
+  - a Meta segue o redirect da release;
+  - a API aceitou as 7 lâminas em 3:4 (falta conferir no app se não houve corte para 4:5);
+  - o primeiro comentário entrou.
+
+  O `is_ai_generated` ainda não foi testado, porque o post não pedia rótulo. O primeiro reel confirma.
+- **Stories (pedido do tech lead):** o campo opcional `stories` publica um story simples 2 h depois do post. A API não tem figurinha de link nem de enquete, então story com figurinha continua à mão. O de balneabilidade já foi feito à mão e não entra.
+- **Lição:** o GitHub guarda em cache o 404 de uma URL consultada antes do upload. O nome do asset agora leva o hash do conteúdo, e o `approve` confere a URL pública antes de aprovar.
+
+### 17/12/2026 (2): Instagram, carrossel de balneabilidade e a próxima pauta de reel (local)
+
+- **Pedido:** o tech lead quis um post de mais engajamento antes da Praia Vermelha, que fica guardada. Propôs Beto Carrero e BC e perguntou se valia surfar o comunicado do IMA sobre praias próprias.
+- **Decisão sobre o assunto em alta:** nada de lista de praias próprias ou impróprias. O laudo muda toda semana, e um post antigo pode levar uma família a um ponto impróprio. Entramos com o "como conferir", que não envelhece, num carrossel de 7 peças sem foto. Os fatos vêm da nota do IMA de 11/12/2026, conferida pelo travel-critic. Kit em `docs/marketing/posts/carrosseis/balneabilidade/kit.md`. Gerador: `.cache/video/carrossel-balneabilidade.mjs`.
+  - Fica de fora: o percentual da semana, os números de E. coli, os artigos da CONAMA 274 (o texto original não foi lido e a resolução aparece como revogada numa compilação) e o app CBMSC Cidadão.
+- **Próximo reel:** "3 erros que estragam seu dia no Beto Carrero" (detalhes em `docs/marketing/pauta-reels-animados.md`).
+- **Calendário:** carrossel na sex 18/12 às 19h (dia do laudo novo), Beto Carrero na seg 21/12 e Praia Vermelha opcional em 22 ou 23/12. O intervalo entre posts é de horas, não de dias: os 4 a 5 dias sugeridos eram critério de medição, não do algoritmo.
+- **Pendente:** o guia do Beto Carrero cita `betocarrero.com.br`, que agora redireciona para `www2.betocarrero.com.br`. O redirect funciona, então revisar na próxima revisão do guia.
+
+### 17/12/2026 (1): robots.txt bloqueia as telas da ferramenta (deploy feito)
+
+- **Gatilho:** e-mail da Cloudflare, "Workers CPU limit exceeded" (100+ vezes em 24 h).
+- **Causa:** o Worker passou de ~2 mil requisições/dia para 24,8 mil em 16/12, e a curva continuava subindo. Em 2 min de `wrangler tail`, 115 de 115 eram do Googlebot smartphone, todas em `/planejar/sugestoes?…`, `/roteiro?…` e `/r?…` (PT e ES), muitas com `_rsc=`.
+  - Cada chip da ferramenta é um link com outra query string, e a tela é `noindex, follow`. O Google seguia os links e permutava parâmetros sem fim.
+  - Cada URL é SSR: CPU p50 10,6 ms e p99 ~170 ms. Estourou 2,4% (1.445/dia).
+- **Risco:** o teto de 100 mil requisições/dia do plano grátis derruba o site inteiro, e o orçamento de rastreio estava indo para telas fora do índice em vez dos guias.
+- **Decisão:** `Disallow` em `/planejar/`, `/planejar?`, `/roteiro`, `/viagens`, `/avaliar`, `/r/` e `/r?`, com as versões `/es` (`TOOL_DISALLOW` em `src/app/robots.ts`).
+  - Inverte a regra antiga ("não bloquear nada para o Google ver o noindex"). Nenhuma dessas URLs estava no índice.
+  - O `/planejar` sem query fica aberto (é o CTA das páginas públicas), assim como as páginas públicas, os links com utm e o `/api` (o render das públicas pode precisar dele).
+  - `seo.test.ts` barra bloqueio de URL do sitemap.
+- **Upgrade (US$ 5/mês) descartado:** tiraria o e-mail, mas não a causa.
+- **Deploy:** feito de um worktree limpo do `HEAD` só com `robots.ts` e `seo.test.ts`, para não levar o trabalho local não commitado. Depois veio o `seo:snapshot`.
+- **Pendente:**
+  1. ~~Commitar no `main`~~: feito em `34c7f1b`, com push, para o `publicar-guias` não voltar o robots antigo.
+  2. Acompanhar a queda das requisições pela GraphQL Analytics (`workersInvocationsAdaptive`, token do wrangler).
+  3. Depois: tirar a query string do `href` dos chips da ferramenta e/ou servir essas telas estáticas, lendo os parâmetros no cliente, para zerar o CPU delas.
+
+### 16/12/2026 (6): reels animados. Floripa final e virou o modelo; Praia Vermelha refeita e final (local)
+
+**Modelo.** O reel 02 (Floripa em janeiro) passou por duas rodadas de social-strategist, travel-critic e ux-critic, e o tech lead o definiu como modelo dos reels animados. O que ele fixa:
+- **voz:** Leda, leve, com pouca surpresa e conectores ("então", "por isso");
+- **abertura:** título completo no primeiro segundo;
+- **fatos:** com ressalva ("costuma", "praias como") e lembrete de guarda-vidas quando o assunto é mar com criança;
+- **fecho:** quadro "Salva esse resumo" e pergunta fechada falada ("Responde 1, 2 ou 3"); o CTA aponta só para o guia no link da bio, seguido do slogan;
+- **som:** só a nossa música discreta com os efeitos das animações (o tech lead desistiu de pôr música à mão, então acabou a versão "sem música").
+
+**Posição dos elementos.** A legenda fica fixa em y≈1300 de 1920, fora da faixa de baixo do Instagram, e a pílula de fonte em y≈1228. Todo desenho animado termina acima de y≈1210. Textos ficam à frente de objetos, e nenhum objeto fica na frente da coruja. O guarda-chuva passou para trás dela.
+
+**Arquivos.** Cada reel tem uma pasta em `docs/marketing/posts/reels/<nome>/` com o `kit.md` (legenda, hashtags, link da bio, fontes), as capas e uma única versão do vídeo. Rascunho e final substituem o mesmo mp4, e o `versao.txt` diz qual dos dois está lá. O mp4 e as folhas de revisão ficam no `.gitignore`. A pasta antiga `.cache/video/out/anim/` foi apagada.
+
+**Floripa.**
+- **Status:** final pronto, 61,4 s, voz Gemini 3.1 conferida por transcrição. **Postado em 17/12/2026.**
+- **Conteúdo novo, a pedido do tech lead:**
+  - canto sul dos Ingleses (fonte: Melhores Destinos);
+  - Forte e Daniela entre as praias de baía. Canajurê saiu do vídeo porque a voz pronunciava errado;
+  - trânsito: "perto das praias que você vai visitar, e sair cedo e voltar cedo pra fugir do trânsito".
+- **Pendente:** levar o canto sul dos Ingleses ao guia de janeiro, pelo copywriter.
+
+**Praia Vermelha (refeita no modelo).** O travel-critic corrigiu três fatos:
+- sai "só se chega a pé": o guia diz que o acesso pode mudar;
+- sai "contorna o morro pelo costão", que misturava a trilha do Rosa com o 1,3 km pelo lado de Garopaba;
+- sai "a hora de voltar": o guia não traz horário.
+
+Entraram "sem guarda-vidas confirmado" e "área particular". **Final pronto em 17/12/2026:** 50,2 s, as 6 falas na Leda 3.1 conferidas por transcrição.
+
+**Cota do TTS.** A cota grátis de 10 falas por dia é por projeto, não por chave. O faturamento por uso custaria menos de US$ 3 por mês (sem preço oficial confirmado); o tech lead vai ativar depois. Os finais de 16 e 17/12 usaram uma segunda chave, de outra conta, por decisão do tech lead.
+
+### 16/12/2026 (5): espanhol, etapa E2: nossos textos de lugar em espanhol (local, sem deploy)
+
+Pedido do tech lead ("faça o espanhol agora"), item 5 da lista de próximos passos.
+- **O que mudou na tela em espanhol:** o motivo do rascunho, a descrição, o motivo da cozinha curada (inclusive sorvetes e cafés) e o nome dos passeios pagos ("Sendero guiado a Lagoinha do Leste") agora aparecem em espanhol. Antes ficavam de fora (só os motivos das regras) e o nome do passeio saía em português. Também corrigido: a oferta de bate-volta (`dayTripOffer`) mostrava o motivo em português.
+- **Dados:** `data/<destino>/es.json` (`SpanishFile` em `schemas.ts`), com `drafts`, `cuisine` e `names`. Cada entrada guarda `of`, o `ptHash` do português que traduz. Se o português muda, a entrada fica velha e o runtime a deixa de fora: a tela volta ao motivo das regras, nunca mostra tradução que diverge da fonte. O `data:validate` confere só o schema (tradução velha nunca barra a publicação diária).
+- **Runtime:** arquivo separado por destino, `src/prototype/runtime/<id>.es.json` e `/dados/<id>-es-<hash>.json` (`RUNTIME_SPANISH` no manifesto). Só as páginas em espanhol baixam (`loadDestinationClient` lê o `<html lang>`); o português baixa exatamente o mesmo de antes. Falha no download não quebra nada (fica o motivo das regras). No servidor e nos testes, `loadDestination` registra o espanhol junto.
+- **Motor:** `draftWhyOf`, `draftDescriptionOf`, `curatedWhyOf` e `localName` em `engine.ts` escolhem o texto pelo idioma da viagem.
+- **Tradução:** 1.369 textos (1.273 rascunhos, 88 cozinhas, 8 nomes), feitos aqui no Claude Code, offline, em rioplatense (vos), com os mesmos fatos e sem fato novo. Nomes próprios ficam em português (Praça XV, São Joaquim, Trilha das Três Quedas). "Anchova" virou "anchoa de banco" (é o nome do peixe no Rio da Prata); "marreco", "pato". Etiquetas técnicas do OSM que vazavam nos rascunhos ("sac_scale hiking", "tourism=viewpoint") não foram traduzidas.
+- **Fluxo:** `npm run data:es -- plan` lista o que falta em `.cache/es/<id>.todo.json`; a tradução vai para `.cache/es/<id>.done.json`; `npm run data:es -- apply` aplica (recusa o que tem `of` velho) e depois `npm run data:runtime`. Linha nova no `checklist-nova-cidade.md` e no CLAUDE.md.
+- **Testes:** o detector de português do `i18n.test.ts` agora lê também a descrição, roda em 11 viagens (mais Garopaba, Blumenau e BC) e em todos os textos do `es.json` das 6 cidades, com uma lista de nomes próprios e pratos permitidos (`KEPT`) e endereços web ignorados (o "com" de "fgbigwheel.com.br" acusava falso). Testes do fluxo (`spanish.test.ts`), do carregador (só o espanhol baixa o arquivo; falha não quebra) e do arquivo atualizado (`runtime.test.ts`). 1044 testes, `eval:trips`, personas 190/190, typecheck e `data:validate`. Conferido no navegador: roteiro em `/es/roteiro` com o motivo em espanhol.
+- **Fica para depois:** revisão de um nativo (critério próprio do progresso), E3 (origens AR/UY/PY, câmbio, fronteira) e guias em espanhol. Sem revisão de agentes: nenhum revisor do projeto é falante nativo; o `travel-critic` não muda fatos aqui (só tradução).
+
+### 16/12/2026 (4): lugares do outro lado da divisa, duplicado do Nipô e Casa Negra (local, sem deploy)
+
+Item 4 da lista de próximos passos: pendências pequenas de dados.
+- **Lugar fora do município com bairro errado.** O runtime dava a todo lugar o centro de bairro mais próximo (até 1,5 km), sem olhar a divisa. A geocodificação reversa (Nominatim) achou 95 casos: Brava Sushi, Drummond e Hortelã Pimenta (Praia Brava, Itajaí) como "Praia dos Amores"; 89 casas de São José com bairros de Florianópolis (67 em Jardim Capoeiras); 3 de Porto Belo como "Bombas". Arquivo novo `data/<destino>/outside-town.json` (`OutsideTownFile` em `schemas.ts`, checado no `data:validate`): o lugar fica sem bairro, a tela diz "perto de <bairro>", e ele sai dos exemplos de hospedagem e do bônus de "mesmo bairro da base". Linha nova em `licoes-por-cidade.md`.
+- A cidade do Overture e do Foursquare não é confiável para isso: dos 129 lugares com "outra cidade" na origem, 37 estavam dentro do destino, e o Drummond, que fica em Itajaí, consta como BC.
+- **Vista Nipô = Nipô Sushi** (SC-401, 4150, Passeio Primavera, mesmo site): fica o Vista Nipô (nome atual, curado), e o `nipo-sushi` do OSM entra em `closed-overrides.json` como `engano`.
+- **Casa Negra Trutaria** (Urubici) entra em `picks.json` (via Foursquare), com reputação e cozinha curada (Wanderlog). Aparece em 3 roteiros simulados de Urubici. O `data:validate` passou a aceitar `picks` em `cuisine-curated.json`.
+- Conferido: 1027 testes, `eval:trips`, personas 190/190, typecheck, `data:validate`, `data:runtime`.
+
+### 16/12/2026 (3): Core Web Vitals em campo (local, sem deploy)
+
+Item 1 da lista de próximos passos (pedido do tech lead, desenho pré-aprovado). Detalhe em [desenho-d1-gravacao.md](desenho-d1-gravacao.md), seção 4.
+- `Vitals.tsx` no `RootDocument` mede LCP, INP, CLS e TTFB em toda página com o `web-vitals` do Next e manda para `/api/vitais`. O servidor guarda só faixa × tipo de página × celular/computador por dia (migration `0007_vitals.sql`, 13 meses). `npm run metrics` mostra p75 e % no "bom".
+- Por que não o Cloudflare Web Analytics, que já está ligado: é amostrado, não separa por tipo de página, conta os aparelhos internos e fica fora do nosso funil. Os dois convivem.
+- Custo: +4,3 KB gzip em todas as páginas (guia: de ~107 para ~111 KB), carregado depois da página. Um beacon por métrica (até 4 requisições ao Worker e 4 gravações no D1 por visita), longe da cota grátis.
+- Conferido: 5 testes novos (`vitals.test.ts`), 1026 testes no total, typecheck, `data:validate`, `next build`; ponta a ponta no D1 local com Chromium simulando Android. Em dev cada métrica conta 2 vezes (StrictMode roda o efeito duas vezes); em produção, não.
+- **Ao fazer o deploy:** antes, `npx wrangler d1 migrations apply roteirosc --remote`. Sem a tabela, a rota falha em silêncio e nada quebra.
+- Página de privacidade com o parágrafo "Velocidade do site".
 
 ### 15/12/2026: métricas zeradas (início da divulgação)
 
@@ -199,18 +334,18 @@ Pedido do tech lead: "se tivermos dúvidas, podemos remover… seguir com passei
   - Testes em `understand-es.test.ts`. As personas em português seguem em 190/190.
   - Conferido no Chrome headless: home → "Entendí así" → quiz em espanhol.
 - **Espanhol, o que falta:**
-  - **E2:** rascunhos `.es`, ou seja, motivos e descrições dos lugares e o nome e o motivo dos passeios pagos. Hoje o nome do programa aparece em português na oferta, por exemplo "Trilha guiada à Lagoinha do Leste".
+  - ~~**E2:** rascunhos `.es`~~: feito em 16/12/2026 (`es.json` e `npm run data:es`).
   - **E3:** origens AR/UY/PY, rotas, fronteira e câmbio.
   - Guias em espanhol.
   - Revisão de um nativo.
 - **Pendências desta sessão:**
   - Civitatis ainda em análise: ao aprovar, pôr `civitatis` em `affiliates.ts` e incluir os cartões das paradas em `anyPartner`.
-  - Estrutura de praia: perguntar ao CBMSC. O desenho em `docs/desenho-praias-estrutura.md` aguarda o ok do tech lead.
+  - Estrutura de praia: perguntar ao CBMSC. O desenho em `docs/desenho-praias-estrutura.md` foi aprovado em 16/12/2026; falta codificar.
   - Search Console: reler em 19/12.
   - **Risco em março de 2027:** um fechamento `reforma` vencido (Taboo Tiki Bar em 14/03, outros em 13/03) só sai do runtime no próximo `data:runtime`, e o teste de runtime desatualizado pode barrar a publicação diária. Antes dessas datas, rodar `npm run data:runtime` e commitar, ou reconferir as casas.
-  - Vista Nipô talvez duplique o Nipô Primavera (mesmo endereço na SC-401).
+  - ~~Vista Nipô talvez duplique o Nipô Primavera~~: resolvido em 16/12/2026 (duplicado escondido).
   - Casas novas de Itapema e Pomerode quase não entram, porque nenhuma versão tem base perto.
-  - Brava Sushi e Drummond ficam em Itajaí, mas aparecem como `praia-dos-amores`.
+  - ~~Brava Sushi e Drummond ficam em Itajaí, mas aparecem como `praia-dos-amores`~~: resolvido em 16/12/2026 (`outside-town.json`, e mais 92 casos em outras cidades).
 
 ### 14/12/2026 (3): casas bem avaliadas que faltavam
 
@@ -2549,7 +2684,7 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 
 ## 12. Pendências e próximos passos
 
-**Instagram automático (17/12/2026):** o tech lead grava `IG_ACCESS_TOKEN` e `IG_USER_ID` no GitHub; commit e push do módulo `src/social` e dos workflows quando ele pedir; o primeiro post confirma o redirect da release, o 3:4 e o rótulo de IA (ver `docs/desenho-publicacao-instagram.md`).
+**Instagram automático (17/12/2026):** no ar desde o carrossel de balneabilidade. Falta: conferir no app se o 3:4 saiu sem corte e confirmar o rótulo de IA (`is_ai_generated`) no primeiro reel (ver `docs/desenho-publicacao-instagram.md`).
 
 **Search Console (12/12/2026):**
 - 19/12: reler `npm run gsc` com o `seo-critic`. Meta: de 27 para 45+ indexadas e o Google voltando a rastrear as páginas antigas. Se o "último rastreio: nunca" não cair, segurar a fila de guias.
@@ -2584,6 +2719,12 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 - Urubici sem café colonial confirmado, e as degustações estão finas em todas as cidades (o "Incluir" mostra pouco). Curar mais cervejarias com visita, vinícolas de São Joaquim e cafés coloniais da serra e do Vale.
 
 **Ideias para próximas execuções (anotadas pelo tech lead):**
+- **Vídeos longos no YouTube (5–8 min, adiado em 16/12/2026):** o objetivo é tráfego para o canal, os guias e o app, sem monetização no começo.
+  - **Imagens:** quase não há drone de SC grátis. No Pixabay, filtrando pelo nome do lugar nas tags: Floripa 0 aéreos; BC, Penha e "Santa Catarina", 1–2 cada; as outras cidades, 0. O Pexels ficou sem conferir (API pausada) e o Commons sem resposta (bloqueou por excesso de requisições). O material bom está pago (Adobe, Pond5, Getty) ou com pilotos, pousadas e prefeituras. Caminho: parceria com autorização escrita para YouTube e redes.
+  - **Pareceres de 16/12:**
+    - `social-strategist`: gancho com o melhor drone e uma tensão; mapa do roteiro inteiro nos primeiros 30 s; um erro e uma correção por dia; custo resumido no começo; 5–6 min; um vídeo a cada 2 semanas; 3–4 Shorts recortados de cada um.
+    - `marketing-strategist`: piloto só depois do Carnaval, com no máximo 6–8 h, sem tirar horas dos guias; link `/v/` com `via=yt-<slug>`; parar se, depois de 2 vídeos e 8 semanas, houver menos de 300 cliques ou menos de 1% das visualizações virar clique.
+  - **Quando retomar:** primeiro buscar parceiros com clipes já gravados; depois um piloto de Floripa ("5 dias com família"), montado com ffmpeg e uma linha do tempo em JSON; Urubici no inverno no ar até abril. O Parna São Joaquim fica fora até o ICMBio responder.
 - **Guias e artigos em espanhol (adiado em 06/12/2026):** nada agora. Quando retomar: preparar o código (rota `/es/destinos`, `lang` no schema, `LANG_PAIRS` derivado das páginas, cota de 3/semana conjunta pt + es, testes de SEO para es) e só publicar com sinal da Argentina/Uruguai no Search Console. Coorte inicial de 5 guias escritos para o argentino, não traduzidos ("Florianópolis en auto desde Buenos Aires", playas, qué hacer, cuánto cuesta, Bombinhas); guias com roteiro ou preço dependem da E2 e da E3. Parecer de `seo-critic` + `marketing-strategist` no histórico de 06/12/2026.
 - **Cadastrar no Stay22 (05/12/2026):** plano B para a comissão da Booking, sem tráfego mínimo. Antes de ligar, conferir no painel o repasse (fontes de terceiros falam em 30%, a Stay22 fala em 4–25%), o saque mínimo (US$ 100?) e se aceita pessoa física no Brasil. Usar só o deep link no botão Booking (regra "o afiliado só troca o link"), nunca o script "Allez", que reescreve links e pesa no Core Web Vitals. Airbnb segue sem comissão (sem programa desde 2021).
 - **QR code em hotéis (05/12/2026):** quando existir o QR para pôr em hotéis e pousadas, quem começa o roteiro pelo QR já está no hotel. O roteiro deve ignorar a ida e a volta para casa (sem chegada, sem "quando sair de casa", sem volta no último dia), usar o próprio hotel como base (como o `hosp` do "Já tenho reserva") e tirar transporte de chegada do orçamento. Desenho a propor: parâmetro na URL do QR (ex.: `hotel=<slug>`), estado "já estou no destino" e a contagem de dias começando hoje.

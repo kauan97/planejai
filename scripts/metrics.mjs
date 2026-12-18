@@ -87,3 +87,36 @@ const guides = run(`SELECT via, SUM(n) AS n FROM events WHERE event='guia' AND d
 console.log("\nGuias visitados vindos do Instagram (28 dias):");
 if (guides.length === 0) console.log("  nenhum ainda");
 else for (const r of guides) console.log(`  ${r.via.padEnd(24)} ${r.n}`);
+
+// Core Web Vitals in the field (table vitals, 16/12/2026): p75 per page type and device in 28 days, the number Google
+// ranks by, and the share of page loads within Google's "good". The p75 is the upper bound of its bucket ("≤ 2500").
+// Targets (CLAUDE.md): LCP < 2000 ms, INP < 200 ms, CLS < 0.05.
+const GOOD = { LCP: 2500, INP: 200, CLS: 0.1, TTFB: 800 };
+try {
+  const rows = run(`SELECT metric, page, device, upto, SUM(n) AS n FROM vitals WHERE day >= date('now','-28 day') GROUP BY metric, page, device, upto ORDER BY upto`);
+  console.log("\nCore Web Vitals em campo (28 dias; p75 e % dentro do \"bom\" do Google):");
+  if (!rows.length) console.log("  sem dados ainda");
+  const groups = new Map();
+  for (const r of rows) {
+    const key = `${r.page}|${r.device}`;
+    if (!groups.has(key)) groups.set(key, {});
+    (groups.get(key)[r.metric] ??= []).push(r);
+  }
+  const LAST = { LCP: 10000, INP: 1000, CLS: 0.5, TTFB: 3000 };
+  const fmt = (m, v) => (v >= 1e9 ? `>${m === "CLS" ? LAST[m] : `${LAST[m]} ms`}` : `≤${m === "CLS" ? v : `${v} ms`}`);
+  for (const [key, metrics] of [...groups].sort()) {
+    const [page, device] = key.split("|");
+    const cells = ["LCP", "INP", "CLS", "TTFB"].map((m) => {
+      const buckets = metrics[m];
+      if (!buckets) return `${m} –`;
+      const total = buckets.reduce((a, b) => a + b.n, 0);
+      let cum = 0;
+      const p75 = buckets.find((b) => (cum += b.n) >= 0.75 * total).upto;
+      const good = buckets.filter((b) => b.upto <= GOOD[m]).reduce((a, b) => a + b.n, 0);
+      return `${m} ${fmt(m, p75)} (${Math.round((100 * good) / total)}% bom, n=${total})`;
+    });
+    console.log(`  ${page.padEnd(9)} ${device.padEnd(10)} ${cells.join("  ")}`);
+  }
+} catch {
+  console.log("\n(vitals ainda não existe neste banco: rode as migrations)");
+}

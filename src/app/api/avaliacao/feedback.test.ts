@@ -15,6 +15,7 @@ describe("/api/avaliacao (Esse roteiro ajudou?)", () => {
       linkCode: "dDXpNPH",
       via: "tela",
       sinal: null,
+      rid: null,
     });
     expect(readFeedback({ nota: 4, via: "tela", destino: "bombinhas", sinal: "share" }, h(), HOST)?.sinal).toBe("share");
     expect(readFeedback({ nota: 4, via: "tela", destino: "bombinhas", sinal: "hack" }, h(), HOST)?.sinal).toBeNull();

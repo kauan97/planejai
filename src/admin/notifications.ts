@@ -1,0 +1,100 @@
+/**
+ * The bell of /admin (tech lead, 18/12/2026: "see if we are growing without running commands"). It joins:
+ * - the Claude's deliveries not opened yet (social_activity);
+ * - the site's interactions (admin_feed: ratings, guide likes, place reports, milestones), one row per thing per day;
+ * - yesterday's summary (itineraries, PDFs, saves), once, until opened;
+ * - a health alert when no funnel event arrived for 2 days (the site stopped measuring, or nobody came).
+ * Each item opens through /admin/ir/<key>, which marks it seen and goes to the right screen.
+ */
+import type { D1Db } from "./store";
+
+export type BellKind = "entrega" | "avaliacao" | "curtida" | "reporte" | "marco" | "resumo" | "saude";
+export type BellItem = { key: string; kind: BellKind; title: string; detail?: string; at: string; count?: number; low?: boolean };
+
+const yesterday = (now: Date) => new Date(now.getTime() - 86_400_000).toISOString().slice(0, 10);
+
+export async function loadBell(db: D1Db, now: Date): Promise<BellItem[]> {
+  const items: BellItem[] = [];
+  const deliveries = (
+    await db
+      .prepare("SELECT id, post_id, revision, kind, target, created_at FROM social_activity WHERE actor = 'claude' AND seen_at IS NULL ORDER BY id DESC LIMIT 20")
+      .bind()
+      .all<{ id: number; post_id: string; revision: number; kind: string; target: string | null; created_at: string }>()
+  ).results;
+  for (const d of deliveries) {
+    items.push({
+      key: `c${d.id}`,
+      kind: "entrega",
+      title: d.kind === "criado" ? `Post novo para revisar: ${d.post_id}` : `Revisão ${d.revision} pronta: ${d.post_id}`,
+      detail: d.target ? `Mudou: ${d.target}` : undefined,
+      at: d.created_at,
+    });
+  }
+  const feed = await db
+    .prepare("SELECT id, kind, n, title, detail, updated_at FROM admin_feed WHERE seen_at IS NULL ORDER BY updated_at DESC LIMIT 30")
+    .bind()
+    .all<{ id: number; kind: BellKind; n: number; title: string; detail: string | null; updated_at: string }>()
+    .then((r) => r.results)
+    .catch(() => []);
+  for (const f of feed) {
+    const low = f.kind === "avaliacao" && /Avaliação [1-3]★/.test(f.title);
+    items.push({ key: `f${f.id}`, kind: f.kind, title: f.title, detail: f.detail ?? undefined, at: f.updated_at, count: f.n > 1 ? f.n : undefined, ...(low ? { low } : {}) });
+  }
+
+  const day = yesterday(now);
+  const seenSummary = await db.prepare("SELECT value FROM admin_state WHERE key = 'resumo_visto'").bind().first<{ value: string }>().catch(() => null);
+  if (seenSummary?.value !== day) {
+    const ev = (await db.prepare("SELECT event, SUM(n) AS n FROM events WHERE day = ?1 GROUP BY event").bind(day).all<{ event: string; n: number }>()).results;
+    const n = (e: string) => ev.find((r) => r.event === e)?.n ?? 0;
+    if (ev.length) {
+      items.push({
+        key: `r${day}`,
+        kind: "resumo",
+        title: `Ontem: ${n("roteiro")} roteiro${n("roteiro") === 1 ? "" : "s"}, ${n("pdf")} PDF${n("pdf") === 1 ? "" : "s"}`,
+        detail: `${n("inicio")} começaram · ${n("compartilhar")} compartilharam · ${n("salvar")} salvaram · ${n("reserva")} cliques de reserva`,
+        at: `${day}T23:59:00.000Z`,
+      });
+    }
+  }
+  const last = await db.prepare("SELECT MAX(day) AS d FROM events").bind().first<{ d: string | null }>();
+  if (last?.d && last.d < yesterday(new Date(now.getTime() - 86_400_000))) {
+    items.push({ key: "h", kind: "saude", title: `Nenhum evento do site desde ${last.d.split("-").reverse().join("/")}`, detail: "O site parou de medir ou ninguém entrou. Confira o deploy e o /api/evento.", at: now.toISOString() });
+  }
+  // A low rating (the actionable one) and the health alert go first; the rest newest first.
+  const rank = (i: BellItem) => (i.kind === "saude" ? 2 : i.low ? 1 : 0);
+  return items.sort((a, b) => rank(b) - rank(a) || b.at.localeCompare(a.at));
+}
+
+/** Where a bell item leads, after being marked seen (/admin/ir/<key>). */
+export async function openBellItem(db: D1Db, key: string, now: Date): Promise<string> {
+  const at = now.toISOString();
+  if (/^c\d+$/.test(key)) {
+    const a = await db.prepare("SELECT post_id, revision FROM social_activity WHERE id = ?1").bind(Number(key.slice(1))).first<{ post_id: string; revision: number }>();
+    if (!a) return "/admin";
+    await db.prepare("UPDATE social_activity SET seen_at = ?1 WHERE post_id = ?2 AND actor = 'claude' AND seen_at IS NULL").bind(at, a.post_id).run();
+    return `/admin/post/${a.post_id}?rev=${a.revision}#historico`;
+  }
+  if (/^f\d+$/.test(key)) {
+    const f = await db.prepare("SELECT kind, href FROM admin_feed WHERE id = ?1").bind(Number(key.slice(1))).first<{ kind: string; href: string | null }>();
+    await db.prepare("UPDATE admin_feed SET seen_at = ?1 WHERE id = ?2").bind(at, Number(key.slice(1))).run();
+    if (f?.href?.startsWith("/admin")) return f.href;
+    if (f?.kind === "curtida") return "/admin/interacoes#guias";
+    if (f?.kind === "reporte") return "/admin/interacoes#reportes";
+    return "/admin/interacoes";
+  }
+  if (/^r\d{4}-\d{2}-\d{2}$/.test(key)) {
+    await db.prepare("INSERT INTO admin_state (key, value) VALUES ('resumo_visto', ?1) ON CONFLICT (key) DO UPDATE SET value = excluded.value").bind(key.slice(1)).run();
+    return "/admin/metricas";
+  }
+  return "/admin/metricas";
+}
+
+export async function markBellSeen(db: D1Db, now: Date): Promise<void> {
+  const at = now.toISOString();
+  await db.prepare("UPDATE social_activity SET seen_at = ?1 WHERE actor = 'claude' AND seen_at IS NULL").bind(at).run();
+  await db.prepare("UPDATE admin_feed SET seen_at = ?1 WHERE seen_at IS NULL").bind(at).run();
+  await db
+    .prepare("INSERT INTO admin_state (key, value) VALUES ('resumo_visto', ?1) ON CONFLICT (key) DO UPDATE SET value = excluded.value")
+    .bind(yesterday(now))
+    .run();
+}

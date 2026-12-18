@@ -8,6 +8,21 @@ const nextConfig: NextConfig = {
   experimental: { inlineCss: true },
   // Dev only: lets a phone on the home network open `next dev` (http://<LAN IP>:3000) for testing.
   allowedDevOrigins: ["192.168.*.*", "10.*.*.*"],
+  // Admin panel (docs/desenho-painel-admin.md): never indexed, cached, framed or leaked by Referer to other sites.
+  async headers() {
+    return [
+      {
+        source: "/admin/:path*", // also matches /admin itself
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Cache-Control", value: "no-store" },
+          { key: "X-Frame-Options", value: "DENY" },
+          // same-origin, not no-referrer: with no-referrer Chrome sends `Origin: null` on form posts, and sameOrigin() refuses them.
+          { key: "Referrer-Policy", value: "same-origin" },
+        ],
+      },
+    ];
+  },
   // The tool left /prototipo on 01/12/2026: old shared links keep working (301, query string kept).
   async redirects() {
     const moved: [string, string][] = [

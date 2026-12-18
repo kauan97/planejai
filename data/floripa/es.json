@@ -1,0 +1,1921 @@
+{
+ "drafts": {
+  "a-fabrica-working-bar": {
+   "of": "034c2ee3",
+   "why": "Pub en el centro, abierto de martes a sábado a la noche (a confirmar).",
+   "description": null
+  },
+  "acor": {
+   "of": "9a0d237b",
+   "why": "Cocina regional en Pântano do Sul, pueblo de pescadores en el sur de la isla.",
+   "description": null
+  },
+  "acores-bar-e-restaurante": {
+   "of": "add04352",
+   "why": "Bar y restaurante en Santo Antônio de Lisboa, antiguo pueblo azoriano a orillas de la bahía norte.",
+   "description": null
+  },
+  "acqua-plage": {
+   "of": "dfffc81e",
+   "why": "Restaurante en Jurerê, uno de los balnearios más sofisticados del norte de la isla.",
+   "description": null
+  },
+  "al-baleeira": {
+   "of": "8eca0a5b",
+   "why": "Pescados y mariscos en Lagoa da Conceição.",
+   "description": null
+  },
+  "alexandria-burger-floripa-continente": {
+   "of": "2c3462d5",
+   "why": "Hamburguesería en Abraão, en el continente.",
+   "description": null
+  },
+  "allegro": {
+   "of": "6f486e36",
+   "why": "Pizzería en Lagoa da Conceição.",
+   "description": null
+  },
+  "amassa-massas-e-drinks": {
+   "of": "27cd10d5",
+   "why": "Pastas y yakisoba con coctelería en el centro, abierto solo a la noche.",
+   "description": null
+  },
+  "amo-cafe-vegano": {
+   "of": "e061414a",
+   "why": "Café 100% vegano en Trindade.",
+   "description": null
+  },
+  "amo-floripa-cafe-e-bar": {
+   "of": "9e94eef2",
+   "why": "Café y bar en el centro, abierto de 8 a 23:30 (a confirmar), con mesas al aire libre.",
+   "description": null
+  },
+  "aquarium-sushi-lounge": {
+   "of": "588c1922",
+   "why": "Lugar de sushi en Rio Vermelho.",
+   "description": null
+  },
+  "armada-cervejeira": {
+   "of": "d23690d5",
+   "why": "Cervecería en Santa Mônica.",
+   "description": null
+  },
+  "armazem-rita-maria": {
+   "of": "4bcede22",
+   "why": "Pizza, hamburguesas y pastas en el centro.",
+   "description": null
+  },
+  "art-s-gastronomia": {
+   "of": "3d751ef2",
+   "why": "Local gastronómico en el centro.",
+   "description": null
+  },
+  "artesano-pizza-bar-santa-monica": {
+   "of": "8fc76a47",
+   "why": "Pizzería con cervecería en Santa Mônica, abierta a la noche.",
+   "description": null
+  },
+  "asahi": {
+   "of": "f9d16eb7",
+   "why": "Cocina japonesa en Balneário do Estreito, en el continente.",
+   "description": null
+  },
+  "baita-boteco": {
+   "of": "9a5e54a9",
+   "why": "Bodegón en Coqueiros con hamburguesas y parrilla, abierto todo el día (a confirmar).",
+   "description": null
+  },
+  "balakas": {
+   "of": "8744e69f",
+   "why": "Hamburguesería en Córrego Grande.",
+   "description": null
+  },
+  "balcao-mane": {
+   "of": "272b2076",
+   "why": "Bar en el centro abierto de día (a confirmar).",
+   "description": null
+  },
+  "bar-da-alfandega": {
+   "of": "b281a302",
+   "why": "Bar en el centro histórico, cerca del Mercado Público.",
+   "description": null
+  },
+  "bar-da-santinha": {
+   "of": "492eff35",
+   "why": "Bar en Santa Mônica, con mesas al aire libre.",
+   "description": null
+  },
+  "bar-da-trilha": {
+   "of": "ac5c9189",
+   "why": "Bar en el extremo sur de Ribeirão da Ilha, para una pausa en el camino.",
+   "description": null
+  },
+  "bar-deraiz": {
+   "of": "b2b454d9",
+   "why": "Bar en Lagoa da Conceição.",
+   "description": null
+  },
+  "bar-do-eloi": {
+   "of": "6353fa2a",
+   "why": "Bar de mariscos en el centro, abierto de día (a confirmar).",
+   "description": null
+  },
+  "bar-do-klebinho": {
+   "of": "143c3287",
+   "why": "Bar en Costa da Lagoa, comunidad a orillas de la Lagoa da Conceição.",
+   "description": null
+  },
+  "bar-do-nico": {
+   "of": "e6e413ef",
+   "why": "Bar en Barra da Lagoa, pueblo de pescadores en el este de la isla.",
+   "description": null
+  },
+  "barco-pirata-da-ponte-hercilio-luz": {
+   "of": "ca58ac43",
+   "why": "Día entero en barco por las bahías de la isla, saliendo del muelle bajo el puente Hercílio Luz, con paradas para bañarse.",
+   "description": null
+  },
+  "barra-beach-bar": {
+   "of": "31247567",
+   "why": "Bar de playa en Barra da Lagoa.",
+   "description": null
+  },
+  "barraco-da-mole": {
+   "of": "ae221b2d",
+   "why": "Pescados y mariscos en Barra da Lagoa, pueblo de pescadores en el este de la isla.",
+   "description": null
+  },
+  "barracuda-restaurante": {
+   "of": "c2e6faa4",
+   "why": "Pescados y mariscos en Lagoa da Conceição, plato típico de la isla.",
+   "description": null
+  },
+  "bauru-da-ilha": {
+   "of": "cc63ebd3",
+   "why": "Sándwiches y cocina brasileña en Ingleses.",
+   "description": null
+  },
+  "bayer-bier-ponte": {
+   "of": "4522a6cd",
+   "why": "Pub en el centro, abierto todos los días de 10 a 24 h (a confirmar), con mesas al aire libre.",
+   "description": null
+  },
+  "beer-boss": {
+   "of": "1810d8cc",
+   "why": "Bar de cervezas en el centro, abierto de día (a confirmar).",
+   "description": null
+  },
+  "bella-pizza": {
+   "of": "749d307c",
+   "why": "Pizzería en Coqueiros, en el continente.",
+   "description": null
+  },
+  "bendita-cucina-italiana": {
+   "of": "541c8a16",
+   "why": "Cocina italiana en Abraão, en el continente.",
+   "description": null
+  },
+  "bistro-varanda": {
+   "of": "54d475a2",
+   "why": "Cocina portuguesa en Córrego Grande.",
+   "description": null
+  },
+  "blues-velvet": {
+   "of": "9cae4dcf",
+   "why": "Bar nocturno en el centro, abierto los martes y de viernes a domingo hasta la madrugada (a confirmar).",
+   "description": null
+  },
+  "boka-s": {
+   "of": "7b79f60f",
+   "why": "Pescados y mariscos en Cachoeira do Bom Jesus, con mesas al aire libre.",
+   "description": null
+  },
+  "boka-s-iii": {
+   "of": "6ccc8794",
+   "why": "Pescados y mariscos en Balneário do Estreito, en el continente.",
+   "description": null
+  },
+  "bolha-s": {
+   "of": "4aa802aa",
+   "why": "Pescados y mariscos en Coqueiros, con mesas al aire libre y abierto hasta tarde.",
+   "description": null
+  },
+  "bom-garfo": {
+   "of": "7588972a",
+   "why": "Cocina regional en Trindade.",
+   "description": null
+  },
+  "bombordo": {
+   "of": "2279c3ce",
+   "why": "Restaurante en Ingleses, en el norte de la isla.",
+   "description": null
+  },
+  "boteco-bacana": {
+   "of": "4f39feb0",
+   "why": "Bodegón en Santa Mônica, sobre la Avenida Madre Benvenuta.",
+   "description": null
+  },
+  "boteco-cascaes": {
+   "of": "92ca02d9",
+   "why": "Bodegón en el centro abierto de día (a confirmar).",
+   "description": null
+  },
+  "boteco-ze-mane": {
+   "of": "b1711f58",
+   "why": "Bodegón con mesas al aire libre en Coqueiros, abierto a la noche de martes a domingo.",
+   "description": null
+  },
+  "botequim-floripa": {
+   "of": "0b586987",
+   "why": "Bodegón sobre la Avenida Rio Branco, en el centro.",
+   "description": null
+  },
+  "boutique-da-carne": {
+   "of": "371364df",
+   "why": "Casa de carnes en Santa Mônica.",
+   "description": null
+  },
+  "box-32": {
+   "of": "3881aa84",
+   "why": "Bar en el centro abierto de día, cerrado los domingos (a confirmar).",
+   "description": null
+  },
+  "bugio-trindade-bar": {
+   "of": "b326194a",
+   "why": "Bar en Trindade, barrio universitario cerca de la UFSC.",
+   "description": null
+  },
+  "bulegreen": {
+   "of": "3857a97e",
+   "why": "Restaurante en Coqueiros, en el continente.",
+   "description": null
+  },
+  "bunker-22": {
+   "of": "3ff9a058",
+   "why": "Bar en Carvoeira, abierto de miércoles a viernes hasta las 3 h (a confirmar).",
+   "description": null
+  },
+  "buono-beach-restaurante": {
+   "of": "28e63905",
+   "why": "Pescados y mariscos en Cachoeira do Bom Jesus, en el norte de la isla.",
+   "description": null
+  },
+  "by-cuca": {
+   "of": "5fe938d6",
+   "why": "Pescados y mariscos en Coqueiros, con reserva.",
+   "description": null
+  },
+  "cachoeira-da-carabina": {
+   "of": "7b16a09a",
+   "why": "Cascada en el sur de la isla, en la zona de Pântano do Sul.",
+   "description": null
+  },
+  "cafe-cultura": {
+   "of": "74dcb233",
+   "why": "Café con tortas y desayunos en Lagoa da Conceição.",
+   "description": null
+  },
+  "cafe-de-la-musique": {
+   "of": "0031a96e",
+   "why": "Local en Jurerê Internacional, balneario sofisticado del norte de la isla.",
+   "description": null
+  },
+  "cafe-del-mar": {
+   "of": "97d36e91",
+   "why": "Cafetería en el centro.",
+   "description": null
+  },
+  "cafe-deliciass-da-lu": {
+   "of": "4b2deb3b",
+   "why": "Café en Santo Antônio de Lisboa, barrio de colonización azoriana.",
+   "description": null
+  },
+  "cafeteria-53": {
+   "of": "8ae143bd",
+   "why": "Cafetería en el centro, abierta todos los días.",
+   "description": null
+  },
+  "cafeteria-mo": {
+   "of": "ed6ee5b5",
+   "why": "Cafetería sobre la ruta de Rio Vermelho, camino al este y al norte de la isla.",
+   "description": null
+  },
+  "caminho-da-gurita": {
+   "of": "60b05ef1",
+   "why": "Antiguo camino en el Parque Municipal de la Lagoa do Peri, bordeando la laguna hasta una cascada.",
+   "description": "Antiguo camino en el Parque Municipal de la Lagoa do Peri que bordea la laguna y lleva a una cascada del parque."
+  },
+  "caminho-do-sertao-do-ribeirao": {
+   "of": "caecb849",
+   "why": "Sendero en el interior del sur de la isla, en la zona de Sertão do Ribeirão.",
+   "description": null
+  },
+  "caminho-dos-pescadores": {
+   "of": "f6174cd0",
+   "why": "Sendero costero en el este de la isla, entre Praia Mole y Barra da Lagoa.",
+   "description": null
+  },
+  "canas-verde-bar-e-restaurante": {
+   "of": "ae221b2d",
+   "why": "Pescados y mariscos en Barra da Lagoa, pueblo de pescadores en el este de la isla.",
+   "description": null
+  },
+  "canhoes-de-naufragados": {
+   "of": "2ee54355",
+   "why": "Cañones históricos en Naufragados, en el extremo sur de la isla.",
+   "description": null
+  },
+  "capela-do-divino-espirito-santo": {
+   "of": "ee8b1052",
+   "why": "Capilla histórica en la Praça Getúlio Vargas, en el centro.",
+   "description": null
+  },
+  "casa-da-alfandega": {
+   "of": "d29ed68f",
+   "why": "Edificio histórico del centro que alberga la galería de artesanías del estado.",
+   "description": null
+  },
+  "casa-da-literatura-catarinense-poeta-cruz-e-sousa": {
+   "of": "b598c01d",
+   "why": "Espacio cultural del estado dedicado a la literatura de Santa Catarina, en el centro.",
+   "description": null
+  },
+  "casa-da-memoria-annita-hoepcke-da-silva": {
+   "of": "d49c871c",
+   "why": "Museo de la memoria de la ciudad en el centro, abierto a la tarde los días hábiles.",
+   "description": null
+  },
+  "casarao-e-engenho-dos-andrades": {
+   "of": "1bd1c074",
+   "why": "Casona e ingenio de 1860 en el Caminho dos Açores, en Santo Antônio de Lisboa.",
+   "description": null
+  },
+  "catedral-metropolitana": {
+   "of": "a96b2920",
+   "why": "Iglesia histórica en lo alto de la Praça XV, en el centro.",
+   "description": "Iglesia en Florianópolis, en el centro histórico."
+  },
+  "celula-showcase": {
+   "of": "d3219dc3",
+   "why": "Boliche en João Paulo, sobre la Rodovia João Paulo.",
+   "description": null
+  },
+  "centro-social-da-cerveja": {
+   "of": "cfcdd42b",
+   "why": "Pub en Carvoeira, abierto al mediodía y a la noche de lunes a sábado (a confirmar).",
+   "description": null
+  },
+  "cervejaria-acoriana": {
+   "of": "84f4b6c4",
+   "why": "Cervecería en Alto Ribeirão, en el sur de la isla.",
+   "description": null
+  },
+  "cheers": {
+   "of": "5d1f6a2e",
+   "why": "Pizzería con mesas al aire libre en Canasvieiras.",
+   "description": null
+  },
+  "chefs-restaurantes": {
+   "of": "1164dfc7",
+   "why": "Parrilla, hamburguesas y cocina argentina en Cachoeira do Bom Jesus.",
+   "description": null
+  },
+  "chez-cris-cafe-e-bistro": {
+   "of": "96310928",
+   "why": "Café y bistró en el centro, con tés y platos internacionales.",
+   "description": null
+  },
+  "chopp-do-gus": {
+   "of": "72d7804a",
+   "why": "Cervecería en Córrego Grande, abierta de martes a domingo hasta las 2 h (a confirmar).",
+   "description": null
+  },
+  "chopp-do-mercado": {
+   "of": "86a563f5",
+   "why": "Cervecería en el Mercado Público, abierta de día (a confirmar).",
+   "description": null
+  },
+  "chuleta-na-tabua": {
+   "of": "3d825940",
+   "why": "Parrilla en Itacorubi.",
+   "description": null
+  },
+  "churrascaria-4-irmaos": {
+   "of": "411d46ba",
+   "why": "Parrilla en Carianos, cerca del aeropuerto.",
+   "description": null
+  },
+  "churrascaria-ataliba": {
+   "of": "85832ef7",
+   "why": "Parrilla en Monte Verde.",
+   "description": null
+  },
+  "churrascaria-riosulense": {
+   "of": "17d82d25",
+   "why": "Parrilla en Balneário do Estreito, en el continente.",
+   "description": null
+  },
+  "cia-sucos-centro": {
+   "of": "6b3bfdf7",
+   "why": "Jugos y café en el centro, para una pausa rápida.",
+   "description": null
+  },
+  "colher-de-pau": {
+   "of": "027caea6",
+   "why": "Pescados y mariscos en el centro, práctico para almorzar en el paseo a pie.",
+   "description": null
+  },
+  "comdonuts": {
+   "of": "18f0b1c9",
+   "why": "Donas y café con mesas al aire libre en Córrego Grande.",
+   "description": null
+  },
+  "confraria-chopp-da-ilha": {
+   "of": "e6160f9c",
+   "why": "Cervecería en el centrito de Lagoa da Conceição.",
+   "description": null
+  },
+  "container-bar": {
+   "of": "7f727622",
+   "why": "Bar en contenedor en Pantanal, con mesas al aire libre.",
+   "description": null
+  },
+  "coracao-de-mae": {
+   "of": "5f75aab0",
+   "why": "Pescados y mariscos en Costa da Lagoa, comunidad a orillas de la Lagoa da Conceição.",
+   "description": null
+  },
+  "costillas-grill-costelaria": {
+   "of": "8f6a5225",
+   "why": "Costillar en Canasvieiras, con carnes y comida brasileña.",
+   "description": null
+  },
+  "cronopio-parrilla": {
+   "of": "7b335a2a",
+   "why": "Parrilla argentina en Rio Tavares, con hamburguesas y mesas al aire libre.",
+   "description": null
+  },
+  "d-grillos": {
+   "of": "2126457e",
+   "why": "Pizzería en Itaguaçu, en el continente.",
+   "description": null
+  },
+  "deck-6": {
+   "of": "b5fb4ebb",
+   "why": "Comida brasileña en Barra da Lagoa.",
+   "description": null
+  },
+  "delicias-da-freguesia": {
+   "of": "7fe9f641",
+   "why": "Café con dulces portugueses en el pueblo de Ribeirão da Ilha, de colonización azoriana.",
+   "description": null
+  },
+  "delicias-portuguesas": {
+   "of": "78c33800",
+   "why": "Cocina regional y portuguesa en el centro.",
+   "description": null
+  },
+  "desembargador-bar": {
+   "of": "b1d33ee1",
+   "why": "Pub en Carvoeira, abierto todas las noches (a confirmar).",
+   "description": null
+  },
+  "dib-mussi": {
+   "of": "4b4760ff",
+   "why": "Pizzería en el centro.",
+   "description": null
+  },
+  "didge-steakhouse-pub": {
+   "of": "38b68c9d",
+   "why": "Pub con carnes (steakhouse) en el centro.",
+   "description": null
+  },
+  "doctor-julio-pub": {
+   "of": "0faf9b62",
+   "why": "Pub en Ratones, en el interior del norte de la isla.",
+   "description": null
+  },
+  "don-mario-parrilla-y-bar": {
+   "of": "2426ca27",
+   "why": "Parrilla y bar en Itacorubi.",
+   "description": null
+  },
+  "dona-tita": {
+   "of": "d1715a39",
+   "why": "Confitería y restaurante en el centro.",
+   "description": "Confitería y restaurante en el centro de Florianópolis."
+  },
+  "donna-jurere-internacional": {
+   "of": "fabe26c4",
+   "why": "Restaurante en Jurerê Internacional, balneario sofisticado del norte de la isla.",
+   "description": null
+  },
+  "doshirakorea": {
+   "of": "e0526d4f",
+   "why": "Cocina coreana en el centro, con opciones vegetarianas y mesas al aire libre.",
+   "description": null
+  },
+  "eatsy-restaurante-e-cafeteria": {
+   "of": "077d3cff",
+   "why": "Restaurante y cafetería en Santa Mônica.",
+   "description": null
+  },
+  "ecomuseu-do-ribeirao-da-ilha": {
+   "of": "83b7258b",
+   "why": "Museo en Ribeirão da Ilha, barrio de colonización azoriana en el sur de la isla.",
+   "description": null
+  },
+  "el-chicano-pocket-floripa": {
+   "of": "474761f9",
+   "why": "Cocina mexicana en el centro, con opciones veganas y vegetarianas.",
+   "description": null
+  },
+  "emporio-bocaiuva": {
+   "of": "1039ed09",
+   "why": "Almacén y bar en el centro.",
+   "description": null
+  },
+  "entre-cortes": {
+   "of": "f718951e",
+   "why": "Restaurante en Itaguaçu, en el continente.",
+   "description": null
+  },
+  "espaco-nutrir-restaurante-vegano-e-cafe": {
+   "of": "1c95efbc",
+   "why": "Restaurante y café 100% vegano en Córrego Grande.",
+   "description": null
+  },
+  "espaco-vila-verde": {
+   "of": "05cce427",
+   "why": "Cocina portuguesa en Costa da Lagoa, comunidad a orillas de la Lagoa da Conceição.",
+   "description": null
+  },
+  "estacao": {
+   "of": "8a176f35",
+   "why": "Restaurante de mediodía en el centro, abierto todos los días.",
+   "description": null
+  },
+  "fairyland-cupcakes": {
+   "of": "91b2bd62",
+   "why": "Café de cupcakes en el Caminho dos Açores, en Santo Antônio de Lisboa.",
+   "description": null
+  },
+  "familia-tagliari": {
+   "of": "c2048b82",
+   "why": "Restaurante de mediodía en el centro.",
+   "description": null
+  },
+  "flamenguinho": {
+   "of": "3bc69ddd",
+   "why": "Hamburguesería en Pântano do Sul.",
+   "description": null
+  },
+  "flor-da-ilha": {
+   "of": "f36b5ea6",
+   "why": "Restaurante y almacén en Campeche.",
+   "description": "Restaurante y almacén en Campeche."
+  },
+  "floripizza": {
+   "of": "63ce2a91",
+   "why": "Pizzería en Capoeiras, en el continente.",
+   "description": null
+  },
+  "forneria-catarina-centro": {
+   "of": "4b4760ff",
+   "why": "Pizzería en el centro.",
+   "description": null
+  },
+  "fortaleza-de-nossa-senhora-da-conceicao-de-aracatuba": {
+   "of": "20b0555a",
+   "why": "Ruinas de una fortaleza de 1742 en el extremo sur de la isla, protegidas como patrimonio.",
+   "description": "Ruinas de una fortaleza de 1742 en el sur de la isla, registrada como patrimonio en Wikidata."
+  },
+  "fortaleza-de-santo-antonio-de-ratones": {
+   "of": "66901ac5",
+   "why": "Fortaleza histórica en la bahía norte, con artículo en Wikipedia.",
+   "description": null
+  },
+  "fortaleza-de-sao-jose-da-ponta-grossa": {
+   "of": "03d471c6",
+   "why": "Fuerte colonial en Praia do Forte, en el norte de la isla, que funciona como museo.",
+   "description": "Fuerte en Santa Catarina, en Praia do Forte, en el norte de la isla."
+  },
+  "forte-santana": {
+   "of": "a6795210",
+   "why": "Fuerte histórico en el centro, a orillas de la bahía norte.",
+   "description": null
+  },
+  "free-tour-centro-de-florianopolis": {
+   "of": "4cda483c",
+   "why": "Caminata guiada por el centro histórico, en grupo chico; al final, cada uno deja la propina que le parezca justa.",
+   "description": null
+  },
+  "freguesia-bar-e-restaurante": {
+   "of": "d554d74c",
+   "why": "Bar y restaurante en Santo Antônio de Lisboa, pueblo de colonización azoriana.",
+   "description": null
+  },
+  "fundacao-hassis": {
+   "of": "96444c88",
+   "why": "Museo dedicado al artista Hassis, en Itaguaçu, en el continente.",
+   "description": null
+  },
+  "go-coffee-carvoeira": {
+   "of": "1a840f8e",
+   "why": "Cafetería con mesas al aire libre en Carvoeira.",
+   "description": null
+  },
+  "gran-cigar-lounge-majestic-hotel": {
+   "of": "591b5444",
+   "why": "Tabaquería y bar de tragos junto al Majestic Palace Hotel, en la Beira-Mar Norte.",
+   "description": "Espacio para amantes de los habanos y los tragos, junto al Majestic Palace Hotel."
+  },
+  "guacamole": {
+   "of": "a5fd487d",
+   "why": "Cocina mexicana en la Beira-Mar Norte, en el centro.",
+   "description": null
+  },
+  "hang-out-gastro-pub": {
+   "of": "1f56e6d4",
+   "why": "Gastropub en Santa Mônica, abierto de la tarde a la noche.",
+   "description": null
+  },
+  "hemera-vibes": {
+   "of": "491037f1",
+   "why": "Bar en Carvoeira, abierto de lunes a sábado (a confirmar), con mesas al aire libre.",
+   "description": null
+  },
+  "herois-da-pizza": {
+   "of": "c279849b",
+   "why": "Pizza libre en Coqueiros, buena para familias con chicos.",
+   "description": null
+  },
+  "hitoshi": {
+   "of": "0950f591",
+   "why": "Lugar de sushi en Lagoa da Conceição.",
+   "description": null
+  },
+  "ichiro": {
+   "of": "3657595f",
+   "why": "Lugar de sushi en Santa Mônica.",
+   "description": null
+  },
+  "ilha-de-anhatomirim": {
+   "of": "b77d0457",
+   "why": "Fortaleza de Santa Cruz, del siglo XVIII, en una isla de la bahía norte, abierta a visitas por la UFSC.",
+   "description": "Fortaleza de Santa Cruz, administrada por la UFSC, que vende la entrada anticipada aparte del barco; la goleta sale del muelle de Canasvieiras."
+  },
+  "ilha-do-campeche": {
+   "of": "8cef036d",
+   "why": "Agua cristalina y senderos con inscripciones rupestres, a unos 30 min en barco.",
+   "description": "Isla de visita controlada, con cupo diario y autorización individual que se saca en el sitio de la municipalidad; los barcos salen de Armação, Barra da Lagoa y Campeche."
+  },
+  "ilhas-de-jurere": {
+   "of": "acd832c6",
+   "why": "Restaurante con mesas al aire libre en Jurerê.",
+   "description": null
+  },
+  "ilhota-das-ostras": {
+   "of": "e72300ab",
+   "why": "Pescados y mariscos en Ribeirão da Ilha, la principal zona de cultivo de ostras de la ciudad.",
+   "description": null
+  },
+  "jardim-botanico-de-florianopolis": {
+   "of": "fdd0ab63",
+   "why": "Jardín botánico en Itacorubi, con entrada gratis (a confirmar).",
+   "description": null
+  },
+  "jazzinn": {
+   "of": "edc3e654",
+   "why": "Bar de jazz en el centro inspirado en los bares de hotel de Chicago.",
+   "description": "Bar inspirado en los bares de hotel de Chicago, con noches de jazz en vivo."
+  },
+  "john-bull-layback": {
+   "of": "ddb54eb4",
+   "why": "Boliche sobre la Avenida das Rendeiras, en Lagoa da Conceição.",
+   "description": null
+  },
+  "jun": {
+   "of": "3d59633c",
+   "why": "Lugar de sushi en Coqueiros, en el continente.",
+   "description": null
+  },
+  "jurere": {
+   "of": "29bd1161",
+   "why": "Playa de arena en el norte de la isla, mirando a la bahía norte.",
+   "description": "Playa de arena del barrio Jurerê, en el norte de la isla."
+  },
+  "kazuaki-sushi": {
+   "of": "f6d270b6",
+   "why": "Lugar de sushi en el centro.",
+   "description": null
+  },
+  "kia-ora": {
+   "of": "32bd4d6e",
+   "why": "Restaurante en Campeche, abierto del mediodía a la noche.",
+   "description": null
+  },
+  "kibe-e-kebab": {
+   "of": "9064c11e",
+   "why": "Cocina árabe en el centro.",
+   "description": null
+  },
+  "kiddo": {
+   "of": "3657595f",
+   "why": "Lugar de sushi en Santa Mônica.",
+   "description": null
+  },
+  "kiosk-paz-na-terra": {
+   "of": "b209c47b",
+   "why": "Kiosco de sándwiches y café en Campeche.",
+   "description": null
+  },
+  "kond-drinks": {
+   "of": "c4743880",
+   "why": "Bar de tragos en João Paulo.",
+   "description": null
+  },
+  "kulturas": {
+   "of": "474761f9",
+   "why": "Cocina mexicana en el centro, con opciones veganas y vegetarianas.",
+   "description": null
+  },
+  "la-brasaria": {
+   "of": "d22c700b",
+   "why": "Parrilla en Campeche.",
+   "description": null
+  },
+  "la-cave": {
+   "of": "f5e52114",
+   "why": "Local en el centro que, según su sitio, es un bar.",
+   "description": null
+  },
+  "la-cremona": {
+   "of": "4997b05f",
+   "why": "Pizzería en Campeche, abierta de miércoles a domingo a la noche.",
+   "description": null
+  },
+  "lagoa-azul": {
+   "of": "5f75aab0",
+   "why": "Pescados y mariscos en Costa da Lagoa, comunidad a orillas de la Lagoa da Conceição.",
+   "description": null
+  },
+  "le-barbaron": {
+   "of": "d21d6b61",
+   "why": "Pub en Praia Brava, en el norte de la isla.",
+   "description": null
+  },
+  "leka": {
+   "of": "8eca0a5b",
+   "why": "Pescados y mariscos en Lagoa da Conceição.",
+   "description": null
+  },
+  "lindacap": {
+   "of": "431ce48d",
+   "why": "Restaurante de cocina clásica en el centro, con lomos a la francesa y aves.",
+   "description": "Cocina clásica de lomos a la francesa y aves, con guarniciones brasileñas y opciones sin gluten."
+  },
+  "lobitos-bar": {
+   "of": "d97ebce1",
+   "why": "Pub en el centrito de Lagoa da Conceição, abierto de martes a sábado a la noche (a confirmar).",
+   "description": null
+  },
+  "los-brutu-s-pizzaria": {
+   "of": "d8a7ebb6",
+   "why": "Pizzería en Saco dos Limões.",
+   "description": null
+  },
+  "macarronada-italiana": {
+   "of": "3bda2cb7",
+   "why": "Pastas y cocina italiana en el centro.",
+   "description": null
+  },
+  "mamma-mia-resto-bar": {
+   "of": "1f8e4cf8",
+   "why": "Pastas, pizzas, platos del día y cócteles en Canasvieiras.",
+   "description": "Restaurante que sirve pastas, pizzas, platos del día y cócteles."
+  },
+  "mane-cafe": {
+   "of": "4e882ad4",
+   "why": "Cafetería en Pantanal, abierta los días hábiles.",
+   "description": null
+  },
+  "mar-massas": {
+   "of": "b1923993",
+   "why": "Cocina italiana en Lagoa da Conceição.",
+   "description": null
+  },
+  "marisqueria-sintra": {
+   "of": "d8f5de97",
+   "why": "Pescados y mariscos en Santo Antônio de Lisboa, antiguo pueblo azoriano a orillas de la bahía.",
+   "description": null
+  },
+  "matsuri": {
+   "of": "76fa1ed9",
+   "why": "Lugar de sushi sobre la Avenida Pequeno Príncipe, en Campeche.",
+   "description": null
+  },
+  "may": {
+   "of": "2f8fc70b",
+   "why": "Cocina asiática y tailandesa en el Caminho dos Açores, en Santo Antônio de Lisboa.",
+   "description": null
+  },
+  "mercado-publico-aldirio-simoes": {
+   "of": "25e3bd5e",
+   "why": "Mercado histórico en el centro, con pescaderías, negocios y patio de comidas.",
+   "description": null
+  },
+  "mercado-sahat": {
+   "of": "b7079f25",
+   "why": "Cocina tailandesa en Lagoa da Conceição, con opciones vegetarianas.",
+   "description": null
+  },
+  "meu-cantinho": {
+   "of": "b6c79722",
+   "why": "Casa de carnes en Santo Antônio de Lisboa, barrio histórico de colonización azoriana.",
+   "description": null
+  },
+  "milano": {
+   "of": "7950241c",
+   "why": "Pizzería en la Beira-Mar Norte, en el centro.",
+   "description": null
+  },
+  "mira-mare": {
+   "of": "370e425b",
+   "why": "Pescados y mariscos con mesas al aire libre en Ponta das Canas, en el norte de la isla.",
+   "description": null
+  },
+  "mirante-da-baleia": {
+   "of": "ff6bf266",
+   "why": "Mirador en Barra da Lagoa, en el este de la isla, con vista al mar.",
+   "description": null
+  },
+  "mirante-da-barra-da-lagoa-norte": {
+   "of": "b2cb49ca",
+   "why": "Mirador con vista a Barra da Lagoa.",
+   "description": null
+  },
+  "mirante-da-barra-da-lagoa-sul": {
+   "of": "1404c950",
+   "why": "Mirador en Barra da Lagoa, en el este de la isla.",
+   "description": null
+  },
+  "mirante-da-beira-mar": {
+   "of": "2c0f55e2",
+   "why": "Mirador accesible sobre la Avenida Beira-Mar Norte, con vista a la bahía norte.",
+   "description": null
+  },
+  "mirante-da-boa-vista": {
+   "of": "db187499",
+   "why": "Mirador en Barra da Lagoa con vista al este de la isla.",
+   "description": null
+  },
+  "mirante-da-lagoa": {
+   "of": "d4c4cc6d",
+   "why": "Mirador en Armação, en la zona de la Lagoa do Peri.",
+   "description": null
+  },
+  "mirante-da-lagoa-da-conceicao": {
+   "of": "0a3791ef",
+   "why": "Mirador en lo alto del cerro con vista a la Lagoa da Conceição y a los médanos.",
+   "description": null
+  },
+  "mirante-da-praia-brava": {
+   "of": "79755df0",
+   "why": "Mirador con vista a Praia Brava, en el norte de la isla.",
+   "description": null
+  },
+  "mirante-de-lagoinha": {
+   "of": "da6b02b8",
+   "why": "Mirador en el extremo norte de la isla, entre Ponta das Canas y Lagoinha.",
+   "description": null
+  },
+  "mirante-do-cachorro": {
+   "of": "6d43c833",
+   "why": "Mirador en Santinho, en el norte de la isla, con vista al mar abierto.",
+   "description": null
+  },
+  "mirante-do-morro-da-cruz": {
+   "of": "9b08a2cd",
+   "why": "Mirador en lo alto del Morro da Cruz, sobre el centro, con vista a la ciudad y a las bahías.",
+   "description": null
+  },
+  "mirante-do-morro-das-canas": {
+   "of": "4f6847db",
+   "why": "Mirador en lo alto del cerro en Ponta das Canas, en el extremo norte de la isla.",
+   "description": null
+  },
+  "mirante-do-morro-das-pedras": {
+   "of": "d348fa36",
+   "why": "Mirador en Morro das Pedras, entre Campeche y Armação, con vista al mar abierto.",
+   "description": null
+  },
+  "mirantes-grill-908718496": {
+   "of": "d50defb1",
+   "why": "Cocina brasileña en el centro.",
+   "description": null
+  },
+  "mister-burger": {
+   "of": "67007431",
+   "why": "Hamburguesería en Coqueiros, en el continente.",
+   "description": null
+  },
+  "mister-chopp": {
+   "of": "0a2f1a18",
+   "why": "Cervecería en Coqueiros, abierta a la noche de martes a sábado.",
+   "description": null
+  },
+  "miyoshi": {
+   "of": "65d569f6",
+   "why": "Cocina japonesa en Saco Grande.",
+   "description": null
+  },
+  "monumento-a-rendeira": {
+   "of": "1b1554a2",
+   "why": "Monumento a las encajeras en Lagoa da Conceição, símbolo de la tradición azoriana del encaje de bolillos.",
+   "description": null
+  },
+  "monumento-natural-municipal-da-lagoa-do-peri": {
+   "of": "00b7656f",
+   "why": "Área protegida de la Lagoa do Peri, en Armação, con una laguna de agua dulce y monte.",
+   "description": null
+  },
+  "monxstra-pizzaria": {
+   "of": "c1045279",
+   "why": "Pizzería en Trindade.",
+   "description": null
+  },
+  "moochacho": {
+   "of": "f0ecd8e2",
+   "why": "Cocina mexicana en Carvoeira.",
+   "description": null
+  },
+  "mozza-pizzeria": {
+   "of": "4b4760ff",
+   "why": "Pizzería en el centro.",
+   "description": null
+  },
+  "mr-hoppy": {
+   "of": "7ab1c641",
+   "why": "Cerveza y hamburguesas en Santa Mônica, abierto a la noche de martes a domingo (a confirmar).",
+   "description": "Cerveza y hamburguesas."
+  },
+  "muqueca-da-ilha": {
+   "of": "45bbf63f",
+   "why": "Pescados y mariscos en Ribeirão da Ilha, barrio de colonización azoriana.",
+   "description": null
+  },
+  "museu-ao-ar-livre-de-oficinas-liticas": {
+   "of": "537d00ef",
+   "why": "Museo al aire libre en Ingleses, sobre talleres líticos (marcas de pulido de piedra).",
+   "description": null
+  },
+  "museu-arqueologico-ao-ar-livre-costao-do-santinho": {
+   "of": "2012ce84",
+   "why": "Pasarelas y estructura al aire libre que protegen inscripciones rupestres en las rocas de Santinho.",
+   "description": "Conjunto con pasarelas, bancos y esculturas que protege inscripciones rupestres en las rocas de Santinho."
+  },
+  "museu-da-escola-catarinense": {
+   "of": "701dbf46",
+   "why": "Museo en un edificio histórico sobre la Rua Saldanha Marinho, en el centro.",
+   "description": "Museo en Florianópolis, Santa Catarina, en un edificio histórico del centro."
+  },
+  "museu-da-imagem-e-do-som-de-santa-catarina": {
+   "of": "733fc8ab",
+   "why": "Museo estatal de la imagen y el sonido en Agronômica.",
+   "description": "Museo en Florianópolis, Santa Catarina."
+  },
+  "museu-de-armas-major-lara-ribas": {
+   "of": "25a562cf",
+   "why": "Museo de armas en el centro, para quien disfruta de la historia militar.",
+   "description": null
+  },
+  "museu-de-arqueologia-e-etnologia": {
+   "of": "41ad1afc",
+   "why": "Museo de arqueología y etnología en Trindade.",
+   "description": null
+  },
+  "museu-de-arte-de-santa-catarina": {
+   "of": "1e2ed808",
+   "why": "El principal museo de arte del estado, en Agronômica.",
+   "description": "Museo de arte en Florianópolis, Brasil."
+  },
+  "museu-do-homem-do-sambaqui": {
+   "of": "6d657ace",
+   "why": "Museo sobre los pueblos de los sambaquíes, los primeros habitantes de la costa, en el centro.",
+   "description": null
+  },
+  "museu-do-naufragio": {
+   "of": "c50f5b7e",
+   "why": "Museo temático de naufragios en Ingleses, en el norte de la isla.",
+   "description": null
+  },
+  "museu-historico-de-santa-catarina": {
+   "of": "cc9b33a0",
+   "why": "Museo en la Praça XV, en el corazón del centro histórico.",
+   "description": "Museo en Florianópolis, Santa Catarina, en la Praça XV de Novembro."
+  },
+  "museu-naval": {
+   "of": "106ab6d4",
+   "why": "Museo naval en el centro, opción bajo techo para un día de lluvia.",
+   "description": null
+  },
+  "museu-victor-meirelles": {
+   "of": "f02b4c66",
+   "why": "Museo dedicado al pintor Victor Meirelles, en el centro.",
+   "description": null
+  },
+  "nande": {
+   "of": "f5b4068e",
+   "why": "Pescados en Ponta das Canas, en el norte de la isla.",
+   "description": null
+  },
+  "nefasta-cervejaria": {
+   "of": "55342282",
+   "why": "Cervecería en Santa Mônica, abierta de martes a sábado a la noche (a confirmar), con mesas al aire libre.",
+   "description": null
+  },
+  "nero-caffe": {
+   "of": "d82c23da",
+   "why": "Cafetería en Cachoeira do Bom Jesus.",
+   "description": null
+  },
+  "nipo-sushi": {
+   "of": "4c625ec1",
+   "why": "Sushi y cocina japonesa con mesas al aire libre en Saco Grande.",
+   "description": null
+  },
+  "nostra-pizza": {
+   "of": "67e519b4",
+   "why": "Pizzería en Ponta das Canas, en el norte de la isla.",
+   "description": null
+  },
+  "o-istepo": {
+   "of": "70ebc0c9",
+   "why": "Pizzería en José Mendes.",
+   "description": null
+  },
+  "o-lupuloso-beer-shop": {
+   "of": "4b67c9a0",
+   "why": "Tienda y bar de cervezas en Santa Mônica, abierto a la noche (a confirmar).",
+   "description": null
+  },
+  "o-tao-sushi-lounge": {
+   "of": "578a6b8d",
+   "why": "Lugar de sushi en Córrego Grande.",
+   "description": null
+  },
+  "o-timoneiro": {
+   "of": "ae221b2d",
+   "why": "Pescados y mariscos en Barra da Lagoa, pueblo de pescadores en el este de la isla.",
+   "description": null
+  },
+  "oca-cafe": {
+   "of": "94741b33",
+   "why": "Cafetería en Ingleses.",
+   "description": null
+  },
+  "ocean-house": {
+   "of": "bc758f40",
+   "why": "Pescados con mesas al aire libre en Ponta das Canas, en el norte de la isla.",
+   "description": null
+  },
+  "oitaliano": {
+   "of": "e73fb388",
+   "why": "Cocina italiana en Cachoeira do Bom Jesus.",
+   "description": null
+  },
+  "ori-boteco-santa-monica": {
+   "of": "f8df9f0b",
+   "why": "Bodegón en Santa Mônica con pastel y albóndigas en la carta (a confirmar).",
+   "description": null
+  },
+  "oriente-sushi-lounge": {
+   "of": "dd1c321d",
+   "why": "Lugar de sushi en Vargem Grande, abierto a la noche de martes a domingo.",
+   "description": null
+  },
+  "ostradamus": {
+   "of": "9bc342ed",
+   "why": "Pescados y mariscos en Ribeirão da Ilha, zona de cultivo de ostras.",
+   "description": null
+  },
+  "ostras-e-ostras-coisas": {
+   "of": "e72300ab",
+   "why": "Pescados y mariscos en Ribeirão da Ilha, la principal zona de cultivo de ostras de la ciudad.",
+   "description": null
+  },
+  "pa-di-pizza": {
+   "of": "4b4760ff",
+   "why": "Pizzería en el centro.",
+   "description": null
+  },
+  "panifico": {
+   "of": "afe4295e",
+   "why": "Panadería y café en Santa Mônica, abre temprano todos los días.",
+   "description": null
+  },
+  "paradinha-do-fernando": {
+   "of": "1b98a6bd",
+   "why": "Café en el centro, abierto todos los días.",
+   "description": null
+  },
+  "paradiso-mercato-e-caffe": {
+   "of": "18826b34",
+   "why": "Café y almacén con mesas al aire libre en Campeche, abierto los días hábiles.",
+   "description": null
+  },
+  "parma-pizza": {
+   "of": "63ce2a91",
+   "why": "Pizzería en Capoeiras, en el continente.",
+   "description": null
+  },
+  "parque-da-luz": {
+   "of": "86103fc6",
+   "why": "Parque urbano en el centro, cerca de la cabecera del puente Hercílio Luz.",
+   "description": "Parque en el centro de Florianópolis."
+  },
+  "parque-de-coqueiros-engenheiro-hamilton-schaefer": {
+   "of": "e055755f",
+   "why": "Parque urbano en la costanera de Coqueiros, en el continente, con iluminación y se admiten perros.",
+   "description": null
+  },
+  "pedra-do-morro-do-lampiao": {
+   "of": "11f9edd7",
+   "why": "Piedra mirador en lo alto del Morro do Lampião, en Campeche, con vista a la planicie del sur de la isla.",
+   "description": null
+  },
+  "pellegrino-massas-artesanais": {
+   "of": "ce33e935",
+   "why": "Pastas artesanales en Lagoa da Conceição.",
+   "description": null
+  },
+  "pequeno-principe": {
+   "of": "a1d69364",
+   "why": "Pescados en Campeche, en el sur de la isla.",
+   "description": null
+  },
+  "petiscao": {
+   "of": "1a4ecbf2",
+   "why": "Cocina regional y picadas en Rio Tavares.",
+   "description": null
+  },
+  "piazza-8-pizzeria": {
+   "of": "749d307c",
+   "why": "Pizzería en Coqueiros, en el continente.",
+   "description": null
+  },
+  "pico-da-coroa": {
+   "of": "4945b288",
+   "why": "Pico con mirador en Pântano do Sul, en el sur de la isla.",
+   "description": null
+  },
+  "pier-de-observacao": {
+   "of": "e9246244",
+   "why": "Deck de madera en la costanera de Coqueiros, en el continente, con vista a la bahía y a la isla.",
+   "description": "Deck de observación de madera en la costanera de Coqueiros."
+  },
+  "pinguim": {
+   "of": "a3c51ce1",
+   "why": "Lugar de sushi en Ingleses.",
+   "description": null
+  },
+  "pizza-di-pietre": {
+   "of": "43bfd201",
+   "why": "Pizzería en Cachoeira do Bom Jesus.",
+   "description": null
+  },
+  "pizzaria-basilico": {
+   "of": "6f486e36",
+   "why": "Pizzería en Lagoa da Conceição.",
+   "description": null
+  },
+  "pizzaria-bemvindo": {
+   "of": "f3bb0bf6",
+   "why": "Pizzería en Campeche.",
+   "description": null
+  },
+  "pizzaria-di-roma": {
+   "of": "0bb07861",
+   "why": "Pizzería en Pantanal, abierta a la noche.",
+   "description": null
+  },
+  "pizzaria-do-cica": {
+   "of": "6f486e36",
+   "why": "Pizzería en Lagoa da Conceição.",
+   "description": null
+  },
+  "pizzaria-elba-d-italia": {
+   "of": "8b4abb10",
+   "why": "Pizzería en Cachoeira do Bom Jesus, también para llevar.",
+   "description": null
+  },
+  "pizzaria-estrela": {
+   "of": "1f9dc693",
+   "why": "Pizzería en Rio Tavares.",
+   "description": null
+  },
+  "pizzaria-happy": {
+   "of": "71c32724",
+   "why": "Pizzería en Ingleses.",
+   "description": null
+  },
+  "pizzaria-la-fornalha": {
+   "of": "78eb3aa8",
+   "why": "Pizzas y pastas en Ribeirão da Ilha, opción sencilla para cenar en familia en el sur de la isla.",
+   "description": null
+  },
+  "pizzaria-lenha-e-oliva": {
+   "of": "d90c7fa7",
+   "why": "Pizzería en Córrego Grande.",
+   "description": null
+  },
+  "pizzaria-lorenzo-s": {
+   "of": "e9a557fe",
+   "why": "Pizzería de cocina italiana en Saco Grande.",
+   "description": null
+  },
+  "pizzaria-nave-mae": {
+   "of": "6f486e36",
+   "why": "Pizzería en Lagoa da Conceição.",
+   "description": null
+  },
+  "pizzaria-papparella": {
+   "of": "77ea769b",
+   "why": "Pizzería en el centro, accesible en silla de ruedas (a confirmar).",
+   "description": null
+  },
+  "pizzaria-pedra-branca": {
+   "of": "a8a24ca4",
+   "why": "Pizzería en Vargem Grande.",
+   "description": null
+  },
+  "pizzaria-sabor-da-ilha": {
+   "of": "f3bb0bf6",
+   "why": "Pizzería en Campeche.",
+   "description": null
+  },
+  "pizzaria-sta-edwiges": {
+   "of": "9656b616",
+   "why": "Pizzería en Alto Ribeirão.",
+   "description": null
+  },
+  "pizzaria-toscanella": {
+   "of": "ba599ae0",
+   "why": "Pizzería en Canasvieiras, práctica para cenar en familia en el norte de la isla.",
+   "description": null
+  },
+  "pizzaria-yellow-s": {
+   "of": "c1045279",
+   "why": "Pizzería en Trindade.",
+   "description": null
+  },
+  "pocao-do-corrego-grande": {
+   "of": "5fd6e75f",
+   "why": "Pozón de agua dulce en Córrego Grande, cerca del centro.",
+   "description": null
+  },
+  "ponta-norte-da-lagoinha-sobre-a-trilha-das-pedras": {
+   "of": "eb899833",
+   "why": "Mirador sobre el sendero de las piedras en la punta norte de Lagoinha, en Pântano do Sul.",
+   "description": null
+  },
+  "ponte-hercilio-luz": {
+   "of": "9091157e",
+   "why": "El puente más antiguo entre la isla y el continente: obra iniciada en 1922 (OSM) e inaugurada en 1926.",
+   "description": "El puente más antiguo entre la isla de Florianópolis y el continente, con obra iniciada en 1922 e inaugurada en 1926."
+  },
+  "ponto-do-cafe": {
+   "of": "0217afea",
+   "why": "Café en Campeche, abierto desde temprano a la mañana hasta la noche.",
+   "description": null
+  },
+  "ponto-x": {
+   "of": "b1619e5e",
+   "why": "Comida regional y hamburguesas en Capoeiras, en el continente.",
+   "description": null
+  },
+  "ponto-x-pizzaria": {
+   "of": "d4dbe9f3",
+   "why": "Pizzería en Campeche, abierta a la noche (cierra los martes).",
+   "description": null
+  },
+  "pop-pizza": {
+   "of": "bc184840",
+   "why": "Pizzería en Trindade, barrio universitario.",
+   "description": null
+  },
+  "por-dios-tapas-y-bodega": {
+   "of": "5af2aee8",
+   "why": "Tapas y bodega en Santa Mônica, abierto a la noche (a confirmar).",
+   "description": null
+  },
+  "porto-do-contrato": {
+   "of": "9bc342ed",
+   "why": "Pescados y mariscos en Ribeirão da Ilha, zona de cultivo de ostras.",
+   "description": null
+  },
+  "praca-roldao-da-rocha-pires": {
+   "of": "4565f27f",
+   "why": "Plaza al aire libre en Santo Antônio de Lisboa, barrio de colonización azoriana.",
+   "description": null
+  },
+  "praca-xv-de-novembro": {
+   "of": "a8eebf0e",
+   "why": "Plaza central del centro histórico, de 1891, con empedrado.",
+   "description": "Plaza histórica en el centro de Florianópolis."
+  },
+  "praia-brava": {
+   "of": "526bdaa3",
+   "why": "Playa de mar abierto en el norte de la isla, entre Ingleses y Ponta das Canas.",
+   "description": null
+  },
+  "praia-comprida": {
+   "of": "8f66aaf5",
+   "why": "Playa de la bahía norte en Santo Antônio de Lisboa.",
+   "description": null
+  },
+  "praia-da-armacao": {
+   "of": "e8980cd8",
+   "why": "Playa de arena en el sur de la isla, marcada en OSM como punto de surf.",
+   "description": "Playa de arena en el barrio Armação, en el sur de la isla, con punto de surf."
+  },
+  "praia-da-barra-da-lagoa": {
+   "of": "063eb428",
+   "why": "Playa de arena en el este de la isla, junto al canal de Barra da Lagoa.",
+   "description": null
+  },
+  "praia-da-barra-do-sambaqui": {
+   "of": "2ab3e65d",
+   "why": "Playa chica de la bahía norte, en Sambaqui.",
+   "description": null
+  },
+  "praia-da-cachoeira-do-bom-jesus": {
+   "of": "29757077",
+   "why": "Playa de arena en el norte de la isla, entre Canasvieiras y Ponta das Canas.",
+   "description": null
+  },
+  "praia-da-caiacanga-acu-norte": {
+   "of": "03edb44b",
+   "why": "Playa chica de la bahía sur, en Ribeirão da Ilha.",
+   "description": null
+  },
+  "praia-da-caiacanga-acu-sul": {
+   "of": "03edb44b",
+   "why": "Playa chica de la bahía sur, en Ribeirão da Ilha.",
+   "description": null
+  },
+  "praia-da-caieira-da-barra-do-sul": {
+   "of": "423cffed",
+   "why": "Playa de la bahía en el extremo sur de Ribeirão da Ilha.",
+   "description": null
+  },
+  "praia-da-daniela": {
+   "of": "3101196c",
+   "why": "Playa de arena en el extremo noroeste de la isla, en la bahía norte.",
+   "description": null
+  },
+  "praia-da-freguesia-do-ribeirao-da-ilha": {
+   "of": "6c056d2b",
+   "why": "Costanera del pueblo de Ribeirão da Ilha, núcleo de herencia azoriana.",
+   "description": null
+  },
+  "praia-da-galheta": {
+   "of": "16492630",
+   "why": "Playa de arena en el este de la isla, entre Barra da Lagoa y Praia Mole.",
+   "description": null
+  },
+  "praia-da-joaquina": {
+   "of": "76dd5cfa",
+   "why": "Playa de mar abierto cerca de la Lagoa da Conceição, marcada en OSM como punto de surf.",
+   "description": "Playa de arena en la zona de la Lagoa da Conceição, con punto de surf."
+  },
+  "praia-da-lagoinha": {
+   "of": "f587c426",
+   "why": "Playa de arena en la punta norte de la isla, en Ponta das Canas.",
+   "description": null
+  },
+  "praia-da-lagoinha-do-leste": {
+   "of": "0c40a2cc",
+   "why": "Playa sin acceso en auto en el sur de la isla, se llega a pie por el sendero.",
+   "description": null
+  },
+  "praia-de-canajure": {
+   "of": "5d656471",
+   "why": "Playa de arena en el norte de la isla, entre Jurerê y Canasvieiras.",
+   "description": "Playa de arena en Florianópolis, en el norte de la isla, cerca de Jurerê."
+  },
+  "praia-de-canasvieiras": {
+   "of": "b0e2a008",
+   "why": "Playa de arena en el norte de la isla, en el barrio Canasvieiras.",
+   "description": "Playa de arena del barrio Canasvieiras, en el norte de la isla."
+  },
+  "praia-de-ponta-das-canas": {
+   "of": "1dca8d1b",
+   "why": "Playa de arena en el norte de la isla, con acceso público marcado en OSM.",
+   "description": null
+  },
+  "praia-do-bom-abrigo": {
+   "of": "9f360bc7",
+   "why": "Playa de arena en el continente, mirando a la bahía.",
+   "description": null
+  },
+  "praia-do-cacupe-grande": {
+   "of": "d1ee302d",
+   "why": "Playa de la bahía norte, en Cacupé.",
+   "description": null
+  },
+  "praia-do-campeche": {
+   "of": "937d55ec",
+   "why": "Playa larga de mar abierto en el sur de la isla, marcada en OSM como punto de surf.",
+   "description": "Playa de arena en el barrio Campeche, en el sur de la isla, con punto de surf."
+  },
+  "praia-do-forte": {
+   "of": "f6d74e3d",
+   "why": "Playa de arena en el norte de la isla, al lado de la Fortaleza de São José da Ponta Grossa.",
+   "description": "Playa de Florianópolis, en el norte de la isla."
+  },
+  "praia-do-gravata": {
+   "of": "da3fe2be",
+   "why": "Playa chica en el este de la isla, entre Praia Mole y Barra da Lagoa.",
+   "description": "Playa en Florianópolis, en el este de la isla."
+  },
+  "praia-do-itaguacu": {
+   "of": "084e32b4",
+   "why": "Playa urbana en Itaguaçu, en el continente, mirando a la bahía sur.",
+   "description": null
+  },
+  "praia-do-matadeiro": {
+   "of": "256143f5",
+   "why": "Playa de mar abierto en el sur de la isla, al lado de Armação, marcada en OSM como punto de surf.",
+   "description": "Playa de arena en el sur de la isla, con punto de surf."
+  },
+  "praia-do-mocambique": {
+   "of": "8995f748",
+   "why": "Playa larga de mar abierto en el este de la isla, marcada en OSM como punto de surf.",
+   "description": "Playa de arena en el este de la isla, con punto de surf."
+  },
+  "praia-do-morro-das-pedras": {
+   "of": "72ee2af3",
+   "why": "Playa de mar abierto en el sur de la isla, entre Campeche y Armação.",
+   "description": null
+  },
+  "praia-do-pantano-do-sul": {
+   "of": "5911e5c3",
+   "why": "Playa de arena en el extremo sur de la isla, en Pântano do Sul.",
+   "description": null
+  },
+  "praia-do-pontal": {
+   "of": "66c9d26a",
+   "why": "Punta de arena en el extremo noroeste de la isla, pasando Daniela.",
+   "description": null
+  },
+  "praia-do-rio-das-pacas": {
+   "of": "4d2feabf",
+   "why": "Playa aislada en el extremo sur de la isla, cerca de Pântano do Sul.",
+   "description": null
+  },
+  "praia-do-rio-tavares": {
+   "of": "129f0b6a",
+   "why": "Tramo de mar abierto entre Joaquina y Campeche, marcado en OSM como punto de surf.",
+   "description": null
+  },
+  "praia-do-rita": {
+   "of": "d2027b47",
+   "why": "Playa chica de la bahía sur, en Ribeirão da Ilha, cerca del pueblo.",
+   "description": null
+  },
+  "praia-do-sambaqui": {
+   "of": "2fc62a92",
+   "why": "Playa de la bahía norte, en Sambaqui, vecina de Santo Antônio de Lisboa.",
+   "description": null
+  },
+  "praia-do-santinho": {
+   "of": "dd38a666",
+   "why": "Playa de mar abierto en el norte de la isla, vecina de Ingleses.",
+   "description": null
+  },
+  "praia-do-saquinho": {
+   "of": "194cfd1a",
+   "why": "Playita a orillas de la Lagoa da Conceição, en Costa da Lagoa.",
+   "description": null
+  },
+  "praia-dos-ingleses": {
+   "of": "9b08f716",
+   "why": "Playa de arena en el norte de la isla, marcada en OSM como punto de surf.",
+   "description": "Playa de arena en el barrio Ingleses, en el norte de la isla."
+  },
+  "praia-dos-naufragados": {
+   "of": "df0ebb7b",
+   "why": "Playa en el extremo sur de la isla, sin acceso en auto.",
+   "description": null
+  },
+  "praia-mole": {
+   "of": "489d0cff",
+   "why": "Playa de mar abierto en el este de la isla, entre la Lagoa y Barra da Lagoa.",
+   "description": null
+  },
+  "praia-saquinho": {
+   "of": "f940352b",
+   "why": "Playa chica en el extremo sur de la isla, cerca de Solidão.",
+   "description": null
+  },
+  "prainha-do-leste": {
+   "of": "af52a6be",
+   "why": "Playa chica en el este de la isla, al lado de Barra da Lagoa.",
+   "description": null
+  },
+  "prime-cafe": {
+   "of": "6b3d06d1",
+   "why": "Cafetería en el centro, para una pausa en el paseo por el centro histórico.",
+   "description": null
+  },
+  "primeira-calcada-pavimentada-de-santa-catarina": {
+   "of": "5b6b199f",
+   "why": "Tramo empedrado en Santo Antônio de Lisboa, señalado como la primera vereda pavimentada del estado.",
+   "description": null
+  },
+  "principe-do-libano": {
+   "of": "f9dd5712",
+   "why": "Cocina mediterránea en Campeche, alternativa a los pescados y mariscos.",
+   "description": null
+  },
+  "projeto-tamar-florianopolis": {
+   "of": "a9fcc119",
+   "why": "Base del Projeto Tamar en Barra da Lagoa, dedicada a las tortugas marinas.",
+   "description": null
+  },
+  "quatro-estacoes-santa-monica": {
+   "of": "32ffd688",
+   "why": "Restaurante en Santa Mônica, sobre la Rua Joe Collaço.",
+   "description": null
+  },
+  "quero-mais": {
+   "of": "ae5fc979",
+   "why": "Comida regional en el barrio Canto, en el continente.",
+   "description": null
+  },
+  "quintal-acoriano-bar": {
+   "of": "f8239f00",
+   "why": "Bar en el centro abierto de día (a confirmar), con un nombre que remite a la herencia azoriana.",
+   "description": null
+  },
+  "quiosque-da-brahma": {
+   "of": "041db9e5",
+   "why": "Kiosco de chopp en el centro, abierto de día (a confirmar).",
+   "description": null
+  },
+  "rabodigalo-santa-monica": {
+   "of": "44e4a115",
+   "why": "Pub en Santa Mônica, abierto a la noche (a confirmar).",
+   "description": null
+  },
+  "rampa-parapente": {
+   "of": "b0aea7ea",
+   "why": "Rampa de vuelo libre en Praia Brava, desde donde se ve despegar a los parapentes.",
+   "description": null
+  },
+  "rampa-voo-livre": {
+   "of": "16f35fc2",
+   "why": "Rampa de vuelo libre en lo alto de la Lagoa da Conceição, con una vista amplia los días despejados.",
+   "description": null
+  },
+  "rancho-acoriano": {
+   "of": "e18fbedc",
+   "why": "Pescados y mariscos en Itaguaçu, en el continente, a orillas de la bahía sur.",
+   "description": null
+  },
+  "rancho-acoriano-ribeirao-da-ilha": {
+   "of": "06fe77fa",
+   "why": "Pescados y mariscos en Ribeirão da Ilha, pueblo de colonización azoriana.",
+   "description": null
+  },
+  "rancho-da-ilha": {
+   "of": "027caea6",
+   "why": "Pescados y mariscos en el centro, práctico para almorzar en el paseo a pie.",
+   "description": null
+  },
+  "rancho-da-ostra": {
+   "of": "648ed6dc",
+   "why": "Pescados y mariscos en Ribeirão da Ilha, pueblo azoriano conocido por el cultivo de ostras.",
+   "description": null
+  },
+  "rancho-de-canoa": {
+   "of": "ae221b2d",
+   "why": "Pescados y mariscos en Barra da Lagoa, pueblo de pescadores en el este de la isla.",
+   "description": null
+  },
+  "rango-e-role": {
+   "of": "65b0db7a",
+   "why": "Restaurante en Pantanal, abierto de lunes a viernes (a confirmar).",
+   "description": null
+  },
+  "recantinho-bar-e-restaurante": {
+   "of": "ae221b2d",
+   "why": "Pescados y mariscos en Barra da Lagoa, pueblo de pescadores en el este de la isla.",
+   "description": null
+  },
+  "recanto-dos-paes": {
+   "of": "2ad3f94d",
+   "why": "Panadería y cafetería en el centro, para desayunar o merendar.",
+   "description": "Panadería y cafetería."
+  },
+  "restaurante-bela-ilha": {
+   "of": "652b031f",
+   "why": "Restaurante en Costa da Lagoa, comunidad a orillas de la Lagoa da Conceição.",
+   "description": null
+  },
+  "restaurante-cabral": {
+   "of": "4a3e1f82",
+   "why": "Pescados y mariscos en Costa da Lagoa, junto al Parador 19.",
+   "description": null
+  },
+  "restaurante-casa-branca": {
+   "of": "bf8994fc",
+   "why": "Comida regional en Rio Tavares, camino a las playas del sur.",
+   "description": null
+  },
+  "restaurante-il-caravaggio": {
+   "of": "70891ed1",
+   "why": "Cocina italiana en Cachoeira do Bom Jesus, en el norte de la isla.",
+   "description": null
+  },
+  "restaurante-lula": {
+   "of": "ffc8afe1",
+   "why": "Cocina regional en Ponta das Canas, abierto en la temporada de verano.",
+   "description": null
+  },
+  "restaurante-marinheiro-s": {
+   "of": "49f702f3",
+   "why": "Pescados y mariscos y cocina regional en Praia Brava.",
+   "description": null
+  },
+  "restaurante-o-pescador": {
+   "of": "a6b10f89",
+   "why": "Restaurante en Ingleses, abierto todos los días.",
+   "description": null
+  },
+  "restaurante-tiannes": {
+   "of": "9dd6b04d",
+   "why": "Cocina regional al mediodía, en Estreito.",
+   "description": null
+  },
+  "rosarito-taqueria": {
+   "of": "a360f23b",
+   "why": "Taquería de comida mexicana en Santa Mônica.",
+   "description": null
+  },
+  "rosso": {
+   "of": "d8f5de97",
+   "why": "Pescados y mariscos en Santo Antônio de Lisboa, antiguo pueblo azoriano a orillas de la bahía.",
+   "description": null
+  },
+  "ruinas-da-bateria-de-sao-caetano-da-ponta-grossa": {
+   "of": "3e1b17c4",
+   "why": "Ruinas de una batería militar de 1765 en Praia do Forte, parte del sistema de defensa colonial de la isla.",
+   "description": "Ruinas de la Bateria de São Caetano da Ponta Grossa, construcción militar de 1765 en Praia do Forte."
+  },
+  "santo-kanto-restobar-floripa": {
+   "of": "272a064b",
+   "why": "Resto-bar en Cachoeira do Bom Jesus con carta variada: pastas, hamburguesas, pescados y mariscos y cocina regional.",
+   "description": null
+  },
+  "satori": {
+   "of": "60b203ce",
+   "why": "Lugar de sushi en Campeche, abierto a la noche de lunes a sábado.",
+   "description": null
+  },
+  "shiva": {
+   "of": "3979da4b",
+   "why": "Restaurante 100% vegano en Rio Tavares, abierto al mediodía.",
+   "description": null
+  },
+  "sushimasa": {
+   "of": "f6d270b6",
+   "why": "Lugar de sushi en el centro.",
+   "description": null
+  },
+  "sushiway": {
+   "of": "a05459e0",
+   "why": "Lugar de sushi en Carvoeira.",
+   "description": null
+  },
+  "tassei-cozinha-oriental": {
+   "of": "420a60c2",
+   "why": "Cocina japonesa en Itaguaçu, abierta a la noche de martes a domingo.",
+   "description": null
+  },
+  "taverna-jester": {
+   "of": "f2f3a0ea",
+   "why": "Pub temático (taberna) en João Paulo.",
+   "description": null
+  },
+  "tea-house-floripa-restaurante": {
+   "of": "7523ba2e",
+   "why": "Cocina regional en Cachoeira do Bom Jesus, con mesas al aire libre.",
+   "description": null
+  },
+  "toppo": {
+   "of": "539f4afb",
+   "why": "Mirador en el norte de la isla, en la zona de Cachoeira do Bom Jesus.",
+   "description": null
+  },
+  "trapiche-bar": {
+   "of": "6353fa2a",
+   "why": "Bar de mariscos en el centro, abierto de día (a confirmar).",
+   "description": null
+  },
+  "trapiche-da-beira-mar": {
+   "of": "51839db5",
+   "why": "Muelle iluminado en la Beira-Mar Norte, frente a la bahía y los puentes.",
+   "description": null
+  },
+  "tratto": {
+   "of": "7bd270a1",
+   "why": "Cocina italiana en Itacorubi, solo al mediodía de martes a sábado.",
+   "description": null
+  },
+  "tratto-restaurante": {
+   "of": "f8845644",
+   "why": "Cocina regional en el centro.",
+   "description": null
+  },
+  "trilha-barra-da-lagoa-praia-da-galheta": {
+   "of": "316dc878",
+   "why": "Sendero costero que une Barra da Lagoa con la playa de Galheta.",
+   "description": null
+  },
+  "trilha-cachoeira-da-solidao": {
+   "of": "a79a9a69",
+   "why": "Sendero hasta una cascada en el extremo sur de la isla, cerca de Solidão.",
+   "description": null
+  },
+  "trilha-da-boa-vista-barra-da-lagoa": {
+   "of": "47bae1f2",
+   "why": "Sendero en Barra da Lagoa que pasa por el Mirante da Boa Vista.",
+   "description": null
+  },
+  "trilha-da-lagoa-pequena": {
+   "of": "72db5eee",
+   "why": "Sendero de arena alrededor de la Lagoa Pequena, en Rio Tavares.",
+   "description": null
+  },
+  "trilha-das-feiticeiras": {
+   "of": "ff6ba19c",
+   "why": "Sendero de tierra en el norte de la isla, en Praia Brava, bien señalizado según OSM.",
+   "description": null
+  },
+  "trilha-das-piscinas": {
+   "of": "f2ba6ada",
+   "why": "Sendero fácil en Barra da Lagoa, de nivel caminata y bien señalizado.",
+   "description": null
+  },
+  "trilha-de-naufragados": {
+   "of": "ae8c5aa1",
+   "why": "Sendero de tierra hasta la playa de Naufragados, en el extremo sur de la isla.",
+   "description": null
+  },
+  "trilha-do-dolmen-da-oracao": {
+   "of": "b2431f04",
+   "why": "Sendero en Barra da Lagoa que lleva al Dólmen da Oração, registrado en OSM como sitio arqueológico.",
+   "description": null
+  },
+  "trilha-do-farol-barra-da-lagoa": {
+   "of": "d279d904",
+   "why": "Sendero de nivel montaña en Barra da Lagoa.",
+   "description": null
+  },
+  "trilha-do-pico-da-coroa": {
+   "of": "0d8a2f41",
+   "why": "Sendero hasta el Pico da Coroa, en el sur de la isla, cerca de Lagoinha do Leste.",
+   "description": null
+  },
+  "trilha-do-pocao": {
+   "of": "ff895a7c",
+   "why": "Sendero por el monte en Córrego Grande, cerca del centro.",
+   "description": null
+  },
+  "trilha-dunas-da-joaquina": {
+   "of": "c39a324c",
+   "why": "Camino de arena por los médanos entre la Lagoa da Conceição y Joaquina.",
+   "description": null
+  },
+  "trilha-guiada-lagoinha-do-leste": {
+   "of": "5174563c",
+   "why": "Sendero difícil con guía hasta Lagoinha do Leste, saliendo de Pântano do Sul, para quien no quiere ir solo.",
+   "description": null
+  },
+  "trilha-lagoa-do-peri-sul": {
+   "of": "3060c6ca",
+   "why": "Sendero en el lado sur de la Lagoa do Peri, en Armação, en una zona de monte preservado.",
+   "description": null
+  },
+  "trilha-morro-do-matadeiro": {
+   "of": "6e75714b",
+   "why": "Subida a un cerro en el sur de la isla, entre Matadeiro y Pântano do Sul.",
+   "description": null
+  },
+  "trilha-para-cachoeira-do-sertao": {
+   "of": "92d5f8f4",
+   "why": "Sendero hasta una cascada en el sur de la isla, zona de Pântano do Sul.",
+   "description": null
+  },
+  "trilha-parque-estadual-do-rio-vermelho": {
+   "of": "6b1b6351",
+   "why": "Sendero dentro del Parque Estadual do Rio Vermelho, en Moçambique.",
+   "description": null
+  },
+  "trilha-ponta-das-canas": {
+   "of": "c6ae6003",
+   "why": "Sendero de tierra en Ponta das Canas, en el extremo norte de la isla.",
+   "description": null
+  },
+  "uncle-joe-s": {
+   "of": "d1f9fa0b",
+   "why": "Cocina estadounidense sobre la Avenida Madre Benvenuta, en Santa Mônica.",
+   "description": null
+  },
+  "velha-figueira": {
+   "of": "f85fbd70",
+   "why": "Higuera centenaria, de 1871 (a confirmar), símbolo de la Praça XV.",
+   "description": null
+  },
+  "vipizza": {
+   "of": "5fa44e51",
+   "why": "Pizzería en Trindade con opciones veganas y vegetarianas.",
+   "description": null
+  },
+  "vo-diloca-gastrobar": {
+   "of": "f5b57b62",
+   "why": "Gastrobar en Carianos, cerca del aeropuerto, al mediodía y a la noche los días hábiles (a confirmar).",
+   "description": null
+  },
+  "vodu-bar": {
+   "of": "8f4e906a",
+   "why": "Pub en el centro con hamburguesas de carne y veganas, abierto de martes a sábado a la noche.",
+   "description": "Hamburguesas de carne y veganas y papas fritas."
+  },
+  "wamaki-santa-monica": {
+   "of": "3657595f",
+   "why": "Lugar de sushi en Santa Mônica.",
+   "description": null
+  },
+  "yamaki-sushi": {
+   "of": "42a99e3f",
+   "why": "Cocina japonesa en Capoeiras, en el continente.",
+   "description": null
+  }
+ },
+ "cuisine": {
+  "bar-do-arante": {
+   "of": "56cf7964",
+   "why": "Pescado con pirão frente a la playa, con notas de clientes por las paredes."
+  },
+  "fogo-e-mar-praia": {
+   "of": "444b22ea",
+   "why": "Pescados y mariscos a las brasas, con paella y pulpo, cerca de la playa de Jurerê."
+  },
+  "lindacap": {
+   "of": "01ef93f7",
+   "why": "Pescados y mariscos en un local de más de medio siglo en Coqueiros, con ostras rebozadas."
+  },
+  "mu-gelato": {
+   "of": "7211fd8d",
+   "why": "Gelato con sabores de frutas de la región y opciones sin azúcar, con mesas afuera."
+  },
+  "muqueca-da-ilha": {
+   "of": "7d0842d2",
+   "why": "Moqueca y bolitas de camarón en mesas sobre la playa de Ribeirão."
+  },
+  "ostradamus": {
+   "of": "4e9e3799",
+   "why": "Ostras al natural, al vapor y gratinadas, con un deck sobre la bahía."
+  },
+  "pequeno-principe": {
+   "of": "b525b7f7",
+   "why": "Pescados y mariscos con vista a la Ilha do Campeche. Abre solo de día."
+  },
+  "rancho-acoriano-ribeirao-da-ilha": {
+   "of": "76ca9da6",
+   "why": "Moqueca, anchoa de banco a la parrilla y ostras con vista al mar."
+  },
+  "trapiche-das-ostras": {
+   "of": "40b8c42d",
+   "why": "Ostras gratinadas y al natural en mesas frente al mar."
+  }
+ },
+ "names": {
+  "barco-pirata-da-ponte-hercilio-luz": {
+   "of": "96f19083",
+   "name": "Barco pirata por las bahías, saliendo del puente"
+  },
+  "free-tour-centro-de-florianopolis": {
+   "of": "54f3f6e9",
+   "name": "Free tour a pie por el centro"
+  },
+  "trilha-guiada-lagoinha-do-leste": {
+   "of": "00f3702b",
+   "name": "Sendero guiado a Lagoinha do Leste"
+  }
+ }
+}

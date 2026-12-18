@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { HTML_LANG, type Lang } from "@/i18n/lang";
 import "../globals.css";
 import { VIA_SCRIPT } from "./via-script";
+import { Vitals } from "./Vitals";
 
 // Self-hosted at build time by next/font: no request to Google at runtime, no layout shift.
 // "optional", not "swap": swapping to Inter after the first paint re-paints the text and moved the LCP from
@@ -41,6 +42,7 @@ export function RootDocument({ lang, children }: { lang: Lang; children: ReactNo
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + INTERNAL_SCRIPT + VIA_SCRIPT }} />
         {children}
+        <Vitals />
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DESTINATIONS, type DestinationId } from "../data/destinations";
+import { DESTINATION_IDS, DESTINATIONS, type DestinationId } from "../data/destinations";
 import { localePath, stripLocale } from "../i18n/lang";
 import { ui as es } from "../i18n/ui/es";
 import { ui as pt } from "../i18n/ui/pt";
@@ -30,7 +30,19 @@ function namesOf(destino: DestinationId): string[] {
     .sort((a, b) => b.length - a.length);
 }
 
-const stripNames = (text: string, names: string[]) => names.reduce((s, n) => s.split(n).join("·"), text);
+/**
+ * Proper nouns and dish names our Spanish texts keep in Portuguese (stage E2): streets, squares, rivers, trails and
+ * foods have no Spanish name. Web addresses too ("fgbigwheel.com.br" is not the word "com").
+ */
+const KEPT = [
+  "Trilha das Três Quedas", "Passeio Pomerano", "Passeio San Miguel", "Armação do Itapocorói", "Armação", "São Joaquim", "São Caetano", "São José", "Praça XV", "Praça Getúlio Vargas", "Praça do Pescador",
+  "Sertão do Ribeirão", "Sertão do Trombudo", "Sertãozinho", "Solidão", "Morro do Lampião", "Mirante da Conceição", "Lagoa da Conceição", "Rua João Pessoa", "João Paulo", "Itajaí-Açu", "Itajaí", "Rota do Enxaimel",
+  "Dólmen da Oração", "Inscrições Rupestres", "Projeto Tamar", "Nova Rússia", "Ribeirão da Ilha", "Alto Ribeirão", "Ribeirão Herdt", "Capão", "Moçambique", "Araçatuba", "Itaguaçu", "Abraão", "Gravatá",
+  "Getúlio", "Joe Collaço", "Ribeirão", "açaí", "pirão",
+];
+const WEB = /\b[\w-]+(\.[\w-]+)*\.(com|br|org)(\.br)?\b/g;
+// Longest first, so "Trilha das Três Quedas" goes before the place "Três Quedas".
+const stripNames = (text: string, names: string[]) => [...names, ...KEPT].sort((a, b) => b.length - a.length).reduce((s, n) => s.split(n).join("·"), text.replace(WEB, "·"));
 
 /** Every sentence the engine wrote for a trip (versions, budget, itinerary, prices). */
 function engineText(t: TripParams): string[] {
@@ -48,7 +60,7 @@ function engineText(t: TripParams): string[] {
     for (const d of it.days) {
       out.push(d.title, d.weekday, ...d.tips);
       for (const s of d.stops) {
-        out.push(...s.why, ...s.notes, s.hoursNote);
+        out.push(...s.why, ...s.notes, s.hoursNote, s.description ?? "");
         const price = placePrice(s.place, v.category, "es");
         out.push(price.kind === "range" ? price.unit : price.label);
       }
@@ -69,6 +81,10 @@ describe("Spanish engine (E1)", () => {
     ["Bombinhas, family, own car from Porto Alegre", es_({ destino: "bombinhas", de: "4314902", chegada: "own_car", criancas: [4], mes: 1 })],
     ["Urubici, winter, honeymoon, rental car", es_({ destino: "urubici", mes: 7, ocasiao: "honeymoon", ritmo: "intense", noite: ["party"] })],
     ["Recommend me, winter", es_({ destino: "auto", mes: 6, lugares: ["nature"] })],
+    // Stage E2 (16/12/2026): our reasons and descriptions in Spanish, in every destination.
+    ["Garopaba, family, summer", es_({ destino: "garopaba", criancas: [6], mes: 1, chegada: "own_car", de: "4314902" })],
+    ["Blumenau, couple, gastronomy", es_({ destino: "blumenau", mes: 10, lugares: ["gastronomy", "culture"] })],
+    ["Balneário Camboriú, family, boat tour", es_({ destino: "balneario-camboriu", criancas: [8], mes: 2, inclui: ["boat"] })],
   ];
 
   for (const [name, trip] of trips) {
@@ -83,6 +99,31 @@ describe("Spanish engine (E1)", () => {
       expect(leaks).toEqual([]);
     });
   }
+
+  it("our reasons and descriptions in Spanish come in Spanish, not Portuguese (stage E2)", () => {
+    for (const id of DESTINATION_IDS) {
+      const data = destinationData(id);
+      expect(data.es).not.toBeNull();
+      const names = namesOf(id);
+      const texts = [...Object.values(data.es!.drafts).flat(), ...Object.values(data.es!.cuisine), ...Object.values(data.es!.names)].filter((t): t is string => Boolean(t));
+      expect(texts.length).toBeGreaterThan(50);
+      const leaks = texts.filter((t) => PORTUGUESE.test(stripNames(t, names)));
+      expect(leaks).toEqual([]);
+    }
+  });
+
+  it("a Spanish stop shows the Spanish draft reason and description; the Portuguese stop keeps ours", () => {
+    const base = es_({ dias: 4, mes: 1 });
+    const stopsOf = (t: TripParams) => buildItinerary(t, buildVersions(t)[0]!, { today: "2026-11-30" }).days.flatMap((d) => d.stops);
+    const inEs = stopsOf(base);
+    const inPt = stopsOf({ ...base, lang: "pt" });
+    const es = destinationData("florianopolis").es!;
+    const withDraft = inEs.filter((s) => es.drafts[s.place.id]?.[0]);
+    expect(withDraft.length).toBeGreaterThan(3);
+    for (const s of withDraft) expect(s.why).toContain(es.drafts[s.place.id]![0]);
+    const pt = destinationData("florianopolis").drafts;
+    expect(inPt.filter((s) => pt.get(s.place.id)?.why_templates[0] && s.why.includes(pt.get(s.place.id)!.why_templates[0]!)).length).toBeGreaterThan(3);
+  });
 
   it("catches Portuguese (control: the same trip in Portuguese must fail the check)", () => {
     const trip = { ...trips[0]![1], lang: "pt" as const };
@@ -99,10 +140,25 @@ describe("Spanish engine (E1)", () => {
     expect(stops(base)).toEqual(stops({ ...base, lang: "pt" }));
   });
 
-  it("leaves the Portuguese drafts out: reasons come from the rules, no description", () => {
+  it("never shows the Portuguese description: Spanish or none (stage E2)", () => {
     const t = es_({ dias: 3, mes: 1 });
     const itinerary = buildItinerary(t, buildVersions(t)[0]!, { today: "2026-11-30" });
-    expect(itinerary.days.flatMap((d) => d.stops).every((s) => s.description === null)).toBe(true);
+    const es = destinationData("florianopolis").es!;
+    for (const s of itinerary.days.flatMap((d) => d.stops)) expect(s.description).toBe(es.drafts[s.place.id]?.[1] ?? null);
+  });
+
+  it("without the Spanish file the rule reasons remain and no description shows (fallback)", () => {
+    const data = destinationData("florianopolis");
+    const saved = data.es;
+    data.es = null;
+    try {
+      const t = es_({ dias: 3, mes: 1 });
+      const stops = buildItinerary(t, buildVersions(t)[0]!, { today: "2026-11-30" }).days.flatMap((d) => d.stops);
+      expect(stops.every((s) => s.description === null)).toBe(true);
+      expect(stops.every((s) => s.why.length > 0)).toBe(true);
+    } finally {
+      data.es = saved;
+    }
   });
 
   it("describes opening hours in Spanish", () => {

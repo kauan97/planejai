@@ -717,6 +717,42 @@ export type ClosedOverridesFile = z.infer<typeof ClosedOverridesFile>;
 export const CLOSED_OVERRIDES_FILE = "closed-overrides.json";
 
 /**
+ * Places just across the destination's municipal line (16/12/2026: Praia Brava, in Itajaí, next to Praia dos Amores in
+ * Balneário Camboriú). They stay in the itinerary, but without the neighborhood the nearest-center rule gave them: the
+ * screen says "perto de <bairro>" instead of naming a neighborhood of another town.
+ */
+export const OutsideTownFile = z.array(
+  z
+    .object({
+      id: Slug,
+      municipio: z.string().min(3).max(60),
+      fonte: z.object({ url: z.string().url(), label: z.string().min(2) }).strict(),
+      verificadoEm: IsoDate,
+    })
+    .strict(),
+);
+export type OutsideTownFile = z.infer<typeof OutsideTownFile>;
+export const OUTSIDE_TOWN_FILE = "outside-town.json";
+
+/**
+ * Spanish of the texts we wrote in Portuguese (stage E2, 16/12/2026): the draft's first reason and description, the
+ * curated cuisine reason and the paid programs' name. `of` is `ptHash` of the Portuguese it translates: when that text
+ * changes, the entry is stale and the runtime leaves it out (the screen falls back to the rule reasons, already in
+ * Spanish), so a translation never disagrees with its source. Written offline (`npm run data:es`), never at runtime.
+ */
+const EsHash = z.string().regex(/^[0-9a-f]{8}$/);
+const EsText = z.string().min(3).max(400);
+export const SpanishFile = z
+  .object({
+    drafts: z.record(Slug, z.object({ of: EsHash, why: EsText.nullable(), description: z.string().min(3).max(1200).nullable() }).strict()),
+    cuisine: z.record(Slug, z.object({ of: EsHash, why: EsText }).strict()),
+    names: z.record(Slug, z.object({ of: EsHash, name: z.string().min(2).max(120) }).strict()),
+  })
+  .strict();
+export type SpanishFile = z.infer<typeof SpanishFile>;
+export const SPANISH_FILE = "es.json";
+
+/**
  * Breweries and colonial cafés worth a stop (tech lead, 06/12/2026, every city now and later): a short hand-checked
  * list per destination, each place already in our sources (OSM candidate or Overture), with a web page read
  * on a date. `visit`: the brewery has a tour or tasting (an afternoon program); otherwise it is a bar at night.

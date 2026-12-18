@@ -1,0 +1,600 @@
+{
+ "drafts": {
+  "ancoradouro": {
+   "of": "9bf15273",
+   "why": "Restaurante en el centro de Bombinhas, con mesas al aire libre.",
+   "description": null
+  },
+  "armazem-do-pescador": {
+   "of": "57d4cad5",
+   "why": "Restaurante en Canto Grande.",
+   "description": null
+  },
+  "arnoldo-s-restaurante-grill-e-pizzaria": {
+   "of": "9e842ec8",
+   "why": "Parrilla y pizzas en el centro de Bombinhas.",
+   "description": null
+  },
+  "barco-pirata-de-bombinhas": {
+   "of": "0eb8ebe1",
+   "why": "Sale del muelle de Morrinhos y para en una isla y una playa de la zona para bañarse.",
+   "description": null
+  },
+  "belvedere": {
+   "of": "d6fffdae",
+   "why": "Mirador en la punta norte de Bombas.",
+   "description": null
+  },
+  "berro-d-agua": {
+   "of": "99dae538",
+   "why": "Restaurante en Zimbros, con mesas al aire libre.",
+   "description": null
+  },
+  "black-bull": {
+   "of": "6095f13f",
+   "why": "Hamburguesería en el centro de Bombinhas.",
+   "description": null
+  },
+  "bora-bora-restaurante-e-bistro": {
+   "of": "4d3fe216",
+   "why": "Restaurante y bistró en Canto Grande.",
+   "description": null
+  },
+  "boreste": {
+   "of": "d672f728",
+   "why": "Restaurante en Morrinhos, sobre la Avenida Girassol.",
+   "description": null
+  },
+  "buraco-na-proa": {
+   "of": "57d4cad5",
+   "why": "Restaurante en Canto Grande.",
+   "description": null
+  },
+  "cabana-restaurante-choperia-petiscaria": {
+   "of": "9ae29bc2",
+   "why": "Restaurante, cervecería y picadas en el centro de Bombinhas.",
+   "description": null
+  },
+  "caffe-haus": {
+   "of": "37f659cd",
+   "why": "Local en el centro de Bombinhas que, por el nombre, es un café.",
+   "description": null
+  },
+  "caracol": {
+   "of": "8b1a4b26",
+   "why": "Restaurante en el centro de Bombinhas.",
+   "description": null
+  },
+  "casa-da-dona-santa": {
+   "of": "8b1a4b26",
+   "why": "Restaurante en el centro de Bombinhas.",
+   "description": null
+  },
+  "casa-do-homem-do-mar": {
+   "of": "a112983d",
+   "why": "Museo en Bombas cuyo nombre remite a la vida en el mar.",
+   "description": null
+  },
+  "casa-jaguar": {
+   "of": "ad7dcd8a",
+   "why": "Jardín cervecero (biergarten) en Mariscal.",
+   "description": "Jardín cervecero."
+  },
+  "casarao-da-massa": {
+   "of": "cb34d72d",
+   "why": "Restaurante en el centro de Bombinhas que, por el nombre, hace pastas.",
+   "description": null
+  },
+  "cesar-restaurante": {
+   "of": "77194ca2",
+   "why": "Pescados y mariscos en Bombas, con mesas al aire libre.",
+   "description": null
+  },
+  "churrascaria-bastantao": {
+   "of": "24b1e303",
+   "why": "Parrilla en Canto Grande, opción de carne lejos del centro.",
+   "description": null
+  },
+  "churrascaria-e-pizzaria-arte-brasileira": {
+   "of": "315c927b",
+   "why": "Parrilla y pizzería en el centro de Bombinhas, para quien no quiere pescados ni mariscos.",
+   "description": null
+  },
+  "concha-das-ostras": {
+   "of": "76ec466a",
+   "why": "Restaurante en el centro de Bombinhas que, por el nombre, tiene ostras en la carta.",
+   "description": null
+  },
+  "coringa-bar-restaurante": {
+   "of": "d8a04e3f",
+   "why": "Bar y restaurante en Canto Grande.",
+   "description": null
+  },
+  "delicias-do-mar": {
+   "of": "224321a4",
+   "why": "Pescados, mariscos y parrilla en Bombas.",
+   "description": null
+  },
+  "don-tecchio": {
+   "of": "a3b3367b",
+   "why": "Restaurante sobre la Avenida Leopoldo Zarling, en Bombas.",
+   "description": null
+  },
+  "el-fogon-de-los-amigos": {
+   "of": "60b7de72",
+   "why": "Parrilla en el centro de Bombinhas, opción de carne cerca de la playa.",
+   "description": null
+  },
+  "engenho-da-pizza": {
+   "of": "0e79fe97",
+   "why": "Pizzería en Sertãozinho, camino a Zimbros.",
+   "description": null
+  },
+  "feira-cultural-de-bombinhas": {
+   "of": "68b3fb1a",
+   "why": "Feria nocturna en Bombas, de 19 a 24 h (a confirmar).",
+   "description": null
+  },
+  "feira-de-verao": {
+   "of": "e5097d22",
+   "why": "Feria en el centro de Bombinhas.",
+   "description": null
+  },
+  "frango-da-praia": {
+   "of": "e58155e2",
+   "why": "Local sencillo en el centro de Bombinhas que, por el nombre, hace pollo.",
+   "description": null
+  },
+  "garden-bombinhas": {
+   "of": "9bf15273",
+   "why": "Restaurante en el centro de Bombinhas, con mesas al aire libre.",
+   "description": null
+  },
+  "hamburgueria-e-petiscaria-da-vila": {
+   "of": "b2911eda",
+   "why": "Hamburguesas y picadas en Canto Grande.",
+   "description": null
+  },
+  "hamburgueria-e-restaurante-porto-do-sol": {
+   "of": "94382426",
+   "why": "Hamburguesería y restaurante en el centro de Bombinhas.",
+   "description": null
+  },
+  "holland-cafe": {
+   "of": "ebd5d66e",
+   "why": "Cafetería en Bombas, con mesas al aire libre.",
+   "description": null
+  },
+  "ilha-joao-da-cunha-bitencourt": {
+   "of": "d9a8069c",
+   "why": "Isla frente a Porto Belo, con playa, senderos y snorkel, a pocos minutos en barco desde el muelle.",
+   "description": "Isla frente a Porto Belo, a la que solo se llega en barco desde el muelle de la ciudad, con playa, senderos y snorkel."
+  },
+  "koncha-marinha-petiscaria": {
+   "of": "505b4d45",
+   "why": "Picadas en Bombas.",
+   "description": null
+  },
+  "la-grispela": {
+   "of": "33250a88",
+   "why": "Pizzería en Bombas.",
+   "description": null
+  },
+  "lacador-restaurante-e-petiscaria": {
+   "of": "9a21f09c",
+   "why": "Pescados y mariscos, carnes y cocina regional en Bombas.",
+   "description": null
+  },
+  "magia-do-tempero": {
+   "of": "9bf15273",
+   "why": "Restaurante en el centro de Bombinhas, con mesas al aire libre.",
+   "description": null
+  },
+  "mama-mia": {
+   "of": "f626645f",
+   "why": "Pizzas y empanadas en Bombas.",
+   "description": null
+  },
+  "maomar": {
+   "of": "bf8e96ac",
+   "why": "Restaurante en Mariscal.",
+   "description": null
+  },
+  "marolas-restaurante-e-petiscaria": {
+   "of": "45854da5",
+   "why": "Pescados y mariscos y picadas regionales en Bombas.",
+   "description": null
+  },
+  "mentawai-bar": {
+   "of": "51a7831a",
+   "why": "Bar en Mariscal, con mesas al aire libre.",
+   "description": null
+  },
+  "mirante-de-mariscal": {
+   "of": "6252dbea",
+   "why": "Mirador con vista hacia Mariscal.",
+   "description": null
+  },
+  "mirante-do-arvoredo": {
+   "of": "31ba3ed8",
+   "why": "Restaurante en Quatro Ilhas.",
+   "description": null
+  },
+  "mirante-do-morro-do-macaco": {
+   "of": "a6210bed",
+   "why": "Mirador en la cima del Morro do Macaco, al final del sendero ecológico de Canto Grande.",
+   "description": null
+  },
+  "mirante-eco-360": {
+   "of": "83d58e69",
+   "why": "Mirador pago en Canto Grande, al lado del Museo Eco 360.",
+   "description": null
+  },
+  "mirante-jose-estevao-filho": {
+   "of": "3857f1bf",
+   "why": "Mirador sobre la Avenida Leopoldo Zarling, en Bombas.",
+   "description": null
+  },
+  "mr-duque": {
+   "of": "479fc8a2",
+   "why": "Pizzería y crepería en el centro de Bombinhas.",
+   "description": "Pizzería y crepería."
+  },
+  "museu-comunitario-engenho-do-sertao": {
+   "of": "069845b1",
+   "why": "Museo comunitario en Sertãozinho, con artículo en Wikipedia.",
+   "description": "Museo en Bombinhas, Santa Catarina."
+  },
+  "museu-eco-360": {
+   "of": "1f571e1e",
+   "why": "Museo en Canto Grande, junto al Mirador Eco 360.",
+   "description": null
+  },
+  "nico-s-restaurante-e-pizzaria": {
+   "of": "166fc22a",
+   "why": "Restaurante y pizzería en Mariscal.",
+   "description": null
+  },
+  "o-barao": {
+   "of": "6095f13f",
+   "why": "Hamburguesería en el centro de Bombinhas.",
+   "description": null
+  },
+  "o-barao-bombas": {
+   "of": "d3f35cfc",
+   "why": "Carnes y hamburguesas en Bombas.",
+   "description": null
+  },
+  "palatto-pizzaria-e-grill": {
+   "of": "72ab1345",
+   "why": "Pizzería y parrilla en el centro de Bombinhas.",
+   "description": null
+  },
+  "panificadora-e-confeitaria-vitoria": {
+   "of": "045f614b",
+   "why": "Panadería y confitería en José Amândio, para desayunar o merendar.",
+   "description": null
+  },
+  "pao-da-vovo": {
+   "of": "2fa4aac6",
+   "why": "Café sobre la Avenida Leopoldo Zarling, en Bombas, para desayunar o merendar.",
+   "description": null
+  },
+  "pao-da-vovo-centro": {
+   "of": "77190f20",
+   "why": "Café en el centro de Bombinhas, para desayunar o merendar.",
+   "description": null
+  },
+  "paraiso-dos-sabores": {
+   "of": "bf8e96ac",
+   "why": "Restaurante en Mariscal.",
+   "description": null
+  },
+  "patagonia-chef": {
+   "of": "1880baef",
+   "why": "Restaurante en Sertãozinho, camino a Zimbros.",
+   "description": null
+  },
+  "patio-bombinhas": {
+   "of": "0782edf6",
+   "why": "Pub en Bombas, con mesas al aire libre.",
+   "description": null
+  },
+  "pinha-pinhao": {
+   "of": "8b1a4b26",
+   "why": "Restaurante en el centro de Bombinhas.",
+   "description": null
+  },
+  "piscina-natural-da-sepultura": {
+   "of": "645fc462",
+   "why": "Pileta natural en las rocas de Sepultura, cerca del sendero del mismo nombre.",
+   "description": null
+  },
+  "porto-da-tainha": {
+   "of": "2ff21c8f",
+   "why": "Restaurante en el extremo sur de Canto Grande, con mesas al aire libre.",
+   "description": null
+  },
+  "praia-da-aguada": {
+   "of": "63b180aa",
+   "why": "Playa chica de arena en la punta sur de Canto Grande.",
+   "description": null
+  },
+  "praia-da-conceicao": {
+   "of": "7512ced2",
+   "why": "Playa de arena en el sur de Canto Grande, cerca del Mirante da Conceição.",
+   "description": null
+  },
+  "praia-da-galheta": {
+   "of": "717848c4",
+   "why": "Playa chica de arena al norte de Bombas, con un sendero del mismo nombre.",
+   "description": null
+  },
+  "praia-da-lagoa": {
+   "of": "89a5ae00",
+   "why": "Playa chica de arena en la costa de Zimbros, del lado de la bahía.",
+   "description": null
+  },
+  "praia-da-lagoinha": {
+   "of": "6f826535",
+   "why": "Playa chica de arena en el centro de Bombinhas, entre la playa de Bombinhas y Sepultura.",
+   "description": null
+  },
+  "praia-da-miseria": {
+   "of": "1c8333b3",
+   "why": "Playa chica entre las rocas del centro de Bombinhas, cerca de Sepultura.",
+   "description": null
+  },
+  "praia-da-sepultura": {
+   "of": "9850db39",
+   "why": "Playa chica de arena entre las rocas del centro, cerca de la pileta natural de Sepultura.",
+   "description": null
+  },
+  "praia-da-tainha": {
+   "of": "63b180aa",
+   "why": "Playa chica de arena en la punta sur de Canto Grande.",
+   "description": null
+  },
+  "praia-de-bombas": {
+   "of": "d9c639db",
+   "why": "Playa de arena en Bombas, uno de los barrios centrales de Bombinhas.",
+   "description": null
+  },
+  "praia-de-bombinhas": {
+   "of": "6b65a7ad",
+   "why": "Playa central de Bombinhas, con el centro de la ciudad justo atrás.",
+   "description": null
+  },
+  "praia-de-canto-grande-mar-de-dentro": {
+   "of": "5921400b",
+   "why": "Lado de la bahía de la playa de Canto Grande, mirando al continente.",
+   "description": null
+  },
+  "praia-de-canto-grande-mar-de-fora": {
+   "of": "5187e6ad",
+   "why": "Lado de mar abierto de la playa de Canto Grande, mirando al océano.",
+   "description": null
+  },
+  "praia-de-morrinhos": {
+   "of": "27d661a5",
+   "why": "Playa de arena en Morrinhos, del lado de la bahía, cerca de la Praça do Pescador.",
+   "description": null
+  },
+  "praia-de-quatro-ilhas": {
+   "of": "3e56f6e9",
+   "why": "Playa de mar abierto en Quatro Ilhas, frente a las islas que le dan nombre al barrio.",
+   "description": null
+  },
+  "praia-de-zimbros": {
+   "of": "d9e71549",
+   "why": "Playa de arena en Zimbros, del lado de la bahía, con el barrio justo atrás.",
+   "description": null
+  },
+  "praia-do-atalaia": {
+   "of": "26271147",
+   "why": "Playa chica de arena en el extremo norte de Mariscal.",
+   "description": null
+  },
+  "praia-do-bigua": {
+   "of": "d378ab99",
+   "why": "Playa chica de arena entre las rocas del centro de Bombinhas, cerca de Sepultura.",
+   "description": null
+  },
+  "praia-do-cacao": {
+   "of": "63b180aa",
+   "why": "Playa chica de arena en la punta sur de Canto Grande.",
+   "description": null
+  },
+  "praia-do-cardoso": {
+   "of": "6753d67d",
+   "why": "Playa chica de arena entre Zimbros y la costa, del lado de la bahía.",
+   "description": null
+  },
+  "praia-do-embrulho": {
+   "of": "0f84c78c",
+   "why": "Playa chica de arena entre las rocas del centro de Bombinhas.",
+   "description": null
+  },
+  "praia-do-mariscal": {
+   "of": "063051bc",
+   "why": "Playa de mar abierto en Mariscal.",
+   "description": null
+  },
+  "praia-do-ribeiro": {
+   "of": "013142ca",
+   "why": "Playa de arena entre el centro de Bombinhas y Bombas.",
+   "description": null
+  },
+  "praia-retiro-dos-padres": {
+   "of": "61776d90",
+   "why": "Playa chica de arena al lado del centro de Bombinhas, cerca de Quatro Ilhas.",
+   "description": null
+  },
+  "praia-triste": {
+   "of": "89a5ae00",
+   "why": "Playa chica de arena en la costa de Zimbros, del lado de la bahía.",
+   "description": null
+  },
+  "praia-vermelha": {
+   "of": "55bf9ced",
+   "why": "Playa chica de arena en el extremo oeste de la costa de Zimbros.",
+   "description": null
+  },
+  "prainha": {
+   "of": "ac11cf64",
+   "why": "Playa chica de arena en el centro de Bombinhas.",
+   "description": null
+  },
+  "recanto-do-marujo": {
+   "of": "a05dd71a",
+   "why": "Restaurante en el centro de Bombinhas, abierto todos los días (a confirmar).",
+   "description": null
+  },
+  "restaurante-do-lino": {
+   "of": "57d4cad5",
+   "why": "Restaurante en Canto Grande.",
+   "description": null
+  },
+  "restaurante-e-mirante-por-do-sol": {
+   "of": "d341bd83",
+   "why": "Restaurante que también es mirador, en el sur de Canto Grande.",
+   "description": null
+  },
+  "restaurante-e-petiscaria-casa-da-lagosta": {
+   "of": "0da65d4c",
+   "why": "Restaurante y picadas en el centro de Bombinhas que, por el nombre, hace pescados y mariscos.",
+   "description": null
+  },
+  "restaurante-e-petiscaria-paraiso": {
+   "of": "2142db14",
+   "why": "Restaurante y picadas en Quatro Ilhas.",
+   "description": null
+  },
+  "restaurante-e-petiscaria-sabor-nordestino": {
+   "of": "b5ebe31a",
+   "why": "Cocina del nordeste de Brasil en Morrinhos, según el nombre.",
+   "description": null
+  },
+  "restaurante-e-pizzaria-paladar": {
+   "of": "101d26d0",
+   "why": "Restaurante y pizzería en el centro de Bombinhas.",
+   "description": null
+  },
+  "restaurante-petiscara": {
+   "of": "d09a53b4",
+   "why": "Restaurante de picadas en Canto Grande.",
+   "description": null
+  },
+  "sabores-do-mar": {
+   "of": "64b81e27",
+   "why": "Restaurante en Canto Grande que, por el nombre, hace pescados y mariscos.",
+   "description": null
+  },
+  "suculenta-burger-resto-bar": {
+   "of": "deea1dcf",
+   "why": "Hamburguesería y bar en el centro de Bombinhas.",
+   "description": null
+  },
+  "to-dentro": {
+   "of": "57d4cad5",
+   "why": "Restaurante en Canto Grande.",
+   "description": null
+  },
+  "trilha-da-costeira-de-zimbros": {
+   "of": "dafd9763",
+   "why": "Sendero por la costa de Zimbros, junto al mar, con tramos de arena.",
+   "description": null
+  },
+  "trilha-da-galheta": {
+   "of": "b3cfa4f5",
+   "why": "Sendero corto en la zona de Bombas, para quien quiere naturaleza entre una playa y otra.",
+   "description": null
+  },
+  "trilha-da-ilhota": {
+   "of": "03b28436",
+   "why": "Sendero de tierra en Canto Grande, junto a la costa.",
+   "description": null
+  },
+  "trilha-da-sepultura": {
+   "of": "a7f64aae",
+   "why": "Sendero bien marcado en el centro de Bombinhas, de nivel caminata.",
+   "description": null
+  },
+  "trilha-de-quatro-ilhas": {
+   "of": "099397f6",
+   "why": "Sendero en la zona de Quatro Ilhas, en la costa de Bombinhas.",
+   "description": null
+  },
+  "trilha-do-retiro-dos-padres": {
+   "of": "96ee2f99",
+   "why": "Sendero en la zona de Quatro Ilhas, poco conocido fuera de la ciudad.",
+   "description": null
+  },
+  "trilha-ecologica-morro-do-macaco": {
+   "of": "36ff7460",
+   "why": "Subida de tierra hasta el Morro do Macaco, de nivel montaña.",
+   "description": null
+  },
+  "vo-lauro": {
+   "of": "57d4cad5",
+   "why": "Restaurante en Canto Grande.",
+   "description": null
+  }
+ },
+ "cuisine": {
+  "arnoldo-s-restaurante-grill-e-pizzaria": {
+   "of": "7c4095d3",
+   "why": "Pescados, carnes y pizzas en un local tradicional del centro."
+  },
+  "berro-d-agua": {
+   "of": "c4a722e3",
+   "why": "Pescados y mariscos con mesas frente al mar, en Zimbros."
+  },
+  "cesar-restaurante": {
+   "of": "b04406ce",
+   "why": "Paella, moqueca y anchoa de banco a la parrilla frente al mar, en Bombas."
+  },
+  "concha-das-ostras": {
+   "of": "540f1732",
+   "why": "Pescados y mariscos frente al mar, en el centro de Bombinhas."
+  },
+  "delicias-do-mar": {
+   "of": "cb8e456a",
+   "why": "Camarones, moqueca y paella frente al mar, en Bombas."
+  },
+  "especiarias-do-mar": {
+   "of": "dcaa921d",
+   "why": "Secuencia de camarones y paella frente al mar, solo al mediodía."
+  },
+  "estacao-do-sorvete": {
+   "of": "2e5a47ac",
+   "why": "Helados con muchas coberturas, además de açaí y crepes."
+  },
+  "lacador-restaurante-e-petiscaria": {
+   "of": "d12160fa",
+   "why": "Pescados y mariscos y feijoada frente al mar, en Bombas."
+  },
+  "marolas-restaurante-e-petiscaria": {
+   "of": "0dcf8a4d",
+   "why": "Pescados y mariscos con vista a la playa de Bombas, de día."
+  },
+  "restaurante-e-petiscaria-casa-da-lagosta": {
+   "of": "3a968b1d",
+   "why": "Langosta, camarones y secuencias de mariscos, con un deck casi sobre la arena."
+  },
+  "tatuira-petisqueira": {
+   "of": "21be42ac",
+   "why": "Pescados y mariscos frente al atardecer, en Canto Grande."
+  },
+  "tomatino-cantina-italiana-bombinhas": {
+   "of": "ef766cca",
+   "why": "Cantina italiana en Bombas, para cambiar de los pescados y mariscos."
+  }
+ },
+ "names": {
+  "barco-pirata-de-bombinhas": {
+   "of": "c12978ef",
+   "name": "Barco pirata de Bombinhas"
+  }
+ }
+}

@@ -42,8 +42,22 @@ const apple = page(180, 180, `<div style="position:relative;width:180px;height:1
     <path d="${STATE}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="${ISLAND}" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
     <path d="${ROUTE}" fill="none" stroke="${BRAND}" stroke-width="22" stroke-linecap="round" stroke-dasharray="30 30"/>${pin("#fff")}</svg></div>`);
 
+// Profile background (TikTok, 16/12/2026): the profile picture's blue with a dashed route and orange pins crossing the
+// whole width. No text and nothing in the middle that matters: the network has no published size and crops freely,
+// and the avatar covers the center.
+const pinAt = (x, y, s) => `<g transform="translate(${x - 50 * s} ${y - 118 * s}) scale(${s})"><path d="${PIN}" fill="${DOT}" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><circle cx="50" cy="37" r="12.5" fill="#fff"/></g>`;
+const cover = page(1920, 1080, `<div style="position:relative;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1f95d6 0,#0b6fa4 55%,#06486d 100%)">
+  <div style="position:absolute;width:900px;height:900px;left:-300px;top:-420px;border-radius:50%;background:#59c2f2;filter:blur(140px);opacity:.5"></div>
+  <div style="position:absolute;width:800px;height:800px;right:-280px;bottom:-420px;border-radius:50%;background:#ff9d3b;filter:blur(140px);opacity:.35"></div>
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.12) 3px,transparent 3.2px);background-size:54px 54px"></div>
+  <svg style="position:absolute;inset:0;filter:drop-shadow(0 10px 18px rgb(0 0 0/.22))" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <path d="M-40 760 C 220 600, 380 520, 560 600 S 860 820, 1060 700 S 1360 380, 1560 470 S 1820 640, 1960 560" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="16" stroke-linecap="round" stroke-dasharray="34 30"/>
+    <path d="M-40 300 C 260 220, 520 360, 760 300 S 1180 140, 1420 220 S 1760 330, 1960 260" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="10" stroke-linecap="round" stroke-dasharray="24 24"/>
+    ${pinAt(250, 640, 0.9)}${pinAt(1560, 470, 1.05)}${pinAt(1830, 590, 0.7)}${pinAt(640, 640, 0.6)}
+  </svg></div>`);
+
 const browser = await chromium.launch();
-const all = [[og, 1200, 630, "public/og.png"], [profile, 1080, 1080, "docs/marca/perfil-1080.png"], [apple, 180, 180, "src/app/apple-icon.png"]];
+const all = [[og, 1200, 630, "public/og.png"], [profile, 1080, 1080, "docs/marca/perfil-1080.png"], [apple, 180, 180, "src/app/apple-icon.png"], [cover, 1920, 1080, "docs/marca/capa-1920x1080.png"]];
 // ONLY=perfil regenerates just the matching outputs (the others stay byte for byte).
 for (const [html, w, h, out] of all.filter(([, , , o]) => !process.env.ONLY || o.includes(process.env.ONLY))) {
   const p = await browser.newPage({ viewport: { width: w, height: h } });

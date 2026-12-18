@@ -262,5 +262,17 @@
         "fetched_at": "2026-12-13"
       }
     ]
+  },
+  {
+    "id": "casa-negra-trutaria",
+    "cuisine": "trout;regional",
+    "why": "Trutaria de família: truta em vários preparos, com acompanhamentos que mudam conforme o dia.",
+    "sources": [
+      {
+        "type": "manual",
+        "ref": "https://wanderlog.com/place/details/2835097",
+        "fetched_at": "2026-12-16"
+      }
+    ]
   }
 ]

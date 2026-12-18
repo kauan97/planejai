@@ -1,0 +1,119 @@
+# Desenho: painel admin (`/admin`)
+
+Proposta de 17/12/2026, aprovada no mesmo dia. O painel junta a fila do Instagram, as métricas, as avaliações e os lugares que mais aparecem nos roteiros. A publicação continua como em [desenho-publicacao-instagram.md](desenho-publicacao-instagram.md); o painel só substitui o "post X aprovado" do chat (que continua valendo).
+
+## Decisões do tech lead (17/12/2026)
+
+- Roda no site, em `/admin`, com usuário `kauan97` e senha guardada como hash (não Cloudflare Access).
+- O post pendente e a mídia dele ficam públicos no GitHub antes da aprovação (o repo já é público).
+- Ranking de lugares: gravar a lista de paradas junto com o roteiro (opção b), contando à parte os que viraram PDF.
+- Depois de publicado (post e stories), a mídia sai do release.
+
+## Limite que define o fluxo
+
+O painel não aciona o Claude: não há IA em execução. "Pedir alteração" grava o pedido no D1; o tech lead abre o Claude Code e diz "atende o painel"; o Claude lê os pedidos (`npm run social -- pedidos`), refaz as peças e sobe a versão nova (`revision` + 1), que fecha os pedidos da versão anterior.
+
+## Fluxo
+
+```
+Claude gera o post → social stage <id>: confere, ajusta o áudio, sobe no release, revision N, status pendente
+                   → commit e push do post.json (autorização de 17/12/2026)
+/admin/post/<id>: prévia real (swipe, player, legenda, 1º comentário, Story)
+   ├─ "Pedir alteração" → D1 social_reviews (kind alteracao, revision N)
+   └─ "Aprovar"         → Worker dispara aprovar-social.yml (id, revision N) e grava kind aprovacao
+                          → Action: social approve <id> --revision N → commit "aprovado"
+publicar-social.yml (cron) publica no horário; stories 2 h depois
+                          → social cleanup: apaga do release a mídia de post publicado e com stories resolvidos
+```
+
+- A Action recusa aprovar uma revisão que não é mais a do `post.json` (o tech lead aprovou a v1 e o Claude já subiu a v2).
+- `stage` de uma versão nova apaga do release os assets antigos do mesmo post.
+- Os arquivos originais ficam na pasta do post, fora do git.
+
+## Status, histórico e notificações (17/12/2026, pedidos do tech lead)
+
+- **Status na tela:**
+  - "Aguardando sua revisão", "Em ajuste pelo Claude" (pedido aberto), "Aprovando…", "Aguardando publicação" (com a previsão), "Voltando para revisão…", "Publicado" e "Erro".
+  - Previsão = a primeira rodada do publicador (:11 e :41) a partir do horário marcado, até 30 minutos depois, por causa do atraso do GitHub (`src/admin/status.ts`; um teste confere o cron).
+- **Voltar para revisão:** um post aprovado e ainda não publicado sai da fila (`aprovar-social.yml` com `acao: voltar` → `social unapprove`). O workflow usa o mesmo grupo de concorrência do publicador, então nunca corre junto com uma publicação.
+- **Histórico estilo Jira** (`src/admin/timeline.ts`), do mais novo para o mais velho. Junta:
+  - os pedidos e as aprovações do tech lead;
+  - as entregas do Claude: revisão, o que mudou (`changedParts`), a nota (`--nota`) e quais pedidos ela atende;
+  - os passos do publicador, tirados do `post.json`.
+- **Sino:** entregas do Claude ainda não abertas (`social_activity.seen_at`) e, desde a fase 2, as interações do site (abaixo). Cada item abre por `/admin/ir/<chave>`, que marca como visto e leva à tela certa; abrir o post marca as entregas dele como vistas.
+- **Revisão:** toda mudança no que o tech lead revisa (legenda, horário, mídia etc.; `reviewHash`) vira revisão nova no `stage`. Post editado sem `stage` novo não pode ser aprovado.
+- **Teste local:** com `ADMIN_QUEUE_LOCAL` no `.dev.vars`, a fila vem do disco, a mídia é servida do disco (`/admin/midia`, só em dev) e aprovar ou voltar só registra. As entregas de teste são feitas com `SOCIAL_POSTS_ROOT=… npm run social -- revisar <id> --local --nota "…"`.
+
+## Peças
+
+| Peça | Arquivo |
+| --- | --- |
+| Senha e sessão | `src/admin/auth.ts` (PBKDF2-SHA256 e HMAC pela WebCrypto) |
+| Leitura da fila no GitHub, disparo da aprovação | `src/admin/github.ts` (GraphQL: 2 requisições lêem todos os `post.json` de `main`) |
+| Histórico (`social_activity`) e tentativas de login no D1 | `src/admin/store.ts`, `migrations/0008_admin.sql` |
+| Telas | `src/app/admin/**` (raiz própria, só servidor, zero JS no navegador) |
+| Ícones e paginação | `src/app/admin/icons.tsx` (SVG decorativo), `pager.ts` e `Pager.tsx` (`?p=N` no servidor) |
+| Ações (POST de formulário, 303) | `src/app/admin/acoes/*/route.ts` |
+| Segredos | `src/admin/secrets-cli.ts` (`npm run admin:secrets`) |
+| Métricas e sino | `src/admin/metrics.ts`, `src/admin/notifications.ts`, `migrations/0009_metrics.sql` |
+| Gravação por roteiro | `src/app/api/evento/trips.ts`, `src/app/api/feed.ts`, `track.ts` (`trackItinerary`) |
+| Aprovação | `.github/workflows/aprovar-social.yml` |
+
+## Segurança
+
+- **Senha fixa** (pedido do tech lead): `ADMIN_PASSWORD` no `.dev.vars`, que fica fora do git. No local, o painel aceita a senha em texto. O `npm run admin:secrets` lê essa senha e grava no Worker só o hash.
+- **Hash:** PBKDF2-SHA256 com sal aleatório, no formato `pbkdf2-sha256$<iterações>$<sal>$<hash>`. 10 mil iterações (~5 ms): 100 mil custam ~47 ms, acima dos 10 ms de CPU do plano grátis. A defesa principal é o limite de tentativas; o hash só vaza com a conta da Cloudflare. A senha tem no mínimo 12 caracteres (o script recusa menos).
+- **Tentativas:** 10 erros numa janela de 15 minutos travam o login até a janela seguinte, sem guardar IP (`admin_login_fail`, contagem por janela).
+- **Sessão:** cookie `__Host-admin` (HttpOnly, Secure, SameSite=Strict, Path=/), com validade de 7 dias e assinatura HMAC. Trocar `ADMIN_SESSION_KEY` derruba todas as sessões.
+- **Ações:** só POST, com `Origin` do próprio site, além do SameSite.
+- **Token do GitHub no Worker:** fine-grained, só este repo, Actions read and write e Contents read-only. Não escreve código.
+- **Segredos do Worker** (`wrangler secret put`, nunca no `.env.local`): `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_KEY`, `ADMIN_GITHUB_TOKEN`.
+- **SEO:** `X-Robots-Tag: noindex, nofollow` e `<meta robots>`, `Disallow: /admin` e nenhum link a partir do site.
+
+## Fase 2: métricas e sino (18/12/2026)
+
+Pedido do tech lead: ver se o produto cresce sem rodar comandos. Desenho e conclusões dos agentes pré-aprovados por ele.
+
+- **`trips`:** uma linha por roteiro (aba × destino × dias; trocar de versão soma em `versoes`).
+  - O navegador manda um resumo em whitelist (`tripSummary`/`readSummary`): dias, versão, mês, adultos, nº de crianças, categoria, ocasião, faixa de orçamento, UF de origem.
+  - Nunca `gest`, idades, cozinha ou a query.
+  - Hora arredondada, código aleatório por aba (sessionStorage), 90 dias.
+  - PDF, compartilhar, salvar e reserva gravam só a primeira vez (`WHERE col IS NULL`). A nota vem da avaliação com o mesmo código.
+- **`place_hits`:** agregado diário lugar × (roteiro | PDF), 13 meses. É um agregado, e não lista por roteiro, porque a lista seria um rastro quase único.
+- **`admin_feed`:** o sino das interações.
+  - Toda avaliação.
+  - Curtida, "não gostei" e compartilhamento de guia, agrupados por guia, tipo e dia.
+  - Reporte de lugar.
+  - Marcos: 1, 10, 25, 50… roteiros; o 1º PDF por cidade.
+  - Fica 90 dias.
+  - Junto com ele, o sino mostra "Ontem: N roteiros, M PDFs" (uma vez por dia, `admin_state`) e um alerta quando o site passa 2 dias sem evento.
+- **Telas:** Métricas, Roteiros criados e Avaliações e interações, pelo menu.
+  - Métricas tem metas da fase 1 (40% chegam ao roteiro, 15% baixam ou compartilham, nota 4,5), KPIs de 7 dias com variação ("n pequeno" abaixo de 30), barras por dia com tabela, canal, destino, top 5 lugares por destino e CWV p75.
+- **Revisão do resultado (ux-critic e product-critic, 18/12), aplicada:**
+  - **Veredito no topo:** "N roteiros em 7 dias (subiu X%) · M baixaram ou compartilharam".
+  - **Janelas:** só dias fechados, até ontem. O dia corrente nunca entra num delta.
+  - **KPIs:** entrou o de Inícios.
+  - **Por canal:** conversão em %, com o canal abaixo de 15% em vermelho e escrito.
+  - **Rótulos:** "por evento" em Métricas e "cada roteiro uma vez" em Roteiros, porque as fontes diferem.
+  - **Metas:** escritas por extenso ("Meta atingida"); a cor não é o único sinal.
+  - **Nota:** "amostra pequena" abaixo de 30, como nos demais.
+  - **Sino:**
+    - mostra até 8 itens, mais um "ver as outras";
+    - nota de 1 a 3 vai para o topo, com destaque;
+    - o selo ficou maior e com mais contraste.
+  - **Roteiros criados:** agrupados por dia (Brasília), em páginas de 30, e "reserva" em laranja.
+  - **Reportes:** agrupados por lugar.
+  - **Guias:** legenda de ♥ ✗ ↗.
+  - **Menu:** "Abrir o site sem contar" (`/?interno=1`) marca o aparelho do tech lead como interno.
+- **Ficou de fora:**
+  - gravar o nome do lugar junto com o evento: seria texto livre vindo do navegador, que o servidor não tem como validar sem os dados;
+  - página "Metas" separada.
+- **Limitação:** o nome do lugar vem do slug, sem acento. O nome real exigiria ~220 KB a mais no Worker.
+- **Testes:** `src/admin/metrics.test.ts` roda o SQL num SQLite de verdade com todas as migrações (`src/admin/test-d1.ts`, `node:sqlite`).
+- **Bot:** o `/api/evento` descarta user agents headless. Para testar a gravação com Playwright, use um user agent de celular.
+
+## Fases
+
+1. Login, fila do Instagram (lista, prévia, pedir alteração, aprovar), workflow de aprovação e limpeza do release.
+2. Feita em 18/12/2026 (acima): métricas, roteiros, interações, ranking de lugares e sino.
+3. Depois: moderação do `aprovado` das avaliações (depoimentos) e o nome real dos lugares.

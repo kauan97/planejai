@@ -1,6 +1,8 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { LINK_SELECT } from "../link/link";
+import { addFeed, cityName } from "../feed";
 import { FEEDBACK_INSERT, FEEDBACK_PRUNE, readFeedback, tripOfQuery } from "./feedback";
+import { TRIP_RATING } from "../evento/trips";
 
 type D1Read = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown>; first<T>(): Promise<T | null> } } };
 
@@ -29,6 +31,16 @@ export async function POST(request: Request): Promise<Response> {
     const now = new Date().toISOString().slice(0, 10);
     await db.prepare(FEEDBACK_INSERT).bind(now, destino, dias, fb.nota, fb.texto, fb.publicavel ? 1 : 0, linkCode, fb.via, fb.sinal).run();
     if (Math.random() < 0.01) await db.prepare(FEEDBACK_PRUNE).bind().run();
+    // The itinerary row of this tab, when the browser sent it (number only: the text stays in feedback).
+    if (fb.rid) await db.prepare(TRIP_RATING).bind(fb.nota, fb.rid).run().catch(() => undefined);
+    // Every rating rings the bell: they are rare and the ones with text may become testimonials.
+    await addFeed(db, {
+      kind: "avaliacao",
+      dedupe: `avaliacao:${crypto.randomUUID()}`,
+      title: `Avaliação ${fb.nota}★ · ${cityName(destino)}${dias ? `, ${dias} dias` : ""}`,
+      detail: fb.texto ? fb.texto.slice(0, 140) : null,
+      href: "/admin/interacoes#avaliacoes",
+    });
     return new Response(null, { status: 204 });
   } catch {
     return new Response(null, { status: 503 });

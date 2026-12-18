@@ -26,3 +26,33 @@ describe("engine in the browser, with only the trip's destination loaded", () =>
     expect(engine.arrivalFor({ ...DEFAULTS, destino: "florianopolis" }, false).km).toBeGreaterThan(0);
   });
 });
+
+describe("load-client: Spanish texts only on Spanish pages (stage E2)", () => {
+  const fakeFetch = (urls: string[]) =>
+    (async (url: string) => {
+      urls.push(url);
+      const { readFileSync } = await import("node:fs");
+      return new Response(readFileSync(`public${url}`, "utf8"));
+    }) as unknown as typeof fetch;
+
+  it("a Portuguese page downloads the data only; a Spanish page also gets es.json", async () => {
+    vi.resetModules();
+    const { loadDestinationClient } = await import("./load-client");
+    const { RUNTIME_ASSETS, RUNTIME_SPANISH } = await import("./runtime/manifest");
+    const urls: string[] = [];
+    const pt = await loadDestinationClient("garopaba", fakeFetch(urls), false);
+    expect(urls).toEqual([RUNTIME_ASSETS.garopaba]);
+    expect(pt.es).toBeNull();
+    const es = await loadDestinationClient("garopaba", fakeFetch(urls), true);
+    expect(urls).toEqual([RUNTIME_ASSETS.garopaba, RUNTIME_SPANISH.garopaba]);
+    expect(Object.keys(es.es!.drafts).length).toBeGreaterThan(50);
+  });
+
+  it("a failed Spanish download never breaks the itinerary: the rule reasons remain", async () => {
+    vi.resetModules();
+    const { loadDestinationClient } = await import("./load-client");
+    const failing = (async (url: string) => (url.includes("-es-") ? new Response("", { status: 404 }) : fakeFetch([])(url))) as unknown as typeof fetch;
+    const data = await loadDestinationClient("garopaba", failing, true);
+    expect(data.es).toBeNull();
+  });
+});
