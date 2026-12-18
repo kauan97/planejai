@@ -4,7 +4,7 @@
   "publishAt": "2026-12-18T12:15:00-03:00",
   "aiLabel": true,
   "firstComment": "Qual desses você quase cometeu? Responda 1, 2 ou 3 👇",
-  "status": "pendente",
+  "status": "aprovado",
   "revision": 2,
   "contentHash": "8b71ade872c90663",
   "uploaded": {
@@ -14,5 +14,6 @@
   "type": "reel",
   "video": "video-03-beto-carrero.mp4",
   "cover": "video-03-beto-carrero-capa.jpg",
-  "shareToFeed": true
+  "shareToFeed": true,
+  "approvedAt": "2026-12-18T12:26:45-03:00"
 }
