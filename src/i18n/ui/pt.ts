@@ -493,7 +493,7 @@ export const ui = {
     checkSeatRental: (seats: string) => `Pedir ${seats} na reserva do carro (obrigatório pela idade; costuma ter taxa)`,
     checkSeatOwn: (seats: string) => `Levar ${seats} (obrigatório pela idade)`,
     checkTickets: (names: string) => `Ver ingresso, dias de abertura e valor de: ${names} (no site oficial), e somar ao orçamento`,
-    dollarSource: (date: string) => `Dólar PTAX de ${date} · Banco Central do Brasil`,
+    dollarSource: (date: string, ecb: boolean) => (ecb ? `Dólar de referência de ${date} · Banco Central Europeu` : `Dólar PTAX de ${date} · Banco Central do Brasil`),
     borderTitle: (n: number) => `Documentos para cruzar a fronteira (${n})`,
     borderSource: (site: string, date: string) => `Fonte: ${site}, ${date}`,
     checkHours: "Conferir os horários de restaurantes e atrações: nem todos informam no mapa",

@@ -15,7 +15,22 @@ export function ptaxUrl(today: string): string {
   return `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?${params}`;
 }
 
-export type Ptax = { rate: number; date: string };
+/** `ecb`: the European Central Bank reference rate (Frankfurter, open data), used when the Banco Central refuses
+ * the request: Olinda answers 403 to Cloudflare's IPs (seen in production on 19/12/2026). */
+export type Ptax = { rate: number; date: string; source: "ptax" | "ecb" };
+
+export const ECB_URL = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL";
+
+const sane = (rate: number) => rate >= 1 && rate <= 20;
+
+/** `{ date, rates: { BRL } }` from Frankfurter, or null when it is missing or absurd. */
+export function parseEcb(body: unknown): Ptax | null {
+  const b = body as { date?: unknown; rates?: { BRL?: unknown } } | null;
+  const rate = b?.rates?.BRL;
+  const date = b?.date;
+  if (typeof rate !== "number" || typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !sane(rate)) return null;
+  return { rate, date, source: "ecb" };
+}
 
 /** Latest quote of the response, or null when it is missing or absurd (never show a wrong dollar). */
 export function parsePtax(body: unknown): Ptax | null {
@@ -26,8 +41,8 @@ export function parsePtax(body: unknown): Ptax | null {
     .filter((r): r is { cotacaoVenda: number; dataHoraCotacao: string } => typeof r.cotacaoVenda === "number" && typeof r.dataHoraCotacao === "string" && /^\d{4}-\d{2}-\d{2}/.test(r.dataHoraCotacao))
     .sort((a, b) => (a.dataHoraCotacao < b.dataHoraCotacao ? -1 : 1));
   const last = quotes.at(-1);
-  if (!last || last.cotacaoVenda < 1 || last.cotacaoVenda > 20) return null;
-  return { rate: last.cotacaoVenda, date: last.dataHoraCotacao.slice(0, 10) };
+  if (!last || !sane(last.cotacaoVenda)) return null;
+  return { rate: last.cotacaoVenda, date: last.dataHoraCotacao.slice(0, 10), source: "ptax" };
 }
 
 /** R$ → US$, rounded to tens (it is an approximation, not a quote). */

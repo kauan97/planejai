@@ -123,7 +123,7 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
   - rotas `/es/...`, idioma vindo da rota;
   - **todo texto novo entra nos dois dicionários** (`src/prototype/text/`, `src/i18n/ui/`); `i18n.test.ts` barra português na tela em espanhol;
   - texto nosso de lugar (rascunho, cozinha curada, nome de passeio) ganha espanhol em `data/<destino>/es.json` pelo `npm run data:es`; tradução de um português que mudou cai sozinha e volta o motivo das regras;
-  - valor em dólar ou peso nunca vira orçamento; o "≈ US$" sob o total (PTAX do Banco Central, `/api/cambio`) é só referência, sempre com a data;
+  - valor em dólar ou peso nunca vira orçamento; o "≈ US$" sob o total (PTAX do Banco Central, ou a referência do BCE quando o BCB recusa a Cloudflare; `/api/cambio`) é só referência, sempre com a data;
   - viagem saindo do exterior: rota pela fronteira em `data/br/border-routes.json` e "Antes de cruzar" em `data/br/border-notices.json`, cada linha com fonte oficial e data.
 - **Metas de performance:**
   - LCP < 2,0 s em 4G, INP < 200 ms, CLS < 0,05, Lighthouse SEO = 100;

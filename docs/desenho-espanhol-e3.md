@@ -35,6 +35,7 @@
    - **(a) Worker `/api/cambio` com cache de 24 h (recomendado).** Cotação do dia e nada novo no bundle. Precisa de backend, mas é uma chamada pública, sem dado pessoal. Se falhar, o US$ some.
    - **(b) Na hora do `data:runtime`.** Zero backend, mas a cotação fica com a idade do último deploy, de dias a semanas.
 
+   **Em produção (19/12/2026):** o Banco Central recusa os IPs da Cloudflare (403); o Worker cai para a taxa de referência do Banco Central Europeu (Frankfurter) e a tela nomeia essa fonte.
    Na tela, ao lado do total: "≈ US$ 1.240 (dólar PTAX del 18/12)". O orçamento continua em R$. Valor em dólar ou peso nunca vira orçamento (regra vigente).
 
 ## Fora desta etapa

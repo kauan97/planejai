@@ -33,7 +33,7 @@ export function DollarHint({ range, className }: { range: [number, number]; clas
   return (
     <span style={{ display: "block" }}>
       <span style={{ display: "block", fontSize: 14 }}>≈ US$ {min === max ? fmt(min) : `${fmt(min)}\u00a0– ${fmt(max)}`}</span>
-      <span className={className}>{t.itinerary.dollarSource(`${ptax.date.slice(8, 10)}/${ptax.date.slice(5, 7)}`)}</span>
+      <span className={className}>{t.itinerary.dollarSource(`${ptax.date.slice(8, 10)}/${ptax.date.slice(5, 7)}`, ptax.source === "ecb")}</span>
     </span>
   );
 }

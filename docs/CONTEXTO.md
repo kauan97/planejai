@@ -238,7 +238,11 @@ Entraram "sem guarda-vidas confirmado" e "área particular". **Final pronto em 1
 
 **Cota do TTS.** A cota grátis de 10 falas por dia é por projeto, não por chave. O faturamento por uso custaria menos de US$ 3 por mês (sem preço oficial confirmado); o tech lead vai ativar depois. Os finais de 16 e 17/12 usaram uma segunda chave, de outra conta, por decisão do tech lead.
 
-### 19/12/2026 (2): espanhol, etapa E3: quem sai da Argentina, do Uruguai e do Paraguai (local, sem deploy)
+### 19/12/2026 (3): deploy do E3 e das praias com guarda-vidas; câmbio com plano B
+- **No ar** (versão `20dadda1`), sem migração D1 pendente. `seo:snapshot` rodado.
+- **O PTAX não sai do Worker:** a API Olinda do Banco Central responde 403 aos IPs da Cloudflare, mesmo com User-Agent (daqui responde 200). O `/api/cambio` tenta o PTAX e cai para a taxa de referência do Banco Central Europeu (Frankfurter, dado aberto, sem chave), e a tela nomeia a fonte certa ("Dólar de referencia del 18/12 · Banco Central Europeo"). Diferença medida no dia: 5,6756 (BCE) × 5,6807 (PTAX), menos de 0,1%. Cache de borda só para resposta 2xx (`cacheTtlByStatus`), para um 403 não ficar preso 12 h. Os avisos vão para o log do Worker (`wrangler tail`).
+
+### 19/12/2026 (2): espanhol, etapa E3: quem sai da Argentina, do Uruguai e do Paraguai
 - **Desenho aprovado pelo tech lead no mesmo dia** ([desenho-espanhol-e3.md](desenho-espanhol-e3.md)): câmbio por Worker com cache, as 6 origens novas.
 - **Origens:** 12 cidades do exterior (Mendoza, La Plata, Mar del Plata, Santa Fe, Paraná, Ciudad del Este novas; Wikidata conferido). Na tela em espanhol, "Montevideo, Uruguay" e "Asunción, Paraguay" (`localOriginName`, `localRegion`), e a busca acha pelos dois nomes. Ciudad del Este ganha o aeroporto de Foz (IGU, a 10 km; regra `BORDER_AIRPORT_KM`). Rotas aéreas novas com fonte: MDZ e MDQ (conexão em AEP). O `data:origins` também trouxe Dourados (DOU) como aeroporto com voo regular (OurAirports).
 - **Carro e ônibus pela fronteira** (`data/br/border-routes.json`, OSRM, 72 rotas): Argentina e Chile passam por Paso de los Libres–Uruguaiana (ponto fixo: uma aduana; o OSRM preferia o Uruguai, com duas); Uruguai por Río Branco–Jaguarão; Paraguai pela Ponte da Amizade. Aduana estimada por passo (ver revisão abaixo), dentro do próprio trecho ("…, por la frontera en … (aduana ~1 h 30, estimado)") para a ordem dos trechos nunca pôr a fronteira depois de casa. Ônibus: "Micro internacional hasta …". Buenos Aires → Florianópolis passou de ~1.480 km (linha reta × fator) para 1.752 km.
