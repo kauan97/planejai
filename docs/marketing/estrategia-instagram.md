@@ -6,6 +6,14 @@ As metas e os números de crescimento são estimativas, não medições. Fatos d
 
 ## Decisões para o tech lead
 
+**Revisto pelo tech lead em 19/12/2026, pela leitura dos 5 primeiros posts:**
+- **Peso no reel animado de dica: 3 reels por semana (seg, qua, sex) e 1 carrossel (qui).** O drone entra no lugar de um reel quando houver clipe. Motivo: os reels de dica alcançaram ~1.000 contas cada, 97–98% de quem não segue. Carrosséis e demonstração do app ficaram em 21–46 contas, quase só seguidores.
+- **Pauta pelo teste do envio:** "eu mandaria para quem vai viajar comigo?". A dica precisa ser local, com horário ou número, e não óbvia. O de Floripa (SC-401 e pontes) fez 2,2% de envios por alcance; o do Beto Carrero, 0,4%.
+- **Reel com 30–35 s, no máximo.** Os dois reels (61 s e 44 s) perderam ~55% nos 2–3 primeiros segundos: a 1ª tela já precisa dizer a dica. Pedido de envio antes do fim e "dica nova seg, qua e sex: siga" na última fala.
+- **Carrossel para conversar com a base** (pergunta, quiz, "qual você não troca?"), não para apresentar.
+- **O vazamento é o perfil:** ~2.000 contas novas e 4 visitas ao perfil. A bio diz o que a pessoa ganha seguindo (ver "Perfil").
+- **Até ~15/01/2027 (alta temporada): um reel de dica por dia,** mais 1 carrossel de conversa por semana. O tech lead revisa a folha de contato; o Claude produz o resto. A voz de cada reel é gravada na véspera (cota de 10 falas/dia por modelo). **Mantém** se o alcance médio por reel em quem não segue ficar acima de ~700 e os envios em pelo menos 1% do alcance. **Volta a 3 por semana** se o alcance cair ou se a pauta começar a ter dica fraca. Pauta semanal em `posts/2026-12-semana-N.md`.
+
 **Revisto pelo tech lead em 15/12/2026 (tarde):**
 - **5 posts por semana a partir da semana 1.** Entra um carrossel "SC esta semana", tirado de guia já publicado e sem foto. O Claude produz as peças; o tech lead revisa a folha de contato e posta (~30 min por post).
 - **Carrossel em mapa quando falta foto licenciada do lugar.** O mapa é do OpenFreeMap/OSM, com as cores da marca, pinos e traçados reais, e com crédito "© colaboradores do OpenStreetMap · OpenFreeMap". Gerador: `.cache/video/carrossel-garopaba.mjs`. Gráfico com informação própria conta como original.
@@ -317,11 +325,12 @@ Só link de texto, sem embed e sem script de terceiro. Nada se constrói antes d
 
 | Dia | Post (BRT; calibrar pelo Insights depois de 100 seguidores) | Formato | Pilar |
 |---|---|---|---|
-| Seg | 12h + Story com figurinha | Drone com informação (sem clipe: carrossel) | Decide por você ou Temporada |
-| Ter | 19h + Story com figurinha | Carrossel de fotos | Decide por você |
-| Qua | 12h + Story com figurinha | **Animação "Dia pronto"** | Roteiro pronto |
-| Qui | 19h + Story com figurinha | **Carrossel "SC esta semana"** (de guia publicado, mapa ou dado) | Temporada |
-| Sex | 18h + Story com figurinha | Carrossel de fotos ou mapa | Temporada ou Roteiro pronto |
+| Seg | 12h + Story com figurinha | **Reel animado de dica** (drone com informação, se houver clipe) | Decide por você ou Temporada |
+| Qua | 12h + Story com figurinha | **Reel animado de dica** | Temporada |
+| Qui | 19h + Story com figurinha | **Carrossel de conversa** (pergunta ou quiz, de guia publicado, mapa ou dado) | Temporada |
+| Sex | 18h + Story com figurinha | **Reel animado de dica** | Roteiro pronto ou Temporada |
+
+Desde 19/12/2026 (ver "Decisões"). A tabela de horas abaixo é a de antes: 3 reels custam ~2 h a mais por semana e ~30 falas de Gemini, contra ~15.
 
 O dia de cada post se ajusta à estreia do guia casado.
 
@@ -402,18 +411,16 @@ Ficam fora do período: baleia-franca (jul–nov), tainha (maio), Fenarreco (out
 
 - **Conta:** profissional (Criador), pública.
 - **Nome:** `Roteiro SC | Viagem em Santa Catarina`
-- **Bio:**
-  > Roteiros prontos para Santa Catarina, por quem mora aqui.
-  > Floripa · Bombinhas · BC · Garopaba · Urubici · Blumenau
-  > Monte o seu grátis ↓
+- **Bio (19/12/2026, ~120 de 150 caracteres):**
+  > Dicas de quem mora em SC para sua viagem não virar perrengue 🦉
+  > Dica nova todo dia (até 15/01; depois, "toda seg, qua e sex")
+  > Monte seu roteiro grátis ↓
 - **Links:**
   1. "Monte seu roteiro grátis": `/?via=ig-bio`
-  2. "Guia da semana": `?via=ig-bio-guia`
-  3. "Todos os guias": `/destinos?via=ig-bio-guias`
-- **Fixados:**
-  1. Vídeo 02 "Veja como funciona".
-  2. A primeira animação "Dia pronto".
-  3. O post que estiver 3× acima da média.
+  2. "Guia da semana": o guia do reel que estiver 3× acima da média, com `?via=ig-bio-guia`. Em 19/12: `/destinos/florianopolis/janeiro`.
+  3. "Beto Carrero: como ir e quando": `/destinos/balneario-camboriu/beto-carrero?via=ig-bio-beto`, enquanto o reel 03 for fixado.
+  4. "Todos os guias": `/destinos?via=ig-bio-guias`
+- **Fixados:** os dois reels acima da média e a demonstração do app em 3º. Metade das visualizações dela vem do perfil: é ela que explica o app a quem chega lá. Em 19/12: reel 02 (Floripa em janeiro), reel 03 (Beto Carrero) e a demonstração.
 - **Destaques:**
   - "Comece aqui" → `/`;
   - "Floripa", "Bombinhas", "BC", "Garopaba", "Serra", "Blumenau" → hub de cada um, quando estiver no ar;
