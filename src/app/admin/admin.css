@@ -180,6 +180,7 @@ button { font: inherit; }
 .adm-avatar[data-a="reporte"] { background: #9b1c1c; }
 .adm-avatar[data-a="marco"], .adm-avatar[data-a="resumo"] { background: var(--mar); }
 .adm-avatar[data-a="saude"] { background: #9a4a12; }
+.adm-avatar[data-a="comentario"] { background: #7a3fa0; }
 .adm-btn.adm-quiet { background: none; border: 1px solid var(--linha); color: var(--suave); }
 body:has(textarea:focus) .adm-bar, body:has(textarea:focus) .adm-bar-why, body:has(#pedir:target) .adm-bar, body:has(#pedir:target) .adm-bar-why { display: none; }
 
@@ -331,3 +332,19 @@ body:has(textarea:focus) .adm-bar, body:has(textarea:focus) .adm-bar-why, body:h
 }
 .adm-goal-label { text-wrap: balance; }
 .adm-notif-low { display: block; font-size: .8rem; font-weight: 700; color: #9b1c1c; }
+
+/* /admin/comentarios */
+.adm-ig-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 0; }
+.adm-ig-list > li { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--linha); }
+.adm-ig-list > li:first-child { border-top: 0; padding-top: 4px; }
+.adm-ig-list p { margin: 0; }
+.adm-ig-source { display: grid; gap: 2px; }
+.adm-ig-caption { color: var(--suave); font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.adm-ig-draft { padding: 10px 12px; border: 1px solid #b9d7ea; background: #eef6fb; border-radius: 10px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.adm-ig-label { font-size: .8rem; font-weight: 600; color: var(--suave); margin: 0; }
+.adm-ig-form { display: grid; gap: 8px; }
+.adm-ig-form textarea { min-height: 0; max-height: 40vh; }
+.adm-ig-discard { justify-self: end; margin-top: 10px; min-height: 44px; padding: 0 4px; color: var(--suave); font-size: .9rem; }
+.adm-approve[disabled] { opacity: .7; cursor: progress; }
+@supports (field-sizing: content) { .adm-ig-form textarea { field-sizing: content; min-height: 3lh; } }
+@media (min-width: 560px) { .adm-ig-form .adm-approve, .adm-ig-form .adm-btn, .adm-ig-list > li > .adm-approve { width: auto; justify-self: start; min-width: 240px; } }

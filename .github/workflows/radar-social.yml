@@ -1,0 +1,41 @@
+# Instagram radar (docs/desenho-radar-instagram.md): every morning, the comments on our posts still without a reply
+# and the posts of the niche worth a comment (data/social/radar.json) go to D1 for /admin/comentarios. The Claude
+# drafts in Claude Code ("atende o radar"); nothing here writes text. The repo and this log are public: the script
+# prints counts only, never a comment.
+# Secrets: IG_ACCESS_TOKEN (needs instagram_manage_comments), CLOUDFLARE_API_TOKEN (needs D1 edit) and
+# CLOUDFLARE_ACCOUNT_ID; variable IG_USER_ID.
+name: Radar do Instagram
+
+on:
+  schedule:
+    - cron: "7 10 * * *" # ~7h in Brasília; GitHub may run it later
+  workflow_dispatch:
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Radar
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run -s social -- radar

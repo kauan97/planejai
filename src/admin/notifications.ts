@@ -6,9 +6,10 @@
  * - a health alert when no funnel event arrived for 2 days (the site stopped measuring, or nobody came).
  * Each item opens through /admin/ir/<key>, which marks it seen and goes to the right screen.
  */
+import { commentCounts } from "./ig-comments";
 import type { D1Db } from "./store";
 
-export type BellKind = "entrega" | "avaliacao" | "curtida" | "reporte" | "marco" | "resumo" | "saude";
+export type BellKind = "entrega" | "comentario" | "avaliacao" | "curtida" | "reporte" | "marco" | "resumo" | "saude";
 export type BellItem = { key: string; kind: BellKind; title: string; detail?: string; at: string; count?: number; low?: boolean };
 
 const yesterday = (now: Date) => new Date(now.getTime() - 86_400_000).toISOString().slice(0, 10);
@@ -60,6 +61,12 @@ export async function loadBell(db: D1Db, now: Date): Promise<BellItem[]> {
   if (last?.d && last.d < yesterday(new Date(now.getTime() - 86_400_000))) {
     items.push({ key: "h", kind: "saude", title: `Nenhum evento do site desde ${last.d.split("-").reverse().join("/")}`, detail: "O site parou de medir ou ninguém entrou. Confira o deploy e o /api/evento.", at: now.toISOString() });
   }
+  // Instagram drafts waiting for a tap (docs/desenho-radar-instagram.md): a to-do, it leaves when the drafts are handled.
+  const ig = await commentCounts(db).catch(() => null);
+  if (ig && ig.replies + ig.comments > 0) {
+    const parts = [ig.replies ? `${ig.replies} resposta${ig.replies > 1 ? "s" : ""} para enviar` : "", ig.comments ? `${ig.comments} comentário${ig.comments > 1 ? "s" : ""} para postar` : ""].filter(Boolean);
+    items.push({ key: "ig", kind: "comentario", title: `Instagram: ${parts.join(", ")}`, detail: "Rascunhos do Claude, prontos para o seu toque", at: ig.latest ?? now.toISOString() });
+  }
   // A low rating (the actionable one) and the health alert go first; the rest newest first.
   const rank = (i: BellItem) => (i.kind === "saude" ? 2 : i.low ? 1 : 0);
   return items.sort((a, b) => rank(b) - rank(a) || b.at.localeCompare(a.at));
@@ -82,6 +89,7 @@ export async function openBellItem(db: D1Db, key: string, now: Date): Promise<st
     if (f?.kind === "reporte") return "/admin/interacoes#reportes";
     return "/admin/interacoes";
   }
+  if (key === "ig") return "/admin/comentarios";
   if (/^r\d{4}-\d{2}-\d{2}$/.test(key)) {
     await db.prepare("INSERT INTO admin_state (key, value) VALUES ('resumo_visto', ?1) ON CONFLICT (key) DO UPDATE SET value = excluded.value").bind(key.slice(1)).run();
     return "/admin/metricas";

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { GraphClient, GraphError, type FetchLike } from "./graph";
 import { checkImage, checkReel, checkStory, parseProbe } from "./media";
 import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, sameCaption, toIsoOffset } from "./publish";
-import { parsePostFile } from "./queue";
+import { parsePostFile, staleLocal } from "./queue";
 import { SocialPostSchema, type SocialPost } from "./schema";
 
 const REEL_PROBE = `Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'video-02.mp4':
@@ -240,6 +240,29 @@ describe("fila", () => {
     expect(done.error).toBeUndefined();
     expect(SocialPostSchema.safeParse(done).success).toBe(true);
     expect(toIsoOffset(new Date("2027-01-01T02:00:00Z"))).toBe("2026-12-31T23:00:00-03:00");
+  });
+
+  it("recusa a cópia local que o GitHub já passou (19/12: reel 05 aprovado e publicado pelo painel, pendente aqui)", () => {
+    const { uploaded: _u, approvedAt: _a, ...base } = reel();
+    const local = SocialPostSchema.parse({ ...base, status: "pendente", revision: 1 });
+    const published = applyOutcome(reel({ revision: 1 }), { kind: "published", mediaId: "1790", permalink: "https://www.instagram.com/reel/abc/" }, new Date("2026-12-19T17:40:00Z"));
+    expect(staleLocal(local, published)).toMatch(/já foi publicado \(https:\/\/www\.instagram\.com\/reel\/abc\/\).*git pull/);
+    expect(staleLocal(local, reel({ revision: 1 }))).toMatch(/no GitHub está aprovado/);
+    expect(staleLocal(local, SocialPostSchema.parse({ ...base, status: "pendente", revision: 2 }))).toMatch(/revisão 2/);
+    // Fine: new here, staged here ahead of GitHub, or both already published.
+    expect(staleLocal(local, undefined)).toBeUndefined();
+    expect(staleLocal(SocialPostSchema.parse({ ...base, status: "pendente", revision: 3 }), reel({ revision: 2 }))).toBeUndefined();
+    expect(staleLocal(published, published)).toBeUndefined();
+  });
+
+  it("procura a legenda repetida nos últimos 50 posts antes de publicar", async () => {
+    const urls: string[] = [];
+    const fetch: FetchLike = async (url) => {
+      urls.push(String(url));
+      return new Response(JSON.stringify({ data: [] }), { status: 200 });
+    };
+    await new GraphClient({ token: "t", igUserId: "1", fetch }).recentMedia();
+    expect(new URL(urls[0]!).searchParams.get("limit")).toBe("50");
   });
 
   it("compara legendas ignorando espaços", () => {

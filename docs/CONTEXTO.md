@@ -69,6 +69,25 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 19/12/2026 (5): fila do Instagram sem cópia local atrasada; reel 06 (TPA)
+
+- **Bug:** o reel 05 foi aprovado no painel com "publicar agora" e saiu às 14:39. No GitHub ele já estava `publicado`, mas o clone local ainda dizia `pendente` (sem `git pull`). Um `social stage` local reenviaria o post para a fila por cima do `publicado`.
+- **Correção:**
+  - `stage`, `approve`, `reschedule` e `unapprove` locais comparam com o `post.json` do `origin/main` (`staleLocal` em `src/social/queue.ts`) e recusam quando o GitHub já publicou, aprovou ou revisou o post;
+  - o `list` marca a linha com ⚠;
+  - o publicador só olha `aprovado` (já era assim), e a checagem de legenda repetida subiu de 12 para 50 posts recentes;
+  - testes em `social.test.ts`.
+- **Reel 06** ("Vai de carro pra Bombinhas? Tem taxa pra entrar"): no modelo do 05, gravado direto com o Gemini por pedido do tech lead e sem rodada de revisores. Leva ao guia `bombinhas/onde-ficar?via=ig-tpa`. O TTS do Gemini agora usa a segunda chave (`GEMINI_SECOND_KEY`) quando a primeira esgota a cota.
+
+### 19/12/2026 (4): radar e comentários do Instagram (local, sem commit nem deploy)
+
+- **Pedido:** analisar o que viraliza no nicho e interagir. Skills de terceiros descartadas (scraping fora dos termos, Apify pago, alertas de scanner); automação de comentário em post alheio descartada (viola os termos e arrisca a conta).
+- **Decisões do tech lead:** texto do comentário no D1 sem o usuário, até 14 dias e apagado quando respondido; envio da resposta por workflow (token só no GitHub); o Claude escolhe os perfis.
+- **Feito:** `radar-social.yml` (diário) grava no D1 os comentários sem resposta e o radar (perfis por Business Discovery, hashtags, marcações); "atende o radar" no Claude Code gera os rascunhos (`social inbox` → `drafts push`, Zod com as regras de voz); `/admin/comentarios` envia as respostas (`responder-social.yml`) e dá "Copiar e abrir no Instagram" para os comentários à mão; item no sino. Migração `0010_ig_radar.sql`. Desenho em `docs/desenho-radar-instagram.md`.
+- **Revisão:** `ux-critic` (Descartar longe do Enviar, toque duplo travado, rótulos de quem posta, estados de erro) e `social-strategist` (piso de 30 interações, Reel comparado com Reel, limites 400/280, hashtags de intenção, marcações primeiro, guia de estilo). Aplicados; a lista "Estudar" ficou como fase 3.
+- **Testes:** 25 novos (`src/social/radar.test.ts`, `src/admin/ig-comments.test.ts`), SQL num SQLite de verdade, incluindo comentário hostil como valor.
+- **Para ligar:** token do Instagram com `instagram_manage_comments`; `CLOUDFLARE_API_TOKEN` do GitHub com D1 Edit; `wrangler d1 migrations apply roteirosc --remote`; deploy; rodar o radar à mão e podar os @ que a API recusar (os 18 de `data/social/radar.json` são candidatos). Busca por hashtag pode exigir App Review.
+
 ### 19/12/2026: pauta dos próximos 3 reels e rascunho do reel 04, Natal no Vale (local)
 
 - **Insights:** não há leitura por API. O token de publicação só tem `instagram_basic` e `instagram_content_publish`, e o Business Suite não mostra Insights porque o portfólio não tem Página.

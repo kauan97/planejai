@@ -1,0 +1,50 @@
+# "Enviar resposta" in /admin/comentarios (docs/desenho-radar-instagram.md): the Worker dispatches this with the draft
+# id only; the text is read from D1, so neither the comment nor the reply shows in this public run. The script checks
+# for a reply of ours first, so a retry never answers twice.
+# Secrets: IG_ACCESS_TOKEN (instagram_manage_comments), CLOUDFLARE_API_TOKEN (D1 edit), CLOUDFLARE_ACCOUNT_ID;
+# variable IG_USER_ID.
+name: Responder comentário do Instagram
+run-name: "responder d${{ inputs.rascunho }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      rascunho:
+        description: "id do rascunho (ig_drafts)"
+        required: true
+        type: string
+
+concurrency:
+  group: responder-${{ inputs.rascunho }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Conferir a entrada
+        env:
+          ID: ${{ inputs.rascunho }}
+        run: '[[ "$ID" =~ ^[1-9][0-9]{0,8}$ ]] || { echo "rascunho inválido"; exit 1; }'
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Responder
+        env:
+          ID: ${{ inputs.rascunho }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run -s social -- reply "$ID"

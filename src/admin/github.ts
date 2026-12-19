@@ -106,3 +106,16 @@ export async function decisionRuns(fetchImpl: Fetch, token: string): Promise<Dec
   const json = (await res.json()) as { workflow_runs?: Parameters<typeof parseDecisionRun>[0][] };
   return (json.workflow_runs ?? []).map(parseDecisionRun).filter((r): r is DecisionRun => r !== null);
 }
+
+export const REPLY_WORKFLOW = "responder-social.yml";
+
+/** "Enviar" in /admin/comentarios: responder-social.yml reads the draft from D1 (its text never goes in the public run). */
+export async function dispatchReply(fetchImpl: Fetch, token: string, draftId: number): Promise<void> {
+  const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${REPLY_WORKFLOW}/dispatches`;
+  const res = await fetchImpl(url, {
+    method: "POST",
+    headers: { ...headers(token), "content-type": "application/json" },
+    body: JSON.stringify({ ref: "main", inputs: { rascunho: String(draftId) } }),
+  });
+  if (res.status !== 204) throw new GitHubError(`o GitHub recusou o disparo (${res.status}): ${(await res.text()).slice(0, 200)}`);
+}

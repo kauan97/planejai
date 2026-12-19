@@ -53,7 +53,8 @@ O tech lead só revisa e aprova. O Claude prepara o post, e o GitHub Actions pub
 - **Post aprovado fica público na release antes da hora.** Aceitável para o nosso conteúdo.
 - **Rótulo de IA:** `aiLabel` vira `is_ai_generated`, só na criação (Meta, changelog de 2026). No carrossel, só no container principal.
 - **Carrossel 3:4:** a documentação oficial diz de 4:5 a 1,91:1. A checagem só avisa. A API aceitou o carrossel de balneabilidade em 3:4 (17/12); falta conferir no app se não houve corte.
-- **Publicação dupla:** antes de criar o container, o script compara a legenda com os 12 posts mais recentes. Isso cobre a rodada que publicou e caiu antes do commit.
+- **Publicação dupla:** antes de criar o container, o script compara a legenda com os 50 posts mais recentes. Isso cobre a rodada que publicou e caiu antes do commit.
+- **Cópia local atrasada (19/12/2026):** o painel aprova e o publicador marca `publicado` direto no GitHub. Por isso, os comandos locais (`stage`, `approve`, `reschedule`, `unapprove`) comparam com o `origin/main` e recusam se o post já andou lá. O `list` mostra ⚠.
 - **Fica à mão:**
   - fixar o comentário (a API não fixa);
   - trocar o link 2 da bio (a API não edita a bio);

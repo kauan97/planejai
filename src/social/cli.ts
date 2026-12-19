@@ -14,6 +14,10 @@
  * npm run social -- publish         → (CI) publishes approved posts whose publishAt has come, and their stories
  *                                     delayMinutes after the post; exit 1 on any erro
  * npm run social -- health          → (CI) the token still reaches the account; exit 1 otherwise
+ * npm run social -- radar           → (CI, radar-social.yml) unanswered comments + radar into D1 (docs/desenho-radar-instagram.md)
+ * npm run social -- inbox [--local] → "atende o radar": comments and radar posts still without a draft (remote D1)
+ * npm run social -- drafts push <arquivo.json> [--local] → the Claude's drafts into /admin/comentarios
+ * npm run social -- reply <id>      → (CI, responder-social.yml) sends a reply the tech lead tapped "Enviar" on
  *
  * CI env: IG_ACCESS_TOKEN (secret, system user token), IG_USER_ID (variable), optional GRAPH_API_VERSION.
  */
@@ -21,10 +25,12 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
-import { GraphClient } from "./graph";
+import { DraftsFileSchema, draftsSql } from "./drafts";
+import { GraphClient, GraphError } from "./graph";
+import { collect as collectRadar, ingestSql, RADAR_CONFIG, RadarConfigSchema, sql } from "./radar";
 import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
 import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, toIsoOffset } from "./publish";
-import { findPost, parsePostFile, POSTS_ROOT, readQueue, writePost, type QueueEntry } from "./queue";
+import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
 import { isVideoFile, localMedia, mediaDone, reviewHash, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
 
@@ -51,8 +57,9 @@ function client(): GraphClient {
 const gh = (...args: string[]) => execFileSync("gh", args, { encoding: "utf8" }).trim();
 
 function list(): void {
-  for (const { post } of readQueue(QUEUE_ROOT)) {
-    console.log(`${post.status.padEnd(9)} ${post.publishAt}  ${post.type.padEnd(8)} ${post.id}${post.error ? `  ← ${post.error}` : ""}`);
+  for (const { file, post } of readQueue(QUEUE_ROOT)) {
+    const stale = staleLocal(post, remotePost(file));
+    console.log(`${post.status.padEnd(9)} ${post.publishAt}  ${post.type.padEnd(8)} ${post.id}${post.error ? `  ← ${post.error}` : ""}${stale ? `  ⚠ ${stale}` : ""}`);
   }
 }
 
@@ -89,6 +96,34 @@ function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: Upload[]; 
 }
 
 const inCi = () => process.env.GITHUB_ACTIONS === "true";
+
+/**
+ * The same post.json on origin/main, fetched once per run (local runs only: CI checks out main itself). The panel
+ * approves and the publisher marks publicado straight on GitHub, so a clone that was not pulled lags behind.
+ */
+let fetched = false;
+function remotePost(file: string): SocialPost | undefined {
+  if (inCi() || QUEUE_ROOT !== POSTS_ROOT) return undefined;
+  if (!fetched) {
+    execFileSync("git", ["fetch", "-q", "origin", "main"], { cwd: ROOT, stdio: "ignore" });
+    fetched = true;
+  }
+  let raw: string;
+  try {
+    raw = execFileSync("git", ["show", `origin/main:${file.startsWith(ROOT) ? file.slice(ROOT.length + 1) : file}`], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  } catch {
+    return undefined; // not on GitHub yet
+  }
+  return parsePostFile(file, raw);
+}
+
+/** findPost, refusing a local copy that GitHub has moved past (published, approved or revised there). */
+function freshPost(id: string): QueueEntry {
+  const entry = findPost(id, QUEUE_ROOT);
+  const stale = staleLocal(entry.post, remotePost(entry.file));
+  if (stale) throw new Error(stale);
+  return entry;
+}
 
 
 function postUrls(post: SocialPost): string[] {
@@ -136,7 +171,7 @@ function d1<T>(sql: string): T[] {
  * requests of the older revisions. An approved post goes back to pendente.
  */
 async function stage(id: string): Promise<SocialPost> {
-  const entry = findPost(id, QUEUE_ROOT);
+  const entry = freshPost(id);
   if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado`);
   const repo = ensureGh();
   const { uploads, ok } = check(entry, { fit: true });
@@ -179,7 +214,6 @@ async function stage(id: string): Promise<SocialPost> {
   return post;
 }
 
-const sql = (v: string | number | null) => (v === null ? "NULL" : typeof v === "number" ? String(v) : `'${v.replace(/'/g, "''")}'`);
 
 /** --at of `approve`: the time picked in the panel, always in Brasília time (the workflow checks the same pattern). */
 const SCHEDULE_AT = /^20\d{2}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:00-03:00$/;
@@ -254,7 +288,7 @@ function revise(id: string): void {
  * `revision` must still be the current one; locally ("post X aprovado" in the chat) it stages first when needed.
  */
 async function approve(id: string, now: Date, revision?: number, publishAt?: string): Promise<void> {
-  let entry = findPost(id, QUEUE_ROOT);
+  let entry = freshPost(id);
   if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado`);
   if (revision !== undefined && revision !== entry.post.revision) {
     throw new Error(`${id}: a revisão aprovada (${revision}) não é mais a atual (${entry.post.revision}); abra o painel de novo`);
@@ -287,7 +321,7 @@ async function approve(id: string, now: Date, revision?: number, publishAt?: str
  * back to pendente, out of the publishing queue. Same concurrency group as the publisher, so it never races a publish.
  */
 function unapprove(id: string, revision?: number): void {
-  const entry = findPost(id, QUEUE_ROOT);
+  const entry = freshPost(id);
   if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado: não dá mais para voltar`);
   if (entry.post.status !== "aprovado") {
     console.log(`${id}: não estava na fila de publicação (${entry.post.status})`);
@@ -304,7 +338,7 @@ function unapprove(id: string, revision?: number): void {
  * lead picked. Same concurrency group as the publisher. Not a new revision: he chose it, so the hash follows.
  */
 function reschedule(id: string, publishAt: string, revision?: number): void {
-  const entry = findPost(id, QUEUE_ROOT);
+  const entry = freshPost(id);
   if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado: não dá mais para mudar o horário`);
   if (entry.post.status !== "aprovado") throw new Error(`${id}: não está na fila de publicação (${entry.post.status}); aprove com --at`);
   if (revision !== undefined && revision !== entry.post.revision) throw new Error(`${id}: a revisão mudou (${entry.post.revision}); abra o painel de novo`);
@@ -341,6 +375,102 @@ function requests(): number {
     return 0;
   }
   for (const r of rows) console.log(`${r.post_id} (revisão ${r.revision}) · ${r.target ?? "geral"} · ${r.created_at.slice(0, 16)}\n  ${r.body ?? ""}`);
+  return 0;
+}
+
+/** Many statements, or text from outside, go through a file (no argv limit). Values are escaped by radar.ts sql(). */
+function d1File(statements: string): void {
+  const dir = join(ROOT, ".cache/social");
+  mkdirSync(dir, { recursive: true });
+  const file = join(dir, `d1-${process.pid}-${Date.now()}.sql`);
+  writeFileSync(file, statements);
+  const where = process.argv.includes("--local") ? "--local" : "--remote";
+  // stdout off: wrangler echoes nothing personal, but the Action log is public; errors still reach stderr.
+  execFileSync("npx", ["wrangler", "d1", "execute", "roteirosc", where, "--yes", "--file", file], { stdio: ["ignore", "ignore", "inherit"] });
+}
+
+/** (CI) radar-social.yml: our unanswered comments and the radar, into D1. Prints counts only (public log). */
+async function radar(now: Date): Promise<number> {
+  const cfg = RadarConfigSchema.parse(JSON.parse(readFileSync(join(ROOT, RADAR_CONFIG), "utf8")));
+  const got = await collectRadar(client(), cfg, now);
+  d1File(ingestSql(got, now));
+  const bySource = (s: string) => got.radar.filter((r) => r.source === s).length;
+  const lines = [
+    `Radar ${now.toISOString().slice(0, 16)}Z`,
+    `- comentários sem resposta: ${got.inbox.length} (em ${got.scannedMedia.length} posts nossos)`,
+    `- radar: ${bySource("perfil")} fora da curva, ${bySource("hashtag")} de hashtags, ${bySource("marcacao")} marcações`,
+    ...(got.problems.length ? ["", "Problemas:", ...got.problems.map((p) => `- ${p}`)] : []),
+  ];
+  const text = lines.join("\n");
+  console.log(text);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
+  return 0;
+}
+
+/** "atende o radar": what still lacks a draft, for the Claude to write them (local only: personal text). */
+function inbox(): number {
+  const comments = d1<{ comment_id: string; media_permalink: string | null; media_caption: string | null; text: string; commented_at: string }>(
+    "SELECT i.comment_id, i.media_permalink, i.media_caption, i.text, i.commented_at FROM ig_inbox i LEFT JOIN ig_drafts d ON d.kind = 'resposta' AND d.target_id = i.comment_id WHERE d.id IS NULL OR d.status = 'falhou' ORDER BY i.commented_at",
+  );
+  const posts = d1<{ media_id: string; source: string; owner: string | null; tag: string | null; permalink: string; caption: string | null; media_type: string | null; likes: number | null; comments: number | null; score: number | null; posted_at: string }>(
+    "SELECT r.media_id, r.source, r.owner, r.tag, r.permalink, r.caption, r.media_type, r.likes, r.comments, r.score, r.posted_at FROM ig_radar r LEFT JOIN ig_drafts d ON d.kind = 'comentario' AND d.target_id = r.media_id WHERE d.id IS NULL ORDER BY r.posted_at DESC",
+  );
+  console.log(JSON.stringify({ respostas: comments, comentarios: posts }, null, 2));
+  console.log(`\nPara responder: ${comments.length}. Para comentar: ${posts.length}. Rascunhos: npm run social -- drafts push <arquivo.json>`);
+  return 0;
+}
+
+function pushDrafts(file: string, now: Date): number {
+  const drafts = DraftsFileSchema.parse(JSON.parse(readFileSync(file, "utf8")));
+  const known = new Set([
+    ...d1<{ id: string }>("SELECT comment_id AS id FROM ig_inbox").map((r) => `resposta:${r.id}`),
+    ...d1<{ id: string }>("SELECT media_id AS id FROM ig_radar").map((r) => `comentario:${r.id}`),
+  ]);
+  const unknown = drafts.filter((d) => !known.has(`${d.kind}:${d.target}`));
+  if (unknown.length) throw new Error(`alvo fora do D1 (expirou ou id errado): ${unknown.map((d) => `${d.kind} ${d.target}`).join(", ")}`);
+  if (!drafts.length) {
+    console.log("Nenhum rascunho no arquivo.");
+    return 0;
+  }
+  d1File(draftsSql(drafts, now));
+  console.log(`${drafts.length} rascunho(s) no painel: /admin/comentarios`);
+  return 0;
+}
+
+/** (CI) responder-social.yml: sends the reply the tech lead tapped "Enviar" on. Never twice. */
+async function sendReply(id: number, now: Date): Promise<number> {
+  const [d] = d1<{ kind: string; target_id: string; body: string; status: string }>(`SELECT kind, target_id, body, status FROM ig_drafts WHERE id = ${sql(id)}`);
+  if (!d || d.kind !== "resposta") {
+    console.log(`Rascunho ${id} não encontrado.`);
+    return 1;
+  }
+  if (d.status === "enviado") {
+    console.log(`Resposta ${id} já tinha saído.`);
+    return 0;
+  }
+  if (d.status !== "enviando") {
+    console.log(`Resposta ${id} não está marcada para envio (${d.status}).`);
+    return 1;
+  }
+  const at = sql(now.toISOString());
+  const sent = `UPDATE ig_drafts SET status = 'enviado', error = NULL, updated_at = ${at} WHERE id = ${sql(id)};\nDELETE FROM ig_inbox WHERE comment_id = ${sql(d.target_id)};\n`;
+  const c = client();
+  try {
+    // A run that replied and died before writing D1 must not reply again on the retry.
+    if (await c.repliedByUs(d.target_id)) {
+      d1File(sent);
+      console.log(`Resposta ${id}: o comentário já tinha resposta nossa.`);
+      return 0;
+    }
+    await c.reply(d.target_id, d.body);
+  } catch (e) {
+    const msg = e instanceof GraphError ? `Instagram recusou (erro ${e.code ?? e.status}${e.subcode ? `/${e.subcode}` : ""})` : "falha ao enviar";
+    d1File(`UPDATE ig_drafts SET status = 'falhou', error = ${sql(msg)}, updated_at = ${at} WHERE id = ${sql(id)};\n`);
+    console.log(`Resposta ${id}: ${msg}`);
+    return 1;
+  }
+  d1File(sent);
+  console.log(`Resposta ${id} enviada.`);
   return 0;
 }
 
@@ -442,8 +572,22 @@ async function main(): Promise<number> {
       return publish(now);
     case "health":
       return health();
+    case "radar":
+      return radar(now);
+    case "inbox":
+      return inbox();
+    case "drafts": {
+      const file = process.argv[4];
+      if (arg !== "push" || !file) throw new Error("uso: social drafts push <arquivo.json> [--local]");
+      return pushDrafts(file, now);
+    }
+    case "reply": {
+      const id = Number(arg);
+      if (!Number.isInteger(id) || id < 1) throw new Error("uso: social reply <id do rascunho>");
+      return sendReply(id, now);
+    }
     default:
-      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id>");
   }
 }
 

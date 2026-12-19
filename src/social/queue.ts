@@ -56,3 +56,23 @@ export function writePost(file: string, post: SocialPost): void {
   SocialPostSchema.parse(post);
   writeFileSync(file, `${JSON.stringify(post, null, 2)}\n`);
 }
+
+/**
+ * Why a local post.json must not be acted on, given the same file on origin/main (19/12/2026: the panel approved and
+ * published reel 05 while the local clone still had it pendente; a local `stage` would have pushed it back into the
+ * queue). The panel and the publisher commit straight to GitHub, so the remote is ahead whenever it moved further:
+ * published there, a newer revision, or approved there while still pendente here. A post new on this machine
+ * (no remote copy) or a local revision ahead of the remote (staged, not pushed yet) is fine.
+ */
+export function staleLocal(local: SocialPost, remote: SocialPost | undefined): string | undefined {
+  if (!remote) return undefined;
+  const pull = "rode git pull --ff-only antes";
+  if (remote.status === "publicado" && local.status !== "publicado") {
+    return `${local.id} já foi publicado (${remote.permalink ?? remote.publishedAt ?? "no GitHub"}), mas a cópia local diz ${local.status}: ${pull}`;
+  }
+  if (remote.revision > local.revision) return `${local.id}: o GitHub está na revisão ${remote.revision} e a cópia local na ${local.revision}: ${pull}`;
+  if (remote.revision === local.revision && remote.status !== local.status && local.status === "pendente") {
+    return `${local.id}: no GitHub está ${remote.status} e na cópia local ${local.status}: ${pull}`;
+  }
+  return undefined;
+}

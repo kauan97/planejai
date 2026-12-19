@@ -96,7 +96,8 @@ export class GraphClient {
     return { quotaUsage: d?.quota_usage ?? 0, quotaTotal: d?.config?.quota_total };
   }
 
-  async recentMedia(limit = 12): Promise<RecentMedia[]> {
+  // 50: the caption check in publishPost is the last guard against posting twice; 12 covered under two weeks (19/12/2026).
+  async recentMedia(limit = 50): Promise<RecentMedia[]> {
     const r = await this.call<{ data?: RecentMedia[] }>("GET", `${this.cfg.igUserId}/media`, {
       fields: "id,caption,permalink,timestamp",
       limit,
@@ -177,4 +178,100 @@ export class GraphClient {
     const r = await this.call<{ id: string }>("POST", `${mediaId}/comments`, { message });
     return r.id;
   }
+
+  // ── Radar and comments (docs/desenho-radar-instagram.md). Reading comments and replying need
+  // instagram_manage_comments; Business Discovery and hashtags need instagram_basic (hashtags may also need the
+  // "Instagram Public Content Access" feature).
+
+  /** Our posts, newest first, with what the radar needs to show them. */
+  async ownMedia(limit = 25): Promise<OwnMedia[]> {
+    const r = await this.call<{ data?: OwnMedia[] }>("GET", `${this.cfg.igUserId}/media`, { fields: "id,caption,permalink,timestamp", limit });
+    return r.data ?? [];
+  }
+
+  /** Top-level comments of a post with who wrote them and who replied (the API returns at most 50 per page). */
+  async mediaComments(mediaId: string): Promise<PostComment[]> {
+    const r = await this.call<{ data?: PostComment[] }>("GET", `${mediaId}/comments`, {
+      fields: "id,text,timestamp,from{id,username},replies{from{id,username}}",
+      limit: 50,
+    });
+    return r.data ?? [];
+  }
+
+  async reply(commentId: string, message: string): Promise<string> {
+    const r = await this.call<{ id: string }>("POST", `${commentId}/replies`, { message });
+    return r.id;
+  }
+
+  /** Whether our account already replied to this comment (guards a retried send). */
+  async repliedByUs(commentId: string): Promise<boolean> {
+    const me = await this.account();
+    const r = await this.call<{ replies?: { data?: { from?: { id?: string; username?: string } }[] } }>("GET", commentId, { fields: "replies{from{id,username}}" });
+    return (r.replies?.data ?? []).some((x) => x.from?.id === me.id || x.from?.username?.toLowerCase() === me.username.toLowerCase());
+  }
+
+  /** Recent posts of another business or creator account. Throws for a personal or missing account. */
+  async businessDiscovery(username: string, limit = 25): Promise<{ username: string; followers?: number; media: OtherMedia[] }> {
+    if (!/^[a-z0-9._]{1,30}$/.test(username)) throw new GraphError(`@${username}: nome inválido`, 0);
+    const r = await this.call<{ business_discovery?: { username: string; followers_count?: number; media?: { data?: OtherMedia[] } } }>("GET", this.cfg.igUserId, {
+      fields: `business_discovery.username(${username}){username,followers_count,media.limit(${limit}){${OTHER_MEDIA_FIELDS}}}`,
+    });
+    const bd = r.business_discovery;
+    if (!bd) throw new GraphError(`@${username}: sem business_discovery`, 0);
+    return { username: bd.username, ...(bd.followers_count === undefined ? {} : { followers: bd.followers_count }), media: bd.media?.data ?? [] };
+  }
+
+  /** Each new hashtag counts against the 30 unique hashtags per rolling 7 days. */
+  async hashtagId(tag: string): Promise<string | undefined> {
+    const r = await this.call<{ data?: { id: string }[] }>("GET", "ig_hashtag_search", { user_id: this.cfg.igUserId, q: tag });
+    return r.data?.[0]?.id;
+  }
+
+  /** The hashtag's top posts (no owner: the API does not say who posted them). */
+  async hashtagTopMedia(hashtagId: string, limit = 25): Promise<OtherMedia[]> {
+    const r = await this.call<{ data?: OtherMedia[] }>("GET", `${hashtagId}/top_media`, {
+      user_id: this.cfg.igUserId,
+      fields: "id,caption,like_count,comments_count,media_type,permalink,timestamp",
+      limit,
+    });
+    return r.data ?? [];
+  }
+
+  /** Posts where someone tagged our account. */
+  async taggedMedia(limit = 25): Promise<OtherMedia[]> {
+    const r = await this.call<{ data?: OtherMedia[] }>("GET", `${this.cfg.igUserId}/tags`, {
+      fields: "id,caption,like_count,comments_count,media_type,permalink,timestamp",
+      limit,
+    });
+    return r.data ?? [];
+  }
+}
+
+const OTHER_MEDIA_FIELDS = "id,caption,like_count,comments_count,media_type,media_product_type,permalink,timestamp";
+
+export interface OwnMedia {
+  id: string;
+  caption?: string;
+  permalink?: string;
+  timestamp?: string;
+}
+
+export interface PostComment {
+  id: string;
+  text?: string;
+  timestamp?: string;
+  from?: { id?: string; username?: string };
+  replies?: { data?: { from?: { id?: string; username?: string } }[] };
+}
+
+/** like_count is missing when the owner hides likes. */
+export interface OtherMedia {
+  id: string;
+  caption?: string;
+  like_count?: number;
+  comments_count?: number;
+  media_type?: string;
+  media_product_type?: string;
+  permalink?: string;
+  timestamp?: string;
 }
