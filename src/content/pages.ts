@@ -78,20 +78,25 @@ import blumenauPomerode from "../../content/blumenau/pomerode.json";
 import blumenauCervejarias from "../../content/blumenau/cervejarias.json";
 import blumenauComCriancas from "../../content/blumenau/com-criancas.json";
 import hubBlumenau from "../../content/hubs/blumenau.json";
-// Carnaval 2027 outside Floripa (pauta in docs/marketing/pauta-guias-jan-fev-2027.md, 15/12/2026): one a day, 04–06/01.
+// Carnaval 2027 outside Floripa (pauta in docs/marketing/pauta-guias-jan-fev-2027.md, 15/12/2026): one per ISO week (same topic never shares a week): Bombinhas 31/12, BC 05/01, Garopaba 11/01.
 import bombinhasCarnaval from "../../content/bombinhas/carnaval.json";
 import bcCarnaval from "../../content/balneario-camboriu/carnaval.json";
 import garopabaCarnaval from "../../content/garopaba/carnaval.json";
-// Jan 2027 pauta: Curitiba road trips (12/01 and 14/01).
+// Jan 2027 pauta: Curitiba road trips, one per week: BC 04/01, Bombinhas 12/01.
 import bcDeCuritiba from "../../content/balneario-camboriu/saindo-de-curitiba.json";
 import bombinhasDeCuritiba from "../../content/bombinhas/saindo-de-curitiba.json";
+// Jan–Feb 2027 pauta, guides 6–9 (moved up on 18/12/2026 with the 5-a-week cadence): 06, 07 and 08/01, then 23/02.
+import floripaFevereiro from "../../content/florianopolis/fevereiro.json";
+import urubiciDeFloripa from "../../content/urubici/saindo-de-florianopolis.json";
+import garopabaOQueFazer from "../../content/garopaba/o-que-fazer.json";
+import floripaMarco from "../../content/florianopolis/marco.json";
 
 /**
  * Every guide in content/, published or queued. The quality gate (content.test.ts) runs on all of them.
  * A guide goes live on its `publicadoEm` date, at the first deploy on or after it: a new domain should get
  * 2–3 guides a week, never a batch (seo-critic, 03/12/2026; guarded in seo.test.ts).
  */
-export const ALL_CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027, floripaJaneiro, floripaCarnaval, floripaDeCuritiba, floripaDePortoAlegre, floripaDeSaoPaulo, bombinhas3Dias, urubiciFimDeSemana, bcVeraoComCriancas, garopabaPraias, garopabaOndeFicar, garopaba3Dias, garopabaComCriancas, garopabaTrilhas, blumenauOQueFazer, blumenauOndeFicar, blumenauPomerode, blumenauCervejarias, blumenauComCriancas, bombinhasCarnaval, bcCarnaval, garopabaCarnaval, bcDeCuritiba, bombinhasDeCuritiba].map((p) => ContentPage.parse(p));
+export const ALL_CONTENT_PAGES: ContentPage[] = [floripaOQueFazer, floripaOndeFicar, floripaComCriancas, floripaTrilhas, floripaLadoVento, floripaSemCarro, floripaChuva, floripaQuandoIr, floripa3Dias, floripa5Dias, floripaDicas, urubiciOQueFazer, urubiciCachoeiras, urubiciOndeFicar, urubiciComCriancas, urubiciInverno, bombinhasPraias, bombinhasOQueFazer, bombinhasOndeFicar, bombinhasComCriancas, bombinhasTrilhas, bcOQueFazer, bcPraias, bcOndeFicar, bcComCriancas, bcBetoCarrero, bc3Dias, scFeriados2027, floripaJaneiro, floripaCarnaval, floripaDeCuritiba, floripaDePortoAlegre, floripaDeSaoPaulo, bombinhas3Dias, urubiciFimDeSemana, bcVeraoComCriancas, garopabaPraias, garopabaOndeFicar, garopaba3Dias, garopabaComCriancas, garopabaTrilhas, blumenauOQueFazer, blumenauOndeFicar, blumenauPomerode, blumenauCervejarias, blumenauComCriancas, bombinhasCarnaval, bcCarnaval, garopabaCarnaval, bcDeCuritiba, bombinhasDeCuritiba, floripaFevereiro, urubiciDeFloripa, garopabaOQueFazer, floripaMarco].map((p) => ContentPage.parse(p));
 
 /** Build date (UTC, YYYY-MM-DD): the static build decides which queued guides are live. */
 const BUILD_DAY = new Date().toISOString().slice(0, 10);

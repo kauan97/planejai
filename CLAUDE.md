@@ -139,7 +139,7 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
 - mudar ou remover a URL publicada: exige 301 (`next.config.ts` ou `data:rename`);
 - mudar title, H1 ou assunto de página no ar: só com motivo vindo do Search Console, uma vez a cada ~4 semanas;
 - publicar fora da cadência:
-  - no máximo 3 guias por semana ISO, salvo o lote de lançamento de uma cidade sem guia (até 5);
+  - no máximo 5 guias por semana ISO (um por dia útil), um lote de lançamento de cidade por semana e um guia de cada tema (mesmo slug) por semana; vale enquanto o `npm run gsc` mostrar ≥ 90% do sitemap indexado, abaixo disso volta a 3 (18/12/2026);
   - a fila é a data `publicadoEm` em `src/content/pages.ts`, um por dia útil, cidades novas primeiro;
   - o guia só linka páginas que já estarão no ar na data dele;
 - desindexar sem querer: `SITE.indexable`, `noindex`, `Disallow`, ou link para `/r` e telas da ferramenta a partir de página indexável;

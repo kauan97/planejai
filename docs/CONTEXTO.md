@@ -69,6 +69,40 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 19/12/2026: pauta dos próximos 3 reels e rascunho do reel 04, Natal no Vale (local)
+
+- **Insights:** não há leitura por API. O token de publicação só tem `instagram_basic` e `instagram_content_publish`, e o Business Suite não mostra Insights porque o portfólio não tem Página.
+  - Depois de o tech lead mexer nas configurações do portfólio, o Instagram bloqueou a conta e pediu a "limpeza da conta". Instrução: não remover nada, porque os posts são nossos.
+  - Por enquanto, os números vêm por prints do app. Depois, um token com `instagram_manage_insights` para um `social insights`.
+- **Leitura do tech lead:** vídeo traz muito mais visualização que carrossel, e a capa pesa muito.
+- **Pauta (social, marketing e travel-critic, 18/12):**
+  - 23/12: Natal em Blumenau e Pomerode;
+  - 29/12: 3 erros de praia em Floripa (vento e IMA, com o mapa da ilha animado);
+  - 06/01: Carnaval 2027, 3 decisões.
+  - Réveillon (fogos e bloqueios) ficou fora: falta fonte oficial e o assunto envelhece.
+- **Reel 04:** `docs/marketing/posts/reels/video-04-natal-vale/` e script `.cache/video/anim/video-04-natal-vale.mjs`.
+  - Rascunho de ~54 s, com fatos dos sites oficiais em 18/12.
+  - O "mercado de Pomerode fecha 24 e 31/12" saiu porque só um blog afirma.
+  - O `engine.mjs` ganhou `KEEP=1` + `FROM=` para retomar um render interrompido.
+
+### 18/12/2026 (5): cadência de guias sobe para 5 por semana (local, sem commit nem deploy)
+- Pedido do tech lead: publicar com mais frequência. O Google pune texto em série, não frequência; o teto de 3 era cautela nossa.
+- GSC de hoje (`npm run gsc`): 66 de 68 URLs do sitemap indexadas (97%); as 2 de fora são de 16 e 17/12 (hub de Garopaba e BC verão com crianças); `bombinhas/onde-ficar` entrou no índice. Isso cumpre a leitura marcada para 19/12.
+- **Regra nova em `seo.test.ts`:** até 5 guias por semana ISO (um por dia útil), lote de lançamento de uma cidade só por semana e **um guia de cada tema (mesmo `pagina`) por semana**, para "carnaval" e "saindo-de-curitiba" de três cidades nunca saírem juntos. Vale enquanto o GSC mostrar ≥ 90% indexado; abaixo disso, volta a 3.
+- **Fila remanejada** (o teste barrou os 3 de Carnaval na W01 e os 2 de Curitiba na W02): Bombinhas Carnaval 31/12, BC saindo de Curitiba 04/01, BC Carnaval 05/01 (mantido), Garopaba Carnaval 11/01, Bombinhas saindo de Curitiba 12/01. Links conferidos pelo teste de "só linka página no ar".
+- **4 guias novos da pauta jan–fev** (copywriter + travel-critic, todos "ok com ajustes", ajustes aplicados): `florianopolis/fevereiro` 06/01, `urubici/saindo-de-florianopolis` 07/01, `garopaba/o-que-fazer` 08/01, `florianopolis/marco` 23/02. A W01 fecha em 5.
+  - Ajustes do travel-critic: Carnaval "termina na terça 9/02, Cinzas 10/02" nos dois guias de Floripa; "férias acabam em vários estados" (só MG e DF têm fonte); Corvo Branco sem a data de reinauguração (19/12) e só "como volta ou passeio"; trecho Bom Retiro–Urubici = SC-110 (antiga SC-430, Alesc); Morro da Igreja: "agende com o ICMBio e confirme o canal atual" (fontes divergem); Museu da Baleia Franca fora do plano de chuva de Garopaba (fontes divergem se está aberto); praias do Sul "mais abrigadas" do nordeste, não "de costas".
+  - Capa do fevereiro: `praia-do-santinho` (o Sambaqui não tem foto).
+  - **A conferir:** se o Corvo Branco reabrir de fato em 19/12, atualizar juntos `urubici/fim-de-semana`, `urubici/o-que-fazer` e `urubici/saindo-de-florianopolis` (travel-critic). Alinhar o `fim-de-semana` para "SC-110 (antiga SC-430)".
+- **Lote 2 proposto** (8 guias, 13–22/01, aguarda ok): na pauta `docs/marketing/pauta-guias-jan-fev-2027.md`.
+- Testes 1130 de 1130, typecheck e `data:validate` ok.
+
+### 18/12/2026 (4): horário escolhido no painel e publicação que dá erro mas sai (local, sem commit nem deploy)
+
+- **Horário na aprovação:** o diálogo "Aprovar" do /admin ganhou data e hora (Brasília, até 60 dias) e a opção "Publicar agora" (checkbox, opcional). O `aprovar-social.yml` grava o `publishAt` (`social approve --at`) e, se o horário já chegou, chama o publicador na hora, porque o cron do GitHub falha muito (em 18/12, o `publicar-social` rodou só 3 vezes no dia). Post já aprovado ganhou "Mudar horário". Os guias seguem com publicação automática; o tech lead revisa no painel só o Instagram (decisão de 18/12). Detalhes em `docs/desenho-painel-admin.md`.
+- **`media_publish` com erro e o post no ar:** o reel 03 saiu, mas o Meta respondeu "unexpected error", então o post ficou sem link e sem 1º comentário. Agora o `publishPost` procura o post gêmeo pela legenda e segue com o link e o comentário.
+- **Stories do reel 03:** nenhum estava previsto no `post.json`. O tech lead postou à mão o Story com a figurinha de link (a API não faz figurinha). O kit dos próximos reels vai ter a seção "Story (à mão)".
+
 ### 18/12/2026 (3): reel 03 do Beto Carrero e deploy de tudo (commit `d0106a7`, deploy feito)
 
 - **Reel 03, "3 erros que estragam o seu dia no Beto Carrero":** está em `docs/marketing/posts/reels/video-03-beto-carrero/` (final, 44,4 s, Leda). Evolui o template do 02:
@@ -171,7 +205,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Deploy:** feito de um worktree limpo do `HEAD` só com `robots.ts` e `seo.test.ts`, para não levar o trabalho local não commitado. Depois veio o `seo:snapshot`.
 - **Pendente:**
   1. ~~Commitar no `main`~~: feito em `34c7f1b`, com push, para o `publicar-guias` não voltar o robots antigo.
-  2. Acompanhar a queda das requisições pela GraphQL Analytics (`workersInvocationsAdaptive`, token do wrangler).
+  2. ~~Acompanhar a queda~~ (18/12): de ~3 mil/h para 10–100/h a partir de 15h UTC de 17/12. Zero estouros desde então (18/12 até 15h30 UTC: 1.030 requisições, 0 estouros). O e-mail "1,000+" de 18/12 é o resumo diário do dia 17/12 UTC (1.224 estouros, todos antes do deploy). Conferido pela GraphQL Analytics (`workersInvocationsAdaptive`, token do wrangler).
   3. Depois: tirar a query string do `href` dos chips da ferramenta e/ou servir essas telas estáticas, lendo os parâmetros no cliente, para zerar o CPU delas.
 
 ### 16/12/2026 (6): reels animados. Floripa final e virou o modelo; Praia Vermelha refeita e final (local)
@@ -763,7 +797,7 @@ O tech lead delegou: curadoria, escolha de fontes e perguntas abertas de dados e
 
 ### 09/12/2026: guias de Garopaba e Blumenau, fila de um por dia útil e deploy diário (local, sem deploy)
 
-- **Cadência (revisão do `seo-critic`):** o teto de 3 guias por semana era cautela nossa, não regra do Google, que pune texto em série e não a frequência. Regra nova em `seo.test.ts`: 3 por semana ISO, salvo o lote de lançamento de uma cidade sem guia (os 5 primeiros dela, uma cidade por semana, teto de 5 por semana).
+- **Cadência (revisão do `seo-critic`):** o teto de 3 guias por semana era cautela nossa, não regra do Google, que pune texto em série e não a frequência. Regra nova em `seo.test.ts`: 3 por semana ISO, salvo o lote de lançamento de uma cidade sem guia (os 5 primeiros dela, uma cidade por semana, teto de 5 por semana). (Substituída em 18/12/2026: 5 por semana.)
 - **Fila (pedido do tech lead):** um guia por dia útil, cidades novas primeiro.
   - Garopaba: praias 10/12, onde ficar 11/12, 3 dias 14/12, com crianças 15/12 e trilhas 16/12, quando o hub nasce.
   - Depois: BC verão com crianças 17/12 e Bombinhas 3 dias 18/12.
@@ -2698,7 +2732,7 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 **Instagram automático (17/12/2026):** no ar desde o carrossel de balneabilidade. Falta: conferir no app se o 3:4 saiu sem corte e confirmar o rótulo de IA (`is_ai_generated`) no primeiro reel (ver `docs/desenho-publicacao-instagram.md`).
 
 **Search Console (12/12/2026):**
-- 19/12: reler `npm run gsc` com o `seo-critic`. Meta: de 27 para 45+ indexadas e o Google voltando a rastrear as páginas antigas. Se o "último rastreio: nunca" não cair, segurar a fila de guias.
+- ~~19/12: reler `npm run gsc` com o `seo-critic`.~~ Feito em 18/12: 66 de 68 indexadas, a cadência subiu para 5/semana (ver histórico de 18/12 (5)). Conferir os ≥ 90% a cada semana. Meta: de 27 para 45+ indexadas e o Google voltando a rastrear as páginas antigas. Se o "último rastreio: nunca" não cair, segurar a fila de guias.
 - Quando `florianopolis/quando-ir` ou `santa-catarina/feriados-2027` estiverem indexados, o `copywriter` liga o inverno da ilha ao guia `urubici/inverno` (aceito pelo tech lead; hoje Urubici só recebe links do próprio hub, que ficou com 4).
 - Title e description só com 28+ dias de dados, 200+ impressões por página e posição estável de 1 a 10 com CTR abaixo de 1%.
 

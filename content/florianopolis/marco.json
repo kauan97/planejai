@@ -1,0 +1,154 @@
+{
+  "destino": "florianopolis",
+  "pagina": "marco",
+  "tipo": "quando-ir",
+  "title": "Florianópolis em março: clima, mar e praias mais vazias",
+  "description": "Florianópolis em março é bom? Mar quase tão quente quanto em janeiro, menos gente depois do Carnaval, chuva, frio, vento nordeste e a Páscoa de 2027.",
+  "h1": "Florianópolis em março: clima, mar, chuva e praias mais vazias",
+  "queryAlvo": "florianópolis em março",
+  "publicadoEm": "2027-02-23",
+  "revisadoEm": "2026-12-18",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: temperatura, dias com chuva, chance de chuva por dia e direção predominante do vento por mês",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-04"
+    },
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-04"
+    },
+    {
+      "nome": "Epagri/Ciram: previsão do tempo e do mar em Santa Catarina",
+      "url": "https://ciram.epagri.sc.gov.br/",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "Sunrise and Sunset: nascer e pôr do sol em Florianópolis, março de 2027 (pôr do sol às 18h44 em 1º/03 e às 18h12 em 31/03)",
+      "url": "https://www.sunrise-and-sunset.com/pt/sun/brasil/florianopolis/2027/marco",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "Star Walk: equinócio de março de 2027 em 20/03, às 20h25 UTC (17h25 de Brasília)",
+      "url": "https://starwalk.space/en/news/september-2019-autumnal-vernal-equinox",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "Próximo Feriado: feriados de Florianópolis em 2027 (Aniversário de Florianópolis em 23/03, feriado municipal; Sexta-feira Santa em 26/03; Páscoa em 28/03). Dias da semana conferidos pelo calendário, porque a página os mostra errados",
+      "url": "https://www.proximoferiado.net/feriados/sc/florianopolis/2027",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "CBMSC, Relatório Final da Operação Veraneio 2023-2024: temporada de 16/12/2023 a 18/02/2024 e pós-temporada de 19/02 a 31/03/2024; em alguns municípios os postos seguem ativos",
+      "url": "https://documentoscbmsc.cbm.sc.gov.br/uploads/d947d9f5af5b284181d776fff1e38c0f.pdf",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "NSC Total (03/03/2023): fim da alta temporada em SC, com a maioria dos postos de guarda-vidas desmobilizada aos poucos até abril",
+      "url": "https://www.nsctotal.com.br/?p=6776686",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "OpenStreetMap (praias, orientação da costa e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-18"
+    }
+  ],
+  "resumo": [
+    "Mar ainda quente, quase igual ao de janeiro, e **menos gente** depois do Carnaval.",
+    "Não é frio, mas ainda chove bastante: a segunda quinzena costuma ser mais seca.",
+    "Vento nordeste é o mais comum: o Sul da Ilha fica do lado abrigado."
+  ],
+  "capa": "praia-do-matadeiro",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Sim, março é um bom mês para ir a Florianópolis: o mar continua quente para banho, quase como no auge do verão, e depois do Carnaval a ilha esvazia. Não faz frio, mas ainda chove em muitos dias, e a Semana Santa de 2027 cai no fim do mês, com a Páscoa em 28 de março.\n\nAbaixo, o que a tabela de clima mostra para março, qual lado da ilha costuma render com o vento do mês, como fica a lotação semana a semana e o que muda com dias mais curtos."
+    },
+    {
+      "tipo": "clima",
+      "titulo": "Clima de Florianópolis em março: compare com fevereiro e abril",
+      "intro": "Médias do **Sul da Ilha**, o lado que costuma ficar abrigado com o vento de março: o ar em dez anos de histórico (2016 a 2025) e o mar pela média de 1991 a 2020. É histórico, não previsão. Um dia conta como chuvoso a partir de uma chuva pequena, então uma pancada curta já entra na conta.",
+      "regiao": "sul"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Florianópolis em março é frio? Mar e temperatura",
+      "md": "Não. Até o equinócio, em 20 de março, ainda é verão, e as máximas da tabela ficam perto das de janeiro. As noites refrescam um pouco no fim do mês, e uma frente fria pode derrubar a temperatura por um ou dois dias, como em qualquer época.\n\nO mar é o que mais compensa: na tabela, a água de março fica quase igual à de janeiro e fevereiro, e a queda só aparece em abril. Para quem viaja com criança e quer banho de mar sem a ilha lotada, é a janela do ano. Com mar aberto agitado, confira a previsão da Epagri/Ciram e prefira as praias de baía."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Chove em março em Florianópolis?",
+      "md": "Chove, mas menos do que em janeiro. Na tabela, março tem menos dias de chuva que janeiro e fica perto de fevereiro; quem quer bem menos chuva precisa esperar abril. No histórico dia a dia que o nosso planejador usa, a chance de chuva cai ao longo do mês: a segunda quinzena é um pouco mais seca que a primeira, e os últimos dias de março são os mais secos do mês.\n\nNa prática, deixe a praia para a janela seca do dia e guarde um programa coberto. Os mais fáceis ficam no Centro, perto da Praça XV; outras opções por região estão em [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Vento de março: o Sul da Ilha fica abrigado",
+      "md": "Depois de um janeiro e um fevereiro de vento leste, a média de dez anos mostra o vento de março virando para **nordeste** na maior parte da ilha. Com nordeste, as praias do **Sul da Ilha** ficam do lado protegido: Campeche, Armação, Matadeiro e Pântano do Sul. No Norte, Jurerê e Canasvieiras ficam mexidas; a Daniela e a Praia do Forte seguram melhor. **Ingleses**, **Brava** e **Barra da Lagoa** recebem esse vento de frente.\n\nA média ajuda a escolher a base; a previsão decide a praia na véspera. Quando entra uma frente fria com vento sul, a regra inverte e a baía norte vira o lugar mais calmo. A regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Praias do Sul da Ilha para dias de vento nordeste",
+      "intro": "Com nordeste, estas praias ficam mais abrigadas que as do Norte e do Leste; o Pântano do Sul e o Matadeiro, mais ainda. São de mar aberto, com ondas e pontos de surfe: entre na água perto do posto de guarda-vidas e, com criança pequena, fique no canto mais protegido. O Matadeiro não tem carro na areia: chega-se a pé, numa caminhada curta a partir da Armação. Do Pântano do Sul sai a trilha mais curta para a Lagoinha do Leste.",
+      "ids": [
+        "praia-do-campeche",
+        "praia-da-armacao",
+        "praia-do-matadeiro",
+        "praia-do-pantano-do-sul"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Menos gente: o fim da temporada semana a semana",
+      "md": "Em 2027, o Carnaval termina na terça, 9 de fevereiro (as Cinzas são dia 10), então março já começa fora da alta temporada. Com o ano letivo em andamento, a procura das famílias cai, e a disputa por hospedagem também: é quando dá para escolher o bairro pela praia, não pelo que sobrou. A comparação de bairros está em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar).\n\nDuas datas mudam esse quadro em 2027:\n\n- **23 de março, terça**: aniversário de Florianópolis, feriado só na cidade. Serviços públicos e parte do comércio podem mudar o funcionamento; confira antes.\n- **Semana Santa**: a Sexta-feira Santa cai em 26 de março e a Páscoa em 28. Por alguns dias, o litoral enche como na temporada, com trânsito nas pontes e na SC-401.\n\nSe puder escolher, a semana de 15 a 21 de março junta as duas vantagens: já pega a quinzena mais seca e fica antes do feriado. Quem só tem a Páscoa vê os feriadões do ano em [feriados 2027 em Santa Catarina](/destinos/santa-catarina/feriados-2027)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Dias mais curtos: o pôr do sol na baía",
+      "md": "Março perde luz rápido. Em 2027, o sol se põe perto das 18h45 no dia 1º e por volta das 18h10 no dia 31, no horário de Brasília. Trilha longa, como a da Lagoinha do Leste, precisa começar cedo para voltar com luz; as opções por nível estão em [trilhas em Florianópolis](/destinos/florianopolis/trilhas).\n\nO lado bom é que o pôr do sol cai na hora do jantar. As praias pequenas da baía, de frente para o oeste, são o lugar para ver: Sambaqui e Cacupé, uma de cada lado de Santo Antônio de Lisboa, e a Freguesia do Ribeirão da Ilha, no Sul. São mais para caminhar na orla e comer do que para passar o dia na areia."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Onde ver o pôr do sol em Florianópolis em março",
+      "intro": "Ficam viradas para o continente, do lado oeste da ilha, com pouca onda. Chegue antes do sol baixar para achar lugar na orla e, depois de chuva forte, confira o boletim do IMA antes de entrar na água.",
+      "ids": [
+        "praia-do-sambaqui",
+        "praia-da-barra-do-sambaqui",
+        "praia-do-cacupe-grande",
+        "praia-da-freguesia-do-ribeirao-da-ilha"
+      ]
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para ir a Florianópolis em março",
+      "itens": [
+        "Nos últimos anos, depois do Carnaval, a operação de verão dos bombeiros entrou na pós-temporada e a maioria dos postos de guarda-vidas foi desmobilizada aos poucos: as datas de 2027 estão a confirmar: escolha praia com posto ocupado e, sem ele, fique no raso.",
+        "Fuja da Semana Santa (26 a 28 de março de 2027) se a data for flexível: o mar é o mesmo na semana anterior, com bem menos gente.",
+        "Quer mais chance de sol? A segunda quinzena costuma ser um pouco mais seca, mas evite os dias da Páscoa.",
+        "Com vento nordeste na previsão, monte o dia de praia no Sul da Ilha; com vento sul, troque pela baía norte.",
+        "Leve um casaco leve: as noites do fim do mês refrescam, e frente fria muda o tempo de um dia para o outro.",
+        "O IMA publica o boletim de balneabilidade: confira o ponto da praia e a data da coleta antes do banho, principalmente depois de chuva.",
+        "Com crianças, as praias de baía e os cuidados por idade estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+        "Ainda em dúvida entre os meses? Compare em [Florianópolis em fevereiro](/destinos/florianopolis/fevereiro) e em [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro de março em Florianópolis",
+      "texto": "Diga de onde sai, quem vai e quantos dias tem: o roteiro sai com o lado da ilha certo para o vento de março, fugindo da Semana Santa quando a data é livre, e com um plano coberto para cada dia.",
+      "dias": 5,
+      "mes": 3
+    }
+  ]
+}

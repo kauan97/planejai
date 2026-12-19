@@ -92,14 +92,13 @@ const weekOf = (day: string) => {
 };
 const LAUNCH = "2026-12-03";
 /**
- * Cadence (seo-critic, 09/12/2026): at most 3 new guides per ISO week, except a city's launch batch.
- * A guide is a launch guide when it is among the first HUB_MIN_PAGES guides of its city (a city with no
- * guide yet gets its hub in one or two weeks). Per week: at most 3 regular guides, launch guides of a
- * single city, and at most 5 new guides in all. Google punishes templated pages made at scale, not
- * frequency; the batch is only fine because each guide carries its own city data.
+ * Cadence (tech lead, 18/12/2026, over the seo-critic rule of 09/12): at most 5 new guides per ISO week
+ * (one a business day), launch guides (the first HUB_MIN_PAGES of a city) of a single city, and one guide
+ * per topic (`pagina` slug) per week. Google punishes templated pages made at scale, not frequency, so
+ * "carnaval" or "saindo-de-curitiba" for three cities never share a week. The 5 only holds while the
+ * Search Console shows >= 90% of the sitemap indexed (npm run gsc); below that, back to 3.
  */
-const MAX_GUIDES_PER_WEEK = 3;
-const MAX_WITH_LAUNCH = 5;
+const MAX_GUIDES_PER_WEEK = 5;
 
 describe("SEO guardrails", () => {
   if (process.env.SEO_SNAPSHOT === "1") {
@@ -128,7 +127,7 @@ describe("SEO guardrails", () => {
     ).toEqual([]);
   });
 
-  it(`at most ${MAX_GUIDES_PER_WEEK} new guides per week, or ${MAX_WITH_LAUNCH} with one city's launch batch (no batches of templated pages)`, () => {
+  it(`at most ${MAX_GUIDES_PER_WEEK} new guides per week, one city's launch batch and one guide per topic (no batches of templated pages)`, () => {
     const byCity = new Map<string, typeof ALL_CONTENT_PAGES>();
     for (const p of ALL_CONTENT_PAGES) byCity.set(p.destino, [...(byCity.get(p.destino) ?? []), p]);
     const launchGuides = new Set(
@@ -138,14 +137,14 @@ describe("SEO guardrails", () => {
     for (const p of ALL_CONTENT_PAGES.filter((x) => x.publicadoEm >= LAUNCH)) perWeek.set(weekOf(p.publicadoEm), [...(perWeek.get(weekOf(p.publicadoEm)) ?? []), p]);
     const crowded = [...perWeek].flatMap(([week, pages]) => {
       const launch = pages.filter((p) => launchGuides.has(contentPath(p)));
-      const regular = pages.length - launch.length;
       const launchCities = new Set(launch.map((p) => p.destino));
-      const ok = regular <= MAX_GUIDES_PER_WEEK && launchCities.size <= 1 && pages.length <= (launch.length ? MAX_WITH_LAUNCH : MAX_GUIDES_PER_WEEK);
+      const topics = pages.filter((p) => !launchGuides.has(contentPath(p))).map((p) => p.pagina);
+      const ok = pages.length <= MAX_GUIDES_PER_WEEK && launchCities.size <= 1 && new Set(topics).size === topics.length;
       return ok ? [] : [`semana de ${week}: ${pages.map(contentPath).join(", ")}`];
     });
     expect(
       crowded,
-      `ALERTA SEO: semana com guias demais. O limite é ${MAX_GUIDES_PER_WEEK} guias novos por semana, ou ${MAX_WITH_LAUNCH} quando há o lote de lançamento (os ${HUB_MIN_PAGES} primeiros guias) de uma única cidade. Espalhe as datas de "publicadoEm" (fila em src/content/pages.ts).`,
+      `ALERTA SEO: semana com guias demais ou repetidos. O limite é ${MAX_GUIDES_PER_WEEK} guias novos por semana, o lote de lançamento (os ${HUB_MIN_PAGES} primeiros guias) de uma cidade só e um guia de cada tema (mesmo slug, como "carnaval") por semana. Espalhe as datas de "publicadoEm" (fila em src/content/pages.ts).`,
     ).toEqual([]);
   });
 });

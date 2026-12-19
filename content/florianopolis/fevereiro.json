@@ -1,0 +1,128 @@
+{
+  "destino": "florianopolis",
+  "pagina": "fevereiro",
+  "tipo": "quando-ir",
+  "title": "Florianópolis em fevereiro: clima, mar, Carnaval e fim da temporada",
+  "description": "Florianópolis em fevereiro é bom? Mar mais quente do ano, menos chuva que janeiro, vento leste e a ilha que esvazia depois do Carnaval de 2027.",
+  "h1": "Florianópolis em fevereiro: clima, mar, chuva e o fim da temporada",
+  "queryAlvo": "florianópolis em fevereiro",
+  "publicadoEm": "2027-01-06",
+  "revisadoEm": "2026-12-18",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "NASA POWER (NASA Langley), histórico 2016–2025: temperatura, dias com chuva e direção predominante do vento por mês",
+      "url": "https://power.larc.nasa.gov",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "NOAA OISST (NOAA PSL), normais 1991–2020: temperatura da superfície do mar",
+      "url": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "Epagri/Ciram: previsão do tempo e do mar em Santa Catarina",
+      "url": "https://ciram.epagri.sc.gov.br/",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "Agência Minas (12/11/2026): calendário escolar 2027 da rede estadual de Minas Gerais, aulas a partir de 3 de fevereiro",
+      "url": "https://www.agenciaminas.mg.gov.br/noticia/governo-de-minas-divulga-calendario-escolar-2027-para-a-rede-estadual-de-ensino",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "Jornal de Brasília (08/12/2026): calendário escolar 2027 da rede pública do Distrito Federal, aulas a partir de 15 de fevereiro",
+      "url": "https://jornaldebrasilia.com.br/brasilia/educacao-do-df-divulga-calendario-escolar-de-2027-aulas-comecam-em-15-de-fevereiro/",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "OpenStreetMap (praias, orientação da costa e regiões)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-18"
+    }
+  ],
+  "resumo": [
+    "Mar no ponto mais quente do ano e calor de verão, com menos dias de chuva que em janeiro.",
+    "Carnaval de 6 a 10 de fevereiro de 2027: semana cheia; depois dela, a ilha começa a esvaziar.",
+    "Vento leste na média do mês: baía norte e baía sul costumam ter a água mais parada."
+  ],
+  "capa": "praia-do-santinho",
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "Fevereiro é um bom mês para ir a Florianópolis: o mar chega ao ponto mais quente do ano, o calor é o mesmo de janeiro e, no nosso histórico de dez anos, chove em menos dias. O que muda dentro do mês é a lotação. Até o Carnaval, que em 2027 vai de sábado, 6 de fevereiro, à terça, dia 9 (a Quarta-feira de Cinzas é dia 10), a ilha segue em alta temporada; depois, as férias escolares acabam em vários estados e o movimento cai.\n\nAbaixo, o tempo e o mar de fevereiro, o vento que costuma soprar, as duas metades do mês e o que fazer com a chuva de verão."
+    },
+    {
+      "tipo": "clima",
+      "titulo": "Temperatura e chuva em Florianópolis em fevereiro, comparadas com os outros meses",
+      "intro": "Médias do **Centro**: o ar em dez anos de histórico (2016 a 2025) e o mar pela média de 1991 a 2020. São médias do passado, não previsão, e servem para a ilha inteira, porque os dados não separam as regiões. Qualquer chuva pequena já faz o dia contar como chuvoso.",
+      "regiao": "centro"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Fevereiro chove? Menos que janeiro, mas guarde folga",
+      "md": "Na tabela, fevereiro tem menos dias de chuva e menos chuva acumulada do que janeiro. Continua sendo verão: parte desses dias tem só uma pancada curta, e a passagem de uma frente fria pode fechar o tempo por um ou dois dias seguidos. Por isso vale deixar a praia mais desejada para o dia com a melhor previsão e não amarrar a ordem dos passeios.\n\nA temperatura do ar fica igual à de janeiro na média. Na prática, o sol do meio do dia pesa na areia, e a noite continua quente o bastante para jantar ao ar livre. Para os dias fechados, o Centro concentra o Mercado Público e os museus em volta da Praça XV; outras ideias por região estão em [o que fazer em Florianópolis com chuva](/destinos/florianopolis/chuva)."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Mar em fevereiro: o mais quente do ano",
+      "md": "Pela média de trinta anos da NOAA, fevereiro tem a água mais quente do ano em Florianópolis, um pouco acima de janeiro. É o mês para quem quer passar horas dentro da água, sem o susto do mar frio.\n\nMar quente não quer dizer mar calmo. As praias de mar aberto do Leste e do Sul, como Joaquina, Mole, Campeche e Matadeiro, têm ondas e correnteza; com criança, fique perto do posto de guarda-vidas. Depois de chuva forte, o boletim do IMA aponta os pontos impróprios para banho: confira a data da coleta antes de entrar."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Vento de fevereiro: leste na média, frente fria de vez em quando",
+      "md": "Na média de dez anos, o vento de fevereiro vem de **leste**, como em janeiro; em março, a média já vira para nordeste. O leste entra de frente nas praias abertas, como Ingleses, Barra da Lagoa e Moçambique, e deixa mais parada a água das baías, que ficam do lado de dentro da ilha, viradas para o continente.\n\nQuando chega uma frente fria, o vento vira para sul, o mar aberto fica agitado e a temperatura cai de um dia para o outro. Olhe a previsão da Epagri/Ciram na véspera e escolha o lado da ilha conforme o vento; a regra completa está em [qual praia ir em Florianópolis com vento](/destinos/florianopolis/lado-da-ilha-vento)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Fim de tarde na baía em fevereiro: Sambaqui, Cacupé e Ribeirão da Ilha",
+      "intro": "Essas praias ficam do lado da ilha virado para o continente, protegidas do vento leste e de frente para o poente. São praias pequenas, que rendem mais para o fim de tarde e o jantar do que para um dia inteiro de areia. Sambaqui e Cacupé ficam na baía norte, perto de Santo Antônio de Lisboa; a Freguesia do Ribeirão da Ilha, na baía sul, tem casario de herança açoriana. Antes do banho, confira o ponto no boletim do IMA.",
+      "ids": [
+        "praia-do-sambaqui",
+        "praia-da-barra-do-sambaqui",
+        "praia-do-cacupe-grande",
+        "praia-da-freguesia-do-ribeirao-da-ilha"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Antes e depois do Carnaval: as duas metades do mês",
+      "md": "A primeira metade de fevereiro ainda é alta temporada. A semana do Carnaval é uma das mais cheias do ano na ilha: hospedagem disputada, trânsito nas pontes e na SC-401 e, nos últimos anos, festa no Centro e em arenas espalhadas pelos bairros. Para quem vem pela folia, ou quer passar o feriado longe dela, as praias, as bases e o trânsito estão em [Carnaval 2027 em Florianópolis](/destinos/florianopolis/carnaval).\n\nDepois da Quarta-feira de Cinzas, o movimento cai, puxado pela volta às aulas. A data muda de estado para estado: em Minas Gerais, a rede estadual volta em 3 de fevereiro de 2027; no Distrito Federal, em 15 de fevereiro. Quem não depende do calendário escolar encontra na segunda quinzena o mesmo mar quente com menos fila, mais lugar na areia do Norte da Ilha e travessias mais rápidas até a Lagoa da Conceição e o Sul. Para casal e para família com criança fora da idade escolar, é uma boa janela.\n\nShows e eventos de fevereiro mudam a cada ano e costumam ser anunciados perto da data. Confira a agenda nos canais oficiais da prefeitura e das casas de show antes de fechar a viagem por causa de um evento."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "O que o roteiro muda em fevereiro",
+      "md": "Quando o mês da viagem é fevereiro, o nosso planejador segue as regras de verão e o calendário:\n\n- praia cedo e no fim da tarde para criança pequena, com pausa no sol mais forte;\n- trilhas longas, como a da Lagoinha do Leste, começam cedo e terminam com luz do dia;\n- cada dia fica numa região, perto da hospedagem;\n- o lado da ilha segue o vento do mês, com plano coberto para os dias de chuva.\n\nSe a data ainda está aberta, informe só o mês: o planejador escolhe os dias fugindo dos picos, como o Carnaval, e explica o motivo. A comparação com os outros meses está em [melhor época para ir a Florianópolis](/destinos/florianopolis/quando-ir), e o começo do verão, em [Florianópolis em janeiro](/destinos/florianopolis/janeiro)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para ir a Florianópolis em fevereiro",
+      "itens": [
+        "Se a data é flexível, prefira a segunda quinzena, depois da Quarta-feira de Cinzas: mesmo mar, menos gente.",
+        "Vai no Carnaval? Reserve cedo e confira na reserva se o feriado exige estadia mínima.",
+        "Escolha o bairro pelas praias que vai usar; a comparação está em [onde ficar em Florianópolis](/destinos/florianopolis/onde-ficar).",
+        "Na véspera de cada dia, olhe a previsão do vento e da chuva da Epagri/Ciram e só então decida o lado da ilha.",
+        "Confira o boletim de balneabilidade do IMA, com a data da coleta, principalmente depois de chuva forte.",
+        "Na mala: chapéu, protetor solar, garrafa de água e um casaco leve para a noite depois de uma frente fria.",
+        "Com criança, as praias de água calma e os cuidados por idade estão em [Florianópolis com crianças](/destinos/florianopolis/com-criancas).",
+        "Sem carro, a escolha da base muda; veja [Florianópolis sem carro](/destinos/florianopolis/sem-carro)."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro de fevereiro em Florianópolis",
+      "texto": "Diga de onde sai, quem vai e quantos dias tem: o roteiro sai com a praia certa para o vento do mês, horários fora do sol forte e um plano coberto para os dias de chuva.",
+      "dias": 5,
+      "mes": 2
+    }
+  ]
+}

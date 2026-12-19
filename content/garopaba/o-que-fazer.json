@@ -1,0 +1,153 @@
+{
+  "destino": "garopaba",
+  "pagina": "o-que-fazer",
+  "tipo": "o-que-fazer",
+  "title": "O que fazer em Garopaba e na Praia do Rosa, com chuva e à noite",
+  "description": "O que fazer em Garopaba e no Rosa: praia pelo tipo de mar, sandboard no Siriú, kite na lagoa, baleias no inverno, museus na chuva e a noite no Centrinho.",
+  "h1": "O que fazer em Garopaba e na Praia do Rosa: mar, dunas, chuva e noite",
+  "queryAlvo": "o que fazer em garopaba",
+  "publicadoEm": "2027-01-08",
+  "revisadoEm": "2026-12-18",
+  "revisor": {
+    "nome": "Kauan Barros",
+    "sobre": "morador de Florianópolis"
+  },
+  "apoioIA": true,
+  "fontes": [
+    {
+      "nome": "OpenStreetMap (praias, dunas, lagoas, museus, igrejas, mirantes e bares em Garopaba e Imbituba)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "consultadoEm": "2026-12-05"
+    },
+    {
+      "nome": "Viagens e Caminhos: o que fazer em Garopaba (Ferrugem e Silveira de surfe; dunas do Siriú para sandboard; Igreja de São Joaquim de 1846, no alto de uma pedra; bares na Ferrugem e no Centro), atualizado em 25/03/2026",
+      "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "NSC Total, 23/08/2026: Dunas do Siriú, em Garopaba (sandboard como atividade tradicional; lagoas que surgem entre as dunas depois das chuvas de verão)",
+      "url": "https://www.nsctotal.com.br/?p=8013749",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "Correio Braziliense, 21/03/2026: Praia do Rosa e Lagoa de Ibiraquera (stand-up, windsurf e kitesurf na lagoa; vento de primavera para o kite; bares com música ao vivo no Centrinho, mais movimento no verão)",
+      "url": "https://www.correiobraziliense.com.br/cbradar/unica-praia-brasileira-entre-as-baias-mais-belas-do-mundo-essa-joia-exibe-baleias-a-poucos-metros-da-areia/",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "NSC Total: quando e onde ver as baleias-francas em SC (temporada de julho a novembro; Gamboa e Praia do Rosa como pontos de observação; visita guiada no centro de conservação em Imbituba)",
+      "url": "https://www.nsctotal.com.br/?p=7180209",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "NSC Total, 16/06/2026: temporada 2026 da baleia-franca começou mais cedo (filhote em Itapirubá Norte); pico em agosto e setembro",
+      "url": "https://www.nsctotal.com.br/?p=7946321",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Pico da Tribo, site oficial (casa noturna da Praia do Rosa desde 1996, com DJs e bandas; agenda e ingressos em página externa; o site não informa idade mínima)",
+      "url": "http://www.picodatribo.com.br",
+      "consultadoEm": "2026-12-18"
+    },
+    {
+      "nome": "Esse Mundo É Nosso: Barra de Ibiraquera (lagoa rasa preferida por famílias; pesca da tainha de maio a julho)",
+      "url": "https://www.essemundoenosso.com.br/?p=37196",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "Cervejaria Imbé, site oficial (degustação orientada e agendamento de visita à fábrica)",
+      "url": "https://www.cervejaimbe.com.br/",
+      "consultadoEm": "2026-12-09"
+    },
+    {
+      "nome": "IMA: balneabilidade das praias de Santa Catarina",
+      "url": "https://balneabilidade.ima.sc.gov.br/",
+      "consultadoEm": "2026-12-09"
+    }
+  ],
+  "resumo": [
+    "De dia: banho na enseada do Centro, surfe na Ferrugem e no Silveira, sandboard no Siriú e kite em Ibiraquera.",
+    "Com chuva: Casa de Cultura, Armação Baleeira, Igreja de São Joaquim e o Museu das Conchas.",
+    "À noite: bares do Centro, da Ferrugem e do Centrinho do Rosa; de julho a novembro, baleia vista da terra."
+  ],
+  "blocos": [
+    {
+      "tipo": "texto",
+      "md": "O que fazer em Garopaba depende do mar do dia: com mar calmo, a enseada do Centro é praia de banho; com onda, a costa vira programa de surfista, e o resto do grupo vai para as dunas do Siriú ou para a Lagoa de Ibiraquera. Com chuva, os museus pequenos do Centro Histórico e de Imbituba seguram uma tarde. À noite, o movimento fica no Centro, na Ferrugem e no Centrinho do Rosa.\n\nUm detalhe que confunde: a **Praia do Rosa** e Ibiraquera ficam em **Imbituba**, o município ao sul, e não em Garopaba. Para quem viaja, é tudo a mesma costa, mas as distâncias pesam. Os bairros ficam separados por morro, lagoa e trecho de terra, e o ônibus entre eles é raro. Conte com carro e junte, num mesmo dia, o que fica do mesmo lado: o norte (Siriú e Gamboa), o Centro com o Silveira, a Ferrugem com o Rosa, e Ibiraquera com Imbituba."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "O que fazer em Garopaba de dia: praia, dunas e lagoa",
+      "intro": "Para nadar, a **Praia de Garopaba**, a enseada em frente ao Centro, é a mais abrigada da região; veja a bandeira do dia. **Silveira** e **Ferrugem** são as praias de surfe da cidade, já sede de campeonatos, e a **Praia do Rosa** também recebe onda. No norte, as **dunas do Siriú** são o lugar do sandboard; depois das chuvas de verão, aparecem lagoas rasas entre elas. Mais ao sul, a **Lagoa de Ibiraquera**, ao lado da Barra do Ibiraquera, tem água calma para stand-up, e o vento da primavera traz o kite e o windsurf. A escolha da praia pelo tipo de mar está em [praias de Garopaba e da Praia do Rosa](/destinos/garopaba/praias).",
+      "ids": [
+        "praia-de-garopaba",
+        "praia-do-silveira",
+        "praia-da-ferrugem",
+        "praia-do-rosa",
+        "praia-do-siriu",
+        "praia-barra-do-ibiraquera"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Trilhas de Garopaba e do Rosa, em resumo",
+      "md": "A costa entre o Rosa e a Ferrugem tem praias sem rua, ligadas por trilha pelo costão: do Rosa à **Praia Vermelha**, da Vermelha ao **Ouvidor** e do Ouvidor à Ferrugem. Para o sul, o **Caminho do Rei** leva do Rosa à Praia do Luz. No norte, uma trilha curta liga o Siriú à Gamboa, com menos gente. Saia cedo, com água e chão seco, e confira a volta antes, porque no costão não há saída no meio. Distâncias, nível e o que levar estão em [trilhas de Garopaba e da Praia do Rosa](/destinos/garopaba/trilhas)."
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "O que fazer em Garopaba com chuva: museus, igrejas e cervejaria",
+      "intro": "Num dia fechado, fique no **Centro Histórico** de Garopaba, onde tudo se faz a pé. A **Casa de Cultura** reúne a história da ocupação do município e exposições temporárias; a **Armação Baleeira** é o que sobrou do tempo da caça à baleia; a **Igreja de São Joaquim**, de 1846, fica no alto de uma pedra, com escadaria até a praça. Se a chuva durar, desça para Imbituba: a **Igreja Sant'Ana de Vila Nova** está marcada como patrimônio no mapa e o **Museu das Conchas** fica em Itapirubá. Quem gosta de cerveja pode agendar a degustação da **Cervejaria Imbé** pelo site oficial. São visitas curtas: junte duas ou três do mesmo lado e confira dias e horários no site oficial antes de sair.",
+      "ids": [
+        "casa-de-cultura-e-biblioteca-municipal-de-garopaba",
+        "armacao-baleeira",
+        "igreja-sao-joaquim-da-garopaba",
+        "museu-da-baleia-franca",
+        "igreja-sant-ana-de-vila-nova",
+        "museu-das-conchas-de-itapiruba"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "O que fazer em Garopaba à noite: Centro, Ferrugem e Centrinho do Rosa",
+      "intro": "A noite muda de cara conforme a base. No **Centro de Garopaba**, os bares e restaurantes ficam perto da praia e se vai a pé, o que serve a família e a quem não quer dirigir. A **Ferrugem** junta os bares do movimento jovem do verão. No **Centrinho do Rosa**, no alto da praia, há restaurantes, cafés e bares com música ao vivo, por ruas de terra. Para balada, a referência do Rosa é o **Pico da Tribo**, casa noturna com DJs e bandas desde 1996; a agenda sai em página externa, só em dia de evento, e o site não informa idade mínima: confira antes de levar adolescente. Fora do verão, parte dos bares reduz os dias; confirme antes de sair. Entre o Rosa, a Ferrugem e o Centro a estrada passa por morro: quem bebe não dirige.",
+      "ids": [
+        "centrinho-do-rosa",
+        "agua-na-boca"
+      ]
+    },
+    {
+      "tipo": "lugares",
+      "titulo": "Baleia-franca em Garopaba e no Rosa: de julho a novembro",
+      "intro": "A baleia-franca não é programa de verão. Ela chega em geral de julho a novembro para ter e amamentar os filhotes, com mais chance em agosto e setembro; em 2026, o primeiro filhote apareceu já em junho, em Itapirubá Norte. A observação é da terra: a **Gamboa** e a **Praia do Rosa** são pontos conhecidos, e há mirantes em Garopaba e em Imbituba. O **Centro Nacional de Conservação da Baleia Franca**, em Itapirubá, tem visita guiada; confirme dias e agendamento. Leve binóculo e conte com a chance, não com a certeza.",
+      "ids": [
+        "praia-da-gamboa",
+        "mirante-garopaba",
+        "mirante-das-baleias-francas",
+        "projeto-baleia-franca"
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Com criança, em poucos dias e onde ficar",
+      "md": "Com criança pequena, o dia gira em torno da enseada do Centro e das lagoas, e as praias de onda ficam para olhar da areia: o passo a passo está em [Garopaba com crianças](/destinos/garopaba/com-criancas). Para um fim de semana prolongado, veja o exemplo em [roteiro de 3 dias em Garopaba e na Praia do Rosa](/destinos/garopaba/3-dias). E para decidir entre Centro, Ferrugem, Rosa e Imbituba, compare as bases em [onde ficar em Garopaba](/destinos/garopaba/onde-ficar)."
+    },
+    {
+      "tipo": "dicas",
+      "titulo": "Para render os dias em Garopaba e no Rosa",
+      "itens": [
+        "Olhe a previsão de ondas na véspera: mar calmo pede enseada ou trilha pelo costão; mar grande pede dunas, lagoa ou surfe para quem sabe.",
+        "Para o sandboard no Siriú, vá de manhã ou no fim da tarde, com água e protetor solar.",
+        "Na Lagoa de Ibiraquera, fique longe da área de kite e windsurf com quem está aprendendo ou com criança.",
+        "De maio a julho, na pesca da tainha, trechos de praia e de lagoa podem ser interditados: confirme antes de ir.",
+        "Na busca de hospedagem ou restaurante, procure também por Imbituba: o Rosa e Ibiraquera aparecem com endereço de lá.",
+        "Depois de chuva forte, consulte o boletim de balneabilidade do IMA antes de entrar no mar ou na lagoa."
+      ]
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Monte seu roteiro em Garopaba e no Rosa",
+      "texto": "Diga quem vai e quantos dias tem: o roteiro junta praias do mesmo lado da costa, encaixa trilha no dia seco e deixa um plano coberto para a chuva.",
+      "dias": 4
+    }
+  ]
+}

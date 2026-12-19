@@ -68,7 +68,7 @@ Criado em 04/12/2026 a pedido do tech lead. Rodar inteiro a cada destino novo em
 
 ## 4. Conteúdo e SEO
 - [ ] Guias da cidade com o `copywriter` e fatos conferidos pelo `travel-critic`:
-  - [ ] no máximo 3 guias novos por semana, em fila por `publicadoEm`;
+  - [ ] no máximo 5 guias novos por semana e um de cada tema, em fila por `publicadoEm` (regra em `seo.test.ts`);
   - [ ] o hub entra sozinho a partir de 5 guias (`HUB_MIN_PAGES`).
 - [ ] Página "N dias" com o bloco `roteiro`.
 - [ ] Links internos: rodapé, `/destinos` e "Mais guias de {cidade}".
