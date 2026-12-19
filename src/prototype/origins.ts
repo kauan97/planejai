@@ -27,7 +27,19 @@ export type Origin = {
 };
 
 /** Same layout as RuntimeOrigins in runtime.ts (tuples keep 5.5k rows small). */
+/** Abroad (E3, data/br/border-routes.json and border-notices.json): only the "ext" shard carries it. */
+export type Abroad = {
+  /** Wait per crossing (estimate): [low season, high season, high-season months]. */
+  customsHours: [low: number, high: number, highMonths: number[]];
+  /** [label, url, date] of the road km. */
+  source: [label: string, url: string, date: string];
+  /** origin → destination → [road km, border crossings]. */
+  routes: Record<string, Record<string, [km: number, crossings: string[]]>>;
+  /** Country code → "Antes de cruzar" lines [text, url, checked date, only by car, only with children] (Spanish). */
+  notices: Record<string, [text: string, url: string, date: string, carOnly: boolean, kidsOnly: boolean][]>;
+};
 export type OriginShard = {
+  abroad?: Abroad;
   airports: [iata: string, city: string, lat: number, lng: number, size: Airport["size"], route: AirportRoute | null][];
   origins: (
     | [id: string, name: string, region: string, lat: number, lng: number, airports: [index: number, km: number][]]
@@ -73,9 +85,39 @@ export function normalizeOriginId(value: unknown): string {
 export const originShardKey = (id: string) => (id.startsWith("ext-") ? "ext" : id.slice(0, 2));
 
 const shards = new Map<string, Map<string, Origin>>();
-let index: { entries: { id: string; name: string; region: string; key: string }[]; bounds: OriginIndex["bounds"] } | null = null;
+let index: { entries: { id: string; name: string; region: string; key: string; alias: string | null }[]; bounds: OriginIndex["bounds"] } | null = null;
+
+let abroad: Abroad | null = null;
+
+/** Road route from a foreign origin to a destination, when the "ext" shard is loaded. */
+export function borderRoute(originId: string, destinationId: string, month = 4): { km: number; crossings: string[]; customsHours: number } | null {
+  const r = abroad?.routes[originId]?.[destinationId];
+  if (!r || !abroad) return null;
+  const [low, high, highMonths] = abroad.customsHours;
+  return { km: r[0], crossings: r[1], customsHours: highMonths.includes(month) ? high : low };
+}
+
+/** Country code of a foreign origin, from its region ("Argentina" → "AR"). */
+const COUNTRY_CODE: Record<string, string> = { Argentina: "AR", Uruguai: "UY", Paraguai: "PY", Chile: "CL" };
+export const originCountry = (o: Pick<Origin, "id" | "region">) => (o.id.startsWith("ext-") ? (COUNTRY_CODE[o.region] ?? null) : "BR");
+
+/** Whose holidays give the traveler days off (dates.ts): Argentina, Uruguay and Paraguay have theirs; the rest uses Brazil's. */
+export function holidayCountryOf(o: Pick<Origin, "id" | "region"> | null): "BR" | "AR" | "UY" | "PY" {
+  const c = o ? originCountry(o) : null;
+  return c === "AR" || c === "UY" || c === "PY" ? c : "BR";
+}
+
+/** "Antes de cruzar" lines for a country, when the "ext" shard is loaded. */
+/** By road only (a flight has the airline's own check); vehicle papers only by car, the minors' permit only with children. */
+export function borderNotices(country: string | null, mode: "own_car" | "bus" | "flight" | "local" = "own_car", kids = true): { text: string; url: string; date: string }[] {
+  if (!country || (mode !== "own_car" && mode !== "bus")) return [];
+  return (abroad?.notices[country] ?? [])
+    .filter(([, , , carOnly, kidsOnly]) => (mode === "own_car" || !carOnly) && (kids || !kidsOnly))
+    .map(([text, url, date]) => ({ text, url, date }));
+}
 
 export function registerOriginShard(key: string, raw: OriginShard): void {
+  if (raw.abroad) abroad = raw.abroad;
   const airports: Airport[] = raw.airports.map(([iata, city, lat, lng, size, route]) => ({ iata, city, lat, lng, size, route }));
   shards.set(
     key,
@@ -90,6 +132,7 @@ export function registerOriginShard(key: string, raw: OriginShard): void {
 
 /** Server and tests: the full file, split by shard as the browser sees it. */
 export function registerAllOrigins(raw: OriginShard): void {
+  if (raw.abroad) abroad = raw.abroad;
   const byKey = new Map<string, OriginShard["origins"]>();
   for (const row of raw.origins) {
     const key = originShardKey(row[0]);
@@ -101,7 +144,7 @@ export function registerAllOrigins(raw: OriginShard): void {
 export function registerOriginIndex(raw: OriginIndex): void {
   index = {
     bounds: raw.bounds,
-    entries: raw.origins.map(([id, name, region]) => ({ id, name, region: region ?? UF_BY_PREFIX[id.slice(0, 2)] ?? "", key: normalizeName(name) })),
+    entries: raw.origins.map(([id, name, region]) => ({ id, name, region: region ?? UF_BY_PREFIX[id.slice(0, 2)] ?? "", key: normalizeName(name), alias: ES_NAMES[name] ? normalizeName(ES_NAMES[name]) : null })),
   };
 }
 
@@ -112,12 +155,21 @@ export const isOriginIndexLoaded = () => index !== null;
 export const originById = (id: string): Origin | null => shards.get(originShardKey(id))?.get(id) ?? null;
 
 /** Name shown before (or without) the shard: from the index, when the planner loaded it. */
-export function originLabelById(id: string): string | null {
+export function originLabelById(id: string, lang: string = "pt"): string | null {
   const hit = index?.entries.find((e) => e.id === id);
-  return hit ? `${hit.name}, ${hit.region}` : null;
+  return hit ? originLabel(hit, lang) : null;
 }
 
-export const originLabel = (o: Pick<Origin, "name" | "region">) => `${o.name}, ${o.region}`;
+/**
+ * Spanish names of the foreign cities and countries the data writes in Portuguese (E3, 19/12/2026): the
+ * Spanish screens say "Montevideo, Uruguay". Brazilian municipalities keep their name in both languages.
+ */
+const ES_NAMES: Record<string, string> = { "Montevidéu": "Montevideo", "Assunção": "Asunción" };
+const ES_REGIONS: Record<string, string> = { Uruguai: "Uruguay", Paraguai: "Paraguay" };
+export const localOriginName = (name: string, lang: string = "pt") => (lang === "es" ? (ES_NAMES[name] ?? name) : name);
+export const localRegion = (region: string, lang: string = "pt") => (lang === "es" ? (ES_REGIONS[region] ?? region) : region);
+
+export const originLabel = (o: Pick<Origin, "name" | "region">, lang: string = "pt") => `${localOriginName(o.name, lang)}, ${localRegion(o.region, lang)}`;
 
 /** Lowercase, no accents, single spaces: "São José " → "sao jose". */
 export function normalizeName(text: string): string {
@@ -136,7 +188,7 @@ export type OriginHit = { id: string; name: string; region: string };
  * or the query may start the whole name. A trailing ", sc" or " sc" narrows by UF.
  * Results keep the index order (largest population first).
  */
-export function searchOrigins(query: string, limit = 8): OriginHit[] {
+export function searchOrigins(query: string, limit = 8, lang: string = "pt"): OriginHit[] {
   if (!index) return [];
   let q = normalizeName(query);
   if (!q) return [];
@@ -151,9 +203,12 @@ export function searchOrigins(query: string, limit = 8): OriginHit[] {
   const tiers: OriginHit[][] = [[], [], []];
   for (const e of index.entries) {
     if (region && e.region !== region) continue;
-    const tier = e.key === q ? 0 : e.key.startsWith(q) ? 1 : words.every((w) => e.key.split(" ").some((n) => n.startsWith(w))) ? 2 : -1;
+    const tierOf = (key: string) => (key === q ? 0 : key.startsWith(q) ? 1 : words.every((w) => key.split(" ").some((n) => n.startsWith(w))) ? 2 : -1);
+    // "Montevideo" and "Asunción" find the city in either language.
+    const found = [tierOf(e.key), e.alias ? tierOf(e.alias) : -1].filter((t) => t >= 0);
+    const tier = found.length ? Math.min(...found) : -1;
     if (tier < 0 || tiers[tier]!.length >= limit) continue;
-    tiers[tier]!.push({ id: e.id, name: e.name, region: e.region });
+    tiers[tier]!.push({ id: e.id, name: localOriginName(e.name, lang), region: localRegion(e.region, lang) });
   }
   return tiers.flat().slice(0, limit);
 }

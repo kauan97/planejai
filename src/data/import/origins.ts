@@ -28,6 +28,13 @@ export const FOREIGN_ORIGINS = [
   { id: "ext-montevideu", name: "Montevidéu", country: "UY", wikidata: "Q1335" },
   { id: "ext-assuncao", name: "Assunção", country: "PY", wikidata: "Q2933" },
   { id: "ext-santiago", name: "Santiago", country: "CL", wikidata: "Q2887" },
+  // E3 (19/12/2026): more cities with a real flow to SC, approved by the tech lead.
+  { id: "ext-mendoza", name: "Mendoza", country: "AR", wikidata: "Q44237" },
+  { id: "ext-la-plata", name: "La Plata", country: "AR", wikidata: "Q44059" },
+  { id: "ext-mar-del-plata", name: "Mar del Plata", country: "AR", wikidata: "Q52607" },
+  { id: "ext-santa-fe", name: "Santa Fe", country: "AR", wikidata: "Q44244" },
+  { id: "ext-parana", name: "Paraná", country: "AR", wikidata: "Q44213" },
+  { id: "ext-ciudad-del-este", name: "Ciudad del Este", country: "PY", wikidata: "Q192235" },
 ] as const satisfies readonly { id: string; name: string; country: keyof typeof COUNTRIES; wikidata: string }[];
 
 /**
@@ -148,11 +155,15 @@ export function parsePopulation(response: SidraResponse, period: string): Map<st
   return out;
 }
 
-/** Airports of the same country within ORIGIN_AIRPORT_MAX_KM, nearest first (ties by IATA, deterministic). */
+/** A Brazilian airport this close to a foreign city is across the bridge (Ciudad del Este ↔ Foz do Iguaçu, ~10 km). */
+export const BORDER_AIRPORT_KM = 30;
+
+/** Airports of the same country within ORIGIN_AIRPORT_MAX_KM, nearest first (ties by IATA, deterministic); abroad, also a Brazilian one across the border. */
 export function nearbyAirports(geo: LatLng, country: string, airports: Airport[]): Origin["airports"] {
   return airports
-    .filter((a) => a.country === country)
-    .map((a) => ({ iata: a.iata, km: Math.round(haversine(geo, a.geo)) }))
+    .map((a) => ({ a, km: Math.round(haversine(geo, a.geo)) }))
+    .filter(({ a, km }) => a.country === country || (country !== "BR" && a.country === "BR" && km <= BORDER_AIRPORT_KM))
+    .map(({ a, km }) => ({ iata: a.iata, km }))
     .filter((a) => a.km <= ORIGIN_AIRPORT_MAX_KM)
     .sort((a, b) => a.km - b.km || a.iata.localeCompare(b.iata))
     .slice(0, ORIGIN_AIRPORT_MAX);

@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, PICKS_FILE, PicksFile, pickKind, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, BorderRoutesFile, BORDER_ROUTES_FILE, BorderNoticesFile, BORDER_NOTICES_FILE, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, BeachStructureFile, BEACH_STRUCTURE_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, PICKS_FILE, PicksFile, pickKind, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -37,6 +37,7 @@ export const RUNTIME_TAGS = [
   "roteirosc:from",
   "roteirosc:covers",
   "roteirosc:sunset",
+  "roteirosc:lifeguard",
   "roteirosc:rep",
   "roteirosc:cuisine",
   "roteirosc:why",
@@ -330,6 +331,13 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
   // Across the municipal line (outside-town.json): no neighborhood of our town, so the label reads "perto de <bairro>".
   const outsideTown = new Set(existsSync(join(dir, OUTSIDE_TOWN_FILE)) ? OutsideTownFile.parse(readJson(join(dir, OUTSIDE_TOWN_FILE))).map((o) => o.id) : []);
   if (outsideTown.size) for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (outsideTown.has(p.id) ? { ...p, neighborhood: null } : p));
+  // Lifeguard posts of one season (beach-structure.json): "2026/27|2026-12-17|2027-02-14"; the engine uses it only inside the dates.
+  const lifeguard = existsSync(join(dir, BEACH_STRUCTURE_FILE)) ? BeachStructureFile.parse(readJson(join(dir, BEACH_STRUCTURE_FILE))).lifeguard : null;
+  if (lifeguard?.praias.length) {
+    const ids = new Set(lifeguard.praias.map((b) => b.id));
+    const tag = `${lifeguard.temporada}|${lifeguard.desde}|${lifeguard.ate}`;
+    places.beach = (places.beach ?? []).map((p) => (ids.has(p.id) ? { ...p, tags: { ...p.tags, "roteirosc:lifeguard": tag } } : p));
+  }
   // Hours we checked on the web when OSM has none (the engine's open() then keeps the place off the wrong days).
   const hours = HOURS_OVERRIDES[dir.split("/").pop() ?? ""] ?? {};
   for (const kind of Object.keys(places)) places[kind] = places[kind]!.map((p) => (hours[p.id] ? { ...p, tags: { ...p.tags, opening_hours: hours[p.id]!, "roteirosc:hours": "guides" } } : p));
@@ -873,8 +881,19 @@ export const ORIGINS_RUNTIME_PATH = "src/prototype/runtime/origins.json";
 const RuntimeRoute = z
   .object({ service: z.boolean(), direct: z.array(z.tuple([z.string(), z.boolean()])), via: z.string().nullable(), sure: z.boolean() })
   .strict();
+/** Abroad (E3): road km and crossings per origin and destination, customs estimate, and the "Antes de cruzar" lines by country. Only in the "ext" shard. */
+const RuntimeAbroad = z
+  .object({
+    /** [low season, high season, high-season months] per crossing. */
+    customsHours: z.tuple([z.number(), z.number(), z.array(z.number())]),
+    source: z.tuple([z.string(), z.string(), z.string()]),
+    routes: z.record(z.string(), z.record(z.string(), z.tuple([z.number(), z.array(z.string())]))),
+    notices: z.record(z.string(), z.array(z.tuple([z.string(), z.string(), z.string(), z.boolean(), z.boolean()]))),
+  })
+  .strict();
 export const RuntimeOrigins = z
   .object({
+    abroad: RuntimeAbroad.optional(),
     airports: z.array(z.tuple([z.string(), z.string(), z.number(), z.number(), z.enum(["large", "medium", "small"]), RuntimeRoute.nullable()])),
     origins: z.array(
       z.union([
@@ -901,7 +920,20 @@ export function buildOriginsRuntime(dir = ORIGINS_DATA_DIR): RuntimeOrigins {
     // "sure": the source is good enough to state a nonstop; low-confidence rows only hint a connection.
     return r ? { service: r.service, direct: r.direct.map((d): [string, boolean] => [d.to, d.seasonal]), via: r.via, sure: r.confidence !== "low" } : null;
   };
+  const borderPath = join(dir, BORDER_ROUTES_FILE);
+  const noticesPath = join(dir, BORDER_NOTICES_FILE);
+  const border = existsSync(borderPath) ? BorderRoutesFile.parse(readJson(borderPath)) : null;
+  const notices = existsSync(noticesPath) ? BorderNoticesFile.parse(readJson(noticesPath)) : {};
+  const abroad: RuntimeOrigins["abroad"] = border
+    ? {
+        customsHours: [border.aduanaHoras.baixa, border.aduanaHoras.alta, border.aduanaHoras.mesesAlta],
+        source: [border.fonte.label, border.fonte.url, border.calculadoEm],
+        routes: border.rotas.reduce<Record<string, Record<string, [number, string[]]>>>((acc, r) => ({ ...acc, [r.origem]: { ...acc[r.origem], [r.destino]: [r.km, r.passos] } }), {}),
+        notices: Object.fromEntries(Object.entries(notices as BorderNoticesFile).map(([country, lines]) => [country, (lines ?? []).map((l): [string, string, string, boolean, boolean] => [l.texto, l.url, l.verificadoEm, l.soAuto ?? false, l.soMenores ?? false])])),
+      }
+    : undefined;
   return {
+    ...(abroad ? { abroad } : {}),
     airports: airports.map((a) => [a.iata, a.city, round3(a.geo.lat), round3(a.geo.lng), a.size, routeOf(a.iata)]),
     origins: [...origins]
       .sort((a, b) => (b.population ?? 0) - (a.population ?? 0) || a.name.localeCompare(b.name, "pt") || a.id.localeCompare(b.id))
@@ -933,6 +965,7 @@ export function shardOrigins(full: RuntimeOrigins): Record<string, OriginShard> 
     });
     shard.origins.push(row[6] ? [row[0], row[1], row[2], row[3], row[4], near, row[6]] : [row[0], row[1], row[2], row[3], row[4], near]);
   }
+  if (full.abroad && out.ext) out.ext = { abroad: full.abroad, ...out.ext };
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
 }
 

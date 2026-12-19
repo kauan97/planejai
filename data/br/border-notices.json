@@ -1,0 +1,74 @@
+{
+  "AR": [
+    {
+      "texto": "Documento: DNI en tarjeta o libreta celeste (último ejemplar) o pasaporte; la versión del celular no figura como válida. El DNI en trámite no sirve.",
+      "url": "https://www.argentina.gob.ar/aplicaciones/fronteras/recomendaciones/brasil",
+      "verificadoEm": "2026-12-19"
+    },
+    {
+      "texto": "Menores de 18 que no viajan con los dos padres: autorización del padre o la madre que no viaja (escribano, juez de paz o consulado) y la partida de nacimiento o libreta de familia, en original.",
+      "url": "https://www.argentina.gob.ar/aplicaciones/fronteras/recomendaciones/brasil",
+      "verificadoEm": "2026-12-19",
+      "soMenores": true
+    },
+    {
+      "texto": "Del auto: cédula verde (o cédula azul si no sos el titular), licencia de conducir y comprobante de seguro vigente en el Mercosur: pedile a tu aseguradora el de Brasil.",
+      "url": "https://www.afip.gob.ar/viajeros/ayuda/vehiculos-MERCOSUR.asp",
+      "verificadoEm": "2026-12-19",
+      "soAuto": true
+    },
+    {
+      "texto": "En verano la espera en la frontera puede pasar de 3 horas en los días pico: salí temprano o hacé noche antes de cruzar.",
+      "url": "https://www.elheraldo.com.ar/noticias/turismo/miles-de-turistas-argentinos-que-quieren-ingresar-a-brasil-sufren-demoras-de-hasta-8-horas",
+      "verificadoEm": "2026-12-19"
+    }
+  ],
+  "UY": [
+    {
+      "texto": "Documento: para Brasil alcanza con la cédula de identidad vigente.",
+      "url": "https://www.gub.uy/ministerio-relaciones-exteriores/comunicacion/publicaciones/recomendaciones-generales-en-caso-de-viajar-al-exterior",
+      "verificadoEm": "2026-12-19"
+    },
+    {
+      "texto": "Menores de 18: necesitan la autorización de ambos padres para salir del país.",
+      "url": "https://www.gub.uy/ministerio-relaciones-exteriores/comunicacion/publicaciones/recomendaciones-generales-en-caso-de-viajar-al-exterior",
+      "verificadoEm": "2026-12-19",
+      "soMenores": true
+    },
+    {
+      "texto": "Del auto: pedile a tu aseguradora la cobertura del seguro en el Mercosur para Brasil y llevá los papeles del vehículo.",
+      "url": "https://www.gub.uy/ministerio-relaciones-exteriores/viajar-al-exterior",
+      "verificadoEm": "2026-12-19",
+      "soAuto": true
+    },
+    {
+      "texto": "En verano la espera en la frontera puede pasar de 3 horas en los días pico: salí temprano o hacé noche antes de cruzar.",
+      "url": "https://www.elheraldo.com.ar/noticias/turismo/miles-de-turistas-argentinos-que-quieren-ingresar-a-brasil-sufren-demoras-de-hasta-8-horas",
+      "verificadoEm": "2026-12-19"
+    }
+  ],
+  "PY": [
+    {
+      "texto": "Documento: cédula de identidad paraguaya vigente (vale en el Mercosur) o pasaporte vigente. Los documentos en trámite no sirven.",
+      "url": "https://migraciones.gov.py/migraciones-reitera-exigencias-y-recomendaciones-principales-para-los-paraguayos-que-viajan-al-exterior-por-turismo/",
+      "verificadoEm": "2026-12-19"
+    },
+    {
+      "texto": "Menores de 18 que viajan con uno solo de los padres, solos o con terceros: Permiso del Menor del Juzgado de Paz, legalizado por la Corte Suprema de Justicia.",
+      "url": "https://migraciones.gov.py/migraciones-detecta-permisos-de-viaje-falsos-e-impide-la-salida-de-menores-en-el-puente-de-la-integracion/",
+      "verificadoEm": "2026-12-19",
+      "soMenores": true
+    },
+    {
+      "texto": "Del auto: pedile a tu aseguradora la cobertura del seguro en el Mercosur para Brasil y llevá los papeles del vehículo.",
+      "url": "https://migraciones.gov.py/migraciones-reitera-exigencias-y-recomendaciones-principales-para-los-paraguayos-que-viajan-al-exterior-por-turismo/",
+      "verificadoEm": "2026-12-19",
+      "soAuto": true
+    },
+    {
+      "texto": "En verano la espera en la frontera puede pasar de 3 horas en los días pico: salí temprano o hacé noche antes de cruzar.",
+      "url": "https://www.elheraldo.com.ar/noticias/turismo/miles-de-turistas-argentinos-que-quieren-ingresar-a-brasil-sufren-demoras-de-hasta-8-horas",
+      "verificadoEm": "2026-12-19"
+    }
+  ]
+}

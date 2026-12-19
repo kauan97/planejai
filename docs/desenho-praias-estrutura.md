@@ -1,6 +1,6 @@
 # Desenho: praias com estrutura
 
-13/12/2026. **Status: aprovado pelo tech lead em 16/12/2026. Nada foi codificado ainda.** Item 15 do [plano](plano-melhorias-2026-12.md).
+13/12/2026. **Status: aprovado pelo tech lead em 16/12/2026. Código pronto em 19/12/2026; faltam os dados (ver "Estado").** Item 15 do [plano](plano-melhorias-2026-12.md).
 
 ## Para quem
 
@@ -36,3 +36,28 @@ Família com criança pequena, idoso e cadeirante. Hoje o motor evita praia de s
 ## O que preciso do tech lead
 
 Ok para o desenho e para pedir a lista ao CBMSC em nome do projeto.
+
+## Estado (19/12/2026)
+
+- **Código pronto, sem dado no ar:**
+  - `BeachStructureFile` em `schemas.ts`: temporada, `desde`/`ate`, fonte e praias; a temporada tem de bater com as datas;
+  - `data:validate`: cada praia existe em `candidates/beach.json` e aparece uma vez só;
+  - runtime: a tag `roteirosc:lifeguard`;
+  - motor: +2 para criança < 12, idoso ou gestante, só nos dias dentro de `desde`–`ate`; não é filtro;
+  - tela e PDF: a linha "Posto de guarda-vidas dos Bombeiros na temporada 2026/27. Confira a bandeira no dia", entre os dois primeiros motivos, nos dois idiomas;
+  - testes em `src/prototype/lifeguard.test.ts`.
+- **Temporada 2026/27 do CBMSC** ([noticias.sc.gov.br](https://noticias.sc.gov.br/cbmsc-reforca-acoes-para-a-temporada-de-verao-2026-2027-e-divulga-calendario-operacional/), lido em 19/12/2026):
+  - pré-temporada desde 09/11, com postos aos poucos e mais nos fins de semana;
+  - temporada de 17/12 a 14/02, com ~500 postos;
+  - pós-temporada até 28/03/2027, com redução gradual.
+
+  Usar `desde: 2026-12-17` e `ate: 2027-02-14`: fora disso o posto pode estar fechado.
+- **A lista por praia não é pública:**
+  - nem no site do CBMSC, nem nas notícias, nem no relatório da Estação Verão 2024/25 (PDF);
+  - só o app CBMSC Cidadão (aba Praias) mostra os postos ativos;
+  - a mesma aba diz quais postos têm cadeira anfíbia ("Praia acessível"), que é a fonte do passo 5.
+- **Caminhos para o dado:**
+  - (a) o tech lead abre o app e manda prints da aba Praias das 6 cidades, e eu transcrevo com a fonte "app CBMSC Cidadão, consultado em DD/MM";
+  - (b) pedido pela Lei de Acesso à Informação (Ouvidoria-Geral do Estado), com prazo de 20 dias e mais 10 de prorrogação, que perde boa parte da temporada.
+
+  Recomendo (a) agora e (b) para a temporada 2027/28.

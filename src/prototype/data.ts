@@ -28,5 +28,5 @@ export async function loadDestination(id: DestinationId): Promise<DestinationDat
 /** Every origin at once (server and tests; the browser loads one state shard instead). */
 export async function loadOrigins(): Promise<void> {
   if (isShardLoaded("35")) return;
-  registerAllOrigins((await import("./runtime/origins.json")).default as OriginShard);
+  registerAllOrigins((await import("./runtime/origins.json")).default as unknown as OriginShard);
 }

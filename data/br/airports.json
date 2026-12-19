@@ -3,7 +3,7 @@
     {
       "type": "ourairports",
       "ref": "https://davidmegginson.github.io/ourairports-data/airports.csv",
-      "fetched_at": "2026-11-09"
+      "fetched_at": "2026-12-19"
     }
   ],
   "airports": [
@@ -28,6 +28,17 @@
         "lng": -58.41554
       },
       "size": "large"
+    },
+    {
+      "iata": "AFA",
+      "name": "Suboficial Ay Santiago Germano Airport",
+      "city": "San Rafael",
+      "country": "AR",
+      "geo": {
+        "lat": -34.5883,
+        "lng": -68.4039
+      },
+      "size": "medium"
     },
     {
       "iata": "AFL",
@@ -181,7 +192,7 @@
         "lat": 2.84615,
         "lng": -60.69065
       },
-      "size": "large"
+      "size": "medium"
     },
     {
       "iata": "BVH",
@@ -406,7 +417,7 @@
     {
       "iata": "CXJ",
       "name": "Hugo Cantergiani Regional Airport",
-      "city": "Caxias Do Sul",
+      "city": "Caxias do Sul",
       "country": "BR",
       "geo": {
         "lat": -29.19718,
@@ -424,6 +435,17 @@
         "lng": -72.7695
       },
       "size": "medium"
+    },
+    {
+      "iata": "DOU",
+      "name": "Dourados Airport",
+      "city": "Dourados",
+      "country": "BR",
+      "geo": {
+        "lat": -22.20335,
+        "lng": -54.92805
+      },
+      "size": "small"
     },
     {
       "iata": "ENO",
@@ -486,8 +508,8 @@
       "city": "Fortaleza",
       "country": "BR",
       "geo": {
-        "lat": -3.77583,
-        "lng": -38.53222
+        "lat": -3.77618,
+        "lng": -38.5332
       },
       "size": "large"
     },
@@ -855,6 +877,28 @@
       "size": "large"
     },
     {
+      "iata": "MDQ",
+      "name": "Ástor Piazzola International Airport",
+      "city": "Mar del Plata",
+      "country": "AR",
+      "geo": {
+        "lat": -37.9342,
+        "lng": -57.5733
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "MDZ",
+      "name": "Governor Francisco Gabrielli International Airport",
+      "city": "Mendoza",
+      "country": "AR",
+      "geo": {
+        "lat": -32.8317,
+        "lng": -68.7929
+      },
+      "size": "large"
+    },
+    {
       "iata": "MGF",
       "name": "Regional de Maringá - Sílvio Name Júnior Airport",
       "city": "Maringá",
@@ -930,6 +974,17 @@
         "lng": -35.36661
       },
       "size": "large"
+    },
+    {
+      "iata": "NEC",
+      "name": "Necochea Airport",
+      "city": "Necochea",
+      "country": "AR",
+      "geo": {
+        "lat": -38.49075,
+        "lng": -58.81634
+      },
+      "size": "medium"
     },
     {
       "iata": "NVT",
@@ -1223,8 +1278,8 @@
       "city": "Santiago",
       "country": "CL",
       "geo": {
-        "lat": -33.393,
-        "lng": -70.7858
+        "lat": -33.39025,
+        "lng": -70.7947
       },
       "size": "large"
     },
@@ -1456,6 +1511,17 @@
       "geo": {
         "lat": -3.78601,
         "lng": -49.7203
+      },
+      "size": "medium"
+    },
+    {
+      "iata": "UAQ",
+      "name": "Domingo Faustino Sarmiento Airport",
+      "city": "San Juan",
+      "country": "AR",
+      "geo": {
+        "lat": -31.5715,
+        "lng": -68.4182
       },
       "size": "medium"
     },

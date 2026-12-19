@@ -24,6 +24,10 @@ import {
   type Region,
   AirportsFile,
   AirportRoutesFile,
+  BorderRoutesFile,
+  BORDER_ROUTES_FILE,
+  BorderNoticesFile,
+  BORDER_NOTICES_FILE,
   OriginsFile,
   OriginOverrides,
   OVERTURE_FILE,
@@ -31,6 +35,8 @@ import {
   CLOSED_OVERRIDES_FILE,
   OUTSIDE_TOWN_FILE,
   OutsideTownFile,
+  BEACH_STRUCTURE_FILE,
+  BeachStructureFile,
   SPANISH_FILE,
   SpanishFile,
   ClosedOverridesFile,
@@ -175,6 +181,7 @@ export function validate(dir: string): Issue[] {
   validateFoursquare(dir, candidateIds, issues);
   validateClosedOverrides(dir, candidateIds, issues);
   validateOutsideTown(dir, candidateIds, issues);
+  validateBeachStructure(dir, issues);
   validateSpanish(dir, issues);
   validateExperiences(dir, candidateIds, issues);
   validateCuratedCuisine(dir, (loaded["cuisine-curated.json"] as CuratedCuisineFile | null | undefined) ?? null, candidateIds, issues);
@@ -240,6 +247,17 @@ export function validateOrigins(dir: string): Issue[] {
     for (const d of r.direct) if (!hubIatas.has(d.to)) issues.push({ file: "airport-routes.json", message: `${r.iata}: '${d.to}' não é aeroporto de destino` });
     if (r.via !== null && !iatas.has(r.via)) issues.push({ file: "airport-routes.json", message: `${r.iata}: conexão '${r.via}' fora de airports.json` });
   }
+  // Abroad (E3): every foreign origin has a road route to every destination, and each country a notice.
+  const borderPath = join(dir, BORDER_ROUTES_FILE);
+  const border = existsSync(borderPath) ? check(BORDER_ROUTES_FILE, BorderRoutesFile, readJson(borderPath), issues) : null;
+  if (border) {
+    const have = new Set(border.rotas.map((r) => `${r.origem}>${r.destino}`));
+    for (const o of origins.origins.filter((x) => x.country !== "BR"))
+      for (const d of Object.keys(DESTINATIONS)) if (!have.has(`${o.id}>${d}`)) issues.push({ file: BORDER_ROUTES_FILE, message: `${o.id} → ${d}: sem rota` });
+    for (const key of duplicates(border.rotas.map((r) => `${r.origem}>${r.destino}`))) issues.push({ file: BORDER_ROUTES_FILE, message: `rota duplicada: ${key}` });
+  }
+  const noticesPath = join(dir, BORDER_NOTICES_FILE);
+  if (existsSync(noticesPath)) check(BORDER_NOTICES_FILE, BorderNoticesFile, readJson(noticesPath), issues);
   return issues;
 }
 
@@ -284,6 +302,22 @@ function validateClosedOverrides(dir: string, candidateIds: Set<string> | null, 
   if (!file) return;
   const overture = existsSync(join(dir, OVERTURE_FILE)) ? new Set((readJson(join(dir, OVERTURE_FILE)) as { places: { id: string }[] }).places.map((p) => p.id)) : new Set<string>();
   for (const c of file) if (!overture.has(c.id) && candidateIds && !candidateIds.has(c.id)) issues.push({ file: CLOSED_OVERRIDES_FILE, message: `${c.id}: lugar fechado que não existe nos dados` });
+}
+
+/** beach-structure.json: schema, and every lifeguard beach is a beach of our OSM candidates (once each). */
+function validateBeachStructure(dir: string, issues: Issue[]): void {
+  const path = join(dir, BEACH_STRUCTURE_FILE);
+  if (!existsSync(path)) return;
+  const file = check(BEACH_STRUCTURE_FILE, BeachStructureFile, readJson(path), issues);
+  if (!file) return;
+  const beachPath = join(dir, CANDIDATES_DIR, "beach.json");
+  const beaches = new Set(existsSync(beachPath) ? (readJson(beachPath) as { id: string }[]).map((b) => b.id) : []);
+  const seen = new Set<string>();
+  for (const { id } of file.lifeguard.praias) {
+    if (!beaches.has(id)) issues.push({ file: BEACH_STRUCTURE_FILE, message: `${id}: não é uma praia de ${CANDIDATES_DIR}/beach.json` });
+    if (seen.has(id)) issues.push({ file: BEACH_STRUCTURE_FILE, message: `${id}: praia repetida` });
+    seen.add(id);
+  }
 }
 
 /** outside-town.json: schema, and every id exists in our data (OSM candidate, Overture or a pick). */

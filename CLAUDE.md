@@ -123,7 +123,8 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
   - rotas `/es/...`, idioma vindo da rota;
   - **todo texto novo entra nos dois dicionários** (`src/prototype/text/`, `src/i18n/ui/`); `i18n.test.ts` barra português na tela em espanhol;
   - texto nosso de lugar (rascunho, cozinha curada, nome de passeio) ganha espanhol em `data/<destino>/es.json` pelo `npm run data:es`; tradução de um português que mudou cai sozinha e volta o motivo das regras;
-  - valor em dólar ou peso nunca vira orçamento.
+  - valor em dólar ou peso nunca vira orçamento; o "≈ US$" sob o total (PTAX do Banco Central, `/api/cambio`) é só referência, sempre com a data;
+  - viagem saindo do exterior: rota pela fronteira em `data/br/border-routes.json` e "Antes de cruzar" em `data/br/border-notices.json`, cada linha com fonte oficial e data.
 - **Metas de performance:**
   - LCP < 2,0 s em 4G, INP < 200 ms, CLS < 0,05, Lighthouse SEO = 100;
   - JS < 100 KB é objetivo, não bloqueio;
@@ -178,7 +179,7 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
   - Nunca imitar a identidade do governo de SC, da Santur, do MTur ou da Embratur.
 - **Mascote:** a coruja-buraqueira (`Mascot.tsx`), só nos momentos-chave, com no máximo uma animação de evento por tela.
 - **Redes:** sem rosto e sem voz própria, com voz sintética e o rótulo de IA ligado. A ordem de formatos e o padrão de produção estão na estratégia de Instagram e no [docs/plano-videos.md](docs/plano-videos.md). Nada de embed ou widget do Instagram no site.
-- **Publicação no Instagram** ([docs/desenho-publicacao-instagram.md](docs/desenho-publicacao-instagram.md), [docs/desenho-painel-admin.md](docs/desenho-painel-admin.md)): o Claude gera o post, roda `npm run social -- stage X` (mídia no release, fica `pendente`) e faz commit e push **só daquele `post.json`**. Vale também para "post X aprovado" no chat (`approve X`) e para a versão nova depois de "atende o painel" (`pedidos`). Autorização permanente de 17/12/2026. O tech lead aprova em `/admin`; o `publicar-social.yml` publica só o aprovado e vencido, e depois apaga a mídia do release.
+- **Publicação no Instagram** ([docs/desenho-publicacao-instagram.md](docs/desenho-publicacao-instagram.md), [docs/desenho-painel-admin.md](docs/desenho-painel-admin.md)): o Claude gera o post, roda `npm run social -- stage X` (mídia no release, fica `pendente`) e faz commit e push **só daquele `post.json`**. Vale também para "post X aprovado" no chat (`approve X`) e para a versão nova depois de "atende o painel" (`pedidos`). Autorização permanente de 17/12/2026. **Desde 19/12/2026, todo reel que termina o render final com a voz Gemini já sobe assim (`stage` + commit e push do `post.json`), sem esperar pedido:** o tech lead revisa e aprova direto no `/admin`. O tech lead aprova em `/admin`; o `publicar-social.yml` publica só o aprovado e vencido, e depois apaga a mídia do release.
 
 ## Contas
 

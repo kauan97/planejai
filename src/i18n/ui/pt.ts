@@ -493,7 +493,12 @@ export const ui = {
     checkSeatRental: (seats: string) => `Pedir ${seats} na reserva do carro (obrigatório pela idade; costuma ter taxa)`,
     checkSeatOwn: (seats: string) => `Levar ${seats} (obrigatório pela idade)`,
     checkTickets: (names: string) => `Ver ingresso, dias de abertura e valor de: ${names} (no site oficial), e somar ao orçamento`,
+    dollarSource: (date: string) => `Dólar PTAX de ${date} · Banco Central do Brasil`,
+    borderTitle: (n: number) => `Documentos para cruzar a fronteira (${n})`,
+    borderSource: (site: string, date: string) => `Fonte: ${site}, ${date}`,
     checkHours: "Conferir os horários de restaurantes e atrações: nem todos informam no mapa",
+    /** Crossing the border by road (E3): a line from the origin country's government page, with its source. */
+    checkBorder: (text: string, site: string, date: string) => `${text} Fonte: ${site}, ${date}.`,
     checkPregnant: "Gestante: confirme com seu médico a viagem e os passeios",
     checkPregnantRoad: "Na estrada, programe uma parada a cada 2 horas para esticar as pernas e se hidratar.",
     leaveLodging: (time: string) => `Saída da hospedagem às ${time}`,

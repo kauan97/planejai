@@ -18,7 +18,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 | Marketing | 50 | 4/8 | Canais ativos |
 | Receita | 44 | 4/9 | Comissão de hospedagem e tráfego |
 | Validação com pessoas | 38 | 3/8 | 20 pessoas com nota 4,5 ou mais; só 2 avaliações até hoje |
-| Espanhol | 57 | 4/7 | Origens AR/UY/PY (E3), guias e revisão de nativo |
+| Espanhol | 71 | 5/7 | Guias e revisão de nativo |
 
 ## Critérios
 
@@ -32,12 +32,14 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 - **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (0) · parcerias (0) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (0)
 - **Receita:** plano (1) · Awin (0,5) · QEEQ (1) · identificação de afiliado (1) · programas premium (0) · hospedagem com comissão (0) · DeÔnibus (0,5) · receita real (0) · custos cobertos (0)
 - **Validação com pessoas:** eventos (1) · funil por etapa (1) · avaliação no app (1) · 20 pessoas (0) · nota 4,5 com amostra (0) · 40% chegam ao roteiro, com amostra confiável (0) · Core Web Vitals em campo (0) · teste moderado (0)
-- **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (1) · origens e rotas AR/UY/PY (0) · "Contá tu viaje" (1) · guias (0) · revisão de nativo (0)
+- **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (1) · origens e rotas AR/UY/PY (1) · "Contá tu viaje" (1) · guias (0) · revisão de nativo (0)
 
 ## Histórico
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 19/12/2026 | Espanhol: de 57% para 71% | E3: 12 origens do exterior com nome em espanhol, rota pela fronteira (OSRM) com aduana estimada, "Antes de cruzar" com fonte oficial, feriados de AR/UY/PY e US$ pela PTAX (ainda local, sem deploy) |
+| 19/12/2026 | Praias com guarda-vidas: código pronto, sem dado. A porcentagem de dados continua 63% | O critério de estrutura de praia segue parcial: a lista de postos por praia só existe no app CBMSC Cidadão. |
 | 16/12/2026 | Espanhol: de 43% para 57% | E2: 1.369 textos de lugar (motivos, descrições, cozinhas e nomes de passeio) em espanhol nas 6 cidades, com teste que barra português (ainda local, sem deploy) |
 | 18/12/2026 | Painel `/admin` com métricas, roteiros, interações e sino (local). As porcentagens não mudam | Nenhum critério virou: os de validação (40% chegam ao roteiro, nota 4,5) dependem de ir ao ar e ter amostra. O painel só facilita medir |
 | 16/12/2026 | Dados: 95 lugares do outro lado da divisa do município sem bairro errado, Nipô duplicado escondido e Casa Negra em Urubici. A porcentagem continua 63% | Nenhum critério virou: as lacunas de Urubici, Blumenau e Garopaba seguem parciais |

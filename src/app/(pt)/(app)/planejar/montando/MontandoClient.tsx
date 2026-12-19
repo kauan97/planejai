@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { arrivalFor, originOf } from "@/prototype/engine";
+import { localOriginName } from "@/prototype/origins";
 import { decodeTrip, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { DESTINATIONS, type DestinationId } from "@/data/destinations";
@@ -72,7 +73,7 @@ function Montando({ trip, destino, originReady }: { trip: TripParams; destino: D
   const steps: BuildStep[] = [
     {
       icon: icon(arrival?.mode === "flight" ? "plane" : arrival?.mode === "bus" ? "bus" : arrival?.mode === "own_car" ? "car" : "route"),
-      text: !arrival || !origin ? B.going(destination.shortName) : arrival.mode === "local" ? B.local(destination.shortName) : B.fromMode(origin.name, arrival.mode, destination.name, arrival.km, flight),
+      text: !arrival || !origin ? B.going(destination.shortName) : arrival.mode === "local" ? B.local(destination.shortName) : B.fromMode(localOriginName(origin.name, lang), arrival.mode, destination.name, arrival.km, flight),
     },
     { icon: icon("users"), text: B.group(trip.dias, B.who(trip.adultos, kids, trip.idosos)) },
     trip.orcamento
@@ -92,7 +93,7 @@ function Montando({ trip, destino, originReady }: { trip: TripParams; destino: D
         next={`${path("/planejar/sugestoes")}?${tripQuery(trip)}`}
         map={(stage, total) => (
           <RouteMap
-            origin={origin ? { name: origin.name, lat: origin.lat, lng: origin.lng } : null}
+            origin={origin ? { name: localOriginName(origin.name, lang), lat: origin.lat, lng: origin.lng } : null}
             local={arrival?.mode === "local"}
             stops={stops}
             stage={stage}

@@ -76,6 +76,8 @@ import {
   includeOptions, cuisineOptions,
 } from "@/prototype/engine";
 import { photoSrc, photoSrcSet } from "@/prototype/photo-src";
+import { borderNotices, localOriginName, originCountry } from "@/prototype/origins";
+import { DollarHint } from "./DollarHint";
 import { stripSource } from "@/content/reason";
 import {
   alertsOn,
@@ -1165,7 +1167,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
             : version.arrival.mode === "bus" && /^[A-Z]{2}$/.test(origin.region)
               ? tripLinks({
                   mode: "bus",
-                  fromCity: origin.name,
+                  fromCity: localOriginName(origin.name, lang),
                   fromUf: origin.region,
                   toCity: destination.name,
                   toUf: "SC",
@@ -1593,7 +1595,14 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       : []),
     { text: I.checkHours, links: [], kind: null },
   ].filter((x) => x !== null);
-  const checklist = checklistItems.map((x) => x.text);
+  // Crossing the border by road (E3): what the origin country's government asks, each line with its page and date.
+  // On screen one closed item (ux-critic, 19/12/2026: four long lines were a fixed block); the PDF has no tap, so it gets them all.
+  const border = borderNotices(origin ? originCountry(origin) : null, version.arrival.mode, trip.criancas.length > 0).map((n) => ({
+    ...n,
+    site: new URL(n.url).hostname.replace(/^www\./, ""),
+    day: n.date.split("-").reverse().join("/"),
+  }));
+  const checklist = [...checklistItems.map((x) => x.text), ...border.map((n) => I.checkBorder(n.text, n.site, n.day))];
   // "Reserve pelos links…" only when a link there really pays us (otherwise the sentence would be false).
   // The tour's stop: the one highest on the screen, whatever it is, so the tour scrolls the least (tech lead,
   // 13/12/2026). Day 1 as a rule; the next day with a stop when day 1 is only the arrival.
@@ -3242,6 +3251,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
               <strong>{I.total}</strong>
               <strong>{rangeLabel(totalRange)}</strong>
             </div>
+            {lang === "es" && <DollarHint range={totalRange} className={`${s.small} ${s.muted}`} />}
             {changed && (
               <span className={`${s.tiny} ${s.muted}`}>{I.costsUpdated}</span>
             )}
@@ -3314,6 +3324,24 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                     </span>
                   </li>
                 ))}
+              {border.length > 0 && (
+                <li>
+                  <Icon name="check" size={16} />
+                  <details>
+                    <summary>{I.borderTitle(border.length)}</summary>
+                    <ul className={s.stack} style={{ paddingLeft: 0, listStyle: "none", marginTop: 8 }}>
+                      {border.map((n) => (
+                        <li key={n.text} style={{ display: "block" }}>
+                          {n.text}{" "}
+                          <a href={n.url} target="_blank" rel="noopener noreferrer" className={`${s.small} ${s.muted}`}>
+                            {I.borderSource(n.site, n.day)}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              )}
               {insuranceOffers.length > 0 && !viewOnly && (
                 <li className={s.noPrint}>
                   <Icon name="shield" size={16} />

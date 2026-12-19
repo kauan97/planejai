@@ -1,0 +1,612 @@
+{
+  "fonte": {
+    "url": "https://project-osrm.org/",
+    "label": "OSRM, rotas sobre o OpenStreetMap"
+  },
+  "calculadoEm": "2026-12-19",
+  "nota": "Km pela estrada até a rodoviária do destino. Origens da Argentina e do Chile passam por Uruguaiana (ponto de passagem fixo na consulta): uma aduana só, em vez de duas pelo Uruguai.",
+  "aduanaHoras": {
+    "baixa": 1,
+    "alta": 4,
+    "mesesAlta": [
+      12,
+      1,
+      2
+    ],
+    "fontes": [
+      {
+        "url": "https://www.elheraldo.com.ar/noticias/turismo/miles-de-turistas-argentinos-que-quieren-ingresar-a-brasil-sufren-demoras-de-hasta-8-horas",
+        "label": "El Heraldo: demoras de até 8 h no verão"
+      },
+      {
+        "url": "https://grupoclarin-la-voz-prod.cdn.arcpublishing.com/ciudadanos/vacaciones-en-brasil-hubo-colas-de-10-kilometros-y-hasta-siete-horas-de-espera-en-paso-de-los-libres",
+        "label": "La Voz: filas de 10 km e até 7 h em Paso de los Libres"
+      }
+    ],
+    "nota": "Estimativa por passo, não medida: no verão as reportagens falam de 3 a 8 h nos picos; usamos 4 h e o texto diz que pode passar disso."
+  },
+  "rotas": [
+    {
+      "origem": "ext-assuncao",
+      "destino": "balneario-camboriu",
+      "km": 1175,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-assuncao",
+      "destino": "blumenau",
+      "km": 1131,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-assuncao",
+      "destino": "bombinhas",
+      "km": 1207,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-assuncao",
+      "destino": "florianopolis",
+      "km": 1255,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-assuncao",
+      "destino": "garopaba",
+      "km": 1309,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-assuncao",
+      "destino": "urubici",
+      "km": 1162,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-buenos-aires",
+      "destino": "balneario-camboriu",
+      "km": 1818,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-buenos-aires",
+      "destino": "blumenau",
+      "km": 1886,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-buenos-aires",
+      "destino": "bombinhas",
+      "km": 1809,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-buenos-aires",
+      "destino": "florianopolis",
+      "km": 1752,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-buenos-aires",
+      "destino": "garopaba",
+      "km": 1693,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-buenos-aires",
+      "destino": "urubici",
+      "km": 1716,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-ciudad-del-este",
+      "destino": "balneario-camboriu",
+      "km": 845,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-ciudad-del-este",
+      "destino": "blumenau",
+      "km": 800,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-ciudad-del-este",
+      "destino": "bombinhas",
+      "km": 877,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-ciudad-del-este",
+      "destino": "florianopolis",
+      "km": 924,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-ciudad-del-este",
+      "destino": "garopaba",
+      "km": 979,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-ciudad-del-este",
+      "destino": "urubici",
+      "km": 831,
+      "passos": [
+        "Ciudad del Este–Foz do Iguaçu (Ponte da Amizade)"
+      ]
+    },
+    {
+      "origem": "ext-cordoba",
+      "destino": "balneario-camboriu",
+      "km": 1958,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-cordoba",
+      "destino": "blumenau",
+      "km": 2026,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-cordoba",
+      "destino": "bombinhas",
+      "km": 1949,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-cordoba",
+      "destino": "florianopolis",
+      "km": 1892,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-cordoba",
+      "destino": "garopaba",
+      "km": 1833,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-cordoba",
+      "destino": "urubici",
+      "km": 1856,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-la-plata",
+      "destino": "balneario-camboriu",
+      "km": 1876,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-la-plata",
+      "destino": "blumenau",
+      "km": 1944,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-la-plata",
+      "destino": "bombinhas",
+      "km": 1867,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-la-plata",
+      "destino": "florianopolis",
+      "km": 1810,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-la-plata",
+      "destino": "garopaba",
+      "km": 1751,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-la-plata",
+      "destino": "urubici",
+      "km": 1774,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mar-del-plata",
+      "destino": "balneario-camboriu",
+      "km": 2230,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mar-del-plata",
+      "destino": "blumenau",
+      "km": 2297,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mar-del-plata",
+      "destino": "bombinhas",
+      "km": 2220,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mar-del-plata",
+      "destino": "florianopolis",
+      "km": 2164,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mar-del-plata",
+      "destino": "garopaba",
+      "km": 2104,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mar-del-plata",
+      "destino": "urubici",
+      "km": 2128,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mendoza",
+      "destino": "balneario-camboriu",
+      "km": 2611,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mendoza",
+      "destino": "blumenau",
+      "km": 2678,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mendoza",
+      "destino": "bombinhas",
+      "km": 2602,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mendoza",
+      "destino": "florianopolis",
+      "km": 2545,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mendoza",
+      "destino": "garopaba",
+      "km": 2485,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-mendoza",
+      "destino": "urubici",
+      "km": 2509,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-montevideu",
+      "destino": "balneario-camboriu",
+      "km": 1314,
+      "passos": [
+        "Río Branco–Jaguarão"
+      ]
+    },
+    {
+      "origem": "ext-montevideu",
+      "destino": "blumenau",
+      "km": 1382,
+      "passos": [
+        "Río Branco–Jaguarão"
+      ]
+    },
+    {
+      "origem": "ext-montevideu",
+      "destino": "bombinhas",
+      "km": 1305,
+      "passos": [
+        "Río Branco–Jaguarão"
+      ]
+    },
+    {
+      "origem": "ext-montevideu",
+      "destino": "florianopolis",
+      "km": 1248,
+      "passos": [
+        "Río Branco–Jaguarão"
+      ]
+    },
+    {
+      "origem": "ext-montevideu",
+      "destino": "garopaba",
+      "km": 1189,
+      "passos": [
+        "Río Branco–Jaguarão"
+      ]
+    },
+    {
+      "origem": "ext-montevideu",
+      "destino": "urubici",
+      "km": 1213,
+      "passos": [
+        "Río Branco–Jaguarão"
+      ]
+    },
+    {
+      "origem": "ext-parana",
+      "destino": "balneario-camboriu",
+      "km": 1575,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-parana",
+      "destino": "blumenau",
+      "km": 1643,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-parana",
+      "destino": "bombinhas",
+      "km": 1566,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-parana",
+      "destino": "florianopolis",
+      "km": 1509,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-parana",
+      "destino": "garopaba",
+      "km": 1450,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-parana",
+      "destino": "urubici",
+      "km": 1474,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-rosario",
+      "destino": "balneario-camboriu",
+      "km": 1753,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-rosario",
+      "destino": "blumenau",
+      "km": 1821,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-rosario",
+      "destino": "bombinhas",
+      "km": 1744,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-rosario",
+      "destino": "florianopolis",
+      "km": 1688,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-rosario",
+      "destino": "garopaba",
+      "km": 1628,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-rosario",
+      "destino": "urubici",
+      "km": 1652,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santa-fe",
+      "destino": "balneario-camboriu",
+      "km": 1597,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santa-fe",
+      "destino": "blumenau",
+      "km": 1664,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santa-fe",
+      "destino": "bombinhas",
+      "km": 1587,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santa-fe",
+      "destino": "florianopolis",
+      "km": 1531,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santa-fe",
+      "destino": "garopaba",
+      "km": 1471,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santa-fe",
+      "destino": "urubici",
+      "km": 1495,
+      "passos": [
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santiago",
+      "destino": "balneario-camboriu",
+      "km": 2941,
+      "passos": [
+        "Cristo Redentor",
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santiago",
+      "destino": "blumenau",
+      "km": 3009,
+      "passos": [
+        "Cristo Redentor",
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santiago",
+      "destino": "bombinhas",
+      "km": 2932,
+      "passos": [
+        "Cristo Redentor",
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santiago",
+      "destino": "florianopolis",
+      "km": 2875,
+      "passos": [
+        "Cristo Redentor",
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santiago",
+      "destino": "garopaba",
+      "km": 2816,
+      "passos": [
+        "Cristo Redentor",
+        "Paso de los Libres–Uruguaiana"
+      ]
+    },
+    {
+      "origem": "ext-santiago",
+      "destino": "urubici",
+      "km": 2840,
+      "passos": [
+        "Cristo Redentor",
+        "Paso de los Libres–Uruguaiana"
+      ]
+    }
+  ]
+}

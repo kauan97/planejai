@@ -735,6 +735,30 @@ export type OutsideTownFile = z.infer<typeof OutsideTownFile>;
 export const OUTSIDE_TOWN_FILE = "outside-town.json";
 
 /**
+ * Beach facilities with a source (docs/desenho-praias-estrutura.md, approved 16/12/2026). First field: the CBMSC
+ * lifeguard posts of one season. The data expires: the engine and the screen use it only between `desde` and `ate`
+ * (the high season), and a beach left out means "we do not know", never "no lifeguard".
+ */
+export const BeachStructureFile = z
+  .object({
+    lifeguard: z
+      .object({
+        /** "2026/27". */
+        temporada: z.string().regex(/^\d{4}\/\d{2}$/, "temporada deve ser AAAA/AA"),
+        desde: IsoDate,
+        ate: IsoDate,
+        fonte: z.object({ url: z.string().url(), label: z.string().min(2) }).strict(),
+        praias: z.array(z.object({ id: Slug, verificadoEm: IsoDate }).strict()),
+      })
+      .strict()
+      .refine((l) => l.desde < l.ate, "desde deve vir antes de ate")
+      .refine((l) => Number(l.temporada.slice(0, 4)) === Number(l.desde.slice(0, 4)) && (Number(l.temporada.slice(0, 4)) + 1) % 100 === Number(l.temporada.slice(5)), "temporada não bate com as datas"),
+  })
+  .strict();
+export type BeachStructureFile = z.infer<typeof BeachStructureFile>;
+export const BEACH_STRUCTURE_FILE = "beach-structure.json";
+
+/**
  * Spanish of the texts we wrote in Portuguese (stage E2, 16/12/2026): the draft's first reason and description, the
  * curated cuisine reason and the paid programs' name. `of` is `ptHash` of the Portuguese it translates: when that text
  * changes, the entry is stale and the runtime leaves it out (the screen falls back to the rule reasons, already in
@@ -988,6 +1012,39 @@ export const AirportRoute = z
 export type AirportRoute = z.infer<typeof AirportRoute>;
 export const AirportRoutesFile = z.object({ routes: z.array(AirportRoute) }).strict();
 export type AirportRoutesFile = z.infer<typeof AirportRoutesFile>;
+
+/**
+ * Road routes from the foreign origins to each destination (E3, 19/12/2026): km by OSRM (OpenStreetMap), the
+ * border crossings on the way and an estimated wait at customs per crossing. Generated, then reviewed by hand.
+ */
+export const BorderRoutesFile = z
+  .object({
+    fonte: z.object({ url: z.string().url(), label: z.string().min(2) }).strict(),
+    calculadoEm: IsoDate,
+    nota: z.string().min(10),
+    /** Wait per crossing, an estimate (not measured): shown as such. Summer queues come from the press (sources). */
+    aduanaHoras: z
+      .object({
+        baixa: z.number().positive().max(3),
+        alta: z.number().positive().max(10),
+        mesesAlta: z.array(z.number().int().min(1).max(12)).min(1),
+        fontes: z.array(z.object({ url: z.string().url(), label: z.string().min(3) }).strict()).min(1),
+        nota: z.string().min(10),
+      })
+      .strict(),
+    rotas: z.array(z.object({ origem: z.string().regex(/^ext-[a-z0-9-]+$/), destino: Slug, km: z.number().int().min(100).max(6000), passos: z.array(z.string().min(3)).min(1).max(3) }).strict()),
+  })
+  .strict();
+export type BorderRoutesFile = z.infer<typeof BorderRoutesFile>;
+export const BORDER_ROUTES_FILE = "border-routes.json";
+
+/** "Antes de cruzar" (E3): what each country's government asks of someone driving to Brazil, one line per fact, each with its page. Spanish only. */
+export const BorderNoticesFile = z.record(
+  z.enum(["AR", "UY", "PY"]),
+  z.array(z.object({ texto: z.string().min(10).max(220), url: z.string().url(), verificadoEm: IsoDate, /** Only for who drives (vehicle papers). */ soAuto: z.literal(true).optional(), /** Only when children travel. */ soMenores: z.literal(true).optional() }).strict()).min(1).max(5),
+);
+export type BorderNoticesFile = z.infer<typeof BorderNoticesFile>;
+export const BORDER_NOTICES_FILE = "border-notices.json";
 
 export const OriginsFile = z.object({ sources: z.array(Source).min(1), origins: z.array(Origin).min(1) }).strict();
 export type OriginsFile = z.infer<typeof OriginsFile>;

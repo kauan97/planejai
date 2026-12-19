@@ -3,22 +3,22 @@
     {
       "type": "ibge",
       "ref": "https://servicodados.ibge.gov.br/api/v1/localidades/municipios?view=nivelado",
-      "fetched_at": "2026-11-09"
+      "fetched_at": "2026-12-19"
     },
     {
       "type": "ibge",
       "ref": "https://servicodados.ibge.gov.br/api/v3/agregados/6579/periodos/2026/variaveis/9324?localidades=N6[all]",
-      "fetched_at": "2026-11-09"
+      "fetched_at": "2026-12-19"
     },
     {
       "type": "wikidata",
       "ref": "P1585 + P625 (coordenada da sede)",
-      "fetched_at": "2026-11-09"
+      "fetched_at": "2026-12-19"
     },
     {
       "type": "ourairports",
       "ref": "https://davidmegginson.github.io/ourairports-data/airports.csv",
-      "fetched_at": "2026-11-09"
+      "fetched_at": "2026-12-19"
     }
   ],
   "origins": [
@@ -12395,7 +12395,7 @@
     },
     {
       "id": "2104552",
-      "name": "Governador Edison Lobão",
+      "name": "Ribeirãozinho do Maranhão",
       "region": "MA",
       "country": "BR",
       "geo": {
@@ -20316,7 +20316,7 @@
       "airports": [
         {
           "iata": "FOR",
-          "km": 54
+          "km": 53
         },
         {
           "iata": "MVF",
@@ -21486,7 +21486,7 @@
       "airports": [
         {
           "iata": "FOR",
-          "km": 15
+          "km": 14
         },
         {
           "iata": "JJD",
@@ -21747,7 +21747,7 @@
         },
         {
           "iata": "FOR",
-          "km": 206
+          "km": 205
         }
       ]
     },
@@ -22154,7 +22154,7 @@
         },
         {
           "iata": "FOR",
-          "km": 250
+          "km": 249
         },
         {
           "iata": "THE",
@@ -23386,7 +23386,7 @@
         },
         {
           "iata": "FOR",
-          "km": 224
+          "km": 223
         }
       ]
     },
@@ -24718,7 +24718,7 @@
         },
         {
           "iata": "FOR",
-          "km": 191
+          "km": 190
         },
         {
           "iata": "PHB",
@@ -24751,7 +24751,7 @@
         },
         {
           "iata": "FOR",
-          "km": 261
+          "km": 260
         }
       ]
     },
@@ -25266,7 +25266,7 @@
       "airports": [
         {
           "iata": "FOR",
-          "km": 110
+          "km": 109
         },
         {
           "iata": "JJD",
@@ -101606,8 +101606,8 @@
           "km": 174
         },
         {
-          "iata": "GGJ",
-          "km": 203
+          "iata": "DOU",
+          "km": 197
         }
       ]
     },
@@ -114018,8 +114018,8 @@
           "km": 173
         },
         {
-          "iata": "PPB",
-          "km": 201
+          "iata": "DOU",
+          "km": 182
         }
       ]
     },
@@ -114366,8 +114366,8 @@
           "km": 156
         },
         {
-          "iata": "TOW",
-          "km": 179
+          "iata": "DOU",
+          "km": 178
         }
       ]
     },
@@ -115207,8 +115207,8 @@
           "km": 155
         },
         {
-          "iata": "TOW",
-          "km": 197
+          "iata": "DOU",
+          "km": 187
         }
       ]
     },
@@ -116222,8 +116222,8 @@
           "km": 171
         },
         {
-          "iata": "PPB",
-          "km": 198
+          "iata": "DOU",
+          "km": 189
         }
       ]
     },
@@ -140344,16 +140344,16 @@
           "km": 79
         },
         {
+          "iata": "DOU",
+          "km": 105
+        },
+        {
           "iata": "GGJ",
           "km": 151
         },
         {
           "iata": "UMU",
           "km": 210
-        },
-        {
-          "iata": "TOW",
-          "km": 235
         }
       ]
     },
@@ -140377,12 +140377,12 @@
           "km": 118
         },
         {
-          "iata": "PMG",
-          "km": 230
+          "iata": "DOU",
+          "km": 212
         },
         {
-          "iata": "CMG",
-          "km": 255
+          "iata": "PMG",
+          "km": 230
         }
       ]
     },
@@ -140427,6 +140427,10 @@
       "population": 11408,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 119
+        },
+        {
           "iata": "UMU",
           "km": 189
         },
@@ -140437,10 +140441,6 @@
         {
           "iata": "CGR",
           "km": 209
-        },
-        {
-          "iata": "GGJ",
-          "km": 219
         }
       ]
     },
@@ -140460,16 +140460,16 @@
           "km": 47
         },
         {
+          "iata": "DOU",
+          "km": 105
+        },
+        {
           "iata": "BYO",
           "km": 117
         },
         {
           "iata": "CGR",
           "km": 232
-        },
-        {
-          "iata": "GGJ",
-          "km": 276
         }
       ]
     },
@@ -140522,12 +140522,12 @@
           "km": 116
         },
         {
-          "iata": "PMG",
-          "km": 231
+          "iata": "DOU",
+          "km": 212
         },
         {
-          "iata": "CMG",
-          "km": 255
+          "iata": "PMG",
+          "km": 231
         }
       ]
     },
@@ -140547,16 +140547,16 @@
           "km": 43
         },
         {
+          "iata": "DOU",
+          "km": 109
+        },
+        {
           "iata": "GGJ",
           "km": 195
         },
         {
           "iata": "BYO",
           "km": 206
-        },
-        {
-          "iata": "UMU",
-          "km": 256
         }
       ]
     },
@@ -140574,6 +140574,10 @@
         {
           "iata": "CGR",
           "km": 69
+        },
+        {
+          "iata": "DOU",
+          "km": 261
         },
         {
           "iata": "BYO",
@@ -140630,16 +140634,16 @@
           "km": 167
         },
         {
+          "iata": "DOU",
+          "km": 171
+        },
+        {
           "iata": "MGF",
           "km": 184
         },
         {
           "iata": "PPB",
           "km": 190
-        },
-        {
-          "iata": "GGJ",
-          "km": 220
         }
       ]
     },
@@ -140661,6 +140665,10 @@
         {
           "iata": "PMG",
           "km": 97
+        },
+        {
+          "iata": "DOU",
+          "km": 164
         },
         {
           "iata": "CGR",
@@ -140717,12 +140725,12 @@
           "km": 177
         },
         {
-          "iata": "CGR",
-          "km": 202
+          "iata": "DOU",
+          "km": 200
         },
         {
-          "iata": "CMG",
-          "km": 267
+          "iata": "CGR",
+          "km": 202
         }
       ]
     },
@@ -140767,6 +140775,10 @@
       "population": 33074,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 49
+        },
+        {
           "iata": "PMG",
           "km": 91
         },
@@ -140777,10 +140789,6 @@
         {
           "iata": "UMU",
           "km": 201
-        },
-        {
-          "iata": "BYO",
-          "km": 228
         }
       ]
     },
@@ -140821,6 +140829,10 @@
           "km": 5
         },
         {
+          "iata": "DOU",
+          "km": 195
+        },
+        {
           "iata": "BYO",
           "km": 209
         },
@@ -140848,6 +140860,10 @@
         {
           "iata": "PMG",
           "km": 148
+        },
+        {
+          "iata": "DOU",
+          "km": 217
         },
         {
           "iata": "CGR",
@@ -140915,6 +140931,10 @@
         {
           "iata": "BYO",
           "km": 231
+        },
+        {
+          "iata": "DOU",
+          "km": 264
         }
       ]
     },
@@ -140934,16 +140954,16 @@
           "km": 82
         },
         {
+          "iata": "DOU",
+          "km": 134
+        },
+        {
           "iata": "GGJ",
           "km": 163
         },
         {
           "iata": "UMU",
           "km": 233
-        },
-        {
-          "iata": "BYO",
-          "km": 244
         }
       ]
     },
@@ -141026,6 +141046,10 @@
       "population": 14419,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 79
+        },
+        {
           "iata": "PMG",
           "km": 161
         },
@@ -141036,10 +141060,6 @@
         {
           "iata": "GGJ",
           "km": 201
-        },
-        {
-          "iata": "CGR",
-          "km": 208
         }
       ]
     },
@@ -141063,6 +141083,10 @@
           "km": 136
         },
         {
+          "iata": "DOU",
+          "km": 174
+        },
+        {
           "iata": "PMG",
           "km": 212
         }
@@ -141080,6 +141104,10 @@
       "population": 5785,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 37
+        },
+        {
           "iata": "PMG",
           "km": 126
         },
@@ -141090,10 +141118,6 @@
         {
           "iata": "BYO",
           "km": 210
-        },
-        {
-          "iata": "GGJ",
-          "km": 231
         }
       ]
     },
@@ -141109,6 +141133,10 @@
       "population": 266950,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 13
+        },
+        {
           "iata": "PMG",
           "km": 99
         },
@@ -141119,10 +141147,6 @@
         {
           "iata": "BYO",
           "km": 202
-        },
-        {
-          "iata": "GGJ",
-          "km": 216
         }
       ]
     },
@@ -141167,6 +141191,10 @@
       "population": 21615,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 47
+        },
+        {
           "iata": "PMG",
           "km": 124
         },
@@ -141177,10 +141205,6 @@
         {
           "iata": "UMU",
           "km": 200
-        },
-        {
-          "iata": "CGR",
-          "km": 212
         }
       ]
     },
@@ -141217,6 +141241,10 @@
       "population": 10856,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 75
+        },
+        {
           "iata": "PMG",
           "km": 152
         },
@@ -141227,10 +141255,6 @@
         {
           "iata": "GGJ",
           "km": 185
-        },
-        {
-          "iata": "CGR",
-          "km": 221
         }
       ]
     },
@@ -141252,6 +141276,10 @@
         {
           "iata": "PMG",
           "km": 129
+        },
+        {
+          "iata": "DOU",
+          "km": 148
         },
         {
           "iata": "CGR",
@@ -141283,8 +141311,8 @@
           "km": 142
         },
         {
-          "iata": "PMG",
-          "km": 172
+          "iata": "DOU",
+          "km": 168
         }
       ]
     },
@@ -141329,6 +141357,10 @@
       "population": 25732,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 20
+        },
+        {
           "iata": "PMG",
           "km": 108
         },
@@ -141339,10 +141371,6 @@
         {
           "iata": "BYO",
           "km": 195
-        },
-        {
-          "iata": "GGJ",
-          "km": 231
         }
       ]
     },
@@ -141370,8 +141398,8 @@
           "km": 144
         },
         {
-          "iata": "CAC",
-          "km": 183
+          "iata": "DOU",
+          "km": 160
         }
       ]
     },
@@ -141387,6 +141415,10 @@
       "population": 30371,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 115
+        },
+        {
           "iata": "UMU",
           "km": 174
         },
@@ -141397,10 +141429,6 @@
         {
           "iata": "GGJ",
           "km": 201
-        },
-        {
-          "iata": "CGR",
-          "km": 223
         }
       ]
     },
@@ -141449,16 +141477,16 @@
           "km": 46
         },
         {
+          "iata": "DOU",
+          "km": 236
+        },
+        {
           "iata": "BYO",
           "km": 246
         },
         {
           "iata": "TJL",
           "km": 291
-        },
-        {
-          "iata": "PMG",
-          "km": 300
         }
       ]
     },
@@ -141482,6 +141510,10 @@
           "km": 127
         },
         {
+          "iata": "DOU",
+          "km": 149
+        },
+        {
           "iata": "CGR",
           "km": 189
         }
@@ -141499,6 +141531,10 @@
       "population": 3573,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 71
+        },
+        {
           "iata": "PMG",
           "km": 144
         },
@@ -141509,10 +141545,6 @@
         {
           "iata": "UMU",
           "km": 178
-        },
-        {
-          "iata": "CGR",
-          "km": 227
         }
       ]
     },
@@ -141528,6 +141560,10 @@
       "population": 7122,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 80
+        },
+        {
           "iata": "PMG",
           "km": 118
         },
@@ -141538,10 +141574,6 @@
         {
           "iata": "UMU",
           "km": 168
-        },
-        {
-          "iata": "TOW",
-          "km": 223
         }
       ]
     },
@@ -141578,6 +141610,10 @@
       "population": 7060,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 44
+        },
+        {
           "iata": "PMG",
           "km": 57
         },
@@ -141588,10 +141624,6 @@
         {
           "iata": "GGJ",
           "km": 197
-        },
-        {
-          "iata": "UMU",
-          "km": 234
         }
       ]
     },
@@ -141607,6 +141639,10 @@
       "population": 48564,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 70
+        },
+        {
           "iata": "PMG",
           "km": 118
         },
@@ -141617,10 +141653,6 @@
         {
           "iata": "BYO",
           "km": 139
-        },
-        {
-          "iata": "GGJ",
-          "km": 292
         }
       ]
     },
@@ -141648,8 +141680,8 @@
           "km": 193
         },
         {
-          "iata": "PMG",
-          "km": 266
+          "iata": "DOU",
+          "km": 265
         }
       ]
     },
@@ -141702,12 +141734,12 @@
           "km": 121
         },
         {
-          "iata": "PMG",
-          "km": 165
+          "iata": "DOU",
+          "km": 122
         },
         {
-          "iata": "TOW",
-          "km": 187
+          "iata": "PMG",
+          "km": 165
         }
       ]
     },
@@ -141731,6 +141763,10 @@
           "km": 141
         },
         {
+          "iata": "DOU",
+          "km": 151
+        },
+        {
           "iata": "PMG",
           "km": 158
         }
@@ -141748,6 +141784,10 @@
       "population": 23747,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 99
+        },
+        {
           "iata": "CGR",
           "km": 115
         },
@@ -141758,10 +141798,6 @@
         {
           "iata": "BYO",
           "km": 216
-        },
-        {
-          "iata": "UMU",
-          "km": 282
         }
       ]
     },
@@ -141777,6 +141813,10 @@
       "population": 51081,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 163
+        },
+        {
           "iata": "UMU",
           "km": 174
         },
@@ -141787,10 +141827,6 @@
         {
           "iata": "PPB",
           "km": 198
-        },
-        {
-          "iata": "GGJ",
-          "km": 223
         }
       ]
     },
@@ -141806,6 +141842,10 @@
       "population": 4791,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 121
+        },
+        {
           "iata": "UMU",
           "km": 137
         },
@@ -141816,10 +141856,6 @@
         {
           "iata": "PMG",
           "km": 190
-        },
-        {
-          "iata": "MGF",
-          "km": 209
         }
       ]
     },
@@ -141893,12 +141929,12 @@
           "km": 152
         },
         {
-          "iata": "TOW",
-          "km": 197
+          "iata": "DOU",
+          "km": 195
         },
         {
-          "iata": "IGU",
-          "km": 212
+          "iata": "TOW",
+          "km": 197
         }
       ]
     },
@@ -141939,16 +141975,16 @@
           "km": 3
         },
         {
+          "iata": "DOU",
+          "km": 90
+        },
+        {
           "iata": "BYO",
           "km": 162
         },
         {
           "iata": "GGJ",
           "km": 233
-        },
-        {
-          "iata": "CGR",
-          "km": 254
         }
       ]
     },
@@ -141997,6 +142033,10 @@
           "km": 219
         },
         {
+          "iata": "DOU",
+          "km": 230
+        },
+        {
           "iata": "BYO",
           "km": 294
         }
@@ -142014,6 +142054,10 @@
       "population": 40880,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 60
+        },
+        {
           "iata": "PMG",
           "km": 145
         },
@@ -142024,10 +142068,6 @@
         {
           "iata": "BYO",
           "km": 207
-        },
-        {
-          "iata": "UMU",
-          "km": 255
         }
       ]
     },
@@ -142099,6 +142139,10 @@
         {
           "iata": "BYO",
           "km": 217
+        },
+        {
+          "iata": "DOU",
+          "km": 250
         }
       ]
     },
@@ -142126,8 +142170,8 @@
           "km": 213
         },
         {
-          "iata": "ARU",
-          "km": 250
+          "iata": "DOU",
+          "km": 239
         }
       ]
     },
@@ -142226,6 +142270,10 @@
           "km": 59
         },
         {
+          "iata": "DOU",
+          "km": 141
+        },
+        {
           "iata": "BYO",
           "km": 159
         },
@@ -142276,12 +142324,12 @@
           "km": 139
         },
         {
-          "iata": "UMU",
-          "km": 174
+          "iata": "DOU",
+          "km": 159
         },
         {
-          "iata": "TOW",
-          "km": 178
+          "iata": "UMU",
+          "km": 174
         }
       ]
     },
@@ -142301,16 +142349,16 @@
           "km": 146
         },
         {
+          "iata": "DOU",
+          "km": 165
+        },
+        {
           "iata": "MGF",
           "km": 175
         },
         {
           "iata": "GGJ",
           "km": 197
-        },
-        {
-          "iata": "PPB",
-          "km": 201
         }
       ]
     },
@@ -142332,6 +142380,10 @@
         {
           "iata": "BYO",
           "km": 188
+        },
+        {
+          "iata": "DOU",
+          "km": 196
         },
         {
           "iata": "PMG",
@@ -142380,6 +142432,10 @@
       "population": 6534,
       "airports": [
         {
+          "iata": "DOU",
+          "km": 56
+        },
+        {
           "iata": "PMG",
           "km": 131
         },
@@ -142390,10 +142446,6 @@
         {
           "iata": "UMU",
           "km": 192
-        },
-        {
-          "iata": "CGR",
-          "km": 217
         }
       ]
     },
@@ -151422,6 +151474,35 @@
       ]
     },
     {
+      "id": "ext-ciudad-del-este",
+      "name": "Ciudad del Este",
+      "region": "Paraguai",
+      "country": "PY",
+      "geo": {
+        "lat": -25.5167,
+        "lng": -54.6167
+      },
+      "population": 350000,
+      "airports": [
+        {
+          "iata": "IGU",
+          "km": 15
+        },
+        {
+          "iata": "AGT",
+          "km": 24
+        },
+        {
+          "iata": "ENO",
+          "km": 226
+        },
+        {
+          "iata": "ASU",
+          "km": 293
+        }
+      ]
+    },
+    {
       "id": "ext-cordoba",
       "name": "Córdoba",
       "region": "Argentina",
@@ -151443,6 +151524,85 @@
       ]
     },
     {
+      "id": "ext-la-plata",
+      "name": "La Plata",
+      "region": "Argentina",
+      "country": "AR",
+      "geo": {
+        "lat": -34.9333,
+        "lng": -57.95
+      },
+      "population": 220184,
+      "airports": [
+        {
+          "iata": "EZE",
+          "km": 55
+        },
+        {
+          "iata": "AEP",
+          "km": 59
+        },
+        {
+          "iata": "SST",
+          "km": 210
+        }
+      ]
+    },
+    {
+      "id": "ext-mar-del-plata",
+      "name": "Mar del Plata",
+      "region": "Argentina",
+      "country": "AR",
+      "geo": {
+        "lat": -38,
+        "lng": -57.55
+      },
+      "population": 593337,
+      "airports": [
+        {
+          "iata": "MDQ",
+          "km": 8
+        },
+        {
+          "iata": "NEC",
+          "km": 123
+        },
+        {
+          "iata": "SST",
+          "km": 178
+        }
+      ]
+    },
+    {
+      "id": "ext-mendoza",
+      "name": "Mendoza",
+      "region": "Argentina",
+      "country": "AR",
+      "geo": {
+        "lat": -32.8897,
+        "lng": -68.8444
+      },
+      "population": 127160,
+      "airports": [
+        {
+          "iata": "MDZ",
+          "km": 8
+        },
+        {
+          "iata": "UAQ",
+          "km": 152
+        },
+        {
+          "iata": "AFA",
+          "km": 193
+        },
+        {
+          "iata": "LUQ",
+          "km": 236
+        }
+      ]
+    },
+    {
       "id": "ext-montevideu",
       "name": "Montevidéu",
       "region": "Uruguai",
@@ -151460,6 +151620,31 @@
         {
           "iata": "PDP",
           "km": 100
+        }
+      ]
+    },
+    {
+      "id": "ext-parana",
+      "name": "Paraná",
+      "region": "Argentina",
+      "country": "AR",
+      "geo": {
+        "lat": -31.7331,
+        "lng": -60.5297
+      },
+      "population": 271304,
+      "airports": [
+        {
+          "iata": "PRA",
+          "km": 8
+        },
+        {
+          "iata": "SFN",
+          "km": 27
+        },
+        {
+          "iata": "ROS",
+          "km": 132
         }
       ]
     },
@@ -151489,6 +151674,31 @@
         {
           "iata": "AEP",
           "km": 272
+        }
+      ]
+    },
+    {
+      "id": "ext-santa-fe",
+      "name": "Santa Fe",
+      "region": "Argentina",
+      "country": "AR",
+      "geo": {
+        "lat": -31.6333,
+        "lng": -60.7
+      },
+      "population": 408572,
+      "airports": [
+        {
+          "iata": "SFN",
+          "km": 14
+        },
+        {
+          "iata": "PRA",
+          "km": 27
+        },
+        {
+          "iata": "ROS",
+          "km": 141
         }
       ]
     },

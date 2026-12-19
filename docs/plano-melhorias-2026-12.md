@@ -80,7 +80,7 @@ Limite conhecido: o Bodegão aparece em 93% dos roteiros simulados de Urubici. S
 
 | # | Melhoria | Pronto quando | Tamanho |
 |---|---|---|---|
-| 15 | **Desenho pronto em [desenho-praias-estrutura.md](desenho-praias-estrutura.md), aprovado em 16/12.** Guarda-vidas, banheiro e quiosque nas praias principais, para famílias e idosos | Desenho aprovado antes do código; só com fonte (Bombeiros, prefeitura) | M/G |
+| 15 | **Desenho aprovado em 16/12; código pronto em 19/12, falta a lista de postos ([desenho-praias-estrutura.md](desenho-praias-estrutura.md)).** Guarda-vidas, banheiro e quiosque nas praias principais, para famílias e idosos | Desenho aprovado antes do código; só com fonte (Bombeiros, prefeitura) | M/G |
 
 Passeio de barco e mergulho ficam para depois.
 

@@ -62,6 +62,67 @@ export function nationalHolidays(year: number): Holiday[] {
   ].sort((a, b) => (a.date < b.date ? -1 : 1));
 }
 
+/** Where the traveler lives: their days off come from their country's law (E3, 19/12/2026). */
+export type HolidayCountry = "BR" | "AR" | "UY" | "PY";
+
+/** Argentina and Uruguay move some holidays: Tuesday or Wednesday to the Monday before, Thursday or Friday to the Monday after. */
+const toMonday = (date: string) => {
+  const w = weekdayOf(date);
+  return w === 2 || w === 3 ? addDays(date, 1 - w) : w === 4 || w === 5 ? addDays(date, 8 - w) : date;
+};
+
+/**
+ * Holidays of the origin country, by law (read on 19/12/2026):
+ * - AR, Ley 27.399: fixed ones, Carnaval (Monday and Tuesday) and Viernes Santo; 17/6, 17/8, 12/10 and 20/11 move to a
+ *   Monday by the rule above. On a weekend the government may move them by decree (Decreto 614/2025): we keep the date.
+ *   The yearly "días no laborables con fines turísticos" (2026: Resolución 164/2025) are not here: the employer
+ *   decides, and the 2027 ones were not out on 19/12/2026;
+ * - UY, Leyes 16.805 and 17.414: Carnaval, the Semana de Turismo (Monday to Friday before Easter) and the fixed ones;
+ *   19/4, 18/5 and 12/10 move by the same rule. 6/1 is left out: Ley 17.414 makes it a working holiday (IMPO);
+ * - PY, Ley 7544/2025: only the fixed ones. 1/3, 12/6, 20/6 and 29/9 move by a yearly decree we cannot know ahead.
+ * Internal names "Carnaval" and "Sexta-feira Santa" are shared with Brazil (peak weeks and the dictionaries).
+ */
+export function holidaysOf(year: number, country: HolidayCountry = "BR"): Holiday[] {
+  if (country === "BR") return nationalHolidays(year);
+  const e = easter(year);
+  const at = (md: string) => `${year}-${md}`;
+  const list: Holiday[] = [{ date: at("01-01"), name: "Confraternização Universal", optional: false }, { date: addDays(e, -2), name: "Sexta-feira Santa", optional: false }, { date: at("05-01"), name: "Dia do Trabalho", optional: false }, { date: at("12-25"), name: "Natal", optional: false }];
+  const add = (date: string, name: string, optional = false) => list.push({ date, name, optional });
+  if (country === "AR") {
+    add(addDays(e, -48), "Carnaval");
+    add(addDays(e, -47), "Carnaval");
+    add(at("03-24"), "Día de la Memoria");
+    add(at("04-02"), "Malvinas");
+    add(addDays(e, -3), "Jueves Santo", true);
+    add(at("05-25"), "Revolución de Mayo");
+    add(toMonday(at("06-17")), "Güemes");
+    add(at("06-20"), "Día de la Bandera");
+    add(at("07-09"), "Independencia");
+    add(toMonday(at("08-17")), "San Martín");
+    add(toMonday(at("10-12")), "Diversidad Cultural");
+    add(toMonday(at("11-20")), "Soberanía Nacional");
+    add(at("12-08"), "Inmaculada Concepción");
+  } else if (country === "UY") {
+    add(addDays(e, -48), "Carnaval");
+    add(addDays(e, -47), "Carnaval");
+    for (let d = -6; d <= -3; d++) add(addDays(e, d), "Semana de Turismo");
+    add(toMonday(at("04-19")), "Desembarco de los 33");
+    add(toMonday(at("05-18")), "Batalla de Las Piedras");
+    add(at("06-19"), "Natalicio de Artigas");
+    add(at("07-18"), "Jura de la Constitución");
+    add(at("08-25"), "Independencia");
+    add(toMonday(at("10-12")), "Día de la Diversidad Cultural");
+    add(at("11-02"), "Día de los Difuntos");
+  } else {
+    add(addDays(e, -3), "Jueves Santo");
+    add(at("05-14"), "Independencia");
+    add(at("05-15"), "Independencia");
+    add(at("08-15"), "Fundación de Asunción");
+    add(at("12-08"), "Virgen de Caacupé");
+  }
+  return list.sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+
 /**
  * Weeks when prices and crowds peak: Christmas to New Year, Carnival, Holy Week (Thursday to Easter
  * Sunday) and the July school holidays. July dates vary by state; we use the common core (Jul 10–31).
@@ -92,7 +153,7 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 type RainOf = (date: string) => number | null;
 
 /** Each possible start in the month (from tomorrow; this year, or next when the month has passed), scored. */
-function scoreMonth(month: number, days: number, today: string, rainOf: RainOf, rainWeight: number, names: DomainText["dates"]["peaks"]) {
+function scoreMonth(month: number, days: number, today: string, rainOf: RainOf, rainWeight: number, names: DomainText["dates"]["peaks"], country: HolidayCountry = "BR") {
   const [ty, tm] = today.split("-").map(Number) as [number, number];
   const daysInMonth = (y: number) => new Date(Date.UTC(y, month, 0)).getUTCDate();
   const yearFor = (y: number) => {
@@ -101,18 +162,20 @@ function scoreMonth(month: number, days: number, today: string, rainOf: RainOf, 
   };
   const starts = (month >= tm ? yearFor(ty) : null) ?? yearFor(ty + 1)!;
   const year = Number(starts[0]!.slice(0, 4));
-  const holidays = new Map([...nationalHolidays(year), ...nationalHolidays(year + 1)].map((h) => [h.date, h]));
+  // Crowds and prices in SC follow the Brazilian calendar; the traveler's days off follow their own country.
+  const brazil = new Map([...nationalHolidays(year), ...nationalHolidays(year + 1)].map((h) => [h.date, h]));
+  const holidays = country === "BR" ? brazil : new Map([...holidaysOf(year, country), ...holidaysOf(year + 1, country)].map((h) => [h.date, h]));
   const evaluate = (start: string) => {
     const dates = Array.from({ length: days }, (_, i) => addDays(start, i));
     const workdays = dates.filter((d) => weekdayOf(d) % 6 !== 0 && !holidays.has(d)).length;
-    const peaks = dates.map((d) => peakName(d, holidays, names)).filter((p): p is string => p !== null);
+    const peaks = dates.map((d) => peakName(d, brazil, names)).filter((p): p is string => p !== null);
     const rains = dates.map(rainOf).filter((r): r is number => r !== null);
     const rain = rains.length ? rains.reduce((a, b) => a + b, 0) / rains.length : 0;
     return { start, dates, workdays, peaks, rain, cost: workdays + peaks.length * 2.5 + rain * rainWeight };
   };
   const options = starts.map(evaluate);
   const best = [...options].sort((a, b) => a.cost - b.cost || (a.start < b.start ? -1 : 1))[0]!;
-  return { options, best, holidays };
+  return { options, best, holidays, brazil };
 }
 
 /** Mean historical rain chance of a day (all the destination's regions), from climate.json. */
@@ -135,10 +198,10 @@ export const rainWeightFor = (sunny: boolean) => (sunny ? 12 : 6);
  * Christmas–New Year, Carnival, Holy Week and the July holidays), mean rain chance (×6, ×12 when the traveler
  * asked for sun).
  */
-export function pickDates(month: number, days: number, climate: ClimateMonth[], today: string, lang: Lang = "pt", sunny = false): DateChoice {
+export function pickDates(month: number, days: number, climate: ClimateMonth[], today: string, lang: Lang = "pt", sunny = false, country: HolidayCountry = "BR"): DateChoice {
   const T = textOf(lang);
   const W = T.dates;
-  const { options, best, holidays } = scoreMonth(month, days, today, dailyRain(climate), rainWeightFor(sunny), W.peaks);
+  const { options, best, holidays, brazil } = scoreMonth(month, days, today, dailyRain(climate), rainWeightFor(sunny), W.peaks, country);
   const last = best.dates[best.dates.length - 1]!;
 
   const reasons: string[] = [];
@@ -146,7 +209,13 @@ export function pickDates(month: number, days: number, climate: ClimateMonth[], 
   const and = (items: string[]) => items.join(T.and);
   if (best.peaks.length) reasons.push(W.peak(and([...new Set(best.peaks)])));
   reasons.push(W.span(onDay(T, best.start), onDay(T, last)));
-  const inTrip = best.dates.flatMap((d) => (holidays.has(d) ? [holidays.get(d)!] : []));
+  // Brazilian holidays: more people at the destination. From abroad, the traveler's own ones come first: a day off at home.
+  if (country !== "BR") {
+    const home = best.dates.flatMap((d) => (holidays.has(d) ? [holidays.get(d)!] : []));
+    const homeNames = [...new Set(home.map((h) => W.holidays[h.name] ?? h.name))];
+    if (homeNames.length) reasons.push(W.holidayHome(and(homeNames), country));
+  }
+  const inTrip = best.dates.flatMap((d) => (brazil.has(d) ? [brazil.get(d)!] : []));
   const names = [...new Set(inTrip.map((h) => W.holidays[h.name] ?? h.name))];
   if (names.length && !best.peaks.length) reasons.push(W.holiday(and(names), inTrip.some((h) => h.optional)));
   if (names.length && best.peaks.length) reasons.push(W.holidayPeak(and(names)));
@@ -185,11 +254,14 @@ export type LongWeekend = {
  * Carnival is Saturday to Tuesday; Christmas starts on the 24th (none when the 25th is on a weekend). Mid-week and weekend holidays are left
  * out (no long weekend without 2 days off). Only national holidays: state ones are not in the law list.
  */
-export function longWeekends(today: string, count = 4, lang: Lang = "pt"): LongWeekend[] {
+export function longWeekends(today: string, count = 4, lang: Lang = "pt", country: HolidayCountry = "BR"): LongWeekend[] {
   const year = Number(today.slice(0, 4));
   const T = textOf(lang).dates;
   const out: LongWeekend[] = [];
-  for (const h of [...nationalHolidays(year), ...nationalHolidays(year + 1)]) {
+  const all = [...holidaysOf(year, country), ...holidaysOf(year + 1, country)];
+  const off = new Set(all.map((h) => h.date));
+  const starts = new Set<string>();
+  for (const h of all) {
     const w = weekdayOf(h.date);
     let start: string | null = null;
     let days = 0;
@@ -197,6 +269,12 @@ export function longWeekends(today: string, count = 4, lang: Lang = "pt"): LongW
     if (h.name === "Carnaval") {
       if (w !== 1) continue; // the Tuesday is the same long weekend as the Monday
       [start, days] = [addDays(h.date, -2), 4];
+    } else if (h.name === "Semana de Turismo") {
+      // Uruguay: Monday to Friday off, Saturday to Sunday: 9 days (the Friday is the Sexta-feira Santa).
+      if (w !== 1) continue;
+      [start, days] = [addDays(h.date, -2), 9];
+    } else if (country === "UY" && h.name === "Sexta-feira Santa") {
+      continue; // inside the Semana de Turismo
     } else if (h.date.endsWith("-12-25")) {
       // On a Saturday or Sunday there is no extra day off (2027: travel-critic, 06/12/2026): no long weekend.
       if (w === 6 || w === 0) continue;
@@ -206,7 +284,10 @@ export function longWeekends(today: string, count = 4, lang: Lang = "pt"): LongW
     else if (w === 1) [start, days] = [addDays(h.date, -2), 3];
     else if (w === 4) [start, days, bridge] = [h.date, 4, 1];
     else if (w === 2) [start, days, bridge] = [addDays(h.date, -3), 4, 1];
-    if (!start || start <= today) continue;
+    if (!start || start <= today || starts.has(start)) continue;
+    // Two holidays in a row (Jueves and Viernes Santo, 14 and 15 May): the day between is no bridge.
+    if (bridge && !h.date.endsWith("-12-25")) bridge = Array.from({ length: days }, (_, i) => addDays(start!, i)).filter((d) => weekdayOf(d) % 6 !== 0 && !off.has(d)).length;
+    starts.add(start);
     // New Year's official name (Confraternização Universal) does not fit a chip: people say "Ano-Novo".
     const name = h.date.endsWith("-01-01") ? T.newYear : (T.holidays[h.name] ?? h.name);
     out.push({ name, start, days, bridge, peaks: peaksOf(start, days, lang), optional: h.optional });
@@ -256,6 +337,8 @@ export function candidatePeriods(o: {
   seaOf?: (month: number) => number | null;
   lang?: Lang;
   count?: number;
+  /** Where the traveler lives (E3): their holidays make the long weekends and the days off. */
+  country?: HolidayCountry;
 }): Period[] {
   const lang = o.lang ?? "pt";
   const count = o.count ?? 3;
@@ -265,7 +348,7 @@ export function candidatePeriods(o: {
   const weight = rainWeightFor(o.sunny);
   const horizon = tripEnd(o.today, 400);
   if (o.holiday) {
-    return longWeekends(o.today, 40, lang)
+    return longWeekends(o.today, 40, lang, o.country ?? "BR")
       .filter((w) => w.start <= horizon && months.includes(Number(w.start.slice(5, 7))))
       .map((w) => {
         const rain = rainOf(w.start);
@@ -278,7 +361,7 @@ export function candidatePeriods(o: {
   const names = textOf(lang).dates.peaks;
   return months
     .map((m) => {
-      const { best } = scoreMonth(m, o.days, o.today, rainOf, weight, names);
+      const { best } = scoreMonth(m, o.days, o.today, rainOf, weight, names, o.country ?? "BR");
       return { period: { start: best.start, days: o.days, holiday: null, bridge: 0, optional: false, peaks: [...new Set(best.peaks)], rain: rainOf(best.start), sea: seaOf(best.start) }, cost: best.cost };
     })
     .sort((a, b) => a.cost - b.cost || (a.period.start < b.period.start ? -1 : 1))

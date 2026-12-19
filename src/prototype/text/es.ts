@@ -84,6 +84,7 @@ export const es: DomainText = {
     flight: (airport: string, fromCity: string | null, connection: string) => `Vuelo al ${airport}${fromCity ? `, saliendo de ${fromCity}` : ""}${connection ? `, ${connection}` : ""}`,
     bus: (station: string) => `Micro hasta ${station.startsWith("centro") ? "el " : "la "}${station}`,
     ownCar: "Auto propio",
+    busAbroad: (station: string) => `Micro internacional hasta ${station.startsWith("centro") ? "el " : "la "}${station}`,
     tooClose: (place: string, hours: number) => `Desde donde estás, ${place} queda a ~${hours} h por ruta: no conviene volar`,
     noRoute: (place: string) => `No encontramos vuelos regulares a ${place} desde los aeropuertos cerca tuyo`,
     noAirport: "No hay aeropuerto con vuelos regulares cerca tuyo",
@@ -162,6 +163,7 @@ export const es: DomainText = {
     airportHome: (city: string, origin: string) => `Aeropuerto de ${city} → ${origin}, en auto o traslado`,
     toStation: (from: string, station: string, by: string) => `${from} → ${station} (${by})`,
     busEarly: "Llegá 30 min antes del micro",
+    customs: (crossing: string, time: string) => `, por la frontera en ${crossing} (espera en la aduana ~${time}, estimado)`,
   },
   hours: {
     trailBack: "Volvé antes de que oscurezca",
@@ -210,6 +212,7 @@ export const es: DomainText = {
     lessKnown: "Menos conocida por los turistas",
     nearRest: (region: string) => `${region}, cerca del resto del día`,
     naturism: "Playa nudista oficial",
+    lifeguard: (season: string) => `Puesto de guardavidas de los Bomberos en la temporada ${season}. Fijate la bandera del día`,
     cuisine: (list: string) => `Cocina: ${list}`,
     food: "Va con la forma en que les gusta comer",
     cuisineAsked: (kind: string) => `Pidieron ${kind}`,
@@ -326,6 +329,7 @@ export const es: DomainText = {
     span: (from: string, to: string) => `Empieza ${from} y termina ${to}`,
     // Brazilian holidays do not give Argentines a day off: for them they only mean more people (stage E3 adds their own).
     holiday: (names: string) => `Incluye ${names}, feriado en Brasil: puede haber más movimiento`,
+    holidayHome: (names: string, country: string) => `Incluye ${names}, feriado en ${({ AR: "Argentina", UY: "Uruguay", PY: "Paraguay" } as Record<string, string>)[country] ?? "tu país"}: un día menos de trabajo`,
     holidayPeak: (names: string) => `Incluye ${names}, feriado en Brasil: mucho movimiento`,
     rainLow: (day: string, month: string) => `Probabilidad histórica de lluvia de ${day} por día en esas fechas, menos que el promedio del mes (${month})`,
     rainFlat: (day: string) => `Probabilidad histórica de lluvia de ${day} por día; en el mes casi no cambia`,

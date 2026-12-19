@@ -18,19 +18,19 @@ export const RUNTIME_PLACE_COUNTS: Record<keyof typeof RUNTIME_ASSETS, number> =
 };
 
 export const RUNTIME_ORIGINS: { index: string; shards: Record<string, string> } = {
-  "index": "/dados/origens-73e7361582.json",
+  "index": "/dados/origens-2e1b1aec0e.json",
   "shards": {
     "11": "/dados/origens/11-4292761962.json",
     "12": "/dados/origens/12-9ba9e2e916.json",
     "13": "/dados/origens/13-bea9454174.json",
-    "14": "/dados/origens/14-1d5aa0e546.json",
+    "14": "/dados/origens/14-9ae809f09a.json",
     "15": "/dados/origens/15-79d74fa822.json",
     "16": "/dados/origens/16-e383a470a9.json",
     "17": "/dados/origens/17-ca6c94c3a7.json",
-    "21": "/dados/origens/21-ed21733cc7.json",
+    "21": "/dados/origens/21-9151cabbba.json",
     "22": "/dados/origens/22-b21fd8e80e.json",
-    "23": "/dados/origens/23-8e4cff3560.json",
-    "24": "/dados/origens/24-e11bcb71ca.json",
+    "23": "/dados/origens/23-cfa2a64337.json",
+    "24": "/dados/origens/24-f47821e7b4.json",
     "25": "/dados/origens/25-ca0bcf5613.json",
     "26": "/dados/origens/26-cc7ce51fc2.json",
     "27": "/dados/origens/27-ce65b08a80.json",
@@ -39,15 +39,15 @@ export const RUNTIME_ORIGINS: { index: string; shards: Record<string, string> } 
     "31": "/dados/origens/31-d2dfefc839.json",
     "32": "/dados/origens/32-ce9c0ab471.json",
     "33": "/dados/origens/33-76c2b7cd07.json",
-    "35": "/dados/origens/35-1cbb0cf1bc.json",
-    "41": "/dados/origens/41-40b29095a1.json",
-    "42": "/dados/origens/42-079dad0843.json",
-    "43": "/dados/origens/43-2da81cc138.json",
-    "50": "/dados/origens/50-8a96b01337.json",
+    "35": "/dados/origens/35-3062d6511b.json",
+    "41": "/dados/origens/41-5b5ae6270e.json",
+    "42": "/dados/origens/42-8eaca8632d.json",
+    "43": "/dados/origens/43-3db223135c.json",
+    "50": "/dados/origens/50-332e9f7dd8.json",
     "51": "/dados/origens/51-bf89d769d7.json",
     "52": "/dados/origens/52-6a05a009b1.json",
     "53": "/dados/origens/53-318290a6d7.json",
-    "ext": "/dados/origens/ext-62de0bc3b4.json"
+    "ext": "/dados/origens/ext-42be420862.json"
   }
 };
 

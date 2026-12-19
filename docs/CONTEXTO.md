@@ -238,6 +238,29 @@ Entraram "sem guarda-vidas confirmado" e "área particular". **Final pronto em 1
 
 **Cota do TTS.** A cota grátis de 10 falas por dia é por projeto, não por chave. O faturamento por uso custaria menos de US$ 3 por mês (sem preço oficial confirmado); o tech lead vai ativar depois. Os finais de 16 e 17/12 usaram uma segunda chave, de outra conta, por decisão do tech lead.
 
+### 19/12/2026 (2): espanhol, etapa E3: quem sai da Argentina, do Uruguai e do Paraguai (local, sem deploy)
+- **Desenho aprovado pelo tech lead no mesmo dia** ([desenho-espanhol-e3.md](desenho-espanhol-e3.md)): câmbio por Worker com cache, as 6 origens novas.
+- **Origens:** 12 cidades do exterior (Mendoza, La Plata, Mar del Plata, Santa Fe, Paraná, Ciudad del Este novas; Wikidata conferido). Na tela em espanhol, "Montevideo, Uruguay" e "Asunción, Paraguay" (`localOriginName`, `localRegion`), e a busca acha pelos dois nomes. Ciudad del Este ganha o aeroporto de Foz (IGU, a 10 km; regra `BORDER_AIRPORT_KM`). Rotas aéreas novas com fonte: MDZ e MDQ (conexão em AEP). O `data:origins` também trouxe Dourados (DOU) como aeroporto com voo regular (OurAirports).
+- **Carro e ônibus pela fronteira** (`data/br/border-routes.json`, OSRM, 72 rotas): Argentina e Chile passam por Paso de los Libres–Uruguaiana (ponto fixo: uma aduana; o OSRM preferia o Uruguai, com duas); Uruguai por Río Branco–Jaguarão; Paraguai pela Ponte da Amizade. Aduana estimada por passo (ver revisão abaixo), dentro do próprio trecho ("…, por la frontera en … (aduana ~1 h 30, estimado)") para a ordem dos trechos nunca pôr a fronteira depois de casa. Ônibus: "Micro internacional hasta …". Buenos Aires → Florianópolis passou de ~1.480 km (linha reta × fator) para 1.752 km.
+- **"Antes de cruzar"** (`data/br/border-notices.json`): no "Antes de ir" da tela e do PDF, só em espanhol, só de carro ou ônibus; documento (AR, UY, PY), menores (só com criança) e papéis do carro (só de carro), cada linha com o site e a data. Fontes: argentina.gob.ar (fronteiras/Brasil), afip.gob.ar (vehículos Mercosur), gub.uy (MRE), migraciones.gov.py. Seguro do carro: a única fonte oficial é a argentina; para UY e PY a linha só manda confirmar com a seguradora.
+- **Feriados do país de origem** (`holidaysOf` em `dates.ts`): AR pela Ley 27.399 (fixos, Carnaval e os móveis para segunda; fim de semana fica na data), UY pelas Leyes 16.805/17.414 (Semana de Turismo vira feriadão de 9 dias), PY pela Ley 7544/2025 (só os fixos: os móveis dependem de decreto anual). Os dias de folga vêm do país de origem; lotação e preço em SC seguem o calendário do Brasil. Nova frase: "Incluye 9 de julio, feriado en Argentina: un día menos de trabajo".
+- **US$ pela PTAX:** `/api/cambio` lê o Banco Central (Olinda, aberto) com cache de 12 h na borda; "≈ US$ 1.400 – 1.830 (dólar PTAX del 18/12, Banco Central de Brasil)" sob o total, só em espanhol, arredondado a dezenas. Sem cotação, some. O orçamento continua em R$.
+- **Testes:** `abroad.test.ts` (rotas, avisos, nomes, feriados) e `ptax.test.ts`; 3 viagens novas no `i18n.test.ts` (carro de Buenos Aires, ônibus de Montevideo, voo de Asunción) e os avisos no detector de português.
+- **Revisão (travel-critic e ux-critic, 19/12):**
+  - aduana por temporada: 1 h na baixa e 4 h em dezembro a fevereiro, porque a imprensa fala de 3 a 8 h em Paso de los Libres no verão; nova linha "En verano la espera en la frontera puede pasar de 3 horas…";
+  - seguro do carro citando a cobertura no Mercosul (AFIP); DNI sem "digital" ambíguo; menores com a certidão do vínculo;
+  - na tela, os avisos viraram um item fechado "Papeles para cruzar la frontera (n)", com a fonte como link, e o PDF mantém o texto completo;
+  - o US$ ficou em texto normal, com a fonte numa linha menor, e não entrou no total do topo, que chega depois e faria a tela pular (CLS);
+  - o texto do trecho passou a "espera en la aduana ~4 h, estimado".
+- **Fica para depois:** revisão de nativo; guias em espanhol (gatilho do Search Console); 6 de enero no Uruguai e os feriados móveis do Paraguai (decreto anual); prazo de permanência do carro no Brasil (sem fonte oficial lida).
+
+### 19/12/2026: praias com guarda-vidas (código, sem dado) e desenho da E3 (local, sem deploy)
+- **Praias (item 15, desenho aprovado em 16/12):** o código está pronto (schema, validação, tag no runtime, +2 no motor para criança < 12, idoso ou gestante, e a linha "Posto de guarda-vidas dos Bombeiros na temporada 2026/27. Confira a bandeira no dia" nos dois idiomas, só entre `desde` e `ate`). Testes em `lifeguard.test.ts`. Detalhes em [desenho-praias-estrutura.md](desenho-praias-estrutura.md), seção "Estado".
+- **Dado travado:** o CBMSC não publica a lista por praia (site, notícias e relatório 2024/25 conferidos). Só o app CBMSC Cidadão mostra os postos ativos. Próximo passo: prints do app pelo tech lead (caminho a) ou pedido pela LAI para 2027/28.
+- **Temporada 2026/27 (noticias.sc.gov.br, 19/12):** temporada de 17/12 a 14/02; pós-temporada até 28/03/2027.
+- **Espanhol E3:** desenho em [desenho-espanhol-e3.md](desenho-espanhol-e3.md), aguardando o tech lead: nome local das origens, 6 origens novas, carro pela fronteira (OSRM, com aduana estimada), aviso "Antes de cruzar" com fontes, ônibus internacional, feriados AR/UY/PY e US$ pela PTAX.
+- **Search Console (19/12):** 26 impressões da Argentina, do Paraguai, do Chile e do Uruguai em 17 dias, zero clique; guias em espanhol continuam esperando o gatilho (reavaliar em meados de janeiro).
+
 ### 16/12/2026 (5): espanhol, etapa E2: nossos textos de lugar em espanhol (local, sem deploy)
 
 Pedido do tech lead ("faça o espanhol agora"), item 5 da lista de próximos passos.
@@ -380,7 +403,7 @@ Pedido do tech lead: "se tivermos dúvidas, podemos remover… seguir com passei
   - Conferido no Chrome headless: home → "Entendí así" → quiz em espanhol.
 - **Espanhol, o que falta:**
   - ~~**E2:** rascunhos `.es`~~: feito em 16/12/2026 (`es.json` e `npm run data:es`).
-  - **E3:** origens AR/UY/PY, rotas, fronteira e câmbio.
+  - ~~**E3:** origens AR/UY/PY, rotas, fronteira e câmbio.~~ Feita em 19/12/2026.
   - Guias em espanhol.
   - Revisão de um nativo.
 - **Pendências desta sessão:**

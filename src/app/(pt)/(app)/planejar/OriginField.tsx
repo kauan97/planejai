@@ -26,7 +26,8 @@ export function OriginField({ value, onChange, locateIcon }: { value: string; on
   const [attempt, setAttempt] = useState(0);
   const [, setShardTick] = useState(0);
   const input = useRef<HTMLInputElement>(null);
-  const O = useI18n().t.origin;
+  const { t: T, lang } = useI18n();
+  const O = T.origin;
 
   useEffect(() => {
     let alive = true;
@@ -46,8 +47,8 @@ export function OriginField({ value, onChange, locateIcon }: { value: string; on
   }, [value]);
 
   const fromShard = originById(value);
-  const label = originLabelById(value) ?? (fromShard ? originLabel(fromShard) : value === DEFAULT_ORIGIN ? O.defaultLabel : "");
-  const results: OriginHit[] = query && ready ? searchOrigins(query, MAX_RESULTS) : [];
+  const label = originLabelById(value, lang) ?? (fromShard ? originLabel(fromShard, lang) : value === DEFAULT_ORIGIN ? O.defaultLabel : "");
+  const results: OriginHit[] = query && ready ? searchOrigins(query, MAX_RESULTS, lang) : [];
   const open = query !== null && query.trim().length > 0 && ready;
 
   const pick = (hit: OriginHit, byPointer = false) => {
@@ -70,7 +71,7 @@ export function OriginField({ value, onChange, locateIcon }: { value: string; on
               onChange(origin.id);
               setQuery(null);
               setGeoError(null);
-              setAnnounce(O.located(originLabel(origin)));
+              setAnnounce(O.located(originLabel(origin, lang)));
             } else setGeoError(O.outside);
           })
           .catch(() => setGeoError(O.loadFailed))
@@ -123,7 +124,7 @@ export function OriginField({ value, onChange, locateIcon }: { value: string; on
             if (e.key === "ArrowDown" && query === null && ready) {
               // Opens the list with the current city's name.
               e.preventDefault();
-              setQuery(originLabelById(value)?.split(",")[0] ?? "");
+              setQuery(originLabelById(value, lang)?.split(",")[0] ?? "");
               setActive(0);
             } else if (e.key === "Tab" && open && results.length === 1) {
               pick(results[0]!);

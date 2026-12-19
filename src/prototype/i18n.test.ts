@@ -4,6 +4,7 @@ import { localePath, stripLocale } from "../i18n/lang";
 import { ui as es } from "../i18n/ui/es";
 import { ui as pt } from "../i18n/ui/pt";
 import { arrivalPrice, budgetPlan, buildItinerary, buildVersions, lodgingPrice, originOf, placePrice } from "./engine";
+import { borderNotices, borderRoute } from "./origins";
 import { describeOpeningHours } from "./hours";
 import { pickDates } from "./dates";
 import { parseTrip, TripParams } from "./params";
@@ -85,6 +86,10 @@ describe("Spanish engine (E1)", () => {
     ["Garopaba, family, summer", es_({ destino: "garopaba", criancas: [6], mes: 1, chegada: "own_car", de: "4314902" })],
     ["Blumenau, couple, gastronomy", es_({ destino: "blumenau", mes: 10, lugares: ["gastronomy", "culture"] })],
     ["Balneário Camboriú, family, boat tour", es_({ destino: "balneario-camboriu", criancas: [8], mes: 2, inclui: ["boat"] })],
+    // Stage E3 (19/12/2026): from abroad by road (border, customs) and by air.
+    ["Floripa, family, own car from Buenos Aires", es_({ chegada: "own_car", criancas: [7], mes: 1 })],
+    ["Bombinhas, couple, bus from Montevideo", es_({ destino: "bombinhas", de: "ext-montevideu", chegada: "bus", mes: 2 })],
+    ["Floripa, flight from Asunción", es_({ de: "ext-assuncao", chegada: "flight", mes: 1 })],
   ];
 
   for (const [name, trip] of trips) {
@@ -92,13 +97,21 @@ describe("Spanish engine (E1)", () => {
       const names = namesOf(trip.destino === "auto" ? "urubici" : trip.destino);
       const origin = originOf(trip).name;
       // Longest first, so "Praia de Bombinhas" goes before "Bombinhas".
-      const all = [...names, origin, "São Paulo", "Porto Alegre", "Florianópolis", "Bombinhas", "Urubici", "Floripa"].sort((a, b) => b.length - a.length);
+      // Border towns keep their name (Uruguaiana, Jaguarão).
+      const crossings = borderRoute(trip.de, trip.destino === "auto" ? "urubici" : trip.destino)?.crossings ?? [];
+      const all = [...names, ...crossings, origin, "São Paulo", "Porto Alegre", "Florianópolis", "Bombinhas", "Urubici", "Floripa"].sort((a, b) => b.length - a.length);
       const leaks = engineText(trip)
         .map((text) => stripNames(text, all))
         .filter((text) => PORTUGUESE.test(text));
       expect(leaks).toEqual([]);
     });
   }
+
+  it("the \"Antes de cruzar\" lines are Spanish (stage E3)", () => {
+    const lines = ["AR", "UY", "PY"].flatMap((c) => borderNotices(c).map((n) => n.text));
+    expect(lines.length).toBeGreaterThan(6);
+    expect(lines.filter((t) => PORTUGUESE.test(t))).toEqual([]);
+  });
 
   it("our reasons and descriptions in Spanish come in Spanish, not Portuguese (stage E2)", () => {
     for (const id of DESTINATION_IDS) {

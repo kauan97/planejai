@@ -8,7 +8,7 @@ import { DESTINATIONS, FULL_DAY_IDS, LISTED_IDS } from "../data/destinations";
 import type { RuntimePlace as Candidate } from "./runtime";
 import { haversineKm } from "./cities";
 import { isFastFoodChain } from "./quality";
-import { DEFAULT_ORIGIN, normalizeOriginId, originById, type Airport, type Origin } from "./origins";
+import { borderRoute, DEFAULT_ORIGIN, holidayCountryOf, localOriginName, normalizeOriginId, originById, type Airport, type Origin } from "./origins";
 import { configOnly, destinationData, isLoaded, isStroll, STROLL_PREFIX, type DestinationData } from "./registry";
 import { planAnchors, preferredSlots, slotKey, type AnchorDay, type AnchorPlace } from "./anchors";
 import { ARCHETYPES, type Archetype } from "./archetypes";
@@ -293,6 +293,27 @@ export function connectionText(f: FlightPlan, lang: Lang = L): string {
   return textOf(lang).arrival.connection(f.connection.via);
 }
 
+/**
+ * Road km from the origin to a point of the destination. From abroad (E3): the OSRM route to the bus station
+ * (border-routes.json), shifted by the straight-line difference to the point, plus the border crossings and the
+ * customs estimate. In Brazil: straight line × the destination's road factor.
+ */
+function roadFrom(origin: Origin, to: LatLng, month: number): { km: number; crossings: string[]; customsHours: number } {
+  const straight = (a: LatLng, b: LatLng) => haversineKm(a, b) * D.destination.roadFactor;
+  const route = borderRoute(origin.id, D.destination.id, month);
+  if (!route) return { km: Math.round(straight(origin, to)), crossings: [], customsHours: 0 };
+  const shift = straight(origin, to) - straight(origin, D.destination.hubs.bus.geo);
+  return { km: Math.max(1, Math.round(route.km + shift)), crossings: route.crossings, customsHours: route.crossings.length * route.customsHours };
+}
+
+/**
+ * The long road leg from abroad: the border goes into the same leg ("…, por Paso de los Libres–Uruguaiana: aduana
+ * ~1 h 30, estimado"), with the customs time added, so the order of the legs never puts the border after home.
+ */
+const withBorder = (leg: ArrivalLeg, road: ReturnType<typeof roadFrom>): ArrivalLeg =>
+  road.crossings.length ? { ...leg, label: `${leg.label}${X.legs.customs(road.crossings.join(X.and), fmtHours(road.customsHours))}`, minutes: leg.minutes + roundTo5(road.customsHours * 60) } : leg;
+const fmtHours = (h: number) => `${Math.floor(h)} h${h % 1 ? ` ${String(Math.round((h % 1) * 60)).padStart(2, "0")}` : ""}`;
+
 export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
   use(t);
   const origin = originOf(t);
@@ -300,9 +321,10 @@ export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
   const center = destination.hubs.bus.geo;
   const A = X.arrival;
   if (haversineKm(origin, center) < 25) return { mode: "local", km: 0, hours: 0, label: A.localLabel(destination.shortName), reason: A.localReason, flight: null };
-  const km = Math.round(haversineKm(origin, center) * destination.roadFactor); // straight line → road
-  const carHours = km / 75;
-  const busHours = km / 60;
+  const road = roadFrom(origin, center, t.mes);
+  const km = road.km;
+  const carHours = km / 75 + road.customsHours;
+  const busHours = km / 60 + road.customsHours;
   const { plan: flight, why } = flightFrom(origin, t.mes, km);
   const flightHours = flight ? flightHoursOf(flight) : Infinity;
   const asked = t.chegada === "flight" || t.chegada === "bus" || t.chegada === "own_car" ? t.chegada : null;
@@ -319,7 +341,9 @@ export function arrivalFor(t: TripParams, cheap: boolean): Arrival {
     mode === "flight"
       ? A.flight(hubName(L, airportOverride ?? destination.id, "airport"), viaAirport ? viaAirport.from.city : null, flight ? connectionText(flight) : "")
       : mode === "bus"
-        ? A.bus(hubName(L, destination.id, "bus"))
+        ? road.crossings.length
+          ? A.busAbroad(hubName(L, destination.id, "bus"))
+          : A.bus(hubName(L, destination.id, "bus"))
         : A.ownCar;
   const reason = noFlight
     ? why === "too_close" || carHours <= 5
@@ -865,7 +889,7 @@ function tripDates(t: TripParams, today: string): { dates: string[]; choice: Dat
   // A window of months (07/12/2026) normally arrives with `inicio` (the form applies its first suggestion); a
   // link without it falls back to the window's first month when `mes` is outside it.
   const month = t.meses.length && !t.meses.includes(t.mes) ? t.meses[0]! : t.mes;
-  const choice = t.inicio ? null : pickDates(month, t.dias, D.climate, today, t.lang, t.sol);
+  const choice = t.inicio ? null : pickDates(month, t.dias, D.climate, today, t.lang, t.sol, holidayCountryOf(originById(normalizeOriginId(t.de))));
   const start = t.inicio ?? choice!.start;
   const [y, m, d] = start.split("-").map(Number) as [number, number, number];
   return { dates: Array.from({ length: t.dias }, (_, i) => new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10)), choice };
@@ -1090,7 +1114,23 @@ const isCafe = (p: Candidate) => p.tags.amenity === "cafe" || p.tags.cuisine ===
 /** Groups that should not get beaches reachable only by trail or boat. */
 const needsEasyAccess = (t: TripParams) => hasSmallKids(t) || t.idosos > 0 || t.mobilidade || t.gest || t.evitar.includes("hard_trails");
 
-function beachScore(t: TripParams, p: Candidate, month: number): number | null {
+/**
+ * Lifeguard post of the season on this date (beach-structure.json, CBMSC): the season ("2026/27") or null.
+ * Outside its dates (pre and post season, or a stale file) we say nothing.
+ */
+export function lifeguardSeason(p: { tags: Candidate["tags"] }, date: string | undefined): string | null {
+  const tag = p.tags["roteirosc:lifeguard"];
+  if (!tag || !date) return null;
+  const [season, from, to] = tag.split("|");
+  return season && from && to && date >= from && date <= to ? season : null;
+}
+
+/** Groups that should prefer a beach with a lifeguard (approved design, 16/12/2026). */
+const wantsLifeguard = (t: TripParams) => t.criancas.some((age) => age < 12) || t.idosos > 0 || t.gest;
+/** A bonus, never a filter: a beach left out of the file is "we do not know", not "no lifeguard". */
+const LIFEGUARD_BONUS = 2;
+
+function beachScore(t: TripParams, p: Candidate, month: number, date?: string): number | null {
   // A pregnant traveler (gest, 07/12/2026) gets the same calm sea as small children.
   const smallKids = hasSmallKids(t) || t.gest;
   // Wheelchair (PDF review, 07/12/2026: Moçambique for a wheelchair user): surf means open sand and a steep beach.
@@ -1107,6 +1147,7 @@ function beachScore(t: TripParams, p: Candidate, month: number): number | null {
   if (F.naturism.has(p.id)) return null;
   let s = crowdBias(t, p, month) + completeness(p);
   if (F.beachAccess[p.id] && !trailAllowed(t)) s -= 3;
+  if (wantsLifeguard(t) && lifeguardSeason(p, date)) s += LIFEGUARD_BONUS;
   if (has(t.lugares, "beach_lively")) s += isSurf(p) || isClassic(p) ? 2 : 0;
   // Quiet beach asked (or crowds to avoid): a packed beach is the last resort, not a tie (50-profile eval).
   if (has(t.lugares, "beach_quiet") || t.evitar.includes("crowds")) s += F.crowded.has(p.id) ? -6 : isClassic(p) ? 0 : 2;
@@ -1243,7 +1284,7 @@ export function arrivalLegs(t: TripParams, arrival: Arrival, to: { lat: number; 
     const G = X.legs;
     return [
       ...(f.accessKm > AIRPORT_ACCESS_LEG_KM
-        ? [{ label: G.toAirportOfOrigin(origin.name, f.from.city, f.from.iata), minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm, kind: "transfer" as const }]
+        ? [{ label: G.toAirportOfOrigin(localOriginName(origin.name, L), f.from.city, f.from.iata), minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm, kind: "transfer" as const }]
         : []),
       { label: G.early(f.from.city), minutes: 90, km: null, kind: "wait" },
       { label: G.flight(`${f.from.city} (${f.from.iata})`, hubName(L, airportOverride ?? D.destination.id, "airport"), connectionText(f), f.unconfirmed), minutes: flightMinutes(f), km: f.km, kind: "flight" },
@@ -1254,16 +1295,17 @@ export function arrivalLegs(t: TripParams, arrival: Arrival, to: { lat: number; 
   if (arrival.mode === "bus") {
     const bus: Hub = D.destination.hubs.bus;
     const station = hubName(L, D.destination.id, "bus");
-    const km = Math.round(haversineKm(origin, bus.geo) * D.destination.roadFactor);
+    const road = roadFrom(origin, bus.geo, month);
+    const km = road.km;
     const transfer = hop(bus.geo);
     const legs: ArrivalLeg[] = [
-      { label: X.legs.bus(origin.name, station), minutes: roundTo5((km / 60) * 60), km, kind: "bus" },
+      withBorder({ label: X.legs.bus(localOriginName(origin.name, L), station), minutes: roundTo5((km / 60) * 60), km, kind: "bus" }, road),
       { label: X.legs.stationTo(station, baseName, transferBy), minutes: transfer.minutes, km: transfer.km, kind: "transfer" },
     ];
     return legs.filter((leg) => leg.km === null || leg.km >= 1); // the bus already stops at the base
   }
-  const km = Math.round(haversineKm(origin, to) * D.destination.roadFactor);
-  return [{ label: X.legs.car(origin.name, baseName), minutes: roundTo5((km / 75) * 60), km, kind: "car" }];
+  const road = roadFrom(origin, to, month);
+  return [withBorder({ label: X.legs.car(localOriginName(origin.name, L), baseName), minutes: roundTo5((road.km / 75) * 60), km: road.km, kind: "car" }, road)];
 }
 
 /** The way back, mirrored from the arrival: transfer to the hub, check-in buffer, then the long leg. */
@@ -1284,22 +1326,23 @@ export function departureLegs(t: TripParams, arrival: Arrival, from: LatLng, fro
       { label: G.checkIn, minutes: 120, km: null, kind: "wait" },
       { label: G.flight(hubName(L, airportOverride ?? D.destination.id, "airport"), `${f.from.city} (${f.from.iata})`, connectionText(f), f.unconfirmed), minutes: flightMinutes(f), km: f.km, kind: "flight" },
       ...(f.accessKm > AIRPORT_ACCESS_LEG_KM
-        ? [{ label: G.airportHome(f.from.city, origin.name), minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm, kind: "transfer" as const }]
+        ? [{ label: G.airportHome(f.from.city, localOriginName(origin.name, L)), minutes: roundTo5((f.accessKm / 70) * 60), km: f.accessKm, kind: "transfer" as const }]
         : []),
     ];
   }
   if (arrival.mode === "bus") {
     const transfer = hop(hubs.bus.geo);
     const station = hubName(L, D.destination.id, "bus");
-    const km = Math.round(haversineKm(origin, hubs.bus.geo) * D.destination.roadFactor);
+    const road = roadFrom(origin, hubs.bus.geo, month);
+    const km = road.km;
     return [
       ...(transfer.km >= 1 ? [{ label: X.legs.toStation(fromName, station, by), minutes: transfer.minutes, km: transfer.km, kind: "transfer" as const }] : []),
       { label: X.legs.busEarly, minutes: 30, km: null, kind: "wait" },
-      { label: X.legs.bus(station, origin.name), minutes: roundTo5(km), km, kind: "bus" },
+      withBorder({ label: X.legs.bus(station, localOriginName(origin.name, L)), minutes: roundTo5(km), km, kind: "bus" }, road),
     ];
   }
-  const km = Math.round(haversineKm(origin, from) * D.destination.roadFactor);
-  return [{ label: X.legs.car(fromName, origin.name), minutes: roundTo5((km / 75) * 60), km, kind: "car" }];
+  const road = roadFrom(origin, from, month);
+  return [withBorder({ label: X.legs.car(fromName, localOriginName(origin.name, L)), minutes: roundTo5((road.km / 75) * 60), km: road.km, kind: "car" }, road)];
 }
 
 const flightMinutes = (f: FlightPlan) => roundTo5(40 + (f.km / 750) * 60 + (f.connection ? CONNECTION_HOURS * 60 : 0));
@@ -1580,7 +1623,7 @@ function slotsFor(t: TripParams, index: number, total: number, arrival: Arrival)
   return slots.length ? slots : ["lunch"];
 }
 
-type DayCtx = { nearby: RegionId[]; region: RegionId; weekday: number; sunsetMin: number; first: boolean; last: boolean; light?: boolean; /** No sunset stop before dinner: they go back to the lodging, rest and dine near it. */ homeFirst?: boolean };
+type DayCtx = { nearby: RegionId[]; region: RegionId; date: string; weekday: number; sunsetMin: number; first: boolean; last: boolean; light?: boolean; /** No sunset stop before dinner: they go back to the lodging, rest and dine near it. */ homeFirst?: boolean };
 
 export type BuildOptions = {
   /** Places the traveler rejected ("Trocar"): never suggested again. */
@@ -1798,7 +1841,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
       case "culture":
         return [{ pool: D.places.attraction, regions: ctx.nearby, score: (p) => withBase(slot, p, isRealAttraction(p) && !isViewpoint(p) && p.tags["roteirosc:experience"] !== "winery_visit" && !FULL_DAY_IDS.has(p.id) && !laterOnly(p) && open(p) ? completeness(p) + crowdBias(t, p, month) : null), maxKm: 12, kmWeight: 0.4, near }];
       case "beach":
-        return [{ pool: D.places.beach, regions: ctx.nearby, score: (p) => withBase(slot, p, beachScore(t, p, month)), maxKm: 30, kmWeight: 0.4, near }];
+        return [{ pool: D.places.beach, regions: ctx.nearby, score: (p) => withBase(slot, p, beachScore(t, p, month, ctx.date)), maxKm: 30, kmWeight: 0.4, near }];
       case "sunset":
         // Mountains (travel-critic, 03/12/2026): the drive back after the sunset is in the dark, on curves and
         // often in fog or frost, so the sunset is always close to the lodging; places with controlled access
@@ -1968,7 +2011,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
         if (place.tags.tourism === "museum" || place.tags.historic) return [isClassic(place) ? W.classicCity : W.history];
         return isClassic(place) ? [W.classicCity] : [];
       case "beach":
-        return beachWhy(t, place, ctx.region, windFrom);
+        return beachWhy(t, place, ctx.region, windFrom, ctx.date);
       case "sunset":
         return [W.sunset];
       case "night":
@@ -2286,7 +2329,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     const weekdayIndex = new Date(`${date}T12:00:00Z`).getUTCDay();
     const sunset = sunsetLocal(date, base.geo.lat, base.geo.lng);
     const slots = daySlots(index, toMinutes(sunset));
-    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, last: index > 0 && index === dates.length - 1 && version.arrival.mode !== "local", light: lightSet.has(index) };
+    const ctx: DayCtx = { nearby: [region, ...neighborsOf(region)], region, date, weekday: weekdayIndex, sunsetMin: toMinutes(sunset), first: index === 0, last: index > 0 && index === dates.length - 1 && version.arrival.mode !== "local", light: lightSet.has(index) };
     ctxs.push(ctx);
     // Tickets: day 1 starts after landing, the transfer and check-in; the last day ends in time to leave.
     const dayPins = pins[index]?.stops.length === slots.length ? pins[index] : undefined;
@@ -2734,7 +2777,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   return { version, days, lodging, arrivalLegs: arrival, departure, travel: timed.travel, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, notices, warnings, requested: [...placedIds], unplaced };
 }
 
-function beachWhy(t: TripParams, p: Candidate, region: RegionId, windFrom: string | null): string[] {
+function beachWhy(t: TripParams, p: Candidate, region: RegionId, windFrom: string | null, date: string): string[] {
   const W = textOf(t.lang).why;
   const why: string[] = [];
   const sides = D.destination.windSides;
@@ -2748,6 +2791,9 @@ function beachWhy(t: TripParams, p: Candidate, region: RegionId, windFrom: strin
   const access = F.beachAccess[p.id];
   if (access) why.push(textOf(t.lang).beachAccess[D.destination.id]?.[p.id] ?? access.note);
   if (F.naturism.has(p.id)) why.push(W.naturism);
+  // First of the rules' reasons, so it lands right after the draft's line (the PDF shows two): only in season, only for the groups it matters to.
+  const season = wantsLifeguard(t) ? lifeguardSeason(p, date) : null;
+  if (season) why.unshift(W.lifeguard(season));
   return why;
 }
 

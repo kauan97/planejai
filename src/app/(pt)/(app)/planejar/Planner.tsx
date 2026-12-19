@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { candidatePeriods, peaksOf, tripEnd, type Period } from "@/prototype/dates";
+import { holidayCountryOf, originById } from "@/prototype/origins";
+import { loadOriginClient } from "@/prototype/load-client";
 import { RUNTIME_CLIMATE } from "@/prototype/runtime/manifest";
 import type { TripParams } from "@/prototype/params";
 import { tripQuery } from "@/prototype/query";
@@ -233,10 +235,20 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
   const picked = trip.meses.length ? trip.meses : [trip.mes];
   const climate = useMemo(() => climateOf(trip.destino), [trip.destino]);
   const days = trip.dias;
+  // From Argentina, Uruguay or Paraguay the long weekends are theirs (E3): wait for the origin's shard (a few KB).
+  const [shardTick, setShardTick] = useState(0);
+  useEffect(() => {
+    if (!trip.de.startsWith("ext-")) return;
+    loadOriginClient(trip.de)
+      .then(() => setShardTick((n) => n + 1))
+      .catch(() => {});
+  }, [trip.de]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const holidayCountry = useMemo(() => holidayCountryOf(originById(trip.de)), [trip.de, shardTick]);
   const periods = useMemo(
-    () => candidatePeriods({ months: picked, days, holiday: trip.feriado, sunny: trip.sol, gest: trip.gest, today, rainOf: climate.rainOf, seaOf: climate.seaOf, lang }),
+    () => candidatePeriods({ months: picked, days, holiday: trip.feriado, sunny: trip.sol, gest: trip.gest, today, rainOf: climate.rainOf, seaOf: climate.seaOf, lang, country: holidayCountry }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [picked.join(","), days, trip.feriado, trip.sol, trip.gest, today, climate, lang],
+    [picked.join(","), days, trip.feriado, trip.sol, trip.gest, today, climate, lang, holidayCountry],
   );
   const matches = (p: Period) => (trip.feriado ? trip.inicio === p.start : !trip.inicio && trip.mes === Number(p.start.slice(5, 7)));
   // Nothing said about dates yet (no month, window, holiday or day in the URL): departure and return first, which is

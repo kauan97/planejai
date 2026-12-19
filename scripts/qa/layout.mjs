@@ -224,6 +224,8 @@ const SCREENS = [
   { name: "sobre", path: "/sobre" },
   { name: "termos", path: "/termos" },
   { name: "es-home", path: "/es" },
+  // E3 (19/12/2026): from abroad by car, with a child: border leg, "Antes de cruzar" lines and the ≈ US$ under the total.
+  { name: "es-roteiro-exterior", path: "/es/roteiro?de=ext-buenos-aires&destino=florianopolis&dias=5&mes=1&chegada=own_car&criancas=7", ready: "[id^=parada-]", timeout: 30000 },
 ];
 
 /**

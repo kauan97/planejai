@@ -333,6 +333,26 @@
       "note": "Sem direto nas fontes; conexão a confirmar."
     },
     {
+      "iata": "MDQ",
+      "service": true,
+      "direct": [],
+      "via": "AEP",
+      "confidence": "low",
+      "source": "https://www.kayak.com.ar/vuelos/Mar-Del-Plata-MDQ/Florianopolis-Hercilio-Luz-FLN",
+      "checked_at": "2026-12-19",
+      "note": "Buscadores mostram MDQ–FLN com 1 ou 2 escalas (Aerolíneas Argentinas); conexão a confirmar."
+    },
+    {
+      "iata": "MDZ",
+      "service": true,
+      "direct": [],
+      "via": "AEP",
+      "confidence": "medium",
+      "source": "https://promociones-aereas.com.ar/2026/10/vuelos-a-florianopolis-desde-mendoza-en-verano-con-carry-on-aerolineas-argentinas-rt-p.html",
+      "checked_at": "2026-12-19",
+      "note": "Aerolíneas Argentinas com conexão em Buenos Aires na alta temporada; Kayak e Momondo sem direto MDZ–FLN (19/12/2026)."
+    },
+    {
       "iata": "MGF",
       "service": true,
       "direct": [],
