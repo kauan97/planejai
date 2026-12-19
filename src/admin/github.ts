@@ -76,14 +76,15 @@ export async function readQueueFromGitHub(fetchImpl: Fetch, token: string, ref =
 }
 
 /** aprovar: pendente → aprovado. voltar: aprovado (not published yet) → pendente, out of the publishing queue. */
-export type Decision = "aprovar" | "voltar";
+export type Decision = "aprovar" | "voltar" | "reagendar";
 
-export async function dispatchDecision(fetchImpl: Fetch, token: string, id: string, revision: number, acao: Decision): Promise<void> {
+/** `publishAt`: the time picked in the panel (aprovar: optional, left out keeps the post's own; reagendar: required). */
+export async function dispatchDecision(fetchImpl: Fetch, token: string, id: string, revision: number, acao: Decision, publishAt?: string): Promise<void> {
   const url = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/${APPROVE_WORKFLOW}/dispatches`;
   const res = await fetchImpl(url, {
     method: "POST",
     headers: { ...headers(token), "content-type": "application/json" },
-    body: JSON.stringify({ ref: "main", inputs: { id, revision: String(revision), acao } }),
+    body: JSON.stringify({ ref: "main", inputs: { id, revision: String(revision), acao, ...(publishAt ? { quando: publishAt } : {}) } }),
   });
   if (res.status !== 204) throw new GitHubError(`o GitHub recusou o disparo (${res.status}): ${(await res.text()).slice(0, 200)}`);
 }
@@ -92,7 +93,7 @@ export async function dispatchDecision(fetchImpl: Fetch, token: string, id: stri
 export type DecisionRun = { acao: Decision; id: string; revision: number; state: "andamento" | "ok" | "falhou"; url: string; createdAt: string };
 
 export function parseDecisionRun(run: { display_title?: string; status?: string; conclusion?: string | null; html_url?: string; created_at?: string }): DecisionRun | null {
-  const m = /^(aprovar|voltar) ([a-z0-9-]+) r(\d+)$/.exec(run.display_title ?? "");
+  const m = /^(aprovar|voltar|reagendar) ([a-z0-9-]+) r(\d+)$/.exec(run.display_title ?? "");
   if (!m) return null;
   const state = run.status !== "completed" ? "andamento" : run.conclusion === "success" ? "ok" : "falhou";
   return { acao: m[1] as Decision, id: m[2]!, revision: Number(m[3]), state, url: run.html_url ?? "", createdAt: run.created_at ?? "" };

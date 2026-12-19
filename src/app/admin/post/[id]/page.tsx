@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { approvalBlocker, REQUEST_BODY_MAX, requestTargets, unapprovalBlocker } from "@/admin/actions";
-import { hashtagCount, postTitle, TYPE_LABEL, when } from "@/admin/format";
+import { approvalBlocker, REQUEST_BODY_MAX, requestTargets, SCHEDULE_MAX_DAYS, unapprovalBlocker } from "@/admin/actions";
+import { hashtagCount, postTitle, toBrtInput, TYPE_LABEL, when } from "@/admin/format";
 import { decisionRuns, type DecisionRun } from "@/admin/github";
 import { previewOf, type Preview } from "@/admin/preview";
 import { loadQueue, localQueueRoot } from "@/admin/queue-source";
@@ -16,8 +16,12 @@ import { Timeline } from "../../Timeline";
 export const dynamic = "force-dynamic";
 
 const OK: Record<string, string> = {
-  pedido: "Pedido salvo. O Claude atende na próxima sessão (\"atende o painel\" ou a rodada do /loop).",
+  pedido: 'Pedido salvo. O Claude atende na próxima sessão ("atende o painel" ou a rodada do /loop).',
   aprovado: "Aprovado. Em cerca de um minuto ele entra na fila de publicação.",
+  "aprovado-agora": "Aprovado para agora. O GitHub aprova e já chama o publicador: deve sair em 2 a 5 minutos.",
+  reagendado: "Horário mudado. Em cerca de um minuto a fila passa a mostrar o horário novo.",
+  "reagendado-local": "Teste local: horário novo registrado no histórico. Em produção, o GitHub mudaria o post.json.",
+  "mesmo-horario": "Esse já é o horário marcado: nada mudou.",
   "aprovado-local": "Teste local: aprovação registrada no histórico. Em produção, o GitHub colocaria o post na fila.",
   voltou: "Pedido enviado: em cerca de um minuto o post sai da fila e volta para revisão.",
   "voltou-local": "Teste local: registrado no histórico. Em produção, o GitHub tiraria o post da fila.",
@@ -26,13 +30,62 @@ const ERRO: Record<string, string> = {
   post: "Não achei esse post, ou ele não aceita mais pedidos.",
   pedido: "Escolha onde e escreva o pedido (de 3 a 2.000 caracteres).",
   aprovar: "Não deu para aprovar: recarregue a página e veja o motivo.",
+  reagendar: "Não deu para mudar o horário: o post já saiu ou não está na fila. Recarregue a página.",
+  horario: `Horário inválido: escolha um horário a partir de agora e até ${SCHEDULE_MAX_DAYS} dias, ou marque "Publicar agora".`,
   voltar: "Não deu para tirar da fila: o post já saiu ou não está na fila. Recarregue a página.",
   github: "O GitHub recusou o pedido. Tente de novo; se repetir, confira o token ADMIN_GITHUB_TOKEN.",
 };
 
+/** Date and time field of the approve and "Mudar horário" dialogs (Brasília time, src/admin/actions.ts readSchedule). */
+function ScheduleForm({ action, popover, post, now, submit }: { action: string; popover: string; post: SocialPost; now: Date; submit: string }) {
+  const late = Date.parse(post.publishAt) < now.getTime();
+  const help = `${popover}-help`;
+  // noValidate: with "Publicar agora" ticked the field does not matter; the server checks it (readSchedule).
+  return (
+    <form method="post" action={action} className="adm-schedule-form" noValidate>
+      <input type="hidden" name="id" value={post.id} />
+      <input type="hidden" name="revision" value={post.revision} />
+      <label className="adm-schedule">
+        <span>Publicar em (Brasília)</span>
+        <input
+          type="datetime-local"
+          name="quando"
+          required
+          aria-describedby={help}
+          step={60}
+          defaultValue={toBrtInput(late ? now : post.publishAt)}
+          min={toBrtInput(now)}
+          max={toBrtInput(new Date(now.getTime() + SCHEDULE_MAX_DAYS * 86_400_000))}
+        />
+      </label>
+      <label className="adm-now-check">
+        <input type="checkbox" name="agora" value="1" />
+        <span>
+          <strong>Publicar agora</strong>, sem esperar o horário
+        </span>
+      </label>
+      <p className="adm-meta" id={help}>
+        Sai na próxima rodada do publicador (:11 e :41), com até ~30 min de atraso. Até lá, dá para tirar da fila.
+      </p>
+      <div className="adm-confirm-actions">
+        <button className="adm-btn adm-approve" type="submit">
+          {submit}
+        </button>
+        <button className="adm-btn adm-secondary" type="button" popoverTarget={popover} popoverTargetAction="hide">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+}
+
 const STEPS = ["Revisão", "Fila", "Publicado"];
 
-const RUN_TEXT: Record<DecisionRun["state"], string> = { andamento: "em andamento", ok: "concluída", falhou: "falhou" };
+const RUN_TEXT: Record<DecisionRun["state"], string> = {
+  andamento: "em andamento",
+  ok: "concluída",
+  falhou: "falhou",
+};
 
 function Media({ post, preview }: { post: SocialPost; preview: Preview }) {
   if (post.mediaRemovedAt) {
@@ -81,13 +134,7 @@ function Media({ post, preview }: { post: SocialPost; preview: Preview }) {
   );
 }
 
-export default async function PostPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ ok?: string; erro?: string; rev?: string }>;
-}) {
+export default async function PostPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; erro?: string; rev?: string }> }) {
   const env = await requireAdmin();
   const { id } = await params;
   const { ok, erro, rev } = await searchParams;
@@ -136,7 +183,12 @@ export default async function PostPage({
   const canRequest = post.status === "pendente" || post.status === "aprovado";
   const win = post.status === "aprovado" || post.status === "pendente" ? publishWindow(post, now) : undefined;
   const late = Date.parse(post.publishAt) < now.getTime();
-  const fmtHour = (d: Date) => new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }).format(d);
+  const fmtHour = (d: Date) =>
+    new Intl.DateTimeFormat("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(d);
 
   return (
     <>
@@ -174,7 +226,7 @@ export default async function PostPage({
         )}
         {run && (
           <p className="adm-msg" data-k={run.state === "falhou" ? "erro" : run.state === "ok" ? "ok" : "info"}>
-            GitHub: {run.acao === "voltar" ? "volta para revisão" : "aprovação"} {RUN_TEXT[run.state]}
+            GitHub: {run.acao === "voltar" ? "volta para revisão" : run.acao === "reagendar" ? "mudança de horário" : "aprovação"} {RUN_TEXT[run.state]}
             {run.state === "falhou" && " (a revisão pode ter mudado, ou o post já tinha saído)"}.{" "}
             <a href={run.url} target="_blank" rel="noopener">
               Ver execução
@@ -212,16 +264,22 @@ export default async function PostPage({
                 )}
               </p>
             ) : win ? (
-              <details>
-                <summary>
-                  <strong>{post.status === "aprovado" ? "Sai" : "Se aprovar, sai"}</strong> {when(win.from.toISOString())}
-                  {late ? " (o horário marcado já passou: próxima rodada)" : ""}
-                </summary>
-                <p className="adm-meta">
-                  Horário marcado: {when(post.publishAt)}. O publicador roda às :11 e :41 de cada hora e o GitHub pode atrasar, então pode sair até ~{fmtHour(win.to)}. Só a revisão
-                  aprovada é publicada.
-                </p>
-              </details>
+              <>
+                <details>
+                  <summary>
+                    <strong>{post.status === "aprovado" ? "Sai" : "Se aprovar, sai"}</strong> {when(win.from.toISOString())}
+                    {late ? " (o horário marcado já passou: próxima rodada)" : ""}
+                  </summary>
+                  <p className="adm-meta">
+                    Horário marcado: {when(post.publishAt)}. O publicador roda às :11 e :41 de cada hora e o GitHub pode atrasar, então pode sair até ~{fmtHour(win.to)}. Só a revisão aprovada é publicada.
+                  </p>
+                </details>
+                {canGoBack && (
+                  <button className="adm-btn adm-secondary adm-when-btn" type="button" popoverTarget="adm-confirm-horario">
+                    Mudar horário
+                  </button>
+                )}
+              </>
             ) : null}
           </section>
         )}
@@ -324,22 +382,17 @@ export default async function PostPage({
       {canApprove && win && (
         <div id="adm-confirm-aprovar" popover="auto" className="adm-pop adm-confirm" role="dialog" aria-label="Confirmar aprovação">
           <p>
-            <strong>Aprovar a revisão {post.revision}?</strong>
+            <strong>Aprovar a revisão {post.revision}</strong>
           </p>
-          <p className="adm-meta">
-            Sai no @roteiro_sc {when(win.from.toISOString())}
-            {late ? " (o horário marcado já passou)" : ""}. Até lá você ainda pode tirar da fila.
+          <ScheduleForm action="/admin/acoes/aprovar" popover="adm-confirm-aprovar" post={post} now={now} submit="Aprovar" />
+        </div>
+      )}
+      {canGoBack && (
+        <div id="adm-confirm-horario" popover="auto" className="adm-pop adm-confirm" role="dialog" aria-label="Mudar horário">
+          <p>
+            <strong>Mudar o horário</strong>
           </p>
-          <form method="post" action="/admin/acoes/aprovar" className="adm-confirm-actions">
-            <input type="hidden" name="id" value={post.id} />
-            <input type="hidden" name="revision" value={post.revision} />
-            <button className="adm-btn adm-secondary" type="button" popoverTarget="adm-confirm-aprovar" popoverTargetAction="hide">
-              Cancelar
-            </button>
-            <button className="adm-btn adm-approve" type="submit">
-              Aprovar
-            </button>
-          </form>
+          <ScheduleForm action="/admin/acoes/reagendar" popover="adm-confirm-horario" post={post} now={now} submit="Salvar" />
         </div>
       )}
       {canGoBack && win && (
@@ -348,8 +401,7 @@ export default async function PostPage({
             <strong>Tirar da fila de publicação?</strong>
           </p>
           <p className="adm-meta">
-            O post volta para revisão e não sai {when(win.from.toISOString())}.
-            {win.from.getTime() - now.getTime() < 15 * 60_000 && " Atenção: a publicação está muito perto; se o publicador já tiver começado, o post sai mesmo assim."}
+            O post volta para revisão e não sai {when(win.from.toISOString())}.{win.from.getTime() - now.getTime() < 15 * 60_000 && " Atenção: a publicação está muito perto; se o publicador já tiver começado, o post sai mesmo assim."}
           </p>
           <form method="post" action="/admin/acoes/voltar" className="adm-confirm-actions">
             <input type="hidden" name="id" value={post.id} />

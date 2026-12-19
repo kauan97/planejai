@@ -4,9 +4,10 @@
  * npm run social -- stage <id> [--nota "o que mudou"]
  *                                   → check, fit the video for the API, upload to the `social-media` release; stays
  *                                     pendente (preview in /admin). Then commit and push only that post.json.
- * npm run social -- approve <id> [--revision N]
+ * npm run social -- approve <id> [--revision N] [--at <ISO -03:00>]
  *                                   → status aprovado (stages first when run locally). CI: aprovar-social.yml.
  * npm run social -- revisar <id> --local [--nota "..."] → local panel test: a delivery without upload
+ * npm run social -- reschedule <id> --at <ISO -03:00> [--revision N] → new time for an approved post (CI: acao reagendar)
  * npm run social -- unapprove <id> [--revision N] → aprovado back to pendente (CI: aprovar-social.yml, acao voltar)
  * npm run social -- pedidos [--local] → open change requests written in /admin (remote D1, via wrangler; --local: dev)
  * npm run social -- cleanup         → (CI) deletes the release copies of posts out with every story resolved
@@ -180,6 +181,9 @@ async function stage(id: string): Promise<SocialPost> {
 
 const sql = (v: string | number | null) => (v === null ? "NULL" : typeof v === "number" ? String(v) : `'${v.replace(/'/g, "''")}'`);
 
+/** --at of `approve`: the time picked in the panel, always in Brasília time (the workflow checks the same pattern). */
+const SCHEDULE_AT = /^20\d{2}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:00-03:00$/;
+
 function flag(name: string): string | undefined {
   const i = process.argv.indexOf(name);
   return i > 0 ? process.argv[i + 1] : undefined;
@@ -249,7 +253,7 @@ function revise(id: string): void {
  * Approve the staged revision. In CI (aprovar-social.yml, from the panel) the media must already be staged and
  * `revision` must still be the current one; locally ("post X aprovado" in the chat) it stages first when needed.
  */
-async function approve(id: string, now: Date, revision?: number): Promise<void> {
+async function approve(id: string, now: Date, revision?: number, publishAt?: string): Promise<void> {
   let entry = findPost(id, QUEUE_ROOT);
   if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado`);
   if (revision !== undefined && revision !== entry.post.revision) {
@@ -266,7 +270,14 @@ async function approve(id: string, now: Date, revision?: number): Promise<void> 
   }
   await checkPublic(postUrls(entry.post));
   const { error: _drop, ...rest } = entry.post;
-  writePost(entry.file, { ...rest, status: "aprovado", approvedAt: toIsoOffset(now) } as SocialPost);
+  let approved = { ...rest, status: "aprovado", approvedAt: toIsoOffset(now) } as SocialPost;
+  // The time picked in the panel's approve dialog. The tech lead chose it, so it is not a new revision: the hash follows.
+  if (publishAt && publishAt !== entry.post.publishAt) {
+    approved = { ...approved, publishAt };
+    if (approved.contentHash) approved = { ...approved, contentHash: reviewHash(approved) };
+    entry = { ...entry, post: approved };
+  }
+  writePost(entry.file, approved);
   console.log(`${id}: aprovado (revisão ${entry.post.revision}), sai a partir de ${entry.post.publishAt}.`);
   if (Date.parse(entry.post.publishAt) <= now.getTime()) console.log("  aviso  publishAt já passou: sai na próxima rodada do workflow");
 }
@@ -286,6 +297,21 @@ function unapprove(id: string, revision?: number): void {
   const { approvedAt: _a, ...rest } = entry.post;
   writePost(entry.file, { ...rest, status: "pendente" } as SocialPost);
   console.log(`${id}: de volta para revisão, fora da fila de publicação`);
+}
+
+/**
+ * "Mudar horário" in /admin (aprovar-social.yml, acao reagendar): an approved post not out yet gets the time the tech
+ * lead picked. Same concurrency group as the publisher. Not a new revision: he chose it, so the hash follows.
+ */
+function reschedule(id: string, publishAt: string, revision?: number): void {
+  const entry = findPost(id, QUEUE_ROOT);
+  if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado: não dá mais para mudar o horário`);
+  if (entry.post.status !== "aprovado") throw new Error(`${id}: não está na fila de publicação (${entry.post.status}); aprove com --at`);
+  if (revision !== undefined && revision !== entry.post.revision) throw new Error(`${id}: a revisão mudou (${entry.post.revision}); abra o painel de novo`);
+  let post = { ...entry.post, publishAt } as SocialPost;
+  if (post.contentHash) post = { ...post, contentHash: reviewHash(post) };
+  writePost(entry.file, post);
+  console.log(`${id}: horário mudado de ${entry.post.publishAt} para ${publishAt}`);
 }
 
 /** Deletes the release copies of posts that are out with every story resolved (tech lead, 17/12/2026). */
@@ -380,11 +406,21 @@ async function main(): Promise<number> {
       await stage(arg);
       return 0;
     case "approve": {
-      if (!arg) throw new Error("uso: social approve <id> [--revision N]");
-      const flag = process.argv.indexOf("--revision");
-      const rev = flag > 0 ? Number(process.argv[flag + 1]) : undefined;
+      if (!arg) throw new Error("uso: social approve <id> [--revision N] [--at AAAA-MM-DDTHH:MM:00-03:00]");
+      const rev = flag("--revision") === undefined ? undefined : Number(flag("--revision"));
       if (rev !== undefined && !(Number.isInteger(rev) && rev >= 1)) throw new Error("--revision precisa ser um inteiro ≥ 1");
-      await approve(arg, now, rev);
+      const at = flag("--at");
+      if (at !== undefined && (!SCHEDULE_AT.test(at) || Number.isNaN(Date.parse(at)))) throw new Error("--at precisa ser AAAA-MM-DDTHH:MM:00-03:00");
+      await approve(arg, now, rev, at);
+      return 0;
+    }
+    case "reschedule": {
+      const at = flag("--at");
+      if (!arg || !at) throw new Error("uso: social reschedule <id> --at AAAA-MM-DDTHH:MM:00-03:00 [--revision N]");
+      if (!SCHEDULE_AT.test(at) || Number.isNaN(Date.parse(at))) throw new Error("--at precisa ser AAAA-MM-DDTHH:MM:00-03:00");
+      const rev = flag("--revision") === undefined ? undefined : Number(flag("--revision"));
+      if (rev !== undefined && !(Number.isInteger(rev) && rev >= 1)) throw new Error("--revision precisa ser um inteiro ≥ 1");
+      reschedule(arg, at, rev);
       return 0;
     }
     case "unapprove": {
@@ -407,7 +443,7 @@ async function main(): Promise<number> {
     case "health":
       return health();
     default:
-      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health");
   }
 }
 

@@ -26,3 +26,16 @@ export function ago(iso: string, now: Date): string {
   const d = Math.round(h / 24);
   return `há ${d} dia${d > 1 ? "s" : ""}`;
 }
+
+/* Brasília has had no daylight saving time since 2019: a fixed -03:00 offset. */
+const BRT_MS = 3 * 3600_000;
+
+/** Value of an <input type="datetime-local"> in Brasília time: "2026-12-18T19:30". */
+export const toBrtInput = (at: string | Date) => new Date(new Date(at).getTime() - BRT_MS).toISOString().slice(0, 16);
+
+/** "2026-12-18T19:30" (Brasília) → "2026-12-18T19:30:00-03:00"; null when it is not a real date and time. */
+export function fromBrtInput(value: string): string | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value)) return null;
+  const iso = `${value}:00-03:00`;
+  return !Number.isNaN(Date.parse(iso)) && toBrtInput(iso) === value ? iso : null;
+}

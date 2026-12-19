@@ -65,7 +65,16 @@ export async function publishPost(client: Client, post: SocialPost): Promise<Pub
 
     const creationId = await createContainer(client, post);
     await client.waitFinished(creationId);
-    const mediaId = await client.publish(creationId);
+    let mediaId: string;
+    try {
+      mediaId = await client.publish(creationId);
+    } catch (e) {
+      // Meta sometimes answers media_publish with an error and publishes anyway (reel 03, 18/12/2026): if the post
+      // is on the profile, carry on so it gets its permalink and first comment instead of ending as erro.
+      const live = (await client.recentMedia().catch((): RecentMedia[] => [])).find((m) => sameCaption(m.caption, post.caption));
+      if (!live) throw e;
+      mediaId = live.id;
+    }
     const permalink = await client.permalink(mediaId).catch(() => undefined);
 
     let commentError: string | undefined;

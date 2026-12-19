@@ -10,6 +10,9 @@ export type D1Db = { prepare(sql: string): D1Stmt };
 export const LOGIN_WINDOW_MINUTES = 15;
 export const LOGIN_MAX_FAILURES = 10;
 
+/** Target of an "aprovacao" row that only changed the time of an approved post ("Mudar horário"). */
+export const RESCHEDULE_TARGET = "Horário";
+
 export const ACTIVITY_KINDS = ["alteracao", "aprovacao", "desaprovacao", "criado", "revisao"] as const;
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 export type Actor = "tech_lead" | "claude";

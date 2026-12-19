@@ -2,6 +2,9 @@
 # id, the revision the tech lead looked at and the action. aprovar: refuses a revision that is no longer the current one,
 # sets status aprovado; publicar-social.yml publishes it when publishAt comes (media uploaded by `social stage`).
 # voltar: an approved post not published yet goes back to pendente, out of the publishing queue. Commits only that post.json.
+# reagendar: an approved post not published yet gets the time in quando (required then).
+# quando (aprovar, optional): the time picked in the approve dialog, written to publishAt. When it is due within 10 minutes
+# ("Publicar agora"), this run starts publicar-social.yml right away instead of waiting for its unreliable cron.
 name: Aprovar ou voltar post do Instagram
 # The panel finds the result of a tap by this title (src/admin/github.ts decisionRuns).
 run-name: "${{ inputs.acao }} ${{ inputs.id }} r${{ inputs.revision }}"
@@ -21,7 +24,12 @@ on:
         description: "aprovar ou voltar para revisão"
         required: true
         type: choice
-        options: [aprovar, voltar]
+        options: [aprovar, voltar, reagendar]
+      quando:
+        description: "aprovar: horário de publicação (AAAA-MM-DDTHH:MM:00-03:00); vazio mantém o do post.json"
+        required: false
+        type: string
+        default: ""
 
 # Same group as the publisher: both commit post.json files, and "voltar" never races a publish.
 concurrency:
@@ -30,6 +38,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write # starts publicar-social.yml when the post is due now
 
 jobs:
   approve:
@@ -40,7 +49,9 @@ jobs:
         env:
           ID: ${{ inputs.id }}
           REV: ${{ inputs.revision }}
+          QUANDO: ${{ inputs.quando }}
         run: |
+          [[ -z "$QUANDO" || "$QUANDO" =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]T[0-2][0-9]:[0-5][0-9]:00-03:00$ ]] || { echo "horário inválido"; exit 1; }
           [[ "$ID" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "id inválido"; exit 1; }
           [[ "$REV" =~ ^[1-9][0-9]{0,3}$ ]] || { echo "revisão inválida"; exit 1; }
 
@@ -60,10 +71,16 @@ jobs:
           ID: ${{ inputs.id }}
           REV: ${{ inputs.revision }}
           ACAO: ${{ inputs.acao }}
+          QUANDO: ${{ inputs.quando }}
         shell: bash # pipefail: tee must not hide the exit code
         run: |
-          if [ "$ACAO" = "voltar" ]; then cmd=unapprove; else cmd=approve; fi
-          npm run -s social -- "$cmd" "$ID" --revision "$REV" | tee -a "$GITHUB_STEP_SUMMARY"
+          at=()
+          case "$ACAO" in
+            voltar) cmd=unapprove ;;
+            reagendar) cmd=reschedule; [ -n "$QUANDO" ] || { echo "reagendar sem horário"; exit 1; }; at=(--at "$QUANDO") ;;
+            *) cmd=approve; [ -n "$QUANDO" ] && at=(--at "$QUANDO") ;;
+          esac
+          npm run -s social -- "$cmd" "$ID" --revision "$REV" "${at[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Commit do post.json
         env:
@@ -75,8 +92,20 @@ jobs:
             git config user.name "Orlando Kauan"
             git config user.email "orlandokauan.barros@gmail.com"
             git add "$file"
-            if [ "$ACAO" = "voltar" ]; then msg="voltou para revisão"; else msg="aprovado"; fi
+            case "$ACAO" in voltar) msg="voltou para revisão" ;; reagendar) msg="com horário novo" ;; *) msg="aprovado" ;; esac
             git commit -m "social: $ID $msg pelo painel"
             git pull --rebase
             git push
+          fi
+
+      - name: Publicar já, se o horário chegou
+        if: inputs.acao == 'aprovar' || inputs.acao == 'reagendar'
+        env:
+          ID: ${{ inputs.id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          file="$(ls docs/marketing/posts/*/"$ID"/post.json)"
+          if node -e 'const p = require(process.argv[1]); process.exit(p.status === "aprovado" && Date.parse(p.publishAt) <= Date.now() + 10 * 60_000 ? 0 : 1)' "$PWD/$file"; then
+            gh workflow run publicar-social.yml --ref main
+            echo "Publicador chamado agora (o horário já chegou)." | tee -a "$GITHUB_STEP_SUMMARY"
           fi

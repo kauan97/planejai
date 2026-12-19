@@ -188,6 +188,28 @@ describe("publishPost", () => {
     expect(calls.some((x) => x.method === "POST")).toBe(false);
   });
 
+  it("media_publish com erro mas o post no ar: segue com link e comentário", async () => {
+    const post = reel({ firstComment: "Qual dos 3?" });
+    let listed = 0;
+    const base = graphRoutes();
+    const { fetch, calls } = fakeFetch((c) => {
+      if (c.path.endsWith("/media_publish")) return { error: { message: "An unexpected error has occurred. Please retry your request later.", code: 2 } };
+      if (c.method === "GET" && c.path.endsWith("/media")) return { data: listed++ ? [{ id: "777", caption: post.caption }] : [] };
+      return base(c);
+    });
+    const c = new GraphClient({ token: "t", igUserId: "1784", fetch, sleep: async () => {} });
+    const out = await publishPost(c, post);
+    expect(out).toEqual({ kind: "published", mediaId: "777", permalink: "https://www.instagram.com/reel/abc/" });
+    expect(calls.find((x) => x.path.endsWith("/comments"))!.path).toBe("777/comments");
+  });
+
+  it("media_publish com erro e nada no perfil continua sendo erro", async () => {
+    const base = graphRoutes();
+    const { fetch } = fakeFetch((c) => (c.path.endsWith("/media_publish") ? { error: { message: "unexpected", code: 2 } } : base(c)));
+    const c = new GraphClient({ token: "t", igUserId: "1784", fetch, sleep: async () => {} });
+    expect(await publishPost(c, reel())).toMatchObject({ kind: "error", message: expect.stringMatching(/unexpected/) });
+  });
+
   it("comentário que falha não derruba o post; erro da API vira status erro", async () => {
     const ok = new GraphClient({ token: "t", igUserId: "1", fetch: fakeFetch(graphRoutes({ commentFails: true })).fetch, sleep: async () => {} });
     const out = await publishPost(ok, reel({ firstComment: "oi" }));

@@ -2,13 +2,14 @@ import { describe, expect, it } from "vitest";
 import { SocialPostSchema, mediaDone, reviewHash, type SocialPost } from "@/social/schema";
 import { readFileSync } from "node:fs";
 import { changedParts, diffPost, isAssetOf, lineDiff } from "@/social/revision";
-import { approvalBlocker, readPostForm, readRequest, requestTargets, unapprovalBlocker } from "./actions";
+import { approvalBlocker, readPostForm, readRequest, readSchedule, requestTargets, unapprovalBlocker } from "./actions";
+import { fromBrtInput, toBrtInput } from "./format";
 import { displayStatus, nextPublishRun, PUBLISH_CRON_MINUTES } from "./status";
 import { buildTimeline } from "./timeline";
 import { playableUrl, previewOf, RELEASE_BASE, releaseAsset } from "./preview";
 import type { Activity } from "./store";
 import { ADMIN_USER, checkLogin, fromB64url, hashPassword, sameOrigin, signSession, verifyPassword, verifySession } from "./auth";
-import { dispatchDecision, postPaths, readQueueFromGitHub, type Fetch } from "./github";
+import { dispatchDecision, parseDecisionRun, postPaths, readQueueFromGitHub, type Fetch } from "./github";
 import { LOGIN_MAX_FAILURES, loginBucket, loginLocked, recordLoginFailure, type D1Db, type D1Stmt } from "./store";
 
 const PASSWORD = "uma-senha-bem-comprida-2026";
@@ -184,6 +185,8 @@ describe("queue from GitHub", () => {
     expect(sent?.url).toBe("https://api.github.com/repos/kauan97/planejai/actions/workflows/aprovar-social.yml/dispatches");
     expect(sent?.body).toEqual({ ref: "main", inputs: { id: "balneabilidade", revision: "2", acao: "voltar" } });
     await expect(dispatchDecision(async () => new Response("no", { status: 403 }), "tok", "x", 1, "aprovar")).rejects.toThrow(/403/);
+    await dispatchDecision(ok, "tok", "balneabilidade", 2, "aprovar", "2026-12-21T19:30:00-03:00");
+    expect(sent?.body).toEqual({ ref: "main", inputs: { id: "balneabilidade", revision: "2", acao: "aprovar", quando: "2026-12-21T19:30:00-03:00" } });
   });
 });
 
@@ -217,6 +220,44 @@ describe("panel actions", () => {
     expect(approvalBlocker(carousel({ revision: 2 }), 1)).toMatch(/revisão 2/);
     expect(approvalBlocker(carousel({ uploaded: undefined }), 1)).toMatch(/não subiu/);
     expect(approvalBlocker(carousel({ status: "aprovado", approvedAt: "2026-12-17T10:00:00-03:00" }), 1)).toMatch(/aprovado/);
+  });
+});
+
+describe("publishing time picked in the panel", () => {
+  const now = new Date("2026-12-18T15:00:00Z"); // 12:00 in Brasília
+  const form = (fields: Record<string, string>) => {
+    const f = new FormData();
+    for (const [k, v] of Object.entries(fields)) f.set(k, v);
+    return f;
+  };
+
+  it("reads the field in Brasília time and rejects dates that do not exist", () => {
+    expect(fromBrtInput("2026-12-21T19:30")).toBe("2026-12-21T19:30:00-03:00");
+    expect(toBrtInput("2026-12-21T19:30:00-03:00")).toBe("2026-12-21T19:30");
+    expect(toBrtInput(now)).toBe("2026-12-18T12:00");
+    for (const bad of ["2026-02-30T10:00", "2026-12-21T25:00", "2026-12-21 19:30", "2026-12-21T19:30:00", ""]) expect(fromBrtInput(bad)).toBeNull();
+  });
+
+  it("keeps the post's time, takes a new one, or now; refuses the past and too far ahead", () => {
+    const post = carousel(); // publishAt 21/12 12:00
+    expect(readSchedule(form({ quando: "2026-12-21T12:00" }), post, now)).toEqual({});
+    expect(readSchedule(form({}), post, now)).toEqual({});
+    expect(readSchedule(form({ quando: "2026-12-19T18:45" }), post, now)).toEqual({ publishAt: "2026-12-19T18:45:00-03:00" });
+    expect(readSchedule(form({ quando: "2026-12-19T18:45", agora: "1" }), post, now)).toEqual({ publishAt: "2026-12-18T12:00:00-03:00" });
+    expect(readSchedule(form({ quando: "2026-12-18T11:55" }), post, now)).toEqual({ publishAt: "2026-12-18T11:55:00-03:00" }); // a few minutes ago: now
+    expect(readSchedule(form({ quando: "2026-12-18T11:00" }), post, now)).toBeNull();
+    expect(readSchedule(form({ quando: "2027-03-01T12:00" }), post, now)).toBeNull();
+    expect(readSchedule(form({ quando: "amanhã" }), post, now)).toBeNull();
+  });
+
+  it("the approve workflow takes the time, checks it as the CLI does and starts the publisher when it is due", () => {
+    const yml = readFileSync(".github/workflows/aprovar-social.yml", "utf8");
+    expect(yml).toMatch(/quando:\n\s+description/);
+    expect(yml).toContain("--at \"$QUANDO\"");
+    expect(yml).toContain("gh workflow run publicar-social.yml");
+    expect(yml).toMatch(/actions: write/);
+    // The run-name the panel parses (parseDecisionRun) does not change with the new input.
+    expect(yml).toContain('run-name: "${{ inputs.acao }} ${{ inputs.id }} r${{ inputs.revision }}"');
   });
 });
 
@@ -309,6 +350,24 @@ describe("history", () => {
     ]);
     expect(entries[3]).toMatchObject({ chips: ["Slide 2", "Legenda"], quote: "Título em branco", note: "Atende: Slide 2 (pedido de 17/12)" });
     expect(entries[4]?.status).toEqual({ label: "Atendido na revisão 2", tone: "ok" });
+    expect(entries[2]?.note).toBeUndefined();
+  });
+
+  it("a time change on an approved post reads as such, and shows as on its way until the workflow commits it", () => {
+    const approved = carousel({ status: "aprovado", approvedAt: "2026-12-18T11:00:00-03:00" });
+    const change = act({ id: 2, kind: "aprovacao", target: "Horário", body: "2026-12-22T09:00:00-03:00", created_at: "2026-12-18T15:00:00.000Z" });
+    expect(buildTimeline(approved, [change])[0]).toMatchObject({ title: "Você mudou o horário", note: "Para sair ter., 22/12, 09:00" });
+    expect(displayStatus(approved, change, 0).label).toBe("Mudando o horário…");
+    expect(displayStatus(carousel({ status: "aprovado", approvedAt: "2026-12-18T11:00:00-03:00", publishAt: "2026-12-22T09:00:00-03:00" }), change, 0).label).toBe("Aguardando publicação");
+    expect(parseDecisionRun({ display_title: "reagendar balneabilidade r2", status: "completed", conclusion: "success" })).toMatchObject({ acao: "reagendar", revision: 2, state: "ok" });
+    const yml = readFileSync(".github/workflows/aprovar-social.yml", "utf8");
+    expect(yml).toMatch(/options: \[aprovar, voltar, reagendar\]/);
+    expect(yml).toContain("reagendar) cmd=reschedule");
+  });
+
+  it("an approval shows the time it was scheduled for", () => {
+    const [entry] = buildTimeline(carousel(), [act({ id: 1, kind: "aprovacao", body: "2026-12-19T18:45:00-03:00", created_at: "2026-12-18T15:00:00.000Z" })]);
+    expect(entry).toMatchObject({ title: "Você aprovou a revisão 1", note: "Para sair sáb., 19/12, 18:45" });
   });
 
   it("names what changed between two versions", () => {

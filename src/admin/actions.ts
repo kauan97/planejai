@@ -2,6 +2,7 @@
  * Validation of the panel's form posts (route handlers in src/app/admin/acoes). Pure, so it is tested without a Worker.
  */
 import { reviewHash, uploadedComplete, type SocialPost } from "@/social/schema";
+import { fromBrtInput, toBrtInput } from "./format";
 
 export const REQUEST_BODY_MAX = 2000;
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -49,4 +50,23 @@ export function approvalBlocker(post: SocialPost, revision: number): string | nu
   if (!uploadedComplete(post)) return "a mídia ainda não subiu";
   if (post.contentHash && reviewHash(post) !== post.contentHash) return "o post mudou depois do último stage (o Claude precisa rodar social stage)";
   return null;
+}
+
+/** How far ahead a post can be scheduled from the panel, and how far in the past a picked time still counts as "now". */
+export const SCHEDULE_MAX_DAYS = 60;
+const SCHEDULE_GRACE_MS = 10 * 60_000;
+
+/**
+ * The publishing time chosen in the approve dialog: "agora" (the "Publicar agora" button) or the datetime-local field,
+ * in Brasília time. `publishAt` is left out when it keeps the post's own time; null means an invalid choice.
+ */
+export function readSchedule(form: FormData, post: SocialPost, now: Date): { publishAt?: string } | null {
+  if (form.get("agora") !== null) return { publishAt: `${toBrtInput(now)}:00-03:00` };
+  const raw = String(form.get("quando") ?? "");
+  if (!raw) return {};
+  const iso = fromBrtInput(raw);
+  if (!iso) return null;
+  const at = Date.parse(iso);
+  if (at < now.getTime() - SCHEDULE_GRACE_MS || at > now.getTime() + SCHEDULE_MAX_DAYS * 86_400_000) return null;
+  return Date.parse(post.publishAt) === at ? {} : { publishAt: iso };
 }

@@ -49,6 +49,14 @@ h2 { margin: 0 0 10px; font-size: 1.05rem; }
 .adm-confirm { position: fixed; inset: auto 8px max(8px, env(safe-area-inset-bottom)) 8px; width: auto; max-width: 480px; margin: 0 auto; padding: 18px 16px 12px; }
 .adm-confirm p { margin: 0 0 8px; }
 .adm-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.adm-schedule-form .adm-confirm-actions { grid-template-columns: 1fr; }
+.adm-now-check { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 0 0 6px; cursor: pointer; }
+.adm-now-check input { width: 22px; height: 22px; min-height: 0; padding: 0; margin: 0; flex: none; accent-color: #0b6fa4; }
+/* Ticked: the time no longer matters, so the field fades (CSS only: the panel ships no JS). */
+.adm-schedule-form:has(.adm-now-check input:checked) .adm-schedule { opacity: .45; }
+.adm-schedule { display: grid; gap: 6px; margin: 4px 0 8px; font-weight: 600; }
+.adm-schedule input { font-weight: 400; }
+.adm-when-btn { margin-top: 10px; }
 
 /* Page */
 .adm-main { max-width: 760px; margin: 0 auto; padding: 16px 12px 32px; }

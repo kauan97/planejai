@@ -4,7 +4,7 @@
  * a window: the first run at or after publishAt, up to GITHUB_DELAY_MINUTES later.
  */
 import type { SocialPost } from "@/social/schema";
-import type { Activity } from "./store";
+import { RESCHEDULE_TARGET, type Activity } from "./store";
 
 export const PUBLISH_CRON_MINUTES = [11, 41] as const;
 export const GITHUB_DELAY_MINUTES = 30;
@@ -38,6 +38,9 @@ export function displayStatus(post: SocialPost, decision: Activity | null, openR
   if (post.status === "erro") return { label: "Erro na publicação", tone: "erro", step: 1 };
   if (post.status === "aprovado") {
     if (decision?.kind === "desaprovacao") return { label: "Voltando para revisão…", tone: "andamento", step: 1 };
+    if (decision?.kind === "aprovacao" && decision.target === RESCHEDULE_TARGET && decision.body && Date.parse(decision.body) !== Date.parse(post.publishAt)) {
+      return { label: "Mudando o horário…", tone: "andamento", step: 1 };
+    }
     return { label: "Aguardando publicação", tone: "fila", step: 1 };
   }
   if (decision?.kind === "aprovacao" && decision.revision === post.revision) return { label: "Aprovando…", tone: "andamento", step: 0 };
