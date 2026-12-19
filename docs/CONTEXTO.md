@@ -69,6 +69,18 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 19/12/2026 (7): radar em produção e reel 04 v2
+
+- **Radar, 1ª rodada em produção (manual, 19/12 22h06):**
+  - a leitura dos nossos comentários funciona (2 sem resposta em 6 posts), então o token já tem `instagram_manage_comments`;
+  - os 18 perfis deram erro 10. O Business Discovery pede `instagram_manage_insights` e `pages_read_engagement` no token do usuário do sistema;
+  - as 8 hashtags deram erro 10. A busca por hashtag pede o recurso "Instagram Public Content Access", que passa pela revisão do app (App Review);
+  - passo a passo em `docs/desenho-radar-instagram.md`.
+- **Reel 04 v2** (Natal no Vale), refeito no modelo do 05 para segunda, 21/12, 12h15:
+  - o mapa girado com a rota real de 27 km, árvores que acendem e apagam, câmera que acompanha o carro;
+  - o `travel-critic` achou um erro de fato: o Visite Pomerode diz que o mercado **não abre em 24 e 31/12**. A v1 dizia "horários especiais: confira". Corrigido no vídeo, na legenda e no kit;
+  - brinquedos pagos só têm fonte em Blumenau.
+
 ### 19/12/2026 (6): link fixo da bio, `/ig`
 
 - **Por quê:** o Instagram não deixa link clicável na legenda nem no comentário, e trocar o link da bio a cada post era trabalho manual demais (pedido do tech lead).

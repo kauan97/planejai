@@ -121,6 +121,12 @@ Hashtags só para estudar (por exemplo, `dicasdeviagem`) entram aí, sem pesar n
 
 ## Para ligar (uma vez)
 
+Estado em 19/12/2026, depois da 1ª rodada em produção:
+- comentários dos nossos posts: funcionam com o token atual;
+- perfis (Business Discovery): erro 10. Falta acrescentar `instagram_manage_insights` e `pages_read_engagement` ao token do usuário do sistema;
+- hashtags: erro 10. Pedem o recurso "Instagram Public Content Access" e a revisão do app (App Review). Até lá, o radar segue com perfis e marcações.
+
+
 1. Token do Instagram com `instagram_manage_comments` (Usuários do sistema → `roteirosc-publisher` → gerar token com a
    permissão; `gh secret set IG_ACCESS_TOKEN`).
 2. `CLOUDFLARE_API_TOKEN` do GitHub com **D1 Edit**; o modelo "Edit Cloudflare Workers" pode não trazer.
