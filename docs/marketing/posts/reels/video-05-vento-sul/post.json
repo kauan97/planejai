@@ -4,16 +4,20 @@
   "publishAt": "2026-12-19T14:38:00-03:00",
   "aiLabel": true,
   "firstComment": "Qual praia você escolhe quando dá vento sul? Conta aqui 👇",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 1,
   "contentHash": "fd8088b1aa710d71",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-05-vento-sul-d4887fac-video-05-vento-sul.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-05-vento-sul-414d96ab-video-05-vento-sul-capa.jpg"
   },
+  "approvedAt": "2026-12-19T14:39:02-03:00",
+  "publishedAt": "2026-12-19T14:39:55-03:00",
+  "mediaId": "18367031248301602",
+  "permalink": "https://www.instagram.com/reel/DhI4s72Mrx-/",
   "type": "reel",
   "video": "video-05-vento-sul.mp4",
   "cover": "video-05-vento-sul-capa.jpg",
   "shareToFeed": true,
-  "approvedAt": "2026-12-19T14:39:02-03:00"
+  "mediaRemovedAt": "2026-12-19T14:41:07-03:00"
 }
