@@ -19,5 +19,9 @@
   "video": "video-03-beto-carrero.mp4",
   "cover": "video-03-beto-carrero-capa.jpg",
   "shareToFeed": true,
-  "mediaRemovedAt": "2026-12-18T12:37:12-03:00"
+  "mediaRemovedAt": "2026-12-18T12:37:12-03:00",
+  "link": {
+    "path": "/destinos/balneario-camboriu/beto-carrero",
+    "label": "Beto Carrero saindo de BC"
+  }
 }

@@ -19,5 +19,9 @@
   "video": "video-05-vento-sul.mp4",
   "cover": "video-05-vento-sul-capa.jpg",
   "shareToFeed": true,
-  "mediaRemovedAt": "2026-12-19T14:41:07-03:00"
+  "mediaRemovedAt": "2026-12-19T14:41:07-03:00",
+  "link": {
+    "path": "/destinos/florianopolis/lado-da-ilha-vento",
+    "label": "Qual praia com vento em Floripa"
+  }
 }

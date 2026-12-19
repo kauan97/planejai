@@ -1,0 +1,64 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { toolRobots } from "@/app/site";
+import { areaName, guideCities, hubPath } from "@/content/pages";
+import { igVia } from "@/social/ig-links";
+import s from "../../(app)/prototipo.module.css";
+import { loadIgLinks } from "./source";
+
+// The fixed link in the Instagram bio (19/12/2026). The newest post comes first: people arrive from the post they just saw. noindex, follow and out of the sitemap: a list of links with no
+// search of its own (SEO guardrail), rendered per request so a reel appears as soon as it is published.
+export const metadata: Metadata = {
+  title: "Links do Instagram",
+  description: "Os guias dos últimos posts do @roteiro_sc e o roteiro dia a dia grátis.",
+  alternates: { canonical: "/ig" },
+  robots: toolRobots,
+};
+export const dynamic = "force-dynamic";
+
+const KIND: Record<string, string> = { reel: "Reel", carousel: "Carrossel", image: "Post" };
+const day = (iso: string) => new Date(iso).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", timeZone: "America/Sao_Paulo" });
+
+export default async function IgLinksPage() {
+  const links = (await loadIgLinks()) ?? [];
+  const via = igVia("hub");
+  return (
+    <article className={`${s.guideNarrow} ${s.contentPage}`}>
+      <h1 className={s.contentH1}>Links do Instagram</h1>
+      <p className={s.lead}>O guia de cada post do @roteiro_sc, do mais novo para o mais antigo.</p>
+
+      {links.length > 0 && (
+        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 12 }}>
+          {links.map((l, i) => (
+            <li key={l.id}>
+              <Link href={l.href} className={s.cardLink}>
+                <span style={{ flex: 1, minWidth: 0 }}>
+                  <span className={`${s.small} ${s.muted}`} style={{ display: "block" }}>
+                    {i === 0 ? "Post mais recente" : KIND[l.type] ?? "Post"} · {day(l.publishedAt)}
+                  </span>
+                  <strong style={{ display: "block", fontSize: "1.1rem" }}>{l.label}</strong>
+                </span>
+                <span aria-hidden="true">›</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <Link href={`/?via=${igVia("roteiro")}`} className={s.btn} style={{ width: "100%", margin: "20px 0 4px" }}>
+        Monte seu roteiro dia a dia, grátis
+      </Link>
+
+      <h2 className={s.contentH2}>Guias por cidade</h2>
+      <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexWrap: "wrap", gap: 10 }}>
+        {guideCities().filter((c) => c.hub).map((c) => (
+          <li key={c.destino}>
+            <Link href={`${hubPath(c.destino)}?via=${via}`} className={s.btnSoft}>
+              {areaName(c.destino)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}

@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { GraphClient, GraphError, type FetchLike } from "./graph";
 import { checkImage, checkReel, checkStory, parseProbe } from "./media";
 import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, sameCaption, toIsoOffset } from "./publish";
-import { parsePostFile, staleLocal } from "./queue";
+import { ALL_CONTENT_PAGES } from "@/content/pages";
+import { igLinks, igVia } from "./ig-links";
+import { parsePostFile, readQueue, staleLocal } from "./queue";
 import { SocialPostSchema, type SocialPost } from "./schema";
 
 const REEL_PROBE = `Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'video-02.mp4':
@@ -318,5 +320,38 @@ describe("stories", () => {
     expect(checkStory(parseProbe(JPEG_34), 200_000, ".jpg", false).warnings[0]).toMatch(/9:16/);
     const reelProbe = { ...parseProbe(REEL_PROBE), audio: { codec: "aac", sampleRate: 48000, channels: 2 } };
     expect(checkStory(reelProbe, 50e6, ".mp4", true).errors).toEqual(["story de 61.4 s (de 3 a 60 s)"]);
+  });
+});
+
+describe("/ig, o link fixo da bio", () => {
+  const out = (id: string, at: string, path: string, label = "Guia") =>
+    reel({ id, status: "publicado", publishedAt: at, mediaId: "1", link: { path, label } } as Partial<SocialPost>);
+
+  it("lista só o que já saiu, do mais novo ao mais antigo, um por guia", () => {
+    const links = igLinks([
+      out("video-05", "2026-12-19T14:39:00-03:00", "/destinos/florianopolis/lado-da-ilha-vento", "Vento"),
+      reel({ id: "video-06", link: { path: "/destinos/bombinhas/onde-ficar", label: "TPA" } } as Partial<SocialPost>), // aprovado, não saiu
+      out("video-03", "2026-12-18T12:15:00-03:00", "/destinos/balneario-camboriu/beto-carrero"),
+      out("video-02", "2026-12-17T12:15:00-03:00", "/destinos/florianopolis/lado-da-ilha-vento", "Vento antigo"),
+      null,
+    ]);
+    expect(links.map((l) => l.id)).toEqual(["video-05", "video-03"]);
+    expect(links[0]).toMatchObject({ label: "Vento", href: "/destinos/florianopolis/lado-da-ilha-vento?via=ig-bio-video-05" });
+    expect(igVia("x".repeat(60))).toHaveLength(40);
+  });
+
+  it("cada post da fila aponta para um guia que existe e já está no ar no dia do post", () => {
+    for (const { file, post } of readQueue()) {
+      if (!post.link) continue;
+      const [, , destino, pagina] = post.link.path.split("/");
+      const day = post.publishAt.slice(0, 10);
+      const page = ALL_CONTENT_PAGES.find((p) => p.destino === destino && p.pagina === pagina);
+      if (pagina) {
+        expect(page, `${file}: ${post.link.path} não é um guia`).toBeDefined();
+        expect(page!.publicadoEm <= day, `${file}: ${post.link.path} só entra no ar em ${page!.publicadoEm}`).toBe(true);
+      } else {
+        expect(ALL_CONTENT_PAGES.some((p) => p.destino === destino), `${file}: ${post.link.path}`).toBe(true);
+      }
+    }
   });
 });

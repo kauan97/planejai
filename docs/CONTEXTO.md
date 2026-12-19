@@ -69,6 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 19/12/2026 (6): link fixo da bio, `/ig`
+
+- **Por quê:** o Instagram não deixa link clicável na legenda nem no comentário, e trocar o link da bio a cada post era trabalho manual demais (pedido do tech lead).
+- **A página:** `/ig` (`src/app/(pt)/(conteudo)/ig/`) mostra o guia de cada post já publicado, do mais novo para o mais antigo, um por guia e no máximo 12. Depois vêm o botão "Monte seu roteiro" e os hubs das cidades.
+- **Dados:** a página lê a fila no GitHub com o leitor do `/admin`, então não precisa de deploy quando um post sai. O resultado fica 5 minutos no cache do Worker. Se a leitura falhar, a página mostra só os hubs.
+- **Links:** levam `via=ig-bio-<id>`. A página é `noindex, follow` e fica fora do sitemap.
+- **Campo novo:** `post.json` ganha `link: { path, label }`. Um teste confere que o `path` é um guia que já está no ar na data do post. O campo foi preenchido nos posts já publicados e nos pendentes.
+- **Bio do Instagram:** trocar o link, uma vez só, para `https://roteirosc.com.br/ig`.
+
 ### 19/12/2026 (5): fila do Instagram sem cópia local atrasada; reel 06 (TPA)
 
 - **Bug:** o reel 05 foi aprovado no painel com "publicar agora" e saiu às 14:39. No GitHub ele já estava `publicado`, mas o clone local ainda dizia `pendente` (sem `git pull`). Um `social stage` local reenviaria o post para a fila por cima do `publicado`.

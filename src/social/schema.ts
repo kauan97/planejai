@@ -88,6 +88,11 @@ const common = {
   permalink: PublicUrl.optional(),
   error: z.string().optional(),
   stories: z.array(Story).max(10).optional(),
+  /**
+   * The guide this post sends people to, listed on /ig (the fixed link in the bio, 19/12/2026) once the post is out.
+   * `label` is the button text ("TPA de Bombinhas"). The path must be a guide live by publishAt (social.test.ts).
+   */
+  link: z.object({ path: z.string().regex(/^\/destinos\/[a-z0-9-]+(\/[a-z0-9-]+)?$/), label: z.string().trim().min(3).max(48) }).strict().optional(),
 };
 
 const Reel = z.object({

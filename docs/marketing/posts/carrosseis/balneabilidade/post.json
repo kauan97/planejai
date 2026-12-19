@@ -31,5 +31,9 @@
     "06-chuva.jpg",
     "07-final.jpg"
   ],
-  "mediaRemovedAt": "2026-12-18T12:31:27-03:00"
+  "mediaRemovedAt": "2026-12-18T12:31:27-03:00",
+  "link": {
+    "path": "/destinos/florianopolis/dicas",
+    "label": "Balneabilidade e dicas de Floripa"
+  }
 }
