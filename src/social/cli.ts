@@ -18,6 +18,8 @@
  * npm run social -- inbox [--local] → "atende o radar": comments and radar posts still without a draft (remote D1)
  * npm run social -- drafts push <arquivo.json> [--local] → the Claude's drafts into /admin/comentarios
  * npm run social -- reply <id>      → (CI, responder-social.yml) sends a reply the tech lead tapped "Enviar" on
+ * npm run social -- comments-fetch <post id> → (CI, comentarios-social.yml) every comment of a published post into D1
+ * npm run social -- comments <post id> [--keep] [--local] → prints them (text only) and deletes them from D1
  *
  * CI env: IG_ACCESS_TOKEN (secret, system user token), IG_USER_ID (variable), optional GRAPH_API_VERSION.
  */
@@ -25,6 +27,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
+import { dumpRows, dumpSql } from "./comments";
 import { DraftsFileSchema, draftsSql } from "./drafts";
 import { GraphClient, GraphError } from "./graph";
 import { collect as collectRadar, ingestSql, RADAR_CONFIG, RadarConfigSchema, sql } from "./radar";
@@ -420,6 +423,39 @@ function inbox(): number {
   return 0;
 }
 
+/** A published post of the queue, by its id (video-06-...), to its Instagram media id. */
+function mediaOf(id: string): string {
+  const { post } = findPost(id, QUEUE_ROOT);
+  if (!post.mediaId) throw new Error(`${id}: sem mediaId (ainda não foi publicado?)`);
+  return post.mediaId;
+}
+
+/** (CI) comentarios-social.yml: every comment of one post into D1. Prints the count only (public log). */
+async function commentsFetch(id: string, now: Date): Promise<number> {
+  const c = client();
+  const mediaId = mediaOf(id);
+  const rows = dumpRows(await c.allMediaComments(mediaId), await c.account());
+  d1File(dumpSql(mediaId, rows, now));
+  const text = `Comentários de ${id}: ${rows.length} gravados no D1 (só o texto, 48 h). Leia com: npm run social -- comments ${id}`;
+  console.log(text);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
+  return 0;
+}
+
+/** Local: the comments fetched for a post, then deleted from D1 (personal text; --keep to read again). */
+function commentsRead(id: string): number {
+  const mediaId = mediaOf(id);
+  const rows = d1<{ text: string; commented_at: string }>(`SELECT text, commented_at FROM ig_comment_dump WHERE media_id = ${sql(mediaId)} ORDER BY commented_at`);
+  if (!rows.length) {
+    console.log(`Nada no D1 para ${id}. Rode antes: gh workflow run comentarios-social.yml -f post=${id}`);
+    return 0;
+  }
+  console.log(JSON.stringify(rows, null, 2));
+  if (!process.argv.includes("--keep")) d1(`DELETE FROM ig_comment_dump WHERE media_id = ${sql(mediaId)}`);
+  console.log(`\n${rows.length} comentários${process.argv.includes("--keep") ? " (mantidos no D1)" : " (apagados do D1)"}.`);
+  return 0;
+}
+
 function pushDrafts(file: string, now: Date): number {
   const drafts = DraftsFileSchema.parse(JSON.parse(readFileSync(file, "utf8")));
   const known = new Set([
@@ -576,6 +612,12 @@ async function main(): Promise<number> {
       return radar(now);
     case "inbox":
       return inbox();
+    case "comments-fetch":
+      if (!arg) throw new Error("uso: social comments-fetch <id do post>");
+      return commentsFetch(arg, now);
+    case "comments":
+      if (!arg) throw new Error("uso: social comments <id do post> [--keep] [--local]");
+      return commentsRead(arg);
     case "drafts": {
       const file = process.argv[4];
       if (arg !== "push" || !file) throw new Error("uso: social drafts push <arquivo.json> [--local]");
@@ -587,7 +629,7 @@ async function main(): Promise<number> {
       return sendReply(id, now);
     }
     default:
-      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id>");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
   }
 }
 

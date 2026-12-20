@@ -198,6 +198,22 @@ export class GraphClient {
     return r.data ?? [];
   }
 
+  /** Every top-level comment of a post, following the pages (50 each) up to `max`. Replies are left out. */
+  async allMediaComments(mediaId: string, max = 1000): Promise<PostComment[]> {
+    const out: PostComment[] = [];
+    let after: string | undefined;
+    do {
+      const r = await this.call<{ data?: PostComment[]; paging?: { cursors?: { after?: string }; next?: string } }>("GET", `${mediaId}/comments`, {
+        fields: "id,text,timestamp,from{id,username}",
+        limit: 50,
+        after,
+      });
+      out.push(...(r.data ?? []));
+      after = r.paging?.next ? r.paging.cursors?.after : undefined;
+    } while (after && out.length < max);
+    return out.slice(0, max);
+  }
+
   async reply(commentId: string, message: string): Promise<string> {
     const r = await this.call<{ id: string }>("POST", `${commentId}/replies`, { message });
     return r.id;

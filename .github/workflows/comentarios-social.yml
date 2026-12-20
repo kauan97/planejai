@@ -1,0 +1,48 @@
+# Every comment of one of our published posts into D1 (docs/desenho-radar-instagram.md, "Comentários de um post"),
+# to read in Claude Code with `npm run social -- comments <post>` instead of screenshots. Text only, never the user
+# name; deleted when read and, unread, after 48 h. The repo and this log are public: the script prints the count only.
+# Secrets: IG_ACCESS_TOKEN, CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; variable IG_USER_ID.
+name: Comentários de um post
+
+on:
+  workflow_dispatch:
+    inputs:
+      post:
+        description: "id do post na fila (ex.: video-06-tpa-bombinhas)"
+        required: true
+        type: string
+
+concurrency:
+  group: comentarios
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validar o id
+        env:
+          POST_ID: ${{ inputs.post }}
+        run: '[[ "$POST_ID" =~ ^[a-z0-9-]{3,80}$ ]] || { echo "id inválido"; exit 1; }'
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Comentários
+        env:
+          POST_ID: ${{ inputs.post }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ vars.IG_USER_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npm run -s social -- comments-fetch "$POST_ID"

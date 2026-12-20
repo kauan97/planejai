@@ -99,6 +99,20 @@ Sino: "Instagram: N respostas para enviar, M comentários para postar" (some qua
 | `ig_inbox` | id e texto do comentário, nosso post (link e trecho da legenda) | 14 dias da data do comentário, ou até ser respondido |
 | `ig_radar` | post alheio: link, trecho da legenda, números, fonte, `owner` só para conta comercial do radar | 14 dias |
 | `ig_drafts` | nosso texto, alvo, estado | 30 dias |
+| `ig_comment_dump` (`0011`) | id e texto de **todos** os comentários de um post, inclusive os já respondidos | apagado ao ser lido; sem leitura, 48 h |
+
+### Comentários de um post (20/12/2026)
+
+Pedido do tech lead quando o reel 06 (TPA) viralizou: ler todos os comentários de um post sem prints, para agrupar as
+dúvidas e escolher o reel de resposta. O `ig_inbox` não serve, porque guarda só os comentários sem resposta.
+
+```
+gh workflow run comentarios-social.yml -f post=<id do post>   → social comments-fetch: todos os comentários (paginado) → D1
+npm run social -- comments <id do post> [--keep]              → imprime só texto e data, depois apaga do D1
+```
+
+A decisão de 19/12 era guardar o texto só até a resposta. Aqui o comentário já respondido também entra, por no
+máximo 48 h e apagado na leitura: o mínimo para ler, sem guardar. Respostas dentro de um comentário ficam de fora.
 
 ## Peças
 
