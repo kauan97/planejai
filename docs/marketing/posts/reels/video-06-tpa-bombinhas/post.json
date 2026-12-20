@@ -1,11 +1,16 @@
 {
   "id": "video-06-tpa-bombinhas",
-  "caption": "Vai de carro pra Bombinhas? Tem taxa pra entrar na cidade.\n\nDe 15 de novembro a 15 de abril, a prefeitura cobra a TPA, a Taxa de Preservação Ambiental, por veículo que entra.\n\nPague antes de sair de casa, pelo canal do site oficial da prefeitura, e guarde o comprovante no celular. Valor, isenções e forma de pagamento: confira no site da prefeitura, que é a fonte oficial.\n\nA cidade tem um acesso só, por Porto Belo. Em sábado de verão e feriado, chegue cedo ou fora do pico.\n\nEm qual bairro ficar pra deixar o carro parado (Centro, Bombas, Zimbros ou Mariscal) está no guia \"Onde ficar em Bombinhas\", no link da bio.\n\nMande pra quem vai dirigir. Dica nova todo dia: siga o Roteiro SC.\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap\n\n#bombinhas #bombinhassc #portobelo #viagemsc #santacatarina #litoralcatarinense",
+  "caption": "Vai de carro pra Bombinhas? Tem taxa pra entrar na cidade.\n\nDe 15 de novembro a 15 de abril, a prefeitura cobra a TPA, a Taxa de Preservação Ambiental, por veículo que entra.\n\nPague antes de sair de casa, pelo canal do site oficial da prefeitura, e guarde o comprovante no celular. Valor, isenções e forma de pagamento: confira no site da prefeitura, que é a fonte oficial.\n\nA cidade tem um acesso só, por Porto Belo. Em sábado de verão e feriado, chegue cedo ou fora do pico.\n\nEm qual bairro ficar pra deixar o carro parado (Centro, Bombas, Zimbros ou Mariscal) está no guia \"Onde ficar em Bombinhas\", no link da bio.\n\nMande pra quem vai dirigir.\n\nAmanhã: o Natal em Blumenau e Pomerode. Siga o Roteiro SC pra não perder.\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap\n\n#bombinhas #bombinhassc #portobelo #viagemsc #santacatarina #litoralcatarinense",
   "publishAt": "2026-12-20T12:00:00-03:00",
   "aiLabel": true,
   "firstComment": "Você vai pra Bombinhas nesta temporada? Conta aqui 👇",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "33a417e1ab297c27",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-95a43975-video-06-tpa-bombinhas.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-8e899d38-video-06-tpa-bombinhas-capa.jpg"
+  },
   "link": {
     "path": "/destinos/bombinhas/onde-ficar",
     "label": "TPA e onde ficar em Bombinhas"
@@ -13,10 +18,5 @@
   "type": "reel",
   "video": "video-06-tpa-bombinhas.mp4",
   "cover": "video-06-tpa-bombinhas-capa.jpg",
-  "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-293859db-video-06-tpa-bombinhas.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-815a753c-video-06-tpa-bombinhas-capa.jpg"
-  },
-  "contentHash": "7f68509b5d1c7c29"
+  "shareToFeed": true
 }
