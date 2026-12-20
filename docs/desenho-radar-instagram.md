@@ -125,6 +125,7 @@ Estado em 19/12/2026, depois da 1ª rodada em produção:
 - comentários dos nossos posts: funcionam com o token atual;
 - perfis (Business Discovery): erro 10. Falta acrescentar `instagram_manage_insights` e `pages_read_engagement` ao token do usuário do sistema;
 - hashtags: erro 10. Pedem o recurso "Instagram Public Content Access" e a revisão do app (App Review). Até lá, o radar segue com perfis e marcações.
+- 20/12: com o token novo (Página "Roteiro SC" ligada ao @roteiro_sc, mais `instagram_manage_insights` e `pages_read_engagement`), a busca de perfis funciona e achou 3 posts fora da curva. Saíram 5 perfis que não são contas comerciais (@floripacomcriancas, @urubici, @bombinhas_sc, @pomerode, @balneariocamboriu). A lista de hashtags ficou vazia até a revisão do app.
 
 
 1. Token do Instagram com `instagram_manage_comments` (Usuários do sistema → `roteirosc-publisher` → gerar token com a
