@@ -4,7 +4,7 @@
   "publishAt": "2026-12-20T12:00:00-03:00",
   "aiLabel": true,
   "firstComment": "Você vai pra Bombinhas nesta temporada? Conta aqui 👇",
-  "status": "aprovado",
+  "status": "pendente",
   "revision": 2,
   "contentHash": "33a417e1ab297c27",
   "uploaded": {
@@ -18,6 +18,5 @@
   "type": "reel",
   "video": "video-06-tpa-bombinhas.mp4",
   "cover": "video-06-tpa-bombinhas-capa.jpg",
-  "shareToFeed": true,
-  "approvedAt": "2026-12-20T01:20:56-03:00"
+  "shareToFeed": true
 }
