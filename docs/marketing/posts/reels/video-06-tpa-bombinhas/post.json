@@ -4,13 +4,17 @@
   "publishAt": "2026-12-20T12:04:00-03:00",
   "aiLabel": true,
   "firstComment": "Você vai pra Bombinhas nesta temporada? Conta aqui 👇",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 3,
   "contentHash": "2c4c5663ddbebe08",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-de248cbe-video-06-tpa-bombinhas.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-06-tpa-bombinhas-6f3bbee3-video-06-tpa-bombinhas-capa.jpg"
   },
+  "approvedAt": "2026-12-20T12:04:54-03:00",
+  "publishedAt": "2026-12-20T12:05:34-03:00",
+  "mediaId": "18148555102591476",
+  "permalink": "https://www.instagram.com/reel/DhLL1A8zhdh/",
   "link": {
     "path": "/destinos/bombinhas/onde-ficar",
     "label": "TPA e onde ficar em Bombinhas"
@@ -19,5 +23,5 @@
   "video": "video-06-tpa-bombinhas.mp4",
   "cover": "video-06-tpa-bombinhas-capa.jpg",
   "shareToFeed": true,
-  "approvedAt": "2026-12-20T12:04:54-03:00"
+  "mediaRemovedAt": "2026-12-20T12:06:22-03:00"
 }
