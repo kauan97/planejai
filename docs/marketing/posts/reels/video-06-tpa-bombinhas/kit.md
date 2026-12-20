@@ -2,6 +2,8 @@
 
 Status (19/12/2026): **final**, ~35 s em 1080×1920, voz Leda (Gemini). Por pedido do tech lead, foi gravado direto com o Gemini, sem a rodada de revisores sobre os quadros. Ele avalia no `/admin`. Postagem sugerida: **domingo, 20/12, 12h**, porque o reel 05 prometeu "amanhã, dica 06".
 
+**Revisão 1 (20/12/2026, pedido no `/admin`):** o fim anuncia o reel de amanhã, "Amanhã: dica 07 · Natal no Vale" (o reel 04, segunda 12h15), como o reel 05 fez, e a legenda repete o anúncio. Render com `TRIM_PAUSES=1 TEMPO=1.16`, ~36 s.
+
 Script: `.cache/video/anim/video-06-tpa-bombinhas.mjs`. Base: o reel 05 (modelo vigente), com estas mudanças:
 - rota real do OSM (OSRM, `route-bombinhas.json`, 15 km) da BR-101 em Porto Belo até o Centro;
 - o carro para numa cancela com a etiqueta "TPA" na entrada de Bombas, e a cancela abre quando aparece o comprovante no celular;

@@ -69,6 +69,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 20/12/2026: Error 1102 no vídeo do `/admin` e reel 06 com o gancho do próximo
+
+- **Bug (prod):** abrir o vídeo do reel 04 no painel dava "Error 1102, Worker exceeded resource limits". A rota `/admin/release/<asset>` era um route handler do Next: o corpo do vídeo (30 e 56 MB no release) passava pedaço por pedaço pela camada Node do OpenNext e estourava a CPU do plano grátis (10 ms).
+  - Correção: `worker.ts` na raiz virou o `main` do `wrangler.jsonc`. Ele atende `/admin/release/*` antes do OpenNext (`src/admin/release-proxy.ts`, mesma sessão HMAC e mesma lista de assets) e devolve o corpo do GitHub direto, sem JS por pedaço. O resto vai para o `.open-next/worker.js`, com os Durable Objects reexportados. A rota do Next ficou só para o `next dev`.
+  - Conferido no `wrangler dev`: sem sessão 403, com sessão 206 `video/mp4` com Range e o vídeo de 30 MB inteiro. Testes em `release-proxy.test.ts`. **Falta deploy** (só com pedido).
+- **Pedidos do `/admin`:** o reel 06 terminava com "Dica nova todo dia". Agora termina com "Amanhã: dica 07 · Natal no Vale" (o reel 04, segunda 21/12 12h15), como o reel 05. Virou regra no CLAUDE.md e na pauta: todo reel anuncia o tema do seguinte, que é decidido antes do render final.
+
 ### 19/12/2026 (7): radar em produção e reel 04 v2
 
 - **Radar, 1ª rodada em produção (manual, 19/12 22h06):**
