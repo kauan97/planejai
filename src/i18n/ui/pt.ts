@@ -57,6 +57,7 @@ export const ui = {
     sources: "Fontes e créditos",
     about: "Sobre",
     privacy: "Privacidade",
+    business: "Cadastre seu negócio",
     terms: "Termos",
     social: (network: string) => `Roteiro SC no ${network}`,
     tagline: "Roteiro personalizado por Santa Catarina: diga quem vai, quantos dias e quanto quer gastar, e ele sai dia a dia, do seu jeito. Montar é grátis.",
@@ -621,6 +622,8 @@ export const ui = {
   },
   stop: {
     requested: "Você pediu",
+    ownerInfo: "Informações do estabelecimento",
+    ownerInfoLong: (date: string) => `Dados informados pelo próprio estabelecimento em ${date} e conferidos pelo Roteiro SC.`,
     confirmSwap: "Este foi um pedido seu. Trocar mesmo?",
     confirmYes: "Trocar",
     confirmNo: "Manter",

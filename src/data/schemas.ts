@@ -843,6 +843,23 @@ export type ReputationFile = z.infer<typeof ReputationFile>;
 export const REPUTATION_FILE = "reputation.json";
 
 /**
+ * Places whose owner sent what we published ("Cadastre seu negócio", 21/12/2026): the seal "Informações do
+ * estabelecimento" on the stop. `submission` is the id in D1 (business_submissions) and `informed_at` the date the owner
+ * sent it; the facts themselves go to the usual files, with the source "informado pelo estabelecimento".
+ */
+export const BusinessInfo = z
+  .object({
+    id: Slug,
+    submission: z.number().int().positive(),
+    informed_at: IsoDate,
+    checked_at: IsoDate,
+  })
+  .strict();
+export const BusinessInfoFile = z.array(BusinessInfo);
+export type BusinessInfoFile = z.infer<typeof BusinessInfoFile>;
+export const BUSINESS_INFO_FILE = "business-info.json";
+
+/**
  * Well received houses the engine could not reach (14/12/2026): they are in our Overture or Foursquare files, but only one
  * of them lists the house, so it was search-only. The second source is our own check: every pick needs an `ok` in
  * reputation.json. The place and its position always come from the open data (`fsq_id` = from foursquare.json's

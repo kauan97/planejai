@@ -173,7 +173,14 @@ export function itineraryTitle(raw: RawSearchParams, t: UiText): string {
  * A link that changes the itinerary in place (swap, schedule mode, undo): new URL without a new
  * history entry and without asking the server. Modified clicks (new tab) keep the plain href.
  */
+/** "2026-12-21" → "21/12/2026", for the owner seal (the date only, no clock: no time zone shift). */
+export function ownerDate(iso: string): string {
+  const [y, m, d] = iso.split("-");
+  return `${d}/${m}/${y}`;
+}
+
 /** Matches a media query on the client (the itinerary only renders in the browser). */
+
 function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(
     () => typeof window !== "undefined" && window.matchMedia(query).matches,
@@ -4164,6 +4171,11 @@ function StopView({
           {stop.requested && (
             <span className={s.requestedBadge}>
               <span aria-hidden>♥</span> {X.requested}
+            </span>
+          )}
+          {place.tags["roteirosc:owner"] && (
+            <span className={s.ownerBadge} title={X.ownerInfoLong(ownerDate(place.tags["roteirosc:owner"]))}>
+              <Icon name="check" size={12} /> {X.ownerInfo}
             </span>
           )}
         </span>

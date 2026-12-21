@@ -15,7 +15,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 | Dados e curadoria | 63 | 5/8 | Aeroportos regionais e jantares na serra |
 | SEO | 67 | 6/9 | Core Web Vitals e tráfego orgânico medidos em campo |
 | Mobile e desempenho | 56 | 4,5/8 | Salto de layout do tour, "Trocar" em celular fraco e teste no iPhone |
-| Marketing | 50 | 4/8 | Canais ativos |
+| Marketing | 56 | 4,5/8 | Canais ativos e o primeiro negócio parceiro |
 | Receita | 44 | 4/9 | Comissão de hospedagem e tráfego |
 | Validação com pessoas | 38 | 3/8 | 20 pessoas com nota 4,5 ou mais; só 2 avaliações até hoje |
 | Espanhol | 71 | 5/7 | Guias e revisão de nativo |
@@ -29,7 +29,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 - **Dados e curadoria:** 6 destinos importados (1) · rascunhos revisados (1) · fotos (1) · estrutura de praia e passeios de barco (0,5) · aeroportos (0,5) · preços (0,5) · tabela bairro e região revisada (0) · lacunas de Urubici, Blumenau e Garopaba (0,5)
 - **SEO:** site indexável (1) · sitemap e dados estruturados (1) · testes que barram regressão (1) · páginas indexadas (1: 64 de 66 em 16/12) · Core Web Vitals em campo (0) · tráfego orgânico (0) · Search Console em uso (0,5) · hubs e links internos (1) · imagens próprias (0,5)
 - **Mobile e desempenho:** `qa:layout` (0,5: sem WebKit neste PC) · Core Web Vitals em campo (0) · JS do roteiro (0,5) · motor em menos de 300 ms com CPU lenta (0,5: com CPU 4x mais lenta, 212 ms em 4 dias e 318 ms em 10) · páginas estáticas (1) · dias recolhidos no celular (1) · Safari real (0,5: bugs do iPhone do tech lead corrigidos) · PDF no celular (0,5)
-- **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (0) · parcerias (0) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (0)
+- **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (0) · parcerias (0,5: cadastro de negócios pronto, local; falta o primeiro negócio entrar) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (0)
 - **Receita:** plano (1) · Awin (0,5) · QEEQ (1) · identificação de afiliado (1) · programas premium (0) · hospedagem com comissão (0) · DeÔnibus (0,5) · receita real (0) · custos cobertos (0)
 - **Validação com pessoas:** eventos (1) · funil por etapa (1) · avaliação no app (1) · 20 pessoas (0) · nota 4,5 com amostra (0) · 40% chegam ao roteiro, com amostra confiável (0) · Core Web Vitals em campo (0) · teste moderado (0)
 - **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (1) · origens e rotas AR/UY/PY (1) · "Contá tu viaje" (1) · guias (0) · revisão de nativo (0)
@@ -38,6 +38,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 21/12/2026 | Marketing: de 50% para 56% | Cadastro de negócios (página, painel e selo) pronto, local: o critério de parcerias vale 0,5 até o primeiro negócio entrar no app |
 | 19/12/2026 | Espanhol: de 57% para 71% | E3: 12 origens do exterior com nome em espanhol, rota pela fronteira (OSRM) com aduana estimada, "Antes de cruzar" com fonte oficial, feriados de AR/UY/PY e US$ pela PTAX (ainda local, sem deploy) |
 | 19/12/2026 | Praias com guarda-vidas: código pronto, sem dado. A porcentagem de dados continua 63% | O critério de estrutura de praia segue parcial: a lista de postos por praia só existe no app CBMSC Cidadão. |
 | 16/12/2026 | Espanhol: de 43% para 57% | E2: 1.369 textos de lugar (motivos, descrições, cozinhas e nomes de passeio) em espanhol nas 6 cidades, com teste que barra português (ainda local, sem deploy) |

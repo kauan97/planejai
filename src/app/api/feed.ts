@@ -5,7 +5,7 @@
  */
 import { DESTINATIONS } from "@/data/destinations";
 
-export type FeedKind = "avaliacao" | "curtida" | "reporte" | "marco";
+export type FeedKind = "avaliacao" | "curtida" | "reporte" | "marco" | "negocio";
 
 export type FeedDb = {
   prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown> } };

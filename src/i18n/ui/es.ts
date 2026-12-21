@@ -57,6 +57,7 @@ export const ui: UiText = {
     sources: "Fuentes y créditos",
     about: "Sobre nosotros (en portugués)",
     privacy: "Privacidad (en portugués)",
+    business: "Registrá tu negocio (en portugués)",
     terms: "Términos (en portugués)",
     social: (network: string) => `Roteiro SC en ${network}`,
     tagline: "Itinerario personalizado por Santa Catarina: decinos quién va, cuántos días y cuánto querés gastar, y sale día por día, a tu medida. Armarlo es gratis.",
@@ -616,6 +617,8 @@ export const ui: UiText = {
   },
   stop: {
     requested: "Lo pediste",
+    ownerInfo: "Información del establecimiento",
+    ownerInfoLong: (date: string) => `Datos informados por el propio establecimiento el ${date} y revisados por Roteiro SC.`,
     confirmSwap: "Esto lo pediste vos. ¿Cambiarlo igual?",
     confirmYes: "Cambiar",
     confirmNo: "Dejarlo",

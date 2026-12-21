@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, BorderRoutesFile, BORDER_ROUTES_FILE, BorderNoticesFile, BORDER_NOTICES_FILE, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, BeachStructureFile, BEACH_STRUCTURE_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, PICKS_FILE, PicksFile, pickKind, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, BorderRoutesFile, BORDER_ROUTES_FILE, BorderNoticesFile, BORDER_NOTICES_FILE, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, BeachStructureFile, BEACH_STRUCTURE_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, BUSINESS_INFO_FILE, BusinessInfoFile, PICKS_FILE, PicksFile, pickKind, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -36,6 +36,7 @@ export const RUNTIME_TAGS = [
   "roteirosc:group",
   "roteirosc:from",
   "roteirosc:covers",
+  "roteirosc:owner",
   "roteirosc:sunset",
   "roteirosc:lifeguard",
   "roteirosc:rep",
@@ -406,6 +407,13 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
       const tags = Object.fromEntries(Object.entries(p.tags).filter(([k, v]) => !((k === "website" || k === "contact:website") && gone !== undefined && (v === gone || v === ownSite(gone)))));
       return { ...p, tags: status ? { ...tags, "roteirosc:rep": status } : tags };
     });
+
+  // "Cadastre seu negócio" (business-info.json): the seal, with the date the owner informed. Any kind of place.
+  const ownerPath = join(dir, BUSINESS_INFO_FILE);
+  const owners = new Map((existsSync(ownerPath) ? BusinessInfoFile.parse(readJson(ownerPath)) : []).map((o) => [o.id, o.informed_at]));
+  if (owners.size)
+    for (const kind of Object.keys(places))
+      places[kind] = (places[kind] ?? []).map((p) => (owners.has(p.id) ? { ...p, tags: { ...p.tags, "roteirosc:owner": owners.get(p.id)! } } : p));
 
   // "Name | What it serves | Where": only the name on screen (the cuisine was already read from the whole of it).
   for (const kind of ["restaurant", "bar"]) places[kind] = (places[kind] ?? []).map((p) => (p.name.includes(" | ") ? { ...p, name: p.name.split(" | ")[0]!.trim() || p.name } : p));

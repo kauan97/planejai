@@ -9793,3 +9793,169 @@
     transition: none;
   }
 }
+
+/* "Cadastre seu negócio" (21/12/2026). */
+.bizForm {
+  display: grid;
+  gap: 20px;
+  margin-top: 24px;
+}
+.bizSet {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bizLegend {
+  padding: 0;
+  margin-bottom: 4px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.bizChecks {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bizChecks > legend {
+  margin-bottom: 8px;
+}
+.bizCheck {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 44px;
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.bizCheck input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  accent-color: var(--brand, #0b6fa4);
+}
+.bizText {
+  min-height: 110px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+.bizTrap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.bizThanks {
+  margin-top: 24px;
+  padding: 18px 20px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--field-line);
+  background: var(--surface);
+}
+.bizThanks:focus {
+  outline: none;
+}
+
+/* The seal on a place whose owner sent what we published (business-info.json). */
+.ownerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand, #0b6fa4);
+  white-space: nowrap;
+}
+.bizMore {
+  border: 1px solid var(--field-line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.bizMore > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 16px;
+  font-weight: 650;
+  color: var(--ink);
+  cursor: pointer;
+  border-radius: var(--r-md);
+}
+.bizMore > summary::-webkit-details-marker {
+  display: none;
+}
+.bizMore > summary small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 14px;
+}
+.bizMore > summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid var(--brand);
+  border-bottom: 2px solid var(--brand);
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.bizMore[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.bizMore > summary:hover {
+  background: var(--brand-soft);
+}
+.bizMore > summary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.bizMore[open] > summary {
+  border-bottom: 1px solid var(--field-line);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+.bizMore > .bizSet {
+  padding: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bizMore > summary::after {
+    transition: none;
+  }
+}
+.bizThanksActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin-top: 16px;
+}
+.bizShort {
+  max-width: 11rem;
+}
+.bizRow {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) 2fr;
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 359px) {
+  .bizRow {
+    grid-template-columns: 1fr;
+  }
+}
+.bizForm .input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-style: dashed;
+}

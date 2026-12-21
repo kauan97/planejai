@@ -5,7 +5,7 @@ import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
 const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
-const UPDATED = "18 de dezembro de 2026";
+const UPDATED = "21 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       <h1 className={s.contentH1}>Privacidade</h1>
       <p className={`${s.small} ${s.muted}`}>Atualizado em {UPDATED}.</p>
       <p>
-        Em resumo: o Roteiro SC não tem cadastro, não pede seu nome e monta o roteiro <strong>no seu próprio aparelho</strong>. O que você digita fica no navegador, e
+        Em resumo: para montar o roteiro, o Roteiro SC não tem cadastro, não pede seu nome e faz tudo <strong>no seu próprio aparelho</strong>. O que você digita fica no navegador, e
         nada é vendido ou compartilhado para publicidade.
       </p>
 
@@ -85,6 +85,16 @@ export default function PrivacyPage() {
           <strong>&ldquo;Esse roteiro ajudou?&rdquo;:</strong> guardamos a nota, o comentário (se você escrever), a data, o destino, os dias e o link curto do roteiro avaliado,
           para entender o que funcionou. Não pedimos nome nem e-mail. O comentário só aparece no site se você marcar que pode, sempre sem nome e depois de revisado por nós.
           Tudo é apagado em até 24 meses; para apagar antes, escreva para o e-mail de contato com a data e o texto.
+        </p>
+      </section>
+
+      <section className={s.contentText}>
+        <h2 className={s.contentH2}>Cadastro de negócios</h2>
+        <p>
+          Quem cadastra um negócio em <Link href="/cadastre-seu-negocio">Cadastre seu negócio</Link> informa o próprio nome e um e-mail ou WhatsApp. É o único dado pessoal
+          que guardamos, só com a autorização marcada no formulário, e serve apenas para falarmos sobre aquele cadastro: nunca aparece no site e não é compartilhado. O nome e o
+          contato são apagados quando o cadastro é recusado e, em qualquer caso, em até 12 meses. Os dados do negócio (nome, endereço, horários, o que oferece) podem ser
+          publicados no roteiro depois de conferidos. Para corrigir ou apagar antes, escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
       </section>
 

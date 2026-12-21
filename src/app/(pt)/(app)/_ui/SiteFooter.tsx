@@ -85,6 +85,11 @@ export function SiteFooter({ lang }: { lang: Lang }) {
                   {t.terms}
                 </Link>
               </li>
+              <li>
+                <Link href="/cadastre-seu-negocio" prefetch={false}>
+                  {t.business}
+                </Link>
+              </li>
             </ul>
           </div>
         </nav>

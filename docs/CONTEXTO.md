@@ -1,7 +1,7 @@
 # Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **15/12/2026** (ver "14/12/2026 (4)" na seção 4 para retomar em outro PC).
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **21/12/2026** (ver "21/12/2026" na seção 4).
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -69,6 +69,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 21/12/2026: cadastro de negócios e INP medido na página certa (local, falta commit e deploy)
+
+- **Cadastre seu negócio** (pedido do tech lead depois do contato com um dono de pousadas em Bombinhas; desenho aprovado no chat): `/cadastre-seu-negocio`, `noindex` e fora do sitemap, link no rodapé. Todo tipo de negócio; o contato do responsável fica com consentimento e é apagado ao recusar ou em 12 meses. O painel ganhou `/admin/negocios` (aprovar, recusar, voltar para novos) e o sino avisa cada cadastro. Aprovar não publica nada: "cadastra os negócios aprovados" no Claude Code segue a rotina de [desenho-cadastro-negocios.md](desenho-cadastro-negocios.md) e dá o selo "Informações do estabelecimento" (`business-info.json` → tag `roteirosc:owner`). `/privacidade` ganhou a seção (atualizada em 21/12). Migrações novas: `0012_business_submissions` e `0013_admin_feed_negocio` (aplicadas só no D1 local; **no deploy, rodar `npx wrangler d1 migrations apply roteirosc --remote` antes**).
+- **INP em campo:** o `web-vitals` do Next guarda um INP por aba e envia ao sair; o caminho gravado era o da saída. Um toque lento no roteiro aparecia como "hub" (o hub, medido com CPU 6× mais lenta, não passou de 420 ms). Agora o INP vai para a página em que o toque aconteceu, e LCP, CLS e TTFB para a página de entrada (`pathAt` em `Vitals.tsx`). Os números antigos do hub no painel estão errados.
+- **Tempo até o roteiro:** 64% levam 2–5 min, quase tudo tempo da pessoa. O gargalo técnico achado: tocar numa sugestão leva 3–3,7 s até o roteiro com CPU 6× mais lenta (abrir o mesmo roteiro direto leva 1,8 s); ~2 s são o React desenhando o roteiro inteiro e ~0,7 s o motor, com uma tarefa de ~890 ms logo após o toque (explica o INP de 500–1.000 ms do roteiro e do planejar). **Pendente:** desenhar primeiro Resumo e Dia 1 e o resto depois, e medir o tempo de cada etapa.
 
 ### 20/12/2026 (5): "Baixar PDF" mudo no navegador do Instagram (deploy feito)
 

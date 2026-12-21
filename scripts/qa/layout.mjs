@@ -66,6 +66,7 @@ const MATRIX = [
 /** Screens of both journeys; `ready` waits for client-rendered content, `act` opens menus and panels. */
 const SCREENS = [
   { name: "home", path: "/" },
+  { name: "cadastro-negocio", path: "/cadastre-seu-negocio", ready: "form" },
   { name: "formulario", path: `/planejar?${TRIP}`, ready: "[aria-labelledby=quando]" },
   // Nothing about dates: the card opens on departure and return (10/12/2026).
   { name: "formulario-sem-datas", path: "/planejar?destino=bombinhas&dias=4", ready: "[aria-labelledby=quando] button[aria-haspopup=dialog]" },

@@ -46,6 +46,8 @@ import {
   CURATED_CUISINE_FILE,
   REPUTATION_FILE,
   ReputationFile,
+  BUSINESS_INFO_FILE,
+  BusinessInfoFile,
   PICKS_FILE,
   PicksFile,
   DEAD_SITES_FILE,
@@ -391,6 +393,12 @@ function validateReputation(dir: string, candidateIds: Set<string> | null, issue
       if (!known(id)) issues.push({ file: REPUTATION_FILE, message: `${id}: não existe nos dados` });
       if (out.has(id)) issues.push({ file: REPUTATION_FILE, message: `${id}: está em ${CLOSED_OVERRIDES_FILE}` });
     }
+  }
+  const ownerPath = join(dir, BUSINESS_INFO_FILE);
+  if (existsSync(ownerPath)) {
+    const file = check(BUSINESS_INFO_FILE, BusinessInfoFile, readJson(ownerPath), issues) ?? [];
+    for (const id of duplicates(file.map((e) => e.id))) issues.push({ file: BUSINESS_INFO_FILE, message: `id duplicado: ${id}` });
+    for (const { id } of file) if (!known(id)) issues.push({ file: BUSINESS_INFO_FILE, message: `${id}: não existe nos dados` });
   }
   const deadPath = join(dir, DEAD_SITES_FILE);
   if (existsSync(deadPath)) for (const { id } of check(DEAD_SITES_FILE, DeadSitesFile, readJson(deadPath), issues)?.sites ?? []) if (!known(id)) issues.push({ file: DEAD_SITES_FILE, message: `${id}: não existe nos dados` });
