@@ -70,6 +70,19 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 21/12/2026 (8): 1º comentário com o link da bio em todo post
+
+- **Pedido do tech lead:** sempre ter o link no 1º comentário. Link em comentário e em legenda não é clicável no Instagram; link clicável no reel só na assinatura paga Meta One (fora da regra de ferramentas pagas). Então o comentário aponta para a bio e escreve `roteirosc.com.br/ig` por extenso, na 1ª linha, com a pergunta de engajamento depois.
+- **Feito:** `firstCommentProblem` em `src/social/schema.ts`. O `social stage` barra post não publicado sem `firstComment` com o link da bio ou sem `link`, e um teste confere a fila inteira. Posts já publicados ficam como estão. O workflow já publicava o `firstComment`; fixar continua à mão no app (a API não fixa).
+- **Ideia para o próximo viral:** comentário com palavra-chave que responde com o link clicável na DM (resposta privada pela API, grátis, pede permissão de mensagens da Meta).
+
+### 21/12/2026 (7): impulsionar o reel 06? Não (decisão do tech lead)
+
+- **Pergunta:** impulsionar o reel viral da TPA (R$ 60, objetivo "visitas ao perfil"), proposta vinda de um ChatGPT. O `social-strategist` e o `marketing-strategist` foram contra, e o tech lead decidiu: **nada de anúncio pago por enquanto**. Só entra se aparecer uma oportunidade de ouro ligada a um viral.
+- **Por que:** a polêmica do "enganoso" seria amplificada para público frio; o anúncio pagaria por alcance que o reel já tinha; seguidor não é a métrica do negócio; e um roteiro no app ainda não gera receita, porque nenhum afiliado foi aprovado.
+- **Se um dia for testar:** objetivo de tráfego para `roteirosc.com.br/ig?via=ig-ads`, nunca "visitas ao perfil". Público amplo em SC, PR, RS, SP e MG, 25 a 55 anos. Conteúdo novo com intenção de reserva, como "onde ficar em Bombinhas", nunca um reel com polêmica. O critério é o custo por roteiro com `via=ig-ads`; parar no 4º dia se o clique passar de R$ 1,50 ou se não sair roteiro depois de ~60 cliques. Antes, conferir se o reel usa música da biblioteca do Instagram (costuma barrar o anúncio) e como fica o rótulo de IA.
+- **De graça, a fazer:** fixar o reel 06 com um comentário que corrige as 24 h e leva ao `/ig`; ver nos insights de onde veio o alcance e, se foi um perfil grande de Bombinhas, propor collab ou repost; seguir a minissérie "Bombinhas sem erro".
+
 ### 21/12/2026 (6): acessos por dia no painel e no `npm run metrics`
 
 - **Acesso** = página carregada: o beacon de TTFB em `vitals` (sem amostragem, um por entrada no site; a navegação dentro do app não conta). Sem analytics de terceiros.

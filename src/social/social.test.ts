@@ -5,7 +5,7 @@ import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publis
 import { ALL_CONTENT_PAGES } from "@/content/pages";
 import { igLinks, igVia } from "./ig-links";
 import { parsePostFile, readQueue, staleLocal } from "./queue";
-import { SocialPostSchema, type SocialPost } from "./schema";
+import { BIO_LINK, firstCommentProblem, SocialPostSchema, type SocialPost } from "./schema";
 
 const REEL_PROBE = `Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'video-02.mp4':
   Duration: 00:01:01.44, start: 0.000000, bitrate: 9421 kb/s
@@ -320,6 +320,21 @@ describe("stories", () => {
     expect(checkStory(parseProbe(JPEG_34), 200_000, ".jpg", false).warnings[0]).toMatch(/9:16/);
     const reelProbe = { ...parseProbe(REEL_PROBE), audio: { codec: "aac", sampleRate: 48000, channels: 2 } };
     expect(checkStory(reelProbe, 50e6, ".mp4", true).errors).toEqual(["story de 61.4 s (de 3 a 60 s)"]);
+  });
+});
+
+describe("1º comentário com o link da bio", () => {
+  const link = { path: "/destinos/bombinhas/onde-ficar", label: "Onde ficar" };
+  it("barra post novo sem o link da bio ou sem guia, e deixa em paz o que já saiu", () => {
+    expect(firstCommentProblem(reel({ link } as Partial<SocialPost>))).toMatch(/falta o firstComment/);
+    expect(firstCommentProblem(reel({ link, firstComment: "Conta aqui 👇" } as Partial<SocialPost>))).toMatch(/precisa ter/);
+    expect(firstCommentProblem(reel({ firstComment: `Link na bio: ${BIO_LINK}` }))).toMatch(/falta o link/);
+    expect(firstCommentProblem(reel({ link, firstComment: `📍 Roteiro grátis: link na bio (${BIO_LINK})` } as Partial<SocialPost>))).toBeUndefined();
+    expect(firstCommentProblem(reel({ status: "publicado", mediaId: "1", publishedAt: "2026-12-20T18:00:00-03:00" } as Partial<SocialPost>))).toBeUndefined();
+  });
+
+  it("todo post da fila que ainda não saiu cumpre a regra", () => {
+    for (const { file, post } of readQueue()) expect(firstCommentProblem(post), file).toBeUndefined();
   });
 });
 

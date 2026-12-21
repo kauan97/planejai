@@ -151,6 +151,24 @@ export function mediaDone(post: SocialPost): boolean {
   return post.status === "publicado" && (post.stories ?? []).every((st) => st.status !== undefined);
 }
 
+/**
+ * The fixed bio link (19/12/2026). Links in comments are plain text on Instagram, so the first comment points to the
+ * bio and spells the address out for whoever types it (tech lead, 21/12/2026).
+ */
+export const BIO_LINK = "roteirosc.com.br/ig";
+
+/**
+ * Why a post not yet out cannot go to review: every new post carries the bio link in its first comment and a guide
+ * in `link` (listed on /ig). Posts already out keep what they had. Not a schema rule: the queue's history must parse.
+ */
+export function firstCommentProblem(post: SocialPost): string | undefined {
+  if (post.status === "publicado") return undefined;
+  if (!post.firstComment) return `falta o firstComment com o link da bio (${BIO_LINK})`;
+  if (!post.firstComment.includes(BIO_LINK)) return `o firstComment precisa ter o link da bio (${BIO_LINK})`;
+  if (!post.link) return "falta o link (guia listado no /ig)";
+  return undefined;
+}
+
 export type SocialPost = z.infer<typeof SocialPostSchema>;
 export type ReelPost = Extract<SocialPost, { type: "reel" }>;
 export type CarouselPost = Extract<SocialPost, { type: "carousel" }>;

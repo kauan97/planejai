@@ -71,13 +71,16 @@ O tech lead só revisa e aprova. O Claude prepara o post, e o GitHub Actions pub
   "caption": "Primeira linha com o que as pessoas buscam…",
   "publishAt": "2026-12-22T18:00:00-03:00",
   "aiLabel": true,
-  "firstComment": "Qual dos 3 você não sabia? Responde 1, 2 ou 3 👇",
+  "firstComment": "📍 Guia completo e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nQual dos 3 você não sabia? Responde 1, 2 ou 3 👇",
+  "link": { "path": "/destinos/florianopolis/dicas", "label": "Dicas de Floripa" },
   "video": "video-03-exemplo.mp4",
   "cover": "video-03-exemplo-capa.jpg",
   "shareToFeed": true,
   "status": "pendente"
 }
 ```
+
+Desde 21/12/2026, o `firstComment` com `roteirosc.com.br/ig` e o `link` são obrigatórios em post novo: o `social stage` barra sem eles (`firstCommentProblem` em `src/social/schema.ts`), e um teste confere a fila. Link em comentário não é clicável no Instagram, então o comentário aponta para a bio e escreve o endereço por extenso.
 
 Para um story 2 h depois, acrescente `"stories": [{ "file": "story.jpg" }]`. Para outro atraso, use `"delayMinutes": 60`.
 

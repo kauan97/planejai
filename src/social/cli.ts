@@ -35,7 +35,7 @@ import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, n
 import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, toIsoOffset } from "./publish";
 import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
-import { isVideoFile, localMedia, mediaDone, reviewHash, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
+import { firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
 
 const RELEASE_TAG = "social-media";
 const GITHUB_LOGIN = "kauan97";
@@ -95,6 +95,11 @@ function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: Upload[]; 
     uploads.push({ file: path, slot, ...(index === undefined ? {} : { index }) });
   }
   if (entry.post.aiLabel === false && entry.post.type === "reel") console.log("  aviso  aiLabel false: a voz sintética pede o rótulo de IA");
+  const comment = firstCommentProblem(entry.post);
+  if (comment) {
+    console.log(`  ERRO   post.json: ${comment}`);
+    ok = false;
+  }
   return { uploads, ok };
 }
 
