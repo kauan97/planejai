@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { doesTransfer, offersFor, type Offer } from "@/app/api/negocio/offers";
 import { track } from "../../(app)/_ui/track";
 import s from "../../(app)/prototipo.module.css";
 
@@ -15,6 +16,7 @@ const TYPES = [
   ["bar", "Bar ou balada"],
   ["passeio", "Passeio"],
   ["atracao", "Atração ou parque"],
+  ["transfer", "Transfer ou traslado"],
   ["outro", "Outro"],
 ] as const;
 const PRICES = [
@@ -22,14 +24,26 @@ const PRICES = [
   ["conforto", "Conforto"],
   ["luxo", "Luxo"],
 ] as const;
-const OFFERS = [
-  ["pet", "Aceita pet"],
-  ["criancas", "Boa para crianças"],
-  ["acessivel", "Acessível para cadeira de rodas"],
-  ["estacionamento", "Estacionamento"],
-  ["cafe", "Café da manhã incluso"],
-  ["reserva_online", "Reserva online"],
-] as const;
+/** Labels of the offers; which ones show for each type comes from offersFor (shared with the server). */
+const OFFER_LABEL: Record<Offer, string> = {
+  pet: "Aceita pet",
+  criancas: "Boa para crianças",
+  acessivel: "Acessível para cadeira de rodas",
+  estacionamento: "Estacionamento",
+  cafe: "Café da manhã incluso",
+  reserva_online: "Reserva online",
+  cadeirinha: "Cadeirinha ou assento infantil",
+  aeroporto: "Busca no aeroporto ou na rodoviária",
+  noturno: "Atende à noite (22h às 6h)",
+  grupo: "Van para grupos (5 pessoas ou mais)",
+  bagagem: "Leva prancha, bike ou carrinho de bebê",
+  privativo: "Transfer privativo",
+  compartilhado: "Transfer compartilhado",
+  espera_voo: "Espera voo atrasado",
+  cartao_estrangeiro: "Aceita cartão estrangeiro",
+  tambem_passeio: "Também faz passeios",
+  tambem_transfer: "Também faz transfer",
+};
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,80}\.[a-z]{2,}$/i;
 const PHONE = /^\+?\d{10,13}$/;
@@ -141,6 +155,8 @@ export function BusinessForm({ cities }: { cities: City[] }) {
   const [round, setRound] = useState(0);
   const [cepNote, setCepNote] = useState<CepNote | null>(null);
   const [tipo, setTipo] = useState("hospedagem");
+  const [alsoTransfer, setAlsoTransfer] = useState(false);
+  const offers = offersFor(tipo, alsoTransfer ? ["tambem_transfer"] : []);
   const [noNumber, setNoNumber] = useState(false);
   const [contactKind, setContactKind] = useState<"phone" | "email" | "empty">("empty");
 
@@ -222,6 +238,7 @@ export function BusinessForm({ cities }: { cities: City[] }) {
       horarios: text("horarios") || undefined,
       faixa: text("faixa") || undefined,
       oferece: data.getAll("oferece").map(String),
+      rotas: text("rotas") || undefined,
       descricao: text("descricao") || undefined,
       contato_nome: text("contato_nome"),
       contato: text("contato"),
@@ -256,6 +273,7 @@ export function BusinessForm({ cities }: { cities: City[] }) {
               setCepNote(null);
               setContactKind("empty");
               setTipo("hospedagem");
+              setAlsoTransfer(false);
               setNoNumber(false);
               looked.current = "";
               setRound((r) => r + 1);
@@ -283,7 +301,10 @@ export function BusinessForm({ cities }: { cities: City[] }) {
         <legend className={s.bizLegend}>O negócio</legend>
         <div className={s.field}>
           <label className={s.label} htmlFor={f("tipo")}>Tipo</label>
-          <select className={s.select} id={f("tipo")} name="tipo" defaultValue="hospedagem" onChange={(e) => setTipo(e.currentTarget.value)}>
+          <select className={s.select} id={f("tipo")} name="tipo" defaultValue="hospedagem" onChange={(e) => {
+            setTipo(e.currentTarget.value);
+            setAlsoTransfer(false);
+          }}>
             {TYPES.map(([v, l]) => (
               <option key={v} value={v}>{l}</option>
             ))}
@@ -426,17 +447,23 @@ export function BusinessForm({ cities }: { cities: City[] }) {
                 ))}
               </select>
             </div>
+            {doesTransfer(tipo, alsoTransfer ? ["tambem_transfer"] : []) && (
+              <div className={s.field}>
+                <label className={s.label} htmlFor={f("rotas")}>Rotas e áreas atendidas</label>
+                <input className={s.input} id={f("rotas")} name="rotas" maxLength={300} placeholder="Ex.: aeroporto de Florianópolis → toda a Ilha, Garopaba e Urubici" />
+              </div>
+            )}
             <fieldset className={s.bizChecks}>
               <legend className={s.label}>O que oferece</legend>
-              {OFFERS.map(([v, l]) => (
+              {offers.map((v) => (
                 <label key={v} className={s.bizCheck}>
-                  <input type="checkbox" name="oferece" value={v} /> {l}
+                  <input type="checkbox" name="oferece" value={v} onChange={v === "tambem_transfer" ? (e) => setAlsoTransfer(e.currentTarget.checked) : undefined} /> {OFFER_LABEL[v]}
                 </label>
               ))}
             </fieldset>
             <div className={s.field}>
               <label className={s.label} htmlFor={f("descricao")}>Conte em poucas linhas</label>
-              <textarea className={`${s.input} ${s.bizText}`} id={f("descricao")} name="descricao" maxLength={600} rows={4} placeholder="O que faz a visita valer a pena e o que o viajante precisa saber antes" />
+              <textarea className={`${s.input} ${s.bizText}`} id={f("descricao")} name="descricao" maxLength={600} rows={4} placeholder={doesTransfer(tipo, alsoTransfer ? ["tambem_transfer"] : []) ? "Com quanto tempo de antecedência reservar, quanto tempo espera no aeroporto, se o preço inclui pedágio" : "O que faz a visita valer a pena e o que o viajante precisa saber antes"} />
             </div>
           </div>
         </details>

@@ -27,6 +27,8 @@ export type BusinessRow = {
   horarios: string | null;
   faixa: string | null;
   oferece: string | null;
+  /** Transfer only: the routes served (migration 0014). */
+  rotas: string | null;
   descricao: string | null;
   contato_nome: string | null;
   contato: string | null;

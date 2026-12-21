@@ -6,10 +6,11 @@
 import { z } from "zod";
 import { DESTINATION_IDS } from "@/data/destinations";
 import { fromThisSite } from "../evento/event";
+import { BUSINESS_OFFERS, BUSINESS_TYPES, doesTransfer, offersFor } from "./offers";
 
-export const BUSINESS_TYPES = ["hospedagem", "restaurante", "bar", "passeio", "atracao", "outro"] as const;
+export { BUSINESS_OFFERS, BUSINESS_TYPES, CROSS_OFFERS, doesTransfer, GENERAL_OFFERS, offersFor, TRANSFER_OFFERS } from "./offers";
+
 export const BUSINESS_PRICE = ["economico", "conforto", "luxo"] as const;
-export const BUSINESS_OFFERS = ["pet", "criancas", "acessivel", "estacionamento", "cafe", "reserva_online"] as const;
 /** Above this many submissions in a day the route answers 429: a flood never fills the free D1. */
 export const BUSINESS_DAILY_MAX = 40;
 
@@ -99,6 +100,7 @@ export const BusinessForm = z
     horarios: optionalLine(300),
     faixa: z.enum(BUSINESS_PRICE).optional().nullable().transform((v) => v ?? null),
     oferece: z.array(z.enum(BUSINESS_OFFERS)).max(BUSINESS_OFFERS.length).optional().transform((v) => [...new Set(v ?? [])]),
+    rotas: optionalLine(300),
     descricao: optionalLine(600),
     contato_nome: line(2, 80),
     contato: line(5, 120).refine((s) => EMAIL.test(s) || PHONE.test(digits(s)), "e-mail ou WhatsApp com DDD"),
@@ -107,8 +109,17 @@ export const BusinessForm = z
     site_url: z.string().max(0).optional(),
   })
   .strict()
-  // Listing links are for lodging only: any other type drops them.
-  .transform((f) => (f.tipo === "hospedagem" ? f : { ...f, booking: null, airbnb: null }));
+  // Listing links are for lodging only, routes for transfers only, and offers that do not fit the type are dropped.
+  .transform((f) => {
+    const allowed = offersFor(f.tipo, f.oferece);
+    return {
+      ...f,
+      booking: f.tipo === "hospedagem" ? f.booking : null,
+      airbnb: f.tipo === "hospedagem" ? f.airbnb : null,
+      rotas: doesTransfer(f.tipo, f.oferece) ? f.rotas : null,
+      oferece: f.oferece.filter((o) => allowed.includes(o)),
+    };
+  });
 export type BusinessForm = z.infer<typeof BusinessForm>;
 
 export function readBusiness(body: unknown, headers: Headers, siteHost: string): BusinessForm | null {
@@ -118,8 +129,8 @@ export function readBusiness(body: unknown, headers: Headers, siteHost: string):
 }
 
 export const BUSINESS_INSERT =
-  "INSERT INTO business_submissions (created_at, destino, tipo, nome, endereco, site, whatsapp, horarios, faixa, oferece, descricao, contato_nome, contato, cep, numero, complemento, booking_url, airbnb_url, consent_at) " +
-  "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?1)";
+  "INSERT INTO business_submissions (created_at, destino, tipo, nome, endereco, site, whatsapp, horarios, faixa, oferece, descricao, contato_nome, contato, cep, numero, complemento, booking_url, airbnb_url, rotas, consent_at) " +
+  "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?1)";
 export const BUSINESS_TODAY = "SELECT COUNT(*) AS n FROM business_submissions WHERE created_at >= ?1";
 /** Contact erased after 12 months; refused rows go after 90 days (run on ~5% of writes instead of a cron job). */
 export const BUSINESS_PRUNE = [
@@ -128,5 +139,5 @@ export const BUSINESS_PRUNE = [
 ];
 
 export function insertValues(f: BusinessForm, now: Date): unknown[] {
-  return [now.toISOString(), f.destino, f.tipo, f.nome, f.endereco, f.site, f.whatsapp, f.horarios, f.faixa, f.oferece.join(",") || null, f.descricao, f.contato_nome, f.contato, f.cep, f.numero, f.complemento, f.booking, f.airbnb];
+  return [now.toISOString(), f.destino, f.tipo, f.nome, f.endereco, f.site, f.whatsapp, f.horarios, f.faixa, f.oferece.join(",") || null, f.descricao, f.contato_nome, f.contato, f.cep, f.numero, f.complemento, f.booking, f.airbnb, f.rotas];
 }

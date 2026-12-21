@@ -70,6 +70,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 21/12/2026 (4): transfer no cadastro de negócios e pesquisa para o roteiro
+
+- **Pedido do tech lead:** recomendar transfer pelo app, pelos dois caminhos (afiliado e empresas locais). Ele já conversa com empresas de transfer e passeio de Floripa.
+- **Feito:** tipo "transfer" no cadastro, com rotas atendidas e opções específicas. Passeio pode marcar "também faz transfer". Migração `0014` (reconstrói `business_submissions` com `rotas`). Desenho em `docs/desenho-cadastro-negocios.md`.
+- **Pesquisa** (`travel-critic` e `revenue-strategist`; ainda falta o desenho do botão no roteiro):
+  - Gatilhos: sem carro E (criança ≤ 7 anos, trecho > 40 km, chegada 22h–6h, grupo ≥ 5 ou destino sem app confiável: Urubici, Garopaba/Imbituba, Pomerode). Para criança pequena, só privativo.
+  - Afiliados: Kiwitaxi, GetTransfer e Welcome Pickups (Travelpayouts, 8–11%, a confirmar no painel) e a Civitatis, que já é nossa linha de passeios. Só cobrem FLN → Ilha e FLN → Garopaba; NVT, Bombinhas e Urubici ficam com operador local.
+  - Parceria local: comissão só por reserva vinda do link, ordem por regra pública e entrada grátis para todos.
+
 ### 21/12/2026 (3): painel de métricas ao vivo, por dia de Brasília e com roteiros únicos
 
 - **Por que:** a tela Métricas mostrava 21 roteiros e 0 PDF; a tela Roteiros criados mostrava 44 e 6, e "Chegam ao roteiro" dava 105%. Havia três causas. Métricas parava ontem, em UTC. O evento "roteiro" conta versões e reaberturas. E a taxa dividia esses eventos pelos inícios, incluindo quem chegou por link compartilhado.

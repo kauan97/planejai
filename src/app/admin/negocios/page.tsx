@@ -7,9 +7,12 @@ import { H2, Icon } from "../icons";
 
 export const dynamic = "force-dynamic";
 
-const TIPO: Record<string, string> = { hospedagem: "Hospedagem", restaurante: "Restaurante", bar: "Bar", passeio: "Passeio", atracao: "Atração", outro: "Outro" };
+const TIPO: Record<string, string> = { hospedagem: "Hospedagem", restaurante: "Restaurante", bar: "Bar", passeio: "Passeio", atracao: "Atração", transfer: "Transfer", outro: "Outro" };
 const FAIXA: Record<string, string> = { economico: "Econômico", conforto: "Conforto", luxo: "Luxo" };
-const OFERECE: Record<string, string> = { pet: "aceita pet", criancas: "boa para crianças", acessivel: "acessível", estacionamento: "estacionamento", cafe: "café da manhã", reserva_online: "reserva online" };
+const OFERECE: Record<string, string> = { pet: "aceita pet", criancas: "boa para crianças", acessivel: "acessível", estacionamento: "estacionamento", cafe: "café da manhã", reserva_online: "reserva online",
+  cadeirinha: "cadeirinha", aeroporto: "busca no aeroporto/rodoviária", noturno: "atende à noite", grupo: "van para grupos", bagagem: "leva prancha/bike/carrinho",
+  privativo: "privativo", compartilhado: "compartilhado", espera_voo: "espera voo atrasado", cartao_estrangeiro: "cartão estrangeiro",
+  tambem_passeio: "também faz passeios", tambem_transfer: "também faz transfer" };
 const LABEL: Record<BusinessStatus, string> = { novo: "Novos", aprovado: "Aprovados", recusado: "Recusados" };
 const OK: Record<string, string> = {
   aprovado: "Aprovado. Para entrar no app, diga “cadastra os negócios aprovados” no Claude Code.",
@@ -88,6 +91,7 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
       </p>
       {r.descricao && <blockquote className="adm-quote">{r.descricao}</blockquote>}
       <ul className="adm-meta">
+        {r.rotas && <li>Rotas: {r.rotas}</li>}
         {r.horarios && <li>Horários: {r.horarios}</li>}
         {offers.length > 0 && <li>Oferece: {offers.join(", ")}</li>}
         {r.site && <li>Site ou Instagram: {r.site}</li>}
