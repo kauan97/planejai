@@ -8,6 +8,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Segmento | % | Pontos | O que mais falta |
 |---|---|---|---|
+| 21/12/2026 | Sem mudança de nota | Cadastro de negócios no ar (deploy 3cd1e283) com transfer, agências de passeio e formulário por tipo; 6 passeios de barco curados em Floripa; métricas ao vivo. Parcerias seguem em 0,5 até o primeiro negócio aprovado entrar no app |
 | Experiência | 78 | 7/9 | Teste com pessoas reais |
 | Conteúdo | 75 | 6/8 | Guias das outras cidades, ainda na fila |
 | Infra e testes | 81 | 6,5/8 | Medição em campo pronta, falta ir ao ar |
@@ -29,7 +30,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 - **Dados e curadoria:** 6 destinos importados (1) · rascunhos revisados (1) · fotos (1) · estrutura de praia e passeios de barco (0,5) · aeroportos (0,5) · preços (0,5) · tabela bairro e região revisada (0) · lacunas de Urubici, Blumenau e Garopaba (0,5)
 - **SEO:** site indexável (1) · sitemap e dados estruturados (1) · testes que barram regressão (1) · páginas indexadas (1: 64 de 66 em 16/12) · Core Web Vitals em campo (0) · tráfego orgânico (0) · Search Console em uso (0,5) · hubs e links internos (1) · imagens próprias (0,5)
 - **Mobile e desempenho:** `qa:layout` (0,5: sem WebKit neste PC) · Core Web Vitals em campo (0) · JS do roteiro (0,5) · motor em menos de 300 ms com CPU lenta (0,5: com CPU 4x mais lenta, 212 ms em 4 dias e 318 ms em 10) · páginas estáticas (1) · dias recolhidos no celular (1) · Safari real (0,5: bugs do iPhone do tech lead corrigidos) · PDF no celular (0,5)
-- **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (0) · parcerias (0,5: cadastro de negócios pronto, local; falta o primeiro negócio entrar) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (0)
+- **Marketing:** estratégia (1) · marca (1) · imagem de compartilhamento (1) · vídeos publicados (0) · parcerias (0,5: cadastro de negócios no ar, com transfer e agências de passeio; falta o primeiro negócio entrar) · tráfego medido (0,5) · vigilância no INPI (0,5) · calendário rodando (0)
 - **Receita:** plano (1) · Awin (0,5) · QEEQ (1) · identificação de afiliado (1) · programas premium (0) · hospedagem com comissão (0) · DeÔnibus (0,5) · receita real (0) · custos cobertos (0)
 - **Validação com pessoas:** eventos (1) · funil por etapa (1) · avaliação no app (1) · 20 pessoas (0) · nota 4,5 com amostra (0) · 40% chegam ao roteiro, com amostra confiável (0) · Core Web Vitals em campo (0) · teste moderado (0)
 - **Espanhol:** rotas (1) · dicionários (1) · rascunhos `.es` (1) · origens e rotas AR/UY/PY (1) · "Contá tu viaje" (1) · guias (0) · revisão de nativo (0)

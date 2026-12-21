@@ -120,7 +120,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Comentários em post alheio:** só em perfis de audiência grande; tem que soar como alguém que entende de viagem em SC, nunca como pergunta de leigo (o rascunho "e a mala de mão?" no post do E195-E2 foi o contraexemplo) nem como texto robotizado. Sem gancho para um comentário com conhecimento, não comenta.
 - Regras completas no guia de estilo de `docs/desenho-radar-instagram.md`. Falta podar `data/social/radar.json` pelos seguidores (o critério antigo era 5 a 80 mil).
 
-### 21/12/2026: cadastro de negócios e INP medido na página certa (local, falta commit e deploy)
+### 21/12/2026: cadastro de negócios e INP medido na página certa (no ar desde o deploy de 21/12)
 
 - **Cadastre seu negócio** (pedido do tech lead depois do contato com um dono de pousadas em Bombinhas; desenho aprovado no chat): `/cadastre-seu-negocio`, `noindex` e fora do sitemap, link no rodapé. Todo tipo de negócio; o contato do responsável fica com consentimento e é apagado ao recusar ou em 12 meses. O painel ganhou `/admin/negocios` (aprovar, recusar, voltar para novos) e o sino avisa cada cadastro. Aprovar não publica nada: "cadastra os negócios aprovados" no Claude Code segue a rotina de [desenho-cadastro-negocios.md](desenho-cadastro-negocios.md) e dá o selo "Informações do estabelecimento" (`business-info.json` → tag `roteirosc:owner`). `/privacidade` ganhou a seção (atualizada em 21/12). Migrações novas: `0012_business_submissions` e `0013_admin_feed_negocio` (aplicadas só no D1 local; **no deploy, rodar `npx wrangler d1 migrations apply roteirosc --remote` antes**).
 - **INP em campo:** o `web-vitals` do Next guarda um INP por aba e envia ao sair; o caminho gravado era o da saída. Um toque lento no roteiro aparecia como "hub" (o hub, medido com CPU 6× mais lenta, não passou de 420 ms). Agora o INP vai para a página em que o toque aconteceu, e LCP, CLS e TTFB para a página de entrada (`pathAt` em `Vitals.tsx`). Os números antigos do hub no painel estão errados.
@@ -2893,6 +2893,14 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 
 ## 12. Pendências e próximos passos
 
+**Da sessão de 21/12/2026 (retomar por aqui):**
+- **Decisões do tech lead sobre os passeios de Floripa** (`data/floripa/tours.json`): barco pirata longo (`barco-pirata-canasvieiras-full`) com 270 min, para contar como dia inteiro; idade mínima de 2 anos nele; e se o Campeche fica fora em maio e junho todo ano. Depois de decidir: editar, `data:validate`, `data:runtime`, testes.
+- **Operadores locais (desenho aprovado, construir quando chegarem os primeiros cadastros aprovados de passeio ou transfer):** `data/<destino>/operators.json` (agência ↔ passeios, muitos para muitos), até 2 botões no roteiro na ordem pública (atende a rota → cadeirinha → reserva online → alfabética), Civitatis como reserva; e a sugestão de transfer no trecho de chegada com os gatilhos de 21/12 (4).
+- **Afiliados de transfer:** o tech lead pede Kiwitaxi e GetTransfer na Travelpayouts; quando aprovar, ligar em `affiliates.ts` (só troca o link).
+- **Radar:** podar `data/social/radar.json` para perfis de audiência grande (o número de seguidores só aparece pelo workflow).
+- **Desempenho do roteiro:** desenhar primeiro Resumo e Dia 1 e o resto depois (precisa do ok do tech lead), e medir o tempo de cada etapa (ver 21/12 (1)).
+- **Rotinas sob pedido:** "cadastra os negócios aprovados" (desenho do cadastro) e "atende o radar". O reel 10 ficou adiado.
+
 **Instagram automático (17/12/2026):** no ar desde o carrossel de balneabilidade. Falta: conferir no app se o 3:4 saiu sem corte e confirmar o rótulo de IA (`is_ai_generated`) no primeiro reel (ver `docs/desenho-publicacao-instagram.md`).
 
 **Search Console (12/12/2026):**
@@ -2975,21 +2983,22 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
   - Bibliotecas gratuitas e dados abertos são ok: MapLibre, OpenFreeMap, Overture, DuckDB como dependência de desenvolvimento.
 - Revisores consomem a cota do Pro: usar em entrega maior, não em mudança pequena.
 
+**Preferências acumuladas até 21/12/2026** (antes só nas memórias locais do Claude, que não vão pelo git)
+- Trabalho direto na `main`, sem branch. O `publicar-guias.yml` publica o que estiver na `origin/main` nos dias de guia: avisar isso antes de um push com coisa não revisada.
+- O app não foi lançado abertamente: links antigos de `/roteiro` podem mudar de resultado até ele anunciar o lançamento. Isso não afrouxa o guardrail de SEO.
+- Lugar com fontes divergentes (horário, qualidade, aberto ou fechado): marcar `avoid` em `reputation.json`, sem investigar mais.
+- Ele já entrevistou várias pessoas; bug que ele reporta é evidência de usuário. Não condicionar o plano a teste novo.
+- Pedidos de indexação no Search Console: a lista fica em `docs/indexacao.md`; responder com um bloco copiável de até 10 URLs (pendentes primeiro) e atualizar o arquivo quando ele disser quais enviou.
+- Ele testa o local pelo `npm run dev` e pede "rode local" antes de publicar. Ao pedir "publique", vale: migração no D1 remoto com backup antes, commit, push e `npm run deploy`, conferência em produção e `seo:snapshot`.
+
 **Como ele testa**
 - No celular pelo IP da rede local (`allowedDevOrigins` libera 192.168.* e 10.*). A voz exige HTTPS, então só funciona no link de teste (`workers.dev`).
 - Ele valida ideias com pessoas reais (uma agência de viagens deu feedback) e pediu personas para simular usuários.
 
-## 15. Estado ao fim da sessão de 30/11/2026
+## 15. Estado ao fim da sessão de 21/12/2026
 
-- **Tudo commitado** no primeiro commit (branch `main`) e **publicado** no link de teste.
-- **Checagens:** 237 testes, typecheck limpo, `data:validate` ok, QA da jornada 21/21, personas 184/185 (1 lacuna aceita).
-- **Servidor dev** desta máquina: `npm run dev` na porta 3000 (não vai pelo git; é só subir de novo).
-- **Perguntas em aberto e próximos passos:** seções 12 e 13. Sugestão de ordem:
-  1. "Não achou? Marque no mapa";
-  2. preenchimento e revisão dos lugares do Overture mais relevantes, para entrarem na recomendação;
-  3. ampliar a importação do OSM (lanchonete, sorveteria, casa noturna);
-  4. conferir num navegador real os links de reserva inferidos;
-  5. dividir o orçamento entre grupos, e os ajustes da home e da voz;
-  6. PDF de verdade e afiliados;
-  7. teste com pessoas.
-
+- **Tudo commitado e no ar:** `main` em dia com a `origin`, último deploy na versão `3cd1e283` (cadastro completo por tipo, transfer e passeios, favicon novo e métricas ao vivo com acessos). Migrações até a `0015` aplicadas no D1 remoto.
+- **Checagens:** 1274 testes, typecheck limpo, `data:validate` ok, personas 190/190, `qa:layout` do cadastro 12/12 (só Chromium; WebKit indisponível neste PC).
+- **Fica só neste PC:** os backups do D1 em `.cache/backup/` (`d1-2026-12-21-antes-*.sql`), os scripts de print em `.cache/qa/` e o `.dev.vars` (senha local do `/admin`; em PC novo, `npm run admin:secrets` gera de novo). O `.claude/hooks/require-personal-account.sh` tem uma alteração local que não vai para o git.
+- **Teste de envio do formulário:** o Playwright sempre recebe 400 (o filtro de robôs barra "HeadlessChrome"). Para testar envio de verdade, use `curl` com o cabeçalho `origin`.
+- **Próximos passos:** a lista "Da sessão de 21/12/2026" na seção 12.
