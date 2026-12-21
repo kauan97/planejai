@@ -77,6 +77,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Reel 12, água-viva e bandeiras** (sáb 27/12, 19h): primeiros socorros pela Sobrasa (água do mar, nunca doce), as 5 bandeiras, caravela, 193 e "19 das 25 mortes em área sem guarda-vidas" (CBMSC 2024-25). Vinagre fora da voz (contraindicado na caravela), com resposta pronta. Anuncia o 13: Ilha do Campeche.
 - **Achados da pesquisa:** o "Decreto 21.332/2020" do cachorro, citado pela imprensa, não existe; a multa de R$ 7,6 mil em BC não tem fonte; o RBAC-E 94 de drone foi revogado (RBAC 100, Res. ANAC 805 e 806/2026).
 - **Guia:** bloco "Na praia: bandeiras, água-viva e o que dá multa" em `content/florianopolis/dicas.json`, sem valores de multa (o teste de conteúdo barra "R$" seguido de número; os valores ficam no reel, com a lei).
+- **Teste dos guias (21/12):** valor de multa de lei pode aparecer quando "multa" ou "infração" vem antes do "R$" na mesma frase e a página tem fonte oficial (`withoutLegalFines` em `content.test.ts`). Qualquer outro "R$" segue barrado. O artigo próprio de multas em Floripa ficou para depois (decisão do tech lead); quando sair, trocar o `link` do reel 11 no `post.json` para ele.
 - **Falta:** voz e animação no PC com `.cache/video/` (a caixinha de som é o fio condutor do 11), quadros pelos dois revisores antes do render, `post.json` e `social stage`. Roteiros, fontes, legenda e 1º comentário em `docs/marketing/posts/reels/video-11-da-multa/` e `video-12-agua-viva-bandeiras/`.
 
 ### 21/12/2026 (8): 1º comentário com o link da bio em todo post

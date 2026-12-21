@@ -19,6 +19,23 @@ const MIN_WORDS = 350;
 const FORBIDDEN = /\b(paraíso|paradisíac\w*|imperdíve(l|is)|vale a pena conhecer|de tirar o fôlego|encantador\w*|o melhor de todos)\b/i;
 /** Prices, phones and opening times are never typed in the text: "confira no site oficial". */
 const PRICE = /R\$\s?\d/;
+/**
+ * A fine set by law is not a price (tech lead, 21/12/2026): "multa de R$ 500" may stay when the page cites the law in
+ * an official source. Any other amount, or a page without such a source, still fails.
+ */
+const FINE_AMOUNT = /(multa|infração)[^.;\n]{0,60}?R\$\s?\d[\d.,]*/gi;
+const OFFICIAL_SOURCE = /(\.gov\.br|\.leg\.br|diariomunicipal\.sc\.gov\.br|legisweb\.com\.br)/;
+const withoutLegalFines = (page: ContentPage, s: string) => {
+  if (!page.fontes.some((f) => OFFICIAL_SOURCE.test(f.url))) return s;
+  let out = s;
+  // Each match drops one amount; repeat so "multa de R$ 500 e R$ 1.000" loses both.
+  for (let prev = ""; prev !== out; ) {
+    prev = out;
+    out = out.replace(FINE_AMOUNT, (m) => m.replace(/R\$\s?\d[\d.,]*/g, "[multa]"));
+    out = out.replace(/\[multa\]([^.;\n]{0,30}?)R\$\s?\d[\d.,]*/g, "[multa]$1[multa]");
+  }
+  return out;
+};
 const PHONE = /\(?\b\d{2}\)?\s?\d{4,5}-\d{4}\b/;
 const OPENING = /\b(abre|fecha|funciona)\s+(às|das|de)\s+\d/i;
 
@@ -97,6 +114,16 @@ describe("content pages: quality gate", () => {
     }
   });
 
+  it("lets a fine set by law through, only with an official source, and nothing else", () => {
+    const withLaw = { fontes: [{ nome: "CTB", url: "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm", consultadoEm: "2026-12-21" }] } as unknown as ContentPage;
+    const noLaw = { fontes: [{ nome: "Jornal", url: "https://www.nsctotal.com.br/x", consultadoEm: "2026-12-21" }] } as unknown as ContentPage;
+    expect(withoutLegalFines(withLaw, "Infração grave: R$ 195,23 e 5 pontos.")).not.toMatch(PRICE);
+    expect(withoutLegalFines(withLaw, "Advertência, depois multa de R$ 500 e de R$ 1.000.")).not.toMatch(PRICE);
+    expect(withoutLegalFines(withLaw, "O estacionamento custa R$ 30.")).toMatch(PRICE);
+    expect(withoutLegalFines(withLaw, "Sem multa. O passeio custa R$ 80.")).toMatch(PRICE);
+    expect(withoutLegalFines(noLaw, "Multa de R$ 700.")).toMatch(PRICE);
+  });
+
   for (const page of CONTENT_PAGES) {
     describe(`${page.destino}/${page.pagina}`, () => {
       it(`has at least ${MIN_WORDS} words of its own text`, () => expect(words(page).length).toBeGreaterThanOrEqual(MIN_WORDS));
@@ -104,7 +131,7 @@ describe("content pages: quality gate", () => {
       it("has no generic phrases, typed prices, phones or opening times", () => {
         const all = text(page);
         expect(all).not.toMatch(FORBIDDEN);
-        expect(all).not.toMatch(PRICE);
+        expect(withoutLegalFines(page, all)).not.toMatch(PRICE);
         expect(all).not.toMatch(PHONE);
         expect(all).not.toMatch(OPENING);
       });
