@@ -1,6 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { CLICK_UPSERT, readEvent, UPSERT, type D1 } from "./event";
 import { isTripAction, recordTrip, recordTripAction, type TripDb } from "./trips";
+import { brDay } from "@/app/api/day";
 
 /**
  * Anonymous funnel counter (track.ts): adds 1 to today's count of event × destination × via in D1.
@@ -17,7 +18,7 @@ export async function POST(request: Request): Promise<Response> {
   if (!ev) return new Response(null, { status: 204 });
   try {
     const db = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;
-    const day = new Date().toISOString().slice(0, 10);
+    const day = brDay();
     if (db) await db.prepare(UPSERT).bind(day, ev.event, ev.destino, ev.via).run();
     if (db && ev.detail) await db.prepare(CLICK_UPSERT).bind(day, ev.detail, ev.destino).run();
     // Per itinerary (admin panel, 18/12/2026): only when the beacon carries the tab's itinerary id.

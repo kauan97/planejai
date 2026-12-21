@@ -62,17 +62,23 @@ Sino: "Instagram: N respostas para enviar, M comentários para postar" (some qua
 - tamanho: resposta até 400 caracteres e comentário até 280;
 - lote: mais de 5 comentários ou a mesma abertura duas vezes.
 
-**Guia de estilo** (revisto pelo `social-strategist` em 19/12/2026):
-- **Tom:** de morador de SC, direto e simpático. Português correto, "você", sem gíria forçada e sem pergunta retórica
-  de engajamento.
-- **Resposta no nosso post:**
-  - responde ao que a pessoa perguntou, com fato dos nossos dados ou guias, em 1 a 3 frases;
+**Guia de estilo** (revisto pelo `social-strategist` em 19/12/2026; regras do tech lead em 21/12/2026 valem por cima):
+- **Tom:** de morador de SC, amigável e humano, com humor leve quando couber. Português correto e "você", sem gíria
+  forçada. Tem que soar como gente: frase natural, sem estrutura de manual ("Para X: Y"), sem fórmula repetida.
+- **Resposta no nosso post** (21/12/2026):
+  - responde ao que a pessoa disse, com fato dos nossos dados, guias ou da legenda, em 1 a 3 frases;
   - sem fonte, diz "não tenho essa informação confirmada" ou "depende de X";
-  - no máximo uma pergunta de volta.
-- **Comentário em post alheio:**
-  - acrescenta um detalhe útil e específico (vento, maré, época, plano B de chuva, logística) ou faz uma pergunta
-    concreta, em 1 a 2 frases;
-  - precisa fazer sentido sem o nosso perfil.
+  - **sempre termina com uma pergunta** simpática e fácil de responder, ligada ao assunto (puxa conversa e alcance),
+    nunca genérica ("e você, o que acha?");
+  - comentário só de emoji ou piada ganha resposta no mesmo clima, divertida, e a pergunta no fim.
+- **Comentário em post alheio** (21/12/2026):
+  - só em **perfis de audiência grande** (o comentário precisa ser visto); perfil pequeno fica só para observar;
+  - escrito por quem entende de viagem em SC: acrescenta algo que o criador ou o público ainda não sabem (vento, maré,
+    época, plano B de chuva, logística, uma combinação de lugares), ou faz uma pergunta de quem conhece o assunto;
+  - **nunca pergunta de leigo** (o que qualquer um descobre sozinho, como "e a mala de mão?") e nunca texto
+    robotizado; se o post não dá gancho para um comentário com conhecimento, não comenta;
+  - 1 a 2 frases e faz sentido sem o nosso perfil;
+  - sem inventar vivência ("fui ontem", "peguei esse voo"): a conta é sem rosto e a IA não inventa fato.
 - **Volume:**
   - 3 a 5 comentários alheios por dia (3 nas primeiras 4 semanas), no máximo 1 por perfil por dia;
   - respostas: todas, em até 24 h;
@@ -86,7 +92,8 @@ Sino: "Instagram: N respostas para enviar, M comentários para postar" (some qua
   - pedir ou dar dado pessoal.
 
 **Perfis do radar:** a lista atual tem candidatos, que o primeiro run confirma. O alvo é ~25 perfis:
-- criadores de viagem em SC com 5 a 80 mil seguidores (o comentário é visto);
+- criadores e páginas de viagem com **bastante seguidores e engajamento** (21/12/2026: antes era 5 a 80 mil; o tech lead
+  quer foco em audiência grande), de preferência sobre SC ou o Sul;
 - pilotos de drone de SC (formato 1 e possível collab);
 - pousadas, guias, restaurantes e cafés conhecidos das cidades, só para observar;
 - 2 ou 3 contas de turismo oficiais, só para estudar, sem imitar a identidade;

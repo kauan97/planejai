@@ -3,7 +3,8 @@ import { addFeed, cityName, FEED_UPSERT } from "@/app/api/feed";
 import { readEvent } from "@/app/api/evento/event";
 import { MILESTONES, readPlaces, readSummary, recordTrip, recordTripAction, SUMMARY_KEYS } from "@/app/api/evento/trips";
 import { tripSummary } from "@/app/(pt)/(app)/_ui/track";
-import { delta, overview, tripsPerDay, p75, rate, recentFeedback, recentTrips, topPlaces, tripTotals, vitalTone } from "./metrics";
+import { brDay } from "@/app/api/day";
+import { delta, insights, overview, tripsPerDay, p75, rate, recentFeedback, recentTrips, topPlaces, tripTotals, vitalTone } from "./metrics";
 import { loadBell, markBellSeen, openBellItem } from "./notifications";
 import { testD1 } from "./test-d1";
 
@@ -106,11 +107,12 @@ describe("the bell", () => {
     db.sql.exec("INSERT INTO events (day, event, destino, via, n) VALUES ('2026-12-14', 'inicio', 'urubici', 'direto', 3)");
     expect((await loadBell(db, NOW)).map((i) => i.kind)).toEqual(["saude"]);
   });
-  it("today's events stay out of the 7-day numbers (a half day against full days)", async () => {
+  it("today counts in the 7-day numbers (the panel is live)", async () => {
     const db = testD1();
-    db.sql.exec("INSERT INTO events (day, event, destino, via, n) VALUES ('2026-12-18', 'roteiro', 'urubici', 'direto', 50)");
+    db.sql.exec("INSERT INTO events (day, event, destino, via, n) VALUES ('2026-12-18', 'inicio', 'urubici', 'direto', 50)");
     const o = await overview(db, NOW);
-    expect(o.kpis.find((k) => k.label === "Roteiros")?.d.now).toBe(0);
+    expect(o.kpis.find((k) => k.label === "Inícios")?.d.now).toBe(50);
+    expect(o.now.inicio).toBe(50);
   });
   it("a low rating goes to the top of the bell", async () => {
     const db = testD1();
@@ -154,21 +156,46 @@ describe("metrics", () => {
     expect(vitalTone("INP", 600)).toBe("vermelho");
     expect(vitalTone("CLS", null)).toBe("cinza");
   });
-  it("overview reads the 28-day funnel against the goals and 28 days of bars", async () => {
+  it("overview: unique trips, form reach that never passes 100%, and 28 days of bars ending today", async () => {
     const db = testD1();
     db.sql.exec(
-      "INSERT INTO events (day, event, destino, via, n) VALUES ('2026-12-17', 'inicio', 'urubici', 'instagram', 10), ('2026-12-17', 'roteiro', 'urubici', 'instagram', 5), ('2026-12-17', 'pdf', 'urubici', 'instagram', 1), ('2026-12-05', 'roteiro', 'urubici', 'direto', 2)",
+      "INSERT INTO events (day, event, destino, via, n) VALUES ('2026-12-17', 'inicio', 'urubici', 'instagram', 10), ('2026-12-17', 'roteiro', 'urubici', 'instagram', 12), ('2026-12-17', 'pdf', 'urubici', 'instagram', 1)",
     );
+    db.sql.exec("INSERT INTO clicks (day, detail, destino, n) VALUES ('2026-12-17', 'tempo-1-2', 'urubici', 3), ('2026-12-17', 'hospedagem-booking', 'urubici', 1)");
     db.sql.exec("INSERT INTO feedback (created_at, destino, nota, via) VALUES ('2026-12-16', 'urubici', 5, 'tela'), ('2026-12-16', 'urubici', 4, 'pdf')");
+    // 02:30 UTC on the 18th is still the 17th in Brasília; NOW (12:00 UTC) is the 18th.
+    await recordTrip(db, { rid: RID, destino: "urubici", via: "instagram", summary: SUMMARY, places: [] }, new Date("2026-12-18T02:30:00Z"));
+    await recordTrip(db, { rid: "bbbbbb123456", destino: "urubici", via: "instagram", summary: SUMMARY, places: [] }, NOW);
+    await recordTripAction(db, { rid: RID, event: "pdf", destino: "urubici", places: [] }, NOW);
     const o = await overview(db, NOW);
-    expect(o.funnel28).toEqual({ inicio: 10, roteiro: 7, acao: 1 });
-    expect(o.kpis.find((k) => k.label === "Roteiros")).toMatchObject({ d: { now: 5, before: 2 } });
+    expect(o.today).toBe("2026-12-18");
+    expect(o.funnel28).toEqual({ inicio: 10, form: 3, roteiro: 2, kept: 1 });
+    expect(o.kpis.find((k) => k.label === "Roteiros")).toMatchObject({ d: { now: 2, before: 0 } });
     expect(o.perDay).toHaveLength(28);
-    // Closed days only: the last bar is yesterday, and today never enters a delta.
-    expect(o.perDay.at(-1)).toEqual({ day: "2026-12-17", roteiro: 5, pdf: 1 });
-    expect(o.byVia[0]).toMatchObject({ via: "instagram", roteiro: 5 });
+    expect(o.perDay.at(-1)).toEqual({ day: "2026-12-18", roteiro: 1, kept: 0, inicio: 0 });
+    expect(o.perDay.at(-2)).toEqual({ day: "2026-12-17", roteiro: 1, kept: 1, inicio: 10 });
+    // Yesterday (17th, Brasília) up to 09h, the hour of NOW in Brasília: the 02:30 UTC trip is 23h30 on the 17th, so out.
+    expect(o.now).toEqual({ inicio: 0, roteiro: 1, kept: 0, yesterdaySameHour: 0 });
+    expect(o.perHour).toHaveLength(24);
+    expect(o.perHour.at(-1)).toEqual({ hour: "2026-12-18T12", roteiro: 1, kept: 0 });
+    expect(o.perHour.find((h) => h.hour === "2026-12-18T02")).toEqual({ hour: "2026-12-18T02", roteiro: 1, kept: 1 });
+    expect(o.byDestino[0]).toMatchObject({ destino: "urubici", roteiro: 2, acao: 1 });
     expect(o.rating).toEqual({ avg: 4.5, n: 2 });
     expect((await recentFeedback(db)).map((f) => f.nota)).toEqual([4, 5]);
+  });
+  it("insights: the week, the share that keeps the PDF, channel and peak hour", () => {
+    const day = (d: number, roteiro: number, kept = 0) => ({ day: `2026-12-${String(d).padStart(2, "0")}`, roteiro, kept, inicio: roteiro });
+    const perDay = [day(14, 0), day(15, 2), day(16, 4), day(17, 0), day(18, 1), day(19, 3), day(20, 17), day(21, 27, 6)];
+    const text = insights(perDay, { topVia: { via: "instagram", n: 30 }, topDest: { destino: "bombinhas", n: 20 }, peakHour: { h: 10, n: 9 }, total7: 54 }, (id) => (id === "bombinhas" ? "Bombinhas" : id)).map((i) => i.text);
+    expect(text[0]).toBe("7 dias até hoje: 54 roteiros (semana anterior sem amostra para comparar).");
+    expect(text).toContain("6 de 54 roteiros dos últimos 7 dias viraram PDF ou compartilhamento (11%). Abaixo da meta de 15%.");
+    expect(text).toContain("Destino mais montado em 7 dias: Bombinhas (20 de 54).");
+    expect(text.at(-1)).toContain("das 10h às 11h");
+  });
+  it("brDay is the Brasília calendar day", () => {
+    expect(brDay(new Date("2026-12-22T02:59:00Z"))).toBe("2026-12-21");
+    expect(brDay(new Date("2026-12-22T03:00:00Z"))).toBe("2026-12-22");
+    expect(brDay(new Date("2026-12-22T12:00:00Z"), 1)).toBe("2026-12-21");
   });
 });
 

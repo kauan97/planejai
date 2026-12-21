@@ -2,6 +2,7 @@ import { recentTrips, tripsPerDay, tripTotals } from "@/admin/metrics";
 import { requireAdmin } from "@/admin/session";
 import { DESTINATION_IDS } from "@/data/destinations";
 import { AdminHeader } from "../AdminHeader";
+import { AutoRefresh } from "../AutoRefresh";
 import { H2, Icon, type IconName } from "../icons";
 import { BUDGET_LABEL, destName, hourLabel, monthLabel, num, pct } from "../labels";
 import { Pager } from "../Pager";
@@ -46,6 +47,10 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
         <h1 className="adm-h1">
           <Icon name="route" size={24} /> Roteiros criados
         </h1>
+        <AutoRefresh />
+        <p className="adm-meta">
+          O gráfico por dia, com os destaques, está em <a href="/admin/metricas">Métricas</a>.
+        </p>
         {totals && (
           <section className="adm-card">
             <H2 icon="calendar">Últimos 90 dias · cada roteiro uma vez</H2>

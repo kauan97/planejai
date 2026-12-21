@@ -70,6 +70,24 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 21/12/2026 (3): painel de métricas ao vivo, por dia de Brasília e com roteiros únicos
+
+- **Por que:** a tela Métricas mostrava 21 roteiros e 0 PDF; a tela Roteiros criados mostrava 44 e 6, e "Chegam ao roteiro" dava 105%. Havia três causas. Métricas parava ontem, em UTC. O evento "roteiro" conta versões e reaberturas. E a taxa dividia esses eventos pelos inícios, incluindo quem chegou por link compartilhado.
+- **Agora:**
+  - Janelas até hoje: "7 dias, com hoje" e "28 dias, com hoje". A tela se atualiza sozinha a cada 30 s enquanto está visível (`AutoRefresh.tsx`, também em Roteiros criados).
+  - Roteiros, PDF e compartilhamento vêm de `trips`, cada roteiro uma vez.
+  - "Chegam ao roteiro" = roteiros com o tempo do formulário (`clicks` `tempo-*`, um por formulário) ÷ inícios. Nunca passa de 100%.
+  - A tabela por canal segue em eventos, com o aviso.
+- **Dia de Brasília** (`src/app/api/day.ts`, `brDay`): todos os contadores diários (`events`, `clicks`, `place_hits`, `guide_votes`, `vitals`, `place_reports`, `feedback`, dedupe do sino) passam a gravar o dia de Brasília. Até 21/12/2026 gravavam em UTC.
+- **Gráfico "Roteiros criados por dia"** (`DailyChart.tsx`): roteiros únicos por dia, a parte que virou PDF ou compartilhamento e hoje listrado. Tem tooltip, tabela e destaques calculados em `insights()` (`metrics.ts`): hoje × média, melhor dia, semana × anterior (a partir de 10), % de PDF, canal, destino e horário de pico. Cores conferidas no validador de dataviz.
+- Nota: o canal "direto" domina em `trips` porque o navegador do Instagram muitas vezes não manda o referer. O `?via=` nos links da bio e dos stories é o que separa a origem.
+
+### 21/12/2026 (2): voz do radar revista pelo tech lead
+
+- **Respostas nos nossos posts:** sempre terminam com uma pergunta ligada ao assunto, em tom amigável e, quando couber, divertido. Substitui o "no máximo uma pergunta de volta" e o "sem pergunta de engajamento" de 19/12.
+- **Comentários em post alheio:** só em perfis de audiência grande; tem que soar como alguém que entende de viagem em SC, nunca como pergunta de leigo (o rascunho "e a mala de mão?" no post do E195-E2 foi o contraexemplo) nem como texto robotizado. Sem gancho para um comentário com conhecimento, não comenta.
+- Regras completas no guia de estilo de `docs/desenho-radar-instagram.md`. Falta podar `data/social/radar.json` pelos seguidores (o critério antigo era 5 a 80 mil).
+
 ### 21/12/2026: cadastro de negócios e INP medido na página certa (local, falta commit e deploy)
 
 - **Cadastre seu negócio** (pedido do tech lead depois do contato com um dono de pousadas em Bombinhas; desenho aprovado no chat): `/cadastre-seu-negocio`, `noindex` e fora do sitemap, link no rodapé. Todo tipo de negócio; o contato do responsável fica com consentimento e é apagado ao recusar ou em 12 meses. O painel ganhou `/admin/negocios` (aprovar, recusar, voltar para novos) e o sino avisa cada cadastro. Aprovar não publica nada: "cadastra os negócios aprovados" no Claude Code segue a rotina de [desenho-cadastro-negocios.md](desenho-cadastro-negocios.md) e dá o selo "Informações do estabelecimento" (`business-info.json` → tag `roteirosc:owner`). `/privacidade` ganhou a seção (atualizada em 21/12). Migrações novas: `0012_business_submissions` e `0013_admin_feed_negocio` (aplicadas só no D1 local; **no deploy, rodar `npx wrangler d1 migrations apply roteirosc --remote` antes**).

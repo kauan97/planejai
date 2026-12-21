@@ -6,6 +6,7 @@
  */
 import { DESTINATION_IDS, DESTINATIONS, type DestinationId } from "@/data/destinations";
 import { addFeed } from "../feed";
+import { brDay } from "@/app/api/day";
 
 export const TRIP_ID = /^[a-z0-9]{12}$/;
 export const PLACE_ID = /^[a-z0-9-]{1,80}$/;
@@ -81,7 +82,7 @@ const hour = (now: Date) => now.toISOString().slice(0, 13);
 
 async function hitPlaces(db: TripDb, destino: string, places: string[], kind: "roteiro" | "pdf", now: Date): Promise<void> {
   if (!places.length) return;
-  const day = now.toISOString().slice(0, 10);
+  const day = brDay(now);
   const stmts = places.map((p) => db.prepare(PLACE_HIT).bind(day, destino, p, kind));
   // One round trip when the binding has batch (D1); one by one otherwise (tests).
   if (db.batch) await db.batch(stmts);

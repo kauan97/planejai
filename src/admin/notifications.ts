@@ -8,11 +8,12 @@
  */
 import { commentCounts } from "./ig-comments";
 import type { D1Db } from "./store";
+import { brDay } from "@/app/api/day";
 
 export type BellKind = "entrega" | "comentario" | "avaliacao" | "curtida" | "reporte" | "marco" | "resumo" | "saude" | "negocio";
 export type BellItem = { key: string; kind: BellKind; title: string; detail?: string; at: string; count?: number; low?: boolean };
 
-const yesterday = (now: Date) => new Date(now.getTime() - 86_400_000).toISOString().slice(0, 10);
+const yesterday = (now: Date) => brDay(now, 1);
 
 export async function loadBell(db: D1Db, now: Date): Promise<BellItem[]> {
   const items: BellItem[] = [];

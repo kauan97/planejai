@@ -2,6 +2,7 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { D1 } from "../evento/event";
 import { addFeed, cityName, today } from "../feed";
 import { readReport, REPORT_PRUNE, REPORT_UPSERT } from "./report";
+import { brDay } from "@/app/api/day";
 
 /** "Este lugar fechou ou está errado?": adds 1 to today's count for the place (place_reports). */
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ export async function POST(request: Request): Promise<Response> {
   try {
     const db = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;
     if (db) {
-      await db.prepare(REPORT_UPSERT).bind(new Date().toISOString().slice(0, 10), report.destino, report.place, report.kind).run();
+      await db.prepare(REPORT_UPSERT).bind(brDay(), report.destino, report.place, report.kind).run();
       if (Math.random() < 0.01) await db.prepare(REPORT_PRUNE).bind().run();
       const what = { closed: "fechou", hours: "horário errado", location: "lugar errado no mapa", wrong: "informação errada" }[report.kind];
       await addFeed(db, { kind: "reporte", dedupe: `reporte:${today()}:${report.destino}:${report.place}:${report.kind}`, title: `Reporte: ${what}`, detail: `${report.place.replace(/-/g, " ")} (${cityName(report.destino)})`, href: "/admin/interacoes#reportes" });

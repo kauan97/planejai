@@ -4,6 +4,7 @@
  * it unseen again.
  */
 import { DESTINATIONS } from "@/data/destinations";
+import { brDay } from "@/app/api/day";
 
 export type FeedKind = "avaliacao" | "curtida" | "reporte" | "marco" | "negocio";
 
@@ -30,7 +31,7 @@ export async function addFeed(
   }
 }
 
-export const today = (now = new Date()) => now.toISOString().slice(0, 10);
+export const today = (now = new Date()) => brDay(now);
 
 /** "florianopolis" → "Floripa", for bell titles (stored text, so it is resolved at write time). */
 export const cityName = (id: string) => (id in DESTINATIONS ? DESTINATIONS[id as keyof typeof DESTINATIONS].shortName : id);
