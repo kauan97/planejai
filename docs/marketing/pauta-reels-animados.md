@@ -69,6 +69,8 @@ As notas são estimativas, porque a busca não trouxe dado de demanda. Para medi
 - Sem "comente BETO que eu mando": é a automação de DM que já recusamos.
 - **Produzido em 18/12/2026:** `docs/marketing/posts/reels/video-03-beto-carrero/` (final, 44 s). Evolui o template do 02: 1º quadro = capa já em movimento, "errado × certo" em cada erro e fim que emenda no começo.
 
+**Minissérie "Bombinhas sem erro" (20/12/2026, depois do viral do reel 06):** o ep. 1 é o reel 09 (TPA 24 h, postado à mão em 20/12). O ep. 2 é o reel 10, "ver peixe sem barco" (21/12, 19h). O ep. 3 é "onde ficar em Bombinhas". Cada episódio fecha com "Amanhã: <próximo ep.>". O "Floripa sem carro" (3) fica para terça, 22/12. O tema 10 da lista acima foi absorvido pela série.
+
 **Assunto em alta (17/12/2026):** quando outras páginas repercutirem uma notícia, entramos com o conteúdo que não envelhece e em formato rápido (carrossel), sem trocar a fila dos reels. O primeiro foi a balneabilidade do IMA (`docs/marketing/posts/carrosseis/balneabilidade/`).
 
 **Reservas:** a trilha curta de Bombinhas; chegar cedo à praia lotada (precisa de fonte); cerveja em Blumenau sem dirigir. Serra com neve e baleia-franca ficam para a janela de inverno.
