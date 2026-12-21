@@ -49,7 +49,8 @@ export const vitalTone = (metric: string, v: number | null) => {
 type Row = Record<string, unknown>;
 const all = async <T = Row>(db: D1Db, sql: string, ...args: unknown[]) => (await db.prepare(sql).bind(...args).all<T>()).results;
 
-export type DayPoint = { day: string; roteiro: number; kept: number; inicio: number };
+/** `acessos`: page loads (one TTFB beacon per landing in `vitals`, unsampled; navigation inside the app does not count). */
+export type DayPoint = { day: string; acessos: number; roteiro: number; kept: number; inicio: number };
 /** One hour of the last 24, as its UTC `created_hour` ("2026-12-21T13"). */
 export type HourPoint = { hour: string; roteiro: number; kept: number };
 export type Insight = { icon: "chart" | "star" | "clock" | "share" | "pin" | "file"; text: string };
@@ -59,7 +60,7 @@ export type Overview = {
   sinceTrips: string | null;
   lastEventDay: string | null;
   /** So far today (Brasília): starts, unique itineraries, PDF or share; and yesterday up to the same hour. */
-  now: { inicio: number; roteiro: number; kept: number; yesterdaySameHour: number };
+  now: { acessos: number; inicio: number; roteiro: number; kept: number; yesterdaySameHour: number };
   /** The last 24 hours, oldest first: where a post's effect shows the same day. */
   perHour: HourPoint[];
   kpis: { label: string; d: Delta }[];
@@ -150,12 +151,15 @@ export async function overview(db: D1Db, now: Date, destName?: (id: string) => s
     { label: "Curtidas em guias", d: delta(likes[0]?.recent ?? 0, likes[0]?.prev ?? 0) },
   ];
   const startRows = await all<{ day: string; n: number }>(db, "SELECT day, SUM(n) AS n FROM events WHERE event = 'inicio' AND day > ?1 AND day <= ?2 GROUP BY day", d28, today);
+  const loadRows = await all<{ day: string; n: number }>(db, "SELECT day, SUM(n) AS n FROM vitals WHERE metric = 'TTFB' AND day > ?1 AND day <= ?2 GROUP BY day", d28, today);
   const perDay: DayPoint[] = [];
   for (let i = 27; i >= 0; i--) {
     const day = daysAgo(now, i);
     const t = trips.find((r) => r.day === day);
-    perDay.push({ day, roteiro: t?.roteiro ?? 0, kept: t?.kept ?? 0, inicio: startRows.find((r) => r.day === day)?.n ?? 0 });
+    perDay.push({ day, acessos: loadRows.find((r) => r.day === day)?.n ?? 0, roteiro: t?.roteiro ?? 0, kept: t?.kept ?? 0, inicio: startRows.find((r) => r.day === day)?.n ?? 0 });
   }
+  const sumLoads = (from: string, to: string) => perDay.filter((d) => d.day > from && d.day <= to).reduce((a, d) => a + d.acessos, 0);
+  kpis.unshift({ label: "Acessos", d: delta(sumLoads(d7, today), sumLoads(d14, d7)) });
   const top = <T>(sql: string) => db.prepare(sql).bind(d7).first<T>();
   const topVia = await top<{ via: string; n: number }>(`SELECT via, COUNT(*) AS n FROM trips WHERE ${TRIP_DAY} > ?1 GROUP BY via ORDER BY n DESC LIMIT 1`);
   const topDest = await top<{ destino: string; n: number }>(`SELECT destino, COUNT(*) AS n FROM trips WHERE ${TRIP_DAY} > ?1 GROUP BY destino ORDER BY n DESC LIMIT 1`);
@@ -203,7 +207,7 @@ export async function overview(db: D1Db, now: Date, destName?: (id: string) => s
     today,
     sinceTrips: since?.h ?? null,
     lastEventDay: last?.d ?? null,
-    now: { inicio: e("inicio").today, roteiro: todayPoint.roteiro, kept: todayPoint.kept, yesterdaySameHour: ySame?.n ?? 0 },
+    now: { acessos: todayPoint.acessos, inicio: e("inicio").today, roteiro: todayPoint.roteiro, kept: todayPoint.kept, yesterdaySameHour: ySame?.n ?? 0 },
     perHour,
     kpis,
     funnel28: { inicio: e("inicio").m28, form: form?.n ?? 0, roteiro: sumTrips(d28, today, "roteiro"), kept: sumTrips(d28, today, "kept") },

@@ -163,6 +163,10 @@ describe("metrics", () => {
     );
     db.sql.exec("INSERT INTO clicks (day, detail, destino, n) VALUES ('2026-12-17', 'tempo-1-2', 'urubici', 3), ('2026-12-17', 'hospedagem-booking', 'urubici', 1)");
     db.sql.exec("INSERT INTO feedback (created_at, destino, nota, via) VALUES ('2026-12-16', 'urubici', 5, 'tela'), ('2026-12-16', 'urubici', 4, 'pdf')");
+    // Page loads = TTFB beacons; LCP of the same load must not count twice.
+    db.sql.exec(
+      "INSERT INTO vitals (day, metric, page, device, upto, n) VALUES ('2026-12-17', 'TTFB', 'home', 'celular', 400, 5), ('2026-12-17', 'TTFB', 'guia', 'computador', 800, 2), ('2026-12-17', 'LCP', 'home', 'celular', 2000, 6), ('2026-12-18', 'TTFB', 'home', 'celular', 200, 3), ('2026-12-08', 'TTFB', 'home', 'celular', 200, 4)",
+    );
     // 02:30 UTC on the 18th is still the 17th in Brasília; NOW (12:00 UTC) is the 18th.
     await recordTrip(db, { rid: RID, destino: "urubici", via: "instagram", summary: SUMMARY, places: [] }, new Date("2026-12-18T02:30:00Z"));
     await recordTrip(db, { rid: "bbbbbb123456", destino: "urubici", via: "instagram", summary: SUMMARY, places: [] }, NOW);
@@ -171,11 +175,12 @@ describe("metrics", () => {
     expect(o.today).toBe("2026-12-18");
     expect(o.funnel28).toEqual({ inicio: 10, form: 3, roteiro: 2, kept: 1 });
     expect(o.kpis.find((k) => k.label === "Roteiros")).toMatchObject({ d: { now: 2, before: 0 } });
+    expect(o.kpis[0]).toMatchObject({ label: "Acessos", d: { now: 10, before: 4 } });
     expect(o.perDay).toHaveLength(28);
-    expect(o.perDay.at(-1)).toEqual({ day: "2026-12-18", roteiro: 1, kept: 0, inicio: 0 });
-    expect(o.perDay.at(-2)).toEqual({ day: "2026-12-17", roteiro: 1, kept: 1, inicio: 10 });
+    expect(o.perDay.at(-1)).toEqual({ day: "2026-12-18", acessos: 3, roteiro: 1, kept: 0, inicio: 0 });
+    expect(o.perDay.at(-2)).toEqual({ day: "2026-12-17", acessos: 7, roteiro: 1, kept: 1, inicio: 10 });
     // Yesterday (17th, Brasília) up to 09h, the hour of NOW in Brasília: the 02:30 UTC trip is 23h30 on the 17th, so out.
-    expect(o.now).toEqual({ inicio: 0, roteiro: 1, kept: 0, yesterdaySameHour: 0 });
+    expect(o.now).toEqual({ acessos: 3, inicio: 0, roteiro: 1, kept: 0, yesterdaySameHour: 0 });
     expect(o.perHour).toHaveLength(24);
     expect(o.perHour.at(-1)).toEqual({ hour: "2026-12-18T12", roteiro: 1, kept: 0 });
     expect(o.perHour.find((h) => h.hour === "2026-12-18T02")).toEqual({ hour: "2026-12-18T02", roteiro: 1, kept: 1 });
@@ -184,7 +189,7 @@ describe("metrics", () => {
     expect((await recentFeedback(db)).map((f) => f.nota)).toEqual([4, 5]);
   });
   it("insights: the week, the share that keeps the PDF, channel and peak hour", () => {
-    const day = (d: number, roteiro: number, kept = 0) => ({ day: `2026-12-${String(d).padStart(2, "0")}`, roteiro, kept, inicio: roteiro });
+    const day = (d: number, roteiro: number, kept = 0) => ({ day: `2026-12-${String(d).padStart(2, "0")}`, acessos: 0, roteiro, kept, inicio: roteiro });
     const perDay = [day(14, 0), day(15, 2), day(16, 4), day(17, 0), day(18, 1), day(19, 3), day(20, 17), day(21, 27, 6)];
     const text = insights(perDay, { topVia: { via: "instagram", n: 30 }, topDest: { destino: "bombinhas", n: 20 }, peakHour: { h: 10, n: 9 }, total7: 54 }, (id) => (id === "bombinhas" ? "Bombinhas" : id)).map((i) => i.text);
     expect(text[0]).toBe("7 dias até hoje: 54 roteiros (semana anterior sem amostra para comparar).");

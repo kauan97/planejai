@@ -80,7 +80,7 @@ export default async function Metricas() {
         )}
 
         <p className="adm-verdict">
-          Hoje até agora: <strong>{num(o.now.roteiro)}</strong> roteiros{" "}
+          Hoje até agora: <strong>{num(o.now.acessos)}</strong> acessos · <strong>{num(o.now.roteiro)}</strong> roteiros{" "}
           <span className="adm-meta">(ontem até esta hora: {num(o.now.yesterdaySameHour)})</span> · <strong>{num(o.now.kept)}</strong> PDF ou compartilhamento · {num(o.now.inicio)} inícios
         </p>
         <section className="adm-card">

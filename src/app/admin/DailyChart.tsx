@@ -7,7 +7,7 @@ import { dayLabel } from "./labels";
 const MIN_DAYS = 14;
 
 export function visibleDays(perDay: DayPoint[]): DayPoint[] {
-  const first = perDay.findIndex((d) => d.roteiro > 0 || d.inicio > 0);
+  const first = perDay.findIndex((d) => d.roteiro > 0 || d.inicio > 0 || d.acessos > 0);
   const from = first < 0 ? perDay.length - MIN_DAYS : Math.min(first, perDay.length - MIN_DAYS);
   return perDay.slice(Math.max(0, from));
 }
@@ -26,7 +26,7 @@ export function dayBars(perDay: DayPoint[]): Bar[] {
     roteiro: d.roteiro,
     kept: d.kept,
     partial: i === last,
-    readout: `${dayLabel(d.day)}${i === last ? " (hoje, até agora)" : ""}: ${n(d.roteiro, "roteiro", "roteiros")} · ${d.kept} PDF ou compart. · ${n(d.inicio, "início", "inícios")}`,
+    readout: `${dayLabel(d.day)}${i === last ? " (hoje, até agora)" : ""}: ${n(d.acessos, "acesso", "acessos")} · ${n(d.roteiro, "roteiro", "roteiros")} · ${d.kept} PDF ou compart. · ${n(d.inicio, "início", "inícios")}`,
   }));
 }
 
@@ -86,6 +86,7 @@ export function DailyChart({ perDay, perHour, insights }: { perDay: DayPoint[]; 
           <thead>
             <tr>
               <th>Dia</th>
+              <th>Acessos</th>
               <th>Inícios</th>
               <th>Roteiros</th>
               <th>PDF/compart.</th>
@@ -98,6 +99,7 @@ export function DailyChart({ perDay, perHour, insights }: { perDay: DayPoint[]; 
                   {dayLabel(d.day)}
                   {i === 0 ? " (hoje)" : ""}
                 </td>
+                <td>{d.acessos}</td>
                 <td>{d.inicio}</td>
                 <td>{d.roteiro}</td>
                 <td>{d.kept}</td>
@@ -106,7 +108,7 @@ export function DailyChart({ perDay, perHour, insights }: { perDay: DayPoint[]; 
           </tbody>
         </table>
       </details>
-      <p className="adm-meta">Cada roteiro conta uma vez, na hora e no dia de Brasília em que foi criado.</p>
+      <p className="adm-meta">Cada roteiro conta uma vez, na hora e no dia de Brasília em que foi criado. Acesso = página carregada (entrada no site), sem contar a navegação dentro do app.</p>
     </>
   );
 }

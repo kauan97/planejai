@@ -15,6 +15,20 @@ for (const [week, e] of byWeek) {
   const [i, r, p, c, b] = ["inicio", "roteiro", "pdf", "compartilhar", "reserva"].map((k) => e[k] ?? 0);
   console.log(`${week}  ${String(i).padStart(6)}  ${String(r).padStart(7)}  ${String(p).padStart(3)}  ${String(c).padStart(8)}  ${String(b).padStart(7)}   ${pct(r, i).padStart(14)}  ${pct(p + c, r).padStart(20)}`);
 }
+// Page loads per day (one TTFB beacon per landing in `vitals`, unsampled), last 7 Brasília days with today.
+const brDayAgo = (i) => new Date(Date.now() - 3 * 3600_000 - i * 86_400_000).toISOString().slice(0, 10);
+const first7 = brDayAgo(6);
+const loads = new Map(run(`SELECT day, SUM(n) AS n FROM vitals WHERE metric = 'TTFB' AND day >= '${first7}' GROUP BY day`).map((r) => [r.day, r.n]));
+const daily = new Map(run(`SELECT day, SUM(CASE WHEN event='inicio' THEN n END) AS inicio, SUM(CASE WHEN event IN ('pdf','compartilhar') THEN n END) AS acao FROM events WHERE day >= '${first7}' GROUP BY day`).map((r) => [r.day, r]));
+const tripsDay = new Map(run(`SELECT date(created_hour || ':00:00', '-3 hours') AS day, COUNT(*) AS n FROM trips WHERE created_hour >= strftime('%Y-%m-%dT%H', 'now', '-8 day') GROUP BY day`).map((r) => [r.day, r.n]));
+console.log("\nÚltimos 7 dias, com hoje (acesso = página carregada; navegação dentro do app não conta):");
+console.log("Dia         acessos  início  roteiros  PDF/compart.");
+for (let i = 6; i >= 0; i--) {
+  const day = brDayAgo(i);
+  const d = daily.get(day);
+  console.log(`${day}  ${String(loads.get(day) ?? 0).padStart(7)}  ${String(d?.inicio ?? 0).padStart(6)}  ${String(tripsDay.get(day) ?? 0).padStart(8)}  ${String(d?.acao ?? 0).padStart(12)}${i === 0 ? "  (hoje, parcial)" : ""}`);
+}
+
 console.log("\nÚltimos 28 dias, por origem (via):");
 for (const r of run(`SELECT via, SUM(CASE WHEN event='inicio' THEN n END) AS inicio, SUM(CASE WHEN event='roteiro' THEN n END) AS roteiro, SUM(CASE WHEN event IN ('pdf','compartilhar') THEN n END) AS pdf_compart FROM events WHERE day >= date('now','-28 day') GROUP BY via ORDER BY roteiro DESC`))
   console.log(`${r.via.padEnd(24)} início ${r.inicio ?? 0}  roteiro ${r.roteiro ?? 0}  PDF/compart. ${r.pdf_compart ?? 0}`);
