@@ -70,6 +70,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 20/12/2026 (5): "Baixar PDF" mudo no navegador do Instagram (deploy feito)
+
+- **Bug (prod):** no navegador interno do Instagram, do Facebook e do TikTok, `window.print()` não faz nada: o botão mostrava "Preparando PDF…" e voltava, sem aviso. Achado pelos números do viral: 17 roteiros e 0 PDF em 20/12, quase todos vindos do app (o tech lead reproduziu no iPhone).
+- **Correção:** `roteiro/in-app.ts` detecta o app pelo user agent. Nesse caso, "Baixar PDF" mostra um aviso: no iPhone, "⋯ → abrir no navegador"; no Android, o botão "Abrir no Chrome" (link `intent://`). Os dois têm "Copiar link do roteiro". Os textos estão nos dois dicionários. O evento novo `pdf-app` mede quantos esbarram nisso. Testes em `in-app.test.ts`; `qa:layout` 600/600; conferido em produção com o user agent do Instagram (iOS e Android, PT e ES).
+
 ### 20/12/2026 (4): reel 06 viralizou; comentários de um post sem prints (local, falta commit)
 
 - O reel 06 (TPA) passou de 25 mil visualizações no dia. Houve 38 comentários, todos já respondidos à mão, e o radar confirmou 0 pendentes. Para aproveitar a onda: sequência de 4 Stories (o reel, um teste, a resposta com a caixa de perguntas e o link `?via=ig-story-tpa`), com artes em `docs/marketing/posts/reels/video-06-tpa-bombinhas/stories/`. O reel do Pomerode fica amanhã, como prometido, e um reel de resposta a um comentário de Bombinhas entra como 2º post.

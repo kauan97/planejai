@@ -695,6 +695,33 @@
   }
 }
 
+/* "Baixar PDF" inside Instagram/Facebook/TikTok, whose browsers ignore print (Actions.tsx, in-app.ts). */
+.inAppBox {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.inAppBox[hidden] {
+  display: none;
+}
+
+.inAppBox p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.inAppRow {
+  display: grid;
+  gap: 8px;
+}
+
 /*
  * The edit note: a card over the page, just above the bar (tech lead, 13/12/2026). It takes no room, so the left column
  * never shrinks or scrolls for it, and it slides in from the left to be noticed. The status region stays in the DOM.

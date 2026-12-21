@@ -11,6 +11,7 @@ import {
   shortShareUrl,
 } from "./short-link";
 import { shareQuery } from "@/prototype/share-query";
+import { chromeIntent, inAppBrowser, type InApp } from "./in-app";
 
 /**
  * The link others get: "só para ver" (ver=1), without this device's saved-trip id, through /r so the
@@ -49,6 +50,9 @@ export function Actions({
   const [menu, setMenu] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [waUrl, setWaUrl] = useState<string | null>(null);
+  // Inside Instagram, Facebook or TikTok window.print() is ignored: the button explains instead (in-app.ts).
+  const [inApp, setInApp] = useState<InApp | null>(null);
+  const [ownCopied, setOwnCopied] = useState(false);
   const A = useI18n().t.actions;
   // "Baixar PDF" is the print dialog: counted on beforeprint, so Ctrl+P / the browser menu count too.
   useEffect(() => {
@@ -60,6 +64,12 @@ export function Actions({
   // Short link + QR code first (max ~1.5 s), then the print dialog once the layout has painted.
   const printPdf = async () => {
     if (preparing) return;
+    const app = inAppBrowser(navigator.userAgent);
+    if (app) {
+      if (!inApp) track("pdf-app", destinoNow());
+      setInApp(app);
+      return;
+    }
     setPreparing(true);
     signalEngaged("pdf");
     await prepareShortLink();
@@ -104,6 +114,13 @@ export function Actions({
       setMenu(false);
       shareBtn.current?.focus({ preventScroll: true });
     }, 1500);
+  };
+
+  // The person's own link (with this device's state), to paste in the phone's browser.
+  const copyOwn = async () => {
+    await navigator.clipboard.writeText(window.location.href).catch(() => {});
+    setOwnCopied(true);
+    setTimeout(() => setOwnCopied(false), 2500);
   };
 
   return (
@@ -169,6 +186,25 @@ export function Actions({
         )}
       </div>
       <p className={s.printHint}>{A.printHint}</p>
+      <div className={s.inAppBox} role="status" hidden={!inApp}>
+        {inApp && (
+          <>
+            <strong>{A.inAppTitle(inApp.app)}</strong>
+            <p>{inApp.android ? A.inAppAndroid : A.inAppIos}</p>
+            <div className={s.inAppRow}>
+              {inApp.android && (
+                <a className={s.btn} href={chromeIntent(window.location.href)}>
+                  {A.openChrome}
+                </a>
+              )}
+              <button type="button" className={s.btnSoft} onClick={copyOwn} aria-live="polite">
+                {ownCopied ? icons.check : icons.share}
+                {ownCopied ? A.ownCopied : A.copyOwn}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }

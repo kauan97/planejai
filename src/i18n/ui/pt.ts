@@ -782,6 +782,12 @@ export const ui = {
     copying: "Criando o link…",
     whatsapp: "Enviar no WhatsApp",
     printHint: "Para o PDF: em “Impressora”, escolha “Salvar como PDF”.",
+    inAppTitle: (app: string) => `O navegador do ${app} não baixa PDF`,
+    inAppIos: "Toque em ⋯ no canto de cima e escolha abrir no navegador. Lá, toque em “Baixar PDF” de novo.",
+    inAppAndroid: "Abra o roteiro no Chrome e toque em “Baixar PDF” de novo.",
+    openChrome: "Abrir no Chrome",
+    copyOwn: "Copiar link do roteiro",
+    ownCopied: "Copiado: cole no navegador",
   },
   save: {
     saved: "Salva neste aparelho ·",
