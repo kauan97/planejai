@@ -38,6 +38,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - `.cache/overture/`: linhas do Overture por release. `npm run data:overture -- --dest=<id> --release=2026-11-18.0` refaz (precisa de rede).
 - `.cache/qa/`: prints do QA; `npm run qa:journey` refaz.
 - `.cache/enrich/` e `.cache/review/`: lotes do preenchimento por IA, já aplicados em `data/<destino>/drafts/`.
+- `.cache/video/`: os scripts dos reels e carrosséis (`anim/*.mjs`, `engine.mjs`, `gemini-tts.mjs`), o cache de voz da Gemini (`voice-cache/`, evita gastar a cota de 10 falas/dia), os clipes baixados e os MP4 (os `docs/marketing/posts/reels/*/*.mp4` também ficam fora). **Para produzir reel em outro PC, copie a pasta à mão** (sem `tmp*/`, `out/` e `node_modules/`; `cd .cache/video && npm install` recria). `keys.mjs` tem as chaves da Gemini e do Pixabay: copie por canal privado, nunca pelo git.
 - Memórias do Claude (`~/.claude/projects/...`) e a transcrição da sessão: ficam na máquina; o conteúdo relevante está na seção 14.
 
 ### 1.3 Primeira mensagem sugerida numa sessão nova
