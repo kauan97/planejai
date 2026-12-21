@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { track } from "../../(app)/_ui/track";
 import s from "../../(app)/prototipo.module.css";
 
 /**
@@ -231,6 +232,8 @@ export function BusinessForm({ cities }: { cities: City[] }) {
       const res = await fetch("/api/negocio", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify(body) });
       const next: State = res.ok ? "sent" : res.status === 400 ? "invalid" : res.status === 429 ? "full" : "failed";
       setState(next);
+      // One anonymous count per business sent, with where the visit came from (via): the bio, a story, WhatsApp...
+      if (next === "sent") track("negocio", "-", String(Date.now()));
       if (next !== "sent") requestAnimationFrame(() => message.current?.scrollIntoView({ block: "center" }));
     } catch {
       setState("failed");

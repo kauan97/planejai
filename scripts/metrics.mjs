@@ -88,6 +88,12 @@ console.log("\nGuias visitados vindos do Instagram (28 dias):");
 if (guides.length === 0) console.log("  nenhum ainda");
 else for (const r of guides) console.log(`  ${r.via.padEnd(24)} ${r.n}`);
 
+// "Cadastre seu negócio" sent, by where the visit came from (event "negocio", 21/12/2026). The data itself is in /admin/negocios.
+const businesses = run(`SELECT via, SUM(n) AS n FROM events WHERE event='negocio' AND day >= date('now','-28 day') GROUP BY via ORDER BY n DESC`);
+console.log("\nNegócios cadastrados, por origem (28 dias):");
+if (businesses.length === 0) console.log("  nenhum ainda");
+else for (const r of businesses) console.log(`  ${r.via.padEnd(24)} ${r.n}`);
+
 // Core Web Vitals in the field (table vitals, 16/12/2026): p75 per page type and device in 28 days, the number Google
 // ranks by, and the share of page loads within Google's "good". The p75 is the upper bound of its bucket ("≤ 2500").
 // Targets (CLAUDE.md): LCP < 2000 ms, INP < 200 ms, CLS < 0.05.
