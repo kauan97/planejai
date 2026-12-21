@@ -8,7 +8,7 @@
   "queryAlvo": "dicas de viagem para florianópolis",
   "capa": "praia-dos-ingleses",
   "publicadoEm": "2026-12-01",
-  "revisadoEm": "2026-12-12",
+  "revisadoEm": "2026-12-21",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -29,6 +29,46 @@
       "nome": "Código de Trânsito Brasileiro, art. 64 (redação da Lei 14.071/2020): transporte de crianças",
       "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
       "consultadoEm": "2026-12-01"
+    },
+    {
+      "nome": "NSC Total, com informações do CBMSC: o que significa cada bandeira nas praias de SC (23/01/2024)",
+      "url": "https://www.nsctotal.com.br/?p=7062583",
+      "consultadoEm": "2026-12-21"
+    },
+    {
+      "nome": "NSC Total: bandeiras dos postos de guarda-vidas em SC (19/02/2025)",
+      "url": "https://www.nsctotal.com.br/?p=7427368",
+      "consultadoEm": "2026-12-21"
+    },
+    {
+      "nome": "NSC Total, com orientações do CBMSC: corrente de retorno (26/01/2026)",
+      "url": "https://www.nsctotal.com.br/?p=7791880",
+      "consultadoEm": "2026-12-21"
+    },
+    {
+      "nome": "CBMSC: Relatório Estação Verão 2024-25",
+      "url": "https://documentoscbmsc.cbm.sc.gov.br/uploads/0b63a4510c59ea12a8176d67549d89b5.pdf",
+      "consultadoEm": "2026-12-21"
+    },
+    {
+      "nome": "Sobrasa: Lesões por águas-vivas, recomendação (2017)",
+      "url": "https://sobrasa.org/new_sobrasa/arquivos/recomendacoes/LESOES%20POR%20AGUAS-VIVAS_Recomendacao_SOBRASA.pdf",
+      "consultadoEm": "2026-12-21"
+    },
+    {
+      "nome": "Florianópolis: Lei Complementar 774/2025 (equipamento sonoro nas praias); multa pelo Código de Posturas, Lei 1.224/1974; churrasqueira na areia, Lei 9.421/2013",
+      "url": "https://diariomunicipal.sc.gov.br/arquivosbd/atos/2025/06/1749159687_lei_complementar_n._774_de_04_de_junho_de_2025..pdf",
+      "consultadoEm": "2026-12-21"
+    },
+    {
+      "nome": "Florianópolis: Decreto 29.014/2026 (cães nas praias)",
+      "url": "https://www.legisweb.com.br/legislacao/?id=491558",
+      "consultadoEm": "2026-12-21"
+    },
+    {
+      "nome": "Código de Trânsito Brasileiro, art. 181, VIII e XX: estacionamento proibido",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
+      "consultadoEm": "2026-12-21"
     }
   ],
   "resumo": [
@@ -77,6 +117,11 @@
         "O boletim de balneabilidade do IMA nos favoritos: a coleta é semanal no verão e menos frequente no resto do ano, então confira a data da última coleta.",
         "Para dia de chuva, um plano B coberto no Centro: Mercado Público e museus em volta da Praça XV."
       ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Na praia: bandeiras, água-viva e o que dá multa",
+      "md": "Antes de entrar no mar, olhe a bandeira do posto de guarda-vidas. Confira de novo ao longo do dia:\n\n- **Verde:** risco baixo, mas não é risco zero; entre com cautela.\n- **Amarela:** risco médio.\n- **Vermelha:** alto risco; evite o banho.\n- **Lilás,** sempre abaixo da bandeira do mar: tem água-viva.\n- **Preta:** o posto está sem guarda-vidas naquele horário.\n\nFique perto do posto. Na temporada 2024-25, 19 das 25 mortes no mar em Santa Catarina foram em área sem guarda-vidas. Se a corrente de retorno puxar você para o fundo, não nade contra ela: nade paralelo à praia, ou flutue e acene para o guarda-vidas.\n\n**Água-viva.** Se queimar, saia da água e lave com bastante água do mar. Nunca use água doce, nem esfregue toalha ou areia. Urina, álcool e refrigerante também não servem. Depois, procure o posto de guarda-vidas. Atenção com as crianças na areia: a água-viva queima mesmo morta. A caravela, de flutuador roxo-azulado e tentáculos de vários metros, causa os acidentes mais graves; não toque. Falta de ar ou chiado no peito é urgência: ligue 193.\n\n**O que dá multa em Florianópolis:**\n\n- **Caixa de som** ou qualquer equipamento sonoro na praia e nas ruas de acesso, salvo evento autorizado: multa, e o aparelho pode ser apreendido.\n- **Churrasqueira na faixa de areia:** primeiro advertência, depois multa, com apreensão se repetir.\n- **Cachorro na areia:** proibido. A exceção são trechos do Campeche e dos Ingleses, antes das 9h e depois das 17h, com coleira, vacina em dia e tutor maior de 18 anos.\n- **Carro na calçada ou na faixa de pedestre:** infração grave, com 5 pontos na carteira, e o carro pode ser removido. Vaga de idoso ou PcD sem credencial é gravíssima, com 7 pontos."
     },
     {
       "tipo": "cta",

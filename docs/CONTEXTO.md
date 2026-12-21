@@ -70,6 +70,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 21/12/2026 (9): reels de temporada "Dá multa?" e água-viva (roteiros v2, falta animar)
+
+- **Pauta (tech lead):** virais de temporada, muito dinâmicos e informativos, que gerem envio, salvamento e comentário. A "polêmica" que vale é a verdadeira (lei, multa, o que o turista não sabe), nunca a fabricada. Os revisores (`social-strategist` e `travel-critic`) cortaram Réveillon (programação 2026/27 ainda não oficial), trânsito, outras taxas de turista, drone e guarda-sol por falta de fonte.
+- **Reel 11, "Dá multa?" 1** (sex 26/12, 19h): caixa de som (LC 774/2025 de Floripa, multa de até R$ 700 e/ou apreensão; Itapema também), cachorro (Decreto 29.014/2026: só trechos do Campeche e dos Ingleses, antes das 9h ou depois das 17h), churrasqueira (Lei 9.421/2013, escala conferida no texto) e carro na calçada ou vaga de idoso (CTB, art. 181). BC só na legenda, com a condição do sossego (decreto não aberto).
+- **Reel 12, água-viva e bandeiras** (sáb 27/12, 19h): primeiros socorros pela Sobrasa (água do mar, nunca doce), as 5 bandeiras, caravela, 193 e "19 das 25 mortes em área sem guarda-vidas" (CBMSC 2024-25). Vinagre fora da voz (contraindicado na caravela), com resposta pronta. Anuncia o 13: Ilha do Campeche.
+- **Achados da pesquisa:** o "Decreto 21.332/2020" do cachorro, citado pela imprensa, não existe; a multa de R$ 7,6 mil em BC não tem fonte; o RBAC-E 94 de drone foi revogado (RBAC 100, Res. ANAC 805 e 806/2026).
+- **Guia:** bloco "Na praia: bandeiras, água-viva e o que dá multa" em `content/florianopolis/dicas.json`, sem valores de multa (o teste de conteúdo barra "R$" seguido de número; os valores ficam no reel, com a lei).
+- **Falta:** voz e animação no PC com `.cache/video/` (a caixinha de som é o fio condutor do 11), quadros pelos dois revisores antes do render, `post.json` e `social stage`. Roteiros, fontes, legenda e 1º comentário em `docs/marketing/posts/reels/video-11-da-multa/` e `video-12-agua-viva-bandeiras/`.
+
 ### 21/12/2026 (8): 1º comentário com o link da bio em todo post
 
 - **Pedido do tech lead:** sempre ter o link no 1º comentário. Link em comentário e em legenda não é clicável no Instagram; link clicável no reel só na assinatura paga Meta One (fora da regra de ferramentas pagas). Então o comentário aponta para a bio e escreve `roteirosc.com.br/ig` por extenso, na 1ª linha, com a pergunta de engajamento depois.
