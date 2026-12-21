@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
 import { track } from "../_ui/track";
@@ -54,9 +55,14 @@ export function Actions({
   const [inApp, setInApp] = useState<InApp | null>(null);
   const [ownCopied, setOwnCopied] = useState(false);
   const A = useI18n().t.actions;
-  // "Baixar PDF" is the print dialog: counted on beforeprint, so Ctrl+P / the browser menu count too.
+  // The tap on "Baixar PDF" counts as a PDF, even where the app's browser cannot print (tech lead, 20/12/2026);
+  // beforeprint counts only Ctrl+P / the browser menu, so the button's own dialog is not counted twice.
+  const fromButton = useRef(false);
   useEffect(() => {
-    const onPrint = () => track("pdf", destinoNow());
+    const onPrint = () => {
+      if (fromButton.current) fromButton.current = false;
+      else track("pdf", destinoNow());
+    };
     window.addEventListener("beforeprint", onPrint);
     return () => window.removeEventListener("beforeprint", onPrint);
   }, []);
@@ -64,12 +70,14 @@ export function Actions({
   // Short link + QR code first (max ~1.5 s), then the print dialog once the layout has painted.
   const printPdf = async () => {
     if (preparing) return;
+    track("pdf", destinoNow());
     const app = inAppBrowser(navigator.userAgent);
     if (app) {
-      if (!inApp) track("pdf-app", destinoNow());
+      track("pdf-app", destinoNow());
       setInApp(app);
       return;
     }
+    fromButton.current = true;
     setPreparing(true);
     signalEngaged("pdf");
     await prepareShortLink();
@@ -186,25 +194,60 @@ export function Actions({
         )}
       </div>
       <p className={s.printHint}>{A.printHint}</p>
-      <div className={s.inAppBox} role="status" hidden={!inApp}>
-        {inApp && (
-          <>
-            <strong>{A.inAppTitle(inApp.app)}</strong>
-            <p>{inApp.android ? A.inAppAndroid : A.inAppIos}</p>
-            <div className={s.inAppRow}>
-              {inApp.android && (
-                <a className={s.btn} href={chromeIntent(window.location.href)}>
-                  {A.openChrome}
-                </a>
-              )}
-              <button type="button" className={s.btnSoft} onClick={copyOwn} aria-live="polite">
-                {ownCopied ? icons.check : icons.share}
-                {ownCopied ? A.ownCopied : A.copyOwn}
-              </button>
+      {/* A sheet over the page, not an inline note: the inline one went unnoticed (tech lead, 20/12/2026). */}
+      {inApp &&
+        createPortal(
+          <div className={s.inAppLayer} onClick={() => setInApp(null)}>
+            {!inApp.android || inApp.app === "Instagram" ? (
+              <div className={s.inAppArrow} aria-hidden>
+                <span>⋯</span>
+              </div>
+            ) : null}
+            <div
+              className={s.inAppSheet}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="inapp-title"
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => e.key === "Escape" && setInApp(null)}
+            >
+              <span className={s.inAppIcon} aria-hidden>
+                {icons.download}
+              </span>
+              <strong id="inapp-title">{A.inAppTitle(inApp.app)}</strong>
+              <p>{inApp.android ? A.inAppAndroid : A.inAppIos}</p>
+              <div className={s.inAppRow}>
+                {inApp.android && (
+                  <a
+                    className={s.btn}
+                    href={chromeIntent(window.location.href)}
+                  >
+                    {A.openChrome}
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className={inApp.android ? s.btnSoft : s.btn}
+                  onClick={copyOwn}
+                  aria-live="polite"
+                  ref={(el) => el?.focus({ preventScroll: true })}
+                >
+                  {ownCopied ? icons.check : icons.share}
+                  {ownCopied ? A.ownCopied : A.copyOwn}
+                </button>
+                <button
+                  type="button"
+                  className={s.inAppClose}
+                  onClick={() => setInApp(null)}
+                >
+                  {A.inAppClose}
+                </button>
+              </div>
             </div>
-          </>
+          </div>,
+          // Inside .shell (the design tokens live there) but out of any transformed ancestor, so `fixed` is the screen.
+          document.querySelector(`.${s.shell}`) ?? document.body,
         )}
-      </div>
     </div>
   );
 }

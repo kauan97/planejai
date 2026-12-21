@@ -780,6 +780,7 @@ export const ui: UiText = {
     openChrome: "Abrir en Chrome",
     copyOwn: "Copiar link del itinerario",
     ownCopied: "Copiado: pegalo en el navegador",
+    inAppClose: "Ahora no",
   },
   save: {
     saved: "Guardado en este dispositivo ·",

@@ -788,6 +788,7 @@ export const ui = {
     openChrome: "Abrir no Chrome",
     copyOwn: "Copiar link do roteiro",
     ownCopied: "Copiado: cole no navegador",
+    inAppClose: "Agora não",
   },
   save: {
     saved: "Salva neste aparelho ·",

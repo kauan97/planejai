@@ -695,31 +695,131 @@
   }
 }
 
-/* "Baixar PDF" inside Instagram/Facebook/TikTok, whose browsers ignore print (Actions.tsx, in-app.ts). */
-.inAppBox {
-  grid-column: 1 / -1;
+/*
+ * "Baixar PDF" inside Instagram/Facebook/TikTok, whose browsers ignore print (Actions.tsx, in-app.ts): a sheet from
+ * the bottom over a dimmed page, and an arrow to the app's ⋯ menu at the top right (it lives in the app's own bar,
+ * above the page). The inline note went unnoticed (tech lead, 20/12/2026).
+ */
+.inAppLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(6 20 30 / 0.55);
+  animation: inAppFade 0.2s ease-out;
+}
+
+.inAppSheet {
+  width: min(100%, 520px);
   display: grid;
-  gap: 8px;
-  padding: 12px 14px;
-  border-radius: var(--r-md);
-  border: 1px solid var(--line);
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  padding: 22px 20px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
   background: var(--surface);
-  font-size: 14px;
-  line-height: 1.4;
+  color: var(--ink);
+  box-shadow: 0 -12px 40px rgb(0 0 0 / 0.25);
+  animation: inAppUp 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
 }
 
-.inAppBox[hidden] {
-  display: none;
+.inAppSheet strong {
+  font-size: 19px;
+  line-height: 1.25;
 }
 
-.inAppBox p {
+.inAppSheet p {
   margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--muted);
+}
+
+.inAppIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-strong, #b5650a);
+}
+
+.inAppIcon svg {
+  width: 26px;
+  height: 26px;
 }
 
 .inAppRow {
   display: grid;
   gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.inAppClose {
+  border: 0;
+  background: none;
+  padding: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.inAppArrow {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: #fff;
+  font-weight: 800;
+  animation: inAppBob 1s ease-in-out infinite;
+}
+
+.inAppArrow::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 18px solid var(--accent);
+}
+
+.inAppArrow span {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #1c1205;
+  font-size: 22px;
+  line-height: 1;
+}
+
+@keyframes inAppFade {
+  from { opacity: 0; }
+}
+
+@keyframes inAppUp {
+  from { transform: translateY(100%); }
+}
+
+@keyframes inAppBob {
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inAppLayer,
+  .inAppSheet,
+  .inAppArrow {
+    animation: none;
+  }
 }
 
 /*
