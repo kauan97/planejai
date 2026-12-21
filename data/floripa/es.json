@@ -130,6 +130,26 @@
    "why": "Bar en Barra da Lagoa, pueblo de pescadores en el este de la isla.",
    "description": null
   },
+  "barco-ilha-do-campeche-armacao": {
+   "of": "ed4aaecb",
+   "why": "Travesía corta de los pescadores de Armação hasta la Ilha do Campeche, con cupo diario limitado; senderos solo con monitor y sin animales.",
+   "description": null
+  },
+  "barco-ilha-do-campeche-barra-da-lagoa": {
+   "of": "461acdee",
+   "why": "Día en la Ilha do Campeche, protegida por el Iphan y con visitantes limitados por día; senderos solo con monitor. Te buscan en el hotel del norte y del este.",
+   "description": null
+  },
+  "barco-pirata-canasvieiras-full": {
+   "of": "bf6183c7",
+   "why": "Goleta pirata que sale de Canasvieiras, pasa por Jurerê y por la Ilha do Francês, cruza la Baía dos Golfinhos y para en la playa para almorzar.",
+   "description": null
+  },
+  "barco-pirata-canasvieiras-pocket": {
+   "of": "43fe5c11",
+   "why": "Vuelta corta en goleta pirata por las playas del norte, con parada para bañarse en la Ilha do Francês y animación para chicos a bordo.",
+   "description": null
+  },
   "barco-pirata-da-ponte-hercilio-luz": {
    "of": "ca58ac43",
    "why": "Día entero en barco por las bahías de la isla, saliendo del muelle bajo el puente Hercílio Luz, con paradas para bañarse.",
@@ -300,6 +320,11 @@
    "why": "Cafetería sobre la ruta de Rio Vermelho, camino al este y al norte de la isla.",
    "description": null
   },
+  "caiaque-ilha-do-frances": {
+   "of": "f56077f8",
+   "why": "Remada guiada en kayak o stand up desde la arena de Canasvieiras hasta la Ilha do Francês, con snorkel y tiempo libre en la isla.",
+   "description": null
+  },
   "caminho-da-gurita": {
    "of": "60b05ef1",
    "why": "Antiguo camino en el Parque Municipal de la Lagoa do Peri, bordeando la laguna hasta una cascada.",
@@ -348,6 +373,11 @@
   "casarao-e-engenho-dos-andrades": {
    "of": "1bd1c074",
    "why": "Casona e ingenio de 1860 en el Caminho dos Açores, en Santo Antônio de Lisboa.",
+   "description": null
+  },
+  "catamara-da-beira-mar-norte": {
+   "of": "d70bdabc",
+   "why": "Catamarán que sale del muelle de la Beira-Mar Norte, pasa bajo los tres puentes y para en Ratones Grande, con almuerzo a bordo opcional.",
    "description": null
   },
   "catedral-metropolitana": {
@@ -1905,9 +1935,33 @@
   }
  },
  "names": {
+  "barco-ilha-do-campeche-armacao": {
+   "of": "40a168e1",
+   "name": "Barco a la Ilha do Campeche, desde Armação"
+  },
+  "barco-ilha-do-campeche-barra-da-lagoa": {
+   "of": "d5d67a0e",
+   "name": "Barco a la Ilha do Campeche, desde Barra da Lagoa"
+  },
+  "barco-pirata-canasvieiras-full": {
+   "of": "499f1065",
+   "name": "Barco pirata de Canasvieiras a la Baía dos Golfinhos"
+  },
+  "barco-pirata-canasvieiras-pocket": {
+   "of": "4546e8a7",
+   "name": "Barco pirata corto en Canasvieiras"
+  },
   "barco-pirata-da-ponte-hercilio-luz": {
    "of": "96f19083",
    "name": "Barco pirata por las bahías, saliendo del puente"
+  },
+  "caiaque-ilha-do-frances": {
+   "of": "4ba53649",
+   "name": "Kayak o SUP hasta la Ilha do Francês"
+  },
+  "catamara-da-beira-mar-norte": {
+   "of": "dca0038e",
+   "name": "Catamarán por la Bahía Norte, desde la Beira-Mar"
   },
   "free-tour-centro-de-florianopolis": {
    "of": "54f3f6e9",

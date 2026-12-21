@@ -26,6 +26,14 @@ com três decisões: guardar o contato do responsável **com consentimento**, ac
 
 ## Campos
 
+Formulário inteiro numa tela só (21/12/2026, tech lead: "o mais rico possível"), sem acordeão. Cada campo opcional diz
+"(opcional)". As caixas de marcar ficam em colunas, e a partir de 640 px os campos vão dois por linha. Obrigatórios por
+tipo: rotas para transfer e ao menos um passeio (marcado ou em "outros") para passeio, no formulário e no servidor.
+O formulário é coerente com o tipo (`OFFERS_BY_TYPE` em `offers.ts`, aplicado também no servidor): café da manhã só em
+hospedagem; bar sem "boa para crianças"; transfer sem estacionamento e com cadeirinha no lugar de "crianças". Rótulos e
+exemplos mudam com o tipo: "Ingresso online" em atração, "Reserva de mesa online" em restaurante e bar, "Saídas e
+temporada" em passeio, "Horário de atendimento" em transfer.
+
 - **Negócio:** tipo (hospedagem, restaurante, bar, passeio, atração, transfer, outro), nome, CEP, cidade (as listadas), rua e bairro, número (ou s/n) e complemento opcional. O CEP busca rua, bairro e cidade no ViaCEP (gratuito, sem chave; só o CEP sai do aparelho). Cidades pequenas como Bombinhas têm um CEP para a cidade inteira, então a rua costuma ser digitada;
   opcionais: site ou Instagram, WhatsApp do negócio, horários (texto livre), faixa (econômico, conforto, luxo), o que
   oferece (pet, crianças, acessível, estacionamento, café da manhã, reserva online) e descrição (600 caracteres).
@@ -35,6 +43,12 @@ com três decisões: guardar o contato do responsável **com consentimento**, ac
   para grupos, leva prancha/bike/carrinho, privativo, compartilhado, espera voo atrasado e cartão estrangeiro.
   Campos do `travel-critic`; a lista vem de `src/app/api/negocio/offers.ts`, e o servidor descarta o que não cabe no
   tipo. Preço fica de fora até o desenho do botão de transfer no roteiro.
+- **Passeio** (21/12/2026; também transfer que marca "também faz passeios"): "Quais passeios vocês fazem", com as
+  caixas dos passeios curados da cidade (`tours.json`, via `src/app/api/negocio/tours.ts`) e o campo livre "outros
+  passeios" (300 caracteres). O servidor só guarda ids da cidade escolhida (migração `0015`). O texto livre é a fila de
+  curadoria: um passeio citado que ainda não temos entra no `tours.json` com fonte e revisão do `travel-critic`, e
+  aparece nas caixas para as próximas agências. Agência ↔ passeio é muitos para muitos: o desenho dos operadores no
+  roteiro (`operators.json`, até 2 botões pela regra pública) vem com os primeiros cadastros aprovados.
 - **Responsável:** nome e e-mail ou WhatsApp. É o único dado pessoal no D1. O campo reconhece o tipo pelo que se digita: números ganham a máscara de telefone, e letra ou @ vira e-mail.
 
 ## LGPD

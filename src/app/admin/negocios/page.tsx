@@ -4,6 +4,7 @@ import { requireAdmin } from "@/admin/session";
 import { DESTINATIONS } from "@/data/destinations";
 import { AdminHeader } from "../AdminHeader";
 import { H2, Icon } from "../icons";
+import { tourOptions } from "@/app/api/negocio/tours";
 
 export const dynamic = "force-dynamic";
 
@@ -92,6 +93,8 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
       {r.descricao && <blockquote className="adm-quote">{r.descricao}</blockquote>}
       <ul className="adm-meta">
         {r.rotas && <li>Rotas: {r.rotas}</li>}
+        {r.passeios && <li>Passeios do app: {r.passeios.split(",").map((id) => tourOptions(r.destino).find((t) => t.id === id)?.name ?? id).join(", ")}</li>}
+        {r.passeios_outros && <li>Outros passeios (curadoria): {r.passeios_outros}</li>}
         {r.horarios && <li>Horários: {r.horarios}</li>}
         {offers.length > 0 && <li>Oferece: {offers.join(", ")}</li>}
         {r.site && <li>Site ou Instagram: {r.site}</li>}

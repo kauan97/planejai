@@ -5,6 +5,10 @@ const ok = { nome: "Pousada do Mar", cep: "88215-000", destino: "bombinhas", end
 
 describe("business form: the same rules as the server, field by field", () => {
   it("a complete form passes", () => expect(checkFields(ok)).toEqual([]));
+  it("routes and tours are required only for those types", () => {
+    expect(checkFields(ok, { rotas: true, passeios: true })).toEqual(["passeios", "rotas"]);
+    expect(checkFields({ ...ok, passeios: "ilha-do-campeche", rotas: "aeroporto → Ilha" }, { rotas: true, passeios: true })).toEqual([]);
+  });
   it("each missing field is named, in screen order", () =>
     expect(checkFields({ ...ok, nome: "", destino: "", consentimento: "" })).toEqual(["nome", "destino", "consentimento"]));
   it("the business WhatsApp is optional but must have the area code", () => {

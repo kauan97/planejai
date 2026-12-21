@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-13",
+  "checked_at": "2026-12-21",
   "programs": [
     {
       "id": "free-tour-centro-de-florianopolis",
@@ -95,6 +95,246 @@
           "fetched_at": "2026-12-14"
         }
       ]
+    },
+    {
+      "id": "catamara-da-beira-mar-norte",
+      "type": "boat",
+      "name": "Catamarã pela Baía Norte, saindo da Beira-Mar",
+      "geo": {
+        "lat": -27.5866742,
+        "lng": -48.5572039
+      },
+      "duration_minutes": 150,
+      "slots": [
+        "afternoon"
+      ],
+      "why": "Catamarã que sai do trapiche da Beira-Mar Norte, passa sob as três pontes e para em Ratones Grande, com almoço a bordo opcional.",
+      "website": "https://www.catamarafloripa.com.br/",
+      "book": "https://floripa.kattamaram.com.br/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://en.guiafloripa.com.br/calendar/tours-tours-trips-in-florianopolis/catamaran-tour-floripa.php",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "news",
+          "ref": "https://www.nsctotal.com.br/?p=6844495",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "osm",
+          "ref": "way/639372909",
+          "fetched_at": "2026-12-21"
+        }
+      ],
+      "min_age": null,
+      "wheelchair": null,
+      "pet": null
+    },
+    {
+      "id": "barco-pirata-canasvieiras-pocket",
+      "type": "boat",
+      "name": "Barco pirata curto em Canasvieiras",
+      "geo": {
+        "lat": -27.4256021,
+        "lng": -48.4501744
+      },
+      "duration_minutes": 120,
+      "slots": [
+        "morning",
+        "afternoon"
+      ],
+      "min_age": 0,
+      "why": "Volta curta de escuna pirata pelas praias do norte, com parada para banho na Ilha do Francês e animação para crianças a bordo.",
+      "website": "https://escunamartin.com.br/passeio-barco-pirata-pocket/",
+      "book": "https://escunamartin.com.br/ingresso-barco-pirata/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://escunamartin.com.br/passeio-barco-pirata-pocket/",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "manual",
+          "ref": "https://en.guiafloripa.com.br/tourism/florianopolis-tours/schooner-trips",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "osm",
+          "ref": "way/133182403",
+          "fetched_at": "2026-12-21"
+        }
+      ],
+      "wheelchair": null,
+      "pet": null
+    },
+    {
+      "id": "barco-pirata-canasvieiras-full",
+      "type": "boat",
+      "name": "Barco pirata de Canasvieiras à Baía dos Golfinhos",
+      "geo": {
+        "lat": -27.4256021,
+        "lng": -48.4501744
+      },
+      "duration_minutes": 240,
+      "slots": [
+        "morning"
+      ],
+      "min_age": 0,
+      "why": "Escuna pirata que sai de Canasvieiras, passa por Jurerê e pela Ilha do Francês, cruza a Baía dos Golfinhos e para na praia para almoço.",
+      "website": "https://escunamartin.com.br/passeio-barco-pirata-full/",
+      "book": "https://escunamartin.com.br/ingresso-barco-pirata/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://escunamartin.com.br/passeio-barco-pirata-full/",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "manual",
+          "ref": "https://en.guiafloripa.com.br/tourism/florianopolis-tours/schooner-trips",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "osm",
+          "ref": "way/133182403",
+          "fetched_at": "2026-12-21"
+        }
+      ],
+      "wheelchair": null,
+      "pet": null
+    },
+    {
+      "id": "caiaque-ilha-do-frances",
+      "type": "adventure",
+      "name": "Caiaque ou SUP até a Ilha do Francês",
+      "geo": {
+        "lat": -27.4270031,
+        "lng": -48.4723466
+      },
+      "duration_minutes": 240,
+      "slots": [
+        "morning"
+      ],
+      "min_age": 7,
+      "wheelchair": false,
+      "pet": false,
+      "why": "Remada guiada de caiaque ou stand up saindo da areia de Canasvieiras até a Ilha do Francês, com snorkel e tempo livre na ilha.",
+      "book": "https://www.civitatis.com/br/florianopolis/caiaque-snorkel-stand-up-paddle-ilha-frances/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.civitatis.com/en/florianopolis/french-island-kayak-snorkeling-paddle-boarding/",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "manual",
+          "ref": "https://www.airbnb.com/experiences/6918406",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "osm",
+          "ref": "node/3632330430",
+          "fetched_at": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "barco-ilha-do-campeche-barra-da-lagoa",
+      "type": "boat",
+      "name": "Barco à Ilha do Campeche, saindo da Barra da Lagoa",
+      "geo": {
+        "lat": -27.5755488,
+        "lng": -48.4231974
+      },
+      "duration_minutes": 450,
+      "covers": [
+        "ilha-do-campeche"
+      ],
+      "slots": [
+        "morning"
+      ],
+      "months": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "pet": false,
+      "why": "Dia na Ilha do Campeche, tombada pelo Iphan e com visitantes limitados por dia; trilhas só com monitor. Busca no hotel do norte e do leste.",
+      "book": "https://www.civitatis.com/br/florianopolis/passeio-barco-ilha-campeche/",
+      "sources": [
+        {
+          "type": "manual",
+          "ref": "https://www.civitatis.com/br/florianopolis/passeio-barco-ilha-campeche/",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "news",
+          "ref": "https://www.nsctotal.com.br/?p=7740996",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "news",
+          "ref": "https://www.nsctotal.com.br/?p=7033217",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "osm",
+          "ref": "way/155529772",
+          "fetched_at": "2026-12-21"
+        }
+      ],
+      "min_age": null,
+      "wheelchair": null
+    },
+    {
+      "id": "barco-ilha-do-campeche-armacao",
+      "type": "boat",
+      "name": "Barco à Ilha do Campeche, saindo da Armação",
+      "geo": {
+        "lat": -27.7493676,
+        "lng": -48.5000848
+      },
+      "duration_minutes": 300,
+      "covers": [
+        "ilha-do-campeche"
+      ],
+      "slots": [
+        "morning"
+      ],
+      "months": [
+        1,
+        2,
+        3,
+        4,
+        9,
+        10,
+        11,
+        12
+      ],
+      "pet": false,
+      "why": "Travessia curta dos pescadores da Armação até a Ilha do Campeche, com vaga diária limitada; trilhas só com monitor e sem animais.",
+      "sources": [
+        {
+          "type": "news",
+          "ref": "https://www.nsctotal.com.br/?p=7033217",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "news",
+          "ref": "https://www.nsctotal.com.br/?p=7740996",
+          "fetched_at": "2026-12-21"
+        },
+        {
+          "type": "osm",
+          "ref": "way/348365848",
+          "fetched_at": "2026-12-21"
+        }
+      ],
+      "min_age": null,
+      "wheelchair": null
     }
   ],
   "links": [

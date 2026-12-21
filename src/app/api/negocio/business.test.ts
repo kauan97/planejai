@@ -26,7 +26,7 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     const v = insertValues(f, new Date("2026-12-21T12:00:00Z"));
     expect(v[0]).toBe("2026-12-21T12:00:00.000Z");
     expect(v[9]).toBe("pet,cafe");
-    expect(v.slice(13)).toEqual(["88215000", "100", null, null, null, null]);
+    expect(v.slice(13)).toEqual(["88215000", "100", null, null, null, null, null, null]);
   });
   it("no consent, no storage (LGPD)", () => {
     expect(BusinessForm.safeParse({ ...ok, consentimento: false }).success).toBe(false);
@@ -72,19 +72,42 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     expect(f.booking).toBeNull();
   });
   it("transfer: routes and transfer offers kept; a lodging drops them", () => {
-    const t = BusinessForm.parse({ ...ok, tipo: "transfer", rotas: "aeroporto de Florianópolis → toda a Ilha", oferece: ["cadeirinha", "aeroporto", "pet", "tambem_passeio"] });
+    const t = BusinessForm.parse({ ...ok, tipo: "transfer", rotas: "aeroporto de Florianópolis → toda a Ilha", oferece: ["cadeirinha", "aeroporto", "pet", "tambem_passeio"], passeios_outros: "escuna" });
     expect(t.rotas).toBe("aeroporto de Florianópolis → toda a Ilha");
-    expect(t.oferece).toEqual(["cadeirinha", "aeroporto", "tambem_passeio"]);
-    expect(insertValues(t, new Date()).at(-1)).toBe("aeroporto de Florianópolis → toda a Ilha");
+    expect(t.oferece).toEqual(["cadeirinha", "aeroporto", "pet", "tambem_passeio"]);
+    expect(insertValues(t, new Date())[18]).toBe("aeroporto de Florianópolis → toda a Ilha");
     const h = BusinessForm.parse({ ...ok, rotas: "x a y", oferece: ["pet", "cadeirinha"] });
     expect(h.rotas).toBeNull();
     expect(h.oferece).toEqual(["pet"]);
   });
   it("a tour company that also does transfers keeps routes and transfer offers", () => {
-    const p = BusinessForm.parse({ ...ok, tipo: "passeio", rotas: "Navegantes → Bombinhas", oferece: ["tambem_transfer", "cadeirinha"] });
+    const p = BusinessForm.parse({ ...ok, tipo: "passeio", passeios_outros: "escuna", rotas: "Navegantes → Bombinhas", oferece: ["tambem_transfer", "cadeirinha"] });
     expect(p.rotas).toBe("Navegantes → Bombinhas");
     expect(p.oferece).toEqual(["tambem_transfer", "cadeirinha"]);
-    expect(BusinessForm.parse({ ...ok, tipo: "passeio", rotas: "x", oferece: ["cadeirinha"] })).toMatchObject({ rotas: null, oferece: [] });
+    expect(BusinessForm.parse({ ...ok, tipo: "passeio", passeios_outros: "escuna", rotas: "x", oferece: ["cadeirinha"] })).toMatchObject({ rotas: null, oferece: [] });
+  });
+  it("tours: only the city's curated ids are kept, plus the free-text queue; other types drop both", () => {
+    const p = BusinessForm.parse({ ...ok, tipo: "passeio", destino: "florianopolis", passeios: ["barco-pirata-da-ponte-hercilio-luz", "inventado", "ilha-do-campeche"], passeios_outros: "catamarã na Beira-Mar" });
+    expect(p.passeios).toEqual(["barco-pirata-da-ponte-hercilio-luz", "ilha-do-campeche"]);
+    expect(p.passeios_outros).toBe("catamarã na Beira-Mar");
+    const v = insertValues(p, new Date());
+    expect(v.slice(-2)).toEqual(["barco-pirata-da-ponte-hercilio-luz,ilha-do-campeche", "catamarã na Beira-Mar"]);
+    expect(BusinessForm.parse({ ...ok, tipo: "passeio", destino: "bombinhas", passeios: ["barco-pirata-da-ponte-hercilio-luz"] }).passeios).toEqual([]);
+    expect(BusinessForm.parse({ ...ok, passeios: ["ilha-do-campeche"], passeios_outros: "x y" })).toMatchObject({ passeios: [], passeios_outros: null });
+    const t = BusinessForm.parse({ ...ok, tipo: "transfer", destino: "florianopolis", rotas: "aeroporto → Ilha", oferece: ["tambem_passeio"], passeios: ["ilha-do-campeche"] });
+    expect(t.passeios).toEqual(["ilha-do-campeche"]);
+  });
+  it("a transfer needs its routes and a tour company at least one tour", () => {
+    expect(BusinessForm.safeParse({ ...ok, tipo: "transfer" }).success).toBe(false);
+    expect(BusinessForm.safeParse({ ...ok, tipo: "passeio" }).success).toBe(false);
+    expect(BusinessForm.safeParse({ ...ok, tipo: "passeio", passeios_outros: "escuna em Canasvieiras" }).success).toBe(true);
+    expect(BusinessForm.safeParse({ ...ok, tipo: "passeio", oferece: ["tambem_transfer"], passeios_outros: "escuna" }).success).toBe(false);
+  });
+  it("each type keeps only the offers that fit it (no breakfast at a bar, no parking for a transfer)", () => {
+    expect(BusinessForm.parse({ ...ok, tipo: "bar", oferece: ["cafe", "criancas", "pet", "reserva_online"] }).oferece).toEqual(["pet", "reserva_online"]);
+    expect(BusinessForm.parse({ ...ok, tipo: "restaurante", oferece: ["cafe", "criancas"] }).oferece).toEqual(["criancas"]);
+    expect(BusinessForm.parse({ ...ok, tipo: "transfer", rotas: "aeroporto → Ilha", oferece: ["estacionamento", "criancas", "cadeirinha"] }).oferece).toEqual(["cadeirinha"]);
+    expect(BusinessForm.parse({ ...ok, oferece: ["cafe"] }).oferece).toEqual(["cafe"]);
   });
   it("an unknown type is refused", () => {
     expect(BusinessForm.safeParse({ ...ok, tipo: "taxi" }).success).toBe(false);

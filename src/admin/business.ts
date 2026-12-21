@@ -29,6 +29,9 @@ export type BusinessRow = {
   oferece: string | null;
   /** Transfer only: the routes served (migration 0014). */
   rotas: string | null;
+  /** Tours: ids of the city's tours.json the agency runs, and the ones we do not have yet (migration 0015). */
+  passeios: string | null;
+  passeios_outros: string | null;
   descricao: string | null;
   contato_nome: string | null;
   contato: string | null;

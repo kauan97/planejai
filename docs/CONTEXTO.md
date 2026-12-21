@@ -70,6 +70,29 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 21/12/2026 (6): acessos por dia no painel e no `npm run metrics`
+
+- **Acesso** = página carregada: o beacon de TTFB em `vitals` (sem amostragem, um por entrada no site; a navegação dentro do app não conta). Sem analytics de terceiros.
+- `/admin/metricas`: KPI "Acessos" (7 dias contra os 7 anteriores), "hoje até agora", leitura da barra diária e coluna na tabela. `npm run metrics`: bloco dos últimos 7 dias de Brasília (acessos, início, roteiros únicos, PDF/compart.).
+- Limites: `vitals` só tem linhas desde 18/12/2026; até o deploy do dia de Brasília, os dias eram UTC (a noite de domingo, 20/12, caiu em 21/12). Visitante único de verdade exigiria o Cloudflare Web Analytics, com token de leitura.
+
+### 21/12/2026 (5): agências de passeio no cadastro, regra de ordem e favicon com o mapa
+
+- **Decisões do tech lead:**
+  - Ordem pública das empresas locais na mesma rota: atende a rota, depois cadeirinha, depois reserva online, depois ordem alfabética (em passeio, a cadeirinha vira "aceita a idade das crianças").
+  - Ele mesmo pede a liberação da Kiwitaxi e da GetTransfer na Travelpayouts.
+  - O desenho dos "operadores locais" foi aprovado na ordem: cadastro de passeios e curadoria de Floripa agora; `operators.json` e os botões no roteiro quando chegarem os primeiros cadastros aprovados.
+- **Cadastro:** para passeio, "Quais passeios vocês fazem" (caixas dos passeios curados da cidade) e "outros passeios" (a fila de curadoria). Migração `0015`. Teste de guarda: toda cidade com `tours.json` precisa estar em `negocio/tours.ts`.
+- **Passeios de Floripa (curadoria):** 6 programas novos em `data/floripa/tours.json`, com fontes e revisão do `travel-critic`:
+  - catamarã da Beira-Mar Norte;
+  - barco pirata de Canasvieiras, curto e longo (Ilha do Francês, Baía dos Golfinhos);
+  - caiaque ou SUP até a Ilha do Francês;
+  - Ilha do Campeche saindo da Barra da Lagoa (dez–mar) e da Armação (sem maio a agosto, pela parada da safra da tainha em 2026).
+  - Descartados, com motivo nas notas do rascunho: Anhatomirim da Escuna Martin (suspenso), a Scuna Sul (duplicata do barco pirata da ponte) e o barco da Costa da Lagoa, que é linha e não passeio.
+  - Espanhol aplicado.
+  - Decisões pendentes do tech lead: barco pirata longo com 270 min (dia inteiro) e idade mínima de 2 anos, as duas sem fonte; e se o Campeche fica sempre fora em maio e junho.
+- **Favicon:** o mapa branco de SC com o pin laranja no azul da foto de perfil, sem a rota (vira borrão em 16 px). Sai do `scripts/brand-assets.mjs`.
+
 ### 21/12/2026 (4): transfer no cadastro de negócios e pesquisa para o roteiro
 
 - **Pedido do tech lead:** recomendar transfer pelo app, pelos dois caminhos (afiliado e empresas locais). Ele já conversa com empresas de transfer e passeio de Floripa.

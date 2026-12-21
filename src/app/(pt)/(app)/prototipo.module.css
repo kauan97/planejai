@@ -9816,21 +9816,44 @@
 }
 .bizChecks {
   display: grid;
-  gap: 10px;
+  /* 2 columns on the phone, 3 when there is room (tech lead, 21/12/2026: the list was too tall). */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 2px 14px;
   margin: 0;
   padding: 0;
   border: 0;
   min-width: 0;
+}
+.bizWide {
+  min-width: 0;
+}
+.bizChecks > :not(.bizCheck) {
+  grid-column: 1 / -1;
+}
+/* Two fields per row from tablet width up, so the whole form fits in fewer screens; long fields take the row. */
+@media (min-width: 640px) {
+  .bizSet {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+    align-items: start;
+  }
+  .bizSet > legend,
+  .bizSet > p,
+  .bizSet > .bizChecks,
+  .bizSet > .bizCheck,
+  .bizSet > .bizWide {
+    grid-column: 1 / -1;
+  }
 }
 .bizChecks > legend {
   margin-bottom: 8px;
 }
 .bizCheck {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: flex-start;
-  min-height: 44px;
-  font-size: 15px;
+  min-height: 40px;
+  font-size: 14px;
   line-height: 1.45;
   cursor: pointer;
 }
@@ -9932,6 +9955,23 @@
   .bizMore > summary::after {
     transition: none;
   }
+}
+/* The form failed: the way out is the WhatsApp of the tech lead (21/12/2026). Green dark enough for white text (AA). */
+.bizFail {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.bizWa {
+  background: #157a43;
+  border-color: #157a43;
+  color: #fff;
+}
+.bizWa:hover,
+.bizWa:focus-visible {
+  background: #106236;
+  border-color: #106236;
+  color: #fff;
 }
 .bizThanksActions {
   display: flex;

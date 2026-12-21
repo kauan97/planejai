@@ -18,12 +18,30 @@ export type Offer = (typeof BUSINESS_OFFERS)[number];
 /** Whether the form is about transfers: a transfer company, or a tour company that ticked "também faz transfer". */
 export const doesTransfer = (tipo: string, oferece: readonly string[]) => tipo === "transfer" || (tipo === "passeio" && oferece.includes("tambem_transfer"));
 
+/** Whether the form is about tours: a tour company, or a transfer company that ticked "também faz passeios". */
+export const doesTours = (tipo: string, oferece: readonly string[]) => tipo === "passeio" || (tipo === "transfer" && oferece.includes("tambem_passeio"));
+
+type GeneralOffer = (typeof GENERAL_OFFERS)[number];
+/**
+ * The general offers that make sense for each type (tech lead, 21/12/2026: no breakfast on a bar). A transfer's
+ * children answer is the car seat; parking means nothing to it.
+ */
+export const OFFERS_BY_TYPE: Record<(typeof BUSINESS_TYPES)[number], readonly GeneralOffer[]> = {
+  hospedagem: ["pet", "criancas", "acessivel", "estacionamento", "cafe", "reserva_online"],
+  restaurante: ["pet", "criancas", "acessivel", "estacionamento", "reserva_online"],
+  bar: ["pet", "acessivel", "estacionamento", "reserva_online"],
+  passeio: ["pet", "criancas", "acessivel", "estacionamento", "reserva_online"],
+  atracao: ["pet", "criancas", "acessivel", "estacionamento", "reserva_online"],
+  transfer: ["pet", "acessivel", "reserva_online"],
+  outro: ["pet", "criancas", "acessivel", "estacionamento", "reserva_online"],
+};
+
 /** The offers that make sense for a type (the form shows the same list): the rest are dropped on the server. */
 export function offersFor(tipo: string, oferece: readonly string[]): readonly Offer[] {
-  const transfer = doesTransfer(tipo, oferece);
+  const general = OFFERS_BY_TYPE[tipo as keyof typeof OFFERS_BY_TYPE] ?? [];
   return [
-    ...GENERAL_OFFERS.filter((o) => (tipo === "transfer" ? o === "criancas" || o === "acessivel" || o === "reserva_online" : true)),
-    ...(transfer ? TRANSFER_OFFERS : []),
+    ...general,
+    ...(doesTransfer(tipo, oferece) ? TRANSFER_OFFERS : []),
     ...(tipo === "transfer" ? (["tambem_passeio"] as const) : tipo === "passeio" ? (["tambem_transfer"] as const) : []),
   ];
 }
