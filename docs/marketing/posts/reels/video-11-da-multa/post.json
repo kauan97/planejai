@@ -1,11 +1,16 @@
 {
   "id": "video-11-da-multa",
   "caption": "Quem leva a caixinha pra praia de Floripa precisa ver isso. Marque essa pessoa 👇 Multa de R$ 500 e mais 3 regras da praia:\n\n🔊 Caixa de som: proibida na areia, no calçadão e nos acessos da praia, salvo evento autorizado (LC 774/2025). O decreto de 16/12/2025 fixou multa de R$ 500 com apreensão da caixa, em dobro se repetir. A caixa só volta depois da multa paga. Em Itapema também é proibida, com apreensão. Em Balneário Camboriú, um decreto de 2021 proíbe quando perturba o sossego.\n\n🐶 Cachorro na areia: só nos trechos do Campeche e dos Ingleses definidos no decreto, antes das 9h ou depois das 17h, de coleira, vacina em dia e com tutor maior de 18 anos (Decreto 29.014/2026).\n\n🔥 Churrasqueira na areia: advertência na 1ª vez, multa de R$ 500 na 2ª e R$ 1.000 na 3ª (Lei 9.421/2013). Em Itapema também é proibida.\n\n🚗 Carro na calçada ou na faixa de pedestre: infração grave, R$ 195,23 e 5 pontos, e o carro pode ser removido. Vaga de idoso ou PcD sem credencial: gravíssima, R$ 293,47 e 7 pontos (CTB, art. 181).\n\nDá multa? é uma série: mande sua dúvida nos comentários. Amanhã: queimou de água-viva, o que fazer.\n\nAs regras da praia e mais dicas de Floripa estão no guia, no link da bio.\n\nRegras conferidas em 21/12/2026. Podem mudar: confira antes de ir.\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap\n\n#florianopolis #praia #santacatarina #dicasdeviagem #verao",
-  "publishAt": "2026-12-21T21:00:00-03:00",
+  "publishAt": "2026-12-21T20:33:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 As regras da praia e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nProibir caixinha na praia: concorda ou é exagero? 1 = concordo, 2 = exagero 👇",
-  "status": "pendente",
+  "status": "aprovado",
   "revision": 1,
+  "contentHash": "7bb68403c604e295",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-11-da-multa-967f81a7-video-11-da-multa.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-11-da-multa-db05e917-video-11-da-multa-capa.jpg"
+  },
   "link": {
     "path": "/destinos/florianopolis/dicas",
     "label": "Dicas para viajar a Florianópolis"
@@ -14,9 +19,5 @@
   "video": "video-11-da-multa.mp4",
   "cover": "video-11-da-multa-capa.jpg",
   "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-11-da-multa-967f81a7-video-11-da-multa.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-11-da-multa-db05e917-video-11-da-multa-capa.jpg"
-  },
-  "contentHash": "926ee9038fa646a2"
+  "approvedAt": "2026-12-21T20:34:36-03:00"
 }
