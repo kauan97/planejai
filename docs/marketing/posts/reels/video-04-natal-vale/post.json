@@ -1,16 +1,17 @@
 {
   "id": "video-04-natal-vale",
   "caption": "Natal em Blumenau e Pomerode no mesmo dia: o roteiro.\n\n16h, Pomerode: abre o Mercado de Natal, com entrada gratuita. Veja a árvore toda feita em cristal e prove o bretzel, o stollen e as bolachas natalinas.\n\n17h30, estrada: são uns 30 km até Blumenau, de 40 minutos a 1 hora. Saindo nessa hora, sobra folga para estacionar.\n\n19h30, Blumenau: show de luzes no palco externo, ao lado da árvore de 23,8 metros. Se chover, ele passa para o palco do Setor 1. A entrada também é gratuita.\n\nQuando ir: o mercado de Pomerode abre de quinta a domingo, até 3 de janeiro. Pule os dias 24 e 31: Pomerode fecha e Blumenau fica sem o show.\n\nMande para quem vai com você.\n\nO guia \"O que fazer em Blumenau e Pomerode\" está no link da bio.\n\nAmanhã: Floripa sem carro. Siga o Roteiro SC pra não perder.\n\nHorários conferidos em 20/12/2026 no Visite Pomerode e no Turismo Blumenau. Podem mudar: confira antes de sair.\n\nMapa: © colaboradores do OpenStreetMap · OpenFreeMap\n\n#blumenau #pomerode #natalemblumenau #natalempomerode #santacatarina",
-  "publishAt": "2026-12-21T12:15:00-03:00",
+  "publishAt": "2026-12-21T10:53:00-03:00",
   "aiLabel": true,
   "firstComment": "Você iria em qual dia: sexta, sábado ou domingo? Conta aqui 👇",
   "status": "aprovado",
   "revision": 3,
-  "contentHash": "c86ef069787dc538",
+  "contentHash": "826fd93ae268c6fc",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-04-natal-vale-4ccd3358-video-04-natal-vale.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-04-natal-vale-39bb8347-video-04-natal-vale-capa.jpg"
   },
+  "approvedAt": "2026-12-20T10:14:21-03:00",
   "link": {
     "path": "/destinos/blumenau/o-que-fazer",
     "label": "Blumenau e Pomerode: o que fazer"
@@ -18,6 +19,5 @@
   "type": "reel",
   "video": "video-04-natal-vale.mp4",
   "cover": "video-04-natal-vale-capa.jpg",
-  "shareToFeed": true,
-  "approvedAt": "2026-12-20T10:14:21-03:00"
+  "shareToFeed": true
 }
