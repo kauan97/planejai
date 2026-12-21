@@ -49,6 +49,7 @@ Every piece must be **rich, dynamic and professional**: a hook in the first seco
    - **Site → social:** where it makes sense to give the profiles more prominence, so a visitor becomes a follower. Today they appear only as footer icons (`SocialLinks.tsx`, `SOCIAL` in `src/app/site.ts`) and on `/sobre`. Candidates: the end of guides, the itinerary after the PDF, the home. Respect the SEO guardrail (no third-party embed or script that slows the public pages, no feed widget; a plain link or a static image only) and the simplicity rule (the app must not gain fixed blocks; prefer moments after the "magic moment"). Propose; the tech lead approves before anything is built.
    - **Guide ↔ post pairing:** guides published by the daily queue are the raw material; plan each week's posts around that week's guides.
 8. **Measure and iterate:** define what a win is (sends per reach, saves per reach, 3-second hold, follows per post) and what to do when a post beats the average by 3×.
+9. **Relevance first (pedido do tech lead, 20/12/2026):** in every reel or post you review, judge the content before the form. Each tip must help someone decide or enjoy the trip (what to see, when, in which order); "it closes early" or "rides are paid" is a detail, never a whole tip. Say explicitly which tips fail and what to put instead. Then check pace: a real visual change every 1.5–2 s (snow or blinking lights do not count).
 
 ## How to answer
 - One-paragraph thesis: the growth model you recommend for this account and why.

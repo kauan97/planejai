@@ -1,0 +1,257 @@
+/**
+ * Local watcher for the Claude automation session (docs/automacoes.md). Checks by itself, with no model tokens,
+ * and EXITS only when there is work that needs the Claude: run in the background, its exit wakes the session.
+ *
+ *   node scripts/automation-watch.mjs          → waits (9h to 22h) and exits with the work on stdout
+ *   node scripts/automation-watch.mjs --once   → one dry pass: says what it sees, dispatches and records nothing
+ *
+ * Weekly usage at USAGE_LIMIT or more (or unreadable): never wakes the Claude; the work stays for later. The steps
+ * that cost no tokens (publishing approved posts, refreshing the radar) go on.
+ */
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const ROOT = process.cwd();
+const DIR = join(ROOT, ".cache/automacao");
+const STATE = join(DIR, "state.json");
+const LOCK = join(DIR, "watch.pid");
+const ORIGIN = join(DIR, "origin");
+const USAGE_LIMIT = 95;
+const OPEN_HOUR = 9;
+const CLOSE_HOUR = 22;
+const RADAR_HOURS = [9, 14, 20];
+const TICK_MS = 5 * 60_000;
+const POLL_MS = 60 * 60_000;
+/** A post touched this recently is being worked on in another session. */
+const BUSY_MS = 3 * 60 * 60_000;
+
+// ---------- pure rules (src/social/automation-watch.test.ts) ----------
+
+/** "Current week (all models): 87% used" → 87; null when the text has no such line. */
+export function weeklyUsage(text) {
+  const m = /Current week \(all models\):\s*(\d+(?:\.\d+)?)% used/.exec(text);
+  return m ? Number(m[1]) : null;
+}
+
+export const mayWake = (usage) => usage !== null && usage < USAGE_LIMIT;
+export const isOpen = (now) => now.getHours() >= OPEN_HOUR && now.getHours() < CLOSE_HOUR;
+
+/** The latest radar slot already reached today, as "YYYY-MM-DD 14"; null before the first one. */
+export function radarSlot(now) {
+  const hour = RADAR_HOURS.filter((h) => h <= now.getHours()).at(-1);
+  return hour === undefined ? null : `${localDay(now)} ${hour}`;
+}
+
+export function localDay(d) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** Output of `social -- pedidos` → one item per request. */
+export function parseRequests(text) {
+  return text
+    .split(/\n(?=\S+ \(revisão \d+\))/)
+    .map((block) => ({ post: /^(\S+) \(revisão \d+\)/.exec(block.trim())?.[1], text: block.trim() }))
+    .filter((r) => r.post);
+}
+
+/** Output of `social -- inbox` (JSON and a summary line) → ids still without a draft. */
+export function parseInbox(text) {
+  const data = JSON.parse(text.slice(0, text.lastIndexOf("}") + 1));
+  return [...data.respostas.map((r) => `resposta:${r.comment_id}`), ...data.comentarios.map((r) => `comentario:${r.media_id}`)];
+}
+
+// ---------- effects ----------
+
+const run = (cmd, args, opts = {}) => execFileSync(cmd, args, { encoding: "utf8", timeout: 10 * 60_000, maxBuffer: 32 << 20, stdio: ["ignore", "pipe", "pipe"], ...opts });
+const social = (...args) => run("npm", ["run", "-s", "social", "--", ...args]);
+const log = (msg) => console.error(`${new Date().toLocaleString("pt-BR")} ${msg}`);
+
+function attempt(label, fn) {
+  try {
+    return fn();
+  } catch (e) {
+    log(`${label}: ${String(e.stderr || e.message).trim().split("\n").at(-1)}`);
+    return undefined;
+  }
+}
+
+function notify(text) {
+  attempt("notify", () => run("notify-send", ["Roteiro SC: automações", text]));
+}
+
+function claudeBinary() {
+  const base = join(homedir(), ".vscode/extensions");
+  const found = (existsSync(base) ? readdirSync(base) : [])
+    .filter((d) => d.startsWith("anthropic.claude-code-"))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
+    .map((d) => join(base, d, "resources/native-binary/claude"))
+    .filter((f) => existsSync(f));
+  return found.at(-1) ?? "claude";
+}
+
+/** `/usage` is a local command: it answers without calling the model. */
+const readUsage = () => attempt("uso", () => weeklyUsage(run(claudeBinary(), ["-p", "/usage"], { cwd: DIR, timeout: 90_000 }))) ?? null;
+
+/** What is on GitHub, not the local copy (another session may be editing it). */
+function syncOrigin() {
+  run("git", ["fetch", "-q", "origin", "main"]);
+  const tar = execFileSync("git", ["archive", "origin/main", "--", ":(glob)docs/marketing/posts/*/*/post.json", ":(glob)content/**/*.json", "src/app/seo-published.json"], { maxBuffer: 64 << 20 });
+  rmSync(ORIGIN, { recursive: true, force: true });
+  mkdirSync(ORIGIN, { recursive: true });
+  execFileSync("tar", ["-x", "-C", ORIGIN], { input: tar });
+}
+
+const originScript = (name) => run("node", [join(ROOT, "scripts", name)], { cwd: ORIGIN }).trim();
+
+function postBusy(id, now) {
+  const root = join(ROOT, "docs/marketing/posts");
+  return readdirSync(root, { withFileTypes: true }).some((kind) => {
+    const dir = join(root, kind.name, id);
+    return kind.isDirectory() && existsSync(dir) && readdirSync(dir).some((f) => now - statSync(join(dir, f)).mtimeMs < BUSY_MS);
+  });
+}
+
+/** Approved and due posts: GitHub's own schedule runs hours late. The workflow decides again what is really due. */
+function publishDue(state, now, dry) {
+  attempt("origin", syncOrigin);
+  const due = attempt("fila", () => originScript("social-due.mjs"));
+  if (!due) return;
+  if (now - (state.publishAt ?? 0) < 30 * 60_000) return;
+  if (dry) return log(`publicaria: ${due.replaceAll("\n", ", ")}`);
+  if (attempt("publicar", () => run("gh", ["workflow", "run", "publicar-social.yml"])) === undefined) return;
+  state.publishAt = now;
+  log(`publicação disparada: ${due.replaceAll("\n", ", ")}`);
+}
+
+function refreshRadar(state, now, dry) {
+  const slot = radarSlot(new Date(now));
+  if (!slot || state.radarSlot === slot) return;
+  if (dry) return log(`dispararia o radar (${slot}h)`);
+  if (attempt("radar", () => run("gh", ["workflow", "run", "radar-social.yml"])) === undefined) return;
+  state.radarSlot = slot;
+  state.pollAt = now - POLL_MS + 10 * 60_000; // the inbox is read once the workflow had time to finish
+  log(`radar disparado (${slot}h)`);
+}
+
+/** Requests and comments not shown to the Claude yet. `seen` is replaced only when he is really woken. */
+function pollWork(state, now) {
+  const requests = attempt("pedidos", () => parseRequests(social("pedidos"))) ?? [];
+  const inbox = attempt("inbox", () => parseInbox(social("inbox"))) ?? [];
+  const seen = new Set(state.seen ?? []);
+  const waiting = requests.filter((r) => !seen.has(r.text) && postBusy(r.post, now));
+  if (waiting.length) log(`pedido em andamento em outra sessão: ${waiting.map((r) => r.post).join(", ")}`);
+  const fresh = requests.filter((r) => !seen.has(r.text) && !waiting.includes(r));
+  const freshInbox = inbox.filter((id) => !seen.has(id));
+  const lines = [
+    ...(fresh.length ? ["## PAINEL: pedidos novos", ...fresh.map((r) => r.text)] : []),
+    ...(freshInbox.length ? [`## RADAR: ${freshInbox.length} itens novos sem rascunho (npm run social -- inbox)`] : []),
+  ];
+  return { lines, seen: [...seen, ...fresh.map((r) => r.text), ...freshInbox].slice(-500) };
+}
+
+/** Once a day after 9h30: the numbers go to a file, the Claude gets the short version. */
+function dailyRound(now) {
+  const day = localDay(new Date(now));
+  const file = join(DIR, `ronda-${day}.txt`);
+  const since = new Date(now - 24 * 3_600_000).toISOString();
+  const failed = attempt("actions", () => run("gh", ["run", "list", "--status", "failure", "--created", `>=${since}`, "--limit", "20", "--json", "name,url", "--jq", '.[] | "\\(.name) \\(.url)"']).trim());
+  const issues = attempt("issues", () => run("gh", ["issue", "list", "--state", "open", "--limit", "10", "--json", "number,title", "--jq", '.[] | "#\\(.number) \\(.title)"']).trim());
+  const guides = attempt("guias", () => originScript("guides-due.mjs"));
+  const queue = attempt("fila", () =>
+    readdirSync(join(ORIGIN, "docs/marketing/posts"), { recursive: true })
+      .filter((f) => String(f).endsWith("post.json"))
+      .map((f) => JSON.parse(readFileSync(join(ORIGIN, "docs/marketing/posts", String(f)), "utf8")))
+      .filter((p) => p.status !== "publicado")
+      .map((p) => `${p.status} ${p.publishAt} ${p.id}`)
+      .join("\n"),
+  );
+  const metrics = attempt("metrics", () => run("npm", ["run", "-s", "metrics"]));
+  writeFileSync(file, metrics ?? "metrics falhou\n");
+  const show = (v) => (v === undefined ? "não consegui ler" : v || "nada");
+  return [
+    `## RONDA de ${day}`,
+    `Falhas no Actions (24 h): ${show(failed)}`,
+    `Issues abertas: ${show(issues)}`,
+    `Guias vencidos fora do ar: ${show(guides)}`,
+    `Fila do Instagram: ${show(queue)}`,
+    `Métricas e reportes: ${file}`,
+  ];
+}
+
+function weeklySeo(now) {
+  const file = join(DIR, `gsc-${localDay(new Date(now))}.txt`);
+  const out = attempt("gsc", () => run("npm", ["run", "-s", "gsc"]));
+  writeFileSync(file, out ?? "gsc falhou\n");
+  return [`## SEO semanal: ${out === undefined ? "o npm run gsc falhou" : file}`];
+}
+
+function pass(state, now, dry) {
+  const date = new Date(now);
+  const day = localDay(date);
+  const minutes = date.getHours() * 60 + date.getMinutes();
+  publishDue(state, now, dry);
+  refreshRadar(state, now, dry);
+
+  const poll = dry || now - (state.pollAt ?? 0) >= POLL_MS;
+  const round = minutes >= 9 * 60 + 30 && state.roundDay !== day;
+  const seo = date.getDay() === 1 && date.getHours() >= 10 && state.seoDay !== day;
+  if (!poll && !round && !seo) return null;
+
+  const usage = readUsage();
+  if (!mayWake(usage)) {
+    const reason = usage === null ? "não consegui ler o uso semanal" : `uso semanal em ${usage}%`;
+    log(`pausado: ${reason}`);
+    if (!dry && state.pausedDay !== day) notify(`Pausadas: ${reason}. Posts aprovados continuam saindo.`);
+    if (!dry) Object.assign(state, { pausedDay: day, pollAt: now });
+    return null;
+  }
+  const work = poll ? pollWork(state, now) : { lines: [], seen: state.seen };
+  const lines = [...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
+  if (dry) return [`Uso semanal: ${usage}%`, ...lines, ...(round ? ["(faria a ronda)"] : []), ...(seo ? ["(faria o SEO)"] : [])];
+  if (poll) state.pollAt = now;
+  state.seen = work.seen;
+  if (round) state.roundDay = day;
+  if (seo) state.seoDay = day;
+  return lines.length ? [`Uso semanal: ${usage}%`, ...lines] : null;
+}
+
+function alreadyRunning() {
+  if (!existsSync(LOCK)) return false;
+  try {
+    return readFileSync(`/proc/${Number(readFileSync(LOCK, "utf8"))}/cmdline`, "utf8").includes("automation-watch");
+  } catch {
+    return false;
+  }
+}
+
+async function main() {
+  mkdirSync(DIR, { recursive: true });
+  const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
+  if (process.argv.includes("--once")) {
+    console.log((pass(state, Date.now(), true) ?? ["Nada a fazer."]).join("\n"));
+    return;
+  }
+  if (alreadyRunning()) {
+    console.log("JÁ RODANDO: há outro vigia ativo; não rearme.");
+    return;
+  }
+  writeFileSync(LOCK, String(process.pid));
+  for (;;) {
+    const now = Date.now();
+    if (isOpen(new Date(now))) {
+      const lines = pass(state, now, false);
+      writeFileSync(STATE, JSON.stringify(state, null, 2));
+      if (lines) {
+        rmSync(LOCK, { force: true });
+        console.log(lines.join("\n"));
+        return;
+      }
+    }
+    await new Promise((r) => setTimeout(r, TICK_MS));
+  }
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) await main();

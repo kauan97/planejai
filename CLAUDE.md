@@ -180,9 +180,11 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
 - **Mascote:** a coruja-buraqueira (`Mascot.tsx`), só nos momentos-chave, com no máximo uma animação de evento por tela.
 - **Redes:** sem rosto e sem voz própria, com voz sintética e o rótulo de IA ligado. A ordem de formatos e o padrão de produção estão na estratégia de Instagram e no [docs/plano-videos.md](docs/plano-videos.md). Nada de embed ou widget do Instagram no site.
 - **Todo reel termina anunciando o tema do reel seguinte** ("Amanhã: ...", como o reel 05), não só "dica nova todo dia" (20/12/2026). O tema do próximo é decidido antes do render final. Detalhe na pauta de reels.
+- **Relevância do conteúdo é o item crucial de todo reel** (20/12/2026): cada dica precisa ajudar a decidir ou aproveitar a viagem (o que ver, quando, em que ordem), não só avisar que algo fecha ou é pago. O `travel-critic` e o `social-strategist` revisam o roteiro antes da voz e os quadros antes do render final. Checklist na pauta de reels.
 - **Link da bio fixo: `roteirosc.com.br/ig`** (19/12/2026). A página lista o guia de cada post publicado, a partir do campo `link` do `post.json`, que todo post novo precisa ter. Não se troca mais o link da bio por post. A página é `noindex, follow`, lê a fila no GitHub e guarda em cache por 5 minutos.
 - **Publicação no Instagram** ([docs/desenho-publicacao-instagram.md](docs/desenho-publicacao-instagram.md), [docs/desenho-painel-admin.md](docs/desenho-painel-admin.md)): o Claude gera o post, roda `npm run social -- stage X` (mídia no release, fica `pendente`) e faz commit e push **só daquele `post.json`**. Vale também para "post X aprovado" no chat (`approve X`) e para a versão nova depois de "atende o painel" (`pedidos`). Autorização permanente de 17/12/2026. **Desde 19/12/2026, todo reel que termina o render final com a voz Gemini já sobe assim (`stage` + commit e push do `post.json`), sem esperar pedido:** o tech lead revisa e aprova direto no `/admin`. O tech lead aprova em `/admin`; o `publicar-social.yml` publica só o aprovado e vencido, e depois apaga a mídia do release.
 - **Radar e comentários** ([docs/desenho-radar-instagram.md](docs/desenho-radar-instagram.md), 19/12/2026): "atende o radar" = `npm run social -- inbox` → rascunhos no guia de estilo do desenho → `social drafts push`. Comentário em post alheio sai sempre à mão, nunca por automação. Comentário de seguidor fica no D1 só com o texto, sem usuário, até 14 dias (decisão do tech lead); nada de texto em input ou log de workflow.
+- **Sessão de automações** ([docs/automacoes.md](docs/automacoes.md), 20/12/2026): "inicia as automações" = ler o documento e ligar `scripts/automation-watch.mjs` em segundo plano. Ela para de acordar o Claude com 95% do uso semanal.
 
 ## Contas
 
@@ -201,7 +203,7 @@ Use só as contas pessoais abaixo. Nunca use contas do trabalho nem mencione o e
 - `npm run qa:journey`: com o `npm run dev` rodando; grava os prints em `.cache/qa/<data>/`.
 - `npm run -s eval:personas`; `npm run eval:trips`.
 - `npm run metrics`: funil anônimo por origem (`via`), lido do D1.
-- `npm run social -- list | check <id> | stage <id> | approve <id> | pedidos`: fila do Instagram. `npm run admin:secrets`: senha e tokens do `/admin`.
+- `npm run social -- list | check <id> | stage <id> | approve <id> | pedidos`: fila do Instagram. Todos os comentários de um post: `gh workflow run comentarios-social.yml -f post=<id>` e depois `npm run social -- comments <id>`. `npm run admin:secrets`: senha e tokens do `/admin`.
 - Importação e curadoria: `data:import`, `data:overture`, `data:foursquare`, `data:photos`, `data:origins` e `data:deonibus`. Ver o `docs/CONTEXTO.md` e o `docs/plano-dados.md`.
 
 ## Roadmap

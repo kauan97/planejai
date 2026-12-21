@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+// @ts-ignore plain .mjs script, run by node without a build
+import { isOpen, mayWake, parseInbox, parseRequests, radarSlot, weeklyUsage } from "../../scripts/automation-watch.mjs";
+
+const at = (h: number, m = 0) => new Date(2026, 11, 20, h, m);
+
+describe("automation-watch", () => {
+  it("reads the weekly usage, not the session one", () => {
+    expect(weeklyUsage("Current session: 7% used · 15m\nCurrent week (all models): 87% used · day 6 of 7")).toBe(87);
+    expect(weeklyUsage("outra coisa")).toBeNull();
+  });
+
+  it("stops waking the Claude at 95% or when the usage is unreadable", () => {
+    expect(mayWake(94)).toBe(true);
+    expect(mayWake(95)).toBe(false);
+    expect(mayWake(null)).toBe(false);
+  });
+
+  it("works from 9h to 22h", () => {
+    expect([8, 9, 21, 22].map((h) => isOpen(at(h, 59)))).toEqual([false, true, true, false]);
+  });
+
+  it("gives the latest radar slot of the day", () => {
+    expect(radarSlot(at(8))).toBeNull();
+    expect(radarSlot(at(13, 59))).toBe("2026-12-20 9");
+    expect(radarSlot(at(21))).toBe("2026-12-20 20");
+  });
+
+  it("splits requests, keeping multi-line bodies together", () => {
+    const text = "video-a (revisão 2) · Vídeo · 2026-12-20T04:24\n  linha 1\n\nlinha 2\nvideo-b (revisão 1) · geral · 2026-12-20T05:00\n  oi\n";
+    expect(parseRequests(text).map((r: { post: string }) => r.post)).toEqual(["video-a", "video-b"]);
+    expect(parseRequests(text)[0].text).toContain("linha 2");
+    expect(parseRequests("Nenhum pedido aberto.\n")).toEqual([]);
+  });
+
+  it("reads the inbox ids before the summary line", () => {
+    const json = JSON.stringify({ respostas: [{ comment_id: "1", text: "a } b" }], comentarios: [{ media_id: "2" }] }, null, 2);
+    expect(parseInbox(`${json}\n\nPara responder: 1. Para comentar: 1.`)).toEqual(["resposta:1", "comentario:2"]);
+  });
+});

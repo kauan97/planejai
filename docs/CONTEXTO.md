@@ -69,6 +69,32 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 20/12/2026 (4): reel 06 viralizou; comentários de um post sem prints (local, falta commit)
+
+- O reel 06 (TPA) passou de 25 mil visualizações no dia. Houve 38 comentários, todos já respondidos à mão, e o radar confirmou 0 pendentes. Para aproveitar a onda: sequência de 4 Stories (o reel, um teste, a resposta com a caixa de perguntas e o link `?via=ig-story-tpa`), com artes em `docs/marketing/posts/reels/video-06-tpa-bombinhas/stories/`. O reel do Pomerode fica amanhã, como prometido, e um reel de resposta a um comentário de Bombinhas entra como 2º post.
+- **Números do reel 06 no fim do dia:** 46,8 mil visualizações, 533 envios (1,1%), 249 salvamentos, 157 seguidores, tempo médio de 16 s em ~35 s.
+- **Reel 09 (resposta ao comentário de Itapema):** a regra das 24 h a partir da 1ª passagem, em tom neutro, sem dar visibilidade ao comentário "vídeo enganoso" (decisão do tech lead). Sai à mão pelo app, com "Responder com reel", na segunda 21/12 às 19h. Kit em `docs/marketing/posts/reels/video-09-tpa-24h/`. Proposta de minissérie "Bombinhas sem erro" (vento, onde nadar, onde ficar) aguardando o ok.
+- **Novo:** `comentarios-social.yml` (sob demanda) + `social comments-fetch` / `social comments <post>`. Lê todos os comentários de um post e grava no D1 (`ig_comment_dump`, migração `0011`) só o texto, que é apagado na leitura ou em 48 h. Testes em `comments.test.ts`. Detalhe em `docs/desenho-radar-instagram.md`.
+
+### 20/12/2026: reel 04 v3 (relevância do conteúdo) e deploy do painel
+
+- **Deploy de 20/12** (versão `dd1d4f5e`): o `worker.ts` do vídeo do `/admin` está no ar.
+- **Pedido no `/admin`:** a v2 do reel de Natal foi recusada por conteúdo pobre e pouca animação. A v3, "Dois Natais num dia só", é um plano com horários e tem um cenário por trecho. Revisão 3, pendente; detalhes e fontes no `kit.md` do post.
+- **Regra nova:** a relevância do conteúdo é o item crucial de todo reel, revisada sempre pelo `travel-critic` e pelo `social-strategist` (roteiro antes da voz, quadros antes do render). Está no CLAUDE.md, na pauta e nos dois agentes.
+- **Em produção:** reel 08, "Floripa sem carro" (terça, 22/12), em `.cache/video/anim/video-08-sem-carro.mjs`. Falta dar movimento à câmera e passar pelos revisores.
+
+### 20/12/2026 (2): sessão de automações
+
+- `scripts/automation-watch.mjs` (desenho em [automacoes.md](automacoes.md)) checa painel, radar, fila, Actions e GSC das 9h às 22h sem gastar tokens e só acorda o Claude quando há trabalho. Trava em 95% do uso semanal.
+- **Motivo da publicação pelo script:** o agendamento de 30 min do `publicar-social.yml` vem rodando a cada 2h30 a 6 h no GitHub. O script dispara o workflow quando um post aprovado vence.
+- Testes em `src/social/automation-watch.test.ts`.
+
+### 20/12/2026 (3): reel 06 v3, TPA de Bombinhas
+
+- Refeito pelo pedido no `/admin`: como não pagar a TPA duas vezes, Beto Carrero na ida ou na volta e a praia pelo vento. Detalhes e fontes no `kit.md` do post.
+- **Erro corrigido:** a v2 mostrava uma cancela, que não existe; a placa é lida por câmera. Nova cobrança só para quem sai e volta mais de 24 h depois da entrada; prazo de 30 dias (imprensa, citando a prefeitura).
+- **A avaliar:** os guias de Bombinhas ainda não trazem as regras de 24 h e 30 dias.
+
 ### 20/12/2026: Error 1102 no vídeo do `/admin` e reel 06 com o gancho do próximo
 
 - **Bug (prod):** abrir o vídeo do reel 04 no painel dava "Error 1102, Worker exceeded resource limits". A rota `/admin/release/<asset>` era um route handler do Next: o corpo do vídeo (30 e 56 MB no release) passava pedaço por pedaço pela camada Node do OpenNext e estourava a CPU do plano grátis (10 ms).
