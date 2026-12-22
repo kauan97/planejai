@@ -1,7 +1,7 @@
 # Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **21/12/2026** (ver "21/12/2026" na seção 4).
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **22/12/2026** (ver "22/12/2026" na seção 4).
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -69,6 +69,16 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 22/12/2026 (2): casa de temporada e fotos no cadastro de negócios (no ar, deploy 1bd131f5)
+
+- Pedido do tech lead: uma anfitriã que aluga as próprias casas. Tipo novo "Casa ou apartamento de temporada" (`temporada`), um cadastro por imóvel; "Hospedagem" virou "Pousada, hotel ou hostel". Campos, fotos e regras em [desenho-cadastro-negocios.md](desenho-cadastro-negocios.md); migração `0016_business_rental.sql`.
+- Fotos (pousada e casa) no R2 privado `roteirosc-negocios`, plano gratuito: até 8 por cadastro, reduzidas no celular (sem EXIF/GPS), declaração de direito de uso obrigatória, apagadas ao recusar. Ativar o R2 pede cartão na Cloudflare (aviso dado e aceito no chat).
+- Casa de particular: o site mostra só o bairro. Como a casa aparece no app fica para depois do primeiro cadastro aprovado.
+- Revisão: `travel-critic` (entraram ar nos quartos, piscina privativa × condomínio e acesso à casa; ficou fora "aceita festa") e `ux-critic` (aviso de foto que não abre visível, × com 44 px, respiro). `qa:layout` 12/12.
+- Fotos leves: até 1280 px, WebP (JPEG no Safari) com qualidade 0,72, ~100–200 KB, teto de 700 KB; 8 por imóvel e 160 por dia. Nos 10 GB grátis cabem ~65 mil fotos (~8 mil imóveis).
+- WhatsApp do negócio obrigatório em todos os tipos (pedido do tech lead). Formulário redesenhado com ícones (`FormIcon.tsx`, Lucide): contadores −/+ na casa, blocos de escolha e de comodidades, área de fotos; revisado pelo `ux-critic`.
+- Impulsionamento do reel 06 (R$ 203 em 7 dias, visitas ao perfil) feito pelo tech lead em 22/12, revendo a decisão de 21/12 (7).
 
 ### 22/12/2026: logo da coruja, reels 12 e 13, padrão @roteiro_sc
 

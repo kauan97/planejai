@@ -5,19 +5,39 @@ import { DESTINATIONS } from "@/data/destinations";
 import { AdminHeader } from "../AdminHeader";
 import { H2, Icon } from "../icons";
 import { tourOptions } from "@/app/api/negocio/tours";
+import { readPhotoKeys } from "@/app/api/negocio/photos";
 
 export const dynamic = "force-dynamic";
 
-const TIPO: Record<string, string> = { hospedagem: "Hospedagem", restaurante: "Restaurante", bar: "Bar", passeio: "Passeio", atracao: "Atração", transfer: "Transfer", outro: "Outro" };
+const TIPO: Record<string, string> = { hospedagem: "Hospedagem", temporada: "Casa de temporada", restaurante: "Restaurante", bar: "Bar", passeio: "Passeio", atracao: "Atração", transfer: "Transfer", outro: "Outro" };
 const FAIXA: Record<string, string> = { economico: "Econômico", conforto: "Conforto", luxo: "Luxo" };
 const OFERECE: Record<string, string> = { pet: "aceita pet", criancas: "boa para crianças", acessivel: "acessível", estacionamento: "estacionamento", cafe: "café da manhã", reserva_online: "reserva online",
   cadeirinha: "cadeirinha", aeroporto: "busca no aeroporto/rodoviária", noturno: "atende à noite", grupo: "van para grupos", bagagem: "leva prancha/bike/carrinho",
   privativo: "privativo", compartilhado: "compartilhado", espera_voo: "espera voo atrasado", cartao_estrangeiro: "cartão estrangeiro",
-  tambem_passeio: "também faz passeios", tambem_transfer: "também faz transfer" };
+  tambem_passeio: "também faz passeios", tambem_transfer: "também faz transfer",
+  cozinha: "cozinha equipada", roupa_cama: "roupa de cama e banho", ar: "ar-condicionado nos quartos", wifi: "wi-fi", lavadora: "máquina de lavar", churrasqueira: "churrasqueira",
+  piscina: "piscina privativa", piscina_condominio: "piscina do condomínio", berco: "berço ou cadeirão" };
+const ACESSO: Record<string, string> = { asfalto: "rua asfaltada ou calçada", terra: "ladeira ou rua de terra", escadaria: "tem escadaria" };
+const PRAIA: Record<string, string> = { "100": "até 100 m da praia", "300": "até 300 m da praia", "800": "até 800 m da praia", longe: "mais de 800 m da praia" };
+/** "8 pessoas · 3 quartos · 2 banheiros · 2 vagas · mínimo 3 noites · até 300 m da praia" for a holiday house. */
+function rentalLine(r: BusinessRow): string {
+  const n = (v: number | null, one: string, many: string) => (v === null ? null : `${v} ${v === 1 ? one : many}`);
+  return [
+    n(r.capacidade, "pessoa", "pessoas"),
+    r.quartos === 0 ? "sem quarto separado" : n(r.quartos, "quarto", "quartos"),
+    n(r.banheiros, "banheiro", "banheiros"),
+    r.vagas === null ? null : r.vagas === 0 ? "sem garagem" : n(r.vagas, "vaga", "vagas"),
+    r.estadia_min === null ? null : `mínimo ${n(r.estadia_min, "noite", "noites")}`,
+    r.praia ? PRAIA[r.praia] ?? r.praia : null,
+    r.acesso ? ACESSO[r.acesso] ?? r.acesso : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
 const LABEL: Record<BusinessStatus, string> = { novo: "Novos", aprovado: "Aprovados", recusado: "Recusados" };
 const OK: Record<string, string> = {
   aprovado: "Aprovado. Para entrar no app, diga “cadastra os negócios aprovados” no Claude Code.",
-  recusado: "Recusado. O nome e o contato da pessoa foram apagados.",
+  recusado: "Recusado. O nome e o contato da pessoa e as fotos foram apagados.",
   reaberto: "Voltou para os novos.",
 };
 const cityOf = (id: string) => (id in DESTINATIONS ? DESTINATIONS[id as keyof typeof DESTINATIONS].name : id);
@@ -54,7 +74,7 @@ export default async function Negocios({ searchParams }: { searchParams: Promise
           <H2 icon="store">{LABEL[status]}</H2>
           <p className="adm-meta">
             Aprovar não publica nada: o Claude confere se o lugar existe, passa os dados para o app com a fonte “informado pelo estabelecimento” e dá o selo. Recusar apaga o
-            contato da pessoa na hora.
+            contato da pessoa e as fotos na hora.
           </p>
           {!rows.length ? (
             <p className="adm-empty">
@@ -75,6 +95,8 @@ export default async function Negocios({ searchParams }: { searchParams: Promise
 
 function Business({ r, now }: { r: BusinessRow; now: Date }) {
   const offers = (r.oferece ?? "").split(",").filter(Boolean).map((o) => OFERECE[o] ?? o);
+  const photos = readPhotoKeys(r.fotos);
+  const rental = r.tipo === "temporada" ? rentalLine(r) : "";
   return (
     <li id={`n${r.id}`}>
       <p className="adm-meta">
@@ -90,6 +112,18 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
           ver no mapa
         </a>
       </p>
+      {rental && <p className="adm-meta">{rental}</p>}
+      {photos.length > 0 && (
+        <ul className="adm-biz-photos" aria-label={`${photos.length} fotos`}>
+          {photos.map((k, i) => (
+            <li key={k}>
+              <a href={`/admin/negocios/foto?k=${encodeURIComponent(k)}`} target="_blank" rel="noopener noreferrer">
+                <img src={`/admin/negocios/foto?k=${encodeURIComponent(k)}`} alt={`Foto ${i + 1} de ${r.nome}`} width={120} height={90} loading="lazy" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {r.descricao && <blockquote className="adm-quote">{r.descricao}</blockquote>}
       <ul className="adm-meta">
         {r.rotas && <li>Rotas: {r.rotas}</li>}
@@ -148,7 +182,7 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
         )}
         {r.status !== "recusado" && (
           <button className="adm-link adm-ig-discard" type="submit" name="acao" value="recusar">
-            Recusar e apagar o contato
+            {photos.length ? "Recusar e apagar o contato e as fotos" : "Recusar e apagar o contato"}
           </button>
         )}
       </form>

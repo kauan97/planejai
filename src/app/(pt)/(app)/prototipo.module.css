@@ -9797,7 +9797,7 @@
 /* "Cadastre seu negócio" (21/12/2026). */
 .bizForm {
   display: grid;
-  gap: 20px;
+  gap: 32px;
   margin-top: 24px;
 }
 .bizSet {
@@ -9985,13 +9985,292 @@
 }
 .bizRow {
   display: grid;
-  grid-template-columns: minmax(6.5rem, 1fr) 2fr;
+  grid-template-columns: minmax(8.5rem, 1fr) 2fr;
   gap: 12px;
   align-items: start;
 }
 @media (max-width: 359px) {
   .bizRow {
     grid-template-columns: 1fr;
+  }
+}
+/* Photos of a lodging: small previews, each with a "×" to take it out. */
+.bizPhotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+}
+.bizPhotos li {
+  position: relative;
+}
+.bizPhotos img {
+  display: block;
+  width: 96px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+}
+/* A 44 px touch target over the corner, with a 28 px dark circle drawn inside. */
+.bizPhotoOff {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--surface);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  isolation: isolate;
+}
+.bizPhotoOff::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  z-index: -1;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  background: var(--ink);
+}
+.bizPhotoOff:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: -4px;
+  border-radius: 50%;
+}
+/* The real file input stays in the label (keyboard and screen readers reach it), drawn invisible over the button. */
+.bizFile {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+/* Section titles with an icon in a soft badge (22/12/2026). */
+.bizLegend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.bizLegendIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  flex: none;
+}
+/* Holiday house size: a list of rows, icon · label · − value +, like the lodging apps. */
+.bizSteps {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+.bizStep {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 10px 12px 10px 14px;
+  min-height: 64px;
+}
+.bizStep + .bizStep {
+  border-top: 1px solid var(--line);
+}
+.bizStepIcon {
+  color: var(--brand);
+  display: grid;
+}
+.bizStepLabel {
+  display: grid;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.bizStepLabel > .muted,
+.bizStepLabel > span {
+  font-weight: 400;
+}
+.bizStepCtl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bizStepBtn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--field-line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+.bizStepBtn:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.bizStepBtn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+.bizStepBtn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.bizStepBtn:focus-visible,
+.bizStepVal:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+.bizStepVal {
+  width: 3ch;
+  min-width: 40px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.bizStepVal::placeholder {
+  color: var(--ink);
+  opacity: 0.6;
+}
+.bizStepVal[aria-invalid] {
+  color: var(--danger);
+}
+.bizStep:has(.bizStepVal[aria-invalid]) {
+  background: color-mix(in srgb, var(--danger) 6%, transparent);
+}
+.bizStepErr {
+  grid-column: 2 / -1;
+  font-size: 0.85rem;
+}
+/* Choices and offers as tiles: icon + text, the whole tile is the tap target; checked = brand border and fill. */
+.bizChoice {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bizChoiceRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+  gap: 8px;
+}
+.bizTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  gap: 8px;
+}
+.bizTile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid var(--field-line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.bizTile > svg {
+  flex: none;
+  color: var(--muted);
+  transition: color 0.15s ease, transform 0.2s ease;
+}
+.bizTile small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+.bizTile input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.bizTile:hover {
+  border-color: var(--brand);
+}
+.bizTile:has(input:checked) {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  box-shadow: inset 0 0 0 1px var(--brand);
+  font-weight: 600;
+}
+.bizTile:has(input:checked) > svg {
+  color: var(--brand);
+  transform: scale(1.08);
+}
+.bizTile:has(input:focus-visible) {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+/* The photo picker: a dashed drop area with a camera; the file input covers it (keyboard and screen readers reach it). */
+.bizPhotoAdd {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 20px 16px;
+  border: 2px dashed var(--field-line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--brand);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.bizPhotoAdd strong {
+  color: var(--ink);
+}
+.bizPhotoAdd:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.bizPhotoAdd[aria-disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.bizPhotoAdd:focus-within {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bizTile,
+  .bizTile > svg,
+  .bizStepBtn {
+    transition: none;
+  }
+  .bizTile:has(input:checked) > svg,
+  .bizStepBtn:active:not(:disabled) {
+    transform: none;
   }
 }
 .bizForm .input:disabled {

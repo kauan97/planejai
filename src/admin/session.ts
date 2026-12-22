@@ -5,10 +5,13 @@ import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEV_SESSION_COOKIE, SESSION_COOKIE, verifySession } from "./auth";
+import type { PhotoBucket } from "@/app/api/negocio/photos";
 import type { D1Db } from "./store";
 
 export type AdminEnv = {
   DB?: D1Db;
+  /** Lodging photos of "Cadastre seu negócio" (R2, migration 0016). */
+  FOTOS?: PhotoBucket;
   ADMIN_PASSWORD_HASH?: string;
   /** Local only (.dev.vars): the fixed password in plain text. Production keeps only the hash. */
   ADMIN_PASSWORD?: string;

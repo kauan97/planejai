@@ -495,3 +495,20 @@ body:has(textarea:focus) .adm-bar, body:has(textarea:focus) .adm-bar-why, body:h
 .adm-insights svg { flex: none; margin-top: 3px; color: var(--mar); }
 .adm-live { margin: -4px 0 12px; font-size: .8rem; color: var(--suave); }
 .adm-live span { color: #1a8a4a; }
+
+/* Lodging photos of a submission (22/12/2026): small thumbnails, each opens the full photo. */
+.adm-biz-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+.adm-biz-photos img {
+  display: block;
+  width: 120px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 6px;
+}

@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { addFeed } from "@/app/api/feed";
-import { BUSINESS_INSERT, BUSINESS_PRUNE, BUSINESS_TODAY, BusinessForm, insertValues } from "@/app/api/negocio/business";
+import { BUSINESS_INSERT, BUSINESS_PHOTOS_TODAY, BUSINESS_PRUNE, BUSINESS_TODAY, BusinessForm, insertValues } from "@/app/api/negocio/business";
+import { photoKeys, type PhotoBucket } from "@/app/api/negocio/photos";
 import { contactHref, countBusiness, decideBusiness, listBusiness, readBusinessForm } from "./business";
 import { testD1 } from "./test-d1";
 
-const form = BusinessForm.parse({
+const raw = {
   tipo: "restaurante",
   nome: "Casa do Peixe",
   destino: "bombinhas",
@@ -13,8 +14,10 @@ const form = BusinessForm.parse({
   numero: "s/n",
   contato_nome: "Ana",
   contato: "(47) 98888-1111",
-  consentimento: true,
-});
+  whatsapp: "(47) 3333-1111",
+  consentimento: true as const,
+};
+const form = BusinessForm.parse(raw);
 
 async function withOne(at = new Date("2026-12-21T12:00:00Z")) {
   const db = testD1();
@@ -38,6 +41,21 @@ describe("/admin/negocios on a real SQLite with every migration", () => {
     await decideBusiness(db, { id: 1, acao: "recusar" }, new Date());
     const [row] = await listBusiness(db, "recusado");
     expect(row).toMatchObject({ contato: null, contato_nome: null });
+  });
+
+  it("a holiday house with photos: the house fields are stored, photos count for the day, refusing deletes them from R2", async () => {
+    const db = testD1();
+    const house = BusinessForm.parse({ ...raw, tipo: "temporada", nome: "Casa da Figueira", capacidade: 8, quartos: 3, banheiros: 2, praia: "300", fotos_direitos: true });
+    const keys = photoKeys("0f8fad5b-d9cb-469f-a165-70867728950e", ["webp", "webp", "jpg"]);
+    await db.prepare(BUSINESS_INSERT).bind(...insertValues(house, new Date("2026-12-22T12:00:00Z"), keys)).run();
+    const [row] = await listBusiness(db, "novo");
+    expect(row).toMatchObject({ tipo: "temporada", capacidade: 8, quartos: 3, banheiros: 2, praia: "300", fotos: JSON.stringify(keys), fotos_direitos_at: "2026-12-22T12:00:00.000Z" });
+    expect((await db.prepare(BUSINESS_PHOTOS_TODAY).bind("2026-12-22").first<{ n: number }>())!.n).toBe(3);
+    const deleted: string[] = [];
+    const bucket = { put: async () => null, get: async () => null, delete: async (k: string | string[]) => void deleted.push(...[k].flat()) } as PhotoBucket;
+    await decideBusiness(db, { id: 1, acao: "recusar" }, new Date(), bucket);
+    expect(deleted).toEqual(keys);
+    expect((await listBusiness(db, "recusado"))[0]!.fotos).toBeNull();
   });
 
   it("reopening only applies to approved ones", async () => {

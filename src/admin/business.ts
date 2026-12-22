@@ -3,6 +3,7 @@
  * Approving publishes nothing: Claude moves the data into data/<destino>/ with the source "informado pelo
  * estabelecimento" and lists the place in business-info.json (the seal). Refusing erases the person's contact at once.
  */
+import { readPhotoKeys, type PhotoBucket } from "@/app/api/negocio/photos";
 import type { D1Db } from "./store";
 
 export const BUSINESS_STATUSES = ["novo", "aprovado", "recusado"] as const;
@@ -32,6 +33,17 @@ export type BusinessRow = {
   /** Tours: ids of the city's tours.json the agency runs, and the ones we do not have yet (migration 0015). */
   passeios: string | null;
   passeios_outros: string | null;
+  /** Holiday house only (migration 0016). */
+  capacidade: number | null;
+  quartos: number | null;
+  banheiros: number | null;
+  vagas: number | null;
+  estadia_min: number | null;
+  praia: string | null;
+  acesso: string | null;
+  /** Lodging photos: a JSON array of R2 keys (readPhotoKeys), with when the rights box was ticked. */
+  fotos: string | null;
+  fotos_direitos_at: string | null;
   descricao: string | null;
   contato_nome: string | null;
   contato: string | null;
@@ -61,15 +73,19 @@ export function readBusinessForm(form: FormData): BusinessAction | null {
   return acao === "aprovar" || acao === "recusar" || acao === "reabrir" ? { id, acao } : null;
 }
 
-/** Refused: the contact goes at once (privacy page). Reopening an approved one puts it back to "novo". */
+/** Refused: the contact and the photos go at once (privacy page). Reopening an approved one puts it back to "novo". */
 export const BUSINESS_DECIDE: Record<BusinessAction["acao"], string> = {
   aprovar: "UPDATE business_submissions SET status = 'aprovado', decided_at = ?2 WHERE id = ?1 AND status = 'novo'",
-  recusar: "UPDATE business_submissions SET status = 'recusado', decided_at = ?2, contato_nome = NULL, contato = NULL WHERE id = ?1 AND status IN ('novo', 'aprovado')",
+  recusar: "UPDATE business_submissions SET status = 'recusado', decided_at = ?2, contato_nome = NULL, contato = NULL, fotos = NULL WHERE id = ?1 AND status IN ('novo', 'aprovado')",
   reabrir: "UPDATE business_submissions SET status = 'novo', decided_at = NULL WHERE id = ?1 AND status = 'aprovado' AND ?2 IS NOT NULL",
 };
 
-export async function decideBusiness(db: D1Db, action: BusinessAction, now: Date): Promise<void> {
+export async function decideBusiness(db: D1Db, action: BusinessAction, now: Date, photos?: PhotoBucket): Promise<void> {
+  // The photo keys are read before the row forgets them; the files are deleted after the row is refused.
+  const keys =
+    action.acao === "recusar" ? readPhotoKeys((await db.prepare("SELECT fotos FROM business_submissions WHERE id = ?1").bind(action.id).first<{ fotos: string | null }>())?.fotos ?? null) : [];
   await db.prepare(BUSINESS_DECIDE[action.acao]).bind(action.id, now.toISOString()).run();
+  if (keys.length && photos) await photos.delete(keys);
 }
 
 /** A WhatsApp link (Brazilian numbers without country code get 55) or a mailto, for the contact column. */

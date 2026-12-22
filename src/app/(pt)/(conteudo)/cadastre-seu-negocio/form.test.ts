@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { checkFields, contactOk, lookupCep, maskContact, maskPhone } from "./BusinessForm";
+import { checkFields, contactOk, fitSize, lookupCep, maskContact, maskPhone } from "./BusinessForm";
 
-const ok = { nome: "Pousada do Mar", cep: "88215-000", destino: "bombinhas", endereco: "Rua A, Bombas", numero: "s/n", booking: "", airbnb: "", whatsapp: "", contato_nome: "Ana", contato: "ana@exemplo.com", consentimento: "on" };
+const ok = { nome: "Pousada do Mar", cep: "88215-000", destino: "bombinhas", endereco: "Rua A, Bombas", numero: "s/n", booking: "", airbnb: "", whatsapp: "(47) 99999-0000", contato_nome: "Ana", contato: "ana@exemplo.com", consentimento: "on" };
 
 describe("business form: the same rules as the server, field by field", () => {
   it("a complete form passes", () => expect(checkFields(ok)).toEqual([]));
@@ -11,7 +11,8 @@ describe("business form: the same rules as the server, field by field", () => {
   });
   it("each missing field is named, in screen order", () =>
     expect(checkFields({ ...ok, nome: "", destino: "", consentimento: "" })).toEqual(["nome", "destino", "consentimento"]));
-  it("the business WhatsApp is optional but must have the area code", () => {
+  it("the business WhatsApp is required, with the area code", () => {
+    expect(checkFields({ ...ok, whatsapp: "" })).toEqual(["whatsapp"]);
     expect(checkFields({ ...ok, whatsapp: "9999-0000" })).toEqual(["whatsapp"]);
     expect(checkFields({ ...ok, whatsapp: "(47) 99999-0000" })).toEqual([]);
   });
@@ -24,6 +25,20 @@ describe("business form: the same rules as the server, field by field", () => {
   it("listing links are optional, but must be of the right site", () => {
     expect(checkFields({ ...ok, booking: "booking.com/hotel/br/pousada.html", airbnb: "https://www.airbnb.com.br/rooms/1" })).toEqual([]);
     expect(checkFields({ ...ok, booking: "https://www.airbnb.com.br/rooms/1" })).toEqual(["booking"]);
+  });
+  it("a holiday house needs guests, bedrooms (0 = studio) and bathrooms", () => {
+    expect(checkFields(ok, { rental: true })).toEqual(["capacidade", "quartos", "banheiros"]);
+    expect(checkFields({ ...ok, capacidade: "8", quartos: "0", banheiros: "2" }, { rental: true })).toEqual([]);
+    expect(checkFields({ ...ok, capacidade: "41", quartos: "3", banheiros: "0" }, { rental: true })).toEqual(["capacidade", "banheiros"]);
+  });
+  it("photos need the rights box", () => {
+    expect(checkFields(ok, { photos: true })).toEqual(["fotos_direitos"]);
+    expect(checkFields({ ...ok, fotos_direitos: "on" }, { photos: true })).toEqual([]);
+  });
+  it("photos shrink to 1280 px on the longest side, never grow", () => {
+    expect(fitSize(4032, 3024)).toEqual({ width: 1280, height: 960 });
+    expect(fitSize(3024, 4032)).toEqual({ width: 960, height: 1280 });
+    expect(fitSize(800, 600)).toEqual({ width: 800, height: 600 });
   });
   it("CEP and number are required; s/n is a number", () => {
     expect(checkFields({ ...ok, cep: "8821", numero: "" })).toEqual(["cep", "numero"]);

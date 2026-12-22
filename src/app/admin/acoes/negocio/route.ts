@@ -11,7 +11,7 @@ export async function POST(request: Request): Promise<Response> {
   const env = adminEnv();
   const action = readBusinessForm(await request.formData());
   if (!action || !env.DB) return new Response("pedido inválido", { status: 400 });
-  await decideBusiness(env.DB, action, new Date());
+  await decideBusiness(env.DB, action, new Date(), env.FOTOS);
   const ok = { aprovar: "aprovado", recusar: "recusado", reabrir: "reaberto" }[action.acao];
   return NextResponse.redirect(new URL(`/admin/negocios?ok=${ok}`, request.url), 303);
 }

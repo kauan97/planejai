@@ -8,6 +8,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Segmento | % | Pontos | O que mais falta |
 |---|---|---|---|
+| 22/12/2026 | Sem mudança de nota | Cadastro de negócios aceita casa de temporada de particular e fotos de hospedagem (R2). Parcerias seguem em 0,5 até o primeiro negócio entrar no app |
 | 21/12/2026 | Sem mudança de nota | Cadastro de negócios no ar (deploy 3cd1e283) com transfer, agências de passeio e formulário por tipo; 6 passeios de barco curados em Floripa; métricas ao vivo. Parcerias seguem em 0,5 até o primeiro negócio aprovado entrar no app |
 | Experiência | 78 | 7/9 | Teste com pessoas reais |
 | Conteúdo | 75 | 6/8 | Guias das outras cidades, ainda na fila |

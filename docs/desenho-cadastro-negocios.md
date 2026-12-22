@@ -18,7 +18,8 @@ com três decisões: guardar o contato do responsável **com consentimento**, ac
 | --- | --- |
 | Página pública (`noindex, follow`, fora do sitemap) | `src/app/(pt)/(conteudo)/cadastre-seu-negocio/` |
 | Rota e validação (Zod no servidor, armadilha anti-robô, teto de 40 por dia) | `src/app/api/negocio/` |
-| Tabela | `migrations/0012_business_submissions.sql` |
+| Tabela | `migrations/0012_business_submissions.sql` (casa de temporada e fotos: `0016_business_rental.sql`) |
+| Fotos | `src/app/api/negocio/photos.ts`, R2 `roteirosc-negocios`, `src/app/admin/negocios/foto/` |
 | Sino aceita o tipo `negocio` | `migrations/0013_admin_feed_negocio.sql` |
 | Painel: listar, aprovar, recusar, voltar para novos | `src/admin/business.ts`, `src/app/admin/negocios/`, `src/app/admin/acoes/negocio/` |
 | Selo | `data/<destino>/business-info.json` (`BusinessInfoFile` em `schemas.ts`) → tag `roteirosc:owner` no runtime → "Informações do estabelecimento" no cartão da parada |
@@ -35,7 +36,7 @@ exemplos mudam com o tipo: "Ingresso online" em atração, "Reserva de mesa onli
 temporada" em passeio, "Horário de atendimento" em transfer.
 
 - **Negócio:** tipo (hospedagem, restaurante, bar, passeio, atração, transfer, outro), nome, CEP, cidade (as listadas), rua e bairro, número (ou s/n) e complemento opcional. O CEP busca rua, bairro e cidade no ViaCEP (gratuito, sem chave; só o CEP sai do aparelho). Cidades pequenas como Bombinhas têm um CEP para a cidade inteira, então a rua costuma ser digitada;
-  opcionais: site ou Instagram, WhatsApp do negócio, horários (texto livre), faixa (econômico, conforto, luxo), o que
+  WhatsApp do negócio (obrigatório desde 22/12/2026, pedido do tech lead; "WhatsApp para reservas" na casa de temporada); opcionais: site ou Instagram, horários (texto livre), faixa (econômico, conforto, luxo), o que
   oferece (pet, crianças, acessível, estacionamento, café da manhã, reserva online) e descrição (600 caracteres).
 - **Só hospedagem:** link do anúncio no Booking e no Airbnb (opcionais). O servidor só aceita o próprio site, tira a query string (datas, hóspedes e rastreio de terceiros) e grava só o endereço, nunca nota ou avaliação. Servem para achar e conferir a pousada; se o "Reservar" passa a abrir o anúncio em vez da busca, é decisão separada (muda a regra dos mesmos botões), a tomar no primeiro cadastro real.
 - **Transfer** (21/12/2026; também passeio que marca "também faz transfer"): rotas e áreas atendidas (texto livre, 300
@@ -49,6 +50,26 @@ temporada" em passeio, "Horário de atendimento" em transfer.
   curadoria: um passeio citado que ainda não temos entra no `tours.json` com fonte e revisão do `travel-critic`, e
   aparece nas caixas para as próximas agências. Agência ↔ passeio é muitos para muitos: o desenho dos operadores no
   roteiro (`operators.json`, até 2 botões pela regra pública) vem com os primeiros cadastros aprovados.
+- **Casa ou apartamento de temporada** (22/12/2026, tipo `temporada`; pedido do tech lead para uma anfitriã que aluga
+  as próprias casas): um cadastro por imóvel, e "Cadastrar outro imóvel" mantém tipo, cidade e responsável. Obrigatórios:
+  pessoas (1–40), quartos (0–20, 0 = estúdio) e banheiros (1–20). Opcionais: vagas de garagem, mínimo de noites,
+  distância a pé até a praia em faixas (100, 300, 800 m, mais longe), acesso (asfalto, ladeira ou rua de terra,
+  escadaria; `travel-critic`), links do Booking e do Airbnb e as comodidades de `RENTAL_OFFERS` (cozinha, roupa de cama,
+  ar nos quartos, wi-fi, lavadora, churrasqueira, piscina privativa ou do condomínio, berço). Sem preço. **De uma casa
+  de particular o site mostra só o bairro, nunca o endereço completo**, e o que o dono informa (praia, acesso) aparece
+  sempre como "informado pelo anfitrião". Como a casa aparece no app é desenho separado, a fazer com o primeiro cadastro
+  aprovado.
+- **Desenho da tela** (22/12/2026, pedido do tech lead: "boa usabilidade, com ícones"; revisado pelo `ux-critic`):
+  seções com ícone; na casa, "Como é a casa" com contadores −/+ (vazios até a pessoa escolher); praia e acesso como
+  blocos de escolha; "O que oferece" em blocos com ícone para todos os tipos (Lucide, `FormIcon.tsx`, só os ícones
+  usados); aviso no topo de que os campos sem "(opcional)" são obrigatórios.
+- **Fotos** (22/12/2026, pousada e casa de temporada): até 8 por imóvel, reduzidas no navegador para até 1280 px, em
+  WebP onde o navegador gera (JPEG no Safari), qualidade 0,72, ~100–200 KB cada e no máximo 700 KB (a redução tira
+  EXIF e GPS), enviadas em multipart junto com o JSON (`dados`) e guardadas no R2 privado
+  `roteirosc-negocios` (binding `FOTOS`, plano gratuito) em `negocios/<uuid>/<n>.webp` (ou `.jpg`); a coluna `fotos` guarda as
+  chaves. Com foto, a caixa "as fotos são minhas ou tenho direito de usá-las, e autorizo o Roteiro SC a publicá-las" é
+  obrigatória (`fotos_direitos_at`). O servidor confere tipo, quantidade, tamanho e os bytes de JPEG ou WebP, com teto de 160
+  fotos por dia. Só o admin vê (`/admin/negocios/foto`, 403 sem sessão). Recusar apaga as fotos do R2 na hora.
 - **Responsável:** nome e e-mail ou WhatsApp. É o único dado pessoal no D1. O campo reconhece o tipo pelo que se digita: números ganham a máscara de telefone, e letra ou @ vira e-mail.
 
 ## LGPD

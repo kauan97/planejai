@@ -26,7 +26,13 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     const v = insertValues(f, new Date("2026-12-21T12:00:00Z"));
     expect(v[0]).toBe("2026-12-21T12:00:00.000Z");
     expect(v[9]).toBe("pet,cafe");
-    expect(v.slice(13)).toEqual(["88215000", "100", null, null, null, null, null, null]);
+    expect(v.slice(13, 21)).toEqual(["88215000", "100", null, null, null, null, null, null]);
+    expect(v.slice(21)).toEqual([null, null, null, null, null, null, null, null]);
+  });
+  it("the business WhatsApp is required (22/12/2026)", () => {
+    expect(BusinessForm.safeParse({ ...ok, whatsapp: undefined }).success).toBe(false);
+    expect(BusinessForm.safeParse({ ...ok, whatsapp: "" }).success).toBe(false);
+    expect(BusinessForm.safeParse({ ...ok, whatsapp: "9999-0000" }).success).toBe(false);
   });
   it("no consent, no storage (LGPD)", () => {
     expect(BusinessForm.safeParse({ ...ok, consentimento: false }).success).toBe(false);
@@ -91,7 +97,7 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     expect(p.passeios).toEqual(["barco-pirata-da-ponte-hercilio-luz", "ilha-do-campeche"]);
     expect(p.passeios_outros).toBe("catamarã na Beira-Mar");
     const v = insertValues(p, new Date());
-    expect(v.slice(-2)).toEqual(["barco-pirata-da-ponte-hercilio-luz,ilha-do-campeche", "catamarã na Beira-Mar"]);
+    expect(v.slice(19, 21)).toEqual(["barco-pirata-da-ponte-hercilio-luz,ilha-do-campeche", "catamarã na Beira-Mar"]);
     expect(BusinessForm.parse({ ...ok, tipo: "passeio", destino: "bombinhas", passeios: ["barco-pirata-da-ponte-hercilio-luz"] }).passeios).toEqual([]);
     expect(BusinessForm.parse({ ...ok, passeios: ["ilha-do-campeche"], passeios_outros: "x y" })).toMatchObject({ passeios: [], passeios_outros: null });
     const t = BusinessForm.parse({ ...ok, tipo: "transfer", destino: "florianopolis", rotas: "aeroporto → Ilha", oferece: ["tambem_passeio"], passeios: ["ilha-do-campeche"] });
@@ -111,5 +117,37 @@ describe("Cadastre seu negócio: what the route accepts", () => {
   });
   it("an unknown type is refused", () => {
     expect(BusinessForm.safeParse({ ...ok, tipo: "taxi" }).success).toBe(false);
+  });
+
+  describe("holiday house (temporada, 22/12/2026)", () => {
+    const house = { ...ok, tipo: "temporada", nome: "Casa da Figueira", capacidade: "8", quartos: 3, banheiros: "2" };
+    it("guests, bedrooms and bathrooms are required, the rest optional", () => {
+      const f = BusinessForm.parse({ ...house, vagas: "2", estadia_min: "3", praia: "300", acesso: "terra", airbnb: "airbnb.com.br/rooms/9?x=1" });
+      expect(f).toMatchObject({ capacidade: 8, quartos: 3, banheiros: 2, vagas: 2, estadia_min: 3, praia: "300", airbnb: "https://airbnb.com.br/rooms/9" });
+      expect(insertValues(f, new Date()).slice(21)).toEqual([8, 3, 2, 2, 3, "300", null, "terra"]);
+      expect(BusinessForm.safeParse({ ...house, capacidade: undefined }).success).toBe(false);
+      expect(BusinessForm.safeParse({ ...house, quartos: "" }).success).toBe(false);
+      expect(BusinessForm.safeParse({ ...house, banheiros: "0" }).success).toBe(false);
+      expect(BusinessForm.parse({ ...house, quartos: "0" }).quartos).toBe(0);
+    });
+    it("numbers out of range or not whole are refused", () => {
+      expect(BusinessForm.safeParse({ ...house, capacidade: "41" }).success).toBe(false);
+      expect(BusinessForm.safeParse({ ...house, capacidade: "2.5" }).success).toBe(false);
+      expect(BusinessForm.safeParse({ ...house, vagas: "muitas" }).success).toBe(false);
+      expect(BusinessForm.safeParse({ ...house, praia: "50" }).success).toBe(false);
+    });
+    it("keeps the house offers and drops the inn ones", () => {
+      expect(BusinessForm.parse({ ...house, oferece: ["cozinha", "berco", "cafe", "estacionamento", "pet"] }).oferece).toEqual(["cozinha", "berco", "pet"]);
+      expect(BusinessForm.parse({ ...ok, oferece: ["cozinha", "cafe"] }).oferece).toEqual(["cafe"]);
+    });
+    it("other types drop the house fields and the photo rights", () => {
+      const r = BusinessForm.parse({ ...ok, tipo: "restaurante", capacidade: "8", praia: "100", fotos_direitos: true });
+      expect(r).toMatchObject({ capacidade: null, praia: null, fotos_direitos: false });
+      expect(BusinessForm.parse({ ...ok, fotos_direitos: true }).fotos_direitos).toBe(true);
+    });
+    it("the photo keys go in the row as a JSON array", () => {
+      const v = insertValues(BusinessForm.parse(house), new Date(), ["negocios/x/1.jpg"]);
+      expect(v.at(-2)).toBe('["negocios/x/1.jpg"]');
+    });
   });
 });
