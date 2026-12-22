@@ -174,12 +174,13 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
 - **Nome: Roteiro SC** (`roteirosc.com.br`). Escrever "Roteiro **SC**", nunca "roteirosc", em texto.
   - Não temos `planejai.com.br`: nada de redirect nem menção.
   - Os identificadores internos continuam `planejai` (pasta, `package.json`, chaves do `localStorage`): não renomear.
-- **Identidade:** azul-mar `#0b6fa4`, acento laranja, Inter. O logo é a opção 7d (`Logo.tsx`; `node scripts/brand-assets.mjs` regera os ícones).
+- **Identidade:** azul-mar `#0b6fa4`, acento laranja, Inter. O logo é a coruja com a mala sobre o mapa de SC (22/12/2026, `docs/marca/logo-coruja-1080.png`; selo em `Logo.tsx`). `node scripts/brand-assets.mjs` regera o favicon, os ícones e a imagem de compartilhamento.
   - Evitar: avião, bandeira, brasão, sol e onda.
   - Nunca imitar a identidade do governo de SC, da Santur, do MTur ou da Embratur.
 - **Mascote:** a coruja-buraqueira (`Mascot.tsx`), só nos momentos-chave, com no máximo uma animação de evento por tela.
 - **Redes:** sem rosto e sem voz própria, com voz sintética e o rótulo de IA ligado. A ordem de formatos e o padrão de produção estão na estratégia de Instagram e no [docs/plano-videos.md](docs/plano-videos.md). Nada de embed ou widget do Instagram no site.
 - **Todo reel termina anunciando o tema do reel seguinte** ("Amanhã: ...", como o reel 05), não só "dica nova todo dia" (20/12/2026). O tema do próximo é decidido antes do render final. Detalhe na pauta de reels.
+- **Todo reel traz `@roteiro_sc` com o logo do Instagram no topo e termina pedindo "Marque aquele seu amigo nos comentários!"** antes do "Amanhã: ..." (22/12/2026, modelo: reel 12).
 - **Relevância do conteúdo é o item crucial de todo reel** (20/12/2026): cada dica precisa ajudar a decidir ou aproveitar a viagem (o que ver, quando, em que ordem), não só avisar que algo fecha ou é pago. O `travel-critic` e o `social-strategist` revisam o roteiro antes da voz e os quadros antes do render final. Checklist na pauta de reels.
 - **1º comentário de todo post novo traz `roteirosc.com.br/ig`** na 1ª linha (link em comentário não é clicável; o `social stage` barra sem ele). Fixar continua à mão (21/12/2026).
 - **Link da bio fixo: `roteirosc.com.br/ig`** (19/12/2026). A página lista o guia de cada post publicado, a partir do campo `link` do `post.json`, que todo post novo precisa ter. Não se troca mais o link da bio por post. A página é `noindex, follow`, lê a fila no GitHub e guarda em cache por 5 minutos.

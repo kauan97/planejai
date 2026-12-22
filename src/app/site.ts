@@ -26,7 +26,7 @@ export const REVIEWED = { planejar: "2026-12-04", home: "2026-12-02", sobre: "20
  * Share image of the pages that set their own openGraph (a page's openGraph replaces the layout's, image
  * included): the same 1200×630 card as src/app/(pt)/opengraph-image.png.
  */
-export const OG_IMAGE = [{ url: "/og.png", width: 1200, height: 630, alt: "Roteiro SC: diz quem vai e quanto quer gastar, a gente monta o roteiro" }];
+export const OG_IMAGE = [{ url: "/og.png?v=2", width: 1200, height: 630, alt: "Roteiro SC: diz quem vai e quanto quer gastar, a gente monta o roteiro" }];
 
 /** Official profiles: JSON-LD `sameAs` and the footer icons (SocialLinks). */
 export const SOCIAL = [
@@ -44,7 +44,7 @@ export const ORGANIZATION = {
   // How people type the brand ("roteirosc"): helps Google tie the query to the name (05/12/2026).
   alternateName: ["roteirosc", "roteirosc.com.br"],
   url: `${SITE.url}/`,
-  logo: `${SITE.url}/icon.svg`,
+  logo: `${SITE.url}/marca/logo-512.png`,
   email: SITE.email,
   // Official profiles (tech lead, 05/12/2026): ties the brand to one entity. Only Instagram since 17/12/2026: TikTok left (much less reach and engagement in the tech lead's tests); YouTube left on 16/12 (channel on hold).
   sameAs: SOCIAL.map((p) => p.url),

@@ -20,7 +20,7 @@ Estado em `.cache/automacao/` (`state.json`, rondas e relatórios). Ensaio sem e
 
 ## O que o Claude faz ao acordar
 
-1. **PAINEL:** `git pull --ff-only`, refaz a peça pedida, `stage` e commit e push só daquele `post.json` (regra do CLAUDE.md). Pedido de post mexido há menos de 3 h fica com a outra sessão (o script já pula).
+1. **PAINEL:** `git pull --ff-only`, refaz a peça pedida, `stage` e commit e push só daquele `post.json` (regra do CLAUDE.md). Pedido de post cuja pasta ou script do vídeo (`.cache/video/anim/<id>.mjs`) foi mexido há menos de 3 h fica com a outra sessão (o script já pula).
 2. **RADAR:** `npm run social -- inbox`, rascunhos no guia de estilo do [desenho](desenho-radar-instagram.md) e `social drafts push`. Nada é respondido sozinho.
 3. **RONDA:** lê o arquivo de métricas e resume em até 5 linhas, só o que pede ação. Corrige dado localmente, sem commit nem deploy. Avisa se houver menos de 2 posts futuros na fila.
 4. **SEO:** confere os 90% de indexação, que definem a cadência (5 ou 3 guias por semana). Só recomenda.

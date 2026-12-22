@@ -70,6 +70,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 22/12/2026: logo da coruja, reels 12 e 13, padrão @roteiro_sc
+
+- **Logo novo (tech lead):** a coruja com a mala sobre o mapa branco de SC (`docs/marca/logo-coruja-1080.png`, também a foto de perfil). No site, vira um selo arredondado recortado na coruja (`public/marca/simbolo.webp`) ao lado de "Roteiro SC" em `Logo.tsx` (cabeçalho, rodapé e PDF). Favicon em `src/app/icon.png` (saiu o `icon.svg`), ícone do iPhone, logo dos dados estruturados (`/marca/logo-512.png`) e imagem de compartilhamento nova (`public/og.png`, servida como `/og.png?v=2` para o WhatsApp não reusar a prévia antiga). Tudo sai de `node scripts/brand-assets.mjs`.
+- **Reel 12 (água-viva e bandeiras):** revisão 2 com os pedidos do painel (etiquetas fora da coruja, `@roteiro_sc` com o logo do Instagram no topo, fim "Marque aquele seu amigo nos comentários!"). Aprovado pelo painel para hoje às 18h.
+- **Reel 13 (Bombinhas sem erro, ep. 2, qual praia escolher):** baía × mar aberto, vento sul (Bombas ou centro) × nordeste (Zimbros ou Morrinhos), Sepultura só com mar calmo, temporada lota. Mariscal ficou fora da lista "calma com vento sul" (travel-critic: é mar aberto o ano todo). Revisão 2 refez a abertura a pedido do painel (baía com boia e castelo → corte rápido → onda quebrando e bandeira vermelha).
+- **Padrão de todo reel novo:** pílula com o logo do Instagram e `@roteiro_sc` no topo e fim "Marque aquele seu amigo nos comentários!" antes do "Amanhã: ..." (pauta de reels e CLAUDE.md).
+
 ### 21/12/2026 (10): reel 11 no ar hoje, multa da caixa de som corrigida e limpeza do D1
 
 - **Reel 11 antecipado** (pedido do tech lead): render final com a voz Gemini (37 s), `social stage` e `post.json` para seg 21/12 às 21h, revisão pelo `/admin`. Ritmo do modelo do reel 06: carimbo "MULTA" com zoom, transições pela pata (mapa) e pela fumaça (escada da churrasqueira), guincho na rua, selo verde de "como evitar" em cada tema, e "Amanhã: queimou de água-viva?" no fim. O reel 12 vai para ter 22/12.

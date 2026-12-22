@@ -108,6 +108,9 @@ const originScript = (name) => run("node", [join(ROOT, "scripts", name)], { cwd:
 
 function postBusy(id, now) {
   const root = join(ROOT, "docs/marketing/posts");
+  // the video script lives outside the post folder (.cache/video/anim/<id>.mjs)
+  const script = join(ROOT, ".cache/video/anim", `${id}.mjs`);
+  if (existsSync(script) && now - statSync(script).mtimeMs < BUSY_MS) return true;
   return readdirSync(root, { withFileTypes: true }).some((kind) => {
     const dir = join(root, kind.name, id);
     return kind.isDirectory() && existsSync(dir) && readdirSync(dir).some((f) => now - statSync(join(dir, f)).mtimeMs < BUSY_MS);

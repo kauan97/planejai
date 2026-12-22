@@ -3632,7 +3632,7 @@ function PrintView({
     <div className={s.printOnly} aria-hidden>
       <header className={s.pCover}>
         <div className={s.pBrand}>
-          <Logo route className={s.pLogo} />
+          <Logo className={s.pLogo} />
           <span>{today && P.madeOn(today)}</span>
         </div>
         <p className={s.pOverline}>{version.title}</p>

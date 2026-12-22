@@ -1,7 +1,22 @@
 # Reel 12: água-viva e bandeiras dos guarda-vidas
 
-Status (21/12/2026): **roteiro v2**, revisado pelo `travel-critic` e pelo `social-strategist`. Próximo: voz e animação
-no PC que tem o `.cache/video/`; os quadros passam pelos dois revisores antes do render final.
+Status (21/12/2026): **v3, voz Gemini final e animação prontas** (`.cache/video/anim/video-12-agua-viva-bandeiras.mjs`, 43 s).
+Vai ao ar na **terça 22/12 às 19h**, porque o reel 11 saiu em 21/12 anunciando "Amanhã: queimou de água-viva?".
+
+**Correção v3 (21/12):**
+- O "19 das 25 mortes no mar em 2024-25" deixou de ser a "temporada passada". Entrou o balanço do CBMSC da Operação
+  Estação Verão 2025-26 (15/12/2025 a 22/02/2026): 31 mortes por afogamento, 25 em áreas sem guarda-vidas e 6 em praias
+  com guarda-vidas, **contando água doce** (SCTODODIA, 24/02/2026,
+  [link](https://sctd.com.br/seguranca/cbmsc-encerra-verao-com-3-mil-salvamentos-no-litoral/)). A voz diz "mortes por
+  afogamento", não "no mar".
+- As falas foram encurtadas para caber no tempo: "Saia da água" e "Antes de entrar" saíram, e o "no mar" depois de
+  água-viva também. O episódio 3, anunciado no fim, é a Ilha do Campeche.
+- Revisão dos quadros (`travel-critic` e `social-strategist`):
+  - a voz do item 4 passou a dizer "na praia, no rio ou na lagoa" e "Na praia, entre perto do posto": das 25 mortes,
+    14 foram em água doce;
+  - o CTA nomeia a Ilha do Campeche, porque "a ilha de Floripa com limite" soava como a ilha inteira;
+  - a etiqueta lilás diz só "água-viva", e a lilás desce antes de a preta subir;
+  - o gancho ficou mais rápido e a transição roxa, mais curta. Duração: 46 s.
 
 - **Pauta** aprovada pelo tech lead em 21/12: série de verão com o "Dá multa?" (reel 11). Por que viraliza: pais salvam
   e mandam no grupo da família, e o "água doce pode piorar" desmente o que quase todo mundo faz.

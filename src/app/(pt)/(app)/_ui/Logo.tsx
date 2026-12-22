@@ -1,10 +1,9 @@
 /**
- * Roteiro SC logo (06/12/2026, tech lead chose option 7d of docs/marca/logo-v5.html after five rounds): the state
- * of Santa Catarina (simplified IBGE outline, the island apart) in the brand blue, a dashed route crossing it from
- * the west to Florianópolis, and our own orange pin standing on it in the middle. The words are Sora (OFL) drawn as paths, so no
- * font is loaded. The route shows from the footer size up; in the app bar it would be a blur. The route and the
- * pin's rim take the background colour (--surface), so it works in the light and the dark theme. Not the state's
- * coat of arms, flag or any official mark.
+ * Roteiro SC logo (22/12/2026, tech lead): the burrowing owl holding a suitcase over the white map of Santa Catarina,
+ * from docs/marca/logo-coruja-1080.png, as a rounded badge (public/marca/simbolo.webp, cropped to the owl so it reads
+ * at 36 px), next to "Roteiro SC" in Sora drawn as paths (no font loaded). Before it, option 7d (06/12/2026): the state,
+ * a dashed route and an orange pin; its outlines stay below for scripts/brand-assets.mjs. Not the state's coat of
+ * arms, flag or any official mark.
  */
 
 export const STATE = "M137 61L130 57L123 59L111 52L88 52L79 57L64 46L62 42L54 42L44 48L31 42L25 57L27 62L22 92L27 102L28 112L21 121L17 121L17 132L13 134L19 132L21 136L27 134L32 139L39 135L42 138L44 137L42 133L51 131L54 127L61 131L59 138L67 134L71 137L72 132L75 135L81 133L81 128L83 126L86 127L85 133L88 131L87 138L90 139L91 134L94 138L101 134L101 138L109 139L108 142L113 141L115 146L116 142L121 144L128 141L134 144L134 141L138 139L139 146L149 149L149 144L153 143L156 150L165 148L167 152L178 155L185 167L189 165L190 170L198 166L201 169L203 165L207 169L209 166L213 175L222 174L227 183L237 185L241 193L253 198L260 204L264 214L271 215L271 219L276 221L274 226L277 231L283 231L287 242L292 244L294 251L305 260L306 258L321 259L329 263L332 261L345 266L356 261L367 267L369 264L375 267L379 280L375 279L367 284L367 289L365 287L357 295L359 314L357 324L352 334L344 338L340 337L340 344L350 353L343 344L357 337L379 350L416 306L444 285L457 278L464 268L463 263L473 241L472 234L477 221L474 217L478 208L473 187L475 177L474 166L483 149L478 149L476 145L477 139L488 133L485 128L481 133L476 127L480 118L476 118L473 109L475 96L472 94L469 84L486 41L483 34L480 34L477 30L478 15L445 15L440 19L427 17L421 20L415 28L393 41L382 36L365 21L359 19L342 22L341 20L336 24L331 20L324 26L325 31L312 20L308 20L304 23L298 24L296 31L289 38L290 42L286 40L273 46L273 42L258 40L256 45L247 47L239 61L242 64L240 67L244 73L243 80L230 84L228 89L219 76L209 76L206 74L187 77L175 74L160 62L156 64Z";
@@ -14,42 +13,15 @@ const SC = "M443 1.9L443 1.9Q433.1 1.9 426.3-1.3Q419.5-4.4 416-9.9Q412.5-15.3 41
 export const ROUTE = "M74 112C150 96 214 150 262 166S418 168 478 182";
 export const PIN = "M50 96C44 86 16 62 16 38A34 34 0 1 1 84 38C84 62 56 86 50 96Z";
 
-/** The symbol in map units (viewBox -12 -40 534.5 431.8): state, island, route (optional) and the pin. */
-function SymbolBody({ route, fill, rim }: { route: boolean; fill: string; rim: string }) {
+/** Badge + "Roteiro SC". Decorative: the link around it carries the name. */
+export function Logo({ className }: { className?: string }) {
   return (
-    <>
-      {/* A thin stroke in the same colour rounds the simplified outline's corners. */}
-      <path d={STATE} fill={fill} stroke={fill} strokeWidth={5} strokeLinejoin="round" />
-      <path d={ISLAND} fill={fill} stroke={fill} strokeWidth={5} strokeLinejoin="round" />
-      {route && <path d={ROUTE} fill="none" stroke={rim} strokeWidth={22} strokeLinecap="round" strokeDasharray="30 30" />}
-      <g transform="translate(162 -22) scale(2)">
-        <path d={PIN} fill="#f08a1c" stroke={rim} strokeWidth={7} strokeLinejoin="round" />
-        <circle cx={50} cy={37} r={12.5} fill={rim} />
-      </g>
-    </>
-  );
-}
-
-/** Symbol + "Roteiro SC". Decorative: the link around it carries the name. */
-export function Logo({ route = false, className }: { route?: boolean; className?: string }) {
-  return (
-    <svg viewBox="0 -104 738 128" className={className} aria-hidden focusable="false">
-      <svg x={0} y={-103} width={156} height={126} viewBox="-12 -40 534.5 431.8" overflow="visible">
-        <SymbolBody route={route} fill="var(--brand, #0b6fa4)" rim="var(--surface, #fff)" />
-      </svg>
-      <g transform="translate(181 0)">
+    <svg viewBox="0 -104 707 128" className={className} aria-hidden focusable="false">
+      <image href="/marca/simbolo.webp" x={0} y={-104} width={128} height={128} />
+      <g transform="translate(150 0)">
         <path d={ROTEIRO} fill="currentColor" />
         <path d={SC} fill="var(--brand, #0b6fa4)" />
       </g>
-    </svg>
-  );
-}
-
-/** The symbol alone (social avatar, share image). Fixed colours: it may be rendered outside the app's theme. */
-export function LogoSymbol({ size, route = true, rim = "#fff" }: { size: number; route?: boolean; rim?: string }) {
-  return (
-    <svg viewBox="-12 -40 534.5 431.8" width={size} height={(size * 431.8) / 534.5} aria-hidden focusable="false">
-      <SymbolBody route={route} fill="#0b6fa4" rim={rim} />
     </svg>
   );
 }

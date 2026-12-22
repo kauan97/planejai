@@ -21,7 +21,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
       <div className={s.siteFooterInner}>
         <div className={s.footerBrand}>
           <Link href={localePath(lang, "/")} className={s.logo} aria-label={uiOf(lang).chrome.home}>
-            <Logo route className={s.logoSvg} />
+            <Logo className={s.logoSvg} />
           </Link>
           <p>{t.tagline}</p>
           <SocialLinks label={t.social} />
