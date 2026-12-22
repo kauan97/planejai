@@ -70,6 +70,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 21/12/2026 (10): reel 11 no ar hoje, multa da caixa de som corrigida e limpeza do D1
+
+- **Reel 11 antecipado** (pedido do tech lead): render final com a voz Gemini (37 s), `social stage` e `post.json` para seg 21/12 às 21h, revisão pelo `/admin`. Ritmo do modelo do reel 06: carimbo "MULTA" com zoom, transições pela pata (mapa) e pela fumaça (escada da churrasqueira), guincho na rua, selo verde de "como evitar" em cada tema, e "Amanhã: queimou de água-viva?" no fim. O reel 12 vai para ter 22/12.
+- **Fato corrigido na revisão:** a caixa de som em Floripa tem **multa fixa de R$ 500 e apreensão na hora** pelo decreto em vigor desde 16/12/2025, que regulamentou a LC 774/2025. A multa dobra na reincidência, e a caixa só volta com ela paga. Vale quando o som perturba a ordem ou o sossego, não "em qualquer volume". O "até R$ 700 e/ou apreensão" do Código de Posturas caiu. Fonte: ND Mais, de 18/12/2025. O número do decreto ainda precisa ser conferido no Diário Oficial. O guia de dicas de Floripa foi ajustado da mesma forma.
+- **D1 de produção:** apagados 21 roteiros de teste do Claude (Bombinhas, 4 dias, 21/12 de madrugada, via direto) e as 3 contagens ligadas a eles, com backup em `.cache/backup/d1-2026-12-21-*.json`. Ficaram 7 roteiros reais em 21/12.
+
 ### 21/12/2026 (9): reels de temporada "Dá multa?" e água-viva (roteiros v2, falta animar)
 
 - **Pauta (tech lead):** virais de temporada, muito dinâmicos e informativos, que gerem envio, salvamento e comentário. A "polêmica" que vale é a verdadeira (lei, multa, o que o turista não sabe), nunca a fabricada. Os revisores (`social-strategist` e `travel-critic`) cortaram Réveillon (programação 2026/27 ainda não oficial), trânsito, outras taxas de turista, drone e guarda-sol por falta de fonte.

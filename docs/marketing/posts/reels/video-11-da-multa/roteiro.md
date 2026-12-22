@@ -1,7 +1,13 @@
 # Reel 11: "Dá multa?", episódio 1 — o que dá multa na praia em SC
 
-Status (21/12/2026): **roteiro v2**, revisado pelo `travel-critic` e pelo `social-strategist`. Próximo: voz e animação
-no PC que tem o `.cache/video/`; os quadros passam pelos dois revisores antes do render final.
+Status (21/12/2026, noite): **render final** com a voz Gemini (`.cache/video/anim/video-11-da-multa.mjs`, 37 s), quadros revisados pelo
+`travel-critic` e pelo `social-strategist`; vai ao ar hoje (pedido do tech lead), não mais em 26/12.
+
+**Correção v3 (21/12):** a multa da caixa de som é **R$ 500 fixos com apreensão** (decreto de 16/12/2025 que regulamenta a
+LC 774/2025; [ND Mais, 18/12/2025](https://ndmais.com.br/seguranca/caixas-de-som-nas-praias-de-florianopolis-decreto-proibe-equipamentos-e-preve-multa-de-r-500/)), não "até R$ 700 e/ou apreensão"
+(a faixa do Código de Posturas, superada pelo decreto). A fala virou "multa de quinhentos reais e a caixa apreendida" e
+saiu "em qualquer volume" (o decreto condiciona à perturbação da ordem ou do sossego). Número do decreto não localizado:
+conferir no Diário Oficial do município. O selo do carro virou "✓ vaga comum ou estacionamento".
 
 - **Pauta** aprovada pelo tech lead em 21/12: "polêmica de verdade" (lei, multa, o que o turista não sabe), com vários
   exemplos, não só a caixa de som. Por que viraliza: todo mundo conhece alguém que leva a caixinha (marca o amigo), dono
