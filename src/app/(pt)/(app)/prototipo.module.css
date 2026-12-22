@@ -9864,6 +9864,65 @@
   margin-top: 1px;
   accent-color: var(--brand, #0b6fa4);
 }
+/* A missed checkbox: tinted box plus a balloon whose tip points at the tick (22/12/2026). */
+.bizCheckBad {
+  margin: -6px -8px 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  box-shadow: inset 0 0 0 2px var(--danger);
+}
+.bizCheckBad input {
+  outline: 2px solid var(--danger);
+  outline-offset: 1px;
+}
+.bizBubble {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  align-self: flex-start;
+  justify-self: start;
+  max-width: 100%;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--danger);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
+  animation: bizBubbleIn 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+.bizBubble svg {
+  flex: none;
+}
+.bizBubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+html[data-theme="dark"] .bizBubble {
+  color: #1a0d09;
+}
+@keyframes bizBubbleIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bizBubble {
+    animation: none;
+  }
+}
 .bizText {
   min-height: 110px;
   padding: 12px 14px;

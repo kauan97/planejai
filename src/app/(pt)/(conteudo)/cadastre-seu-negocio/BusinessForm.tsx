@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { ACCESS, BEACH_DISTANCE, doesTours, doesTransfer, hasPhotos, isRental, offersFor, type Offer } from "@/app/api/negocio/offers";
 import { PHOTO_BYTES_MAX, PHOTO_MAX, PHOTO_QUALITY, PHOTO_SIDE } from "@/app/api/negocio/photos";
 import type { TourOption } from "@/app/api/negocio/tours";
@@ -345,13 +345,13 @@ const ERROR: Record<Field, string> = {
   capacidade: "Quantas pessoas cabem, de 1 a 40.",
   quartos: "Quantos quartos, de 0 a 20 (0 para quitinete ou estúdio).",
   banheiros: "Quantos banheiros, de 1 a 20.",
-  fotos_direitos: "Marque que as fotos são suas, ou tire as fotos.",
+  fotos_direitos: "Marque a caixa acima para confirmar que as fotos são suas, ou remova as fotos.",
   booking: "Cole o link do anúncio no Booking (booking.com/hotel/...), ou deixe em branco.",
   airbnb: "Cole o link do anúncio no Airbnb (airbnb.com.br/rooms/...), ou deixe em branco.",
   whatsapp: "Informe o WhatsApp do negócio, com DDD.",
   contato_nome: "Informe seu nome.",
   contato: "Use um e-mail (nome@exemplo.com) ou um WhatsApp com DDD.",
-  consentimento: "Marque a autorização para podermos falar com você.",
+  consentimento: "Marque a caixa acima para autorizar o contato sobre este cadastro.",
 };
 const ORDER: Field[] = ["nome", "cep", "destino", "endereco", "numero", "whatsapp", "passeios", "capacidade", "quartos", "banheiros", "rotas", "airbnb", "booking", "fotos_direitos", "contato_nome", "contato", "consentimento"];
 const inRange = (v: string | undefined, min: number, max: number) => /^\d{1,2}$/.test((v ?? "").trim()) && Number(v) >= min && Number(v) <= max;
@@ -620,6 +620,17 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
         {ERROR[k]}
       </span>
     );
+  /** A checkbox is easy to miss (the tech lead forgot this one): its error is a balloon pointing at the box. */
+  const bubble = (k: "fotos_direitos" | "consentimento") =>
+    invalid(k) && (
+      <span id={f(`${k}-erro`)} className={s.bizBubble} role="alert">
+        <FormIcon name="alert" size={18} />
+        {ERROR[k]}
+      </span>
+    );
+  const ticked = (k: "fotos_direitos" | "consentimento") => (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.currentTarget.checked) setErrors((x) => x.filter((y) => y !== k));
+  };
 
   return (
     <form key={round} className={s.bizForm} onSubmit={submit} noValidate>
@@ -906,11 +917,11 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
             </span>
             {photos.length > 0 && (
               <>
-                <label className={`${s.bizCheck} ${s.bizFull}`}>
-                  <input type="checkbox" name="fotos_direitos" {...aria("fotos_direitos")} />
+                <label className={`${s.bizCheck} ${s.bizFull} ${invalid("fotos_direitos") ? s.bizCheckBad : ""}`}>
+                  <input type="checkbox" name="fotos_direitos" {...aria("fotos_direitos")} onChange={ticked("fotos_direitos")} />
                   <span>As fotos são minhas ou tenho direito de usá-las, e autorizo o Roteiro SC a publicá-las junto com este cadastro.</span>
                 </label>
-                {hint("fotos_direitos")}
+                {bubble("fotos_direitos")}
               </>
             )}
           </fieldset>
@@ -951,14 +962,14 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
           )}
         </div>
         <div className={`${s.field} ${s.bizWide}`}>
-          <label className={s.bizCheck}>
-            <input type="checkbox" name="consentimento" {...aria("consentimento")} />
+          <label className={`${s.bizCheck} ${invalid("consentimento") ? s.bizCheckBad : ""}`}>
+            <input type="checkbox" name="consentimento" {...aria("consentimento")} onChange={ticked("consentimento")} />
             <span>
               Autorizo o Roteiro SC a guardar meu nome e contato só para falar sobre este cadastro. Eles nunca aparecem no site e são apagados se o cadastro for recusado ou
               em até 12 meses (<Link href="/privacidade">Privacidade</Link>).
             </span>
           </label>
-          {hint("consentimento")}
+          {bubble("consentimento")}
         </div>
       </fieldset>
 

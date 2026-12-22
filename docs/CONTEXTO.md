@@ -79,6 +79,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - Fotos leves: até 1280 px, WebP (JPEG no Safari) com qualidade 0,72, ~100–200 KB, teto de 700 KB; 8 por imóvel e 160 por dia. Nos 10 GB grátis cabem ~65 mil fotos (~8 mil imóveis).
 - WhatsApp do negócio obrigatório em todos os tipos (pedido do tech lead). Formulário redesenhado com ícones (`FormIcon.tsx`, Lucide): contadores −/+ na casa, blocos de escolha e de comodidades, área de fotos; revisado pelo `ux-critic`.
 - Impulsionamento do reel 06 (R$ 203 em 7 dias, visitas ao perfil) feito pelo tech lead em 22/12, revendo a decisão de 21/12 (7).
+- **Balão de erro nas caixas de marcar (no ar, deploy 378520e9):** sem marcar o direito das fotos ou o consentimento, a caixa fica destacada e um balão com seta aponta para ela (o tech lead esqueceu a caixa no próprio teste). Marcar a caixa tira o balão.
 
 ### 22/12/2026: logo da coruja, reels 12 e 13, padrão @roteiro_sc
 
