@@ -1,12 +1,12 @@
 {
   "id": "video-12-agua-viva-bandeiras",
   "caption": "Queimou de água-viva? Água doce pode piorar. Salve pra praia e marque aquele amigo que vive na praia 👇\n\nQueimou? Saia da água, procure o posto de guarda-vidas e lave com bastante água do mar. Nunca água doce, não esfregue e não use areia. Xixi, álcool e refrigerante não ajudam.\n\n🟢 Verde: risco baixo, mas não zero\n🟡 Amarela: cuidado\n🔴 Vermelha: risco alto, evite o banho\n🟣 Lilás (embaixo da outra): água-viva no mar\n⚫ Preta: posto sem guarda-vidas\n\nBalão roxo-azulado na areia é caravela: não toque, nem morta, e avise o guarda-vidas. Falta de ar ou chiado: ligue 193.\n\nPego por corrente? Não nade contra: nade paralelo à praia ou flutue, acene e peça ajuda.\n\nNo verão passado (15/12/2025 a 22/02/2026), 25 das 31 mortes por afogamento em SC foram em lugar sem guarda-vidas, contando rios e lagoas. Na temporada 2025-26, os Bombeiros registraram 47 mil ocorrências com água-viva. Fontes: CBMSC e Sobrasa.\n\nVerão em SC é uma série: amanhã, a Ilha do Campeche e o limite de gente por dia.\n\nAs dicas da praia estão no guia de Floripa, no link da bio.\n\n#aguaviva #praia #santacatarina #floripa #viagemcomcriancas",
-  "publishAt": "2026-12-22T19:00:00-03:00",
+  "publishAt": "2026-12-22T11:57:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 As dicas da praia e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nVocê sabia que água doce pode piorar a queimadura? Ou já fez isso? Conta, sem julgamento 👇",
-  "status": "pendente",
+  "status": "aprovado",
   "revision": 2,
-  "contentHash": "5e36ec165305e635",
+  "contentHash": "97544e1336fb87d9",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-12-agua-viva-bandeiras-1f952e29-video-12-agua-viva-bandeiras.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-12-agua-viva-bandeiras-c359df5d-video-12-agua-viva-bandeiras-capa.jpg"
@@ -18,5 +18,6 @@
   "type": "reel",
   "video": "video-12-agua-viva-bandeiras.mp4",
   "cover": "video-12-agua-viva-bandeiras-capa.jpg",
-  "shareToFeed": true
+  "shareToFeed": true,
+  "approvedAt": "2026-12-22T10:53:43-03:00"
 }
