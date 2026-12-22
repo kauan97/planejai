@@ -4,7 +4,7 @@
   "publishAt": "2026-12-22T18:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 As dicas da praia e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nVocê sabia que água doce pode piorar a queimadura? Ou já fez isso? Conta, sem julgamento 👇",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 2,
   "contentHash": "b0a77d34de471ca4",
   "uploaded": {
@@ -12,6 +12,9 @@
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-12-agua-viva-bandeiras-c359df5d-video-12-agua-viva-bandeiras-capa.jpg"
   },
   "approvedAt": "2026-12-22T10:53:43-03:00",
+  "publishedAt": "2026-12-22T18:05:10-03:00",
+  "mediaId": "18120870938136155",
+  "permalink": "https://www.instagram.com/reel/DhQ-kVXNtB_/",
   "link": {
     "path": "/destinos/florianopolis/dicas",
     "label": "Dicas para viajar a Florianópolis"
@@ -19,5 +22,6 @@
   "type": "reel",
   "video": "video-12-agua-viva-bandeiras.mp4",
   "cover": "video-12-agua-viva-bandeiras-capa.jpg",
-  "shareToFeed": true
+  "shareToFeed": true,
+  "mediaRemovedAt": "2026-12-22T18:06:01-03:00"
 }
