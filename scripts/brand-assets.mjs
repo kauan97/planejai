@@ -1,7 +1,7 @@
 // Brand images from the owl logo (22/12/2026, tech lead): docs/marca/logo-coruja-1080.png, the burrowing owl with a
 // suitcase over the white map of SC. Outputs: header badge (public/marca/simbolo.webp, cropped to the owl so it reads
 // at 26 px), favicon (src/app/icon.png, same crop), iPhone icon (src/app/apple-icon.png), structured-data logo
-// (public/marca/logo-512.png), share image (public/og.png) and the profile picture (docs/marca/perfil-1080.png).
+// (public/marca/logo-512.png), share image (public/og.png, copied to src/app/(pt)/opengraph-image.png) and the profile picture (docs/marca/perfil-1080.png).
 // Run after changing the logo: `node scripts/brand-assets.mjs` (needs Playwright's Chromium and internet for Inter).
 // The previous map-and-pin symbol (option 7d, 06/12/2026) still lives in Logo.tsx's outlines and in docs/marca/.
 import { readFileSync, copyFileSync } from "node:fs";
@@ -42,6 +42,7 @@ for (const [html, w, h, out] of all.filter(([, , , o]) => !process.env.ONLY || o
     await sharp(png).webp({ quality: 88 }).toFile(out);
   } else await p.screenshot({ path: out, omitBackground: true });
   await p.close();
+  if (out === "public/og.png") copyFileSync(out, "src/app/(pt)/opengraph-image.png"); // the Portuguese pages' file-based card
   console.log("ok", out);
 }
 await browser.close();
