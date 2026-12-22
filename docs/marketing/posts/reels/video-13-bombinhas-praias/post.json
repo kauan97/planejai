@@ -5,7 +5,12 @@
   "aiLabel": true,
   "firstComment": "📍 Guia das praias de Bombinhas e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nE você, é time baía ou time mar aberto? Qual é a sua praia em Bombinhas? 👇",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "cba7a5e6ddea12f9",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-31915309-video-13-bombinhas-praias.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-3b886285-video-13-bombinhas-praias-capa.jpg"
+  },
   "link": {
     "path": "/destinos/bombinhas/praias",
     "label": "Praias de Bombinhas"
@@ -13,10 +18,5 @@
   "type": "reel",
   "video": "video-13-bombinhas-praias.mp4",
   "cover": "video-13-bombinhas-praias-capa.jpg",
-  "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-942a096f-video-13-bombinhas-praias.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-13-bombinhas-praias-1feceb4d-video-13-bombinhas-praias-capa.jpg"
-  },
-  "contentHash": "5151d54971cfabb1"
+  "shareToFeed": true
 }
