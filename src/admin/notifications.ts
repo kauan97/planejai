@@ -3,14 +3,16 @@
  * - the Claude's deliveries not opened yet (social_activity);
  * - the site's interactions (admin_feed: ratings, guide likes, place reports, milestones), one row per thing per day;
  * - yesterday's summary (itineraries, PDFs, saves), once, until opened;
- * - a health alert when no funnel event arrived for 2 days (the site stopped measuring, or nobody came).
+ * - a health alert when no funnel event arrived for 2 days (the site stopped measuring, or nobody came);
+ * - "Pedidos ao Claude" that need him or are over (claude-requests.ts).
  * Each item opens through /admin/ir/<key>, which marks it seen and goes to the right screen.
  */
+import { markRequestSeen, ringing, ringTitle } from "./claude-requests";
 import { commentCounts } from "./ig-comments";
 import type { D1Db } from "./store";
 import { brDay } from "@/app/api/day";
 
-export type BellKind = "entrega" | "comentario" | "avaliacao" | "curtida" | "reporte" | "marco" | "resumo" | "saude" | "negocio";
+export type BellKind = "pedido" | "entrega" | "comentario" | "avaliacao" | "curtida" | "reporte" | "marco" | "resumo" | "saude" | "negocio";
 export type BellItem = { key: string; kind: BellKind; title: string; detail?: string; at: string; count?: number; low?: boolean };
 
 const yesterday = (now: Date) => brDay(now, 1);
@@ -68,8 +70,12 @@ export async function loadBell(db: D1Db, now: Date): Promise<BellItem[]> {
     const parts = [ig.replies ? `${ig.replies} resposta${ig.replies > 1 ? "s" : ""} para enviar` : "", ig.comments ? `${ig.comments} comentário${ig.comments > 1 ? "s" : ""} para postar` : ""].filter(Boolean);
     items.push({ key: "ig", kind: "comentario", title: `Instagram: ${parts.join(", ")}`, detail: "Rascunhos do Claude, prontos para o seu toque", at: ig.latest ?? now.toISOString() });
   }
-  // A low rating (the actionable one) and the health alert go first; the rest newest first.
-  const rank = (i: BellItem) => (i.kind === "saude" ? 2 : i.low ? 1 : 0);
+  for (const r of await ringing(db).catch(() => [])) {
+    const short = r.body.length > 70 ? `${r.body.slice(0, 70).replace(/\s+\S*$/, "")}…` : r.body;
+    items.push({ key: `q${r.id}`, kind: "pedido", title: ringTitle(r), detail: short, at: r.ring_at });
+  }
+  // The health alert, then a low rating or a request waiting for him (both need him), go first; the rest newest first.
+  const rank = (i: BellItem) => (i.kind === "saude" ? 3 : i.low ? 2 : i.kind === "pedido" && i.title.includes("precisa de você") ? 2 : 0);
   return items.sort((a, b) => rank(b) - rank(a) || b.at.localeCompare(a.at));
 }
 
@@ -91,6 +97,10 @@ export async function openBellItem(db: D1Db, key: string, now: Date): Promise<st
     return "/admin/interacoes";
   }
   if (key === "ig") return "/admin/comentarios";
+  if (/^q\d+$/.test(key)) {
+    await markRequestSeen(db, Number(key.slice(1)), now);
+    return `/admin/pedidos#p${key.slice(1)}`;
+  }
   if (/^r\d{4}-\d{2}-\d{2}$/.test(key)) {
     await db.prepare("INSERT INTO admin_state (key, value) VALUES ('resumo_visto', ?1) ON CONFLICT (key) DO UPDATE SET value = excluded.value").bind(key.slice(1)).run();
     return "/admin/metricas";
@@ -102,6 +112,7 @@ export async function markBellSeen(db: D1Db, now: Date): Promise<void> {
   const at = now.toISOString();
   await db.prepare("UPDATE social_activity SET seen_at = ?1 WHERE actor = 'claude' AND seen_at IS NULL").bind(at).run();
   await db.prepare("UPDATE admin_feed SET seen_at = ?1 WHERE seen_at IS NULL").bind(at).run();
+  await markRequestSeen(db, null, now).catch(() => undefined);
   await db
     .prepare("INSERT INTO admin_state (key, value) VALUES ('resumo_visto', ?1) ON CONFLICT (key) DO UPDATE SET value = excluded.value")
     .bind(yesterday(now))

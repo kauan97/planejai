@@ -40,7 +40,8 @@
     "data:foursquare": "tsx src/data/import/foursquare-run.ts",
     "data:combo-routes": "tsx src/data/import/combo-routes-run.ts",
     "social": "tsx src/social/cli.ts",
-    "admin:secrets": "tsx src/admin/secrets-cli.ts"
+    "admin:secrets": "tsx src/admin/secrets-cli.ts",
+    "pedidos-claude": "tsx src/admin/claude-requests-cli.ts"
   },
   "engines": {
     "node": ">=22"

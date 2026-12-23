@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./admin.css";
+import "./pedidos.css";
 
 /** Admin root layout (docs/desenho-painel-admin.md): no site chrome, fonts, analytics or vitals beacon. */
 export const metadata: Metadata = {

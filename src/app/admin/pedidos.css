@@ -1,0 +1,48 @@
+/* "Pedidos ao Claude" (/admin/pedidos) and its bell item. */
+.adm-avatar[data-a="pedido"] { background: #c15f3c; }
+
+.adm-req-online { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--linha); }
+.adm-req-online > span:last-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.adm-req-dot { flex: none; width: 12px; height: 12px; margin-top: 5px; border-radius: 50%; background: var(--suave); }
+.adm-req-online[data-tone="online"] .adm-req-dot { background: #1f9d55; box-shadow: 0 0 0 4px #1f9d5526; }
+.adm-req-online[data-tone="espera"] .adm-req-dot { background: #d98a1a; }
+.adm-req-online[data-tone="offline"] { background: #fdf3f3; border-color: #f3caca; }
+.adm-req-online[data-tone="offline"] .adm-req-dot { background: #c53030; }
+
+.adm-req-toggle { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 12px; border: 1px solid #b9c6cf; border-radius: 12px; cursor: pointer; font-weight: 500; }
+.adm-req-toggle input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--mar); }
+.adm-req-toggle span { display: grid; gap: 2px; }
+.adm-req-toggle small { color: var(--suave); font-weight: 400; font-size: .85rem; }
+.adm-req-toggle:has(input:checked) { border-color: var(--mar); background: #e6f2f9; }
+.adm-req-toggle:has(input:focus-visible) { outline: 3px solid var(--laranja); outline-offset: 2px; }
+
+.adm-req-attn { border-color: #e7b48a; background: #fffaf5; }
+.adm-req-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.adm-req { padding: 14px 0; border-top: 1px solid var(--linha); scroll-margin-top: 72px; }
+.adm-req:first-child { border-top: 0; padding-top: 4px; }
+.adm-req:target { background: #fff8db; border-radius: 10px; padding-inline: 8px; margin-inline: -8px; }
+.adm-req .adm-status-line { margin-bottom: 8px; }
+.adm-req-body, .adm-req-msg { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.adm-req-body { font-size: 1rem; }
+.adm-req-times { margin: 6px 0 0; }
+.adm-req-times:empty { display: none; }
+
+.adm-req-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 10px 0 0; padding: 0; font-size: .85rem; color: #4a5a66; }
+.adm-req-steps li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 4px; border-radius: 99px; background: var(--fundo); }
+.adm-req-steps li > span:first-child { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #7d8c97; }
+.adm-req-steps li[data-done] { color: #1d6b39; background: #e7f6ec; font-weight: 600; }
+.adm-req-steps li[data-done] > span:first-child { border-color: #1d6b39; background: #1d6b39; color: #fff; }
+
+.adm-req-thread { margin-top: 10px; }
+.adm-req-answer { margin-top: 12px; }
+.adm-req-answer textarea, .adm-req-reply textarea { min-height: 88px; }
+.adm-req-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 10px; }
+.adm-req-reply { flex: 1 1 100%; }
+.adm-req-actions summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 10px; font-size: .9rem; font-weight: 600; }
+.adm-req-actions summary::-webkit-details-marker { display: none; }
+.adm-req-reply summary { border: 1px solid var(--linha); color: var(--mar); background: #fff; }
+.adm-req-reply[open] summary { margin-bottom: 10px; }
+.adm-req-cancel summary { color: #8a2c2c; padding: 0 4px; }
+.adm-req-cancel[open] summary { margin-bottom: 6px; }
+.adm-req-actions:has(.adm-req-cancel) .adm-req-reply { flex: 1 1 auto; }
+.adm-req-history summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; min-height: 44px; }

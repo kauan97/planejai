@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-ignore plain .mjs script, run by node without a build
-import { isOpen, mayWake, nextWait, parseInbox, parseRequests, radarSlot, weeklyUsage } from "../../scripts/automation-watch.mjs";
+import { isOpen, mayWake, nextWait, parseTasks, parseInbox, parseRequests, radarSlot, weeklyUsage } from "../../scripts/automation-watch.mjs";
 
 const at = (h: number, m = 0) => new Date(2026, 11, 20, h, m);
 
@@ -22,6 +22,14 @@ describe("automation-watch", () => {
     expect(nextWait(["2026-12-23T12:30:00-03:00"], now)).toBe(5 * 60_000);
     expect(nextWait(["2026-12-23T11:40:00-03:00"], now)).toBe(5 * 60_000);
     expect(nextWait([], now)).toBe(5 * 60_000);
+  });
+
+  it("wakes once per version of a request from /admin/pedidos", () => {
+    const out = `{"pedidos":[{"id":3,"deploy":true,"body":"Espaço   grande","updated_at":"2026-12-23T15:00:00Z","messages":[]},{"id":4,"deploy":false,"body":"Outro","updated_at":"2026-12-23T15:20:00Z","messages":[{"author":"voce","body":"Pode publicar","at":"x"}]}]}`;
+    expect(parseTasks(out)).toEqual([
+      { key: "pedido:3:2026-12-23T15:00:00Z", id: 3, deploy: true, text: "Espaço grande" },
+      { key: "pedido:4:2026-12-23T15:20:00Z", id: 4, deploy: false, text: "Pode publicar" },
+    ]);
   });
 
   it("works from 9h to 22h", () => {

@@ -25,6 +25,8 @@ const CLOSE_HOUR = 22;
 const RADAR_HOURS = [9, 14, 20];
 const TICK_MS = 5 * 60_000;
 const POLL_MS = 60 * 60_000;
+/** "Pedidos ao Claude" (/admin/pedidos): read every 10 min; each read is also the heartbeat the panel shows. */
+const TASKS_MS = 10 * 60_000;
 /** A post touched this recently is being worked on in another session. */
 const BUSY_MS = 3 * 60 * 60_000;
 
@@ -65,6 +67,12 @@ export function parseRequests(text) {
 export function nextWait(publishTimes, now, tick = TICK_MS) {
   const soon = publishTimes.map((t) => Date.parse(t) + 30_000).filter((t) => t > now && t < now + tick);
   return soon.length ? Math.max(10_000, Math.min(...soon) - now) : tick;
+}
+
+/** Output of `pedidos-claude -- fila` → one wake key per request version (a reply from him re-queues it). */
+export function parseTasks(text) {
+  const data = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+  return data.pedidos.map((p) => ({ key: `pedido:${p.id}:${p.updated_at}`, id: p.id, deploy: p.deploy, text: (p.messages.at(-1)?.body ?? p.body).replace(/\s+/g, " ").slice(0, 300) }));
 }
 
 export function parseInbox(text) {
@@ -204,6 +212,13 @@ function dailyRound(now) {
   ];
 }
 
+/** Requests from /admin/pedidos not shown to the Claude yet. Reading the queue leaves the heartbeat. */
+function pollTasks(state, paused) {
+  const tasks = attempt("pedidos ao Claude", () => parseTasks(run("npm", ["run", "-s", "pedidos-claude", "--", "fila", ...(paused ? ["--pausado"] : [])]))) ?? [];
+  const seen = new Set(state.seen ?? []);
+  return tasks.filter((t) => !seen.has(t.key));
+}
+
 function weeklySeo(now) {
   const file = join(DIR, `gsc-${localDay(new Date(now))}.txt`);
   const out = attempt("gsc", () => run("npm", ["run", "-s", "gsc"]));
@@ -221,21 +236,29 @@ function pass(state, now, dry) {
   const poll = dry || now - (state.pollAt ?? 0) >= POLL_MS;
   const round = minutes >= 9 * 60 + 30 && state.roundDay !== day;
   const seo = date.getDay() === 1 && date.getHours() >= 10 && state.seoDay !== day;
-  if (!poll && !round && !seo) return null;
+  const taskPoll = dry || now - (state.tasksAt ?? 0) >= TASKS_MS;
+  const tasks = taskPoll ? pollTasks(state, false) : [];
+  if (taskPoll && !dry) state.tasksAt = now;
+  if (!poll && !round && !seo && !tasks.length) return null;
 
   const usage = readUsage();
   if (!mayWake(usage)) {
     const reason = usage === null ? "não consegui ler o uso semanal" : `uso semanal em ${usage}%`;
     log(`pausado: ${reason}`);
+    // the panel says "pausado pelo uso semanal" instead of "lido em até 10 min"
+    if (!dry) attempt("pedidos ao Claude", () => run("npm", ["run", "-s", "pedidos-claude", "--", "fila", "--pausado"]));
     if (!dry && state.pausedDay !== day) notify(`Pausadas: ${reason}. Posts aprovados continuam saindo.`);
     if (!dry) Object.assign(state, { pausedDay: day, pollAt: now });
     return null;
   }
-  const work = poll ? pollWork(state, now) : { lines: [], seen: state.seen };
-  const lines = [...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
+  const work = poll ? pollWork(state, now) : { lines: [], seen: state.seen ?? [] };
+  const taskLines = tasks.length
+    ? [`## PEDIDOS AO CLAUDE: ${tasks.length} (npm run -s pedidos-claude -- ver <id>)`, ...tasks.map((t) => `#${t.id}${t.deploy ? " [pode publicar]" : ""}: ${t.text}`)]
+    : [];
+  const lines = [...taskLines, ...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
   if (dry) return [`Uso semanal: ${usage}%`, ...lines, ...(round ? ["(faria a ronda)"] : []), ...(seo ? ["(faria o SEO)"] : [])];
   if (poll) state.pollAt = now;
-  state.seen = work.seen;
+  state.seen = [...work.seen, ...tasks.map((t) => t.key)].slice(-500);
   if (round) state.roundDay = day;
   if (seo) state.seoDay = day;
   return lines.length ? [`Uso semanal: ${usage}%`, ...lines] : null;
