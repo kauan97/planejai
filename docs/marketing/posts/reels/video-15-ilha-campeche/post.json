@@ -4,13 +4,17 @@
   "publishAt": "2026-12-23T18:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 O que fazer em Floripa e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nVocê já foi pra Ilha do Campeche ou ainda tá na lista? 👇",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 3,
   "contentHash": "33caadb71846af01",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-15-ilha-campeche-eca2a3d2-video-15-ilha-campeche.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-15-ilha-campeche-d1229ef7-video-15-ilha-campeche-capa.jpg"
   },
+  "approvedAt": "2026-12-23T16:40:06-03:00",
+  "publishedAt": "2026-12-23T18:01:10-03:00",
+  "mediaId": "18093653234687479",
+  "permalink": "https://www.instagram.com/reel/DhTi6AlPS_i/",
   "link": {
     "path": "/destinos/florianopolis/o-que-fazer",
     "label": "O que fazer em Florianópolis"
@@ -19,5 +23,5 @@
   "video": "video-15-ilha-campeche.mp4",
   "cover": "video-15-ilha-campeche-capa.jpg",
   "shareToFeed": true,
-  "approvedAt": "2026-12-23T16:40:06-03:00"
+  "mediaRemovedAt": "2026-12-23T18:02:02-03:00"
 }
