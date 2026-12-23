@@ -1,11 +1,16 @@
 {
   "id": "video-15-ilha-campeche",
-  "caption": "A Ilha do Campeche só recebe 800 pessoas por dia 👇\nMarque aquele amigo que vem pra Floripa no verão, pra ele não perder a viagem.\n\n🪨 Além da praia, a ilha guarda gravuras na pedra feitas há milhares de anos.\n📲 Cada pessoa precisa de autorização, emitida no site da prefeitura (ilhadocampeche.pmf.sc.gov.br). A taxa de verão é de R$ 35; no barco credenciado, ela já vem no passeio.\n⛵ Vai de barco? Pergunte ao barqueiro se ele pode desembarcar na ilha naquele dia. De caiaque ou barco próprio, você paga a taxa direto.\n🕘 Embarque e desembarque só das 9h às 17h. O lixo volta com você.\n🌊 Com mar agitado, a visita pode ser suspensa: confirme no dia.\n\nRegras da temporada 2026/27. Fontes: SCTODODIA (23/11), Upiara (24/11), IPHAN-SC e site da prefeitura (consultados em 23/12). Fotos: Rodrigo Soldon, CC BY 2.0.\n\nAmanhã: o que fazer em Floripa se chover. Siga o Roteiro SC pra não perder.\n\n📍 O que fazer em Floripa, no guia: link na bio (roteirosc.com.br/ig)\n\n#florianopolis #floripa #ilhadocampeche #santacatarina #viagem",
+  "caption": "A Ilha do Campeche só recebe 800 pessoas por dia 👇\nMarque aquele amigo que vem pra Floripa no verão, pra ele não perder a viagem.\n\n🪨 Além da praia, a ilha guarda gravuras na pedra feitas há milhares de anos.\n📲 Cada pessoa precisa de autorização, emitida no site da prefeitura (ilhadocampeche.pmf.sc.gov.br). A taxa de verão é de R$ 35; no barco credenciado, ela já vem no passeio.\n⛵ Vai de barco? Pergunte ao barqueiro se ele pode desembarcar na ilha naquele dia. De caiaque ou barco próprio, você paga a taxa direto.\n🕘 Embarque e desembarque só das 9h às 17h. O lixo volta com você.\n🌊 Com mar agitado, a visita pode ser suspensa: confirme no dia.\n\nRegras da temporada 2026/27. Fontes: SCTODODIA (23/11), Upiara (24/11), IPHAN-SC e site da prefeitura (consultados em 23/12). Fotos: Rodrigo Soldon e Otávio Nogueira (CC BY 2.0, via Wikimedia Commons).\n\nAmanhã: o que fazer em Floripa se chover. Siga o Roteiro SC para mais dicas.\n\n📍 O que fazer em Floripa, no guia: link na bio (roteirosc.com.br/ig)\n\n#florianopolis #floripa #ilhadocampeche #santacatarina #viagem",
   "publishAt": "2026-12-23T18:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 O que fazer em Floripa e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nVocê já foi pra Ilha do Campeche ou ainda tá na lista? 👇",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "35e92ec399a182c1",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-15-ilha-campeche-16c0fbc3-video-15-ilha-campeche.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-15-ilha-campeche-140d62db-video-15-ilha-campeche-capa.jpg"
+  },
   "link": {
     "path": "/destinos/florianopolis/o-que-fazer",
     "label": "O que fazer em Florianópolis"
@@ -13,10 +18,5 @@
   "type": "reel",
   "video": "video-15-ilha-campeche.mp4",
   "cover": "video-15-ilha-campeche-capa.jpg",
-  "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-15-ilha-campeche-17d7f863-video-15-ilha-campeche.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-15-ilha-campeche-4c58f325-video-15-ilha-campeche-capa.jpg"
-  },
-  "contentHash": "651513f47bd6867f"
+  "shareToFeed": true
 }
