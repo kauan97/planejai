@@ -138,6 +138,13 @@ Pedido do tech lead: a mesma pessoa monta vários roteiros e infla os números; 
   - Métricas, card "Guias mais lidos": visitas, % metade, % fim, cliques, roteiros na mesma visita e curtidas; selo "gatilho?" no guia com ≥ 20 visitas, ≥ 50% no fim e ≤ 5% de clique (`needsTrigger`).
 - **Testes:** `period.test.ts`, `chart-points.test.ts`, `metrics.test.ts` (pessoas, série por hora, lista e pessoas no SQLite real) e `track.test.ts` (rotação e só no "roteiro").
 
+
+## Funil por pessoa e cliques de reserva (23/12/2026, local)
+
+- **Funil por pessoa** (migração `0021_form_steps.sql`, tabela `steps`): cada etapa entre o formulário e o PDF (pergunta 1–4, sugestões, escolha, roteiro, PDF, compartilhar) leva o código do aparelho e os segundos desde o formulário (`secondsSinceForm`, sessionStorage `planejai:etapas-em`). Uma linha por pessoa, etapa e dia (vale a primeira), apagada em 90 dias. Card "Onde as pessoas param": % sobre quem abriu o formulário no período (link compartilhado fica de fora), mediana do tempo desde o formulário, selo "maior perda" (com o número) e "mais lenta" (maior salto). PDF e Compartilhar são saídas paralelas, com a % sobre quem viu o roteiro. Não filtra por destino (as etapas não o levam).
+- **Cliques de reserva**: card por segmento e empresa a partir de `clicks` (`<segmento>-<programa>[-sem][-lista]`), com ★ = pelo link de parceiro; uma escala só para todas as barras. Corrigido: clique de seguro viagem era descartado pelo servidor (faltava `seguro` no formato aceito).
+- Revisão (ux-critic, prints com dados de teste locais já apagados): selo na linha da etapa e com número, PDF/compartilhar paralelos, duas linhas por etapa no celular, colunas fixas nas reservas.
+- `/privacidade`: o código do aparelho agora vai também com cada etapa (dia, etapa, código e segundos); não vai nos cliques de reserva.
 ## Fases
 
 1. Login, fila do Instagram (lista, prévia, pedir alteração, aprovar), workflow de aprovação e limpeza do release.

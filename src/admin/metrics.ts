@@ -9,6 +9,7 @@
 import { brDay } from "@/app/api/day";
 import { hourRange, isHourly, periodDays, periodHours, previousPeriod, type Period } from "./period";
 import type { D1Db } from "./store";
+import { FORM_STEPS, type FormStep } from "@/app/api/evento/trips";
 
 /** Brasília day `n` days before `now` (0 = today): every daily counter is written under that day (api/day.ts). */
 const daysAgo = (now: Date, n: number) => brDay(now, n);
@@ -464,6 +465,85 @@ export async function guideStats(db: D1Db, period: Pick<Period, "from" | "to">, 
     })
     .sort((a, b) => b.visitas - a.visitas || b.roteiros - a.roteiros || a.path.localeCompare(b.path))
     .slice(0, opts.limit ?? 20);
+}
+
+/** One step of the funnel per person: how many of the period's form starters reached it, and their median time. */
+export type StepRow = { step: "form" | FormStep; pessoas: number; rate: number | null; medianSecs: number | null };
+
+const median = (xs: number[]): number | null => {
+  if (!xs.length) return null;
+  const v = [...xs].sort((a, b) => a - b);
+  const m = v.length >> 1;
+  return v.length % 2 ? v[m]! : Math.round((v[m - 1]! + v[m]!) / 2);
+};
+
+/**
+ * Funnel per person (23/12/2026, migrations/0021_form_steps.sql): of the people who opened the form in the period
+ * (starts), how many reached each step, so no step goes past 100%; with the median seconds since the form, where the
+ * jump between two steps shows where people stall. Shared links (no form) stay out. All destinations: the steps carry none.
+ */
+export async function stepFunnel(db: D1Db, period: Pick<Period, "from" | "to">): Promise<StepRow[]> {
+  const starters = (await one<{ n: number }>(db, "SELECT COUNT(DISTINCT visitante) AS n FROM starts WHERE day >= ? AND day <= ?", period.from, period.to))?.n ?? 0;
+  const rows = await all<{ step: FormStep; visitante: string; secs: number | null }>(
+    db,
+    "SELECT step, visitante, MIN(secs) AS secs FROM steps WHERE day >= ? AND day <= ? AND visitante IN (SELECT visitante FROM starts WHERE day >= ? AND day <= ?) GROUP BY step, visitante",
+    period.from,
+    period.to,
+    period.from,
+    period.to,
+  );
+  const rate = (n: number) => (starters ? n / starters : null);
+  return [
+    { step: "form" as const, pessoas: starters, rate: rate(starters), medianSecs: starters ? 0 : null },
+    ...FORM_STEPS.map((step) => {
+      const of = rows.filter((r) => r.step === step);
+      return { step, pessoas: of.length, rate: rate(of.length), medianSecs: median(of.flatMap((r) => (r.secs === null ? [] : [r.secs]))) };
+    }),
+  ];
+}
+
+/** "reserva" clicks (track.ts OfferLink): "<segment>-<program>[-sem][-lista]". */
+export const BOOKING_KINDS = ["hospedagem", "voo", "onibus", "carro", "passeio", "seguro", "esim"] as const;
+export type BookingKind = (typeof BOOKING_KINDS)[number];
+export type BookingProgram = { program: string; cliques: number; parceiro: number; semParceiro: number; lista: number };
+export type BookingSegment = { kind: BookingKind; cliques: number; programs: BookingProgram[] };
+
+/** Splits a click detail; null for anything that is not a booking click. */
+export function parseBookingDetail(detail: string): { kind: BookingKind; program: string; partner: boolean; where: "lista" | null } | null {
+  const m = detail.match(/^([a-z]+)-([a-z0-9-]+?)(-sem)?(-lista)?$/);
+  if (!m || !(BOOKING_KINDS as readonly string[]).includes(m[1]!)) return null;
+  return { kind: m[1] as BookingKind, program: m[2]!, partner: !m[3], where: m[4] ? "lista" : null };
+}
+
+/** Booking clicks in the period by segment, then by company (most clicked first), with or without our partner link. */
+export async function bookingClicks(db: D1Db, period: Pick<Period, "from" | "to">, opts: { destino?: string } = {}): Promise<BookingSegment[]> {
+  const rows = await all<{ detail: string; n: number }>(
+    db,
+    `SELECT detail, SUM(n) AS n FROM clicks WHERE day >= ? AND day <= ? AND (${BOOKING_KINDS.map(() => "detail LIKE ?").join(" OR ")})${opts.destino ? " AND destino = ?" : ""} GROUP BY detail`,
+    period.from,
+    period.to,
+    ...BOOKING_KINDS.map((k) => `${k}-%`),
+    ...(opts.destino ? [opts.destino] : []),
+  );
+  const segments = new Map<BookingKind, Map<string, BookingProgram>>();
+  for (const r of rows) {
+    const d = parseBookingDetail(r.detail);
+    if (!d) continue;
+    const programs = segments.get(d.kind) ?? new Map<string, BookingProgram>();
+    const p = programs.get(d.program) ?? { program: d.program, cliques: 0, parceiro: 0, semParceiro: 0, lista: 0 };
+    p.cliques += r.n;
+    if (d.partner) p.parceiro += r.n;
+    else p.semParceiro += r.n;
+    if (d.where === "lista") p.lista += r.n;
+    programs.set(d.program, p);
+    segments.set(d.kind, programs);
+  }
+  return [...segments]
+    .map(([kind, programs]) => {
+      const list = [...programs.values()].sort((a, b) => b.cliques - a.cliques || a.program.localeCompare(b.program));
+      return { kind, cliques: list.reduce((t, p) => t + p.cliques, 0), programs: list };
+    })
+    .sort((a, b) => b.cliques - a.cliques || BOOKING_KINDS.indexOf(a.kind) - BOOKING_KINDS.indexOf(b.kind));
 }
 
 export type PlaceRank = { destino: string; place_id: string; roteiro: number; pdf: number };

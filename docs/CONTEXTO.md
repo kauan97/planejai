@@ -82,6 +82,70 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Como:** `node scripts/brand-cutout.mjs` tira o fundo de `docs/marca/logo-coruja-1080.png` e grava `docs/marca/logo-coruja-recorte.png`. Depois, `brand-assets.mjs` gera `public/marca/simbolo.webp` (164×192). O símbolo ficou em pé, então o `Logo.tsx` ganhou outro `viewBox` e as alturas no CSS subiram 168/128 para o texto manter o tamanho: cabeçalho 34 px (30 no celular), rodapé 44 px, PDF 26 pt.
 - **Revisão:** o `ux-critic` aprovou os tamanhos. Seguindo ele, o contorno engrossou (16 → 22 px na arte de 1080) e o espaço até o texto aumentou. No modo escuro, o mapa branco fica bem visível e o contorno some, o que é aceitável. Favicon, ícone do iPhone, imagem de compartilhamento e foto de perfil continuam com o fundo azul (em 16 px, o símbolo sem fundo some na aba).
 
+### 23/12/2026 (5): reels da greve e do Campeche, bloco de paralisação no guia sem carro (no ar, deploy db963eeb)
+
+- **Reel 14 (paralisação dos ônibus, 12h, publicado):** fontes ND Mais (22/12) e Diário do Transporte (22 e 23/12); paralisação das 13h reconfirmada antes do stage. Carimbo "13H", não "PAROU" (antes das 13h, "parou" afirmaria o que ainda não tinha acontecido). Tom informal aprovado pelo tech lead ("pra ele não passar perrengue"), sem exagero.
+- **Reel 15 (Ilha do Campeche, 18h, pendente no /admin):** 800 pessoas por dia, autorização no site da prefeitura, taxa de verão de R$ 35 (já inclusa no barco credenciado), perguntar se o barco pode desembarcar, 9h–17h, suspensão com mar agitado. Gravuras na pedra (IPHAN-SC e site da prefeitura), sem ano de tombamento nem idade exata. Pontos de saída dos barcos fora, porque a fonte era da temporada anterior. Fotos de Rodrigo Soldon (CC BY 2.0, Commons), com crédito legível em todo quadro com foto e na legenda. Próximo: "o que fazer em Floripa se chover".
+- **Desempenho do render:** animar o gradiente de linha do MapLibre (`A.trail`) custa uns 9 s por quadro. Rota animada passa a ser polilinha SVG a partir de `map.project`, porque zoom por quadro é barato. Foto em tela cheia sobre o mapa também pesa (~5 s por quadro com a máquina carregada).
+- **Guia "Florianópolis sem carro":** bloco perene "Quando tem paralisação de ônibus" (confira as notícias do dia, plano B até a hospedagem, base perto de terminal). Três fontes datadas e sem preço (o teste barra R$ digitado). Title, H1 e URL sem mudança. Deploy feito de um worktree limpo da main (com `npm ci`, porque o Turbopack não segue `node_modules` em link simbólico), sem o trabalho em andamento de outras sessões; `seo:snapshot` sem mudança.
+- **Outlet de Passagens (Awin, aprovado):** deixado desligado. Para Florianópolis só vende saindo de SP, Curitiba e Foz, que já têm DeÔnibus. Detalhe em `docs/plano-monetizacao.md`.
+- **Reel parecido com o anterior perde alcance (tech lead, 23/12):** o reel 12 (água-viva, 22/12) teve distribuição para só ~200 contas. A hipótese é que ficou parecido demais com o 11 (multa na praia, 21/12): os dois têm o mesmo tema de praia e regra, a mesma estrutura, imagens e capa parecidas, e saíram em dias seguidos. O Instagram tende a segurar conteúdo que parece repetido. A regra passa a ser: cada reel novo difere do anterior em tema, imagem de abertura, paleta da capa e estrutura, e traz um gancho forte nos 2 primeiros segundos (número, contraste ou pergunta que dói), além de conteúdo relevante.
+- **Formatos de reel:** proposta do debate em `docs/marketing/debate-instagram.md` (o núcleo atual 3× por semana e até 2 formatos novos). O tech lead adiou ("ainda não"): o impulsionamento do reel 06 trouxe 120 seguidores em 15 h, e seguidor dá autoridade agora.
+
+### 23/12/2026 (4): botão de contato por WhatsApp (local, sem commit nem deploy; falta o número)
+
+- Pedido do tech lead: viajante ou dono de negócio fala com o Roteiro SC por um botão em todo o site, grátis e com
+  cara profissional. Decisão: só WhatsApp por enquanto, numa conta WhatsApp Business com número próprio (chip ainda
+  não comprado) e o logo como foto. Ficaram de fora: caixa de entrada no `/admin` com aviso por Telegram (exigiria
+  guardar contato da pessoa), Cloud API da Meta (custo de montagem alto para o volume) e widgets prontos como Tawk.to
+  e Crisp (script de terceiro em toda página, contra a regra de SEO).
+- Link `wa.me` puro, sem script e sem embed, com a mensagem pronta conforme a página: título do guia, intenção de
+  cadastro no `/cadastre-seu-negocio` ou um "olá" genérico, em espanhol nas rotas `/es`. Nada sobre a pessoa é guardado.
+- Onde aparece: botão flutuante nas páginas públicas e na home, e link "Fale com a gente" no rodapé de todas as
+  páginas. O flutuante fica fora da ferramenta (`/planejar`, `/roteiro`, `/r`, `/viagens`, `/avaliar`) para não cobrir
+  o 1º dia nem os botões de reserva. Também fica fora do cadastro, onde cobria o formulário no celular; lá o contato é
+  um link na introdução. O PDF não tem o botão. No celular, o botão some ao rolar para baixo e volta ao rolar para
+  cima, e o rodapé ganha 96 px de folga (ux-critic: ficava sobre o texto do guia).
+- O clique conta no funil anônimo como evento `whatsapp`, com o lugar do botão no detalhe (`inicio`, `guia`,
+  `negocio`, `pagina` ou `rodape`).
+- Código: `WHATSAPP_NUMBER` em `src/app/site.ts`. Enquanto ele for `null` (ou inválido), nenhum botão aparece. O
+  componente é o `_ui/WhatsAppButton.tsx`, a lógica fica no `_ui/whatsapp.ts` (com testes) e o botão entra pelo
+  `SiteFooter`, comum aos dois layouts.
+- Falta: comprar o chip, criar a conta WhatsApp Business (nome Roteiro SC, logo, descrição, site, saudação e
+  mensagem de ausência com o horário de atendimento), preencher o número, mudar `REVIEWED.privacidade` em `site.ts`
+  para a data do deploy e fazer o deploy. A seção "Conversa pelo WhatsApp" da privacidade só aparece com o número
+  preenchido: o site não guarda nada, mas quem manda a mensagem nos passa o número (LGPD).
+
+### 23/12/2026 (3): primeiro negócio cadastrado entra nos dados (local, sem commit nem deploy)
+
+- Envio 3, Refúgio Chalés (Bombinhas, Sertãozinho): nenhuma base aberta tem o lugar. O Instagram `@felipe_reischales`
+  e o anúncio do Airbnb na bio confirmam que existe (cabana para 2, Sertãozinho). O cadastro veio com o Airbnb de outro
+  anúncio e o Instagram sem o "_".
+- Decisão do tech lead: casa do cadastro sem registro aberto entra no `picks.json` com `owner` (`OwnerPick`), com a
+  posição no meio da rua do OSM quando a rua tem até 300 m (Rua Graviola, 107 m). Fora disso, pedir o pin ao dono.
+  `reputation.json` em `weak` ("official"), selo em `business-info.json`. Rotina no `desenho-cadastro-negocios.md`.
+- Motor: hospedagem com `capacity` não aparece para grupo maior. A casa do cadastro fica junto das do OSM no ranking
+  (`secondHand`, engine.ts). Teste em `picks.test.ts`.
+- A lista "Algumas hospedagens mapeadas" mostra "para até N pessoas" e "informado pelo estabelecimento" (pt e es). A
+  assimetria é conhecida: só a casa que informou capacidade sai da lista de grupo maior.
+- Formulário: site só como endereço ou @ do Instagram (vira o link do perfil) e horários sem e-mail nem link, no
+  navegador e no servidor (`src/app/api/negocio/fields.ts`). Revisado pelo `ux-critic` (textos encurtados).
+- Teste: toda hospedagem do `business-info.json` está em `places.lodging`, então aparece no "Já tenho hospedagem".
+- Nos dados de hoje, o chalé não entra nos exemplos de hospedagem de nenhuma viagem: a base mais próxima é o bairro de
+  Zimbros, que tem 3 pousadas do OSM. Ele aparece quando o viajante o escolhe como hospedagem (`hosp`).
+- Hospedagem cadastrada vem primeiro nos exemplos de onde ficar e entra na lista do bairro-base quando está na mesma
+  região (decisão do tech lead: quem se cadastra precisa ver vantagem). A tela diz isso (etiqueta "cadastrada no
+  Roteiro SC" e a nota da lista), e o formulário também. Com isso, o chalé aparece em primeiro no "Sossego em Zimbros".
+- E-mails ao responsável (recebido e aprovado), com status no `/admin/negocios` e link de roteiro `via=negocio` fora
+  das métricas: `docs/desenho-emails-negocios.md`. Falta o tech lead criar a conta do Resend, o DNS e o segredo; a
+  migração 0020 só foi aplicada no D1 local. A privacidade cita o Resend.
+
+### 23/12/2026 (5): funil por pessoa, tempo por etapa e cliques de reserva por empresa (local, sem commit nem deploy)
+- Pedido do tech lead: ver onde as pessoas param e por quê (avaliou Hotjar; decisão: primeiro o funil próprio, gravação de sessão só se o funil não explicar uma queda, por `gest=1` na URL, LGPD e script de terceiro) e saber qual segmento e empresa recebem mais cliques de reserva.
+- Desenho e detalhes em `docs/desenho-painel-admin.md` ("Funil por pessoa e cliques de reserva"). Migração `0021_form_steps.sql` (aplicar no D1 remoto no deploy; a 0020 é de outra sessão). Clique de seguro viagem era descartado no servidor: corrigido.
+- Barra de PDF e Compartilhar: já é fixa no rodapé do roteiro desde a abertura; só o tour da primeira visita a cobre. Mudar o tour (um passo final apontando a barra) ficou para decisão do tech lead, porque a ordem do tour é dele.
+- Dado de produção (28 dias, por evento): 40 formulários; 75% veem a 1ª pergunta, 68% a 4ª, 73% escolhem uma versão, 8% baixam ou compartilham (meta 15–25%).
+
 ### 23/12/2026 (2): métricas por pessoa, gráfico de linhas e filtro por data (no ar)
 - Pedido do tech lead: separar roteiros de pessoas (a mesma pessoa monta vários) e ver os dois; gráfico de linhas, por hora, filtro por data; Roteiros criados mais rica. Ele aprovou a opção A (código de visitante no navegador, troca a cada 30 dias) e as metas por pessoa.
 - Desenho e detalhes em `docs/desenho-painel-admin.md` ("Pessoas, gráfico de linhas e filtro por data"). Migração `0017_trip_visitor.sql` (aplicar no D1 remoto no deploy). `/privacidade` atualizada (corpo, sem mudar title ou H1). `npm run metrics` ganhou a coluna de pessoas.

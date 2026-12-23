@@ -47,9 +47,12 @@ export function track(event: TrackEvent, destino?: string, once?: string, detail
   try {
     via = sessionStorage.getItem(VIA_KEY) ?? "";
   } catch {}
-  // The form start carries the visitor code too (23/12/2026): reach to the itinerary per person, not per form.
-  const v = event === "inicio" ? visitorId() : null;
-  const body = JSON.stringify({ e: event, destino: destino ?? "", via, ...(detail ? { d: detail } : {}), ...tripFields(event), ...(v ? { v } : {}), ...extra });
+  // The form start carries the visitor code too (23/12/2026): reach to the itinerary per person, not per form. The steps
+  // after it (quiz, suggestions, choice, PDF, share) carry it with the seconds since the form: the funnel per person.
+  const step = STEP_EVENTS.has(event);
+  const v = event === "inicio" || step ? visitorId() : null;
+  const secs = step ? secondsSinceForm() : null;
+  const body = JSON.stringify({ e: event, destino: destino ?? "", via, ...(detail ? { d: detail } : {}), ...tripFields(event), ...(v ? { v } : {}), ...(secs !== null ? { s: secs } : {}), ...extra });
   try {
     navigator.sendBeacon("/api/evento", new Blob([body], { type: "text/plain" }));
   } catch {}
@@ -58,11 +61,30 @@ export function track(event: TrackEvent, destino?: string, once?: string, detail
 /** sessionStorage key: when the form was opened in this tab (ms), for the time to the itinerary. */
 const START_KEY = "planejai:inicio-em";
 
-/** The form was opened: start the clock once per tab. */
+/** sessionStorage key: when the form was first opened in this tab (ms), kept for the time of every step. */
+const STEPS_START_KEY = "planejai:etapas-em";
+
+/** Events that mark a step after the form (the server's stepOf decides which quiz details count). */
+const STEP_EVENTS: ReadonlySet<TrackEvent> = new Set(["quiz", "sugestoes", "escolha", "pdf", "compartilhar"]);
+
+/** The form was opened: start the clocks once per tab. */
 export function markStart(): void {
   try {
     if (!sessionStorage.getItem(START_KEY)) sessionStorage.setItem(START_KEY, String(Date.now()));
+    if (!sessionStorage.getItem(STEPS_START_KEY)) sessionStorage.setItem(STEPS_START_KEY, String(Date.now()));
   } catch {}
+}
+
+/** Whole seconds since the form was opened in this tab; null without a form (a shared link) or after 6 h. */
+export function secondsSinceForm(now = Date.now()): number | null {
+  try {
+    const start = Number(sessionStorage.getItem(STEPS_START_KEY));
+    if (!start || start > now) return null;
+    const secs = Math.round((now - start) / 1000);
+    return secs <= 6 * 3600 ? secs : null;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -114,7 +136,7 @@ const randomCode = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), 
 /**
  * Unique people in the admin metrics (23/12/2026, migrations/0017_trip_visitor.sql): a random code in localStorage,
  * replaced every VISITOR_DAYS, so one person's itineraries on this device group together without a lasting trail.
- * Sent only with "inicio" and "roteiro". Null when storage is blocked (the trip then counts as its own person).
+ * Sent with "inicio", the steps after it (STEP_EVENTS) and "roteiro". Null when storage is blocked (the trip then counts as its own person).
  */
 export const VISITOR_KEY = "planejai:visitante";
 export const VISITOR_DAYS = 30;
@@ -186,5 +208,6 @@ export function trackItinerary(f: ItineraryFacts, detail?: string): void {
   try {
     g = sessionStorage.getItem(GUIDE_ORIGIN_KEY);
   } catch {}
-  track("roteiro", f.destino, `${f.destino}:${f.dias}:${f.versao}`, detail, { rid, t: tripSummary(f), p: currentTrip.places, ...(v ? { v } : {}), ...(g ? { g } : {}) });
+  const secs = secondsSinceForm();
+  track("roteiro", f.destino, `${f.destino}:${f.dias}:${f.versao}`, detail, { rid, t: tripSummary(f), p: currentTrip.places, ...(v ? { v } : {}), ...(g ? { g } : {}), ...(secs !== null ? { s: secs } : {}) });
 }

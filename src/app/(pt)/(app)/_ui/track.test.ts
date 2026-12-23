@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GUIDE_ORIGIN_KEY, INTERNAL_KEY, isInternal, reportPlace, track, trackItinerary, VISITOR_KEY, visitorId } from "./track";
+import { GUIDE_ORIGIN_KEY, INTERNAL_KEY, isInternal, markStart, reportPlace, secondsSinceForm, track, trackItinerary, VISITOR_KEY, visitorId } from "./track";
 
 function fakeBrowser(internal: boolean) {
   const store = new Map<string, string>(internal ? [[INTERNAL_KEY, "1"]] : []);
@@ -59,19 +59,38 @@ describe("the visitor code (unique people in the admin)", () => {
     vi.stubGlobal("localStorage", { getItem: () => { throw new Error("blocked"); }, setItem: () => {} });
     expect(visitorId()).toBeNull();
   });
-  it("rides only on the itinerary and form-start beacons", async () => {
+  it("rides on the form start, the steps after it and the itinerary, never on the other events", async () => {
     const beacon = fakeBrowser(false);
     vi.stubGlobal("crypto", globalThis.crypto);
     trackItinerary({ destino: "florianopolis", dias: 4, versao: 1, places: ["jurere"] });
     track("pdf", "florianopolis", "x");
+    track("dica", "florianopolis", "y");
     const bodies = await Promise.all((beacon.mock.calls as unknown as [string, Blob][]).map(([, b]) => b.text()));
-    const [roteiro, pdf] = bodies.map((b) => JSON.parse(b) as Record<string, unknown>);
+    const [roteiro, pdf, dica] = bodies.map((b) => JSON.parse(b) as Record<string, unknown>);
     expect(roteiro).toMatchObject({ e: "roteiro", v: expect.stringMatching(/^[a-z0-9]{12}$/) });
-    expect(pdf).not.toHaveProperty("v");
+    // Funnel per person (23/12/2026): the PDF is a step, a tip is not.
+    expect(pdf).toMatchObject({ e: "pdf", v: roteiro!.v });
+    expect(dica).not.toHaveProperty("v");
+    // No form in this tab (a shared link): no seconds.
+    expect(pdf).not.toHaveProperty("s");
     track("inicio", "florianopolis", "form");
     const start = JSON.parse(await ((beacon.mock.calls as unknown as [string, Blob][]).at(-1)![1]).text()) as Record<string, unknown>;
     // The form start carries the same code (reach per person).
     expect(start).toMatchObject({ e: "inicio", v: roteiro!.v });
+  });
+  it("each step after the form says how many seconds since it was opened", async () => {
+    const beacon = fakeBrowser(false);
+    vi.stubGlobal("crypto", globalThis.crypto);
+    const t0 = 1_766_000_000_000;
+    vi.spyOn(Date, "now").mockReturnValue(t0);
+    markStart();
+    expect(secondsSinceForm(t0 + 42_400)).toBe(42);
+    expect(secondsSinceForm(t0 + 7 * 3600_000)).toBeNull();
+    vi.spyOn(Date, "now").mockReturnValue(t0 + 95_000);
+    track("quiz", "florianopolis", "quiz:2", "pergunta-2");
+    const body = JSON.parse(await ((beacon.mock.calls as unknown as [string, Blob][]).at(-1)![1]).text()) as Record<string, unknown>;
+    expect(body).toMatchObject({ e: "quiz", d: "pergunta-2", v: expect.stringMatching(/^[a-z0-9]{12}$/), s: 95 });
+    vi.restoreAllMocks();
   });
 });
 

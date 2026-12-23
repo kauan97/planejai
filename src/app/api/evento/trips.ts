@@ -69,6 +69,22 @@ export const TRIPS_PRUNE = "DELETE FROM trips WHERE created_hour < strftime('%Y-
 /** One row per Brasília day × visitor that opened the form (migrations/0018_form_starts.sql). */
 export const START_INSERT = "INSERT OR IGNORE INTO starts (day, visitante) VALUES (?1, ?2)";
 export const STARTS_PRUNE = "DELETE FROM starts WHERE day < date('now', '-90 days')";
+/** Funnel per person (23/12/2026, migrations/0021_form_steps.sql): the first time of each step per person and day. */
+export const STEP_INSERT = "INSERT OR IGNORE INTO steps (day, step, visitante, secs) VALUES (?1, ?2, ?3, ?4)";
+export const STEPS_PRUNE = "DELETE FROM steps WHERE day < date('now', '-90 days')";
+
+/** The steps between the form and the PDF, in order (the form itself is `starts`). */
+export const FORM_STEPS = ["q1", "q2", "q3", "q4", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar"] as const;
+export type FormStep = (typeof FORM_STEPS)[number];
+
+/** Which step an event marks: a quiz question by its number, the rest by name. */
+export function stepOf(event: string, detail: string | null): FormStep | null {
+  if (event === "quiz") {
+    const n = detail?.match(/^pergunta-([1-4])$/)?.[1];
+    return n ? (`q${n}` as FormStep) : null;
+  }
+  return event === "sugestoes" || event === "escolha" || event === "roteiro" || event === "pdf" || event === "compartilhar" ? event : null;
+}
 export const PLACE_HITS_PRUNE = "DELETE FROM place_hits WHERE day < date('now', '-13 months')";
 
 /** The first of each action only: a second PDF never moves pdf_at. */
@@ -119,6 +135,7 @@ export async function recordTrip(
     await db.prepare(TRIPS_PRUNE).bind().run();
     await db.prepare(PLACE_HITS_PRUNE).bind().run();
     await db.prepare(STARTS_PRUNE).bind().run();
+    await db.prepare(STEPS_PRUNE).bind().run();
   }
 }
 
@@ -139,4 +156,10 @@ export async function recordTripAction(
 export async function recordStart(db: TripDb, visitor: string, now = new Date()): Promise<void> {
   if (!TRIP_ID.test(visitor)) return;
   await db.prepare(START_INSERT).bind(brDay(now), visitor).run();
+}
+
+/** A step after the form, once per person and day (the first time wins). */
+export async function recordStep(db: TripDb, step: FormStep, visitor: string, secs: number | null, now = new Date()): Promise<void> {
+  if (!TRIP_ID.test(visitor) || !(FORM_STEPS as readonly string[]).includes(step)) return;
+  await db.prepare(STEP_INSERT).bind(brDay(now), step, visitor, secs).run();
 }

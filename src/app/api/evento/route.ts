@@ -1,11 +1,11 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { CLICK_UPSERT, readEvent, UPSERT, type D1 } from "./event";
-import { isTripAction, recordStart, recordTrip, recordTripAction, type TripDb } from "./trips";
+import { isTripAction, recordStart, recordStep, recordTrip, recordTripAction, type TripDb } from "./trips";
 import { brDay } from "@/app/api/day";
 
 /**
  * Anonymous funnel counter (track.ts): adds 1 to today's count of event × destination × via in D1.
- * Stores nothing about the person (no IP or user agent); "inicio" and "roteiro" may carry the 30-day visitor code. Requests from other sites and bots are dropped.
+ * Stores nothing about the person (no IP or user agent); "inicio", the steps after it and "roteiro" may carry the 30-day visitor code. Requests from other sites and bots are dropped.
  */
 export const dynamic = "force-dynamic";
 
@@ -25,6 +25,8 @@ export async function POST(request: Request): Promise<Response> {
     if (db && ev.rid && ev.event === "roteiro" && ev.summary) await recordTrip(db as unknown as TripDb, { rid: ev.rid, destino: ev.destino, via: ev.via, summary: ev.summary, places: ev.places, visitor: ev.visitor, guide: ev.guide });
     else if (db && ev.event === "inicio" && ev.visitor) await recordStart(db as unknown as TripDb, ev.visitor);
     else if (db && ev.rid && isTripAction(ev.event)) await recordTripAction(db as unknown as TripDb, { rid: ev.rid, event: ev.event, destino: ev.destino, places: ev.places });
+    // Funnel per person (23/12/2026): each step after the form, with the seconds since it was opened.
+    if (db && ev.step && ev.visitor) await recordStep(db as unknown as TripDb, ev.step, ev.visitor, ev.secs);
   } catch {
     // Counting never breaks anything for the person.
   }

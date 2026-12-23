@@ -24,3 +24,57 @@ export const hourLabel = (h: string) => `${HOUR.format(new Date(`${h}:00:00Z`))}
 
 const DAY = new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC", day: "2-digit", month: "2-digit" });
 export const dayLabel = (d: string) => DAY.format(new Date(`${d}T00:00:00Z`));
+
+/** Funnel per person (metrics.ts stepFunnel). */
+export const STEP_LABEL: Record<string, string> = {
+  form: "Abriram o formulário",
+  q1: "Pergunta 1",
+  q2: "Pergunta 2",
+  q3: "Pergunta 3",
+  q4: "Pergunta 4",
+  sugestoes: "Viram as sugestões",
+  escolha: "Escolheram uma",
+  roteiro: "Viram o roteiro",
+  pdf: "Baixaram o PDF",
+  compartilhar: "Compartilharam",
+};
+
+/** Seconds as "42 s", "1 min 20 s" or "12 min". */
+export function secsLabel(secs: number | null): string {
+  if (secs === null) return "–";
+  if (secs < 60) return `${secs} s`;
+  const m = Math.floor(secs / 60);
+  const s = secs % 60;
+  return m >= 10 || !s ? `${m} min` : `${m} min ${s} s`;
+}
+
+/** Booking click segments (metrics.ts bookingClicks). */
+export const BOOKING_KIND_LABEL: Record<string, string> = {
+  hospedagem: "Hospedagem",
+  voo: "Voo",
+  onibus: "Ônibus",
+  carro: "Aluguel de carro",
+  passeio: "Passeios e ingressos",
+  seguro: "Seguro viagem",
+  esim: "Chip de internet (eSIM)",
+};
+
+/** The companies of booking.ts (same labels as its buttons); unknown ids read from the slug. */
+const PROGRAM_LABEL: Record<string, string> = {
+  booking: "Booking",
+  hoteis: "Hoteis.com",
+  airbnb: "Airbnb",
+  hostelworld: "Hostelworld",
+  "google-voos": "Google Voos",
+  skyscanner: "Skyscanner",
+  clickbus: "ClickBus",
+  buser: "Buser",
+  deonibus: "DeÔnibus",
+  civitatis: "Civitatis",
+  rentcars: "Rentcars",
+  qeeq: "QEEQ",
+  airalo: "Airalo",
+  saily: "Saily",
+  "melhor-seguro": "Melhor Seguro",
+};
+export const programLabel = (id: string) => PROGRAM_LABEL[id] ?? placeLabel(id);

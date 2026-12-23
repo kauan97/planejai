@@ -537,6 +537,34 @@ body:has(textarea:focus) .adm-bar, body:has(textarea:focus) .adm-bar-why, body:h
 .adm-dist-bar { height: 10px; background: var(--fundo); border-radius: 4px; overflow: hidden; }
 .adm-dist-bar span { display: block; height: 100%; background: var(--serie-1); border-radius: 0 4px 4px 0; min-width: 2px; }
 .adm-dist-n { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; text-align: right; min-width: 4.5em; }
+/* Funnel per person (23/12/2026): step, bar of the starters, people, median time; the worst step marked on its row. */
+.adm-funnel { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 6px; }
+.adm-funnel li { display: grid; grid-template-columns: 13em 1fr 5em 5.6em; grid-template-areas: "k bar n t"; align-items: center; gap: 8px; font-size: .85rem; }
+.adm-funnel-k { grid-area: k; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.adm-funnel .adm-dist-bar { grid-area: bar; }
+.adm-funnel .adm-dist-n { grid-area: n; }
+.adm-funnel-t { grid-area: t; font-variant-numeric: tabular-nums; color: var(--suave); text-align: right; white-space: nowrap; }
+.adm-funnel li[data-mark="drop"] .adm-funnel-k { font-weight: 700; color: #8a3b00; }
+.adm-funnel li[data-mark="drop"] .adm-pill:first-of-type { background: #8a3b00; color: #fff; }
+.adm-funnel .adm-pill { font-size: .7rem; padding: 1px 8px; }
+.adm-funnel-head { display: grid; grid-template-columns: 13em 1fr 5em 5.6em; gap: 8px; font-size: .72rem; color: var(--suave); margin-top: 8px; }
+.adm-funnel-head span:first-child { grid-column: 3; text-align: right; }
+.adm-funnel-head span:last-child { grid-column: 4; text-align: right; line-height: 1.15; }
+@media (max-width: 480px) {
+  .adm-funnel { gap: 10px; }
+  .adm-funnel li { grid-template-columns: 1fr 4.6em 5.4em; grid-template-areas: "k n t" "bar bar bar"; row-gap: 4px; font-size: .8rem; }
+  .adm-funnel-head { grid-template-columns: 1fr 4.6em 5.4em; }
+  .adm-funnel-head span:first-child { grid-column: 2; }
+  .adm-funnel-head span:last-child { grid-column: 3; }
+}
+/* Booking clicks: fixed columns (clicks, ★ partner) so every bar has the same track. */
+.adm-book-seg { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; color: var(--texto, inherit); border-top: 1px solid var(--linha); padding-top: 8px; }
+.adm-book .adm-dist li { grid-template-columns: 7.5em 1fr 2.6em 3.6em; }
+.adm-book .adm-dist-n { min-width: 0; }
+.adm-book-head { display: grid; grid-template-columns: 7.5em 1fr 2.6em 3.6em; gap: 8px; font-size: .72rem; color: var(--suave); }
+.adm-book-head span:first-child { grid-column: 3; text-align: right; }
+.adm-book-head span:last-child { grid-column: 4; text-align: right; }
+.adm-book-star { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: var(--suave); }
 
 .adm-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 0 0 10px; scroll-margin-top: 70px; }
 .adm-seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--linha); }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
 import { track } from "../_ui/track";
@@ -24,6 +24,12 @@ export function viewLink(via: "wa" | "link" | "pdf"): string {
   url.search = shareQuery(url.searchParams, via);
   return url.toString();
 }
+
+/**
+ * The itinerary's "used it" signal (FeedbackBox) re-renders the whole itinerary: ~1 s on a slow phone. It goes
+ * after the button has shown its state (tech lead, 23/12/2026: "Copiar link" looked frozen for 2 s).
+ */
+const signalLater = (sinal: Parameters<typeof signalEngaged>[0]) => setTimeout(() => signalEngaged(sinal), 0);
 
 const destinoNow = () =>
   new URLSearchParams(window.location.search).get("destino") ?? "florianopolis";
@@ -50,6 +56,7 @@ export function Actions({
   const shareBtn = useRef<HTMLButtonElement>(null);
   const [menu, setMenu] = useState(false);
   const [preparing, setPreparing] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [waUrl, setWaUrl] = useState<string | null>(null);
   // Inside Instagram, Facebook or TikTok window.print() is ignored: the button explains instead (in-app.ts).
   const [inApp, setInApp] = useState<InApp | null>(null);
@@ -78,8 +85,9 @@ export function Actions({
       return;
     }
     fromButton.current = true;
-    setPreparing(true);
-    signalEngaged("pdf");
+    // The button says "Preparando" at once (only this button renders), then the itinerary hears of it.
+    flushSync(() => setPreparing(true));
+    signalLater("pdf");
     await prepareShortLink();
     await new Promise((done) =>
       requestAnimationFrame(() => requestAnimationFrame(done)),
@@ -92,10 +100,14 @@ export function Actions({
   // the menu opens, and the tap never waits more than ~0.6 s (Safari drops the share sheet after a long wait).
   const share = async () => {
     if (navigator.share) {
+      if (sharing) return;
       track("compartilhar", destinoNow());
-      signalEngaged("share");
+      // Up to ~0.6 s for the short link: the button shows it is working instead of looking frozen.
+      flushSync(() => setSharing(true));
       const url = (await shortShareUrl("link")) ?? viewLink("link");
+      setSharing(false);
       await navigator.share({ title, url }).catch(() => {});
+      signalLater("share");
       return;
     }
     if (!menu) {
@@ -110,13 +122,16 @@ export function Actions({
   // the menu gives focus back to "Compartilhar" without scrolling, so the page never jumps.
   const copy = async () => {
     if (copying || copied) return;
-    setCopying(true);
+    // The spinner paints at once (only this button renders); the itinerary hears of it after the copy.
+    flushSync(() => setCopying(true));
     track("compartilhar", destinoNow());
-    signalEngaged("share");
     const url = (await shortShareUrl("link", 1500)) ?? viewLink("link");
-    await navigator.clipboard.writeText(url).catch(() => {});
-    setCopying(false);
-    setCopied(true);
+    await navigator.clipboard?.writeText(url).catch(() => {});
+    flushSync(() => {
+      setCopying(false);
+      setCopied(true);
+    });
+    signalLater("share");
     setTimeout(() => {
       setCopied(false);
       setMenu(false);
@@ -157,9 +172,10 @@ export function Actions({
           onClick={share}
           aria-expanded={menu}
           aria-haspopup="menu"
+          aria-busy={sharing}
         >
-          {icons.share}
-          {A.share}
+          {sharing ? <span className={s.spinIcon} aria-hidden>{icons.loader}</span> : icons.share}
+          {sharing ? A.copying : A.share}
         </button>
         {menu && (
           <div className={s.shareMenu} role="menu">
@@ -184,7 +200,7 @@ export function Actions({
                 // Built on click: the link carries the current state of the trip.
                 e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${title}\n${waUrl ?? viewLink("wa")}`)}`;
                 track("compartilhar", destinoNow());
-                signalEngaged("share");
+                signalLater("share");
                 setMenu(false);
               }}
             >

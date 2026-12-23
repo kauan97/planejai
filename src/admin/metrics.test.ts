@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import { addFeed, cityName, FEED_UPSERT } from "@/app/api/feed";
 import { readEvent } from "@/app/api/evento/event";
-import { MILESTONES, readPlaces, readSummary, recordStart, recordTrip, recordTripAction, SUMMARY_KEYS } from "@/app/api/evento/trips";
+import { MILESTONES, readPlaces, readSummary, recordStart, recordStep, recordTrip, recordTripAction, stepOf, SUMMARY_KEYS } from "@/app/api/evento/trips";
 import { tripSummary } from "@/app/(pt)/(app)/_ui/track";
 import { brDay } from "@/app/api/day";
-import { delta, guideStats, insights, listPeople, needsTrigger, listTrips, overview, tripsPerDay, p75, rate, recentFeedback, topPlaces, tripTotals, vitalTone, type TripTotals } from "./metrics";
+import { bookingClicks, delta, guideStats, parseBookingDetail, stepFunnel, insights, listPeople, needsTrigger, listTrips, overview, tripsPerDay, p75, rate, recentFeedback, topPlaces, tripTotals, vitalTone, type TripTotals } from "./metrics";
 import { parsePeriod } from "./period";
 import { CONTENT_PAGES, contentPath } from "@/content/pages";
 import { loadBell, markBellSeen, openBellItem } from "./notifications";
@@ -39,8 +39,9 @@ describe("the itinerary summary never carries sensitive data (gestante, ages, di
     expect(readEvent({ e: "roteiro", destino: "urubici", rid: "x", p: ["belvedere"] }, h, "roteirosc.com.br")).toMatchObject({ rid: null, places: [], summary: null });
     expect(readEvent({ e: "roteiro", destino: "urubici", rid: RID, v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBe("visitor12345");
     expect(readEvent({ e: "roteiro", destino: "urubici", rid: RID, v: "Visitor!" }, h, "roteirosc.com.br")?.visitor).toBeNull();
-    // The visitor code rides only on "roteiro": never on PDF, share or any other step.
-    expect(readEvent({ e: "pdf", destino: "urubici", rid: RID, v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBeNull();
+    // Funnel per person (23/12/2026): the PDF is a step, so it keeps the code; a booking click is not.
+    expect(readEvent({ e: "pdf", destino: "urubici", rid: RID, v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBe("visitor12345");
+    expect(readEvent({ e: "reserva", destino: "urubici", rid: RID, v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBeNull();
     // Since 23/12/2026 the form start carries it too (reach per person).
     expect(readEvent({ e: "inicio", destino: "urubici", v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBe("visitor12345");
     expect(readEvent({ e: "quiz", destino: "urubici", v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBeNull();
@@ -298,6 +299,51 @@ describe("metrics", () => {
     expect(readEvent({ e: "roteiro", destino: "bombinhas", rid: RID, g: guide }, h, "roteirosc.com.br")?.guide).toBe(guide);
     expect(readEvent({ e: "roteiro", destino: "bombinhas", rid: RID, g: "/qualquer-coisa" }, h, "roteirosc.com.br")?.guide).toBeNull();
     expect(readEvent({ e: "pdf", destino: "bombinhas", rid: RID, g: guide }, h, "roteirosc.com.br")?.guide).toBeNull();
+  });
+  it("funnel per person: only the period's form starters, each step once per person, median seconds since the form", async () => {
+    const db = testD1();
+    const [A, B, C, D] = ["aaaaaa111111", "bbbbbb222222", "cccccc333333", "dddddd444444"];
+    for (const v of [A, B, C]) await recordStart(db, v, NOW);
+    await recordStep(db, "q1", A, 10, NOW);
+    await recordStep(db, "q1", A, 50, NOW); // a second time the same day: the first stays
+    await recordStep(db, "q1", B, 20, NOW);
+    await recordStep(db, "roteiro", A, 100, NOW);
+    await recordStep(db, "roteiro", B, 200, NOW);
+    await recordStep(db, "roteiro", D, 5, NOW); // a shared link, no form in the period: out
+    await recordStep(db, "pdf", A, null, NOW);
+    await recordStep(db, "q1", "x'; DROP", 1, NOW);
+    const rows = await stepFunnel(db, parsePeriod({ periodo: "7d" }, NOW));
+    const by = Object.fromEntries(rows.map((r) => [r.step, r]));
+    expect(rows[0]).toEqual({ step: "form", pessoas: 3, rate: 1, medianSecs: 0 });
+    expect(by.q1).toMatchObject({ pessoas: 2, medianSecs: 15 });
+    expect(by.q2).toMatchObject({ pessoas: 0, rate: 0, medianSecs: null });
+    expect(by.roteiro).toMatchObject({ pessoas: 2, medianSecs: 150 });
+    expect(by.pdf).toMatchObject({ pessoas: 1, medianSecs: null });
+    expect(rows.map((r) => r.step)).toEqual(["form", "q1", "q2", "q3", "q4", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar"]);
+    // Through the beacon: the step and its seconds come from readEvent.
+    const h = new Headers({ origin: "https://roteirosc.com.br", "user-agent": "Mozilla/5.0" });
+    expect(stepOf("quiz", "pergunta-4")).toBe("q4");
+    expect(stepOf("dica", null)).toBeNull();
+    expect(readEvent({ e: "sugestoes", v: C, s: 61 }, h, "roteirosc.com.br")).toMatchObject({ step: "sugestoes", visitor: C, secs: 61 });
+  });
+  it("booking clicks by segment and company, partner or plain link, most clicked first", async () => {
+    const db = testD1();
+    db.sql.exec(
+      "INSERT INTO clicks (day, detail, destino, n) VALUES ('2026-12-18', 'hospedagem-booking', 'bombinhas', 12), ('2026-12-17', 'hospedagem-booking-sem-lista', 'bombinhas', 8), ('2026-12-18', 'hospedagem-airbnb-sem', 'florianopolis', 5), ('2026-12-18', 'seguro-melhor-seguro', 'florianopolis', 2), ('2026-12-18', 'pergunta-1', 'florianopolis', 9), ('2026-11-01', 'voo-skyscanner', 'florianopolis', 40)",
+    );
+    const segs = await bookingClicks(db, parsePeriod({ periodo: "7d" }, NOW));
+    expect(segs.map((s) => [s.kind, s.cliques])).toEqual([
+      ["hospedagem", 25],
+      ["seguro", 2],
+    ]);
+    expect(segs[0]!.programs).toEqual([
+      { program: "booking", cliques: 20, parceiro: 12, semParceiro: 8, lista: 8 },
+      { program: "airbnb", cliques: 5, parceiro: 0, semParceiro: 5, lista: 0 },
+    ]);
+    expect(segs[1]!.programs[0]).toMatchObject({ program: "melhor-seguro", parceiro: 2 });
+    expect((await bookingClicks(db, parsePeriod({ periodo: "7d" }, NOW), { destino: "florianopolis" })).map((s) => s.cliques)).toEqual([5, 2]);
+    expect(parseBookingDetail("passeio-ingresso-beto-carrero-sem")).toEqual({ kind: "passeio", program: "ingresso-beto-carrero", partner: false, where: null });
+    expect(parseBookingDetail("tempo-1-2")).toBeNull();
   });
   it("a visitor code that is not 12 [a-z0-9] is not stored", async () => {
     const db = testD1();

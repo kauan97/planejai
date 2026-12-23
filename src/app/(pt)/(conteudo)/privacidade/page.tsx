@@ -69,8 +69,9 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong>Código do aparelho:</strong> para contar pessoas, e não só roteiros (quem monta três roteiros conta uma vez), o navegador guarda um código aleatório
-          que vai junto com o resumo do roteiro e com o aviso de que o formulário foi aberto (só o dia e o código), e é trocado sozinho a cada 30 dias. Ele não tem
-          seu nome, IP ou contato, não é cookie, não vai para nenhum outro serviço e não entra na contagem por etapa, no link curto nem na avaliação. Serve só para
+          que vai junto com o resumo do roteiro e com o aviso de cada etapa até o PDF (formulário aberto, cada pergunta, sugestões, escolha, PDF e compartilhamento:
+          só o dia, a etapa, o código e quantos segundos se passaram desde o formulário), e é trocado sozinho a cada 30 dias. Ele não tem seu nome, IP ou contato,
+          não é cookie, não vai para nenhum outro serviço e não entra nos cliques de reserva, no link curto nem na avaliação. Serve só para
           juntar o que veio do mesmo aparelho nas nossas contas e é apagado em 90 dias. Para apagar antes, limpe os dados do site no navegador. Também somamos por dia quantas vezes cada lugar
           apareceu em roteiros e em PDFs baixados, por até 13 meses, para saber quais lugares mais ajudam. Nos guias, contamos por dia quantas vezes cada guia foi aberto, lido até a metade e até o fim, e quantas vezes levou a montar um roteiro, por até 13 meses;
           o resumo do roteiro guarda também o último guia aberto naquela visita.

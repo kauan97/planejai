@@ -6,7 +6,7 @@ const h = (init: Record<string, string>) => new Headers({ "user-agent": "Mozilla
 
 describe("/api/evento (anonymous funnel)", () => {
   it("accepts a known step from this site, with a known destination and a clean via", () => {
-    expect(readEvent({ e: "roteiro", destino: "urubici", via: "video-v07" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "roteiro", destino: "urubici", via: "video-v07", detail: null, rid: null, guide: null, visitor: null, summary: null, places: [] });
+    expect(readEvent({ e: "roteiro", destino: "urubici", via: "video-v07" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "roteiro", destino: "urubici", via: "video-v07", detail: null, rid: null, guide: null, visitor: null, step: "roteiro", secs: null, summary: null, places: [] });
   });
 
   it("drops other sites, bots and unknown steps", () => {
@@ -18,8 +18,8 @@ describe("/api/evento (anonymous funnel)", () => {
   });
 
   it("never stores free text: odd destination or via become placeholders", () => {
-    expect(readEvent({ e: "pdf", destino: "<script>", via: "Fulano da Silva 4899" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "pdf", destino: "-", via: "direto", detail: null, rid: null, guide: null, visitor: null, summary: null, places: [] });
-    expect(readEvent({ e: "inicio", destino: "auto" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "inicio", destino: "auto", via: "direto", detail: null, rid: null, guide: null, visitor: null, summary: null, places: [] });
+    expect(readEvent({ e: "pdf", destino: "<script>", via: "Fulano da Silva 4899" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "pdf", destino: "-", via: "direto", detail: null, rid: null, guide: null, visitor: null, step: "pdf", secs: null, summary: null, places: [] });
+    expect(readEvent({ e: "inicio", destino: "auto" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "inicio", destino: "auto", via: "direto", detail: null, rid: null, guide: null, visitor: null, step: null, secs: null, summary: null, places: [] });
   });
 
   it("the upsert only adds 1 to the day's count (no person data in the table)", () => {
@@ -32,10 +32,22 @@ describe("booking clicks", () => {
   it("keeps the type-program detail only for reserva, and only in the known shape", () => {
     expect(readEvent({ e: "reserva", destino: "bombinhas", d: "hospedagem-booking" }, H, "roteirosc.com.br")?.detail).toBe("hospedagem-booking");
     expect(readEvent({ e: "reserva", d: "email@x.com" }, H, "roteirosc.com.br")?.detail).toBeNull();
+    // Travel insurance was dropped until 23/12/2026 (missing from the shape).
+    expect(readEvent({ e: "reserva", d: "seguro-melhor-seguro" }, H, "roteirosc.com.br")?.detail).toBe("seguro-melhor-seguro");
+  });
+  it("a step after the form carries the visitor code and the seconds since the form; other events never do", () => {
+    const V = "k3f9ab12cd34";
+    expect(readEvent({ e: "quiz", d: "pergunta-3", v: V, s: 75 }, H, "roteirosc.com.br")).toMatchObject({ step: "q3", visitor: V, secs: 75 });
+    expect(readEvent({ e: "escolha", d: "versao-2", v: V, s: 120 }, H, "roteirosc.com.br")).toMatchObject({ step: "escolha", visitor: V, secs: 120 });
+    expect(readEvent({ e: "quiz", d: "pergunta-7", v: V, s: 75 }, H, "roteirosc.com.br")).toMatchObject({ step: null, visitor: null, secs: null });
+    expect(readEvent({ e: "dica", v: V, s: 10 }, H, "roteirosc.com.br")).toMatchObject({ step: null, visitor: null, secs: null });
+    // Nonsense seconds are dropped, the step stays.
+    expect(readEvent({ e: "pdf", v: V, s: 999_999 }, H, "roteirosc.com.br")).toMatchObject({ step: "pdf", visitor: V, secs: null });
+    expect(readEvent({ e: "pdf", v: V, s: 1.5 }, H, "roteirosc.com.br")?.secs).toBeNull();
     expect(readEvent({ e: "pdf", d: "hospedagem-booking" }, H, "roteirosc.com.br")?.detail).toBeNull();
   });
   it("a guide visit from Instagram keeps only the page slug as detail (15/12/2026)", () => {
-    expect(readEvent({ e: "guia", destino: "florianopolis", via: "ig-vento", d: "guia-lado-da-ilha-vento" }, H, "roteirosc.com.br")).toEqual({ event: "guia", destino: "florianopolis", via: "ig-vento", detail: "guia-lado-da-ilha-vento", rid: null, guide: null, visitor: null, summary: null, places: [] });
+    expect(readEvent({ e: "guia", destino: "florianopolis", via: "ig-vento", d: "guia-lado-da-ilha-vento" }, H, "roteirosc.com.br")).toEqual({ event: "guia", destino: "florianopolis", via: "ig-vento", detail: "guia-lado-da-ilha-vento", rid: null, guide: null, visitor: null, step: null, secs: null, summary: null, places: [] });
     expect(readEvent({ e: "guia", d: "Fulano" }, H, "roteirosc.com.br")?.detail).toBeNull();
   });
   it("the steps before the itinerary: question number and position of the version, nothing else (13/12/2026)", () => {

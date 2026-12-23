@@ -1,4 +1,4 @@
-import { GOALS, GUIDE_MIN_VISITS, guideStats, needsTrigger, overview, rate, SMALL_N, topPlaces, type Delta, type Dist, type Kpi } from "@/admin/metrics";
+import { bookingClicks, GOALS, GUIDE_MIN_VISITS, guideStats, needsTrigger, overview, rate, SMALL_N, stepFunnel, topPlaces, type BookingSegment, type Delta, type Dist, type Kpi, type StepRow } from "@/admin/metrics";
 import { isHourly, isLive, parsePeriod, periodLabel, periodParams, previousLabel } from "@/admin/period";
 import { requireAdmin } from "@/admin/session";
 import { DESTINATION_IDS } from "@/data/destinations";
@@ -7,7 +7,7 @@ import { AutoRefresh } from "../AutoRefresh";
 import { brHour, dayWithWeekday, TRIP_SERIES, trafficPoints, tripPoints } from "../chart-points";
 import { Heatmap } from "../Heatmap";
 import { H2, Icon, type IconName } from "../icons";
-import { BUDGET_LABEL, dayLabel, destName, num, pct, placeLabel } from "../labels";
+import { BOOKING_KIND_LABEL, BUDGET_LABEL, dayLabel, destName, num, pct, placeLabel, programLabel, secsLabel, STEP_LABEL } from "../labels";
 import { LineChart } from "../LineChart";
 import { filterHref, PeriodFilter } from "../PeriodFilter";
 
@@ -77,6 +77,120 @@ const DIST_LABEL: Record<string, (k: string) => string> = {
   ocasiao: cap,
 };
 
+/**
+ * Funnel per person (23/12/2026): of the people who opened the form in the period, how many reached each step and
+ * after how long (median since the form). PDF and share are parallel ways out of the itinerary, rated on who saw it.
+ * The biggest loss and the slowest jump are marked on their own row, with the number (ux-critic).
+ */
+function StepFunnel({ rows, label, filtered }: { rows: StepRow[]; label: string; filtered: boolean }) {
+  const starters = rows[0]?.pessoas ?? 0;
+  const at = (step: string) => rows.find((r) => r.step === step);
+  const seen = at("roteiro")?.pessoas ?? 0;
+  const chain = rows.filter((r) => r.step !== "pdf" && r.step !== "compartilhar");
+  const outs = rows.filter((r) => r.step === "pdf" || r.step === "compartilhar");
+  // Losses and time jumps along the chain; the PDF counts against the itinerary (it is the goal of phase 1).
+  const pairs = [...chain.slice(1).map((r, i) => [chain[i]!, r] as const), ...(at("pdf") && at("roteiro") ? [[at("roteiro")!, at("pdf")!] as const] : [])];
+  let drop: { step: string; n: number } | null = null;
+  let slow: { step: string; secs: number } | null = null;
+  for (const [prev, r] of pairs) {
+    const loss = prev.pessoas - r.pessoas;
+    if (loss > 0 && loss > (drop?.n ?? 0)) drop = { step: r.step, n: loss };
+    const gap = r.medianSecs !== null && prev.medianSecs !== null ? r.medianSecs - prev.medianSecs : 0;
+    if (gap > 0 && gap > (slow?.secs ?? 0)) slow = { step: r.step, secs: gap };
+  }
+  const row = (r: StepRow, base: number, of?: string) => (
+    <li key={r.step} data-mark={r.step === drop?.step ? "drop" : undefined}>
+      <span className="adm-funnel-k">
+        {STEP_LABEL[r.step] ?? r.step}
+        {r.step === drop?.step && <span className="adm-pill">maior perda: −{num(drop.n)}</span>}
+        {r.step === slow?.step && <span className="adm-pill" data-tone="azul">mais lenta: +{secsLabel(slow.secs)}</span>}
+      </span>
+      <span className="adm-dist-bar" aria-hidden>
+        <span style={{ width: `${(r.rate ?? 0) * 100}%` }} />
+      </span>
+      <span className="adm-dist-n">
+        {num(r.pessoas)} <span className="adm-meta">{pct(rate(r.pessoas, base))}</span>
+        {of && <span className="adm-sr"> {of}</span>}
+      </span>
+      <span className="adm-funnel-t">{r.step === "form" ? "" : secsLabel(r.medianSecs)}</span>
+    </li>
+  );
+  return (
+    <section className="adm-card" id="etapas">
+      <H2 icon="route">
+        Onde as pessoas param<span className="adm-h2-note">{label} · por pessoa</span>
+      </H2>
+      {!starters ? (
+        <p className="adm-empty">Sem dados ainda: a contagem por pessoa de cada etapa começou em 23/12/2026.</p>
+      ) : (
+        <>
+          <p className="adm-meta">
+            Das {num(starters)} pessoas que abriram o formulário (quem chega por link compartilhado fica de fora
+            {filtered ? "; vale para todos os destinos" : ""}).{starters < SMALL_N ? " Amostra pequena." : ""}
+          </p>
+          <div className="adm-funnel-head" aria-hidden>
+            <span>pessoas</span>
+            <span>tempo¹</span>
+          </div>
+          <ol className="adm-funnel">{chain.map((r) => row(r, starters))}</ol>
+          <h3 className="adm-h3">
+            No roteiro, quem… <span className="adm-meta">% de quem viu o roteiro ({num(seen)})</span>
+          </h3>
+          <ul className="adm-funnel">{outs.map((r) => row(r, seen, "de quem viu o roteiro"))}</ul>
+          <p className="adm-meta">¹ Mediana do tempo desde o formulário; o selo &ldquo;mais lenta&rdquo; mostra o maior salto entre duas etapas seguidas.</p>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** Booking clicks by segment and company (23/12/2026): one scale for every bar; ★ = through our partner link. */
+function BookingCard({ segments, label }: { segments: BookingSegment[]; label: string }) {
+  const total = segments.reduce((t, s) => t + s.cliques, 0);
+  const max = Math.max(1, ...segments.flatMap((s) => s.programs.map((p) => p.cliques)));
+  return (
+    <section className="adm-card" id="reservas">
+      <H2 icon="ticket">
+        Cliques de reserva<span className="adm-h2-note">{label} · {num(total)} cliques</span>
+      </H2>
+      {!total ? (
+        <p className="adm-empty">Nenhum clique de reserva no período.</p>
+      ) : (
+        <>
+          <p className="adm-meta">Em cada empresa: cliques e, com ★, quantos foram pelo nosso link de parceiro (o que pode render comissão). Conta cada clique, não pessoas; a mesma escala em todas as barras.</p>
+          <div className="adm-dists adm-book">
+            {segments.map((seg) => (
+              <div className="adm-dist" key={seg.kind}>
+                <h3 className="adm-h3 adm-book-seg">
+                  <span>{BOOKING_KIND_LABEL[seg.kind] ?? seg.kind}</span>
+                  <span>
+                    {num(seg.cliques)} <span className="adm-meta">{pct(rate(seg.cliques, total))}</span>
+                  </span>
+                </h3>
+                <ul>
+                  {seg.programs.map((p) => (
+                    <li key={p.program}>
+                      <span className="adm-dist-k">{programLabel(p.program)}</span>
+                      <span className="adm-dist-bar" aria-hidden>
+                        <span style={{ width: `${(p.cliques / max) * 100}%` }} />
+                      </span>
+                      <span className="adm-dist-n">{num(p.cliques)}</span>
+                      <span className="adm-book-star">
+                        {p.parceiro ? `★ ${num(p.parceiro)}` : "—"}
+                        <span className="adm-sr">{p.parceiro ? " pelo link de parceiro" : " sem link de parceiro"}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 /** Horizontal bars, each labeled with its number and share: no hover needed, the label is on the mark. */
 function DistBars({ title, rows, kind, total }: { title: string; rows: Dist; kind: string; total: number }) {
   const known = rows.filter((r) => r.k !== "-");
@@ -130,10 +244,12 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
   }
   const period = parsePeriod(q, now);
   const destino = (DESTINATION_IDS as readonly string[]).includes(q.destino ?? "") ? q.destino : undefined;
-  const [o, places, guides] = await Promise.all([
+  const [o, places, guides, steps, bookings] = await Promise.all([
     overview(env.DB, now, period, { ...(destino ? { destino } : {}), destName }),
     topPlaces(env.DB, period, destino ? { destino } : {}),
     guideStats(env.DB, period, destino ? { destino } : {}),
+    stepFunnel(env.DB, period),
+    bookingClicks(env.DB, period, destino ? { destino } : {}),
   ]);
   const params = { ...periodParams(period), destino };
   const against = previousLabel(period);
@@ -304,6 +420,10 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
             </div>
           </div>
         </section>
+
+        <StepFunnel rows={steps} label={periodLabel(period)} filtered={!!destino} />
+
+        <BookingCard segments={bookings} label={periodLabel(period)} />
 
         {period.days >= 3 && (
           <section className="adm-card">
