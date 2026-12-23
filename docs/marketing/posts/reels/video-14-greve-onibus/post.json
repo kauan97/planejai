@@ -1,11 +1,16 @@
 {
   "id": "video-14-greve-onibus",
   "caption": "Vem pra Floripa no Natal? Hoje tem paralisação dos ônibus 👇\nMarque aquele amigo que chega hoje, pra ele não passar perrengue.\n\n🕐 Hoje (23/12), a paralisação está prevista a partir das 13h, com volta no fim da tarde, sem horário exato. Vale para Florianópolis, São José, Palhoça e Biguaçu. De manhã, parou só a região Norte da Ilha.\n🚖 Vai de ônibus até a hospedagem? Tenha um plano B: de manhã, no Norte, corridas de aplicativo chegaram a R$ 140.\n🏖️ Na hora de escolher a hospedagem, fique perto de um terminal, como no Centro ou na Lagoa da Conceição.\n\nA situação muda rápido: confira as notícias do dia antes de sair. Fontes: ND Mais (22/12) e Diário do Transporte (22 e 23/12).\n\nHoje às 18h: a Ilha do Campeche e o limite de gente por dia. Siga o Roteiro SC pra não perder.\n\n📍 Floripa sem carro, no guia: link na bio (roteirosc.com.br/ig)\n\n#florianopolis #floripa #onibus #greve #santacatarina",
-  "publishAt": "2026-12-23T12:00:00-03:00",
+  "publishAt": "2026-12-23T11:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Floripa sem carro e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nVocê vem pra Floripa nesses dias? Conta de onde você sai 👇",
-  "status": "pendente",
+  "status": "aprovado",
   "revision": 1,
+  "contentHash": "be59e56d9d7c2178",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-14-greve-onibus-34c9adba-video-14-greve-onibus.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-14-greve-onibus-72485f5a-video-14-greve-onibus-capa.jpg"
+  },
   "link": {
     "path": "/destinos/florianopolis/sem-carro",
     "label": "Florianópolis sem carro"
@@ -14,9 +19,5 @@
   "video": "video-14-greve-onibus.mp4",
   "cover": "video-14-greve-onibus-capa.jpg",
   "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-14-greve-onibus-34c9adba-video-14-greve-onibus.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-14-greve-onibus-72485f5a-video-14-greve-onibus-capa.jpg"
-  },
-  "contentHash": "7b8b431d3eaba378"
+  "approvedAt": "2026-12-23T11:25:41-03:00"
 }
