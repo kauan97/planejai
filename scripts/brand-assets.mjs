@@ -1,7 +1,7 @@
 // Brand images from the owl logo (22/12/2026, tech lead): docs/marca/logo-coruja-1080.png, the burrowing owl with a
 // suitcase over the white map of SC. Outputs: the site's logo symbol (public/marca/simbolo.webp, the owl and the whole
 // map without the background, from docs/marca/logo-coruja-recorte.png: run scripts/brand-cutout.mjs first when the logo
-// changes; 23/12/2026), favicon (src/app/icon.png, the owl cropped from the blue badge so it reads at 16 px), iPhone icon (src/app/apple-icon.png), structured-data logo
+// changes; 23/12/2026), favicon (src/app/icon.png, the owl with the suitcase alone, no background), iPhone icon (src/app/apple-icon.png), structured-data logo
 // (public/marca/logo-512.png), share image (public/og.png, copied to src/app/(pt)/opengraph-image.png) and the profile picture (docs/marca/perfil-1080.png).
 // Run after changing the logo: `node scripts/brand-assets.mjs` (needs Playwright's Chromium and internet for Inter).
 // The previous map-and-pin symbol (option 7d, 06/12/2026) still lives in Logo.tsx's outlines and in docs/marca/.
@@ -27,6 +27,9 @@ const og = page(1200, 630, `<div style="position:relative;width:1200px;height:63
   <p style="margin-top:28px;max-width:560px;font-weight:500;font-size:28px;color:#4d5f6c">Santa Catarina, do litoral à serra · grátis e sem cadastro</p>
   <div style="position:absolute;right:64px;top:95px;width:440px;height:440px;border-radius:40px;background:url(${IMG}) center/cover;box-shadow:0 24px 50px rgb(6 36 58/.25)"></div>
 </div>`);
+// the favicon (23/12/2026, tech lead): the owl with the suitcase, no map, no background (scripts/brand-cutout.mjs)
+const OWL = `data:image/png;base64,${readFileSync("docs/marca/coruja-mala.png").toString("base64")}`;
+const owlIcon = page(96, 96, `<div style="width:96px;height:96px;background:url(${OWL}) center/contain no-repeat"></div>`);
 const apple = page(180, 180, `<div style="width:180px;height:180px;background:url(${IMG}) center/cover"></div>`);
 const big = page(512, 512, `<div style="width:512px;height:512px;background:url(${IMG}) center/cover"></div>`);
 
@@ -38,7 +41,7 @@ if (!process.env.ONLY || "public/marca/simbolo.webp".includes(process.env.ONLY))
   const info = await sharp("docs/marca/logo-coruja-recorte.png").resize({ height: 192 }).webp({ quality: 88, alphaQuality: 100 }).toFile("public/marca/simbolo.webp");
   console.log("ok public/marca/simbolo.webp", `${info.width}×${info.height}`);
 }
-const all = [[og, 1200, 630, "public/og.png"], [apple, 180, 180, "src/app/apple-icon.png"], [big, 512, 512, "public/marca/logo-512.png"], [badge(96, 18), 96, 96, "src/app/icon.png"]];
+const all = [[og, 1200, 630, "public/og.png"], [apple, 180, 180, "src/app/apple-icon.png"], [big, 512, 512, "public/marca/logo-512.png"], [owlIcon, 96, 96, "src/app/icon.png"]];
 for (const [html, w, h, out] of all.filter(([, , , o]) => !process.env.ONLY || o.includes(process.env.ONLY))) {
   const p = await browser.newPage({ viewport: { width: w, height: h } });
   await p.setContent(html, { waitUntil: "networkidle" });

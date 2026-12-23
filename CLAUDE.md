@@ -175,7 +175,7 @@ Detalhes e histórico em `docs/CONTEXTO.md` e nos `docs/desenho-*.md`.
 - **Nome: Roteiro SC** (`roteirosc.com.br`). Escrever "Roteiro **SC**", nunca "roteirosc", em texto.
   - Não temos `planejai.com.br`: nada de redirect nem menção.
   - Os identificadores internos continuam `planejai` (pasta, `package.json`, chaves do `localStorage`): não renomear.
-- **Identidade:** azul-mar `#0b6fa4`, acento laranja, Inter. O logo é a coruja com a mala sobre o mapa de SC (22/12/2026, `docs/marca/logo-coruja-1080.png`). No site, sem o fundo azul e com o mapa contornado (23/12/2026, `scripts/brand-cutout.mjs` → `Logo.tsx`); ícones e imagem de compartilhamento mantêm o fundo. `node scripts/brand-assets.mjs` regera o favicon, os ícones e a imagem de compartilhamento.
+- **Identidade:** azul-mar `#0b6fa4`, acento laranja, Inter. O logo é a coruja com a mala sobre o mapa de SC (22/12/2026, `docs/marca/logo-coruja-1080.png`). No site, sem o fundo azul e com o mapa contornado (23/12/2026, `scripts/brand-cutout.mjs` → `Logo.tsx`); o favicon é a coruja com a mala, sem mapa nem fundo; o ícone do iPhone e a imagem de compartilhamento mantêm o fundo. `node scripts/brand-assets.mjs` regera o favicon, os ícones e a imagem de compartilhamento.
   - Evitar: avião, bandeira, brasão, sol e onda.
   - Nunca imitar a identidade do governo de SC, da Santur, do MTur ou da Embratur.
 - **Mascote:** a coruja-buraqueira (`Mascot.tsx`), só nos momentos-chave, com no máximo uma animação de evento por tela.

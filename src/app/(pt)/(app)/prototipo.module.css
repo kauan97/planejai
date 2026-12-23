@@ -1154,9 +1154,73 @@
 }
 
 /* Planner: "Orçamento e preferências (opcional)", always open (12/12/2026), with the weight of the old summary. */
-.optionalTitle {
-  display: block;
-  font-weight: 650;
+/*
+ * "Orçamento e preferências" (23/12/2026, tech lead: "informações meio jogadas"): a title like the other cards
+ * (blue icon + label) with a quiet "opcional" tag, then three blocks split by a line, each a small label over its
+ * control. Chips sit in an even grid; "Não sei" / "Me recomende" takes the last line whole.
+ */
+.optionalTag {
+  margin-left: 2px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft, rgb(11 111 164 / 0.08));
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.prefBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.prefLabel {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.chipGrid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  gap: 8px;
+}
+
+.chipGrid > .chip {
+  justify-content: center;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.chipGrid > .chipWide {
+  grid-column: 1 / -1;
+  min-height: 40px; /* same picked or not: no jump on tap */
+}
+
+/* Unpicked, the "you choose for me" line is dashed and quiet, so it never reads as the card's main action
+   (ux-critic, 23/12/2026); picked, it fills like any chip. */
+.chipGrid > .chipWide[aria-pressed="false"] {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* 320 px: "🚌 Ônibus" filled its third of the line edge to edge */
+@media (max-width: 359px) {
+  .chipGrid {
+    gap: 6px;
+  }
+
+  .chipGrid > .chip {
+    padding: 0 4px;
+    gap: 4px;
+  }
 }
 
 .details summary::after {
@@ -6563,9 +6627,15 @@
 .contentPage {
   display: grid;
   gap: 18px;
-  padding-block: 20px 48px;
+  padding-block: 20px 0;
   font-size: 17px;
   line-height: 1.65;
+}
+
+/* The article's 48 px, main's 48 px and the footer's 40 px added up to 136 px of blank space under "Fontes"
+   (tech lead, 23/12/2026): on content pages only the footer's margin and 8 px remain. */
+.main:has(.contentPage) {
+  padding-bottom: 8px;
 }
 
 .crumbs a {

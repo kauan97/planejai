@@ -476,11 +476,15 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
   );
 }
 
-function Chips<T extends string>({ options, value, onChange, label }: { options: [T, string][]; value: T; onChange: (v: T) => void; label: string }) {
+/**
+ * Chips in a row that wraps; with cols, an even grid where "unknown" ("Não sei", "Me recomende") takes the whole last
+ * line, so the concrete options line up and the "you pick" one reads apart (23/12/2026, tech lead: "meio jogadas").
+ */
+function Chips<T extends string>({ options, value, onChange, label, cols }: { options: [T, string][]; value: T; onChange: (v: T) => void; label: string; cols?: number }) {
   return (
-    <div className={s.chips} role="group" aria-label={label}>
+    <div className={cols ? s.chipGrid : s.chips} style={cols ? { ["--cols" as string]: cols } : undefined} role="group" aria-label={label}>
       {options.map(([v, text]) => (
-        <button key={v} type="button" className={s.chip} aria-pressed={value === v} onClick={() => onChange(v)}>
+        <button key={v} type="button" className={`${s.chip} ${cols && v === "unknown" ? s.chipWide : ""}`} aria-pressed={value === v} onClick={() => onChange(v)}>
           {text}
         </button>
       ))}
@@ -651,12 +655,14 @@ function TripForm({
 
       {/* Always open (tech lead, 12/12/2026): collapsed, people went past it and never set the budget. */}
       <div className={`${s.card} ${s.enter}`} style={{ ["--i" as string]: 3 }} role="group" aria-labelledby="preferencias">
-        <span id="preferencias" className={s.optionalTitle}>
+        <span id="preferencias" className={`${s.label} ${s.labelIcon}`}>
+          {icons.budget}
           {L.optional}
+          <span className={s.optionalTag}>{L.optionalTag}</span>
         </span>
-        <div className={s.stack} style={{ marginTop: 8 }}>
-          <label className={`${s.label} ${s.labelIcon}`} htmlFor="orcamento">
-            {icons.budget}
+        {/* Three questions, each a block under a line, like the rows of "Quem vai?" (23/12/2026). */}
+        <div className={s.prefBlock}>
+          <label className={s.prefLabel} htmlFor="orcamento">
             {L.budget}
           </label>
           <div className={s.moneyField}>
@@ -677,8 +683,13 @@ function TripForm({
             />
           </div>
           {budgetText && !trip.orcamento && <span className={`${s.small} ${s.muted}`}>{L.budgetMin}</span>}
-          <span className={s.label}>{L.category}</span>
+        </div>
+        <div className={s.prefBlock}>
+          <span className={s.prefLabel} aria-hidden>
+            {L.category}
+          </span>
           <Chips
+            cols={2}
             label={L.category}
             value={trip.categoria}
             onChange={(v) => update({ categoria: v })}
@@ -690,8 +701,13 @@ function TripForm({
               ["unknown", L.unknown],
             ]}
           />
-          <span className={s.label}>{L.arrival}</span>
+        </div>
+        <div className={s.prefBlock}>
+          <span className={s.prefLabel} aria-hidden>
+            {L.arrival}
+          </span>
           <Chips
+            cols={3}
             label={L.arrivalAria}
             value={trip.chegada}
             onChange={(v) => update({ chegada: v })}

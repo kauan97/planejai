@@ -1,7 +1,8 @@
 // The owl and the map of SC without the blue background (23/12/2026, tech lead), for the site's logo symbol
 // (public/marca/simbolo.webp, made by scripts/brand-assets.mjs). Reads docs/marca/logo-coruja-1080.png and writes
 // docs/marca/logo-coruja-recorte.png: the transparent cutout, trimmed, with a brand-blue outline around the white map
-// only, so the map still reads on a white page. Run after changing the logo: `node scripts/brand-cutout.mjs`.
+// only, so the map still reads on a white page; and docs/marca/coruja-mala.png, the owl with the suitcase alone, for
+// the favicon (step 6). Run after changing the logo: `node scripts/brand-cutout.mjs`, then brand-assets.mjs.
 //
 // How: the background is a smooth gradient and every figure has a sharp edge, so a flood fill from the borders that only
 // crosses small colour steps finds it. Then: blue pockets the fill can't reach (between the suitcase and the arm) leave,
@@ -90,7 +91,8 @@ const toEdge = distance(fg.map((v) => 1 - v));
 const alpha = Float32Array.from(toEdge, (d) => clamp(d - ERODE + 0.5));
 
 // 5. outline around the large white areas
-const white = components((i) => alpha[i] > 0.5 && rgb[i * 3] > 225 && rgb[i * 3 + 1] > 225 && rgb[i * 3 + 2] > 225);
+// pure white only: the cream eyebrows (255, 249, 238) touch the head's edge and got outlined too (fixed 23/12/2026)
+const white = components((i) => alpha[i] > 0.5 && rgb[i * 3] > 246 && rgb[i * 3 + 1] > 246 && rgb[i * 3 + 2] > 246);
 const map = new Uint8Array(N);
 for (let i = 0; i < N; i++) map[i] = white.label[i] >= 0 && white.parts[white.label[i]].size > 2000 ? 1 : 0;
 const toMap = distance(map);
@@ -104,3 +106,42 @@ for (let i = 0; i < N; i++) {
 const png = await sharp(out, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
 const trimmed = await sharp(png).trim({ threshold: 1 }).png({ compressionLevel: 9 }).toFile(OUT);
 console.log("ok", OUT, `${trimmed.width}×${trimmed.height}`);
+
+// 6. The favicon (23/12/2026, tech lead): the owl holding the suitcase, no map, no background
+// (docs/marca/coruja-mala.png). The map hid the owl's lower body, so the belly is completed: cut straight at the
+// highest point of the old coastline between the arm and the right wing, then the cream belly and brown sides go down
+// to a round bottom level with the wing tip. The belly spots cut in half by the coastline turn cream (unseen at 16–32 px).
+const OWL_OUT = "docs/marca/coruja-mala.png";
+const BODY = { x0: 462, x1: 756, depth: 100 }; // body columns between the arm and the right wing; bottom curve depth
+const CREAM = [242, 228, 201];
+const mapish = (i) => alpha[i] > 0.02 && Math.min(rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]) > 150 && rgb[i * 3 + 2] >= rgb[i * 3] - 6;
+const mapParts = components(mapish);
+const gone = new Uint8Array(N); // the map, its shading and the island
+for (let i = 0; i < N; i++) { const l = mapParts.label[i]; gone[i] = l >= 0 && mapParts.parts[l].size > 2000 && mapParts.parts[l].y > 420 ? 1 : 0; }
+const toGone = distance(gone);
+const owlA = Float32Array.from(alpha, (a, i) => a * clamp(toGone[i] - 1));
+for (let i = 0; i < N; i++) { // stray blue by the handle, except the sticker
+  if (rgb[i * 3 + 2] > rgb[i * 3] + 60 && Math.hypot((i % W) - STICKER.x, ((i / W) | 0) - STICKER.y) > STICKER.r) owlA[i] = 0;
+}
+let cut = H;
+for (let x = BODY.x0; x <= BODY.x1; x++) { let y = 380; while (y < H && owlA[y * W + x] > 0.5) y++; cut = Math.min(cut, y); }
+cut -= 2;
+const owlRgb = Uint8Array.from(rgb), srcRow = cut - 1, cx = (BODY.x0 + BODY.x1) / 2, hw = (BODY.x1 - BODY.x0) / 2;
+let c0 = BODY.x1, c1 = BODY.x0; // the cream belly's span on the row above the cut
+for (let x = BODY.x0; x <= BODY.x1; x++) { const si = srcRow * W + x; if (rgb[si * 3] > 215 && rgb[si * 3 + 1] > 150) { c0 = Math.min(c0, x); c1 = Math.max(c1, x); } }
+for (let y = cut - 40; y < cut; y++) for (let x = c0 + 3; x <= c1 - 3; x++) { // spots and their rims; the body brown (178, 129, 88) stays
+  const i = y * W + x;
+  if (rgb[i * 3] > 185 && rgb[i * 3 + 1] > 140) owlRgb.set(CREAM, i * 3);
+}
+for (let x = BODY.x0; x <= BODY.x1; x++) {
+  const si = srcRow * W + x, col = x >= c0 && x <= c1 ? CREAM : [rgb[si * 3], rgb[si * 3 + 1], rgb[si * 3 + 2]];
+  const t = (x - cx) / hw, bottom = cut + BODY.depth * Math.sqrt(Math.max(0, 1 - t * t));
+  for (let y = cut; y < H; y++) { const i = y * W + x; owlRgb.set(col, i * 3); owlA[i] = clamp(bottom - y + 0.5) * owlA[si]; }
+}
+const solidOwl = components((i) => owlA[i] > 0.3); // leftover specks of the map's edge
+for (let i = 0; i < N; i++) if (solidOwl.label[i] < 0 || solidOwl.parts[solidOwl.label[i]].size < 800) owlA[i] = 0;
+const owlOut = Buffer.alloc(N * 4);
+for (let i = 0; i < N; i++) { owlOut[i * 4] = owlRgb[i * 3]; owlOut[i * 4 + 1] = owlRgb[i * 3 + 1]; owlOut[i * 4 + 2] = owlRgb[i * 3 + 2]; owlOut[i * 4 + 3] = Math.round(255 * owlA[i]); }
+const owlPng = await sharp(owlOut, { raw: { width: W, height: H, channels: 4 } }).png().toBuffer();
+const owlTrim = await sharp(owlPng).trim({ threshold: 1 }).png({ compressionLevel: 9 }).toFile(OWL_OUT);
+console.log("ok", OWL_OUT, `${owlTrim.width}×${owlTrim.height}`);

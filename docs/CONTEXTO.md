@@ -70,6 +70,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 23/12/2026 (7): cartão "Orçamento e preferências", favicon da coruja com a mala, espaço antes do rodapé e sobrancelhas do logo (no ar)
+- **Pedido do tech lead** (as informações estavam "meio jogadas" no celular): o título agora segue o padrão dos outros cartões, com ícone azul e a etiqueta "opcional" (o texto perdeu o "(opcional)" nos dois idiomas). Orçamento, categoria e chegada viraram três blocos separados por linha. Os botões ficam numa grade de largura igual (`Chips` com `cols`): 2 colunas na categoria e 3 na chegada. "Não sei" e "Me recomende" ocupam a última linha inteira, tracejados e em cor secundária enquanto não estão marcados, para não parecerem a ação principal (sugestão do `ux-critic`). Abaixo de 360 px, a grade aperta o espaçamento.
+- O "Não sei" da categoria continua: ele é o "me recomende" da especificação, com a decisão explicada.
+- **Favicon novo (tech lead):** a coruja segurando a mala, sem mapa e sem fundo (`docs/marca/coruja-mala.png`, passo 6 do `scripts/brand-cutout.mjs`, que vira o `src/app/icon.png`). O mapa escondia a parte de baixo do corpo, então a barriga foi completada (creme lisa, base redonda na altura da ponta da asa). As pintinhas cortadas ao meio saíram; em 16 a 32 px elas não aparecem. O ícone do iPhone, o logo dos dados estruturados e a imagem de compartilhamento continuam com o fundo azul (o iOS pinta de preto o que é transparente).
+- **Logo:** o contorno azul do mapa também pegava as pontas das sobrancelhas, de um creme quase branco, e deixava dois riscos azuis nos lados da cabeça. Agora só o branco puro ganha contorno.
+- **Guias e páginas de conteúdo:** entre "Fontes" e o rodapé havia 136 px vazios (48 do artigo, 48 do `main` e 40 do rodapé). Agora são 48 (`.main:has(.contentPage)`).
+
 ### 23/12/2026 (6): logo do site sem o fundo azul (no ar)
 - **Pedido do tech lead:** o símbolo do site perdeu o fundo azul. Mostra a coruja e o mapa de SC inteiro, e o mapa branco tem contorno azul-mar para aparecer no fundo branco. Opção escolhida entre quatro: mapa inteiro com contorno só no mapa. As opções com corte reto abaixo da coruja foram descartadas porque o mapa deixava de parecer SC.
 - **Como:** `node scripts/brand-cutout.mjs` tira o fundo de `docs/marca/logo-coruja-1080.png` e grava `docs/marca/logo-coruja-recorte.png`. Depois, `brand-assets.mjs` gera `public/marca/simbolo.webp` (164×192). O símbolo ficou em pé, então o `Logo.tsx` ganhou outro `viewBox` e as alturas no CSS subiram 168/128 para o texto manter o tamanho: cabeçalho 34 px (30 no celular), rodapé 44 px, PDF 26 pt.
