@@ -58,6 +58,15 @@ export function parseRequests(text) {
 }
 
 /** Output of `social -- inbox` (JSON and a summary line) → ids still without a draft. */
+/**
+ * How long to sleep: the usual tick, but when an approved post falls due before it ends, wake just after its time
+ * (30 s of margin, the workflow checks the time again), so it goes out about 2 min late instead of up to 7.
+ */
+export function nextWait(publishTimes, now, tick = TICK_MS) {
+  const soon = publishTimes.map((t) => Date.parse(t) + 30_000).filter((t) => t > now && t < now + tick);
+  return soon.length ? Math.max(10_000, Math.min(...soon) - now) : tick;
+}
+
 export function parseInbox(text) {
   const data = JSON.parse(text.slice(0, text.lastIndexOf("}") + 1));
   return [...data.respostas.map((r) => `resposta:${r.comment_id}`), ...data.comentarios.map((r) => `comentario:${r.media_id}`)];
@@ -115,6 +124,17 @@ function postBusy(id, now) {
     const dir = join(root, kind.name, id);
     return kind.isDirectory() && existsSync(dir) && readdirSync(dir).some((f) => now - statSync(join(dir, f)).mtimeMs < BUSY_MS);
   });
+}
+
+/** publishAt of the approved posts on GitHub, read from the copy the last pass synced. */
+function approvedTimes() {
+  const root = join(ORIGIN, "docs/marketing/posts");
+  if (!existsSync(root)) return [];
+  return readdirSync(root, { recursive: true })
+    .filter((f) => String(f).endsWith("post.json"))
+    .map((f) => attempt("post.json", () => JSON.parse(readFileSync(join(root, String(f)), "utf8"))))
+    .filter((p) => p?.status === "aprovado" && typeof p.publishAt === "string")
+    .map((p) => p.publishAt);
 }
 
 /** Approved and due posts: GitHub's own schedule runs hours late. The workflow decides again what is really due. */
@@ -253,7 +273,7 @@ async function main() {
         return;
       }
     }
-    await new Promise((r) => setTimeout(r, TICK_MS));
+    await new Promise((r) => setTimeout(r, nextWait(approvedTimes(), Date.now())));
   }
 }
 

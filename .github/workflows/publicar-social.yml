@@ -8,7 +8,7 @@ name: Publicar no Instagram
 
 on:
   schedule:
-    - cron: "11,41 * * * *"
+    - cron: "15,45 * * * *"
   workflow_dispatch:
 
 concurrency:

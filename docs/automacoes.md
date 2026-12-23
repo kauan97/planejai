@@ -8,7 +8,7 @@ Uma sessão do Claude Code só para isto. Para ligar, numa sessão nova: **"inic
 
 | O quê | Quando | Acorda o Claude? |
 | --- | --- | --- |
-| Publicar post aprovado e vencido (`publicar-social.yml`) | a cada 5 min | não |
+| Publicar post aprovado e vencido (`publicar-social.yml`) | a cada 5 min; perto do horário de um post aprovado, acorda 30 s depois dele | não |
 | Disparar o radar (`radar-social.yml`) | 9h, 14h e 20h | não |
 | Pedidos do `/admin` e itens do radar sem rascunho | de hora em hora | só se houver item novo |
 | Ronda: falhas do Actions, issues, guias, fila e métricas | 9h30 | uma vez ao dia |

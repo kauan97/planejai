@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-ignore plain .mjs script, run by node without a build
-import { isOpen, mayWake, parseInbox, parseRequests, radarSlot, weeklyUsage } from "../../scripts/automation-watch.mjs";
+import { isOpen, mayWake, nextWait, parseInbox, parseRequests, radarSlot, weeklyUsage } from "../../scripts/automation-watch.mjs";
 
 const at = (h: number, m = 0) => new Date(2026, 11, 20, h, m);
 
@@ -14,6 +14,14 @@ describe("automation-watch", () => {
     expect(mayWake(94)).toBe(true);
     expect(mayWake(95)).toBe(false);
     expect(mayWake(null)).toBe(false);
+  });
+
+  it("wakes right after an approved post falls due, not at the next 5-minute tick", () => {
+    const now = Date.parse("2026-12-23T11:42:00-03:00");
+    expect(nextWait(["2026-12-23T11:45:00-03:00"], now)).toBe(3.5 * 60_000);
+    expect(nextWait(["2026-12-23T12:30:00-03:00"], now)).toBe(5 * 60_000);
+    expect(nextWait(["2026-12-23T11:40:00-03:00"], now)).toBe(5 * 60_000);
+    expect(nextWait([], now)).toBe(5 * 60_000);
   });
 
   it("works from 9h to 22h", () => {
