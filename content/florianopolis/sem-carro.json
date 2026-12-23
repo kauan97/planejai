@@ -7,7 +7,7 @@
   "h1": "Florianópolis sem carro: onde ficar e como se locomover",
   "queryAlvo": "florianópolis sem carro",
   "publicadoEm": "2026-12-01",
-  "revisadoEm": "2026-12-01",
+  "revisadoEm": "2026-12-23",
   "revisor": {
     "nome": "Kauan Barros",
     "sobre": "morador de Florianópolis"
@@ -38,6 +38,21 @@
       "nome": "OpenStreetMap (terminais de integração, rodoviária, distâncias e regiões)",
       "url": "https://www.openstreetmap.org/copyright",
       "consultadoEm": "2026-11-09"
+    },
+    {
+      "nome": "ND Mais (22/12/2026): nova paralisação dos ônibus da Grande Florianópolis a partir das 13h de 23/12",
+      "url": "https://ndmais.com.br/transportes/greve-de-onibus-na-grande-florianopolis-tera-nova-paralisacao-a-partir-das-13h-desta-quarta-feira-23/",
+      "consultadoEm": "2026-12-23"
+    },
+    {
+      "nome": "Diário do Transporte (22/12/2026): paralisação de 23/12, volta no fim da tarde, 80% da frota por ordem do TRT-12",
+      "url": "https://diariodotransporte.com.br/2026/12/22/greve-de-onibus-na-grande-florianopolis-tera-nova-paralisacao-nesta-quarta-feira-23/",
+      "consultadoEm": "2026-12-23"
+    },
+    {
+      "nome": "Diário do Transporte (23/12/2026): na manhã de 23/12 parou o Norte da Ilha; corridas de aplicativo chegaram a R$ 140",
+      "url": "https://diariodotransporte.com.br/2026/12/23/greve-de-onibus-afeta-passageiros-do-norte-de-florianopolis-sc-na-manha-desta-quarta-feira-23/",
+      "consultadoEm": "2026-12-23"
     }
   ],
   "resumo": [
@@ -65,6 +80,11 @@
       "tipo": "texto",
       "titulo": "Aplicativo e táxi: quando compensam",
       "md": "Para chegar do aeroporto com mala, voltar de um jantar ou ligar dois pontos que o ônibus só une com troca, o aplicativo resolve. Ele atende melhor no Centro, na Lagoa e no Norte. No Sul da Ilha e nas praias mais isoladas a espera pode ser longa: antes de descer na praia, veja se há carro por perto para a volta, ou volte de ônibus.\n\nNo verão, o trânsito da SC-401 e das pontes pesa igual para o carro alugado e para o aplicativo. Sair cedo e ficar numa região por dia rende mais do que qualquer meio de transporte. Para agrupar os passeios, veja [o que fazer em Florianópolis](/destinos/florianopolis/o-que-fazer) região por região."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Quando tem paralisação de ônibus",
+      "md": "Os ônibus da Grande Florianópolis (Florianópolis, São José, Palhoça e Biguaçu) tiveram paralisações de algumas horas entre 21 e 23 de dezembro de 2026, numa disputa sobre a jornada dos motoristas. A Justiça mandou manter pelo menos 80% da frota, mas a parada pode começar por uma região: na manhã de 23/12, só a garagem do Norte da Ilha parou.\n\nSe a sua viagem cair num dia assim:\n\n- **Confira as notícias do dia antes de sair.** Em dezembro de 2026, o horário de cada paralisação foi anunciado na véspera, e a volta ficou para o fim da tarde, sem hora exata.\n- **Tenha um plano B para chegar à hospedagem**, principalmente com mala, vindo do aeroporto ou da rodoviária. Na manhã de 23/12, com o Norte da Ilha sem ônibus, as corridas de aplicativo por lá ficaram bem mais caras.\n- **Hospedagem perto de um terminal, no Centro ou na Lagoa, ajuda:** dá para fazer parte do dia a pé e esperar os ônibus voltarem."
     },
     {
       "tipo": "lugares",
