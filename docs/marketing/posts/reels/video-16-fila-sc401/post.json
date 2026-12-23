@@ -1,11 +1,16 @@
 {
   "id": "video-16-fila-sc401",
-  "caption": "SC-401 parada? Olhe isso antes de sair 👇\nSalva e manda pra quem vem pra Floripa no verão.\n\n🚗 Em 2 de janeiro, a fila ia da Avenida da Saudade até o acesso às praias do Norte: uns 12 km de SC-401.\n🧭 Tem outro caminho pro Norte da Ilha: pela Lagoa da Conceição (SC-404) e pelo Rio Vermelho (SC-406), até Ingleses.\n⚠️ Não é atalho: sem trânsito, são uns 7 km a mais (25 km pela 401, 32 km pelo leste, saindo do Itacorubi). A Lagoa também trava em dia de pico.\n📲 Por isso, abra o mapa do trânsito antes de sair: 401 vermelha e Lagoa livre? Vá pelo leste.\n🏖️ Vai pra Jurerê? A entrada é pela 401: saia cedo e fuja da volta no fim da tarde.\n\nFontes: NSC Total (02/01/2026, mapa do Waze por volta das 13h, e alerta da Guarda Municipal sobre a volta da praia). Distâncias sem trânsito calculadas no OpenStreetMap. Fotos: Luis Fernando Felipe Alves, will dornelles, Alex Caceres e Paulo Kopzinski (Unsplash). Mapa © colaboradores do OpenStreetMap.\n\nMais tarde: o que fazer em Floripa se chover. Siga o Roteiro SC para mais dicas.\n\n📍 Mais dicas de Floripa, no guia: link na bio (roteirosc.com.br/ig)\n\n#florianopolis #floripa #transito #norteDaIlha #santacatarina",
+  "caption": "SC-401 parada? Olhe isso antes de sair 👇\nSalva e manda pra quem vem pra Floripa no verão.\n\n🚗 No último 2 de janeiro, a fila ia da Avenida da Saudade até o acesso às praias do Norte: uns 12 km de SC-401.\n🧭 Tem outro caminho pro Norte da Ilha: pela Lagoa da Conceição (SC-404) e pelo Rio Vermelho (SC-406), até Ingleses.\n⚠️ Não é atalho: sem trânsito, são uns 7 km a mais (25 km pela 401, 32 km pelo leste, saindo do Itacorubi). A Lagoa também trava em dia de pico.\n📲 Por isso, abra o mapa do trânsito antes de sair: 401 vermelha e Lagoa livre? Vá pelo leste.\n🏖️ Vai pra Jurerê? A entrada é pela 401: saia cedo e fuja da volta no fim da tarde.\n\nFontes: NSC Total (02/01/2026, mapa do Waze por volta das 13h, e alerta da Guarda Municipal sobre a volta da praia). Distâncias sem trânsito calculadas no OpenStreetMap. Fotos: Luis Fernando Felipe Alves, will dornelles, Alex Caceres e Paulo Kopzinski (Unsplash). Mapa © colaboradores do OpenStreetMap.\n\nMais tarde: o que fazer em Floripa se chover. Siga o Roteiro SC para mais dicas.\n\n📍 Mais dicas de Floripa, no guia: link na bio (roteirosc.com.br/ig)\n\n#florianopolis #floripa #transito #norteDaIlha #santacatarina",
   "publishAt": "2026-12-24T12:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Dicas de Floripa e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nE você, vai pelo leste ou encara a 401? 👇",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "1e80962e16401600",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-e838d547-video-16-fila-sc401.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-a8d08ba4-video-16-fila-sc401-capa.jpg"
+  },
   "link": {
     "path": "/destinos/florianopolis/dicas",
     "label": "Dicas para viajar a Florianópolis"
@@ -13,10 +18,5 @@
   "type": "reel",
   "video": "video-16-fila-sc401.mp4",
   "cover": "video-16-fila-sc401-capa.jpg",
-  "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-e838d547-video-16-fila-sc401.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-a8d08ba4-video-16-fila-sc401-capa.jpg"
-  },
-  "contentHash": "8d4d45d67b1b71fd"
+  "shareToFeed": true
 }
