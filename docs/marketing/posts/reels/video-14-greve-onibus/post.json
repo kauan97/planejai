@@ -4,13 +4,17 @@
   "publishAt": "2026-12-23T11:45:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Floripa sem carro e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nVocê vem pra Floripa nesses dias? Conta de onde você sai 👇",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 1,
   "contentHash": "be59e56d9d7c2178",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-14-greve-onibus-34c9adba-video-14-greve-onibus.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-14-greve-onibus-72485f5a-video-14-greve-onibus-capa.jpg"
   },
+  "approvedAt": "2026-12-23T11:25:41-03:00",
+  "publishedAt": "2026-12-23T11:45:36-03:00",
+  "mediaId": "17925387057531704",
+  "permalink": "https://www.instagram.com/reel/DhS4BupRTJp/",
   "link": {
     "path": "/destinos/florianopolis/sem-carro",
     "label": "Florianópolis sem carro"
@@ -19,5 +23,5 @@
   "video": "video-14-greve-onibus.mp4",
   "cover": "video-14-greve-onibus-capa.jpg",
   "shareToFeed": true,
-  "approvedAt": "2026-12-23T11:25:41-03:00"
+  "mediaRemovedAt": "2026-12-23T11:47:35-03:00"
 }
