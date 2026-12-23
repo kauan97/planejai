@@ -122,7 +122,6 @@ export function draftBlocker(d: DraftRow | null, acao: DraftAction["acao"], now:
     if (d.status === "enviando" || d.status === "enviado") return "já está saindo";
     return d.status === "rascunho" || d.status === "falhou" ? null : "rascunho fechado";
   }
-  if (acao === "feito" && d.kind !== "comentario") return "resposta sai pelo botão Enviar";
   return d.status === "rascunho" || d.status === "falhou" ? null : "rascunho fechado";
 }
 
@@ -136,10 +135,20 @@ export async function markSendFailed(db: D1Db, id: number, now: Date): Promise<v
   await db.prepare("UPDATE ig_drafts SET status = 'falhou', error = 'o GitHub recusou o disparo', updated_at = ?1 WHERE id = ?2").bind(now.toISOString(), id).run();
 }
 
-/** "Já comentei" or "Descartar". Discarding a reply also drops the comment: nothing personal stays to no end. */
+/**
+ * "Já comentei", "Já respondi no app" or "Descartar". Closing a reply either way also drops the comment: nothing
+ * personal stays to no end. A reply answered by hand (to tag the person) is closed with "feito".
+ */
 export async function closeDraft(db: D1Db, d: DraftRow, acao: "feito" | "descartar", now: Date): Promise<void> {
   await db.prepare("UPDATE ig_drafts SET status = ?1, updated_at = ?2 WHERE id = ?3").bind(acao === "feito" ? "feito" : "descartado", now.toISOString(), d.id).run();
-  if (acao === "descartar" && d.kind === "resposta") await db.prepare("DELETE FROM ig_inbox WHERE comment_id = ?1").bind(d.target_id).run();
+  if (d.kind === "resposta") await db.prepare("DELETE FROM ig_inbox WHERE comment_id = ?1").bind(d.target_id).run();
+}
+
+/** Link straight to one comment of our post (instagram.com/<p|reel>/<code>/c/<comment id>/), or the post if unknown. */
+export function commentLink(permalink: string | null, commentId: string): string | null {
+  if (!permalink) return null;
+  if (!/^\d+$/.test(commentId)) return permalink;
+  return `${permalink.split("?")[0]!.replace(/\/?$/, "/")}c/${commentId}/`;
 }
 
 /** An Action that never ran (dispatch accepted, run lost) must not leave a reply stuck in "enviando" forever. */

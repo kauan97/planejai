@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { draftsSql } from "@/social/drafts";
 import { ingestSql, type RadarRow } from "@/social/radar";
 import { dispatchReply, type Fetch } from "./github";
-import { closeDraft, commentCounts, commentItems, draftBlocker, draftById, markSending, radarWithoutDraft, readDraftForm, replyItems, sendingStale } from "./ig-comments";
+import { closeDraft, commentCounts, commentLink, commentItems, draftBlocker, draftById, markSending, radarWithoutDraft, readDraftForm, replyItems, sendingStale } from "./ig-comments";
 import { loadBell, openBellItem } from "./notifications";
 import { testD1 } from "./test-d1";
 
@@ -74,6 +74,21 @@ describe("comments panel: D1", () => {
     expect((await commentItems(db)).map((x) => x.media_id)).toEqual(["m2"]);
   });
 
+  it("a reply answered by hand in the app closes and drops the comment", async () => {
+    const db = seeded();
+    const reply = (await replyItems(db))[0]!;
+    await closeDraft(db, (await draftById(db, reply.draft_id!))!, "feito", NOW);
+    expect((await replyItems(db)).map((r) => r.comment_id)).toEqual(["c2"]);
+    expect((await draftById(db, reply.draft_id!))!.status).toBe("feito");
+  });
+
+  it("links straight to the comment on our post", () => {
+    expect(commentLink("https://www.instagram.com/reel/DhLL1A8zhdh/", "17919916113481737")).toBe("https://www.instagram.com/reel/DhLL1A8zhdh/c/17919916113481737/");
+    expect(commentLink("https://www.instagram.com/p/abc?igsh=x", "123")).toBe("https://www.instagram.com/p/abc/c/123/");
+    expect(commentLink("https://www.instagram.com/p/abc/", "x1")).toBe("https://www.instagram.com/p/abc/");
+    expect(commentLink(null, "123")).toBeNull();
+  });
+
   it("the bell shows a to-do while drafts wait and leads to the screen", async () => {
     const db = seeded();
     const item = (await loadBell(db, NOW)).find((i) => i.key === "ig");
@@ -98,7 +113,9 @@ describe("comments panel: forms and rules", () => {
     const d = (kind: "resposta" | "comentario", status: string, updated_at = NOW.toISOString()) => ({ id: 1, kind, target_id: "x", status: status as never, updated_at });
     expect(draftBlocker(null, "feito", NOW)).toMatch(/não encontrado/);
     expect(draftBlocker(d("comentario", "rascunho"), "enviar", NOW)).toMatch(/à mão/);
-    expect(draftBlocker(d("resposta", "rascunho"), "feito", NOW)).toMatch(/Enviar/);
+    // answered by hand in the app, to tag the person
+    expect(draftBlocker(d("resposta", "rascunho"), "feito", NOW)).toBeNull();
+    expect(draftBlocker(d("resposta", "enviando"), "feito", NOW)).toMatch(/fechado/);
     expect(draftBlocker(d("resposta", "rascunho"), "enviar", NOW)).toBeNull();
     expect(draftBlocker(d("resposta", "falhou"), "enviar", NOW)).toBeNull();
     expect(draftBlocker(d("resposta", "enviando"), "enviar", NOW)).toMatch(/saindo/);

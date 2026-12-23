@@ -27,7 +27,8 @@ Claude Code: "atende o radar"
   npm run social -- inbox                       → o que ainda não tem rascunho (JSON, só local)
   npm run social -- drafts push <arquivo.json>  → Zod → D1 ig_drafts
 /admin/comentarios
-  ├─ Responder: texto editável → "Enviar resposta" → responder-social.yml (social reply <id>) → enviado | falhou
+  ├─ Responder: texto editável → "Copiar e responder no Instagram" (abre o comentário, /c/<id>/; no app o Responder põe o @ da pessoa) → "Já respondi no app" (fecha e apaga o comentário do D1)
+  │            ou "Enviar sem marcar" → responder-social.yml (social reply <id>) → enviado | falhou
   └─ Comentar: "Copiar e abrir no Instagram" → cola no app → "Já comentei" | "Descartar"
 Sino: "Instagram: N respostas para enviar, M comentários para postar" (some quando tudo for tratado)
 ```

@@ -1,5 +1,5 @@
 import { ago } from "@/admin/format";
-import { commentItems, radarWithoutDraft, replyItems, sendingStale, type CommentItem, type ReplyItem } from "@/admin/ig-comments";
+import { commentItems, commentLink, radarWithoutDraft, replyItems, sendingStale, type CommentItem, type ReplyItem } from "@/admin/ig-comments";
 import { requireAdmin } from "@/admin/session";
 import { REPLY_MAX } from "@/social/drafts";
 import { AdminHeader } from "../AdminHeader";
@@ -110,6 +110,7 @@ function Reply({ r, now }: { r: ReplyItem; now: Date }) {
   const stale = r.status === "enviando" && sendingStale(r.updated_at, now);
   const sending = r.status === "enviando" && !stale;
   const rows = Math.min(4, Math.max(2, Math.ceil((r.body ?? "").length / 38)));
+  const link = commentLink(r.media_permalink, r.comment_id);
   return (
     <li>
       <p className="adm-meta">
@@ -150,8 +151,21 @@ function Reply({ r, now }: { r: ReplyItem; now: Date }) {
             Sua resposta:
           </label>
           <textarea id={`t${r.draft_id}`} name="texto" defaultValue={r.body ?? ""} maxLength={REPLY_MAX} required minLength={2} rows={rows} />
+          {link && (
+            <>
+              <CopyOpen
+                href={link}
+                from={`t${r.draft_id}`}
+                label="Copiar e responder no Instagram"
+                hint="Copiado: toque em Responder no comentário (o @ da pessoa entra sozinho) e cole."
+              />
+              <button className="adm-btn adm-quiet" type="submit" name="acao" value="feito" formNoValidate>
+                <Icon name="check" size={18} /> Já respondi no app
+              </button>
+            </>
+          )}
           <SubmitOnce value="enviar" busy="Enviando…">
-            <Icon name="send" size={18} /> {r.status === "falhou" || stale ? "Tentar de novo" : "Enviar resposta"}
+            <Icon name="send" size={18} /> {r.status === "falhou" || stale ? "Tentar de novo" : "Enviar sem marcar"}
           </SubmitOnce>
           <button className="adm-link adm-ig-discard" type="submit" name="acao" value="descartar" formNoValidate>
             Descartar este comentário

@@ -70,6 +70,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 23/12/2026: responder no app com o @ da pessoa (no ar)
+- Pedido do tech lead: responder no Instagram para marcar quem comentou (a API não marca). O card de resposta do `/admin/comentarios` ganhou "Copiar e responder no Instagram", que copia o texto editado e abre o link do comentário (`commentLink`, `/c/<id>/`), sem enviar nada. Ganhou também "Já respondi no app" (`feito`), que fecha o rascunho e apaga o comentário do D1. O envio pela API virou "Enviar sem marcar".
+- O usuário de quem comentou continua fora do D1: o @ entra pelo próprio botão Responder do app.
+- Radar: 9 perfis grandes de Bombinhas, BC e Floripa em `data/social/radar.json` (22 no total).
+
 ### 22/12/2026 (2): casa de temporada e fotos no cadastro de negócios (no ar, deploy 1bd131f5)
 
 - Pedido do tech lead: uma anfitriã que aluga as próprias casas. Tipo novo "Casa ou apartamento de temporada" (`temporada`), um cadastro por imóvel; "Hospedagem" virou "Pousada, hotel ou hostel". Campos, fotos e regras em [desenho-cadastro-negocios.md](desenho-cadastro-negocios.md); migração `0016_business_rental.sql`.
