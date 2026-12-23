@@ -1,7 +1,9 @@
 /**
  * Roteiro SC logo (22/12/2026, tech lead): the burrowing owl holding a suitcase over the white map of Santa Catarina,
- * from docs/marca/logo-coruja-1080.png, as a rounded badge (public/marca/simbolo.webp, cropped to the owl so it reads
- * at 36 px), next to "Roteiro SC" in Sora drawn as paths (no font loaded). Before it, option 7d (06/12/2026): the state,
+ * from docs/marca/logo-coruja-1080.png. Since 23/12/2026 without the blue background: the owl and the whole map, the
+ * map outlined in brand blue so it reads on white (public/marca/simbolo.webp, from scripts/brand-cutout.mjs). The
+ * symbol is taller than the words (168 of the viewBox's units against 128 before), centred on them, so the CSS heights
+ * grew by 168/128 to keep the words the same size. Next to it, "Roteiro SC" in Sora drawn as paths (no font loaded). Before it, option 7d (06/12/2026): the state,
  * a dashed route and an orange pin; its outlines stay below for scripts/brand-assets.mjs. Not the state's coat of
  * arms, flag or any official mark.
  */
@@ -13,12 +15,13 @@ const SC = "M443 1.9L443 1.9Q433.1 1.9 426.3-1.3Q419.5-4.4 416-9.9Q412.5-15.3 41
 export const ROUTE = "M74 112C150 96 214 150 262 166S418 168 478 182";
 export const PIN = "M50 96C44 86 16 62 16 38A34 34 0 1 1 84 38C84 62 56 86 50 96Z";
 
-/** Badge + "Roteiro SC". Decorative: the link around it carries the name. */
+/** Symbol + "Roteiro SC". Decorative: the link around it carries the name. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 -104 707 128" className={className} aria-hidden focusable="false">
-      <image href="/marca/simbolo.webp" x={0} y={-104} width={128} height={128} />
-      <g transform="translate(150 0)">
+    <svg viewBox="0 -121 734 168" className={className} aria-hidden focusable="false">
+      {/* 841×984 cutout: 144×168 here; the words span y −76…2, so the symbol is centred on y −37 */}
+      <image href="/marca/simbolo.webp" x={0} y={-121} width={144} height={168} />
+      <g transform="translate(180 0)">
         <path d={ROTEIRO} fill="currentColor" />
         <path d={SC} fill="var(--brand, #0b6fa4)" />
       </g>

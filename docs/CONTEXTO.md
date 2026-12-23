@@ -70,6 +70,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 23/12/2026 (6): logo do site sem o fundo azul (no ar)
+- **Pedido do tech lead:** o símbolo do site perdeu o fundo azul. Mostra a coruja e o mapa de SC inteiro, e o mapa branco tem contorno azul-mar para aparecer no fundo branco. Opção escolhida entre quatro: mapa inteiro com contorno só no mapa. As opções com corte reto abaixo da coruja foram descartadas porque o mapa deixava de parecer SC.
+- **Como:** `node scripts/brand-cutout.mjs` tira o fundo de `docs/marca/logo-coruja-1080.png` e grava `docs/marca/logo-coruja-recorte.png`. Depois, `brand-assets.mjs` gera `public/marca/simbolo.webp` (164×192). O símbolo ficou em pé, então o `Logo.tsx` ganhou outro `viewBox` e as alturas no CSS subiram 168/128 para o texto manter o tamanho: cabeçalho 34 px (30 no celular), rodapé 44 px, PDF 26 pt.
+- **Revisão:** o `ux-critic` aprovou os tamanhos. Seguindo ele, o contorno engrossou (16 → 22 px na arte de 1080) e o espaço até o texto aumentou. No modo escuro, o mapa branco fica bem visível e o contorno some, o que é aceitável. Favicon, ícone do iPhone, imagem de compartilhamento e foto de perfil continuam com o fundo azul (em 16 px, o símbolo sem fundo some na aba).
+
 ### 23/12/2026 (2): métricas por pessoa, gráfico de linhas e filtro por data (no ar)
 - Pedido do tech lead: separar roteiros de pessoas (a mesma pessoa monta vários) e ver os dois; gráfico de linhas, por hora, filtro por data; Roteiros criados mais rica. Ele aprovou a opção A (código de visitante no navegador, troca a cada 30 dias) e as metas por pessoa.
 - Desenho e detalhes em `docs/desenho-painel-admin.md` ("Pessoas, gráfico de linhas e filtro por data"). Migração `0017_trip_visitor.sql` (aplicar no D1 remoto no deploy). `/privacidade` atualizada (corpo, sem mudar title ou H1). `npm run metrics` ganhou a coluna de pessoas.

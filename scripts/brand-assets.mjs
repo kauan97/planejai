@@ -1,6 +1,7 @@
 // Brand images from the owl logo (22/12/2026, tech lead): docs/marca/logo-coruja-1080.png, the burrowing owl with a
-// suitcase over the white map of SC. Outputs: header badge (public/marca/simbolo.webp, cropped to the owl so it reads
-// at 26 px), favicon (src/app/icon.png, same crop), iPhone icon (src/app/apple-icon.png), structured-data logo
+// suitcase over the white map of SC. Outputs: the site's logo symbol (public/marca/simbolo.webp, the owl and the whole
+// map without the background, from docs/marca/logo-coruja-recorte.png: run scripts/brand-cutout.mjs first when the logo
+// changes; 23/12/2026), favicon (src/app/icon.png, the owl cropped from the blue badge so it reads at 16 px), iPhone icon (src/app/apple-icon.png), structured-data logo
 // (public/marca/logo-512.png), share image (public/og.png, copied to src/app/(pt)/opengraph-image.png) and the profile picture (docs/marca/perfil-1080.png).
 // Run after changing the logo: `node scripts/brand-assets.mjs` (needs Playwright's Chromium and internet for Inter).
 // The previous map-and-pin symbol (option 7d, 06/12/2026) still lives in Logo.tsx's outlines and in docs/marca/.
@@ -31,7 +32,13 @@ const big = page(512, 512, `<div style="width:512px;height:512px;background:url(
 
 copyFileSync(LOGO, "docs/marca/perfil-1080.png");
 const browser = await chromium.launch();
-const all = [[og, 1200, 630, "public/og.png"], [apple, 180, 180, "src/app/apple-icon.png"], [big, 512, 512, "public/marca/logo-512.png"], [badge(96, 18), 96, 96, "src/app/icon.png"], [badge(256, 52), 256, 256, "public/marca/simbolo.webp"]];
+// the symbol: 192 px tall covers the 34–45 px it is shown at on a 4× screen; its width/height ratio is in Logo.tsx
+if (!process.env.ONLY || "public/marca/simbolo.webp".includes(process.env.ONLY)) {
+  const { default: sharp } = await import("sharp");
+  const info = await sharp("docs/marca/logo-coruja-recorte.png").resize({ height: 192 }).webp({ quality: 88, alphaQuality: 100 }).toFile("public/marca/simbolo.webp");
+  console.log("ok public/marca/simbolo.webp", `${info.width}×${info.height}`);
+}
+const all = [[og, 1200, 630, "public/og.png"], [apple, 180, 180, "src/app/apple-icon.png"], [big, 512, 512, "public/marca/logo-512.png"], [badge(96, 18), 96, 96, "src/app/icon.png"]];
 for (const [html, w, h, out] of all.filter(([, , , o]) => !process.env.ONLY || o.includes(process.env.ONLY))) {
   const p = await browser.newPage({ viewport: { width: w, height: h } });
   await p.setContent(html, { waitUntil: "networkidle" });
