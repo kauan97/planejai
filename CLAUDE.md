@@ -15,6 +15,7 @@ Carregado em toda sessão e em todo agente: **só regras e decisões vigentes**.
 - **Tudo fica local:** não faça commit, push nem deploy até eu pedir. As exceções são o deploy diário dos guias (abaixo) e o post do Instagram aprovado (em Redes).
 - **Documentação viva:** a cada entrega relevante, atualize [docs/CONTEXTO.md](docs/CONTEXTO.md) (histórico datado e seções afetadas) e [docs/progresso.md](docs/progresso.md) (critérios que mudaram, com evidência). Diga o que subiu ou desceu.
 - **Cidade nova:** siga [docs/checklist-nova-cidade.md](docs/checklist-nova-cidade.md). Todo bug ou aprendizado de uma cidade vira linha em [docs/licoes-por-cidade.md](docs/licoes-por-cidade.md) e é conferido nas outras.
+- **Teste em produção não suja as métricas (23/12/2026):** todo teste meu no site no ar abre com `?interno=1` (o aparelho não conta). Se algo gravar mesmo assim no D1 (roteiro, evento, início, avaliação, reporte, cadastro, link curto), apago na hora e digo o que apaguei.
 - **Ajuste fino pelo uso:** lacunas de dados e curadoria são resolvidas pelo Claude e ajustadas pelos reportes dos usuários, sem esperar revisão do tech lead.
 
 ## Revisão e agentes

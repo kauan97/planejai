@@ -20,14 +20,25 @@ const brDayAgo = (i) => new Date(Date.now() - 3 * 3600_000 - i * 86_400_000).toI
 const first7 = brDayAgo(6);
 const loads = new Map(run(`SELECT day, SUM(n) AS n FROM vitals WHERE metric = 'TTFB' AND day >= '${first7}' GROUP BY day`).map((r) => [r.day, r.n]));
 const daily = new Map(run(`SELECT day, SUM(CASE WHEN event='inicio' THEN n END) AS inicio, SUM(CASE WHEN event IN ('pdf','compartilhar') THEN n END) AS acao FROM events WHERE day >= '${first7}' GROUP BY day`).map((r) => [r.day, r]));
-const tripsDay = new Map(run(`SELECT date(created_hour || ':00:00', '-3 hours') AS day, COUNT(*) AS n FROM trips WHERE created_hour >= strftime('%Y-%m-%dT%H', 'now', '-8 day') GROUP BY day`).map((r) => [r.day, r.n]));
+// People (23/12/2026): COALESCE(visitante, id) = the 30-day visitor code, or the trip itself before the code existed.
+const PERSON = "COALESCE(visitante, id)";
+let tripsDay = new Map();
+let people7 = null;
+try {
+  tripsDay = new Map(run(`SELECT date(created_hour || ':00:00', '-3 hours') AS day, COUNT(*) AS n, COUNT(DISTINCT ${PERSON}) AS p FROM trips WHERE created_hour >= strftime('%Y-%m-%dT%H', 'now', '-8 day') GROUP BY day`).map((r) => [r.day, r]));
+  [people7] = run(`SELECT COUNT(*) AS n, COUNT(DISTINCT ${PERSON}) AS p, COUNT(DISTINCT CASE WHEN pdf_at IS NOT NULL OR shared_at IS NOT NULL THEN ${PERSON} END) AS kept FROM trips WHERE created_hour >= '${first7}T03'`);
+} catch {
+  console.log("\n(trips.visitante ainda não existe neste banco: rode as migrations)");
+}
 console.log("\nÚltimos 7 dias, com hoje (acesso = página carregada; navegação dentro do app não conta):");
-console.log("Dia         acessos  início  roteiros  PDF/compart.");
+console.log("Dia         acessos  início  roteiros  pessoas  PDF/compart.");
 for (let i = 6; i >= 0; i--) {
   const day = brDayAgo(i);
   const d = daily.get(day);
-  console.log(`${day}  ${String(loads.get(day) ?? 0).padStart(7)}  ${String(d?.inicio ?? 0).padStart(6)}  ${String(tripsDay.get(day) ?? 0).padStart(8)}  ${String(d?.acao ?? 0).padStart(12)}${i === 0 ? "  (hoje, parcial)" : ""}`);
+  const t = tripsDay.get(day);
+  console.log(`${day}  ${String(loads.get(day) ?? 0).padStart(7)}  ${String(d?.inicio ?? 0).padStart(6)}  ${String(t?.n ?? 0).padStart(8)}  ${String(t?.p ?? 0).padStart(7)}  ${String(d?.acao ?? 0).padStart(12)}${i === 0 ? "  (hoje, parcial)" : ""}`);
 }
+if (people7) console.log(`7 dias: ${people7.n} roteiros de ${people7.p} pessoas (cada pessoa uma vez na semana); ${people7.kept} pessoas baixaram ou compartilharam (${pct(people7.kept, people7.p)}).`);
 
 console.log("\nÚltimos 28 dias, por origem (via):");
 for (const r of run(`SELECT via, SUM(CASE WHEN event='inicio' THEN n END) AS inicio, SUM(CASE WHEN event='roteiro' THEN n END) AS roteiro, SUM(CASE WHEN event IN ('pdf','compartilhar') THEN n END) AS pdf_compart FROM events WHERE day >= date('now','-28 day') GROUP BY via ORDER BY roteiro DESC`))

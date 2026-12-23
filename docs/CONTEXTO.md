@@ -1,7 +1,7 @@
 # Roteiro SC — contexto vivo do projeto
 
 > **Para que serve:** retomar o trabalho em qualquer sessão do Claude Code (inclusive em outro PC) sem perder nada. É a memória longa do projeto: o que é, o que decidimos e por quê, o que existe no código, como testar e o que vem a seguir.
-> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **22/12/2026** (ver "22/12/2026" na seção 4).
+> **Regra:** toda entrega relevante atualiza este arquivo (seção 4, histórico; e as seções afetadas). Última atualização: **23/12/2026** (ver "23/12/2026" na seção 4).
 >
 > Hierarquia de fontes: [especificacao-planejador-viagens.md](../especificacao-planejador-viagens.md) é a fonte de verdade do produto; [CLAUDE.md](../CLAUDE.md) resume a especificação e as regras de trabalho (carregado sozinho em toda sessão); este arquivo detalha estado, histórico e o "porquê". Se um pedido contradisser a especificação, apontar antes de seguir.
 
@@ -69,6 +69,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 ---
 
 ## 4. Histórico de decisões (mais recentes primeiro)
+
+### 23/12/2026 (2): métricas por pessoa, gráfico de linhas e filtro por data (no ar)
+- Pedido do tech lead: separar roteiros de pessoas (a mesma pessoa monta vários) e ver os dois; gráfico de linhas, por hora, filtro por data; Roteiros criados mais rica. Ele aprovou a opção A (código de visitante no navegador, troca a cada 30 dias) e as metas por pessoa.
+- Desenho e detalhes em `docs/desenho-painel-admin.md` ("Pessoas, gráfico de linhas e filtro por data"). Migração `0017_trip_visitor.sql` (aplicar no D1 remoto no deploy). `/privacidade` atualizada (corpo, sem mudar title ou H1). `npm run metrics` ganhou a coluna de pessoas.
+- Revisão do resultado (ux-critic e product-critic, sobre prints com dados de teste locais, já apagados): aplicados o ponto de hoje oco, o filtro recolhido em "Data, destino e canal", a legenda numa fileira, o selo com mais contraste e área de toque, "amostra pequena" por extenso, o mapa de calor com amostra mínima, metas com a unidade no rótulo e deltas de pessoas suprimidos antes do código.
+- Corrigido junto: o relógio do `AutoRefresh` causava erro de hidratação em todas as telas do admin (o React refazia a página).
+- Decisões do tech lead (23/12): contar pessoas a partir de agora, com o passado valendo uma pessoa por roteiro; o código vai também no início do formulário (`starts`, migração 0018), e "chegam ao roteiro" passa a ser por pessoa. Migrações renumeradas para 0017 e 0018 (a 0016 já era a da casa de temporada). Regra nova no CLAUDE.md: teste em produção com `?interno=1`, e o que gravar no D1 é apagado na hora.
+- Guias mais lidos (aprovado pelo tech lead, com o meio do texto): `guide_reads` (migração 0019) conta visita, metade, fim e clique para montar o roteiro por guia e dia; o roteiro guarda o último guia aberto na aba (`trips.guia`). Card em Métricas com o selo "gatilho?" (muito lido, pouco clicado). /privacidade atualizada. Ilha nova nos guias: um marcador sem altura e um ouvinte de rolagem passivo, sem script de terceiro.
+- **No ar em 23/12/2026** (deploy manual pedido pelo tech lead, versão 5325ceb6, feito de um worktree limpo com o HEAD mais só estas mudanças, sem o trabalho em andamento de outras sessões): migrações 0017, 0018 e 0019 aplicadas no D1 remoto. O `AutoRefresh` só atualiza sozinho em período ao vivo (termina hoje, até 7 dias, `isLive`); 28 e 90 dias ou datas passadas carregam uma vez, com o botão "Atualizar", para não gastar leituras do D1 (5 milhões de linhas por dia no plano grátis). Junto: `PUBLISH_CRON_MINUTES` e o texto do painel do post foram para :15 e :45, como o `publicar-social.yml` (o teste que mantém os dois iguais estava falhando desde o fa8b1b3).
 
 ### 23/12/2026: responder no app com o @ da pessoa (no ar)
 - Pedido do tech lead: responder no Instagram para marcar quem comentou (a API não marca). O card de resposta do `/admin/comentarios` ganhou "Copiar e responder no Instagram", que copia o texto editado e abre o link do comentário (`commentLink`, `/c/<id>/`), sem enviar nada. Ganhou também "Já respondi no app" (`feito`), que fecha o rascunho e apaga o comentário do D1. O envio pela API virou "Enviar sem marcar".

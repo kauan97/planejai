@@ -23,3 +23,23 @@ export function readGuideVote(body: unknown, headers: Headers, siteHost: string)
   if (!GUIDE_VOTE_KINDS.includes(kind as GuideVoteKind)) return null;
   return { path, kind: kind as GuideVoteKind };
 }
+
+/** Is this a published guide or place page (the only paths counted or stored as a trip's guide)? */
+export const isGuidePath = (path: unknown): path is string => typeof path === "string" && PATHS.has(path);
+
+/**
+ * Reading a guide (23/12/2026, migrations/0019_guide_reads.sql): opened, read to the middle, to the end of the text,
+ * clicked to build an itinerary. Sent once per page, kind and tab by GuideReads.tsx; a daily count per page.
+ */
+export const GUIDE_READ_KINDS = ["visita", "meio", "fim", "cta"] as const;
+export type GuideReadKind = (typeof GUIDE_READ_KINDS)[number];
+export const GUIDE_READ_UPSERT = "INSERT INTO guide_reads (day, path, kind, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, path, kind) DO UPDATE SET n = n + 1";
+export const GUIDE_READ_PRUNE = "DELETE FROM guide_reads WHERE day < date('now', '-13 months')";
+
+export function readGuideRead(body: unknown, headers: Headers, siteHost: string): { path: string; kind: GuideReadKind } | null {
+  if (!fromThisSite(headers, siteHost)) return null;
+  if (!body || typeof body !== "object") return null;
+  const { path, read } = body as Record<string, unknown>;
+  if (!isGuidePath(path) || !GUIDE_READ_KINDS.includes(read as GuideReadKind)) return null;
+  return { path, kind: read as GuideReadKind };
+}

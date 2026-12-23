@@ -1,6 +1,7 @@
 /**
  * Anonymous funnel counter (03/12/2026): one beacon per step to /api/evento, which only adds 1 to a daily
- * count (event × destination × where the visit came from). No cookie, no id, nothing about the person.
+ * count (event × destination × where the visit came from). No cookie and nothing about the person; the only id that
+ * outlives the tab is the 30-day visitor code (visitorId), sent with "inicio" and "roteiro" alone.
  * Where the visit came from (`via`) is kept for the tab by the inline script in RootDocument.
  */
 /**
@@ -11,6 +12,9 @@
  */
 export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "pdf-app", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal", "guia", "salvar", "negocio"] as const;
 export type TrackEvent = (typeof EVENTS)[number];
+
+/** sessionStorage key: the last guide or place page opened in this tab (GuideReads), sent with "roteiro" (23/12/2026). */
+export const GUIDE_ORIGIN_KEY = "planejai:guia-origem";
 
 /** sessionStorage key written by VIA_SCRIPT (RootDocument) on landing. */
 export const VIA_KEY = "planejai:via";
@@ -43,7 +47,9 @@ export function track(event: TrackEvent, destino?: string, once?: string, detail
   try {
     via = sessionStorage.getItem(VIA_KEY) ?? "";
   } catch {}
-  const body = JSON.stringify({ e: event, destino: destino ?? "", via, ...(detail ? { d: detail } : {}), ...tripFields(event), ...extra });
+  // The form start carries the visitor code too (23/12/2026): reach to the itinerary per person, not per form.
+  const v = event === "inicio" ? visitorId() : null;
+  const body = JSON.stringify({ e: event, destino: destino ?? "", via, ...(detail ? { d: detail } : {}), ...tripFields(event), ...(v ? { v } : {}), ...extra });
   try {
     navigator.sendBeacon("/api/evento", new Blob([body], { type: "text/plain" }));
   } catch {}
@@ -102,8 +108,32 @@ function tripFields(event: TrackEvent): Record<string, unknown> {
   return { rid: currentTrip.rid, ...(event === "pdf" ? { p: currentTrip.places } : {}) };
 }
 
+/** 12 random characters [a-z0-9], the shape of a trip id and of a visitor code (TRIP_ID on the server). */
+const randomCode = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+
+/**
+ * Unique people in the admin metrics (23/12/2026, migrations/0017_trip_visitor.sql): a random code in localStorage,
+ * replaced every VISITOR_DAYS, so one person's itineraries on this device group together without a lasting trail.
+ * Sent only with "inicio" and "roteiro". Null when storage is blocked (the trip then counts as its own person).
+ */
+export const VISITOR_KEY = "planejai:visitante";
+export const VISITOR_DAYS = 30;
+
+export function visitorId(now = Date.now()): string | null {
+  try {
+    const saved = JSON.parse(localStorage.getItem(VISITOR_KEY) ?? "null") as { id?: unknown; since?: unknown } | null;
+    const fresh = saved && typeof saved.id === "string" && /^[a-z0-9]{12}$/.test(saved.id) && typeof saved.since === "number" && saved.since <= now && now - saved.since < VISITOR_DAYS * 86_400_000;
+    if (fresh) return saved.id as string;
+    const id = randomCode();
+    localStorage.setItem(VISITOR_KEY, JSON.stringify({ id, since: now }));
+    return id;
+  } catch {
+    return null;
+  }
+}
+
 function tripId(key: string): string {
-  const fresh = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+  const fresh = randomCode;
   try {
     const map = JSON.parse(sessionStorage.getItem(TRIPS_KEY) ?? "{}") as Record<string, string>;
     if (!map[key]) {
@@ -151,5 +181,10 @@ export function trackItinerary(f: ItineraryFacts, detail?: string): void {
   if (typeof window === "undefined" || isInternal()) return;
   const rid = tripId(`${f.destino}:${f.dias}`);
   currentTrip = { rid, places: f.places.slice(0, 80) };
-  track("roteiro", f.destino, `${f.destino}:${f.dias}:${f.versao}`, detail, { rid, t: tripSummary(f), p: currentTrip.places });
+  const v = visitorId();
+  let g: string | null = null;
+  try {
+    g = sessionStorage.getItem(GUIDE_ORIGIN_KEY);
+  } catch {}
+  track("roteiro", f.destino, `${f.destino}:${f.dias}:${f.versao}`, detail, { rid, t: tripSummary(f), p: currentTrip.places, ...(v ? { v } : {}), ...(g ? { g } : {}) });
 }

@@ -5,7 +5,7 @@ import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
 const DESCRIPTION = "Que dados o Roteiro SC usa, onde eles ficam (no seu aparelho), quais serviços de terceiros entram em cada tela e como exercer seus direitos pela LGPD.";
-const UPDATED = "21 de dezembro de 2026";
+const UPDATED = "23 de dezembro de 2026";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Sua localização</strong>, se você tocar em “usar minha localização”, serve só para achar a sua cidade de origem: o ponto (arredondado) vai ao serviço de endereços do OpenStreetMap (Nominatim), que responde o município. Não guardamos.
           </li>
-          <li>Tema claro ou escuro e o aviso de idioma também ficam no navegador.</li>
+          <li>Tema claro ou escuro, o aviso de idioma e o código do aparelho da contagem de uso (veja abaixo) também ficam no navegador.</li>
         </ul>
         <p>Para apagar tudo, use “Remover” em Minhas viagens ou limpe os dados do site no seu navegador.</p>
       </section>
@@ -65,8 +65,15 @@ export default function PrivacyPage() {
           <strong>Resumo de cada roteiro:</strong> quando um roteiro aparece na tela, guardamos um resumo dele com um código aleatório que vale só para aquela aba: a hora
           (arredondada), o destino, os dias, o mês, quantos adultos e quantas crianças (sem idades), a categoria, a ocasião, a faixa de orçamento, o estado de origem e
           se o roteiro foi baixado em PDF, compartilhado, salvo, levou a um link de reserva ou recebeu nota. Não guardamos a marca &ldquo;Gestante&rdquo;, idades,
-          preferências de comida, IP, navegador nem nada que identifique você. O resumo é apagado depois de 90 dias. Também somamos por dia quantas vezes cada lugar
-          apareceu em roteiros e em PDFs baixados, por até 13 meses, para saber quais lugares mais ajudam.
+          preferências de comida, IP, navegador nem seu nome. O resumo é apagado depois de 90 dias.
+        </p>
+        <p>
+          <strong>Código do aparelho:</strong> para contar pessoas, e não só roteiros (quem monta três roteiros conta uma vez), o navegador guarda um código aleatório
+          que vai junto com o resumo do roteiro e com o aviso de que o formulário foi aberto (só o dia e o código), e é trocado sozinho a cada 30 dias. Ele não tem
+          seu nome, IP ou contato, não é cookie, não vai para nenhum outro serviço e não entra na contagem por etapa, no link curto nem na avaliação. Serve só para
+          juntar o que veio do mesmo aparelho nas nossas contas e é apagado em 90 dias. Para apagar antes, limpe os dados do site no navegador. Também somamos por dia quantas vezes cada lugar
+          apareceu em roteiros e em PDFs baixados, por até 13 meses, para saber quais lugares mais ajudam. Nos guias, contamos por dia quantas vezes cada guia foi aberto, lido até a metade e até o fim, e quantas vezes levou a montar um roteiro, por até 13 meses;
+          o resumo do roteiro guarda também o último guia aberto naquela visita.
         </p>
         <p>
           <strong>Velocidade do site:</strong> para saber se as páginas abrem rápido no seu aparelho, medimos quanto tempo cada uma leva para aparecer e responder ao toque.
@@ -99,6 +106,7 @@ export default function PrivacyPage() {
           e são apagadas quando ele é recusado. Para corrigir ou apagar antes, escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
       </section>
+
 
       <section className={s.contentText}>
         <h2 className={s.contentH2}>Serviços de terceiros em algumas telas</h2>

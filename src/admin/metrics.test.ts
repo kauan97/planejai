@@ -1,15 +1,20 @@
 import { describe, expect, it, vi } from "vitest";
 import { addFeed, cityName, FEED_UPSERT } from "@/app/api/feed";
 import { readEvent } from "@/app/api/evento/event";
-import { MILESTONES, readPlaces, readSummary, recordTrip, recordTripAction, SUMMARY_KEYS } from "@/app/api/evento/trips";
+import { MILESTONES, readPlaces, readSummary, recordStart, recordTrip, recordTripAction, SUMMARY_KEYS } from "@/app/api/evento/trips";
 import { tripSummary } from "@/app/(pt)/(app)/_ui/track";
 import { brDay } from "@/app/api/day";
-import { delta, insights, overview, tripsPerDay, p75, rate, recentFeedback, recentTrips, topPlaces, tripTotals, vitalTone } from "./metrics";
+import { delta, guideStats, insights, listPeople, needsTrigger, listTrips, overview, tripsPerDay, p75, rate, recentFeedback, topPlaces, tripTotals, vitalTone, type TripTotals } from "./metrics";
+import { parsePeriod } from "./period";
+import { CONTENT_PAGES, contentPath } from "@/content/pages";
 import { loadBell, markBellSeen, openBellItem } from "./notifications";
 import { testD1 } from "./test-d1";
 
 const NOW = new Date("2026-12-18T12:00:00Z");
 const RID = "abcdef123456";
+/** The whole retention window: every test trip is inside it. */
+const ALL = { from: "2026-09-20", to: "2026-12-18" };
+const recentTrips = (db: Parameters<typeof listTrips>[0]) => listTrips(db, ALL);
 const SUMMARY = readSummary({ dias: 4, versao: 1, mes: 1, adultos: 2, criancas: 1, categoria: "conforto", ocasiao: "familia", orcamento: "2-5k", uf: "pr" })!;
 
 describe("the itinerary summary never carries sensitive data (gestante, ages, diet)", () => {
@@ -32,6 +37,13 @@ describe("the itinerary summary never carries sensitive data (gestante, ages, di
     const ok = readEvent({ e: "roteiro", destino: "urubici", rid: RID, t: { dias: 2, gest: 1 }, p: ["belvedere"] }, h, "roteirosc.com.br");
     expect(ok).toMatchObject({ rid: RID, places: ["belvedere"], summary: { dias: 2 } });
     expect(readEvent({ e: "roteiro", destino: "urubici", rid: "x", p: ["belvedere"] }, h, "roteirosc.com.br")).toMatchObject({ rid: null, places: [], summary: null });
+    expect(readEvent({ e: "roteiro", destino: "urubici", rid: RID, v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBe("visitor12345");
+    expect(readEvent({ e: "roteiro", destino: "urubici", rid: RID, v: "Visitor!" }, h, "roteirosc.com.br")?.visitor).toBeNull();
+    // The visitor code rides only on "roteiro": never on PDF, share or any other step.
+    expect(readEvent({ e: "pdf", destino: "urubici", rid: RID, v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBeNull();
+    // Since 23/12/2026 the form start carries it too (reach per person).
+    expect(readEvent({ e: "inicio", destino: "urubici", v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBe("visitor12345");
+    expect(readEvent({ e: "quiz", destino: "urubici", v: "visitor12345" }, h, "roteirosc.com.br")?.visitor).toBeNull();
   });
 });
 
@@ -42,7 +54,7 @@ describe("trips and the places ranking (real SQL)", () => {
     await recordTrip(db, { rid: RID, destino: "urubici", via: "direto", summary: { ...SUMMARY, versao: 2 }, places: ["belvedere"] }, NOW);
     const [t] = await recentTrips(db);
     expect(t).toMatchObject({ id: RID, destino: "urubici", created_hour: "2026-12-18T12", versao: 2, versoes: 2, origem_uf: "pr", orcamento: "2-5k" });
-    expect(await topPlaces(db, NOW)).toEqual([
+    expect(await topPlaces(db, ALL)).toEqual([
       { destino: "urubici", place_id: "belvedere", roteiro: 1, pdf: 0 },
       { destino: "urubici", place_id: "morro-da-igreja", roteiro: 1, pdf: 0 },
     ]);
@@ -54,8 +66,8 @@ describe("trips and the places ranking (real SQL)", () => {
     await recordTripAction(db, { rid: RID, event: "pdf", destino: "urubici", places: ["belvedere"] }, new Date(NOW.getTime() + 60_000));
     await recordTripAction(db, { rid: RID, event: "salvar", destino: "urubici", places: [] }, NOW);
     expect((await recentTrips(db))[0]).toMatchObject({ pdf_at: NOW.toISOString(), saved_at: NOW.toISOString(), shared_at: null });
-    expect(await tripTotals(db)).toMatchObject({ n: 1, pdf: 1, saved: 1, shared: 0 });
-    expect((await topPlaces(db, NOW))[0]).toMatchObject({ roteiro: 1, pdf: 1 });
+    expect(await tripTotals(db, ALL)).toMatchObject({ roteiros: 1, pessoas: 1, pdf: 1, saved: 1, shared: 0, kept: 1, keptPessoas: 1 });
+    expect((await topPlaces(db, ALL))[0]).toMatchObject({ roteiro: 1, pdf: 1 });
     const titles = db.sql.prepare("SELECT title FROM admin_feed ORDER BY id").all().map((r) => (r as { title: string }).title);
     expect(titles).toEqual(["Primeiro roteiro registrado", "Primeiro PDF de Urubici"]);
   });
@@ -63,9 +75,9 @@ describe("trips and the places ranking (real SQL)", () => {
     const db = testD1();
     await recordTrip(db, { rid: RID, destino: "urubici", via: "direto", summary: SUMMARY, places: [] }, new Date("2026-12-18T02:30:00Z"));
     await recordTrip(db, { rid: "bbbbbb123456", destino: "urubici", via: "direto", summary: SUMMARY, places: [] }, NOW);
-    expect([...(await tripsPerDay(db))]).toEqual([
-      ["2026-12-17", 1],
-      ["2026-12-18", 1],
+    expect([...(await tripsPerDay(db, ALL))]).toEqual([
+      ["2026-12-17", { roteiros: 1, pessoas: 1 }],
+      ["2026-12-18", { roteiros: 1, pessoas: 1 }],
     ]);
   });
   it("milestones are round totals", () => {
@@ -110,8 +122,8 @@ describe("the bell", () => {
   it("today counts in the 7-day numbers (the panel is live)", async () => {
     const db = testD1();
     db.sql.exec("INSERT INTO events (day, event, destino, via, n) VALUES ('2026-12-18', 'inicio', 'urubici', 'direto', 50)");
-    const o = await overview(db, NOW);
-    expect(o.kpis.find((k) => k.label === "Inícios")?.d.now).toBe(50);
+    const o = await overview(db, NOW, parsePeriod({}, NOW));
+    expect(o.kpis.find((k) => k.key === "inicio")?.d.now).toBe(50);
     expect(o.now.inicio).toBe(50);
   });
   it("a low rating goes to the top of the bell", async () => {
@@ -156,46 +168,141 @@ describe("metrics", () => {
     expect(vitalTone("INP", 600)).toBe("vermelho");
     expect(vitalTone("CLS", null)).toBe("cinza");
   });
-  it("overview: unique trips, form reach that never passes 100%, and 28 days of bars ending today", async () => {
+  it("overview: people and trips, form reach, the hour chart of today against yesterday", async () => {
     const db = testD1();
     db.sql.exec(
-      "INSERT INTO events (day, event, destino, via, n) VALUES ('2026-12-17', 'inicio', 'urubici', 'instagram', 10), ('2026-12-17', 'roteiro', 'urubici', 'instagram', 12), ('2026-12-17', 'pdf', 'urubici', 'instagram', 1)",
+      "INSERT INTO events (day, event, destino, via, n) VALUES ('2026-12-17', 'inicio', 'urubici', 'instagram', 10), ('2026-12-18', 'inicio', 'urubici', 'instagram', 4), ('2026-12-17', 'roteiro', 'urubici', 'instagram', 12)",
     );
-    db.sql.exec("INSERT INTO clicks (day, detail, destino, n) VALUES ('2026-12-17', 'tempo-1-2', 'urubici', 3), ('2026-12-17', 'hospedagem-booking', 'urubici', 1)");
-    db.sql.exec("INSERT INTO feedback (created_at, destino, nota, via) VALUES ('2026-12-16', 'urubici', 5, 'tela'), ('2026-12-16', 'urubici', 4, 'pdf')");
+    db.sql.exec("INSERT INTO clicks (day, detail, destino, n) VALUES ('2026-12-17', 'tempo-1-2', 'urubici', 3), ('2026-12-18', 'tempo-0-1', 'urubici', 2)");
+    db.sql.exec("INSERT INTO feedback (created_at, destino, nota, via) VALUES ('2026-12-18T10:00:00Z', 'urubici', 5, 'tela'), ('2026-12-16T10:00:00Z', 'urubici', 4, 'pdf')");
     // Page loads = TTFB beacons; LCP of the same load must not count twice.
-    db.sql.exec(
-      "INSERT INTO vitals (day, metric, page, device, upto, n) VALUES ('2026-12-17', 'TTFB', 'home', 'celular', 400, 5), ('2026-12-17', 'TTFB', 'guia', 'computador', 800, 2), ('2026-12-17', 'LCP', 'home', 'celular', 2000, 6), ('2026-12-18', 'TTFB', 'home', 'celular', 200, 3), ('2026-12-08', 'TTFB', 'home', 'celular', 200, 4)",
-    );
-    // 02:30 UTC on the 18th is still the 17th in Brasília; NOW (12:00 UTC) is the 18th.
-    await recordTrip(db, { rid: RID, destino: "urubici", via: "instagram", summary: SUMMARY, places: [] }, new Date("2026-12-18T02:30:00Z"));
-    await recordTrip(db, { rid: "bbbbbb123456", destino: "urubici", via: "instagram", summary: SUMMARY, places: [] }, NOW);
-    await recordTripAction(db, { rid: RID, event: "pdf", destino: "urubici", places: [] }, NOW);
-    const o = await overview(db, NOW);
-    expect(o.today).toBe("2026-12-18");
-    expect(o.funnel28).toEqual({ inicio: 10, form: 3, roteiro: 2, kept: 1 });
-    expect(o.kpis.find((k) => k.label === "Roteiros")).toMatchObject({ d: { now: 2, before: 0 } });
-    expect(o.kpis[0]).toMatchObject({ label: "Acessos", d: { now: 10, before: 4 } });
-    expect(o.perDay).toHaveLength(28);
-    expect(o.perDay.at(-1)).toEqual({ day: "2026-12-18", acessos: 3, roteiro: 1, kept: 0, inicio: 0 });
-    expect(o.perDay.at(-2)).toEqual({ day: "2026-12-17", acessos: 7, roteiro: 1, kept: 1, inicio: 10 });
-    // Yesterday (17th, Brasília) up to 09h, the hour of NOW in Brasília: the 02:30 UTC trip is 23h30 on the 17th, so out.
-    expect(o.now).toEqual({ acessos: 3, inicio: 0, roteiro: 1, kept: 0, yesterdaySameHour: 0 });
-    expect(o.perHour).toHaveLength(24);
-    expect(o.perHour.at(-1)).toEqual({ hour: "2026-12-18T12", roteiro: 1, kept: 0 });
-    expect(o.perHour.find((h) => h.hour === "2026-12-18T02")).toEqual({ hour: "2026-12-18T02", roteiro: 1, kept: 1 });
-    expect(o.byDestino[0]).toMatchObject({ destino: "urubici", roteiro: 2, acao: 1 });
-    expect(o.rating).toEqual({ avg: 4.5, n: 2 });
-    expect((await recentFeedback(db)).map((f) => f.nota)).toEqual([4, 5]);
+    db.sql.exec("INSERT INTO vitals (day, metric, page, device, upto, n) VALUES ('2026-12-17', 'TTFB', 'home', 'celular', 400, 5), ('2026-12-18', 'TTFB', 'home', 'celular', 200, 3), ('2026-12-18', 'LCP', 'home', 'celular', 2000, 6)");
+    // Person A: two trips today (Bombinhas and Urubici) and one yesterday; person B: one today; one old trip without a code.
+    const A = "aaaaaa111111";
+    const B = "bbbbbb222222";
+    await recordTrip(db, { rid: "t00000000001", destino: "urubici", via: "instagram", summary: SUMMARY, places: [], visitor: A }, new Date("2026-12-17T15:10:00Z"));
+    await recordTrip(db, { rid: "t00000000002", destino: "urubici", via: "instagram", summary: SUMMARY, places: [], visitor: A }, new Date("2026-12-18T10:05:00Z"));
+    await recordTrip(db, { rid: "t00000000003", destino: "bombinhas", via: "instagram", summary: { ...SUMMARY, criancas: 0 }, places: [], visitor: A }, new Date("2026-12-18T10:40:00Z"));
+    await recordTrip(db, { rid: "t00000000004", destino: "urubici", via: "google", summary: SUMMARY, places: [], visitor: B }, NOW);
+    await recordTrip(db, { rid: "t00000000005", destino: "urubici", via: "direto", summary: SUMMARY, places: [] }, new Date("2026-12-17T12:00:00Z"));
+    await recordTripAction(db, { rid: "t00000000002", event: "pdf", destino: "urubici", places: [] }, NOW);
+    await recordTripAction(db, { rid: "t00000000003", event: "compartilhar", destino: "bombinhas", places: [] }, NOW);
+
+    const today = await overview(db, NOW, parsePeriod({ periodo: "hoje" }, NOW));
+    expect(today.hourly).toBe(true);
+    expect(today.totals).toMatchObject({ roteiros: 3, pessoas: 2, kept: 2, keptPessoas: 1, voltaram: 0 });
+    expect(today.prevTotals).toMatchObject({ roteiros: 2, pessoas: 2 });
+    // 24 hours of today (Brasília), the ones after 09h still empty; yesterday aligned hour by hour.
+    expect(today.series).toHaveLength(24);
+    expect(today.series[7]).toEqual({ key: "2026-12-18T10", roteiros: 2, pessoas: 1, kept: 2, keptPessoas: 1 });
+    expect(today.series[9]).toMatchObject({ key: "2026-12-18T12", roteiros: 1, pessoas: 1 });
+    expect(today.series[10]?.roteiros).toBeNull();
+    expect(today.compare[9]).toMatchObject({ key: "2026-12-17T12", roteiros: 1 });
+    expect(today.compare[12]).toMatchObject({ key: "2026-12-17T15", roteiros: 1 });
+    expect(today.funnel).toMatchObject({ inicio: 4, form: 2, pessoas: 2, keptPessoas: 1 });
+    expect(today.kpis.find((k) => k.key === "porPessoa")?.d.now).toBe(1.5);
+    expect(today.kpis.find((k) => k.key === "acessos")?.d).toMatchObject({ now: 3, before: 5 });
+    expect(today.rating).toEqual({ avg: 5, n: 1 });
+    expect(today.now).toMatchObject({ roteiros: 3, pessoas: 2, kept: 2, acessos: 3, inicio: 4 });
+
+    const week = await overview(db, NOW, parsePeriod({ periodo: "7d" }, NOW));
+    expect(week.hourly).toBe(false);
+    expect(week.series.map((p) => p.key).at(-1)).toBe("2026-12-18");
+    expect(week.series.at(-2)).toMatchObject({ key: "2026-12-17", roteiros: 2, pessoas: 2 });
+    // Person A came back on another day; the trip without a code is its own person.
+    expect(week.totals).toMatchObject({ roteiros: 5, pessoas: 3, voltaram: 1 });
+    expect(week.byVia[0]).toMatchObject({ via: "instagram", inicio: 14, pessoas: 1, roteiros: 3, keptPessoas: 1 });
+    expect(week.byDestino[0]).toMatchObject({ destino: "urubici", pessoas: 3, roteiros: 4 });
+    expect(week.profile.grupo).toEqual([
+      { k: "Com crianças", n: 3 },
+      { k: "Dois adultos", n: 1 },
+    ]);
+    // 2026-12-18 is a Friday (5); 10h UTC = 7h in Brasília.
+    expect(week.heat[5]![7]).toBe(2);
+    expect(week.traffic.at(-1)).toEqual({ day: "2026-12-18", acessos: 3, inicio: 4 });
+
+    const urubici = await overview(db, NOW, parsePeriod({ periodo: "7d" }, NOW), { destino: "urubici" });
+    expect(urubici.totals).toMatchObject({ roteiros: 4, pessoas: 3 });
   });
-  it("insights: the week, the share that keeps the PDF, channel and peak hour", () => {
-    const day = (d: number, roteiro: number, kept = 0) => ({ day: `2026-12-${String(d).padStart(2, "0")}`, acessos: 0, roteiro, kept, inicio: roteiro });
-    const perDay = [day(14, 0), day(15, 2), day(16, 4), day(17, 0), day(18, 1), day(19, 3), day(20, 17), day(21, 27, 6)];
-    const text = insights(perDay, { topVia: { via: "instagram", n: 30 }, topDest: { destino: "bombinhas", n: 20 }, peakHour: { h: 10, n: 9 }, total7: 54 }, (id) => (id === "bombinhas" ? "Bombinhas" : id)).map((i) => i.text);
-    expect(text[0]).toBe("7 dias até hoje: 54 roteiros (semana anterior sem amostra para comparar).");
-    expect(text).toContain("6 de 54 roteiros dos últimos 7 dias viraram PDF ou compartilhamento (11%). Abaixo da meta de 15%.");
-    expect(text).toContain("Destino mais montado em 7 dias: Bombinhas (20 de 54).");
-    expect(text.at(-1)).toContain("das 10h às 11h");
+  it("insights: people against itineraries, who kept the PDF, who came back, channel and peak hour", () => {
+    const t = (o: Partial<TripTotals>): TripTotals => ({ roteiros: 0, pessoas: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, rated: 0, voltaram: 0, ...o });
+    const heat = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => 0));
+    heat[2]![10] = 9;
+    heat[5]![21] = 3;
+    const text = insights(t({ roteiros: 54, pessoas: 36, keptPessoas: 4, voltaram: 5 }), t({ pessoas: 30 }), { days: 28, heat, topVia: { via: "instagram", n: 20 }, topDest: { destino: "bombinhas", n: 12 } }, (id) => (id === "bombinhas" ? "Bombinhas" : id)).map((i) => i.text);
+    expect(text[0]).toBe("54 roteiros de 36 pessoas: 1,5 por pessoa.");
+    expect(text).toContain("Pessoas: +20% contra o período anterior (30).");
+    expect(text).toContain("4 de 36 pessoas baixaram o PDF ou compartilharam (11%). Abaixo da meta de 15%.");
+    expect(text).toContain("5 pessoas voltaram outro dia para montar de novo.");
+    expect(text).toContain("Destino mais montado: Bombinhas (12 pessoas).");
+    expect(text).toContain("Horário de pico: das 10h às 11h (9 roteiros).");
+    expect(text.at(-1)).toBe("Dia da semana mais forte: terça (9 roteiros).");
+    expect(insights(t({}), t({}), { days: 7 })).toEqual([]);
+  });
+  it("the list shows each trip's person and its place among that person's trips; people group them", async () => {
+    const db = testD1();
+    const A = "aaaaaa111111";
+    await recordTrip(db, { rid: "t00000000001", destino: "urubici", via: "instagram", summary: SUMMARY, places: [], visitor: A }, new Date("2026-12-17T15:00:00Z"));
+    await recordTrip(db, { rid: "t00000000002", destino: "bombinhas", via: "instagram", summary: SUMMARY, places: [], visitor: A }, NOW);
+    await recordTrip(db, { rid: "t00000000003", destino: "urubici", via: "direto", summary: SUMMARY, places: [] }, NOW);
+    const list = await listTrips(db, ALL);
+    expect(list.map((r) => [r.id, r.pessoa, r.person_pos, r.person_trips])).toEqual([
+      ["t00000000003", "t00000000003", 1, 1],
+      ["t00000000002", A, 2, 2],
+      ["t00000000001", A, 1, 2],
+    ]);
+    // The position counts every stored trip of the person, also when a filter hides some.
+    expect((await listTrips(db, { ...ALL, destino: "bombinhas" }))[0]).toMatchObject({ person_pos: 2, person_trips: 2 });
+    expect((await listTrips(db, { ...ALL, person: A })).map((r) => r.id)).toEqual(["t00000000002", "t00000000001"]);
+    const people = await listPeople(db, ALL);
+    // Latest activity first; a tie (same hour) by code.
+    expect(people.map((p) => [p.pessoa, p.coded, p.roteiros, p.dias, p.trips.length])).toEqual([
+      [A, 1, 2, 2, 2],
+      ["t00000000003", 0, 1, 1, 1],
+    ]);
+    expect((await tripTotals(db, { ...ALL, via: "instagram" })).pessoas).toBe(1);
+  });
+  it("reach per person: people who opened the form and, of them, who built an itinerary in the period", async () => {
+    const db = testD1();
+    const A = "aaaaaa111111";
+    const B = "bbbbbb222222";
+    await recordStart(db, A, NOW);
+    await recordStart(db, A, NOW);
+    await recordStart(db, B, NOW);
+    await recordStart(db, "bad", NOW);
+    await recordTrip(db, { rid: "t00000000001", destino: "urubici", via: "direto", summary: SUMMARY, places: [], visitor: A }, NOW);
+    const o = await overview(db, NOW, parsePeriod({ periodo: "hoje" }, NOW));
+    expect(o.funnel).toMatchObject({ starters: 2, reached: 1 });
+    expect((await overview(db, NOW, parsePeriod({ periodo: "hoje" }, NOW), { destino: "bombinhas" })).funnel).toMatchObject({ starters: 2, reached: 0 });
+  });
+  it("most-read guides: reading marks, itineraries that followed the guide, likes; the beacon keeps only a real guide", async () => {
+    const db = testD1();
+    const guide = contentPath(CONTENT_PAGES.find((p) => p.destino === "bombinhas")!);
+    const other = contentPath(CONTENT_PAGES.find((p) => p.destino !== "bombinhas")!);
+    db.sql.exec(
+      `INSERT INTO guide_reads (day, path, kind, n) VALUES ('2026-12-18', '${guide}', 'visita', 40), ('2026-12-18', '${guide}', 'meio', 30), ('2026-12-18', '${guide}', 'fim', 22), ('2026-12-18', '${guide}', 'cta', 1), ('2026-12-17', '${other}', 'visita', 5), ('2026-11-01', '${other}', 'visita', 99)`,
+    );
+    db.sql.exec(`INSERT INTO guide_votes (day, path, kind, n) VALUES ('2026-12-18', '${guide}', 'like', 3)`);
+    await recordTrip(db, { rid: "t00000000001", destino: "bombinhas", via: "direto", summary: SUMMARY, places: [], visitor: "aaaaaa111111", guide }, NOW);
+    await recordTrip(db, { rid: "t00000000002", destino: "bombinhas", via: "direto", summary: SUMMARY, places: [], visitor: "aaaaaa111111", guide }, NOW);
+    const week = parsePeriod({ periodo: "7d" }, NOW);
+    const stats = await guideStats(db, week);
+    expect(stats.map((g) => [g.path, g.visitas, g.fim, g.cta, g.roteiros, g.pessoas, g.curtidas])).toEqual([
+      [guide, 40, 22, 1, 2, 1, 3],
+      [other, 5, 0, 0, 0, 0, 0],
+    ]);
+    expect(needsTrigger(stats[0]!)).toBe(true);
+    expect(needsTrigger(stats[1]!)).toBe(false);
+    expect((await guideStats(db, week, { destino: "bombinhas" })).map((g) => g.path)).toEqual([guide]);
+    const h = new Headers({ origin: "https://roteirosc.com.br", "user-agent": "Mozilla/5.0" });
+    expect(readEvent({ e: "roteiro", destino: "bombinhas", rid: RID, g: guide }, h, "roteirosc.com.br")?.guide).toBe(guide);
+    expect(readEvent({ e: "roteiro", destino: "bombinhas", rid: RID, g: "/qualquer-coisa" }, h, "roteirosc.com.br")?.guide).toBeNull();
+    expect(readEvent({ e: "pdf", destino: "bombinhas", rid: RID, g: guide }, h, "roteirosc.com.br")?.guide).toBeNull();
+  });
+  it("a visitor code that is not 12 [a-z0-9] is not stored", async () => {
+    const db = testD1();
+    await recordTrip(db, { rid: RID, destino: "urubici", via: "direto", summary: SUMMARY, places: [], visitor: "x'; DROP" }, NOW);
+    expect((await recentTrips(db))[0]?.visitante).toBeNull();
   });
   it("brDay is the Brasília calendar day", () => {
     expect(brDay(new Date("2026-12-22T02:59:00Z"))).toBe("2026-12-21");

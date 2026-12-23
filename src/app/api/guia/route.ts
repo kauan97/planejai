@@ -1,10 +1,10 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { D1 } from "../evento/event";
 import { addFeed, today } from "../feed";
-import { GUIDE_VOTE_PRUNE, GUIDE_VOTE_UPSERT, readGuideVote } from "./vote";
+import { GUIDE_READ_PRUNE, GUIDE_READ_UPSERT, GUIDE_VOTE_PRUNE, GUIDE_VOTE_UPSERT, readGuideRead, readGuideVote } from "./vote";
 import { brDay } from "@/app/api/day";
 
-/** "Este guia ajudou?": adds 1 to today's count for the page and kind (guide_votes). */
+/** "Este guia ajudou?" (guide_votes) and the reading of a guide (guide_reads): adds 1 to today's count for the page and kind. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request): Promise<Response> {
@@ -12,7 +12,21 @@ export async function POST(request: Request): Promise<Response> {
   try {
     body = JSON.parse(await request.text());
   } catch {}
-  const vote = readGuideVote(body, request.headers, new URL(request.url).host);
+  const host = new URL(request.url).host;
+  const read = readGuideRead(body, request.headers, host);
+  if (read) {
+    try {
+      const db = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;
+      if (db) {
+        await db.prepare(GUIDE_READ_UPSERT).bind(brDay(), read.path, read.kind).run();
+        if (Math.random() < 0.01) await db.prepare(GUIDE_READ_PRUNE).bind().run();
+      }
+    } catch {
+      // Counting never breaks anything for the person.
+    }
+    return new Response(null, { status: 204 });
+  }
+  const vote = readGuideVote(body, request.headers, host);
   if (!vote) return new Response(null, { status: 204 });
   try {
     const db = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;

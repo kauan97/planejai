@@ -60,12 +60,15 @@ export type TripDb = {
 };
 
 export const TRIP_INSERT =
-  "INSERT OR IGNORE INTO trips (id, created_hour, destino, dias, versao, via, mes, adultos, criancas, categoria, ocasiao, orcamento, origem_uf) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)";
+  "INSERT OR IGNORE INTO trips (id, created_hour, destino, dias, versao, via, mes, adultos, criancas, categoria, ocasiao, orcamento, origem_uf, visitante, guia) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)";
 /** Another version of the same itinerary is a variation, not a new itinerary. */
 export const TRIP_VERSION = "UPDATE trips SET versao = ?1, versoes = versoes + 1 WHERE id = ?2 AND versao IS NOT ?1";
 export const TRIP_RATING = "UPDATE trips SET rating = ?1 WHERE id = ?2";
 export const PLACE_HIT = "INSERT INTO place_hits (day, destino, place_id, kind, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT (day, destino, place_id, kind) DO UPDATE SET n = n + 1";
 export const TRIPS_PRUNE = "DELETE FROM trips WHERE created_hour < strftime('%Y-%m-%dT%H', 'now', '-90 days')";
+/** One row per Brasília day × visitor that opened the form (migrations/0018_form_starts.sql). */
+export const START_INSERT = "INSERT OR IGNORE INTO starts (day, visitante) VALUES (?1, ?2)";
+export const STARTS_PRUNE = "DELETE FROM starts WHERE day < date('now', '-90 days')";
 export const PLACE_HITS_PRUNE = "DELETE FROM place_hits WHERE day < date('now', '-13 months')";
 
 /** The first of each action only: a second PDF never moves pdf_at. */
@@ -92,7 +95,7 @@ async function hitPlaces(db: TripDb, destino: string, places: string[], kind: "r
 /** "roteiro" with an id: the row (or a new version of it), its places and, on a round total, a milestone. */
 export async function recordTrip(
   db: TripDb,
-  ev: { rid: string; destino: string; via: string; summary: TripSummary; places: string[] },
+  ev: { rid: string; destino: string; via: string; summary: TripSummary; places: string[]; visitor?: string | null; guide?: string | null },
   now = new Date(),
 ): Promise<void> {
   if (!(DESTINATION_IDS as readonly string[]).includes(ev.destino)) return;
@@ -100,7 +103,7 @@ export async function recordTrip(
   const inserted = changed(
     await db
       .prepare(TRIP_INSERT)
-      .bind(ev.rid, hour(now), ev.destino, s.dias, s.versao, ev.via, s.mes, s.adultos, s.criancas, s.categoria, s.ocasiao, s.orcamento, s.origemUf)
+      .bind(ev.rid, hour(now), ev.destino, s.dias, s.versao, ev.via, s.mes, s.adultos, s.criancas, s.categoria, s.ocasiao, s.orcamento, s.origemUf, ev.visitor && TRIP_ID.test(ev.visitor) ? ev.visitor : null, ev.guide && /^\/destinos\/[a-z0-9/-]{1,120}$/.test(ev.guide) ? ev.guide : null)
       .run(),
   );
   if (!inserted) {
@@ -115,6 +118,7 @@ export async function recordTrip(
   if (Math.random() < 0.01) {
     await db.prepare(TRIPS_PRUNE).bind().run();
     await db.prepare(PLACE_HITS_PRUNE).bind().run();
+    await db.prepare(STARTS_PRUNE).bind().run();
   }
 }
 
@@ -129,4 +133,10 @@ export async function recordTripAction(
   await hitPlaces(db, ev.destino, ev.places, "pdf", now);
   const pdfs = (await db.prepare("SELECT COUNT(*) AS n FROM trips WHERE destino = ?1 AND pdf_at IS NOT NULL").bind(ev.destino).first<{ n: number }>())?.n ?? 0;
   if (pdfs === 1) await addFeed(db, { kind: "marco", dedupe: `marco:pdf:${ev.destino}`, title: `Primeiro PDF de ${(DESTINATION_IDS as readonly string[]).includes(ev.destino) ? DESTINATIONS[ev.destino as DestinationId].shortName : ev.destino}`, href: "/admin/roteiros" }, now);
+}
+
+/** "inicio" with a visitor code: this person opened the form today (reach per person in the admin). */
+export async function recordStart(db: TripDb, visitor: string, now = new Date()): Promise<void> {
+  if (!TRIP_ID.test(visitor)) return;
+  await db.prepare(START_INSERT).bind(brDay(now), visitor).run();
 }

@@ -1,11 +1,11 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { CLICK_UPSERT, readEvent, UPSERT, type D1 } from "./event";
-import { isTripAction, recordTrip, recordTripAction, type TripDb } from "./trips";
+import { isTripAction, recordStart, recordTrip, recordTripAction, type TripDb } from "./trips";
 import { brDay } from "@/app/api/day";
 
 /**
  * Anonymous funnel counter (track.ts): adds 1 to today's count of event × destination × via in D1.
- * Stores nothing about the person (no IP, user agent or id). Requests from other sites and bots are dropped.
+ * Stores nothing about the person (no IP or user agent); "inicio" and "roteiro" may carry the 30-day visitor code. Requests from other sites and bots are dropped.
  */
 export const dynamic = "force-dynamic";
 
@@ -22,7 +22,8 @@ export async function POST(request: Request): Promise<Response> {
     if (db) await db.prepare(UPSERT).bind(day, ev.event, ev.destino, ev.via).run();
     if (db && ev.detail) await db.prepare(CLICK_UPSERT).bind(day, ev.detail, ev.destino).run();
     // Per itinerary (admin panel, 18/12/2026): only when the beacon carries the tab's itinerary id.
-    if (db && ev.rid && ev.event === "roteiro" && ev.summary) await recordTrip(db as unknown as TripDb, { rid: ev.rid, destino: ev.destino, via: ev.via, summary: ev.summary, places: ev.places });
+    if (db && ev.rid && ev.event === "roteiro" && ev.summary) await recordTrip(db as unknown as TripDb, { rid: ev.rid, destino: ev.destino, via: ev.via, summary: ev.summary, places: ev.places, visitor: ev.visitor, guide: ev.guide });
+    else if (db && ev.event === "inicio" && ev.visitor) await recordStart(db as unknown as TripDb, ev.visitor);
     else if (db && ev.rid && isTripAction(ev.event)) await recordTripAction(db as unknown as TripDb, { rid: ev.rid, event: ev.event, destino: ev.destino, places: ev.places });
   } catch {
     // Counting never breaks anything for the person.

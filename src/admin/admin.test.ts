@@ -307,12 +307,12 @@ describe("status and publish estimate", () => {
     expect(yml).toContain(`cron: "${PUBLISH_CRON_MINUTES.join(",")} * * * *"`);
   });
 
-  it("is the first :11 or :41 at or after the scheduled time, or now when it has passed", () => {
+  it("is the first :15 or :45 at or after the scheduled time, or now when it has passed", () => {
     const now = new Date("2026-12-17T20:00:00Z");
-    expect(nextPublishRun("2026-12-22T18:00:00-03:00", now).toISOString()).toBe("2026-12-22T21:11:00.000Z");
-    expect(nextPublishRun("2026-12-22T18:11:00-03:00", now).toISOString()).toBe("2026-12-22T21:11:00.000Z");
-    expect(nextPublishRun("2026-12-22T18:12:00-03:00", now).toISOString()).toBe("2026-12-22T21:41:00.000Z");
-    expect(nextPublishRun("2026-12-01T10:00:00-03:00", now).toISOString()).toBe("2026-12-17T20:11:00.000Z");
+    expect(nextPublishRun("2026-12-22T18:00:00-03:00", now).toISOString()).toBe("2026-12-22T21:15:00.000Z");
+    expect(nextPublishRun("2026-12-22T18:15:00-03:00", now).toISOString()).toBe("2026-12-22T21:15:00.000Z");
+    expect(nextPublishRun("2026-12-22T18:16:00-03:00", now).toISOString()).toBe("2026-12-22T21:45:00.000Z");
+    expect(nextPublishRun("2026-12-01T10:00:00-03:00", now).toISOString()).toBe("2026-12-17T20:15:00.000Z");
   });
 
   it("says where the post is, including a decision on its way", () => {

@@ -1,6 +1,7 @@
 import { DESTINATION_IDS } from "@/data/destinations";
 import { EVENTS, type TrackEvent } from "@/app/(pt)/(app)/_ui/track";
 import { readPlaces, readSummary, TRIP_ID, type TripSummary } from "./trips";
+import { isGuidePath } from "../guia/vote";
 
 /** Validation of a funnel beacon (route.ts). Kept out of the route file: a route may only export handlers. */
 export type D1 = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown> } } };
@@ -28,6 +29,10 @@ export type ReadEvent = {
   detail: string | null;
   /** The tab's itinerary (trips.id), on roteiro / pdf / compartilhar / salvar / reserva. */
   rid: string | null;
+  /** roteiro only: the last guide opened in the tab before it (a published guide path), or null. */
+  guide: string | null;
+  /** inicio and roteiro only: the 30-day visitor code (track.ts visitorId), for unique people in the admin. */
+  visitor: string | null;
   /** roteiro only: the whitelisted summary (trips.ts). */
   summary: TripSummary | null;
   /** roteiro and pdf: the place ids of the itinerary, for the ranking. */
@@ -37,7 +42,7 @@ export type ReadEvent = {
 export function readEvent(body: unknown, headers: Headers, siteHost: string): ReadEvent | null {
   if (!fromThisSite(headers, siteHost)) return null;
   if (!body || typeof body !== "object") return null;
-  const { e, destino, via, d, rid, t, p } = body as Record<string, unknown>;
+  const { e, destino, via, d, rid, t, p, v: visitor, g } = body as Record<string, unknown>;
   if (!EVENTS.includes(e as TrackEvent)) return null;
   const dest = typeof destino === "string" && (DESTINATION_IDS as readonly string[]).includes(destino) ? destino : destino === "auto" ? "auto" : "-";
   const v = typeof via === "string" && /^[a-z0-9._-]{1,40}$/.test(via) ? via : "direto";
@@ -60,6 +65,8 @@ export function readEvent(body: unknown, headers: Headers, siteHost: string): Re
     via: v,
     detail,
     rid: tripId,
+    visitor: ((tripId && e === "roteiro") || e === "inicio") && typeof visitor === "string" && TRIP_ID.test(visitor) ? visitor : null,
+    guide: tripId && e === "roteiro" && isGuidePath(g) ? g : null,
     summary: tripId && e === "roteiro" ? readSummary(t) : null,
     places: tripId && (e === "roteiro" || e === "pdf") ? readPlaces(p) : [],
   };

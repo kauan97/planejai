@@ -14,6 +14,7 @@ import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { destinationData } from "@/prototype/registry";
 import { CardSlider, GuideSlider } from "../../GuideSlider";
 import { GuideActions } from "../../GuideActions";
+import { GuideReads } from "../../GuideReads";
 import s from "../../../../(app)/prototipo.module.css";
 
 /** Kinds that get a place page and can appear in "Perto daqui". */
@@ -242,6 +243,7 @@ export function PlaceView({ page }: { page: PlacePage }) {
         )}
       </CardSlider>
 
+      <GuideReads path={placePagePath(page)} />
       <GuideActions path={placePagePath(page)} title={page.h1} icons={{ like: <InlineIcon name="thumbsUp" size={20} />, dislike: <InlineIcon name="thumbsDown" size={20} />, save: <InlineIcon name="bookmark" size={20} />, share: <InlineIcon name="share" size={20} />, link: <InlineIcon name="link" size={18} />, whatsapp: <InlineIcon name="message" size={18} /> }} />
 
       <GuideSlider as="nav" id="nos-guias" title="Nos nossos guias" pages={guides} more={hasHub(destino) ? { href: hubPath(destino), label: "Ver todos", hidden: `os guias de ${areaName(destino)}` } : undefined} />

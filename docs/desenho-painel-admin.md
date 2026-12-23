@@ -113,6 +113,31 @@ Pedido do tech lead: ver se o produto cresce sem rodar comandos. Desenho e concl
 - **Testes:** `src/admin/metrics.test.ts` roda o SQL num SQLite de verdade com todas as migrações (`src/admin/test-d1.ts`, `node:sqlite`).
 - **Bot:** o `/api/evento` descarta user agents headless. Para testar a gravação com Playwright, use um user agent de celular.
 
+## Pessoas, gráfico de linhas e filtro por data (23/12/2026)
+
+Pedido do tech lead: a mesma pessoa monta vários roteiros e infla os números; ver roteiros e pessoas, por hora, com filtro por data, e uma tela de Roteiros mais rica. Opção A aprovada por ele (código de visitante), com as metas por pessoa.
+
+- **Código de visitante** (`visitorId` em `track.ts`, `migrations/0017_trip_visitor.sql`):
+  - 12 caracteres aleatórios no `localStorage` (`planejai:visitante`), trocados a cada 30 dias;
+  - vai só no beacon "roteiro" e fica só em `trips.visitante` (apagado com o roteiro, 90 dias); nunca em `events`, link curto ou avaliação (testes);
+  - pessoa = `COALESCE(visitante, id)`: roteiro antigo ou de navegador sem storage conta como uma pessoa. O erro é para mais pessoas (troca de aparelho, aba anônima, Safari apagando o storage), o lado seguro;
+  - `/privacidade` ganhou o parágrafo "Código do aparelho".
+- **Filtro** (`src/admin/period.ts`, `PeriodFilter.tsx`): Hoje, Ontem, 7, 28 e 90 dias, ou De/Até, Destino (e Canal em Roteiros), tudo na URL (GET, sem JS). Dias de Brasília; nada antes dos 90 dias guardados. Compara com o período anterior de mesmo tamanho.
+- **Métricas:**
+  - KPIs: roteiros, pessoas, roteiros por pessoa (delta neutro), pessoas com PDF ou compart.; o resto no "Resumo do período";
+  - gráfico de linhas (`LineChart.tsx`, SVG sem biblioteca): por hora até 2 dias, por dia acima; roteiros, pessoas e pessoas com PDF, mais o período anterior tracejado (só quando ele tem dados guardados); a legenda mostra o valor do ponto escolhido e liga/desliga a linha; mira, setas do teclado, tabela; o ponto em andamento é oco e tracejado, para não parecer queda. Cores validadas pelo validador do dataviz (`--serie-1..3`);
+  - mapa de calor dia da semana × hora (a partir de 3 dias e 20 roteiros), acessos e inícios por dia, canal e destino com pessoas, "Quem monta" (grupo, duração, orçamento, UF, mês, ocasião, por pessoa);
+  - metas: "baixam ou compartilham" por pessoa, com a taxa por roteiro ao lado; "chegam ao roteiro" continua por formulário (o início não leva código, de propósito). Deltas de pessoas cujo período anterior começa antes do código mostram "sem código de pessoa".
+- **Roteiros criados:** "Cada roteiro" ou "Por pessoa", "Só com PDF ou compartilhamento"; o selo da pessoa (4 primeiros caracteres) mostra "2º de 3" (entre os roteiros guardados dela) e filtra os roteiros dela; o cabeçalho do dia diz "n roteiros de m pessoas".
+- **Início do formulário por pessoa (decisão do tech lead, 23/12):** o beacon "inicio" leva o mesmo código; `starts` (`0018_form_starts.sql`) guarda só dia × código, 90 dias. "Chegam ao roteiro" passa a ser por pessoa (quem abriu o formulário e montou um roteiro no período), com a taxa por formulário ao lado; sem dados em `starts`, volta a ser por formulário.
+- **Passado (decisão do tech lead, 23/12):** conta a partir de agora; o que veio antes do código conta como uma pessoa por roteiro, sem reescrever nada. Os deltas de pessoas comparam normalmente.
+- **Guias mais lidos (23/12, aprovado pelo tech lead, com o meio do texto):**
+  - `guide_reads` (`0019_guide_reads.sql`): dia × página (guia ou lugar publicado) × `visita | meio | fim | cta`, só contagem, 13 meses;
+  - `GuideReads.tsx`: marcador de altura zero logo depois do texto (antes de "Este guia ajudou?"); conta a visita, a metade (`readMarks`), o fim e o clique em qualquer link para `/planejar`, cada um uma vez por página e aba, via `/api/guia`. Ouvinte de rolagem passivo, uma conta por quadro, retirado quando metade e fim já foram. Aparelho interno não conta;
+  - `trips.guia`: o último guia aberto na aba antes do roteiro (`planejai:guia-origem`), validado contra as páginas publicadas;
+  - Métricas, card "Guias mais lidos": visitas, % metade, % fim, cliques, roteiros na mesma visita e curtidas; selo "gatilho?" no guia com ≥ 20 visitas, ≥ 50% no fim e ≤ 5% de clique (`needsTrigger`).
+- **Testes:** `period.test.ts`, `chart-points.test.ts`, `metrics.test.ts` (pessoas, série por hora, lista e pessoas no SQLite real) e `track.test.ts` (rotação e só no "roteiro").
+
 ## Fases
 
 1. Login, fila do Instagram (lista, prévia, pedir alteração, aprovar), workflow de aprovação e limpeza do release.

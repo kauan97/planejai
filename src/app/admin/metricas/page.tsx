@@ -1,23 +1,54 @@
-import { GOALS, overview, rate, SMALL_N, topPlaces, type Delta } from "@/admin/metrics";
+import { GOALS, GUIDE_MIN_VISITS, guideStats, needsTrigger, overview, rate, SMALL_N, topPlaces, type Delta, type Dist, type Kpi } from "@/admin/metrics";
+import { isHourly, isLive, parsePeriod, periodLabel, periodParams, previousLabel } from "@/admin/period";
 import { requireAdmin } from "@/admin/session";
+import { DESTINATION_IDS } from "@/data/destinations";
 import { AdminHeader } from "../AdminHeader";
 import { AutoRefresh } from "../AutoRefresh";
-import { DailyChart } from "../DailyChart";
+import { brHour, dayWithWeekday, TRIP_SERIES, trafficPoints, tripPoints } from "../chart-points";
+import { Heatmap } from "../Heatmap";
 import { H2, Icon, type IconName } from "../icons";
-import { dayLabel, destName, num, pct, placeLabel } from "../labels";
+import { BUDGET_LABEL, dayLabel, destName, num, pct, placeLabel } from "../labels";
+import { LineChart } from "../LineChart";
+import { filterHref, PeriodFilter } from "../PeriodFilter";
 
 export const dynamic = "force-dynamic";
 
-const KPI_ICON: Record<string, IconName> = { Inícios: "play", Roteiros: "route", "PDF ou compartilhado": "file", Salvaram: "bookmark", "Cliques de reserva": "ticket", "Curtidas em guias": "heart" };
+const KPI_ICON: Record<string, IconName> = {
+  acessos: "external",
+  inicio: "play",
+  roteiros: "route",
+  pessoas: "users",
+  porPessoa: "users",
+  keptPessoas: "file",
+  bookedPessoas: "ticket",
+  salvar: "bookmark",
+  curtidas: "heart",
+};
 
-function DeltaLine({ d }: { d: Delta }) {
-  if (d.small) return <span className="adm-delta">antes: {num(d.before)} · n pequeno</span>;
+const dec = (v: number) => v.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+/** `neutral`: a change that is neither good nor bad (roteiros por pessoa), so no green or red. */
+function DeltaLine({ d, against, neutral }: { d: Delta; against: string; neutral?: boolean }) {
+  if (d.small) return <span className="adm-delta">antes: {num(d.before)} (amostra pequena)</span>;
   if (d.pct === null) return <span className="adm-delta">antes: 0</span>;
   const up = d.pct >= 0;
   return (
-    <span className="adm-delta" data-dir={up ? "up" : "down"}>
-      <span aria-hidden>{up ? "▲" : "▼"}</span> <span className="adm-sr">{up ? "subiu" : "caiu"}</span> {Math.abs(d.pct)}% vs. 7 dias anteriores
+    <span className="adm-delta" data-dir={neutral ? undefined : up ? "up" : "down"}>
+      <span aria-hidden>{up ? "▲" : "▼"}</span> <span className="adm-sr">{up ? "subiu" : "caiu"}</span> {Math.abs(d.pct)}% vs. {against}
     </span>
+  );
+}
+
+function KpiTile({ k, against }: { k: Kpi; against: string }) {
+  return (
+    <div className="adm-kpi" data-main={k.key === "roteiros" || k.key === "pessoas" || undefined}>
+      <span className="adm-goal-label">
+        <Icon name={KPI_ICON[k.key] ?? "chart"} size={16} /> {k.label}
+      </span>
+      <strong>{k.decimal ? dec(k.d.now) : num(k.d.now)}</strong>
+      <DeltaLine d={k.d} against={against} neutral={k.key === "porPessoa"} />
+      {k.note && <span className="adm-meta">{k.note}</span>}
+    </div>
   );
 }
 
@@ -28,51 +59,105 @@ function Goal({ label, value, goal, n, help }: { label: string; value: number | 
     <div className="adm-goal" data-tone={small || value === null ? "cinza" : ok ? "verde" : "vermelho"}>
       <span className="adm-goal-label">{label}</span>
       <strong>{pct(value)}</strong>
-      <span className="adm-goal-verdict"><Icon name={small || value === null ? "hourglass" : ok ? "check" : "x"} size={14} /> {small || value === null ? `Amostra pequena (${n})` : ok ? "Meta atingida" : "Abaixo da meta"}</span>
+      <span className="adm-goal-verdict">
+        <Icon name={small || value === null ? "hourglass" : ok ? "check" : "x"} size={14} /> {small || value === null ? `Amostra pequena (${n})` : ok ? "Meta atingida" : "Abaixo da meta"}
+      </span>
       <span className="adm-meta">meta {pct(goal)}</span>
       <span className="adm-meta">{help}</span>
     </div>
   );
 }
 
-const VITAL_UNIT: Record<string, (v: number) => string> = {
-  LCP: (v) => `${(v / 1000).toFixed(1).replace(".", ",")} s`,
-  INP: (v) => `${Math.round(v)} ms`,
-  CLS: (v) => v.toFixed(2).replace(".", ","),
+const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, " ");
+const DIST_LABEL: Record<string, (k: string) => string> = {
+  orcamento: (k) => BUDGET_LABEL[k] ?? k,
+  origem: (k) => (k === "ex" ? "Exterior" : k.toUpperCase()),
+  mes: (k) => cap(MONTHS[Number(k) - 1] ?? k),
+  ocasiao: cap,
 };
+
+/** Horizontal bars, each labeled with its number and share: no hover needed, the label is on the mark. */
+function DistBars({ title, rows, kind, total }: { title: string; rows: Dist; kind: string; total: number }) {
+  const known = rows.filter((r) => r.k !== "-");
+  const max = Math.max(1, ...known.map((r) => r.n));
+  const label = DIST_LABEL[kind] ?? ((k: string) => k);
+  return (
+    <div className="adm-dist">
+      <h3 className="adm-h3">{title}</h3>
+      {!known.length ? (
+        <p className="adm-empty">Sem dados.</p>
+      ) : (
+        <ul>
+          {known.map((r) => (
+            <li key={r.k}>
+              <span className="adm-dist-k">{label(r.k)}</span>
+              <span className="adm-dist-bar" aria-hidden>
+                <span style={{ width: `${(r.n / max) * 100}%` }} />
+              </span>
+              <span className="adm-dist-n">
+                {num(r.n)} <span className="adm-meta">{pct(rate(r.n, total))}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+const VITAL_UNIT: Record<string, (v: number) => string> = { LCP: (v) => `${(v / 1000).toFixed(1).replace(".", ",")} s`, INP: (v) => `${Math.round(v)} ms`, CLS: (v) => v.toFixed(2).replace(".", ",") };
 const TONE_WORD: Record<string, string> = { verde: "bom", amarelo: "atenção", vermelho: "ruim", cinza: "sem dados" };
 const VITAL_GOOD: Record<string, string> = { LCP: "bom ≤ 2,5 s", INP: "bom ≤ 200 ms", CLS: "bom ≤ 0,1" };
 
-export default async function Metricas() {
+type Query = { periodo?: string; de?: string; ate?: string; destino?: string };
+
+export default async function Metricas({ searchParams }: { searchParams: Promise<Query> }) {
   const env = await requireAdmin();
+  const q = await searchParams;
   const now = new Date();
   if (!env.DB) {
     return (
       <>
         <AdminHeader current="metricas" />
         <main className="adm-main">
-          <p className="adm-msg" data-k="erro">Banco D1 indisponível.</p>
+          <p className="adm-msg" data-k="erro">
+            Banco D1 indisponível.
+          </p>
         </main>
       </>
     );
   }
-  const [o, places] = await Promise.all([overview(env.DB, now, destName), topPlaces(env.DB, now)]);
-  const f = o.funnel28;
-  const kpi = (label: string) => o.kpis.find((k) => k.label === label)!;
-  const rot = kpi("Roteiros");
-  const kept7 = kpi("PDF ou compartilhado");
+  const period = parsePeriod(q, now);
+  const destino = (DESTINATION_IDS as readonly string[]).includes(q.destino ?? "") ? q.destino : undefined;
+  const [o, places, guides] = await Promise.all([
+    overview(env.DB, now, period, { ...(destino ? { destino } : {}), destName }),
+    topPlaces(env.DB, period, destino ? { destino } : {}),
+    guideStats(env.DB, period, destino ? { destino } : {}),
+  ]);
+  const params = { ...periodParams(period), destino };
+  const against = previousLabel(period);
+  const f = o.funnel;
+  const t = o.totals;
   const stale = o.lastEventDay && Date.parse(`${o.lastEventDay}T00:00:00Z`) < now.getTime() - 2 * 86_400_000;
   const byDest = new Map<string, typeof places>();
   for (const p of places) byDest.set(p.destino, [...(byDest.get(p.destino) ?? []), p]);
+  const points = tripPoints(o);
+  // No previous line when that period starts before the first stored trip: a flat zero there would be a lie.
+  const prevCovered = !!o.sinceTrips && brHour(o.sinceTrips).day <= o.previous.from;
+  const compareName = !prevCovered ? undefined : period.preset === "hoje" ? "Ontem" : period.days === 1 ? "Dia anterior" : "Período anterior";
+  const visitorDay = o.sinceVisitor ? brHour(o.sinceVisitor).day : null;
+  const mixed = !visitorDay || visitorDay > period.from;
+  const roteirosHref = (extra: Record<string, string | undefined>) => filterHref("/admin/roteiros", params, extra, "#lista");
 
   return (
     <>
       <AdminHeader current="metricas" />
-      <main className="adm-main">
+      <main className="adm-main adm-main-wide">
         <h1 className="adm-h1">
           <Icon name="chart" size={24} /> Métricas
         </h1>
-        <AutoRefresh />
+        <AutoRefresh live={isLive(period)} />
         {stale && (
           <p className="adm-msg" data-k="erro" role="alert">
             Nenhum evento desde {dayLabel(o.lastEventDay!)}. Confira se o site está no ar e o beacon do funil.
@@ -80,39 +165,129 @@ export default async function Metricas() {
         )}
 
         <p className="adm-verdict">
-          Hoje até agora: <strong>{num(o.now.acessos)}</strong> acessos · <strong>{num(o.now.roteiro)}</strong> roteiros{" "}
-          <span className="adm-meta">(ontem até esta hora: {num(o.now.yesterdaySameHour)})</span> · <strong>{num(o.now.kept)}</strong> PDF ou compartilhamento · {num(o.now.inicio)} inícios
+          Hoje até agora: <strong>{num(o.now.roteiros)}</strong> roteiros de <strong>{num(o.now.pessoas)}</strong> pessoas{" "}
+          <span className="adm-meta">(ontem até esta hora: {num(o.now.yesterdaySameHour)} roteiros)</span> · <strong>{num(o.now.kept)}</strong> PDF ou compart. · {num(o.now.acessos)} acessos ·{" "}
+          {num(o.now.inicio)} inícios
         </p>
-        <section className="adm-card">
-          <H2 icon="route">Roteiros criados</H2>
-          <DailyChart perDay={o.perDay} perHour={o.perHour} insights={o.insights} />
-        </section>
 
-        <p className="adm-verdict">
-          <strong>{num(rot.d.now)}</strong> roteiros em 7 dias, com hoje
-          {rot.d.pct !== null && !rot.d.small ? <> ({rot.d.pct >= 0 ? "subiu" : "caiu"} {Math.abs(rot.d.pct)}%)</> : rot.d.small ? <> (amostra pequena)</> : null} · <strong>{num(kept7.d.now)}</strong> baixaram ou compartilharam
-        </p>
+        <PeriodFilter base="/admin/metricas" period={period} params={params} destino={destino} />
+
         <section className="adm-card">
-          <H2 icon="calendar">Últimos 7 dias, com hoje</H2>
-          <div className="adm-kpis">
-            {o.kpis.map((k) => (
-              <div className="adm-kpi" key={k.label}>
-                <span className="adm-goal-label">
-                  <Icon name={KPI_ICON[k.label] ?? "chart"} size={16} /> {k.label}
-                </span>
-                <strong>{num(k.d.now)}</strong>
-                <DeltaLine d={k.d} />
-                
-              </div>
-            ))}
+          <H2 icon="route">
+            Roteiros criados
+            <span className="adm-h2-note">
+              {isHourly(period) ? "por hora" : "por dia"} · {periodLabel(period)}
+            </span>
+          </H2>
+          <div className="adm-kpis adm-kpis-hero">
+            <KpiTile k={o.kpis.find((k) => k.key === "roteiros")!} against={against} />
+            <KpiTile k={o.kpis.find((k) => k.key === "pessoas")!} against={against} />
+            <KpiTile k={o.kpis.find((k) => k.key === "porPessoa")!} against={against} />
+            <KpiTile k={o.kpis.find((k) => k.key === "keptPessoas")!} against={against} />
           </div>
+          {t.roteiros === 0 && o.prevTotals.roteiros === 0 ? (
+            <p className="adm-empty">
+              <Icon name="inbox" size={20} /> Nenhum roteiro neste período.
+            </p>
+          ) : (
+            <LineChart
+              points={points}
+              series={TRIP_SERIES}
+              compareName={compareName}
+              label={`Roteiros, pessoas e pessoas com PDF ou compartilhamento, ${isHourly(period) ? "por hora" : "por dia"}, ${periodLabel(period)}.`}
+            />
+          )}
+          {o.insights.length > 0 && (
+            <ul className="adm-insights">
+              {o.insights.map((x) => (
+                <li key={x.text}>
+                  <Icon name={x.icon} size={15} /> {x.text}
+                </li>
+              ))}
+            </ul>
+          )}
+          <details className="adm-more">
+            <summary>Ver em tabela</summary>
+            <table className="adm-table">
+              <thead>
+                <tr>
+                  <th>{isHourly(period) ? "Hora" : "Dia"}</th>
+                  <th>Roteiros</th>
+                  <th>Pessoas</th>
+                  <th>PDF/comp.</th>
+                  {compareName && <th>{compareName}</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {points
+                  .map((p, i) => ({ p, s: o.series[i]! }))
+                  .filter(({ s }) => s.roteiros !== null)
+                  .reverse()
+                  .map(({ p, s }) => (
+                    <tr key={p.key}>
+                      <td>
+                        {p.label}
+                        {p.partial ? " (parcial)" : ""}
+                      </td>
+                      <td>{s.roteiros}</td>
+                      <td>{s.pessoas}</td>
+                      <td>
+                        {s.kept} <span className="adm-meta">({s.keptPessoas} pess.)</span>
+                      </td>
+                      {compareName && <td>{p.compare ?? "–"}</td>}
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </details>
+          <p className="adm-meta">
+            Cada roteiro conta uma vez, na hora e no dia de Brasília em que foi criado; cada pessoa conta uma vez no período (o mesmo aparelho e navegador, por até 30 dias).
+            {mixed && <> Pessoas contadas {visitorDay ? `desde ${dayLabel(visitorDay)}` : "a partir do próximo roteiro"}: antes disso, cada roteiro conta como uma pessoa.</>}
+          </p>
         </section>
 
         <section className="adm-card">
-          <H2 icon="target">Metas da fase 1 · 28 dias, com hoje</H2>
+          <H2 icon="calendar">
+            Resumo do período
+            <span className="adm-h2-note">vs. {against}</span>
+          </H2>
+          <div className="adm-kpis">
+            {o.kpis
+              .filter((k) => !["roteiros", "pessoas", "porPessoa", "keptPessoas"].includes(k.key))
+              .map((k) => (
+                <KpiTile key={k.key} k={k} against={against} />
+              ))}
+          </div>
+          {t.voltaram > 0 && (
+            <p className="adm-meta">
+              {num(t.voltaram)} de {num(t.pessoas)} pessoas montaram roteiros em mais de um dia do período.
+            </p>
+          )}
+        </section>
+
+        <section className="adm-card">
+          <H2 icon="target">
+            Metas da fase 1<span className="adm-h2-note">{periodLabel(period)}</span>
+          </H2>
           <div className="adm-goals">
-            <Goal label="Chegam ao roteiro" value={rate(f.form, f.inicio)} goal={GOALS.reach} n={f.inicio} help={`${num(f.form)} de ${num(f.inicio)} formulários abertos chegaram ao roteiro`} />
-            <Goal label="Baixam ou compartilham" value={rate(f.kept, f.roteiro)} goal={GOALS.keep} n={f.roteiro} help={`${num(f.kept)} de ${num(f.roteiro)} roteiros`} />
+            <Goal
+              label={f.starters ? "Chegam ao roteiro (por pessoa)" : "Chegam ao roteiro (por formulário)"}
+              value={f.starters ? rate(f.reached, f.starters) : rate(f.form, f.inicio)}
+              goal={GOALS.reach}
+              n={f.starters || f.inicio}
+              help={
+                f.starters
+                  ? `${num(f.reached)} de ${num(f.starters)} pessoas que abriram o formulário montaram um roteiro; por formulário: ${pct(rate(f.form, f.inicio))} (${num(f.form)} de ${num(f.inicio)}). Por pessoa desde 23/12/2026`
+                  : `${num(f.form)} de ${num(f.inicio)} formulários abertos chegaram ao roteiro (por pessoa a partir de 23/12/2026)`
+              }
+            />
+            <Goal
+              label="Baixam ou compartilham (por pessoa)"
+              value={rate(f.keptPessoas, f.pessoas)}
+              goal={GOALS.keep}
+              n={f.pessoas}
+              help={`${num(f.keptPessoas)} de ${num(f.pessoas)} pessoas; por roteiro: ${pct(rate(f.kept, f.roteiros))} (${num(f.kept)} de ${num(f.roteiros)})`}
+            />
             <div className="adm-goal" data-tone={o.rating.n < SMALL_N || o.rating.avg === null ? "cinza" : o.rating.avg >= 4.5 ? "verde" : "vermelho"}>
               <span className="adm-goal-label">
                 <Icon name="star" size={16} /> Nota média
@@ -130,9 +305,65 @@ export default async function Metricas() {
           </div>
         </section>
 
+        {period.days >= 3 && (
+          <section className="adm-card">
+            <H2 icon="clock">
+              Quando as pessoas montam
+              <span className="adm-h2-note">dia da semana × hora de Brasília</span>
+            </H2>
+            {t.roteiros < 20 ? (
+              <p className="adm-empty">Amostra pequena ({num(t.roteiros)} roteiros): o padrão aparece a partir de uns 20. A tabela por hora está abaixo.</p>
+            ) : (
+              <Heatmap heat={o.heat} />
+            )}
+            <details className="adm-more">
+              <summary>Ver por hora em tabela</summary>
+              <table className="adm-table">
+                <thead>
+                  <tr>
+                    <th>Hora</th>
+                    <th>Roteiros</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Array.from({ length: 24 }, (_, h) => (
+                    <tr key={h}>
+                      <td>
+                        {h}h–{h + 1}h
+                      </td>
+                      <td>{o.heat.reduce((a, row) => a + row[h]!, 0)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </details>
+          </section>
+        )}
+
+        {o.traffic.length >= 2 && (
+          <section className="adm-card">
+            <H2 icon="external">
+              Acessos e inícios<span className="adm-h2-note">por dia</span>
+            </H2>
+            <LineChart
+              points={trafficPoints(o)}
+              series={[
+                { name: "Acessos", color: "var(--serie-1)" },
+                { name: "Inícios do formulário", color: "var(--serie-2)" },
+              ]}
+              label={`Acessos e inícios do formulário por dia, ${periodLabel(period)}.`}
+            />
+            <p className="adm-meta">
+              Acesso = página carregada (entrada no site), sem a navegação dentro do app{destino ? ", de todo o site (não tem destino)" : ""}. Contadores diários: não há versão por hora.
+            </p>
+          </section>
+        )}
+
         <section className="adm-card">
-          <H2 icon="share">Por canal · 28 dias</H2>
-          <p className="adm-meta">Contagem por evento: aqui um roteiro com 2 versões conta 2, então a taxa de inícios pode passar de 100% em canal que recebe link compartilhado. Em vermelho, canal abaixo de 15% com amostra.</p>
+          <H2 icon="share">
+            Por canal<span className="adm-h2-note">{periodLabel(period)}</span>
+          </H2>
+          <p className="adm-meta">Pessoas e roteiros vêm de cada roteiro, uma vez. Em vermelho, canal abaixo de 15% de pessoas com PDF ou compartilhamento, com amostra.</p>
           {!o.byVia.length ? (
             <p className="adm-empty">Sem eventos ainda.</p>
           ) : (
@@ -141,23 +372,25 @@ export default async function Metricas() {
                 <tr>
                   <th>Canal</th>
                   <th>Inícios</th>
+                  <th>Pessoas</th>
                   <th>Roteiros</th>
-                  <th>PDF+comp.</th>
+                  <th>PDF/comp.</th>
                 </tr>
               </thead>
               <tbody>
                 {o.byVia.map((v) => {
-                  const keep = rate(v.acao, v.roteiro);
-                  const low = v.roteiro >= SMALL_N && keep !== null && keep < GOALS.keep;
+                  const keep = rate(v.keptPessoas, v.pessoas);
+                  const low = v.pessoas >= SMALL_N && keep !== null && keep < GOALS.keep;
                   return (
                     <tr key={v.via}>
-                      <td>{v.via}</td>
-                      <td>{num(v.inicio)}</td>
                       <td>
-                        {num(v.roteiro)} <span className="adm-meta">({pct(rate(v.roteiro, v.inicio))})</span>
+                        <a href={roteirosHref({ via: v.via })}>{v.via}</a>
                       </td>
+                      <td>{num(v.inicio)}</td>
+                      <td>{num(v.pessoas)}</td>
+                      <td>{num(v.roteiros)}</td>
                       <td data-low={low || undefined}>
-                        {num(v.acao)} <span className="adm-meta">({pct(keep)})</span>
+                        {num(v.keptPessoas)} <span className="adm-meta">({pct(keep)})</span>
                         {low && <span className="adm-sr"> abaixo da meta</span>}
                       </td>
                     </tr>
@@ -169,7 +402,10 @@ export default async function Metricas() {
         </section>
 
         <section className="adm-card">
-          <H2 icon="pin">Por destino · 28 dias</H2>
+          <H2 icon="pin">
+            Por destino
+            <span className="adm-h2-note">{periodLabel(period)}</span>
+          </H2>
           {!o.byDestino.length ? (
             <p className="adm-empty">Sem roteiros ainda.</p>
           ) : (
@@ -177,19 +413,21 @@ export default async function Metricas() {
               <thead>
                 <tr>
                   <th>Destino</th>
+                  <th>Pessoas</th>
                   <th>Roteiros</th>
-                  <th>PDF+comp.</th>
+                  <th>PDF/comp.</th>
                 </tr>
               </thead>
               <tbody>
                 {o.byDestino.map((d) => (
                   <tr key={d.destino}>
                     <td>
-                      <a href={`/admin/roteiros?destino=${d.destino}`}>{destName(d.destino)}</a>
+                      <a href={roteirosHref({ destino: d.destino })}>{destName(d.destino)}</a>
                     </td>
-                    <td>{num(d.roteiro)}</td>
+                    <td>{num(d.pessoas)}</td>
+                    <td>{num(d.roteiros)}</td>
                     <td>
-                      {num(d.acao)} <span className="adm-meta">({pct(rate(d.acao, d.roteiro))})</span>
+                      {num(d.keptPessoas)} <span className="adm-meta">({pct(rate(d.keptPessoas, d.pessoas))})</span>
                     </td>
                   </tr>
                 ))}
@@ -198,15 +436,95 @@ export default async function Metricas() {
           )}
         </section>
 
-        <section className="adm-card" id="lugares">
-          <H2 icon="star">Lugares que mais aparecem · 28 dias</H2>
-          {!byDest.size ? (
-            <p className="adm-empty">O ranking começa com os próximos roteiros (registro a partir de 18/12/2026).</p>
+        <section className="adm-card">
+          <H2 icon="users">
+            Quem monta
+            <span className="adm-h2-note">pessoas · {periodLabel(period)}</span>
+          </H2>
+          <div className="adm-dists">
+            <DistBars title="Grupo" rows={o.profile.grupo} kind="grupo" total={t.pessoas} />
+            <DistBars title="Duração" rows={o.profile.dias} kind="dias" total={t.pessoas} />
+            <DistBars title="Orçamento" rows={o.profile.orcamento} kind="orcamento" total={t.pessoas} />
+            <DistBars title="Estado de origem" rows={o.profile.origem} kind="origem" total={t.pessoas} />
+            <DistBars title="Mês da viagem" rows={o.profile.mes} kind="mes" total={t.pessoas} />
+            <DistBars title="Ocasião" rows={o.profile.ocasiao} kind="ocasiao" total={t.pessoas} />
+          </div>
+          <p className="adm-meta">Cada pessoa conta uma vez em cada opção que montou (quem montou 3 e 5 dias aparece nas duas faixas). Sem resposta não entra.</p>
+        </section>
+
+        <section className="adm-card" id="guias">
+          <H2 icon="star">
+            Guias mais lidos
+            <span className="adm-h2-note">{periodLabel(period)}</span>
+          </H2>
+          {!guides.length ? (
+            <p className="adm-empty">Nenhuma leitura de guia no período (contagem a partir de 23/12/2026).</p>
           ) : (
-            [...byDest].map(([destino, rows]) => (
-              <div key={destino} className="adm-places">
+            <>
+              <p className="adm-meta">
+                Metade e fim = parte das visitas que chegou ali no texto; clicaram = tocaram num link para montar o roteiro; roteiros = montados na mesma visita, depois do guia. Em laranja, guia muito
+                lido e pouco clicado: candidato a um gatilho novo (a partir de {GUIDE_MIN_VISITS} visitas).
+              </p>
+              <ol className="adm-guides">
+                {guides.map((g) => {
+                  const [, , city, slug] = g.path.split("/");
+                  const flag = needsTrigger(g);
+                  return (
+                    <li key={g.path}>
+                      <p className="adm-guides-head">
+                        <a href={g.path} target="_blank" rel="noopener">
+                          {placeLabel(slug ?? city ?? g.path)}
+                        </a>{" "}
+                        <span className="adm-meta">{destName(city ?? "")}</span>
+                        {flag && (
+                          <span className="adm-pill" data-tone="laranja">
+                            gatilho?
+                          </span>
+                        )}
+                      </p>
+                      <p className="adm-guides-stats">
+                        <span>
+                          <b>{num(g.visitas)}</b> visita{g.visitas === 1 ? "" : "s"}
+                        </span>
+                        <span>
+                          metade <b>{pct(rate(g.meio, g.visitas))}</b>
+                        </span>
+                        <span>
+                          fim <b>{pct(rate(g.fim, g.visitas))}</b>
+                        </span>
+                        <span data-low={flag || undefined}>
+                          clicaram <b>{num(g.cta)}</b> ({pct(rate(g.cta, g.visitas))})
+                        </span>
+                        <span>
+                          <b>{num(g.roteiros)}</b> roteiro{g.roteiros === 1 ? "" : "s"}
+                          {g.pessoas !== g.roteiros && ` de ${num(g.pessoas)} pessoas`}
+                        </span>
+                        {g.curtidas > 0 && (
+                          <span>
+                            <b>{num(g.curtidas)}</b> curtida{g.curtidas === 1 ? "" : "s"}
+                          </span>
+                        )}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </>
+          )}
+        </section>
+
+        <section className="adm-card" id="lugares">
+          <H2 icon="star">
+            Lugares que mais aparecem
+            <span className="adm-h2-note">{periodLabel(period)}</span>
+          </H2>
+          {!byDest.size ? (
+            <p className="adm-empty">Nenhum lugar no período (registro a partir de 18/12/2026).</p>
+          ) : (
+            [...byDest].map(([dest, rows]) => (
+              <div key={dest} className="adm-places">
                 <h3>
-                  <Icon name="pin" size={15} /> {destName(destino)}
+                  <Icon name="pin" size={15} /> {destName(dest)}
                 </h3>
                 <ol>
                   {rows.map((p) => (
@@ -224,19 +542,26 @@ export default async function Metricas() {
         </section>
 
         <section className="adm-card">
-          <H2 icon="gauge">Core Web Vitals em campo · p75, 28 dias</H2>
+          <H2 icon="gauge">
+            Core Web Vitals em campo
+            <span className="adm-h2-note">p75 · {periodLabel(period)}</span>
+          </H2>
           <ul className="adm-vitals">
             {o.vitals.map((v) => (
               <li key={v.metric} data-tone={v.tone}>
-                <span aria-hidden>●</span> <strong>{v.metric}</strong> {v.p75 === null ? "–" : (VITAL_UNIT[v.metric] ?? String)(v.p75)} <span className="adm-meta">{TONE_WORD[v.tone]} · {VITAL_GOOD[v.metric]}</span>
+                <span aria-hidden>●</span> <strong>{v.metric}</strong> {v.p75 === null ? "–" : (VITAL_UNIT[v.metric] ?? String)(v.p75)}{" "}
+                <span className="adm-meta">
+                  {TONE_WORD[v.tone]} · {VITAL_GOOD[v.metric]}
+                </span>
               </li>
             ))}
           </ul>
         </section>
 
         <p className="adm-meta adm-pad">
-          Roteiros, PDF e compartilhamento contam cada roteiro uma vez (como em Roteiros criados); inícios, salvar, reserva e a tabela por canal contam eventos. Dias de Brasília, com hoje; até 21/12/2026 os dias eram gravados em UTC.
-          &ldquo;Salvaram&rdquo; conta o clique em salvar (não diz se a pessoa voltou). Funil diário (sem dado pessoal) desde o lançamento. Roteiros individuais desde {o.sinceTrips ? dayLabel(o.sinceTrips.slice(0, 10)) : "o próximo roteiro"}, guardados por 90 dias.
+          Período em dias de Brasília ({dayWithWeekday(period.from)} a {dayWithWeekday(period.to)}), comparado com {against}. Roteiros, pessoas, PDF e compartilhamento vêm de cada roteiro; inícios,
+          acessos e curtidas são contadores diários (sem dado pessoal). &ldquo;Salvaram&rdquo; conta o clique em salvar. Roteiros individuais desde{" "}
+          {o.sinceTrips ? dayLabel(brHour(o.sinceTrips).day) : "o próximo roteiro"}, guardados por 90 dias.
         </p>
       </main>
     </>

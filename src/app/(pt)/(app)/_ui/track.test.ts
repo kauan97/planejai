@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { INTERNAL_KEY, isInternal, reportPlace, track } from "./track";
+import { GUIDE_ORIGIN_KEY, INTERNAL_KEY, isInternal, reportPlace, track, trackItinerary, VISITOR_KEY, visitorId } from "./track";
 
 function fakeBrowser(internal: boolean) {
   const store = new Map<string, string>(internal ? [[INTERNAL_KEY, "1"]] : []);
@@ -33,5 +33,58 @@ describe("internal devices (?interno=1)", () => {
 
   it("without a browser it is never internal", () => {
     expect(isInternal()).toBe(false);
+  });
+});
+
+describe("the visitor code (unique people in the admin)", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const DAY = 86_400_000;
+
+  it("is kept in localStorage and replaced after 30 days", () => {
+    fakeBrowser(false);
+    const t0 = Date.parse("2026-12-01T12:00:00Z");
+    const a = visitorId(t0);
+    expect(a).toMatch(/^[a-z0-9]{12}$/);
+    expect(visitorId(t0 + 29 * DAY)).toBe(a);
+    const b = visitorId(t0 + 30 * DAY);
+    expect(b).not.toBe(a);
+    expect(JSON.parse(localStorage.getItem(VISITOR_KEY)!)).toEqual({ id: b, since: t0 + 30 * DAY });
+  });
+  it("a tampered or future-dated code is replaced; blocked storage gives null", () => {
+    fakeBrowser(false);
+    localStorage.setItem(VISITOR_KEY, JSON.stringify({ id: "NOT-VALID", since: 0 }));
+    expect(visitorId(1000)).toMatch(/^[a-z0-9]{12}$/);
+    localStorage.setItem(VISITOR_KEY, JSON.stringify({ id: "abcdef123456", since: 5000 }));
+    expect(visitorId(1000)).not.toBe("abcdef123456");
+    vi.stubGlobal("localStorage", { getItem: () => { throw new Error("blocked"); }, setItem: () => {} });
+    expect(visitorId()).toBeNull();
+  });
+  it("rides only on the itinerary and form-start beacons", async () => {
+    const beacon = fakeBrowser(false);
+    vi.stubGlobal("crypto", globalThis.crypto);
+    trackItinerary({ destino: "florianopolis", dias: 4, versao: 1, places: ["jurere"] });
+    track("pdf", "florianopolis", "x");
+    const bodies = await Promise.all((beacon.mock.calls as unknown as [string, Blob][]).map(([, b]) => b.text()));
+    const [roteiro, pdf] = bodies.map((b) => JSON.parse(b) as Record<string, unknown>);
+    expect(roteiro).toMatchObject({ e: "roteiro", v: expect.stringMatching(/^[a-z0-9]{12}$/) });
+    expect(pdf).not.toHaveProperty("v");
+    track("inicio", "florianopolis", "form");
+    const start = JSON.parse(await ((beacon.mock.calls as unknown as [string, Blob][]).at(-1)![1]).text()) as Record<string, unknown>;
+    // The form start carries the same code (reach per person).
+    expect(start).toMatchObject({ e: "inicio", v: roteiro!.v });
+  });
+});
+
+describe("the guide read before an itinerary", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it("goes with the itinerary beacon, and only with it", async () => {
+    const beacon = fakeBrowser(false);
+    vi.stubGlobal("crypto", globalThis.crypto);
+    sessionStorage.setItem(GUIDE_ORIGIN_KEY, "/destinos/bombinhas/praias");
+    trackItinerary({ destino: "bombinhas", dias: 3, versao: 1, places: [] });
+    track("pdf", "bombinhas", "y");
+    const [roteiro, pdf] = await Promise.all((beacon.mock.calls as unknown as [string, Blob][]).map(async ([, b]) => JSON.parse(await b.text()) as Record<string, unknown>));
+    expect(roteiro).toMatchObject({ e: "roteiro", g: "/destinos/bombinhas/praias" });
+    expect(pdf).not.toHaveProperty("g");
   });
 });

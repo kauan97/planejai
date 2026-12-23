@@ -10,6 +10,7 @@ import { areaName, CONTENT_PAGES, contentPath, findContent, findPlacePage, hasHu
 import { PlaceView } from "./PlaceView";
 import { GuideSlider } from "../../GuideSlider";
 import { GuideActions } from "../../GuideActions";
+import { GuideReads } from "../../GuideReads";
 import { exampleTrip, type ExampleTrip } from "@/content/guide-minutes";
 import { Markdown, inline } from "@/content/markdown";
 import { guideReason } from "@/content/reason";
@@ -249,6 +250,7 @@ export default async function ContentPageView({ params }: { params: Params }) {
           cover={cover ? page.capa : undefined}
         />
       ))}
+      <GuideReads path={contentPath(page)} />
       <GuideActions path={contentPath(page)} title={page.h1} icons={{ like: <InlineIcon name="thumbsUp" size={20} />, dislike: <InlineIcon name="thumbsDown" size={20} />, save: <InlineIcon name="bookmark" size={20} />, share: <InlineIcon name="share" size={20} />, link: <InlineIcon name="link" size={18} />, whatsapp: <InlineIcon name="message" size={18} /> }} />
       {/* One slider: the city's guides, then the same topic elsewhere (the card says the city); the hub as the
           header link (seo-critic + ux-critic, 06/12/2026). Same links as before, all in the server HTML. */}

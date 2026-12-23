@@ -6,7 +6,7 @@ const h = (init: Record<string, string>) => new Headers({ "user-agent": "Mozilla
 
 describe("/api/evento (anonymous funnel)", () => {
   it("accepts a known step from this site, with a known destination and a clean via", () => {
-    expect(readEvent({ e: "roteiro", destino: "urubici", via: "video-v07" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "roteiro", destino: "urubici", via: "video-v07", detail: null, rid: null, summary: null, places: [] });
+    expect(readEvent({ e: "roteiro", destino: "urubici", via: "video-v07" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "roteiro", destino: "urubici", via: "video-v07", detail: null, rid: null, guide: null, visitor: null, summary: null, places: [] });
   });
 
   it("drops other sites, bots and unknown steps", () => {
@@ -18,8 +18,8 @@ describe("/api/evento (anonymous funnel)", () => {
   });
 
   it("never stores free text: odd destination or via become placeholders", () => {
-    expect(readEvent({ e: "pdf", destino: "<script>", via: "Fulano da Silva 4899" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "pdf", destino: "-", via: "direto", detail: null, rid: null, summary: null, places: [] });
-    expect(readEvent({ e: "inicio", destino: "auto" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "inicio", destino: "auto", via: "direto", detail: null, rid: null, summary: null, places: [] });
+    expect(readEvent({ e: "pdf", destino: "<script>", via: "Fulano da Silva 4899" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "pdf", destino: "-", via: "direto", detail: null, rid: null, guide: null, visitor: null, summary: null, places: [] });
+    expect(readEvent({ e: "inicio", destino: "auto" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "inicio", destino: "auto", via: "direto", detail: null, rid: null, guide: null, visitor: null, summary: null, places: [] });
   });
 
   it("the upsert only adds 1 to the day's count (no person data in the table)", () => {
@@ -35,7 +35,7 @@ describe("booking clicks", () => {
     expect(readEvent({ e: "pdf", d: "hospedagem-booking" }, H, "roteirosc.com.br")?.detail).toBeNull();
   });
   it("a guide visit from Instagram keeps only the page slug as detail (15/12/2026)", () => {
-    expect(readEvent({ e: "guia", destino: "florianopolis", via: "ig-vento", d: "guia-lado-da-ilha-vento" }, H, "roteirosc.com.br")).toEqual({ event: "guia", destino: "florianopolis", via: "ig-vento", detail: "guia-lado-da-ilha-vento", rid: null, summary: null, places: [] });
+    expect(readEvent({ e: "guia", destino: "florianopolis", via: "ig-vento", d: "guia-lado-da-ilha-vento" }, H, "roteirosc.com.br")).toEqual({ event: "guia", destino: "florianopolis", via: "ig-vento", detail: "guia-lado-da-ilha-vento", rid: null, guide: null, visitor: null, summary: null, places: [] });
     expect(readEvent({ e: "guia", d: "Fulano" }, H, "roteirosc.com.br")?.detail).toBeNull();
   });
   it("the steps before the itinerary: question number and position of the version, nothing else (13/12/2026)", () => {
