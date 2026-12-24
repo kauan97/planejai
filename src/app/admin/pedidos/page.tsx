@@ -20,7 +20,7 @@ import { AdminHeader } from "../AdminHeader";
 import { AutoRefresh } from "../AutoRefresh";
 import { SubmitOnce } from "../comentarios/SubmitOnce";
 import { H2, Icon } from "../icons";
-import { Dictate } from "./Dictate";
+import { Dictate } from "../Dictate";
 
 export const dynamic = "force-dynamic";
 

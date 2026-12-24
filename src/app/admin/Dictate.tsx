@@ -1,11 +1,11 @@
 "use client";
 /**
- * Microphone button for /admin/pedidos (pedido #4, 24/12/2026): the tech lead dictates the request instead of typing.
+ * Microphone button for the admin text fields (pedidos #4 and #5, 24/12/2026: pedidos ao Claude and the reel feedback): the tech lead dictates the request instead of typing.
  * Uses the browser's own speech recognition (Web Speech API, free, nothing goes through our server) in pt-BR and
  * appends what he says to the textarea, so he can still fix it before sending. Hidden where the browser lacks it.
  */
 import { useEffect, useRef, useState } from "react";
-import { Icon } from "../icons";
+import { Icon } from "./icons";
 
 type Alternative = { transcript: string };
 type Result = { isFinal: boolean; 0: Alternative };

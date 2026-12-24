@@ -10,6 +10,7 @@ import { activityFor, markPostSeen, recentDecision } from "@/admin/store";
 import { buildTimeline } from "@/admin/timeline";
 import { isVideoFile, type ReelScript, type SocialPost } from "@/social/schema";
 import { AdminHeader } from "../../AdminHeader";
+import { Dictate } from "../../Dictate";
 import { H2, Icon } from "../../icons";
 import { Timeline } from "../../Timeline";
 
@@ -388,6 +389,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
               <div>
                 <label htmlFor="pedido">O que mudar</label>
                 <textarea id="pedido" name="pedido" required minLength={3} maxLength={REQUEST_BODY_MAX} placeholder="Ex.: o título do slide 2 está difícil de ler; aumente o contraste." />
+                <Dictate target="pedido" />
               </div>
               <button className="adm-approve" type="submit">
                 Enviar pedido
