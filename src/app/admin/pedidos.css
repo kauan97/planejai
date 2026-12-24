@@ -46,3 +46,12 @@
 .adm-req-cancel[open] summary { margin-bottom: 6px; }
 .adm-req-actions:has(.adm-req-cancel) .adm-req-reply { flex: 1 1 auto; }
 .adm-req-history summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; min-height: 44px; }
+
+/* Dictation (pedido #4): browser speech recognition into the textarea. */
+.adm-dictate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 8px; }
+.adm-dictate-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--mar); background: #fff; color: var(--mar); font-weight: 600; font-size: .95rem; cursor: pointer; }
+.adm-dictate-btn[data-on] { background: #c53030; border-color: #c53030; color: #fff; animation: adm-dictate-pulse 1.4s ease-in-out infinite; }
+.adm-dictate-btn:focus-visible { outline: 3px solid var(--laranja); outline-offset: 2px; }
+.adm-dictate .adm-meta { flex: 1 1 12rem; }
+@keyframes adm-dictate-pulse { 50% { box-shadow: 0 0 0 6px #c5303033; } }
+@media (prefers-reduced-motion: reduce) { .adm-dictate-btn[data-on] { animation: none; } }

@@ -20,6 +20,7 @@ import { AdminHeader } from "../AdminHeader";
 import { AutoRefresh } from "../AutoRefresh";
 import { SubmitOnce } from "../comentarios/SubmitOnce";
 import { H2, Icon } from "../icons";
+import { Dictate } from "./Dictate";
 
 export const dynamic = "force-dynamic";
 
@@ -100,6 +101,7 @@ export default async function Pedidos({ searchParams }: { searchParams: Promise<
                 rows={4}
                 placeholder="Diga a página ou a tela e o que está errado (pode colar o link). Ex.: no guia de onde ficar em Bombinhas, no celular, o espaço entre as fotos está grande demais."
               />
+              <Dictate target="texto" />
             </div>
             <DeployToggle id="deploy-novo" explain />
             <SubmitOnce value="novo" busy="Enviando…">
@@ -236,6 +238,7 @@ function Request({ r, now }: { r: RequestWithThread; now: Date }) {
           <input type="hidden" name="id" value={r.id} />
           <label htmlFor={`r${r.id}`}>Sua resposta</label>
           <textarea id={`r${r.id}`} name="texto" required maxLength={REPLY_MAX} rows={3} />
+          <Dictate target={`r${r.id}`} />
           <DeployToggle id={`deploy-${r.id}`} checked={r.deploy === 1} />
           <SubmitOnce value="responder" busy="Enviando…">
             <Icon name="send" size={18} /> Enviar ao Claude
@@ -254,6 +257,7 @@ function Request({ r, now }: { r: RequestWithThread; now: Date }) {
                   Mensagem para o pedido #{r.id}
                 </label>
                 <textarea id={`r${r.id}`} name="texto" required maxLength={REPLY_MAX} rows={3} placeholder="Ex.: ficou bom, mas faltou o mesmo ajuste no guia de BC" />
+                <Dictate target={`r${r.id}`} />
                 <DeployToggle id={`deploy-${r.id}`} checked={r.deploy === 1} />
                 <button className="adm-secondary" type="submit" name="acao" value="responder">
                   <Icon name="send" size={18} /> Enviar ao Claude
