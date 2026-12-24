@@ -33,6 +33,12 @@ export const SOCIAL = [
   { name: "Instagram", url: "https://www.instagram.com/roteiro_sc/" },
 ] as const;
 
+/**
+ * The Roteiro SC WhatsApp (WhatsApp Business on its own number, the logo as the profile photo; tech lead,
+ * 23/12/2026). Digits only, with the country code (e.g. "5548999990000"). Null: no contact button anywhere.
+ */
+export const WHATSAPP_NUMBER: string | null = null;
+
 /** The Instagram profile, linked at the end of the guides and in the PDF footer (tech lead, 15/12/2026). */
 export const INSTAGRAM = { handle: "@roteiro_sc", url: SOCIAL[0].url } as const;
 

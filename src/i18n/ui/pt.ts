@@ -50,6 +50,15 @@ export const ui = {
     otherLanguage: "ES: ver em espanhol",
     otherLanguageShort: "ES",
   },
+  /** WhatsApp contact (23/12/2026): plain strings, passed to a client button. "{pagina}" = the guide's title. */
+  contact: {
+    label: "Fale com o Roteiro SC no WhatsApp (abre em nova aba)",
+    short: "Fale com a gente",
+    ask: "Dúvidas? Fale com a gente no WhatsApp",
+    hello: "Olá! Vim pelo site do Roteiro SC e queria tirar uma dúvida.",
+    fromPage: "Olá! Vim pelo guia “{pagina}” do Roteiro SC e queria tirar uma dúvida.",
+    business: "Olá! Tenho um negócio em SC e queria falar sobre o cadastro no Roteiro SC.",
+  },
   footer: {
     guides: "Guias",
     data: "Dados",

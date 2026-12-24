@@ -50,6 +50,14 @@ export const ui: UiText = {
     otherLanguage: "PT: ver en portugués",
     otherLanguageShort: "PT",
   },
+  contact: {
+    label: "Hablá con Roteiro SC por WhatsApp (se abre en otra pestaña)",
+    short: "Escribinos",
+    ask: "¿Dudas? Escribinos por WhatsApp",
+    hello: "¡Hola! Vengo del sitio de Roteiro SC y quería hacer una consulta.",
+    fromPage: "¡Hola! Vengo de la guía “{pagina}” de Roteiro SC y quería hacer una consulta.",
+    business: "¡Hola! Tengo un negocio en SC y quería hablar sobre el registro en Roteiro SC.",
+  },
   footer: {
     guides: "Guías (en portugués)",
     data: "Datos",
