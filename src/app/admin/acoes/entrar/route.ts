@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkLogin, sameOrigin, signSession } from "@/admin/auth";
+import { checkLogin, deviceTag, sameOrigin, signSession } from "@/admin/auth";
 import { adminEnv, sessionCookieFor } from "@/admin/session";
 import { loginLocked, recordLoginFailure } from "@/admin/store";
 
@@ -14,16 +14,22 @@ export async function POST(request: Request): Promise<Response> {
   const cookie = sessionCookieFor(request);
   if (!cookie) return new Response(null, { status: 403 });
   if (!env.DB || !env.ADMIN_SESSION_KEY || !(env.ADMIN_PASSWORD_HASH || env.ADMIN_PASSWORD)) return back(request, "/admin/entrar?erro=config");
-  if (await loginLocked(env.DB, now)) return back(request, "/admin/entrar?erro=bloqueado");
-  const form = await request.formData();
+  const device = await deviceTag(env.ADMIN_SESSION_KEY, request.headers.get("cf-connecting-ip"));
+  if (await loginLocked(env.DB, now, device)) return back(request, "/admin/entrar?erro=bloqueado");
+  const form = await request.formData().catch(() => null);
+  if (!form) return new Response(null, { status: 400 });
   const user = String(form.get("usuario") ?? "").slice(0, 100);
   const password = String(form.get("senha") ?? "").slice(0, 200);
   if (!(await checkLogin(user, password, { hash: env.ADMIN_PASSWORD_HASH, plain: env.ADMIN_PASSWORD }))) {
-    await recordLoginFailure(env.DB, now);
-    return back(request, "/admin/entrar?erro=1");
+    await recordLoginFailure(env.DB, now, device);
+    // A wrong password also ends any session this device still had: otherwise the login page, seeing the old
+    // cookie, sent the person straight to the panel and the wrong password looked accepted (24/12/2026).
+    const res = back(request, "/admin/entrar?erro=1");
+    res.cookies.set(cookie.name, "", { httpOnly: true, secure: cookie.secure, sameSite: "strict", path: "/", maxAge: 0 });
+    return res;
   }
-  const session = await signSession(env.ADMIN_SESSION_KEY, now.getTime());
+  const session = await signSession(env.ADMIN_SESSION_KEY, now.getTime(), form.get("manter") === "1");
   const res = back(request, "/admin");
-  res.cookies.set(cookie.name, session.value, { httpOnly: true, secure: cookie.secure, sameSite: "strict", path: "/", maxAge: session.maxAge });
+  res.cookies.set(cookie.name, session.value, { httpOnly: true, secure: cookie.secure, sameSite: "strict", path: "/", ...(session.maxAge ? { maxAge: session.maxAge } : {}) });
   return res;
 }

@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   // Shared on WhatsApp: title and description must make sense on their own. The image is opengraph-image.png.
   openGraph: { type: "website", locale: "pt_BR", siteName: "Roteiro SC" },
   twitter: { card: "summary_large_image" },
+  // Home Screen app (manifest.ts): the name under the icon on the iPhone.
+  appleWebApp: { capable: true, title: "Roteiro SC", statusBarStyle: "default" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

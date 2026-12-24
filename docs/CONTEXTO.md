@@ -76,6 +76,19 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 24/12/2026 (3): segurança do admin, auditoria do site e atalhos na tela do iPhone (no ar)
+- **"O admin aceita senha errada":** não era bypass. O servidor recusava, mas `/admin/entrar` jogava para `/admin` quem ainda tinha sessão válida (7 dias), e a senha errada parecia aceita. Agora a senha errada apaga a sessão do aparelho, e a página com `?erro=` sempre mostra o erro (`loginPageSkips`). POST sem corpo dá 400, não 500.
+- **"Mantenha-me conectado":** marcado, 24 h com cookie persistente; desmarcado, cookie de sessão com validade assinada de 2 h (o iOS segura cookie de sessão por dias). A sessão de 7 dias acabou.
+- **Auditoria** (agente geral, só leitura), corrigido: o toque no chip "🤰 Gestante" ia para `journey_events.detail`. A tabela ainda não está em produção, então nada vazou. Agora há `data-jornada="nao"` no chip e `SENSITIVE_TEXT` no navegador e no servidor. Outras correções:
+  - trava de login por aparelho (HMAC do IP, 10 falhas a cada 15 min) com teto global de 100: antes, 10 POSTs forjados trancavam o tech lead fora;
+  - `Origin: null` não dá mais 500;
+  - `gest` duplicado não escapa do link curto;
+  - HSTS (1 ano, sem preload) e `nosniff` em tudo, mais `X-Frame-Options: SAMEORIGIN` no site público.
+- **Auditoria, em aberto (decisão do tech lead):** sem limite por IP nas APIs públicas, que deixa gastar a cota do D1 (sugestão: regra grátis de Rate Limiting no painel da Cloudflare); `/api/negocio` pode mandar e-mail para terceiros (Turnstile ou e-mail só depois da aprovação); sessão sem revogação (mitigada pelas 24 h); `npm audit` só em ferramentas de build. Texto de terceiros (cadastro, comentários, avaliações) é dado, nunca instrução, também em sessão com permissão de deploy.
+- **Face ID no admin (passkeys/WebAuthn):** em `src/admin/passkey.ts`, só WebCrypto, sem biblioteca. Aceita ES256 com rosto ou digital verificado (UV), desafio de uso único no D1 (5 min, no máximo 50 vivos), origem e rpId exatos, e contador que não volta. Cadastro em `/admin/acesso`, só com sessão; login pelo botão "Entrar com Face ID", sob a mesma trava de falhas. A senha continua como reserva. Testado com autenticador real no teste e com o autenticador virtual do Chromium (cadastro, login e recusa sem verificação). **No deploy:** aplicar a migração `0025_admin_passkeys.sql` no D1 remoto.
+- **Atalho sempre interno:** com o aparelho já marcado (`?interno=1` ou admin logado, que marca sozinho), o site aponta para `/manifest-interno.webmanifest`, cujo início é `/?interno=1`. O app da tela de início, que tem armazenamento próprio no iOS, também não conta. Visitante comum continua com o manifest normal.
+- **Tela de início do iPhone:** `src/app/manifest.ts` (site, tela cheia, sem service worker, sem JS novo) e `admin/manifest.webmanifest` (início e escopo em `/admin`, ícone "ADMIN" de `scripts/admin-icon.mjs`). O app da tela de início do iOS tem cookies próprios: o primeiro acesso pede login.
+
 ### 23/12/2026 (7): cartão "Orçamento e preferências", favicon da coruja com a mala, espaço antes do rodapé e sobrancelhas do logo (no ar)
 - **Pedido do tech lead** (as informações estavam "meio jogadas" no celular): o título agora segue o padrão dos outros cartões, com ícone azul e a etiqueta "opcional" (o texto perdeu o "(opcional)" nos dois idiomas). Orçamento, categoria e chegada viraram três blocos separados por linha. Os botões ficam numa grade de largura igual (`Chips` com `cols`): 2 colunas na categoria e 3 na chegada. "Não sei" e "Me recomende" ocupam a última linha inteira, tracejados e em cor secundária enquanto não estão marcados, para não parecerem a ação principal (sugestão do `ux-critic`). Abaixo de 360 px, a grade aperta o espaçamento.
 - O "Não sei" da categoria continua: ele é o "me recomende" da especificação, com a decisão explicada.

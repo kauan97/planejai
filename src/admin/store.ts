@@ -8,7 +8,13 @@ export type D1Stmt = {
 export type D1Db = { prepare(sql: string): D1Stmt };
 
 export const LOGIN_WINDOW_MINUTES = 15;
+/** Per device (IP): 10 wrong tries per window. */
 export const LOGIN_MAX_FAILURES = 10;
+/**
+ * All devices together. Was the only lock, so 10 forged posts every 15 min kept the tech lead out (audit, 24/12/2026);
+ * now one address locks only itself and the global ceiling needs many addresses.
+ */
+export const LOGIN_MAX_FAILURES_ALL = 100;
 
 /** Target of an "aprovacao" row that only changed the time of an approved post ("Mudar horário"). */
 export const RESCHEDULE_TARGET = "Horário";
@@ -43,17 +49,20 @@ export function loginBucket(now: Date): string {
   return d.toISOString().slice(0, 16);
 }
 
-export async function loginLocked(db: D1Db, now: Date): Promise<boolean> {
-  const row = await db.prepare("SELECT n FROM admin_login_fail WHERE bucket = ?1").bind(loginBucket(now)).first<{ n: number }>();
-  return (row?.n ?? 0) >= LOGIN_MAX_FAILURES;
+/** Rows: "<window>" for all devices and "<window>|<device tag>" per device (an HMAC of the IP, see entrar/route.ts). */
+export async function loginLocked(db: D1Db, now: Date, device: string): Promise<boolean> {
+  const b = loginBucket(now);
+  const read = (key: string) => db.prepare("SELECT n FROM admin_login_fail WHERE bucket = ?1").bind(key).first<{ n: number }>();
+  const [all, mine] = await Promise.all([read(b), read(`${b}|${device}`)]);
+  return (all?.n ?? 0) >= LOGIN_MAX_FAILURES_ALL || (mine?.n ?? 0) >= LOGIN_MAX_FAILURES;
 }
 
-export async function recordLoginFailure(db: D1Db, now: Date): Promise<void> {
-  await db
-    .prepare("INSERT INTO admin_login_fail (bucket, n) VALUES (?1, 1) ON CONFLICT (bucket) DO UPDATE SET n = n + 1")
-    .bind(loginBucket(now))
-    .run();
-  // Old windows are useless: keep the table to a few rows.
+export async function recordLoginFailure(db: D1Db, now: Date, device: string): Promise<void> {
+  const b = loginBucket(now);
+  const add = "INSERT INTO admin_login_fail (bucket, n) VALUES (?1, 1) ON CONFLICT (bucket) DO UPDATE SET n = n + 1";
+  await db.prepare(add).bind(b).run();
+  await db.prepare(add).bind(`${b}|${device}`).run();
+  // Old windows are useless: keep the table to a few rows (both kinds start with the window, so one comparison).
   await db.prepare("DELETE FROM admin_login_fail WHERE bucket < ?1").bind(loginBucket(new Date(now.getTime() - 24 * 3600_000))).run();
 }
 

@@ -11,6 +11,20 @@ const nextConfig: NextConfig = {
   // Admin panel (docs/desenho-painel-admin.md): never indexed, cached, framed or leaked by Referer to other sites.
   async headers() {
     return [
+      // Every page (audit, 24/12/2026): https only for a year, no MIME sniffing. No preload or includeSubDomains:
+      // reversible, and the mail subdomain stays out of it.
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+        ],
+      },
+      // Public pages: no other site frames them (clickjacking). The admin has its own, stricter DENY below.
+      {
+        source: "/((?!admin(?:/|$)).*)",
+        headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
+      },
       {
         source: "/admin/:path*", // also matches /admin itself
         headers: [

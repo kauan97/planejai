@@ -643,7 +643,7 @@ function TripForm({
             {L.mobility}
           </button>
           {/* Pregnancy (07/12/2026): read from the text or ticked here, and removed in one tap. */}
-          <button type="button" className={s.chip} aria-pressed={trip.gest} onClick={() => update({ gest: !trip.gest })}>
+          <button type="button" className={s.chip} aria-pressed={trip.gest} data-jornada="nao" onClick={() => update({ gest: !trip.gest })}>
             {L.pregnant}
           </button>
         </div>

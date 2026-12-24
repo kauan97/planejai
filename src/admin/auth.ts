@@ -5,12 +5,15 @@
  * Password hash: `pbkdf2-sha256$<iterations>$<salt b64url>$<hash b64url>`. 10k iterations (~5 ms): 100k cost ~47 ms,
  * over the free plan's 10 ms CPU. The online defence is the failure lock (store.ts); the hash only lives in a Worker secret.
  * Session: `<exp ms>.<HMAC-SHA256(key, "admin:<user>:<exp>") b64url>`, in an HttpOnly __Host- cookie.
+ * "Mantenha-me conectado" (24/12/2026): ticked, 24 h with a persistent cookie; unticked, a browser-session cookie whose
+ * signed expiry is 2 h, because iOS (Safari and Home Screen apps) keeps session cookies for days.
  */
 export const ADMIN_USER = "kauan97";
 export const SESSION_COOKIE = "__Host-admin";
 /** Plain http in `next dev` (a phone on the LAN): browsers drop Secure cookies there, so dev uses this one. */
 export const DEV_SESSION_COOKIE = "admin_dev";
-export const SESSION_DAYS = 7;
+export const SESSION_HOURS_REMEMBER = 24;
+export const SESSION_HOURS_DEFAULT = 2;
 export const PBKDF2_ITERATIONS = 10_000;
 export const PASSWORD_MIN_LENGTH = 12;
 
@@ -64,10 +67,11 @@ async function hmac(key: string, message: string): Promise<Uint8Array> {
   return new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(message)));
 }
 
-export async function signSession(key: string, now: number): Promise<{ value: string; maxAge: number }> {
-  const maxAge = SESSION_DAYS * 24 * 3600;
-  const exp = now + maxAge * 1000;
-  return { value: `${exp}.${b64url(await hmac(key, `admin:${ADMIN_USER}:${exp}`))}`, maxAge };
+/** `maxAge` is for the cookie: undefined (unticked) makes it a browser-session cookie; the signed expiry still applies. */
+export async function signSession(key: string, now: number, remember = false): Promise<{ value: string; maxAge: number | undefined }> {
+  const seconds = (remember ? SESSION_HOURS_REMEMBER : SESSION_HOURS_DEFAULT) * 3600;
+  const exp = now + seconds * 1000;
+  return { value: `${exp}.${b64url(await hmac(key, `admin:${ADMIN_USER}:${exp}`))}`, maxAge: remember ? seconds : undefined };
 }
 
 export async function verifySession(key: string | undefined, value: string | undefined, now: number): Promise<boolean> {
@@ -78,6 +82,14 @@ export async function verifySession(key: string | undefined, value: string | und
   if (exp <= now) return false;
   const given = fromB64url(m[2]!);
   return given !== null && equalBytes(await hmac(key, `admin:${ADMIN_USER}:${exp}`), given);
+}
+
+/**
+ * The device behind a login try, for the per-device lock: an HMAC of the IP with the session key, 16 characters.
+ * The IP itself is never stored, and the row is gone within a day (store.ts).
+ */
+export async function deviceTag(key: string, ip: string | null): Promise<string> {
+  return b64url(await hmac(key, `login-ip:${ip ?? "?"}`)).slice(0, 16);
 }
 
 /** Constant-time equality of two strings, through their HMAC (equal length, whatever the input). */
@@ -100,6 +112,14 @@ export async function checkLogin(user: string, password: string, source: Passwor
       ? await sameText(password, source.plain)
       : false;
   return (await sameText(user.trim(), ADMIN_USER)) && passOk;
+}
+
+/**
+ * The login page jumps to the panel only for a live session with no error to show. After a failed attempt it always
+ * shows the error: jumping there made a wrong password look accepted (24/12/2026).
+ */
+export function loginPageSkips(loggedIn: boolean, error: string | undefined): boolean {
+  return loggedIn && !error;
 }
 
 /** Same-site form post: the Origin header (sent by every browser on POST) must be ours. */

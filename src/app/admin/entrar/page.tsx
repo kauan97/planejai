@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
+import { loginPageSkips } from "@/admin/auth";
 import { isLoggedIn } from "@/admin/session";
+import { PasskeyLogin } from "../Passkey";
 
 export const dynamic = "force-dynamic";
 
@@ -10,8 +12,8 @@ const ERRORS: Record<string, string> = {
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ erro?: string }> }) {
-  if (await isLoggedIn()) redirect("/admin");
   const { erro } = await searchParams;
+  if (loginPageSkips(await isLoggedIn(), erro)) redirect("/admin");
   const message = erro ? ERRORS[erro] : undefined;
   return (
     <main className="adm-main adm-login">
@@ -22,6 +24,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             {message}
           </p>
         )}
+        <PasskeyLogin />
         <form method="post" action="/admin/acoes/entrar">
           <div>
             <label htmlFor="usuario">Usuário</label>
@@ -31,8 +34,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             <label htmlFor="senha">Senha</label>
             <input id="senha" name="senha" type="password" autoComplete="current-password" enterKeyHint="go" required />
           </div>
-          <button className="adm-approve" type="submit">
-            Entrar
+          <label className="adm-remember">
+            <input id="manter" type="checkbox" name="manter" value="1" /> Mantenha-me conectado por 24 h
+          </label>
+          {/* Secondary: with Face ID on this device, the button above is the way in (24/12/2026). */}
+          <button className="adm-secondary" type="submit">
+            Entrar com a senha
           </button>
         </form>
       </div>

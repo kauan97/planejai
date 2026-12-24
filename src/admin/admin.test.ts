@@ -8,9 +8,9 @@ import { displayStatus, nextPublishRun, PUBLISH_CRON_MINUTES } from "./status";
 import { buildTimeline } from "./timeline";
 import { playableUrl, previewOf, RELEASE_BASE, releaseAsset } from "./preview";
 import type { Activity } from "./store";
-import { ADMIN_USER, checkLogin, fromB64url, hashPassword, sameOrigin, signSession, verifyPassword, verifySession } from "./auth";
+import { ADMIN_USER, checkLogin, deviceTag, fromB64url, hashPassword, loginPageSkips, sameOrigin, signSession, verifyPassword, verifySession } from "./auth";
 import { dispatchDecision, parseDecisionRun, postPaths, readQueueFromGitHub, type Fetch } from "./github";
-import { LOGIN_MAX_FAILURES, loginBucket, loginLocked, recordLoginFailure, type D1Db, type D1Stmt } from "./store";
+import { LOGIN_MAX_FAILURES, LOGIN_MAX_FAILURES_ALL, loginBucket, loginLocked, recordLoginFailure, type D1Db, type D1Stmt } from "./store";
 
 const PASSWORD = "uma-senha-bem-comprida-2026";
 const KEY = "k".repeat(43);
@@ -74,11 +74,15 @@ describe("admin password", () => {
 describe("admin session", () => {
   const now = Date.parse("2026-12-17T12:00:00Z");
 
-  it("accepts its own cookie until it expires", async () => {
-    const { value, maxAge } = await signSession(KEY, now);
-    expect(maxAge).toBe(7 * 24 * 3600);
-    expect(await verifySession(KEY, value, now + 1000)).toBe(true);
-    expect(await verifySession(KEY, value, now + maxAge * 1000 + 1)).toBe(false);
+  it("keeps a ticked session 24 h and an unticked one 2 h, as a browser-session cookie", async () => {
+    const kept = await signSession(KEY, now, true);
+    expect(kept.maxAge).toBe(24 * 3600);
+    expect(await verifySession(KEY, kept.value, now + 23 * 3600_000)).toBe(true);
+    expect(await verifySession(KEY, kept.value, now + 24 * 3600_000 + 1)).toBe(false);
+    const plain = await signSession(KEY, now);
+    expect(plain.maxAge).toBeUndefined();
+    expect(await verifySession(KEY, plain.value, now + 3600_000)).toBe(true);
+    expect(await verifySession(KEY, plain.value, now + 2 * 3600_000 + 1)).toBe(false);
   });
 
   it("refuses another key, a changed expiry, garbage and a short key", async () => {
@@ -96,6 +100,18 @@ describe("admin session", () => {
     expect(sameOrigin(req("https://roteirosc.com.br"))).toBe(true);
     expect(sameOrigin(req("https://evil.example"))).toBe(false);
     expect(sameOrigin(req())).toBe(false);
+  });
+
+  it("shows the login error even with a live session, so a wrong password never looks accepted", () => {
+    expect(loginPageSkips(true, undefined)).toBe(true);
+    expect(loginPageSkips(true, "1")).toBe(false);
+    expect(loginPageSkips(false, undefined)).toBe(false);
+  });
+
+  it("the login route ends the session on a wrong password", () => {
+    const route = readFileSync("src/app/admin/acoes/entrar/route.ts", "utf8");
+    const failure = route.slice(route.indexOf("recordLoginFailure(env.DB"), route.indexOf("signSession(env.ADMIN_SESSION_KEY"));
+    expect(failure).toMatch(/cookies\.set\(cookie\.name, "", \{[^}]*maxAge: 0/);
   });
 });
 
@@ -121,14 +137,30 @@ describe("login lock", () => {
     expect(loginBucket(new Date("2026-12-17T14:30:00Z"))).toBe("2026-12-17T14:30");
   });
 
-  it("locks after the maximum failures, until the next window", async () => {
+  it("locks a device after the maximum failures, until the next window, without locking the others", async () => {
     const db = fakeDb();
     const t = new Date("2026-12-17T14:16:00Z");
-    for (let i = 0; i < LOGIN_MAX_FAILURES - 1; i++) await recordLoginFailure(db, t);
-    expect(await loginLocked(db, t)).toBe(false);
-    await recordLoginFailure(db, t);
-    expect(await loginLocked(db, t)).toBe(true);
-    expect(await loginLocked(db, new Date("2026-12-17T14:31:00Z"))).toBe(false);
+    for (let i = 0; i < LOGIN_MAX_FAILURES - 1; i++) await recordLoginFailure(db, t, "atacante");
+    expect(await loginLocked(db, t, "atacante")).toBe(false);
+    await recordLoginFailure(db, t, "atacante");
+    expect(await loginLocked(db, t, "atacante")).toBe(true);
+    expect(await loginLocked(db, t, "iphone")).toBe(false);
+    expect(await loginLocked(db, new Date("2026-12-17T14:31:00Z"), "atacante")).toBe(false);
+  });
+
+  it("locks everyone past the global ceiling", async () => {
+    const db = fakeDb();
+    const t = new Date("2026-12-17T14:16:00Z");
+    for (let i = 0; i < LOGIN_MAX_FAILURES_ALL; i++) await recordLoginFailure(db, t, `d${i}`);
+    expect(await loginLocked(db, t, "iphone")).toBe(true);
+  });
+
+  it("tags a device by an HMAC of its IP, never the IP", async () => {
+    const a = await deviceTag(KEY, "203.0.113.7");
+    expect(a).toHaveLength(16);
+    expect(a).not.toContain("203");
+    expect(await deviceTag(KEY, "203.0.113.7")).toBe(a);
+    expect(await deviceTag(KEY, "203.0.113.8")).not.toBe(a);
   });
 });
 

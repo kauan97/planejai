@@ -26,7 +26,12 @@ const THEME_SCRIPT = `try{if(localStorage.getItem("planejai-theme")==="dark")doc
  * The tech lead's own devices (15/12/2026): `?interno=1` on any page marks this browser as internal and
  * `?interno=0` clears it, so tests stop counting in D1 (track.ts `isInternal`). Inline, before any beacon.
  */
-const INTERNAL_SCRIPT = `try{var i=new URLSearchParams(location.search).get("interno");if(i==="1")localStorage.setItem("planejai:interno","1");else if(i==="0")localStorage.removeItem("planejai:interno")}catch(e){}`;
+/**
+ * On an internal device the "Adicionar à Tela de Início" app starts at `/?interno=1` (24/12/2026): the Home Screen app
+ * has its own storage on iOS, so without this its visits would count. The swap only changes which manifest the browser
+ * reads when the icon is added; other visitors keep /manifest.webmanifest.
+ */
+const INTERNAL_SCRIPT = `try{var i=new URLSearchParams(location.search).get("interno");if(i==="1")localStorage.setItem("planejai:interno","1");else if(i==="0")localStorage.removeItem("planejai:interno");if(localStorage.getItem("planejai:interno")==="1"){var m=function(){var l=document.querySelector('link[rel="manifest"]');if(l)l.setAttribute("href","/manifest-interno.webmanifest")};m();document.addEventListener("DOMContentLoaded",m)}}catch(e){}`;
 
 /**
  * The <html> of both root layouts ((pt) and (es)): two root layouts so each language gets its own

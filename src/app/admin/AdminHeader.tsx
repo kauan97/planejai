@@ -11,7 +11,7 @@ import { Icon, type IconName } from "./icons";
 
 const GUIDE_TITLE = new Map(ALL_CONTENT_PAGES.map((p) => [contentPath(p), p.h1]));
 
-export type Section = "pedidos" | "instagram" | "comentarios" | "metricas" | "roteiros" | "interacoes" | "negocios";
+export type Section = "pedidos" | "instagram" | "comentarios" | "metricas" | "roteiros" | "interacoes" | "negocios" | "acesso";
 
 const SECTIONS: { id: Section; label: string; href: string; icon: IconName }[] = [
   { id: "instagram", label: "Fila do Instagram", href: "/admin", icon: "instagram" },
@@ -21,6 +21,7 @@ const SECTIONS: { id: Section; label: string; href: string; icon: IconName }[] =
   { id: "roteiros", label: "Roteiros criados", href: "/admin/roteiros", icon: "route" },
   { id: "interacoes", label: "Avaliações e interações", href: "/admin/interacoes", icon: "message" },
   { id: "negocios", label: "Negócios cadastrados", href: "/admin/negocios", icon: "store" },
+  { id: "acesso", label: "Acesso e Face ID", href: "/admin/acesso", icon: "key" },
 ];
 
 const ICON: Record<BellKind, IconName> = { pedido: "sparkles", negocio: "store", entrega: "sparkles", comentario: "send", avaliacao: "star", curtida: "heart", reporte: "flag", marco: "target", resumo: "calendar", saude: "alert" };
@@ -84,6 +85,9 @@ export async function AdminHeader({ current, pendingCount }: { current?: Section
   const local = localQueueRoot(env) !== null;
   return (
     <header className="adm-top">
+      {/* Logged-in admin = the tech lead's device: mark it internal (track.ts), also inside the Home Screen app, whose
+          storage is its own on iOS (24/12/2026). Same key and value as ?interno=1. */}
+      <script dangerouslySetInnerHTML={{ __html: `try{localStorage.setItem("planejai:interno","1")}catch(e){}` }} />
       <a className="adm-brand" href="/admin">
         <span className="adm-logo" aria-hidden="true">
           R

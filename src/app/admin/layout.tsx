@@ -8,6 +8,9 @@ import "./jornada.css";
 export const metadata: Metadata = {
   title: "Admin | Roteiro SC",
   robots: { index: false, follow: false, nocache: true },
+  // Its own Home Screen app (24/12/2026), apart from the site's: icon src/app/admin/apple-icon.png.
+  manifest: "/admin/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Admin SC", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };

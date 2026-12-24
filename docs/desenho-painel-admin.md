@@ -64,8 +64,9 @@ publicar-social.yml (cron) publica no horário; stories 2 h depois
 
 - **Senha fixa** (pedido do tech lead): `ADMIN_PASSWORD` no `.dev.vars`, que fica fora do git. No local, o painel aceita a senha em texto. O `npm run admin:secrets` lê essa senha e grava no Worker só o hash.
 - **Hash:** PBKDF2-SHA256 com sal aleatório, no formato `pbkdf2-sha256$<iterações>$<sal>$<hash>`. 10 mil iterações (~5 ms): 100 mil custam ~47 ms, acima dos 10 ms de CPU do plano grátis. A defesa principal é o limite de tentativas; o hash só vaza com a conta da Cloudflare. A senha tem no mínimo 12 caracteres (o script recusa menos).
-- **Tentativas:** 10 erros numa janela de 15 minutos travam o login até a janela seguinte, sem guardar IP (`admin_login_fail`, contagem por janela).
-- **Sessão:** cookie `__Host-admin` (HttpOnly, Secure, SameSite=Strict, Path=/), com validade de 7 dias e assinatura HMAC. Trocar `ADMIN_SESSION_KEY` derruba todas as sessões.
+- **Tentativas (24/12/2026):** 10 erros por aparelho numa janela de 15 minutos travam aquele aparelho, e 100 no total travam todos (`admin_login_fail`). O aparelho é um HMAC do IP com a chave da sessão; o IP não é guardado, e a linha some em um dia. A senha errada também apaga a sessão que o aparelho tinha.
+- **Sessão (24/12/2026):** cookie `__Host-admin` (HttpOnly, Secure, SameSite=Strict, Path=/), com assinatura HMAC. Com "Mantenha-me conectado", vale 24 h; sem, é cookie de sessão com validade assinada de 2 h. Trocar `ADMIN_SESSION_KEY` derruba todas as sessões.
+- **Face ID (passkeys, 24/12/2026):** `src/admin/passkey.ts`, tabelas `admin_passkeys` e `admin_challenges` (migração 0025). Cadastro em `/admin/acesso` só com sessão; o login exige verificação biométrica (UV), a origem e o rpId exatos e um desafio de uso único. Só a chave pública fica no D1. A senha continua como reserva.
 - **Ações:** só POST, com `Origin` do próprio site, além do SameSite.
 - **Token do GitHub no Worker:** fine-grained, só este repo, Actions read and write e Contents read-only. Não escreve código.
 - **Segredos do Worker** (`wrangler secret put`, nunca no `.env.local`): `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_KEY`, `ADMIN_GITHUB_TOKEN`.

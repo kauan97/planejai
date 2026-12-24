@@ -16,6 +16,7 @@ describe("/api/link (short link for the PDF QR code)", () => {
     expect(readLink({ path: "/r", query: "destino=<script>" }, h(), HOST)).toBeNull();
     // Pregnancy is sensitive data: never stored (07/12/2026).
     expect(readLink({ path: "/r", query: "destino=bombinhas&gest=1" }, h(), HOST)).toBeNull();
+    expect(readLink({ path: "/r", query: "destino=bombinhas&gest=0&gest=1" }, h(), HOST)).toBeNull();
 
   });
   it("the same itinerary always gets the same short code", async () => {
