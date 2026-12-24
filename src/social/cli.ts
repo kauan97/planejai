@@ -20,6 +20,7 @@
  *                                     delayMinutes after the post; exit 1 on any erro
  * npm run social -- health          → (CI) the token still reaches the account; exit 1 otherwise
  * npm run social -- radar           → (CI, radar-social.yml) unanswered comments + radar into D1 (docs/desenho-radar-instagram.md)
+ * npm run social -- insights        → (CI, insights-social.yml) daily snapshot of the reels and the account into D1 (docs/desenho-metricas-instagram.md)
  * npm run social -- inbox [--local] → "atende o radar": comments and radar posts still without a draft (remote D1)
  * npm run social -- drafts push <arquivo.json> [--local] → the Claude's drafts into /admin/comentarios
  * npm run social -- reply <id>      → (CI, responder-social.yml) sends a reply the tech lead tapped "Enviar" on
@@ -35,6 +36,7 @@ import { dirname, extname, join } from "node:path";
 import { dumpRows, dumpSql } from "./comments";
 import { DraftsFileSchema, draftsSql } from "./drafts";
 import { GraphClient, GraphError } from "./graph";
+import { collectInsights, insightsSql } from "./insights";
 import { collect as collectRadar, ingestSql, RADAR_CONFIG, RadarConfigSchema, sql } from "./radar";
 import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
 import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, toIsoOffset } from "./publish";
@@ -458,6 +460,24 @@ async function radar(now: Date): Promise<number> {
   return 0;
 }
 
+/** (CI) insights-social.yml: the reels' numbers and the account's followers, into D1. Prints counts only (public log). */
+async function insights(now: Date): Promise<number> {
+  const run = await collectInsights(client(), readQueue(QUEUE_ROOT).map((e) => e.post), now);
+  d1File(insightsSql(run));
+  const withNumbers = run.reels.filter((r) => Object.keys(r.values).length).length;
+  const lines = [
+    `Insights ${run.takenAt.slice(0, 16)}Z`,
+    `- seguidores: ${run.followers ?? "?"}; visitas ao perfil em ${run.totalsDay}: ${run.profileViews ?? "?"}; toques no link: ${run.linkTaps ?? "?"}`,
+    `- reels lidos: ${withNumbers} de ${run.reels.length}`,
+    ...(run.problems.length ? ["", "Problemas:", ...run.problems.map((p) => `- ${p}`)] : []),
+  ];
+  const text = lines.join("\n");
+  console.log(text);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
+  // Nothing read at all (no permission, token down): fail so the run shows red.
+  return run.followers === null && !withNumbers ? 1 : 0;
+}
+
 /** "atende o radar": what still lacks a draft, for the Claude to write them (local only: personal text). */
 function inbox(): number {
   const comments = d1<{ comment_id: string; media_permalink: string | null; media_caption: string | null; text: string; commented_at: string }>(
@@ -669,6 +689,8 @@ async function main(): Promise<number> {
       return health();
     case "radar":
       return radar(now);
+    case "insights":
+      return insights(now);
     case "inbox":
       return inbox();
     case "comments-fetch":

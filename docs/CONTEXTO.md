@@ -79,6 +79,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 24/12/2026 (5): desempenho dos reels no admin (no ar, deploy 6f0484e7; coleta começa com a 1ª rodada do insights-social.yml)
+- Pedido do tech lead, desenho aprovado: [desenho-metricas-instagram.md](desenho-metricas-instagram.md). O workflow `insights-social.yml` (todo dia às 6h37 de Brasília) roda `npm run social -- insights`. Ele lê seguidores, visitas ao perfil e toques no link da bio do dia anterior, além de views, alcance, curtidas, comentários, salvos, compartilhamentos, tempo médio e taxa de pulo de cada reel dos últimos 60 dias. Grava tudo em `ig_media`, `ig_media_daily` e `ig_account_daily` (migração `0027_ig_insights.sql`, aplicada só no D1 local; guarda 730 dias).
+- Tela `/admin/reels` ("Desempenho dos reels"): seguidores por dia, KPIs e uma linha por reel com views, ~1 dia, ~7 dias, site (visitas ao guia e roteiros pelo `ig-bio-<post>` do /ig) e "Conta ±1 dia". O resto fica em "Mais números", e dá para ordenar por data, ~1 dia, ~7 dias, site ou salvos. O `ux-critic` revisou e as correções entraram.
+- Limites da API: a Meta não dá seguidores por reel (`follows` não existe para REELS), então "Conta ±1 dia" é o ganho da conta toda e a tela marca quando há outro reel no mesmo dia. `follower_count` diário exige 100 seguidores; o ganho sai da diferença entre leituras de `followers_count`. Os números atrasam até 48 h.
+- Migração 0027 aplicada no D1 remoto. O tech lead marcou `instagram_manage_insights` no token original; a 1ª rodada confirma (sem a permissão, o resumo da execução mostra o erro e nada é gravado).
+
 ### 24/12/2026 (3): segurança do admin, auditoria do site e atalhos na tela do iPhone (no ar)
 - **"O admin aceita senha errada":** não era bypass. O servidor recusava, mas `/admin/entrar` jogava para `/admin` quem ainda tinha sessão válida (7 dias), e a senha errada parecia aceita. Agora a senha errada apaga a sessão do aparelho, e a página com `?erro=` sempre mostra o erro (`loginPageSkips`). POST sem corpo dá 400, não 500.
 - **"Mantenha-me conectado":** marcado, 24 h com cookie persistente; desmarcado, cookie de sessão com validade assinada de 2 h (o iOS segura cookie de sessão por dias). A sessão de 7 dias acabou.

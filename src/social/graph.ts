@@ -189,6 +189,39 @@ export class GraphClient {
     return r.data ?? [];
   }
 
+  /** Our posts with their kind (media_product_type REELS, FEED…), for the insights (social insights). */
+  async ownMediaKinds(limit = 50): Promise<(OwnMedia & { media_product_type?: string })[]> {
+    const r = await this.call<{ data?: (OwnMedia & { media_product_type?: string })[] }>("GET", `${this.cfg.igUserId}/media`, { fields: "id,caption,permalink,timestamp,media_product_type", limit });
+    return r.data ?? [];
+  }
+
+  /** Followers and posts right now: works at any size (the daily follower_count insight needs 100 followers). */
+  async accountCounts(): Promise<{ followers?: number; media?: number }> {
+    const r = await this.call<{ followers_count?: number; media_count?: number }>("GET", this.cfg.igUserId, { fields: "followers_count,media_count" });
+    return { followers: r.followers_count, media: r.media_count };
+  }
+
+  /**
+   * Lifetime insights of one post (needs instagram_manage_insights). The API answers an empty list, not 0, when a
+   * number is not ready; a metric the version does not know fails the whole call, so the caller retries one by one.
+   */
+  async mediaInsights(mediaId: string, metrics: readonly string[]): Promise<Record<string, number>> {
+    const r = await this.call<{ data?: InsightRow[] }>("GET", `${mediaId}/insights`, { metric: metrics.join(",") });
+    return insightValues(r.data);
+  }
+
+  /** Account totals of one window (period=day, metric_type=total_value), e.g. yesterday's profile views. */
+  async accountTotals(metrics: readonly string[], since: Date, until: Date): Promise<Record<string, number>> {
+    const r = await this.call<{ data?: InsightRow[] }>("GET", `${this.cfg.igUserId}/insights`, {
+      metric: metrics.join(","),
+      period: "day",
+      metric_type: "total_value",
+      since: Math.floor(since.getTime() / 1000),
+      until: Math.floor(until.getTime() / 1000),
+    });
+    return insightValues(r.data);
+  }
+
   /** Top-level comments of a post with who wrote them and who replied (the API returns at most 50 per page). */
   async mediaComments(mediaId: string): Promise<PostComment[]> {
     const r = await this.call<{ data?: PostComment[] }>("GET", `${mediaId}/comments`, {
@@ -264,6 +297,23 @@ export class GraphClient {
 }
 
 const OTHER_MEDIA_FIELDS = "id,caption,like_count,comments_count,media_type,media_product_type,permalink,timestamp";
+
+/** One insight as the API returns it: lifetime values in `values`, totals in `total_value`. */
+export interface InsightRow {
+  name: string;
+  values?: { value?: unknown }[];
+  total_value?: { value?: unknown };
+}
+
+/** name → number, skipping what is not a finite number (not ready yet, or a breakdown object). */
+export function insightValues(rows: InsightRow[] | undefined): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const row of rows ?? []) {
+    const v = row.total_value?.value ?? row.values?.[0]?.value;
+    if (typeof v === "number" && Number.isFinite(v)) out[row.name] = v;
+  }
+  return out;
+}
 
 export interface OwnMedia {
   id: string;
