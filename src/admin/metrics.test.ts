@@ -54,7 +54,7 @@ describe("trips and the places ranking (real SQL)", () => {
     await recordTrip(db, { rid: RID, destino: "urubici", via: "direto", summary: SUMMARY, places: ["belvedere", "morro-da-igreja"] }, NOW);
     await recordTrip(db, { rid: RID, destino: "urubici", via: "direto", summary: { ...SUMMARY, versao: 2 }, places: ["belvedere"] }, NOW);
     const [t] = await recentTrips(db);
-    expect(t).toMatchObject({ id: RID, destino: "urubici", created_hour: "2026-12-18T12", versao: 2, versoes: 2, origem_uf: "pr", orcamento: "2-5k" });
+    expect(t).toMatchObject({ id: RID, destino: "urubici", created_hour: "2026-12-18T12", created_min: 0, versao: 2, versoes: 2, origem_uf: "pr", orcamento: "2-5k" });
     expect(await topPlaces(db, ALL)).toEqual([
       { destino: "urubici", place_id: "belvedere", roteiro: 1, pdf: 0 },
       { destino: "urubici", place_id: "morro-da-igreja", roteiro: 1, pdf: 0 },
@@ -354,6 +354,11 @@ describe("metrics", () => {
     expect((await bookingClicks(db, parsePeriod({ periodo: "7d" }, NOW), { destino: "florianopolis" })).map((s) => s.cliques)).toEqual([5, 2]);
     expect(parseBookingDetail("passeio-ingresso-beto-carrero-sem")).toEqual({ kind: "passeio", program: "ingresso-beto-carrero", partner: false, where: null });
     expect(parseBookingDetail("tempo-1-2")).toBeNull();
+  });
+  it("keeps the minute the itinerary was made (the list shows 07:40, not 07h)", async () => {
+    const db = testD1();
+    await recordTrip(db, { rid: RID, destino: "urubici", via: "direto", summary: SUMMARY, places: [] }, new Date("2026-12-18T10:40:05Z"));
+    expect((await recentTrips(db))[0]).toMatchObject({ created_hour: "2026-12-18T10", created_min: 40 });
   });
   it("a visitor code that is not 12 [a-z0-9] is not stored", async () => {
     const db = testD1();

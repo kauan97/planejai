@@ -20,6 +20,8 @@ const dayOf = (h: string) => DAY.format(new Date(`${h}:00:00Z`));
 /** "2026-12-18T02" (UTC) → "2026-12-17" (Brasília), the key of tripsPerDay. */
 const brDay = (h: string) => new Date(Date.parse(`${h}:00:00Z`) - 3 * 3_600_000).toISOString().slice(0, 10);
 const timeOf = (h: string) => hourLabel(h).split(", ").pop();
+/** "07:40" when the minute is known (since 24/12/2026), else "07h". */
+const timeAt = (h: string, min: number | null) => (min === null ? timeOf(h) : `${timeOf(h)!.replace(/h$/, "")}:${String(min).padStart(2, "0")}`);
 
 /** "K3F9": the first 4 characters of the visitor code, enough to tell people apart on one screen. */
 const personTag = (t: { visitante: string | null }) => (t.visitante ? t.visitante.slice(0, 4).toUpperCase() : null);
@@ -268,7 +270,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
                       {p.trips.map((t) => (
                         <li key={t.id}>
                           <span className="adm-person-when">
-                            {dayOf(t.created_hour)} {timeOf(t.created_hour)}
+                            {dayOf(t.created_hour)} {timeAt(t.created_hour, t.created_min)}
                           </span>
                           <span>
                             <strong>{destName(t.destino)}</strong> <span className="adm-meta">{facts(t).slice(0, 3).join(" · ")}</span>
@@ -303,7 +305,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
                       </strong>
                       <span className="adm-trip-side">
                         <PersonBadge t={t} href={personHref} />
-                        <span className="adm-meta">{timeOf(t.created_hour)}</span>
+                        <span className="adm-meta">{timeAt(t.created_hour, t.created_min)}</span>
                       </span>
                     </div>
                     <p className="adm-meta">{facts(t).join(" · ")}</p>

@@ -60,7 +60,7 @@ export type TripDb = {
 };
 
 export const TRIP_INSERT =
-  "INSERT OR IGNORE INTO trips (id, created_hour, destino, dias, versao, via, mes, adultos, criancas, categoria, ocasiao, orcamento, origem_uf, visitante, guia) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15)";
+  "INSERT OR IGNORE INTO trips (id, created_hour, destino, dias, versao, via, mes, adultos, criancas, categoria, ocasiao, orcamento, origem_uf, visitante, guia, created_min) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)";
 /** Another version of the same itinerary is a variation, not a new itinerary. */
 export const TRIP_VERSION = "UPDATE trips SET versao = ?1, versoes = versoes + 1 WHERE id = ?2 AND versao IS NOT ?1";
 export const TRIP_RATING = "UPDATE trips SET rating = ?1 WHERE id = ?2";
@@ -119,7 +119,7 @@ export async function recordTrip(
   const inserted = changed(
     await db
       .prepare(TRIP_INSERT)
-      .bind(ev.rid, hour(now), ev.destino, s.dias, s.versao, ev.via, s.mes, s.adultos, s.criancas, s.categoria, s.ocasiao, s.orcamento, s.origemUf, ev.visitor && TRIP_ID.test(ev.visitor) ? ev.visitor : null, ev.guide && /^\/destinos\/[a-z0-9/-]{1,120}$/.test(ev.guide) ? ev.guide : null)
+      .bind(ev.rid, hour(now), ev.destino, s.dias, s.versao, ev.via, s.mes, s.adultos, s.criancas, s.categoria, s.ocasiao, s.orcamento, s.origemUf, ev.visitor && TRIP_ID.test(ev.visitor) ? ev.visitor : null, ev.guide && /^\/destinos\/[a-z0-9/-]{1,120}$/.test(ev.guide) ? ev.guide : null, now.getUTCMinutes())
       .run(),
   );
   if (!inserted) {

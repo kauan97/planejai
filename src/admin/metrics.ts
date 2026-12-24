@@ -574,6 +574,8 @@ export async function topPlaces(db: D1Db, period: Pick<Period, "from" | "to">, o
 export type TripRow = {
   id: string;
   created_hour: string;
+  /** UTC minute of created_hour (0026); null before 24/12/2026. */
+  created_min: number | null;
   destino: string;
   dias: number | null;
   versao: number | null;

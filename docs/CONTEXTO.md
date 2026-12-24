@@ -11,6 +11,9 @@
 
 O repositório é **github.com/kauan97/planejai** (privado ou público conforme a configuração do GitHub; primeiro commit em 30/11/2026). Uma sessão do Claude Code carrega o `CLAUDE.md` sozinha; este arquivo traz o resto.
 
+### 24/12/2026: minuto do roteiro no admin (no ar)
+- Pedido do tech lead: a lista de Roteiros criados mostrava só a hora. Migração `0026_trip_minute.sql` (`trips.created_min`, minuto UTC de `created_hour`; nulo antes de 24/12), aplicada no D1 remoto; a lista mostra "07:40". Deploy de um worktree limpo da main (versão d051b1bb).
+
 ### 24/12/2026 (4): reels automáticos em 2 fases (local, sem commit nem deploy)
 
 - **O que é:** às 9h, o vigia acorda a sessão de automações para os horários vagos de amanhã (12h e 18h). O Claude levanta as pautas (`docs/marketing/pautas/<dia>.json`, `src/social/pauta.ts`), faz o rascunho com a voz grátis e o post em `phase: "roteiro"`. O tech lead aprova o roteiro e as imagens no `/admin`, com o botão novo e o cartão "Roteiro da voz" com as fontes, pela ação `roteiro` do `aprovar-social.yml`. O vigia vê o `roteiro-ok` e o Claude grava a voz do Gemini; `social final` confere o `scriptHash` e já aprova. Desenho em [docs/desenho-reels-automaticos.md](desenho-reels-automaticos.md).
