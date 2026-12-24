@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-ignore plain .mjs script, run by node without a build
-import { isOpen, mayWake, nextWait, parseTasks, parseInbox, parseRequests, radarSlot, weeklyUsage } from "../../scripts/automation-watch.mjs";
+import { finalsDue, isOpen, mayWake, missingSlots, nextDay, nextWait, parseTasks, parseInbox, parseRequests, radarSlot, weeklyUsage } from "../../scripts/automation-watch.mjs";
 
 const at = (h: number, m = 0) => new Date(2026, 11, 20, h, m);
 
@@ -8,6 +8,21 @@ describe("automation-watch", () => {
   it("reads the weekly usage, not the session one", () => {
     expect(weeklyUsage("Current session: 7% used · 15m\nCurrent week (all models): 87% used · day 6 of 7")).toBe(87);
     expect(weeklyUsage("outra coisa")).toBeNull();
+  });
+
+  it("asks for the reels of tomorrow only for the 12h and 18h slots still empty", () => {
+    expect(nextDay(new Date(2026, 11, 31, 9))).toBe("2027-01-01");
+    const posts = [
+      { status: "aprovado", publishAt: "2026-12-25T12:30:00-03:00" },
+      { status: "erro", publishAt: "2026-12-25T18:00:00-03:00" },
+      { status: "pendente", publishAt: "2026-12-26T18:00:00-03:00" },
+    ];
+    expect(missingSlots(posts, "2026-12-25")).toEqual(["2026-12-25T18:00:00-03:00"]);
+    expect(missingSlots([...posts, { status: "pendente", publishAt: "2026-12-25T21:00:00Z" }], "2026-12-25")).toEqual([]);
+  });
+
+  it("wakes for the final version once per approved script", () => {
+    expect(finalsDue([{ id: "a", phase: "roteiro-ok", status: "pendente", revision: 2 }, { id: "b", phase: "roteiro", status: "pendente", revision: 1 }, { id: "c", status: "pendente" }])).toEqual([{ id: "a", key: "final:a:2" }]);
   });
 
   it("stops waking the Claude at 95% or when the usage is unreadable", () => {

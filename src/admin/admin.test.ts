@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SocialPostSchema, mediaDone, reviewHash, type SocialPost } from "@/social/schema";
 import { readFileSync } from "node:fs";
 import { changedParts, diffPost, isAssetOf, lineDiff } from "@/social/revision";
-import { approvalBlocker, readPostForm, readRequest, readSchedule, requestTargets, unapprovalBlocker } from "./actions";
+import { approvalBlocker, scriptApprovalBlocker, readPostForm, readRequest, readSchedule, requestTargets, unapprovalBlocker } from "./actions";
 import { fromBrtInput, toBrtInput } from "./format";
 import { displayStatus, nextPublishRun, PUBLISH_CRON_MINUTES } from "./status";
 import { buildTimeline } from "./timeline";
@@ -217,6 +217,11 @@ describe("panel actions", () => {
 
   it("approves only the current staged revision of a pending post", () => {
     expect(approvalBlocker(carousel(), 1)).toBeNull();
+    const script = { lines: [{ id: "a", text: "Fala." }], images: [], sources: [{ label: "Fonte oficial", url: "https://x.gov.br", date: "2026-12-24" }] };
+    expect(approvalBlocker(carousel({ phase: "roteiro", script }), 1)).toMatch(/roteiro/);
+    expect(scriptApprovalBlocker(carousel({ phase: "roteiro", script }), 1)).toBeNull();
+    expect(scriptApprovalBlocker(carousel({ phase: "roteiro", script }), 2)).toMatch(/revisão 1/);
+    expect(scriptApprovalBlocker(carousel(), 1)).toMatch(/roteiro/);
     expect(approvalBlocker(carousel({ revision: 2 }), 1)).toMatch(/revisão 2/);
     expect(approvalBlocker(carousel({ uploaded: undefined }), 1)).toMatch(/não subiu/);
     expect(approvalBlocker(carousel({ status: "aprovado", approvedAt: "2026-12-17T10:00:00-03:00" }), 1)).toMatch(/aprovado/);
@@ -361,8 +366,21 @@ describe("history", () => {
     expect(displayStatus(carousel({ status: "aprovado", approvedAt: "2026-12-18T11:00:00-03:00", publishAt: "2026-12-22T09:00:00-03:00" }), change, 0).label).toBe("Aguardando publicação");
     expect(parseDecisionRun({ display_title: "reagendar balneabilidade r2", status: "completed", conclusion: "success" })).toMatchObject({ acao: "reagendar", revision: 2, state: "ok" });
     const yml = readFileSync(".github/workflows/aprovar-social.yml", "utf8");
-    expect(yml).toMatch(/options: \[aprovar, voltar, reagendar\]/);
+    expect(yml).toMatch(/options: \[aprovar, voltar, reagendar, roteiro\]/);
     expect(yml).toContain("reagendar) cmd=reschedule");
+  });
+
+  it("the first review of an automatic reel reads as such in the status, the history and the workflow", () => {
+    const script = { lines: [{ id: "a", text: "Fala." }], images: [], sources: [{ label: "Fonte oficial", url: "https://x.gov.br", date: "2026-12-24" }] };
+    const draft = carousel({ phase: "roteiro", script });
+    expect(displayStatus(draft, null, 0).label).toMatch(/^Roteiro e imagens/);
+    const tap = act({ id: 3, kind: "aprovacao", target: "Roteiro", revision: 1, created_at: "2026-12-24T13:00:00.000Z" });
+    expect(displayStatus(draft, tap, 0).label).toBe("Aprovando o roteiro…");
+    expect(buildTimeline(draft, [tap])[0]?.title).toMatch(/aprovou o roteiro/);
+    const ok = carousel({ phase: "roteiro-ok", script, scriptApproved: { hash: "0123456789abcdef", revision: 1, at: "2026-12-24T10:00:00-03:00" } });
+    expect(displayStatus(ok, null, 0).label).toMatch(/Gemini/);
+    expect(parseDecisionRun({ display_title: "roteiro balneabilidade r1", status: "in_progress" })).toMatchObject({ acao: "roteiro", state: "andamento" });
+    expect(readFileSync(".github/workflows/aprovar-social.yml", "utf8")).toContain("roteiro) cmd=roteiro-ok");
   });
 
   it("an approval shows the time it was scheduled for", () => {

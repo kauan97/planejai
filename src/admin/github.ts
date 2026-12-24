@@ -76,7 +76,7 @@ export async function readQueueFromGitHub(fetchImpl: Fetch, token: string, ref =
 }
 
 /** aprovar: pendente → aprovado. voltar: aprovado (not published yet) → pendente, out of the publishing queue. */
-export type Decision = "aprovar" | "voltar" | "reagendar";
+export type Decision = "aprovar" | "voltar" | "reagendar" | "roteiro";
 
 /** `publishAt`: the time picked in the panel (aprovar: optional, left out keeps the post's own; reagendar: required). */
 export async function dispatchDecision(fetchImpl: Fetch, token: string, id: string, revision: number, acao: Decision, publishAt?: string): Promise<void> {
@@ -93,7 +93,7 @@ export async function dispatchDecision(fetchImpl: Fetch, token: string, id: stri
 export type DecisionRun = { acao: Decision; id: string; revision: number; state: "andamento" | "ok" | "falhou"; url: string; createdAt: string };
 
 export function parseDecisionRun(run: { display_title?: string; status?: string; conclusion?: string | null; html_url?: string; created_at?: string }): DecisionRun | null {
-  const m = /^(aprovar|voltar|reagendar) ([a-z0-9-]+) r(\d+)$/.exec(run.display_title ?? "");
+  const m = /^(aprovar|voltar|reagendar|roteiro) ([a-z0-9-]+) r(\d+)$/.exec(run.display_title ?? "");
   if (!m) return null;
   const state = run.status !== "completed" ? "andamento" : run.conclusion === "success" ? "ok" : "falhou";
   return { acao: m[1] as Decision, id: m[2]!, revision: Number(m[3]), state, url: run.html_url ?? "", createdAt: run.created_at ?? "" };

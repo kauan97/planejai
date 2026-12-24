@@ -4,7 +4,7 @@
  * a window: the first run at or after publishAt, up to GITHUB_DELAY_MINUTES later.
  */
 import type { SocialPost } from "@/social/schema";
-import { RESCHEDULE_TARGET, type Activity } from "./store";
+import { RESCHEDULE_TARGET, SCRIPT_TARGET, type Activity } from "./store";
 
 export const PUBLISH_CRON_MINUTES = [15, 45] as const;
 export const GITHUB_DELAY_MINUTES = 30;
@@ -43,7 +43,11 @@ export function displayStatus(post: SocialPost, decision: Activity | null, openR
     }
     return { label: "Aguardando publicação", tone: "fila", step: 1 };
   }
-  if (decision?.kind === "aprovacao" && decision.revision === post.revision) return { label: "Aprovando…", tone: "andamento", step: 0 };
+  if (post.phase === "roteiro-ok") return { label: "Roteiro aprovado: versão final com a voz do Gemini", tone: "claude", step: 0 };
+  if (decision?.kind === "aprovacao" && decision.revision === post.revision) {
+    return { label: decision.target === SCRIPT_TARGET ? "Aprovando o roteiro…" : "Aprovando…", tone: "andamento", step: 0 };
+  }
   if (openRequests > 0) return { label: "Em ajuste pelo Claude", tone: "claude", step: 0 };
+  if (post.phase === "roteiro") return { label: "Roteiro e imagens: aguardando sua revisão", tone: "revisar", step: 0 };
   return { label: "Aguardando sua revisão", tone: "revisar", step: 0 };
 }

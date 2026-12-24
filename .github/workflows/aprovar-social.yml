@@ -3,6 +3,8 @@
 # sets status aprovado; publicar-social.yml publishes it when publishAt comes (media uploaded by `social stage`).
 # voltar: an approved post not published yet goes back to pendente, out of the publishing queue. Commits only that post.json.
 # reagendar: an approved post not published yet gets the time in quando (required then).
+# roteiro: first review of an automatic reel (docs/desenho-reels-automaticos.md): phase roteiro → roteiro-ok; the
+# Claude's watcher sees it and renders the final version with the Gemini voice.
 # quando (aprovar, optional): the time picked in the approve dialog, written to publishAt. When it is due within 10 minutes
 # ("Publicar agora"), this run starts publicar-social.yml right away instead of waiting for its unreliable cron.
 name: Aprovar ou voltar post do Instagram
@@ -24,7 +26,7 @@ on:
         description: "aprovar ou voltar para revisão"
         required: true
         type: choice
-        options: [aprovar, voltar, reagendar]
+        options: [aprovar, voltar, reagendar, roteiro]
       quando:
         description: "aprovar: horário de publicação (AAAA-MM-DDTHH:MM:00-03:00); vazio mantém o do post.json"
         required: false
@@ -77,6 +79,7 @@ jobs:
           at=()
           case "$ACAO" in
             voltar) cmd=unapprove ;;
+            roteiro) cmd=roteiro-ok ;;
             reagendar) cmd=reschedule; [ -n "$QUANDO" ] || { echo "reagendar sem horário"; exit 1; }; at=(--at "$QUANDO") ;;
             *) cmd=approve; [ -n "$QUANDO" ] && at=(--at "$QUANDO") ;;
           esac
@@ -92,7 +95,7 @@ jobs:
             git config user.name "Orlando Kauan"
             git config user.email "orlandokauan.barros@gmail.com"
             git add "$file"
-            case "$ACAO" in voltar) msg="voltou para revisão" ;; reagendar) msg="com horário novo" ;; *) msg="aprovado" ;; esac
+            case "$ACAO" in voltar) msg="voltou para revisão" ;; roteiro) msg="roteiro aprovado" ;; reagendar) msg="com horário novo" ;; *) msg="aprovado" ;; esac
             git commit -m "social: $ID $msg pelo painel"
             git pull --rebase
             git push

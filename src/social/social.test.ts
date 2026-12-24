@@ -5,7 +5,7 @@ import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publis
 import { ALL_CONTENT_PAGES } from "@/content/pages";
 import { igLinks, igVia } from "./ig-links";
 import { parsePostFile, readQueue, staleLocal } from "./queue";
-import { BIO_LINK, firstCommentProblem, SocialPostSchema, type SocialPost } from "./schema";
+import { backToScriptReview, BIO_LINK, firstCommentProblem, reviewHash, scriptHash, SocialPostSchema, type ReelScript, type SocialPost } from "./schema";
 
 const REEL_PROBE = `Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'video-02.mp4':
   Duration: 00:01:01.44, start: 0.000000, bitrate: 9421 kb/s
@@ -65,6 +65,37 @@ describe("schema", () => {
     expect(SocialPostSchema.safeParse({ ...reel(), video: "../x.mp4" }).success).toBe(false);
     expect(SocialPostSchema.safeParse({ ...reel(), publishAt: "2026-12-20T18:00:00" }).success).toBe(false);
     expect(SocialPostSchema.safeParse({ ...reel(), uploaded: { video: "http://x/v.mp4", cover: `${REL}/c.jpg` } }).success).toBe(false);
+  });
+
+  it("reel automático: roteiro não pode ir para a fila, e a final precisa ser o roteiro aprovado", () => {
+    const script: ReelScript = {
+      lines: [{ id: "hook", text: "Antes de subir a 401, olhe o mapa." }],
+      images: [{ label: "Lagoa da Conceição", credit: "Foto: Fulano / Unsplash" }],
+      sources: [{ label: "NSC, fila de 2/1", url: "https://www.nsctotal.com.br/x", date: "2026-01-02" }],
+    };
+    const { approvedAt: _a, ...pend } = reel();
+    const base = { ...pend, status: "pendente", script };
+    const ok = { hash: scriptHash(script), revision: 1, at: "2026-12-24T10:00:00-03:00" };
+    expect(SocialPostSchema.safeParse({ ...base, phase: "roteiro" }).success).toBe(true);
+    expect(SocialPostSchema.safeParse({ ...reel(), phase: "roteiro", script }).success).toBe(false);
+    expect(SocialPostSchema.safeParse({ ...base, phase: "roteiro-ok" }).success).toBe(false);
+    expect(SocialPostSchema.safeParse({ ...reel(), phase: "roteiro-ok", script, scriptApproved: ok }).success).toBe(false);
+    expect(SocialPostSchema.safeParse({ ...reel(), phase: "final", script, scriptApproved: ok }).success).toBe(true);
+    const edited = { ...script, lines: [{ id: "hook", text: "Outra fala." }] };
+    expect(SocialPostSchema.safeParse({ ...reel(), phase: "final", script: edited, scriptApproved: ok }).success).toBe(false);
+    // fontes corrigidas não mudam o que ele aprovou; fala ou foto mudada volta para a revisão do roteiro
+    expect(scriptHash({ ...script, sources: [{ ...script.sources[0]!, date: "2026-01-03" }] })).toBe(ok.hash);
+    const approved = SocialPostSchema.parse({ ...base, phase: "roteiro-ok", scriptApproved: ok });
+    expect(backToScriptReview(approved)).toBe(approved);
+    const back = backToScriptReview({ ...approved, script: edited });
+    expect(back.phase).toBe("roteiro");
+    expect(back.scriptApproved).toBeUndefined();
+  });
+
+  it("post sem fases mantém o mesmo hash de revisão", () => {
+    const r = reel();
+    expect(reviewHash({ ...r, phase: undefined, script: undefined } as SocialPost)).toBe(reviewHash(r));
+    expect(reviewHash({ ...r, phase: "final" } as SocialPost)).not.toBe(reviewHash(r));
   });
 
   it("exige que o id seja o nome da pasta", () => {

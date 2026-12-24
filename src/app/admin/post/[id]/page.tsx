@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { approvalBlocker, REQUEST_BODY_MAX, requestTargets, SCHEDULE_MAX_DAYS, unapprovalBlocker } from "@/admin/actions";
+import { approvalBlocker, REQUEST_BODY_MAX, requestTargets, SCHEDULE_MAX_DAYS, scriptApprovalBlocker, unapprovalBlocker } from "@/admin/actions";
 import { hashtagCount, postTitle, toBrtInput, TYPE_LABEL, when } from "@/admin/format";
 import { decisionRuns, type DecisionRun } from "@/admin/github";
 import { previewOf, type Preview } from "@/admin/preview";
@@ -8,7 +8,7 @@ import { requireAdmin } from "@/admin/session";
 import { displayStatus, publishWindow } from "@/admin/status";
 import { activityFor, markPostSeen, recentDecision } from "@/admin/store";
 import { buildTimeline } from "@/admin/timeline";
-import { isVideoFile, type SocialPost } from "@/social/schema";
+import { isVideoFile, type ReelScript, type SocialPost } from "@/social/schema";
 import { AdminHeader } from "../../AdminHeader";
 import { H2, Icon } from "../../icons";
 import { Timeline } from "../../Timeline";
@@ -23,6 +23,8 @@ const OK: Record<string, string> = {
   "reagendado-local": "Teste local: horário novo registrado no histórico. Em produção, o GitHub mudaria o post.json.",
   "mesmo-horario": "Esse já é o horário marcado: nada mudou.",
   "aprovado-local": "Teste local: aprovação registrada no histórico. Em produção, o GitHub colocaria o post na fila.",
+  roteiro: "Roteiro e imagens aprovados. O Claude faz a versão final com a voz do Gemini e ela já entra na fila de publicação.",
+  "roteiro-local": "Teste local: aprovação do roteiro registrada no histórico. Em produção, o GitHub passaria o post para a versão final.",
   voltou: "Pedido enviado: em cerca de um minuto o post sai da fila e volta para revisão.",
   "voltou-local": "Teste local: registrado no histórico. Em produção, o GitHub tiraria o post da fila.",
 };
@@ -30,11 +32,49 @@ const ERRO: Record<string, string> = {
   post: "Não achei esse post, ou ele não aceita mais pedidos.",
   pedido: "Escolha onde e escreva o pedido (de 3 a 2.000 caracteres).",
   aprovar: "Não deu para aprovar: recarregue a página e veja o motivo.",
+  roteiro: "Não deu para aprovar o roteiro: recarregue a página e veja o motivo.",
   reagendar: "Não deu para mudar o horário: o post já saiu ou não está na fila. Recarregue a página.",
   horario: `Horário inválido: escolha um horário a partir de agora e até ${SCHEDULE_MAX_DAYS} dias, ou marque "Publicar agora".`,
   voltar: "Não deu para tirar da fila: o post já saiu ou não está na fila. Recarregue a página.",
   github: "O GitHub recusou o pedido. Tente de novo; se repetir, confira o token ADMIN_GITHUB_TOKEN.",
 };
+
+/** The first review of an automatic reel: what the voice says, the photos and where every fact comes from. */
+function ScriptCard({ script }: { script: ReelScript }) {
+  return (
+    <section className="adm-card">
+      <H2 icon="message">Roteiro da voz</H2>
+      <ol className="adm-script">
+        {script.lines.map((l) => (
+          <li key={l.id}>{l.text}</li>
+        ))}
+      </ol>
+      {script.images.length > 0 && (
+        <>
+          <h2 className="adm-h2-gap">Imagens</h2>
+          <ul className="adm-script">
+            {script.images.map((i) => (
+              <li key={i.label}>
+                {i.label} <span className="adm-meta">· {i.credit}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <h2 className="adm-h2-gap">Fontes</h2>
+      <ul className="adm-script">
+        {script.sources.map((src) => (
+          <li key={src.url}>
+            <a href={src.url} target="_blank" rel="noopener">
+              {src.label}
+            </a>{" "}
+            <span className="adm-meta">· {src.date.split("-").reverse().join("/")}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 /** Date and time field of the approve and "Mudar horário" dialogs (Brasília time, src/admin/actions.ts readSchedule). */
 function ScheduleForm({ action, popover, post, now, submit }: { action: string; popover: string; post: SocialPost; now: Date; submit: string }) {
@@ -179,6 +219,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
   const blocker = approvalBlocker(post, post.revision);
   const pendingDecision = status.tone === "andamento";
   const canApprove = post.status === "pendente" && !blocker && !pendingDecision;
+  const canApproveScript = post.phase === "roteiro" && !scriptApprovalBlocker(post, post.revision) && !pendingDecision;
   const canGoBack = post.status === "aprovado" && !unapprovalBlocker(post, post.revision) && !pendingDecision;
   const canRequest = post.status === "pendente" || post.status === "aprovado";
   const win = post.status === "aprovado" || post.status === "pendente" ? publishWindow(post, now) : undefined;
@@ -193,7 +234,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
   return (
     <>
       <AdminHeader current="instagram" />
-      <main className="adm-main" data-bar={canApprove || canGoBack || canRequest ? "true" : undefined}>
+      <main className="adm-main" data-bar={canApprove || canApproveScript || canGoBack || canRequest ? "true" : undefined}>
         <a href="/admin" className="adm-back">
           <Icon name="chevronLeft" size={18} /> Fila
         </a>
@@ -226,14 +267,14 @@ export default async function PostPage({ params, searchParams }: { params: Promi
         )}
         {run && (
           <p className="adm-msg" data-k={run.state === "falhou" ? "erro" : run.state === "ok" ? "ok" : "info"}>
-            GitHub: {run.acao === "voltar" ? "volta para revisão" : run.acao === "reagendar" ? "mudança de horário" : "aprovação"} {RUN_TEXT[run.state]}
+            GitHub: {run.acao === "voltar" ? "volta para revisão" : run.acao === "reagendar" ? "mudança de horário" : run.acao === "roteiro" ? "aprovação do roteiro" : "aprovação"} {RUN_TEXT[run.state]}
             {run.state === "falhou" && " (a revisão pode ter mudado, ou o post já tinha saído)"}.{" "}
             <a href={run.url} target="_blank" rel="noopener">
               Ver execução
             </a>
           </p>
         )}
-        {post.status === "pendente" && blocker && !pendingDecision && (
+        {post.status === "pendente" && blocker && !post.phase?.startsWith("roteiro") && !pendingDecision && (
           <p className="adm-msg" data-k="info">
             Ainda não dá para aprovar: {blocker}.
           </p>
@@ -286,7 +327,10 @@ export default async function PostPage({ params, searchParams }: { params: Promi
 
         <section className="adm-card" aria-label="Mídia">
           <Media post={post} preview={preview} />
+          {post.phase === "roteiro" && <p className="adm-meta">Rascunho com a voz grátis. A versão final sai com a voz do Gemini, com as mesmas falas e imagens.</p>}
         </section>
+
+        {post.script && <ScriptCard script={post.script} />}
 
         <section className="adm-card">
           <H2 icon="message">Legenda</H2>
@@ -358,7 +402,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
         </section>
       </main>
 
-      {(canApprove || canGoBack || canRequest) && (
+      {(canApprove || canApproveScript || canGoBack || canRequest) && (
         <div className="adm-bar">
           {canRequest && (
             <a className="adm-btn adm-secondary" href="#pedir">
@@ -368,6 +412,11 @@ export default async function PostPage({ params, searchParams }: { params: Promi
           {canApprove && (
             <button className="adm-btn adm-approve" type="button" popoverTarget="adm-confirm-aprovar">
               <Icon name="check" /> Aprovar
+            </button>
+          )}
+          {canApproveScript && (
+            <button className="adm-btn adm-approve" type="button" popoverTarget="adm-confirm-roteiro">
+              <Icon name="check" /> Aprovar roteiro e imagens
             </button>
           )}
           {canGoBack && (
@@ -385,6 +434,24 @@ export default async function PostPage({ params, searchParams }: { params: Promi
             <strong>Aprovar a revisão {post.revision}</strong>
           </p>
           <ScheduleForm action="/admin/acoes/aprovar" popover="adm-confirm-aprovar" post={post} now={now} submit="Aprovar" />
+        </div>
+      )}
+      {canApproveScript && (
+        <div id="adm-confirm-roteiro" popover="auto" className="adm-pop adm-confirm" role="dialog" aria-label="Confirmar aprovação do roteiro">
+          <p>
+            <strong>Aprovar o roteiro e as imagens da revisão {post.revision}?</strong>
+          </p>
+          <p className="adm-meta">O Claude grava a voz do Gemini com estas falas e o post entra na fila para sair {when(post.publishAt)}. Dá para tirar da fila depois.</p>
+          <form method="post" action="/admin/acoes/roteiro" className="adm-confirm-actions">
+            <input type="hidden" name="id" value={post.id} />
+            <input type="hidden" name="revision" value={post.revision} />
+            <button className="adm-btn adm-secondary" type="button" popoverTarget="adm-confirm-roteiro" popoverTargetAction="hide">
+              Cancelar
+            </button>
+            <button className="adm-btn adm-approve" type="submit">
+              Aprovar roteiro
+            </button>
+          </form>
         </div>
       )}
       {canGoBack && (

@@ -46,8 +46,20 @@ export function unapprovalBlocker(post: SocialPost, revision: number): string | 
 export function approvalBlocker(post: SocialPost, revision: number): string | null {
   if (post.status === "publicado") return "já foi publicado";
   if (post.status === "aprovado") return "já está aprovado";
+  if (post.phase === "roteiro") return "esta é a versão de roteiro: aprove o roteiro e as imagens";
+  if (post.phase === "roteiro-ok") return "o Claude está fazendo a versão final com a voz do Gemini";
   if (post.revision !== revision) return `o Claude subiu a revisão ${post.revision} depois que você abriu a página`;
   if (!uploadedComplete(post)) return "a mídia ainda não subiu";
+  if (post.contentHash && reviewHash(post) !== post.contentHash) return "o post mudou depois do último stage (o Claude precisa rodar social stage)";
+  return null;
+}
+
+/** Why "Aprovar roteiro e imagens" cannot run (first review of an automatic reel), or null when it can. */
+export function scriptApprovalBlocker(post: SocialPost, revision: number): string | null {
+  if (post.phase !== "roteiro" || !post.script) return "não está na revisão de roteiro";
+  if (post.status !== "pendente") return "não está pendente";
+  if (post.revision !== revision) return `o Claude subiu a revisão ${post.revision} depois que você abriu a página`;
+  if (!uploadedComplete(post)) return "o rascunho ainda não subiu";
   if (post.contentHash && reviewHash(post) !== post.contentHash) return "o post mudou depois do último stage (o Claude precisa rodar social stage)";
   return null;
 }

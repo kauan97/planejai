@@ -6,6 +6,11 @@
  *                                     pendente (preview in /admin). Then commit and push only that post.json.
  * npm run social -- approve <id> [--revision N] [--at <ISO -03:00>]
  *                                   → status aprovado (stages first when run locally). CI: aprovar-social.yml.
+ * npm run social -- roteiro-ok <id> --revision N
+ *                                   → (CI: aprovar-social.yml, acao roteiro) first review of an automatic reel:
+ *                                     phase roteiro → roteiro-ok, the Claude renders the Gemini voice next
+ * npm run social -- final <id> [--nota "..."] → (local) after the Gemini render: checks the script is the approved
+ *                                     one, phase final, stage and approve (docs/desenho-reels-automaticos.md)
  * npm run social -- revisar <id> --local [--nota "..."] → local panel test: a delivery without upload
  * npm run social -- reschedule <id> --at <ISO -03:00> [--revision N] → new time for an approved post (CI: acao reagendar)
  * npm run social -- unapprove <id> [--revision N] → aprovado back to pendente (CI: aprovar-social.yml, acao voltar)
@@ -35,7 +40,7 @@ import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, n
 import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, toIsoOffset } from "./publish";
 import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
-import { firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
+import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, scriptHash, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
 
 const RELEASE_TAG = "social-media";
 const GITHUB_LOGIN = "kauan97";
@@ -213,9 +218,10 @@ async function stage(id: string): Promise<SocialPost> {
     else if (slot === "story" && index !== undefined && stories[index]) stories[index].url = url;
     else (uploaded.images ??= []).push(url);
   }
-  const after = postUrls({ ...entry.post, uploaded, stories } as SocialPost);
   const { error: _e, approvedAt: _a, ...rest } = entry.post;
-  const post = finishRevision(entry, { ...rest, status: "pendente", uploaded, ...(stories.length ? { stories } : {}) } as SocialPost);
+  const reset = backToScriptReview(rest as SocialPost);
+  if (reset.phase !== entry.post.phase) console.log(`  aviso  ${id}: as falas ou as fotos mudaram depois da sua aprovação; volta para a revisão do roteiro`);
+  const post = finishRevision(entry, { ...reset, status: "pendente", uploaded, ...(stories.length ? { stories } : {}) } as SocialPost);
   // The replaced media stays in the release until the post is out: the history shows it next to the new one.
   // `cleanup` deletes every asset of the post (prefix "<id>-") at the end.
   console.log(`Falta o commit e o push de ${entry.file}; a prévia fica em /admin/post/${id}.`);
@@ -305,6 +311,8 @@ async function approve(id: string, now: Date, revision?: number, publishAt?: str
     console.log(`${id}: já estava aprovado (revisão ${entry.post.revision})`);
     return;
   }
+  if (entry.post.phase === "roteiro") throw new Error(`${id}: é a versão de roteiro (voz grátis); aprove o roteiro (roteiro-ok) e o Claude faz a final`);
+  if (entry.post.phase === "roteiro-ok") throw new Error(`${id}: o roteiro foi aprovado e a versão final ainda não saiu (social final)`);
   if (!uploadedComplete(entry.post)) {
     if (inCi()) throw new Error(`${id}: a mídia ainda não subiu (o Claude precisa rodar social stage)`);
     await stage(id);
@@ -322,6 +330,41 @@ async function approve(id: string, now: Date, revision?: number, publishAt?: str
   writePost(entry.file, approved);
   console.log(`${id}: aprovado (revisão ${entry.post.revision}), sai a partir de ${entry.post.publishAt}.`);
   if (Date.parse(entry.post.publishAt) <= now.getTime()) console.log("  aviso  publishAt já passou: sai na próxima rodada do workflow");
+}
+
+/**
+ * "Aprovar roteiro e imagens" in /admin (aprovar-social.yml, acao roteiro): the first review of an automatic reel.
+ * The revision must still be the one he saw; the post stays pendente until `social final`.
+ */
+function approveScript(id: string, now: Date, revision?: number): void {
+  const entry = freshPost(id);
+  const post = entry.post;
+  if (post.phase !== "roteiro" || !post.script) {
+    console.log(`${id}: não está na revisão de roteiro (${post.phase ?? "post sem fases"})`);
+    return;
+  }
+  if (revision !== undefined && revision !== post.revision) throw new Error(`${id}: a revisão aprovada (${revision}) não é mais a atual (${post.revision}); abra o painel de novo`);
+  if (post.contentHash && reviewHash(post) !== post.contentHash) throw new Error(`${id}: o post mudou depois do último stage`);
+  let next = { ...post, phase: "roteiro-ok", scriptApproved: { hash: scriptHash(post.script), revision: post.revision, at: toIsoOffset(now) } } as SocialPost;
+  // He chose it, so it is not a new revision: the hash follows (as in reschedule).
+  if (next.contentHash) next = { ...next, contentHash: reviewHash(next) };
+  writePost(entry.file, next);
+  console.log(`${id}: roteiro e imagens aprovados (revisão ${post.revision}); falta a versão final com a voz Gemini`);
+}
+
+/**
+ * After the Gemini render of an approved script: same lines and photos (scriptHash), phase final, stage (new media,
+ * revision + 1) and approve, so it goes out at publishAt without a second tap (tech lead, 24/12/2026). He can still
+ * take it out of the queue in /admin.
+ */
+async function finalize(id: string, now: Date): Promise<void> {
+  const entry = freshPost(id);
+  const post = entry.post;
+  if (post.phase !== "roteiro-ok" || !post.script || !post.scriptApproved) throw new Error(`${id}: o roteiro não está aprovado (${post.phase ?? "post sem fases"})`);
+  if (post.scriptApproved.hash !== scriptHash(post.script)) throw new Error(`${id}: as falas ou as fotos mudaram depois da aprovação; rode social stage para voltar à revisão do roteiro`);
+  writePost(entry.file, { ...post, phase: "final" } as SocialPost);
+  await stage(id);
+  await approve(id, now);
 }
 
 /**
@@ -601,6 +644,17 @@ async function main(): Promise<number> {
       unapprove(arg, rev);
       return 0;
     }
+    case "roteiro-ok": {
+      if (!arg) throw new Error("uso: social roteiro-ok <id> [--revision N]");
+      const rev = flag("--revision") === undefined ? undefined : Number(flag("--revision"));
+      if (rev !== undefined && !(Number.isInteger(rev) && rev >= 1)) throw new Error("--revision precisa ser um inteiro ≥ 1");
+      approveScript(arg, now, rev);
+      return 0;
+    }
+    case "final":
+      if (!arg) throw new Error("uso: social final <id> [--nota \"o que mudou\"]");
+      await finalize(arg, now);
+      return 0;
     case "cleanup":
       return cleanup(now);
     case "revisar":
@@ -634,7 +688,7 @@ async function main(): Promise<number> {
       return sendReply(id, now);
     }
     default:
-      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
   }
 }
 

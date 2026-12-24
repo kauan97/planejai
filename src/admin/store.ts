@@ -12,6 +12,8 @@ export const LOGIN_MAX_FAILURES = 10;
 
 /** Target of an "aprovacao" row that only changed the time of an approved post ("Mudar horário"). */
 export const RESCHEDULE_TARGET = "Horário";
+/** target of the "aprovacao" activity of the first review of an automatic reel (script and images). */
+export const SCRIPT_TARGET = "Roteiro";
 
 export const ACTIVITY_KINDS = ["alteracao", "aprovacao", "desaprovacao", "criado", "revisao"] as const;
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];

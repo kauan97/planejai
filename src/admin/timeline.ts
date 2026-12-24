@@ -6,7 +6,7 @@
 import type { Change } from "@/social/revision";
 import type { SocialPost } from "@/social/schema";
 import { when } from "./format";
-import { RESCHEDULE_TARGET, type Activity } from "./store";
+import { RESCHEDULE_TARGET, SCRIPT_TARGET, type Activity } from "./store";
 
 export type TimelineActor = "voce" | "claude" | "sistema";
 
@@ -63,7 +63,7 @@ export function buildTimeline(post: SocialPost, activity: Activity[]): TimelineE
     } else if (a.kind === "aprovacao") {
       // body: the publishing time picked in the approve dialog (approvals from before 18/12/2026 have none).
       const at = a.body && !Number.isNaN(Date.parse(a.body)) ? a.body : undefined;
-      const title = a.target === RESCHEDULE_TARGET ? "Você mudou o horário" : `Você aprovou a revisão ${a.revision}`;
+      const title = a.target === RESCHEDULE_TARGET ? "Você mudou o horário" : a.target === SCRIPT_TARGET ? `Você aprovou o roteiro e as imagens da revisão ${a.revision}` : `Você aprovou a revisão ${a.revision}`;
       out.push({ key: `a${a.id}`, at: a.created_at, actor: "voce", title, revision: a.revision, note: at ? `Para sair ${when(at)}` : undefined });
     } else {
       const answered = requests.filter((r) => r.resolved_revision === a.revision);

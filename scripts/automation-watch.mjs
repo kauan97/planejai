@@ -27,6 +27,9 @@ const TICK_MS = 5 * 60_000;
 const POLL_MS = 60 * 60_000;
 /** "Pedidos ao Claude" (/admin/pedidos): read every 10 min; each read is also the heartbeat the panel shows. */
 const TASKS_MS = 10 * 60_000;
+/** Automatic reels (docs/desenho-reels-automaticos.md): produced at 9h for the next day, one per slot. */
+export const REEL_HOURS = [12, 18];
+const PAUTA_MINUTES = 9 * 60;
 /** A post touched this recently is being worked on in another session. */
 const BUSY_MS = 3 * 60 * 60_000;
 
@@ -49,6 +52,32 @@ export function radarSlot(now) {
 
 export function localDay(d) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** The day after, as "YYYY-MM-DD" (local time). */
+export function nextDay(d) {
+  return localDay(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 12));
+}
+
+/**
+ * Reel slots of `day` ("YYYY-MM-DD") with no post yet: a post that is not in erro fills the slot whose hour is the
+ * nearest to its publishAt (Brasília time), so a reel moved to 12h30 by hand still counts.
+ */
+export function missingSlots(posts, day) {
+  const taken = new Set();
+  for (const p of posts) {
+    if (!p || p.status === "erro" || typeof p.publishAt !== "string") continue;
+    const brt = new Date(Date.parse(p.publishAt) - 3 * 3_600_000);
+    if (brt.toISOString().slice(0, 10) !== day) continue;
+    const hour = brt.getUTCHours() + brt.getUTCMinutes() / 60;
+    taken.add(REEL_HOURS.reduce((a, b) => (Math.abs(b - hour) < Math.abs(a - hour) ? b : a)));
+  }
+  return REEL_HOURS.filter((h) => !taken.has(h)).map((h) => `${day}T${String(h).padStart(2, "0")}:00:00-03:00`);
+}
+
+/** Automatic reels whose script he approved in /admin: the Claude renders the Gemini voice (`social final`). */
+export function finalsDue(posts) {
+  return posts.filter((p) => p?.phase === "roteiro-ok" && p.status === "pendente").map((p) => ({ id: p.id, key: `final:${p.id}:${p.revision}` }));
 }
 
 /** Output of `social -- pedidos` → one item per request. */
@@ -134,15 +163,35 @@ function postBusy(id, now) {
   });
 }
 
-/** publishAt of the approved posts on GitHub, read from the copy the last pass synced. */
-function approvedTimes() {
+/** Every post.json on GitHub, read from the copy the last pass synced. */
+function originPosts() {
   const root = join(ORIGIN, "docs/marketing/posts");
   if (!existsSync(root)) return [];
   return readdirSync(root, { recursive: true })
     .filter((f) => String(f).endsWith("post.json"))
     .map((f) => attempt("post.json", () => JSON.parse(readFileSync(join(root, String(f)), "utf8"))))
-    .filter((p) => p?.status === "aprovado" && typeof p.publishAt === "string")
+    .filter(Boolean);
+}
+
+/** publishAt of the approved posts on GitHub. */
+function approvedTimes() {
+  return originPosts()
+    .filter((p) => p.status === "aprovado" && typeof p.publishAt === "string")
     .map((p) => p.publishAt);
+}
+
+/** 9h: the reels of tomorrow still missing (none: nothing to do today). */
+function pautaWork(now) {
+  const tomorrow = nextDay(new Date(now));
+  const slots = missingSlots(originPosts(), tomorrow);
+  if (!slots.length) return [];
+  return [`## PAUTAS: reels de ${tomorrow} (docs/desenho-reels-automaticos.md)`, `Horários vagos: ${slots.join(", ")}`];
+}
+
+/** Scripts he approved, not shown to the Claude yet (another session working on the post waits). */
+function finalWork(state, now) {
+  const seen = new Set(state.seen ?? []);
+  return finalsDue(originPosts()).filter((f) => !seen.has(f.key) && !postBusy(f.id, now));
 }
 
 /** Approved and due posts: GitHub's own schedule runs hours late. The workflow decides again what is really due. */
@@ -239,7 +288,11 @@ function pass(state, now, dry) {
   const taskPoll = dry || now - (state.tasksAt ?? 0) >= TASKS_MS;
   const tasks = taskPoll ? pollTasks(state, false) : [];
   if (taskPoll && !dry) state.tasksAt = now;
-  if (!poll && !round && !seo && !tasks.length) return null;
+  const finals = finalWork(state, now);
+  const pautaDue = minutes >= PAUTA_MINUTES && state.pautaDay !== day;
+  const pautas = pautaDue ? pautaWork(now) : [];
+  if (pautaDue && !pautas.length && !dry) state.pautaDay = day; // tomorrow is already full
+  if (!poll && !round && !seo && !tasks.length && !finals.length && !pautas.length) return null;
 
   const usage = readUsage();
   if (!mayWake(usage)) {
@@ -255,10 +308,12 @@ function pass(state, now, dry) {
   const taskLines = tasks.length
     ? [`## PEDIDOS AO CLAUDE: ${tasks.length} (npm run -s pedidos-claude -- ver <id>)`, ...tasks.map((t) => `#${t.id}${t.deploy ? " [pode publicar]" : ""}: ${t.text}`)]
     : [];
-  const lines = [...taskLines, ...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
+  const finalLines = finals.length ? [`## VERSÃO FINAL: roteiro aprovado no /admin (voz Gemini e social final)`, ...finals.map((f) => f.id)] : [];
+  const lines = [...taskLines, ...finalLines, ...pautas, ...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
   if (dry) return [`Uso semanal: ${usage}%`, ...lines, ...(round ? ["(faria a ronda)"] : []), ...(seo ? ["(faria o SEO)"] : [])];
   if (poll) state.pollAt = now;
-  state.seen = [...work.seen, ...tasks.map((t) => t.key)].slice(-500);
+  state.seen = [...work.seen, ...tasks.map((t) => t.key), ...finals.map((f) => f.key)].slice(-500);
+  if (pautas.length) state.pautaDay = day;
   if (round) state.roundDay = day;
   if (seo) state.seoDay = day;
   return lines.length ? [`Uso semanal: ${usage}%`, ...lines] : null;
