@@ -658,3 +658,4 @@ a.adm-reel-title:hover { text-decoration: underline; }
   .adm-reel-more { grid-column: 1 / -1; }
 }
 .adm-reel-kpis { margin-bottom: 14px; }
+.adm-reel-opens { margin: 0 0 8px; font-size: .9rem; }

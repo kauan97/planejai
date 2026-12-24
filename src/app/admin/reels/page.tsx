@@ -1,4 +1,4 @@
-import { followerDays, reelStats, type ReelStats } from "@/admin/instagram";
+import { followerDays, IG_SOURCES, igTraffic, reelStats, type IgSource, type IgTraffic, type ReelStats } from "@/admin/instagram";
 import { requireAdmin } from "@/admin/session";
 import { AdminHeader } from "../AdminHeader";
 import { H2 } from "../icons";
@@ -101,6 +101,55 @@ function ReelRow({ r, best, sharedDay }: { r: ReelStats; best: boolean; sharedDa
   );
 }
 
+const SOURCE_LABEL: Record<IgSource, string> = {
+  bio: "Bio (home)",
+  ig: "Lista da /ig",
+  story: "Story com link direto",
+  outros: "Outros links ig-",
+};
+
+/** Instagram on the site, whatever the reel: how /ig is reached and what each entry brings. */
+function SiteFromInstagram({ t }: { t: IgTraffic }) {
+  const opens = t.opens.app + t.opens.typed + t.opens.tagged;
+  const rows = IG_SOURCES.filter((k) => k === "bio" || k === "ig" || Object.values(t.bySource[k]).some((v) => v > 0));
+  return (
+    <section className="adm-card">
+      <H2 icon="users">
+        Do Instagram no site<span className="adm-h2-note">últimos {t.days} dias</span>
+      </H2>
+      <p className="adm-reel-opens">
+        /ig aberta <strong>{num(opens)}</strong> {opens === 1 ? "vez" : "vezes"}: {num(t.opens.app)} pelo app do Instagram (stories) · {num(t.opens.typed)} digitado
+        (comentário ou legenda)
+        {t.opens.tagged ? ` · ${num(t.opens.tagged)} por link marcado` : ""}
+      </p>
+      <table className="adm-table">
+        <thead>
+          <tr>
+            <th>Entrada</th>
+            <th>Visitas a guia</th>
+            <th>Inícios</th>
+            <th>Roteiros</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((k) => (
+            <tr key={k}>
+              <td>{SOURCE_LABEL[k]}</td>
+              <td>{k === "bio" ? "–" : num(t.bySource[k].guides)}</td>
+              <td>{num(t.bySource[k].starts)}</td>
+              <td>{num(t.bySource[k].trips)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="adm-meta">
+        A bio leva à home: ali só contam inícios e roteiros. A lista da /ig marca o post de cada guia, e é ela que preenche a coluna &ldquo;Site&rdquo; de
+        cada reel.
+      </p>
+    </section>
+  );
+}
+
 export default async function Reels({ searchParams }: { searchParams: Promise<{ ordem?: string }> }) {
   const env = await requireAdmin();
   const q = await searchParams;
@@ -117,7 +166,7 @@ export default async function Reels({ searchParams }: { searchParams: Promise<{ 
       </>
     );
   }
-  const [reels, days] = await Promise.all([reelStats(env.DB), followerDays(env.DB)]);
+  const [reels, days, traffic] = await Promise.all([reelStats(env.DB), followerDays(env.DB), igTraffic(env.DB)]);
   const sorted = [...reels].sort((a, b) => ORDERS[order].by(b) - ORDERS[order].by(a));
   const withFollowers = days.filter((d) => d.followers !== null);
   const last = withFollowers.at(-1);
@@ -194,6 +243,8 @@ export default async function Reels({ searchParams }: { searchParams: Promise<{ 
                 <LineChart points={points} series={[{ name: "Seguidores", color: "var(--serie-1)" }]} label="Seguidores por dia" />
               </section>
             )}
+
+            <SiteFromInstagram t={traffic} />
 
             <section className="adm-card">
               <H2 icon="play">Cada reel</H2>

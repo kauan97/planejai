@@ -99,3 +99,48 @@ export async function reelStats(db: D1Db, limit = 30): Promise<ReelStats[]> {
     };
   });
 }
+
+/** Where a visit from Instagram entered (24/12/2026): the bio holds the domain root; /ig is for stories and comments. */
+export type IgSource = "bio" | "ig" | "story" | "outros";
+export const IG_SOURCES: readonly IgSource[] = ["bio", "ig", "story", "outros"];
+/** The Instagram app's own referrers, and the old `?via=ig` / `?via=instagram` of the bio: visits that came through the bio. */
+const APP_VIAS = new Set(["l.instagram.com", "instagram.com", "m.instagram.com", "lm.instagram.com", "ig", "instagram"]);
+
+export function igSource(via: string): IgSource | null {
+  if (via.startsWith("ig-bio-")) return "ig";
+  if (via.startsWith("ig-story-")) return "story";
+  if (via.startsWith("ig-")) return "outros";
+  return APP_VIAS.has(via) ? "bio" : null;
+}
+
+export type IgTraffic = {
+  days: number;
+  /** Openings of /ig by how the tab arrived: from the Instagram app (story stickers), typed (comments, captions) or a tagged link. */
+  opens: { app: number; typed: number; tagged: number };
+  /** Guide visits (only counted for `ig-` vias), form starts and itineraries per entry. */
+  bySource: Record<IgSource, { guides: number; starts: number; trips: number }>;
+};
+
+/** Instagram on the site over the last `days` days (anonymous daily counts of the events table). */
+export async function igTraffic(db: D1Db, days = 28): Promise<IgTraffic> {
+  const rows = await all<{ event: string; via: string; n: number }>(
+    db,
+    "SELECT event, via, SUM(n) AS n FROM events WHERE event IN ('ig', 'guia', 'inicio', 'roteiro') AND day >= date('now', ?) GROUP BY event, via",
+    `-${days - 1} days`,
+  );
+  const bySource = Object.fromEntries(IG_SOURCES.map((s) => [s, { guides: 0, starts: 0, trips: 0 }])) as IgTraffic["bySource"];
+  const opens = { app: 0, typed: 0, tagged: 0 };
+  for (const r of rows) {
+    if (r.event === "ig") {
+      if (r.via === "direto") opens.typed += r.n;
+      else if (APP_VIAS.has(r.via)) opens.app += r.n;
+      else opens.tagged += r.n;
+      continue;
+    }
+    const src = igSource(r.via);
+    if (!src) continue;
+    const key = r.event === "guia" ? "guides" : r.event === "inicio" ? "starts" : "trips";
+    bySource[src][key] += r.n;
+  }
+  return { days, opens, bySource };
+}

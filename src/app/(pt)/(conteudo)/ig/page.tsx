@@ -4,9 +4,10 @@ import { toolRobots } from "@/app/site";
 import { areaName, guideCities, hubPath } from "@/content/pages";
 import { igVia } from "@/social/ig-links";
 import s from "../../(app)/prototipo.module.css";
+import { IG_OPEN_SCRIPT } from "./open-script";
 import { loadIgLinks } from "./source";
 
-// The fixed link in the Instagram bio (19/12/2026). The newest post comes first: people arrive from the post they just saw. noindex, follow and out of the sitemap: a list of links with no
+// The page with each post's guide (19/12/2026); since 24/12/2026 linked from comments, captions and story stickers, the bio holds the domain root. The newest post comes first: people arrive from the post they just saw. noindex, follow and out of the sitemap: a list of links with no
 // search of its own (SEO guardrail), rendered per request so a reel appears as soon as it is published.
 export const metadata: Metadata = {
   title: "Links do Instagram",
@@ -24,6 +25,7 @@ export default async function IgLinksPage() {
   const via = igVia("hub");
   return (
     <article className={`${s.guideNarrow} ${s.contentPage}`}>
+      <script dangerouslySetInnerHTML={{ __html: IG_OPEN_SCRIPT }} />
       <h1 className={s.contentH1}>Links do Instagram</h1>
       <p className={s.lead}>O guia de cada post do @roteiro_sc, do mais novo para o mais antigo.</p>
 

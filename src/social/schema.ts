@@ -213,8 +213,8 @@ export function mediaDone(post: SocialPost): boolean {
 }
 
 /**
- * The fixed bio link (19/12/2026). Links in comments are plain text on Instagram, so the first comment points to the
- * bio and spells the address out for whoever types it (tech lead, 21/12/2026).
+ * The /ig page with each post's guide. Since 24/12/2026 the bio holds only the domain root, so /ig goes in comments,
+ * captions and story link stickers; links in comments are plain text on Instagram, so the first comment spells it out.
  */
 export const BIO_LINK = "roteirosc.com.br/ig";
 /** Our handle: a mention in our own first comment is a tap to the profile (tech lead, 24/12/2026). */
@@ -226,8 +226,8 @@ export const PROFILE_HANDLE = "@roteiro_sc";
  */
 export function firstCommentProblem(post: SocialPost): string | undefined {
   if (post.status === "publicado") return undefined;
-  if (!post.firstComment) return `falta o firstComment com o link da bio (${BIO_LINK})`;
-  if (!post.firstComment.includes(BIO_LINK)) return `o firstComment precisa ter o link da bio (${BIO_LINK})`;
+  if (!post.firstComment) return `falta o firstComment com o link da /ig (${BIO_LINK})`;
+  if (!post.firstComment.includes(BIO_LINK)) return `o firstComment precisa ter o link da /ig (${BIO_LINK})`;
   if (!post.firstComment.includes(PROFILE_HANDLE)) return `o firstComment precisa ter o ${PROFILE_HANDLE} (link para o perfil)`;
   if (!post.link) return "falta o link (guia listado no /ig)";
   return undefined;

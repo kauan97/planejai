@@ -71,7 +71,7 @@ O tech lead só revisa e aprova. O Claude prepara o post, e o GitHub Actions pub
   "caption": "Primeira linha com o que as pessoas buscam…",
   "publishAt": "2026-12-22T18:00:00-03:00",
   "aiLabel": true,
-  "firstComment": "📍 Guia completo e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nQual dos 3 você não sabia? Responde 1, 2 ou 3 👇",
+  "firstComment": "📍 Guia completo e roteiro grátis: roteirosc.com.br/ig\n\nQual dos 3 você não sabia? Responde 1, 2 ou 3 👇",
   "link": { "path": "/destinos/florianopolis/dicas", "label": "Dicas de Floripa" },
   "video": "video-03-exemplo.mp4",
   "cover": "video-03-exemplo-capa.jpg",

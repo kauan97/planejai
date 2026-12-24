@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { igVia } from "@/social/ig-links";
-import { followerDays, reelStats } from "./instagram";
+import { followerDays, igSource, igTraffic, reelStats } from "./instagram";
 import { testD1 } from "./test-d1";
 
 const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10);
@@ -52,5 +52,32 @@ describe("reels performance in /admin", () => {
     const db = testD1();
     expect(await reelStats(db)).toEqual([]);
     expect(await followerDays(db)).toEqual([]);
+  });
+});
+
+describe("Instagram on the site (24/12/2026: bio with the domain root, /ig for stories and comments)", () => {
+  it("sorts each via into bio, /ig, story or other ig- links, and ignores the rest", () => {
+    expect(igSource("l.instagram.com")).toBe("bio");
+    expect(igSource("ig")).toBe("bio");
+    expect(igSource("ig-bio-video-06-tpa-bombinhas")).toBe("ig");
+    expect(igSource("ig-story-tpa")).toBe("story");
+    expect(igSource("ig-reel-beto-carrero")).toBe("outros");
+    expect(igSource("google.com")).toBeNull();
+    expect(igSource("direto")).toBeNull();
+  });
+
+  it("counts /ig openings by arrival and the funnel per entry over the period", async () => {
+    const db = testD1();
+    db.sql.exec(`INSERT INTO events (day, event, destino, via, n) VALUES
+      ('${day(0)}', 'ig', '-', 'l.instagram.com', 5), ('${day(-1)}', 'ig', '-', 'direto', 2), ('${day(0)}', 'ig', '-', 'ig-story-tpa', 1),
+      ('${day(0)}', 'guia', 'bombinhas', 'ig-bio-video-06-tpa-bombinhas', 4), ('${day(0)}', 'inicio', 'bombinhas', 'ig-bio-video-06-tpa-bombinhas', 2),
+      ('${day(0)}', 'roteiro', 'bombinhas', 'ig-bio-video-06-tpa-bombinhas', 1), ('${day(0)}', 'inicio', '-', 'l.instagram.com', 3),
+      ('${day(0)}', 'roteiro', '-', 'l.instagram.com', 2), ('${day(0)}', 'guia', 'bombinhas', 'ig-story-tpa', 1),
+      ('${day(0)}', 'inicio', '-', 'google.com', 50), ('${day(-40)}', 'inicio', '-', 'l.instagram.com', 9)`);
+    const t = await igTraffic(db);
+    expect(t.opens).toEqual({ app: 5, typed: 2, tagged: 1 });
+    expect(t.bySource.ig).toEqual({ guides: 4, starts: 2, trips: 1 });
+    expect(t.bySource.bio).toEqual({ guides: 0, starts: 3, trips: 2 });
+    expect(t.bySource.story).toEqual({ guides: 1, starts: 0, trips: 0 });
   });
 });

@@ -79,6 +79,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 24/12/2026 (7): bio só com a raiz do domínio e contagem da /ig (no ar, deploy 3755e324)
+- Decisão do tech lead: a bio do Instagram leva a `roteirosc.com.br`, sem parâmetro e sem outro link. A `roteirosc.com.br/ig` vai nos comentários, nas legendas e, principalmente, no sticker de link dos stories. Atualizados o CLAUDE.md (regra da bio), a pauta de reels (CTA e 1º comentário sem "link na bio"), o exemplo do desenho de publicação e as mensagens do `social stage`.
+- Efeito na medição: quem vem pela bio chega com origem `l.instagram.com` (referência do navegador do Instagram), sem saber de qual reel. A coluna "Site" do `/admin/reels` só conta quem entra por um guia da /ig (story, comentário, legenda).
+- Contagem da /ig: evento anônimo `ig` (uma vez por aba, `ig/open-script.ts`, inline só nessa página, nada com `?interno=1`) com a origem da aba: `l.instagram.com` = app do Instagram (stories), `direto` = digitado de comentário ou legenda. No `/admin/reels`, o bloco "Do Instagram no site" (28 dias) mostra as aberturas da /ig e, por entrada (bio, lista da /ig, story com link direto), visitas a guia, inícios e roteiros.
+
 ### 24/12/2026 (6): e-mail do responsável obrigatório no cadastro (no ar)
 
 - Pedido do tech lead: o campo "Seu e-mail ou WhatsApp" virou "Seu e-mail", obrigatório no navegador e no servidor,

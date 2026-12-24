@@ -53,6 +53,7 @@ describe("booking clicks", () => {
   it("a guide visit from Instagram keeps only the page slug as detail (15/12/2026)", () => {
     expect(readEvent({ e: "guia", destino: "florianopolis", via: "ig-vento", d: "guia-lado-da-ilha-vento" }, H, "roteirosc.com.br")).toEqual({ event: "guia", destino: "florianopolis", via: "ig-vento", detail: "guia-lado-da-ilha-vento", rid: null, guide: null, visitor: null, step: null, secs: null, summary: null, places: [] });
     expect(readEvent({ e: "guia", d: "Fulano" }, H, "roteirosc.com.br")?.detail).toBeNull();
+    expect(readEvent({ e: "ig", via: "l.instagram.com" }, H, "roteirosc.com.br")).toMatchObject({ event: "ig", destino: "-", via: "l.instagram.com", detail: null, visitor: null });
     // WhatsApp tap (23/12/2026): only where the button was, never free text.
     expect(readEvent({ e: "whatsapp", d: "guia" }, H, "roteirosc.com.br")?.detail).toBe("guia");
     expect(readEvent({ e: "whatsapp", d: "5548999990000" }, H, "roteirosc.com.br")?.detail).toBeNull();
