@@ -6,7 +6,7 @@
   "firstComment": "📍 Dicas de Floripa e roteiro grátis: link na bio (roteirosc.com.br/ig)\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, vai de Ingleses, Jurerê ou Campeche? 👇",
   "status": "pendente",
   "revision": 3,
-  "contentHash": "f3913d6b686f1287",
+  "contentHash": "7bd17a2e66cc6730",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-86285228-video-16-fila-sc401.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-c3ac89e9-video-16-fila-sc401-capa.jpg"
@@ -15,7 +15,7 @@
     "path": "/destinos/florianopolis/dicas",
     "label": "Dicas para viajar a Florianópolis"
   },
-  "phase": "roteiro",
+  "phase": "roteiro-ok",
   "script": {
     "lines": [
       {
@@ -74,5 +74,10 @@
   "type": "reel",
   "video": "video-16-fila-sc401.mp4",
   "cover": "video-16-fila-sc401-capa.jpg",
-  "shareToFeed": true
+  "shareToFeed": true,
+  "scriptApproved": {
+    "hash": "e9178491caeb9dec",
+    "revision": 3,
+    "at": "2026-12-24T09:17:22-03:00"
+  }
 }
