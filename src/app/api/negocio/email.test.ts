@@ -3,7 +3,7 @@ import { approvedMail, itineraryLink, mayMail, receivedMail, sendMail } from "./
 import { mailBlocker, mailFor, mailLabel, readMailForm } from "@/admin/business-mail";
 import type { BusinessRow } from "@/admin/business";
 
-const who = { nome: "Refúgio Chalés", tipo: "hospedagem", contato_nome: "Ana Souza", contato: "ana@exemplo.com" };
+const who = { nome: "Refúgio Chalés", tipo: "hospedagem", destino: "bombinhas", contato_nome: "Ana Souza", contato: "ana@exemplo.com" };
 const okFetch = async () => ({ ok: true, status: 200 });
 
 describe("e-mails of 'Cadastre seu negócio' (23/12/2026)", () => {
@@ -34,6 +34,12 @@ describe("e-mails of 'Cadastre seu negócio' (23/12/2026)", () => {
     expect(body.reply_to).toBe("contato@roteirosc.com.br");
     expect(body.to).toEqual(["ana@exemplo.com"]);
     expect(String(body.from)).toContain("Roteiro SC");
+    expect(body.attachments).toBeUndefined();
+    await sendMail(approvedMail(who, "https://roteirosc.com.br/roteiro?x=1", { base64: "AAAA", filename: "roteiro-sc.jpg" }), { RESEND_API_KEY: "k" }, "roteirosc.com.br", async (_u, init) => {
+      body = JSON.parse(String(init.body));
+      return { ok: true, status: 200 };
+    });
+    expect(body.attachments).toEqual([{ filename: "roteiro-sc.jpg", content: "AAAA", content_id: "roteiro-print" }]);
   });
 
   it("the texts: first name, lodging priority said, no price, the link in the approval", () => {
@@ -41,12 +47,19 @@ describe("e-mails of 'Cadastre seu negócio' (23/12/2026)", () => {
     expect(r.subject).toBe("Recebemos o cadastro de Refúgio Chalés");
     expect(r.text).toContain("Olá, Ana!");
     expect(r.text).toContain("aparece primeiro");
+    expect(r.text).not.toMatch(/parceir/i);
     expect(receivedMail({ ...who, tipo: "restaurante" }).text).not.toContain("aparece primeiro");
     const link = itineraryLink("https://roteirosc.com.br/roteiro?destino=bombinhas&hosp=refugio-chales")!;
     expect(link).toContain("via=negocio");
     const a = approvedMail(who, link);
     expect(a.text).toContain(link);
-    expect(a.html).toContain(`<a href="${link.replace(/&/g, "&amp;")}">`);
+    expect(a.html).toContain(`<a href="${link.replace(/&/g, "&amp;")}"`);
+    expect(a.subject).toBe("Refúgio Chalés já está no Roteiro SC 🎉");
+    expect(a.text).toContain("em Bombinhas");
+    // Without a print, no broken image; with one, inline (cid) and sent as an attachment.
+    expect(a.html).not.toContain("cid:");
+    const withPrint = approvedMail(who, link, { base64: "AAAA", filename: "roteiro-sc.jpg" });
+    expect(withPrint.html).toContain('src="cid:roteiro-print"');
     expect(receivedMail({ ...who, nome: "<b>x</b>" }).html).not.toContain("<b>x</b>");
   });
 

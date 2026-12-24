@@ -7,12 +7,14 @@ import { z } from "zod";
 import { hoursProblem, siteLink } from "./fields";
 import { DESTINATION_IDS } from "@/data/destinations";
 import { fromThisSite } from "../evento/event";
-import { ACCESS, BEACH_DISTANCE, BUSINESS_OFFERS, BUSINESS_TYPES, doesTours, doesTransfer, hasPhotos, isRental, offersFor } from "./offers";
+import { ACCESS, asksCadastur, BEACH_DISTANCE, BUSINESS_OFFERS, BUSINESS_TYPES, doesTours, doesTransfer, hasPhotos, isRental, offersFor } from "./offers";
 import { tourOptions } from "./tours";
 
 export { BUSINESS_OFFERS, BUSINESS_TYPES, CROSS_OFFERS, doesTransfer, GENERAL_OFFERS, offersFor, RENTAL_OFFERS, TRANSFER_OFFERS } from "./offers";
 
 export const BUSINESS_PRICE = ["economico", "conforto", "luxo"] as const;
+const CADASTUR = /^[0-9./-]{6,30}$/;
+
 /** Above this many submissions in a day the route answers 429: a flood never fills the free D1. */
 export const BUSINESS_DAILY_MAX = 40;
 
@@ -122,6 +124,16 @@ export const BusinessForm = z
       .string()
       .transform(digits)
       .refine((s) => PHONE.test(s), "WhatsApp com DDD, só números"),
+    /** "Pode mostrar este WhatsApp no roteiro" (24/12/2026): only an inn's number is ever shown, and only with this. */
+    whatsapp_publico: z.boolean().optional().transform((v) => v === true),
+    /** Optional; a seal once we find it in the open register, never a condition to appear. */
+    cadastur: z
+      .string()
+      .max(40)
+      .optional()
+      .nullable()
+      .transform((v) => (v ?? "").replace(/\s+/g, "") || null)
+      .refine((v) => v === null || CADASTUR.test(v), "número do Cadastur, só números, pontos, barras e traços"),
     horarios: optionalLine(300).refine((v) => !hoursProblem(v ?? undefined), "horário, sem e-mail nem link"),
     faixa: z.enum(BUSINESS_PRICE).optional().nullable().transform((v) => v ?? null),
     oferece: z.array(z.enum(BUSINESS_OFFERS)).max(BUSINESS_OFFERS.length).optional().transform((v) => [...new Set(v ?? [])]),
@@ -171,6 +183,8 @@ export const BusinessForm = z
       praia: isRental(f.tipo) ? f.praia : null,
       acesso: isRental(f.tipo) ? f.acesso : null,
       fotos_direitos: hasPhotos(f.tipo) && f.fotos_direitos,
+      whatsapp_publico: f.tipo === "hospedagem" && f.whatsapp_publico,
+      cadastur: asksCadastur(f.tipo) ? f.cadastur : null,
       rotas: doesTransfer(f.tipo, f.oferece) ? f.rotas : null,
       passeios: doesTours(f.tipo, f.oferece) ? f.passeios.filter((id) => tourOptions(f.destino).some((t) => t.id === id)) : [],
       passeios_outros: doesTours(f.tipo, f.oferece) ? f.passeios_outros : null,
@@ -186,8 +200,8 @@ export function readBusiness(body: unknown, headers: Headers, siteHost: string):
 }
 
 export const BUSINESS_INSERT =
-  "INSERT INTO business_submissions (created_at, destino, tipo, nome, endereco, site, whatsapp, horarios, faixa, oferece, descricao, contato_nome, contato, cep, numero, complemento, booking_url, airbnb_url, rotas, passeios, passeios_outros, capacidade, quartos, banheiros, vagas, estadia_min, praia, fotos, fotos_direitos_at, acesso, consent_at) " +
-  "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28, CASE WHEN ?28 IS NULL THEN NULL ELSE ?1 END, ?29, ?1)";
+  "INSERT INTO business_submissions (created_at, destino, tipo, nome, endereco, site, whatsapp, horarios, faixa, oferece, descricao, contato_nome, contato, cep, numero, complemento, booking_url, airbnb_url, rotas, passeios, passeios_outros, capacidade, quartos, banheiros, vagas, estadia_min, praia, fotos, fotos_direitos_at, acesso, consent_at, whatsapp_publico, cadastur) " +
+  "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28, CASE WHEN ?28 IS NULL THEN NULL ELSE ?1 END, ?29, ?1, ?30, ?31)";
 export const BUSINESS_TODAY = "SELECT COUNT(*) AS n FROM business_submissions WHERE created_at >= ?1";
 /** Photos stored today: past BUSINESS_PHOTOS_DAILY_MAX a flood never fills the free R2 (10 GB). */
 export const BUSINESS_PHOTOS_TODAY = "SELECT COALESCE(SUM(json_array_length(fotos)), 0) AS n FROM business_submissions WHERE created_at >= ?1 AND fotos IS NOT NULL";
@@ -201,5 +215,5 @@ export const BUSINESS_PRUNE = [
 /** `photos`: the R2 keys already stored for this submission (none: null in the column). */
 export function insertValues(f: BusinessForm, now: Date, photos: readonly string[] = []): unknown[] {
   return [now.toISOString(), f.destino, f.tipo, f.nome, f.endereco, f.site, f.whatsapp, f.horarios, f.faixa, f.oferece.join(",") || null, f.descricao, f.contato_nome, f.contato, f.cep, f.numero, f.complemento, f.booking, f.airbnb, f.rotas, f.passeios.join(",") || null, f.passeios_outros,
-    f.capacidade, f.quartos, f.banheiros, f.vagas, f.estadia_min, f.praia, photos.length ? JSON.stringify(photos) : null, f.acesso];
+    f.capacidade, f.quartos, f.banheiros, f.vagas, f.estadia_min, f.praia, photos.length ? JSON.stringify(photos) : null, f.acesso, f.tipo === "hospedagem" ? (f.whatsapp_publico ? 1 : 0) : null, f.cadastur];
 }

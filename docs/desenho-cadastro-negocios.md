@@ -96,11 +96,19 @@ temporada" em passeio, "Horário de atendimento" em transfer.
    páginas dele confirmam o lugar. No ranking, hospedagem cadastrada vem primeiro (ver Princípios).
    O site do cadastro e o link do anúncio podem vir errados (o primeiro cadastro trouxe o Airbnb de outro anúncio e
    o Instagram sem o "_"): confira na bio do Instagram. Na dúvida sobre se o lugar existe ou está aberto, não entra.
+   Hospedagem ganha também o cartão de "Onde ficar" ([desenho-hospedagem-cadastrada.md](desenho-hospedagem-cadastrada.md),
+   24/12/2026): `kind` (`inn` para `hospedagem`, `rental` para `temporada`), `offers` (só o que o dono marcou: pet,
+   crianças, acessível, estacionamento, café), `whatsapp` só com `whatsapp_publico = 1` e nunca em `rental`, `listing`
+   (anúncio conferido), `photo` (a melhor foto do cadastro com direitos marcados, 320×240 em `public/negocios/<id>.webp`)
+   e `cadastur` só depois de achar o número na base aberta do MTur (selo, nunca condição).
 3. Gravar os fatos informados no arquivo de sempre (horário em `opening_hours`, pet, estrutura), com a fonte
    "informado pelo estabelecimento" e a data do envio.
 4. Uma linha em `data/<destino>/business-info.json` (`id`, `submission`, `informed_at`, `checked_at`), depois
    `npm run data:validate` e `npm run data:runtime`.
 5. Depois do deploy, gravar no D1 remoto o `roteiro_link` do cadastro: um roteiro em `https://roteirosc.com.br/roteiro`
-   que usa o lugar (`hosp=<id>` na hospedagem; `inclui`/`fixo` nos outros tipos), conferido aberto na tela. O botão
-   "Enviar e-mail de aprovação" aparece no painel e o tech lead decide quando enviar (`docs/desenho-emails-negocios.md`).
+   em que o lugar aparece como um viajante comum o veria. Na hospedagem, **sem `hosp`**: um grupo que cabe nela e
+   `#stay-<id>` no fim, que abre o Resumo no cartão; nos outros tipos, `inclui`/`fixo`. Conferido aberto na tela.
+   Depois, o print do e-mail: `node scripts/business-print.mjs --id=<envio> --stay=<id> --url="/roteiro?..." --upload`
+   (com `npm run dev` rodando; `--stop=<id>` nos outros tipos), conferido antes de subir. O botão "Enviar e-mail de
+   aprovação" aparece no painel e o tech lead decide quando enviar (`docs/desenho-emails-negocios.md`).
 6. Falar com o responsável, se preciso, pelo contato do painel.

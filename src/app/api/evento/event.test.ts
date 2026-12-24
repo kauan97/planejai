@@ -74,3 +74,11 @@ describe("fromThisSite", () => {
     expect(fromThisSite(new Headers({ origin: "https://roteirosc.com.br" }), "roteirosc.com.br")).toBe(true);
   });
 });
+
+describe("registered lodging card events", () => {
+  const H = new Headers({ origin: "https://roteirosc.com.br", "user-agent": "Mozilla/5.0" });
+  it("keeps which card was shown or tapped, and nothing else", () => {
+    for (const d of ["refugio-chales-exibida", "refugio-chales-whatsapp", "refugio-chales-anuncio", "refugio-chales-ficar"]) expect(readEvent({ e: "cadastrada", destino: "bombinhas", d }, H, "roteirosc.com.br")?.detail).toBe(d);
+    for (const d of ["refugio-chales", "refugio-chales-ligou", "Refugio-exibida", "a b-exibida"]) expect(readEvent({ e: "cadastrada", destino: "bombinhas", d }, H, "roteirosc.com.br")?.detail).toBeNull();
+  });
+});

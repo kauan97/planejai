@@ -16,7 +16,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Destination } from "../data/destinations";
-import { AirportRoutesFile, AirportsFile, BorderRoutesFile, BORDER_ROUTES_FILE, BorderNoticesFile, BORDER_NOTICES_FILE, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, BeachStructureFile, BEACH_STRUCTURE_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, BUSINESS_INFO_FILE, BusinessInfoFile, PICKS_FILE, PicksFile, pickKind, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
+import { AirportRoutesFile, AirportsFile, BorderRoutesFile, BORDER_ROUTES_FILE, BorderNoticesFile, BORDER_NOTICES_FILE, DeonibusFile, OriginsFile, OvertureFile, OVERTURE_FILE, FoursquareFile, FOURSQUARE_FILE, ClosedOverridesFile, CLOSED_OVERRIDES_FILE, OutsideTownFile, OUTSIDE_TOWN_FILE, BeachStructureFile, BEACH_STRUCTURE_FILE, SpanishFile, SPANISH_FILE, EXPERIENCES_FILE, TOURS_FILE, ToursFile, ExperiencesFile, CURATED_CUISINE_FILE, CuratedCuisineFile, REPUTATION_FILE, ReputationFile, BUSINESS_INFO_FILE, BusinessInfoFile, PICKS_FILE, PicksFile, pickKind, OWNER_OFFERS, DEAD_SITES_FILE, DeadSitesFile, Candidate, ClimateMonth, NeighborhoodCandidate, Photo, PlaceDraft, StockPhotos, CANDIDATES_DIR, DRAFTS_DIR, NEIGHBORHOOD_CANDIDATES_FILE } from "../data/schemas";
 import { isPresentable } from "./quality";
 import { isTwin, lodgingExamples, promotedMeals, regionOf } from "../data/import/overture";
 import { haversine } from "../data/import/origins";
@@ -94,6 +94,18 @@ export const RuntimePhoto = Photo.pick({ url: true, width: true, height: true, p
 });
 export type RuntimePhoto = z.infer<typeof RuntimePhoto>;
 
+/** A registered lodging's card (an owner pick): the place itself stays in `places.lodging`. */
+export const RuntimeStay = z.object({
+  id: z.string(),
+  kind: z.enum(["inn", "rental"]),
+  offers: z.array(z.enum(OWNER_OFFERS)),
+  whatsapp: z.string().optional(),
+  listing: z.string().optional(),
+  photo: z.object({ src: z.string(), width: z.number(), height: z.number(), alt: z.string() }).optional(),
+  cadastur: z.boolean().optional(),
+});
+export type RuntimeStay = z.infer<typeof RuntimeStay>;
+
 export const RuntimeData = z.object({
   places: z.record(Candidate.shape.kind, z.array(RuntimePlace)),
   neighborhoods: z.array(NeighborhoodCandidate.pick({ id: true, name: true, region: true, geo: true })),
@@ -106,6 +118,8 @@ export const RuntimeData = z.object({
    * [id, name, lat, lng, region, neighborhood, cuisine, why]
    */
   sweets: z.array(z.tuple([z.string(), z.string(), z.number(), z.number(), z.string().nullable(), z.string().nullable(), z.enum(["ice_cream", "acai", "coffee_shop"]), z.string().nullable()])).default([]),
+  /** The card of a registered lodging (docs/desenho-hospedagem-cadastrada.md): what picks.json says of its owner. */
+  stays: z.array(RuntimeStay).default([]),
 });
 export type RuntimeData = z.infer<typeof RuntimeData>;
 
@@ -444,8 +458,13 @@ export function buildRuntime(destination: Pick<Destination, "dataDir">): Runtime
           curated.get(p.id)?.why ?? null,
         ])
     : [];
+  const stays: RuntimeStay[] = picksOf(dir)
+    .flatMap((p) => (p.owner && (places.lodging ?? []).some((l) => l.id === p.id) ? [{ ...p.owner, id: p.id }] : []))
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
+    .map(({ id, kind, offers, whatsapp, listing, photo, cadastur }) => ({ id, kind, offers, ...(whatsapp ? { whatsapp } : {}), ...(listing ? { listing } : {}), ...(photo ? { photo } : {}), ...(cadastur ? { cadastur: true } : {}) }));
   return {
     sweets,
+    stays,
     places: places as RuntimeData["places"],
     neighborhoods: byId(neighborhoods),
     climate: ClimateMonth.array().parse(readJson(join(dir, "climate.json"))),

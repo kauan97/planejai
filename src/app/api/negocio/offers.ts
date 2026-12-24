@@ -8,6 +8,8 @@ export const PHOTO_TYPES = ["hospedagem", "temporada"] as const;
 export const hasPhotos = (tipo: string) => (PHOTO_TYPES as readonly string[]).includes(tipo);
 /** "Casa ou apartamento de temporada" (22/12/2026, tech lead: owners who let their own houses). */
 export const isRental = (tipo: string) => tipo === "temporada";
+/** Who may give a Cadastur number: lodging, tour and transfer companies (the register's own activities, 24/12/2026). */
+export const asksCadastur = (tipo: string) => tipo === "hospedagem" || tipo === "passeio" || tipo === "transfer";
 /** Walking distance to the beach, in bands: what a family weighs first in a holiday house. */
 export const BEACH_DISTANCE = ["100", "300", "800", "longe"] as const;
 /** How the car and the stroller reach the house (travel-critic, 22/12/2026): hillside houses are common in Bombinhas. */

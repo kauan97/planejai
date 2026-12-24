@@ -427,6 +427,8 @@ function validatePicks(dir: string, candidateIds: Set<string> | null, issues: Is
       if (owners.get(p.id) !== p.owner.submission) bad(p.id, `precisa da linha do envio ${p.owner.submission} em ${BUSINESS_INFO_FILE}`);
       if (!ok.has(p.id) && !weak.has(p.id)) bad(p.id, `precisa de "ok" ou "weak" em ${REPUTATION_FILE}`);
       if (closed.has(p.id)) bad(p.id, "consta como fechado");
+      // The card's photo is served from public/: it must be there, at the size the card reserves (no layout shift).
+      if (p.owner.photo && !existsSync(join(process.cwd(), "public", p.owner.photo.src))) bad(p.id, `foto ${p.owner.photo.src} não está em public/`);
       continue;
     }
     if (p.fsq_id !== undefined) {

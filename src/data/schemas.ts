@@ -871,6 +871,8 @@ export const BUSINESS_INFO_FILE = "business-info.json";
  * house's own pages that show it exists; `capacity` (guests) comes from one of them and keeps bigger parties off it.
  */
 export const OWNER_STREET_MAX_M = 300;
+/** What an owner may tick in "Cadastre seu negócio" that the lodging card uses (the form's GENERAL_OFFERS). */
+export const OWNER_OFFERS = ["pet", "criancas", "acessivel", "estacionamento", "cafe"] as const;
 export const OwnerPick = z
   .object({
     submission: z.number().int().positive(),
@@ -879,8 +881,24 @@ export const OwnerPick = z
     geo: Geo,
     capacity: z.number().int().min(1).max(40).optional(),
     sources: z.array(Source.extend({ ref: z.url() })).min(1),
+    /**
+     * The card in "Onde ficar" (docs/desenho-hospedagem-cadastrada.md, 24/12/2026). `kind`: an inn or hotel ("inn",
+     * "hospedagem" in the form) or a house let by its owner ("rental", "temporada"). `offers`: only what the owner
+     * ticked; a box left blank means "we do not know". `whatsapp` only when the owner allowed it on the screen
+     * (`whatsapp_public`), never for a rental; `listing` is the Airbnb or Booking page the owner gave. `photo` is a
+     * file in public/negocios/ from a photo whose rights the owner granted. `cadastur` is a seal, checked in the open
+     * register of the Ministério do Turismo, never a condition to appear.
+     */
+    kind: z.enum(["inn", "rental"]),
+    offers: z.array(z.enum(OWNER_OFFERS)).default([]),
+    whatsapp: z.string().regex(/^55\d{10,11}$/, "WhatsApp com 55 e DDD, só dígitos").optional(),
+    listing: z.url().optional(),
+    photo: z.object({ src: z.string().regex(/^\/negocios\/[a-z0-9-]+\.(webp|jpg)$/), width: z.number().int().positive(), height: z.number().int().positive(), alt: z.string().min(5) }).strict().optional(),
+    cadastur: z.object({ number: z.string().regex(/^[0-9.\/-]{6,30}$/), checked_at: IsoDate }).strict().optional(),
   })
-  .strict();
+  .strict()
+  .refine((o) => o.kind === "inn" || !o.whatsapp, { message: "casa de temporada nunca mostra WhatsApp" })
+  .refine((o) => o.whatsapp || o.listing, { message: "sem WhatsApp autorizado nem anúncio: o cartão não tem botão" });
 export const Pick = z
   .object({
     id: Slug,

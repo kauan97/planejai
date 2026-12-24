@@ -39,7 +39,16 @@
      "ref": "https://airbnb.com/h/quarto-cabana-no-centro-de-bombinhas",
      "fetched_at": "2026-12-23"
     }
-   ]
+   ],
+   "kind": "inn",
+   "offers": [],
+   "listing": "https://airbnb.com/h/quarto-cabana-no-centro-de-bombinhas",
+   "photo": {
+    "src": "/negocios/refugio-chales.webp",
+    "width": 320,
+    "height": 240,
+    "alt": "Fachada do chalé de madeira do Refúgio Chalés"
+   }
   }
  }
 ]

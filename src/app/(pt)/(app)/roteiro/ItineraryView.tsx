@@ -112,6 +112,7 @@ import s from "../prototipo.module.css";
 import { FlipCard } from "./FlipCard";
 import { isStroll } from "@/prototype/registry";
 import { PendingContext, ReplaceContext } from "./replace";
+import { RegisteredStays } from "./RegisteredStay";
 import { normalizeSearch, originalFor } from "./original-trip";
 import { GuidesContext, tripGuides } from "./guides";
 import { DayNav, type DayNavItem } from "./DayNav";
@@ -1349,6 +1350,12 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
           .getElementById(window.location.hash.slice(1))
           ?.scrollIntoView({ block: "start" }),
       );
+    }
+    // The approval e-mail's link (#stay-<id>, 24/12/2026): Resumo opens and the business sees its own card.
+    const hash = decodeURIComponent(window.location.hash.slice(1));
+    if (hash.startsWith("stay-") || COLLAPSIBLE.includes(hash)) {
+      openSection(hash.startsWith("stay-") ? "resumo" : hash);
+      setTimeout(() => document.getElementById(hash)?.closest("article, section")?.scrollIntoView({ block: "center" }), 300);
     }
     return () => document.removeEventListener("click", onClick, true);
   }, [openDay, openSection]);
@@ -3136,6 +3143,21 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                     )}
                   </p>
                 )}
+                {/* Registered lodgings on top of the booking buttons (24/12/2026); nothing at all when none fits. */}
+                <RegisteredStays
+                  cards={itinerary.registered}
+                  destino={destino}
+                  neighborhoodName={(id) => destinationData(destino).neighborhoods.find((n) => n.id === id)?.name ?? null}
+                  trip={{
+                    city: destination.name,
+                    adultos: trip.adultos,
+                    criancas: trip.criancas,
+                    dates: trip.inicio && itinerary.days.length ? { from: itinerary.days[0]!.date, to: itinerary.days.at(-1)!.date } : null,
+                    month: T.months[(itinerary.days[0] ? Number(itinerary.days[0].date.slice(5, 7)) : trip.mes) - 1] ?? "",
+                  }}
+                  needs={{ pet: trip.pet, mobilidade: trip.mobilidade, kids: trip.criancas.length > 0 }}
+                  tripKey={`${version.id}|${trip.dias}|${trip.de ?? ""}|${trip.adultos}|${trip.criancas.join(".")}`}
+                />
                 {itinerary.ownLodging ? (
                   <p
                     className={`${s.small} ${s.savedBadge}`}

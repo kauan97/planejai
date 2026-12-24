@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
-import { ACCESS, BEACH_DISTANCE, doesTours, doesTransfer, hasPhotos, isRental, offersFor, type Offer } from "@/app/api/negocio/offers";
+import { ACCESS, asksCadastur, BEACH_DISTANCE, doesTours, doesTransfer, hasPhotos, isRental, offersFor, type Offer } from "@/app/api/negocio/offers";
 import { hoursProblem, siteLink } from "@/app/api/negocio/fields";
 import { PHOTO_BYTES_MAX, PHOTO_MAX, PHOTO_QUALITY, PHOTO_SIDE } from "@/app/api/negocio/photos";
 import type { TourOption } from "@/app/api/negocio/tours";
@@ -531,6 +531,9 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
       airbnb: text("airbnb") || undefined,
       site: text("site") || undefined,
       whatsapp: text("whatsapp"),
+      whatsapp_publico: tipo === "hospedagem" && data.get("whatsapp_publico") === "on",
+      // Only what a Cadastur number is made of; a stray word is dropped rather than blocking the whole form.
+      cadastur: asksCadastur(tipo) ? /^[0-9./-]{6,30}$/.test(text("cadastur").replace(/\s+/g, "")) ? text("cadastur").replace(/\s+/g, "") : undefined : undefined,
       horarios: text("horarios") || undefined,
       faixa: text("faixa") || undefined,
       oferece: data.getAll("oferece").map(String),
@@ -756,7 +759,25 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
             {...aria("whatsapp")}
           />
           {hint("whatsapp")}
+          {tipo === "hospedagem" && (
+            <label className={s.bizCheck}>
+              <input type="checkbox" name="whatsapp_publico" />
+              <span>Pode mostrar este WhatsApp no roteiro, para os viajantes chamarem vocês direto. Ele fica visível para quem vê o roteiro.</span>
+            </label>
+          )}
         </div>
+
+        {asksCadastur(tipo) && (
+          <div className={s.field}>
+            <label className={s.label} htmlFor={f("cadastur")}>
+              Número do Cadastur <span className={s.muted}>(opcional)</span>
+            </label>
+            <input className={s.input} id={f("cadastur")} name="cadastur" inputMode="numeric" maxLength={30} autoComplete="off" placeholder="Ex.: 12.345678.10.0001-2" />
+            <p className={`${s.tiny} ${s.muted}`} style={{ margin: 0 }}>
+              Conferimos na base do Ministério do Turismo e mostramos o selo. Sem ele, o negócio aparece do mesmo jeito.
+            </p>
+          </div>
+        )}
 
         {showTours && (
           <fieldset className={s.bizChecks}>

@@ -204,7 +204,10 @@ export function buildCombo(t: TripParams, chosen: Version | null, options: Build
       ...it1,
       dateChoice: whole.choice,
       days,
-      lodging: [...it1.lodging, ...it2.lodging],
+      // "Vou ficar aqui" sets one base for the whole trip, not for two cities yet: the registered ones stay first
+      // in each city's list, with their tag, as before the card.
+      lodging: [...it1.registered.map((r) => r.place), ...it1.lodging, ...it2.registered.map((r) => r.place), ...it2.lodging],
+      registered: [],
       departure: it2.departure,
       notices: [...it1.notices, ...it2.notices.filter((n) => !it1.notices.some((m) => m.id === n.id))],
       warnings: [...it1.warnings, ...it2.warnings],

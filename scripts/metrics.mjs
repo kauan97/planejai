@@ -119,6 +119,22 @@ console.log("\nNegócios cadastrados, por origem (28 dias):");
 if (businesses.length === 0) console.log("  nenhum ainda");
 else for (const r of businesses) console.log(`  ${r.via.padEnd(24)} ${r.n}`);
 
+// Registered lodgings' cards (event "cadastrada", 24/12/2026, docs/desenho-hospedagem-cadastrada.md): how often each card
+// was shown (once per tab and trip) and which button was tapped. The number to tell the owner.
+const stays = run(`SELECT detail, SUM(n) AS n FROM clicks WHERE detail GLOB '*-exibida' OR detail GLOB '*-whatsapp' OR detail GLOB '*-anuncio' OR detail GLOB '*-ficar' GROUP BY detail`).filter((r) => !/^(hospedagem|voo|onibus|passeio|carro|esim|seguro)-/.test(r.detail));
+const stays28 = new Map(run(`SELECT detail, SUM(n) AS n FROM clicks WHERE day >= date('now','-28 day') AND (detail GLOB '*-exibida' OR detail GLOB '*-whatsapp' OR detail GLOB '*-anuncio' OR detail GLOB '*-ficar') GROUP BY detail`).map((r) => [r.detail, r.n]));
+console.log("\nHospedagens cadastradas (28 dias | desde o início): exibida, WhatsApp, anúncio, \"Vou ficar aqui\"");
+const byStay = new Map();
+for (const r of stays) {
+  const [, id, action] = r.detail.match(/^(.+)-(exibida|whatsapp|anuncio|ficar)$/) ?? [];
+  if (!id) continue;
+  const row = byStay.get(id) ?? {};
+  row[action] = `${stays28.get(r.detail) ?? 0} | ${r.n}`;
+  byStay.set(id, row);
+}
+if (byStay.size === 0) console.log("  nenhuma exibição ainda");
+else for (const [id, row] of byStay) console.log(`  ${id.padEnd(26)} ${["exibida", "whatsapp", "anuncio", "ficar"].map((a) => `${a}: ${row[a] ?? "0 | 0"}`).join("  ")}`);
+
 // Core Web Vitals in the field (table vitals, 16/12/2026): p75 per page type and device in 28 days, the number Google
 // ranks by, and the share of page loads within Google's "good". The p75 is the upper bound of its bucket ("≤ 2500").
 // Targets (CLAUDE.md): LCP < 2000 ms, INP < 200 ms, CLS < 0.05.

@@ -27,7 +27,9 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     expect(v[0]).toBe("2026-12-21T12:00:00.000Z");
     expect(v[9]).toBe("pet,cafe");
     expect(v.slice(13, 21)).toEqual(["88215000", "100", null, null, null, null, null, null]);
-    expect(v.slice(21)).toEqual([null, null, null, null, null, null, null, null]);
+    expect(v.slice(21, 29)).toEqual([null, null, null, null, null, null, null, null]);
+    // A pousada (hospedagem) without the box: the number is never shown; no Cadastur given.
+    expect(v.slice(29)).toEqual([f.tipo === "hospedagem" ? 0 : null, null]);
   });
   it("the business WhatsApp is required (22/12/2026)", () => {
     expect(BusinessForm.safeParse({ ...ok, whatsapp: undefined }).success).toBe(false);
@@ -133,7 +135,9 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     it("guests, bedrooms and bathrooms are required, the rest optional", () => {
       const f = BusinessForm.parse({ ...house, vagas: "2", estadia_min: "3", praia: "300", acesso: "terra", airbnb: "airbnb.com.br/rooms/9?x=1" });
       expect(f).toMatchObject({ capacidade: 8, quartos: 3, banheiros: 2, vagas: 2, estadia_min: 3, praia: "300", airbnb: "https://airbnb.com.br/rooms/9" });
-      expect(insertValues(f, new Date()).slice(21)).toEqual([8, 3, 2, 2, 3, "300", null, "terra"]);
+      expect(insertValues(f, new Date()).slice(21, 29)).toEqual([8, 3, 2, 2, 3, "300", null, "terra"]);
+      // A house let by its owner: never a WhatsApp on the card, no Cadastur asked.
+      expect(insertValues(f, new Date()).slice(29)).toEqual([null, null]);
       expect(BusinessForm.safeParse({ ...house, capacidade: undefined }).success).toBe(false);
       expect(BusinessForm.safeParse({ ...house, quartos: "" }).success).toBe(false);
       expect(BusinessForm.safeParse({ ...house, banheiros: "0" }).success).toBe(false);
@@ -156,7 +160,18 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     });
     it("the photo keys go in the row as a JSON array", () => {
       const v = insertValues(BusinessForm.parse(house), new Date(), ["negocios/x/1.jpg"]);
-      expect(v.at(-2)).toBe('["negocios/x/1.jpg"]');
+      expect(v.at(-4)).toBe('["negocios/x/1.jpg"]');
     });
+  });
+});
+
+describe("the registered card's fields (24/12/2026)", () => {
+  const inn = { tipo: "hospedagem", nome: "Pousada Teste", destino: "bombinhas", endereco: "Rua A, Bombas", cep: "88215-000", numero: "10", whatsapp: "(47) 99999-0000", contato_nome: "Ana", contato: "ana@exemplo.com", consentimento: true };
+  it("the WhatsApp is on the card only when the inn allows it; a Cadastur number is kept only for who has one", () => {
+    const yes = BusinessForm.parse({ ...inn, whatsapp_publico: true, cadastur: " 12.345678.10.0001-2 " });
+    expect(insertValues(yes, new Date()).slice(29)).toEqual([1, "12.345678.10.0001-2"]);
+    expect(BusinessForm.safeParse({ ...inn, cadastur: "não sei" }).success).toBe(false);
+    const bar = BusinessForm.parse({ ...inn, tipo: "bar", whatsapp_publico: true, cadastur: "12.345678.10.0001-2" });
+    expect(insertValues(bar, new Date()).slice(29)).toEqual([null, null]);
   });
 });

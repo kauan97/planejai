@@ -79,6 +79,16 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 24/12/2026 (8): hospedagem cadastrada recomendada no roteiro, e-mail de aprovação com print e barra do roteiro mais baixa
+- Decisão do tech lead: o caso comum é o viajante **sem reserva**, e a pousada cadastrada precisa ser recomendada a ele, não só servir de base para quem já reservou (`hosp`). Desenho aprovado em [desenho-hospedagem-cadastrada.md](desenho-hospedagem-cadastrada.md): cartão aberto acima dos botões de reserva, na região da base ou a até 5 km de estrada dela, no máximo 2, ordem sorteada por roteiro e estável ao recarregar. Não passa por cima de evitar, só de barco, capacidade, categoria, pet e acessibilidade (caixa em branco = não sabemos = não aparece).
+- Analisado e descartado do prompt trazido de outra sessão: "parceira" (confunde com afiliado, CDC/CONAR), só no bairro-base, casas fora do escopo (tiraria o próprio Refúgio Chalés), lista começando vazia, painel e cadastro novos (já existem). Aproveitados: mensagem pronta do WhatsApp, "Não paga para aparecer aqui", "Por que esta?" só com dados nossos, filtros de pet e acessibilidade, Cadastur (aqui só como selo).
+- Antes: o chalé só aparecia na versão "Sossego em Zimbros" e, mesmo assim, dentro do acordeão. Depois: aparece em todas as versões de um casal sem preferência, "a 4 km da base do roteiro".
+- WhatsApp no cartão só com a caixa "Pode mostrar este WhatsApp no roteiro" (desmarcada por padrão, ux-critic: o número pode ser pessoal) e nunca em casa de temporada. O Refúgio Chalés se cadastrou antes da caixa: o cartão dele abre o anúncio do Airbnb até ele autorizar.
+- Medição: evento `cadastrada` (`<id>-exibida|whatsapp|anuncio|ficar`) na tabela `clicks` e bloco no `npm run metrics`. O `utm_campaign` à parte não entrou: a `via` já carrega a campanha.
+- E-mail de aprovação: textos do `copywriter`, botão "Ver o roteiro" e o print do app embutido (`scripts/business-print.mjs`, R2 `negocios/print/<envio>.jpg`, contorno laranja no cartão do dono). O link do e-mail deixa de usar `hosp` e termina em `#stay-<id>`, que abre o Resumo no cartão. Nada de "já está ganhando visibilidade": no dia da aprovação não há exibição medida; o número real pode ir num 2º e-mail.
+- Pedido do tech lead no meio da entrega: a barra "Baixar PDF / Compartilhar" tomava ~1/6 da tela do celular. Botões de 52 → 44 px, menos margem, e a dica do PDF só depois do 1º toque.
+- Viagem de duas cidades fica sem cartão (o "Vou ficar aqui" ainda não sabe escolher a cidade).
+
 ### 24/12/2026 (7): bio só com a raiz do domínio e contagem da /ig (no ar, deploy 3755e324)
 - Decisão do tech lead: a bio do Instagram leva a `roteirosc.com.br`, sem parâmetro e sem outro link. A `roteirosc.com.br/ig` vai nos comentários, nas legendas e, principalmente, no sticker de link dos stories. Atualizados o CLAUDE.md (regra da bio), a pauta de reels (CTA e 1º comentário sem "link na bio"), o exemplo do desenho de publicação e as mensagens do `social stage`.
 - Efeito na medição: quem vem pela bio chega com origem `l.instagram.com` (referência do navegador do Instagram), sem saber de qual reel. A coluna "Site" do `/admin/reels` só conta quem entra por um guia da /ig (story, comentário, legenda).

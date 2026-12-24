@@ -16,6 +16,8 @@ const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternal
 
 /** The event as stored, or null when the request is not a counted step from this site. */
 /** Booking clicks by type and program ("hospedagem-booking"): which offers people use. */
+/** A registered lodging's card (docs/desenho-hospedagem-cadastrada.md): shown, or which button was tapped. */
+export const REGISTERED_DETAIL = /^[a-z0-9]+(-[a-z0-9]+){0,8}-(exibida|whatsapp|anuncio|ficar)$/;
 export const CLICK_UPSERT = "INSERT INTO clicks (day, detail, destino, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, detail, destino) DO UPDATE SET n = n + 1";
 
 /** "null" (a sandboxed frame, a file) or garbage is another site, not a 500 (audit, 24/12/2026). */
@@ -74,6 +76,8 @@ export function readEvent(body: unknown, headers: Headers, siteHost: string): Re
           : e === "guia" && /^guia-[a-z0-9-]{2,60}$/.test(d)
             ? d
             : e === "whatsapp" && (CONTACT_PLACES as readonly string[]).includes(d)
+            ? d
+            : e === "cadastrada" && REGISTERED_DETAIL.test(d)
             ? d
             : (e === "quiz" && /^pergunta-[1-9]$/.test(d)) || (e === "escolha" && /^versao-[1-4]$/.test(d))
             ? d

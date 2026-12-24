@@ -13,7 +13,7 @@
  * "personalizar" (24/12/2026): Personalizar was opened on an itinerary; the first time stamps trips.personalized_at.
  * "ig" (24/12/2026): the /ig page was opened (ig/open-script.ts), with where the tab came from: stories and comments.
  */
-export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "pdf-app", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal", "guia", "salvar", "negocio", "whatsapp", "personalizar", "ig"] as const;
+export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "pdf-app", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal", "guia", "salvar", "negocio", "whatsapp", "personalizar", "ig", "cadastrada"] as const;
 export type TrackEvent = (typeof EVENTS)[number];
 
 /** sessionStorage key: the last guide or place page opened in this tab (GuideReads), sent with "roteiro" (23/12/2026). */

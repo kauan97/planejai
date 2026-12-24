@@ -25,6 +25,9 @@ export type BusinessRow = {
   airbnb_url: string | null;
   site: string | null;
   whatsapp: string | null;
+  /** 1: the owner allows the number on the itinerary card; 0: not; null: before 24/12/2026 or not a lodging. */
+  whatsapp_publico?: number | null;
+  cadastur?: string | null;
   horarios: string | null;
   faixa: string | null;
   oferece: string | null;

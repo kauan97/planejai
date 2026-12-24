@@ -151,6 +151,9 @@ const SCREENS = [
     timeout: 30000,
     act: async (p) => p.evaluate(() => document.getElementById("resumo")?.scrollIntoView({ block: "start" })),
   },
+  // Registered lodging's card (24/12/2026): a couple in Bombinhas, opened by the approval e-mail's #stay- link.
+  { name: "roteiro-cadastrada", path: "/roteiro?destino=bombinhas&de=3550308&adultos=2&dias=4&mes=1#stay-refugio-chales", ready: "article[aria-labelledby^=stay-]", timeout: 30000 },
+  { name: "roteiro-cadastrada-es", path: "/es/roteiro?destino=bombinhas&de=3550308&adultos=2&dias=4&mes=1#stay-refugio-chales", ready: "article[aria-labelledby^=stay-]", timeout: 30000 },
   { name: "roteiro-urubici", path: `/roteiro?${URUBICI}`, ready: "[id^=parada-]", timeout: 30000 },
   // Serra, second base (12/12/2026): the wineries of São Joaquim and the day trip that comes in by itself.
   { name: "sugestoes-recomende", path: "/planejar/sugestoes?rec=1&de=4113700&dias=5&mes=6&orcamento=4000&categoria=economico&lugares=gastronomy,nature", ready: "a[href*='/roteiro']", timeout: 25000 },

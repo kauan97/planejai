@@ -8,6 +8,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Segmento | % | Pontos | O que mais falta |
 |---|---|---|---|
+| 24/12/2026 | Sem mudança de nota | Hospedagem cadastrada vira cartão aberto em "Onde ficar" (região da base ou até 5 km), com WhatsApp autorizado ou anúncio, "Vou ficar aqui" e exibição e cliques medidos; e-mail de aprovação com o print do app. Parcerias seguem em 0,5 até o primeiro contato medido por um cartão |
 | 23/12/2026 | Sem mudança de nota | Primeiro negócio cadastrado (Refúgio Chalés, Bombinhas) entra nos dados, com o selo e a casa do cadastro sem registro aberto no `picks.json`. Parcerias passam de 0,5 para 1 quando ele estiver no ar (falta deploy) |
 | 23/12/2026 | Sem mudança de nota | Painel conta pessoas além de roteiros (código de visitante de 30 dias), gráfico de linhas por hora ou dia, filtro por data e destino, Roteiros por pessoa. Mede melhor os critérios de validação (40% e 15–25%, agora por pessoa no segundo), mas não muda nenhum: dependem de deploy e amostra |
 | 23/12/2026 | Sem mudança de nota | Funil por pessoa com tempo por etapa e cliques de reserva por segmento e empresa no /admin (local). Mede por pessoa o critério "15–25% baixa ou compartilha o PDF", sem mudar a nota. |

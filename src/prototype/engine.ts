@@ -5,7 +5,7 @@
  */
 import type { ClimateMonth, RegionId } from "../data/schemas";
 import { DESTINATIONS, FULL_DAY_IDS, LISTED_IDS } from "../data/destinations";
-import type { RuntimePlace as Candidate } from "./runtime";
+import type { RuntimePlace as Candidate, RuntimeStay } from "./runtime";
 import { haversineKm } from "./cities";
 import { isFastFoodChain } from "./quality";
 import { borderRoute, DEFAULT_ORIGIN, holidayCountryOf, localOriginName, normalizeOriginId, originById, type Airport, type Origin } from "./origins";
@@ -90,6 +90,10 @@ const isHighSeason = (month: number) => (D.destination.highSeason as readonly nu
 const strongSun = (month: number) => [11, 12, 1, 2, 3].includes(month);
 /** A short walk from the beach for the ice cream tip. */
 const SWEET_KM = 1.2;
+/** A registered lodging outside the base's region is still suggested up to this road distance (24/12/2026). */
+export const REGISTERED_NEAR_KM = 5;
+/** At most this many registered lodgings' cards per version. */
+export const REGISTERED_MAX = 2;
 /** Without a car, how far (straight line) a local driver is worth it for one sight. */
 const GUIDED_KM = 8;
 /** Older travelers on a slow pace: a tasting only this close to the lodging (straight line). */
@@ -586,6 +590,31 @@ function stayNear(t: TripParams, archetypes: Archetype[]): { archetype: Archetyp
   return best ? { archetype: { id: `perto-${best.n.id}`, title: "", base: best.n.id, pitch: "", score: () => 0 }, names: namesOf(best.covered) } : null;
 }
 
+/** FNV-1a of a string: the seed of a trip's own order of registered lodgings. */
+function seedOf(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/** The registered lodgings' cards of a version (see Itinerary.registered). */
+export function registeredStays(t: TripParams, version: Version, baseGeo: LatLng, allowed: (p: Candidate) => boolean): Itinerary["registered"] {
+  const seed = `${destinoOf(t)}|${t.de ?? ""}|${t.dias}|${t.adultos}|${t.criancas.join(",")}|${version.id}`;
+  return D.places.lodging
+    .flatMap((place) => {
+      const stay = D.stays.get(place.id);
+      if (!stay || !allowed(place)) return [];
+      if (t.pet && !stay.offers.includes("pet")) return [];
+      if (t.mobilidade && !stay.offers.includes("acessivel")) return [];
+      const road = haversineKm(baseGeo, place.geo) * D.destination.roadFactor;
+      const sameRegion = place.region === version.region;
+      if (!sameRegion && road > REGISTERED_NEAR_KM) return [];
+      return [{ place, stay, km: sameRegion ? null : Math.max(1, Math.round(road)) }];
+    })
+    .sort((a, b) => seedOf(`${seed}|${a.place.id}`) - seedOf(`${seed}|${b.place.id}`) || (a.place.id < b.place.id ? -1 : 1))
+    .slice(0, REGISTERED_MAX);
+}
+
 export function buildVersions(t: TripParams): Version[] {
   use(t);
   const ready = ARCHETYPES[destinoOf(t)];
@@ -863,6 +892,11 @@ export type Itinerary = {
   travel: TravelTimes;
   /** The traveler's own lodging ("Já tenho reserva"), when it is the base of the trip. */
   ownLodging: Candidate | null;
+  /**
+   * Registered lodgings suggested on top of "Onde ficar" (docs/desenho-hospedagem-cadastrada.md): up to
+   * REGISTERED_MAX, never with an own booking. `km`: road km from the base, when it is outside the base's region.
+   */
+  registered: { place: Candidate; stay: RuntimeStay; km: number | null }[];
   /** Lodging neighborhood center: origin of the day and point for the weather forecast. */
   baseGeo: LatLng;
   climate: ClimateMonth | null;
@@ -2675,7 +2709,12 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     (p) => p.region === version.region,
     (p) => neighborsOf(version.region).includes(p.region ?? ""),
   ];
-  const lodging = steps.map((inArea) => rankLodging(D.places.lodging.filter((p) => inArea(p) && ofCategory(p)))).find((l) => l.length) ?? [];
+  // Registered lodgings (tech lead, 24/12/2026): a card above the booking buttons, in the base's region or a short
+  // drive from it; never past avoid, a boat-only place, capacity, category, a pet or a mobility need the owner did not
+  // tick. Several fit: an order of their own for each trip (stable on reload), never by clicks or by who came first.
+  const cards = ownLodging ? [] : registeredStays(t, version, versionBase.geo, (p) => !avoided(p) && !isBoatOnly(p.geo) && fits(p) && ofCategory(p));
+  const shown = new Set(cards.map((r) => r.place.id));
+  const lodging = steps.map((inArea) => rankLodging(D.places.lodging.filter((p) => inArea(p) && ofCategory(p) && !shown.has(p.id)))).find((l) => l.length) ?? [];
   if (!lodging.length) warnings.push(X.warnings.noLodging(categoryLabel(version.category, L), version.baseName));
   // Urubici without a car (50-profile eval, 04/12/2026): the trip is built, but it has to say how it works.
   if (D.destination.transport.car === "required" && (version.local === "public_transit" || version.local === "walk_bike" || version.local === "ride_hailing")) warnings.unshift(X.warnings.noCar(D.destination.shortName));
@@ -2783,7 +2822,7 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
     else if (at >= 21 * 60) days[0].tips.unshift(X.travelTimes.lateCheckIn);
     if (at < 11 * 60) days[0].tips.unshift(X.travelTimes.earlyCheckIn);
   }
-  return { version, days, lodging, arrivalLegs: arrival, departure, travel: timed.travel, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, notices, warnings, requested: [...placedIds], unplaced };
+  return { version, days, lodging, registered: cards, arrivalLegs: arrival, departure, travel: timed.travel, ownLodging, baseGeo: base.geo, climate, dateChoice: choice, windNote, seasonNote, notices, warnings, requested: [...placedIds], unplaced };
 }
 
 function beachWhy(t: TripParams, p: Candidate, region: RegionId, windFrom: string | null, date: string): string[] {

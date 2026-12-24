@@ -156,8 +156,10 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
             <a href={contactHref(r.whatsapp)} target="_blank" rel="noopener noreferrer">
               {r.whatsapp}
             </a>
+            {r.whatsapp_publico === 1 ? " · pode aparecer no roteiro" : r.whatsapp_publico === 0 ? " · não mostrar no roteiro" : null}
           </li>
         )}
+        {r.cadastur && <li>Cadastur: {r.cadastur} (conferir na base aberta antes do selo)</li>}
         <li>
           Responsável:{" "}
           {r.contato ? (

@@ -55,6 +55,7 @@ export function Actions({
   const [copying, setCopying] = useState(false);
   const shareBtn = useRef<HTMLButtonElement>(null);
   const [menu, setMenu] = useState(false);
+  const [printTried, setPrintTried] = useState(false);
   const [preparing, setPreparing] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [waUrl, setWaUrl] = useState<string | null>(null);
@@ -77,6 +78,7 @@ export function Actions({
   // Short link + QR code first (max ~1.5 s), then the print dialog once the layout has painted.
   const printPdf = async () => {
     if (preparing) return;
+    setPrintTried(true);
     track("pdf", destinoNow());
     const app = inAppBrowser(navigator.userAgent);
     if (app) {
@@ -147,7 +149,7 @@ export function Actions({
   };
 
   return (
-    <div className={s.actions}>
+    <div className={`${s.actions} ${s.itineraryActions}`}>
       {/* The code request starts when the finger touches the button (product-critic, 06/12/2026): by the click it is
           usually there, so the print dialog opens almost at once (Safari is touchy about a late print()). */}
       <button
@@ -209,7 +211,13 @@ export function Actions({
           </div>
         )}
       </div>
-      <p className={s.printHint}>{A.printHint}</p>
+      {/* Only after the first tap (tech lead, 24/12/2026: the bar hid the itinerary): there when they come back from the
+          print dialog, which is when "Salvar como PDF" is the help they need. */}
+      {printTried && (
+        <p className={s.printHint} role="status">
+          {A.printHint}
+        </p>
+      )}
       {/* A sheet over the page, not an inline note: the inline one went unnoticed (tech lead, 20/12/2026). */}
       {inApp &&
         createPortal(

@@ -9,7 +9,7 @@ type D1 = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise
 type Ctx = { waitUntil(p: Promise<unknown>): void };
 
 /** "Recebemos o seu cadastro", after the answer went out; the outcome goes to the row for /admin/negocios. */
-async function mailReceived(db: D1, env: MailEnv, host: string, id: number, form: { nome: string; tipo: string; contato_nome: string; contato: string }): Promise<void> {
+async function mailReceived(db: D1, env: MailEnv, host: string, id: number, form: { nome: string; tipo: string; destino: string; contato_nome: string; contato: string }): Promise<void> {
   const status = await sendMail(receivedMail(form), env, host);
   await db.prepare(MAIL_COLUMNS.recebido).bind(id, status, new Date().toISOString()).run();
 }

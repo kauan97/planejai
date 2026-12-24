@@ -695,6 +695,23 @@
   }
 }
 
+/* The itinerary's PDF and share buttons (tech lead, 24/12/2026: the bar took ~1/6 of the phone over the itinerary):
+   lower buttons and a thinner bar on phones; the form and the quiz keep the tall ones. */
+@media (max-width: 599px) {
+  .itineraryActions > .btn,
+  .itineraryActions .btnSoft {
+    width: 100%;
+    min-height: 44px;
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+
+  .bottomBar:has(.itineraryActions) {
+    gap: 4px;
+    padding-block: 8px calc(8px + env(safe-area-inset-bottom));
+  }
+}
+
 /*
  * "Baixar PDF" inside Instagram/Facebook/TikTok, whose browsers ignore print (Actions.tsx, in-app.ts): a sheet from
  * the bottom over a dimmed page, and an arrow to the app's ⋯ menu at the top right (it lives in the app's own bar,

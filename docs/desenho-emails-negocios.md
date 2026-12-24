@@ -50,3 +50,9 @@ D1 remoto junto com o deploy. Para testar local, ponha `EMAIL_ALLOWLIST=seu@emai
 
 - A caixa de consentimento já cobre o "contato sobre este cadastro". A `/privacidade` passa a citar o Resend como
   operador de envio. O endereço não vai para log nem workflow.
+
+## 24/12/2026: textos novos e o print do app
+
+- Textos dos dois e-mails reescritos pelo `copywriter` (assunto, pré-cabeçalho escondido, botão "Ver o roteiro"). O de aprovação tem tom de comemoração, sem afirmar visibilidade medida.
+- O de aprovação leva o print do app embutido (anexo inline do Resend, `content_id: roteiro-print`): o 1º dia e o cartão do negócio, com contorno laranja. A rotina gera o print com `scripts/business-print.mjs --upload` (R2 `negocios/print/<envio>.jpg`); sem print, o e-mail sai sem imagem.
+- O `roteiro_link` da hospedagem não usa mais `hosp`: abre o roteiro de um viajante comum que cabe nela, com `#stay-<id>` (ver [desenho-hospedagem-cadastrada.md](desenho-hospedagem-cadastrada.md)).

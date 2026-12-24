@@ -5,7 +5,7 @@ import { DESTINATIONS } from "../data/destinations";
 import { BUSINESS_INFO_FILE, BusinessInfoFile, CLOSED_OVERRIDES_FILE, PICKS_FILE, PicksFile, pickKind } from "../data/schemas";
 import { RuntimeExtras, buildExtras, buildRuntime, ownSite } from "./runtime";
 import { loadDestination, loadOrigins } from "./data";
-import { addPins, buildItinerary, buildVersions } from "./engine";
+import { addPins, buildItinerary, buildVersions, REGISTERED_NEAR_KM } from "./engine";
 import type { TripParams } from "./params";
 import { DEFAULTS } from "./query";
 
@@ -33,7 +33,7 @@ describe("houses picked by hand (picks.json)", () => {
     }
   });
 
-  it("a house that sleeps fewer than the party is never its lodging example", async () => {
+  it("a house that sleeps fewer than the party is never suggested", async () => {
     const dest = all.find((d) => d.id === "bombinhas")!;
     const picks = PicksFile.parse(JSON.parse(readFileSync(join(dest.dataDir, PICKS_FILE), "utf8")));
     const small = picks.find((p) => p.owner?.capacity === 2);
@@ -44,14 +44,48 @@ describe("houses picked by hand (picks.json)", () => {
       (["economico", "conforto"] as const).flatMap((categoria) => {
         const t: TripParams = { ...DEFAULTS, destino: "bombinhas", dias: 4, mes: 1, categoria, adultos, criancas };
         // Based in Zimbros (the quiet version): the house is in Sertãozinho, the same region.
-        return buildVersions(t).flatMap((v) => buildItinerary(t, { ...v, baseId: "zimbros", region: "zimbros" }, { today: "2026-12-23" }).lodging.map((p) => p.id));
+        return buildVersions(t).flatMap((v) => {
+          const it = buildItinerary(t, { ...v, baseId: "zimbros", region: "zimbros" }, { today: "2026-12-23" });
+          return [...it.registered.map((r) => r.place.id), ...it.lodging.map((p) => p.id)];
+        });
       });
     expect(shown(2, [])).toContain(small!.id);
-    // Registered houses come first (tech lead, 23/12/2026).
-    const t: TripParams = { ...DEFAULTS, destino: "bombinhas", dias: 4, mes: 1, categoria: "economico", adultos: 2, criancas: [] };
-    expect(buildItinerary(t, { ...buildVersions(t)[0]!, baseId: "zimbros", region: "zimbros" }, { today: "2026-12-23" }).lodging[0]?.id).toBe(small!.id);
     expect(shown(2, [6])).not.toContain(small!.id);
     expect(shown(4, [])).not.toContain(small!.id);
+  });
+
+  it("a registered card always has a button, and a house let by its owner never shows a WhatsApp", () => {
+    const owner = { submission: 9, street: "way/1", street_m: 50, geo: { lat: -27.1, lng: -48.5 }, sources: [{ type: "owner", ref: "https://example.com/casa", fetched_at: "2026-12-24" }] };
+    const pick = (o: object) => PicksFile.safeParse([{ id: "casa-teste", name: "Casa Teste", type: "guest_house", owner: { ...owner, ...o } }]).success;
+    expect(pick({ kind: "inn", whatsapp: "5548999999999" })).toBe(true);
+    expect(pick({ kind: "rental", listing: "https://airbnb.com/h/casa" })).toBe(true);
+    expect(pick({ kind: "rental", whatsapp: "5548999999999", listing: "https://airbnb.com/h/casa" })).toBe(false);
+    expect(pick({ kind: "inn" })).toBe(false);
+  });
+
+  it("a registered lodging is a card on top of 'Onde ficar': its region or a short drive from the base, never past the trip's needs", async () => {
+    await loadDestination("bombinhas");
+    await loadOrigins();
+    const trip = (extra: Partial<TripParams> = {}): TripParams => ({ ...DEFAULTS, destino: "bombinhas", de: "3550308", dias: 4, mes: 1, adultos: 2, criancas: [], ...extra });
+    const cards = (t: TripParams) => buildVersions(t).map((v) => buildItinerary(t, v, { today: "2026-12-24" }).registered);
+    // A couple with no wish: based in the Centro or in Bombas, the house in Sertãozinho is ~4 km away, and said so.
+    for (const list of cards(trip())) {
+      expect(list.map((r) => r.place.id)).toEqual(["refugio-chales"]);
+      expect(list[0]!.km).toBeGreaterThan(0);
+      expect(list[0]!.km).toBeLessThanOrEqual(REGISTERED_NEAR_KM);
+    }
+    // Same region as the base (Zimbros): no distance to say. Never also in the list below the card.
+    const t = trip();
+    const zimbros = buildItinerary(t, { ...buildVersions(t)[0]!, baseId: "zimbros", region: "zimbros" }, { today: "2026-12-24" });
+    expect(zimbros.registered[0]?.km).toBeNull();
+    expect(zimbros.lodging.map((p) => p.id)).not.toContain("refugio-chales");
+    // A pet, a mobility need or an accessible room the owner did not tick, luxo, or an own booking: no card.
+    for (const extra of [{ pet: true }, { mobilidade: true }, { hosp: "refugio-chales" }]) expect(cards(trip(extra)).flat(), JSON.stringify(extra)).toEqual([]);
+    // Luxo: no pousada card (the cheaper take, one step down, may have it).
+    const luxo = trip({ categoria: "luxo" });
+    for (const v of buildVersions(luxo).filter((x) => x.category === "luxo")) expect(buildItinerary(luxo, v, { today: "2026-12-24" }).registered).toEqual([]);
+    // Stable: the same trip, the same cards.
+    expect(cards(trip())).toEqual(cards(trip()));
   });
 
   it("every place approved in 'Cadastre seu negócio' is in the app, and a lodging can be picked as 'my hotel'", () => {

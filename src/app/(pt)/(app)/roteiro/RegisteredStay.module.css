@@ -1,0 +1,99 @@
+/* "Sugestão cadastrada no Roteiro SC" (docs/desenho-hospedagem-cadastrada.md): the card on top of "Onde ficar". */
+.list {
+  display: grid;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+/* Same frame family as the booking band (white, blue frame), with the label on the top border. */
+.card {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 18px 14px 12px;
+  border: 1.5px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  border-radius: 14px;
+  /* A light tint: the recommended option, ahead of the booking band below (ux-critic, 24/12/2026). */
+  background: color-mix(in srgb, var(--brand-soft) 55%, var(--surface));
+}
+
+.tag {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  margin: 0;
+  padding: 2px 9px;
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, transparent);
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* Fixed box (width and height on the img too): no shift while it loads. */
+.photo {
+  flex: none;
+  width: 112px;
+  height: 84px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--surface-2);
+}
+
+.body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  margin: 0;
+}
+
+.why {
+  margin: 0;
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.action {
+  min-height: 46px;
+  padding: 0 16px;
+  font-size: 15px;
+}
+
+/* Phones: one full-width button per line, like the booking buttons. */
+@media (max-width: 599px) {
+  .actions {
+    flex-direction: column;
+  }
+  .action {
+    width: 100%;
+  }
+}
