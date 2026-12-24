@@ -1,0 +1,172 @@
+{
+  "dia": "2026-12-25",
+  "geradaEm": "2026-12-24T16:40:00-03:00",
+  "candidatas": [
+    {
+      "id": "floripa-chuva-fim-de-semana",
+      "tema": "Fim de semana de chuva em Floripa: o plano B no Centro, a pé",
+      "gancho": "Vai chover no fim de semana em Floripa. Não perca o dia.",
+      "porQueAgora": "Reserva prometida no fim do reel 16 (\"Mais tarde: Floripa com chuva\"), e a Epagri/Ciram prevê temporais no sábado (26) e chuva a qualquer hora no domingo (27), com a nova frente fria.",
+      "fatos": [
+        {
+          "texto": "Sábado (26/12): céu encoberto, pancadas de chuva e temporais isolados no decorrer do dia, pela formação de nova frente fria no RS. Domingo (27/12): muitas nuvens, com chuva em SC a qualquer hora do dia.",
+          "fonte": {
+            "label": "Epagri/Ciram: previsão de 5 dias",
+            "url": "https://ciram.epagri.sc.gov.br/index.php/previsao-5-dias/",
+            "date": "2026-12-24"
+          }
+        },
+        {
+          "texto": "Mercado Público, Casa da Alfândega, Museu Histórico de Santa Catarina e Catedral ficam a poucos quarteirões um do outro no Centro; o Mercado tem área de alimentação.",
+          "fonte": {
+            "label": "OpenStreetMap (guia O que fazer em Florianópolis com chuva)",
+            "url": "https://www.openstreetmap.org/copyright",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "texto": "A Fundação Hassis não abre no fim de semana; o Museu do Naufrágio, nos Ingleses, fecha na segunda (horário de abertura não confirmado em fonte oficial: o reel manda conferir).",
+          "fonte": {
+            "label": "OpenStreetMap (dias de abertura, guia de chuva)",
+            "url": "https://www.openstreetmap.org/copyright",
+            "date": "2026-11-09"
+          }
+        },
+        {
+          "texto": "Mercado Público: bares e restaurantes abrem aos sábados das 10h às 19h e aos domingos e feriados das 10h às 17h.",
+          "fonte": {
+            "label": "Decreto municipal 25.093/2023 (regulamento do Mercado Público), com redação do Decreto 29.970 de 09/12/2026",
+            "url": "https://www.legisweb.com.br/legislacao/?id=444473",
+            "date": "2026-12-09"
+          }
+        }
+      ],
+      "guia": "/destinos/florianopolis/chuva",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 5,
+        "gancho": 3,
+        "variedade": 4,
+        "imagem": 3
+      }
+    },
+    {
+      "id": "morro-da-igreja-ano-novo",
+      "tema": "Morro da Igreja no Ano Novo: as vagas abrem segunda, 28/12, às 8h30",
+      "gancho": "Pedra Furada no Ano Novo? Sem reservar na segunda, você não sobe.",
+      "porQueAgora": "O ICMBio atualizou a página em 23/12/2026: para o feriadão de Ano Novo, as reservas só abrem em 28/12 após as 8h30. A onda de calor no litoral (até 40 °C, Epagri/Ciram) empurra gente para a serra.",
+      "fatos": [
+        {
+          "texto": "Visita gratuita, com agendamento obrigatório; um formulário por veículo, para uma data e um turno só (a segunda reserva é cancelada automaticamente).",
+          "fonte": {
+            "label": "ICMBio: agendamento do Morro da Igreja / Pedra Furada (Parque Nacional de São Joaquim)",
+            "url": "https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-de-sao-joaquim/agendamento",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "texto": "Para o feriadão de Ano Novo, as reservas só serão abertas em 28/12/2026 (segunda-feira) após as 8h30; para sábado, domingo e feriados prolongados, abrem às 8h30 da segunda anterior.",
+          "fonte": {
+            "label": "ICMBio: agendamento do Morro da Igreja / Pedra Furada",
+            "url": "https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-de-sao-joaquim/agendamento",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "texto": "O ingresso físico é retirado na sede do parque em Urubici antes da visita, na Avenida Pedro Bernardo Warmling, 1542 (não na rodovia de mesmo nome). Não são permitidos animais de estimação nem drones.",
+          "fonte": {
+            "label": "ICMBio: agendamento do Morro da Igreja / Pedra Furada",
+            "url": "https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-de-sao-joaquim/agendamento",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "texto": "Nevoeiro comum e frio no topo mesmo no verão.",
+          "fonte": {
+            "label": "Viagens e Caminhos: Morro da Igreja e Pedra Furada",
+            "url": "https://www.viagensecaminhos.com/morro-da-igreja-e-pedra-furada-urubici/",
+            "date": "2026-09-12"
+          }
+        }
+      ],
+      "guia": "/destinos/urubici/morro-da-igreja",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 5,
+        "gancho": 4,
+        "variedade": 5,
+        "imagem": 5
+      }
+    },
+    {
+      "id": "garopaba-praia-do-rosa",
+      "tema": "A Praia do Rosa fica em Imbituba, não em Garopaba: qual praia escolher",
+      "gancho": "A Praia do Rosa fica em Imbituba, não em Garopaba.",
+      "porQueAgora": "Dica do banco (guia de praias de Garopaba); Garopaba ainda não teve reel. Reserva para o 1º reel de 26/12.",
+      "fatos": [
+        {
+          "texto": "A Praia do Rosa, a Praia do Luz e Ibiraquera ficam em Imbituba, a 15 a 17 km do centro de Garopaba pela SC-434.",
+          "fonte": {
+            "label": "OpenStreetMap (guia Praias de Garopaba)",
+            "url": "https://www.openstreetmap.org/copyright",
+            "date": "2026-12-05"
+          }
+        },
+        {
+          "texto": "Praia Central de Garopaba: enseada de mar calmo; Silveira e Ferrugem são praias de surfe.",
+          "fonte": {
+            "label": "Viagens e Caminhos: praias de Garopaba",
+            "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+            "date": "2026-12-09"
+          }
+        }
+      ],
+      "guia": "/destinos/garopaba/praias",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 2,
+        "gancho": 5,
+        "variedade": 5,
+        "imagem": 3
+      }
+    },
+    {
+      "id": "calor-40-praia-horario",
+      "tema": "Onda de calor de 40 °C no litoral: em que horário ir à praia com criança",
+      "gancho": "40 graus no litoral de SC no Natal.",
+      "porQueAgora": "Epagri/Ciram: sexta (25/12) com sol e forte calor, máximas de 37 °C a 40 °C.",
+      "fatos": [
+        {
+          "texto": "Sexta-feira (25/12): sol e forte calor em SC, com máximas de 37 °C a 40 °C à tarde.",
+          "fonte": {
+            "label": "Epagri/Ciram: previsão de 5 dias",
+            "url": "https://ciram.epagri.sc.gov.br/index.php/previsao-5-dias/",
+            "date": "2026-12-24"
+          }
+        }
+      ],
+      "guia": "/destinos/florianopolis/com-criancas",
+      "nota": {
+        "decisao": 3,
+        "atualidade": 4,
+        "gancho": 4,
+        "variedade": 2,
+        "imagem": 2
+      },
+      "descartada": "Sai às 12h do próprio dia de calor (tarde demais) e repetiria o tema tempo do reel das 12h; a recomendação de horário de sol pede fonte de saúde que não li."
+    }
+  ],
+  "escolhidas": [
+    {
+      "slot": "2026-12-25T12:00:00-03:00",
+      "candidata": "floripa-chuva-fim-de-semana",
+      "post": "video-17-floripa-chuva"
+    },
+    {
+      "slot": "2026-12-25T18:00:00-03:00",
+      "candidata": "morro-da-igreja-ano-novo",
+      "post": "video-18-morro-da-igreja-ano-novo"
+    }
+  ],
+  "reserva": "garopaba-praia-do-rosa"
+}

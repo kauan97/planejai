@@ -1,0 +1,107 @@
+{
+  "id": "video-17-floripa-chuva",
+  "caption": "Chuva em Floripa no fim de semana? Faça isto no Centro 👇\nSalva e manda pra quem tá na Ilha.\n\n🌧️ A previsão da Epagri/Ciram (24/12) é de temporais no sábado (26) e chuva a qualquer hora no domingo (27). Confira de novo antes de sair.\n\n🏛️ No Centro, Mercado Público, Casa da Alfândega, Museu Histórico de SC e Catedral ficam a poucos quarteirões: dá pra fazer tudo a pé.\n🍤 O almoço é no próprio Mercado, sem pegar chuva. Pelo regulamento do Mercado, bares e restaurantes abrem no sábado das 10h às 19h e no domingo das 10h às 17h.\n⚓ Ficou no Norte da Ilha? O Museu do Naufrágio, nos Ingleses, evita atravessar a ilha na chuva. Confira o horário antes de ir.\n📅 Nem todo museu abre no fim de semana: a Fundação Hassis, por exemplo, não abre.\n\nFontes: Epagri/Ciram (previsão de 5 dias, 24/12/2026); Decreto municipal 25.093/2023, com redação de 09/12/2026 (horários do Mercado Público); OpenStreetMap (dias de abertura dos museus). Fotos: Pedro Fritsch, Osmar do Canto, Gabriel Rodrigues, Gustavo Sánchez e Christian von Koenig (Unsplash); Rodrigo Soldon e Fernando Dall'Acqua (CC BY 2.0) e AnaEndler (CC BY 4.0), via Wikimedia Commons.\n\nMais tarde: o Morro da Igreja no Ano Novo. Siga o Roteiro SC para mais dicas.\n\n📍 Plano B de chuva em Floripa, no guia: roteirosc.com.br/ig\n\n#florianopolis #floripa #chuva #mercadopublico #centrodefloripa",
+  "publishAt": "2026-12-25T12:00:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Plano B de chuva em Floripa e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, o que faz em Floripa quando chove? 👇",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/florianopolis/chuva",
+    "label": "Floripa com chuva"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Chuva em Floripa no fim de semana? Faça isto no Centro."
+      },
+      {
+        "id": "e1",
+        "text": "Mercado Público, Casa da Alfândega, Museu Histórico e Catedral ficam a poucos quarteirões: dá pra fazer tudo a pé."
+      },
+      {
+        "id": "e2",
+        "text": "E o almoço é no próprio Mercado, sem pegar chuva. No domingo, os restaurantes de lá fecham às cinco da tarde."
+      },
+      {
+        "id": "e3",
+        "text": "Ficou no Norte da Ilha? O Museu do Naufrágio, nos Ingleses, evita atravessar a ilha na chuva. Confira o horário antes de ir."
+      },
+      {
+        "id": "e4",
+        "text": "E nem todo museu abre no fim de semana: a Fundação Hassis, por exemplo, não abre."
+      },
+      {
+        "id": "cta",
+        "text": "Marque aquele seu amigo nos comentários! Mais tarde: o Morro da Igreja no Ano Novo. Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Tempestade com raio sobre Floripa (abertura e Norte)",
+        "credit": "Pedro Fritsch / Unsplash"
+      },
+      {
+        "label": "Guarda-chuva no calçadão do Centro",
+        "credit": "Osmar do Canto / Unsplash"
+      },
+      {
+        "label": "Catedral vista do alto e Centro",
+        "credit": "Gabriel Rodrigues / Unsplash"
+      },
+      {
+        "label": "Fachada da Catedral e palmeiras da Praça XV",
+        "credit": "Gustavo Sánchez / Unsplash"
+      },
+      {
+        "label": "Jardim da Praça XV",
+        "credit": "Christian von Koenig / Unsplash"
+      },
+      {
+        "label": "Mercado Público (2 fotos)",
+        "credit": "Rodrigo Soldon · CC BY 2.0"
+      },
+      {
+        "label": "Torres do Mercado Público",
+        "credit": "Fernando Dall'Acqua · CC BY 2.0"
+      },
+      {
+        "label": "Praça XV",
+        "credit": "AnaEndler · CC BY 4.0"
+      },
+      {
+        "label": "Chuva animada por cima das fotos",
+        "credit": "Roteiro SC"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Epagri/Ciram: previsão de 5 dias (temporais no sábado, chuva no domingo)",
+        "url": "https://ciram.epagri.sc.gov.br/index.php/previsao-5-dias/",
+        "date": "2026-12-24"
+      },
+      {
+        "label": "Decreto 25.093/2023, regulamento do Mercado Público (redação de 09/12/2026)",
+        "url": "https://www.legisweb.com.br/legislacao/?id=444473",
+        "date": "2026-12-09"
+      },
+      {
+        "label": "OpenStreetMap: dias de abertura dos museus (guia de chuva)",
+        "url": "https://www.openstreetmap.org/copyright",
+        "date": "2026-11-09"
+      }
+    ],
+    "pauta": "2026-12-25"
+  },
+  "type": "reel",
+  "video": "video-17-floripa-chuva.mp4",
+  "cover": "video-17-floripa-chuva-capa.jpg",
+  "shareToFeed": true,
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-1566d5a6-video-17-floripa-chuva.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-161d07c1-video-17-floripa-chuva-capa.jpg"
+  },
+  "contentHash": "679472db3b92d3b1"
+}

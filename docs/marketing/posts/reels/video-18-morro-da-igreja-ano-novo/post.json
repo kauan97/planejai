@@ -1,0 +1,78 @@
+{
+  "id": "video-18-morro-da-igreja-ano-novo",
+  "caption": "Pedra Furada no Ano Novo? As vagas abrem segunda, 28/12, depois das 8h30 👇\nMarque quem vai pra serra com você.\n\n🎟️ O Morro da Igreja, em Urubici, é de graça, mas só sobe quem agenda no site do ICMBio.\n🚗 É um formulário por carro, para um dia e um turno só. Reservou dois? O segundo é cancelado.\n📍 Antes de subir, retire o ingresso físico na sede do Parque Nacional de São Joaquim, em Urubici: na Avenida Pedro Bernardo Warmling, 1542, não na rodovia de mesmo nome.\n🚫 Sem pet e sem drone.\n🧥 Leve casaco: lá em cima faz frio mesmo no verão, e a neblina pode esconder a vista.\n\nFontes: ICMBio, página de agendamento do Morro da Igreja / Pedra Furada (atualizada em 23/12/2026); Viagens e Caminhos (frio e neblina no topo, 12/09/2026). Fotos: Renato Soares / MTur Destinos e Rodrigo Américo Jorge (domínio público); Otávio Nogueira (CC BY 2.0), via Wikimedia Commons.\n\nAmanhã: a Praia do Rosa, que fica em Imbituba, não em Garopaba. Siga o Roteiro SC para mais dicas.\n\n📍 Guia do Morro da Igreja: roteirosc.com.br/ig\n\n#urubici #morrodaigreja #pedrafurada #serracatarinense #anonovo",
+  "publishAt": "2026-12-25T18:00:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Guia do Morro da Igreja e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já viu a Pedra Furada sem neblina? 👇",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/urubici/morro-da-igreja",
+    "label": "Morro da Igreja"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Pedra Furada no Ano Novo? As vagas abrem segunda, dia vinte e oito, depois das oito e meia."
+      },
+      {
+        "id": "e1",
+        "text": "O Morro da Igreja, em Urubici, é de graça, mas só sobe quem agenda no site do ICMBio."
+      },
+      {
+        "id": "e2",
+        "text": "É um formulário por carro, pra um dia e um turno só. Reservou dois? O segundo é cancelado."
+      },
+      {
+        "id": "e3",
+        "text": "Antes de subir, retire o ingresso na sede do parque, em Urubici: na Avenida Pedro Bernardo Warmling, não na rodovia de mesmo nome."
+      },
+      {
+        "id": "e4",
+        "text": "Sem pet e sem drone. E leve casaco: lá em cima faz frio mesmo no verão, e a neblina pode esconder a vista."
+      },
+      {
+        "id": "cta",
+        "text": "Marque aquele seu amigo nos comentários! Amanhã: a Praia do Rosa, que fica em Imbituba, não em Garopaba. Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Pedra Furada, mar de nuvens, paredões, campos e flores (8 fotos)",
+        "credit": "Renato Soares / MTur Destinos (domínio público)"
+      },
+      {
+        "label": "Pedra Furada de perto e com nuvens (4 fotos)",
+        "credit": "Otávio Nogueira · CC BY 2.0"
+      },
+      {
+        "label": "Pedra Furada na neblina",
+        "credit": "Rodrigo Américo Jorge (domínio público)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "ICMBio: agendamento do Morro da Igreja / Pedra Furada (Ano Novo: reservas em 28/12 após 8h30)",
+        "url": "https://www.gov.br/icmbio/pt-br/assuntos/unidade-de-conservacao/unidades-de-biomas/mata-atlantica/lista-de-ucs/parna-de-sao-joaquim/agendamento",
+        "date": "2026-12-23"
+      },
+      {
+        "label": "Viagens e Caminhos: Morro da Igreja e Pedra Furada (frio e neblina no topo)",
+        "url": "https://www.viagensecaminhos.com/morro-da-igreja-e-pedra-furada-urubici/",
+        "date": "2026-09-12"
+      }
+    ],
+    "pauta": "2026-12-25"
+  },
+  "type": "reel",
+  "video": "video-18-morro-da-igreja-ano-novo.mp4",
+  "cover": "video-18-morro-da-igreja-ano-novo-capa.jpg",
+  "shareToFeed": true,
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-18-morro-da-igreja-ano-novo-a23b5ff2-video-18-morro-da-igreja-ano-novo.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-18-morro-da-igreja-ano-novo-9ee57f68-video-18-morro-da-igreja-ano-novo-capa.jpg"
+  },
+  "contentHash": "7a5617ca41f05b7f"
+}
