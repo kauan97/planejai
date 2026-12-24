@@ -5,11 +5,11 @@
   "aiLabel": true,
   "firstComment": "📍 Dicas de Floripa e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, vai de Ingleses, Jurerê ou Campeche? 👇",
   "status": "aprovado",
-  "revision": 4,
-  "contentHash": "1df130674a23cbff",
+  "revision": 5,
+  "contentHash": "8eca2ac0d7cff143",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-e90bfe69-video-16-fila-sc401.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-4aa493c9-video-16-fila-sc401-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-e6d0090a-video-16-fila-sc401.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-2f5995fc-video-16-fila-sc401-capa.jpg"
   },
   "link": {
     "path": "/destinos/florianopolis/dicas",
@@ -20,15 +20,15 @@
     "lines": [
       {
         "id": "hook",
-        "text": "Fila na quatro zero um? Saindo da Ponte Hercílio Luz, três praias, três jeitos de fugir."
+        "text": "Fila na esse cê quatro zero um? Saindo da Ponte Hercílio Luz, três praias, três jeitos de fugir."
       },
       {
         "id": "e1",
-        "text": "Ingleses: trinta e um quilômetros pela quatro zero um. Vermelha no mapa? Olhe a Lagoa: livre, vá pelo leste, uns sete quilômetros a mais. Travada também? Aí só o horário resolve."
+        "text": "Ingleses: trinta e um quilômetros pela esse cê quatro zero um. Vermelha no mapa? Olhe a Lagoa: livre, vá pelo leste, uns sete quilômetros a mais. Travada também? Aí só o horário resolve."
       },
       {
         "id": "e2",
-        "text": "Jurerê: vinte e quatro quilômetros, e sem desvio: é quatro zero um e quatro zero dois. Aqui, o que muda é a hora."
+        "text": "Jurerê: vinte e quatro quilômetros, e sem desvio: é esse cê quatro zero um e esse cê quatro zero dois. Aqui, o que muda é a hora."
       },
       {
         "id": "e3",
@@ -72,13 +72,13 @@
     ]
   },
   "scriptApproved": {
-    "hash": "e9178491caeb9dec",
+    "hash": "69b8a8bc8744b3e2",
     "revision": 3,
-    "at": "2026-12-24T09:17:22-03:00"
+    "at": "2026-12-24T10:15:00-03:00"
   },
   "type": "reel",
   "video": "video-16-fila-sc401.mp4",
   "cover": "video-16-fila-sc401-capa.jpg",
   "shareToFeed": true,
-  "approvedAt": "2026-12-24T10:04:21-03:00"
+  "approvedAt": "2026-12-24T10:57:08-03:00"
 }
