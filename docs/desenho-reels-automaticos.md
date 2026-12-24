@@ -63,7 +63,7 @@ Vence a soma maior. Empate vai para quem tem `decisao` maior.
 - "Marque aquele seu amigo nos comentários!";
 - o gancho do próximo reel;
 - última fala "Siga o Roteiro SC para mais dicas!";
-- 1º comentário com `roteirosc.com.br/ig`.
+- 1º comentário com `roteirosc.com.br/ig` e `@roteiro_sc`.
 
 ## Produção do vídeo
 

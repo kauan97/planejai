@@ -217,15 +217,18 @@ export function mediaDone(post: SocialPost): boolean {
  * bio and spells the address out for whoever types it (tech lead, 21/12/2026).
  */
 export const BIO_LINK = "roteirosc.com.br/ig";
+/** Our handle: a mention in our own first comment is a tap to the profile (tech lead, 24/12/2026). */
+export const PROFILE_HANDLE = "@roteiro_sc";
 
 /**
- * Why a post not yet out cannot go to review: every new post carries the bio link in its first comment and a guide
+ * Why a post not yet out cannot go to review: every new post carries the bio link and @roteiro_sc in its first comment and a guide
  * in `link` (listed on /ig). Posts already out keep what they had. Not a schema rule: the queue's history must parse.
  */
 export function firstCommentProblem(post: SocialPost): string | undefined {
   if (post.status === "publicado") return undefined;
   if (!post.firstComment) return `falta o firstComment com o link da bio (${BIO_LINK})`;
   if (!post.firstComment.includes(BIO_LINK)) return `o firstComment precisa ter o link da bio (${BIO_LINK})`;
+  if (!post.firstComment.includes(PROFILE_HANDLE)) return `o firstComment precisa ter o ${PROFILE_HANDLE} (link para o perfil)`;
   if (!post.link) return "falta o link (guia listado no /ig)";
   return undefined;
 }

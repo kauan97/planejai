@@ -5,7 +5,7 @@ import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publis
 import { ALL_CONTENT_PAGES } from "@/content/pages";
 import { igLinks, igVia } from "./ig-links";
 import { parsePostFile, readQueue, staleLocal } from "./queue";
-import { backToScriptReview, BIO_LINK, firstCommentProblem, reviewHash, scriptHash, SocialPostSchema, type ReelScript, type SocialPost } from "./schema";
+import { backToScriptReview, BIO_LINK, PROFILE_HANDLE, firstCommentProblem, reviewHash, scriptHash, SocialPostSchema, type ReelScript, type SocialPost } from "./schema";
 
 const REEL_PROBE = `Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'video-02.mp4':
   Duration: 00:01:01.44, start: 0.000000, bitrate: 9421 kb/s
@@ -359,8 +359,9 @@ describe("1º comentário com o link da bio", () => {
   it("barra post novo sem o link da bio ou sem guia, e deixa em paz o que já saiu", () => {
     expect(firstCommentProblem(reel({ link } as Partial<SocialPost>))).toMatch(/falta o firstComment/);
     expect(firstCommentProblem(reel({ link, firstComment: "Conta aqui 👇" } as Partial<SocialPost>))).toMatch(/precisa ter/);
-    expect(firstCommentProblem(reel({ firstComment: `Link na bio: ${BIO_LINK}` }))).toMatch(/falta o link/);
-    expect(firstCommentProblem(reel({ link, firstComment: `📍 Roteiro grátis: link na bio (${BIO_LINK})` } as Partial<SocialPost>))).toBeUndefined();
+    expect(firstCommentProblem(reel({ firstComment: `Link na bio: ${BIO_LINK} · ${PROFILE_HANDLE}` }))).toMatch(/falta o link/);
+    expect(firstCommentProblem(reel({ link, firstComment: `📍 Roteiro grátis: link na bio (${BIO_LINK})` } as Partial<SocialPost>))).toMatch(/@roteiro_sc/);
+    expect(firstCommentProblem(reel({ link, firstComment: `📍 Roteiro grátis: link na bio (${BIO_LINK})\n👉 Mais dicas: ${PROFILE_HANDLE}` } as Partial<SocialPost>))).toBeUndefined();
     expect(firstCommentProblem(reel({ status: "publicado", mediaId: "1", publishedAt: "2026-12-20T18:00:00-03:00" } as Partial<SocialPost>))).toBeUndefined();
   });
 
