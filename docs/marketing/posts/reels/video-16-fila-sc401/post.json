@@ -1,19 +1,75 @@
 {
   "id": "video-16-fila-sc401",
-  "caption": "SC-401 parada? Olhe isso antes de sair 👇\nSalva e manda pra quem vem pra Floripa no verão.\n\n🚗 No último 2 de janeiro, a fila ia da Avenida da Saudade até o acesso às praias do Norte: uns 12 km de SC-401.\n🧭 Tem outro caminho pro Norte da Ilha: pela Lagoa da Conceição (SC-404) e pelo Rio Vermelho (SC-406), até Ingleses.\n⚠️ Não é atalho: sem trânsito, são uns 7 km a mais (25 km pela 401, 32 km pelo leste, saindo do Itacorubi). A Lagoa também trava em dia de pico.\n📲 Por isso, abra o mapa do trânsito antes de sair: 401 vermelha e Lagoa livre? Vá pelo leste.\n🏖️ Vai pra Jurerê? A entrada é pela 401: saia cedo e fuja da volta no fim da tarde.\n\nFontes: NSC Total (02/01/2026, mapa do Waze por volta das 13h, e alerta da Guarda Municipal sobre a volta da praia). Distâncias sem trânsito calculadas no OpenStreetMap. Fotos: Luis Fernando Felipe Alves, will dornelles, Alex Caceres e Paulo Kopzinski (Unsplash). Mapa © colaboradores do OpenStreetMap.\n\nMais tarde: o que fazer em Floripa se chover. Siga o Roteiro SC para mais dicas.\n\n📍 Mais dicas de Floripa, no guia: link na bio (roteirosc.com.br/ig)\n\n#florianopolis #floripa #transito #norteDaIlha #santacatarina",
+  "caption": "Fila na SC-401? 3 jeitos de fugir, saindo da Ponte Hercílio Luz 👇\nIngleses, Jurerê e Campeche: salva e manda pra quem vem pra Floripa.\n\n🔴 Ingleses: 31 km pela SC-401. Vermelha no mapa? Olhe a Lagoa: livre, vá pelo leste (Lagoa da Conceição e Rio Vermelho), uns 7 km a mais. Travada também? Aí só o horário resolve.\n🔒 Jurerê: 24 km e sem desvio, é SC-401 e SC-402. Aqui quem resolve é o horário.\n🟢 Campeche: uns 15 km, metade de Ingleses, pela Via Expressa Sul e pelo elevado do Rio Tavares, fora do eixo do Norte. Só a saída da praia enche no fim da tarde.\n\n⏰ E o horário? No último 2 de janeiro, as rodovias travaram da manhã ao início da tarde. Na volta, às 16h30 a saída de Jurerê já tinha trânsito nos dois sentidos, e às 19h a Lagoa parou.\n✅ Então: vá cedo e volte antes das 16h (o dado é de um dia de pico; confira o mapa do trânsito antes de sair).\n\nFontes: NSC Total (02/01/2026: mapa do Waze por volta das 13h e a volta da praia). Distâncias sem trânsito, saindo da cabeceira da Ponte na Ilha, calculadas no OpenStreetMap. Mapa © colaboradores do OpenStreetMap.\n\nMais tarde: o que fazer em Floripa se chover. Siga o Roteiro SC para mais dicas.\n\n📍 Mais dicas de Floripa, no guia: link na bio (roteirosc.com.br/ig)\n\n#florianopolis #floripa #transito #campeche #jurere",
   "publishAt": "2026-12-24T12:00:00-03:00",
   "aiLabel": true,
-  "firstComment": "📍 Dicas de Floripa e roteiro grátis: link na bio (roteirosc.com.br/ig)\n\nE você, vai pelo leste ou encara a 401? 👇",
+  "firstComment": "📍 Dicas de Floripa e roteiro grátis: link na bio (roteirosc.com.br/ig)\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, vai de Ingleses, Jurerê ou Campeche? 👇",
   "status": "pendente",
-  "revision": 2,
-  "contentHash": "1e80962e16401600",
+  "revision": 3,
+  "contentHash": "f3913d6b686f1287",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-e838d547-video-16-fila-sc401.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-a8d08ba4-video-16-fila-sc401-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-86285228-video-16-fila-sc401.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-16-fila-sc401-c3ac89e9-video-16-fila-sc401-capa.jpg"
   },
   "link": {
     "path": "/destinos/florianopolis/dicas",
     "label": "Dicas para viajar a Florianópolis"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Fila na quatro zero um? Saindo da Ponte Hercílio Luz, três praias, três jeitos de fugir."
+      },
+      {
+        "id": "e1",
+        "text": "Ingleses: trinta e um quilômetros pela quatro zero um. Vermelha no mapa? Olhe a Lagoa: livre, vá pelo leste, uns sete quilômetros a mais. Travada também? Aí só o horário resolve."
+      },
+      {
+        "id": "e2",
+        "text": "Jurerê: vinte e quatro quilômetros, e sem desvio: é quatro zero um e quatro zero dois. Aqui, o que muda é a hora."
+      },
+      {
+        "id": "e3",
+        "text": "Campeche: uns quinze, metade de Ingleses, pela Via Expressa Sul, fora do eixo do Norte. Só a saída da praia enche no fim da tarde."
+      },
+      {
+        "id": "e4",
+        "text": "No último dois de janeiro, as rodovias travaram da manhã ao início da tarde. Na volta, às quatro e meia, Jurerê já tinha trânsito, e às sete da noite a Lagoa parou."
+      },
+      {
+        "id": "e5",
+        "text": "Então: vá cedo, e volte antes das quatro da tarde."
+      },
+      {
+        "id": "cta",
+        "text": "Salva e manda pra quem vem pra Floripa! Marque aquele seu amigo nos comentários. Mais tarde: Floripa com chuva. Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Só mapa (sem fotos), a pedido",
+        "credit": "© colaboradores do OpenStreetMap · OpenFreeMap"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NSC Total: mapa mostra Florianópolis travada (Waze, ~13h)",
+        "url": "https://www.nsctotal.com.br/?p=7770225",
+        "date": "2026-01-02"
+      },
+      {
+        "label": "NSC Total: trânsito intenso na volta da praia (16h30 Jurerê, 19h Lagoa)",
+        "url": "https://www.nsctotal.com.br/?p=7770581",
+        "date": "2026-01-02"
+      },
+      {
+        "label": "OpenStreetMap (OSRM): distâncias sem trânsito saindo da Ponte",
+        "url": "https://www.openstreetmap.org/",
+        "date": "2026-12-24"
+      }
+    ]
   },
   "type": "reel",
   "video": "video-16-fila-sc401.mp4",
