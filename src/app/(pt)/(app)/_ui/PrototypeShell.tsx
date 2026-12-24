@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ViewTransition, type ReactNode } from "react";
+import { Suspense, ViewTransition, type ReactNode } from "react";
 import { localePath, type Lang } from "@/i18n/lang";
 import { GUIDES_PATH } from "@/content/pages";
 import { uiOf } from "@/i18n/server";
@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 import s from "../prototipo.module.css";
 import { SiteFooter } from "./SiteFooter";
 import { NavPending } from "./NavPending";
+import { JourneyListener } from "./JourneyListener";
 
 /** The app's frame in both languages: app bar, screen transitions and the credits the licenses require. */
 export function PrototypeShell({ lang, children }: { lang: Lang; children: ReactNode }) {
@@ -16,6 +17,9 @@ export function PrototypeShell({ lang, children }: { lang: Lang; children: React
   return (
     <div className={s.shell}>
       <IconSprite />
+      <Suspense fallback={null}>
+        <JourneyListener />
+      </Suspense>
       <div className={s.backdrop} aria-hidden />
       <header className={s.appBar}>
         <div className={s.appBarInner}>

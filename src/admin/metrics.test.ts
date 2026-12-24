@@ -60,6 +60,16 @@ describe("trips and the places ranking (real SQL)", () => {
       { destino: "urubici", place_id: "morro-da-igreja", roteiro: 1, pdf: 0 },
     ]);
   });
+  it("opening Personalizar stamps the trip once and counts per person (pedido #3)", async () => {
+    const db = testD1();
+    await recordTrip(db, { rid: RID, destino: "urubici", via: "direto", summary: SUMMARY, places: [] }, NOW);
+    await recordTripAction(db, { rid: RID, event: "personalizar", destino: "urubici", places: [] }, NOW);
+    await recordTripAction(db, { rid: RID, event: "personalizar", destino: "urubici", places: [] }, new Date(NOW.getTime() + 60_000));
+    expect((await recentTrips(db))[0]).toMatchObject({ personalized_at: NOW.toISOString() });
+    expect(await tripTotals(db, ALL)).toMatchObject({ personalized: 1, personalizedPessoas: 1 });
+    expect((await listPeople(db, ALL))[0]).toMatchObject({ personalized: 1 });
+    expect(readEvent({ e: "personalizar", destino: "urubici", rid: RID }, new Headers({ origin: "https://roteirosc.com.br" }), "roteirosc.com.br")).toMatchObject({ event: "personalizar", rid: RID });
+  });
   it("only the first PDF counts; it also counts the places and rings the first-PDF milestone", async () => {
     const db = testD1();
     await recordTrip(db, { rid: RID, destino: "urubici", via: "direto", summary: SUMMARY, places: ["belvedere"] }, NOW);
@@ -226,7 +236,7 @@ describe("metrics", () => {
     expect(urubici.totals).toMatchObject({ roteiros: 4, pessoas: 3 });
   });
   it("insights: people against itineraries, who kept the PDF, who came back, channel and peak hour", () => {
-    const t = (o: Partial<TripTotals>): TripTotals => ({ roteiros: 0, pessoas: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, rated: 0, voltaram: 0, ...o });
+    const t = (o: Partial<TripTotals>): TripTotals => ({ roteiros: 0, pessoas: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, personalized: 0, personalizedPessoas: 0, rated: 0, voltaram: 0, ...o });
     const heat = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => 0));
     heat[2]![10] = 9;
     heat[5]![21] = 3;

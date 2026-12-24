@@ -106,6 +106,9 @@ export type TripTotals = {
   saved: number;
   booked: number;
   bookedPessoas: number;
+  /** Itineraries and people that opened Personalizar at least once (since 24/12/2026). */
+  personalized: number;
+  personalizedPessoas: number;
   rated: number;
   /** People with itineraries on two or more days of the period: they came back. */
   voltaram: number;
@@ -114,13 +117,14 @@ export type TripTotals = {
 const TOTALS_SQL = `SELECT COUNT(*) AS roteiros, COUNT(DISTINCT ${PERSON}) AS pessoas, COALESCE(SUM(${KEPT}), 0) AS kept,
   COUNT(DISTINCT CASE WHEN ${KEPT} THEN ${PERSON} END) AS keptPessoas, COUNT(pdf_at) AS pdf, COUNT(shared_at) AS shared,
   COUNT(saved_at) AS saved, COUNT(booked_at) AS booked, COUNT(DISTINCT CASE WHEN booked_at IS NOT NULL THEN ${PERSON} END) AS bookedPessoas,
+  COUNT(personalized_at) AS personalized, COUNT(DISTINCT CASE WHEN personalized_at IS NOT NULL THEN ${PERSON} END) AS personalizedPessoas,
   COUNT(rating) AS rated FROM trips WHERE `;
 
 export async function tripTotals(db: D1Db, f: TripFilter): Promise<TripTotals> {
   const w = tripWhere(f);
   const t = await one<Omit<TripTotals, "voltaram">>(db, TOTALS_SQL + w.sql, ...w.args);
   const back = await one<{ n: number }>(db, `SELECT COUNT(*) AS n FROM (SELECT ${PERSON} AS p FROM trips WHERE ${w.sql} GROUP BY p HAVING COUNT(DISTINCT ${TRIP_DAY}) > 1)`, ...w.args);
-  return { roteiros: 0, pessoas: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, rated: 0, ...t, voltaram: back?.n ?? 0 };
+  return { roteiros: 0, pessoas: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, personalized: 0, personalizedPessoas: 0, rated: 0, ...t, voltaram: back?.n ?? 0 };
 }
 
 /** One point of the chart: an hour ("2026-12-21T13", UTC) or a Brasília day. Null: still to come (later today). */
@@ -312,6 +316,7 @@ export async function overview(db: D1Db, now: Date, period: Period, opts: { dest
     { key: "porPessoa", label: "Roteiros por pessoa", d: { ...delta(Math.round(per(totals) * 10) / 10, Math.round(per(prevTotals) * 10) / 10, totals.pessoas + prevTotals.pessoas) }, decimal: true },
     { key: "keptPessoas", label: "Pessoas com PDF ou compart.", d: delta(totals.keptPessoas, prevTotals.keptPessoas) },
     { key: "bookedPessoas", label: "Pessoas que clicaram em reserva", d: delta(totals.bookedPessoas, prevTotals.bookedPessoas) },
+    { key: "personalizedPessoas", label: "Pessoas que abriram o Personalizar", d: delta(totals.personalizedPessoas, prevTotals.personalizedPessoas) },
     { key: "salvar", label: "Salvaram", d: delta(totals.saved, prevTotals.saved) },
     { key: "curtidas", label: "Curtidas em guias", d: delta(likes?.cur ?? 0, likes?.prev ?? 0) },
   ];
@@ -585,6 +590,7 @@ export type TripRow = {
   shared_at: string | null;
   saved_at: string | null;
   booked_at: string | null;
+  personalized_at: string | null;
   rating: number | null;
   visitante: string | null;
 };
@@ -614,7 +620,7 @@ export async function tripsPerDay(db: D1Db, f: TripFilter): Promise<Map<string, 
   return new Map(rows.map((r) => [r.d, { roteiros: r.roteiros, pessoas: r.pessoas }]));
 }
 
-export type PersonRow = { pessoa: string; coded: number; roteiros: number; dias: number; first: string; last: string; destinos: string; vias: string; kept: number; booked: number };
+export type PersonRow = { pessoa: string; coded: number; roteiros: number; dias: number; first: string; last: string; destinos: string; vias: string; kept: number; booked: number; personalized: number };
 
 /** People of the filter, the latest active first, with their itineraries in the filter (Roteiros criados, "Por pessoa"). */
 export async function listPeople(db: D1Db, f: TripFilter, opts: { limit?: number; offset?: number } = {}): Promise<(PersonRow & { trips: ListedTrip[] })[]> {
@@ -624,7 +630,7 @@ export async function listPeople(db: D1Db, f: TripFilter, opts: { limit?: number
   const people = await all<PersonRow>(
     db,
     `SELECT ${PERSON} AS pessoa, MAX(visitante IS NOT NULL) AS coded, COUNT(*) AS roteiros, COUNT(DISTINCT ${TRIP_DAY}) AS dias, MIN(created_hour) AS first, MAX(created_hour) AS last,
-      GROUP_CONCAT(DISTINCT destino) AS destinos, GROUP_CONCAT(DISTINCT via) AS vias, COALESCE(SUM(${KEPT}), 0) AS kept, COUNT(booked_at) AS booked
+      GROUP_CONCAT(DISTINCT destino) AS destinos, GROUP_CONCAT(DISTINCT via) AS vias, COALESCE(SUM(${KEPT}), 0) AS kept, COUNT(booked_at) AS booked, COUNT(personalized_at) AS personalized
       FROM trips WHERE ${w.sql} GROUP BY pessoa ORDER BY last DESC, pessoa LIMIT ? OFFSET ?`,
     ...w.args,
     limit,

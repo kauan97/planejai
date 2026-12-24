@@ -9,8 +9,10 @@
  * if more than 30% undo it, the lighter day starts at 5 days instead of 4).
  * "quiz" (each question shown, its number in the detail), "sugestoes" (the versions were shown) and "escolha" (one was
  * opened, its position in the detail), since 13/12/2026: where people leave between the form and the itinerary.
+ * "whatsapp" (23/12/2026): a tap on the contact button, where it was in the detail (CONTACT_PLACES).
+ * "personalizar" (24/12/2026): Personalizar was opened on an itinerary; the first time stamps trips.personalized_at.
  */
-export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "pdf-app", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal", "guia", "salvar", "negocio"] as const;
+export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "pdf-app", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal", "guia", "salvar", "negocio", "whatsapp", "personalizar"] as const;
 export type TrackEvent = (typeof EVENTS)[number];
 
 /** sessionStorage key: the last guide or place page opened in this tab (GuideReads), sent with "roteiro" (23/12/2026). */
@@ -21,6 +23,8 @@ export const VIA_KEY = "planejai:via";
 
 /** localStorage key set by INTERNAL_SCRIPT (RootDocument) with `?interno=1`: the tech lead's own devices. */
 export const INTERNAL_KEY = "planejai:interno";
+/** Visits that never count (23/12/2026): `via=negocio` is the itinerary link sent to an approved business by e-mail. */
+export const UNCOUNTED_VIA = "negocio";
 
 /** True on a device marked internal: nothing is counted in D1 (funnel, reports, ratings, guide votes). */
 export function isInternal(): boolean {
@@ -38,6 +42,9 @@ const sent = new Set<string>();
  * `detail`: for "reserva", what was clicked, as "<tipo>-<programa>" (e.g. "hospedagem-booking"); for "roteiro", the
  * time bucket from the form (timeToItinerary); for "quiz", "pergunta-<n>"; for "escolha", "versao-<n>". Never about the person.
  */
+/** Listeners of every counted event (journey.ts adds the journey history without track importing it). */
+export const trackHooks: ((event: TrackEvent, detail?: string) => void)[] = [];
+
 export function track(event: TrackEvent, destino?: string, once?: string, detail?: string, extra?: Record<string, unknown>): void {
   if (typeof window === "undefined" || !navigator.sendBeacon || isInternal()) return;
   const key = `${event}:${once ?? Math.random()}`;
@@ -47,6 +54,8 @@ export function track(event: TrackEvent, destino?: string, once?: string, detail
   try {
     via = sessionStorage.getItem(VIA_KEY) ?? "";
   } catch {}
+  if (via === UNCOUNTED_VIA) return;
+  for (const hook of trackHooks) hook(event, detail);
   // The form start carries the visitor code too (23/12/2026): reach to the itinerary per person, not per form. The steps
   // after it (quiz, suggestions, choice, PDF, share) carry it with the seconds since the form: the funnel per person.
   const step = STEP_EVENTS.has(event);
@@ -126,7 +135,7 @@ let currentTrip: { rid: string; places: string[] } | null = null;
 export const currentTripId = (): string | null => currentTrip?.rid ?? null;
 
 function tripFields(event: TrackEvent): Record<string, unknown> {
-  if (!currentTrip || !["pdf", "compartilhar", "salvar", "reserva"].includes(event)) return {};
+  if (!currentTrip || !["pdf", "compartilhar", "salvar", "reserva", "personalizar"].includes(event)) return {};
   return { rid: currentTrip.rid, ...(event === "pdf" ? { p: currentTrip.places } : {}) };
 }
 

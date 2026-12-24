@@ -67,6 +67,14 @@ Feito em 16/12/2026 (desenho pré-aprovado pelo tech lead). Ainda local: a migra
 - **Leitura:** `npm run metrics` mostra o p75 e a % no "bom" do Google por tipo de página e aparelho, em 28 dias. As faixas incluem os limites do Google e as nossas metas (LCP 2000, CLS 0,05).
 - **Prazo:** 13 meses.
 
+## 5. Jornada por pessoa (`/api/jornada`, 24/12/2026)
+
+- **Pedido do tech lead:** ver no `/admin/jornada` o passo a passo de cada pessoa (respostas, toques, dias vistos, PDF, mapa, trocas "X por Y", roteiro inicial e final).
+- **Tabela `journey_events`** (migração 0024): código do aparelho (30 dias), aba, id do evento, roteiro, hora, tipo (`pagina`, `clique`, `dia`, `troca`, `edicao`, `roteiro`, `marco`), página, detalhe, a query da URL e, no `roteiro`, os dias com os nomes dos lugares. Apagada em **30 dias** (`JOURNEY_PRUNE`, 2% dos envios).
+- **Nunca:** `gest` (tirado no navegador e de novo no servidor), texto digitado (o clique guarda só o rótulo visível de botão, link ou summary; campo de texto nunca), IP, user-agent. `?interno=1` e `via=negocio` não gravam.
+- **Envio:** fila no navegador espelhada no `sessionStorage`, um beacon a cada 8 s e ao esconder a página. Na saída o lote também fica na aba e a página seguinte reenvia; o índice único `(tab, eid)` ignora a cópia. Teto de 400 eventos por aba e 60 por beacon.
+- **Admin:** lista de pessoas (só quem chegou ao roteiro, ou todas) e, por pessoa, respostas, roteiro inicial e final (com link para abrir de novo), trocas e as sessões (pausa de 30 min) linha a linha.
+
 ## Ordem sugerida
 
 1. **"Fechou?"**: o menor esforço, e fecha o ciclo do feedback sobre atrações fechadas.

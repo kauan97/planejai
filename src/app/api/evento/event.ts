@@ -1,5 +1,6 @@
 import { DESTINATION_IDS } from "@/data/destinations";
-import { EVENTS, type TrackEvent } from "@/app/(pt)/(app)/_ui/track";
+import { EVENTS, UNCOUNTED_VIA, type TrackEvent } from "@/app/(pt)/(app)/_ui/track";
+import { CONTACT_PLACES } from "@/app/(pt)/(app)/_ui/whatsapp";
 import { readPlaces, readSummary, stepOf, TRIP_ID, type FormStep, type TripSummary } from "./trips";
 import { isGuidePath } from "../guia/vote";
 
@@ -17,11 +18,20 @@ const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternal
 /** Booking clicks by type and program ("hospedagem-booking"): which offers people use. */
 export const CLICK_UPSERT = "INSERT INTO clicks (day, detail, destino, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, detail, destino) DO UPDATE SET n = n + 1";
 
+/** "null" (a sandboxed frame, a file) or garbage is another site, not a 500 (audit, 24/12/2026). */
+function originHost(origin: string): string | null {
+  try {
+    return new URL(origin).host;
+  } catch {
+    return null;
+  }
+}
+
 /** Same-site request from a person (not a bot): shared by every write route (evento, reporte, link, avaliacao). */
 export function fromThisSite(headers: Headers, siteHost: string): boolean {
   const origin = headers.get("origin");
   const sameSite = headers.get("sec-fetch-site");
-  if (origin ? new URL(origin).host !== siteHost : sameSite !== null && sameSite !== "same-origin") return false;
+  if (origin ? originHost(origin) !== siteHost : sameSite !== null && sameSite !== "same-origin") return false;
   return !BOT.test(headers.get("user-agent") ?? "");
 }
 
@@ -53,6 +63,7 @@ export function readEvent(body: unknown, headers: Headers, siteHost: string): Re
   if (!EVENTS.includes(e as TrackEvent)) return null;
   const dest = typeof destino === "string" && (DESTINATION_IDS as readonly string[]).includes(destino) ? destino : destino === "auto" ? "auto" : "-";
   const v = typeof via === "string" && /^[a-z0-9._-]{1,40}$/.test(via) ? via : "direto";
+  if (v === UNCOUNTED_VIA) return null; // the business's own look at its itinerary: not a traveler
   const detail =
     typeof d !== "string"
       ? null
@@ -61,6 +72,8 @@ export function readEvent(body: unknown, headers: Headers, siteHost: string): Re
         : e === "roteiro" && /^tempo-(0-1|1-2|2-5|5-mais)$/.test(d)
           ? d
           : e === "guia" && /^guia-[a-z0-9-]{2,60}$/.test(d)
+            ? d
+            : e === "whatsapp" && (CONTACT_PLACES as readonly string[]).includes(d)
             ? d
             : (e === "quiz" && /^pergunta-[1-9]$/.test(d)) || (e === "escolha" && /^versao-[1-4]$/.test(d))
             ? d

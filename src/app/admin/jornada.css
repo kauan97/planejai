@@ -1,0 +1,21 @@
+/* Jornadas (/admin/jornada): one person's history. Own file, like pedidos.css (admin.css is shared with other work). */
+.adm-jn-top { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin: 12px 0; }
+.adm-jn-h3 { display: flex; align-items: center; gap: 6px; font-size: 1rem; margin: 0 0 8px; flex-wrap: wrap; }
+.adm-jn-answers { display: grid; grid-template-columns: 1fr; gap: 4px; margin: 0; }
+.adm-jn-answers > div { display: flex; gap: 8px; justify-content: space-between; border-bottom: 1px solid var(--adm-line, #e5e7eb); padding: 3px 0; }
+.adm-jn-answers dt { color: var(--adm-muted, #555); }
+.adm-jn-answers dd { margin: 0; font-weight: 600; text-align: right; }
+.adm-jn-days { margin: 6px 0 8px; padding-left: 0; list-style: none; display: grid; gap: 4px; font-size: .92rem; }
+.adm-jn-swaps { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.adm-jn-session { margin: 12px 0; }
+.adm-jn-lines { list-style: none; margin: 0; padding: 0; }
+.adm-jn-lines > li { display: grid; grid-template-columns: 76px 22px 1fr; gap: 6px; padding: 5px 0; border-bottom: 1px solid var(--adm-line, #eef0f3); align-items: start; font-size: .92rem; }
+.adm-jn-lines > li[data-kind="clique"] { color: var(--adm-muted, #555); }
+.adm-jn-lines > li[data-kind="roteiro"], .adm-jn-lines > li[data-kind="troca"], .adm-jn-lines > li[data-kind="marco"] { font-weight: 600; }
+.adm-jn-time { font-variant-numeric: tabular-nums; display: flex; flex-direction: column; line-height: 1.2; }
+.adm-jn-time small { color: var(--adm-muted, #666); font-size: .75rem; }
+.adm-jn-icon { padding-top: 2px; color: #0b6fa4; }
+.adm-jn-changes { display: block; font-weight: 400; color: #0b6fa4; font-size: .88rem; }
+.adm-jn-text details summary { cursor: pointer; font-weight: 400; color: #0b6fa4; font-size: .88rem; }
+.adm-jn-people { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.adm-jn-person { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; }

@@ -157,6 +157,7 @@ import {
 import { nextInRing, swapRing } from "./swap-ring";
 import { PersonalizeTip } from "./PersonalizeTip";
 import { track, trackItinerary, reportPlace, timeToItinerary } from "../_ui/track";
+import { journey } from "../_ui/journey";
 import { INSTAGRAM, SITE } from "@/app/site";
 
 /** Same title pattern the public pages will use ("Roteiro de 4 dias em Florianópolis com crianças"). */
@@ -199,6 +200,9 @@ function useMediaQuery(query: string): boolean {
 let pendingSwap: { day: number; slot: string; from: string; drinks?: boolean } | null = null;
 /** Set by "Deixar livre", "Mover para…" and "Adicionar": the line shown once the new itinerary renders. */
 let pendingEdit: string | null = null;
+/** Journey history (journey.ts): the last itinerary sent and the days already seen, module-level like pendingSwap. */
+let lastJourneyDays = "";
+const seenJourneyDays = new Set<string>();
 /** Where the edit landed (an idea put in a day): the toast offers to go there. */
 let pendingEditAnchor: string | null = null;
 /** An edit from the menu or "Adicionar": the stops it changes fade out and in (ViewTransition "vt-edit"), the page stays. */
@@ -949,10 +953,19 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   const note = useRef<SwapNoteHandle>(null);
   const undoDialog = useRef<UndoDialogHandle>(null);
   const askUndo = () => undoDialog.current?.ask();
+  // Journey history: the itinerary on screen as place names, once per change (the first and last one a person saw),
+  // and each day that came into view, once per day of this trip.
+  const daysLine = itinerary.days.map((d) => `Dia ${d.number}: ${d.stops.map((st) => `${st.slot} ${st.place.name}`).join(" · ")}`).join("\n");
+  useEffect(() => {
+    if (daysLine === lastJourneyDays) return;
+    lastJourneyDays = daysLine;
+    journey("roteiro", { d: `${destino} · ${trip.dias} dias · versão ${version.id} · saindo de ${origin.name}`, s: daysLine.slice(0, 3000) });
+  }, [daysLine]); // eslint-disable-line react-hooks/exhaustive-deps
   // Layout effect: the note comes in with the new itinerary; a passive one waits for the view transition to start.
   useLayoutEffect(() => {
     pendingFade = false;
     if (pendingEdit) {
+      journey("edicao", { d: pendingEdit });
       note.current?.show(pendingEdit, pendingEditAnchor);
       pendingEdit = null;
       pendingEditAnchor = null;
@@ -964,6 +977,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     if (now === p.from) return; // the new itinerary has not rendered yet
     pendingSwap = null;
     if (now) {
+      journey("troca", { d: `Dia ${day!.number} · ${p.slot}: ${p.from} → ${now}` });
       // Out of a brewery or a winery: one tap says it is not for them, instead of swapping each one (tech lead, 13/12/2026).
       const offer = p.drinks && !trip.evitar.includes("alcohol") ? { label: I.noDrinks, href: noDrinksHref() } : null;
       note.current?.show(I.swapped(p.from, now), null, offer);
@@ -1019,6 +1033,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     setView("list"); // phones: Personalizar turns the days over, so they must be on screen
     setDaysReady(false);
     setTuneOpen(true);
+    track("personalizar", destino, tripKey); // the metrics: did this person ever open it (the server keeps the first)
   };
   const turnToDays = () => {
     tuneEntry.current = "none";
@@ -1225,6 +1240,24 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
   /** Below 760 px days 2+ show a preview; there the cut-off stops are inert (keyboard and screen readers skip them). */
   const phone = useMediaQuery("(max-width: 759px)");
   const [view, setView] = useState<"list" | "map">("list");
+  // Journey history: each day that came into view, once per day of this trip (the map view has none on screen).
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const n = e.target.id.match(/^dia-(\d+)$/)?.[1];
+          const key = `${destino}:${trip.dias}:${n}`;
+          if (!e.isIntersecting || !n || seenJourneyDays.has(key)) continue;
+          seenJourneyDays.add(key);
+          journey("dia", { d: n });
+        }
+      },
+      { threshold: 0.3 },
+    );
+    document.querySelectorAll('[id^="dia-"]').forEach((el) => /^dia-\d+$/.test(el.id) && io.observe(el));
+    return () => io.disconnect();
+  }, [daysLine, view]); // eslint-disable-line react-hooks/exhaustive-deps
   const [mapDay, setMapDay] = useState<number | null>(null);
   const mapDays: TripMapDay[] = itinerary.days.map((d, i) => ({
     number: d.number,

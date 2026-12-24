@@ -88,7 +88,7 @@ export function stepOf(event: string, detail: string | null): FormStep | null {
 export const PLACE_HITS_PRUNE = "DELETE FROM place_hits WHERE day < date('now', '-13 months')";
 
 /** The first of each action only: a second PDF never moves pdf_at. */
-const ACTION_COLUMN = { pdf: "pdf_at", compartilhar: "shared_at", salvar: "saved_at", reserva: "booked_at" } as const;
+const ACTION_COLUMN = { pdf: "pdf_at", compartilhar: "shared_at", salvar: "saved_at", reserva: "booked_at", personalizar: "personalized_at" } as const;
 export type TripAction = keyof typeof ACTION_COLUMN;
 export const isTripAction = (e: string): e is TripAction => e in ACTION_COLUMN;
 export const actionSql = (e: TripAction) => `UPDATE trips SET ${ACTION_COLUMN[e]} = ?1 WHERE id = ?2 AND ${ACTION_COLUMN[e]} IS NULL`;
@@ -139,7 +139,7 @@ export async function recordTrip(
   }
 }
 
-/** pdf / compartilhar / salvar / reserva with an id: the first of each; the first PDF also counts its places. */
+/** pdf / compartilhar / salvar / reserva / personalizar with an id: the first of each; the first PDF also counts its places. */
 export async function recordTripAction(
   db: TripDb,
   ev: { rid: string; event: TripAction; destino: string; places: string[] },

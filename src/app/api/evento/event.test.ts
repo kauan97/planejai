@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readEvent, UPSERT } from "./event";
+import { fromThisSite, readEvent, UPSERT } from "./event";
 
 const HOST = "roteirosc.com.br";
 const h = (init: Record<string, string>) => new Headers({ "user-agent": "Mozilla/5.0 (iPhone)", ...init });
@@ -7,6 +7,10 @@ const h = (init: Record<string, string>) => new Headers({ "user-agent": "Mozilla
 describe("/api/evento (anonymous funnel)", () => {
   it("accepts a known step from this site, with a known destination and a clean via", () => {
     expect(readEvent({ e: "roteiro", destino: "urubici", via: "video-v07" }, h({ origin: `https://${HOST}` }), HOST)).toEqual({ event: "roteiro", destino: "urubici", via: "video-v07", detail: null, rid: null, guide: null, visitor: null, step: "roteiro", secs: null, summary: null, places: [] });
+  });
+
+  it("never counts the itinerary link sent to an approved business (via=negocio)", () => {
+    expect(readEvent({ e: "roteiro", destino: "bombinhas", via: "negocio" }, h({ origin: `https://${HOST}` }), HOST)).toBeNull();
   });
 
   it("drops other sites, bots and unknown steps", () => {
@@ -49,6 +53,9 @@ describe("booking clicks", () => {
   it("a guide visit from Instagram keeps only the page slug as detail (15/12/2026)", () => {
     expect(readEvent({ e: "guia", destino: "florianopolis", via: "ig-vento", d: "guia-lado-da-ilha-vento" }, H, "roteirosc.com.br")).toEqual({ event: "guia", destino: "florianopolis", via: "ig-vento", detail: "guia-lado-da-ilha-vento", rid: null, guide: null, visitor: null, step: null, secs: null, summary: null, places: [] });
     expect(readEvent({ e: "guia", d: "Fulano" }, H, "roteirosc.com.br")?.detail).toBeNull();
+    // WhatsApp tap (23/12/2026): only where the button was, never free text.
+    expect(readEvent({ e: "whatsapp", d: "guia" }, H, "roteirosc.com.br")?.detail).toBe("guia");
+    expect(readEvent({ e: "whatsapp", d: "5548999990000" }, H, "roteirosc.com.br")?.detail).toBeNull();
   });
   it("the steps before the itinerary: question number and position of the version, nothing else (13/12/2026)", () => {
     expect(readEvent({ e: "quiz", destino: "bombinhas", d: "pergunta-2" }, H, "roteirosc.com.br")).toMatchObject({ event: "quiz", detail: "pergunta-2" });
@@ -56,5 +63,13 @@ describe("booking clicks", () => {
     expect(readEvent({ e: "escolha", d: "versao-3" }, H, "roteirosc.com.br")?.detail).toBe("versao-3");
     expect(readEvent({ e: "quiz", d: "versao-3" }, H, "roteirosc.com.br")?.detail).toBeNull();
     expect(readEvent({ e: "escolha", d: "honeymoon" }, H, "roteirosc.com.br")?.detail).toBeNull();
+  });
+});
+
+describe("fromThisSite", () => {
+  it("treats Origin: null or garbage as another site, without throwing", () => {
+    expect(fromThisSite(new Headers({ origin: "null" }), "roteirosc.com.br")).toBe(false);
+    expect(fromThisSite(new Headers({ origin: "::" }), "roteirosc.com.br")).toBe(false);
+    expect(fromThisSite(new Headers({ origin: "https://roteirosc.com.br" }), "roteirosc.com.br")).toBe(true);
   });
 });

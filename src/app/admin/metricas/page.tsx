@@ -21,6 +21,7 @@ const KPI_ICON: Record<string, IconName> = {
   porPessoa: "users",
   keptPessoas: "file",
   bookedPessoas: "ticket",
+  personalizedPessoas: "sparkles",
   salvar: "bookmark",
   curtidas: "heart",
 };

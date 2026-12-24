@@ -69,6 +69,11 @@ function ActionPills({ t }: { t: ListedTrip }) {
           <Icon name="bookmark" size={13} /> salvou
         </span>
       )}
+      {t.personalized_at && (
+        <span className="adm-pill" data-tone="azul">
+          <Icon name="sparkles" size={13} /> personalizou
+        </span>
+      )}
       {t.booked_at && (
         <span className="adm-pill" data-tone="laranja">
           <Icon name="ticket" size={13} /> reserva
@@ -146,13 +151,18 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
           <Icon name="route" size={24} /> Roteiros criados
         </h1>
         <AutoRefresh live={isLive(period)} />
+        <p>
+          <a className="adm-link" href="/admin/jornada">
+            <Icon name="users" size={15} /> Jornadas: o passo a passo de cada pessoa (30 dias)
+          </a>
+        </p>
 
         <PeriodFilter base={base} period={period} params={params} destino={destino} vias={vias} via={via} hidden={hidden} />
 
         {person && (
           <p className="adm-msg" data-k="info">
             <Icon name="users" size={16} /> Só os roteiros da pessoa <strong>{person.slice(0, 4).toUpperCase()}</strong> no período.{" "}
-            <a href={filterHref(base, params, { pessoa: undefined }, "#lista")}>Ver todas as pessoas</a>
+            <a href={filterHref(base, params, { pessoa: undefined }, "#lista")}>Ver todas as pessoas</a> · <a href={`/admin/jornada?v=${person}`}>Ver a jornada</a>
           </p>
         )}
 
@@ -171,6 +181,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
               <Kpi icon="file" label="Baixaram o PDF" value={num(totals.pdf)} note={share(totals.pdf)} />
               <Kpi icon="share" label="Compartilharam" value={num(totals.shared)} note={share(totals.shared)} />
               <Kpi icon="file" label="Pessoas com PDF ou compart." value={num(totals.keptPessoas)} note={pct(rate(totals.keptPessoas, totals.pessoas))} />
+              <Kpi icon="sparkles" label="Abriram o Personalizar" value={num(totals.personalized)} note={share(totals.personalized) && `${share(totals.personalized)} · ${num(totals.personalizedPessoas)} pess.`} />
               <Kpi icon="bookmark" label="Salvaram" value={num(totals.saved)} note={share(totals.saved) && `${share(totals.saved)} · clique em salvar`} />
               <Kpi icon="ticket" label="Clicaram em reserva" value={num(totals.booked)} note={share(totals.booked)} />
               <Kpi icon="star" label="Avaliaram" value={num(totals.rated)} note={share(totals.rated)} />
@@ -235,12 +246,24 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
                           <Icon name="file" size={13} /> {p.kept === p.roteiros ? "todos" : `${p.kept} de ${p.roteiros}`} com PDF ou compart.
                         </span>
                       )}
+                      {p.personalized > 0 && (
+                        <span className="adm-pill" data-tone="azul">
+                          <Icon name="sparkles" size={13} /> personalizou
+                        </span>
+                      )}
                       {p.booked > 0 && (
                         <span className="adm-pill" data-tone="laranja">
                           <Icon name="ticket" size={13} /> reserva
                         </span>
                       )}
                     </p>
+                    {p.coded > 0 && (
+                      <p>
+                        <a className="adm-link" href={`/admin/jornada?v=${p.pessoa}`}>
+                          Ver a jornada passo a passo
+                        </a>
+                      </p>
+                    )}
                     <ol className="adm-person-trips">
                       {p.trips.map((t) => (
                         <li key={t.id}>
