@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkFields, contactOk, fitSize, lookupCep, maskContact, maskPhone } from "./BusinessForm";
+import { checkFields, contactOk, fitSize, lookupCep, maskEmail, maskPhone } from "./BusinessForm";
 
 const ok = { nome: "Pousada do Mar", cep: "88215-000", destino: "bombinhas", endereco: "Rua A, Bombas", numero: "s/n", booking: "", airbnb: "", whatsapp: "(47) 99999-0000", contato_nome: "Ana", contato: "ana@exemplo.com", consentimento: "on" };
 
@@ -16,9 +16,9 @@ describe("business form: the same rules as the server, field by field", () => {
     expect(checkFields({ ...ok, whatsapp: "9999-0000" })).toEqual(["whatsapp"]);
     expect(checkFields({ ...ok, whatsapp: "(47) 99999-0000" })).toEqual([]);
   });
-  it("the contact is an e-mail or a phone with area code", () => {
+  it("the contact is an e-mail (24/12/2026: the notices go to it), never a phone", () => {
     expect(contactOk("ana@exemplo.com")).toBe(true);
-    expect(contactOk("(48) 98888-7777")).toBe(true);
+    expect(contactOk("(48) 98888-7777")).toBe(false);
     expect(contactOk("me chama no zap")).toBe(false);
   });
 
@@ -90,16 +90,9 @@ describe("contact masks", () => {
     expect(maskPhone("489999900001234")).toBe("(48) 99999-0000");
     expect(maskPhone("+5548999990000")).toBe("+55 (48) 99999-0000");
   });
-  it("a letter or @ makes it an e-mail, never masked", () => {
-    expect(maskContact("Ana@Exemplo.com ")).toEqual({ value: "ana@exemplo.com", kind: "email" });
-    expect(maskContact("ana")).toEqual({ value: "ana", kind: "email" });
-    expect(maskContact("48 99999 0000")).toEqual({ value: "(48) 99999-0000", kind: "phone" });
-    expect(maskContact("  ")).toEqual({ value: "", kind: "empty" });
-  });
-  it("what the mask produces is what the server accepts", () => {
-    expect(contactOk(maskContact("48999990000").value)).toBe(true);
-    expect(contactOk(maskContact("+5548999990000").value)).toBe(true);
-    expect(contactOk(maskContact("ana@exemplo.com").value)).toBe(true);
-    expect(contactOk(maskContact("4899").value)).toBe(false);
+  it("the e-mail loses spaces and capitals, and that is what the server accepts", () => {
+    expect(maskEmail("Ana@Exemplo.com ")).toBe("ana@exemplo.com");
+    expect(contactOk(maskEmail(" Ana@Exemplo.com"))).toBe(true);
+    expect(contactOk(maskEmail("48999990000"))).toBe(false);
   });
 });

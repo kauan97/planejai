@@ -142,7 +142,8 @@ export const BusinessForm = z
     fotos_direitos: z.boolean().optional().transform((v) => v === true),
     descricao: optionalLine(600),
     contato_nome: line(2, 80),
-    contato: line(5, 120).refine((s) => EMAIL.test(s) || PHONE.test(digits(s)), "e-mail ou WhatsApp com DDD"),
+    /** Only an e-mail since 24/12/2026: the "recebido" and "aprovado" notices go to it (desenho-emails-negocios.md). */
+    contato: line(5, 120).transform((s) => s.replace(/\s+/g, "").toLowerCase()).refine((s) => EMAIL.test(s), "e-mail"),
     consentimento: z.literal(true),
     /** Invisible field: people never fill it, form-filling robots do. */
     site_url: z.string().max(0).optional(),

@@ -79,6 +79,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 24/12/2026 (6): e-mail do responsável obrigatório no cadastro (no ar)
+
+- Pedido do tech lead: o campo "Seu e-mail ou WhatsApp" virou "Seu e-mail", obrigatório no navegador e no servidor,
+  para a pessoa receber os avisos de recebido e aprovado. O WhatsApp obrigatório continua sendo o do negócio.
+  Privacidade e desenho do cadastro atualizados. `qa:layout` do formulário: 12/12 sem problema.
+
 ### 24/12/2026 (5): desempenho dos reels no admin (no ar, deploy 6f0484e7; coleta começa com a 1ª rodada do insights-social.yml)
 - Pedido do tech lead, desenho aprovado: [desenho-metricas-instagram.md](desenho-metricas-instagram.md). O workflow `insights-social.yml` (todo dia às 6h37 de Brasília) roda `npm run social -- insights`. Ele lê seguidores, visitas ao perfil e toques no link da bio do dia anterior, além de views, alcance, curtidas, comentários, salvos, compartilhamentos, tempo médio e taxa de pulo de cada reel dos últimos 60 dias. Grava tudo em `ig_media`, `ig_media_daily` e `ig_account_daily` (migração `0027_ig_insights.sql`, aplicada só no D1 local; guarda 730 dias).
 - Tela `/admin/reels` ("Desempenho dos reels"): seguidores por dia, KPIs e uma linha por reel com views, ~1 dia, ~7 dias, site (visitas ao guia e roteiros pelo `ig-bio-<post>` do /ig) e "Conta ±1 dia". O resto fica em "Mais números", e dá para ordenar por data, ~1 dia, ~7 dias, site ou salvos. O `ux-critic` revisou e as correções entraram.

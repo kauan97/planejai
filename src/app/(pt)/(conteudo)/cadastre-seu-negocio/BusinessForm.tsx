@@ -171,17 +171,11 @@ export function maskPhone(raw: string): string {
   return prefix + area + (rest.length > cut ? `${rest.slice(0, cut)}-${rest.slice(cut)}` : rest);
 }
 
-/**
- * The contact field takes both: digits (and phone punctuation) are a WhatsApp and get the phone mask; a letter or "@"
- * makes it an e-mail, without spaces and in lower case.
- */
-export function maskContact(raw: string): { value: string; kind: "phone" | "email" | "empty" } {
-  if (!raw.trim()) return { value: "", kind: "empty" };
-  if (/[a-z@]/i.test(raw)) return { value: raw.replace(/\s+/g, "").toLowerCase(), kind: "email" };
-  return { value: maskPhone(raw), kind: "phone" };
-}
+/** The person's e-mail, without spaces and in lower case (24/12/2026: the two notices go to it). */
+export const maskEmail = (raw: string) => raw.replace(/\s+/g, "").toLowerCase();
 
-export const contactOk = (v: string) => EMAIL.test(v.trim()) || PHONE.test(digits(v.trim()));
+/** Only an e-mail since 24/12/2026 (tech lead): with a phone the person never got "recebido" and "aprovado". */
+export const contactOk = (v: string) => EMAIL.test(v.trim());
 
 /** The size a photo is drawn at: the longest side down to `max`, never up. */
 export function fitSize(width: number, height: number, max = PHOTO_SIDE): { width: number; height: number } {
@@ -353,7 +347,7 @@ const ERROR: Record<Field, string> = {
   site: "Use o site (seunegocio.com.br) ou o Instagram com @ (@seunegocio). Ou deixe em branco.",
   horarios: "Só horários aqui. E-mail e site vão nos outros campos.",
   contato_nome: "Informe seu nome.",
-  contato: "Use um e-mail (nome@exemplo.com) ou um WhatsApp com DDD.",
+  contato: "Informe seu e-mail (nome@exemplo.com). É por ele que avisamos quando o cadastro chegar e quando entrar no app.",
   consentimento: "Marque a caixa acima para autorizar o contato sobre este cadastro.",
 };
 const ORDER: Field[] = ["nome", "cep", "destino", "endereco", "numero", "whatsapp", "passeios", "capacidade", "quartos", "banheiros", "rotas", "airbnb", "booking", "site", "horarios", "fotos_direitos", "contato_nome", "contato", "consentimento"];
@@ -408,7 +402,6 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
   const [noNumber, setNoNumber] = useState(false);
   /** "Cadastrar outro imóvel": the same owner, so the type, the city and who is sending stay filled in. */
   const [keep, setKeep] = useState<{ contato_nome: string; contato: string } | null>(null);
-  const [contactKind, setContactKind] = useState<"phone" | "email" | "empty">("empty");
   const rental = isRental(tipo);
   const lodging = hasPhotos(tipo);
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -455,10 +448,9 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
 
   /** Mask as the person types; the message only after leaving the field (no red while still typing). */
   function onContact(input: HTMLInputElement) {
-    const m = maskContact(input.value);
-    if (m.value !== input.value) input.value = m.value;
-    setContactKind(m.kind);
-    if (errors.includes("contato") && contactOk(m.value)) setErrors((e) => e.filter((k) => k !== "contato"));
+    const value = maskEmail(input.value);
+    if (value !== input.value) input.value = value;
+    if (errors.includes("contato") && contactOk(value)) setErrors((e) => e.filter((k) => k !== "contato"));
   }
   function checkOnBlur(name: "contato" | "whatsapp" | "site" | "horarios", value: string) {
     const bad =
@@ -598,7 +590,6 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
               setState("idle");
               setCepNote(null);
               const same = rental && keep;
-              setContactKind(same ? maskContact(keep.contato).kind : "empty");
               if (!same) {
                 setTipo("hospedagem");
                 setCity("");
@@ -951,26 +942,26 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
           {hint("contato_nome")}
         </div>
         <div className={s.field}>
-          <label className={s.label} htmlFor={f("contato")}>Seu e-mail ou WhatsApp</label>
+          <label className={s.label} htmlFor={f("contato")}>Seu e-mail</label>
           <input
             className={s.input}
             id={f("contato")}
             name="contato"
+            type="email"
+            inputMode="email"
             maxLength={120}
             autoComplete="email"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck={false}
-            placeholder="nome@exemplo.com ou (48) 99999-9999"
+            placeholder="nome@exemplo.com"
             defaultValue={keep?.contato}
             onChange={(e) => onContact(e.currentTarget)}
             onBlur={(e) => checkOnBlur("contato", e.currentTarget.value)}
             {...aria("contato")}
           />
           {hint("contato")}
-          {!invalid("contato") && contactKind !== "empty" && (
-            <span className={`${s.small} ${s.muted}`}>{contactKind === "phone" ? "WhatsApp" : "E-mail"}</span>
-          )}
+          {!invalid("contato") && <span className={`${s.small} ${s.muted}`}>Avisamos por e-mail quando o cadastro chegar e quando entrar no app.</span>}
         </div>
         <div className={`${s.field} ${s.bizWide}`}>
           <label className={`${s.bizCheck} ${invalid("consentimento") ? s.bizCheckBad : ""}`}>

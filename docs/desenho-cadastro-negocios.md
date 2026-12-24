@@ -74,7 +74,9 @@ temporada" em passeio, "Horário de atendimento" em transfer.
   chaves. Com foto, a caixa "as fotos são minhas ou tenho direito de usá-las, e autorizo o Roteiro SC a publicá-las" é
   obrigatória (`fotos_direitos_at`). O servidor confere tipo, quantidade, tamanho e os bytes de JPEG ou WebP, com teto de 160
   fotos por dia. Só o admin vê (`/admin/negocios/foto`, 403 sem sessão). Recusar apaga as fotos do R2 na hora.
-- **Responsável:** nome e e-mail ou WhatsApp. É o único dado pessoal no D1. O campo reconhece o tipo pelo que se digita: números ganham a máscara de telefone, e letra ou @ vira e-mail.
+- **Responsável:** nome e e-mail, os dois obrigatórios (24/12/2026, tech lead: com telefone a pessoa não recebia os
+  avisos de recebido e aprovado). É o único dado pessoal no D1. O WhatsApp obrigatório é o do negócio. Cadastros
+  anteriores com telefone aparecem como "sem e-mail" no painel.
 
 ## LGPD
 

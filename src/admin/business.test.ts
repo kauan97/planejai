@@ -13,7 +13,7 @@ const raw = {
   cep: "88215000",
   numero: "s/n",
   contato_nome: "Ana",
-  contato: "(47) 98888-1111",
+  contato: "ana@exemplo.com",
   whatsapp: "(47) 3333-1111",
   consentimento: true as const,
 };
@@ -29,7 +29,7 @@ describe("/admin/negocios on a real SQLite with every migration", () => {
   it("a new submission is listed and counted, with the contact", async () => {
     const db = await withOne();
     const [row] = await listBusiness(db, "novo");
-    expect(row).toMatchObject({ id: 1, status: "novo", nome: "Casa do Peixe", contato: "(47) 98888-1111" });
+    expect(row).toMatchObject({ id: 1, status: "novo", nome: "Casa do Peixe", contato: "ana@exemplo.com" });
     expect(await countBusiness(db)).toEqual({ novo: 1, aprovado: 0, recusado: 0 });
     expect((await db.prepare(BUSINESS_TODAY).bind("2026-12-21").first<{ n: number }>())!.n).toBe(1);
   });

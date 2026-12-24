@@ -38,8 +38,9 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     expect(BusinessForm.safeParse({ ...ok, consentimento: false }).success).toBe(false);
     expect(BusinessForm.safeParse({ ...ok, consentimento: undefined }).success).toBe(false);
   });
-  it("the contact must be an e-mail or a phone with area code", () => {
-    expect(BusinessForm.safeParse({ ...ok, contato: "47 99999-0000" }).success).toBe(true);
+  it("the contact must be an e-mail (24/12/2026), never a phone", () => {
+    expect(BusinessForm.safeParse({ ...ok, contato: "47 99999-0000" }).success).toBe(false); // e-mail only since 24/12/2026
+    expect(BusinessForm.safeParse({ ...ok, contato: " Joao@Exemplo.com" }).data?.contato).toBe("joao@exemplo.com");
     expect(BusinessForm.safeParse({ ...ok, contato: "me liga" }).success).toBe(false);
   });
   it("CEP with 8 digits; number or s/n (rural inns)", () => {
