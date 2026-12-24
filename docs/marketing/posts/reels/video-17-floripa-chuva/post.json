@@ -5,7 +5,12 @@
   "aiLabel": true,
   "firstComment": "📍 Plano B de chuva em Floripa e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, o que faz em Floripa quando chove? 👇",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "080cb1cc67eaaf9b",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-59a97ee3-video-17-floripa-chuva.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-7f5c8d82-video-17-floripa-chuva-capa.jpg"
+  },
   "link": {
     "path": "/destinos/florianopolis/chuva",
     "label": "Floripa com chuva"
@@ -98,10 +103,5 @@
   "type": "reel",
   "video": "video-17-floripa-chuva.mp4",
   "cover": "video-17-floripa-chuva-capa.jpg",
-  "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-1566d5a6-video-17-floripa-chuva.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-161d07c1-video-17-floripa-chuva-capa.jpg"
-  },
-  "contentHash": "679472db3b92d3b1"
+  "shareToFeed": true
 }
