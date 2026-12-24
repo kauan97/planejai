@@ -7,6 +7,7 @@ import { H2, Icon } from "../icons";
 import { tourOptions } from "@/app/api/negocio/tours";
 import { readPhotoKeys } from "@/app/api/negocio/photos";
 import { mailBlocker, mailLabel } from "@/admin/business-mail";
+import { internalLink } from "@/admin/business-queue";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +38,7 @@ function rentalLine(r: BusinessRow): string {
 }
 const LABEL: Record<BusinessStatus, string> = { novo: "Novos", aprovado: "Aprovados", recusado: "Recusados" };
 const OK: Record<string, string> = {
-  aprovado: "Aprovado. Para entrar no app, diga “cadastra os negócios aprovados” no Claude Code.",
+  aprovado: "Aprovado. A sessão de automações cadastra no app em até ~30 min e avisa no sininho; o e-mail de aprovação fica com você.",
   recusado: "Recusado. O nome e o contato da pessoa e as fotos foram apagados.",
   reaberto: "Voltou para os novos.",
   "email-enviado": "E-mail enviado.",
@@ -185,8 +186,8 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
           {r.roteiro_link && (
             <>
               {" · "}
-              <a href={r.roteiro_link} target="_blank" rel="noopener noreferrer">
-                ver o roteiro do e-mail
+              <a href={internalLink(r.roteiro_link)} target="_blank" rel="noopener noreferrer">
+                ver no roteiro
               </a>
             </>
           )}

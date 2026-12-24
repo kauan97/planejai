@@ -54,7 +54,10 @@ describe("e-mails of 'Cadastre seu negócio' (23/12/2026)", () => {
     const a = approvedMail(who, link);
     expect(a.text).toContain(link);
     expect(a.html).toContain(`<a href="${link.replace(/&/g, "&amp;")}"`);
-    expect(a.subject).toBe("Refúgio Chalés já está no Roteiro SC 🎉");
+    expect(a.subject).toBe("Ana, Refúgio Chalés já está no Roteiro SC");
+    // Personal shape (Gmail Principal): no emoji, no button, no hidden preheader.
+    expect(a.html).not.toMatch(/display:none|display:inline-block/);
+    expect(approvedMail({ ...who, contato_nome: null }, link).subject).toBe("Refúgio Chalés já está no Roteiro SC");
     expect(a.text).toContain("em Bombinhas");
     // Without a print, no broken image; with one, inline (cid) and sent as an attachment.
     expect(a.html).not.toContain("cid:");

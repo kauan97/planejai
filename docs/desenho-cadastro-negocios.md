@@ -112,3 +112,14 @@ temporada" em passeio, "Horário de atendimento" em transfer.
    (com `npm run dev` rodando; `--stop=<id>` nos outros tipos), conferido antes de subir. O botão "Enviar e-mail de
    aprovação" aparece no painel e o tech lead decide quando enviar (`docs/desenho-emails-negocios.md`).
 6. Falar com o responsável, se preciso, pelo contato do painel.
+
+## Cadastro automático (24/12/2026, opção A aprovada pelo tech lead)
+
+Depois da aprovação em `/admin/negocios`, a sessão de automações cadastra sozinha. O e-mail de aprovação continua com o tech lead.
+
+1. O `automation-watch.mjs` lê `npm run -s negocios -- fila` a cada 10 min (aprovados sem `roteiro_link`) e acorda o Claude uma vez por aprovação.
+2. Nome que começa com "Teste": só `npm run -s negocios -- teste <id>` (aviso no sininho), nunca entra no app.
+3. O Claude roda a rotina acima, num worktree limpo a partir do `origin/main`, só com os arquivos daquele negócio: dados, foto, `data:runtime`, testes, typecheck, `data:validate`, deploy, `seo:snapshot`, commit e push. Teste que falha: nada sai.
+4. Confere no ar com `?interno=1` que o cartão (ou a parada) aparece; tira o print (`scripts/business-print.mjs --upload`) e fecha com `npm run -s negocios -- pronto <id> "<link>"`, que grava o link e toca "X já está no app" no sininho.
+5. Para e pergunta com `npm run -s negocios -- preciso <id> "<motivo>"`, sem publicar, quando: o endereço não bate com uma rua (ou a rua passa de 300 m sem ponto); o negócio não aparece em nenhuma fonte ou parece outro; nenhuma foto presta (entra sem foto e avisa); pousada sem WhatsApp autorizado nem anúncio; o cartão não aparece em nenhum roteiro plausível (manda o link de um em que aparece).
+6. Um aprovado por vez. Em `/admin/negocios`, "ver no roteiro" abre o link com `interno=1`.

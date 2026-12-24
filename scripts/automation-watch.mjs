@@ -268,6 +268,13 @@ function pollTasks(state, paused) {
   return tasks.filter((t) => !seen.has(t.key));
 }
 
+/** Approved businesses still out of the app (docs/desenho-cadastro-negocios.md, "Cadastro automático"), once per approval. */
+function pollBusiness(state) {
+  const items = attempt("negócios aprovados", () => JSON.parse(run("npm", ["run", "-s", "negocios", "--", "fila"]))) ?? [];
+  const seen = new Set(state.seen ?? []);
+  return items.filter((b) => !seen.has(b.key));
+}
+
 function weeklySeo(now) {
   const file = join(DIR, `gsc-${localDay(new Date(now))}.txt`);
   const out = attempt("gsc", () => run("npm", ["run", "-s", "gsc"]));
@@ -287,12 +294,13 @@ function pass(state, now, dry) {
   const seo = date.getDay() === 1 && date.getHours() >= 10 && state.seoDay !== day;
   const taskPoll = dry || now - (state.tasksAt ?? 0) >= TASKS_MS;
   const tasks = taskPoll ? pollTasks(state, false) : [];
+  const businesses = taskPoll ? pollBusiness(state) : [];
   if (taskPoll && !dry) state.tasksAt = now;
   const finals = finalWork(state, now);
   const pautaDue = minutes >= PAUTA_MINUTES && state.pautaDay !== day;
   const pautas = pautaDue ? pautaWork(now) : [];
   if (pautaDue && !pautas.length && !dry) state.pautaDay = day; // tomorrow is already full
-  if (!poll && !round && !seo && !tasks.length && !finals.length && !pautas.length) return null;
+  if (!poll && !round && !seo && !tasks.length && !businesses.length && !finals.length && !pautas.length) return null;
 
   const usage = readUsage();
   if (!mayWake(usage)) {
@@ -308,11 +316,14 @@ function pass(state, now, dry) {
   const taskLines = tasks.length
     ? [`## PEDIDOS AO CLAUDE: ${tasks.length} (npm run -s pedidos-claude -- ver <id>)`, ...tasks.map((t) => `#${t.id}${t.deploy ? " [pode publicar]" : ""}: ${t.text}`)]
     : [];
+  const businessLines = businesses.length
+    ? [`## NEGÓCIOS APROVADOS: ${businesses.length} (rotina "Cadastro automático" do docs/desenho-cadastro-negocios.md)`, ...businesses.map((b) => `#${b.id} ${b.nome} (${b.tipo}, ${b.destino})${b.test ? " [teste: só npm run -s negocios -- teste " + b.id + "]" : ""}`)]
+    : [];
   const finalLines = finals.length ? [`## VERSÃO FINAL: roteiro aprovado no /admin (voz Gemini e social final)`, ...finals.map((f) => f.id)] : [];
-  const lines = [...taskLines, ...finalLines, ...pautas, ...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
+  const lines = [...taskLines, ...businessLines, ...finalLines, ...pautas, ...work.lines, ...(round && !dry ? dailyRound(now) : []), ...(seo && !dry ? weeklySeo(now) : [])];
   if (dry) return [`Uso semanal: ${usage}%`, ...lines, ...(round ? ["(faria a ronda)"] : []), ...(seo ? ["(faria o SEO)"] : [])];
   if (poll) state.pollAt = now;
-  state.seen = [...work.seen, ...tasks.map((t) => t.key), ...finals.map((f) => f.key)].slice(-500);
+  state.seen = [...work.seen, ...tasks.map((t) => t.key), ...businesses.map((b) => b.key), ...finals.map((f) => f.key)].slice(-500);
   if (pautas.length) state.pautaDay = day;
   if (round) state.roundDay = day;
   if (seo) state.seoDay = day;

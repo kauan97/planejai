@@ -79,6 +79,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 24/12/2026 (9): cadastro automático de negócios (local, falta o deploy do admin)
+
+- Opção A aprovada: aprovado no `/admin/negocios` → o vigia lê `npm run -s negocios -- fila` a cada 10 min e acorda a sessão de automações; o Claude cadastra, publica só aquele negócio, confere no ar, sobe o print e fecha com `negocios -- pronto` (link gravado + sininho "X já está no app"). Parada com `preciso` (motivo no sininho). Nome "Teste…" nunca entra (`negocios -- teste`). O e-mail de aprovação fica com o tech lead.
+- `/admin/negocios`: "ver no roteiro" abre o link com `interno=1`. Código: `src/admin/business-queue.ts` (+ teste), `business-queue-cli.ts`, `automation-watch.mjs`.
+
 ### 24/12/2026 (8): hospedagem cadastrada recomendada no roteiro, e-mail de aprovação com print e barra do roteiro mais baixa
 - Decisão do tech lead: o caso comum é o viajante **sem reserva**, e a pousada cadastrada precisa ser recomendada a ele, não só servir de base para quem já reservou (`hosp`). Desenho aprovado em [desenho-hospedagem-cadastrada.md](desenho-hospedagem-cadastrada.md): cartão aberto acima dos botões de reserva, na região da base ou a até 5 km de estrada dela, no máximo 2, ordem sorteada por roteiro e estável ao recarregar. Não passa por cima de evitar, só de barco, capacidade, categoria, pet e acessibilidade (caixa em branco = não sabemos = não aparece).
 - Analisado e descartado do prompt trazido de outra sessão: "parceira" (confunde com afiliado, CDC/CONAR), só no bairro-base, casas fora do escopo (tiraria o próprio Refúgio Chalés), lista começando vazia, painel e cadastro novos (já existem). Aproveitados: mensagem pronta do WhatsApp, "Não paga para aparecer aqui", "Por que esta?" só com dados nossos, filtros de pet e acessibilidade, Cadastur (aqui só como selo).

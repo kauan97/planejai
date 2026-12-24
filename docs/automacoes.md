@@ -11,6 +11,7 @@ Uma sessão do Claude Code só para isto. Para ligar, numa sessão nova: **"inic
 | Publicar post aprovado e vencido (`publicar-social.yml`) | a cada 5 min; perto do horário de um post aprovado, acorda 30 s depois dele | não |
 | Disparar o radar (`radar-social.yml`) | 9h, 14h e 20h | não |
 | Pedidos ao Claude (`/admin/pedidos`, [desenho](desenho-pedidos-claude.md)); cada leitura é o batimento que o painel mostra | a cada 10 min | só se houver pedido novo ou resposta nova |
+| Negócios aprovados sem link no app ([desenho](desenho-cadastro-negocios.md), "Cadastro automático") | a cada 10 min | sim, uma vez por aprovação |
 | Pedidos de post do `/admin` e itens do radar sem rascunho | de hora em hora | só se houver item novo |
 | Pautas e reels de amanhã, 12h e 18h ([desenho](desenho-reels-automaticos.md)) | 9h | uma vez ao dia, só se amanhã tiver horário vago |
 | Versão final: roteiro aprovado no `/admin` (fase `roteiro-ok`) | a cada 5 min | sim, uma vez por roteiro aprovado |
@@ -24,6 +25,7 @@ Estado em `.cache/automacao/` (`state.json`, rondas e relatórios). Ensaio sem e
 ## O que o Claude faz ao acordar
 
 0. **PEDIDOS AO CLAUDE:** `npm run -s pedidos-claude -- ver <id>`, depois `status <id> lido`. Atende pelas regras do [desenho](desenho-pedidos-claude.md) e fecha com `status <id> feito|publicado --commit <sha>|preciso|recusado --msg "…"`.
+0b. **NEGÓCIOS APROVADOS:** a rotina "Cadastro automático" do [desenho](desenho-cadastro-negocios.md): publica só aquele negócio e fecha com `npm run -s negocios -- pronto|preciso|teste <id>`. Nunca envia o e-mail de aprovação.
 1. **PAINEL:** `git pull --ff-only`, refaz a peça pedida, `stage` e commit e push só daquele `post.json` (regra do CLAUDE.md). Pedido de post cuja pasta ou script do vídeo (`.cache/video/anim/<id>.mjs`) foi mexido há menos de 3 h fica com a outra sessão (o script já pula).
 1b. **VERSÃO FINAL:** render com `TTS=gemini` das mesmas falas, depois `npm run social -- final <id> --nota "voz Gemini"` e commit e push só daquele `post.json`. Vem antes das pautas, porque tem horário.
 1c. **PAUTAS:** a rotina do [desenho](desenho-reels-automaticos.md): arquivo de pautas, roteiro, revisores, rascunho com voz grátis, `phase: "roteiro"`, `stage`, e commit e push do `post.json` e do arquivo de pautas.

@@ -41,6 +41,7 @@
     "data:combo-routes": "tsx src/data/import/combo-routes-run.ts",
     "social": "tsx src/social/cli.ts",
     "admin:secrets": "tsx src/admin/secrets-cli.ts",
+    "negocios": "tsx src/admin/business-queue-cli.ts",
     "pedidos-claude": "tsx src/admin/claude-requests-cli.ts"
   },
   "engines": {

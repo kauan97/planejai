@@ -14,7 +14,8 @@ export type MailStatus = "enviado" | "sem-email" | "bloqueado" | `falhou:${strin
 export type Mail = { to: string; subject: string; text: string; html: string; image?: { base64: string; filename: string } };
 type Fetch = (url: string, init: RequestInit) => Promise<Pick<Response, "ok" | "status">>;
 
-export const MAIL_FROM = "Roteiro SC <negocios@envio.roteirosc.com.br>";
+/** A person, not a brand (24/12/2026): Gmail files a newsletter-looking sender under Promoções. */
+export const MAIL_FROM = "Kauan, do Roteiro SC <negocios@envio.roteirosc.com.br>";
 const PRODUCTION_HOST = new URL(SITE.url).host;
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,80}\.[a-z]{2,}$/i;
 const LODGING = new Set(["hospedagem", "temporada"]);
@@ -71,39 +72,40 @@ export const PRINT_CID = "roteiro-print";
 /** Where the curation routine leaves the app's print of an approved business (R2 FOTOS, private). */
 export const printKey = (id: number) => `negocios/print/${id}.jpg`;
 
-type Block = string | { button: string; href: string } | { print: string };
+type Block = string | { link: string; href: string } | { print: string };
 
 /**
- * Blocks in, plain text and a light HTML out (no tracking, no remote image): the preheader hidden on top, a paragraph
- * per string, a blue button for the itinerary and, when there is one, the app's print inline.
+ * Blocks in, plain text and a light HTML out (no tracking, no remote image), shaped like a personal e-mail so Gmail keeps
+ * it in Principal (tech lead, 24/12/2026: the first one went to Promoções): a paragraph per string, the itinerary as a
+ * plain text link (no button, no hidden preheader) and, when there is one, the app's print, small, after the words.
  */
-function render(to: string, subject: string, preheader: string, blocks: Block[], image?: Mail["image"]): Mail {
+function render(to: string, subject: string, blocks: Block[], image?: Mail["image"]): Mail {
   const html = blocks
     .flatMap((b) => {
       if (typeof b === "string") return [`<p style="margin:0 0 14px">${escape(b).replace(/\n/g, "<br>")}</p>`];
-      if ("button" in b)
-        return [`<p style="margin:18px 0 22px"><a href="${escape(b.href)}" style="display:inline-block;background:#0b6fa4;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px">${escape(b.button)}</a></p>`];
-      return image ? [`<p style="margin:8px 0 4px"><img src="cid:${PRINT_CID}" alt="${escape(b.print)}" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:1px solid #dfe6ea;border-radius:14px"></p>`] : [];
+      if ("link" in b) return [`<p style="margin:0 0 14px">${escape(b.link)}: <a href="${escape(b.href)}">${escape(b.href)}</a></p>`];
+      return image ? [`<p style="margin:4px 0 16px"><img src="cid:${PRINT_CID}" alt="${escape(b.print)}" width="420" style="display:block;width:100%;max-width:420px;height:auto;border:1px solid #dfe6ea;border-radius:10px"></p>`] : [];
     })
     .join("\n");
   const text = blocks
-    .flatMap((b) => (typeof b === "string" ? [b] : "button" in b ? [`${b.button}: ${b.href}`] : []))
+    .flatMap((b) => (typeof b === "string" ? [b] : "link" in b ? [`${b.link}: ${b.href}`] : []))
     .join("\n\n");
-  const hidden = `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${escape(preheader)}</div>`;
-  return { to, subject, text, html: `${hidden}<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1b2530;max-width:560px">${html}</div>`, ...(image ? { image } : {}) };
+  return { to, subject, text, html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1b2530;max-width:560px">${html}</div>`, ...(image ? { image } : {}) };
 }
 
 type Who = { nome: string; tipo: string; destino: string; contato_nome: string | null; contato: string };
 
 const cityOf = (destino: string) => (DESTINATIONS as Record<string, { name: string } | undefined>)[destino]?.name ?? "Santa Catarina";
 
-const FOOTER = ["Equipe Roteiro SC", "Você recebe este e-mail porque cadastrou o negócio no Roteiro SC e autorizou o contato sobre o cadastro."];
+const FOOTER = ["Um abraço,\nKauan\nRoteiro SC", "Você recebe este e-mail porque cadastrou o negócio no Roteiro SC e autorizou o contato sobre o cadastro."];
 
-const hello = (w: Who) => (w.contato_nome?.trim() ? `Olá, ${w.contato_nome.trim().split(/\s+/)[0]}!` : "Olá!");
+const firstName = (w: Who) => w.contato_nome?.trim().split(/\s+/)[0] ?? "";
 
-/** Texts by the copywriter agent (24/12/2026), approved by the tech lead with the app's print. */
+const hello = (w: Who) => (firstName(w) ? `Olá, ${firstName(w)}!` : "Olá!");
+
+/** Texts by the copywriter agent (24/12/2026), approved by the tech lead with the app's print; personal shape the same day. */
 export function receivedMail(w: Who): Mail {
-  return render(w.contato, `Recebemos o cadastro de ${w.nome}`, "Uma pessoa vai conferir os dados. Depois mandamos um roteiro com o seu negócio.", [
+  return render(w.contato, `Recebemos o cadastro de ${w.nome}`, [
     hello(w),
     `Obrigado por cadastrar ${w.nome} no Roteiro SC. Os seus dados chegaram.`,
     "Agora uma pessoa da equipe confere cada informação antes de o negócio entrar no app.",
@@ -122,19 +124,18 @@ export function approvedMail(w: Who, link: string, image?: Mail["image"]): Mail 
   const lodging = LODGING.has(w.tipo);
   return render(
     w.contato,
-    `${w.nome} já está no Roteiro SC 🎉`,
-    `Veja como o seu negócio aparece para quem monta roteiro em ${city}.`,
+    firstName(w) ? `${firstName(w)}, ${w.nome} já está no Roteiro SC` : `${w.nome} já está no Roteiro SC`,
     [
       hello(w),
       `Boa notícia: conferimos o cadastro e ${w.nome} já está no Roteiro SC.`,
-      image ? `A partir de hoje, quem monta um roteiro em ${city} pode encontrar o seu negócio. Veja como ele aparece no celular:` : `A partir de hoje, quem monta um roteiro em ${city} pode encontrar o seu negócio. Veja como ele aparece:`,
-      { print: `${w.nome} num roteiro do Roteiro SC, na tela do celular` },
-      { button: "Ver o roteiro", href: link },
+      `A partir de hoje, quem monta um roteiro em ${city} pode encontrar o seu negócio.`,
+      { link: "Veja como ele aparece", href: link },
       lodging
         ? 'O cartão aparece primeiro em onde ficar quando a viagem passa pela sua região e o grupo cabe aí: número de pessoas, categoria, pet e acessibilidade. Quem gostar toca em "Vou ficar aqui", e o roteiro passa a sair da sua porta.'
         : 'Quando o seu negócio entra numa parada do roteiro, ele aparece com o selo "Informações do estabelecimento". Assim o viajante sabe que os dados vieram de você.',
       "Mudou algum dado, como foto, contato ou capacidade? Responda este e-mail e a gente atualiza.",
       `Se quiser, mande o link do roteiro para os seus ${lodging ? "hóspedes" : "clientes"}. Ele ajuda a planejar a viagem por ${city}.`,
+      ...(image ? ["É assim que ele aparece no celular:", { print: `${w.nome} num roteiro do Roteiro SC, na tela do celular` }] : []),
       ...FOOTER,
     ],
     image,
