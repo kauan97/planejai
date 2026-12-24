@@ -14,17 +14,42 @@ const dayMonth = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 export type StayTrip = {
   city: string;
   adultos: number;
+  /** Counted apart from the adults in the app ("idosos"). */
+  idosos: number;
   criancas: number[];
   /** First and last day, only when the traveler gave the dates (inicio); otherwise the month name. */
   dates: { from: string; to: string } | null;
   month: string;
+  /** Days of the itinerary: the nights are one less (the last day is the trip back). */
+  days: number;
+  /**
+   * Where the group leaves from ("Curitiba, PR") and, only when the traveler chose it (chegada), how: the engine's own
+   * pick is a suggestion, not their plan. Null when they already are in the region.
+   */
+  travel: { mode: "car" | "bus" | "flight" | null; from: string } | null;
+  pet: boolean;
+  accessible: boolean;
 };
 
+/**
+ * The ready WhatsApp message (tech lead, 24/12/2026: "bem rica"): one line per fact the owner needs to answer with a
+ * price, so nobody has to ask "quantas pessoas? quantas noites?". Only what the traveler told us; never the gestante
+ * flag (sensitive) nor a budget.
+ */
 export function stayMessage(S: StayText, trip: StayTrip): string {
   const M = S.message;
-  const when = trip.dates ? M.dates(trip.city, dayMonth(trip.dates.from), dayMonth(trip.dates.to)) : M.month(trip.city, trip.month);
-  const who = [M.adults(trip.adultos), ...(trip.criancas.length ? [M.kids(trip.criancas)] : [])].join(M.and);
-  return [M.hello, when, M.party(who), M.ask].join(" ");
+  const nights = M.nights(Math.max(1, trip.days - 1));
+  const when = trip.dates ? M.dates(dayMonth(trip.dates.from), dayMonth(trip.dates.to), nights) : M.month(trip.month, nights);
+  const parts = [M.adults(trip.adultos), ...(trip.idosos ? [M.seniors(trip.idosos)] : []), ...(trip.criancas.length ? [M.kids(trip.criancas)] : [])];
+  const who = parts.length > 1 ? `${parts.slice(0, -1).join(M.list)}${M.and}${parts.at(-1)}` : parts[0]!;
+  const lines = [
+    when,
+    M.party(who),
+    ...(trip.travel ? [trip.travel.mode ? `${M.travel[trip.travel.mode]}${M.from(trip.travel.from)}` : M.origin(trip.travel.from)] : []),
+    ...(trip.pet ? [M.pet] : []),
+    ...(trip.accessible ? [M.accessible] : []),
+  ];
+  return [M.hello(trip.city), lines.join("\n"), M.ask].join("\n\n");
 }
 
 export function stayWhatsappLink(number: string, text: string): string {

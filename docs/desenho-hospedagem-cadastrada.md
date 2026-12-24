@@ -115,3 +115,8 @@ Painel do dono, login, pagamento, avaliações, página só de cadastradas, troc
   Resend, `cid:roteiro-print`), lido do R2 em `negocios/print/<envio>.jpg` (`scripts/business-print.mjs`). Sem print, o
   e-mail sai sem imagem. Não afirma visibilidade medida: no dia da aprovação ainda não há exibição.
 - **Barra fixa do roteiro (pedido do mesmo dia):** botões de 44 px no celular e a dica do PDF só depois do 1º toque.
+
+### Mensagem do WhatsApp mais rica (24/12/2026)
+
+Pedido do tech lead: a mensagem pronta traz tudo o que o dono precisa para responder com preço, uma linha por fato: datas e noites (ou o mês, "ainda sem data fechada"), quem vai (adultos, idosos, crianças com idade), de onde sai e, só se o viajante escolheu a chegada, como vai (a sugestão do motor não é o plano dele), pet, quarto acessível, e "Tem disponibilidade? Qual seria o valor para essas datas?". Cita o Roteiro SC com o domínio. Nunca gestante nem orçamento. O WhatsApp do Refúgio Chalés foi ligado no mesmo dia, com a autorização do dono combinada pelo tech lead.
+

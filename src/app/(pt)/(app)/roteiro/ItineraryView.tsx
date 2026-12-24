@@ -3151,9 +3151,20 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                   trip={{
                     city: destination.name,
                     adultos: trip.adultos,
+                    idosos: trip.idosos,
                     criancas: trip.criancas,
                     dates: trip.inicio && itinerary.days.length ? { from: itinerary.days[0]!.date, to: itinerary.days.at(-1)!.date } : null,
                     month: T.months[(itinerary.days[0] ? Number(itinerary.days[0].date.slice(5, 7)) : trip.mes) - 1] ?? "",
+                    days: itinerary.days.length || trip.dias,
+                    travel:
+                      version.arrival.mode === "local"
+                        ? null
+                        : {
+                            mode: trip.chegada === "own_car" ? "car" : trip.chegada === "bus" || trip.chegada === "flight" ? trip.chegada : null,
+                            from: `${origin.name}, ${origin.region}`,
+                          },
+                    pet: trip.pet,
+                    accessible: trip.mobilidade,
                   }}
                   needs={{ pet: trip.pet, mobilidade: trip.mobilidade, kids: trip.criancas.length > 0 }}
                   tripKey={`${version.id}|${trip.dias}|${trip.de ?? ""}|${trip.adultos}|${trip.criancas.join(".")}`}

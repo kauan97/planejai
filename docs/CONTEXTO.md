@@ -79,6 +79,19 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 24/12/2026 (10): primeira rodada dos reels automáticos e a fábrica de reels de fotos
+- Pautas de 25/12 em `docs/marketing/pautas/2026-12-25.json`. Às 12h: video-17, Floripa com chuva, a reserva que o reel 16 prometeu, com a frente fria do Ciram no sábado e no domingo. Às 18h: video-18, Morro da Igreja no Ano Novo. O ICMBio só abre as reservas do feriadão em 28/12, após as 8h30. A reserva de 26/12 é a Praia do Rosa, que fica em Imbituba e não em Garopaba. Os dois reels saíram em `phase: "roteiro"`, com `stage` e push (0017452), e esperam a aprovação no `/admin`.
+- O travel-critic e o social-strategist revisaram os roteiros (uma rodada). Saíram o horário do Museu do Naufrágio ("abre só à tarde", que vinha só do OSM) e o "a neblina fecha em minutos". Entrou o horário de domingo do Mercado Público, com fonte no Decreto 25.093/2023, na redação de 09/12/2026: restaurantes das 10h às 17h.
+- **Fábrica de reels de fotos:** `.cache/video/anim/photo-reel.mjs` monta o reel a partir de uma configuração: fotos com Ken Burns, chamada e título por trecho, etiquetas, carimbos, chuva animada, fonte discreta no rodapé, fechamento com a coruja e capa. O reel vira só dados, como `video-17-*.mjs` e `video-18-*.mjs`, com umas 100 linhas cada.
+- **Busca de fotos:** `.cache/video/commons-search.mjs` filtra sem SA (CC BY, CC0, domínio público), e o `commons-get.mjs` baixa o original. O Commons devolve 429 por IP depois de uns 20 arquivos. O `unsplash-search.mjs` e o `unsplash-get.mjs` usam a chave do `.env.local`, mostram o local da foto e avisam o `download_location`.
+- Fotos do MTur Destinos (Renato Soares, domínio público) cobrem bem a serra.
+- **Pendências:** o reel das 18h de 24/12 não saiu, embora o reel 16 tenha prometido. O guia do Morro da Igreja ainda cita o "agendamento por e-mail" (NSC). Hoje o agendamento é por formulários do ICMBio, sem pet e sem drone: atualizar o guia.
+
+### 24/12/2026 (10): WhatsApp do Refúgio Chalés e mensagem pronta mais rica
+
+- O dono autorizou (combinado pelo tech lead): `whatsapp_publico = 1` no D1 e `whatsapp` no owner do `picks.json`; no ar (deploy 382f225b).
+- A mensagem do "Chamar no WhatsApp" ganhou uma linha por fato: datas e noites, quem vai (com idosos), de onde sai e o meio só quando o viajante escolheu a chegada, pet, quarto acessível e o pedido de valor ([desenho](desenho-hospedagem-cadastrada.md)).
+
 ### 24/12/2026 (9): cadastro automático de negócios (local, falta o deploy do admin)
 
 - Opção A aprovada: aprovado no `/admin/negocios` → o vigia lê `npm run -s negocios -- fila` a cada 10 min e acorda a sessão de automações; o Claude cadastra, publica só aquele negócio, confere no ar, sobe o print e fecha com `negocios -- pronto` (link gravado + sininho "X já está no app"). Parada com `preciso` (motivo no sininho). Nome "Teste…" nunca entra (`negocios -- teste`). O e-mail de aprovação fica com o tech lead.
