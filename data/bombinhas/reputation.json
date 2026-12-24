@@ -1426,6 +1426,25 @@
   "checked_at": "2026-12-13"
  },
  {
+  "id": "refugio-chales",
+  "status": "weak",
+  "evidence": "official",
+  "reason": "Existe: perfil e anúncio do próprio estabelecimento, que confirmam o bairro. Sem fonte independente sobre a recepção.",
+  "sources": [
+   {
+    "type": "owner",
+    "ref": "https://www.instagram.com/felipe_reischales/",
+    "fetched_at": "2026-12-23"
+   },
+   {
+    "type": "owner",
+    "ref": "https://airbnb.com/h/quarto-cabana-no-centro-de-bombinhas",
+    "fetched_at": "2026-12-23"
+   }
+  ],
+  "checked_at": "2026-12-23"
+ },
+ {
   "id": "reikai-sushi",
   "status": "none",
   "evidence": "none",

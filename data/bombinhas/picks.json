@@ -14,5 +14,32 @@
  {
   "id": "rancho-do-vital",
   "type": "restaurant"
+ },
+ {
+  "id": "refugio-chales",
+  "name": "Refúgio Chalés",
+  "type": "guest_house",
+  "owner": {
+   "submission": 3,
+   "street": "way/333527552",
+   "street_m": 107,
+   "geo": {
+    "lat": -27.161686,
+    "lng": -48.519566
+   },
+   "capacity": 2,
+   "sources": [
+    {
+     "type": "owner",
+     "ref": "https://www.instagram.com/felipe_reischales/",
+     "fetched_at": "2026-12-23"
+    },
+    {
+     "type": "owner",
+     "ref": "https://airbnb.com/h/quarto-cabana-no-centro-de-bombinhas",
+     "fetched_at": "2026-12-23"
+    }
+   ]
+  }
  }
 ]

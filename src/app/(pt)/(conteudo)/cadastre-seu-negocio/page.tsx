@@ -27,6 +27,11 @@ export default function BusinessPage() {
         Pousada, restaurante, bar, passeio ou transfer numa das cidades do Roteiro SC? Conte o que os viajantes precisam saber. É grátis, ninguém paga para aparecer e uma pessoa
         confere cada cadastro antes de entrar no app, com o selo &ldquo;Informações do estabelecimento&rdquo;.
       </p>
+      <p>
+        <strong>Hospedagem cadastrada aparece primeiro</strong> entre as sugestões de onde ficar do roteiro, no bairro e na região dela, com a
+        etiqueta &ldquo;cadastrada no Roteiro SC&rdquo;. Não é anúncio: o cadastro é grátis e o lugar só fica fora para quem ele não atende (grupo
+        maior que a capacidade, por exemplo).
+      </p>
       <BusinessForm cities={cities} tours={tours} />
     </article>
   );

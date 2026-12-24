@@ -1,10 +1,18 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { addFeed, cityName } from "../feed";
 import { BUSINESS_DAILY_MAX, BUSINESS_INSERT, BUSINESS_PHOTOS_DAILY_MAX, BUSINESS_PHOTOS_TODAY, BUSINESS_PRUNE, BUSINESS_TODAY, insertValues, readBusiness } from "./business";
+import { MAIL_COLUMNS, receivedMail, sendMail, type MailEnv } from "./email";
 import { hasPhotos } from "./offers";
 import { photoFormat, photoKeys, photoProblem, typeOfKey, UPLOAD_BYTES_MAX, type PhotoBucket, type PhotoFile } from "./photos";
 
 type D1 = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown>; first<T>(): Promise<T | null> } } };
+type Ctx = { waitUntil(p: Promise<unknown>): void };
+
+/** "Recebemos o seu cadastro", after the answer went out; the outcome goes to the row for /admin/negocios. */
+async function mailReceived(db: D1, env: MailEnv, host: string, id: number, form: { nome: string; tipo: string; contato_nome: string; contato: string }): Promise<void> {
+  const status = await sendMail(receivedMail(form), env, host);
+  await db.prepare(MAIL_COLUMNS.recebido).bind(id, status, new Date().toISOString()).run();
+}
 
 /**
  * POST "Cadastre seu negócio": 204 stored, 400 refused, 413 too big, 429 over the daily cap, 503 without the database.
@@ -44,7 +52,8 @@ export async function POST(request: Request): Promise<Response> {
   // Photos only from lodging, only with the rights box ticked, and only shrunk JPEGs.
   if (photos.length && (!hasPhotos(form.tipo) || !form.fotos_direitos || photoProblem(photos))) return new Response(null, { status: 400 });
   try {
-    const env = getCloudflareContext().env as unknown as { DB?: D1; FOTOS?: PhotoBucket };
+    const { env: rawEnv, ctx } = getCloudflareContext() as unknown as { env: unknown; ctx: Ctx };
+    const env = rawEnv as { DB?: D1; FOTOS?: PhotoBucket } & MailEnv;
     const db = env.DB;
     if (!db || (photos.length && !env.FOTOS)) return new Response(null, { status: 503 });
     const now = new Date();
@@ -59,7 +68,9 @@ export async function POST(request: Request): Promise<Response> {
     const keys = photos.length ? photoKeys(crypto.randomUUID(), photos.map((p) => photoFormat(p.bytes)!)) : [];
     try {
       await Promise.all(keys.map((k, i) => env.FOTOS!.put(k, photos[i]!.bytes, { httpMetadata: { contentType: typeOfKey(k) } })));
-      await db.prepare(BUSINESS_INSERT).bind(...insertValues(form, now, keys)).run();
+      const inserted = (await db.prepare(BUSINESS_INSERT).bind(...insertValues(form, now, keys)).run()) as { meta?: { last_row_id?: number } } | undefined;
+      const id = inserted?.meta?.last_row_id;
+      if (id) ctx.waitUntil(mailReceived(db, env, new URL(request.url).host, id, form).catch(() => undefined));
     } catch (e) {
       if (keys.length) await env.FOTOS!.delete(keys).catch(() => undefined);
       throw e;

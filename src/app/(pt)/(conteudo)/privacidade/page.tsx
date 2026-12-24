@@ -105,7 +105,8 @@ export default function PrivacyPage() {
         <h2 className={s.contentH2}>Cadastro de negócios</h2>
         <p>
           Quem cadastra um negócio em <Link href="/cadastre-seu-negocio">Cadastre seu negócio</Link> informa o próprio nome e um e-mail ou WhatsApp. É o único dado pessoal
-          que guardamos, só com a autorização marcada no formulário, e serve apenas para falarmos sobre aquele cadastro: nunca aparece no site e não é compartilhado. O nome e o
+          que guardamos, só com a autorização marcada no formulário, e serve apenas para falarmos sobre aquele cadastro: nunca aparece no site. Quando o contato é um e-mail, ele passa pelo Resend,
+          o serviço que envia dois avisos (que o cadastro chegou e que o negócio entrou no app), e não vai para mais ninguém. O nome e o
           contato são apagados quando o cadastro é recusado e, em qualquer caso, em até 12 meses. Os dados do negócio (nome, endereço, horários, o que oferece) podem ser
           publicados no roteiro depois de conferidos. De uma casa ou apartamento de temporada, o site mostra só o bairro, nunca o endereço completo. As fotos que uma
           hospedagem envia (sem pessoas, com a declaração de que são dela) ficam guardadas sem os dados de localização do celular, podem ser publicadas junto com o cadastro

@@ -418,7 +418,17 @@ function validatePicks(dir: string, candidateIds: Set<string> | null, issues: Is
   const closed = new Set([...(fsq?.closed ?? []), ...list(CLOSED_OVERRIDES_FILE, (f: { id: string }[]) => f)].map((c) => c.id));
   const bad = (id: string, message: string) => issues.push({ file: PICKS_FILE, message: `${id}: ${message}` });
   for (const id of duplicates(file.map((p) => p.id))) bad(id, "id duplicado");
+  const owners = new Map(list(BUSINESS_INFO_FILE, (f: { id: string; submission: number }[]) => f).map((o) => [o.id, o.submission]));
+  const weak = new Set(list(REPUTATION_FILE, (f: { id: string; status: string }[]) => f).filter((r) => r.status === "weak").map((r) => r.id));
   for (const p of file) {
+    // A house from "Cadastre seu negócio": approved, sealed, with a page of its own that shows it exists.
+    if (p.owner) {
+      if (overture.has(p.id) || candidateIds?.has(p.id)) bad(p.id, "id já usado por outro lugar: use o registro aberto, não o cadastro");
+      if (owners.get(p.id) !== p.owner.submission) bad(p.id, `precisa da linha do envio ${p.owner.submission} em ${BUSINESS_INFO_FILE}`);
+      if (!ok.has(p.id) && !weak.has(p.id)) bad(p.id, `precisa de "ok" ou "weak" em ${REPUTATION_FILE}`);
+      if (closed.has(p.id)) bad(p.id, "consta como fechado");
+      continue;
+    }
     if (p.fsq_id !== undefined) {
       if (!searchOnly.has(p.fsq_id)) bad(p.id, `fsq_id ${p.fsq_id} não está em ${FOURSQUARE_FILE}`);
       if (overture.has(p.id) || candidateIds?.has(p.id)) bad(p.id, "id já usado por outro lugar");

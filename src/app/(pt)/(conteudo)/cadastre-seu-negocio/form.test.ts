@@ -26,6 +26,14 @@ describe("business form: the same rules as the server, field by field", () => {
     expect(checkFields({ ...ok, booking: "booking.com/hotel/br/pousada.html", airbnb: "https://www.airbnb.com.br/rooms/1" })).toEqual([]);
     expect(checkFields({ ...ok, booking: "https://www.airbnb.com.br/rooms/1" })).toEqual(["booking"]);
   });
+  it("site is a link or an @, hours are only hours (first real submission, 23/12/2026)", () => {
+    expect(checkFields({ ...ok, site: "@refugio_chales", horarios: "check-in às 14h, check-out às 11h" })).toEqual([]);
+    expect(checkFields({ ...ok, site: "pousada.com.br" })).toEqual([]);
+    expect(checkFields({ ...ok, site: "felipereischales" })).toEqual(["site"]);
+    expect(checkFields({ ...ok, site: "ana@exemplo.com" })).toEqual(["site"]);
+    expect(checkFields({ ...ok, horarios: "ana@exemplo.com" })).toEqual(["horarios"]);
+    expect(checkFields({ ...ok, horarios: "veja em www.pousada.com.br" })).toEqual(["horarios"]);
+  });
   it("a holiday house needs guests, bedrooms (0 = studio) and bathrooms", () => {
     expect(checkFields(ok, { rental: true })).toEqual(["capacidade", "quartos", "banheiros"]);
     expect(checkFields({ ...ok, capacidade: "8", quartos: "0", banheiros: "2" }, { rental: true })).toEqual([]);

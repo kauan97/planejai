@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { ACCESS, BEACH_DISTANCE, doesTours, doesTransfer, hasPhotos, isRental, offersFor, type Offer } from "@/app/api/negocio/offers";
+import { hoursProblem, siteLink } from "@/app/api/negocio/fields";
 import { PHOTO_BYTES_MAX, PHOTO_MAX, PHOTO_QUALITY, PHOTO_SIDE } from "@/app/api/negocio/photos";
 import type { TourOption } from "@/app/api/negocio/tours";
 import { SITE } from "@/app/site";
@@ -331,9 +332,9 @@ const INVALID = "Faltou algum campo obrigatório. Confira os campos marcados aci
 
 type Field =
   | "nome" | "cep" | "destino" | "endereco" | "numero" | "passeios" | "rotas" | "capacidade" | "quartos" | "banheiros" | "booking" | "airbnb" | "whatsapp" | "fotos_direitos"
-  | "contato_nome" | "contato" | "consentimento";
-/** Fields only some types have: the check gets them only when they are on screen. */
-type Optional = "passeios" | "rotas" | "capacidade" | "quartos" | "banheiros" | "fotos_direitos";
+  | "site" | "horarios" | "contato_nome" | "contato" | "consentimento";
+/** Fields only some types have (or optional ones): the check gets them only when they are on screen. */
+type Optional = "passeios" | "rotas" | "capacidade" | "quartos" | "banheiros" | "fotos_direitos" | "site" | "horarios";
 const ERROR: Record<Field, string> = {
   nome: "Informe o nome do negócio.",
   cep: "Informe o CEP com 8 números.",
@@ -349,11 +350,13 @@ const ERROR: Record<Field, string> = {
   booking: "Cole o link do anúncio no Booking (booking.com/hotel/...), ou deixe em branco.",
   airbnb: "Cole o link do anúncio no Airbnb (airbnb.com.br/rooms/...), ou deixe em branco.",
   whatsapp: "Informe o WhatsApp do negócio, com DDD.",
+  site: "Use o site (seunegocio.com.br) ou o Instagram com @ (@seunegocio). Ou deixe em branco.",
+  horarios: "Só horários aqui. E-mail e site vão nos outros campos.",
   contato_nome: "Informe seu nome.",
   contato: "Use um e-mail (nome@exemplo.com) ou um WhatsApp com DDD.",
   consentimento: "Marque a caixa acima para autorizar o contato sobre este cadastro.",
 };
-const ORDER: Field[] = ["nome", "cep", "destino", "endereco", "numero", "whatsapp", "passeios", "capacidade", "quartos", "banheiros", "rotas", "airbnb", "booking", "fotos_direitos", "contato_nome", "contato", "consentimento"];
+const ORDER: Field[] = ["nome", "cep", "destino", "endereco", "numero", "whatsapp", "passeios", "capacidade", "quartos", "banheiros", "rotas", "airbnb", "booking", "site", "horarios", "fotos_direitos", "contato_nome", "contato", "consentimento"];
 const inRange = (v: string | undefined, min: number, max: number) => /^\d{1,2}$/.test((v ?? "").trim()) && Number(v) >= min && Number(v) <= max;
 
 /** The same rules as the server (src/app/api/negocio/business.ts), field by field, for messages next to each one. */
@@ -379,6 +382,8 @@ export function checkFields(
   if (need.rotas && (v.rotas ?? "").trim().length < 3) bad.push("rotas");
   if (v.airbnb.trim() && !LISTING.airbnb.test(v.airbnb.trim())) bad.push("airbnb");
   if (v.booking.trim() && !LISTING.booking.test(v.booking.trim())) bad.push("booking");
+  if (siteLink(v.site) === false) bad.push("site");
+  if (hoursProblem(v.horarios)) bad.push("horarios");
   if (need.photos && v.fotos_direitos !== "on") bad.push("fotos_direitos");
   if (v.contato_nome.trim().length < 2) bad.push("contato_nome");
   if (!contactOk(v.contato)) bad.push("contato");
@@ -455,8 +460,12 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
     setContactKind(m.kind);
     if (errors.includes("contato") && contactOk(m.value)) setErrors((e) => e.filter((k) => k !== "contato"));
   }
-  function checkOnBlur(name: "contato" | "whatsapp", value: string) {
-    const bad = name === "contato" ? Boolean(value.trim()) && !contactOk(value) : Boolean(value.trim()) && !PHONE.test(digits(value));
+  function checkOnBlur(name: "contato" | "whatsapp" | "site" | "horarios", value: string) {
+    const bad =
+      name === "site" ? siteLink(value) === false
+      : name === "horarios" ? hoursProblem(value)
+      : name === "contato" ? Boolean(value.trim()) && !contactOk(value)
+      : Boolean(value.trim()) && !PHONE.test(digits(value));
     setErrors((e) => (bad ? (e.includes(name) ? e : [...e, name]) : e.filter((k) => k !== name)));
   }
   const looked = useRef("");
@@ -845,13 +854,15 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
         )}
         <div className={s.field}>
           <label className={s.label} htmlFor={f("site")}>Site ou Instagram <span className={s.muted}>(opcional)</span></label>
-          <input className={s.input} id={f("site")} name="site" maxLength={200} inputMode="url" autoCapitalize="none" autoCorrect="off" placeholder="@seunegocio ou site" />
+          <input className={s.input} id={f("site")} name="site" maxLength={200} inputMode="url" autoCapitalize="none" autoCorrect="off" placeholder="@seunegocio ou seunegocio.com.br" onBlur={(e) => checkOnBlur("site", e.currentTarget.value)} {...aria("site")} />
+          {hint("site")}
         </div>
         <div className={s.field}>
           <label className={s.label} htmlFor={f("horarios")}>
             {(HOURS[tipo] ?? HOURS.outro!)[0]} <span className={s.muted}>(opcional)</span>
           </label>
-          <input className={s.input} id={f("horarios")} name="horarios" maxLength={300} placeholder={(HOURS[tipo] ?? HOURS.outro!)[1]} />
+          <input className={s.input} id={f("horarios")} name="horarios" maxLength={300} placeholder={(HOURS[tipo] ?? HOURS.outro!)[1]} onBlur={(e) => checkOnBlur("horarios", e.currentTarget.value)} {...aria("horarios")} />
+          {hint("horarios")}
         </div>
         <div className={s.field}>
           <label className={s.label} htmlFor={f("faixa")}>Faixa de preço <span className={s.muted}>(opcional)</span></label>

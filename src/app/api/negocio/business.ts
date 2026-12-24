@@ -4,6 +4,7 @@
  * stored only with the consent box ticked, erased on refusal and after 12 months (BUSINESS_PRUNE).
  */
 import { z } from "zod";
+import { hoursProblem, siteLink } from "./fields";
 import { DESTINATION_IDS } from "@/data/destinations";
 import { fromThisSite } from "../evento/event";
 import { ACCESS, BEACH_DISTANCE, BUSINESS_OFFERS, BUSINESS_TYPES, doesTours, doesTransfer, hasPhotos, isRental, offersFor } from "./offers";
@@ -107,13 +108,21 @@ export const BusinessForm = z
     complemento: optionalLine(120),
     booking: listing("booking"),
     airbnb: listing("airbnb"),
-    site: optionalLine(200),
+    site: z
+      .string()
+      .max(400)
+      .optional()
+      .transform((v, ctx) => {
+        const u = siteLink(v);
+        if (u === false) ctx.addIssue({ code: "custom", message: "site ou @ do Instagram" });
+        return u || null;
+      }),
     /** Required since 22/12/2026 (tech lead): the traveller's way to reach the business, and ours. */
     whatsapp: z
       .string()
       .transform(digits)
       .refine((s) => PHONE.test(s), "WhatsApp com DDD, só números"),
-    horarios: optionalLine(300),
+    horarios: optionalLine(300).refine((v) => !hoursProblem(v ?? undefined), "horário, sem e-mail nem link"),
     faixa: z.enum(BUSINESS_PRICE).optional().nullable().transform((v) => v ?? null),
     oferece: z.array(z.enum(BUSINESS_OFFERS)).max(BUSINESS_OFFERS.length).optional().transform((v) => [...new Set(v ?? [])]),
     rotas: optionalLine(300),

@@ -2660,9 +2660,18 @@ export function buildItinerary(t: TripParams, version: Version, options: BuildOp
   // the base neighborhood, then its region, then the neighbor regions. The search link covers the rest.
   // Overture examples (name states the type) come after OSM and never stand for luxo.
   const ofCategory = (p: Candidate) => lodgingTypes[version.category].includes(p.tags.tourism ?? "") && !(p.source === "overture" && version.category === "luxo");
-  const rankLodging = (list: Candidate[]) => list.filter((p) => !avoided(p) && !isBoatOnly(p.geo)).sort((a, b) => reputation(b) - reputation(a) || (a.source ? 1 : 0) - (b.source ? 1 : 0) || completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
+  // A house that says how many it sleeps (owner picks, 23/12/2026) is never shown to a bigger party.
+  const party = t.adultos + t.criancas.length;
+  // Overture and Foursquare examples come after the mapped ones; an owner pick stands on its OSM street, with them.
+  const secondHand = (p: Candidate) => (p.source && p.source !== "owner" ? 1 : 0);
+  const fits = (p: Candidate) => !p.tags.capacity || Number(p.tags.capacity) >= party;
+  // Houses approved in "Cadastre seu negócio" come first (tech lead, 23/12/2026: a benefit for registering, never paid),
+  // said on the screen; never past avoid, capacity, category or a boat-only place.
+  const registered = (p: Candidate) => (p.tags["roteirosc:owner"] ? 1 : 0);
+  const rankLodging = (list: Candidate[]) => list.filter((p) => !avoided(p) && !isBoatOnly(p.geo) && fits(p)).sort((a, b) => registered(b) - registered(a) || reputation(b) - reputation(a) || secondHand(a) - secondHand(b) || completeness(b) - completeness(a) || (a.id < b.id ? -1 : 1)).slice(0, 3);
   const steps: ((p: Candidate) => boolean)[] = [
-    (p) => (version.baseId.startsWith("region:") ? p.region === version.region : p.neighborhood === version.baseId),
+    // A registered house of the base's region joins the base neighborhood's list (Sertãozinho for a Zimbros base).
+    (p) => (version.baseId.startsWith("region:") ? p.region === version.region : p.neighborhood === version.baseId || (registered(p) === 1 && p.region === version.region)),
     (p) => p.region === version.region,
     (p) => neighborsOf(version.region).includes(p.region ?? ""),
   ];

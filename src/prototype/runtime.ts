@@ -53,6 +53,7 @@ export const RUNTIME_TAGS = [
   "natural",
   "opening_hours",
   "rooms",
+  "capacity",
   "sport",
   "stars",
   "tourism",
@@ -65,8 +66,9 @@ export const RuntimePlace = Candidate.pick({ id: true, kind: true, name: true, g
   tags: z.partialRecord(z.enum(RUNTIME_TAGS), z.string()),
   /** Only whether there is a Wikidata item and an image: the engine uses them as "classic" signals. */
   wikidata: z.object({ id: z.string(), has_image: z.boolean() }).nullable(),
-  /** "overture": from Overture Maps (lodging example; restaurant/bar confirmed by Foursquare); absent: OSM. */
-  source: z.enum(["overture", "foursquare"]).optional(),
+  /** "overture": from Overture Maps (lodging example; restaurant/bar confirmed by Foursquare); "owner": a pick from
+   * "Cadastre seu negócio", placed on its OSM street; absent: OSM. */
+  source: z.enum(["overture", "foursquare", "owner"]).optional(),
 });
 export type RuntimePlace = z.infer<typeof RuntimePlace>;
 
@@ -594,9 +596,9 @@ function pickedPlaces(dir: string, neighborhoods: { id: string; region: string |
   const overture = new Map(OvertureFile.parse(readJson(join(dir, OVERTURE_FILE))).places.map((p) => [p.id, p]));
   const fsq = new Map(foursquareOf(dir)?.search_only.map((p) => [p.fsq_id, p]));
   return picks.flatMap((pick) => {
-    const o = pick.fsq_id ? undefined : overture.get(pick.id);
+    const o = pick.fsq_id || pick.owner ? undefined : overture.get(pick.id);
     const f = pick.fsq_id ? fsq.get(pick.fsq_id) : undefined;
-    const geo = o?.geo ?? f?.geo;
+    const geo = pick.owner?.geo ?? o?.geo ?? f?.geo;
     if (!geo) return []; // validate.ts reports it
     const kind = pickKind(pick.type);
     // Foursquare has no region of ours: the one of the closest neighborhood, as for the night clubs.
@@ -611,9 +613,9 @@ function pickedPlaces(dir: string, neighborhoods: { id: string; region: string |
       geo,
       neighborhood: nearestNeighborhood(neighborhoods, region, geo),
       region,
-      tags: { [kind === "lodging" ? "tourism" : "amenity"]: pick.type, ...(cuisine ? { cuisine } : {}), ...(site ? { website: site } : {}) },
+      tags: { [kind === "lodging" ? "tourism" : "amenity"]: pick.type, ...(cuisine ? { cuisine } : {}), ...(site ? { website: site } : {}), ...(pick.owner?.capacity ? { capacity: String(pick.owner.capacity) } : {}) },
       wikidata: null,
-      source: o ? "overture" : "foursquare",
+      source: pick.owner ? "owner" : o ? "overture" : "foursquare",
     };
     return [place];
   });

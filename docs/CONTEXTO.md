@@ -138,7 +138,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
   para a data do deploy e fazer o deploy. A seção "Conversa pelo WhatsApp" da privacidade só aparece com o número
   preenchido: o site não guarda nada, mas quem manda a mensagem nos passa o número (LGPD).
 
-### 23/12/2026 (3): primeiro negócio cadastrado entra nos dados (local, sem commit nem deploy)
+### 23/12/2026 (3): primeiro negócio cadastrado, prioridade das hospedagens cadastradas e e-mails do cadastro (no ar 24/12, deploy c83129f1)
 
 - Envio 3, Refúgio Chalés (Bombinhas, Sertãozinho): nenhuma base aberta tem o lugar. O Instagram `@felipe_reischales`
   e o anúncio do Airbnb na bio confirmam que existe (cabana para 2, Sertãozinho). O cadastro veio com o Airbnb de outro
@@ -159,14 +159,40 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
   região (decisão do tech lead: quem se cadastra precisa ver vantagem). A tela diz isso (etiqueta "cadastrada no
   Roteiro SC" e a nota da lista), e o formulário também. Com isso, o chalé aparece em primeiro no "Sossego em Zimbros".
 - E-mails ao responsável (recebido e aprovado), com status no `/admin/negocios` e link de roteiro `via=negocio` fora
-  das métricas: `docs/desenho-emails-negocios.md`. Falta o tech lead criar a conta do Resend, o DNS e o segredo; a
-  migração 0020 só foi aplicada no D1 local. A privacidade cita o Resend.
+  das métricas: `docs/desenho-emails-negocios.md`. Resend ligado em 24/12 (domínio `envio.roteirosc.com.br`
+  pelo Auto configure da Cloudflare, segredo `RESEND_API_KEY`), migração 0020 no D1 remoto. O `roteiro_link` do Felipe
+  (envio 3) está gravado; o e-mail de aprovação sai quando o tech lead clicar. A privacidade cita o Resend.
 
 ### 23/12/2026 (5): funil por pessoa, tempo por etapa e cliques de reserva por empresa (local, sem commit nem deploy)
 - Pedido do tech lead: ver onde as pessoas param e por quê (avaliou Hotjar; decisão: primeiro o funil próprio, gravação de sessão só se o funil não explicar uma queda, por `gest=1` na URL, LGPD e script de terceiro) e saber qual segmento e empresa recebem mais cliques de reserva.
 - Desenho e detalhes em `docs/desenho-painel-admin.md` ("Funil por pessoa e cliques de reserva"). Migração `0021_form_steps.sql` (aplicar no D1 remoto no deploy; a 0020 é de outra sessão). Clique de seguro viagem era descartado no servidor: corrigido.
 - Barra de PDF e Compartilhar: já é fixa no rodapé do roteiro desde a abertura; só o tour da primeira visita a cobre. Mudar o tour (um passo final apontando a barra) ficou para decisão do tech lead, porque a ordem do tour é dele.
 - Dado de produção (28 dias, por evento): 40 formulários; 75% veem a 1ª pergunta, 68% a 4ª, 73% escolhem uma versão, 8% baixam ou compartilham (meta 15–25%).
+
+### 23/12/2026 (3): primeiro negócio cadastrado, prioridade das hospedagens cadastradas e e-mails do cadastro (no ar 24/12, deploy c83129f1)
+
+- Envio 3, Refúgio Chalés (Bombinhas, Sertãozinho): nenhuma base aberta tem o lugar. O Instagram `@felipe_reischales`
+  e o anúncio do Airbnb na bio confirmam que existe (cabana para 2, Sertãozinho). O cadastro veio com o Airbnb de outro
+  anúncio e o Instagram sem o "_".
+- Decisão do tech lead: casa do cadastro sem registro aberto entra no `picks.json` com `owner` (`OwnerPick`), com a
+  posição no meio da rua do OSM quando a rua tem até 300 m (Rua Graviola, 107 m). Fora disso, pedir o pin ao dono.
+  `reputation.json` em `weak` ("official"), selo em `business-info.json`. Rotina no `desenho-cadastro-negocios.md`.
+- Motor: hospedagem com `capacity` não aparece para grupo maior. A casa do cadastro fica junto das do OSM no ranking
+  (`secondHand`, engine.ts). Teste em `picks.test.ts`.
+- A lista "Algumas hospedagens mapeadas" mostra "para até N pessoas" e "informado pelo estabelecimento" (pt e es). A
+  assimetria é conhecida: só a casa que informou capacidade sai da lista de grupo maior.
+- Formulário: site só como endereço ou @ do Instagram (vira o link do perfil) e horários sem e-mail nem link, no
+  navegador e no servidor (`src/app/api/negocio/fields.ts`). Revisado pelo `ux-critic` (textos encurtados).
+- Teste: toda hospedagem do `business-info.json` está em `places.lodging`, então aparece no "Já tenho hospedagem".
+- Nos dados de hoje, o chalé não entra nos exemplos de hospedagem de nenhuma viagem: a base mais próxima é o bairro de
+  Zimbros, que tem 3 pousadas do OSM. Ele aparece quando o viajante o escolhe como hospedagem (`hosp`).
+- Hospedagem cadastrada vem primeiro nos exemplos de onde ficar e entra na lista do bairro-base quando está na mesma
+  região (decisão do tech lead: quem se cadastra precisa ver vantagem). A tela diz isso (etiqueta "cadastrada no
+  Roteiro SC" e a nota da lista), e o formulário também. Com isso, o chalé aparece em primeiro no "Sossego em Zimbros".
+- E-mails ao responsável (recebido e aprovado), com status no `/admin/negocios` e link de roteiro `via=negocio` fora
+  das métricas: `docs/desenho-emails-negocios.md`. Resend ligado em 24/12 (domínio `envio.roteirosc.com.br`
+  pelo Auto configure da Cloudflare, segredo `RESEND_API_KEY`), migração 0020 no D1 remoto. O `roteiro_link` do Felipe
+  (envio 3) está gravado; o e-mail de aprovação sai quando o tech lead clicar. A privacidade cita o Resend.
 
 ### 23/12/2026 (2): métricas por pessoa, gráfico de linhas e filtro por data (no ar)
 - Pedido do tech lead: separar roteiros de pessoas (a mesma pessoa monta vários) e ver os dois; gráfico de linhas, por hora, filtro por data; Roteiros criados mais rica. Ele aprovou a opção A (código de visitante no navegador, troca a cada 30 dias) e as metas por pessoa.

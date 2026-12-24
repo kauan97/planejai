@@ -6,6 +6,7 @@ import { AdminHeader } from "../AdminHeader";
 import { H2, Icon } from "../icons";
 import { tourOptions } from "@/app/api/negocio/tours";
 import { readPhotoKeys } from "@/app/api/negocio/photos";
+import { mailBlocker, mailLabel } from "@/admin/business-mail";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +40,9 @@ const OK: Record<string, string> = {
   aprovado: "Aprovado. Para entrar no app, diga “cadastra os negócios aprovados” no Claude Code.",
   recusado: "Recusado. O nome e o contato da pessoa e as fotos foram apagados.",
   reaberto: "Voltou para os novos.",
+  "email-enviado": "E-mail enviado.",
+  "email-nao-enviado": "O e-mail não saiu. O motivo está no cartão.",
+  "email-indisponivel": "Este e-mail não pode sair agora (sem e-mail, já enviado ou o negócio ainda não está no app).",
 };
 const cityOf = (id: string) => (id in DESTINATIONS ? DESTINATIONS[id as keyof typeof DESTINATIONS].name : id);
 
@@ -168,8 +172,36 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
           )}
         </li>
       </ul>
+      <ul className="adm-meta">
+        <li>
+          E-mail de recebido: {mailLabel(r.email_recebido, "recebido", r)}
+          {r.email_recebido_at && ` · ${ago(r.email_recebido_at, now)}`}
+        </li>
+        <li>
+          E-mail de aprovação: {mailLabel(r.email_aprovado, "aprovado", r)}
+          {r.email_aprovado_at && ` · ${ago(r.email_aprovado_at, now)}`}
+          {r.roteiro_link && (
+            <>
+              {" · "}
+              <a href={r.roteiro_link} target="_blank" rel="noopener noreferrer">
+                ver o roteiro do e-mail
+              </a>
+            </>
+          )}
+        </li>
+      </ul>
       <form className="adm-form" method="post" action="/admin/acoes/negocio">
         <input type="hidden" name="id" value={r.id} />
+        {r.status === "aprovado" && !mailBlocker(r, "aprovado") && (
+          <button className="adm-approve" type="submit" name="email" value="aprovado" formAction="/admin/acoes/negocio-email">
+            {r.email_aprovado?.startsWith("falhou") ? "Tentar de novo o e-mail de aprovação" : "Enviar e-mail de aprovação"}
+          </button>
+        )}
+        {r.email_recebido?.startsWith("falhou") && !mailBlocker(r, "recebido") && (
+          <button className="adm-btn adm-quiet" type="submit" name="email" value="recebido" formAction="/admin/acoes/negocio-email">
+            Reenviar e-mail de recebido
+          </button>
+        )}
         {r.status === "novo" && (
           <button className="adm-approve" type="submit" name="acao" value="aprovar">
             <Icon name="check" size={16} /> Aprovar

@@ -6,7 +6,11 @@ com três decisões: guardar o contato do responsável **com consentimento**, ac
 
 ## Princípios
 
-- Ninguém paga para aparecer, e o cadastro não muda a escolha do motor: ele só traz dados melhores.
+- Ninguém paga para aparecer. ~~O cadastro não muda a escolha do motor~~ (revisto em 23/12/2026, pedido do tech lead:
+  quem se cadastra precisa ver vantagem): **hospedagem cadastrada vem primeiro** nos exemplos de onde ficar e entra na
+  lista do bairro-base quando está na mesma região. A prioridade nunca passa por cima de evitar, capacidade, categoria
+  ou lugar só de barco, e é dita na tela (etiqueta "cadastrada no Roteiro SC" e a nota da lista, por transparência ao
+  consumidor) e no formulário. Restaurantes, bares e passeios continuam sem prioridade.
 - Nada entra no roteiro sozinho. O tech lead aprova em `/admin/negocios`, e o Claude passa os dados para `data/<destino>/`
   depois de conferir que o lugar existe.
 - Os fatos entram com a fonte "informado pelo estabelecimento" e a data. A regra de nunca inventar preço, horário ou
@@ -82,10 +86,19 @@ temporada" em passeio, "Horário de atendimento" em transfer.
 ## "Cadastra os negócios aprovados" (rotina do Claude)
 
 1. Ler os aprovados: `npx wrangler d1 execute roteirosc --remote --command "SELECT * FROM business_submissions WHERE status='aprovado'"`.
-2. Achar o lugar nos dados (OSM, Overture, Foursquare, `picks.json`). Se não existir, criar pelo fluxo de casa curada
-   (`picks.json`) com a fonte do próprio cadastro. Na dúvida sobre se o lugar existe ou está aberto, não entra.
+2. Achar o lugar nos dados (OSM, Overture, Foursquare, `picks.json`). Se não existir (23/12/2026), entra no `picks.json`
+   com `owner`: `submission`, `sources` (as páginas do próprio negócio que mostram que existe: Instagram, anúncio),
+   `capacity` quando a página diz quantos hóspedes cabem (o motor não mostra a casa para grupo maior) e a posição no
+   meio da rua do OSM (`street` = way, `street_m`, `geo`), só com rua de até 300 m. Rua mais longa ou sem rua no OSM:
+   pedir ao dono a localização pelo WhatsApp. Em `reputation.json`, `weak` com `evidence: "official"` quando só as
+   páginas dele confirmam o lugar. No ranking, hospedagem cadastrada vem primeiro (ver Princípios).
+   O site do cadastro e o link do anúncio podem vir errados (o primeiro cadastro trouxe o Airbnb de outro anúncio e
+   o Instagram sem o "_"): confira na bio do Instagram. Na dúvida sobre se o lugar existe ou está aberto, não entra.
 3. Gravar os fatos informados no arquivo de sempre (horário em `opening_hours`, pet, estrutura), com a fonte
    "informado pelo estabelecimento" e a data do envio.
 4. Uma linha em `data/<destino>/business-info.json` (`id`, `submission`, `informed_at`, `checked_at`), depois
    `npm run data:validate` e `npm run data:runtime`.
-5. Falar com o responsável, se preciso, pelo contato do painel.
+5. Depois do deploy, gravar no D1 remoto o `roteiro_link` do cadastro: um roteiro em `https://roteirosc.com.br/roteiro`
+   que usa o lugar (`hosp=<id>` na hospedagem; `inclui`/`fixo` nos outros tipos), conferido aberto na tela. O botão
+   "Enviar e-mail de aprovação" aparece no painel e o tech lead decide quando enviar (`docs/desenho-emails-negocios.md`).
+6. Falar com o responsável, se preciso, pelo contato do painel.

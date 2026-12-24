@@ -864,15 +864,33 @@ export const BUSINESS_INFO_FILE = "business-info.json";
  * of them lists the house, so it was search-only. The second source is our own check: every pick needs an `ok` in
  * reputation.json. The place and its position always come from the open data (`fsq_id` = from foursquare.json's
  * search_only, where `id` is ours); `name` only cleans how it is written; `type` is the OSM value the engine reads.
+ *
+ * `owner` (23/12/2026, docs/desenho-cadastro-negocios.md): a house approved in "Cadastre seu negócio" that no open source
+ * lists. The position is still open data: the middle of its OSM street (`street`), only when the street is short enough
+ * (`street_m` ≤ OWNER_STREET_MAX_M) to stand for the number; a longer street needs the owner's pin. `sources` are the
+ * house's own pages that show it exists; `capacity` (guests) comes from one of them and keeps bigger parties off it.
  */
+export const OWNER_STREET_MAX_M = 300;
+export const OwnerPick = z
+  .object({
+    submission: z.number().int().positive(),
+    street: OsmRef,
+    street_m: z.number().int().positive().max(OWNER_STREET_MAX_M, `rua de até ${OWNER_STREET_MAX_M} m; mais longa, peça o pin ao dono`),
+    geo: Geo,
+    capacity: z.number().int().min(1).max(40).optional(),
+    sources: z.array(Source.extend({ ref: z.url() })).min(1),
+  })
+  .strict();
 export const Pick = z
   .object({
     id: Slug,
     fsq_id: z.string().min(1).optional(),
     name: z.string().min(2).optional(),
     type: z.enum(["restaurant", "cafe", "bar", "hotel", "guest_house", "hostel", "camp_site"]),
+    owner: OwnerPick.optional(),
   })
-  .strict();
+  .strict()
+  .refine((p) => !p.owner || (p.name && !p.fsq_id), { message: "casa do cadastro: com nome e sem fsq_id" });
 export const PicksFile = z.array(Pick);
 export type PicksFile = z.infer<typeof PicksFile>;
 export const PICKS_FILE = "picks.json";

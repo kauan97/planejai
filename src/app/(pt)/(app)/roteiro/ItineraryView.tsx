@@ -3205,7 +3205,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                       ))}
                     </ul>
                     <p className={`${s.tiny} ${s.muted}`} style={{ margin: 0 }}>
-                      {I.lodgingSource}
+                      {itinerary.lodging.some((p) => p.tags["roteirosc:owner"]) ? I.lodgingSourceOwner : I.lodgingSource}
                     </p>
                   </details>
                 )}
@@ -4087,6 +4087,9 @@ function lodgingFacts(p: Candidate, I: UiText["itinerary"]): string[] {
   const facts: string[] = [];
   if (p.tags.stars) facts.push(I.stars(p.tags.stars));
   if (p.tags.rooms) facts.push(I.rooms(p.tags.rooms));
+  // Owner picks (23/12/2026): how many it sleeps is information, not only the filter that hides it from bigger parties.
+  if (p.tags.capacity) facts.push(I.capacity(p.tags.capacity));
+  if (p.tags["roteirosc:owner"]) facts.push(I.ownerSource);
   if (p.tags.internet_access && p.tags.internet_access !== "no")
     facts.push("Wi-Fi");
   return facts;

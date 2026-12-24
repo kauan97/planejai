@@ -47,6 +47,13 @@ export type BusinessRow = {
   descricao: string | null;
   contato_nome: string | null;
   contato: string | null;
+  /** E-mails to the person (migration 0020): MailStatus or null (not tried), and when. */
+  email_recebido: string | null;
+  email_recebido_at: string | null;
+  email_aprovado: string | null;
+  email_aprovado_at: string | null;
+  /** The itinerary that already uses the place (via=negocio), stored by the curation routine once it is live. */
+  roteiro_link: string | null;
 };
 
 export const BUSINESS_PAGE = 30;

@@ -70,6 +70,7 @@ Planejador de viagens web. O usuário diz quem vai (adultos, crianças com idade
 - Sem conta obrigatória; login sem senha só quando a pessoa usa uma função de conta.
 - Toda página pública é renderizada no servidor e indexável. Mobile first, Core Web Vitals no verde, acessível.
 - Negócio local nunca paga para aparecer. Destaque pago, se existir, é marcado como anúncio.
+- Hospedagem cadastrada (`business-info.json`) vem primeiro nos exemplos de onde ficar, sempre com a etiqueta "cadastrada no Roteiro SC" (23/12/2026). Não passa por cima de evitar, capacidade ou categoria.
 - **Gestante (`gest=1`) é dado sensível:** nunca vai para o D1, `/api/evento` ou link curto. Dados de criança: só a idade.
 
 ## Regras do motor e da curadoria

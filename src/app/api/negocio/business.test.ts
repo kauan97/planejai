@@ -61,6 +61,14 @@ describe("Cadastre seu negócio: what the route accepts", () => {
     expect(f.horarios!.length).toBe(300);
   });
 
+  it("site and hours: the server refuses what the form refuses (23/12/2026)", () => {
+    const h = site();
+    expect(readBusiness({ ...ok, site: "@refugio_chales" }, h, "roteirosc.com.br")!.site).toBe("https://www.instagram.com/refugio_chales/");
+    expect(readBusiness({ ...ok, site: "felipereischales" }, h, "roteirosc.com.br")).toBeNull();
+    expect(readBusiness({ ...ok, horarios: "felipe@gmail.com" }, h, "roteirosc.com.br")).toBeNull();
+    expect(readBusiness({ ...ok, horarios: "check-in 14h" }, h, "roteirosc.com.br")!.horarios).toBe("check-in 14h");
+  });
+
   it("lodging listing links: own site only, query string dropped", () => {
     const f = BusinessForm.parse({
       ...ok,
