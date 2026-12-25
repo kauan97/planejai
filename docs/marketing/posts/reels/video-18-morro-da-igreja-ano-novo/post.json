@@ -4,7 +4,7 @@
   "publishAt": "2026-12-25T18:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Guia do Morro da Igreja e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já viu a Pedra Furada sem neblina? 👇",
-  "status": "aprovado",
+  "status": "pendente",
   "revision": 3,
   "contentHash": "8fb5c0862c13d4e9",
   "uploaded": {
@@ -79,6 +79,5 @@
   "type": "reel",
   "video": "video-18-morro-da-igreja-ano-novo.mp4",
   "cover": "video-18-morro-da-igreja-ano-novo-capa.jpg",
-  "shareToFeed": true,
-  "approvedAt": "2026-12-25T09:28:16-03:00"
+  "shareToFeed": true
 }
