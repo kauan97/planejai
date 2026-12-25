@@ -1,15 +1,15 @@
 {
   "id": "video-17-floripa-chuva",
-  "caption": "Chuva em Floripa no fim de semana? Faça isto no Centro 👇\nSalva e manda pra quem tá na Ilha.\n\n🌧️ A previsão da Epagri/Ciram (24/12) é de temporais no sábado (26) e chuva a qualquer hora no domingo (27). Confira de novo antes de sair.\n\n🏛️ No Centro, Mercado Público, Casa da Alfândega, Museu Histórico de SC e Catedral ficam a poucos quarteirões: dá pra fazer tudo a pé.\n🍤 O almoço é no próprio Mercado, sem pegar chuva. Pelo regulamento do Mercado, bares e restaurantes abrem no sábado das 10h às 19h e no domingo das 10h às 17h.\n⚓ Ficou no Norte da Ilha? O Museu do Naufrágio, nos Ingleses, evita atravessar a ilha na chuva. Confira o horário antes de ir.\n📅 Nem todo museu abre no fim de semana: a Fundação Hassis, por exemplo, não abre.\n\nFontes: Epagri/Ciram (previsão de 5 dias, 24/12/2026); Decreto municipal 25.093/2023, com redação de 09/12/2026 (horários do Mercado Público); OpenStreetMap (dias de abertura dos museus). Fotos: Pedro Fritsch, Osmar do Canto, Gabriel Rodrigues, Gustavo Sánchez e Christian von Koenig (Unsplash); Rodrigo Soldon e Fernando Dall'Acqua (CC BY 2.0) e AnaEndler (CC BY 4.0), via Wikimedia Commons.\n\nMais tarde: o Morro da Igreja no Ano Novo. Siga o Roteiro SC para mais dicas.\n\n📍 Plano B de chuva em Floripa, no guia: roteirosc.com.br/ig\n\n#florianopolis #floripa #chuva #mercadopublico #centrodefloripa",
+  "caption": "Chuva em Floripa no fim de semana? Faça isto pra não perder o dia 👇\nSalva e manda pra quem tá na Ilha.\n\n🌧️ A previsão da Epagri/Ciram (24/12) é de temporais no sábado (26) e chuva a qualquer hora no domingo (27). Confira de novo antes de sair.\n\n🏛️ No Centro, o Mercado Público e o Museu Histórico de SC ficam a poucos quarteirões: dá pra fazer a pé. O almoço é no próprio Mercado.\n🎬 Depois, cinema e compras: o Beiramar Shopping fica no Centro, e o Villa Romana, na Santa Mônica.\n🛍️ Ficou no Norte da Ilha? O Floripa Shopping e o Passeio Primavera ficam na SC-401, sem atravessar a ilha na chuva.\n⏰ No domingo, os restaurantes do Mercado fecham às 17h (no sábado, às 19h). No fim de ano, o horário dos shoppings muda: confira antes de sair.\n\nFontes: Epagri/Ciram (previsão de 5 dias, 24/12/2026); Decreto municipal 25.093/2023, com redação de 09/12/2026 (horários do Mercado Público); OpenStreetMap (localização). Fotos: Pedro Fritsch, Osmar do Canto, Gustavo Sánchez e Christian von Koenig (Unsplash); Rodrigo Soldon e Fernando Dall'Acqua (CC BY 2.0), via Wikimedia Commons; fotos de cinema ilustrativas (Andrii Solok e Rafi Mohammed, Unsplash).\n\nMais tarde: o Morro da Igreja no Ano Novo. Siga o Roteiro SC para mais dicas.\n\n📍 Plano B de chuva em Floripa, no guia: roteirosc.com.br/ig\n\n#florianopolis #floripa #chuva #mercadopublico #diadechuva",
   "publishAt": "2026-12-25T12:00:00-03:00",
   "aiLabel": true,
-  "firstComment": "📍 Plano B de chuva em Floripa e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, o que faz em Floripa quando chove? 👇",
+  "firstComment": "📍 Plano B de chuva em Floripa e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, em dia de chuva vai de shopping ou de Mercado? 👇",
   "status": "pendente",
-  "revision": 2,
-  "contentHash": "080cb1cc67eaaf9b",
+  "revision": 3,
+  "contentHash": "6307baf1bdd35caa",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-59a97ee3-video-17-floripa-chuva.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-7f5c8d82-video-17-floripa-chuva-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-65aec9f4-video-17-floripa-chuva.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-17-floripa-chuva-056b920f-video-17-floripa-chuva-capa.jpg"
   },
   "link": {
     "path": "/destinos/florianopolis/chuva",
@@ -20,23 +20,23 @@
     "lines": [
       {
         "id": "hook",
-        "text": "Chuva em Floripa no fim de semana? Faça isto no Centro."
+        "text": "Chuva em Floripa no fim de semana? Faça isto pra não perder o dia."
       },
       {
         "id": "e1",
-        "text": "Mercado Público, Casa da Alfândega, Museu Histórico e Catedral ficam a poucos quarteirões: dá pra fazer tudo a pé."
+        "text": "No Centro, o Mercado Público e o Museu Histórico ficam a poucos quarteirões: dá pra fazer a pé. E o almoço é no próprio Mercado."
       },
       {
         "id": "e2",
-        "text": "E o almoço é no próprio Mercado, sem pegar chuva. No domingo, os restaurantes de lá fecham às cinco da tarde."
+        "text": "Depois, cinema e compras: o Beiramar Shopping fica no Centro, e o Villa Romana, na Santa Mônica."
       },
       {
         "id": "e3",
-        "text": "Ficou no Norte da Ilha? O Museu do Naufrágio, nos Ingleses, evita atravessar a ilha na chuva. Confira o horário antes de ir."
+        "text": "Ficou no Norte da Ilha? O Floripa Shopping e o Passeio Primavera ficam na esse cê quatro zero um: sem atravessar a ilha na chuva."
       },
       {
         "id": "e4",
-        "text": "E nem todo museu abre no fim de semana: a Fundação Hassis, por exemplo, não abre."
+        "text": "No domingo, os restaurantes do Mercado fecham às cinco da tarde. E no fim de ano, confira o horário do shopping antes de sair."
       },
       {
         "id": "cta",
@@ -45,7 +45,7 @@
     ],
     "images": [
       {
-        "label": "Tempestade com raio sobre Floripa (abertura e Norte)",
+        "label": "Tempestade com raio sobre Floripa (abertura, capa e Norte)",
         "credit": "Pedro Fritsch / Unsplash"
       },
       {
@@ -53,11 +53,7 @@
         "credit": "Osmar do Canto / Unsplash"
       },
       {
-        "label": "Catedral vista do alto e Centro",
-        "credit": "Gabriel Rodrigues / Unsplash"
-      },
-      {
-        "label": "Fachada da Catedral e palmeiras da Praça XV",
+        "label": "Catedral e palmeiras da Praça XV",
         "credit": "Gustavo Sánchez / Unsplash"
       },
       {
@@ -73,8 +69,8 @@
         "credit": "Fernando Dall'Acqua · CC BY 2.0"
       },
       {
-        "label": "Praça XV",
-        "credit": "AnaEndler · CC BY 4.0"
+        "label": "Sala de cinema (ilustrativa, 2 fotos)",
+        "credit": "Andrii Solok e Rafi Mohammed / Unsplash"
       },
       {
         "label": "Chuva animada por cima das fotos",
@@ -93,9 +89,9 @@
         "date": "2026-12-09"
       },
       {
-        "label": "OpenStreetMap: dias de abertura dos museus (guia de chuva)",
+        "label": "OpenStreetMap: Beiramar Shopping (Centro), Villa Romana (Santa Mônica), Floripa Shopping e Passeio Primavera (SC-401)",
         "url": "https://www.openstreetmap.org/copyright",
-        "date": "2026-11-09"
+        "date": "2026-12-25"
       }
     ],
     "pauta": "2026-12-25"
