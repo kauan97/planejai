@@ -6,7 +6,7 @@
   "firstComment": "📍 Guia do Morro da Igreja e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já viu a Pedra Furada sem neblina? 👇",
   "status": "pendente",
   "revision": 2,
-  "contentHash": "e7a6acfdc26fb2f7",
+  "contentHash": "f663043829d456ba",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-18-morro-da-igreja-ano-novo-bb232d31-video-18-morro-da-igreja-ano-novo.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-18-morro-da-igreja-ano-novo-d699d953-video-18-morro-da-igreja-ano-novo-capa.jpg"
@@ -15,7 +15,7 @@
     "path": "/destinos/urubici/o-que-fazer",
     "label": "O que fazer em Urubici"
   },
-  "phase": "roteiro",
+  "phase": "roteiro-ok",
   "script": {
     "lines": [
       {
@@ -74,5 +74,10 @@
   "type": "reel",
   "video": "video-18-morro-da-igreja-ano-novo.mp4",
   "cover": "video-18-morro-da-igreja-ano-novo-capa.jpg",
-  "shareToFeed": true
+  "shareToFeed": true,
+  "scriptApproved": {
+    "hash": "6ab13db062c8018e",
+    "revision": 2,
+    "at": "2026-12-25T02:53:04-03:00"
+  }
 }
