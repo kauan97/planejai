@@ -4,18 +4,18 @@
   "publishAt": "2026-12-25T18:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Guia do Morro da Igreja e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê já viu a Pedra Furada sem neblina? 👇",
-  "status": "pendente",
-  "revision": 2,
-  "contentHash": "f663043829d456ba",
+  "status": "aprovado",
+  "revision": 3,
+  "contentHash": "8fb5c0862c13d4e9",
   "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-18-morro-da-igreja-ano-novo-bb232d31-video-18-morro-da-igreja-ano-novo.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-18-morro-da-igreja-ano-novo-d699d953-video-18-morro-da-igreja-ano-novo-capa.jpg"
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-18-morro-da-igreja-ano-novo-c613ca45-video-18-morro-da-igreja-ano-novo.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-18-morro-da-igreja-ano-novo-b98116de-video-18-morro-da-igreja-ano-novo-capa.jpg"
   },
   "link": {
     "path": "/destinos/urubici/o-que-fazer",
     "label": "O que fazer em Urubici"
   },
-  "phase": "roteiro-ok",
+  "phase": "final",
   "script": {
     "lines": [
       {
@@ -71,13 +71,14 @@
     ],
     "pauta": "2026-12-25"
   },
-  "type": "reel",
-  "video": "video-18-morro-da-igreja-ano-novo.mp4",
-  "cover": "video-18-morro-da-igreja-ano-novo-capa.jpg",
-  "shareToFeed": true,
   "scriptApproved": {
     "hash": "6ab13db062c8018e",
     "revision": 2,
     "at": "2026-12-25T02:53:04-03:00"
-  }
+  },
+  "type": "reel",
+  "video": "video-18-morro-da-igreja-ano-novo.mp4",
+  "cover": "video-18-morro-da-igreja-ano-novo-capa.jpg",
+  "shareToFeed": true,
+  "approvedAt": "2026-12-25T09:28:16-03:00"
 }
