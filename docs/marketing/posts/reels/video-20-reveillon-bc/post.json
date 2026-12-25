@@ -6,11 +6,16 @@
   "firstComment": "📍 O que fazer em Balneário Camboriú e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nConfira o aviso da Prefeitura antes de sair. Você vai virar o ano em BC? 👇",
   "status": "pendente",
   "revision": 1,
+  "contentHash": "1e56e7ff5933e3d3",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-20-reveillon-bc-5375ce5c-video-20-reveillon-bc.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-20-reveillon-bc-a6b65816-video-20-reveillon-bc-capa.jpg"
+  },
   "link": {
     "path": "/destinos/balneario-camboriu/o-que-fazer",
     "label": "O que fazer em Balneário Camboriú"
   },
-  "phase": "roteiro",
+  "phase": "roteiro-ok",
   "script": {
     "lines": [
       {
@@ -79,9 +84,9 @@
   "video": "video-20-reveillon-bc.mp4",
   "cover": "video-20-reveillon-bc-capa.jpg",
   "shareToFeed": true,
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-20-reveillon-bc-5375ce5c-video-20-reveillon-bc.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-20-reveillon-bc-a6b65816-video-20-reveillon-bc-capa.jpg"
-  },
-  "contentHash": "409e8791cfce5a5a"
+  "scriptApproved": {
+    "hash": "463d553dbe99f208",
+    "revision": 1,
+    "at": "2026-12-25T11:35:42-03:00"
+  }
 }
