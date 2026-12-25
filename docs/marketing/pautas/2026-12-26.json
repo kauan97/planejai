@@ -1,0 +1,156 @@
+{
+  "dia": "2026-12-26",
+  "geradaEm": "2026-12-25T10:30:00-03:00",
+  "candidatas": [
+    {
+      "id": "garopaba-praia-do-rosa",
+      "tema": "A Praia do Rosa fica em Imbituba, não em Garopaba: qual praia escolher",
+      "gancho": "A Praia do Rosa não fica em Garopaba. Fica em Imbituba.",
+      "porQueAgora": "Reserva de 25/12, prometida no fim do reel 18 (\"Amanhã: a Praia do Rosa\"); Garopaba ainda não teve reel e a temporada de verão está no pico.",
+      "fatos": [
+        {
+          "texto": "A Praia do Rosa, a Praia do Luz e Ibiraquera ficam em Imbituba, a 15 a 17 km do centro de Garopaba pela SC-434; entre uma praia e outra quase sempre há morro, estrada estreita ou trecho de terra.",
+          "fonte": {
+            "label": "OpenStreetMap (guia Praias de Garopaba)",
+            "url": "https://www.openstreetmap.org/copyright",
+            "date": "2026-12-05"
+          }
+        },
+        {
+          "texto": "Praia do Rosa, distrito de Imbituba: Rosa Norte com onda mais forte, Rosa Sul mais suave; Lagoa de Ibiraquera de água calma.",
+          "fonte": {
+            "label": "Correio Braziliense: Praia do Rosa, 21/03/2026",
+            "url": "https://www.correiobraziliense.com.br/cbradar/unica-praia-brasileira-entre-as-baias-mais-belas-do-mundo-essa-joia-exibe-baleias-a-poucos-metros-da-areia/",
+            "date": "2026-12-09"
+          }
+        },
+        {
+          "texto": "Praia Central de Garopaba: enseada de mar calmo; Silveira e Ferrugem são praias de surfe.",
+          "fonte": {
+            "label": "Viagens e Caminhos: praias de Garopaba (atualizado em 25/03/2026)",
+            "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+            "date": "2026-12-09"
+          }
+        }
+      ],
+      "guia": "/destinos/garopaba/praias",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 3,
+        "gancho": 5,
+        "variedade": 5,
+        "imagem": 4
+      }
+    },
+    {
+      "id": "reveillon-bc-transito",
+      "tema": "Réveillon em BC: o trânsito mudou (Atlântica fecha às 20h, sem QR Code), regras da areia e os fogos",
+      "gancho": "Réveillon em Balneário Camboriú? O plano do trânsito mudou.",
+      "porQueAgora": "A BC Trânsito trocou em 22/12 o plano de 09/12 (Avenida Brasil fechada às 8h, autorização de circulação): agora só a Atlântica fecha, às 20h do dia 31, sem cadastro. Muita matéria ainda repete o plano antigo.",
+      "fatos": [
+        {
+          "texto": "A partir das 20h de 31/12, a Avenida Atlântica fecha da Rua 3000 à 1001 e da 1901 ao Pontal Norte. Sem cadastro, autorização ou QR Code; demais vias do Centro liberadas. Acesso 137 da BR-101 pode ser bloqueado, sem horário; intervenções no Waze.",
+          "fonte": {
+            "label": "Prefeitura de Balneário Camboriú / BC Trânsito: notícia 45355, 22/12/2026",
+            "url": "https://www.bc.sc.gov.br/noticia/45355",
+            "date": "2026-12-22"
+          }
+        },
+        {
+          "texto": "Faixa de areia da Praia Central no Réveillon: proibidos garrafas de vidro (exceto espumante ou champagne), copos e pratos de vidro, caixas de som, drones particulares, animais de estimação (exceto em serviço), barracas de camping e demarcar lugar na areia.",
+          "fonte": {
+            "label": "Prefeitura de Balneário Camboriú: notícia 45369, 23/12/2026",
+            "url": "https://www.bc.sc.gov.br/noticia/45369",
+            "date": "2026-12-23"
+          }
+        },
+        {
+          "texto": "Fogos: nove balsas e 15 minutos da Prefeitura, mais 5 minutos custeados pela iniciativa privada, num espetáculo único de 20 minutos; pela primeira vez os molhes da Barra Sul e do Pontal Norte entram no espetáculo.",
+          "fonte": {
+            "label": "Prefeitura de Balneário Camboriú: notícia 45385, 24/12/2026",
+            "url": "https://www.bc.sc.gov.br/noticia/45385",
+            "date": "2026-12-24"
+          }
+        }
+      ],
+      "guia": "/destinos/balneario-camboriu/o-que-fazer",
+      "nota": {
+        "decisao": 5,
+        "atualidade": 5,
+        "gancho": 5,
+        "variedade": 4,
+        "imagem": 4
+      }
+    },
+    {
+      "id": "pomerode-um-dia",
+      "tema": "Pomerode em um dia, saindo de Blumenau: Rota do Enxaimel de carro e o centro com criança",
+      "gancho": "Pomerode em um dia, saindo de Blumenau.",
+      "porQueAgora": "Blumenau e Pomerode ainda não tiveram reel; depois de dois dias de praia e Réveillon, o Vale variado. Reserva para o 1º reel de 27/12 (prometido no fim do reel 20).",
+      "fatos": [
+        {
+          "texto": "Rota do Enxaimel: cerca de 16 km de estrada rural no Testo Alto, com cerca de 50 casas enxaimel protegidas (Best Tourism Villages, ONU Turismo, 2021).",
+          "fonte": {
+            "label": "ONU Turismo, Best Tourism Villages: Testo Alto",
+            "url": "https://tourism-villages.unwto.org/en/villages/testo-alto/",
+            "date": "2026-12-09"
+          }
+        },
+        {
+          "texto": "Pomerode fica a cerca de 25 a 30 km do Centro de Blumenau, com linha de ônibus entre as rodoviárias.",
+          "fonte": {
+            "label": "Melhores Destinos: Pomerode",
+            "url": "https://www.melhoresdestinos.com.br/pomerode.html",
+            "date": "2026-12-09"
+          }
+        }
+      ],
+      "guia": "/destinos/blumenau/pomerode",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 2,
+        "gancho": 3,
+        "variedade": 5,
+        "imagem": 3
+      }
+    },
+    {
+      "id": "beto-carrero-verao",
+      "tema": "Beto Carrero no verão: horário estendido e como fugir da fila",
+      "gancho": "Beto Carrero no verão: chegue antes de abrir.",
+      "porQueAgora": "Alta temporada; matérias falam em funcionamento diário até março e horário de verão até as 21h.",
+      "fatos": [
+        {
+          "texto": "Parque aberto todos os dias de dezembro de 2026 a março de 2027 (matéria de 2026; horário de verão até as 21h só em jornal, sem confirmação oficial).",
+          "fonte": {
+            "label": "Brasilturis: Beto Carrero World retoma funcionamento diário a partir de outubro (18/09/2026)",
+            "url": "https://brasilturis.com.br/2026/09/18/beto-carrero-world-retoma-funcionamento-diario-a-partir-de-outubro/",
+            "date": "2026-12-25"
+          }
+        }
+      ],
+      "guia": "/destinos/balneario-camboriu/beto-carrero",
+      "nota": {
+        "decisao": 4,
+        "atualidade": 3,
+        "gancho": 3,
+        "variedade": 2,
+        "imagem": 2
+      },
+      "descartada": "Horário de verão sem fonte oficial lida e o reel das 18h já é de Balneário Camboriú; fica para outra semana, com o calendário do site oficial."
+    }
+  ],
+  "escolhidas": [
+    {
+      "slot": "2026-12-26T12:00:00-03:00",
+      "candidata": "garopaba-praia-do-rosa",
+      "post": "video-19-praia-do-rosa"
+    },
+    {
+      "slot": "2026-12-26T18:00:00-03:00",
+      "candidata": "reveillon-bc-transito",
+      "post": "video-20-reveillon-bc"
+    }
+  ],
+  "reserva": "pomerode-um-dia"
+}

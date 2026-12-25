@@ -1,0 +1,95 @@
+{
+  "id": "video-19-praia-do-rosa",
+  "caption": "Reservou em Garopaba pra ir na Praia do Rosa? Ela fica em Imbituba 👇\nSalva e manda pra quem vai pro sul de SC.\n\n🚗 São uns 15 a 17 km do centro de Garopaba, com morro e estrada estreita no caminho. Escolha a hospedagem antes das praias: quer o Rosa? Fique em Imbituba.\n🌊 No Rosa, a onda muda de um canto pro outro: o Rosa Norte costuma ter onda mais forte, o Rosa Sul é mais suave. Entre onde tem guarda-vidas e veja a bandeira do dia.\n👶 Com criança pequena, a água calma fica na Lagoa de Ibiraquera, também em Imbituba, ou na Praia Central de Garopaba, uma enseada.\n🏄 Silveira e Ferrugem, em Garopaba, são praias de surfe: com criança, só pra olhar da areia.\n\nFontes: OpenStreetMap (distâncias); Correio Braziliense, 21/03/2026 (Rosa Norte e Sul, Lagoa de Ibiraquera); Viagens e Caminhos, 25/03/2026 (praias de Garopaba). Fotos: Andre Blanco, Tiago Muraro, Raul Rodrigues Zeferino, Luiza Braun e Beto Galetto (Unsplash).\n\nMais tarde: o que mudou no trânsito do Réveillon em Balneário Camboriú. Siga o Roteiro SC para mais dicas.\n\n📍 Praias de Garopaba e do Rosa, no guia: roteirosc.com.br/ig\n\n#garopaba #praiadorosa #imbituba #santacatarina #praiasdesc",
+  "publishAt": "2026-12-26T12:00:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Praias de Garopaba e do Rosa e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nE você, fica em Garopaba ou no Rosa? 👇",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/garopaba/praias",
+    "label": "Praias de Garopaba"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Reservou em Garopaba pra ir na Praia do Rosa? Ela fica em Imbituba."
+      },
+      {
+        "id": "e1",
+        "text": "São uns quinze a dezessete quilômetros, com morro e estrada estreita no caminho. Escolha a hospedagem antes das praias: quer o Rosa? Fique em Imbituba."
+      },
+      {
+        "id": "e2",
+        "text": "No Rosa, a onda muda de um canto pro outro: o Rosa Norte costuma ter onda mais forte, o Rosa Sul é mais suave. Entre onde tem guarda-vidas."
+      },
+      {
+        "id": "e3",
+        "text": "Com criança pequena? A água calma fica na Lagoa de Ibiraquera, também em Imbituba, ou na Praia Central de Garopaba."
+      },
+      {
+        "id": "e4",
+        "text": "Silveira e Ferrugem, em Garopaba, são praias de surfe: com criança, só pra olhar da areia."
+      },
+      {
+        "id": "cta",
+        "text": "Marque aquele seu amigo nos comentários! Mais tarde: o que mudou no trânsito do Réveillon em Balneário Camboriú. Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Praia do Rosa: escada e palhoça (abertura e capa)",
+        "credit": "Andre Blanco / Unsplash"
+      },
+      {
+        "label": "Trilha no morro até a Praia do Rosa",
+        "credit": "Andre Blanco / Unsplash"
+      },
+      {
+        "label": "Lagoa de Ibiraquera (2 fotos)",
+        "credit": "Tiago Muraro / Unsplash"
+      },
+      {
+        "label": "Ferrugem vista do morro",
+        "credit": "Raul Rodrigues Zeferino / Unsplash"
+      },
+      {
+        "label": "Praia em Garopaba",
+        "credit": "Luiza Braun / Unsplash"
+      },
+      {
+        "label": "Mar forte nas pedras, Garopaba",
+        "credit": "Beto Galetto / Unsplash"
+      }
+    ],
+    "sources": [
+      {
+        "label": "OpenStreetMap: distâncias de Garopaba a Imbituba (guia Praias de Garopaba)",
+        "url": "https://www.openstreetmap.org/copyright",
+        "date": "2026-12-05"
+      },
+      {
+        "label": "Correio Braziliense: Praia do Rosa (Rosa Norte e Sul, Lagoa de Ibiraquera), 21/03/2026",
+        "url": "https://www.correiobraziliense.com.br/cbradar/unica-praia-brasileira-entre-as-baias-mais-belas-do-mundo-essa-joia-exibe-baleias-a-poucos-metros-da-areia/",
+        "date": "2026-12-09"
+      },
+      {
+        "label": "Viagens e Caminhos: praias de Garopaba (Praia Central calma; Silveira e Ferrugem de surfe)",
+        "url": "https://www.viagensecaminhos.com/garopaba-sc/",
+        "date": "2026-12-09"
+      }
+    ],
+    "pauta": "2026-12-26"
+  },
+  "type": "reel",
+  "video": "video-19-praia-do-rosa.mp4",
+  "cover": "video-19-praia-do-rosa-capa.jpg",
+  "shareToFeed": true,
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-19-praia-do-rosa-ff991b6b-video-19-praia-do-rosa.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-19-praia-do-rosa-6b1a7756-video-19-praia-do-rosa-capa.jpg"
+  },
+  "contentHash": "d9c8c040ce31c8ff"
+}
