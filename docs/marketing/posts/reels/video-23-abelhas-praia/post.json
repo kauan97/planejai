@@ -4,7 +4,7 @@
   "publishAt": "2026-12-26T18:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Roteiro grátis com crianças: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nEm qual praia você já viu abelha na areia? 🐝",
-  "status": "pendente",
+  "status": "aprovado",
   "revision": 3,
   "contentHash": "228a23a58c428d92",
   "uploaded": {
@@ -18,5 +18,6 @@
   "type": "reel",
   "video": "video-23-abelhas-praia.mp4",
   "cover": "video-23-abelhas-praia-capa.jpg",
-  "shareToFeed": true
+  "shareToFeed": true,
+  "approvedAt": "2026-12-26T17:24:42-03:00"
 }
