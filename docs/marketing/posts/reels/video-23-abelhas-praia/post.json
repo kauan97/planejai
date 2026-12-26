@@ -4,13 +4,17 @@
   "publishAt": "2026-12-26T18:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Roteiro grátis com crianças: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nEm qual praia você já viu abelha na areia? 🐝",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 3,
   "contentHash": "228a23a58c428d92",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-23-abelhas-praia-e245ae4c-video-23-abelhas-praia.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-23-abelhas-praia-21c9f352-video-23-abelhas-praia-capa.jpg"
   },
+  "approvedAt": "2026-12-26T17:24:42-03:00",
+  "publishedAt": "2026-12-26T18:01:13-03:00",
+  "mediaId": "17920811337667413",
+  "permalink": "https://www.instagram.com/reel/DhbRTG0oY6S/",
   "link": {
     "path": "/destinos/garopaba/com-criancas",
     "label": "Garopaba com crianças"
@@ -19,5 +23,5 @@
   "video": "video-23-abelhas-praia.mp4",
   "cover": "video-23-abelhas-praia-capa.jpg",
   "shareToFeed": true,
-  "approvedAt": "2026-12-26T17:24:42-03:00"
+  "mediaRemovedAt": "2026-12-26T18:02:01-03:00"
 }
