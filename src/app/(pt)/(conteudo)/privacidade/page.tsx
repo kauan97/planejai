@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { publicRobots, SITE } from "@/app/site";
+import { publicRobots, SITE, WHATSAPP_NUMBER } from "@/app/site";
 import s from "../../(app)/prototipo.module.css";
 
 const TITLE = "Privacidade no Roteiro SC";
@@ -114,6 +114,17 @@ export default function PrivacyPage() {
         </p>
       </section>
 
+      {/* Only once the WhatsApp button exists (WHATSAPP_NUMBER). When it goes live, update REVIEWED.privacidade. */}
+      {WHATSAPP_NUMBER && (
+        <section className={s.contentText}>
+          <h2 className={s.contentH2}>Conversa pelo WhatsApp</h2>
+          <p>
+            O botão &ldquo;Fale com a gente&rdquo; só abre o WhatsApp com uma mensagem pronta: o site não guarda nem envia nada sobre você. Se você mandar a mensagem, recebemos
+            seu número e o que escrever, como em qualquer conversa, e usamos só para responder. Nada disso entra no site ou no banco de dados do Roteiro SC. Para apagar a
+            conversa do nosso lado, peça na própria conversa ou pelo e-mail <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          </p>
+        </section>
+      )}
 
       <section className={s.contentText}>
         <h2 className={s.contentH2}>Serviços de terceiros em algumas telas</h2>

@@ -32,6 +32,8 @@ export const REEL_HOURS = [12, 18];
 const PAUTA_MINUTES = 9 * 60;
 /** A post touched this recently is being worked on in another session. */
 const BUSY_MS = 3 * 60 * 60_000;
+/** An approved script is not edited again until the final render (tech lead, 25/12/2026): a short hold is enough. */
+const FINAL_BUSY_MS = 30 * 60_000;
 
 // ---------- pure rules (src/social/automation-watch.test.ts) ----------
 
@@ -42,7 +44,9 @@ export function weeklyUsage(text) {
 }
 
 export const mayWake = (usage) => usage !== null && usage < USAGE_LIMIT;
-export const isOpen = (now) => now.getHours() >= OPEN_HOUR && now.getHours() < CLOSE_HOUR;
+/** `until` (ms): a one-off extension past CLOSE_HOUR, e.g. AUTOMATION_OPEN_UNTIL=2026-12-26T02:00:00-03:00 (tech lead, 25/12/2026). */
+export const isOpen = (now, until = Number.NaN) =>
+  (now.getHours() >= OPEN_HOUR && now.getHours() < CLOSE_HOUR) || now.getTime() < until;
 
 /** The latest radar slot already reached today, as "YYYY-MM-DD 14"; null before the first one. */
 export function radarSlot(now) {
@@ -152,14 +156,14 @@ function syncOrigin() {
 
 const originScript = (name) => run("node", [join(ROOT, "scripts", name)], { cwd: ORIGIN }).trim();
 
-function postBusy(id, now) {
+function postBusy(id, now, busyMs = BUSY_MS) {
   const root = join(ROOT, "docs/marketing/posts");
   // the video script lives outside the post folder (.cache/video/anim/<id>.mjs)
   const script = join(ROOT, ".cache/video/anim", `${id}.mjs`);
-  if (existsSync(script) && now - statSync(script).mtimeMs < BUSY_MS) return true;
+  if (existsSync(script) && now - statSync(script).mtimeMs < busyMs) return true;
   return readdirSync(root, { withFileTypes: true }).some((kind) => {
     const dir = join(root, kind.name, id);
-    return kind.isDirectory() && existsSync(dir) && readdirSync(dir).some((f) => now - statSync(join(dir, f)).mtimeMs < BUSY_MS);
+    return kind.isDirectory() && existsSync(dir) && readdirSync(dir).some((f) => now - statSync(join(dir, f)).mtimeMs < busyMs);
   });
 }
 
@@ -191,7 +195,7 @@ function pautaWork(now) {
 /** Scripts he approved, not shown to the Claude yet (another session working on the post waits). */
 function finalWork(state, now) {
   const seen = new Set(state.seen ?? []);
-  return finalsDue(originPosts()).filter((f) => !seen.has(f.key) && !postBusy(f.id, now));
+  return finalsDue(originPosts()).filter((f) => !seen.has(f.key) && !postBusy(f.id, now, FINAL_BUSY_MS));
 }
 
 /** Approved and due posts: GitHub's own schedule runs hours late. The workflow decides again what is really due. */
@@ -353,7 +357,7 @@ async function main() {
   writeFileSync(LOCK, String(process.pid));
   for (;;) {
     const now = Date.now();
-    if (isOpen(new Date(now))) {
+    if (isOpen(new Date(now), Date.parse(process.env.AUTOMATION_OPEN_UNTIL ?? ""))) {
       const lines = pass(state, now, false);
       writeFileSync(STATE, JSON.stringify(state, null, 2));
       if (lines) {

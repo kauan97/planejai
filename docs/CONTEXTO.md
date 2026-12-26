@@ -11,15 +11,6 @@
 
 O repositório é **github.com/kauan97/planejai** (privado ou público conforme a configuração do GitHub; primeiro commit em 30/11/2026). Uma sessão do Claude Code carrega o `CLAUDE.md` sozinha; este arquivo traz o resto.
 
-### 24/12/2026: minuto do roteiro no admin (no ar)
-- Pedido do tech lead: a lista de Roteiros criados mostrava só a hora. Migração `0026_trip_minute.sql` (`trips.created_min`, minuto UTC de `created_hour`; nulo antes de 24/12), aplicada no D1 remoto; a lista mostra "07:40". Deploy de um worktree limpo da main (versão d051b1bb).
-
-### 24/12/2026 (4): reels automáticos em 2 fases (local, sem commit nem deploy)
-
-- **O que é:** às 9h, o vigia acorda a sessão de automações para os horários vagos de amanhã (12h e 18h). O Claude levanta as pautas (`docs/marketing/pautas/<dia>.json`, `src/social/pauta.ts`), faz o rascunho com a voz grátis e o post em `phase: "roteiro"`. O tech lead aprova o roteiro e as imagens no `/admin`, com o botão novo e o cartão "Roteiro da voz" com as fontes, pela ação `roteiro` do `aprovar-social.yml`. O vigia vê o `roteiro-ok` e o Claude grava a voz do Gemini; `social final` confere o `scriptHash` e já aprova. Desenho em [docs/desenho-reels-automaticos.md](desenho-reels-automaticos.md).
-- **Para valer:** commit, push e deploy do painel e do workflow. A fábrica de cenas, para gastar menos tokens por reel, é a próxima etapa.
-- **Testes:** schema, fases, travas do painel e do vigia; 1.366 passando.
-
 ### 1.1 Preparar o PC (uma vez)
 1. **Git e SSH com a conta pessoal:**
    - chave SSH cadastrada na conta `kauan97`;
@@ -79,6 +70,41 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 26/12/2026 (3): CPU do Worker, páginas prontas antes do Next e /ig em cache (no ar, deploy 6e22bfbc, commit 0de5337)
+
+- **`enableCacheInterception`** (`open-next.config.ts`): as páginas estáticas são respondidas na camada de rotas, sem acordar o servidor do Next. CPU por visita em produção: mediana de ~17 ms para ~9 ms, e os picos de 134–224 ms das páginas estáticas não apareceram na nova amostra (máximo de 19 ms).
+- **`/ig`** (`src/social/ig-page-cache.ts`, chamado no `worker.ts`): a página pronta fica 4 min no cache, por colo e por versão do deploy (binding `VERSION`). CPU de 120–170 ms para 0–1 ms; a primeira visita de cada janela ainda renderiza (~200 ms). Os links ficam 1 min, então reel novo continua aparecendo em até 5 min. Página sem os links (GitHub fora) nunca é guardada. A contagem de `via` é no navegador e não mudou.
+- **Conferido:** HTML igual ao anterior (só muda o id do build), 74 URLs do sitemap em 200, 301/307/404, `noindex`, HSTS e X-Frame-Options iguais. Medição: `wrangler tail --format json`, campo `cpuTime`, 6 visitas por rota (antes, 3).
+- **Voltar atrás:** `npx wrangler rollback 19d842c2-da2f-4753-b081-fbf1f6faa8cd` e reverter o commit, senão o `publicar-guias` publica de novo.
+- **Limite por IP no `/api/jornada` (pronto só no local, sem deploy):** 240 eventos por minuto por conexão (binding `JOURNEY_LIMIT`, `src/app/api/rate-limit.ts`; IPv6 conta pelo /64). Acima disso, 429 e nada no D1. O pico real foi de 27/min. O IP só vira chave do contador, nunca vai para o D1 nem para log. O contador é aproximado e por colo, e sozinho não protege a cota diária do D1.
+- **Recomendado, sem ok ainda:** aliviar as Métricas do admin e tirar o JSON das cidades do pacote do servidor.
+
+### 26/12/2026 (2): recorte do site nos reels e aviso errado de cidade
+- **Recorte do site:** ~4 s no meio de todo reel, em teste em 4 reels a partir do 19 (Praia do Rosa). O "Amanhã" sai da voz e fica no cartão final e na legenda. O impulsionamento passa a mirar visitas ao site. Regra na [pauta de reels](marketing/pauta-reels-animados.md).
+- **Correção no ar (commit 1d0cbee, deploy de 26/12):** o "Conte sua viagem" dizia "Ainda não temos Garopaba" para uma cidade atendida; Balneário Camboriú e Beto Carrero também estavam na lista `OUTSIDE` de `understand.ts`. Teste novo percorre todas as cidades atendidas.
+
+### 26/12/2026 (1): meta de retenção e de repost nos reels
+- Reforço do tech lead: gancho forte nos primeiros segundos, tempo médio de pelo menos 15 s e informação que dê vontade de repostar, como os reels 06 (TPA) e 21 (pôr do sol). Referência: o 06 teve 18,4 s de tempo médio; os outros lidos em 24/12 ficaram entre 8,9 e 14,5 s.
+- Virou filtro de tema e de roteiro (teste do gancho e teste do repost) na pauta de reels, no desenho dos reels automáticos, na rotina das 9h e na skill `reel-mapa`. Só documentação, sem mudança de código.
+
+### 25/12/2026 (3): botão Excluir no painel e reels 17 e 18 apagados (pedido #7)
+- **Excluir:** todo post ainda não publicado ganhou o botão Excluir no `/admin/post/<id>`. O painel dispara o `aprovar-social.yml` com `acao=excluir`, que roda `social delete <id> --revision N`: apaga as cópias no release e a pasta do post, e faz o commit só dela. Post publicado não se exclui. Os registros do D1 (`social_activity`) ficam como histórico.
+- **Reels 17 (chuva) e 18 (Pedra Furada):** o tech lead apagou os dois por causa do roteiro, da dinâmica e das imagens. Saíram o post, a mídia no release e os arquivos locais (`.cache/video`). Os melhores reels, para ele, são o 06 (TPA) e o 21 (pôr do sol, tour pelo mapa); faltou ao 21 um gancho mais rápido.
+- **Vigia:** `AUTOMATION_OPEN_UNTIL=<ISO>` estende o horário além das 22h só naquela execução (pedido: até 2h de 26/12).
+- **Temas pré-aprovados:** proposta de `/admin/temas`, com a tabela `reel_themes` no D1, aguardando o ok do tech lead. Até lá, nenhum reel novo é feito sem tema aprovado por ele.
+
+### 25/12/2026 (2): formato de reel "tour pelo mapa"
+- Pedido do tech lead: adotar como padrão o reel do @soucarlosfranca "10 praias de SC em 20 s" (voo sobre o satélite, miniatura de foto em cada pino, pílula numerada, contador). Virou a skill `.claude/skills/reel-mapa/` (regras, adaptação e folha de contato da referência) e a quarta referência da pauta de reels.
+- Adaptação: 5–6 lugares com uma dica cada, 30–35 s com a voz Gemini, foto na tela em ≥ 70% do tempo, mapa sempre em movimento, sem foto CC BY-SA, fecho obrigatório de todo reel.
+- Licença do satélite revista: a imagem bruta do Copernicus Sentinel-2 permite uso comercial com o crédito "Contém dados modificados Copernicus Sentinel [ano]", e o EOX cloudless 2016 é CC BY 4.0. Esri, Google, Mapbox e o EOX de 2018 em diante ficam de fora. Com o ok do tech lead (opção A), o template `.cache/video/anim/map-tour.mjs` foi construído sobre um mosaico próprio do Sentinel-2 (cenas de 03/01/2026 e 19/12/2025, tiles z8–z14 por `.cache/video/sat-tiles.py`, máscara de água pela banda B08) e validado num ensaio de 4 paradas (Campeche → Ibiraquera), que não vai para a fila. A exceção à regra do "mapa só como localização curta" entrou no CLAUDE.md.
+
+### 25/12/2026 (1): reel 18 final e os reels de 26/12
+- video-18 (Morro da Igreja) renderizado com a voz Gemini depois do "roteiro ok" do painel e aprovado pelo `social final` (revisão 3, sai às 18h de 25/12).
+- Pautas de 26/12 em `docs/marketing/pautas/2026-12-26.json`. Às 12h: video-19, a Praia do Rosa fica em Imbituba, a reserva prometida pelo 18. Às 18h: video-20, o Réveillon em BC. Reserva para 27/12: Pomerode em um dia. O Beto Carrero foi descartado: o horário de verão não tem fonte oficial.
+- **Réveillon em BC:** a BC Trânsito trocou em 22/12 o plano de 09/12. Antes, a Avenida Brasil fechava às 8h, com autorização de circulação. Agora só a Atlântica fecha, às 20h, sem QR Code. Muita matéria ainda repete o plano antigo. O site da prefeitura é uma SPA, e o texto vem da API `sim.bc.sc.gov.br/portal-municipio/api/noticia?cod_noticia=<id>` (a lista é `/api/noticias?titulo=`). O show da Shakira ficou fora do reel, porque a nota oficial de 16/12 deixa a realização incerta.
+- Revisores (uma rodada): no 19, gancho de reserva ("Reservou em Garopaba…?"), "15 a 17 km" e nada de selo "Rosa Norte" sobre a foto; no 20, o gancho já diz "fecha às 20h", a regra do vidro foi explicitada ("a exceção é a garrafa de espumante; copo e taça não") e as fotos de fogos ficam marcadas como ilustrativas.
+- Novo `.cache/video/unsplash-sheet.mjs`: folha de contato de fotos do Unsplash por id, para escolher antes de baixar.
+
 ### 24/12/2026 (10): primeira rodada dos reels automáticos e a fábrica de reels de fotos
 - Pautas de 25/12 em `docs/marketing/pautas/2026-12-25.json`. Às 12h: video-17, Floripa com chuva, a reserva que o reel 16 prometeu, com a frente fria do Ciram no sábado e no domingo. Às 18h: video-18, Morro da Igreja no Ano Novo. O ICMBio só abre as reservas do feriadão em 28/12, após as 8h30. A reserva de 26/12 é a Praia do Rosa, que fica em Imbituba e não em Garopaba. Os dois reels saíram em `phase: "roteiro"`, com `stage` e push (0017452), e esperam a aprovação no `/admin`.
 - O travel-critic e o social-strategist revisaram os roteiros (uma rodada). Saíram o horário do Museu do Naufrágio ("abre só à tarde", que vinha só do OSM) e o "a neblina fecha em minutos". Entrou o horário de domingo do Mercado Público, com fonte no Decreto 25.093/2023, na redação de 09/12/2026: restaurantes das 10h às 17h.
@@ -112,19 +138,26 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - Efeito na medição: quem vem pela bio chega com origem `l.instagram.com` (referência do navegador do Instagram), sem saber de qual reel. A coluna "Site" do `/admin/reels` só conta quem entra por um guia da /ig (story, comentário, legenda).
 - Contagem da /ig: evento anônimo `ig` (uma vez por aba, `ig/open-script.ts`, inline só nessa página, nada com `?interno=1`) com a origem da aba: `l.instagram.com` = app do Instagram (stories), `direto` = digitado de comentário ou legenda. No `/admin/reels`, o bloco "Do Instagram no site" (28 dias) mostra as aberturas da /ig e, por entrada (bio, lista da /ig, story com link direto), visitas a guia, inícios e roteiros.
 
-### 24/12/2026 (6): e-mail do responsável obrigatório no cadastro (no ar)
-
-- Pedido do tech lead: o campo "Seu e-mail ou WhatsApp" virou "Seu e-mail", obrigatório no navegador e no servidor,
-  para a pessoa receber os avisos de recebido e aprovado. O WhatsApp obrigatório continua sendo o do negócio.
-  Privacidade e desenho do cadastro atualizados. `qa:layout` do formulário: 12/12 sem problema.
-
 ### 24/12/2026 (5): desempenho dos reels no admin (no ar, deploy 6f0484e7; coleta começa com a 1ª rodada do insights-social.yml)
 - Pedido do tech lead, desenho aprovado: [desenho-metricas-instagram.md](desenho-metricas-instagram.md). O workflow `insights-social.yml` (todo dia às 6h37 de Brasília) roda `npm run social -- insights`. Ele lê seguidores, visitas ao perfil e toques no link da bio do dia anterior, além de views, alcance, curtidas, comentários, salvos, compartilhamentos, tempo médio e taxa de pulo de cada reel dos últimos 60 dias. Grava tudo em `ig_media`, `ig_media_daily` e `ig_account_daily` (migração `0027_ig_insights.sql`, aplicada só no D1 local; guarda 730 dias).
 - Tela `/admin/reels` ("Desempenho dos reels"): seguidores por dia, KPIs e uma linha por reel com views, ~1 dia, ~7 dias, site (visitas ao guia e roteiros pelo `ig-bio-<post>` do /ig) e "Conta ±1 dia". O resto fica em "Mais números", e dá para ordenar por data, ~1 dia, ~7 dias, site ou salvos. O `ux-critic` revisou e as correções entraram.
 - Limites da API: a Meta não dá seguidores por reel (`follows` não existe para REELS), então "Conta ±1 dia" é o ganho da conta toda e a tela marca quando há outro reel no mesmo dia. `follower_count` diário exige 100 seguidores; o ganho sai da diferença entre leituras de `followers_count`. Os números atrasam até 48 h.
 - Migração 0027 aplicada no D1 remoto. O tech lead marcou `instagram_manage_insights` no token original; a 1ª rodada confirma (sem a permissão, o resumo da execução mostra o erro e nada é gravado).
 
-### 24/12/2026 (3): segurança do admin, auditoria do site e atalhos na tela do iPhone (no ar)
+### 24/12/2026: minuto do roteiro no admin (no ar)
+- Pedido do tech lead: a lista de Roteiros criados mostrava só a hora. Migração `0026_trip_minute.sql` (`trips.created_min`, minuto UTC de `created_hour`; nulo antes de 24/12), aplicada no D1 remoto; a lista mostra "07:40". Deploy de um worktree limpo da main (versão d051b1bb).
+
+### 24/12/2026 (4): reels automáticos em 2 fases (local, sem commit nem deploy)
+
+- **O que é:** às 9h, o vigia acorda a sessão de automações para os horários vagos de amanhã (12h e 18h). O Claude levanta as pautas (`docs/marketing/pautas/<dia>.json`, `src/social/pauta.ts`), faz o rascunho com a voz grátis e o post em `phase: "roteiro"`. O tech lead aprova o roteiro e as imagens no `/admin`, com o botão novo e o cartão "Roteiro da voz" com as fontes, pela ação `roteiro` do `aprovar-social.yml`. O vigia vê o `roteiro-ok` e o Claude grava a voz do Gemini; `social final` confere o `scriptHash` e já aprova. Desenho em [docs/desenho-reels-automaticos.md](desenho-reels-automaticos.md).
+- **Para valer:** commit, push e deploy do painel e do workflow. A fábrica de cenas, para gastar menos tokens por reel, é a próxima etapa.
+- **Testes:** schema, fases, travas do painel e do vigia; 1.366 passando.
+- **Primeiro uso (reel 16 v2, 24/12):** rascunho com voz grátis → "Aprovar roteiro" no painel → render Gemini → `social final` aprovou sozinho (commit 33b6820). O 1º comentário agora exige `@roteiro_sc` (a41dae6).
+- **Lições:**
+  - Render de mapa leva ~2,2 s por quadro (55 s de vídeo ≈ 1 h): rode em segundo plano, nunca com `timeout`. Se cair no meio, retome com `FROM=<quadro/30> KEEP=1`.
+  - A voz Gemini sai ~10% mais longa que a grátis: o rascunho subestima a duração.
+
+### 24/12/2026 (3): segurança do admin, auditoria do site e atalhos na tela do iPhone (no ar, deploy 66bcd730, commit 0373a35)
 - **"O admin aceita senha errada":** não era bypass. O servidor recusava, mas `/admin/entrar` jogava para `/admin` quem ainda tinha sessão válida (7 dias), e a senha errada parecia aceita. Agora a senha errada apaga a sessão do aparelho, e a página com `?erro=` sempre mostra o erro (`loginPageSkips`). POST sem corpo dá 400, não 500.
 - **"Mantenha-me conectado":** marcado, 24 h com cookie persistente; desmarcado, cookie de sessão com validade assinada de 2 h (o iOS segura cookie de sessão por dias). A sessão de 7 dias acabou.
 - **Auditoria** (agente geral, só leitura), corrigido: o toque no chip "🤰 Gestante" ia para `journey_events.detail`. A tabela ainda não está em produção, então nada vazou. Agora há `data-jornada="nao"` no chip e `SENSITIVE_TEXT` no navegador e no servidor. Outras correções:
@@ -144,7 +177,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Logo:** o contorno azul do mapa também pegava as pontas das sobrancelhas, de um creme quase branco, e deixava dois riscos azuis nos lados da cabeça. Agora só o branco puro ganha contorno.
 - **Guias e páginas de conteúdo:** entre "Fontes" e o rodapé havia 136 px vazios (48 do artigo, 48 do `main` e 40 do rodapé). Agora são 48 (`.main:has(.contentPage)`).
 
-### 23/12/2026 (6): logo do site sem o fundo azul (no ar)
+### 23/12/2026 (6): logo do site sem o fundo azul (no ar, deploy 65cc408b, commit 7d76bb6)
 - **Pedido do tech lead:** o símbolo do site perdeu o fundo azul. Mostra a coruja e o mapa de SC inteiro, e o mapa branco tem contorno azul-mar para aparecer no fundo branco. Opção escolhida entre quatro: mapa inteiro com contorno só no mapa. As opções com corte reto abaixo da coruja foram descartadas porque o mapa deixava de parecer SC.
 - **Como:** `node scripts/brand-cutout.mjs` tira o fundo de `docs/marca/logo-coruja-1080.png` e grava `docs/marca/logo-coruja-recorte.png`. Depois, `brand-assets.mjs` gera `public/marca/simbolo.webp` (164×192). O símbolo ficou em pé, então o `Logo.tsx` ganhou outro `viewBox` e as alturas no CSS subiram 168/128 para o texto manter o tamanho: cabeçalho 34 px (30 no celular), rodapé 44 px, PDF 26 pt.
 - **Revisão:** o `ux-critic` aprovou os tamanhos. Seguindo ele, o contorno engrossou (16 → 22 px na arte de 1080) e o espaço até o texto aumentou. No modo escuro, o mapa branco fica bem visível e o contorno some, o que é aceitável. Favicon, ícone do iPhone, imagem de compartilhamento e foto de perfil continuam com o fundo azul (em 16 px, o símbolo sem fundo some na aba).
@@ -157,6 +190,15 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Guia "Florianópolis sem carro":** bloco perene "Quando tem paralisação de ônibus" (confira as notícias do dia, plano B até a hospedagem, base perto de terminal). Três fontes datadas e sem preço (o teste barra R$ digitado). Title, H1 e URL sem mudança. Deploy feito de um worktree limpo da main (com `npm ci`, porque o Turbopack não segue `node_modules` em link simbólico), sem o trabalho em andamento de outras sessões; `seo:snapshot` sem mudança.
 - **Outlet de Passagens (Awin, aprovado):** deixado desligado. Para Florianópolis só vende saindo de SP, Curitiba e Foz, que já têm DeÔnibus. Detalhe em `docs/plano-monetizacao.md`.
 - **Reel parecido com o anterior perde alcance (tech lead, 23/12):** o reel 12 (água-viva, 22/12) teve distribuição para só ~200 contas. A hipótese é que ficou parecido demais com o 11 (multa na praia, 21/12): os dois têm o mesmo tema de praia e regra, a mesma estrutura, imagens e capa parecidas, e saíram em dias seguidos. O Instagram tende a segurar conteúdo que parece repetido. A regra passa a ser: cada reel novo difere do anterior em tema, imagem de abertura, paleta da capa e estrutura, e traz um gancho forte nos 2 primeiros segundos (número, contraste ou pergunta que dói), além de conteúdo relevante.
+- **Reel 16 (fila da SC-401 × caminho pelo leste, 24/12 12h, pendente no /admin):**
+  - É a nossa versão de um reel viral de rota secreta para sair de Bombinhas. Mantivemos o número de choque, a linha que se desenha no mapa, os passos numerados e o "salva e manda". Mudamos o resto: mapa escuro inclinado, fila com carrinhos, semáforo de decisão e cortinas diagonais como transição.
+  - Fatos: NSC 02/01/2026 (Waze: fila da Av. da Saudade até a SC-402). Distâncias sem trânsito pelo OSM, de 25 km × 32 km. O roteiro e a revisão estão em `docs/marketing/posts/reels/video-16-fila-sc401/roteiro.md`.
+  - O `travel-critic` barrou a ideia de "atalho". O caminho pelo leste só compensa com a 401 vermelha e a Lagoa livre, e a Lagoa também trava. "Via Ratones" não existe como desvio: no OSM a estrada sai e volta à 401.
+  - Lições do render:
+    - nunca repetir um id entre a manchete e a foto (o `pop()` de uma apagava a outra);
+    - nada de `will-change` nas fotos nem de `filter: blur` animado no fundo do CTA, porque o swiftshader colava pedaços de uma camada em outra (o logo virava a legenda);
+    - fundo do CTA pré-desfocado em arquivo;
+    - fotos decodificadas antes do render.
 - **Formatos de reel:** proposta do debate em `docs/marketing/debate-instagram.md` (o núcleo atual 3× por semana e até 2 formatos novos). O tech lead adiou ("ainda não"): o impulsionamento do reel 06 trouxe 120 seguidores em 15 h, e seguidor dá autoridade agora.
 
 ### 23/12/2026 (4): botão de contato por WhatsApp (local, sem commit nem deploy; falta o número)
@@ -183,7 +225,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
   para a data do deploy e fazer o deploy. A seção "Conversa pelo WhatsApp" da privacidade só aparece com o número
   preenchido: o site não guarda nada, mas quem manda a mensagem nos passa o número (LGPD).
 
-### 23/12/2026 (3): primeiro negócio cadastrado, prioridade das hospedagens cadastradas e e-mails do cadastro (no ar 24/12, deploy c83129f1)
+### 24/12/2026 (6): e-mail do responsável obrigatório no cadastro (local, sem deploy)
+
+- Pedido do tech lead: o campo "Seu e-mail ou WhatsApp" virou "Seu e-mail", obrigatório no navegador e no servidor,
+  para a pessoa receber os avisos de recebido e aprovado. O WhatsApp obrigatório continua sendo o do negócio.
+  Privacidade e desenho do cadastro atualizados. `qa:layout` do formulário: 12/12 sem problema.
+
+### 23/12/2026 (3): primeiro negócio cadastrado entra nos dados (local, sem commit nem deploy)
 
 - Envio 3, Refúgio Chalés (Bombinhas, Sertãozinho): nenhuma base aberta tem o lugar. O Instagram `@felipe_reischales`
   e o anúncio do Airbnb na bio confirmam que existe (cabana para 2, Sertãozinho). O cadastro veio com o Airbnb de outro
@@ -204,40 +252,14 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
   região (decisão do tech lead: quem se cadastra precisa ver vantagem). A tela diz isso (etiqueta "cadastrada no
   Roteiro SC" e a nota da lista), e o formulário também. Com isso, o chalé aparece em primeiro no "Sossego em Zimbros".
 - E-mails ao responsável (recebido e aprovado), com status no `/admin/negocios` e link de roteiro `via=negocio` fora
-  das métricas: `docs/desenho-emails-negocios.md`. Resend ligado em 24/12 (domínio `envio.roteirosc.com.br`
-  pelo Auto configure da Cloudflare, segredo `RESEND_API_KEY`), migração 0020 no D1 remoto. O `roteiro_link` do Felipe
-  (envio 3) está gravado; o e-mail de aprovação sai quando o tech lead clicar. A privacidade cita o Resend.
+  das métricas: `docs/desenho-emails-negocios.md`. Falta o tech lead criar a conta do Resend, o DNS e o segredo; a
+  migração 0020 só foi aplicada no D1 local. A privacidade cita o Resend.
 
 ### 23/12/2026 (5): funil por pessoa, tempo por etapa e cliques de reserva por empresa (local, sem commit nem deploy)
 - Pedido do tech lead: ver onde as pessoas param e por quê (avaliou Hotjar; decisão: primeiro o funil próprio, gravação de sessão só se o funil não explicar uma queda, por `gest=1` na URL, LGPD e script de terceiro) e saber qual segmento e empresa recebem mais cliques de reserva.
 - Desenho e detalhes em `docs/desenho-painel-admin.md` ("Funil por pessoa e cliques de reserva"). Migração `0021_form_steps.sql` (aplicar no D1 remoto no deploy; a 0020 é de outra sessão). Clique de seguro viagem era descartado no servidor: corrigido.
 - Barra de PDF e Compartilhar: já é fixa no rodapé do roteiro desde a abertura; só o tour da primeira visita a cobre. Mudar o tour (um passo final apontando a barra) ficou para decisão do tech lead, porque a ordem do tour é dele.
 - Dado de produção (28 dias, por evento): 40 formulários; 75% veem a 1ª pergunta, 68% a 4ª, 73% escolhem uma versão, 8% baixam ou compartilham (meta 15–25%).
-
-### 23/12/2026 (3): primeiro negócio cadastrado, prioridade das hospedagens cadastradas e e-mails do cadastro (no ar 24/12, deploy c83129f1)
-
-- Envio 3, Refúgio Chalés (Bombinhas, Sertãozinho): nenhuma base aberta tem o lugar. O Instagram `@felipe_reischales`
-  e o anúncio do Airbnb na bio confirmam que existe (cabana para 2, Sertãozinho). O cadastro veio com o Airbnb de outro
-  anúncio e o Instagram sem o "_".
-- Decisão do tech lead: casa do cadastro sem registro aberto entra no `picks.json` com `owner` (`OwnerPick`), com a
-  posição no meio da rua do OSM quando a rua tem até 300 m (Rua Graviola, 107 m). Fora disso, pedir o pin ao dono.
-  `reputation.json` em `weak` ("official"), selo em `business-info.json`. Rotina no `desenho-cadastro-negocios.md`.
-- Motor: hospedagem com `capacity` não aparece para grupo maior. A casa do cadastro fica junto das do OSM no ranking
-  (`secondHand`, engine.ts). Teste em `picks.test.ts`.
-- A lista "Algumas hospedagens mapeadas" mostra "para até N pessoas" e "informado pelo estabelecimento" (pt e es). A
-  assimetria é conhecida: só a casa que informou capacidade sai da lista de grupo maior.
-- Formulário: site só como endereço ou @ do Instagram (vira o link do perfil) e horários sem e-mail nem link, no
-  navegador e no servidor (`src/app/api/negocio/fields.ts`). Revisado pelo `ux-critic` (textos encurtados).
-- Teste: toda hospedagem do `business-info.json` está em `places.lodging`, então aparece no "Já tenho hospedagem".
-- Nos dados de hoje, o chalé não entra nos exemplos de hospedagem de nenhuma viagem: a base mais próxima é o bairro de
-  Zimbros, que tem 3 pousadas do OSM. Ele aparece quando o viajante o escolhe como hospedagem (`hosp`).
-- Hospedagem cadastrada vem primeiro nos exemplos de onde ficar e entra na lista do bairro-base quando está na mesma
-  região (decisão do tech lead: quem se cadastra precisa ver vantagem). A tela diz isso (etiqueta "cadastrada no
-  Roteiro SC" e a nota da lista), e o formulário também. Com isso, o chalé aparece em primeiro no "Sossego em Zimbros".
-- E-mails ao responsável (recebido e aprovado), com status no `/admin/negocios` e link de roteiro `via=negocio` fora
-  das métricas: `docs/desenho-emails-negocios.md`. Resend ligado em 24/12 (domínio `envio.roteirosc.com.br`
-  pelo Auto configure da Cloudflare, segredo `RESEND_API_KEY`), migração 0020 no D1 remoto. O `roteiro_link` do Felipe
-  (envio 3) está gravado; o e-mail de aprovação sai quando o tech lead clicar. A privacidade cita o Resend.
 
 ### 23/12/2026 (2): métricas por pessoa, gráfico de linhas e filtro por data (no ar)
 - Pedido do tech lead: separar roteiros de pessoas (a mesma pessoa monta vários) e ver os dois; gráfico de linhas, por hora, filtro por data; Roteiros criados mais rica. Ele aprovou a opção A (código de visitante no navegador, troca a cada 30 dias) e as metas por pessoa.

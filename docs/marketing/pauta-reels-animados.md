@@ -4,15 +4,25 @@ Série de reels informativos em motion graphics (vetor plano, mapa real do OSM c
 
 ## Padrão
 
+- **Antes de escolher a pauta, leia os aprendizados em [desempenho-reels.md](desempenho-reels.md)** (números de cada reel e o que mudou por causa deles).
 - **25 a 35 s**, com 5 ou 6 cenas. Gancho com movimento já nos primeiros 2 s, a cena 2 é o zoom do mapa e cada cena traz um fato.
+- **Meta de retenção e de repost (tech lead, 26/12):** tempo médio de **pelo menos 15 s** e vontade de repostar ou mandar para alguém. Modelos: reel 06 (TPA de Bombinhas) e reel 21 (pôr do sol em Floripa). O tema só entra na lista, e o roteiro só vai para a voz, se passar nos dois testes:
+  - **Gancho:** escreva a 1ª fala e descreva o 1º quadro **antes** do resto. A fala traz o que a pessoa perde ou ganha ("Cuidado pra não pagar a taxa duas vezes"), e o quadro já mostra isso em imagem, sem abertura de título, logo ou saudação. Escreva 3 ganchos e fique com o melhor.
+  - **Repost:** complete "vou mandar isso para ___ porque ___". Sem uma pessoa e um motivo concretos ("quem vai dirigir até Bombinhas, para não pagar duas vezes"), o tema cai ou muda de ângulo.
+  - **Até os 15 s:** a 1ª informação útil chega até os 5 s, e algo fica em aberto até depois dos 15 s (a 2ª regra, o melhor lugar da lista, a virada).
 - **Objetos animados** ligados ao tema (guarda-sol, onda, mochila, placa de trilha; depois neve, ônibus, relógio, nuvem e seta de vento). A coruja interage com eles quando fizer sentido.
 - **O vídeo é o chamariz do guia (tech lead, 16/12):** traz as informações principais, e o CTA mostra o que tem a mais no artigo ("no guia: X, Y e Z, em roteirosc.com.br/ig"; a bio só tem a raiz do domínio desde 24/12). O gancho para a ferramenta só entra quando fizer sentido.
-- **Slogan no fim de todo vídeo (tech lead, 16/12; frase fixada em 23/12):** a última fala da voz de todo reel é exatamente "Siga o Roteiro SC para mais dicas!", depois do "Marque aquele seu amigo nos comentários" e do gancho do próximo reel (modelo: reel 16). A frase também aparece escrita no cartão final.
-- **Gancho do próximo vídeo no fim de todo reel (tech lead, 20/12):** o CTA termina anunciando o tema do reel do dia seguinte, como o reel 05 ("Amanhã: dica 06 · Taxa em Bombinhas" + "Siga pra não perder!"), no lugar do genérico "Dica nova todo dia". Por isso o tema do próximo reel é decidido antes do render final do atual, e a legenda repete o "Amanhã: ...".
+- **Slogan no fim de todo vídeo (tech lead, 16/12; frase fixada em 23/12):** a última fala da voz de todo reel é exatamente "Siga o Roteiro SC para mais dicas!", depois do "Marque aquele seu amigo nos comentários" (modelo: reel 16). A frase também aparece escrita no cartão final.
+- **Gancho do próximo vídeo no fim de todo reel (tech lead, 20/12):** o CTA termina anunciando o tema do reel do dia seguinte, como o reel 05 ("Amanhã: dica 06 · Taxa em Bombinhas" + "Siga pra não perder!"), no lugar do genérico "Dica nova todo dia". Por isso o tema do próximo reel é decidido antes do render final do atual, e a legenda repete o "Amanhã: ...". **Desde 26/12, o "Amanhã" sai da voz** e fica só no cartão final e na legenda, para dar lugar ao recorte do site.
+- **Recorte do site no meio de todo reel (tech lead, 26/12):** os reels trazem seguidores, mas poucos acessos; quem vê precisa saber que a ferramenta existe.
+  - **Onde:** ~4 s, entre 12 e 18 s, antes da última dica. Depois o vídeo volta para a última dica. No fim, muita gente já saiu.
+  - **Fala:** continua a dica, sem cara de anúncio. Modelo: "No Roteiro SC, você monta a viagem inteira de graça, dia a dia." Diga "Roteiro SC" ou "site", nunca "app". `roteirosc.com.br` aparece escrito.
+  - **Imagem:** tela real acelerada, em 3 cortes: um toque no quiz, o roteiro com o lugar do reel e o PDF. As telas saem de `node .cache/video/app-shots.mjs --out=<pasta> --texto="<pedido>" --quer="<lugar>"`, que não grava métricas. Só use se o `info.json` disser `temLugar: true`: nunca mostre um lugar que o roteiro não traz.
+  - **Teste:** 4 reels, a partir do 19. Compare tempo médio, compartilhamentos e roteiros vindos do Instagram (`npm run metrics`) com os anteriores. Se o tempo médio cair mais de 2 s, encurte ou mude de lugar. No 19, o recorte caiu em ~21 s, fora do alvo: leve isso em conta ao comparar.
 - **Relevância do conteúdo, item crucial (tech lead, 20/12):** a v2 do reel de Natal foi recusada porque só avisava que o mercado fecha mais cedo e que os brinquedos são pagos. Cada dica tem que dar algo que a pessoa use: o que ver, quando ir, em que ordem, o que só quem conhece sabe. Aviso de horário ou de cobrança entra como detalhe, nunca como dica inteira. O `travel-critic` e o `social-strategist` **sempre** revisam isso, no roteiro (antes da voz) e nos quadros (antes do render final).
 - **Dinamismo (tech lead, 20/12):** efeito de fundo (neve, luz piscando) não conta como movimento. A imagem muda de verdade a cada 1,5–2 s: câmera que anda no mapa, objeto novo em cena, algo que se transforma.
 - **Capa própria por vídeo:** composição diferente a cada vez (não um molde com o texto trocado), legível no recorte 3:4 da grade, para não parecer conteúdo em série feito por IA.
-- **@roteiro_sc e "marque aquele amigo" em todo reel (tech lead, 22/12):** a pílula do topo mostra o logo do Instagram e `@roteiro_sc` (como no reel 12, 42 px, some só no CTA). A voz do fim pede "Marque aquele seu amigo nos comentários!" antes do "Amanhã: ...", e a 1ª linha da legenda repete o pedido.
+- **@roteiro_sc e "marque aquele amigo" em todo reel (tech lead, 22/12):** a pílula do topo mostra o logo do Instagram e `@roteiro_sc` (como no reel 12, 42 px, some só no CTA). A voz do fim pede "Marque aquele seu amigo nos comentários!", e a 1ª linha da legenda repete o pedido.
 
 - **Kit do post a cada versão final (tech lead, 16/12):** a legenda pensada para a busca do Instagram (as palavras-chave na primeira linha), os fatos do guia, o CTA e o slogan, até 5 hashtags relevantes (lugar, assunto e região), o link da bio com `?via=ig-reel-...` e o rótulo de IA ligado. Fica em `docs/marketing/posts/reels/`.
 - **1º comentário com o link da /ig (tech lead, 21/12; bio só com a raiz do domínio desde 24/12):** todo post novo sai com um `firstComment` que traz `roteirosc.com.br/ig` escrito por extenso, porque link em comentário não é clicável no Instagram. O link vai na 1ª linha, que é o que aparece no comentário fixado, e a pergunta de engajamento vem depois. Exemplo: "📍 Guia completo e roteiro grátis: roteirosc.com.br/ig" + pergunta. Desde 24/12 (tech lead), o comentário também traz o `@roteiro_sc`, que vira um toque para o perfil: "👉 Mais dicas todo dia: @roteiro_sc". O `social stage` barra o post sem o link, sem o @ ou sem `link`. Fixar o comentário continua à mão no app.
@@ -47,7 +57,11 @@ Não é de turismo, mas é a melhor no uso do mapa:
 - **Cartões ilustrados sobre o mapa,** com a ilustração em moldura arredondada sobre o mapa (corte do rio, terra × água).
 - **Pergunta antes da resposta:** "é a terra ou é a água?", em tela dividida com "?". Segura a pessoa até a revelação.
 - **CTA de comentário natural:** "Qual é o teu bairro? Comenta aqui". Comentário espontâneo pode, DM automatizada não. Para nós: "Qual praia é a sua? Comenta aí".
-- **O que fica de fora:** fotos aéreas históricas e de satélite, por causa da licença (Esri e Sentinel recente têm restrição comercial). Usamos o mapa vetorial do OSM.
+- **O que fica de fora:** fotos aéreas históricas e de satélite, por causa da licença (Esri e o mosaico EOX de 2018 em diante têm restrição comercial). Usamos o mapa vetorial do OSM. *Revisto em 25/12/2026:* a imagem bruta do Copernicus Sentinel-2 permite uso comercial com crédito, e o EOX 2016 é CC BY 4.0; ver a skill `reel-mapa`.
+
+### Quarta referência: o @soucarlosfranca, "10 praias de SC em 20 s" (25/12/2026)
+
+Voo contínuo sobre o satélite da costa, parando em cada praia com uma miniatura de foto (cartão tipo polaroid), uma pílula numerada com o nome e a cidade e o contador "N/10". Virou o formato **"tour pelo mapa"**, com as regras e a adaptação na skill [`.claude/skills/reel-mapa/SKILL.md`](../../.claude/skills/reel-mapa/SKILL.md): 5–6 lugares com uma dica cada, 30–35 s, a foto na tela em ≥ 70% do tempo e o mapa sempre em movimento.
 
 ## Ordem de produção (social-strategist, 16/12/2026)
 

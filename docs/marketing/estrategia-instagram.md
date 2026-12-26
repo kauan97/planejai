@@ -91,7 +91,7 @@ As metas e os números de crescimento são estimativas, não medições. Fatos d
 **O que eu mudaria (já com a réplica):**
 - **O drone abre o post, não é o assunto.** Drone só com o nome do lugar não sai.
 - **Proporção inicial (4 posts por semana):** carrossel com informação 50%, animação 25%, drone com informação 25%.
-- **Demo do app:** fora da cadência. Fica o vídeo 02 fixado e Stories de vez em quando.
+- **Demo do app:** fora da cadência como post. Desde 26/12/2026, todo reel de dica traz um recorte de ~4 s do site no meio ([pauta](pauta-reels-animados.md)). Fica o vídeo 02 fixado e Stories de vez em quando.
   - A narração do vídeo 02 é a Autonoe, então ele também leva o rótulo de IA (ligado em 16/12/2026).
 - **Regra de troca na 4ª semana:**
   - se a animação fizer pelo menos **1,5×** os envios e salvamentos por alcance da média dos outros formatos, ela vai a 2 por semana, no lugar de um carrossel;

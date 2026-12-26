@@ -51,6 +51,11 @@ describe("automation-watch", () => {
     expect([8, 9, 21, 22].map((h) => isOpen(at(h, 59)))).toEqual([false, true, true, false]);
   });
 
+  it("stays open past 22h until a one-off extension", () => {
+    const until = at(23).getTime();
+    expect([at(22, 30), at(23, 1)].map((d) => isOpen(d, until))).toEqual([true, false]);
+  });
+
   it("gives the latest radar slot of the day", () => {
     expect(radarSlot(at(8))).toBeNull();
     expect(radarSlot(at(13, 59))).toBe("2026-12-20 9");

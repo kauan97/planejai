@@ -148,7 +148,7 @@ AdSense continua esperando o gatilho do CLAUDE.md.
   - **aprovados em 11/12/2026:** DeÔnibus e Melhor Seguro (ligados em 12/12) e Quero Passagem (desligado);
   - pendentes: Rentcars, Buser, DeÔnibus, FlixBus, Quero Passagem, Outlet de Passagens, Expedia, Allianz Travel, Melhor Seguro e Viator;
   - **Quero Passagem:** não usar mesmo se aprovar (conversão de 0,01%, eCPC zero);
-  - **Outlet de Passagens:** só entra se tiver nota acima de 7 no Reclame Aqui nos últimos 6 meses e vender passagem comum;
+  - **Outlet de Passagens (aprovado em 22/12/2026, desligado):** a regra era nota acima de 7 no Reclame Aqui nos últimos 6 meses e venda de passagem comum. A nota passa (9,2, RA1000, de 06 a 11/2026), mas o produto é só ônibus e a tarifa "Melhor Preço" esconde a empresa e o horário até depois de pagar, sem alteração e com taxa de cancelamento de até 32% (outletdepassagens.com.br/sobre e /ajuda, 22/12/2026). Fica desligado até nova decisão. Teste de 22/12 (o tech lead pediu no lugar do ClickBus nas rotas para Florianópolis): o link `/disponibilidade?data_ida=DDMMAAAA&data_volta=...&origem_id=<id>&destino_id=1101&num_psgr=N&deep=true` abre a busca preenchida, mas de 15 origens grandes só São Paulo, Curitiba e Foz têm passagem para Florianópolis, e as três já têm DeÔnibus (o ClickBus nunca aparece). Awinmid provável 71273 (perfil na Awin), a confirmar no Link Builder;
   - **Seguro (Melhor Seguro em 1º, por ser comparador, e Allianz em 2º):** antes de propor o lugar, conferir se vendem para quem não mora no Brasil.
 - **Travelpayouts:**
   - ligados: QEEQ, Airalo e Saily;

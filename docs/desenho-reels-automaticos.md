@@ -45,9 +45,11 @@ Sem aprovação do roteiro, nada sai: o post fica pendente e o horário passa.
 **Nota de 0 a 5 em cada critério:**
 - `decisao`: ajuda a decidir o que ver, quando ir, em que ordem;
 - `atualidade`;
-- `gancho`: número, pergunta ou contradição nos 2 primeiros segundos;
+- `gancho`: número, pergunta ou contradição nos 2 primeiros segundos, com o que a pessoa perde ou ganha. **Abaixo de 4, a pauta é descartada** (26/12);
 - `variedade`: tema, abertura, capa e estrutura diferentes dos últimos 5 posts;
 - `imagem`: foto ou vídeo bom do lugar, sem CC BY-SA.
+
+**Teste do repost (tech lead, 26/12), antes da nota:** complete "vou mandar isso para ___ porque ___" e registre a frase no `porQueAgora`. Sem resposta concreta, a pauta é descartada. A meta é tempo médio de 15 s ou mais; o detalhe está no Padrão da [pauta de reels](marketing/pauta-reels-animados.md).
 
 Vence a soma maior. Empate vai para quem tem `decisao` maior.
 
@@ -55,9 +57,10 @@ Vence a soma maior. Empate vai para quem tem `decisao` maior.
 - Todo fato com fonte e data. Fato histórico também precisa de fonte. Sem fonte, a pauta é descartada, e o motivo fica no arquivo.
 - Nada de preço, horário ou telefone sem fonte. Na dúvida, a pauta vira uma dica de como conferir.
 - O guia do `link` precisa estar no ar na data do post.
-- **A `reserva` é o tema do 1º reel do dia seguinte:** o reel das 18h termina com "Amanhã: <reserva>" e o das 12h com "Mais tarde: <tema das 18h>". Na manhã seguinte, a reserva entra como a candidata favorita, e só cai se surgir notícia mais forte. Nesse caso, a legenda do reel que anunciou a reserva não promete o que não vai sair: a fala diz o tema, não a hora.
+- **A `reserva` é o tema do 1º reel do dia seguinte:** o reel das 18h termina com "Amanhã: <reserva>" e o das 12h com "Mais tarde: <tema das 18h>", no cartão final e na legenda, fora da voz (26/12). Na manhã seguinte, a reserva entra como a candidata favorita, e só cai se surgir notícia mais forte. Nesse caso, a legenda do reel que anunciou a reserva não promete o que não vai sair: a fala diz o tema, não a hora.
 
 **Cada reel segue as regras do CLAUDE.md:**
+- recorte de ~4 s do site antes da última dica ([pauta](marketing/pauta-reels-animados.md), 26/12);
 - imagens reais e movimento constante;
 - @roteiro_sc com o logo no topo;
 - "Marque aquele seu amigo nos comentários!";
@@ -70,7 +73,7 @@ Vence a soma maior. Empate vai para quem tem `decisao` maior.
 - Cada reel é um `.cache/video/anim/<id>.mjs` sobre o `engine.mjs`. O ponto de partida é o reel mais recente com estrutura **diferente** da do anterior.
 - **Rascunho:** `TTS=edge` (Francisca, grátis), em resolução final, porque o painel mostra esse vídeo. O render final só troca a voz e retima pelas falas.
 - **Gemini:** só depois de `roteiro-ok`. O cache por hash da fala impede gasto em re-render.
-- **Fábrica de cenas (próxima etapa):** uma biblioteca de cenas parametrizáveis, com várias estruturas e paletas em rodízio, para cortar os tokens de cada reel. Até lá, cada reel ainda é escrito à mão a partir do anterior.
+- **Fábrica de cenas:** a primeira peça é a `.cache/video/anim/photo-reel.mjs` (24/12/2026), um reel de fotos montado a partir de uma configuração (falas, fotos, enquadramentos, títulos, etiquetas, carimbos, chuva, fontes, fechamento e capa). O reel novo é só um arquivo de dados (modelo: `video-17-floripa-chuva.mjs`); troque a paleta e a ordem das cenas para não repetir o anterior. Próximas peças: o mapa curto em movimento abrindo para a foto (reel 15 v3) e o contador.
 
 ## Custo
 

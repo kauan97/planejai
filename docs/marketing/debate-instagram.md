@@ -305,3 +305,20 @@ Todas as datas abaixo vêm de matérias e blogs, não de fonte oficial. Estão "
 3. Vale uma consulta escrita ao ICMBio sobre drone no Parna São Joaquim antes de qualquer clipe de Urubici entrar no banco?
 
 Arquivos lidos: /home/kauan/Projects/planejai/docs/marketing/estrategia-instagram.md; guias em /home/kauan/Projects/planejai/content/ (florianopolis, balneario-camboriu, bombinhas, garopaba, urubici, blumenau, santa-catarina, lugares/urubici/morro-da-igreja.json).
+
+---
+
+# Debate de 22/12/2026: diversificar os reels (815 seguidores)
+
+`social-strategist` e `marketing-strategist`, uma rodada de proposta e uma de réplica. **Proposta, aguarda o ok do tech lead.**
+
+- **Núcleo mantido:** "Pega o turista" (o modelo atual, mecânica do reel 06: regra ou taxa com fonte que ajuda a decidir), 3 por semana, incluindo o de temporada.
+- **Modelos novos, em ordem:** "Quanto custa de verdade" (faixa por item, com fonte e data, rotulada como estimativa, sem total fechado; `travel-critic` antes da voz); "Isso ou aquilo" (veredito por perfil, como criança de 3 anos, e critério citado); "Saindo de [cidade]: 3 praias a até 3 h" (só trechos do motor); "Dia pronto em X" (com um problema que o roteiro resolve, não lista de horários; único medido também pelo funil `/ig` → roteiro, no máximo 2 testes).
+- **Cortados como série:** "Só quem mora aqui sabe" (já é o núcleo e tende a view vazia). "Responder com reel" e "Oportunidade da semana" viram regras de pauta e calendário.
+- **Grade (7 reels por semana):** 3 do núcleo, 2 de modelos novos (no máximo 2 novos por semana), 1 de radar ou resposta com reel, 1 livre. Semana 1: "Quanto custa" + "Isso ou aquilo". Semana 2: "Saindo de" + "Dia pronto". Semanas 3 e 4: segunda versão dos que passaram.
+- **Métrica única:** envios por visualização, lidos no print do app. Depois de 3 posts: abaixo de 0,3%, ou de metade da média do núcleo, sai; entre esse piso e 0,7% ganha uma segunda versão com outra abertura e outra capa; acima de 0,7%, ou de 2× a média do núcleo, ganha 2 vagas por semana. Referência: o reel 06 teve 1,1%. Seguidores no dia servem só para desempate. Testar 2 capas por modelo.
+- **Carrossel:** fora da grade. No máximo 1 de consulta por mês, depois da semana 4, se o tech lead quiser.
+- **Não fazer:** impulsionar de novo antes de testar o próximo formato; afiliado ou CTA de venda no reel; banco de imagens ou vídeo de terceiros só para variar (originalidade); dado sem fonte.
+- **Trial Reels:** conferir no app se a conta já tem a opção (o limiar relatado varia de 200 a 1.000 seguidores). Se tiver, testar ali as aberturas de "Saindo de" e "Dia pronto".
+- **Leitura antecipada:** 22/01/2027, sem mudar a decisão firme de 13/02.
+- **Divergência que sobrou:** "Quanto custa" na semana 1 (marketing) ou na 2 (social). Fica na semana 1 por ser a mecânica com prova (reel 06), desde que passe pelo `travel-critic`.

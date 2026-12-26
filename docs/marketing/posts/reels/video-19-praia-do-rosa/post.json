@@ -1,6 +1,6 @@
 {
   "id": "video-19-praia-do-rosa",
-  "caption": "A Praia do Rosa não é em Garopaba! Ela fica em Imbituba 👇\nSalva e manda pra quem vai pro sul de SC.\n\n1️⃣ Praia do Rosa, em Imbituba: uns 15 a 17 km do centro de Garopaba, com morro no caminho. Quer o Rosa? Fique no próprio Rosa.\n2️⃣ Lagoa de Ibiraquera, do lado: água calma, sem onda, boa pra criança.\n3️⃣ Ferrugem e Silveira, em Garopaba: praias de surfe. Com criança, só na beirinha, com adulto junto.\n4️⃣ Praia Central de Garopaba: a água costuma ser mais calma.\n\nJá foi no Rosa? Conta aqui! E marque aquele seu amigo nos comentários.\n\nFontes: OpenStreetMap (distâncias); Correio Braziliense, 21/03/2026 (Lagoa de Ibiraquera); Viagens e Caminhos, 25/03/2026 (praias de Garopaba). Mapa: contém dados modificados Copernicus Sentinel 2025-2026. Fotos: Andre Blanco, Tiago Muraro, Raul Rodrigues Zeferino e Luiza Braun (Unsplash).\n\nAmanhã: Pomerode em um dia, saindo de Blumenau. Siga o Roteiro SC para mais dicas.\n\n📍 Praias de Garopaba e do Rosa, no guia: roteirosc.com.br/ig\n\n#garopaba #praiadorosa #imbituba #santacatarina #praiasdesc",
+  "caption": "A Praia do Rosa não é em Garopaba! Ela fica em Imbituba 👇\nSalva e manda pra quem vai pro sul de SC.\n\n1️⃣ Praia do Rosa, em Imbituba: uns 15 a 17 km do centro de Garopaba, com morro no caminho. Quer o Rosa? Fique no próprio Rosa.\n2️⃣ Lagoa de Ibiraquera, do lado: água calma, sem onda, boa pra criança.\n3️⃣ Ferrugem e Silveira, em Garopaba: praias de surfe. Com criança, só na beirinha, com adulto junto.\n4️⃣ Praia Central de Garopaba: a água costuma ser mais calma.\n\n🗺️ No Roteiro SC, você monta a viagem inteira de graça, dia a dia, com PDF pronto.\n\nJá foi no Rosa? Conta aqui! E marque aquele seu amigo nos comentários.\n\nFontes: OpenStreetMap (distâncias); Correio Braziliense, 21/03/2026 (Lagoa de Ibiraquera); Viagens e Caminhos, 25/03/2026 (praias de Garopaba). Mapa: contém dados modificados Copernicus Sentinel 2025-2026. Fotos: Andre Blanco, Tiago Muraro, Raul Rodrigues Zeferino e Luiza Braun (Unsplash).\n\nAmanhã: trilhas em Floripa que terminam numa praia. Siga o Roteiro SC para mais dicas.\n\n📍 Praias de Garopaba e do Rosa, no guia: roteirosc.com.br/ig\n\n#garopaba #praiadorosa #imbituba #santacatarina #praiasdesc",
   "publishAt": "2026-12-26T12:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Praias de Garopaba e do Rosa e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nJá foi no Rosa? Conta aqui 👇",
@@ -35,12 +35,16 @@
         "text": "Ferrugem e Silveira, já em Garopaba: praias de surfe. Com criança, só na beirinha, com adulto junto."
       },
       {
+        "id": "app",
+        "text": "No Roteiro SC, você monta a viagem inteira de graça, dia a dia."
+      },
+      {
         "id": "s4",
         "text": "E a Praia Central de Garopaba: a água costuma ser mais calma."
       },
       {
         "id": "cta",
-        "text": "Já foi no Rosa? Conta aqui! Marque aquele seu amigo nos comentários! Amanhã: Pomerode em um dia, saindo de Blumenau. Siga o Roteiro SC para mais dicas!"
+        "text": "Já foi no Rosa? Conta aqui! Marque aquele seu amigo nos comentários! Siga o Roteiro SC para mais dicas!"
       }
     ],
     "images": [
@@ -59,6 +63,10 @@
       {
         "label": "Ferrugem vista do morro (cartão 3)",
         "credit": "Raul Rodrigues Zeferino / Unsplash"
+      },
+      {
+        "label": "Recorte do site: quiz, Dia 3 com a Praia do Rosa e PDF pronto",
+        "credit": "Telas do Roteiro SC (roteirosc.com.br)"
       },
       {
         "label": "Praia Central de Garopaba (cartão 4)",

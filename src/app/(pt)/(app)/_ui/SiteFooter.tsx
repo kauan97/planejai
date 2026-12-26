@@ -5,6 +5,9 @@ import { footerAreas, GUIDES_PATH } from "@/content/pages";
 import { Logo } from "./Logo";
 import { SocialLinks } from "./SocialLinks";
 import { TellTripLink } from "./TellTripLink";
+import { WhatsAppButton } from "./WhatsAppButton";
+import { validNumber, type ContactText } from "./whatsapp";
+import { WHATSAPP_NUMBER } from "@/app/site";
 import s from "../prototipo.module.css";
 
 /**
@@ -16,8 +19,12 @@ import s from "../prototipo.module.css";
 export function SiteFooter({ lang }: { lang: Lang }) {
   const t = uiOf(lang).footer;
   const areas = footerAreas(false);
+  const contact: ContactText = uiOf(lang).contact;
+  const wa = validNumber(WHATSAPP_NUMBER) ? WHATSAPP_NUMBER : null;
   return (
     <footer className={s.siteFooter}>
+      {/* The floating WhatsApp button lives here, the one piece both shells share (it hides itself on tool screens). */}
+      {wa && <WhatsAppButton number={wa} text={contact} variant="floating" />}
       <div className={s.siteFooterInner}>
         <div className={s.footerBrand}>
           <Link href={localePath(lang, "/")} className={s.logo} aria-label={uiOf(lang).chrome.home}>
@@ -25,6 +32,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           </Link>
           <p>{t.tagline}</p>
           <SocialLinks label={t.social} />
+          {wa && <WhatsAppButton number={wa} text={contact} variant="footer" />}
         </div>
         <nav className={s.footerCols} aria-label={t.navLabel}>
           <div>

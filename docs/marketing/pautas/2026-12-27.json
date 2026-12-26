@@ -1,0 +1,69 @@
+{
+  "dia": "2026-12-27",
+  "geradaEm": "2026-12-26T10:40:00-03:00",
+  "candidatas": [
+    {
+      "id": "floripa-trilhas-faceis-praia",
+      "tema": "3 trilhas fáceis em Floripa que terminam numa praia",
+      "gancho": "Praia sem multidão em Floripa? Estas três você alcança a pé.",
+      "porQueAgora": "Tema 5, aprovado em /admin/temas (26/12). Pico da temporada: a trilha curta foge da lotação. Gravatá e Saquinho saíram por falta de foto livre boa; entrou o Matadeiro.",
+      "fatos": [
+        {
+          "texto": "A Trilha das Piscinas, na Barra da Lagoa, é fácil e sinalizada e termina nas piscinas naturais entre as pedras, depois da Prainha.",
+          "fonte": { "label": "Roteiro SC: Trilhas em Florianópolis (guia no ar)", "url": "https://roteirosc.com.br/destinos/florianopolis/trilhas", "date": "2026-12-02" }
+        },
+        {
+          "texto": "A Praia do Matadeiro só tem acesso a pé, por uma caminhada curta e fácil a partir do canto sul da Armação, cerca de 15 minutos, cruzando a ponte de pedestres; fica escorregadia depois de chuva.",
+          "fonte": { "label": "Melhores Destinos: Praia do Matadeiro", "url": "https://guia.melhoresdestinos.com.br/praia-matadeiro-florianopolis.html", "date": "2026-12-26" }
+        },
+        {
+          "texto": "A Trilha de Naufragados leva à praia do extremo sul da ilha, sem acesso de carro; cerca de 45 minutos, dá para fazer em qualquer idade.",
+          "fonte": { "label": "NSC Total: 7 trilhas em Florianópolis, das mais fáceis às de nível hard", "url": "https://www.nsctotal.com.br/?p=7070083", "date": "2026-12-26" }
+        },
+        {
+          "texto": "No verão, comece cedo e volte com luz do dia: nenhuma trilha é iluminada.",
+          "fonte": { "label": "Roteiro SC: Trilhas em Florianópolis (guia no ar)", "url": "https://roteirosc.com.br/destinos/florianopolis/trilhas", "date": "2026-12-02" }
+        }
+      ],
+      "guia": "/destinos/florianopolis/trilhas",
+      "nota": { "decisao": 4, "atualidade": 3, "gancho": 4, "variedade": 3, "imagem": 3 }
+    },
+    {
+      "id": "pomerode-um-dia",
+      "tema": "Pomerode em um dia, saindo de Blumenau: 4 paradas no mapa",
+      "gancho": "Pomerode em um dia, saindo de Blumenau.",
+      "porQueAgora": "Prometido no fim do reel 19 (\"Amanhã: Pomerode em um dia\").",
+      "fatos": [
+        {
+          "texto": "Pomerode fica a cerca de 25 a 30 km do Centro de Blumenau, com linha de ônibus entre as rodoviárias.",
+          "fonte": { "label": "Roteiro SC: Pomerode (guia no ar)", "url": "https://roteirosc.com.br/destinos/blumenau/pomerode", "date": "2026-12-23" }
+        }
+      ],
+      "guia": "/destinos/blumenau/pomerode",
+      "nota": { "decisao": 4, "atualidade": 2, "gancho": 3, "variedade": 5, "imagem": 3 },
+      "descartada": "Tema ainda não aprovado em /admin/temas; o tech lead decidiu em 26/12 que amanhã sai só o reel das trilhas."
+    },
+    {
+      "id": "reveillon-floripa-2027-onde-ver",
+      "tema": "Réveillon 2027 em Floripa: 16 balsas de fogos, de onde ver sem aperto",
+      "gancho": "16 balsas de fogos em Floripa: de onde ver sem aperto.",
+      "porQueAgora": "Réveillon dia 31; escolhido pelo tech lead em 26/12 como o próximo anunciado no reel das trilhas. Tema ainda a aprovar em /admin/temas.",
+      "fatos": [
+        {
+          "texto": "O Réveillon 2027 de Florianópolis terá fogos em 16 balsas, além dos pontos de disparo na Ponte Hercílio Luz, com a cascata nos instantes finais.",
+          "fonte": { "label": "NSC Total: Réveillon 2027 de Florianópolis terá o maior show de fogos de sua história", "url": "https://www.nsctotal.com.br/cotidiano/reveillon-2027-de-florianopolis-sera-o-maior-evento-de-santa-catarina-e-da-historia-da-cidade-confira-a-programacao-completa", "date": "2026-12-26" }
+        },
+        {
+          "texto": "20 minutos de queima na região central, com fogos de vista de baixo impacto sonoro; 5 minutos na Lagoa da Conceição.",
+          "fonte": { "label": "Mixvale: Réveillon de Florianópolis terá 16 balsas, 21/12/2026", "url": "https://www.mixvale.com.br/2026/12/21/reveillon-de-florianopolis-tera-16-balsas-e-shows-de-ana-castela/", "date": "2026-12-26" }
+        }
+      ],
+      "guia": "/destinos/florianopolis/janeiro",
+      "nota": { "decisao": 4, "atualidade": 5, "gancho": 4, "variedade": 4, "imagem": 3 }
+    }
+  ],
+  "escolhidas": [
+    { "slot": "2026-12-27T12:00:00-03:00", "candidata": "floripa-trilhas-faceis-praia", "post": "video-22-trilhas-faceis-floripa" }
+  ],
+  "reserva": "reveillon-floripa-2027-onde-ver"
+}
