@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { DESTINATIONS, LISTED_IDS } from "@/data/destinations";
 import { understand } from "./understand";
 
 describe("Conte sua viagem (free text → trip parameters, by rules)", () => {
@@ -97,5 +98,14 @@ describe("interview of 07/12/2026: window of months, long weekend, sun, pregnanc
     expect(understand("num feriadão de abril").trip.feriado).toBe(true);
     expect(understand("4 dias em abril").trip.feriado).toBeUndefined();
     expect(understand("quero dias de sol").trip.sol).toBe(true);
+  });
+
+  it("never says we lack a city we cover (Garopaba, 26/12/2026)", () => {
+    const names = [...LISTED_IDS.map((id) => DESTINATIONS[id].name), "Praia do Rosa", "Beto Carrero"];
+    for (const name of names) {
+      const u = understand(`4 dias em ${name} em janeiro`);
+      expect(u.outside, name).toEqual([]);
+      expect(u.trip.destino, name).toBeTruthy();
+    }
   });
 });

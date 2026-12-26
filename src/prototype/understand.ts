@@ -86,9 +86,9 @@ const OUTSIDE: [RegExp, string][] = [
   [/\bbuenos aires\b/, "Buenos Aires"], [/\bsantiago\b|\bchile\b/, "Chile"], [/\bgramado\b|\bcanela\b/, "Gramado"],
   [/\bporto de galinhas\b/, "Porto de Galinhas"], [/\bfernando de noronha\b|\bnoronha\b/, "Fernando de Noronha"], [/\bjericoacoara\b|\bjeri\b/, "Jericoacoara"],
   [/\bmaceio\b/, "Maceió"], [/\b(em|para|pra|ir a) natal\b/, "Natal"], [/\bsalvador\b/, "Salvador"], [/\bfortaleza\b/, "Fortaleza"],
-  [/\b(em|para|pra|ir a) bonito\b|\bbonito ms\b/, "Bonito"], [/\bfoz do iguacu\b/, "Foz do Iguaçu"], [/\bbalneario camboriu\b/, "Balneário Camboriú"],
-  [/\bcampos do jordao\b/, "Campos do Jordão"], [/\brio de janeiro\b/, "Rio de Janeiro"], [/\bbeto carrero\b/, "Penha"],
-  [/\bgaropaba\b|\bpraia do rosa\b/, "Garopaba"], [/\bbuzios\b/, "Búzios"], [/\bparaty\b|\bparati\b/, "Paraty"], [/\bilhabela\b/, "Ilhabela"],
+  [/\b(em|para|pra|ir a) bonito\b|\bbonito ms\b/, "Bonito"], [/\bfoz do iguacu\b/, "Foz do Iguaçu"],
+  [/\bcampos do jordao\b/, "Campos do Jordão"], [/\brio de janeiro\b/, "Rio de Janeiro"],
+  [/\bbuzios\b/, "Búzios"], [/\bparaty\b|\bparati\b/, "Paraty"], [/\bilhabela\b/, "Ilhabela"],
   [/\bmonte verde\b/, "Monte Verde"], [/\barraial\b/, "Arraial do Cabo"], [/\bporto seguro\b/, "Porto Seguro"],
 ];
 
