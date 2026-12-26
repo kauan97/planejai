@@ -659,3 +659,20 @@ a.adm-reel-title:hover { text-decoration: underline; }
 }
 .adm-reel-kpis { margin-bottom: 14px; }
 .adm-reel-opens { margin: 0 0 8px; font-size: .9rem; }
+
+/* Tap feedback (AdminPending.tsx, 25/12/2026): the bar on top, as in the tool, and a skeleton in place of the page. */
+.adm-navbar { position: fixed; inset: 0 0 auto; z-index: 1000; height: 3px; background: var(--mar); transform-origin: left; animation: adm-navbar 8s cubic-bezier(.1, .7, .2, 1) forwards; }
+@keyframes adm-navbar { from { transform: scaleX(.08); } to { transform: scaleX(.92); } }
+/* Over the page, under the sticky top bar (z-index 20), which stays usable. */
+.adm-skeleton { position: fixed; inset: calc(61px + env(safe-area-inset-top)) 0 0; z-index: 15; overflow: hidden; background: var(--fundo); }
+.adm-skeleton > * { max-width: 736px; margin-inline: auto; }
+.adm-skeleton { display: grid; align-content: start; gap: 12px; padding: 16px 12px; }
+.adm-sk-card { display: grid; gap: 10px; background: var(--card); border: 1px solid var(--linha); border-radius: var(--raio); padding: 16px; }
+.adm-sk { display: block; border-radius: 8px; background: linear-gradient(90deg, #e8eef2 25%, #f4f7f9 50%, #e8eef2 75%); background-size: 200% 100%; animation: adm-sk 1.2s linear infinite; }
+.adm-sk-title { height: 28px; width: 55%; margin: 4px 0 6px; }
+.adm-sk-line { height: 14px; width: 80%; }
+.adm-sk-short { width: 45%; }
+.adm-sk-block { height: 72px; }
+@keyframes adm-sk { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+[aria-busy="true"].adm-btn { opacity: .7; cursor: progress; }
+@media (prefers-reduced-motion: reduce) { .adm-navbar { animation: none; transform: scaleX(.6); } .adm-sk { animation: none; } }

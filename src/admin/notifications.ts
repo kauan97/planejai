@@ -4,15 +4,17 @@
  * - the site's interactions (admin_feed: ratings, guide likes, place reports, milestones), one row per thing per day;
  * - yesterday's summary (itineraries, PDFs, saves), once, until opened;
  * - a health alert when no funnel event arrived for 2 days (the site stopped measuring, or nobody came);
- * - "Pedidos ao Claude" that need him or are over (claude-requests.ts).
+ * - "Pedidos ao Claude" that need him or are over (claude-requests.ts), and a to-do while any still waits for him;
+ * - reel themes waiting for his ok (reel-themes.ts), a to-do until he decides.
  * Each item opens through /admin/ir/<key>, which marks it seen and goes to the right screen.
  */
 import { markRequestSeen, ringing, ringTitle } from "./claude-requests";
 import { commentCounts } from "./ig-comments";
+import { pendingThemes } from "./reel-themes";
 import type { D1Db } from "./store";
 import { brDay } from "@/app/api/day";
 
-export type BellKind = "pedido" | "entrega" | "comentario" | "avaliacao" | "curtida" | "reporte" | "marco" | "resumo" | "saude" | "negocio";
+export type BellKind = "pedido" | "tema" | "entrega" | "comentario" | "avaliacao" | "curtida" | "reporte" | "marco" | "resumo" | "saude" | "negocio";
 export type BellItem = { key: string; kind: BellKind; title: string; detail?: string; at: string; count?: number; low?: boolean };
 
 const yesterday = (now: Date) => brDay(now, 1);
@@ -70,7 +72,23 @@ export async function loadBell(db: D1Db, now: Date): Promise<BellItem[]> {
     const parts = [ig.replies ? `${ig.replies} resposta${ig.replies > 1 ? "s" : ""} para enviar` : "", ig.comments ? `${ig.comments} comentário${ig.comments > 1 ? "s" : ""} para postar` : ""].filter(Boolean);
     items.push({ key: "ig", kind: "comentario", title: `Instagram: ${parts.join(", ")}`, detail: "Rascunhos do Claude, prontos para o seu toque", at: ig.latest ?? now.toISOString() });
   }
-  for (const r of await ringing(db).catch(() => [])) {
+  // To-dos (tech lead, 25/12/2026): they stay until handled, not only until the bell is opened.
+  const themes = await pendingThemes(db).catch(() => null);
+  if (themes?.n) {
+    items.push({ key: "tm", kind: "tema", title: `${themes.n} tema${themes.n > 1 ? "s" : ""} de reel para aprovar`, detail: "O Claude só faz reel com tema aprovado", at: themes.latest ?? now.toISOString() });
+  }
+  const rings = await ringing(db).catch(() => []);
+  const waiting = await db
+    .prepare("SELECT id, updated_at FROM claude_requests WHERE status = 'preciso' ORDER BY updated_at DESC")
+    .bind()
+    .all<{ id: number; updated_at: string }>()
+    .then((r) => r.results.filter((w) => !rings.some((g) => g.id === w.id)))
+    .catch(() => []);
+  if (waiting.length) {
+    const ids = waiting.map((w) => `#${w.id}`).join(", ");
+    items.push({ key: "pq", kind: "pedido", title: `${waiting.length === 1 ? `Pedido ${ids}` : `Pedidos ${ids}`}: o Claude precisa de você`, detail: "Responda na tela de pedidos", at: waiting[0]!.updated_at });
+  }
+  for (const r of rings) {
     const short = r.body.length > 70 ? `${r.body.slice(0, 70).replace(/\s+\S*$/, "")}…` : r.body;
     items.push({ key: `q${r.id}`, kind: "pedido", title: ringTitle(r), detail: short, at: r.ring_at });
   }
@@ -97,6 +115,8 @@ export async function openBellItem(db: D1Db, key: string, now: Date): Promise<st
     return "/admin/interacoes";
   }
   if (key === "ig") return "/admin/comentarios";
+  if (key === "tm") return "/admin/temas#sugeridos";
+  if (key === "pq") return "/admin/pedidos#precisa";
   if (/^q\d+$/.test(key)) {
     await markRequestSeen(db, Number(key.slice(1)), now);
     return `/admin/pedidos#p${key.slice(1)}`;

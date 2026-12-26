@@ -11,11 +11,12 @@ import { Icon, type IconName } from "./icons";
 
 const GUIDE_TITLE = new Map(ALL_CONTENT_PAGES.map((p) => [contentPath(p), p.h1]));
 
-export type Section = "pedidos" | "instagram" | "reels" | "comentarios" | "metricas" | "roteiros" | "interacoes" | "negocios" | "acesso";
+export type Section = "pedidos" | "temas" | "instagram" | "reels" | "comentarios" | "metricas" | "roteiros" | "interacoes" | "negocios" | "acesso";
 
 const SECTIONS: { id: Section; label: string; href: string; icon: IconName }[] = [
   { id: "instagram", label: "Fila do Instagram", href: "/admin", icon: "instagram" },
   { id: "pedidos", label: "Pedidos ao Claude", href: "/admin/pedidos", icon: "sparkles" },
+  { id: "temas", label: "Temas dos reels", href: "/admin/temas", icon: "calendar" },
   { id: "comentarios", label: "Comentários do Instagram", href: "/admin/comentarios", icon: "send" },
   { id: "reels", label: "Desempenho dos reels", href: "/admin/reels", icon: "play" },
   { id: "metricas", label: "Métricas", href: "/admin/metricas", icon: "chart" },
@@ -25,7 +26,7 @@ const SECTIONS: { id: Section; label: string; href: string; icon: IconName }[] =
   { id: "acesso", label: "Acesso e Face ID", href: "/admin/acesso", icon: "key" },
 ];
 
-const ICON: Record<BellKind, IconName> = { pedido: "sparkles", negocio: "store", entrega: "sparkles", comentario: "send", avaliacao: "star", curtida: "heart", reporte: "flag", marco: "target", resumo: "calendar", saude: "alert" };
+const ICON: Record<BellKind, IconName> = { pedido: "sparkles", tema: "calendar", negocio: "store", entrega: "sparkles", comentario: "send", avaliacao: "star", curtida: "heart", reporte: "flag", marco: "target", resumo: "calendar", saude: "alert" };
 
 /** The popover shows the first ones; the rest are in their screens (the count on the bell stays the total). */
 const BELL_SHOWN = 8;

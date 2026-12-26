@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { AdminPending } from "./AdminPending";
 import "./admin.css";
 import "./pedidos.css";
 import "./jornada.css";
@@ -18,7 +19,10 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+        <AdminPending />
+        {children}
+      </body>
     </html>
   );
 }
