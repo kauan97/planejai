@@ -1,0 +1,118 @@
+{
+  "id": "video-22-trilhas-faceis-floripa",
+  "caption": "Marque aquele seu amigo que topa uma trilha nas férias! 🥾\n3 trilhas fáceis em Floripa que acabam no mar, onde carro não chega:\n\n1️⃣ Barra da Lagoa: trilha curta, passa pela Prainha e acaba nas piscinas naturais, nas pedras. Só com mar calmo e de tênis; nunca mergulhe de cabeça (orientação dos Bombeiros).\n2️⃣ Matadeiro: uns 15 minutos a pé do canto sul da Armação. Atravesse pela ponte, não pelo rio. Depois de chuva, escorrega.\n3️⃣ Naufragados: sai da Caieira da Barra do Sul, uns 45 minutos com subidas, até a praia do extremo sul da ilha.\n\n☀️ Vá cedo, leve água e volte com luz do dia: nenhuma trilha é iluminada.\n\nQual você encara primeiro: a de 15 minutos ou a de 45? Comenta! 👇\n\nFontes: guia de trilhas do Roteiro SC, Bombeiros SC (via ND+), Melhores Destinos, IMA e NSC Total (26/12/2026). Fotos: Larissa Fraga, Papa Pic e Andreia Reis (Wikimedia Commons). Mapa: contém dados modificados Copernicus Sentinel 2026.\n\nAmanhã: Réveillon em Floripa, de onde ver os fogos. Siga o Roteiro SC para mais dicas.\n\n📍 Todas as trilhas de Floripa: roteirosc.com.br/ig\n\n#florianopolis #floripa #trilhasfloripa #barradalagoa #matadeiro #naufragados #trilha #santacatarina #ferias #verao",
+  "publishAt": "2026-12-27T12:00:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Todas as trilhas de Floripa: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nQual trilha de Floripa você indicaria pra quem nunca fez uma? 🥾",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/florianopolis/trilhas",
+    "label": "Trilhas em Florianópolis"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Três trilhas fáceis em Floripa que acabam no mar. Carro não chega. E a melhor fica pro final."
+      },
+      {
+        "id": "s1",
+        "text": "Barra da Lagoa: trilha curta, passa pela Prainha e acaba nas piscinas naturais. Só com mar calmo, e de tênis."
+      },
+      {
+        "id": "s2",
+        "text": "Matadeiro: quinze minutos a pé da Armação. Atravesse pela ponte, não pelo rio."
+      },
+      {
+        "id": "app",
+        "text": "E pra encaixar trilha na viagem, no Roteiro SC dá pra pôr no roteiro, dia a dia, de graça."
+      },
+      {
+        "id": "s3",
+        "text": "Agora, a melhor: Naufragados, no extremo sul da ilha. Uns quarenta e cinco minutos, com subidas. Vá cedo e volte com luz."
+      },
+      {
+        "id": "cta",
+        "text": "Qual você encara primeiro? Comenta! Marque aquele seu amigo nos comentários! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Barra da Lagoa: caminho da Prainha",
+        "credit": "Larissa Fraga / Wikimedia Commons (CC BY 3.0)"
+      },
+      {
+        "label": "Prainha da Barra da Lagoa",
+        "credit": "Larissa Fraga / Wikimedia Commons (CC BY 3.0)"
+      },
+      {
+        "label": "Matadeiro visto da trilha",
+        "credit": "Papa Pic / Wikimedia Commons (CC0)"
+      },
+      {
+        "label": "Praia do Matadeiro",
+        "credit": "Papa Pic / Wikimedia Commons (CC0)"
+      },
+      {
+        "label": "Praia de Naufragados vista da trilha",
+        "credit": "Andreia Reis / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Praia de Naufragados",
+        "credit": "Andreia Reis / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Mapa de satélite",
+        "credit": "Contém dados modificados Copernicus Sentinel 2026"
+      },
+      {
+        "label": "Recorte do site (roteiro de 4 dias em Floripa)",
+        "credit": "Roteiro SC"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Roteiro SC: Trilhas em Florianópolis",
+        "url": "https://roteirosc.com.br/destinos/florianopolis/trilhas",
+        "date": "2026-12-02"
+      },
+      {
+        "label": "Melhores Destinos: Praia do Matadeiro",
+        "url": "https://guia.melhoresdestinos.com.br/praia-matadeiro-florianopolis.html",
+        "date": "2026-12-26"
+      },
+      {
+        "label": "NSC Total: 7 trilhas em Florianópolis",
+        "url": "https://www.nsctotal.com.br/?p=7070083",
+        "date": "2026-12-26"
+      },
+      {
+        "label": "ND+: Bombeiros e as piscinas naturais da Barra da Lagoa",
+        "url": "https://ndmais.com.br/turismo/o-passeio-em-florianopolis-que-mistura-trilha-mar-calmo-e-piscinas-naturais-escondidas/",
+        "date": "2026-12-26"
+      },
+      {
+        "label": "IMA: balneabilidade, relatório de 22/12/2026 (foz do Rio Sangradouro, Armação)",
+        "url": "https://balneabilidade.ima.sc.gov.br/relatorio/pdf",
+        "date": "2026-12-26"
+      },
+      {
+        "label": "NSC Total: trilhas em Florianópolis (Naufragados sai da Caieira da Barra do Sul)",
+        "url": "https://www.nsctotal.com.br/noticias/trilhas-florianopolis",
+        "date": "2026-12-26"
+      }
+    ],
+    "pauta": "2026-12-27"
+  },
+  "type": "reel",
+  "video": "video-22-trilhas-faceis-floripa.mp4",
+  "cover": "video-22-trilhas-faceis-floripa-capa.jpg",
+  "shareToFeed": true,
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-22-trilhas-faceis-floripa-9f852424-video-22-trilhas-faceis-floripa.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-22-trilhas-faceis-floripa-ccc4c0a2-video-22-trilhas-faceis-floripa-capa.jpg"
+  },
+  "contentHash": "add8a24abab7e5cc"
+}
