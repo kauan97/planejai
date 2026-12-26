@@ -5,6 +5,7 @@
 # reagendar: an approved post not published yet gets the time in quando (required then).
 # roteiro: first review of an automatic reel (docs/desenho-reels-automaticos.md): phase roteiro → roteiro-ok; the
 # Claude's watcher sees it and renders the final version with the Gemini voice.
+# excluir: a post not published yet is deleted, its folder and every release copy (tech lead, 25/12/2026).
 # quando (aprovar, optional): the time picked in the approve dialog, written to publishAt. When it is due within 10 minutes
 # ("Publicar agora"), this run starts publicar-social.yml right away instead of waiting for its unreliable cron.
 name: Aprovar ou voltar post do Instagram
@@ -26,7 +27,7 @@ on:
         description: "aprovar ou voltar para revisão"
         required: true
         type: choice
-        options: [aprovar, voltar, reagendar, roteiro]
+        options: [aprovar, voltar, reagendar, roteiro, excluir]
       quando:
         description: "aprovar: horário de publicação (AAAA-MM-DDTHH:MM:00-03:00); vazio mantém o do post.json"
         required: false
@@ -74,11 +75,13 @@ jobs:
           REV: ${{ inputs.revision }}
           ACAO: ${{ inputs.acao }}
           QUANDO: ${{ inputs.quando }}
+          GH_TOKEN: ${{ github.token }} # excluir: deletes the release copies
         shell: bash # pipefail: tee must not hide the exit code
         run: |
           at=()
           case "$ACAO" in
             voltar) cmd=unapprove ;;
+            excluir) cmd=delete ;;
             roteiro) cmd=roteiro-ok ;;
             reagendar) cmd=reschedule; [ -n "$QUANDO" ] || { echo "reagendar sem horário"; exit 1; }; at=(--at "$QUANDO") ;;
             *) cmd=approve; [ -n "$QUANDO" ] && at=(--at "$QUANDO") ;;
@@ -90,12 +93,13 @@ jobs:
           ID: ${{ inputs.id }}
           ACAO: ${{ inputs.acao }}
         run: |
-          file="$(ls docs/marketing/posts/*/"$ID"/post.json)"
-          if ! git diff --quiet -- "$file"; then
+          # excluir removes the whole folder: stage every change under the post's own folder (and nothing else).
+          spec=":(glob)docs/marketing/posts/*/$ID/**"
+          if [ -n "$(git status --porcelain -- "$spec")" ]; then
             git config user.name "Orlando Kauan"
             git config user.email "orlandokauan.barros@gmail.com"
-            git add "$file"
-            case "$ACAO" in voltar) msg="voltou para revisão" ;; roteiro) msg="roteiro aprovado" ;; reagendar) msg="com horário novo" ;; *) msg="aprovado" ;; esac
+            git add -A -- ":(glob)docs/marketing/posts/*/$ID/**"
+            case "$ACAO" in voltar) msg="voltou para revisão" ;; roteiro) msg="roteiro aprovado" ;; reagendar) msg="com horário novo" ;; excluir) msg="excluído" ;; *) msg="aprovado" ;; esac
             git commit -m "social: $ID $msg pelo painel"
             git pull --rebase
             git push

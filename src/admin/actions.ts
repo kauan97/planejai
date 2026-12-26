@@ -42,6 +42,13 @@ export function unapprovalBlocker(post: SocialPost, revision: number): string | 
   return null;
 }
 
+/** Why "Excluir" cannot run, or null when it can: a published post stays (it is on Instagram and in the metrics). */
+export function deletionBlocker(post: SocialPost, revision: number): string | null {
+  if (post.status === "publicado") return "já foi publicado";
+  if (post.revision !== revision) return "a revisão mudou; recarregue a página";
+  return null;
+}
+
 /** Why "Aprovar" cannot run for this post and revision, or null when it can. */
 export function approvalBlocker(post: SocialPost, revision: number): string | null {
   if (post.status === "publicado") return "já foi publicado";

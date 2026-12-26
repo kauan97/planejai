@@ -31,7 +31,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 import { dumpRows, dumpSql } from "./comments";
 import { DraftsFileSchema, draftsSql } from "./drafts";
@@ -401,6 +401,22 @@ function reschedule(id: string, publishAt: string, revision?: number): void {
   console.log(`${id}: horário mudado de ${entry.post.publishAt} para ${publishAt}`);
 }
 
+/** "Excluir" in /admin (tech lead, 25/12/2026): a post not published yet goes away, its folder and every release copy.
+ * Running twice is fine: the second run finds nothing. */
+function remove(id: string, revision?: number): void {
+  const entry = readQueue(QUEUE_ROOT).find((e) => e.post.id === id);
+  if (!entry) {
+    console.log(`${id}: não está mais na fila; nada a apagar`);
+    return;
+  }
+  if (entry.post.status === "publicado") throw new Error(`${id} já foi publicado: não dá para excluir`);
+  if (revision !== undefined && revision !== entry.post.revision) throw new Error(`${id}: a revisão mudou (${entry.post.revision}); abra o painel de novo`);
+  const assets = gh("release", "view", RELEASE_TAG, "--json", "assets", "--jq", ".assets[].name").split("\n").filter(Boolean);
+  deleteAssets(assets.filter((a) => isAssetOf(a, id)));
+  rmSync(entry.dir, { recursive: true, force: true });
+  console.log(`${id}: excluído (pasta e mídia)`);
+}
+
 /** Deletes the release copies of posts that are out with every story resolved (tech lead, 17/12/2026). */
 function cleanup(now: Date): number {
   const done = readQueue(QUEUE_ROOT).filter((e) => mediaDone(e.post) && !e.post.mediaRemovedAt);
@@ -662,6 +678,13 @@ async function main(): Promise<number> {
       const rev = flag("--revision") === undefined ? undefined : Number(flag("--revision"));
       if (rev !== undefined && !(Number.isInteger(rev) && rev >= 1)) throw new Error("--revision precisa ser um inteiro ≥ 1");
       unapprove(arg, rev);
+      return 0;
+    }
+    case "delete": {
+      if (!arg) throw new Error("uso: social delete <id> [--revision N]");
+      const rev = flag("--revision") === undefined ? undefined : Number(flag("--revision"));
+      if (rev !== undefined && !(Number.isInteger(rev) && rev >= 1)) throw new Error("--revision precisa ser um inteiro ≥ 1");
+      remove(arg, rev);
       return 0;
     }
     case "roteiro-ok": {

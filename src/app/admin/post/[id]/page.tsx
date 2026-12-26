@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { approvalBlocker, REQUEST_BODY_MAX, requestTargets, SCHEDULE_MAX_DAYS, scriptApprovalBlocker, unapprovalBlocker } from "@/admin/actions";
+import { approvalBlocker, deletionBlocker, REQUEST_BODY_MAX, requestTargets, SCHEDULE_MAX_DAYS, scriptApprovalBlocker, unapprovalBlocker } from "@/admin/actions";
 import { hashtagCount, postTitle, toBrtInput, TYPE_LABEL, when } from "@/admin/format";
 import { decisionRuns, type DecisionRun } from "@/admin/github";
 import { previewOf, type Preview } from "@/admin/preview";
@@ -28,6 +28,7 @@ const OK: Record<string, string> = {
   "roteiro-local": "Teste local: aprovação do roteiro registrada no histórico. Em produção, o GitHub passaria o post para a versão final.",
   voltou: "Pedido enviado: em cerca de um minuto o post sai da fila e volta para revisão.",
   "voltou-local": "Teste local: registrado no histórico. Em produção, o GitHub tiraria o post da fila.",
+  "excluido-local": "Teste local: nada foi apagado. Em produção, o GitHub apagaria o post e a mídia.",
 };
 const ERRO: Record<string, string> = {
   post: "Não achei esse post, ou ele não aceita mais pedidos.",
@@ -37,6 +38,7 @@ const ERRO: Record<string, string> = {
   reagendar: "Não deu para mudar o horário: o post já saiu ou não está na fila. Recarregue a página.",
   horario: `Horário inválido: escolha um horário a partir de agora e até ${SCHEDULE_MAX_DAYS} dias, ou marque "Publicar agora".`,
   voltar: "Não deu para tirar da fila: o post já saiu ou não está na fila. Recarregue a página.",
+  excluir: "Não deu para excluir: o post já saiu ou mudou de revisão. Recarregue a página.",
   github: "O GitHub recusou o pedido. Tente de novo; se repetir, confira o token ADMIN_GITHUB_TOKEN.",
 };
 
@@ -223,6 +225,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
   const canApproveScript = post.phase === "roteiro" && !scriptApprovalBlocker(post, post.revision) && !pendingDecision;
   const canGoBack = post.status === "aprovado" && !unapprovalBlocker(post, post.revision) && !pendingDecision;
   const canRequest = post.status === "pendente" || post.status === "aprovado";
+  const canDelete = !deletionBlocker(post, post.revision) && !pendingDecision;
   const win = post.status === "aprovado" || post.status === "pendente" ? publishWindow(post, now) : undefined;
   const late = Date.parse(post.publishAt) < now.getTime();
   const fmtHour = (d: Date) =>
@@ -268,7 +271,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
         )}
         {run && (
           <p className="adm-msg" data-k={run.state === "falhou" ? "erro" : run.state === "ok" ? "ok" : "info"}>
-            GitHub: {run.acao === "voltar" ? "volta para revisão" : run.acao === "reagendar" ? "mudança de horário" : run.acao === "roteiro" ? "aprovação do roteiro" : "aprovação"} {RUN_TEXT[run.state]}
+            GitHub: {run.acao === "voltar" ? "volta para revisão" : run.acao === "reagendar" ? "mudança de horário" : run.acao === "roteiro" ? "aprovação do roteiro" : run.acao === "excluir" ? "exclusão" : "aprovação"} {RUN_TEXT[run.state]}
             {run.state === "falhou" && " (a revisão pode ter mudado, ou o post já tinha saído)"}.{" "}
             <a href={run.url} target="_blank" rel="noopener">
               Ver execução
@@ -404,7 +407,7 @@ export default async function PostPage({ params, searchParams }: { params: Promi
         </section>
       </main>
 
-      {(canApprove || canApproveScript || canGoBack || canRequest) && (
+      {(canApprove || canApproveScript || canGoBack || canRequest || canDelete) && (
         <div className="adm-bar">
           {canRequest && (
             <a className="adm-btn adm-secondary" href="#pedir">
@@ -424,6 +427,11 @@ export default async function PostPage({ params, searchParams }: { params: Promi
           {canGoBack && (
             <button className="adm-btn adm-quiet" type="button" popoverTarget="adm-confirm-voltar">
               <Icon name="x" /> Tirar da fila
+            </button>
+          )}
+          {canDelete && (
+            <button className="adm-btn adm-quiet" type="button" popoverTarget="adm-confirm-excluir">
+              <Icon name="x" /> Excluir
             </button>
           )}
           {pendingDecision && <span className="adm-btn adm-disabled">{status.label}</span>}
@@ -480,6 +488,26 @@ export default async function PostPage({ params, searchParams }: { params: Promi
             </button>
             <button className="adm-btn adm-warn" type="submit">
               Tirar da fila
+            </button>
+          </form>
+        </div>
+      )}
+      {canDelete && (
+        <div id="adm-confirm-excluir" popover="auto" className="adm-pop adm-confirm" role="dialog" aria-label="Confirmar exclusão">
+          <p>
+            <strong>Excluir {post.type === "reel" ? "este vídeo" : "este post"}?</strong>
+          </p>
+          <p className="adm-meta">
+            Apaga o post, o roteiro, a capa e a mídia no GitHub. Ele some da fila e não dá para desfazer.{post.status === "aprovado" && Date.parse(post.publishAt) - now.getTime() < 15 * 60_000 && " Atenção: a publicação está muito perto; se o publicador já tiver começado, o post sai mesmo assim."}
+          </p>
+          <form method="post" action="/admin/acoes/excluir" className="adm-confirm-actions">
+            <input type="hidden" name="id" value={post.id} />
+            <input type="hidden" name="revision" value={post.revision} />
+            <button className="adm-btn adm-secondary" type="button" popoverTarget="adm-confirm-excluir" popoverTargetAction="hide">
+              Cancelar
+            </button>
+            <button className="adm-btn adm-warn" type="submit">
+              Excluir
             </button>
           </form>
         </div>

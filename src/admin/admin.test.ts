@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SocialPostSchema, mediaDone, reviewHash, type SocialPost } from "@/social/schema";
 import { readFileSync } from "node:fs";
 import { changedParts, diffPost, isAssetOf, lineDiff } from "@/social/revision";
-import { approvalBlocker, scriptApprovalBlocker, readPostForm, readRequest, readSchedule, requestTargets, unapprovalBlocker } from "./actions";
+import { approvalBlocker, deletionBlocker, scriptApprovalBlocker, readPostForm, readRequest, readSchedule, requestTargets, unapprovalBlocker } from "./actions";
 import { fromBrtInput, toBrtInput } from "./format";
 import { displayStatus, nextPublishRun, PUBLISH_CRON_MINUTES } from "./status";
 import { buildTimeline } from "./timeline";
@@ -366,6 +366,17 @@ describe("status and publish estimate", () => {
     expect(unapprovalBlocker(carousel(), 1)).toMatch(/fila/);
     expect(unapprovalBlocker(carousel({ status: "publicado", approvedAt, publishedAt: "2026-12-17T14:04:15-03:00", mediaId: "1" }), 1)).toMatch(/publicado/);
   });
+
+  it("deletes any post that has not gone out, only at the revision on screen", () => {
+    expect(deletionBlocker(carousel(), 1)).toBeNull();
+    expect(deletionBlocker(carousel({ status: "aprovado", approvedAt }), 1)).toBeNull();
+    expect(deletionBlocker(carousel(), 2)).toMatch(/revisão/);
+    expect(deletionBlocker(carousel({ status: "publicado", approvedAt, publishedAt: "2026-12-17T14:04:15-03:00", mediaId: "1" }), 1)).toMatch(/publicado/);
+    expect(parseDecisionRun({ display_title: "excluir video-17-floripa-chuva r3", status: "in_progress" })).toMatchObject({ acao: "excluir", id: "video-17-floripa-chuva", state: "andamento" });
+    const yml = readFileSync(".github/workflows/aprovar-social.yml", "utf8");
+    expect(yml).toContain("excluir) cmd=delete");
+    expect(yml).toContain(':(glob)docs/marketing/posts/*/$ID/**');
+  });
 });
 
 describe("history", () => {
@@ -398,7 +409,7 @@ describe("history", () => {
     expect(displayStatus(carousel({ status: "aprovado", approvedAt: "2026-12-18T11:00:00-03:00", publishAt: "2026-12-22T09:00:00-03:00" }), change, 0).label).toBe("Aguardando publicação");
     expect(parseDecisionRun({ display_title: "reagendar balneabilidade r2", status: "completed", conclusion: "success" })).toMatchObject({ acao: "reagendar", revision: 2, state: "ok" });
     const yml = readFileSync(".github/workflows/aprovar-social.yml", "utf8");
-    expect(yml).toMatch(/options: \[aprovar, voltar, reagendar, roteiro\]/);
+    expect(yml).toMatch(/options: \[aprovar, voltar, reagendar, roteiro, excluir\]/);
     expect(yml).toContain("reagendar) cmd=reschedule");
   });
 

@@ -26,7 +26,7 @@ const GROUPS: Group[] = [
 /** Published posts per page; the other groups are short by nature and show everything. */
 const PUBLISHED_PAGE = 10;
 
-export default async function AdminHome({ searchParams }: { searchParams: Promise<{ pub?: string }> }) {
+export default async function AdminHome({ searchParams }: { searchParams: Promise<{ pub?: string; excluido?: string }> }) {
   const env = await requireAdmin();
   const q = await searchParams;
   const now = new Date();
@@ -55,6 +55,11 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         {local && (
           <p className="adm-msg" data-k="info">
             Teste local: aprovar e tirar da fila só registram aqui; nada vai para o GitHub nem para o Instagram.
+          </p>
+        )}
+        {q.excluido && /^[a-z0-9-]+$/.test(q.excluido) && (
+          <p className="adm-msg" data-k="ok" role="status">
+            Exclusão de {q.excluido} enviada: em cerca de um minuto o GitHub apaga o post e a mídia, e ele some da fila.
           </p>
         )}
         {failure && (
