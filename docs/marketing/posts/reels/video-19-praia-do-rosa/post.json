@@ -4,13 +4,17 @@
   "publishAt": "2026-12-26T12:00:00-03:00",
   "aiLabel": true,
   "firstComment": "📍 Praias de Garopaba e do Rosa e roteiro grátis: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nJá foi no Rosa? Conta aqui 👇",
-  "status": "aprovado",
+  "status": "publicado",
   "revision": 4,
   "contentHash": "81889ac37e14d0e3",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-19-praia-do-rosa-6cde331d-video-19-praia-do-rosa.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-19-praia-do-rosa-775054fd-video-19-praia-do-rosa-capa.jpg"
   },
+  "approvedAt": "2026-12-26T12:13:10-03:00",
+  "publishedAt": "2026-12-26T12:14:14-03:00",
+  "mediaId": "18092749319327044",
+  "permalink": "https://www.instagram.com/reel/DhaplozhCEO/",
   "link": {
     "path": "/destinos/garopaba/praias",
     "label": "Praias de Garopaba"
@@ -101,5 +105,5 @@
   "video": "video-19-praia-do-rosa.mp4",
   "cover": "video-19-praia-do-rosa-capa.jpg",
   "shareToFeed": true,
-  "approvedAt": "2026-12-26T12:13:10-03:00"
+  "mediaRemovedAt": "2026-12-26T12:15:20-03:00"
 }
