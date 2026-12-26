@@ -23,6 +23,8 @@
   // Lodging photos of "Cadastre seu negócio" (22/12/2026, free plan: 10 GB). Created with
   // `npx wrangler r2 bucket create roteirosc-negocios`; private (served only by /admin/negocios/foto).
   "r2_buckets": [{ "binding": "FOTOS", "bucket_name": "roteirosc-negocios" }],
+  // The deployed version's id: the cached /ig page is kept per version (src/social/ig-page-cache.ts).
+  "version_metadata": { "binding": "VERSION" },
   "observability": {
     "enabled": true
   }
