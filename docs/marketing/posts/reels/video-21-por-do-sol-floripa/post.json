@@ -9,7 +9,8 @@
   "contentHash": "2e16704a99c278f6",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-21-por-do-sol-floripa-b34a98cd-video-21-por-do-sol-floripa.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-21-por-do-sol-floripa-31870204-video-21-por-do-sol-floripa-capa.jpg"
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-21-por-do-sol-floripa-4d232d43-video-21-por-do-sol-floripa-capa.jpg",
+    "neutral": "https://github.com/kauan97/planejai/releases/download/social-media/video-21-por-do-sol-floripa-d409edad-video-21-por-do-sol-floripa-neutro.mp4"
   },
   "approvedAt": "2026-12-25T16:25:14-03:00",
   "publishedAt": "2026-12-25T16:25:47-03:00",
@@ -23,5 +24,19 @@
   "video": "video-21-por-do-sol-floripa.mp4",
   "cover": "video-21-por-do-sol-floripa-capa.jpg",
   "shareToFeed": true,
-  "mediaRemovedAt": "2026-12-25T16:26:38-03:00"
+  "neutralVideo": "video-21-por-do-sol-floripa-neutro.mp4",
+  "targets": {
+    "youtube": {
+      "title": "Pôr do sol em Floripa: 4 lugares para ver",
+      "description": "Quatro lugares para ver o pôr do sol em Florianópolis. No fim de dezembro o sol se põe por volta das 19h10: chegue meia hora antes.\n\n1. Santo Antônio de Lisboa: o sol cai na baía, atrás dos barcos. Reserve o jantar, que enche.\n2. Beira-Mar Norte: o sol cai sobre a baía e o continente. Dá para ver caminhando, de graça.\n3. Largo da Ponte Hercílio Luz: o pôr do sol com a ponte na frente, e costuma ter música ao vivo no fim da tarde.\n4. Lagoa da Conceição: o sol some atrás do morro um pouco antes, e a água fica laranja.\n\nQual você escolhe, de 1 a 4?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: sunrise-sunset.org (19h10 a 19h13 entre 25 e 31/12, horizonte plano); NSC Total (lugares para o pôr do sol, 2024; Largo da Ponte, 01/11/2025). Imagem de satélite: contém dados modificados Copernicus Sentinel 2025–2026. Fotos: Alex Caceres, Mateus Campos Felipe, Diego Vargas, Róger Nobles e Jucélio Silva (Unsplash). Narração com voz sintética.\n\n#florianopolis #floripa #pordosol"
+    },
+    "facebook": {
+      "title": "Pôr do sol em Floripa: 4 lugares para ver",
+      "description": "Quatro lugares para ver o pôr do sol em Florianópolis. No fim de dezembro o sol se põe por volta das 19h10: chegue meia hora antes.\n\n1. Santo Antônio de Lisboa: o sol cai na baía, atrás dos barcos. Reserve o jantar, que enche.\n2. Beira-Mar Norte: o sol cai sobre a baía e o continente. Dá para ver caminhando, de graça.\n3. Largo da Ponte Hercílio Luz: o pôr do sol com a ponte na frente, e costuma ter música ao vivo no fim da tarde.\n4. Lagoa da Conceição: o sol some atrás do morro um pouco antes, e a água fica laranja.\n\nQual você escolhe, de 1 a 4?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: sunrise-sunset.org (19h10 a 19h13 entre 25 e 31/12, horizonte plano); NSC Total (lugares para o pôr do sol, 2024; Largo da Ponte, 01/11/2025). Imagem de satélite: contém dados modificados Copernicus Sentinel 2025–2026. Fotos: Alex Caceres, Mateus Campos Felipe, Diego Vargas, Róger Nobles e Jucélio Silva (Unsplash). Narração com voz sintética.\n\n#florianopolis #floripa #pordosol"
+    },
+    "tiktok": {
+      "title": "Pôr do sol em Floripa: 4 lugares para ver",
+      "description": "Quatro lugares para ver o pôr do sol em Florianópolis. No fim de dezembro o sol se põe por volta das 19h10: chegue meia hora antes.\n\n1. Santo Antônio de Lisboa: o sol cai na baía, atrás dos barcos. Reserve o jantar, que enche.\n2. Beira-Mar Norte: o sol cai sobre a baía e o continente. Dá para ver caminhando, de graça.\n3. Largo da Ponte Hercílio Luz: o pôr do sol com a ponte na frente, e costuma ter música ao vivo no fim da tarde.\n4. Lagoa da Conceição: o sol some atrás do morro um pouco antes, e a água fica laranja.\n\nQual você escolhe, de 1 a 4?\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: sunrise-sunset.org (19h10 a 19h13 entre 25 e 31/12, horizonte plano); NSC Total (lugares para o pôr do sol, 2024; Largo da Ponte, 01/11/2025). Imagem de satélite: contém dados modificados Copernicus Sentinel 2025–2026. Fotos: Alex Caceres, Mateus Campos Felipe, Diego Vargas, Róger Nobles e Jucélio Silva (Unsplash). Narração com voz sintética.\n\n#florianopolis #floripa #pordosol"
+    }
+  }
 }
