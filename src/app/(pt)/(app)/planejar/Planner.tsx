@@ -12,6 +12,8 @@ import { tripQuery } from "@/prototype/query";
 import { pendingQuiz, SKIP_FROM, toggleOption } from "@/prototype/quiz";
 import { useI18n } from "@/i18n/context";
 import type { UiText } from "@/i18n/ui/pt";
+import { track } from "../_ui/track";
+import { kidsOwed, readTell, settleKids } from "../_ui/tell-store";
 import { PackingTrack } from "../_ui/PackingTrack";
 import { DestinationAside, DestinationStrip } from "./DestinationPreview";
 import { BookedChip } from "./BookedChip";
@@ -20,6 +22,7 @@ import { combinableWith, comboMinDays, comboPair, noCarChosen } from "@/prototyp
 import { DESTINATIONS, LISTED_IDS, type DestinationId } from "@/data/destinations";
 import { OriginField } from "./OriginField";
 import { DateRange } from "./DateRange";
+import { DATES_ANCHOR, WHO_ANCHOR } from "./anchors";
 import s from "../prototipo.module.css";
 
 type DestinationChoice = { id: TripParams["destino"]; name: string; emoji: string; hint: string };
@@ -33,7 +36,7 @@ const destinationChoices = (t: UiText["planner"]): DestinationChoice[] => ([
   { id: "auto", name: t.recommend, emoji: "🧭", hint: t.destinations.auto },
 ] satisfies DestinationChoice[] as DestinationChoice[]).filter((d) => d.id === "auto" || (LISTED_IDS as readonly string[]).includes(d.id));
 
-/** Set once the traveler scrolled the form down to "Continuar"; cleared at the home page (a new trip). */
+/** Set once the traveler scrolled the form past the essentials (where, from, who, when); cleared at the home page (a new trip). */
 export const FORM_SEEN_KEY = "planejai:form-seen";
 
 /** `where`, `who`, `when`, `budget`: next to the card titles (06/12/2026, ux-critic), decorative (the words say it). */
@@ -189,17 +192,6 @@ const todayIso = () => {
   return new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10);
 };
 
-/**
- * "Quando e por quanto tempo?": one card for how long and when (a traveler missed the days count when it
- * was a quiet line above the months). The summary on top answers both at a glance; duration comes in
- * the words people use ("Feriadão"), with −/+ for the exact number; "when" is either just the month
- * (the engine picks the dates and says why) or departure and return, which set the days by themselves.
- * The next long weekends fill everything in one tap, and a peak week (Christmas, Carnival…) is said
- * here, before the itinerary.
- */
-/** Hash that opens the form scrolled to the dates (link "Escolher outras datas" in the itinerary). */
-export const DATES_ANCHOR = "datas";
-
 /** Monthly rain and sea for the form (manifest): the destination's, or the mean of the listed cities for "Me recomende". */
 function climateOf(destino: TripParams["destino"]) {
   const ids = destino === "auto" ? (LISTED_IDS as readonly DestinationId[]) : [destino as DestinationId];
@@ -213,6 +205,38 @@ function climateOf(destino: TripParams["destino"]) {
       return seas.length ? mean(seas) : null;
     },
   };
+}
+
+/**
+ * A card other screens link to with a hash ("Escolher outras datas" → #datas): after the screen transition, glide to it
+ * and light it for a moment (an id the router does not know, so it does not jump there first).
+ */
+function useAnchorArrival(anchor: string, onArrive?: () => void) {
+  const card = useRef<HTMLDivElement>(null);
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    let timer = 0;
+    const go = () => {
+      if (location.hash !== `#${anchor}`) return;
+      onArrive?.();
+      setArrived(false);
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        card.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        card.current?.focus({ preventScroll: true });
+        setArrived(true);
+      }, reduced ? 0 : 350);
+    };
+    go();
+    // "Informar as datas" in the "Entendi" card above the form sets the hash without leaving the page.
+    window.addEventListener("hashchange", go);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("hashchange", go);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  return { card, arrived };
 }
 
 /**
@@ -280,33 +304,8 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
   const shortcut = L.shortcuts.find((sc) => sc.months.length === picked.length && sc.months.every((m) => picked.includes(m)));
   const pct = (v: number | null) => (v === null ? null : Math.round(v * 100));
 
-  // "Escolher outras datas" in the itinerary links here with #datas: after the screen transition, glide to
-  // this card and light it for a moment (an id the router does not know, so it does not jump there first).
-  const card = useRef<HTMLDivElement>(null);
-  const [arrived, setArrived] = useState(false);
-  useEffect(() => {
-    let timer = 0;
-    const go = () => {
-      if (location.hash !== `#${DATES_ANCHOR}`) return;
-      // Came to give dates ("Já tem as datas?", "Escolher outras datas"): open the departure/return pane.
-      setExact(true);
-      setArrived(false);
-      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        card.current?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-        card.current?.focus({ preventScroll: true });
-        setArrived(true);
-      }, reduced ? 0 : 350);
-    };
-    go();
-    // "Informar as datas" in the "Entendi" card above the form sets the hash without leaving the page.
-    window.addEventListener("hashchange", go);
-    return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("hashchange", go);
-    };
-  }, []);
+  // Came to give dates ("Já tem as datas?", "Escolher outras datas"): open the departure/return pane.
+  const { card, arrived } = useAnchorArrival(DATES_ANCHOR, () => setExact(true));
 
   // Flexible ↔ exact swaps a tall pane for a short one (or back): if the card's top ends up off screen, bring it
   // back, so the traveler never has to scroll up to find the calendar (tech lead, 12/12/2026).
@@ -334,7 +333,7 @@ function WhenCard({ trip, update, icons }: { trip: TripParams; update: (patch: P
       ref={card}
       tabIndex={-1}
       className={`${s.card} ${s.stack} ${s.enter} ${s.whenCard} ${arrived ? s.whenArrived : ""}`}
-      style={{ ["--i" as string]: 2 }}
+      style={{ ["--i" as string]: 3 }}
       role="group"
       aria-labelledby="quando"
     >
@@ -514,44 +513,78 @@ function TripForm({
   /** Requests belong to one destination: changing it clears them (and says so). */
   const [mustCleared, setMustCleared] = useState(false);
 
-  // "Continuar" sits after the last card until the traveler has scrolled down to it once (tech lead, 05/12/2026);
-  // from then on it is fixed again, also back from the quiz, until a new trip starts at the home page.
-  const barRef = useRef<HTMLDivElement>(null);
+  // "Continuar" waits after the last card until the essentials (where, from, who, when) were seen; then it is fixed at the
+  // bottom, also back from the quiz, until a new trip starts at the home page. It used to wait for the whole form
+  // (tech lead, 05/12/2026); revised with their ok on 26/12/2026, because people left before the first question.
+  const extrasRef = useRef<HTMLHeadingElement>(null);
   const [seenAll, setSeenAll] = useState(false);
+  /** The bar was released on this visit: it slides in (not when it was already there). */
+  const [released, setReleased] = useState(false);
   useEffect(() => {
     let seen = false;
     try {
       seen = sessionStorage.getItem(FORM_SEEN_KEY) === "1";
     } catch {}
     if (seen) return setSeenAll(true);
-    const el = barRef.current;
+    const el = extrasRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
         setSeenAll(true);
+        setReleased(true);
         try {
           sessionStorage.setItem(FORM_SEEN_KEY, "1");
         } catch {}
         io.disconnect();
       },
-      { threshold: 1 },
+      // Everything above the screen counts too: a jump past the title (keyboard, End) has gone by the essentials.
+      { threshold: 1, rootMargin: "100000px 0px 0px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
-  const setKids = (n: number) => {
-    const ages = trip.criancas.slice(0, n);
-    while (ages.length < n) ages.push(6);
-    update({ criancas: ages });
+  // Funnel: the first touch of each card, once per tab (a real touch: cards also update the trip by themselves).
+  const uses = (card: string) => {
+    const mark = () => track("formulario", trip.destino, card, card);
+    return { onClickCapture: mark, onChangeCapture: mark };
   };
+
+  // Ages start empty ("Idade?"), never presumed: the trip (and so the URL) only gets the chosen ones, and "Continuar"
+  // points at the first one missing (26/12/2026).
+  const [ages, setAges] = useState<(number | null)[]>(trip.criancas);
+  const [askAges, setAskAges] = useState(false);
+  // "2 crianças" in "Conte sua viagem", without ages: they are here waiting for the age, never silently left out.
+  // `via=texto`, as in the "Entendi" card: an old text never adds children to another trip.
+  const fromText = useSearchParams().get("via") === "texto";
+  useEffect(() => {
+    if (fromText) setAges((now) => [...now, ...Array<null>(kidsOwed(readTell(), now.length)).fill(null)]);
+  }, [fromText]);
+  const missingAge = ages.indexOf(null);
+  const changeAges = (next: (number | null)[]) => {
+    setAges(next);
+    update({ criancas: next.filter((a): a is number => a !== null) });
+  };
+  const setKids = (n: number) => {
+    setAskAges(false);
+    changeAges(Array.from({ length: n }, (_, i) => ages[i] ?? null));
+  };
+  const who = useAnchorArrival(WHO_ANCHOR);
 
   return (
     <form
       className={s.stackLg}
       onSubmit={(e) => {
         e.preventDefault();
+        if (missingAge >= 0) {
+          setAskAges(true);
+          const field = document.getElementById(`idade-${missingAge}`);
+          field?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+          field?.focus({ preventScroll: true });
+          return;
+        }
+        if (fromText) settleKids(ages.length);
         onNext();
       }}
     >
@@ -562,7 +595,7 @@ function TripForm({
       <div className={`${s.stackLg} ${s.formBody}`}>
       <DestinationAside destino={trip.destino} />
       {/* A div group, not a fieldset: Safari places a <legend> on the card border, outside its padding. */}
-      <div className={`${s.card} ${s.stackSm} ${s.enter}`} role="group" aria-labelledby="para-onde">
+      <div className={`${s.card} ${s.stackSm} ${s.enter}`} role="group" aria-labelledby="para-onde" {...uses("f-origem")}>
         <span id="para-onde" className={`${s.label} ${s.labelIcon}`}>
           {icons.where}
           {L.where}
@@ -600,21 +633,29 @@ function TripForm({
         {trip.destino !== "auto" && <JoinCity trip={trip} update={update} />}
       </div>
 
-      <MustSee destino={trip.destino} value={trip.quero} onChange={(quero) => { update({ quero }); setMustCleared(false); }} />
-      <p className={s.srOnly} role="status" aria-live="polite">
-        {mustCleared ? L.must.cleared : ""}
-      </p>
+      <div className={s.contents} {...uses("f-origem")}>
+        <OriginField value={trip.de} onChange={(de) => update({ de })} locateIcon={icons.locate} />
+      </div>
 
-      <OriginField value={trip.de} onChange={(de) => update({ de })} locateIcon={icons.locate} />
-
-      <div className={`${s.card} ${s.stackSm} ${s.enter}`} style={{ ["--i" as string]: 1 }} role="group" aria-labelledby="quem-vai">
+      <div
+        ref={who.card}
+        tabIndex={-1}
+        className={`${s.card} ${s.stackSm} ${s.enter} ${s.whenCard} ${who.arrived ? s.whenArrived : ""}`}
+        style={{ ["--i" as string]: 2 }}
+        role="group"
+        aria-labelledby="quem-vai"
+        {...uses("f-quem")}
+      >
         <span id="quem-vai" className={`${s.label} ${s.labelIcon}`}>
           {icons.who}
           {L.who}
         </span>
         <Stepper icons={icons} label={L.adults} value={trip.adultos} min={1} max={12} onChange={(v) => update({ adultos: v })} />
-        <Stepper icons={icons} label={L.kids} value={trip.criancas.length} min={0} max={8} onChange={setKids} />
-        {trip.criancas.map((age, i) => (
+        <Stepper icons={icons} label={L.kids} value={ages.length} min={0} max={8} onChange={setKids} />
+        <p id="falta-idade" role="alert" className={askAges && missingAge >= 0 ? s.fieldMissing : s.srOnly}>
+          {askAges && missingAge >= 0 ? L.ageMissing(ages.length) : ""}
+        </p>
+        {ages.map((age, i) => (
           <div key={i} className={s.between}>
             <label htmlFor={`idade-${i}`} className={s.muted}>
               {L.kidAge(i + 1)}
@@ -623,9 +664,16 @@ function TripForm({
               id={`idade-${i}`}
               className={s.select}
               style={{ width: 120 }}
-              value={age}
-              onChange={(e) => update({ criancas: trip.criancas.map((a, j) => (j === i ? Number(e.target.value) : a)) })}
+              value={age ?? ""}
+              aria-invalid={askAges && age === null ? true : undefined}
+              aria-describedby={askAges && age === null ? "falta-idade" : undefined}
+              onChange={(e) => changeAges(ages.map((a, j) => (j === i ? Number(e.target.value) : a)))}
             >
+              {age === null && (
+                <option value="" disabled>
+                  {L.agePick}
+                </option>
+              )}
               {Array.from({ length: 18 }, (_, n) => (
                 <option key={n} value={n}>
                   {L.age(n)}
@@ -649,12 +697,28 @@ function TripForm({
         </div>
       </div>
 
-      <WhenCard trip={trip} update={update} icons={icons} />
+      <div className={s.contents} {...uses("f-quando")}>
+        <WhenCard trip={trip} update={update} icons={icons} />
+      </div>
 
+      {/* The essentials end here (26/12/2026): from this title on, everything is optional and "Continuar" is at hand. */}
+      <h2 ref={extrasRef} className={`${s.h3} ${s.extrasTitle}`}>
+        {L.extras}
+      </h2>
+
+      <div className={s.contents} {...uses("f-extras")}>
+      <MustSee destino={trip.destino} value={trip.quero} onChange={(quero) => { update({ quero }); setMustCleared(false); }} />
+      <p className={s.srOnly} role="status" aria-live="polite">
+        {mustCleared ? L.must.cleared : ""}
+      </p>
+      </div>
+
+      <div className={s.contents} {...uses("f-extras")}>
       <BookedChip trip={trip} update={update} icons={{ ticket: icons.ticket }} />
+      </div>
 
       {/* Always open (tech lead, 12/12/2026): collapsed, people went past it and never set the budget. */}
-      <div className={`${s.card} ${s.enter}`} style={{ ["--i" as string]: 3 }} role="group" aria-labelledby="preferencias">
+      <div className={`${s.card} ${s.enter}`} style={{ ["--i" as string]: 4 }} role="group" aria-labelledby="preferencias" {...uses("f-extras")}>
         <span id="preferencias" className={`${s.label} ${s.labelIcon}`}>
           {icons.budget}
           {L.optional}
@@ -723,9 +787,8 @@ function TripForm({
 
       </div>
       <ScrollHint icon={icons.pointer} label={L.scrollHint} />
-      {/* Not fixed (tech lead, 05/12/2026): the button sits after the last card, so on a phone the traveler
-          scrolls past the dates and the budget before continuing. */}
-      <div ref={barRef} className={`${s.bottomBar} ${seenAll ? "" : s.bottomBarInline}`}>
+      {/* After the last card until the essentials were seen, then fixed (see seenAll). */}
+      <div className={`${s.bottomBar} ${seenAll ? `${s.bottomBarStay} ${released ? s.bottomBarReleased : ""}` : s.bottomBarInline}`} {...uses("f-continuar")}>
         <button type="submit" className={`${s.btn} ${s.btnBlock}`}>
           {L.next}
           {icons.next}

@@ -6,14 +6,14 @@
  * - `destino` always explicit (a shared link must not depend on which city is the default today);
  * - trip keys in the order of DEFAULTS, then the itinerary state (versao, fixo…) alphabetically;
  * - `ver=1` and, when given, `via` last;
- * - this device's keys (salva) and campaign tags (utm_*) dropped.
+ * - this device's keys (salva, passe) and campaign tags (utm_*) dropped.
  * The same itinerary therefore always gives the same query, and the same short-link code.
  * Zod-free: used by the browser (share, copy, QR) and by the Worker (POST /api/link).
  */
 import { DEFAULTS } from "./query";
 
 const TRIP_ORDER = Object.keys(DEFAULTS).filter((k) => k !== "lang");
-const DROP = new Set(["salva", "via", "ver", "lang"]);
+const DROP = new Set(["salva", "via", "ver", "lang", "passe"]);
 
 export function shareQuery(search: string | URLSearchParams, via?: string): string {
   const input = new URLSearchParams(search);

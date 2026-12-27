@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { useI18n } from "@/i18n/context";
 import s from "../prototipo.module.css";
-import { track } from "../_ui/track";
+import { arrivedWithPass, consumePass, dropPass, makePass, track, VIA_KEY } from "../_ui/track";
 import { signalEngaged } from "./FeedbackBox";
 import {
   prepareShortLink,
@@ -12,7 +12,18 @@ import {
   shortShareUrl,
 } from "./short-link";
 import { shareQuery } from "@/prototype/share-query";
-import { chromeIntent, inAppBrowser, type InApp } from "./in-app";
+import { chromeIntent, inAppBrowser, ownLink, type InApp } from "./in-app";
+
+/** A "Baixar PDF" elsewhere on the page (the end of the last day) asks for the same print as the bar's button. */
+export const PDF_EVENT = "roteirosc:pdf";
+
+const viaNow = () => {
+  try {
+    return sessionStorage.getItem(VIA_KEY);
+  } catch {
+    return null;
+  }
+};
 
 /**
  * The link others get: "só para ver" (ver=1), without this device's saved-trip id, through /r so the
@@ -63,8 +74,15 @@ export function Actions({
   const [inApp, setInApp] = useState<InApp | null>(null);
   const [ownCopied, setOwnCopied] = useState(false);
   const A = useI18n().t.actions;
-  // The tap on "Baixar PDF" counts as a PDF, even where the app's browser cannot print (tech lead, 20/12/2026);
-  // beforeprint counts only Ctrl+P / the browser menu, so the button's own dialog is not counted twice.
+  // Came from "Abrir no Chrome": the PDF is what they came for, so it is offered on top, at once (26/12/2026).
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    dropPass();
+    if (arrivedWithPass() && !inAppBrowser(navigator.userAgent)) setReady(true);
+  }, []);
+  // A PDF counts when the print dialog opens (26/12/2026; since 20/12 every tap counted, even inside Instagram, where
+  // nothing is downloaded: those are "pdf-app" now). beforeprint counts only Ctrl+P / the browser menu, so the
+  // button's own dialog is not counted twice.
   const fromButton = useRef(false);
   useEffect(() => {
     const onPrint = () => {
@@ -79,7 +97,8 @@ export function Actions({
   const printPdf = async () => {
     if (preparing) return;
     setPrintTried(true);
-    track("pdf", destinoNow());
+    setReady(false);
+    consumePass();
     const app = inAppBrowser(navigator.userAgent);
     if (app) {
       track("pdf-app", destinoNow());
@@ -95,8 +114,18 @@ export function Actions({
       requestAnimationFrame(() => requestAnimationFrame(done)),
     );
     setPreparing(false);
+    track("pdf", destinoNow());
     window.print();
   };
+  const printRef = useRef(printPdf);
+  useEffect(() => {
+    printRef.current = printPdf;
+  });
+  useEffect(() => {
+    const onAsk = () => void printRef.current();
+    window.addEventListener(PDF_EVENT, onAsk);
+    return () => window.removeEventListener(PDF_EVENT, onAsk);
+  }, []);
 
   // Short link (/r/<code>) when it is ready in time: the request starts when the finger touches the button or
   // the menu opens, and the tap never waits more than ~0.6 s (Safari drops the share sheet after a long wait).
@@ -143,7 +172,8 @@ export function Actions({
 
   // The person's own link (with this device's state), to paste in the phone's browser.
   const copyOwn = async () => {
-    await navigator.clipboard.writeText(window.location.href).catch(() => {});
+    track("copiar-link", destinoNow());
+    await navigator.clipboard?.writeText(ownLink(window.location.href, viaNow())).catch(() => {});
     setOwnCopied(true);
     setTimeout(() => setOwnCopied(false), 2500);
   };
@@ -218,6 +248,19 @@ export function Actions({
           {A.printHint}
         </p>
       )}
+      {ready &&
+        createPortal(
+          <div className={`${s.pdfReady} ${s.noPrint}`} role="region" aria-label={A.ready}>
+            <strong role="status">{A.ready}</strong>
+            <button type="button" className={s.btn} onClick={printPdf}>
+              {icons.download} {A.pdf}
+            </button>
+            <button type="button" className={s.pdfReadyClose} aria-label={A.readyClose} onClick={() => { setReady(false); consumePass(); }}>
+              ×
+            </button>
+          </div>,
+          document.querySelector(`.${s.shell}`) ?? document.body,
+        )}
       {/* A sheet over the page, not an inline note: the inline one went unnoticed (tech lead, 20/12/2026). */}
       {inApp &&
         createPortal(
@@ -244,7 +287,8 @@ export function Actions({
                 {inApp.android && (
                   <a
                     className={s.btn}
-                    href={chromeIntent(window.location.href)}
+                    href={chromeIntent(window.location.href, { pass: makePass(), via: viaNow() })}
+                    onClick={() => track("abrir-chrome", destinoNow())}
                   >
                     {A.openChrome}
                   </a>

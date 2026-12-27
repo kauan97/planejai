@@ -21,7 +21,7 @@ export async function listJourneyPeople(db: D1Db, opts: { limit?: number; offset
     .prepare(
       `SELECT visitor, MIN(at) AS first, MAX(at) AS last, COUNT(*) AS events, COUNT(DISTINCT tab) AS tabs,
         SUM(kind = 'roteiro') AS roteiros, SUM(kind = 'troca') AS trocas, SUM(kind = 'dia') AS dias,
-        SUM(kind = 'marco' AND (detail = 'pdf' OR detail = 'pdf-app')) AS pdf, SUM(kind = 'marco' AND detail LIKE 'reserva%') AS reservas
+        SUM(kind = 'marco' AND detail = 'pdf') AS pdf, SUM(kind = 'marco' AND detail LIKE 'reserva%') AS reservas
         FROM journey_events GROUP BY visitor ${opts.reached ? "HAVING SUM(kind = 'roteiro') > 0" : ""} ORDER BY last DESC LIMIT ? OFFSET ?`,
     )
     .bind(limit, offset)
@@ -150,7 +150,9 @@ export const pageLabel = (page: string | null) => (page ? (PAGE_LABEL.find(([re]
 const MARK_LABEL: Record<string, string> = {
   sugestoes: "Viu as sugestões",
   pdf: "Baixou o PDF",
-  "pdf-app": "Abriu o PDF pelo app",
+  "pdf-app": "Tentou o PDF dentro do app",
+  "abrir-chrome": "Tocou em Abrir no Chrome",
+  "copiar-link": "Copiou o link do roteiro",
   compartilhar: "Compartilhou",
   salvar: "Salvou a viagem",
   whatsapp: "Tocou no WhatsApp",

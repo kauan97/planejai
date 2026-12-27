@@ -819,6 +819,59 @@
   line-height: 1;
 }
 
+/* Arrived from "Abrir no Chrome" (Actions.tsx): the PDF first, on top, until it is tapped or closed. */
+.pdfReady {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+  animation: pdfReadyIn 0.28s ease-out;
+}
+
+.pdfReady strong {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.pdfReady .btn {
+  width: auto;
+  min-height: 44px;
+  padding-inline: 14px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.pdfReadyClose {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* The second "Baixar PDF", where the reading ends. */
+.pdfEnd {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-top: 16px;
+  text-align: center;
+}
+
+@keyframes pdfReadyIn {
+  from { transform: translateY(-100%); }
+}
+
 @keyframes inAppFade {
   from { opacity: 0; }
 }
@@ -834,6 +887,7 @@
 @media (prefers-reduced-motion: reduce) {
   .inAppLayer,
   .inAppSheet,
+  .pdfReady,
   .inAppArrow {
     animation: none;
   }
@@ -1932,6 +1986,12 @@
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* The forecast is a phrase, not a duration: on one line it pushed the phone sideways (26/12/2026). */
+.legs.forecastList li > span:last-child {
+  white-space: normal;
+  text-align: right;
 }
 
 .lodging {
@@ -3737,6 +3797,7 @@
 @media (min-width: 900px) {
   .narrow .bottomBar {
     position: static;
+    animation: none;
     margin: 8px 0 0;
     padding: 0;
     background: none;
@@ -7279,8 +7340,60 @@
   }
 }
 
-/* The form's "Continuar" in the flow, not stuck to the screen (05/12/2026): reaching it means passing the
-   dates and the budget. */
+/* Released once the essentials were seen (26/12/2026): it rises into place. */
+.bottomBarReleased {
+  animation: bar-released 0.32s ease-out both;
+}
+
+@keyframes bar-released {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottomBarReleased {
+    animation: none;
+  }
+}
+
+/* The form's bar also stays on desktop once released: the optional cards below never hide "Continuar". */
+@media (min-width: 900px) {
+  .narrow .bottomBar.bottomBarStay {
+    position: sticky;
+    padding: 12px 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* A wrapper only for its events: the card inside stays a direct item of the form's grid. */
+.contents {
+  display: contents;
+}
+
+/* "Se quiser, deixe mais a sua cara": where the optional part of the form starts. */
+.extrasTitle {
+  margin-top: 12px;
+}
+
+/* City hub: the way to the tool right after the introduction. */
+.hubStart {
+  justify-self: start;
+}
+
+.fieldMissing {
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* The form's "Continuar" in the flow, not stuck to the screen, until the essentials (where, from, who, when) were
+   seen (05/12/2026, revised on 26/12/2026). */
 .bottomBarInline {
   position: static;
   margin: 8px 0 0;

@@ -4,6 +4,7 @@
  * panel in the itinerary, where each answer recomputes the trip on the spot.
  * Every single-choice screen offers "Tanto faz"; some also "Não sei" (= recommend for me).
  */
+import { CORE_KEYS } from "./core-keys";
 import { DESTINATIONS } from "../data/destinations";
 import type { TripParams } from "./params";
 import type { Cuisine, Include } from "./trip";
@@ -59,7 +60,7 @@ export type QuizScreen = {
 export const SKIP_FROM = 2;
 
 /** Asked in the quiz, in this order: what the 3 versions depend on most (archetypes.ts). */
-export const CORE_KEYS = ["lugares", "ritmo", "noite", "ocasiao"] as const satisfies readonly (keyof TripParams)[];
+export { CORE_KEYS };
 
 export const QUIZ: QuizScreen[] = [
   {

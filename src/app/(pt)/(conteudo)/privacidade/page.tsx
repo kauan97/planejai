@@ -73,7 +73,7 @@ export default function PrivacyPage() {
           só o dia, a etapa, o código e quantos segundos se passaram desde o formulário), e é trocado sozinho a cada 30 dias. Ele não tem seu nome, IP ou contato,
           não é cookie, não vai para nenhum outro serviço e não entra no link curto nem na avaliação. Serve só para
           juntar o que veio do mesmo aparelho nas nossas contas e é apagado em 90 dias. Para apagar antes, limpe os dados do site no navegador. Também somamos por dia quantas vezes cada lugar
-          apareceu em roteiros e em PDFs baixados, por até 13 meses, para saber quais lugares mais ajudam. Nos guias, contamos por dia quantas vezes cada guia foi aberto, lido até a metade e até o fim, e quantas vezes levou a montar um roteiro, por até 13 meses;
+          apareceu em roteiros e em PDFs baixados, por até 13 meses, para saber quais lugares mais ajudam. Nos guias, contamos por dia quantas vezes cada guia foi aberto, lido até a metade e até o fim, e quantas vezes levou a montar um roteiro, por até 13 meses (nas páginas de cada cidade, só as aberturas e os cliques para montar um roteiro);
           o resumo do roteiro guarda também o último guia aberto naquela visita.
         </p>
         <p>

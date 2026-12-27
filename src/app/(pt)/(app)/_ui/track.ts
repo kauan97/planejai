@@ -12,8 +12,11 @@
  * "whatsapp" (23/12/2026): a tap on the contact button, where it was in the detail (CONTACT_PLACES).
  * "personalizar" (24/12/2026): Personalizar was opened on an itinerary; the first time stamps trips.personalized_at.
  * "ig" (24/12/2026): the /ig page was opened (ig/open-script.ts), with where the tab came from: stories and comments.
+ * "formulario" (26/12/2026): the first touch of each card of the form and of Continuar, the card's name in the detail
+ * (trips.ts FORM_CARDS), never what was chosen. "abrir-chrome" and "copiar-link" (26/12/2026): the ways out of the
+ * Instagram browser, where the PDF cannot be downloaded; "pdf" counts only when the print dialog opens.
  */
-export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "pdf-app", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal", "guia", "salvar", "negocio", "whatsapp", "personalizar", "ig", "cadastrada"] as const;
+export const EVENTS = ["inicio", "quiz", "sugestoes", "escolha", "roteiro", "pdf", "pdf-app", "compartilhar", "reserva", "dica", "dia-leve", "ritmo-normal", "guia", "salvar", "negocio", "whatsapp", "personalizar", "ig", "cadastrada", "formulario", "abrir-chrome", "copiar-link"] as const;
 export type TrackEvent = (typeof EVENTS)[number];
 
 /** sessionStorage key: the last guide or place page opened in this tab (GuideReads), sent with "roteiro" (23/12/2026). */
@@ -41,7 +44,7 @@ const sent = new Set<string>();
 
 /**
  * `detail`: for "reserva", what was clicked, as "<tipo>-<programa>" (e.g. "hospedagem-booking"); for "roteiro", the
- * time bucket from the form (timeToItinerary); for "quiz", "pergunta-<n>"; for "escolha", "versao-<n>". Never about the person.
+ * time bucket from the form (timeToItinerary); for "quiz", "pergunta-<n>"; for "escolha", "versao-<n>"; for "formulario", the card. Never about the person.
  */
 /** Listeners of every counted event (journey.ts adds the journey history without track importing it). */
 export const trackHooks: ((event: TrackEvent, detail?: string) => void)[] = [];
@@ -74,8 +77,8 @@ const START_KEY = "planejai:inicio-em";
 /** sessionStorage key: when the form was first opened in this tab (ms), kept for the time of every step. */
 const STEPS_START_KEY = "planejai:etapas-em";
 
-/** Events that mark a step after the form (the server's stepOf decides which quiz details count). */
-const STEP_EVENTS: ReadonlySet<TrackEvent> = new Set(["quiz", "sugestoes", "escolha", "pdf", "compartilhar"]);
+/** Events that mark a step from the form on (the server's stepOf decides which quiz details count). */
+const STEP_EVENTS: ReadonlySet<TrackEvent> = new Set(["formulario", "quiz", "sugestoes", "escolha", "pdf", "compartilhar"]);
 
 /** The form was opened: start the clocks once per tab. */
 export function markStart(): void {
@@ -164,6 +167,71 @@ export function visitorId(now = Date.now()): string | null {
   }
 }
 
+/**
+ * The pass (26/12/2026, docs/desenho-melhorias-funil.md): "Abrir no Chrome", inside Instagram, starts another browser with
+ * empty storage, and the PDF downloaded there would count as someone else's. The link takes `passe=<visitor>.<since>.<trip>`
+ * across; it is read once, here, before anything asks for the code, and dropPass() takes it off the address.
+ * Nothing about the person: the same two random codes the events already carry, with the code's original expiry date.
+ */
+const PASS = /^([a-z0-9]{12})\.([a-z0-9]{8,9})\.([a-z0-9]{12})$/;
+let passTrip: string | null = null;
+let passed = false;
+
+/** The pass for this tab's itinerary; null when nothing is counted here (internal device, blocked storage). */
+export function makePass(): string | null {
+  if (!currentTrip || isInternal() || !visitorId()) return null;
+  try {
+    const { id, since } = JSON.parse(localStorage.getItem(VISITOR_KEY)!) as { id: string; since: number };
+    return `${id}.${since.toString(36)}.${currentTrip.rid}`;
+  } catch {
+    return null;
+  }
+}
+
+/** Takes the code and the itinerary of a pass; false when it is malformed, expired or future-dated. */
+export function takePass(search: string, now = Date.now()): boolean {
+  const m = PASS.exec(new URLSearchParams(search).get("passe") ?? "");
+  const since = m ? parseInt(m[2]!, 36) : NaN;
+  if (!m || since > now || now - since >= VISITOR_DAYS * 86_400_000) return false;
+  try {
+    localStorage.setItem(VISITOR_KEY, JSON.stringify({ id: m[1], since }));
+  } catch {}
+  passTrip = m[3]!;
+  return (passed = true);
+}
+if (typeof window !== "undefined" && window.location?.search.includes("passe=")) takePass(window.location.search);
+
+/** Did this tab come from "Abrir no Chrome"? The itinerary then offers the PDF first (Actions, useFirstTour). */
+export const arrivedWithPass = () => passed;
+
+/** The offer was used or closed: another itinerary in this tab does not bring it back. */
+export function consumePass(): void {
+  passed = false;
+}
+
+/** Takes `passe` off the address, so a copied or saved link never carries it. After hydration: the router rewrites the URL then. */
+export function dropPass(): void {
+  const u = new URL(window.location.href);
+  if (!u.searchParams.has("passe")) return;
+  u.searchParams.delete("passe");
+  window.history.replaceState(window.history.state, "", u);
+}
+
+/** The itinerary of the pass, once: the first one on screen is the one that was open in the app's browser. */
+function takePassTrip(key: string): boolean {
+  if (!passTrip) return false;
+  const rid = passTrip;
+  passTrip = null;
+  try {
+    const map = JSON.parse(sessionStorage.getItem(TRIPS_KEY) ?? "{}") as Record<string, string>;
+    if (map[key]) return false; // this tab already had its own (a reload)
+    sessionStorage.setItem(TRIPS_KEY, JSON.stringify({ ...map, [key]: rid }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function tripId(key: string): string {
   const fresh = randomCode;
   try {
@@ -211,8 +279,14 @@ export function tripSummary(f: ItineraryFacts): Record<string, unknown> {
 /** "roteiro" with the itinerary id, the summary and its places (the ranking). Once per trip and version in the tab. */
 export function trackItinerary(f: ItineraryFacts, detail?: string): void {
   if (typeof window === "undefined" || isInternal()) return;
+  const fromPass = takePassTrip(`${f.destino}:${f.dias}`);
   const rid = tripId(`${f.destino}:${f.dias}`);
   currentTrip = { rid, places: f.places.slice(0, 80) };
+  if (fromPass) {
+    // Already counted in the app's browser: only the actions after it (PDF, share) are new. A remount doesn't count it either.
+    sent.add(`roteiro:${f.destino}:${f.dias}:${f.versao}`);
+    return;
+  }
   const v = visitorId();
   let g: string | null = null;
   try {

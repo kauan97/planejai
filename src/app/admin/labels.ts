@@ -28,6 +28,11 @@ export const dayLabel = (d: string) => DAY.format(new Date(`${d}T00:00:00Z`));
 /** Funnel per person (metrics.ts stepFunnel). */
 export const STEP_LABEL: Record<string, string> = {
   form: "Abriram o formulário",
+  "f-origem": "De onde ou para onde",
+  "f-quem": "Quem vai",
+  "f-quando": "Quando",
+  "f-extras": "Opcionais",
+  "f-continuar": "Tocaram em Continuar",
   q1: "Pergunta 1",
   q2: "Pergunta 2",
   q3: "Pergunta 3",

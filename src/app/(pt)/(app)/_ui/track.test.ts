@@ -107,3 +107,67 @@ describe("the guide read before an itinerary", () => {
     expect(pdf).not.toHaveProperty("g");
   });
 });
+
+describe("the pass from the Instagram browser to Chrome", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.resetModules();
+  });
+  const VISITOR = "abcdef123456";
+  const TRIP = "trip12345678";
+  const NOW = Date.now();
+  const pass = (since: number, trip = TRIP) => `?destino=bombinhas&passe=${VISITOR}.${since.toString(36)}.${trip}`;
+  const load = async () => {
+    vi.resetModules();
+    return import("./track");
+  };
+  const facts = { destino: "bombinhas", dias: 4, versao: 1, places: ["bombas"] };
+
+  it("carries this device's code, its original date and the itinerary on screen", async () => {
+    fakeBrowser(false);
+    const t = await load();
+    expect(t.makePass()).toBeNull(); // no itinerary yet
+    t.trackItinerary(facts);
+    const saved = JSON.parse(localStorage.getItem(VISITOR_KEY)!) as { id: string; since: number };
+    expect(t.makePass()).toBe(`${saved.id}.${saved.since.toString(36)}.${t.currentTripId()}`);
+  });
+
+  it("in Chrome: same person and itinerary, not counted twice; the PDF goes to that itinerary", async () => {
+    const beacon = fakeBrowser(false);
+    const t = await load();
+    const since = NOW - 5 * 86_400_000;
+    expect(t.takePass(pass(since))).toBe(true);
+    expect(t.arrivedWithPass()).toBe(true);
+    expect(JSON.parse(localStorage.getItem(VISITOR_KEY)!)).toEqual({ id: VISITOR, since });
+    t.trackItinerary(facts);
+    t.trackItinerary(facts);
+    expect(beacon).not.toHaveBeenCalled();
+    expect(t.currentTripId()).toBe(TRIP);
+    t.track("pdf", "bombinhas");
+    const body = JSON.parse(await (beacon.mock.calls as unknown as [string, Blob][])[0]![1].text()) as Record<string, unknown>;
+    expect(body).toMatchObject({ e: "pdf", rid: TRIP, v: VISITOR });
+    // Another itinerary built there is a new one.
+    t.trackItinerary({ ...facts, dias: 5 });
+    expect(beacon).toHaveBeenCalledTimes(2);
+    expect(t.currentTripId()).not.toBe(TRIP);
+    // Closed or used: the PDF offer does not come back, and the person stays the same.
+    t.consumePass();
+    expect(t.arrivedWithPass()).toBe(false);
+    expect(JSON.parse(localStorage.getItem(VISITOR_KEY)!)).toEqual({ id: VISITOR, since });
+  });
+
+  it("a malformed, expired or future-dated pass changes nothing", async () => {
+    fakeBrowser(false);
+    const t = await load();
+    for (const bad of ["?destino=bombinhas", pass(NOW - 31 * 86_400_000), pass(NOW + 86_400_000), pass(NOW, "x'; DROP"), "?passe=a.b.c"]) expect(t.takePass(bad)).toBe(false);
+    expect(t.arrivedWithPass()).toBe(false);
+    expect(localStorage.getItem(VISITOR_KEY)).toBeNull();
+  });
+
+  it("an internal device never makes a pass", async () => {
+    fakeBrowser(true);
+    const t = await load();
+    t.trackItinerary(facts);
+    expect(t.makePass()).toBeNull();
+  });
+});

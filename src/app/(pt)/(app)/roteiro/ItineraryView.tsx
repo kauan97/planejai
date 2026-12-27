@@ -144,7 +144,7 @@ import {
   type ComboItinerary,
 } from "@/prototype/combo";
 import { DAY_COLORS, TripMap, type TripMapDay } from "./TripMap";
-import { Actions, viewLink } from "./Actions";
+import { Actions, PDF_EVENT, viewLink } from "./Actions";
 import { Logo } from "../_ui/Logo";
 import { ConfirmDialog } from "../_ui/ConfirmDialog";
 import { ENGAGED_EVENT, FeedbackBox, type FeedbackSignal } from "./FeedbackBox";
@@ -2650,6 +2650,15 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
                         )}
                       </div>
                     )}
+                    {/* Where the reading ends (26/12/2026): the same PDF as the bar's button. */}
+                    {dayIndex === lastDay && (
+                      <div className={`${s.pdfEnd} ${s.noPrint}`}>
+                        <span className={`${s.small} ${s.muted}`}>{t.actions.endPdf}</span>
+                        <button type="button" className={s.btnSoft} onClick={() => window.dispatchEvent(new Event(PDF_EVENT))}>
+                          <Icon name="download" size={18} /> {t.actions.pdf}
+                        </button>
+                      </div>
+                    )}
                   </section>
                 );
               })}
@@ -2791,7 +2800,7 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
               {forecast && (
                 <>
                   <h3 className={s.h3}>{I.forecastTitle}</h3>
-                  <ul className={s.legs}>
+                  <ul className={`${s.legs} ${s.forecastList}`}>
                     {itinerary.days.map((d) => {
                       const f = forecast.days.get(d.date);
                       return (

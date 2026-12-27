@@ -8,6 +8,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Segmento | % | Pontos | O que mais falta |
 |---|---|---|---|
+| 26/12/2026 | Sem mudança de nota | Funil, lote 1 (no ar em 27/12): "Continuar" depois do essencial, PDF que sai do Instagram para o Chrome, botão no topo dos hubs e medição mais fina. A nota só muda com o número de campo: alvos em [desenho-melhorias-funil.md](desenho-melhorias-funil.md) |
 | 26/12/2026 | Sem mudança de nota | Hospedagem cadastrada: WhatsApp do Refúgio Chalés ligado com a autorização do dono e mensagem pronta mais rica (noites, quem vai, origem, pet, acessibilidade, pedido de valor); versão com hospedagem própria não cita mais o bairro do arquétipo; "Ver no roteiro" no admin |
 | 24/12/2026 | Sem mudança de nota | Cadastro automático: aprovado no admin entra no app pela sessão de automações, que avisa no sininho; o e-mail segue manual |
 | 24/12/2026 | Sem mudança de nota | Hospedagem cadastrada vira cartão aberto em "Onde ficar" (região da base ou até 5 km), com WhatsApp autorizado ou anúncio, "Vou ficar aqui" e exibição e cliques medidos; e-mail de aprovação com o print do app. Parcerias seguem em 0,5 até o primeiro contato medido por um cartão |

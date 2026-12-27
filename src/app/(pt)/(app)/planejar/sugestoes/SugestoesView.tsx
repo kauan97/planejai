@@ -10,10 +10,12 @@ import type { RawSearchParams } from "@/prototype/params";
 import { decodeTrip, travelerCount, withLang } from "@/prototype/trip";
 import { useI18n } from "@/i18n/context";
 import { tripQuery } from "@/prototype/query";
+import { CORE_KEYS } from "@/prototype/core-keys";
 import { chooseDestination, cityReason } from "@/prototype/choose-destination";
 import { destinoOf, recommendDestination } from "@/prototype/recommend";
 import { Icon, type IconName } from "../../_ui/Icon";
 import { Mascot } from "../../_ui/Mascot";
+import { WHO_ANCHOR } from "../anchors";
 import { track } from "../../_ui/track";
 import s from "../../prototipo.module.css";
 
@@ -106,7 +108,12 @@ export function SugestoesView({ raw }: { raw: RawSearchParams }) {
         <div className={s.metaRow}>
           <span>
             <Icon name="users" size={16} />
-            {t.common.people(people)}
+            {S.party(trip.adultos, trip.criancas.length, trip.idosos)}
+            {/* The number of people sets the price: a wrong one is fixed here, before choosing (26/12/2026). `ja`: the questions
+                were answered, so "Continuar" comes straight back here. */}
+            <Link className={s.link} style={{ paddingBlock: 6, marginBlock: -6 }} href={`${path("/planejar")}?${tripQuery(trip, { ja: CORE_KEYS.join(",") })}#${WHO_ANCHOR}`} aria-label={S.changePartyLabel} transitionTypes={["back"]}>
+              {S.changeParty}
+            </Link>
           </span>
           <span>
             <Icon name="calendar" size={16} />

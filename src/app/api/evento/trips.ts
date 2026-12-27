@@ -73,16 +73,22 @@ export const STARTS_PRUNE = "DELETE FROM starts WHERE day < date('now', '-90 day
 export const STEP_INSERT = "INSERT OR IGNORE INTO steps (day, step, visitante, secs) VALUES (?1, ?2, ?3, ?4)";
 export const STEPS_PRUNE = "DELETE FROM steps WHERE day < date('now', '-90 days')";
 
+/** The cards of the form and Continuar (26/12/2026, migrations/0032_form_cards.sql): first touch, never the value. */
+export const FORM_CARDS = ["f-origem", "f-quem", "f-quando", "f-extras", "f-continuar"] as const;
+export type FormCard = (typeof FORM_CARDS)[number];
+const isFormCard = (d: string | null): d is FormCard => (FORM_CARDS as readonly (string | null)[]).includes(d);
+
 /** The steps between the form and the PDF, in order (the form itself is `starts`). */
-export const FORM_STEPS = ["q1", "q2", "q3", "q4", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar"] as const;
+export const FORM_STEPS = [...FORM_CARDS, "q1", "q2", "q3", "q4", "sugestoes", "escolha", "roteiro", "pdf", "compartilhar"] as const;
 export type FormStep = (typeof FORM_STEPS)[number];
 
-/** Which step an event marks: a quiz question by its number, the rest by name. */
+/** Which step an event marks: a card of the form by its name, a quiz question by its number, the rest by the event. */
 export function stepOf(event: string, detail: string | null): FormStep | null {
   if (event === "quiz") {
     const n = detail?.match(/^pergunta-([1-4])$/)?.[1];
     return n ? (`q${n}` as FormStep) : null;
   }
+  if (event === "formulario") return isFormCard(detail) ? detail : null;
   return event === "sugestoes" || event === "escolha" || event === "roteiro" || event === "pdf" || event === "compartilhar" ? event : null;
 }
 export const PLACE_HITS_PRUNE = "DELETE FROM place_hits WHERE day < date('now', '-13 months')";

@@ -22,6 +22,7 @@ import {
 import { useI18n } from "@/i18n/context";
 import { Mascot } from "../_ui/Mascot";
 import { TOUR_PIN_EVENT } from "./TripMap";
+import { arrivedWithPass } from "../_ui/track";
 import s from "../prototipo.module.css";
 
 export const TOUR_KEY = "planejai:tour-roteiro";
@@ -62,7 +63,8 @@ export function useFirstTour(
 ): [boolean, (open: boolean) => void] {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    if (!enabled || tourSeen()) return;
+    // From "Abrir no Chrome" the PDF bar is on top (Actions): the tour waits for the next itinerary.
+    if (!enabled || tourSeen() || arrivedWithPass()) return;
     const startY = window.scrollY;
     const timer = window.setTimeout(() => {
       if (Math.abs(window.scrollY - startY) > 80) return; // already reading: try again on the next itinerary

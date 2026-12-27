@@ -1,4 +1,4 @@
-import { CONTENT_PAGES, contentPath, PLACE_PAGES, placePagePath } from "@/content/pages";
+import { CONTENT_PAGES, contentPath, hubCities, hubPath, PLACE_PAGES, placePagePath } from "@/content/pages";
 import { fromThisSite } from "../evento/event";
 
 /**
@@ -36,10 +36,14 @@ export type GuideReadKind = (typeof GUIDE_READ_KINDS)[number];
 export const GUIDE_READ_UPSERT = "INSERT INTO guide_reads (day, path, kind, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (day, path, kind) DO UPDATE SET n = n + 1";
 export const GUIDE_READ_PRUNE = "DELETE FROM guide_reads WHERE day < date('now', '-13 months')";
 
+/** City hubs count only the visit and the tap to build an itinerary (26/12/2026): no vote, no reading marks, never a trip's guide. */
+const HUBS = new Set(hubCities().map((h) => hubPath(h.destino)));
+
 export function readGuideRead(body: unknown, headers: Headers, siteHost: string): { path: string; kind: GuideReadKind } | null {
   if (!fromThisSite(headers, siteHost)) return null;
   if (!body || typeof body !== "object") return null;
   const { path, read } = body as Record<string, unknown>;
-  if (!isGuidePath(path) || !GUIDE_READ_KINDS.includes(read as GuideReadKind)) return null;
+  if (typeof path !== "string" || !GUIDE_READ_KINDS.includes(read as GuideReadKind)) return null;
+  if (!isGuidePath(path) && !(HUBS.has(path) && (read === "visita" || read === "cta"))) return null;
   return { path, kind: read as GuideReadKind };
 }

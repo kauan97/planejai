@@ -1,4 +1,4 @@
-import { listPeople, listTrips, rate, tripsPerDay, tripTotals, tripVias, type ListedTrip, type TripFilter } from "@/admin/metrics";
+import { listPeople, listTrips, perPerson, rate, tripsPerDay, tripTotals, tripVias, type ListedTrip, type TripFilter } from "@/admin/metrics";
 import { isLive, parsePeriod, periodLabel, periodParams } from "@/admin/period";
 import { requireAdmin } from "@/admin/session";
 import { TRIP_ID } from "@/app/api/evento/trips";
@@ -135,14 +135,16 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
   const db = env.DB;
   const [totals, counts, vias] = db ? await Promise.all([tripTotals(db, f), tripsPerDay(db, f), tripVias(db, f)]) : [null, new Map<string, { roteiros: number; pessoas: number }>(), [] as string[]];
   const listed = totals?.roteiros ?? 0;
-  const pages = pageCount(byPerson ? (totals?.pessoas ?? 0) : listed, byPerson ? PEOPLE_PAGE : PAGE);
+  // "Por pessoa" lists each itinerary without a visitor code on its own row.
+  const rows = (totals?.pessoas ?? 0) + (totals?.semCodigo ?? 0);
+  const pages = pageCount(byPerson ? rows : listed, byPerson ? PEOPLE_PAGE : PAGE);
   const page = parsePage(q.p, pages);
   const shown = db && !byPerson ? await listTrips(db, f, { limit: PAGE, offset: (page - 1) * PAGE }) : [];
   const people = db && byPerson ? await listPeople(db, f, { limit: PEOPLE_PAGE, offset: (page - 1) * PEOPLE_PAGE }) : [];
   const href = (p: number) => pageHref(base, params, "p", p, "#lista");
   const personHref = (code: string) => filterHref(base, { ...params, ver: undefined }, { pessoa: code }, "#lista");
   const share = (n: number, of = listed) => (of ? pct(n / of) : undefined);
-  const per = totals?.pessoas ? (totals.roteiros / totals.pessoas).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "–";
+  const per = (totals && perPerson(totals)?.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })) ?? "–";
   const hidden = { ver: byPerson ? "pessoas" : undefined, acao: kept ? "1" : undefined, pessoa: person };
 
   return (
@@ -178,7 +180,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
             </H2>
             <div className="adm-kpis adm-kpis-compact">
               <Kpi icon="route" label="Roteiros" value={num(totals.roteiros)} />
-              <Kpi icon="users" label="Pessoas" value={num(totals.pessoas)} note={`${per} roteiro${per === "1,0" ? "" : "s"} por pessoa`} />
+              <Kpi icon="users" label="Pessoas" value={num(totals.pessoas)} note={`${per} roteiro${per === "1,0" ? "" : "s"} por pessoa${totals.semCodigo ? ` · ${num(totals.semCodigo)} sem código, à parte` : ""}`} />
               <Kpi icon="users" label="Voltaram outro dia" value={num(totals.voltaram)} note={share(totals.voltaram, totals.pessoas) && `${share(totals.voltaram, totals.pessoas)} das pessoas`} />
               <Kpi icon="file" label="Baixaram o PDF" value={num(totals.pdf)} note={share(totals.pdf)} />
               <Kpi icon="share" label="Compartilharam" value={num(totals.shared)} note={share(totals.shared)} />
@@ -210,7 +212,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
         <section className="adm-card">
           <H2 icon={byPerson ? "users" : "clock"}>
             {byPerson ? "Pessoas, da mais recente" : "Mais recentes"}
-            {listed > 0 && <span className="adm-h2-note">{byPerson ? `${num(totals!.pessoas)} pessoas · ${num(listed)} roteiros` : `${num(listed)} no total`}</span>}
+            {listed > 0 && <span className="adm-h2-note">{byPerson ? `${num(totals!.pessoas)} pessoas · ${num(listed)} roteiros${totals!.semCodigo ? ` (${num(totals!.semCodigo)} sem código)` : ""}` : `${num(listed)} no total`}</span>}
           </H2>
           {!listed ? (
             <p className="adm-empty">
@@ -325,7 +327,7 @@ export default async function Roteiros({ searchParams }: { searchParams: Promise
             pages={pages}
             href={href}
             label={byPerson ? "Páginas de pessoas" : "Páginas de roteiros"}
-            total={byPerson ? (totals?.pessoas ?? 0) : listed}
+            total={byPerson ? rows : listed}
             size={byPerson ? PEOPLE_PAGE : PAGE}
           />
         </section>

@@ -1,7 +1,7 @@
 import { DESTINATION_IDS } from "@/data/destinations";
 import { EVENTS, UNCOUNTED_VIA, type TrackEvent } from "@/app/(pt)/(app)/_ui/track";
 import { CONTACT_PLACES } from "@/app/(pt)/(app)/_ui/whatsapp";
-import { readPlaces, readSummary, stepOf, TRIP_ID, type FormStep, type TripSummary } from "./trips";
+import { FORM_CARDS, readPlaces, readSummary, stepOf, TRIP_ID, type FormStep, type TripSummary } from "./trips";
 import { isGuidePath } from "../guia/vote";
 
 /** Validation of a funnel beacon (route.ts). Kept out of the route file: a route may only export handlers. */
@@ -78,6 +78,8 @@ export function readEvent(body: unknown, headers: Headers, siteHost: string): Re
             : e === "whatsapp" && (CONTACT_PLACES as readonly string[]).includes(d)
             ? d
             : e === "cadastrada" && REGISTERED_DETAIL.test(d)
+            ? d
+            : e === "formulario" && (FORM_CARDS as readonly string[]).includes(d)
             ? d
             : (e === "quiz" && /^pergunta-[1-9]$/.test(d)) || (e === "escolha" && /^versao-[1-4]$/.test(d))
             ? d

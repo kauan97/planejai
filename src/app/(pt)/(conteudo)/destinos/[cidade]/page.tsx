@@ -11,6 +11,7 @@ import { regionLabelOf } from "@/prototype/engine";
 import { loadDestination } from "@/prototype/data";
 import { DEFAULTS, tripQuery } from "@/prototype/query";
 import { GuideCards } from "../GuideCards";
+import { GuideReads } from "../GuideReads";
 import { ALL_GUIDES_ID, GuideSlider } from "../GuideSlider";
 import { PhotoCredit } from "../PhotoCredit";
 import s from "../../../(app)/prototipo.module.css";
@@ -102,6 +103,11 @@ export default async function CityHub({ params }: { params: Params }) {
       ) : (
         <p>Os guias abaixo usam as mesmas regras locais que o planejador usa para montar roteiros: o vento, o trânsito, a temporada e quem vai na viagem.</p>
       )}
+      {/* Right after the introduction (26/12/2026): only 1 in 7 went from the hub to the tool, with the button at the end. */}
+      <Link className={`${s.btn} ${s.hubStart}`} href={`/planejar?${tripQuery({ ...DEFAULTS, destino })}`}>
+        Montar roteiro em {d.name}
+      </Link>
+      <GuideReads path={hubPath(destino)} hub />
       <GuideSlider as="nav" id="para-comecar" title="Para começar" pages={start} />
       <section id={ALL_GUIDES_ID} className={`${s.contentText} ${s.anchorTarget}`} aria-labelledby={`${ALL_GUIDES_ID}-titulo`}>
         <h2 id={`${ALL_GUIDES_ID}-titulo`} className={s.contentH2}>

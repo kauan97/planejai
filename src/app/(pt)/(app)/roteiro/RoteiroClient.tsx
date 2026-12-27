@@ -23,6 +23,15 @@ import { PendingContext, ReplaceContext } from "./replace";
 import { GuidesContext } from "./guides";
 import type { GuideLinks } from "@/content/pages";
 
+/** The trip's query without the pass from "Abrir no Chrome" (track.ts): no link built from it carries the visitor code. */
+function withoutPass(params: { toString(): string }): string {
+  const q = params.toString();
+  if (!q.includes("passe=")) return q;
+  const p = new URLSearchParams(q);
+  p.delete("passe");
+  return p.toString();
+}
+
 /**
  * The itinerary runs in the browser (decision of 09/11/2026): the server only sends a static shell,
  * the destination data comes from a cached static file and the engine computes the trip here.
@@ -32,9 +41,9 @@ import type { GuideLinks } from "@/content/pages";
 export function RoteiroClient({ guides = {} }: { guides?: GuideLinks }) {
   const params = useSearchParams();
   const { t } = useI18n();
-  const [query, setQuery] = useState(() => params.toString());
+  const [query, setQuery] = useState(() => withoutPass(params));
   // Navigations from outside (back/forward, a link from another screen) bring a new query.
-  useEffect(() => setQuery(params.toString()), [params]);
+  useEffect(() => setQuery(withoutPass(params)), [params]);
 
   const raw = useMemo(
     () => Object.fromEntries(new URLSearchParams(query)),

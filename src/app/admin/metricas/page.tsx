@@ -87,7 +87,9 @@ function StepFunnel({ rows, label, filtered }: { rows: StepRow[]; label: string;
   const starters = rows[0]?.pessoas ?? 0;
   const at = (step: string) => rows.find((r) => r.step === step);
   const seen = at("roteiro")?.pessoas ?? 0;
-  const chain = rows.filter((r) => r.step !== "pdf" && r.step !== "compartilhar");
+  // The cards of the form are optional touches (someone may change nothing), so they stay out of the losses.
+  const cards = rows.filter((r) => r.step.startsWith("f-"));
+  const chain = rows.filter((r) => !r.step.startsWith("f-") && r.step !== "pdf" && r.step !== "compartilhar");
   const outs = rows.filter((r) => r.step === "pdf" || r.step === "compartilhar");
   // Losses and time jumps along the chain; the PDF counts against the itinerary (it is the goal of phase 1).
   const pairs = [...chain.slice(1).map((r, i) => [chain[i]!, r] as const), ...(at("pdf") && at("roteiro") ? [[at("roteiro")!, at("pdf")!] as const] : [])];
@@ -134,8 +136,16 @@ function StepFunnel({ rows, label, filtered }: { rows: StepRow[]; label: string;
             <span>tempo¹</span>
           </div>
           <ol className="adm-funnel">{chain.map((r) => row(r, starters))}</ol>
+          {cards.some((r) => r.pessoas > 0) && (
+            <>
+              <h3 className="adm-h3">
+                No formulário, quem mexeu em… <span className="adm-meta">% de quem abriu ({num(starters)}) · desde 27/12/2026</span>
+              </h3>
+              <ul className="adm-funnel">{cards.map((r) => row(r, starters, "de quem abriu o formulário"))}</ul>
+            </>
+          )}
           <h3 className="adm-h3">
-            No roteiro, quem… <span className="adm-meta">% de quem viu o roteiro ({num(seen)})</span>
+            No roteiro, quem… <span className="adm-meta">% de quem viu o roteiro ({num(seen)}) · PDF: até 26/12/2026 incluía o toque dentro do Instagram, que não baixa</span>
           </h3>
           <ul className="adm-funnel">{outs.map((r) => row(r, seen, "de quem viu o roteiro"))}</ul>
           <p className="adm-meta">¹ Mediana do tempo desde o formulário; o selo &ldquo;mais lenta&rdquo; mostra o maior salto entre duas etapas seguidas.</p>
@@ -264,7 +274,6 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
   const prevCovered = !!o.sinceTrips && brHour(o.sinceTrips).day <= o.previous.from;
   const compareName = !prevCovered ? undefined : period.preset === "hoje" ? "Ontem" : period.days === 1 ? "Dia anterior" : "Período anterior";
   const visitorDay = o.sinceVisitor ? brHour(o.sinceVisitor).day : null;
-  const mixed = !visitorDay || visitorDay > period.from;
   const roteirosHref = (extra: Record<string, string | undefined>) => filterHref("/admin/roteiros", params, extra, "#lista");
 
   return (
@@ -359,7 +368,7 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
           </details>
           <p className="adm-meta">
             Cada roteiro conta uma vez, na hora e no dia de Brasília em que foi criado; cada pessoa conta uma vez no período (o mesmo aparelho e navegador, por até 30 dias).
-            {mixed && <> Pessoas contadas {visitorDay ? `desde ${dayLabel(visitorDay)}` : "a partir do próximo roteiro"}: antes disso, cada roteiro conta como uma pessoa.</>}
+            {t.semCodigo > 0 && <> {num(t.semCodigo)} {t.semCodigo === 1 ? "roteiro sem código de visitante não entra" : "roteiros sem código de visitante não entram"} nas pessoas nem nas taxas por pessoa{visitorDay ? ` (o código começou em ${dayLabel(visitorDay)})` : ""}.</>}
           </p>
         </section>
 
@@ -594,7 +603,7 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
                     <li key={g.path}>
                       <p className="adm-guides-head">
                         <a href={g.path} target="_blank" rel="noopener">
-                          {placeLabel(slug ?? city ?? g.path)}
+                          {slug ? placeLabel(slug) : "Página da cidade"}
                         </a>{" "}
                         <span className="adm-meta">{destName(city ?? "")}</span>
                         {flag && (
@@ -607,12 +616,17 @@ export default async function Metricas({ searchParams }: { searchParams: Promise
                         <span>
                           <b>{num(g.visitas)}</b> visita{g.visitas === 1 ? "" : "s"}
                         </span>
-                        <span>
-                          metade <b>{pct(rate(g.meio, g.visitas))}</b>
-                        </span>
-                        <span>
-                          fim <b>{pct(rate(g.fim, g.visitas))}</b>
-                        </span>
+                        {/* The city page only counts opens and clicks: 0% here would read as "nobody reads it". */}
+                        {slug && (
+                          <>
+                            <span>
+                              metade <b>{pct(rate(g.meio, g.visitas))}</b>
+                            </span>
+                            <span>
+                              fim <b>{pct(rate(g.fim, g.visitas))}</b>
+                            </span>
+                          </>
+                        )}
                         <span data-low={flag || undefined}>
                           clicaram <b>{num(g.cta)}</b> ({pct(rate(g.cta, g.visitas))})
                         </span>

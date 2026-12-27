@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CONTENT_PAGES, contentPath } from "@/content/pages";
+import { CONTENT_PAGES, contentPath, hubCities, hubPath } from "@/content/pages";
 import { isGuidePath, readGuideRead, readGuideVote } from "./vote";
 
 const HOST = "roteirosc.com.br";
@@ -31,5 +31,12 @@ describe("reading a guide (23/12/2026)", () => {
     expect(readGuideVote({ path, read: "fim" }, H, "roteirosc.com.br")).toBeNull();
     expect(isGuidePath(path)).toBe(true);
     expect(isGuidePath("/planejar")).toBe(false);
+  });
+  it("a city hub counts only the visit and the tap to build an itinerary; no reading marks, no vote", () => {
+    const hub = hubPath(hubCities()[0]!.destino);
+    for (const read of ["visita", "cta"]) expect(readGuideRead({ path: hub, read }, H, "roteirosc.com.br")).toEqual({ path: hub, kind: read });
+    for (const read of ["meio", "fim"]) expect(readGuideRead({ path: hub, read }, H, "roteirosc.com.br")).toBeNull();
+    expect(readGuideVote({ path: hub, kind: "like" }, H, "roteirosc.com.br")).toBeNull();
+    expect(isGuidePath(hub)).toBe(false);
   });
 });

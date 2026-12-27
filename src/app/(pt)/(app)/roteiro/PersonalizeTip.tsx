@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n/context";
 import { Mascot } from "../_ui/Mascot";
-import { track } from "../_ui/track";
+import { arrivedWithPass, track } from "../_ui/track";
 import s from "../prototipo.module.css";
 import { TOUR_KEY } from "./RoteiroTour";
 
@@ -47,7 +47,8 @@ export function PersonalizeTip({
   }, [show]);
   useEffect(() => {
     // The first-visit tour (RoteiroTour) explains Personalizar: the balloon waits until the tour was seen.
-    if (read(SEEN_KEY) !== null || read(TOUR_KEY) === null) return;
+    // Who came from "Abrir no Chrome" came for the PDF: one offer at a time.
+    if (read(SEEN_KEY) !== null || read(TOUR_KEY) === null || arrivedWithPass()) return;
     write(SEEN_KEY);
     setShow(true);
     track("dica", destino, "personalizar");

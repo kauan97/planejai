@@ -3,7 +3,8 @@
  * Pure helpers (rates, deltas, p75, insights) are exported for the tests; the queries take the D1 subset of store.ts.
  *
  * People (23/12/2026): a trip carries the browser's 30-day visitor code (migrations/0017_trip_visitor.sql). A person is
- * COALESCE(visitante, id), so a trip from before the code, or from a browser that blocks storage, counts as one person.
+ * one distinct code. A trip without a code (from before it, or from a browser that blocks storage) is never a person: it is
+ * counted apart (`semCodigo`), out of the people and of the per-person rates (26/12/2026).
  * Every screen shows both numbers: itineraries (each trip once) and people (each person once in the period).
  */
 import { brDay } from "@/app/api/day";
@@ -18,8 +19,10 @@ const TRIP_DAY = "substr(datetime(created_hour || ':00:00', '-3 hours'), 1, 10)"
 const TRIP_HOUR = "CAST(substr(datetime(created_hour || ':00:00', '-3 hours'), 12, 2) AS INTEGER)";
 /** 0 = Sunday, in Brasília. */
 const TRIP_WEEKDAY = "CAST(strftime('%w', datetime(created_hour || ':00:00', '-3 hours')) AS INTEGER)";
-/** One person: the visitor code, or the trip itself when there is none. */
-export const PERSON = "COALESCE(visitante, id)";
+/** One person: the visitor code. A trip without one counts as an itinerary (semCodigo), never as a person. */
+export const PERSON = "visitante";
+/** One row per person in the lists: a trip without a code stands on its own there. */
+const PERSON_ROW = "COALESCE(visitante, id)";
 const KEPT = "(pdf_at IS NOT NULL OR shared_at IS NOT NULL)";
 
 /** Phase 1 exit criteria (CLAUDE.md): ≥ 40% of starts reach the itinerary; 15–25% download or share. */
@@ -99,6 +102,8 @@ export function tripWhere(f: TripFilter, alias = ""): { sql: string; args: unkno
 export type TripTotals = {
   roteiros: number;
   pessoas: number;
+  /** Itineraries without a visitor code (before 23/12/2026, or storage blocked): in `roteiros`, never in people. */
+  semCodigo: number;
   kept: number;
   keptPessoas: number;
   pdf: number;
@@ -114,7 +119,10 @@ export type TripTotals = {
   voltaram: number;
 };
 
-const TOTALS_SQL = `SELECT COUNT(*) AS roteiros, COUNT(DISTINCT ${PERSON}) AS pessoas, COALESCE(SUM(${KEPT}), 0) AS kept,
+/** Itineraries per person, only over the ones with a code; null without people. */
+export const perPerson = (t: Pick<TripTotals, "roteiros" | "semCodigo" | "pessoas">) => (t.pessoas ? (t.roteiros - t.semCodigo) / t.pessoas : null);
+
+const TOTALS_SQL = `SELECT COUNT(*) AS roteiros, COUNT(DISTINCT ${PERSON}) AS pessoas, COUNT(*) - COUNT(visitante) AS semCodigo, COALESCE(SUM(${KEPT}), 0) AS kept,
   COUNT(DISTINCT CASE WHEN ${KEPT} THEN ${PERSON} END) AS keptPessoas, COUNT(pdf_at) AS pdf, COUNT(shared_at) AS shared,
   COUNT(saved_at) AS saved, COUNT(booked_at) AS booked, COUNT(DISTINCT CASE WHEN booked_at IS NOT NULL THEN ${PERSON} END) AS bookedPessoas,
   COUNT(personalized_at) AS personalized, COUNT(DISTINCT CASE WHEN personalized_at IS NOT NULL THEN ${PERSON} END) AS personalizedPessoas,
@@ -123,8 +131,8 @@ const TOTALS_SQL = `SELECT COUNT(*) AS roteiros, COUNT(DISTINCT ${PERSON}) AS pe
 export async function tripTotals(db: D1Db, f: TripFilter): Promise<TripTotals> {
   const w = tripWhere(f);
   const t = await one<Omit<TripTotals, "voltaram">>(db, TOTALS_SQL + w.sql, ...w.args);
-  const back = await one<{ n: number }>(db, `SELECT COUNT(*) AS n FROM (SELECT ${PERSON} AS p FROM trips WHERE ${w.sql} GROUP BY p HAVING COUNT(DISTINCT ${TRIP_DAY}) > 1)`, ...w.args);
-  return { roteiros: 0, pessoas: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, personalized: 0, personalizedPessoas: 0, rated: 0, ...t, voltaram: back?.n ?? 0 };
+  const back = await one<{ n: number }>(db, `SELECT COUNT(*) AS n FROM (SELECT ${PERSON} AS p FROM trips WHERE ${w.sql} AND visitante IS NOT NULL GROUP BY p HAVING COUNT(DISTINCT ${TRIP_DAY}) > 1)`, ...w.args);
+  return { roteiros: 0, pessoas: 0, semCodigo: 0, kept: 0, keptPessoas: 0, pdf: 0, shared: 0, saved: 0, booked: 0, bookedPessoas: 0, personalized: 0, personalizedPessoas: 0, rated: 0, ...t, voltaram: back?.n ?? 0 };
 }
 
 /** One point of the chart: an hour ("2026-12-21T13", UTC) or a Brasília day. Null: still to come (later today). */
@@ -237,7 +245,7 @@ export function insights(
 /** People per option. `expr` is one of the fixed SQL expressions below (never user input). */
 async function dist(db: D1Db, f: TripFilter, expr: string, limit = 8): Promise<Dist> {
   const w = tripWhere(f);
-  const rows = await all<{ k: string | null; n: number }>(db, `SELECT ${expr} AS k, COUNT(DISTINCT ${PERSON}) AS n FROM trips WHERE ${w.sql} GROUP BY k ORDER BY n DESC, k LIMIT ${limit}`, ...w.args);
+  const rows = await all<{ k: string | null; n: number }>(db, `SELECT ${expr} AS k, COUNT(DISTINCT ${PERSON}) AS n FROM trips WHERE ${w.sql} GROUP BY k HAVING n > 0 ORDER BY n DESC, k LIMIT ${limit}`, ...w.args);
   return rows.map((r) => ({ k: r.k ?? "-", n: r.n }));
 }
 
@@ -307,7 +315,7 @@ export async function overview(db: D1Db, now: Date, period: Period, opts: { dest
   const [fromIso, toIso] = hourRange(period).map((h) => `${h}:00:00`) as [string, string];
   const fb = await one<{ avg: number | null; n: number }>(db, `SELECT AVG(nota) AS avg, COUNT(*) AS n FROM feedback WHERE created_at >= ? AND created_at < ?${dWhere}`, fromIso, toIso, ...dArgs);
 
-  const per = (t: TripTotals) => (t.pessoas ? t.roteiros / t.pessoas : 0);
+  const per = (t: TripTotals) => perPerson(t) ?? 0;
   const kpis: Kpi[] = [
     { key: "acessos", label: "Acessos", d: delta(sumLoads(period.from, period.to), sumLoads(prevPeriod.from, prevPeriod.to)), ...(destino ? { note: "todo o site" } : {}) },
     { key: "inicio", label: "Inícios", d: delta(e("inicio").cur, e("inicio").prev) },
@@ -444,8 +452,8 @@ export const needsTrigger = (g: Pick<GuideStat, "visitas" | "fim" | "cta">) => g
 
 /** Most-read guides in the period (and destination), by visits, with what followed them. */
 export async function guideStats(db: D1Db, period: Pick<Period, "from" | "to">, opts: { destino?: string; limit?: number } = {}): Promise<GuideStat[]> {
-  const like = opts.destino ? ` AND path LIKE ?` : "";
-  const likeArg = opts.destino ? [`/destinos/${opts.destino}/%`] : [];
+  const like = opts.destino ? ` AND (path = ? OR path LIKE ?)` : "";
+  const likeArg = opts.destino ? [`/destinos/${opts.destino}`, `/destinos/${opts.destino}/%`] : [];
   const reads = await all<{ path: string; visitas: number; meio: number; fim: number; cta: number }>(
     db,
     `SELECT path, SUM(CASE WHEN kind = 'visita' THEN n ELSE 0 END) AS visitas, SUM(CASE WHEN kind = 'meio' THEN n ELSE 0 END) AS meio, SUM(CASE WHEN kind = 'fim' THEN n ELSE 0 END) AS fim, SUM(CASE WHEN kind = 'cta' THEN n ELSE 0 END) AS cta FROM guide_reads WHERE day >= ? AND day <= ?${like} GROUP BY path`,
@@ -456,7 +464,7 @@ export async function guideStats(db: D1Db, period: Pick<Period, "from" | "to">, 
   const w = tripWhere({ from: period.from, to: period.to });
   const trips = await all<{ path: string; roteiros: number; pessoas: number }>(
     db,
-    `SELECT guia AS path, COUNT(*) AS roteiros, COUNT(DISTINCT ${PERSON}) AS pessoas FROM trips WHERE ${w.sql} AND guia IS NOT NULL${opts.destino ? " AND guia LIKE ?" : ""} GROUP BY guia`,
+    `SELECT guia AS path, COUNT(*) AS roteiros, COUNT(DISTINCT ${PERSON}) AS pessoas FROM trips WHERE ${w.sql} AND guia IS NOT NULL${opts.destino ? " AND (guia = ? OR guia LIKE ?)" : ""} GROUP BY guia`,
     ...w.args,
     ...likeArg,
   );
@@ -601,7 +609,7 @@ export type TripRow = {
 export type ListedTrip = TripRow & { pessoa: string; person_trips: number; person_pos: number };
 
 const LISTED = `SELECT t.*, COALESCE(t.visitante, t.id) AS pessoa, p.n AS person_trips, p.pos AS person_pos FROM trips t JOIN (
-  SELECT id, COUNT(*) OVER (PARTITION BY ${PERSON}) AS n, ROW_NUMBER() OVER (PARTITION BY ${PERSON} ORDER BY created_hour, rowid) AS pos FROM trips
+  SELECT id, COUNT(*) OVER (PARTITION BY ${PERSON_ROW}) AS n, ROW_NUMBER() OVER (PARTITION BY ${PERSON_ROW} ORDER BY created_hour, rowid) AS pos FROM trips
 ) p ON p.id = t.id`;
 
 export async function listTrips(db: D1Db, f: TripFilter, opts: { limit?: number; offset?: number } = {}): Promise<ListedTrip[]> {
@@ -631,7 +639,7 @@ export async function listPeople(db: D1Db, f: TripFilter, opts: { limit?: number
   const w = tripWhere(f);
   const people = await all<PersonRow>(
     db,
-    `SELECT ${PERSON} AS pessoa, MAX(visitante IS NOT NULL) AS coded, COUNT(*) AS roteiros, COUNT(DISTINCT ${TRIP_DAY}) AS dias, MIN(created_hour) AS first, MAX(created_hour) AS last,
+    `SELECT ${PERSON_ROW} AS pessoa, MAX(visitante IS NOT NULL) AS coded, COUNT(*) AS roteiros, COUNT(DISTINCT ${TRIP_DAY}) AS dias, MIN(created_hour) AS first, MAX(created_hour) AS last,
       GROUP_CONCAT(DISTINCT destino) AS destinos, GROUP_CONCAT(DISTINCT via) AS vias, COALESCE(SUM(${KEPT}), 0) AS kept, COUNT(booked_at) AS booked, COUNT(personalized_at) AS personalized
       FROM trips WHERE ${w.sql} GROUP BY pessoa ORDER BY last DESC, pessoa LIMIT ? OFFSET ?`,
     ...w.args,

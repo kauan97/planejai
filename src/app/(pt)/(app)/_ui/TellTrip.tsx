@@ -106,6 +106,7 @@ export function TellTrip({ nextIcon, micIcon }: { nextIcon: ReactNode; micIcon: 
       chips: [...(found ? [...u.chips, L.origin(found.name, found.region)] : u.chips), ...(wanted.length ? [L.wanted(wanted.join(", "))] : [])],
       outside: u.outside,
       kidsWithoutAge: u.kidsWithoutAge,
+      kids: (u.trip.criancas?.length ?? 0) + u.kidsWithoutAge,
       unused: u.unused,
       originAsked: u.originName,
       originFound: found ? found.id : null,

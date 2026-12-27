@@ -16,8 +16,22 @@ export function inAppBrowser(ua: string): InApp | null {
   return app ? { app, android: /Android/i.test(ua) } : null;
 }
 
-/** Android: an intent link opens the same page in Chrome, leaving the app's browser (the state is in the URL). */
-export function chromeIntent(href: string): string {
+/** The person's own link, to paste in another browser: where the visit came from goes along, the pass (track.ts) never does. */
+export function ownLink(href: string, via?: string | null): string {
   const u = new URL(href);
-  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=${u.protocol.replace(":", "")};package=com.android.chrome;end`;
+  u.searchParams.delete("passe");
+  if (via && !u.searchParams.has("via")) u.searchParams.set("via", via);
+  u.hash = "";
+  return u.toString();
+}
+
+/**
+ * Android: an intent link opens the same page in Chrome, leaving the app's browser (the state is in the URL). `pass`
+ * (track.ts makePass) keeps the visit the same person and itinerary there. Without Chrome, the page stays where it is.
+ */
+export function chromeIntent(href: string, opts: { pass?: string | null; via?: string | null } = {}): string {
+  const own = ownLink(href, opts.via);
+  const u = new URL(own);
+  if (opts.pass) u.searchParams.set("passe", opts.pass);
+  return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=${u.protocol.replace(":", "")};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(own)};end`;
 }

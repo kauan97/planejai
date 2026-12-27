@@ -76,6 +76,19 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **Pronto no código:** publicação no YouTube, estado por rede, `social retry`, `youtube:login`, cartões no `/admin/post` e vídeo neutro no render. Canal ligado em 27/12 (secrets `YT_*`). O 1º envio é o reel 21, numa versão sem o "Amanhã".
 - **Bug pego no teste do vídeo neutro:** a sobreposição misturava faixas de cor e deixava um retângulo claro em volta do `@roteiro_sc`. Agora a montagem é em RGB.
 
+### 26/12/2026 (9): funil, lote 1 (no ar em 27/12)
+
+Desenho, base e critério de leitura em [desenho-melhorias-funil.md](desenho-melhorias-funil.md). Vem da leitura dos 53 roteiros gravados até 26/12.
+
+- **Formulário:** o "Continuar" fica fixo depois de onde, de onde sai, quem vai e quando; antes esperava o formulário inteiro (revê a decisão de 05/12, com ok do tech lead). O resto vira "Se quiser, deixe mais a sua cara". Vale também no desktop. Idade de criança começa vazia e é cobrada no "Continuar".
+- **"2 crianças" sem idade no "Conte sua viagem":** antes chegavam ao formulário como zero crianças. Agora entram com a idade em aberto (`kidsOwed` e `settleKids` em `tell-store.ts`), só com `via=texto`.
+- **Sugestões:** "Mudar" ao lado do número de pessoas abre o formulário em "Quem vai" e volta direto às sugestões, sem repetir o quiz (`ja` com `CORE_KEYS`, agora em `src/prototype/core-keys.ts`).
+- **PDF no Instagram:** no Android, "Abrir no Chrome" leva `passe` (código da pessoa e do roteiro) e lá aparece "Seu roteiro está pronto · Baixar PDF". O `passe` sai do endereço ao chegar. Botão de PDF também no fim do último dia.
+- **Hubs das cidades:** botão para montar o roteiro no topo, com visita e clique medidos.
+- **Medição:** `pdf` só conta quando a impressão abre; cartões do formulário (`f-*`, só o nome do cartão); saídas do Instagram; roteiros sem código à parte no `/admin`. Migração `0032_form_cards.sql`, a rodar antes do Worker.
+- **Previsão do tempo no Resumo:** a lista estourava a largura no celular (12 a 51 px) quando a previsão carregava, erro antigo e intermitente no `qa:layout`. Agora o texto quebra linha (`.forecastList`).
+- **`qa:journey`:** 90 de 94, com 5 checagens novas; as 4 falhas (Personalizar e Desfazer) já eram conhecidas.
+
 ### 26/12/2026 (7): Turnstile no cadastro de negócios
 
 - **No formulário de `/cadastre-seu-negocio`:** o `/api/negocio` só grava e só manda e-mail com um token Turnstile válido (hostname e action conferidos). O script da Cloudflare carrega no primeiro toque no formulário, nunca na carga da página, então LCP e CLS não mudam. O token é pedido no "Enviar". Desenho em `docs/desenho-cadastro-negocios.md`; privacidade atualizada (`REVIEWED.privacidade` = 26/12).

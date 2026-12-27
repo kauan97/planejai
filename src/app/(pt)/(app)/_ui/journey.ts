@@ -15,7 +15,7 @@ const FLUSH_MS = 8_000;
 /** A tab that runs away (a stuck loop) stops sending. */
 export const TAB_MAX = 400;
 /** Keys never sent, whatever the page: pregnancy is sensitive (CLAUDE.md) and the rest is noise. */
-export const DROP_KEYS = ["gest", "interno", "lang"];
+export const DROP_KEYS = ["gest", "interno", "lang", "passe"];
 /** Pregnancy in any visible text (the "🤰 Gestante" chip, the trip tags): never recorded (audit, 24/12/2026). */
 export const SENSITIVE_TEXT = /gestant|gr[aá]vid|gravidez|embaraz|pregnan|🤰/i;
 
@@ -100,7 +100,7 @@ export function journey(k: JourneyKind, fields: Omit<JourneyEvent, "k" | "t" | "
 }
 
 /** Funnel events worth a line of their own (the PDF really opened, a booking click with its program). */
-const MARKS: ReadonlySet<TrackEvent> = new Set(["sugestoes", "escolha", "pdf", "pdf-app", "compartilhar", "salvar", "reserva", "whatsapp", "personalizar", "dia-leve", "ritmo-normal", "dica", "guia"]);
+const MARKS: ReadonlySet<TrackEvent> = new Set(["sugestoes", "escolha", "pdf", "pdf-app", "compartilhar", "salvar", "reserva", "whatsapp", "personalizar", "dia-leve", "ritmo-normal", "dica", "guia", "abrir-chrome", "copiar-link"]);
 trackHooks.push((event, detail) => {
   if (MARKS.has(event)) journey("marco", { d: detail ? `${event}:${detail}` : event });
 });

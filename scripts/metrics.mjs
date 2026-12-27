@@ -20,13 +20,13 @@ const brDayAgo = (i) => new Date(Date.now() - 3 * 3600_000 - i * 86_400_000).toI
 const first7 = brDayAgo(6);
 const loads = new Map(run(`SELECT day, SUM(n) AS n FROM vitals WHERE metric = 'TTFB' AND day >= '${first7}' GROUP BY day`).map((r) => [r.day, r.n]));
 const daily = new Map(run(`SELECT day, SUM(CASE WHEN event='inicio' THEN n END) AS inicio, SUM(CASE WHEN event IN ('pdf','compartilhar') THEN n END) AS acao FROM events WHERE day >= '${first7}' GROUP BY day`).map((r) => [r.day, r]));
-// People (23/12/2026): COALESCE(visitante, id) = the 30-day visitor code, or the trip itself before the code existed.
-const PERSON = "COALESCE(visitante, id)";
+// People (26/12/2026): the 30-day visitor code; itineraries without one are shown apart, never as people.
+const PERSON = "visitante";
 let tripsDay = new Map();
 let people7 = null;
 try {
   tripsDay = new Map(run(`SELECT date(created_hour || ':00:00', '-3 hours') AS day, COUNT(*) AS n, COUNT(DISTINCT ${PERSON}) AS p FROM trips WHERE created_hour >= strftime('%Y-%m-%dT%H', 'now', '-8 day') GROUP BY day`).map((r) => [r.day, r]));
-  [people7] = run(`SELECT COUNT(*) AS n, COUNT(DISTINCT ${PERSON}) AS p, COUNT(DISTINCT CASE WHEN pdf_at IS NOT NULL OR shared_at IS NOT NULL THEN ${PERSON} END) AS kept FROM trips WHERE created_hour >= '${first7}T03'`);
+  [people7] = run(`SELECT COUNT(*) AS n, COUNT(*) - COUNT(visitante) AS sem, COUNT(DISTINCT ${PERSON}) AS p, COUNT(DISTINCT CASE WHEN pdf_at IS NOT NULL OR shared_at IS NOT NULL THEN ${PERSON} END) AS kept FROM trips WHERE created_hour >= '${first7}T03'`);
 } catch {
   console.log("\n(trips.visitante ainda não existe neste banco: rode as migrations)");
 }
@@ -38,7 +38,7 @@ for (let i = 6; i >= 0; i--) {
   const t = tripsDay.get(day);
   console.log(`${day}  ${String(loads.get(day) ?? 0).padStart(7)}  ${String(d?.inicio ?? 0).padStart(6)}  ${String(t?.n ?? 0).padStart(8)}  ${String(t?.p ?? 0).padStart(7)}  ${String(d?.acao ?? 0).padStart(12)}${i === 0 ? "  (hoje, parcial)" : ""}`);
 }
-if (people7) console.log(`7 dias: ${people7.n} roteiros de ${people7.p} pessoas (cada pessoa uma vez na semana); ${people7.kept} pessoas baixaram ou compartilharam (${pct(people7.kept, people7.p)}).`);
+if (people7) console.log(`7 dias: ${people7.n - people7.sem} roteiros de ${people7.p} pessoas (cada pessoa uma vez na semana)${people7.sem ? `, mais ${people7.sem} sem código de visitante` : ""}; ${people7.kept} pessoas baixaram ou compartilharam (${pct(people7.kept, people7.p)}).`);
 
 console.log("\nÚltimos 28 dias, por origem (via):");
 for (const r of run(`SELECT via, SUM(CASE WHEN event='inicio' THEN n END) AS inicio, SUM(CASE WHEN event='roteiro' THEN n END) AS roteiro, SUM(CASE WHEN event IN ('pdf','compartilhar') THEN n END) AS pdf_compart FROM events WHERE day >= date('now','-28 day') GROUP BY via ORDER BY roteiro DESC`))
@@ -121,7 +121,7 @@ else for (const r of businesses) console.log(`  ${r.via.padEnd(24)} ${r.n}`);
 
 // Registered lodgings' cards (event "cadastrada", 24/12/2026, docs/desenho-hospedagem-cadastrada.md): how often each card
 // was shown (once per tab and trip) and which button was tapped. The number to tell the owner.
-const stays = run(`SELECT detail, SUM(n) AS n FROM clicks WHERE detail GLOB '*-exibida' OR detail GLOB '*-whatsapp' OR detail GLOB '*-anuncio' OR detail GLOB '*-ficar' GROUP BY detail`).filter((r) => !/^(hospedagem|voo|onibus|passeio|carro|esim|seguro)-/.test(r.detail));
+const stays = run(`SELECT detail, SUM(n) AS n FROM clicks WHERE detail GLOB '*-exibida' OR detail GLOB '*-whatsapp' OR detail GLOB '*-anuncio' OR detail GLOB '*-ficar' GROUP BY detail`).filter((r) => !/^(hospedagem|voo|onibus|passeio|carro|esim|seguro|guia)-/.test(r.detail));
 const stays28 = new Map(run(`SELECT detail, SUM(n) AS n FROM clicks WHERE day >= date('now','-28 day') AND (detail GLOB '*-exibida' OR detail GLOB '*-whatsapp' OR detail GLOB '*-anuncio' OR detail GLOB '*-ficar') GROUP BY detail`).map((r) => [r.detail, r.n]));
 console.log("\nHospedagens cadastradas (28 dias | desde o início): exibida, WhatsApp, anúncio, \"Vou ficar aqui\"");
 const byStay = new Map();

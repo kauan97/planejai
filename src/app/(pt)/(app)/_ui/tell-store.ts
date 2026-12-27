@@ -6,6 +6,8 @@
 export type TellSummary = { chips: string[]; outside: string[]; kidsWithoutAge: number; originAsked: string | null; originFound: string | null; unused?: string[];
   /** Nothing about when (no month, window, long weekend or date): the "Entendi" card offers the dates (08/12/2026). */
   noDates?: boolean;
+  /** All the children: those of the text, then those the form was sent with. */
+  kids?: number;
 };
 
 const KEY = "planejai:entendi";
@@ -25,6 +27,15 @@ export function readTell(): TellSummary | null {
   } catch {
     return null;
   }
+}
+
+/** How many children the form still owes an age: those of the text beyond the ages the address already has. */
+export const kidsOwed = (tell: TellSummary | null, ages: number): number => Math.max(0, Math.min(8, tell?.kids ?? 0) - ages);
+
+/** The form was sent with these children, all with an age: the card stops asking, and coming back keeps their number. */
+export function settleKids(kids: number): void {
+  const tell = readTell();
+  if (tell) saveTell({ ...tell, kids, kidsWithoutAge: 0 });
 }
 
 export function clearTell(): void {

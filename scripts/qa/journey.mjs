@@ -140,6 +140,52 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: !card && !(await b.ev(`location.search.includes("de=4106902")`)), detail: `cartão ${card} · ${await b.ev("location.search")}` };
   });
 
+  // 26/12: the essentials (where, from, who, when) come first; "Continuar" stays at hand from the optional part on, and a
+  // child's age is asked, never presumed.
+  await b.ev(`sessionStorage.removeItem("planejai:form-seen")`);
+  await b.go("/planejar?destino=florianopolis&dias=4");
+  await b.until(`!!document.querySelector("[aria-labelledby=quando]")`, 20000);
+  await wait(1200);
+  const barAt = `getComputedStyle(document.querySelector("form button[type=submit]").parentElement).position`;
+  const extrasTitle = `[...document.querySelectorAll("form h2")].find((x) => /mais a sua cara/.test(x.textContent))`;
+  await check(b, "Formulário: Continuar solto só depois do essencial", async () => {
+    const before = await b.ev(barAt);
+    await b.ev(`${extrasTitle}.scrollIntoView({ block: "center", behavior: "instant" })`);
+    await b.until(`${barAt} === "sticky"`, 5000);
+    const after = await b.ev(barAt);
+    return { ok: before === "static" && after === "sticky", detail: `${before} → ${after}` };
+  });
+  await check(b, "Formulário: criança sem idade segura o Continuar e aponta o campo", async () => {
+    await b.ev(`document.querySelector("[aria-labelledby=quem-vai] button[aria-label='Mais Crianças']").click()`);
+    await b.until(`!!document.querySelector("#idade-0")`, 5000);
+    const empty = await b.ev(`document.querySelector("#idade-0").value === ""`);
+    await b.ev(`document.querySelector("form button[type=submit]").click()`);
+    await wait(900);
+    const held = await b.ev(`!location.search.includes("passo=1") && document.activeElement?.id === "idade-0" && document.querySelector("#falta-idade").textContent.length > 0`);
+    return { ok: empty && held, detail: `vazio ${empty} · segurou ${held}` };
+  });
+  await check(b, "Formulário: com a idade escolhida, segue para as perguntas", async () => {
+    await b.ev(`(() => { const x = document.querySelector("#idade-0"); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(x, "7"); x.dispatchEvent(new Event("change", { bubbles: true })); })()`);
+    await wait(300);
+    await b.ev(`document.querySelector("form button[type=submit]").click()`);
+    await b.until(`location.search.includes("passo=1")`, 15000);
+    return { ok: await b.ev(`new URLSearchParams(location.search).get("criancas") === "7"`), detail: await b.ev("location.search") };
+  });
+  await b.go("/planejar/sugestoes?destino=florianopolis&de=4106902&dias=4&mes=1&adultos=2&criancas=5,9&categoria=conforto");
+  await b.until(`!!document.querySelector("a[href*='#quem']")`, 20000);
+  await check(b, "Sugestões: quem vai e Mudar, que volta ao cartão Quem vai", async () => {
+    await b.ev(`document.querySelector("a[href*='#quem']").click()`);
+    await b.until(`!!document.querySelector("#idade-1")`, 20000);
+    await wait(1500);
+    const top = await b.ev(`Math.round(document.querySelector("[aria-labelledby=quem-vai]").getBoundingClientRect().top)`);
+    return { ok: top >= 0 && top < 300, detail: `cartão a ${top}px do topo` };
+  });
+  await b.go("/destinos/florianopolis");
+  await check(b, "Cidade: Montar roteiro logo depois da introdução", async () => {
+    const top = await b.ev(`(() => { const a = [...document.querySelectorAll("main a, article a")].find((x) => /^Montar roteiro em/.test(x.textContent.trim())); return a ? Math.round(a.getBoundingClientRect().top + scrollY) : -1; })()`);
+    return { ok: top > 0 && top < 860 * 2, detail: `a ${top}px do topo` };
+  });
+
   // 08/12: nothing about dates in the text: the "Entendi" never names a month and always offers the dates.
   await b.go("/");
   await b.ev(setField("textarea", "Vamos em 4 pessoas para Bombinhas"));

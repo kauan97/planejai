@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { DESTINATIONS, LISTED_IDS } from "@/data/destinations";
 import { useI18n } from "@/i18n/context";
 import { readTell, type TellSummary } from "../_ui/tell-store";
-import { DATES_ANCHOR } from "./Planner";
+import { DATES_ANCHOR } from "./anchors";
 import s from "../prototipo.module.css";
 
 /**

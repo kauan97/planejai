@@ -12,6 +12,6 @@ describe("shareQuery: one shape for every shared link", () => {
     expect(shareQuery("dias=5&destino=urubici&ver=1&via=pdf")).toBe(shareQuery("destino=urubici&dias=5"));
   });
   it("drops this device's and campaign keys", () => {
-    expect(shareQuery("destino=bombinhas&salva=abc&utm_source=x&lang=es")).toBe("destino=bombinhas&ver=1");
+    expect(shareQuery("destino=bombinhas&salva=abc&passe=abcdef123456.lxk1a2b3.trip12345678&utm_source=x&lang=es")).toBe("destino=bombinhas&ver=1");
   });
 });
