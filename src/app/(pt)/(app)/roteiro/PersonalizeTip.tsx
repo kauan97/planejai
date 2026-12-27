@@ -10,6 +10,8 @@ import { TOUR_KEY } from "./RoteiroTour";
 /** Seen once per device. (The dot on the button follows the answers in the card: TuneToggle.) */
 const SEEN_KEY = "planejai:dica-personalizar";
 const HIDE_AFTER_MS = 12_000;
+/** The page stopped: the glide back to the top after "Pular" passes by the days, and that is not reading them. */
+const SETTLED_MS = 150;
 
 const read = (key: string) => {
   try {
@@ -60,9 +62,8 @@ export function PersonalizeTip({
     }
     // Who came from "Abrir no Chrome" came for the PDF: one offer at a time.
     if (busy || read(SEEN_KEY) !== null || arrivedWithPass()) return;
-    let frame = 0;
+    let timer = 0;
     const check = () => {
-      frame = 0;
       // Read now, not on mount: the tour may have been skipped a moment ago. A toast on screen goes first.
       if (read(TOUR_KEY) === null || !readDayOne() || document.querySelector(`.${s.swapToast}`)) return;
       window.removeEventListener("scroll", onScroll);
@@ -72,11 +73,12 @@ export function PersonalizeTip({
       track("dica", destino, "personalizar");
     };
     const onScroll = () => {
-      frame ||= requestAnimationFrame(check);
+      window.clearTimeout(timer);
+      timer = window.setTimeout(check, SETTLED_MS);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
     };
   }, [open, busy, destino]);

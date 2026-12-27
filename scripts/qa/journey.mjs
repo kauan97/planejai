@@ -300,39 +300,64 @@ const ITINERARY = "/roteiro?de=4205407&dias=4&destino=florianopolis";
     return { ok: /Hercílio/.test(chips) && /Jurerê/.test(chips), detail: chips };
   });
   await b.go(`${ITINERARY}&quero=bairro-jurere,ponte-hercilio-luz`);
-  // First itinerary on this device: the spotlight tour (7 steps, the owl in a balloon) opens by itself; the light
-  // moves over each part, step 6 opens the "Editar" menu, "Pular" closes it and it does not come back; "Ajuda" reopens it.
+  // First itinerary on this device: the short spotlight tour (Trocar, Personalizar, Baixar PDF; 27/12/2026) opens by
+  // itself; "Pular" closes it and it does not come back. "Ajuda" opens the whole one, whose "Trocar ou editar" opens the menu.
   const card = `document.querySelector("[class*=tourCard]")`;
   const next = `[...${card}.querySelectorAll("button")].pop().click()`;
   let tourShift = null;
-  await check(b, "Tour do roteiro: spotlight (5 passos no celular, 6 no desktop), menu aberto em Trocar ou editar, Pular fecha, volta ao topo e Ajuda reabre", async () => {
-    const opened = await b.until(`/Passo 1 de [56]/.test(${card}?.innerText ?? "")`, 20000);
+  const press = (label) => b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "${label}")?.click()`);
+  // The light is around the element and the balloon does not cover it.
+  const litOver = (find) => b.ev(`(() => { const h = document.querySelector("[class*=tourHole]").getBoundingClientRect(); const t = (${find})?.getBoundingClientRect(); const c = document.querySelector("[class*=tourBubble]").getBoundingClientRect(); if (!t) return false; const around = h.left <= t.left && h.right >= t.right && h.top <= t.top && h.bottom >= Math.min(t.bottom, innerHeight - 4); const covered = c.left < t.right && c.right > t.left && c.top < t.bottom && c.bottom > t.top; return around && !covered; })()`);
+  // The lit "Baixar PDF" takes the tap (the page's other parts do not).
+  const pdfTaps = () => b.ev(`(() => { const r = document.querySelector('[data-tour="pdf"]').getBoundingClientRect(); return !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)?.closest('[data-tour="pdf"]'); })()`);
+  const isFinal = `/Passo (\\d) de \\1/.test(${card}.innerText) && !!document.querySelector("[class*=tourHole][data-final]")`;
+  await check(b, "Tour da 1ª visita: 3 passos (Trocar, Personalizar, Baixar PDF), luz em cada um, Pular fecha e volta ao topo", async () => {
+    const opened = await b.until(`/Passo 1 de 3/.test(${card}?.innerText ?? "")`, 20000);
     await wait(1200);
     await b.shot("roteiro-tour-1");
-    const lit = await b.ev(`(() => { const h = document.querySelector("[class*=tourHole]").getBoundingClientRect(); const t = document.getElementById("personalizar-botao").getBoundingClientRect(); return h.left <= t.left && h.right >= t.right && h.top <= t.top && h.bottom >= t.bottom; })()`);
-    for (let i = 0; i < 6 && !(await b.ev(`/Trocar ou editar/.test(${card}.innerText)`)); i++) {
+    const swap = await litOver(`[...document.querySelectorAll('[data-tour="swap"]')].find((x) => x.offsetWidth)`);
+    await b.ev(next);
+    await wait(1400);
+    await b.shot("roteiro-tour-2");
+    const personalize = await litOver(`document.getElementById("personalizar-botao")`);
+    await b.ev(next);
+    await wait(1400);
+    await b.shot("roteiro-tour-pdf");
+    const pdf = (await litOver(`document.querySelector('[data-tour="pdf"]')`)) && (await pdfTaps());
+    const final = await b.ev(isFinal);
+    await press("Voltar");
+    await wait(600);
+    await press("Pular");
+    const closed = await b.until(`!document.querySelector("[class*=tourCard]")`);
+    const top = await b.until(`window.scrollY < 4`, 3000);
+    const seen = await b.ev(`localStorage.getItem("planejai:tour-roteiro") === "1"`);
+    return { ok: opened && swap && personalize && pdf && final && closed && top && seen, detail: JSON.stringify({ opened, swap, personalize, pdf, final, closed, top, seen }) };
+  });
+  await check(b, "Tour pelo Ajuda: completo (6 passos no celular, 7 no desktop), menu aberto em Trocar ou editar, fim em Hora de reservar", async () => {
+    await b.ev(`[...document.querySelectorAll("button")].find((x) => /^Ajuda$/.test(x.textContent.trim()))?.click()`);
+    const opened = await b.until(`/Passo 1 de [67]/.test(${card}?.innerText ?? "")`);
+    await wait(1200);
+    for (let i = 0; i < 7 && !(await b.ev(`/Trocar ou editar/.test(${card}.innerText)`)); i++) {
       await b.ev(next);
       await wait(1400);
     }
     const menu = await b.until(`/Trocar ou editar/.test(${card}.innerText) && !!document.querySelector("[data-tour-menu][open]")`);
     await b.shot("roteiro-tour-menu");
     await b.ev(next);
-    const final = await b.until(`/Passo (\\d) de \\1/.test(${card}.innerText) && !!document.querySelector("[class*=tourHole][data-final]")`);
+    await wait(1400);
+    const pdf = (await litOver(`document.querySelector('[data-tour="pdf"]')`)) && (await pdfTaps());
+    await b.ev(next);
+    const final = await b.until(isFinal);
     await wait(1200);
     await b.shot("roteiro-tour-reservar");
     // 13/12: the light and the balloon move by transform; by top/left each step was a layout shift (CLS 1.37).
     tourShift = await b.ev(`new Promise((done) => { let sum = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput && e.sources.some((x) => /tour/.test(x.node?.className ?? ""))) sum += e.value; }).observe({ type: "layout-shift", buffered: true }); setTimeout(() => done(sum), 300); })`);
-    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Voltar")?.click()`);
+    await press("Voltar");
     await wait(600);
-    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Pular")?.click()`);
+    await press("Pular");
     const closed = await b.until(`!document.querySelector("[class*=tourCard]") && !document.querySelector("[data-tour-menu][open]")`);
     const top = await b.until(`window.scrollY < 4`, 3000);
-    const seen = await b.ev(`localStorage.getItem("planejai:tour-roteiro") === "1"`);
-    await b.ev(`[...document.querySelectorAll("button")].find((x) => /^Ajuda$/.test(x.textContent.trim()))?.click()`);
-    const reopened = await b.until(`/Passo 1 de [56]/.test(${card}?.innerText ?? "")`);
-    await b.ev(`[...${card}.querySelectorAll("button")].find((x) => x.textContent.trim() === "Pular")?.click()`);
-    await b.until(`!document.querySelector("[class*=tourCard]")`);
-    return { ok: opened && lit && menu && final && closed && top && seen && reopened, detail: JSON.stringify({ opened, lit, menu, final, closed, top, seen, reopened }) };
+    return { ok: opened && menu && pdf && final && closed && top, detail: JSON.stringify({ opened, menu, pdf, final, closed, top }) };
   });
   await check(b, "Tour do roteiro: luz e balão andam sem salto de layout", async () => ({ ok: typeof tourShift === "number" && tourShift <= 0.1, detail: `CLS do tour ${tourShift?.toFixed?.(3)}` }));
   await check(b, "Dica do Personalizar: quem pulou o tour a vê depois do dia 1, uma vez, e ela abre o cartão", async () => {

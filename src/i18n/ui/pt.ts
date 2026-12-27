@@ -774,6 +774,8 @@ export const ui = {
   tour: {
     /** The owl speaks (tech lead, 07/12/2026); copy by product-critic. Order fixed by the tech lead. */
     steps: {
+      swap: { title: "Não curtiu? Troque", body: "Este botão põe outra opção perto no lugar da parada. Em Editar, você muda o horário ou deixa livre." },
+      pdf: { title: "Leve o roteiro com você", body: "Baixe tudo em PDF e abra sem internet durante a viagem. É grátis e sem cadastro." },
       personalize: { title: "Ajuste do seu jeito", body: "Mude orçamento, ritmo, comida e o que incluir. Eu refaço o roteiro na hora; trocas feitas à mão voltam ao padrão." },
       summary: { title: "Resumo da viagem", body: "Datas, quem vai, onde vocês ficam e quanto deve custar, no total e por pessoa. Em “Por que essas datas?” eu conto a escolha." },
       summaryNoDates: { title: "Resumo da viagem", body: "Datas, quem vai, onde vocês ficam e quanto deve custar, no total e por pessoa. Dá para salvar a viagem aqui." },
@@ -787,6 +789,8 @@ export const ui = {
       `Marque o que falta reservar e o que você já tem: ${what.length > 1 ? `${what.slice(0, -1).join(", ")} e ${what[what.length - 1]}` : what[0]}. Cada item traz a busca já preenchida.`,
     bookWhat: { hospedagem: "hospedagem", voo: "passagem aérea", onibus: "passagem de ônibus", carro: "aluguel de carro", esim: "chip de celular (eSIM)" },
     bookPartner: "Reserve pelos links do Roteiro SC: você paga o mesmo preço e ajuda a manter o app grátis.",
+    /** Only on the first visit's short tour. */
+    more: "O resto da tela está em Ajuda (?).",
     finalBadge: "Etapa final",
     owl: "A coruja do Roteiro SC",
     progress: (n: number, total: number) => `Passo ${n} de ${total}`,

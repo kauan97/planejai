@@ -2,9 +2,10 @@
 
 /**
  * First-visit tour of the itinerary as a spotlight (tech lead, 07/12/2026): the page goes dark and a light ring
- * moves over each part while the owl explains it in a speech balloon. Fixed order: Personalizar, Resumo, Mapa,
- * the first sight of day 1, its "Trocar", its "Editar" (the menu opens during the step) and "Reservar sua viagem",
- * which gets an orange ring. Design by ux-critic, copy by product-critic.
+ * moves over each part while the owl explains it in a speech balloon. Two lengths (tech lead, 27/12/2026: 6 of 10
+ * skipped the long one): by itself on the first itinerary, three steps (Trocar, Personalizar, Baixar PDF); from
+ * "Ajuda", the whole screen (Personalizar, Resumo, Mapa, the first stop, its "Trocar" and "Editar" with the menu
+ * open, Baixar PDF and "Reservar sua viagem"). The last step gets an orange ring.
  *
  * Targets are marked in ItineraryView with `data-tour` (plus #personalizar-botao); a step whose target is missing or
  * hidden (no booking list on a shared link…) is skipped and the count follows. The overlay blocks every tap on the
@@ -34,15 +35,19 @@ const TIP_KEY = "planejai:dica-personalizar";
 export const BOOK_SHINE_EVENT = "planejai:book-shine";
 export const TOUR_MENU_EVENT = "planejai:tour-menu";
 
-export const STEP_IDS = [
+/** First visit: what most people need, nothing else. */
+export const FIRST_STEPS = ["swap", "personalize", "pdf"] as const;
+/** From "Ajuda": the whole screen. */
+export const FULL_STEPS = [
   "personalize",
   "summary",
   "map",
   "stop",
   "menu",
+  "pdf",
   "book",
 ] as const;
-export type TourStep = (typeof STEP_IDS)[number];
+export type TourStep = (typeof FIRST_STEPS | typeof FULL_STEPS)[number];
 
 export const tourSeen = () => {
   try {
@@ -214,12 +219,15 @@ type Place = {
 
 export function RoteiroTour({
   open,
+  full,
   onClose,
   onPrepare,
   partner,
   bookKinds,
 }: {
   open: boolean;
+  /** Opened from "Ajuda": every step, not only the first visit's three. */
+  full: boolean;
   onClose: () => void;
   /** Called before a step is measured (on phones: open the stop's day). */
   onPrepare: (step: TourStep) => void;
@@ -244,9 +252,9 @@ export function RoteiroTour({
 
   const step = steps[index];
   const last = index === steps.length - 1;
-  /** Room the phone balloon takes at the bottom (the lit box stops above it). */
-  const reserve = () =>
-    isPhone() ? (balloon.current?.offsetHeight ?? 230) + 20 : 0;
+  /** Room the phone balloon takes at the bottom (the lit box stops above it). On the PDF step it goes to the top. */
+  const reserve = (current: TourStep) =>
+    isPhone() && current !== "pdf" ? (balloon.current?.offsetHeight ?? 230) + 20 : 0;
 
   // Open: the steps that have a target now. Closing always folds the tour's menu back.
   useEffect(() => {
@@ -255,7 +263,7 @@ export function RoteiroTour({
     setPhone(isPhone());
     // Phones: the map is behind a "Mapa" button, so its step is left out (tech lead, 07/12/2026).
     setSteps(
-      STEP_IDS.filter((id) => present(id) && !(id === "map" && isPhone())),
+      (full ? FULL_STEPS : FIRST_STEPS).filter((id) => present(id) && !(id === "map" && isPhone())),
     );
     // Seen as soon as it shows: closing the app halfway must not bring it back on the next itinerary.
     markSeen();
@@ -303,8 +311,9 @@ export function RoteiroTour({
         top: Math.max(16, Math.min(b.y, vh - bh - 16)),
         left: b.x - bw - 24,
       });
-    // Left column (trip card, booking list): beside it, so the balloon never hides what comes next.
-    else if (b.x + b.w / 2 < vw * 0.4 && b.x + b.w + 24 + bw <= vw - 16)
+    // Left column (trip card, booking list): beside it, so the balloon never hides what comes next. Not
+    // Personalizar: beside it is "Ajuda", which the last step points to.
+    else if (current !== "personalize" && b.x + b.w / 2 < vw * 0.4 && b.x + b.w + 24 + bw <= vw - 16)
       setPlace({
         side: "right",
         top: Math.max(16, Math.min(b.y + 24, vh - bh - 16)),
@@ -330,7 +339,7 @@ export function RoteiroTour({
     (current: TourStep) => {
       const el = targetOf(current);
       if (!el) return;
-      const b = measure(current, el, reserve());
+      const b = measure(current, el, reserve(current));
       setBox(b);
       placeBalloon(b, current);
     },
@@ -359,6 +368,8 @@ export function RoteiroTour({
           setSteps((list) => list.filter((x) => x !== step));
           return Promise.reject(new Error("skip"));
         }
+        // The PDF bar is always on screen: nothing to scroll.
+        if (step === "pdf") return;
         // Inside a scrolling column (the sticky left column on desktop holds "Reservar sua viagem"): bring it
         // into that column's view first.
         for (
@@ -380,7 +391,7 @@ export function RoteiroTour({
         // The menu opens below its button: leave room for it in the scroll.
         return bringIntoView(
           el,
-          reserve(),
+          reserve(step),
           step === "menu" ? Math.min(540, window.innerHeight * 0.6) : 0,
         );
       })
@@ -447,7 +458,8 @@ export function RoteiroTour({
     };
   }, [open]);
 
-  // Keep the light on its target when the page moves under it (rotation, the map loading late).
+  // Keep the light on its target when the page moves under it (rotation, the map or the day's weather line
+  // loading late: a line added above moves the target without resizing it, so the page's own height is watched too).
   useEffect(() => {
     if (!open || !step) return;
     let frame = 0;
@@ -458,13 +470,14 @@ export function RoteiroTour({
     window.addEventListener("scroll", again, { passive: true });
     window.addEventListener("resize", again);
     const el = targetOf(step);
-    const ro = el ? new ResizeObserver(again) : null;
-    if (el) ro!.observe(el);
+    const ro = new ResizeObserver(again);
+    if (el) ro.observe(el);
+    ro.observe(document.body);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", again);
       window.removeEventListener("resize", again);
-      ro?.disconnect();
+      ro.disconnect();
     };
   }, [open, step, light]);
 
@@ -494,6 +507,18 @@ export function RoteiroTour({
     },
     [onClose],
   );
+  // The lit "Baixar PDF" works: tapping it closes the tour (as completed) and the button does its job.
+  useEffect(() => {
+    if (!open || step !== "pdf") return;
+    const el = targetOf("pdf");
+    const used = () => {
+      run.current++;
+      markSeen(true);
+      onClose();
+    };
+    el?.addEventListener("click", used);
+    return () => el?.removeEventListener("click", used);
+  }, [open, step, onClose]);
   const go = (to: number) => {
     if (to >= 0 && to < steps.length) setIndex(to);
   };
@@ -511,19 +536,20 @@ export function RoteiroTour({
           body: T.bookBody(bookKinds.map((k) => T.bookWhat[k])),
         }
       : stepCopy;
-  const final = step === "book";
+  // The closing step: "Baixar PDF" on the first visit, "Reservar sua viagem" from "Ajuda" (the PDF when nothing to book).
+  const final = last && (step === "book" || step === "pdf");
   const floating = place.side !== "sheet-top" && place.side !== "sheet-bottom";
   return (
     <div className={`${s.tourLayer} ${s.noPrint}`}>
-      {/* Blocks every tap on the page, the lit target included: the balloon is the only thing to press. */}
+      {/* Blocks every tap on the page, the lit target included, except the map and "Baixar PDF". */}
       <div
         className={s.tourBlock}
         aria-hidden
         onClick={() => heading.current?.focus({ preventScroll: true })}
         style={
-          step === "map" && box
+          (step === "map" || step === "pdf") && box
             ? {
-                // The map stays usable inside the light: a hole in the blocker (even-odd path).
+                // The target stays usable inside the light: a hole in the blocker (even-odd path).
                 clipPath: `path(evenodd, "M0 0H${window.innerWidth}V${window.innerHeight}H0Z M${box.x} ${box.y}h${box.w}v${box.h}h${-box.w}Z")`,
               }
             : undefined
@@ -613,7 +639,8 @@ export function RoteiroTour({
           </h2>
           <div id={bodyId} className={s.tourBody}>
             <p>{copy.body}</p>
-            {final && partner && (
+            {final && !full && <p>{T.more}</p>}
+            {step === "book" && partner && (
               <p className={s.tourPartner}>{T.bookPartner}</p>
             )}
           </div>
@@ -649,11 +676,11 @@ export function RoteiroTour({
               <button
                 type="button"
                 className={`${s.btn} ${s.tourBtn} ${final ? s.tourCta : ""}`}
-                onClick={() => (last ? finish(final, true) : go(index + 1))}
+                onClick={() => (last ? finish(step === "book", true) : go(index + 1))}
               >
                 {last
                   ? final
-                    ? phone
+                    ? phone || step !== "book"
                       ? T.doneTop
                       : T.done
                     : T.close

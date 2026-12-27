@@ -1,6 +1,6 @@
 # Desenho: melhorias do funil a partir dos dados de uso
 
-**Estado (27/12/2026): lote 1 (itens 1 a 4) no ar (versão 675ddcfa, migração 0032 aplicada).** Do lote 2, 5a, 5b, 5c e 5f estão no ar desde 27/12 (migração 0033); 5d (tour) espera a decisão do tech lead e 5e espera ~100 visitas medidas.
+**Estado (27/12/2026): lote 1 (itens 1 a 4) no ar (versão 675ddcfa, migração 0032 aplicada).** Do lote 2, 5a, 5b, 5c, 5d e 5f estão no ar desde 27/12 (migração 0033); 5e espera ~100 visitas medidas.
 
 ## Evidência
 
@@ -68,7 +68,7 @@ Base: 53 roteiros, ~36 pessoas estimadas. A jornada detalhada só existe desde 2
 - **5a. Versão econômica:** para quem escolheu Econômico ou Mochileiro, a versão mais barata aparece em 1º, com a diferença em reais. Só muda a ordem na tela (`SugestoesView.tsx`), não o motor. `versao-N` é a posição na tela, então o evento passa a dizer também se era a mais barata. **Ajuste da revisão (27/12):** a versão barata de quem pede Econômico é a de Mochileiro (hostel ou camping), então o cartão diz o que muda ("Hospedagem em hostel ou camping e refeições mais simples"). Com criança, gestante, idoso ou mobilidade reduzida ela não vai para o 1º lugar: fica onde estava, com o selo "A mais barata". `-barata` só marca quando a diferença aparece no preço. **Como avaliar:** `npm run metrics`, bloco "Roteiros Econômico e Mochileiro, por semana"; o que decide é o PDF, não o clique. `trips.versao` é o número do motor (3 = a versão barata), não a posição na tela.
 - **5b. "Jantar e cama":** a opção apaga as outras sem avisar. Ganha o texto "só isso, sem programa à noite" e fica separada das demais (`quiz.ts` e a tela do quiz).
 - **5c. Personalizar:** quem pula o tour hoje nunca vê a dica do Personalizar, porque pular marca as duas como vistas. As marcas ficam separadas, e a dica aparece depois que a pessoa rola o 1º dia. No desktop ela fica no canto da janela, porque em cima da barra cobria "Reservar sua viagem". Some em 12 s ou depois de uma tela de rolagem.
-- **5d. Tour:** de 6 passos para 3 (trocar parada, personalizar, baixar PDF), com o restante no "?" do roteiro. **Revê a sua ordem fixada do tour.**
+- **5d. Tour:** de 6 passos para 3 (trocar parada, personalizar, baixar PDF), com o restante no "?" do roteiro. **Feito em 27/12, com o ok do tech lead:** a 1ª visita mostra os 3; o "Ajuda" abre o completo (6 passos no celular, 7 no desktop), agora com o PDF antes de "Hora de reservar".
 - **5e. Guias:** botão para montar o roteiro no meio do texto, só nos guias em que `meio` for bem maior que `fim`. Espera ~100 visitas medidas.
 - **5f. INP do `/planejar`** (até 300 ms; meta 200): medir qual toque é lento, com CPU 4x mais lenta, antes de escolher a correção. **Feito (27/12):** o calendário criava um formatador de data por dia e avaliava o mesmo dia várias vezes. O script por toque caiu de 23% a 49% ("1º semestre", de 46 para 23 ms). O tempo total por toque quase não mudou, porque o resto é estilo e pintura: a meta de 200 ms só se confirma com o dado de campo.
 

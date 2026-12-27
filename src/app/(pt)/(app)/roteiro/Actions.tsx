@@ -185,6 +185,7 @@ export function Actions({
       <button
         type="button"
         className={s.btn}
+        data-tour="pdf"
         onClick={printPdf}
         onPointerDown={() => void requestShortCode()}
         onFocus={() => void requestShortCode()}

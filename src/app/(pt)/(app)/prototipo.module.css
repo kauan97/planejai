@@ -9147,7 +9147,7 @@
   pointer-events: none;
 }
 
-/* Swallows every tap on the page (the lit target too): only the balloon answers. */
+/* Swallows every tap on the page (the lit target too, except the map and the PDF button): only the balloon answers. */
 .tourBlock {
   position: fixed;
   inset: 0;

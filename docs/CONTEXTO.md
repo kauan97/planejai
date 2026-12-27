@@ -70,6 +70,17 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 27/12/2026 (7): tour do roteiro em 3 passos
+
+Item 5d do [desenho do funil](desenho-melhorias-funil.md): 6 de cada 10 pessoas pulavam o tour longo.
+
+- **1ª visita:** Trocar (só o botão da 1ª parada), Personalizar e Baixar PDF, este com o anel laranja. O fim volta ao topo, sem levar à reserva. Tocar no "Baixar PDF" aceso já baixa e encerra o tour.
+- **Pelo "Ajuda":** o tour completo (6 passos no celular, 7 no desktop), com o passo do PDF antes de "Hora de reservar" (`FIRST_STEPS` e `FULL_STEPS` em `RoteiroTour.tsx`).
+- **Dois defeitos achados pela jornada e corrigidos:** a luz ficava fora do botão quando a linha do clima carregava depois (o tour agora observa a altura da página); e a subida ao topo depois de "Pular" contava como leitura do dia 1 e gastava a dica do Personalizar (a dica agora espera a rolagem parar por 150 ms).
+- **Jornada:** `qa:journey` cobre os dois tamanhos (96/96).
+- **No ar em 27/12,** sem migração.
+- **Banco conferido:** nenhum teste nosso gravado no D1 de produção entre 26/12 15h e 27/12.
+
 ### 27/12/2026 (6): um vídeo só para as quatro redes
 
 - **Decisão do tech lead:** o usuário é `roteiro_sc` em todas as redes, então reel novo traz só `@roteiro_sc`, sem o ícone do Instagram, e o mesmo arquivo vai para as quatro. Vale para os que ainda não foram criados.

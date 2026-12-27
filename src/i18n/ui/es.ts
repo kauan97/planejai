@@ -766,6 +766,8 @@ export const ui: UiText = {
   },
   tour: {
     steps: {
+      swap: { title: "¿No te convence? Cambiala", body: "Este botón pone otra opción cerca en lugar de esta parada. En Editar podés cambiar el horario o dejarlo libre." },
+      pdf: { title: "Llevate el itinerario", body: "Descargá todo en PDF y abrilo sin internet durante el viaje. Es gratis y sin registro." },
       personalize: { title: "A tu manera", body: "Cambiá presupuesto, ritmo, comida y qué sumar. Rearmo el itinerario al instante; los cambios que hiciste a mano vuelven al original." },
       summary: { title: "Resumen del viaje", body: "Fechas, quiénes van, dónde se quedan y cuánto debería costar, en total y por persona. En “¿Por qué estas fechas?” te cuento la elección." },
       summaryNoDates: { title: "Resumen del viaje", body: "Fechas, quiénes van, dónde se quedan y cuánto debería costar, en total y por persona. Acá podés guardar el viaje." },
@@ -778,6 +780,7 @@ export const ui: UiText = {
       `Marcá lo que falta reservar y lo que ya tenés: ${what.length > 1 ? `${what.slice(0, -1).join(", ")} y ${what[what.length - 1]}` : what[0]}. Cada ítem trae la búsqueda ya completada.`,
     bookWhat: { hospedagem: "alojamiento", voo: "pasaje aéreo", onibus: "pasaje de micro", carro: "alquiler de auto", esim: "chip de celular eSIM" },
     bookPartner: "Reservá por los links del Roteiro SC: pagás el mismo precio y ayudás a que la app siga gratis.",
+    more: "El resto de la pantalla está en Ayuda (?).",
     finalBadge: "Última etapa",
     owl: "La lechuza del Roteiro SC",
     progress: (n: number, total: number) => `Paso ${n} de ${total}`,

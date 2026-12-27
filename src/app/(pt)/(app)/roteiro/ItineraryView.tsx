@@ -1087,6 +1087,8 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
     };
   }, []);
   const [tourOpen, setTourOpen] = useFirstTour(!viewOnly);
+  /** Opened from "Ajuda": the whole tour, not the first visit's three steps. */
+  const [tourFull, setTourFull] = useState(false);
   /** "Alterar orçamento" (Orçamento block) opens the back on the budget field instead of the title. */
   const tuneFocus = useRef<"title" | "budget" | "travel">("title");
   const onTuneTurned = useCallback((face: "front" | "back") => {
@@ -1942,7 +1944,10 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
               <button
                 type="button"
                 className={s.helpBtn}
-                onClick={() => setTourOpen(true)}
+                onClick={() => {
+                  setTourFull(true);
+                  setTourOpen(true);
+                }}
                 aria-label={t.tour.reopen}
                 title={t.tour.reopen}
               >
@@ -3509,13 +3514,14 @@ export const ItineraryView = memo(function ItineraryView({ raw }: { raw: RawSear
       {!viewOnly && (
         <RoteiroTour
           open={tourOpen}
+          full={tourFull}
           onClose={() => setTourOpen(false)}
           partner={anyPartner}
           bookKinds={bookItems.map((x) => x.kind)}
           onPrepare={(step) => {
             // Phones: days 2+ are folded; the tour's stop must be open before it is measured.
             const n = tourStop ? Number(tourStop.split("|")[0]) : null;
-            if ((step === "stop" || step === "menu") && n !== null) openDay(n);
+            if ((step === "stop" || step === "swap" || step === "menu") && n !== null) openDay(n);
           }}
         />
       )}
