@@ -70,6 +70,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 27/12/2026 (2): Facebook no publicador de reels
+
+- **Código:** `src/social/facebook.ts` e `targets.facebook`, com estado próprio, trava contra repetir o post e `social retry <id> facebook`. Página, app publicado e secret `FB_ACCESS_TOKEN` prontos.
+- **Falta provar no 1º envio:** acesso à Página, listagem de reels, capa e link. Detalhe em [desenho-publicacao-instagram.md](desenho-publicacao-instagram.md), "Outras redes".
+
 ### 27/12/2026 (1): reels também no YouTube Shorts; TikTok e Facebook na sequência
 
 - **Decisão do tech lead:** revê o "só Instagram" de 17/12. Teste de 4 semanas com os mesmos reels em outras redes, com uma aprovação só no `/admin`. Desenho e estado de cada rede em [desenho-publicacao-instagram.md](desenho-publicacao-instagram.md), "Outras redes".

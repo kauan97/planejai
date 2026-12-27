@@ -2,6 +2,7 @@
  * Publishes approved posts whose time has come. Pure orchestration over GraphClient: no file access here
  * (queue.ts reads and writes post.json), so the tests drive it with a fake client.
  */
+import { reelUrl, type FacebookClient } from "./facebook";
 import type { GraphClient, RecentMedia } from "./graph";
 import { isVideoFile, targetNames, targetOf, type SocialPost, type SocialStory, type SocialTarget, type TargetName } from "./schema";
 import { shortsUrl, type YoutubeClient } from "./youtube";
@@ -186,6 +187,43 @@ export async function publishYoutube(client: Youtube, download: Download, post: 
       });
     }
     return { kind: already ? "already" : "published", mediaId, permalink: shortsUrl(mediaId), ...(coverError ? { coverError } : {}) };
+  } catch (e) {
+    return { kind: "error", message: e instanceof Error ? e.message : String(e), ...(mediaId ? { mediaId } : {}) };
+  }
+}
+
+type Facebook = Pick<FacebookClient, "recentReels" | "state" | "start" | "upload" | "finish" | "waitPublished" | "setCover">;
+
+export async function publishFacebook(client: Facebook, download: Download, post: SocialPost): Promise<TargetOutcome> {
+  const target = targetOf(post, "facebook");
+  let mediaId = target?.mediaId;
+  try {
+    const videoUrl = post.uploaded?.neutral;
+    if (!target) throw new Error("post sem o texto do Facebook");
+    if (!videoUrl) throw new Error("post sem a URL do vídeo neutro");
+
+    // Same guard as the others. An upload that never got to publishing is invisible, so that one is sent again.
+    mediaId ??= (await client.recentReels()).find((r) => sameCaption(r.description, target.description))?.id;
+    if (mediaId) {
+      const state = await client.state(mediaId);
+      if (state.kind === "running") await client.waitPublished(mediaId);
+      if (state.kind === "running" || state.kind === "published") return { kind: "already", mediaId, permalink: reelUrl(mediaId) };
+    }
+
+    const video = await download(videoUrl);
+    const id = (mediaId = await client.start());
+    await client.upload(id, video);
+    await client.finish(id, { title: target.title, description: target.description, aiLabel: post.aiLabel });
+    await client.waitPublished(id);
+
+    let coverError: string | undefined;
+    if (post.uploaded?.cover) {
+      const cover = post.uploaded.cover;
+      await (async () => client.setCover(id, await download(cover)))().catch((e: unknown) => {
+        coverError = e instanceof Error ? e.message : String(e);
+      });
+    }
+    return { kind: "published", mediaId: id, permalink: reelUrl(id), ...(coverError ? { coverError } : {}) };
   } catch (e) {
     return { kind: "error", message: e instanceof Error ? e.message : String(e), ...(mediaId ? { mediaId } : {}) };
   }

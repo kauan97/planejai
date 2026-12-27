@@ -70,22 +70,24 @@ Uma aprovação no `/admin` vale para todas as redes do post. Teste de 4 semanas
 | --- | --- | --- |
 | YouTube Shorts | Canal ligado em 27/12/2026 | API oficial, grátis (`src/social/youtube.ts`) |
 | TikTok | Falta a conta no Buffer e um vídeo de teste | Buffer grátis: a API própria do TikTok só publica como privado sem auditoria |
-| Facebook | Falta confirmar a Página e o app | Reels da Página pela Graph API, com o app que já existe |
+| Facebook | Página e token prontos em 27/12/2026; falta o 1º envio | Reels da Página pela Graph API, com o app que já existe (`src/social/facebook.ts`) |
 
 **Como funciona:**
-- `post.json` do reel ganha `neutralVideo` (sem o logo do Instagram ao lado do `@roteiro_sc`) e `targets.youtube` com `title` (até 100 caracteres) e `description`. O texto não pode ter `roteirosc.com.br/ig` nem `@roteiro_sc`: o `stage` barra.
-- Cada rede tem estado próprio (`publicado` ou `erro`). A falha de uma não bloqueia nem repete as outras. Para tentar de novo: `npm run social -- retry <id> youtube`, com commit e push do `post.json`.
+- `post.json` do reel ganha `neutralVideo` (sem o logo do Instagram ao lado do `@roteiro_sc`) e `targets.youtube` e/ou `targets.facebook`, cada um com `title` (até 100 caracteres) e `description`. O texto não pode ter `roteirosc.com.br/ig` nem `@roteiro_sc`: o `stage` barra.
+- Cada rede tem estado próprio (`publicado` ou `erro`). A falha de uma não bloqueia nem repete as outras. Para tentar de novo: `npm run social -- retry <id> youtube` (ou `facebook`), com commit e push do `post.json`.
 - A mídia do release só é apagada quando todas as redes terminam; uma rede com erro segura os arquivos por 7 dias.
-- **Só ponha `targets.youtube` em reel novo depois que o canal estiver ligado.** Sem os secrets, o YouTube sai com erro e abre uma issue (o Instagram publica normalmente).
+- **Só ponha uma rede em `targets` de reel novo depois do 1º envio dela dar certo.** Sem os secrets, a rede sai com erro e abre uma issue (o Instagram publica normalmente).
 - O vídeo neutro sai do mesmo render: `.cache/video/anim/engine.mjs` grava `<nome>-neutro.mp4` com `DRAFT=0` (`NEUTRAL=1` ou `0` força). O motor de vídeo não está no git.
 
 **Ligar o YouTube:** no Google Cloud, projeto com a YouTube Data API v3, tela de consentimento externa e **em produção** (em teste, o acesso cai em 7 dias) e um cliente OAuth do tipo "app para computador". Depois, `npm run youtube:login -- --client <json>` grava `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_REFRESH_TOKEN` nos secrets do GitHub, sem mostrar na tela. O `saude-token-ig.yml` confere o acesso às segundas.
 
+**Ligar o Facebook:** a Página "Roteiro SC" (ID `1645528471980775`) está no portfólio, e o usuário do sistema `roteirosc-publisher` tem acesso total a ela. O app "Roteiro SC Publisher" está publicado: em modo de desenvolvimento, o que ele cria só aparece para quem tem função no app. O token fica no secret `FB_ACCESS_TOKEN`, separado do `IG_ACCESS_TOKEN`. Nunca use "Anular tokens" no usuário do sistema: derruba os dois. O `saude-token-ig.yml` confere o acesso à Página e a listagem de reels.
+
 **Facebook, pela documentação lida em 27/12/2026:**
 - `/{page-id}/video_reels` com token da Página e as permissões `pages_show_list`, `pages_read_engagement` e `pages_manage_posts`. Só publica em Página, nunca em perfil pessoal.
 - Reel de 3 a 90 s, 9:16, no máximo 30 por dia. Tem rótulo de IA (`is_ai_generated`).
-- O app está em modo de desenvolvimento: o que ele cria nesse modo só aparece para quem tem função no app. É provável que precise passar para "Ao vivo".
-- Sem confirmação: token do usuário do sistema em reels, capa e link permanente.
+- Antes de publicar, o código procura a mesma descrição nos reels recentes da Página. Se a listagem falhar, ele para com erro em vez de arriscar repetir o post.
+- Só o 1º envio confirma: token do usuário do sistema em reels, listagem de reels, capa (se for recusada, o reel fica no ar mesmo assim) e o link `facebook.com/reel/<id>`.
 
 ## Exemplo de `post.json`
 

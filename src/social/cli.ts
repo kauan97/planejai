@@ -18,7 +18,7 @@
  * npm run social -- cleanup         → (CI) deletes the release copies of posts out with every story resolved
  * npm run social -- publish         → (CI) publishes approved posts whose publishAt has come, and their stories
  *                                     delayMinutes after the post; exit 1 on any erro
- * npm run social -- retry <id> youtube → opens a failed network again; commit and push the post.json
+ * npm run social -- retry <id> youtube|facebook → opens a failed network again; commit and push the post.json
  * npm run social -- health          → (CI) the tokens still reach the accounts; exit 1 otherwise
  * npm run social -- radar           → (CI, radar-social.yml) unanswered comments + radar into D1 (docs/desenho-radar-instagram.md)
  * npm run social -- insights        → (CI, insights-social.yml) daily snapshot of the reels and the account into D1 (docs/desenho-metricas-instagram.md)
@@ -30,6 +30,7 @@
  *
  * CI env: IG_ACCESS_TOKEN (secret, system user token), IG_USER_ID (variable), optional GRAPH_API_VERSION.
  * YouTube: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (secrets written by npm run youtube:login).
+ * Facebook: FB_ACCESS_TOKEN (system user roteirosc-publisher, pages_* permissions).
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -37,14 +38,15 @@ import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSy
 import { dirname, extname, join } from "node:path";
 import { dumpRows, dumpSql } from "./comments";
 import { DraftsFileSchema, draftsSql } from "./drafts";
+import { FacebookClient } from "./facebook";
 import { GraphClient, GraphError } from "./graph";
 import { collectInsights, insightsSql } from "./insights";
 import { collect as collectRadar, ingestSql, RADAR_CONFIG, RadarConfigSchema, sql } from "./radar";
 import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
-import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTargets, isDue, publishPost, publishStory, publishYoutube, retryTarget, toIsoOffset } from "./publish";
+import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTargets, isDue, publishFacebook, publishPost, publishStory, publishYoutube, retryTarget, toIsoOffset, type TargetOutcome } from "./publish";
 import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
-import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
+import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost, type TargetName } from "./schema";
 import { YoutubeClient } from "./youtube";
 
 const RELEASE_TAG = "social-media";
@@ -70,6 +72,15 @@ function client(): GraphClient {
 function youtube(): YoutubeClient {
   return new YoutubeClient({ clientId: env("YT_CLIENT_ID"), clientSecret: env("YT_CLIENT_SECRET"), refreshToken: env("YT_REFRESH_TOKEN") });
 }
+
+function facebook(): FacebookClient {
+  return new FacebookClient({ token: env("FB_ACCESS_TOKEN") });
+}
+
+const PUBLISHERS: Record<TargetName, (post: SocialPost) => Promise<TargetOutcome>> = {
+  youtube: async (post) => publishYoutube(youtube(), download, post),
+  facebook: async (post) => publishFacebook(facebook(), download, post),
+};
 
 /** A release asset, in memory: a reel is under 100 MB. */
 async function download(url: string): Promise<Uint8Array<ArrayBuffer>> {
@@ -623,7 +634,7 @@ async function publish(now: Date): Promise<number> {
     console.log("Nenhum post vencido.");
     return 0;
   }
-  // Built on first use: a run with only the YouTube part does not need the Instagram token, nor the reverse.
+  // Built on first use: a run with only the other networks does not need the Instagram token, nor the reverse.
   let ig: GraphClient | undefined;
   let failures = 0;
   const summary: string[] = [];
@@ -650,9 +661,9 @@ async function publish(now: Date): Promise<number> {
       summary.push(`- **${post.id}** story ${i + 1}: ${outcome.kind === "error" ? `erro: ${outcome.message}` : `publicado ${outcome.mediaId}`}`);
     }
     for (const name of dueTargets(post, now)) {
-      let outcome: Awaited<ReturnType<typeof publishYoutube>>;
+      let outcome: TargetOutcome;
       try {
-        outcome = await publishYoutube(youtube(), download, post);
+        outcome = await PUBLISHERS[name](post);
       } catch (e) {
         outcome = { kind: "error", message: e instanceof Error ? e.message : String(e) }; // missing secrets
       }
@@ -688,6 +699,7 @@ async function health(): Promise<number> {
     ["Instagram", instagramHealth],
     // Off until npm run youtube:login writes the secrets.
     ...(process.env.YT_REFRESH_TOKEN ? [["YouTube", youtubeHealth] as [string, () => Promise<void>]] : []),
+    ...(process.env.FB_ACCESS_TOKEN ? [["Facebook", facebookHealth] as [string, () => Promise<void>]] : []),
   ];
   for (const [name, run] of checks) {
     try {
@@ -703,6 +715,13 @@ async function health(): Promise<number> {
 async function youtubeHealth(): Promise<void> {
   const channel = await youtube().channel();
   console.log(`YouTube ok: ${channel.title} (${channel.id})`);
+}
+
+/** Also lists the reels: that call is the guard against publishing twice, so it has to work before the first one. */
+async function facebookHealth(): Promise<void> {
+  const c = facebook();
+  const { name } = await c.page();
+  console.log(`Facebook ok: ${name}, ${(await c.recentReels()).length} reels recentes`);
 }
 
 async function instagramHealth(): Promise<void> {
@@ -782,7 +801,7 @@ async function main(): Promise<number> {
       return publish(now);
     case "retry": {
       const network = process.argv[4];
-      if (!arg || !network) throw new Error("uso: social retry <id> youtube");
+      if (!arg || !network) throw new Error("uso: social retry <id> youtube|facebook");
       retry(arg, network);
       return 0;
     }
@@ -811,7 +830,7 @@ async function main(): Promise<number> {
       return sendReply(id, now);
     }
     default:
-      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | retry <id> youtube | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | retry <id> youtube|facebook | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
   }
 }
 

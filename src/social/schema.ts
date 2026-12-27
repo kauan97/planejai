@@ -73,8 +73,11 @@ export const YT_TITLE_MAX_CHARS = 100;
 export const YT_DESCRIPTION_MAX_BYTES = 5000;
 const noAngleBrackets = (s: string) => !/[<>]/.test(s);
 
-/** The reel on YouTube Shorts: own text and own outcome, so it never blocks nor repeats the Instagram post. */
-const YoutubeTarget = z
+/**
+ * The reel on another network: own text and own outcome, so it never blocks nor repeats the Instagram post. Facebook
+ * documents no text limits, so it follows YouTube's.
+ */
+const target = (mediaId: RegExp) => z
   .object({
     title: z.string().trim().min(1).max(YT_TITLE_MAX_CHARS).refine(noAngleBrackets, "título sem < e >"),
     description: z
@@ -84,8 +87,8 @@ const YoutubeTarget = z
       .refine((d) => new TextEncoder().encode(d).length <= YT_DESCRIPTION_MAX_BYTES, `no máximo ${YT_DESCRIPTION_MAX_BYTES} bytes`)
       .refine(noAngleBrackets, "descrição sem < e >"),
     status: z.enum(["publicado", "erro"]).optional(),
-    /** YouTube video id. Also kept on an error after the upload, so a retry never uploads twice. */
-    mediaId: z.string().regex(/^[\w-]{11}$/).optional(),
+    /** The network's video id. Also kept on an error after the upload, so a retry never publishes twice. */
+    mediaId: z.string().regex(mediaId).optional(),
     permalink: PublicUrl.optional(),
     publishedAt: z.iso.datetime({ offset: true }).optional(),
     error: z.string().optional(),
@@ -96,8 +99,10 @@ const YoutubeTarget = z
     if (t.status === "erro" && !t.error) ctx.addIssue({ code: "custom", path: ["error"], message: "rede com erro sem a mensagem" });
   });
 
+const YoutubeTarget = target(/^[\w-]{11}$/);
+const FacebookTarget = target(/^\d+$/);
 /** The other networks of a reel (docs/desenho-publicacao-instagram.md, 26/12/2026). Each key is optional. */
-const Targets = z.object({ youtube: YoutubeTarget.optional() }).strict();
+const Targets = z.object({ youtube: YoutubeTarget.optional(), facebook: FacebookTarget.optional() }).strict();
 
 /** Plain story (no stickers: the API has no link, poll or location sticker) that goes out after the post. */
 const Story = z
@@ -248,9 +253,9 @@ export function backToScriptReview<T extends SocialPost>(post: T): T {
   return { ...rest, phase: "roteiro" } as T;
 }
 
-export const TARGET_NAMES = ["youtube"] as const;
+export const TARGET_NAMES = ["youtube", "facebook"] as const;
 export type TargetName = (typeof TARGET_NAMES)[number];
-export const TARGET_LABELS: Record<TargetName, string> = { youtube: "YouTube Shorts" };
+export const TARGET_LABELS: Record<TargetName, string> = { youtube: "YouTube Shorts", facebook: "Facebook" };
 export type SocialTarget = z.infer<typeof YoutubeTarget>;
 
 export function targetOf(post: SocialPost, name: TargetName): SocialTarget | undefined {
