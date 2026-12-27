@@ -70,6 +70,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 26/12/2026 (7): título da versão com hospedagem própria, botão "Ver no roteiro" e limpeza dos testes de cadastro
+
+- Com `hosp`, o título e o texto da versão citavam a base do arquétipo ("Mar azul no Centro", "tudo a pé") com o viajante saindo de outro bairro. Agora: "<hospedagem>: <estilo>" e "Todos os dias saem da sua hospedagem, com foco em …" (`archetypeFocus` nos dois dicionários; sem entrada, "Base em <hospedagem>"). Teste em `picks.test.ts`. No ar.
+- `/admin/negocios`: botão "Ver no roteiro" (link com `interno=1`) no card dos aprovados, no ar (deploy 598de6dc).
+- Limpeza: envios de teste 1, 2, 6 e 7, os avisos deles no sininho e o print 7 no R2 apagados a pedido do tech lead. Fica só o Refúgio Chalés (nº 3), com o e-mail de aprovação já enviado pelo tech lead (o print ainda mostrava "Ver o anúncio": o WhatsApp foi ligado depois).
+- O vigia das automações, religado em 26/12 às 20:53, já lê a fila de negócios aprovados.
+
 ### 26/12/2026 (5): admin, "Sair dos outros aparelhos"
 
 - **Encerrar sessões:** botão em `/admin/acesso` encerra todas as sessões menos a atual (geração da chave no D1, `admin_meta`, migração 0030, `src/admin/session-gen.ts`). Remover um aparelho do Face ID também encerra as sessões dele. Falha fechada se o D1 errar. Detalhe em `docs/desenho-painel-admin.md`.

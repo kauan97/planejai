@@ -644,7 +644,10 @@ export function buildVersions(t: TripParams): Version[] {
   const make = (a: Archetype, cheap: boolean): Version => {
     const suggested = baseOf(a);
     const base = hotel ? { ...suggested, name: hotel.name, region: (hotel.region ?? suggested.region) as RegionId, geo: hotel.geo } : suggested;
-    const words = X.archetypes[destinoOf(t)]?.[a.id] ?? (stay?.archetype === a && !ready.includes(a) ? { title: V.stayTitle(suggested.name), pitch: V.stayPitch(stay.names) } : { title: a.title, pitch: a.pitch });
+    const placed = X.archetypes[destinoOf(t)]?.[a.id] ?? (stay?.archetype === a && !ready.includes(a) ? { title: V.stayTitle(suggested.name), pitch: V.stayPitch(stay.names) } : { title: a.title, pitch: a.pitch });
+    // Own hotel: the archetype's words name its own base ("no Centro", "tudo a pé"); say the style, not the place.
+    const focus = hotel ? X.archetypeFocus[destinoOf(t)]?.[a.id] : undefined;
+    const words = hotel ? (focus ? { title: V.hotelTitle(hotel.name, focus.short), pitch: V.hotelPitch(focus.focus) } : { title: V.stayTitle(hotel.name), pitch: placed.pitch }) : placed;
     // Economico/Mochileiro chosen (or the cheaper take): every version arrives and moves around the
     // budget way (bus up to ~14 h, local bus where there is one), not only the "gastando menos" card
     // (tech lead's test of 04/12/2026: low-cost friends from SP got a flight in the first version).

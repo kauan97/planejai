@@ -96,6 +96,8 @@ export const pt = {
     cheaperTitle: (title: string) => `${title}, gastando menos`,
     base: (name: string, region: string | null) => (region ? `Base em ${name} (${region})` : `Base em ${name}`),
     stayTitle: (name: string) => `Base em ${name}`,
+    hotelTitle: (hotel: string, short: string) => `${hotel}: ${short}`,
+    hotelPitch: (focus: string) => `Todos os dias saem da sua hospedagem, com foco em ${focus}`,
     farWanted: (name: string, km: number) => `${name}, que vocês não querem perder, fica a ~${km} km`,
     stayPitch: (names: string[]) => `Hospedagem perto do que vocês não querem perder: ${names.length > 1 ? `${names.slice(0, -1).join(", ")} e ${names.at(-1)}` : names[0]}`,
     ownBase: (name: string) => `Tudo planejado a partir da sua hospedagem: ${name}`,
@@ -410,6 +412,45 @@ export const pt = {
       silveira: { title: "Surfe e trilhas no Silveira", pitch: "Ondas do Silveira, trilha da Praia da Gamboa e a Ferrugem perto para a noite" },
     },
   } as Record<DestinationId, Record<string, { title: string; pitch: string }>>,
+  /**
+   * "Já tenho reserva" (hosp): the archetype's titles name its base ("no Centro", "tudo a pé"), wrong once the days
+   * start from the traveler's own hotel (26/12/2026). `short` names the style without a place; `focus` says what the
+   * days are about.
+   */
+  archetypeFocus: {
+    florianopolis: {
+      sossego: { short: "sossego", focus: "praias mais calmas, trilhas e vilas de pescadores" },
+      agito: { short: "agito", focus: "praias de surfe, bares e vida noturna" },
+      familia: { short: "família", focus: "mar calmo e programas para crianças" },
+      gastronomia: { short: "sabores da ilha", focus: "ostras, casario açoriano e pôr do sol na baía" },
+    },
+    urubici: {
+      mirantes: { short: "mirantes e cachoeiras", focus: "os mirantes da serra e as cachoeiras" },
+      refugio: { short: "refúgio no campo", focus: "silêncio, lareira e céu estrelado" },
+      familia: { short: "família na serra", focus: "passeios curtos, sem estrada de serra à noite" },
+      vinhos: { short: "vinhos e frio", focus: "as vinícolas de altitude e o frio da serra" },
+    },
+    bombinhas: {
+      "mar-azul": { short: "mar azul", focus: "praias de água clara e snorkel" },
+      familia: { short: "família", focus: "mar calmo e estrutura para crianças" },
+      sossego: { short: "sossego", focus: "praias tranquilas e frutos do mar" },
+    },
+    "balneario-camboriu": {
+      agito: { short: "agito", focus: "a orla, o bondinho e a noite animada" },
+      familia: { short: "família", focus: "praias mais calmas e passeios para crianças" },
+      sossego: { short: "sossego", focus: "praias agrestes e mar azul" },
+    },
+    blumenau: {
+      germanica: { short: "Centro e Vila Germânica", focus: "a Rua XV, as casas enxaimel e a Vila Germânica" },
+      pomerode: { short: "Pomerode", focus: "a rota do enxaimel, o café colonial e o zoológico de Pomerode" },
+      natureza: { short: "natureza", focus: "cachoeiras e trilhas de Mata Atlântica" },
+    },
+    garopaba: {
+      rosa: { short: "Praia do Rosa", focus: "a Praia do Rosa, as trilhas e a Lagoa de Ibiraquera" },
+      familia: { short: "família", focus: "mar mais calmo e programas para crianças" },
+      silveira: { short: "surfe e trilhas", focus: "as ondas do Silveira e a trilha da Gamboa" },
+    },
+  } as Record<DestinationId, Record<string, { short: string; focus: string }>>,
 };
 
 export type DomainText = typeof pt;

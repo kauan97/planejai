@@ -88,6 +88,20 @@ describe("houses picked by hand (picks.json)", () => {
     expect(cards(trip())).toEqual(cards(trip()));
   });
 
+  it("with an own hotel, a version's title and pitch say the style, never the archetype's base", async () => {
+    await loadDestination("bombinhas");
+    await loadOrigins();
+    const t: TripParams = { ...DEFAULTS, destino: "bombinhas", de: "4106902", dias: 4, mes: 1, adultos: 2, criancas: [], hosp: "refugio-chales" };
+    const versions = buildVersions(t);
+    expect(versions.length).toBeGreaterThan(0);
+    for (const v of versions) {
+      expect(v.title.startsWith("Refúgio Chalés: ")).toBe(true);
+      expect(`${v.title} ${v.pitch}`).not.toMatch(/Centro|Bombas|Zimbros|tudo a pé/);
+      expect(v.pitch).toMatch(/^Todos os dias saem da sua hospedagem/);
+    }
+    expect(buildVersions({ ...t, hosp: undefined })[0]!.title).not.toContain("Refúgio");
+  });
+
   it("every place approved in 'Cadastre seu negócio' is in the app, and a lodging can be picked as 'my hotel'", () => {
     for (const dest of Object.values(DESTINATIONS)) {
       const path = join(dest.dataDir, BUSINESS_INFO_FILE);

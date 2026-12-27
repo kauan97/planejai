@@ -134,6 +134,8 @@ export const es: DomainText = {
     cheaperTitle: (title: string) => `${title}, gastando menos`,
     base: (name: string, region: string | null) => (region ? `Base en ${name} (${region})` : `Base en ${name}`),
     stayTitle: (name: string) => `Base en ${name}`,
+    hotelTitle: (hotel: string, short: string) => `${hotel}: ${short}`,
+    hotelPitch: (focus: string) => `Todos los días salen de tu alojamiento, con foco en ${focus}`,
     farWanted: (name: string, km: number) => `${name}, que no se quieren perder, queda a ~${km} km`,
     stayPitch: (names: string[]) => `Alojamiento cerca de lo que no se quieren perder: ${names.length > 1 ? `${names.slice(0, -1).join(", ")} y ${names.at(-1)}` : names[0]}`,
     ownBase: (name: string) => `Todo planeado desde tu alojamiento: ${name}`,
@@ -442,6 +444,39 @@ export const es: DomainText = {
       rosa: { title: "Praia do Rosa", pitch: "Posadas en el morro, senderos hasta la playa, restaurantes cuidados y la Laguna de Ibiraquera" },
       familia: { title: "En familia en el Centro de Garopaba", pitch: "Ensenada de mar más calmo, centro con todo a pie y salida a las otras playas" },
       silveira: { title: "Surf y senderos en Silveira", pitch: "Olas de Silveira, sendero a Praia da Gamboa y Ferrugem cerca para la noche" },
+    },
+  },  archetypeFocus: {
+    florianopolis: {
+      sossego: { short: "tranquilidad", focus: "playas más calmas, senderos y pueblos de pescadores" },
+      agito: { short: "movida", focus: "playas de surf, bares y vida nocturna" },
+      familia: { short: "en familia", focus: "mar calmo y planes para chicos" },
+      gastronomia: { short: "sabores de la isla", focus: "ostras, casas azorianas y el atardecer en la bahía" },
+    },
+    urubici: {
+      mirantes: { short: "miradores y cascadas", focus: "los miradores de la sierra y las cascadas" },
+      refugio: { short: "refugio en el campo", focus: "silencio, chimenea y cielo estrellado" },
+      familia: { short: "en familia en la sierra", focus: "paseos cortos, sin ruta de sierra de noche" },
+      vinhos: { short: "vinos y frío", focus: "las bodegas de altura y el frío de la sierra" },
+    },
+    bombinhas: {
+      "mar-azul": { short: "mar azul", focus: "playas de agua clara y snorkel" },
+      familia: { short: "en familia", focus: "mar calmo y estructura para chicos" },
+      sossego: { short: "tranquilidad", focus: "playas tranquilas y mariscos" },
+    },
+    "balneario-camboriu": {
+      agito: { short: "movida", focus: "la costanera, el teleférico y la noche animada" },
+      familia: { short: "en familia", focus: "playas más calmas y paseos para chicos" },
+      sossego: { short: "tranquilidad", focus: "playas agrestes y mar azul" },
+    },
+    blumenau: {
+      germanica: { short: "Centro y Vila Germânica", focus: "la Rua XV, las casas de entramado y la Vila Germânica" },
+      pomerode: { short: "Pomerode", focus: "la ruta del entramado, el café colonial y el zoológico de Pomerode" },
+      natureza: { short: "naturaleza", focus: "cascadas y senderos de Mata Atlántica" },
+    },
+    garopaba: {
+      rosa: { short: "Praia do Rosa", focus: "la Praia do Rosa, los senderos y la Laguna de Ibiraquera" },
+      familia: { short: "en familia", focus: "mar más calmo y planes para chicos" },
+      silveira: { short: "surf y senderos", focus: "las olas de Silveira y el sendero de Gamboa" },
     },
   },
 };
