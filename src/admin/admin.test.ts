@@ -454,6 +454,40 @@ describe("history", () => {
   });
 });
 
+describe("other networks in the panel", () => {
+  const youtube = { title: "3 trilhas fáceis em Floripa", description: "Roteiro grátis em roteirosc.com.br" };
+  const reel = (over: Record<string, unknown> = {}) =>
+    SocialPostSchema.parse({
+      id: "video-30-teste",
+      type: "reel",
+      caption: "Legenda.",
+      publishAt: "2026-12-28T11:45:00-03:00",
+      aiLabel: true,
+      video: "v.mp4",
+      neutralVideo: "n.mp4",
+      status: "publicado",
+      approvedAt: "2026-12-27T10:00:00-03:00",
+      publishedAt: "2026-12-28T11:46:00-03:00",
+      mediaId: "1",
+      uploaded: { video: `${REL}/v.mp4`, neutral: `${REL}/n.mp4` },
+      targets: { youtube },
+      ...over,
+    });
+
+  it("plays the neutral video and takes a change request on that network", () => {
+    expect(previewOf(reel(), false).neutral).toBe(playableUrl(`${REL}/n.mp4`));
+    expect(previewOf(reel({ uploaded: undefined, status: "pendente" }), true).neutral).toBe("/admin/midia/video-30-teste/n.mp4");
+    expect(requestTargets(reel())).toContain("YouTube Shorts");
+  });
+
+  it("tells in the history when the network went out or failed", () => {
+    const out = reel({ targets: { youtube: { ...youtube, status: "publicado", mediaId: "abcdefghijk", permalink: "https://www.youtube.com/shorts/abcdefghijk", publishedAt: "2026-12-28T11:50:00-03:00" } } });
+    expect(buildTimeline(out, [])).toContainEqual(expect.objectContaining({ title: "Publicado no YouTube Shorts", link: { href: "https://www.youtube.com/shorts/abcdefghijk", label: "Ver no YouTube Shorts" } }));
+    const failed = reel({ targets: { youtube: { ...youtube, status: "erro", error: "quotaExceeded" } } });
+    expect(buildTimeline(failed, [])).toContainEqual(expect.objectContaining({ title: "YouTube Shorts falhou", status: { label: "quotaExceeded", tone: "erro" } }));
+  });
+});
+
 describe("release videos in the panel", () => {
   it("plays our release videos through /admin/release and leaves images on GitHub", () => {
     const video = `${RELEASE_BASE}video-03-beto-carrero-ae1ddfa9-video-03-beto-carrero.mp4`;

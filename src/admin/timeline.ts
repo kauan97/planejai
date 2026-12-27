@@ -4,7 +4,7 @@
  * media removed). Pure, so it is tested without a Worker.
  */
 import type { Change } from "@/social/revision";
-import type { SocialPost } from "@/social/schema";
+import { TARGET_LABELS, targetNames, targetOf, type SocialPost } from "@/social/schema";
 import { when } from "./format";
 import { RESCHEDULE_TARGET, SCRIPT_TARGET, type Activity } from "./store";
 
@@ -95,7 +95,17 @@ export function buildTimeline(post: SocialPost, activity: Activity[]): TimelineE
     if (st.status === "publicado" && st.publishedAt) out.push({ key: `story${i}`, at: st.publishedAt, actor: "sistema", title: `Story ${i + 1} publicado` });
     if (st.status === "erro") out.push({ key: `story${i}`, at: post.publishedAt ?? post.publishAt, actor: "sistema", title: `Story ${i + 1} falhou`, status: { label: st.error ?? "erro", tone: "erro" } });
   });
-  if (post.mediaRemovedAt) out.push({ key: "removed", at: post.mediaRemovedAt, actor: "sistema", title: "Mídia apagada do release (o Instagram guarda a dele)" });
+  for (const name of targetNames(post)) {
+    const target = targetOf(post, name);
+    const label = TARGET_LABELS[name];
+    if (target?.status === "publicado" && target.publishedAt) {
+      out.push({ key: name, at: target.publishedAt, actor: "sistema", title: `Publicado no ${label}`, ...(target.permalink ? { link: { href: target.permalink, label: `Ver no ${label}` } } : {}) });
+    }
+    if (target?.status === "erro") {
+      out.push({ key: name, at: post.publishedAt ?? post.publishAt, actor: "sistema", title: `${label} falhou`, status: { label: target.error ?? "erro", tone: "erro" } });
+    }
+  }
+  if (post.mediaRemovedAt) out.push({ key: "removed", at: post.mediaRemovedAt, actor: "sistema", title: "Mídia apagada do release (cada rede guarda a dela)" });
 
   return out.sort((a, b) => Date.parse(b.at) - Date.parse(a.at) || b.key.localeCompare(a.key));
 }

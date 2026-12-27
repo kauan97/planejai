@@ -18,7 +18,8 @@
  * npm run social -- cleanup         → (CI) deletes the release copies of posts out with every story resolved
  * npm run social -- publish         → (CI) publishes approved posts whose publishAt has come, and their stories
  *                                     delayMinutes after the post; exit 1 on any erro
- * npm run social -- health          → (CI) the token still reaches the account; exit 1 otherwise
+ * npm run social -- retry <id> youtube → opens a failed network again; commit and push the post.json
+ * npm run social -- health          → (CI) the tokens still reach the accounts; exit 1 otherwise
  * npm run social -- radar           → (CI, radar-social.yml) unanswered comments + radar into D1 (docs/desenho-radar-instagram.md)
  * npm run social -- insights        → (CI, insights-social.yml) daily snapshot of the reels and the account into D1 (docs/desenho-metricas-instagram.md)
  * npm run social -- inbox [--local] → "atende o radar": comments and radar posts still without a draft (remote D1)
@@ -28,6 +29,7 @@
  * npm run social -- comments <post id> [--keep] [--local] → prints them (text only) and deletes them from D1
  *
  * CI env: IG_ACCESS_TOKEN (secret, system user token), IG_USER_ID (variable), optional GRAPH_API_VERSION.
+ * YouTube: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (secrets written by npm run youtube:login).
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -39,10 +41,11 @@ import { GraphClient, GraphError } from "./graph";
 import { collectInsights, insightsSql } from "./insights";
 import { collect as collectRadar, ingestSql, RADAR_CONFIG, RadarConfigSchema, sql } from "./radar";
 import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
-import { applyOutcome, applyStoryOutcome, dueStories, isDue, publishPost, publishStory, toIsoOffset } from "./publish";
+import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTargets, isDue, publishPost, publishStory, publishYoutube, retryTarget, toIsoOffset } from "./publish";
 import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
-import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, scriptHash, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
+import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost } from "./schema";
+import { YoutubeClient } from "./youtube";
 
 const RELEASE_TAG = "social-media";
 const GITHUB_LOGIN = "kauan97";
@@ -64,6 +67,20 @@ function client(): GraphClient {
   });
 }
 
+function youtube(): YoutubeClient {
+  return new YoutubeClient({ clientId: env("YT_CLIENT_ID"), clientSecret: env("YT_CLIENT_SECRET"), refreshToken: env("YT_REFRESH_TOKEN") });
+}
+
+/** A release asset, in memory: a reel is under 100 MB. */
+async function download(url: string): Promise<Uint8Array<ArrayBuffer>> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`a mídia do release respondeu ${res.status}: ${url}`);
+  return new Uint8Array(await res.arrayBuffer());
+}
+
+/** Shorts take vertical videos of up to 3 minutes; a longer one would go out as a normal video. */
+const SHORTS_MAX_S = 180;
+
 const gh = (...args: string[]) => execFileSync("gh", args, { encoding: "utf8" }).trim();
 
 function list(): void {
@@ -83,10 +100,15 @@ function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: Upload[]; 
   for (const { file, slot, index } of localMedia(entry.post)) {
     let path = join(entry.dir, file);
     let result: Check;
-    const video = slot === "video" || (slot === "story" && isVideoFile(file));
+    const video = slot === "video" || slot === "neutral" || (slot === "story" && isVideoFile(file));
     if (video && opts.fit) path = normalizeReel(ffmpeg, path, join(ROOT, ".cache/social", entry.post.id));
     if (slot === "story") result = checkStory(probeFile(ffmpeg, path), fileBytes(path), extname(path), video);
     else if (slot === "video") result = checkReel(probeFile(ffmpeg, path), fileBytes(path));
+    else if (slot === "neutral") {
+      const probe = probeFile(ffmpeg, path);
+      result = checkReel(probe, fileBytes(path));
+      if (probe.durationS > SHORTS_MAX_S) result.errors.push(`${probe.durationS.toFixed(1)} s (o Shorts vai até ${SHORTS_MAX_S} s)`);
+    }
     else if (slot === "cover") result = checkCover(probeFile(ffmpeg, path), fileBytes(path), extname(path));
     else result = checkImage(probeFile(ffmpeg, path), fileBytes(path), extname(path));
     if (video) {
@@ -102,9 +124,9 @@ function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: Upload[]; 
     uploads.push({ file: path, slot, ...(index === undefined ? {} : { index }) });
   }
   if (entry.post.aiLabel === false && entry.post.type === "reel") console.log("  aviso  aiLabel false: a voz sintética pede o rótulo de IA");
-  const comment = firstCommentProblem(entry.post);
-  if (comment) {
-    console.log(`  ERRO   post.json: ${comment}`);
+  for (const problem of [firstCommentProblem(entry.post), targetProblem(entry.post)]) {
+    if (!problem) continue;
+    console.log(`  ERRO   post.json: ${problem}`);
     ok = false;
   }
   return { uploads, ok };
@@ -143,7 +165,7 @@ function freshPost(id: string): QueueEntry {
 
 function postUrls(post: SocialPost): string[] {
   const u = post.uploaded ?? {};
-  return [u.video, u.cover, ...(u.images ?? []), ...(post.stories ?? []).map((st) => st.url)].filter((x): x is string => Boolean(x));
+  return [u.video, u.cover, u.neutral, ...(u.images ?? []), ...(post.stories ?? []).map((st) => st.url)].filter((x): x is string => Boolean(x));
 }
 
 /** The same check Meta will make: a public GET that follows the redirect. */
@@ -217,6 +239,7 @@ async function stage(id: string): Promise<SocialPost> {
     await checkPublic([url]);
     if (slot === "video") uploaded.video = url;
     else if (slot === "cover") uploaded.cover = url;
+    else if (slot === "neutral") uploaded.neutral = url;
     else if (slot === "story" && index !== undefined && stories[index]) stories[index].url = url;
     else (uploaded.images ??= []).push(url);
   }
@@ -419,7 +442,7 @@ function remove(id: string, revision?: number): void {
 
 /** Deletes the release copies of posts that are out with every story resolved (tech lead, 17/12/2026). */
 function cleanup(now: Date): number {
-  const done = readQueue(QUEUE_ROOT).filter((e) => mediaDone(e.post) && !e.post.mediaRemovedAt);
+  const done = readQueue(QUEUE_ROOT).filter((e) => mediaDone(e.post, now) && !e.post.mediaRemovedAt);
   if (!done.length) {
     console.log("Nenhuma mídia para apagar.");
     return 0;
@@ -595,18 +618,19 @@ async function sendReply(id: number, now: Date): Promise<number> {
 }
 
 async function publish(now: Date): Promise<number> {
-  const due = readQueue(QUEUE_ROOT).filter((e) => isDue(e.post, now) || dueStories(e.post, now).length > 0);
+  const due = readQueue(QUEUE_ROOT).filter((e) => isDue(e.post, now) || dueStories(e.post, now).length > 0 || dueTargets(e.post, now).length > 0);
   if (!due.length) {
     console.log("Nenhum post vencido.");
     return 0;
   }
-  const c = client();
+  // Built on first use: a run with only the YouTube part does not need the Instagram token, nor the reverse.
+  let ig: GraphClient | undefined;
   let failures = 0;
   const summary: string[] = [];
   for (const entry of due) {
     let post = entry.post;
     if (isDue(post, now)) {
-      const outcome = await publishPost(c, post);
+      const outcome = await publishPost((ig ??= client()), post);
       post = applyOutcome(post, outcome, now);
       writePost(entry.file, post);
       if (outcome.kind === "error") {
@@ -619,11 +643,28 @@ async function publish(now: Date): Promise<number> {
     }
     // With delayMinutes 0 the story goes in the same run; otherwise a later run picks it up.
     for (const i of dueStories(post, now)) {
-      const outcome = await publishStory(c, post.stories![i]!);
+      const outcome = await publishStory((ig ??= client()), post.stories![i]!);
       post = applyStoryOutcome(post, i, outcome, now);
       writePost(entry.file, post);
       if (outcome.kind === "error") failures++;
       summary.push(`- **${post.id}** story ${i + 1}: ${outcome.kind === "error" ? `erro: ${outcome.message}` : `publicado ${outcome.mediaId}`}`);
+    }
+    for (const name of dueTargets(post, now)) {
+      let outcome: Awaited<ReturnType<typeof publishYoutube>>;
+      try {
+        outcome = await publishYoutube(youtube(), download, post);
+      } catch (e) {
+        outcome = { kind: "error", message: e instanceof Error ? e.message : String(e) }; // missing secrets
+      }
+      post = applyTargetOutcome(post, name, outcome, now);
+      writePost(entry.file, post);
+      if (outcome.kind === "error") {
+        failures++;
+        summary.push(`- **${post.id}** ${TARGET_LABELS[name]}: erro: ${outcome.message}`);
+      } else {
+        const extra = outcome.kind === "already" ? " (já estava no ar)" : outcome.coverError ? ` (capa falhou: ${outcome.coverError})` : "";
+        summary.push(`- **${post.id}** ${TARGET_LABELS[name]}: publicado ${outcome.permalink}${extra}`);
+      }
     }
   }
   const text = summary.join("\n");
@@ -632,12 +673,43 @@ async function publish(now: Date): Promise<number> {
   return failures ? 1 : 0;
 }
 
+function retry(id: string, network: string): void {
+  const name = TARGET_NAMES.find((n) => n === network);
+  if (!name) throw new Error(`rede desconhecida: ${network} (use ${TARGET_NAMES.join(", ")})`);
+  const entry = freshPost(id);
+  writePost(entry.file, retryTarget(entry.post, name));
+  console.log(`${id}: ${TARGET_LABELS[name]} sai na próxima rodada. Falta o commit e o push de ${entry.file}.`);
+}
+
+/** Each account on its own: a dead YouTube token must not hide the Instagram one, nor the reverse. */
 async function health(): Promise<number> {
+  let failures = 0;
+  const checks: [string, () => Promise<void>][] = [
+    ["Instagram", instagramHealth],
+    // Off until npm run youtube:login writes the secrets.
+    ...(process.env.YT_REFRESH_TOKEN ? [["YouTube", youtubeHealth] as [string, () => Promise<void>]] : []),
+  ];
+  for (const [name, run] of checks) {
+    try {
+      await run();
+    } catch (e) {
+      failures++;
+      console.log(`${name}: ERRO: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  return failures ? 1 : 0;
+}
+
+async function youtubeHealth(): Promise<void> {
+  const channel = await youtube().channel();
+  console.log(`YouTube ok: ${channel.title} (${channel.id})`);
+}
+
+async function instagramHealth(): Promise<void> {
   const c = client();
   const acc = await c.account();
   const quota = await c.publishingQuota().catch(() => undefined);
   console.log(`Token ok: @${acc.username} (${acc.id})${quota ? `, ${quota.quotaUsage}/${quota.quotaTotal ?? "?"} posts nas últimas 24 h` : ""}`);
-  return 0;
 }
 
 async function main(): Promise<number> {
@@ -708,6 +780,12 @@ async function main(): Promise<number> {
       return requests();
     case "publish":
       return publish(now);
+    case "retry": {
+      const network = process.argv[4];
+      if (!arg || !network) throw new Error("uso: social retry <id> youtube");
+      retry(arg, network);
+      return 0;
+    }
     case "health":
       return health();
     case "radar":
@@ -733,7 +811,7 @@ async function main(): Promise<number> {
       return sendReply(id, now);
     }
     default:
-      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | retry <id> youtube | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
   }
 }
 

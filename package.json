@@ -40,6 +40,7 @@
     "data:foursquare": "tsx src/data/import/foursquare-run.ts",
     "data:combo-routes": "tsx src/data/import/combo-routes-run.ts",
     "social": "tsx src/social/cli.ts",
+    "youtube:login": "tsx src/social/youtube-login.ts",
     "admin:secrets": "tsx src/admin/secrets-cli.ts",
     "admin:recuperar": "tsx src/admin/recover-cli.ts",
     "negocios": "tsx src/admin/business-queue-cli.ts",

@@ -3,7 +3,8 @@
  * (queue.ts reads and writes post.json), so the tests drive it with a fake client.
  */
 import type { GraphClient, RecentMedia } from "./graph";
-import { isVideoFile, type SocialPost, type SocialStory } from "./schema";
+import { isVideoFile, targetNames, targetOf, type SocialPost, type SocialStory, type SocialTarget, type TargetName } from "./schema";
+import { shortsUrl, type YoutubeClient } from "./youtube";
 
 export function isDue(post: SocialPost, now: Date): boolean {
   return post.status === "aprovado" && Date.parse(post.publishAt) <= now.getTime();
@@ -140,4 +141,75 @@ export function applyStoryOutcome(
     return { ...rest, status: "publicado" as const, mediaId: outcome.mediaId, publishedAt: toIsoOffset(now) };
   });
   return { ...post, stories };
+}
+
+/**
+ * The other networks whose time has come. They follow the approval and the schedule, not the Instagram outcome: a
+ * failure there does not hold the Short, and a failed Short never repeats the reel.
+ */
+export function dueTargets(post: SocialPost, now: Date): TargetName[] {
+  if (post.status === "pendente" || !post.approvedAt || Date.parse(post.publishAt) > now.getTime() || !post.uploaded?.neutral) return [];
+  return targetNames(post).filter((name) => targetOf(post, name)?.status === undefined);
+}
+
+export type TargetOutcome =
+  | { kind: "published" | "already"; mediaId: string; permalink: string; coverError?: string }
+  | { kind: "error"; message: string; mediaId?: string };
+
+type Youtube = Pick<YoutubeClient, "recentUploads" | "upload" | "privacy" | "setThumbnail">;
+type Download = (url: string) => Promise<Uint8Array<ArrayBuffer>>;
+
+export async function publishYoutube(client: Youtube, download: Download, post: SocialPost): Promise<TargetOutcome> {
+  let mediaId = targetOf(post, "youtube")?.mediaId;
+  try {
+    const target = targetOf(post, "youtube");
+    const videoUrl = post.uploaded?.neutral;
+    if (!target) throw new Error("post sem o texto do YouTube");
+    if (!videoUrl) throw new Error("post sem a URL do vídeo neutro");
+
+    // Same guard as Instagram: a run that uploaded but died before the commit must not upload again.
+    mediaId ??= (await client.recentUploads()).find((v) => sameCaption(v.title, target.title))?.id;
+    const already = mediaId !== undefined;
+    mediaId ??= await client.upload(await download(videoUrl), { title: target.title, description: target.description, aiLabel: post.aiLabel });
+
+    const privacy = await client.privacy(mediaId);
+    if (privacy !== "public") {
+      throw new Error(privacy ? `o YouTube deixou o vídeo como ${privacy}: mude para público no YouTube Studio e rode social retry` : "o vídeo não está mais no canal");
+    }
+
+    let coverError: string | undefined;
+    if (!already && post.uploaded?.cover) {
+      // Never fails the target: the Short is already live with an automatic frame.
+      const cover = post.uploaded.cover;
+      await (async () => client.setThumbnail(mediaId, await download(cover)))().catch((e: unknown) => {
+        coverError = e instanceof Error ? e.message : String(e);
+      });
+    }
+    return { kind: already ? "already" : "published", mediaId, permalink: shortsUrl(mediaId), ...(coverError ? { coverError } : {}) };
+  } catch (e) {
+    return { kind: "error", message: e instanceof Error ? e.message : String(e), ...(mediaId ? { mediaId } : {}) };
+  }
+}
+
+function withTarget(post: SocialPost, name: TargetName, target: SocialTarget): SocialPost {
+  return post.type === "reel" ? { ...post, targets: { ...post.targets, [name]: target } } : post;
+}
+
+export function applyTargetOutcome(post: SocialPost, name: TargetName, outcome: TargetOutcome, now: Date): SocialPost {
+  const target = targetOf(post, name);
+  if (!target) return post;
+  const { error: _drop, ...rest } = target;
+  if (outcome.kind === "error") {
+    return withTarget(post, name, { ...rest, status: "erro", error: outcome.message, ...(outcome.mediaId ? { mediaId: outcome.mediaId } : {}) });
+  }
+  return withTarget(post, name, { ...rest, status: "publicado", mediaId: outcome.mediaId, permalink: outcome.permalink, publishedAt: toIsoOffset(now) });
+}
+
+/** Opens a failed network again for the next run; the video id stays, so a video already sent is only checked. */
+export function retryTarget(post: SocialPost, name: TargetName): SocialPost {
+  const target = targetOf(post, name);
+  if (target?.status !== "erro") throw new Error(`${post.id}: ${name} não está com erro`);
+  if (post.mediaRemovedAt) throw new Error(`${post.id}: a mídia já saiu do release`);
+  const { error: _e, status: _s, ...rest } = target;
+  return withTarget(post, name, rest);
 }

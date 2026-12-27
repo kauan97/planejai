@@ -17,16 +17,16 @@ export const playableUrl = (url: string | undefined): string | undefined => {
   return name && /\.(mp4|mov)$/i.test(name) ? `${RELEASE_PATH}${name}` : url;
 };
 
-export type Preview = { video?: string; cover?: string; images: string[]; stories: (string | undefined)[]; fromDisk: boolean };
+export type Preview = { video?: string; cover?: string; neutral?: string; images: string[]; stories: (string | undefined)[]; fromDisk: boolean };
 
 export const localMediaUrl = (id: string, file: string) => `/admin/midia/${id}/${file.split("/").map(encodeURIComponent).join("/")}`;
 
 export function previewOf(post: SocialPost, local: boolean): Preview {
   const u = post.uploaded;
   if (u || !local) {
-    return { video: playableUrl(u?.video), cover: u?.cover, images: u?.images ?? [], stories: (post.stories ?? []).map((st) => playableUrl(st.url)), fromDisk: false };
+    return { video: playableUrl(u?.video), cover: u?.cover, neutral: playableUrl(u?.neutral), images: u?.images ?? [], stories: (post.stories ?? []).map((st) => playableUrl(st.url)), fromDisk: false };
   }
   const files = localMedia(post);
   const url = (slot: string) => files.filter((f) => f.slot === slot).map((f) => localMediaUrl(post.id, f.file));
-  return { video: url("video")[0], cover: url("cover")[0], images: url("image"), stories: url("story"), fromDisk: true };
+  return { video: url("video")[0], cover: url("cover")[0], neutral: url("neutral")[0], images: url("image"), stories: url("story"), fromDisk: true };
 }

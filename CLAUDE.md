@@ -27,7 +27,7 @@ Carregado em toda sessão e em todo agente: **só regras e decisões vigentes**.
   - `seo-critic`: SEO técnico e busca de viagem.
   - `marketing-strategist`: canais e funil com orçamento perto de zero.
   - `revenue-strategist`: receita. O plano vigente está em [docs/plano-monetizacao.md](docs/plano-monetizacao.md).
-  - `social-strategist`: alcance e seguidores no Instagram e o giro entre a rede, os guias e a ferramenta. **Só Instagram desde 17/12/2026:** o TikTok saiu (alcance e engajamento bem menores nos testes do tech lead). A estratégia vigente está em [docs/marketing/estrategia-instagram.md](docs/marketing/estrategia-instagram.md).
+  - `social-strategist`: alcance e seguidores no Instagram e o giro entre a rede, os guias e a ferramenta. **Instagram é a rede principal.** Desde 27/12/2026, teste de 4 semanas repostando os mesmos reels no YouTube Shorts e no TikTok (Facebook pedido na mesma data); a rede sem visualizações nem visitas sai. Nenhum conteúdo é feito só para elas ([docs/desenho-publicacao-instagram.md](docs/desenho-publicacao-instagram.md), "Outras redes"). A estratégia vigente está em [docs/marketing/estrategia-instagram.md](docs/marketing/estrategia-instagram.md).
   - `copywriter`: guias.
 - **Revisão por tamanho da entrega (revisto em 15/12/2026):** os agentes revisam o **resultado implementado** (prints, PDF, jornada), não só o plano. Itere no que levantarem antes de entregar.
   - **Pequena** (ajuste de texto, bug pontual, CSS local): testes e typecheck.

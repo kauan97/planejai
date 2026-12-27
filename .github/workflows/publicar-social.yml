@@ -4,6 +4,8 @@
 # hour; a run with nothing due stops before installing anything.
 # Secret IG_ACCESS_TOKEN (system user token of the "Roteiro SC" business portfolio, never expires) and
 # variable IG_USER_ID (repo Settings > Secrets and variables > Actions).
+# Same run sends the reel to YouTube Shorts when the post has targets.youtube (26/12/2026): secrets YT_*, written by
+# npm run youtube:login.
 name: Publicar no Instagram
 
 on:
@@ -53,6 +55,9 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ vars.IG_USER_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: npm run -s social -- publish | tee "$RUNNER_TEMP/social.md"
 
       # Tech lead, 17/12/2026: once the post and its stories are out, the release copies go (Instagram keeps its own).
@@ -83,13 +88,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "O workflow não conseguiu publicar no Instagram: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo "O workflow não conseguiu publicar tudo: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo
             cat "$RUNNER_TEMP/social.md" 2>/dev/null || true
             echo
             echo "Corrija a causa e volte o post para \`aprovado\` (sem o campo \`error\`) para ele sair na próxima rodada."
+            echo "Se a falha foi só no YouTube, rode \`npm run social -- retry <id> youtube\` e suba o post.json: o Instagram não é repetido."
           } > "$RUNNER_TEMP/issue.md"
-          gh issue create --title "Instagram: falha ao publicar ($(TZ=America/Sao_Paulo date +%d/%m))" --body-file "$RUNNER_TEMP/issue.md"
+          gh issue create --title "Redes: falha ao publicar ($(TZ=America/Sao_Paulo date +%d/%m))" --body-file "$RUNNER_TEMP/issue.md"
           exit 1
 
       # A cleanup failure repeats every run until fixed: one open issue, not one per run (same as saude-token-ig.yml).

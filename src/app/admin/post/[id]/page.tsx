@@ -8,7 +8,7 @@ import { requireAdmin } from "@/admin/session";
 import { displayStatus, publishWindow } from "@/admin/status";
 import { activityFor, markPostSeen, recentDecision } from "@/admin/store";
 import { buildTimeline } from "@/admin/timeline";
-import { isVideoFile, type ReelScript, type SocialPost } from "@/social/schema";
+import { isVideoFile, TARGET_LABELS, targetNames, targetOf, type ReelScript, type SocialPost, type TargetName } from "@/social/schema";
 import { AdminHeader } from "../../AdminHeader";
 import { Dictate } from "../../Dictate";
 import { H2, Icon } from "../../icons";
@@ -41,6 +41,40 @@ const ERRO: Record<string, string> = {
   excluir: "Não deu para excluir: o post já saiu ou mudou de revisão. Recarregue a página.",
   github: "O GitHub recusou o pedido. Tente de novo; se repetir, confira o token ADMIN_GITHUB_TOKEN.",
 };
+
+/** The same reel on another network: its own text and outcome, approved together with the Instagram post. */
+function TargetCard({ post, name }: { post: SocialPost; name: TargetName }) {
+  const target = targetOf(post, name);
+  if (!target) return null;
+  return (
+    <section className="adm-card">
+      <H2 icon="play">{TARGET_LABELS[name]}</H2>
+      <p className="adm-caption">
+        <strong>{target.title}</strong>
+      </p>
+      <p className="adm-caption">{target.description}</p>
+      <p className="adm-meta">
+        {target.status === "publicado" && target.publishedAt ? (
+          <>
+            Publicado {when(target.publishedAt)}
+            {target.permalink && (
+              <>
+                {" · "}
+                <a href={target.permalink} target="_blank" rel="noopener">
+                  ver no {TARGET_LABELS[name]}
+                </a>
+              </>
+            )}
+          </>
+        ) : target.status === "erro" ? (
+          `Não saiu: ${target.error}`
+        ) : (
+          "Sai junto com o Instagram, com o mesmo vídeo sem o logo do Instagram. Um não segura o outro."
+        )}
+      </p>
+    </section>
+  );
+}
 
 /** The first review of an automatic reel: what the voice says, the photos and where every fact comes from. */
 function ScriptCard({ script }: { script: ReelScript }) {
@@ -350,6 +384,16 @@ export default async function PostPage({ params, searchParams }: { params: Promi
             </>
           )}
         </section>
+
+        {targetNames(post).map((name) => (
+          <TargetCard key={name} post={post} name={name} />
+        ))}
+        {preview.neutral && !post.mediaRemovedAt && (
+          <section className="adm-card">
+            <H2 icon="play">Vídeo para as outras redes</H2>
+            <video className="adm-story" src={preview.neutral} controls playsInline preload="metadata" />
+          </section>
+        )}
 
         {post.stories?.length ? (
           <section className="adm-card">

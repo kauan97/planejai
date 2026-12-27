@@ -1,7 +1,7 @@
 /**
  * Validation of the panel's form posts (route handlers in src/app/admin/acoes). Pure, so it is tested without a Worker.
  */
-import { reviewHash, uploadedComplete, type SocialPost } from "@/social/schema";
+import { reviewHash, TARGET_LABELS, targetNames, uploadedComplete, type SocialPost } from "@/social/schema";
 import { fromBrtInput, toBrtInput } from "./format";
 
 export const REQUEST_BODY_MAX = 2000;
@@ -24,7 +24,7 @@ export function requestTargets(post: SocialPost): string[] {
       : post.type === "reel"
         ? ["Vídeo", ...(post.cover ? ["Capa"] : [])]
         : ["Imagem"];
-  return ["Geral", ...media, "Legenda", ...(post.firstComment ? ["1º comentário"] : []), ...(post.stories ?? []).map((_, i) => `Story ${i + 1}`), "Horário"];
+  return ["Geral", ...media, "Legenda", ...(post.firstComment ? ["1º comentário"] : []), ...(post.stories ?? []).map((_, i) => `Story ${i + 1}`), ...targetNames(post).map((name) => TARGET_LABELS[name]), "Horário"];
 }
 
 export function readRequest(form: FormData, post: SocialPost): { target: string; body: string } | null {

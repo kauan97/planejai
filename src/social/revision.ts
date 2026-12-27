@@ -2,7 +2,7 @@
  * What changed between two versions of a post, in the panel's words ("Legenda", "Slide 2"), with the before and the
  * after of each part: the history shows a text diff, the old and new image side by side, or "18:00 → 19:00".
  */
-import type { SocialPost } from "./schema";
+import { TARGET_LABELS, TARGET_NAMES, targetOf, type SocialPost } from "./schema";
 
 /** texto: caption-like text (line diff); midia: an image or video URL; valor: a short value (time, label). */
 export type Change = { part: string; kind: "texto" | "midia" | "valor"; before: string | null; after: string | null };
@@ -19,6 +19,7 @@ export function diffPost(before: SocialPost, after: SocialPost): Change[] {
   if (after.type === "reel") {
     add("Vídeo", "midia", bu.video ?? (before.type === "reel" ? before.video : null), au.video ?? after.video);
     add("Capa", "midia", bu.cover ?? (before.type === "reel" ? before.cover : null), au.cover ?? after.cover);
+    add("Vídeo sem o logo do Instagram", "midia", bu.neutral ?? (before.type === "reel" ? before.neutralVideo : null), au.neutral ?? after.neutralVideo);
   } else {
     const prev = bu.images ?? (before.type === "reel" ? [] : before.type === "image" ? [before.image] : before.images);
     const next = au.images ?? (after.type === "image" ? [after.image] : after.images);
@@ -26,6 +27,10 @@ export function diffPost(before: SocialPost, after: SocialPost): Change[] {
   }
   add("Legenda", "texto", before.caption, after.caption);
   add("1º comentário", "texto", before.firstComment, after.firstComment);
+  for (const name of TARGET_NAMES) {
+    add(`${TARGET_LABELS[name]}: título`, "texto", targetOf(before, name)?.title, targetOf(after, name)?.title);
+    add(`${TARGET_LABELS[name]}: descrição`, "texto", targetOf(before, name)?.description, targetOf(after, name)?.description);
+  }
   add("Horário", "valor", BR_TIME.format(new Date(before.publishAt)), BR_TIME.format(new Date(after.publishAt)));
   add("Rótulo de IA", "valor", before.aiLabel ? "ligado" : "desligado", after.aiLabel ? "ligado" : "desligado");
   const bs = before.stories ?? [];

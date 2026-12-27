@@ -70,6 +70,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 27/12/2026 (1): reels também no YouTube Shorts; TikTok e Facebook na sequência
+
+- **Decisão do tech lead:** revê o "só Instagram" de 17/12. Teste de 4 semanas com os mesmos reels em outras redes, com uma aprovação só no `/admin`. Desenho e estado de cada rede em [desenho-publicacao-instagram.md](desenho-publicacao-instagram.md), "Outras redes".
+- **Pronto no código:** publicação no YouTube, estado por rede, `social retry`, `youtube:login`, cartões no `/admin/post` e vídeo neutro no render. Canal ligado em 27/12 (secrets `YT_*`). O 1º envio é o reel 21, numa versão sem o "Amanhã".
+- **Bug pego no teste do vídeo neutro:** a sobreposição misturava faixas de cor e deixava um retângulo claro em volta do `@roteiro_sc`. Agora a montagem é em RGB.
+
 ### 26/12/2026 (7): Turnstile no cadastro de negócios
 
 - **No formulário de `/cadastre-seu-negocio`:** o `/api/negocio` só grava e só manda e-mail com um token Turnstile válido (hostname e action conferidos). O script da Cloudflare carrega no primeiro toque no formulário, nunca na carga da página, então LCP e CLS não mudam. O token é pedido no "Enviar". Desenho em `docs/desenho-cadastro-negocios.md`; privacidade atualizada (`REVIEWED.privacidade` = 26/12).

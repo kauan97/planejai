@@ -64,7 +64,40 @@ const Uploaded = z.object({
   video: PublicUrl.optional(),
   cover: PublicUrl.optional(),
   images: z.array(PublicUrl).optional(),
+  /** The version without the Instagram logo, for the other networks. */
+  neutral: PublicUrl.optional(),
 });
+
+// YouTube limits (videos resource, snippet.title and snippet.description).
+export const YT_TITLE_MAX_CHARS = 100;
+export const YT_DESCRIPTION_MAX_BYTES = 5000;
+const noAngleBrackets = (s: string) => !/[<>]/.test(s);
+
+/** The reel on YouTube Shorts: own text and own outcome, so it never blocks nor repeats the Instagram post. */
+const YoutubeTarget = z
+  .object({
+    title: z.string().trim().min(1).max(YT_TITLE_MAX_CHARS).refine(noAngleBrackets, "título sem < e >"),
+    description: z
+      .string()
+      .trim()
+      .min(1)
+      .refine((d) => new TextEncoder().encode(d).length <= YT_DESCRIPTION_MAX_BYTES, `no máximo ${YT_DESCRIPTION_MAX_BYTES} bytes`)
+      .refine(noAngleBrackets, "descrição sem < e >"),
+    status: z.enum(["publicado", "erro"]).optional(),
+    /** YouTube video id. Also kept on an error after the upload, so a retry never uploads twice. */
+    mediaId: z.string().regex(/^[\w-]{11}$/).optional(),
+    permalink: PublicUrl.optional(),
+    publishedAt: z.iso.datetime({ offset: true }).optional(),
+    error: z.string().optional(),
+  })
+  .strict()
+  .superRefine((t, ctx) => {
+    if (t.status === "publicado" && !(t.mediaId && t.publishedAt)) ctx.addIssue({ code: "custom", path: ["mediaId"], message: "rede publicada sem mediaId ou publishedAt" });
+    if (t.status === "erro" && !t.error) ctx.addIssue({ code: "custom", path: ["error"], message: "rede com erro sem a mensagem" });
+  });
+
+/** The other networks of a reel (docs/desenho-publicacao-instagram.md, 26/12/2026). Each key is optional. */
+const Targets = z.object({ youtube: YoutubeTarget.optional() }).strict();
 
 /** Plain story (no stickers: the API has no link, poll or location sticker) that goes out after the post. */
 const Story = z
@@ -129,6 +162,9 @@ const Reel = z.object({
   cover: LocalFile.optional(),
   /** Also show the reel in the profile grid (default of the app). */
   shareToFeed: z.boolean().default(true),
+  /** Same reel without the Instagram logo (NEUTRAL=1 in the render); required by `targets`. */
+  neutralVideo: LocalFile.optional(),
+  targets: Targets.optional(),
 });
 
 const Image = z.object({ ...common, type: z.literal("image"), image: LocalFile });
@@ -152,6 +188,9 @@ export const SocialPostSchema = z
     }
     if (post.status === "erro" && !post.error) ctx.addIssue({ code: "custom", path: ["error"], message: "post com erro sem a mensagem" });
     if (post.mediaRemovedAt && post.status !== "publicado") ctx.addIssue({ code: "custom", path: ["mediaRemovedAt"], message: "só post publicado perde a mídia do release" });
+    if (openTargets(post).length > 0 && post.type === "reel" && !post.neutralVideo) {
+      ctx.addIssue({ code: "custom", path: ["neutralVideo"], message: "outras redes pedem o vídeo neutro, sem o logo do Instagram" });
+    }
     const problem = phaseProblem(post);
     if (problem) ctx.addIssue({ code: "custom", path: ["phase"], message: problem });
   });
@@ -193,6 +232,8 @@ export function reviewHash(post: SocialPost): string {
     stories: (post.stories ?? []).map((st) => [st.url ?? st.file, st.delayMinutes]),
     // Only present on automatic reels, so the hash of every older post stays the same.
     ...(post.phase ? { phase: post.phase, script: post.script ?? null } : {}),
+    // Same reason; only the text, never the outcome, which changes after the review.
+    ...(targetNames(post).length > 0 ? { targets: targetNames(post).map((name) => [name, targetOf(post, name)?.title, targetOf(post, name)?.description]) } : {}),
   };
   return fnv(JSON.stringify(shown));
 }
@@ -207,9 +248,36 @@ export function backToScriptReview<T extends SocialPost>(post: T): T {
   return { ...rest, phase: "roteiro" } as T;
 }
 
-/** Post out and every story resolved (published or failed): the release copies are no longer needed. */
-export function mediaDone(post: SocialPost): boolean {
-  return post.status === "publicado" && (post.stories ?? []).every((st) => st.status !== undefined);
+export const TARGET_NAMES = ["youtube"] as const;
+export type TargetName = (typeof TARGET_NAMES)[number];
+export const TARGET_LABELS: Record<TargetName, string> = { youtube: "YouTube Shorts" };
+export type SocialTarget = z.infer<typeof YoutubeTarget>;
+
+export function targetOf(post: SocialPost, name: TargetName): SocialTarget | undefined {
+  return post.type === "reel" ? post.targets?.[name] : undefined;
+}
+
+/** The other networks this post goes to, in publishing order. */
+export function targetNames(post: SocialPost): TargetName[] {
+  return TARGET_NAMES.filter((name) => targetOf(post, name) !== undefined);
+}
+
+function openTargets(post: SocialPost): TargetName[] {
+  return targetNames(post).filter((name) => targetOf(post, name)?.status === undefined);
+}
+
+/** How long a failed network keeps the media in the release, so `social retry` still has something to send. */
+export const TARGET_RETRY_DAYS = 7;
+
+/**
+ * Post out, every story resolved (published or failed) and every other network done: the release copies are no longer
+ * needed. A failed network holds them for TARGET_RETRY_DAYS.
+ */
+export function mediaDone(post: SocialPost, now: Date = new Date()): boolean {
+  if (post.status !== "publicado" || (post.stories ?? []).some((st) => st.status === undefined)) return false;
+  if (openTargets(post).length > 0) return false;
+  const failed = targetNames(post).some((name) => targetOf(post, name)?.status === "erro");
+  return !failed || (post.publishedAt !== undefined && now.getTime() - Date.parse(post.publishedAt) >= TARGET_RETRY_DAYS * 86_400_000);
 }
 
 /**
@@ -233,20 +301,32 @@ export function firstCommentProblem(post: SocialPost): string | undefined {
   return undefined;
 }
 
+/** Why the text for the other networks cannot go to review: it must not send people to Instagram-only addresses. */
+export function targetProblem(post: SocialPost): string | undefined {
+  for (const name of openTargets(post)) {
+    const target = targetOf(post, name);
+    const text = `${target?.title}\n${target?.description}`;
+    for (const banned of [BIO_LINK, PROFILE_HANDLE]) {
+      if (text.includes(banned)) return `o texto do ${TARGET_LABELS[name]} não pode ter ${banned}, que é do Instagram`;
+    }
+  }
+  return undefined;
+}
+
 export type SocialPost = z.infer<typeof SocialPostSchema>;
 export type ReelPost = Extract<SocialPost, { type: "reel" }>;
 export type CarouselPost = Extract<SocialPost, { type: "carousel" }>;
 export type ImagePost = Extract<SocialPost, { type: "image" }>;
 export type SocialStory = NonNullable<SocialPost["stories"]>[number];
 
-export type MediaSlot = "video" | "cover" | "image" | "story";
+export type MediaSlot = "video" | "cover" | "image" | "story" | "neutral";
 
 /** The local files of a post, in publishing order, with the `uploaded` slot each one fills. */
 export function localMedia(post: SocialPost): { file: string; slot: MediaSlot; index?: number }[] {
   const stories = (post.stories ?? []).map((st, index) => ({ file: st.file, slot: "story" as const, index }));
   switch (post.type) {
     case "reel":
-      return [{ file: post.video, slot: "video" }, ...(post.cover ? [{ file: post.cover, slot: "cover" as const }] : []), ...stories];
+      return [{ file: post.video, slot: "video" }, ...(post.cover ? [{ file: post.cover, slot: "cover" as const }] : []), ...(post.neutralVideo ? [{ file: post.neutralVideo, slot: "neutral" as const }] : []), ...stories];
     case "image":
       return [{ file: post.image, slot: "image" }, ...stories];
     case "carousel":
@@ -260,7 +340,7 @@ export function uploadedComplete(post: SocialPost): boolean {
   if ((post.stories ?? []).some((st) => !st.url)) return false;
   switch (post.type) {
     case "reel":
-      return Boolean(u.video) && (!post.cover || Boolean(u.cover));
+      return Boolean(u.video) && (!post.cover || Boolean(u.cover)) && (!post.neutralVideo || Boolean(u.neutral));
     case "image":
       return u.images?.length === 1;
     case "carousel":
