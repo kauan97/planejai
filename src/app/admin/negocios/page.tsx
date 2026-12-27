@@ -183,18 +183,16 @@ function Business({ r, now }: { r: BusinessRow; now: Date }) {
         <li>
           E-mail de aprovação: {mailLabel(r.email_aprovado, "aprovado", r)}
           {r.email_aprovado_at && ` · ${ago(r.email_aprovado_at, now)}`}
-          {r.roteiro_link && (
-            <>
-              {" · "}
-              <a href={internalLink(r.roteiro_link)} target="_blank" rel="noopener noreferrer">
-                ver no roteiro
-              </a>
-            </>
-          )}
         </li>
       </ul>
       <form className="adm-form" method="post" action="/admin/acoes/negocio">
         <input type="hidden" name="id" value={r.id} />
+        {r.roteiro_link && (
+          // The itinerary the e-mail links to, opened as the test device (interno=1): never counted (24/12/2026).
+          <a className="adm-secondary" href={internalLink(r.roteiro_link)} target="_blank" rel="noopener noreferrer">
+            Ver no roteiro
+          </a>
+        )}
         {r.status === "aprovado" && !mailBlocker(r, "aprovado") && (
           <button className="adm-approve" type="submit" name="email" value="aprovado" formAction="/admin/acoes/negocio-email">
             {r.email_aprovado?.startsWith("falhou") ? "Tentar de novo o e-mail de aprovação" : "Enviar e-mail de aprovação"}
