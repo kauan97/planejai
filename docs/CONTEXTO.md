@@ -70,6 +70,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 26/12/2026 (6): admin sem senha em produção
+
+- **Senha desligada:** com Face ID cadastrado, produção não aceita senha nem mostra o formulário; o segredo `ADMIN_PASSWORD_HASH` foi apagado do Worker. No `npm run dev`, a senha do `.dev.vars` continua.
+- **Recuperação:** `npm run admin:recuperar` gera no computador do tech lead um link de uso único de 15 min (`/admin/recuperar#t=…`, tabela `admin_recovery`, migração 0031). Detalhe em `docs/desenho-painel-admin.md`.
+
 ### 26/12/2026 (7): título da versão com hospedagem própria, botão "Ver no roteiro" e limpeza dos testes de cadastro
 
 - Com `hosp`, o título e o texto da versão citavam a base do arquétipo ("Mar azul no Centro", "tudo a pé") com o viajante saindo de outro bairro. Agora: "<hospedagem>: <estilo>" e "Todos os dias saem da sua hospedagem, com foco em …" (`archetypeFocus` nos dois dicionários; sem entrada, "Base em <hospedagem>"). Teste em `picks.test.ts`. No ar.

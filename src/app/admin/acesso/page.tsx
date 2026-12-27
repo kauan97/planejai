@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "nunca");
 
 /** Face ID on the admin (24/12/2026): the devices that log in without the password, and adding this one. */
-export default async function Acesso({ searchParams }: { searchParams: Promise<{ cadastrado?: string; removido?: string; saiu?: string }> }) {
+export default async function Acesso({ searchParams }: { searchParams: Promise<{ cadastrado?: string; removido?: string; saiu?: string; recuperado?: string }> }) {
   const env = await requireAdmin();
   const q = await searchParams;
   const keys = env.DB ? await listPasskeys(env.DB) : [];
@@ -27,6 +27,11 @@ export default async function Acesso({ searchParams }: { searchParams: Promise<{
             Aparelho removido. As sessões abertas nele também foram encerradas.
           </p>
         )}
+        {q.recuperado && (
+          <p className="adm-msg" data-k="ok" role="status">
+            Acesso recuperado. Cadastre o Face ID deste aparelho e remova o que você perdeu.
+          </p>
+        )}
         {q.saiu && (
           <p className="adm-msg" data-k="ok" role="status">
             Pronto: só este aparelho continua conectado.
@@ -35,8 +40,8 @@ export default async function Acesso({ searchParams }: { searchParams: Promise<{
         <section className="adm-card">
           <H2 icon="key">Entrar com Face ID</H2>
           <p className="adm-sub">
-            Cadastre cada aparelho uma vez. A chave fica no aparelho (no iPhone, no Keychain do iCloud) e o site guarda só a parte pública. A senha continua
-            valendo como reserva.
+            Cadastre cada aparelho uma vez. A chave fica no aparelho (no iPhone, no Keychain do iCloud) e o site guarda só a parte pública. Com um Face ID
+            cadastrado, o site não aceita senha: sem o aparelho, gere um link de recuperação no computador (npm run admin:recuperar).
           </p>
           <PasskeyRegister />
         </section>

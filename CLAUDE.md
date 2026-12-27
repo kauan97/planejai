@@ -215,7 +215,7 @@ Use só as contas pessoais abaixo. Nunca use contas do trabalho nem mencione o e
 - `npm run qa:journey`: com o `npm run dev` rodando; grava os prints em `.cache/qa/<data>/`.
 - `npm run -s eval:personas`; `npm run eval:trips`.
 - `npm run metrics`: funil anônimo por origem (`via`), lido do D1.
-- `npm run social -- list | check <id> | stage <id> | approve <id> | pedidos`: fila do Instagram. Todos os comentários de um post: `gh workflow run comentarios-social.yml -f post=<id>` e depois `npm run social -- comments <id>`. `npm run admin:secrets`: senha e tokens do `/admin`.
+- `npm run social -- list | check <id> | stage <id> | approve <id> | pedidos`: fila do Instagram. Todos os comentários de um post: `gh workflow run comentarios-social.yml -f post=<id>` e depois `npm run social -- comments <id>`. `npm run admin:secrets`: senha e tokens do `/admin`. `npm run admin:recuperar`: link de uso único para entrar no `/admin` sem o Face ID (produção não aceita senha).
 - Importação e curadoria: `data:import`, `data:overture`, `data:foursquare`, `data:photos`, `data:origins` e `data:deonibus`. Ver o `docs/CONTEXTO.md` e o `docs/plano-dados.md`.
 
 ## Roadmap

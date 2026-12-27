@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkLogin, deviceTag, sameOrigin, signSession } from "@/admin/auth";
-import { adminEnv, currentSessionKey, sessionCookieFor } from "@/admin/session";
+import { adminEnv, currentSessionKey, passwordLoginEnabled, sessionCookieFor } from "@/admin/session";
 import { loginLocked, recordLoginFailure } from "@/admin/store";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,9 @@ export async function POST(request: Request): Promise<Response> {
   const now = new Date();
   const cookie = sessionCookieFor(request);
   if (!cookie) return new Response(null, { status: 403 });
-  if (!env.DB || !env.ADMIN_SESSION_KEY || !(env.ADMIN_PASSWORD_HASH || env.ADMIN_PASSWORD)) return back(request, "/admin/entrar?erro=config");
+  if (!env.DB || !env.ADMIN_SESSION_KEY) return back(request, "/admin/entrar?erro=config");
+  // With a Face ID registered, production has no password login (26/12/2026): src/admin/recovery.ts.
+  if (!(await passwordLoginEnabled(env))) return back(request, "/admin/entrar?erro=senha");
   const device = await deviceTag(env.ADMIN_SESSION_KEY, request.headers.get("cf-connecting-ip"));
   if (await loginLocked(env.DB, now, device)) return back(request, "/admin/entrar?erro=bloqueado");
   const form = await request.formData().catch(() => null);

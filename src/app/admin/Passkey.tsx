@@ -19,8 +19,8 @@ function useSupported(): boolean {
   return ok;
 }
 
-/** On the login page, above the password. Reads the "Mantenha-me conectado" box of the form (#manter). */
-export function PasskeyLogin() {
+/** On the login page, above the password. Reads the "Mantenha-me conectado" box (#manter). `password`: the form is there. */
+export function PasskeyLogin({ password }: { password: boolean }) {
   const supported = useSupported();
   const [state, setState] = useState<"idle" | "busy" | "erro" | "bloqueado">("idle");
   if (!supported) return null;
@@ -53,7 +53,7 @@ export function PasskeyLogin() {
       </button>
       {state === "erro" && (
         <p className="adm-msg" data-k="erro" role="alert">
-          Não deu certo. Tente de novo ou entre com a senha.
+          {password ? "Não deu certo. Tente de novo ou entre com a senha." : "Não deu certo. Tente de novo."}
         </p>
       )}
       {state === "bloqueado" && (
@@ -61,7 +61,6 @@ export function PasskeyLogin() {
           Muitas tentativas erradas. Tente de novo em 15 minutos.
         </p>
       )}
-      <p className="adm-or">ou com a senha</p>
     </div>
   );
 }

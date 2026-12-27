@@ -7,6 +7,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { DEV_SESSION_COOKIE, SESSION_COOKIE, verifySession } from "./auth";
 import type { PhotoBucket } from "@/app/api/negocio/photos";
+import { passwordLoginOn } from "./recovery";
 import { sessionKeyFor } from "./session-gen";
 import type { D1Db } from "./store";
 
@@ -51,4 +52,13 @@ export function sessionCookieFor(request: Request): { name: string; secure: bool
 export async function requireAdmin(): Promise<AdminEnv> {
   if (!(await isLoggedIn())) redirect("/admin/entrar");
   return adminEnv();
+}
+
+/** Whether the password logs in here (recovery.ts passwordLoginOn): the count of Face IDs decides in production. */
+export async function passwordLoginEnabled(env: AdminEnv = adminEnv()): Promise<boolean> {
+  const dev = process.env.NODE_ENV === "development";
+  if (dev && env.ADMIN_PASSWORD) return true;
+  if (!env.ADMIN_PASSWORD_HASH || !env.DB) return false;
+  const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_passkeys").first<{ n: number }>();
+  return passwordLoginOn({ dev, plain: env.ADMIN_PASSWORD, hash: env.ADMIN_PASSWORD_HASH, passkeys: row?.n ?? 1 });
 }
