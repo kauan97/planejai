@@ -167,7 +167,7 @@ export default function AboutPage() {
           Também estamos no{" "}
           {SOCIAL.map((n, i) => (
             <span key={n.url}>
-              {i > 0 && " e no "}
+              {i > 0 && (i === SOCIAL.length - 1 ? " e no " : ", no ")}
               <a href={n.url} target="_blank" rel="me noopener">
                 {n.name}
               </a>

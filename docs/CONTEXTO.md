@@ -70,6 +70,10 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 27/12/2026 (4): ícones das quatro redes no site
+
+- Rodapé (pt e es), página Sobre e `sameAs` da organização com Instagram, YouTube, TikTok e Facebook, a partir de `SOCIAL` em `src/app/site.ts`. A Página do Facebook não tem nome de usuário: `facebook.com/roteirosc` é de outra conta, então o link usa o número.
+
 ### 27/12/2026 (3): TikTok no publicador de reels, pelo Buffer
 
 - **Código:** `src/social/buffer.ts` e `targets.tiktok`, com estado próprio, trava contra repetir o post e `social retry <id> tiktok`. Canal conectado e secret `BUFFER_API_KEY` gravado.

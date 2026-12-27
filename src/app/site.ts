@@ -31,6 +31,10 @@ export const OG_IMAGE = [{ url: "/og.png?v=2", width: 1200, height: 630, alt: "R
 /** Official profiles: JSON-LD `sameAs` and the footer icons (SocialLinks). */
 export const SOCIAL = [
   { name: "Instagram", url: "https://www.instagram.com/roteiro_sc/" },
+  { name: "YouTube", url: "https://www.youtube.com/@roteiro_sc" },
+  { name: "TikTok", url: "https://www.tiktok.com/@roteiro_sc" },
+  // The page has no username: facebook.com/roteirosc belongs to someone else (checked on 27/12/2026).
+  { name: "Facebook", url: "https://www.facebook.com/profile.php?id=61597942734920" },
 ] as const;
 
 /**
@@ -52,7 +56,7 @@ export const ORGANIZATION = {
   url: `${SITE.url}/`,
   logo: `${SITE.url}/marca/logo-512.png`,
   email: SITE.email,
-  // Official profiles (tech lead, 05/12/2026): ties the brand to one entity. Only Instagram since 17/12/2026: TikTok left (much less reach and engagement in the tech lead's tests); YouTube left on 16/12 (channel on hold).
+  // Official profiles (tech lead, 05/12/2026): ties the brand to one entity. All four networks since 27/12/2026 (tech lead); one that leaves the 4-week test leaves this list too.
   sameAs: SOCIAL.map((p) => p.url),
   founder: { "@id": `${SITE.url}/sobre#quem-faz` },
 } as const;
