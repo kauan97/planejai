@@ -6,7 +6,7 @@
   "firstComment": "📍 Todas as trilhas de Floripa: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nQual trilha de Floripa você indicaria pra quem nunca fez uma? 🥾",
   "status": "pendente",
   "revision": 2,
-  "contentHash": "14dab76b0deb8a9b",
+  "contentHash": "efc4ac37296e6784",
   "uploaded": {
     "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-22-trilhas-faceis-floripa-77b73830-video-22-trilhas-faceis-floripa.mp4",
     "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-22-trilhas-faceis-floripa-411093a9-video-22-trilhas-faceis-floripa-capa.jpg"
@@ -15,7 +15,7 @@
     "path": "/destinos/florianopolis/trilhas",
     "label": "Trilhas em Florianópolis"
   },
-  "phase": "roteiro",
+  "phase": "roteiro-ok",
   "script": {
     "lines": [
       {
@@ -131,5 +131,10 @@
   "type": "reel",
   "video": "video-22-trilhas-faceis-floripa.mp4",
   "cover": "video-22-trilhas-faceis-floripa-capa.jpg",
-  "shareToFeed": true
+  "shareToFeed": true,
+  "scriptApproved": {
+    "hash": "0771955bbba0575a",
+    "revision": 2,
+    "at": "2026-12-26T22:18:05-03:00"
+  }
 }
