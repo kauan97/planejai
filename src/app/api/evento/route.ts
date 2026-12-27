@@ -1,4 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { overLimit, type WriteLimits } from "../rate-limit";
 import { CLICK_UPSERT, readEvent, UPSERT, type D1 } from "./event";
 import { isTripAction, recordStart, recordStep, recordTrip, recordTripAction, type TripDb } from "./trips";
 import { brDay } from "@/app/api/day";
@@ -17,7 +18,9 @@ export async function POST(request: Request): Promise<Response> {
   const ev = readEvent(body, request.headers, new URL(request.url).host);
   if (!ev) return new Response(null, { status: 204 });
   try {
-    const db = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;
+    const env = getCloudflareContext().env as unknown as { DB?: D1 } & WriteLimits;
+    if (await overLimit(env.BEACON_LIMIT, request.headers, 1, "evento")) return new Response(null, { status: 429 });
+    const db = env.DB;
     const day = brDay();
     if (db) await db.prepare(UPSERT).bind(day, ev.event, ev.destino, ev.via).run();
     if (db && ev.detail) await db.prepare(CLICK_UPSERT).bind(day, ev.detail, ev.destino).run();

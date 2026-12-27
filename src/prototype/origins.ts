@@ -130,17 +130,6 @@ export function registerOriginShard(key: string, raw: OriginShard): void {
   );
 }
 
-/** Server and tests: the full file, split by shard as the browser sees it. */
-export function registerAllOrigins(raw: OriginShard): void {
-  if (raw.abroad) abroad = raw.abroad;
-  const byKey = new Map<string, OriginShard["origins"]>();
-  for (const row of raw.origins) {
-    const key = originShardKey(row[0]);
-    byKey.set(key, [...(byKey.get(key) ?? []), row]);
-  }
-  for (const [key, origins] of byKey) registerOriginShard(key, { airports: raw.airports, origins });
-}
-
 export function registerOriginIndex(raw: OriginIndex): void {
   index = {
     bounds: raw.bounds,

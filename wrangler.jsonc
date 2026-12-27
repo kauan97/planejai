@@ -27,7 +27,12 @@
   "version_metadata": { "binding": "VERSION" },
   // /api/jornada: events per minute per connection (src/app/api/rate-limit.ts). The busiest real minute had 27 (26/12/2026);
   // the slack is for phones that share one IP. `namespace_id` is ours to pick, unique per limit in the account.
-  "ratelimits": [{ "name": "JOURNEY_LIMIT", "namespace_id": "2401", "simple": { "limit": 240, "period": 60 } }],
+  // BEACON_LIMIT: evento, vitais, guia and reporte. FORM_LIMIT: link, avaliacao and negocio. Each route counts apart.
+  "ratelimits": [
+    { "name": "JOURNEY_LIMIT", "namespace_id": "2401", "simple": { "limit": 240, "period": 60 } },
+    { "name": "BEACON_LIMIT", "namespace_id": "2402", "simple": { "limit": 240, "period": 60 } },
+    { "name": "FORM_LIMIT", "namespace_id": "2403", "simple": { "limit": 30, "period": 60 } }
+  ],
   "observability": {
     "enabled": true
   }

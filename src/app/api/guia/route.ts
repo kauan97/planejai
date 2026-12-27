@@ -1,4 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { overLimit, type WriteLimits } from "../rate-limit";
 import type { D1 } from "../evento/event";
 import { addFeed, today } from "../feed";
 import { GUIDE_READ_PRUNE, GUIDE_READ_UPSERT, GUIDE_VOTE_PRUNE, GUIDE_VOTE_UPSERT, readGuideRead, readGuideVote } from "./vote";
@@ -16,7 +17,9 @@ export async function POST(request: Request): Promise<Response> {
   const read = readGuideRead(body, request.headers, host);
   if (read) {
     try {
-      const db = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;
+      const env = getCloudflareContext().env as unknown as { DB?: D1 } & WriteLimits;
+      if (await overLimit(env.BEACON_LIMIT, request.headers, 1, "guia")) return new Response(null, { status: 429 });
+      const db = env.DB;
       if (db) {
         await db.prepare(GUIDE_READ_UPSERT).bind(brDay(), read.path, read.kind).run();
         if (Math.random() < 0.01) await db.prepare(GUIDE_READ_PRUNE).bind().run();
@@ -29,7 +32,9 @@ export async function POST(request: Request): Promise<Response> {
   const vote = readGuideVote(body, request.headers, host);
   if (!vote) return new Response(null, { status: 204 });
   try {
-    const db = (getCloudflareContext().env as unknown as { DB?: D1 }).DB;
+    const env = getCloudflareContext().env as unknown as { DB?: D1 } & WriteLimits;
+    if (await overLimit(env.BEACON_LIMIT, request.headers, 1, "guia")) return new Response(null, { status: 429 });
+    const db = env.DB;
     if (db) {
       await db.prepare(GUIDE_VOTE_UPSERT).bind(brDay(), vote.path, vote.kind).run();
       if (Math.random() < 0.01) await db.prepare(GUIDE_VOTE_PRUNE).bind().run();

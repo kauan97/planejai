@@ -1,4 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { overLimit, type WriteLimits } from "../rate-limit";
 import { codeFor, LINK_INSERT, LINK_PRUNE, LINK_SELECT, readLink } from "./link";
 
 type D1Read = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown>; first<T>(): Promise<T | null> } } };
@@ -14,7 +15,9 @@ export async function POST(request: Request): Promise<Response> {
   const link = readLink(body, request.headers, new URL(request.url).host);
   if (!link) return Response.json({ code: null }, { status: 400 });
   try {
-    const db = (getCloudflareContext().env as unknown as { DB?: D1Read }).DB;
+    const env = getCloudflareContext().env as unknown as { DB?: D1Read } & WriteLimits;
+    if (await overLimit(env.FORM_LIMIT, request.headers, 1, "link")) return Response.json({ code: null }, { status: 429 });
+    const db = env.DB;
     if (!db) return Response.json({ code: null }, { status: 503 });
     const now = new Date().toISOString().slice(0, 10);
     if (Math.random() < 0.01) await db.prepare(LINK_PRUNE).bind().run();

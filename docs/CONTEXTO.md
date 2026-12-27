@@ -82,6 +82,13 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - Limpeza: envios de teste 1, 2, 6 e 7, os avisos deles no sininho e o print 7 no R2 apagados a pedido do tech lead. Fica só o Refúgio Chalés (nº 3), com o e-mail de aprovação já enviado pelo tech lead (o print ainda mostrava "Ver o anúncio": o WhatsApp foi ligado depois).
 - O vigia das automações, religado em 26/12 às 20:53, já lê a fila de negócios aprovados.
 
+### 26/12/2026 (8): teto do histórico, limite nas outras rotas, Métricas mais leve e cidades fora do Worker (só no local)
+- **Teto diário do `journey_events`** (`src/app/api/jornada/ceiling.ts`): 8.000 eventos em 24 h corridas (o maior dia real teve 495). Acima disso a rota responde 429 e não grava. A janela é corrida porque o `at` vem com a idade informada pelo aparelho, e contar "hoje" daria para driblar. Cada instância do Worker guarda a contagem: refaz a cada 10 min ou 500 eventos gravados, e a cada 1 h quando está cheio. É aproximado (várias instâncias), e erro na contagem deixa gravar.
+- **Limite por IP nas outras sete rotas** (`overLimit`, com contagem separada por rota): `BEACON_LIMIT`, 240 por minuto, para evento, vitais, guia e reporte; `FORM_LIMIT`, 30 por minuto, para link, avaliação e negócio. Fica depois da validação e antes do D1, do R2 e do e-mail. O IP continua só como chave em memória. Teste: `write-limits.test.ts`.
+- **Métricas e Roteiros criados:** atualizam a cada 2 min (era 30 s), não releem ao voltar para a aba antes disso, e o botão "Atualizar" aparece também no modo ao vivo. Pedidos segue em 60 s.
+- **JSON das cidades fora do pacote do servidor:** `src/prototype/data.ts` lê `public/dados/` do disco no build, no dev e nos testes; no Worker, se um dia precisar, busca no `ASSETS`. **Nunca voltar a dar `import` nesses JSONs ali.** O MapLibre também saiu do pacote do servidor. Pacote: 29,8 → 23,8 MB (gzip 6,25 → 5,10 MB), e cidade nova não aumenta mais o Worker por causa desses dados.
+- **Conferido:** as 98 páginas e rotas geradas no build têm o mesmo conteúdo, title e dados estruturados de antes; limites, teto e mapa testados no preview local.
+
 ### 26/12/2026 (5): admin, "Sair dos outros aparelhos"
 
 - **Encerrar sessões:** botão em `/admin/acesso` encerra todas as sessões menos a atual (geração da chave no D1, `admin_meta`, migração 0030, `src/admin/session-gen.ts`). Remover um aparelho do Face ID também encerra as sessões dele. Falha fechada se o D1 errar. Detalhe em `docs/desenho-painel-admin.md`.
@@ -94,8 +101,9 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - **`/ig`** (`src/social/ig-page-cache.ts`, chamado no `worker.ts`): a página pronta fica 4 min no cache, por colo e por versão do deploy (binding `VERSION`). CPU de 120–170 ms para 0–1 ms; a primeira visita de cada janela ainda renderiza (~200 ms). Os links ficam 1 min, então reel novo continua aparecendo em até 5 min. Página sem os links (GitHub fora) nunca é guardada. A contagem de `via` é no navegador e não mudou.
 - **Conferido:** HTML igual ao anterior (só muda o id do build), 74 URLs do sitemap em 200, 301/307/404, `noindex`, HSTS e X-Frame-Options iguais. Medição: `wrangler tail --format json`, campo `cpuTime`, 6 visitas por rota (antes, 3).
 - **Voltar atrás:** `npx wrangler rollback 19d842c2-da2f-4753-b081-fbf1f6faa8cd` e reverter o commit, senão o `publicar-guias` publica de novo.
-- **Limite por IP no `/api/jornada` (pronto só no local, sem deploy):** 240 eventos por minuto por conexão (binding `JOURNEY_LIMIT`, `src/app/api/rate-limit.ts`; IPv6 conta pelo /64). Acima disso, 429 e nada no D1. O pico real foi de 27/min. O IP só vira chave do contador, nunca vai para o D1 nem para log. O contador é aproximado e por colo, e sozinho não protege a cota diária do D1.
-- **Recomendado, sem ok ainda:** aliviar as Métricas do admin e tirar o JSON das cidades do pacote do servidor.
+- **Limite por IP no `/api/jornada` (no ar, deploy 98580fe2, código no commit 26ae6a4):** 240 eventos por minuto por conexão (binding `JOURNEY_LIMIT`, `src/app/api/rate-limit.ts`; IPv6 conta pelo /64). Acima disso, 429 e nada no D1. O pico real foi de 27/min. O IP só vira chave do contador, nunca vai para o D1 nem para log. O plano grátis aceitou o binding.
+- **Medido em produção:** o contador demora alguns segundos. Com 60 eventos a cada 3 s, bloqueou depois de 300; uma rajada de 540 em sequência passou inteira. Segura abuso contínuo, não um pico curto. As 849 linhas de teste foram apagadas.
+- **O que ficou em aberto:** ver "Da revisão de arquitetura" na seção 12.
 
 ### 26/12/2026 (2): recorte do site nos reels e aviso errado de cidade
 - **Recorte do site:** ~4 s no meio de todo reel, em teste em 4 reels a partir do 19 (Praia do Rosa). O "Amanhã" sai da voz e fica no cartão final e na legenda. O impulsionamento passa a mirar visitas ao site. Regra na [pauta de reels](marketing/pauta-reels-animados.md).
@@ -387,7 +395,7 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 - **Por que:** a tela Métricas mostrava 21 roteiros e 0 PDF; a tela Roteiros criados mostrava 44 e 6, e "Chegam ao roteiro" dava 105%. Havia três causas. Métricas parava ontem, em UTC. O evento "roteiro" conta versões e reaberturas. E a taxa dividia esses eventos pelos inícios, incluindo quem chegou por link compartilhado.
 - **Agora:**
-  - Janelas até hoje: "7 dias, com hoje" e "28 dias, com hoje". A tela se atualiza sozinha a cada 30 s enquanto está visível (`AutoRefresh.tsx`, também em Roteiros criados).
+  - Janelas até hoje: "7 dias, com hoje" e "28 dias, com hoje". A tela se atualiza sozinha a cada 2 min (30 s até 26/12/2026) enquanto está visível (`AutoRefresh.tsx`, também em Roteiros criados).
   - Roteiros, PDF e compartilhamento vêm de `trips`, cada roteiro uma vez.
   - "Chegam ao roteiro" = roteiros com o tempo do formulário (`clicks` `tempo-*`, um por formulário) ÷ inícios. Nunca passa de 100%.
   - A tabela por canal segue em eventos, com o aviso.
@@ -3173,6 +3181,8 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 ---
 
 ## 12. Pendências e próximos passos
+
+**Da revisão de arquitetura (26/12/2026):** os quatro pontos estão feitos, só no local; falta o ok para publicar (seção 4, 26/12/2026 (8)).
 
 **Da sessão de 21/12/2026 (retomar por aqui):**
 - **Decisões do tech lead sobre os passeios de Floripa** (`data/floripa/tours.json`): barco pirata longo (`barco-pirata-canasvieiras-full`) com 270 min, para contar como dia inteiro; idade mínima de 2 anos nele; e se o Campeche fica fora em maio e junho todo ano. Depois de decidir: editar, `data:validate`, `data:runtime`, testes.

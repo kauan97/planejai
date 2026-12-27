@@ -1,4 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { overLimit, type WriteLimits } from "../rate-limit";
 import { LINK_SELECT } from "../link/link";
 import { addFeed, cityName } from "../feed";
 import { FEEDBACK_INSERT, FEEDBACK_PRUNE, readFeedback, tripOfQuery } from "./feedback";
@@ -7,7 +8,7 @@ import { brDay } from "@/app/api/day";
 
 type D1Read = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown>; first<T>(): Promise<T | null> } } };
 
-/** POST "Esse roteiro ajudou?": one row per rating (feedback). 204 when stored, 400 when refused. */
+/** POST "Esse roteiro ajudou?": one row per rating (feedback). 204 when stored, 400 when refused, 429 over the limit per connection. */
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request): Promise<Response> {
@@ -18,7 +19,9 @@ export async function POST(request: Request): Promise<Response> {
   const fb = readFeedback(body, request.headers, new URL(request.url).host);
   if (!fb) return new Response(null, { status: 400 });
   try {
-    const db = (getCloudflareContext().env as unknown as { DB?: D1Read }).DB;
+    const env = getCloudflareContext().env as unknown as { DB?: D1Read } & WriteLimits;
+    if (await overLimit(env.FORM_LIMIT, request.headers, 1, "avaliacao")) return new Response(null, { status: 429 });
+    const db = env.DB;
     if (!db) return new Response(null, { status: 503 });
     let { destino, dias } = fb;
     let linkCode = fb.linkCode;

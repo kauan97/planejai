@@ -205,10 +205,13 @@ export function TripMap({
     let alive = true;
     mapReady()
       .then(() =>
-        Promise.all([
-          import("maplibre-gl"),
-          import("maplibre-gl/dist/maplibre-gl.css"),
-        ]),
+        // Effects never run on the server; the check keeps the library (1 MB) out of the server bundle.
+        typeof window === "undefined"
+          ? Promise.reject(new Error("map: browser only"))
+          : Promise.all([
+              import("maplibre-gl"),
+              import("maplibre-gl/dist/maplibre-gl.css"),
+            ]),
       )
       .then(([mod]) => {
         // The package is CommonJS: bundlers expose it as `default` or as the namespace itself.

@@ -3,10 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const env: Record<string, unknown> = {};
 vi.mock("@opennextjs/cloudflare", () => ({ getCloudflareContext: () => ({ env }) }));
 
+import { JOURNEY_CEILING, resetCeiling } from "./ceiling";
 import { POST } from "./route";
 
 const batch = vi.fn(async (_: unknown[]) => []);
-const stmt = { bind: () => stmt, run: async () => ({}) };
+let written = 0;
+const stmt = { bind: () => stmt, run: async () => ({}), first: async () => ({ n: written }) };
 const send = (events: number) =>
   POST(
     new Request("https://roteirosc.com.br/api/jornada", {
@@ -19,6 +21,8 @@ const send = (events: number) =>
 describe("POST /api/jornada", () => {
   beforeEach(() => {
     batch.mockClear();
+    written = 0;
+    resetCeiling();
     env.DB = { prepare: () => stmt, batch };
     delete env.JOURNEY_LIMIT;
   });
@@ -32,6 +36,11 @@ describe("POST /api/jornada", () => {
   it("writes nothing and answers 429 over the limit", async () => {
     env.JOURNEY_LIMIT = { limit: async () => ({ success: false }) };
     expect((await send(3)).status).toBe(429);
+    expect(batch).not.toHaveBeenCalled();
+  });
+  it("writes nothing and answers 429 once the table took its share of the day", async () => {
+    written = JOURNEY_CEILING;
+    expect((await send(1)).status).toBe(429);
     expect(batch).not.toHaveBeenCalled();
   });
   it("keeps writing without the binding", async () => {
