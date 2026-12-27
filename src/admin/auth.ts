@@ -84,6 +84,12 @@ export async function verifySession(key: string | undefined, value: string | und
   return given !== null && equalBytes(await hmac(key, `admin:${ADMIN_USER}:${exp}`), given);
 }
 
+/** Whether a session was signed with "Mantenha-me conectado": more than the plain 2 h left on it. */
+export function sessionRemembered(value: string | undefined, now: number): boolean {
+  const exp = Number(/^(\d{13})\./.exec(value ?? "")?.[1] ?? 0);
+  return exp - now > SESSION_HOURS_DEFAULT * 3600_000;
+}
+
 /**
  * The device behind a login try, for the per-device lock: an HMAC of the IP with the session key, 16 characters.
  * The IP itself is never stored, and the row is gone within a day (store.ts).

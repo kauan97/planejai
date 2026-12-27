@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "nunca");
 
 /** Face ID on the admin (24/12/2026): the devices that log in without the password, and adding this one. */
-export default async function Acesso({ searchParams }: { searchParams: Promise<{ cadastrado?: string; removido?: string }> }) {
+export default async function Acesso({ searchParams }: { searchParams: Promise<{ cadastrado?: string; removido?: string; saiu?: string }> }) {
   const env = await requireAdmin();
   const q = await searchParams;
   const keys = env.DB ? await listPasskeys(env.DB) : [];
@@ -24,7 +24,12 @@ export default async function Acesso({ searchParams }: { searchParams: Promise<{
         )}
         {q.removido && (
           <p className="adm-msg" data-k="ok" role="status">
-            Aparelho removido.
+            Aparelho removido. As sessões abertas nele também foram encerradas.
+          </p>
+        )}
+        {q.saiu && (
+          <p className="adm-msg" data-k="ok" role="status">
+            Pronto: só este aparelho continua conectado.
           </p>
         )}
         <section className="adm-card">
@@ -59,6 +64,15 @@ export default async function Acesso({ searchParams }: { searchParams: Promise<{
               ))}
             </ul>
           )}
+        </section>
+        <section className="adm-card">
+          <H2 icon="key">Sessões abertas</H2>
+          <p className="adm-sub">Esqueceu o admin aberto em outro aparelho? Encerre todas as sessões, menos a deste.</p>
+          <form method="post" action="/admin/acoes/sair-outros">
+            <button className="adm-secondary" type="submit">
+              Sair dos outros aparelhos
+            </button>
+          </form>
         </section>
       </main>
     </>

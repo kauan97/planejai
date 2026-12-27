@@ -70,6 +70,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 26/12/2026 (5): admin, "Sair dos outros aparelhos"
+
+- **Encerrar sessões:** botão em `/admin/acesso` encerra todas as sessões menos a atual (geração da chave no D1, `admin_meta`, migração 0030, `src/admin/session-gen.ts`). Remover um aparelho do Face ID também encerra as sessões dele. Falha fechada se o D1 errar. Detalhe em `docs/desenho-painel-admin.md`.
+- **Limite por IP nas APIs:** a regra de Rate Limiting do painel da Cloudflare ficou dispensada. Outra sessão está pondo os bindings `ratelimits` do Workers (`JOURNEY_LIMIT`, `BEACON_LIMIT`, `FORM_LIMIT`) em todas as rotas de gravação; `/api/cambio` e `/api/tempo` só leem e ficam em cache na borda.
+- **Turnstile no cadastro de negócios:** decisão do tech lead (no lugar de mandar o e-mail só depois da aprovação). Espera a site key e o segredo `TURNSTILE_SECRET`.
+
 ### 26/12/2026 (3): CPU do Worker, páginas prontas antes do Next e /ig em cache (no ar, deploy 6e22bfbc, commit 0de5337)
 
 - **`enableCacheInterception`** (`open-next.config.ts`): as páginas estáticas são respondidas na camada de rotas, sem acordar o servidor do Next. CPU por visita em produção: mediana de ~17 ms para ~9 ms, e os picos de 134–224 ms das páginas estáticas não apareceram na nova amostra (máximo de 19 ms).

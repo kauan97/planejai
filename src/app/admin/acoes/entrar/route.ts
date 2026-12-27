@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { checkLogin, deviceTag, sameOrigin, signSession } from "@/admin/auth";
-import { adminEnv, sessionCookieFor } from "@/admin/session";
+import { adminEnv, currentSessionKey, sessionCookieFor } from "@/admin/session";
 import { loginLocked, recordLoginFailure } from "@/admin/store";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +28,9 @@ export async function POST(request: Request): Promise<Response> {
     res.cookies.set(cookie.name, "", { httpOnly: true, secure: cookie.secure, sameSite: "strict", path: "/", maxAge: 0 });
     return res;
   }
-  const session = await signSession(env.ADMIN_SESSION_KEY, now.getTime(), form.get("manter") === "1");
+  const key = await currentSessionKey(env);
+  if (!key) return new Response(null, { status: 503 });
+  const session = await signSession(key, now.getTime(), form.get("manter") === "1");
   const res = back(request, "/admin");
   res.cookies.set(cookie.name, session.value, { httpOnly: true, secure: cookie.secure, sameSite: "strict", path: "/", ...(session.maxAge ? { maxAge: session.maxAge } : {}) });
   return res;

@@ -3,9 +3,11 @@
  */
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { DEV_SESSION_COOKIE, SESSION_COOKIE, verifySession } from "./auth";
 import type { PhotoBucket } from "@/app/api/negocio/photos";
+import { sessionKeyFor } from "./session-gen";
 import type { D1Db } from "./store";
 
 export type AdminEnv = {
@@ -25,11 +27,19 @@ export function adminEnv(): AdminEnv {
   return getCloudflareContext().env as unknown as AdminEnv;
 }
 
-export async function isLoggedIn(): Promise<boolean> {
-  const jar = await cookies();
-  const value = jar.get(SESSION_COOKIE)?.value ?? (process.env.NODE_ENV === "development" ? jar.get(DEV_SESSION_COOKIE)?.value : undefined);
-  return verifySession(adminEnv().ADMIN_SESSION_KEY, value, Date.now());
+/** The key sessions are signed with now: ADMIN_SESSION_KEY plus the generation in D1 (session-gen.ts). */
+export async function currentSessionKey(env: AdminEnv = adminEnv()): Promise<string | undefined> {
+  return sessionKeyFor(env.ADMIN_SESSION_KEY, env.DB);
 }
+
+/** The session cookie's value in this request. */
+export async function sessionValue(): Promise<string | undefined> {
+  const jar = await cookies();
+  return jar.get(SESSION_COOKIE)?.value ?? (process.env.NODE_ENV === "development" ? jar.get(DEV_SESSION_COOKIE)?.value : undefined);
+}
+
+/** Once per request (layout, header and page all ask): one D1 read for the generation. */
+export const isLoggedIn = cache(async (): Promise<boolean> => verifySession(await currentSessionKey(), await sessionValue(), Date.now()));
 
 /** Pages call this first: no session, back to the login. */
 /** The session cookie for this request: __Host-admin on https; on plain http only in `next dev`. */

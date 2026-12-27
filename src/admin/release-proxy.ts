@@ -9,6 +9,7 @@
  * No Next or zod imports here: worker.ts bundles this file on its own.
  */
 import { SESSION_COOKIE, verifySession } from "./auth";
+import { sessionKeyFor, type GenDb } from "./session-gen";
 
 /** Where `social stage` uploads the media (cli.ts RELEASE_TAG). Keep in step with github.ts REPO_OWNER/REPO_NAME. */
 export const RELEASE_BASE = "https://github.com/kauan97/planejai/releases/download/social-media/";
@@ -31,13 +32,14 @@ export function cookieValue(header: string | null, name: string): string | undef
   return undefined;
 }
 
-export type ReleaseProxyDeps = { sessionKey: string | undefined; fetch: typeof fetch; now: number; cookieName?: string };
+/** `db`: the generation of the sessions (session-gen.ts); without it, the key alone. */
+export type ReleaseProxyDeps = { sessionKey: string | undefined; db?: GenDb; fetch: typeof fetch; now: number; cookieName?: string };
 
 /** The response for GET /admin/release/<asset>. */
 export async function serveReleaseAsset(request: Request, deps: ReleaseProxyDeps): Promise<Response> {
   if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
   const session = cookieValue(request.headers.get("cookie"), deps.cookieName ?? SESSION_COOKIE);
-  if (!(await verifySession(deps.sessionKey, session, deps.now))) return new Response(null, { status: 403 });
+  if (!(await verifySession(await sessionKeyFor(deps.sessionKey, deps.db), session, deps.now))) return new Response(null, { status: 403 });
   const path = new URL(request.url).pathname;
   const asset = path.startsWith(RELEASE_PATH) ? releaseAsset(RELEASE_BASE + path.slice(RELEASE_PATH.length)) : null;
   const type = asset ? TYPES[asset.split(".").pop()!.toLowerCase()] : undefined;

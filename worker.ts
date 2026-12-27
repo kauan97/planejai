@@ -7,16 +7,17 @@
 // @ts-expect-error: built by `opennextjs-cloudflare build` (scripts/build-worker.mjs), not type-checked
 import handler from "./.open-next/worker.js";
 import { RELEASE_PATH, serveReleaseAsset } from "./src/admin/release-proxy";
+import type { GenDb } from "./src/admin/session-gen";
 import { isIgPageView, serveIgPage } from "./src/social/ig-page-cache";
 
-type Env = { ADMIN_SESSION_KEY?: string; VERSION?: { id: string } };
+type Env = { ADMIN_SESSION_KEY?: string; DB?: GenDb; VERSION?: { id: string } };
 type Ctx = { waitUntil(work: Promise<unknown>): void };
 type OpenNextHandler = { fetch(request: Request, env: unknown, ctx: unknown): Promise<Response> };
 
 export default {
   async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     if (new URL(request.url).pathname.startsWith(RELEASE_PATH)) {
-      return serveReleaseAsset(request, { sessionKey: env.ADMIN_SESSION_KEY, fetch: (input, init) => fetch(input, init), now: Date.now() });
+      return serveReleaseAsset(request, { sessionKey: env.ADMIN_SESSION_KEY, db: env.DB, fetch: (input, init) => fetch(input, init), now: Date.now() });
     }
     if (isIgPageView(request)) {
       return serveIgPage(request, {

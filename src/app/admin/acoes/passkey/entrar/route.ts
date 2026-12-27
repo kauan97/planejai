@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { deviceTag, sameOrigin, signSession } from "@/admin/auth";
 import { assertionChallenge, consumeChallenge, expectedFor, findPasskey, touchPasskey, verifyAssertion } from "@/admin/passkey";
-import { adminEnv, sessionCookieFor } from "@/admin/session";
+import { adminEnv, currentSessionKey, sessionCookieFor } from "@/admin/session";
 import { loginLocked, recordLoginFailure } from "@/admin/store";
 
 export const dynamic = "force-dynamic";
@@ -36,7 +36,9 @@ export async function POST(request: Request): Promise<Response> {
     await recordLoginFailure(env.DB, now, device);
     return Response.json({ erro: "invalido" }, { status: 401 });
   }
-  const session = await signSession(env.ADMIN_SESSION_KEY, now.getTime(), manter === true);
+  const key = await currentSessionKey(env);
+  if (!key) return new Response(null, { status: 503 });
+  const session = await signSession(key, now.getTime(), manter === true);
   const res = NextResponse.json({ ok: true });
   res.cookies.set(cookie.name, session.value, { httpOnly: true, secure: cookie.secure, sameSite: "strict", path: "/", ...(session.maxAge ? { maxAge: session.maxAge } : {}) });
   return res;
