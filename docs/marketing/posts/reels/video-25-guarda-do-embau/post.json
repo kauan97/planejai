@@ -5,7 +5,12 @@
   "aiLabel": true,
   "firstComment": "📍 Garopaba e região: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê atravessa de barco ou encara a pé na maré baixa? 🛶",
   "status": "pendente",
-  "revision": 1,
+  "revision": 2,
+  "contentHash": "624750a670e8b394",
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-25-guarda-do-embau-91d1ca12-video-25-guarda-do-embau.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-25-guarda-do-embau-265ae911-video-25-guarda-do-embau-capa.jpg"
+  },
   "link": {
     "path": "/destinos/garopaba",
     "label": "Garopaba e região"
@@ -48,31 +53,35 @@
         "credit": "Larissa Fraga / Wikimedia Commons (CC BY 3.0)"
       },
       {
-        "label": "Barqueiro no Rio da Madre",
+        "label": "A foz do rio, com a praia do outro lado",
         "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
       },
       {
-        "label": "Torre de guarda-vidas",
+        "label": "Costa do Embaú, na Serra do Tabuleiro",
+        "credit": "Douglas Scortegagna / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Praia cheia do outro lado do rio",
         "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
       },
       {
-        "label": "Rio da Madre",
+        "label": "Barqueiro levando gente pelo rio",
         "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
       },
       {
-        "label": "Travessia de canoa",
-        "credit": "Otávio Nogueira / Wikimedia Commons (CC BY 2.0)"
-      },
-      {
-        "label": "Travessia a pé na maré baixa",
+        "label": "Travessia a pé com a maré baixa",
         "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
       },
       {
-        "label": "Vista da trilha",
+        "label": "Vista do alto da trilha",
         "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
       },
       {
         "label": "Trilha da Pedra do Urubu",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "A praia vista do alto, com ondas",
         "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
       },
       {
@@ -81,10 +90,6 @@
       },
       {
         "label": "Barcos no rio",
-        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
-      },
-      {
-        "label": "Barcos na margem",
         "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
       }
     ],
@@ -124,10 +129,5 @@
       "title": "Guarda do Embaú: como atravessar o rio até a praia",
       "description": "Guarda do Embaú (SC): pra chegar na praia você atravessa o Rio da Madre.\n\n1. De barquinho, uns 3 minutos.\n2. A pé, só com a maré bem baixa; na dúvida, vá de barco.\n3. A trilha da Pedra do Urubu, uns 30 minutos, nível médio, dá a vista de cima.\n\nA mais importante: na maré alta o canal fica fundo e tem correnteza. Não tente a pé nem a nado.\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: NSC Total (30/08/2026), Esse Mundo É Nosso (2024), Buenas Dicas. Fotos: Larissa Fraga, Rodrigo Soldon e Otávio Nogueira (Wikimedia Commons). Narração com voz sintética.\n\n#guardadoembau #santacatarina #praia"
     }
-  },
-  "uploaded": {
-    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-25-guarda-do-embau-0c715377-video-25-guarda-do-embau.mp4",
-    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-25-guarda-do-embau-85874876-video-25-guarda-do-embau-capa.jpg"
-  },
-  "contentHash": "a628ce478b4313ca"
+  }
 }
