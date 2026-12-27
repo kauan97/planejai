@@ -1,0 +1,121 @@
+{
+  "id": "video-26-bombinhas-vento",
+  "caption": "Marque quem vai pra Bombinhas com você! 🌊\nEm Bombinhas, o vento decide se a sua praia tá calma ou mexida:\n\n1️⃣ Sepultura: snorkel na piscina natural, só com mar calmo. Criança, sempre de colete.\n2️⃣ Mariscal: mar aberto, com onda e correnteza. Criança pequena, só na areia.\n3️⃣ Bombas: baía, de água mais parada. Com vento sul, costuma ficar mais protegida.\n\n🧭 A mais importante: veja o vento na noite anterior.\nDeu nordeste? Mar de Dentro do Canto Grande ou Zimbros.\nDeu sul? Fique em Bombas.\n\nSalve pra consultar na praia 📌\n\nFonte: guias de Bombinhas do Roteiro SC. Fotos: Renato Soares / MTur Destinos (domínio público) e Andreia Reis (CC BY 2.0), via Wikimedia Commons. Mapa: contém dados modificados Copernicus Sentinel 2025–2026.\n\nAmanhã: sandboard nas Dunas da Joaquina. Siga o Roteiro SC para mais dicas.\n\n📍 Praias de Bombinhas: roteirosc.com.br/ig\n\n#bombinhas #santacatarina #praia #snorkel #feriasnapraia",
+  "publishAt": "2026-12-28T17:45:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Praias de Bombinhas: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê prefere mar calmo de baía ou praia com onda? 🌊",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/bombinhas/praias",
+    "label": "Praias de Bombinhas"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Em Bombinhas, o vento decide se a sua praia tá calma ou mexida. A dica mais importante tá no final."
+      },
+      {
+        "id": "s1",
+        "text": "Sepultura: snorkel na piscina natural, só com mar calmo. Criança, sempre de colete."
+      },
+      {
+        "id": "s2",
+        "text": "Mariscal é mar aberto, com onda e correnteza. Criança pequena, só na areia."
+      },
+      {
+        "id": "s3",
+        "text": "Bombas é baía, de água mais parada. Com vento sul, costuma ficar mais protegida."
+      },
+      {
+        "id": "app",
+        "text": "E pra juntar essas praias por região, no Roteiro SC os dias de Bombinhas saem prontos, de graça."
+      },
+      {
+        "id": "s4",
+        "text": "Agora, a mais importante: veja o vento na noite anterior. Deu nordeste? Troque Bombas pelo Mar de Dentro ou por Zimbros. Deu sul? Fique em Bombas."
+      },
+      {
+        "id": "cta",
+        "text": "Marque aquele seu amigo nos comentários! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "Abertura: Praia de Bombas, mar calmo",
+        "credit": "Renato Soares / MTur Destinos, Wikimedia Commons (domínio público)"
+      },
+      {
+        "label": "Abertura: Canto Grande com onda",
+        "credit": "Andreia Reis / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Praia da Sepultura vista do alto",
+        "credit": "Renato Soares / MTur Destinos, Wikimedia Commons (domínio público)"
+      },
+      {
+        "label": "Praia de Bombinhas",
+        "credit": "Renato Soares / MTur Destinos, Wikimedia Commons (domínio público)"
+      },
+      {
+        "label": "Canto Grande e Mariscal",
+        "credit": "Andreia Reis / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Praia de Bombas vista do alto",
+        "credit": "Renato Soares / MTur Destinos, Wikimedia Commons (domínio público)"
+      },
+      {
+        "label": "Canto Grande, Mar de Dentro",
+        "credit": "Renato Soares / MTur Destinos, Wikimedia Commons (domínio público)"
+      },
+      {
+        "label": "Morro do Macaco e o Mar de Fora",
+        "credit": "Renato Soares / MTur Destinos, Wikimedia Commons (domínio público)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Roteiro SC: Praias de Bombinhas (guia no ar)",
+        "url": "https://roteirosc.com.br/destinos/bombinhas/praias",
+        "date": "2026-12-27"
+      },
+      {
+        "label": "Roteiro SC: O que fazer em Bombinhas (guia no ar)",
+        "url": "https://roteirosc.com.br/destinos/bombinhas/o-que-fazer",
+        "date": "2026-12-27"
+      },
+      {
+        "label": "Roteiro SC: Bombinhas com crianças (guia no ar)",
+        "url": "https://roteirosc.com.br/destinos/bombinhas/com-criancas",
+        "date": "2026-12-27"
+      }
+    ],
+    "pauta": "2026-12-28"
+  },
+  "type": "reel",
+  "video": "video-26-bombinhas-vento.mp4",
+  "cover": "video-26-bombinhas-vento-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "Bombinhas: a praia certa pelo vento",
+      "description": "Bombinhas (SC): a praia certa pelo vento.\n\n1. Sepultura: snorkel na piscina natural, só com mar calmo; criança de colete.\n2. Mariscal: mar aberto, com onda e correnteza; criança pequena, só na areia.\n3. Bombas: baía de água mais parada; com vento sul, costuma ficar mais protegida.\n\nA mais importante: veja o vento na noite anterior. Nordeste: Mar de Dentro do Canto Grande ou Zimbros. Sul: Bombas.\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFonte: guias de Bombinhas do Roteiro SC. Fotos: Renato Soares / MTur Destinos (domínio público) e Andreia Reis (CC BY 2.0). Imagem de satélite: contém dados modificados Copernicus Sentinel 2025–2026. Narração com voz sintética.\n\n#bombinhas #santacatarina #praia"
+    },
+    "facebook": {
+      "title": "Bombinhas: a praia certa pelo vento",
+      "description": "Bombinhas (SC): a praia certa pelo vento.\n\n1. Sepultura: snorkel na piscina natural, só com mar calmo; criança de colete.\n2. Mariscal: mar aberto, com onda e correnteza; criança pequena, só na areia.\n3. Bombas: baía de água mais parada; com vento sul, costuma ficar mais protegida.\n\nA mais importante: veja o vento na noite anterior. Nordeste: Mar de Dentro do Canto Grande ou Zimbros. Sul: Bombas.\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFonte: guias de Bombinhas do Roteiro SC. Fotos: Renato Soares / MTur Destinos (domínio público) e Andreia Reis (CC BY 2.0). Imagem de satélite: contém dados modificados Copernicus Sentinel 2025–2026. Narração com voz sintética.\n\n#bombinhas #santacatarina #praia"
+    },
+    "tiktok": {
+      "title": "Bombinhas: a praia certa pelo vento",
+      "description": "Bombinhas (SC): a praia certa pelo vento.\n\n1. Sepultura: snorkel na piscina natural, só com mar calmo; criança de colete.\n2. Mariscal: mar aberto, com onda e correnteza; criança pequena, só na areia.\n3. Bombas: baía de água mais parada; com vento sul, costuma ficar mais protegida.\n\nA mais importante: veja o vento na noite anterior. Nordeste: Mar de Dentro do Canto Grande ou Zimbros. Sul: Bombas.\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFonte: guias de Bombinhas do Roteiro SC. Fotos: Renato Soares / MTur Destinos (domínio público) e Andreia Reis (CC BY 2.0). Imagem de satélite: contém dados modificados Copernicus Sentinel 2025–2026. Narração com voz sintética.\n\n#bombinhas #santacatarina #praia"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-26-bombinhas-vento-fb40e87d-video-26-bombinhas-vento.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-26-bombinhas-vento-d6bc494c-video-26-bombinhas-vento-capa.jpg"
+  },
+  "contentHash": "d970dac9640c14de"
+}

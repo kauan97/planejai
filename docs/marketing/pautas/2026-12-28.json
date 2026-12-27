@@ -1,0 +1,65 @@
+{
+  "dia": "2026-12-28",
+  "geradaEm": "2026-12-27T09:50:00-03:00",
+  "candidatas": [
+    {
+      "id": "guarda-do-embau-atravessar-o-rio",
+      "tema": "Guarda do Embaú: a praia em que você atravessa um rio",
+      "gancho": "Pra chegar nessa praia, você atravessa um rio.",
+      "porQueAgora": "Tema 6, aprovado em /admin/temas. Alta temporada; anunciado no cartão final do reel 24. Reel de fotos depois de dois tours pelo mapa.",
+      "fatos": [
+        {
+          "texto": "A Guarda do Embaú fica no Parque Estadual da Serra do Tabuleiro; a praia de mar aberto fica do outro lado do Rio da Madre, que se atravessa de barco com barqueiros, ou a pé com a maré baixa. O cuidado é com a correnteza do rio e com os barcos maiores.",
+          "fonte": { "label": "NSC Total: praia separada por rio na Guarda do Embaú", "url": "https://www.nsctotal.com.br/?p=8021451", "date": "2026-12-27" }
+        },
+        {
+          "texto": "Na maré alta, o canal fica bem profundo; há quem atravesse a nado, mas é mais seguro pagar um barqueiro. Do fim do ano ao Carnaval, praias cheias e trânsito complicado. A trilha da Pedra do Urubu leva uns 30 minutos, de nível médio.",
+          "fonte": { "label": "Esse Mundo É Nosso: Guarda do Embaú (atualizado em 07/10/2024)", "url": "https://www.essemundoenosso.com.br/guarda-do-embau-santa-catarina/", "date": "2026-12-27" }
+        },
+        {
+          "texto": "A travessia de barco leva cerca de 3 minutos.",
+          "fonte": { "label": "Buenas Dicas: Guarda do Embaú", "url": "https://www.buenasdicas.com/guarda-do-embau-praia-5098/", "date": "2026-12-27" }
+        }
+      ],
+      "guia": "/destinos/garopaba",
+      "nota": { "decisao": 4, "atualidade": 3, "gancho": 5, "variedade": 5, "imagem": 4 }
+    },
+    {
+      "id": "bombinhas-praia-pelo-vento",
+      "tema": "Bombinhas: a praia certa pelo vento (com o snorkel da Sepultura)",
+      "gancho": "Em Bombinhas, o vento decide se a sua praia tá calma ou mexida.",
+      "porQueAgora": "Tema 3 (snorkel em Bombinhas), aprovado em /admin/temas, adaptado: as cinco praias de snorkel sem barco não têm fonte; os guias publicados dão a Sepultura e a regra do vento, que ajuda a decidir o dia.",
+      "fatos": [
+        {
+          "texto": "A piscina natural da Sepultura é o ponto de snorkel mais procurado da cidade e só vale com mar calmo; no snorkel, criança de colete.",
+          "fonte": { "label": "Roteiro SC: O que fazer em Bombinhas e Bombinhas com crianças (guias no ar)", "url": "https://roteirosc.com.br/destinos/bombinhas/o-que-fazer", "date": "2026-12-27" }
+        },
+        {
+          "texto": "Mariscal é mar aberto, com onda e correnteza; criança pequena, só da areia. Bombas é baía, de água mais parada; com vento sul, Bombas e o Centro costumam ficar mais protegidos; com nordeste, Zimbros, Morrinhos ou o Mar de Dentro do Canto Grande.",
+          "fonte": { "label": "Roteiro SC: Praias de Bombinhas (guia no ar)", "url": "https://roteirosc.com.br/destinos/bombinhas/praias", "date": "2026-12-27" }
+        }
+      ],
+      "guia": "/destinos/bombinhas/praias",
+      "nota": { "decisao": 5, "atualidade": 3, "gancho": 4, "variedade": 3, "imagem": 4 }
+    },
+    {
+      "id": "dunas-da-joaquina-sandboard",
+      "tema": "Sandboard nas Dunas da Joaquina: o surf na areia de Floripa",
+      "gancho": "Em Floripa dá pra surfar sem entrar no mar.",
+      "porQueAgora": "Tema 13, aprovado em /admin/temas; reserva, anunciado no cartão final do reel 26.",
+      "fatos": [
+        {
+          "texto": "A Praia da Joaquina tem mar de surfe e sandboard nas dunas.",
+          "fonte": { "label": "Roteiro SC: Praia da Joaquina (guia no ar)", "url": "https://roteirosc.com.br/destinos/florianopolis/praia-da-joaquina", "date": "2026-12-27" }
+        }
+      ],
+      "guia": "/destinos/florianopolis/praia-da-joaquina",
+      "nota": { "decisao": 3, "atualidade": 3, "gancho": 4, "variedade": 4, "imagem": 4 }
+    }
+  ],
+  "escolhidas": [
+    { "slot": "2026-12-28T11:45:00-03:00", "candidata": "guarda-do-embau-atravessar-o-rio", "post": "video-25-guarda-do-embau" },
+    { "slot": "2026-12-28T17:45:00-03:00", "candidata": "bombinhas-praia-pelo-vento", "post": "video-26-bombinhas-vento" }
+  ],
+  "reserva": "dunas-da-joaquina-sandboard"
+}

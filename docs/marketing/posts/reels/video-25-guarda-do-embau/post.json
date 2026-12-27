@@ -1,0 +1,133 @@
+{
+  "id": "video-25-guarda-do-embau",
+  "caption": "Marque quem vai com você pra Guarda do Embaú! 🛶\nPra chegar na praia, você atravessa o Rio da Madre:\n\n1️⃣ De barquinho: uns 3 minutos com os barqueiros.\n2️⃣ A pé: só com a maré bem baixa. Na dúvida, vá de barco.\n3️⃣ Vista de cima: a trilha da Pedra do Urubu leva uns 30 minutos, nível médio.\n\n⚠️ A mais importante: na maré alta, o canal fica fundo e tem correnteza. Não tente a pé nem a nado: vá de barco.\n🚗 Do fim do ano ao Carnaval enche: chegue cedo.\n\nManda pra quem diz que vai atravessar nadando 👇\n\nFontes: NSC Total (30/08/2026), Esse Mundo É Nosso (2024) e Buenas Dicas. Fotos: Larissa Fraga (CC BY 3.0), Rodrigo Soldon e Otávio Nogueira (CC BY 2.0), via Wikimedia Commons.\n\nAmanhã: Bombinhas, a praia certa pelo vento. Siga o Roteiro SC para mais dicas.\n\n📍 Garopaba e região: roteirosc.com.br/ig\n\n#guardadoembau #palhoca #santacatarina #floripa #praiasdesc",
+  "publishAt": "2026-12-28T11:45:00-03:00",
+  "aiLabel": true,
+  "firstComment": "📍 Garopaba e região: roteirosc.com.br/ig\n👉 Mais dicas todo dia: @roteiro_sc\n\nVocê atravessa de barco ou encara a pé na maré baixa? 🛶",
+  "status": "pendente",
+  "revision": 1,
+  "link": {
+    "path": "/destinos/garopaba",
+    "label": "Garopaba e região"
+  },
+  "phase": "roteiro",
+  "script": {
+    "lines": [
+      {
+        "id": "hook",
+        "text": "Pra chegar nessa praia, você atravessa um rio. E a dica mais importante tá no final."
+      },
+      {
+        "id": "e1",
+        "text": "Guarda do Embaú, ao sul de Floripa. De fim de ano ao Carnaval enche: chegue cedo."
+      },
+      {
+        "id": "e2",
+        "text": "Dá pra ir de barquinho, em uns três minutos. A pé, só com a maré bem baixa; na dúvida, vá de barco."
+      },
+      {
+        "id": "e3",
+        "text": "Quer a vista de cima? A trilha da Pedra do Urubu leva uns trinta minutos, nível médio."
+      },
+      {
+        "id": "app",
+        "text": "E pro resto da viagem, em Floripa ou Garopaba, o Roteiro SC monta dia a dia, de graça."
+      },
+      {
+        "id": "e4",
+        "text": "Agora, a mais importante: na maré alta, o canal fica fundo e tem correnteza. Não tente a pé nem a nado: vá de barco."
+      },
+      {
+        "id": "cta",
+        "text": "Marque aquele seu amigo nos comentários! Siga o Roteiro SC para mais dicas!"
+      }
+    ],
+    "images": [
+      {
+        "label": "O rio e a praia vistos do alto",
+        "credit": "Larissa Fraga / Wikimedia Commons (CC BY 3.0)"
+      },
+      {
+        "label": "Barqueiro no Rio da Madre",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Torre de guarda-vidas",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Rio da Madre",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Travessia de canoa",
+        "credit": "Otávio Nogueira / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Travessia a pé na maré baixa",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Vista da trilha",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Trilha da Pedra do Urubu",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Ondas da praia",
+        "credit": "Otávio Nogueira / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Barcos no rio",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      },
+      {
+        "label": "Barcos na margem",
+        "credit": "Rodrigo Soldon / Wikimedia Commons (CC BY 2.0)"
+      }
+    ],
+    "sources": [
+      {
+        "label": "NSC Total: praia separada por rio na Guarda do Embaú",
+        "url": "https://www.nsctotal.com.br/?p=8021451",
+        "date": "2026-12-27"
+      },
+      {
+        "label": "Esse Mundo É Nosso: Guarda do Embaú (atualizado em 07/10/2024)",
+        "url": "https://www.essemundoenosso.com.br/guarda-do-embau-santa-catarina/",
+        "date": "2026-12-27"
+      },
+      {
+        "label": "Buenas Dicas: Guarda do Embaú",
+        "url": "https://www.buenasdicas.com/guarda-do-embau-praia-5098/",
+        "date": "2026-12-27"
+      }
+    ],
+    "pauta": "2026-12-28"
+  },
+  "type": "reel",
+  "video": "video-25-guarda-do-embau.mp4",
+  "cover": "video-25-guarda-do-embau-capa.jpg",
+  "shareToFeed": true,
+  "targets": {
+    "youtube": {
+      "title": "Guarda do Embaú: como atravessar o rio até a praia",
+      "description": "Guarda do Embaú (SC): pra chegar na praia você atravessa o Rio da Madre.\n\n1. De barquinho, uns 3 minutos.\n2. A pé, só com a maré bem baixa; na dúvida, vá de barco.\n3. A trilha da Pedra do Urubu, uns 30 minutos, nível médio, dá a vista de cima.\n\nA mais importante: na maré alta o canal fica fundo e tem correnteza. Não tente a pé nem a nado.\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: NSC Total (30/08/2026), Esse Mundo É Nosso (2024), Buenas Dicas. Fotos: Larissa Fraga, Rodrigo Soldon e Otávio Nogueira (Wikimedia Commons). Narração com voz sintética.\n\n#guardadoembau #santacatarina #praia"
+    },
+    "facebook": {
+      "title": "Guarda do Embaú: como atravessar o rio até a praia",
+      "description": "Guarda do Embaú (SC): pra chegar na praia você atravessa o Rio da Madre.\n\n1. De barquinho, uns 3 minutos.\n2. A pé, só com a maré bem baixa; na dúvida, vá de barco.\n3. A trilha da Pedra do Urubu, uns 30 minutos, nível médio, dá a vista de cima.\n\nA mais importante: na maré alta o canal fica fundo e tem correnteza. Não tente a pé nem a nado.\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: NSC Total (30/08/2026), Esse Mundo É Nosso (2024), Buenas Dicas. Fotos: Larissa Fraga, Rodrigo Soldon e Otávio Nogueira (Wikimedia Commons). Narração com voz sintética.\n\n#guardadoembau #santacatarina #praia"
+    },
+    "tiktok": {
+      "title": "Guarda do Embaú: como atravessar o rio até a praia",
+      "description": "Guarda do Embaú (SC): pra chegar na praia você atravessa o Rio da Madre.\n\n1. De barquinho, uns 3 minutos.\n2. A pé, só com a maré bem baixa; na dúvida, vá de barco.\n3. A trilha da Pedra do Urubu, uns 30 minutos, nível médio, dá a vista de cima.\n\nA mais importante: na maré alta o canal fica fundo e tem correnteza. Não tente a pé nem a nado.\n\nMonte seu roteiro de viagem em Santa Catarina, grátis: https://roteirosc.com.br\n\nFontes: NSC Total (30/08/2026), Esse Mundo É Nosso (2024), Buenas Dicas. Fotos: Larissa Fraga, Rodrigo Soldon e Otávio Nogueira (Wikimedia Commons). Narração com voz sintética.\n\n#guardadoembau #santacatarina #praia"
+    }
+  },
+  "uploaded": {
+    "video": "https://github.com/kauan97/planejai/releases/download/social-media/video-25-guarda-do-embau-0c715377-video-25-guarda-do-embau.mp4",
+    "cover": "https://github.com/kauan97/planejai/releases/download/social-media/video-25-guarda-do-embau-85874876-video-25-guarda-do-embau-capa.jpg"
+  },
+  "contentHash": "a628ce478b4313ca"
+}
