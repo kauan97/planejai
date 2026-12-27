@@ -24,7 +24,7 @@ for (const kind of existsSync(root) ? readdirSync(root, { withFileTypes: true })
     const post = JSON.parse(readFileSync(file, "utf8"));
     if (post.status === "aprovado" && Date.parse(post.publishAt) <= now) console.log(post.id);
     const targets = Object.entries(post.targets ?? {});
-    if (post.status !== "pendente" && post.approvedAt && Date.parse(post.publishAt) <= now && post.uploaded?.neutral) {
+    if (post.status !== "pendente" && post.approvedAt && Date.parse(post.publishAt) <= now && (post.neutralVideo ? post.uploaded?.neutral : post.uploaded?.video)) {
       for (const [name, target] of targets) if (!target.status) console.log(`${post.id} ${name}`);
     }
     if (post.status === "publicado" && post.publishedAt) {

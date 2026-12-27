@@ -70,6 +70,12 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 27/12/2026 (6): um vídeo só para as quatro redes
+
+- **Decisão do tech lead:** o usuário é `roteiro_sc` em todas as redes, então reel novo traz só `@roteiro_sc`, sem o ícone do Instagram, e o mesmo arquivo vai para as quatro. Vale para os que ainda não foram criados.
+- **Código:** `neutralVideo` virou opcional (`networkVideoUrl` em `src/social/schema.ts`). Sem ele, as outras redes recebem o vídeo principal.
+- **1º envio provado com o reel 21:** público no YouTube, no Facebook e no TikTok. O YouTube recusou a capa por falta de permissão do canal (causa provável: falta verificar o telefone do canal).
+
 ### 27/12/2026 (5): funil, lote 2, alertas no celular e horários do admin (no ar em 27/12)
 
 Migração `0033_report_last_at.sql`.

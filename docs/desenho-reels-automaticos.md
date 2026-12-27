@@ -62,7 +62,7 @@ Vence a soma maior. Empate vai para quem tem `decisao` maior.
 **Cada reel segue as regras do CLAUDE.md:**
 - recorte de ~4 s do site antes da última dica ([pauta](marketing/pauta-reels-animados.md), 26/12);
 - imagens reais e movimento constante;
-- @roteiro_sc com o logo no topo;
+- `@roteiro_sc` no topo, sem ícone de rede, e o mesmo vídeo para as quatro redes: o `post.json` já nasce com `targets.youtube`, `targets.facebook` e `targets.tiktok` ([outras redes](desenho-publicacao-instagram.md));
 - "Marque aquele seu amigo nos comentários!";
 - o gancho do próximo reel;
 - última fala "Siga o Roteiro SC para mais dicas!";

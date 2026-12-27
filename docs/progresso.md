@@ -47,6 +47,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 27/12/2026 | Sem mudança de nota | 1º reel (21) público no YouTube, no Facebook e no TikTok; reel novo usa um vídeo só para as quatro redes |
 | 27/12/2026 | Sem mudança de nota | Funil, lote 2: versão mais barata em 1º para quem quer economizar, dica do Personalizar para quem pula o tour, menos processamento no calendário; horários do `/admin` em Brasília com minuto; piscada do quiz e toque perdido no Personalizar corrigidos. A nota só muda com o número de campo |
 | 27/12/2026 | Sem mudança de nota | Ícones e links das quatro redes no rodapé, na página Sobre e nos dados estruturados |
 | 27/12/2026 | Sem mudança de nota | TikTok no publicador de reels, pelo Buffer, com testes; falta o 1º envio |

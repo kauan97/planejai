@@ -48,7 +48,7 @@ import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, n
 import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTargets, isDue, publishFacebook, publishPost, publishStory, publishTiktok, publishYoutube, retryTarget, toIsoOffset, type TargetOutcome } from "./publish";
 import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
-import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost, type TargetName } from "./schema";
+import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, openTargets, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost, type TargetName } from "./schema";
 import { YoutubeClient } from "./youtube";
 
 const RELEASE_TAG = "social-media";
@@ -121,11 +121,10 @@ function check(entry: QueueEntry, opts: { fit: boolean }): { uploads: Upload[]; 
     const video = slot === "video" || slot === "neutral" || (slot === "story" && isVideoFile(file));
     if (video && opts.fit) path = normalizeReel(ffmpeg, path, join(ROOT, ".cache/social", entry.post.id));
     if (slot === "story") result = checkStory(probeFile(ffmpeg, path), fileBytes(path), extname(path), video);
-    else if (slot === "video") result = checkReel(probeFile(ffmpeg, path), fileBytes(path));
-    else if (slot === "neutral") {
+    else if (slot === "video" || slot === "neutral") {
       const probe = probeFile(ffmpeg, path);
       result = checkReel(probe, fileBytes(path));
-      if (probe.durationS > SHORTS_MAX_S) result.errors.push(`${probe.durationS.toFixed(1)} s (o Shorts vai até ${SHORTS_MAX_S} s)`);
+      if (probe.durationS > SHORTS_MAX_S && openTargets(entry.post).length > 0) result.errors.push(`${probe.durationS.toFixed(1)} s (o Shorts vai até ${SHORTS_MAX_S} s)`);
     }
     else if (slot === "cover") result = checkCover(probeFile(ffmpeg, path), fileBytes(path), extname(path));
     else result = checkImage(probeFile(ffmpeg, path), fileBytes(path), extname(path));

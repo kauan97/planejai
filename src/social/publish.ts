@@ -5,7 +5,7 @@
 import type { BufferClient } from "./buffer";
 import { reelUrl, type FacebookClient } from "./facebook";
 import type { GraphClient, RecentMedia } from "./graph";
-import { isVideoFile, targetNames, targetOf, type SocialPost, type SocialStory, type SocialTarget, type TargetName } from "./schema";
+import { isVideoFile, networkVideoUrl, targetNames, targetOf, type SocialPost, type SocialStory, type SocialTarget, type TargetName } from "./schema";
 import { shortsUrl, type YoutubeClient } from "./youtube";
 
 export function isDue(post: SocialPost, now: Date): boolean {
@@ -150,7 +150,7 @@ export function applyStoryOutcome(
  * failure there does not hold the Short, and a failed Short never repeats the reel.
  */
 export function dueTargets(post: SocialPost, now: Date): TargetName[] {
-  if (post.status === "pendente" || !post.approvedAt || Date.parse(post.publishAt) > now.getTime() || !post.uploaded?.neutral) return [];
+  if (post.status === "pendente" || !post.approvedAt || Date.parse(post.publishAt) > now.getTime() || !networkVideoUrl(post)) return [];
   return targetNames(post).filter((name) => targetOf(post, name)?.status === undefined);
 }
 
@@ -165,9 +165,9 @@ export async function publishYoutube(client: Youtube, download: Download, post: 
   let mediaId = targetOf(post, "youtube")?.mediaId;
   try {
     const target = targetOf(post, "youtube");
-    const videoUrl = post.uploaded?.neutral;
+    const videoUrl = networkVideoUrl(post);
     if (!target) throw new Error("post sem o texto do YouTube");
-    if (!videoUrl) throw new Error("post sem a URL do vídeo neutro");
+    if (!videoUrl) throw new Error("post sem a URL do vídeo");
 
     // Same guard as Instagram: a run that uploaded but died before the commit must not upload again.
     mediaId ??= (await client.recentUploads()).find((v) => sameCaption(v.title, target.title))?.id;
@@ -199,9 +199,9 @@ export async function publishFacebook(client: Facebook, download: Download, post
   const target = targetOf(post, "facebook");
   let mediaId = target?.mediaId;
   try {
-    const videoUrl = post.uploaded?.neutral;
+    const videoUrl = networkVideoUrl(post);
     if (!target) throw new Error("post sem o texto do Facebook");
-    if (!videoUrl) throw new Error("post sem a URL do vídeo neutro");
+    if (!videoUrl) throw new Error("post sem a URL do vídeo");
 
     // Same guard as the others. An upload that never got to publishing is invisible, so that one is sent again.
     mediaId ??= (await client.recentReels()).find((r) => sameCaption(r.description, target.description))?.id;
@@ -236,9 +236,9 @@ export async function publishTiktok(client: Tiktok, download: Download, post: So
   const target = targetOf(post, "tiktok");
   let mediaId = target?.mediaId;
   try {
-    const videoUrl = post.uploaded?.neutral;
+    const videoUrl = networkVideoUrl(post);
     if (!target) throw new Error("post sem o texto do TikTok");
-    if (!videoUrl) throw new Error("post sem a URL do vídeo neutro");
+    if (!videoUrl) throw new Error("post sem a URL do vídeo");
 
     // Same guard as the others. A post Buffer failed to send never went out, so that one is created again.
     mediaId ??= (await client.recentPosts()).find((p) => sameCaption(p.text, target.description))?.id;

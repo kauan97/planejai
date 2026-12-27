@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyTargetOutcome, dueTargets, publishYoutube, retryTarget } from "./publish";
-import { mediaDone, reviewHash, SocialPostSchema, targetOf, targetProblem, type SocialPost } from "./schema";
+import { mediaDone, networkVideoUrl, reviewHash, SocialPostSchema, targetOf, targetProblem, type SocialPost } from "./schema";
 import { shortsUrl, YoutubeClient, YoutubeError, type HttpFetch, type HttpResponse } from "./youtube";
 import { authUrl, newPkce, parseClientFile, readCallback, readRefreshToken, YOUTUBE_SCOPES } from "./youtube-oauth";
 
@@ -56,8 +56,16 @@ function client(answers: (HttpResponse | "drop")[]) {
 }
 
 describe("post com outras redes", () => {
-  it("rede aberta pede o vídeo neutro", () => {
-    expect(SocialPostSchema.safeParse({ ...reel(), neutralVideo: undefined }).success).toBe(false);
+  it("sem versão própria, as outras redes recebem o mesmo vídeo do Instagram", () => {
+    const base = reel();
+    const same = SocialPostSchema.parse({ ...base, neutralVideo: undefined, uploaded: { video: `${REL}/v.mp4`, cover: `${REL}/c.jpg` } });
+    expect(networkVideoUrl(same)).toBe(`${REL}/v.mp4`);
+    expect(networkVideoUrl(base)).toBe(`${REL}/n.mp4`);
+    // A version of its own that was not uploaded never falls back to the one with the Instagram logo.
+    const missing = { ...base, uploaded: { video: `${REL}/v.mp4` } };
+    expect(networkVideoUrl(missing)).toBeUndefined();
+    expect(dueTargets(same, NOW)).toEqual(["youtube"]);
+    expect(dueTargets(missing, NOW)).toEqual([]);
   });
 
   it("barra título longo, < e >, publicado sem id e erro sem mensagem", () => {

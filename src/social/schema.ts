@@ -171,7 +171,7 @@ const Reel = z.object({
   cover: LocalFile.optional(),
   /** Also show the reel in the profile grid (default of the app). */
   shareToFeed: z.boolean().default(true),
-  /** Same reel without the Instagram logo (NEUTRAL=1 in the render); required by `targets`. */
+  /** Only for a reel rendered with the Instagram logo: the version without it. New reels send `video` to every network. */
   neutralVideo: LocalFile.optional(),
   targets: Targets.optional(),
 });
@@ -197,9 +197,6 @@ export const SocialPostSchema = z
     }
     if (post.status === "erro" && !post.error) ctx.addIssue({ code: "custom", path: ["error"], message: "post com erro sem a mensagem" });
     if (post.mediaRemovedAt && post.status !== "publicado") ctx.addIssue({ code: "custom", path: ["mediaRemovedAt"], message: "só post publicado perde a mídia do release" });
-    if (openTargets(post).length > 0 && post.type === "reel" && !post.neutralVideo) {
-      ctx.addIssue({ code: "custom", path: ["neutralVideo"], message: "outras redes pedem o vídeo neutro, sem o logo do Instagram" });
-    }
     const problem = phaseProblem(post);
     if (problem) ctx.addIssue({ code: "custom", path: ["phase"], message: problem });
   });
@@ -271,7 +268,7 @@ export function targetNames(post: SocialPost): TargetName[] {
   return TARGET_NAMES.filter((name) => targetOf(post, name) !== undefined);
 }
 
-function openTargets(post: SocialPost): TargetName[] {
+export function openTargets(post: SocialPost): TargetName[] {
   return targetNames(post).filter((name) => targetOf(post, name)?.status === undefined);
 }
 
@@ -341,6 +338,12 @@ export function localMedia(post: SocialPost): { file: string; slot: MediaSlot; i
     case "carousel":
       return [...post.images.map((file) => ({ file, slot: "image" as const })), ...stories];
   }
+}
+
+/** The uploaded video the other networks get: the one without the Instagram logo when there is one, else the same reel. */
+export function networkVideoUrl(post: SocialPost): string | undefined {
+  if (post.type !== "reel") return undefined;
+  return post.neutralVideo ? post.uploaded?.neutral : post.uploaded?.video;
 }
 
 export function uploadedComplete(post: SocialPost): boolean {
