@@ -47,6 +47,7 @@ Quanto falta para o MVP lançado e validado. Pedido do tech lead em 13/12/2026: 
 
 | Data | Mudança | Motivo |
 |---|---|---|
+| 27/12/2026 | Sem mudança de nota | TikTok no publicador de reels, pelo Buffer, com testes; falta o 1º envio |
 | 27/12/2026 | Sem mudança de nota | Facebook no publicador de reels, com testes; falta o 1º envio |
 | 27/12/2026 | Sem mudança de nota | Reels no YouTube Shorts com o canal ligado: estado por rede, vídeo neutro e a mesma aprovação do Instagram. A nota só muda com resultado medido no teste de 4 semanas |
 | 24/12/2026 | Desempenho dos reels no admin (`/admin/reels`, leitura diária pela API do Instagram), no ar. As porcentagens não mudam | Nenhum critério virou: a coleta começa com a 1ª rodada do workflow. Depois ajuda a medir o critério de alcance do Marketing |

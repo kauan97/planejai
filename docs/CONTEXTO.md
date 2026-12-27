@@ -70,6 +70,11 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 27/12/2026 (3): TikTok no publicador de reels, pelo Buffer
+
+- **Código:** `src/social/buffer.ts` e `targets.tiktok`, com estado próprio, trava contra repetir o post e `social retry <id> tiktok`. Canal conectado e secret `BUFFER_API_KEY` gravado.
+- **Falta provar no 1º envio:** acesso ao canal, publicação automática e link do vídeo. Detalhe em [desenho-publicacao-instagram.md](desenho-publicacao-instagram.md), "Outras redes".
+
 ### 27/12/2026 (2): Facebook no publicador de reels
 
 - **Código:** `src/social/facebook.ts` e `targets.facebook`, com estado próprio, trava contra repetir o post e `social retry <id> facebook`. Página, app publicado e secret `FB_ACCESS_TOKEN` prontos.

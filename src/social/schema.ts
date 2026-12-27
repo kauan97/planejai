@@ -101,8 +101,12 @@ const target = (mediaId: RegExp) => z
 
 const YoutubeTarget = target(/^[\w-]{11}$/);
 const FacebookTarget = target(/^\d+$/);
+/** TikTok's caption limit, in UTF-16 units. */
+export const TIKTOK_TEXT_MAX_CHARS = 2200;
+/** mediaId is Buffer's post id. TikTok shows only the description: a video there has no title. */
+const TiktokTarget = target(/^[\w-]+$/).refine((t) => t.description.length <= TIKTOK_TEXT_MAX_CHARS, { path: ["description"], message: `no máximo ${TIKTOK_TEXT_MAX_CHARS} caracteres no TikTok` });
 /** The other networks of a reel (docs/desenho-publicacao-instagram.md, 26/12/2026). Each key is optional. */
-const Targets = z.object({ youtube: YoutubeTarget.optional(), facebook: FacebookTarget.optional() }).strict();
+const Targets = z.object({ youtube: YoutubeTarget.optional(), facebook: FacebookTarget.optional(), tiktok: TiktokTarget.optional() }).strict();
 
 /** Plain story (no stickers: the API has no link, poll or location sticker) that goes out after the post. */
 const Story = z
@@ -253,9 +257,9 @@ export function backToScriptReview<T extends SocialPost>(post: T): T {
   return { ...rest, phase: "roteiro" } as T;
 }
 
-export const TARGET_NAMES = ["youtube", "facebook"] as const;
+export const TARGET_NAMES = ["youtube", "facebook", "tiktok"] as const;
 export type TargetName = (typeof TARGET_NAMES)[number];
-export const TARGET_LABELS: Record<TargetName, string> = { youtube: "YouTube Shorts", facebook: "Facebook" };
+export const TARGET_LABELS: Record<TargetName, string> = { youtube: "YouTube Shorts", facebook: "Facebook", tiktok: "TikTok" };
 export type SocialTarget = z.infer<typeof YoutubeTarget>;
 
 export function targetOf(post: SocialPost, name: TargetName): SocialTarget | undefined {

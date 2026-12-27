@@ -2,6 +2,7 @@
  * Publishes approved posts whose time has come. Pure orchestration over GraphClient: no file access here
  * (queue.ts reads and writes post.json), so the tests drive it with a fake client.
  */
+import type { BufferClient } from "./buffer";
 import { reelUrl, type FacebookClient } from "./facebook";
 import type { GraphClient, RecentMedia } from "./graph";
 import { isVideoFile, targetNames, targetOf, type SocialPost, type SocialStory, type SocialTarget, type TargetName } from "./schema";
@@ -224,6 +225,31 @@ export async function publishFacebook(client: Facebook, download: Download, post
       });
     }
     return { kind: "published", mediaId: id, permalink: reelUrl(id), ...(coverError ? { coverError } : {}) };
+  } catch (e) {
+    return { kind: "error", message: e instanceof Error ? e.message : String(e), ...(mediaId ? { mediaId } : {}) };
+  }
+}
+
+type Tiktok = Pick<BufferClient, "recentPosts" | "state" | "upload" | "create" | "waitSent">;
+
+export async function publishTiktok(client: Tiktok, download: Download, post: SocialPost): Promise<TargetOutcome> {
+  const target = targetOf(post, "tiktok");
+  let mediaId = target?.mediaId;
+  try {
+    const videoUrl = post.uploaded?.neutral;
+    if (!target) throw new Error("post sem o texto do TikTok");
+    if (!videoUrl) throw new Error("post sem a URL do vídeo neutro");
+
+    // Same guard as the others. A post Buffer failed to send never went out, so that one is created again.
+    mediaId ??= (await client.recentPosts()).find((p) => sameCaption(p.text, target.description))?.id;
+    if (mediaId) {
+      const { kind } = await client.state(mediaId);
+      if (kind === "running" || kind === "sent") return { kind: "already", mediaId, permalink: await client.waitSent(mediaId) };
+    }
+
+    const asset = await client.upload(await download(videoUrl), `${post.id}.mp4`);
+    mediaId = await client.create(asset, { text: target.description, aiLabel: post.aiLabel });
+    return { kind: "published", mediaId, permalink: await client.waitSent(mediaId) };
   } catch (e) {
     return { kind: "error", message: e instanceof Error ? e.message : String(e), ...(mediaId ? { mediaId } : {}) };
   }

@@ -69,12 +69,12 @@ Uma aprovação no `/admin` vale para todas as redes do post. Teste de 4 semanas
 | Rede | Estado | Caminho |
 | --- | --- | --- |
 | YouTube Shorts | Canal ligado em 27/12/2026 | API oficial, grátis (`src/social/youtube.ts`) |
-| TikTok | Falta a conta no Buffer e um vídeo de teste | Buffer grátis: a API própria do TikTok só publica como privado sem auditoria |
+| TikTok | Canal conectado no Buffer e chave guardada em 27/12/2026; falta o 1º envio | Buffer grátis (`src/social/buffer.ts`): a API própria do TikTok só publica como privado sem auditoria |
 | Facebook | Página e token prontos em 27/12/2026; falta o 1º envio | Reels da Página pela Graph API, com o app que já existe (`src/social/facebook.ts`) |
 
 **Como funciona:**
-- `post.json` do reel ganha `neutralVideo` (sem o logo do Instagram ao lado do `@roteiro_sc`) e `targets.youtube` e/ou `targets.facebook`, cada um com `title` (até 100 caracteres) e `description`. O texto não pode ter `roteirosc.com.br/ig` nem `@roteiro_sc`: o `stage` barra.
-- Cada rede tem estado próprio (`publicado` ou `erro`). A falha de uma não bloqueia nem repete as outras. Para tentar de novo: `npm run social -- retry <id> youtube` (ou `facebook`), com commit e push do `post.json`.
+- `post.json` do reel ganha `neutralVideo` (sem o logo do Instagram ao lado do `@roteiro_sc`) e `targets.youtube`, `targets.facebook` e/ou `targets.tiktok`, cada um com `title` (até 100 caracteres) e `description`. O texto não pode ter `roteirosc.com.br/ig` nem `@roteiro_sc`: o `stage` barra.
+- Cada rede tem estado próprio (`publicado` ou `erro`). A falha de uma não bloqueia nem repete as outras. Para tentar de novo: `npm run social -- retry <id> youtube` (ou `facebook`, `tiktok`), com commit e push do `post.json`.
 - A mídia do release só é apagada quando todas as redes terminam; uma rede com erro segura os arquivos por 7 dias.
 - **Só ponha uma rede em `targets` de reel novo depois do 1º envio dela dar certo.** Sem os secrets, a rede sai com erro e abre uma issue (o Instagram publica normalmente).
 - O vídeo neutro sai do mesmo render: `.cache/video/anim/engine.mjs` grava `<nome>-neutro.mp4` com `DRAFT=0` (`NEUTRAL=1` ou `0` força). O motor de vídeo não está no git.
@@ -82,6 +82,11 @@ Uma aprovação no `/admin` vale para todas as redes do post. Teste de 4 semanas
 **Ligar o YouTube:** no Google Cloud, projeto com a YouTube Data API v3, tela de consentimento externa e **em produção** (em teste, o acesso cai em 7 dias) e um cliente OAuth do tipo "app para computador". Depois, `npm run youtube:login -- --client <json>` grava `YT_CLIENT_ID`, `YT_CLIENT_SECRET` e `YT_REFRESH_TOKEN` nos secrets do GitHub, sem mostrar na tela. O `saude-token-ig.yml` confere o acesso às segundas.
 
 **Ligar o Facebook:** a Página "Roteiro SC" (ID `1645528471980775`) está no portfólio, e o usuário do sistema `roteirosc-publisher` tem acesso total a ela. O app "Roteiro SC Publisher" está publicado: em modo de desenvolvimento, o que ele cria só aparece para quem tem função no app. O token fica no secret `FB_ACCESS_TOKEN`, separado do `IG_ACCESS_TOKEN`. Nunca use "Anular tokens" no usuário do sistema: derruba os dois. O `saude-token-ig.yml` confere o acesso à Página e a listagem de reels.
+
+**Ligar o TikTok:** no Buffer (plano grátis: 3 canais, 1 chave), o canal `roteiro_sc` conectado e uma chave de https://publish.buffer.com/settings/api com `posts:read`, `posts:write`, `assets:read`, `assets:write` e `account:read`, no secret `BUFFER_API_KEY`. As permissões não mudam depois de criada a chave. O `saude-token-ig.yml` confere o canal e a listagem de posts.
+- Só a `description` aparece no TikTok, com até 2.200 caracteres; o `title` fica só no nosso registro.
+- O Buffer não aceita imagem de capa: vale um quadro do vídeo.
+- O `mediaId` é o id do post no Buffer, e o `permalink` é o link do vídeo (ou o do perfil, se o Buffer não devolver).
 
 **Facebook, pela documentação lida em 27/12/2026:**
 - `/{page-id}/video_reels` com token da Página e as permissões `pages_show_list`, `pages_read_engagement` e `pages_manage_posts`. Só publica em Página, nunca em perfil pessoal.

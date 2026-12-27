@@ -18,7 +18,7 @@
  * npm run social -- cleanup         → (CI) deletes the release copies of posts out with every story resolved
  * npm run social -- publish         → (CI) publishes approved posts whose publishAt has come, and their stories
  *                                     delayMinutes after the post; exit 1 on any erro
- * npm run social -- retry <id> youtube|facebook → opens a failed network again; commit and push the post.json
+ * npm run social -- retry <id> youtube|facebook|tiktok → opens a failed network again; commit and push the post.json
  * npm run social -- health          → (CI) the tokens still reach the accounts; exit 1 otherwise
  * npm run social -- radar           → (CI, radar-social.yml) unanswered comments + radar into D1 (docs/desenho-radar-instagram.md)
  * npm run social -- insights        → (CI, insights-social.yml) daily snapshot of the reels and the account into D1 (docs/desenho-metricas-instagram.md)
@@ -30,6 +30,7 @@
  *
  * CI env: IG_ACCESS_TOKEN (secret, system user token), IG_USER_ID (variable), optional GRAPH_API_VERSION.
  * YouTube: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (secrets written by npm run youtube:login).
+ * TikTok, through Buffer: BUFFER_API_KEY.
  * Facebook: FB_ACCESS_TOKEN (system user roteirosc-publisher, pages_* permissions).
  */
 import { execFileSync } from "node:child_process";
@@ -38,12 +39,13 @@ import { appendFileSync, copyFileSync, existsSync, mkdirSync, readFileSync, rmSy
 import { dirname, extname, join } from "node:path";
 import { dumpRows, dumpSql } from "./comments";
 import { DraftsFileSchema, draftsSql } from "./drafts";
+import { BufferClient } from "./buffer";
 import { FacebookClient } from "./facebook";
 import { GraphClient, GraphError } from "./graph";
 import { collectInsights, insightsSql } from "./insights";
 import { collect as collectRadar, ingestSql, RADAR_CONFIG, RadarConfigSchema, sql } from "./radar";
 import { checkCover, checkImage, checkReel, checkStory, fileBytes, ffmpegPath, normalizeReel, probeFile, type Check } from "./media";
-import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTargets, isDue, publishFacebook, publishPost, publishStory, publishYoutube, retryTarget, toIsoOffset, type TargetOutcome } from "./publish";
+import { applyOutcome, applyStoryOutcome, applyTargetOutcome, dueStories, dueTargets, isDue, publishFacebook, publishPost, publishStory, publishTiktok, publishYoutube, retryTarget, toIsoOffset, type TargetOutcome } from "./publish";
 import { findPost, parsePostFile, POSTS_ROOT, readQueue, staleLocal, writePost, type QueueEntry } from "./queue";
 import { diffPost, isAssetOf } from "./revision";
 import { backToScriptReview, firstCommentProblem, isVideoFile, localMedia, mediaDone, reviewHash, scriptHash, TARGET_LABELS, TARGET_NAMES, targetProblem, uploadedComplete, type MediaSlot, type SocialPost, type TargetName } from "./schema";
@@ -77,9 +79,14 @@ function facebook(): FacebookClient {
   return new FacebookClient({ token: env("FB_ACCESS_TOKEN") });
 }
 
+function buffer(): BufferClient {
+  return new BufferClient({ key: env("BUFFER_API_KEY") });
+}
+
 const PUBLISHERS: Record<TargetName, (post: SocialPost) => Promise<TargetOutcome>> = {
   youtube: async (post) => publishYoutube(youtube(), download, post),
   facebook: async (post) => publishFacebook(facebook(), download, post),
+  tiktok: async (post) => publishTiktok(buffer(), download, post),
 };
 
 /** A release asset, in memory: a reel is under 100 MB. */
@@ -700,6 +707,7 @@ async function health(): Promise<number> {
     // Off until npm run youtube:login writes the secrets.
     ...(process.env.YT_REFRESH_TOKEN ? [["YouTube", youtubeHealth] as [string, () => Promise<void>]] : []),
     ...(process.env.FB_ACCESS_TOKEN ? [["Facebook", facebookHealth] as [string, () => Promise<void>]] : []),
+    ...(process.env.BUFFER_API_KEY ? [["TikTok", tiktokHealth] as [string, () => Promise<void>]] : []),
   ];
   for (const [name, run] of checks) {
     try {
@@ -722,6 +730,12 @@ async function facebookHealth(): Promise<void> {
   const c = facebook();
   const { name } = await c.page();
   console.log(`Facebook ok: ${name}, ${(await c.recentReels()).length} reels recentes`);
+}
+
+async function tiktokHealth(): Promise<void> {
+  const c = buffer();
+  const { name } = await c.channel();
+  console.log(`TikTok ok: ${name}, ${(await c.recentPosts()).length} posts recentes no Buffer`);
 }
 
 async function instagramHealth(): Promise<void> {
@@ -801,7 +815,7 @@ async function main(): Promise<number> {
       return publish(now);
     case "retry": {
       const network = process.argv[4];
-      if (!arg || !network) throw new Error("uso: social retry <id> youtube|facebook");
+      if (!arg || !network) throw new Error("uso: social retry <id> youtube|facebook|tiktok");
       retry(arg, network);
       return 0;
     }
@@ -830,7 +844,7 @@ async function main(): Promise<number> {
       return sendReply(id, now);
     }
     default:
-      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | retry <id> youtube|facebook | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
+      throw new Error("uso: social list | check <id> | stage <id> [--nota ...] | approve <id> [--revision N] | roteiro-ok <id> [--revision N] | final <id> | reschedule <id> --at ISO | unapprove <id> | pedidos | revisar <id> --local | publish | retry <id> youtube|facebook|tiktok | cleanup | health | radar | inbox | drafts push <arquivo> | reply <id> | comments-fetch <id> | comments <id> [--keep]");
   }
 }
 

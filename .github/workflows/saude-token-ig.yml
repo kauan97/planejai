@@ -1,6 +1,6 @@
 # Weekly check that the Instagram token still reaches @roteiro_sc (tech lead, 17/12/2026). The system user token
 # does not expire, but it dies if someone revokes it, removes the account from the portfolio or Meta changes the
-# permission. Also checks the YouTube refresh token (dies revoked or unused for 6 months) and the Facebook Page. Opens one issue (not one per week) while it is broken. See docs/desenho-publicacao-instagram.md.
+# permission. Also checks the YouTube refresh token (dies revoked or unused for 6 months), the Facebook Page and the TikTok channel in Buffer. Opens one issue (not one per week) while it is broken. See docs/desenho-publicacao-instagram.md.
 name: Saúde do token do Instagram
 
 on:
@@ -37,6 +37,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           FB_ACCESS_TOKEN: ${{ secrets.FB_ACCESS_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: npm run -s social -- health 2>&1 | tee "$RUNNER_TEMP/health.txt"; exit "${PIPESTATUS[0]}"
 
       - name: Abrir issue se o token parou
@@ -56,6 +57,7 @@ jobs:
               echo "YouTube: rode \`npm run youtube:login -- --client <json do Google>\` de novo."
               echo "Instagram: gere um token novo no portfólio Roteiro SC (Usuários do sistema → roteirosc-publisher → Gerar token, validade Nunca) e grave com \`gh secret set IG_ACCESS_TOKEN\`."
               echo "Facebook: o mesmo caminho, com as permissões pages_show_list, pages_read_engagement e pages_manage_posts, e \`gh secret set FB_ACCESS_TOKEN\`. Nunca use Anular tokens: derruba os dois."
+              echo "TikTok: confira em publish.buffer.com se o canal está conectado; se a chave caiu, crie outra em Settings → API e rode \`gh secret set BUFFER_API_KEY\`."
             } > "$RUNNER_TEMP/issue.md"
             gh issue create --title "$title" --body-file "$RUNNER_TEMP/issue.md"
           fi
