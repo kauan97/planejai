@@ -4,6 +4,7 @@ import { addFeed, cityName } from "../feed";
 import { BUSINESS_DAILY_MAX, BUSINESS_INSERT, BUSINESS_PHOTOS_DAILY_MAX, BUSINESS_PHOTOS_TODAY, BUSINESS_PRUNE, BUSINESS_TODAY, insertValues, readBusiness } from "./business";
 import { MAIL_COLUMNS, receivedMail, sendMail, type MailEnv } from "./email";
 import { hasPhotos } from "./offers";
+import { checkTurnstile } from "./turnstile";
 import { photoFormat, photoKeys, photoProblem, typeOfKey, UPLOAD_BYTES_MAX, type PhotoBucket, type PhotoFile } from "./photos";
 
 type D1 = { prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown>; first<T>(): Promise<T | null> } } };
@@ -16,7 +17,7 @@ async function mailReceived(db: D1, env: MailEnv, host: string, id: number, form
 }
 
 /**
- * POST "Cadastre seu negócio": 204 stored, 400 refused, 413 too big, 429 over the daily cap or the limit per connection, 503 without the database.
+ * POST "Cadastre seu negócio": 204 stored, 400 refused, 403 Turnstile refused (turnstile.ts), 413 too big, 429 over the daily cap or the limit per connection, 503 without the database.
  * Plain JSON (text/plain) as before, or multipart with the same JSON in `dados` and up to 8 photos in `foto` (lodging).
  */
 export const dynamic = "force-dynamic";
@@ -54,8 +55,10 @@ export async function POST(request: Request): Promise<Response> {
   if (photos.length && (!hasPhotos(form.tipo) || !form.fotos_direitos || photoProblem(photos))) return new Response(null, { status: 400 });
   try {
     const { env: rawEnv, ctx } = getCloudflareContext() as unknown as { env: unknown; ctx: Ctx };
-    const env = rawEnv as { DB?: D1; FOTOS?: PhotoBucket } & MailEnv & WriteLimits;
+    const env = rawEnv as { DB?: D1; FOTOS?: PhotoBucket; TURNSTILE_SECRET?: string } & MailEnv & WriteLimits;
     if (await overLimit(env.FORM_LIMIT, request.headers, 1, "negocio")) return new Response(null, { status: 429 });
+    const human = await checkTurnstile(env.TURNSTILE_SECRET, request.headers, new URL(request.url).host);
+    if (human !== "ok") return new Response(null, { status: human === "refused" ? 403 : 503 });
     const db = env.DB;
     if (!db || (photos.length && !env.FOTOS)) return new Response(null, { status: 503 });
     const now = new Date();

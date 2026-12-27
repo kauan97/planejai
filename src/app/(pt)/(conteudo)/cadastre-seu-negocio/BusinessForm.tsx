@@ -10,6 +10,7 @@ import { SITE } from "@/app/site";
 import { track } from "../../(app)/_ui/track";
 import s from "../../(app)/prototipo.module.css";
 import { FormIcon, type FormIconName } from "./FormIcon";
+import { useTurnstile } from "./turnstile-client";
 
 /**
  * The "Cadastre seu negócio" form (21/12/2026): plain JSON to /api/negocio, checked again by Zod there
@@ -317,7 +318,8 @@ function Choice<T extends string>({ name, legend, options }: { name: string; leg
   );
 }
 
-type State = "idle" | "sending" | "sent" | "invalid" | "failed";
+/** robot: Turnstile gave no token or the server refused it (turnstile-client.ts). */
+type State = "idle" | "sending" | "sent" | "invalid" | "failed" | "robot";
 /** Where a business reaches us when the form fails (tech lead, 21/12/2026). */
 const HELP_EMAIL = SITE.email;
 /** Opens the chat with a ready message; the person only adds the business details. */
@@ -482,6 +484,11 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
   }
   const thanks = useRef<HTMLDivElement>(null);
   const message = useRef<HTMLDivElement & HTMLParagraphElement>(null);
+  const robotBox = useRef<HTMLDivElement>(null);
+  /** The anti-robot step of "Enviar": checking (waiting for Cloudflare) and asking (its box wants a click). */
+  const [asking, setAsking] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const turnstile = useTurnstile(robotBox, setAsking);
   const f = (name: string) => `${id}-${name}`;
   // The form is long and the thanks card short: once it is on screen, bring it into view and give it the focus.
   useEffect(() => {
@@ -558,6 +565,16 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
       consentimento: data.get("consentimento") === "on",
       site_url: text("site_url") || undefined,
     };
+    // The anti-robot check at the last moment: a token lives 5 minutes (turnstile-client.ts).
+    setChecking(true);
+    const human = await turnstile.token();
+    setChecking(false);
+    if (!human) {
+      setState("robot");
+      requestAnimationFrame(() => message.current?.scrollIntoView({ block: "center" }));
+      return;
+    }
+    const proof = { "x-turnstile": human };
     try {
       // With photos, multipart: the same JSON in "dados" and the shrunk JPEGs in "foto".
       let res: Response;
@@ -565,16 +582,18 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
         const upload = new FormData();
         upload.set("dados", JSON.stringify(body));
         sending.forEach((p, i) => upload.append("foto", p.blob, `${i + 1}.${p.blob.type === "image/webp" ? "webp" : "jpg"}`));
-        res = await fetch("/api/negocio", { method: "POST", body: upload });
-      } else res = await fetch("/api/negocio", { method: "POST", headers: { "content-type": "text/plain" }, body: JSON.stringify(body) });
+        res = await fetch("/api/negocio", { method: "POST", headers: proof, body: upload });
+      } else res = await fetch("/api/negocio", { method: "POST", headers: { "content-type": "text/plain", ...proof }, body: JSON.stringify(body) });
+      turnstile.reset();
       // Any 4xx or 5xx: the fields already passed the same checks here, so the person gets a way to reach us.
-      const next: State = res.ok ? "sent" : "failed";
+      const next: State = res.ok ? "sent" : res.status === 403 ? "robot" : "failed";
       setState(next);
       // One anonymous count per business sent, with where the visit came from (via): the bio, a story, WhatsApp...
       if (next === "sent") track("negocio", "-", String(Date.now()));
       if (next === "sent") setKeep(rental ? { contato_nome: body.contato_nome, contato: body.contato } : null);
       if (next !== "sent") requestAnimationFrame(() => message.current?.scrollIntoView({ block: "center" }));
     } catch {
+      turnstile.reset();
       setState("failed");
       requestAnimationFrame(() => message.current?.scrollIntoView({ block: "center" }));
     }
@@ -636,7 +655,7 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
   };
 
   return (
-    <form key={round} className={s.bizForm} onSubmit={submit} noValidate>
+    <form key={round} className={s.bizForm} onSubmit={submit} onFocusCapture={turnstile.warm} noValidate>
       <p className={`${s.small} ${s.muted}`}>Os campos sem &ldquo;(opcional)&rdquo; são obrigatórios.</p>
       <fieldset className={s.bizSet}>
         <Legend icon="house">{rental ? "O imóvel" : "O negócio"}</Legend>
@@ -1015,9 +1034,19 @@ export function BusinessForm({ cities, tours }: { cities: City[]; tours: Record<
           </a>
         </div>
       )}
-      <button className={`${s.btn} ${s.btnBlock}`} type="submit" disabled={state === "sending" || photoBusy}>
-        {state === "sending" ? "Enviando…" : "Enviar cadastro"}
-      </button>
+      {state === "robot" && (
+        <p ref={message} className={s.warnText} role="alert" tabIndex={-1}>
+          Não conseguimos confirmar que quem está enviando é uma pessoa. Toque em &ldquo;Enviar cadastro&rdquo; de novo; se aparecer a caixinha da
+          Cloudflare, marque-a.
+        </p>
+      )}
+      {/* One grid item: the Turnstile box (empty and invisible unless Cloudflare asks for a click) sits on the button. */}
+      <div>
+        <div ref={robotBox} />
+        <button className={`${s.btn} ${s.btnBlock}`} type="submit" disabled={state === "sending" || photoBusy}>
+          {state === "sending" ? (asking ? "Marque a caixinha acima" : checking ? "Verificando…" : "Enviando…") : "Enviar cadastro"}
+        </button>
+      </div>
     </form>
   );
 }

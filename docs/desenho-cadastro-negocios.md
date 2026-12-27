@@ -85,6 +85,14 @@ temporada" em passeio, "Horário de atendimento" em transfer.
   chegar (`BUSINESS_PRUNE`, roda em ~5% dos envios). Cadastro recusado some depois de 90 dias.
 - O sino mostra só o nome do negócio e a cidade, nunca a pessoa. Nada vai para log nem workflow.
 
+## Turnstile contra robôs (26/12/2026)
+
+- **Por quê:** o formulário aceita qualquer e-mail e manda o aviso "recebemos o seu cadastro" pelo Resend. Sem barreira, um script usaria o nosso domínio para mandar e-mail a estranhos.
+- **Servidor** (`src/app/api/negocio/turnstile.ts`): o token vem no cabeçalho `x-turnstile` e é conferido no `siteverify` da Cloudflare depois do limite por conexão e antes de gravar ou mandar e-mail. Em `roteirosc.com.br` exige também o hostname nosso e a action `negocio`. Recusado → 403; Cloudflare fora ou segredo ausente em produção → 503 (nunca passa calado). Sem o segredo, fora do nosso domínio (dev, testes), passa.
+- **Navegador** (`cadastre-seu-negocio/turnstile-client.ts`): o script só carrega no primeiro foco do formulário, nunca na carga da página; o token só é pedido no "Enviar", porque vale 5 minutos. Modo Managed, `interaction-only`: invisível, salvo quando a Cloudflare quer um clique. Fora de `roteirosc.com.br` usa a chave de teste que sempre passa.
+- **Chaves:** a site key é pública, no código (`TURNSTILE_SITE_KEY`); o segredo só no Worker (`TURNSTILE_SECRET`, gravado pelo tech lead). Widget "Cadastro de negócios" no painel da Cloudflare, com os hostnames `roteirosc.com.br` e `www`.
+- **Privacidade:** citado na página `/privacidade` (seção Cadastro de negócios); nada da verificação é guardado.
+
 ## "Cadastra os negócios aprovados" (rotina do Claude)
 
 1. Ler os aprovados: `npx wrangler d1 execute roteirosc --remote --command "SELECT * FROM business_submissions WHERE status='aprovado'"`.

@@ -34,7 +34,7 @@ const send = (route: (typeof ROUTES)[number]) =>
   route[2](
     new Request(`https://roteirosc.com.br/api/${route[0]}`, {
       method: "POST",
-      headers: { origin: "https://roteirosc.com.br", "user-agent": "Mozilla/5.0 (iPhone)", "cf-connecting-ip": "203.0.113.7" },
+      headers: { origin: "https://roteirosc.com.br", "user-agent": "Mozilla/5.0 (iPhone)", "cf-connecting-ip": "203.0.113.7", "x-turnstile": "tok" },
       body: JSON.stringify(route[3]),
     }),
   );
@@ -43,6 +43,9 @@ describe.each(ROUTES.map((r) => [`${r[0]} ${Object.keys(r[3] as object).join(","
   beforeEach(() => {
     prepare.mockClear();
     env.DB = { prepare };
+    // negocio checks Turnstile on our host (negocio/turnstile.ts): a siteverify that passes.
+    env.TURNSTILE_SECRET = "s3cret";
+    vi.stubGlobal("fetch", async () => Response.json({ success: true, hostname: "roteirosc.com.br", action: "negocio" }));
     delete env.BEACON_LIMIT;
     delete env.FORM_LIMIT;
   });

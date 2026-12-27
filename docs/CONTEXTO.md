@@ -70,6 +70,10 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 
 ## 4. Histórico de decisões (mais recentes primeiro)
 
+### 26/12/2026 (7): Turnstile no cadastro de negócios
+
+- **No formulário de `/cadastre-seu-negocio`:** o `/api/negocio` só grava e só manda e-mail com um token Turnstile válido (hostname e action conferidos). O script da Cloudflare carrega no primeiro toque no formulário, nunca na carga da página, então LCP e CLS não mudam. O token é pedido no "Enviar". Desenho em `docs/desenho-cadastro-negocios.md`; privacidade atualizada (`REVIEWED.privacidade` = 26/12).
+
 ### 26/12/2026 (6): admin sem senha em produção
 
 - **Senha desligada:** com Face ID cadastrado, produção não aceita senha nem mostra o formulário; o segredo `ADMIN_PASSWORD_HASH` foi apagado do Worker. No `npm run dev`, a senha do `.dev.vars` continua.

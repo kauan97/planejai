@@ -106,7 +106,7 @@ export default function PrivacyPage() {
         <p>
           Quem cadastra um negócio em <Link href="/cadastre-seu-negocio">Cadastre seu negócio</Link> informa o próprio nome e e-mail. É o único dado pessoal
           que guardamos, só com a autorização marcada no formulário, e serve apenas para falarmos sobre aquele cadastro: nunca aparece no site. Quando o contato é um e-mail, ele passa pelo Resend,
-          o serviço que envia dois avisos (que o cadastro chegou e que o negócio entrou no app), e não vai para mais ninguém. O nome e o
+          o serviço que envia dois avisos (que o cadastro chegou e que o negócio entrou no app), e não vai para mais ninguém. Para barrar robôs, o envio passa pelo Turnstile, da Cloudflare, que confere sinais do navegador naquele momento; não guardamos nada dessa verificação. O nome e o
           contato são apagados quando o cadastro é recusado e, em qualquer caso, em até 12 meses. Os dados do negócio (nome, endereço, horários, o que oferece) podem ser
           publicados no roteiro depois de conferidos. De uma casa ou apartamento de temporada, o site mostra só o bairro, nunca o endereço completo. As fotos que uma
           hospedagem envia (sem pessoas, com a declaração de que são dela) ficam guardadas sem os dados de localização do celular, podem ser publicadas junto com o cadastro
