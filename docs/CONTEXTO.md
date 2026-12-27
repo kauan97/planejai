@@ -82,12 +82,14 @@ O repositório é **github.com/kauan97/planejai** (privado ou público conforme 
 - Limpeza: envios de teste 1, 2, 6 e 7, os avisos deles no sininho e o print 7 no R2 apagados a pedido do tech lead. Fica só o Refúgio Chalés (nº 3), com o e-mail de aprovação já enviado pelo tech lead (o print ainda mostrava "Ver o anúncio": o WhatsApp foi ligado depois).
 - O vigia das automações, religado em 26/12 às 20:53, já lê a fila de negócios aprovados.
 
-### 26/12/2026 (8): teto do histórico, limite nas outras rotas, Métricas mais leve e cidades fora do Worker (só no local)
+### 26/12/2026 (8): teto do histórico, limite nas outras rotas, Métricas mais leve e cidades fora do Worker (no ar, deploy 36db5c6b, commit beaee46)
 - **Teto diário do `journey_events`** (`src/app/api/jornada/ceiling.ts`): 8.000 eventos em 24 h corridas (o maior dia real teve 495). Acima disso a rota responde 429 e não grava. A janela é corrida porque o `at` vem com a idade informada pelo aparelho, e contar "hoje" daria para driblar. Cada instância do Worker guarda a contagem: refaz a cada 10 min ou 500 eventos gravados, e a cada 1 h quando está cheio. É aproximado (várias instâncias), e erro na contagem deixa gravar.
 - **Limite por IP nas outras sete rotas** (`overLimit`, com contagem separada por rota): `BEACON_LIMIT`, 240 por minuto, para evento, vitais, guia e reporte; `FORM_LIMIT`, 30 por minuto, para link, avaliação e negócio. Fica depois da validação e antes do D1, do R2 e do e-mail. O IP continua só como chave em memória. Teste: `write-limits.test.ts`.
 - **Métricas e Roteiros criados:** atualizam a cada 2 min (era 30 s), não releem ao voltar para a aba antes disso, e o botão "Atualizar" aparece também no modo ao vivo. Pedidos segue em 60 s.
 - **JSON das cidades fora do pacote do servidor:** `src/prototype/data.ts` lê `public/dados/` do disco no build, no dev e nos testes; no Worker, se um dia precisar, busca no `ASSETS`. **Nunca voltar a dar `import` nesses JSONs ali.** O MapLibre também saiu do pacote do servidor. Pacote: 29,8 → 23,8 MB (gzip 6,25 → 5,10 MB), e cidade nova não aumenta mais o Worker por causa desses dados.
 - **Conferido:** as 98 páginas e rotas geradas no build têm o mesmo conteúdo, title e dados estruturados de antes; limites, teto e mapa testados no preview local.
+- **Medido em produção:** o limite por conexão é bem mais frouxo que o número configurado. Com o `FORM_LIMIT` em 30 por minuto, 60 links em sequência passaram, e em 60 s com 3 por vez passaram 274 de 318 (o primeiro 429 veio depois de 30 s). Segura abuso contínuo, não rajada. A garantia da cota do D1 é o teto do `journey_events`; as outras rotas não têm teto.
+- **Em aberto:** a `qa:journey` completa dá 83 de 89 no build local, com as mesmas 6 falhas antes e depois desta entrega: cinco em Personalizar/Desfazer e a 2ª opção do "Me recomende". Falta saber se é bug ou teste desatualizado.
 
 ### 26/12/2026 (5): admin, "Sair dos outros aparelhos"
 
@@ -3182,7 +3184,7 @@ Trabalho feito de madrugada, com pré-aprovação do tech lead (artigos em JSON,
 
 ## 12. Pendências e próximos passos
 
-**Da revisão de arquitetura (26/12/2026):** os quatro pontos estão feitos, só no local; falta o ok para publicar (seção 4, 26/12/2026 (8)).
+**Da revisão de arquitetura (26/12/2026):** os quatro pontos estão no ar (seção 4, 26/12/2026 (8)). Ficou em aberto: investigar as 6 falhas da `qa:journey`.
 
 **Da sessão de 21/12/2026 (retomar por aqui):**
 - **Decisões do tech lead sobre os passeios de Floripa** (`data/floripa/tours.json`): barco pirata longo (`barco-pirata-canasvieiras-full`) com 270 min, para contar como dia inteiro; idade mínima de 2 anos nele; e se o Campeche fica fora em maio e junho todo ano. Depois de decidir: editar, `data:validate`, `data:runtime`, testes.
