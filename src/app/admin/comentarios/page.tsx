@@ -14,6 +14,7 @@ const OK: Record<string, string> = {
   "enviando-local": "Teste local: a resposta ficou como “enviando” e nada saiu daqui.",
   feito: "Marcado como comentado.",
   descartado: "Descartado.",
+  ignorado: "Tirado da fila do Claude. O comentário continua no Instagram.",
 };
 const ERRO: Record<string, string> = {
   fechado: "Esse rascunho já está saindo, ou foi marcado ou descartado. Nada foi enviado de novo.",
@@ -127,9 +128,15 @@ function Reply({ r, now }: { r: ReplyItem; now: Date }) {
       <p className="adm-ig-label">Comentaram:</p>
       <blockquote className="adm-quote">{r.text}</blockquote>
       {r.draft_id === null ? (
-        <p className="adm-meta adm-with-ic">
-          <Icon name="hourglass" size={14} /> Esperando o rascunho do Claude.
-        </p>
+        <form className="adm-ig-form" method="post" action="/admin/acoes/comentario">
+          <p className="adm-meta adm-with-ic">
+            <Icon name="hourglass" size={14} /> Esperando o rascunho do Claude.
+          </p>
+          <input type="hidden" name="comentario" value={r.comment_id} />
+          <button className="adm-link adm-ig-discard" type="submit" name="acao" value="ignorar">
+            Tirar da fila do Claude
+          </button>
+        </form>
       ) : sending ? (
         <p className="adm-msg" data-k="info" role="status">
           Enviando “{r.body}”. Pode sair da página: sai em cerca de 1 minuto.

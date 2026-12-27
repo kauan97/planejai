@@ -4,6 +4,7 @@
  * accounts' posts are posted by the tech lead by hand, the API cannot.
  */
 import { REPLY_MAX } from "@/social/drafts";
+import { DRAFT_KEEP_DAYS } from "@/social/radar";
 import type { D1Db } from "./store";
 
 export type DraftStatus = "rascunho" | "enviando" | "enviado" | "falhou" | "feito" | "descartado";
@@ -142,6 +143,36 @@ export async function markSendFailed(db: D1Db, id: number, now: Date): Promise<v
 export async function closeDraft(db: D1Db, d: DraftRow, acao: "feito" | "descartar", now: Date): Promise<void> {
   await db.prepare("UPDATE ig_drafts SET status = ?1, updated_at = ?2 WHERE id = ?3").bind(acao === "feito" ? "feito" : "descartado", now.toISOString(), d.id).run();
   if (d.kind === "resposta") await db.prepare("DELETE FROM ig_inbox WHERE comment_id = ?1").bind(d.target_id).run();
+}
+
+/**
+ * "Tirar da fila do Claude": a comment the Claude never drafted for (provocation, emoji only) stops waiting. Only our
+ * attempt goes away, the comment stays on Instagram: a closed draft keeps it out of the inbox (the radar re-reads it
+ * every run) and the comment text leaves D1, as with "Descartar".
+ */
+export function readIgnoreForm(form: FormData): string | null {
+  if (String(form.get("acao") ?? "") !== "ignorar") return null;
+  const id = String(form.get("comentario") ?? "");
+  return /^\d{5,30}$/.test(id) ? id : null;
+}
+
+export const IGNORED_BODY = "(sem resposta: tirado da fila do Claude)";
+
+export async function ignoreComment(db: D1Db, commentId: string, now: Date): Promise<void> {
+  const at = now.toISOString();
+  const expires = new Date(now.getTime() + DRAFT_KEEP_DAYS * 86_400_000).toISOString();
+  await db
+    .prepare(
+      `INSERT INTO ig_drafts (kind, target_id, body, status, created_at, updated_at, expires_at) VALUES ('resposta', ?1, ?2, 'descartado', ?3, ?3, ?4)
+       ON CONFLICT (kind, target_id) DO UPDATE SET status = 'descartado', updated_at = excluded.updated_at WHERE ig_drafts.status IN ('rascunho', 'falhou')`,
+    )
+    .bind(commentId, IGNORED_BODY, at, expires)
+    .run();
+  // a reply already on its way keeps its comment (responder-social.yml reads it)
+  await db
+    .prepare("DELETE FROM ig_inbox WHERE comment_id = ?1 AND EXISTS (SELECT 1 FROM ig_drafts WHERE kind = 'resposta' AND target_id = ?1 AND status = 'descartado')")
+    .bind(commentId)
+    .run();
 }
 
 /** Link straight to one comment of our post (instagram.com/<p|reel>/<code>/c/<comment id>/), or the post if unknown. */

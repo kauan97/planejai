@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { draftsSql } from "@/social/drafts";
 import { ingestSql, type RadarRow } from "@/social/radar";
 import { dispatchReply, type Fetch } from "./github";
-import { closeDraft, commentCounts, commentLink, commentItems, draftBlocker, draftById, markSending, radarWithoutDraft, readDraftForm, replyItems, sendingStale } from "./ig-comments";
+import { closeDraft, commentCounts, commentLink, commentItems, draftBlocker, draftById, ignoreComment, markSending, radarWithoutDraft, readDraftForm, readIgnoreForm, replyItems, sendingStale } from "./ig-comments";
 import { loadBell, openBellItem } from "./notifications";
 import { testD1 } from "./test-d1";
 
@@ -82,6 +82,25 @@ describe("comments panel: D1", () => {
     expect((await draftById(db, reply.draft_id!))!.status).toBe("feito");
   });
 
+  it("tirar da fila: a comment without a draft stops waiting, even after the radar reads it again", async () => {
+    const db = seeded();
+    await ignoreComment(db, "c2", NOW);
+    expect((await replyItems(db)).map((r) => r.comment_id)).toEqual(["c1"]);
+    expect((await commentCounts(db)).waiting).toBe(0);
+    db.sql.exec(ingestSql({ inbox: [{ commentId: "c2", mediaId: "900", text: "Sem rascunho ainda", commentedAt: ago(1) }], scannedMedia: [], radar: [] }, NOW));
+    expect((await replyItems(db)).map((r) => r.comment_id)).toEqual(["c1"]);
+    expect((await commentCounts(db)).waiting).toBe(0);
+  });
+
+  it("tirar da fila never reopens or closes a draft already sent", async () => {
+    const db = seeded();
+    const reply = (await replyItems(db))[0]!;
+    await markSending(db, reply.draft_id!, "Texto", NOW);
+    await ignoreComment(db, "c1", NOW);
+    expect((await draftById(db, reply.draft_id!))!.status).toBe("enviando");
+    expect((await replyItems(db)).map((r) => r.comment_id)).toContain("c1");
+  });
+
   it("links straight to the comment on our post", () => {
     expect(commentLink("https://www.instagram.com/reel/DhLL1A8zhdh/", "17919916113481737")).toBe("https://www.instagram.com/reel/DhLL1A8zhdh/c/17919916113481737/");
     expect(commentLink("https://www.instagram.com/p/abc?igsh=x", "123")).toBe("https://www.instagram.com/p/abc/c/123/");
@@ -96,6 +115,14 @@ describe("comments panel: D1", () => {
     expect(await openBellItem(db, "ig", NOW)).toBe("/admin/comentarios");
     const empty = testD1();
     expect((await loadBell(empty, NOW)).some((i) => i.key === "ig")).toBe(false);
+  });
+});
+
+describe("comments panel: ignore form", () => {
+  it("accepts only acao=ignorar with a numeric comment id", () => {
+    expect(readIgnoreForm(form({ acao: "ignorar", comentario: "18668317789030576" }))).toBe("18668317789030576");
+    expect(readIgnoreForm(form({ acao: "ignorar", comentario: "1 OR 1=1" }))).toBeNull();
+    expect(readIgnoreForm(form({ acao: "descartar", comentario: "18668317789030576" }))).toBeNull();
   });
 });
 
